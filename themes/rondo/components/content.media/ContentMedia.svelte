@@ -325,6 +325,11 @@
 			grid-row: 2;
 			margin-block-start: var(--so-space-xl);
 		}
+		/* Over a list of points and with no action of its own, the copy stands on the picture's foot, next to the list. */
+		.media__content:where(.media--layout-default:not(.media--no-picture) .media__inner:has(> .media__points):not(:has(> .media__actions)) > *) {
+			grid-row: 1 / 3;
+			align-self: end;
+		}
 		:where(.media--layout-media-end) .media__frame {
 			grid-column: var(--media-line) / -1;
 		}

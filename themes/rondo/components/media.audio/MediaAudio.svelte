@@ -20,7 +20,7 @@
 		headingLevel = 'h2',
 		lead = '',
 		title = 'Sample recording: how we brief a project',
-		artist = 'Sample show, replace with your own',
+		artist = 'Sample show',
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',

@@ -80,7 +80,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
           'blog.posts',
           {
             eyebrow: 'Selected work',
-            heading: 'Three projects, three starting points',
+            heading: 'A bakery, a clinic, a bicycle workshop',
             lead: 'Demonstration projects for fictional clients, shown the way we show real ones: what was asked, what we decided, what was made.',
             collection: PROJECTS,
             count: 3,
@@ -134,7 +134,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             heading: 'Four rounds, from argument to artwork',
             lead: 'Nothing is drawn until the thinking is agreed.',
             steps: [
-              { title: 'Listen', description: 'Interviews, a look at what exists and a day with your team. You get back what we heard, and correct it.', image: sampleImage('fs-process') },
+              { title: 'Listen', description: 'Interviews, a look at what exists and a day with your team. You get back what we heard, and correct it.', image: sampleImage('fs-orchard-detail') },
               { title: 'Position', description: 'One page that says who you are for, what you offer and how you sound.', image: sampleImage('fs-orchard-cover') },
               { title: 'Design', description: 'Marks, type and colour, drawn straight onto real things: a door, a bag, a leaflet, a screen.', image: sampleImage('fs-kettle-detail') },
               { title: 'Hand over', description: 'Guidelines, files named for whoever inherits them, and a session to get your team using both.', image: sampleImage('fs-lowtide-detail') }
@@ -205,13 +205,13 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
         ),
         b.place('cta.banner', {
           eyebrow: 'Start a project',
-          heading: 'Have something that needs saying clearly?',
+          heading: 'Bring us the sentence you keep rewriting.',
           lead: 'Send us a short brief. If we are not the right studio, we will say so and suggest who might be.',
           primaryLabel: 'Start a project',
           primaryLink: pageLink('start'),
           secondaryLabel: 'See the work',
           secondaryLink: collectionLink('projects')
-        }, { variant: { layout: 'block' } })
+        })
       ]),
 
       // Not in the menus: the header's action and the footer's contact list lead here.
@@ -375,7 +375,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               approach: 'We took the fold of the paper bag as the mark: one geometric shape that can be stamped, printed or cut from card. The violet is the bilberry in Friday’s tart and the lime is the peel in its glaze: two loud colours on plain brown paper.',
               outcome: 'One shape, stamped by hand or printed on a box. The shop’s bags, cards and boxes now come from one short set of files.',
               detail: sampleImage('fs-kettle-detail'),
-              detailCaption: 'The fold closes the bag; the croissant and the price card are stamped and brushed by whoever opens up.'
+              detailCaption: 'The fold closes the bag. The croissant is stamped by hand, and the price card brushed each morning.'
             },
             body: [
               '## What the shop had',

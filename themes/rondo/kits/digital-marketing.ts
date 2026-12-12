@@ -88,7 +88,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           'blog.posts',
           {
             eyebrow: 'Case studies',
-            heading: 'How we write up the work',
+            heading: 'The decisions behind three campaigns',
             lead: 'Fictional case studies, written the way we write a real one: where the work started, what changed and who did it.',
             collection: '@collection:cases',
             count: 3,
@@ -107,7 +107,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           'blog.posts',
           {
             eyebrow: 'Industries',
-            heading: 'Where the problems keep repeating',
+            heading: 'Three kinds of business we know well',
             lead: 'We work with owner-run businesses whose marketing grew by accident. These are the three kinds we see most, and the first thing we usually look at in each.',
             collection: '@collection:sectors',
             count: 3,
@@ -127,7 +127,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'Email us instead',
           secondaryLink: EMAIL
-        }, { variant: { layout: 'block' } })
+        }, { variant: { layout: 'band' } })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'How {siteName} works, and the three people who do it.' }, (b) => [
@@ -157,6 +157,16 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'media-end' } }
         ),
+        b.place('team.grid', {
+          eyebrow: 'The team',
+          heading: 'Strategy, channels, numbers',
+          lead: 'Whoever takes your call runs the work.',
+          people: [
+            { portrait: sampleImage('gm-person-2'), name: 'Daniel Okafor', role: 'Founder and strategist', bio: 'Ran marketing for owner-run businesses before starting {siteName}. Leads the discovery calls and writes the plans.', link: NO_LINK },
+            { portrait: sampleImage('gm-person-1'), name: 'Priya Raman', role: 'Channel lead', bio: 'Plans and runs paid media and email. Keeps a list of every test and the reason it was run.', link: NO_LINK },
+            { portrait: sampleImage('gm-person-3'), name: 'Sasha Brenner', role: 'Analyst', bio: 'Sets up tracking and writes the monthly note. Distrusts any chart that cannot be read aloud.', link: NO_LINK }
+          ]
+        }, { variant: { tone: 'muted', opening: 'inset' } }),
         b.place(
           'content.steps',
           {
@@ -191,16 +201,6 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'large' } }
         ),
-        b.place('team.grid', {
-          eyebrow: 'The team',
-          heading: 'Strategy, channels, numbers',
-          lead: 'Whoever takes your call runs the work.',
-          people: [
-            { portrait: sampleImage('gm-person-2'), name: 'Daniel Okafor', role: 'Founder and strategist', bio: 'Ran marketing for owner-run businesses before starting {siteName}. Leads the discovery calls and writes the plans.', link: NO_LINK },
-            { portrait: sampleImage('gm-person-1'), name: 'Priya Raman', role: 'Channel lead', bio: 'Plans and runs paid media and email. Keeps a list of every test and the reason it was run.', link: NO_LINK },
-            { portrait: sampleImage('gm-person-3'), name: 'Sasha Brenner', role: 'Analyst', bio: 'Sets up tracking and writes the monthly note. Distrusts any chart that cannot be read aloud.', link: NO_LINK }
-          ]
-        }, { variant: { tone: 'muted', opening: 'inset' } }),
         b.place('cta.banner', {
           eyebrow: 'Say hello',
           heading: 'Talk first, propose second',
@@ -422,7 +422,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               period: 'March to September 2026',
               sector: 'Garden centres and independent retail',
               baseline: 'A customer list kept in three places, an email sent about once a year, and no record of which flyers or posts had brought anyone in.',
-              activity: 'Merged the lists with consent recorded, wrote a seasonal email plan, corrected the local listing and opening hours, and added a short note to each plant label pointing to a tracked care-guide page.',
+              activity: 'Asked every address for consent again, fixed the opening hours, and put a tracked care-guide link on each plant label.',
               owner: 'Priya Raman ran email and listings. Sasha Brenner set up tracking. The garden centre’s manager approved every message before it went out.',
               result: '',
               exampleNote: 'Fictional example'
@@ -451,7 +451,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               period: 'January to June 2026',
               sector: 'Bookkeeping and professional services',
               baseline: 'A five-page website that described the practice and nothing else. Clients arrived by recommendation only, and nobody had written down the questions they ask in the first meeting.',
-              activity: 'Interviewed the partners about first-meeting questions, planned a set of guides around the ten most common, wrote and edited the first six, and set up tracking for enquiries from each page.',
+              activity: 'Interviewed the partners, ranked the questions by how often they come up, and tracked which guide each enquiry came from.',
               owner: 'Daniel Okafor planned the content. The partners chose which questions to answer first and wrote the first drafts. Sasha Brenner set up the tracking plan and the monthly note.',
               result: '',
               exampleNote: 'Fictional example'
@@ -480,7 +480,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               period: 'April to July 2026',
               sector: 'Delivery and subscription services',
               baseline: 'An account of dozens of campaigns with no stated aim, one landing page for every advert, and a monthly budget nobody could justify line by line.',
-              activity: 'Closed most of the campaigns, rebuilt the account around the single offer the business could fulfil well, wrote two versions of the landing page, and agreed a stop rule for each campaign before it started.',
+              activity: 'Closed most of the account, wrote the landing page twice to test one against the other, and set every end date before the start.',
               owner: 'Priya Raman rebuilt and ran the account. Daniel Okafor wrote the landing page briefs and the stop rules. The operations lead at Parcel Union decided which offer to lead with.',
               result: '',
               exampleNote: 'Fictional example'
@@ -559,7 +559,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
-            title: 'Deliveries and subscriptions',
+            title: 'Delivery and logistics',
             featuredImage: sampleRef('gm-case-parcelunion'),
             publishedAt: '2026-08-02',
             draft: false,

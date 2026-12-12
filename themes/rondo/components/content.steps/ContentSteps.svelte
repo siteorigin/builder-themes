@@ -173,7 +173,7 @@
 		padding-inline-start: var(--so-space-md);
 		border-block-start: var(--steps-line) solid currentColor;
 	}
-	/* On a phone each tread starts a notch further in, and the riser runs down the side of the step above it. */
+	/* On a phone the steps hang from one rail at the start edge, each on a short tread. */
 	.steps__step:where(.steps--layout-default *)::before {
 		content: '';
 		position: absolute;
@@ -186,28 +186,18 @@
 	}
 	@media (max-width: 767.98px) {
 		.steps__step:where(.steps--layout-default *) {
-			margin-inline-start: calc((var(--steps-index, 1) - 1) * var(--so-space-sm));
+			border-block-start-color: transparent;
+			padding-inline-start: var(--so-space-lg);
 		}
-		.steps__step:where(.steps--layout-default *):where(:nth-child(2)) {
-			--steps-index: 2;
-		}
-		.steps__step:where(.steps--layout-default *):where(:nth-child(3)) {
-			--steps-index: 3;
-		}
-		.steps__step:where(.steps--layout-default *):where(:nth-child(n + 4)) {
-			--steps-index: 4;
-		}
-		.steps__step:where(.steps--layout-default *)::before {
-			inset-inline-start: var(--so-space-sm);
-		}
-		.steps__step:where(.steps--layout-default *) {
-			padding-inline-start: calc(var(--so-space-sm) + var(--so-space-md));
-		}
-		.steps__step:where(.steps--layout-default *):where(:nth-child(n + 4))::before {
+		.steps__step:where(.steps--layout-default *)::after {
+			content: '';
+			position: absolute;
+			inset-block-start: calc(-1 * var(--steps-line));
 			inset-inline-start: 0;
+			inline-size: var(--so-space-2xl);
+			border-block-start: var(--steps-line) solid currentColor;
 		}
 		.steps__step:where(.steps--layout-default *):where(:last-child) {
-			padding-inline-start: 0;
 			padding-block-end: 0;
 		}
 	}
@@ -300,33 +290,36 @@
 			margin-block-start: var(--so-space-md);
 		}
 
-		/* Four treads to a flight; five or six steps run three to a flight, seven or more four. */
+		/* Up to five treads in one flight; six steps or more run three to a flight. */
 		:where(.steps--layout-default) .steps__list {
 			--steps-rise: var(--so-space-2xl);
 			grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
 			grid-auto-flow: column;
 		}
-		.steps__list:where(.steps--layout-default .steps__list:has(> :nth-child(5))) {
+		.steps__list:where(.steps--layout-default .steps__list:has(> :nth-child(6))) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			grid-auto-flow: row;
 		}
-		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(5))) > :nth-child(2)),
-		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(5)) > :nth-child(3n + 2)) {
+		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :nth-child(2)),
+		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(6)) > :nth-child(3n + 2)) {
 			--steps-at: 1;
 		}
-		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(5))) > :nth-child(3)),
-		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(5)) > :nth-child(3n)) {
+		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :nth-child(3)),
+		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(6)) > :nth-child(3n)) {
 			--steps-at: 2;
 		}
-		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(5))) > :nth-child(4)) {
+		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :nth-child(4)) {
 			--steps-at: 3;
 		}
-		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(5))) > :not(:first-child)),
-		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(5)) > :not(:nth-child(3n + 1))) {
+		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :nth-child(5)) {
+			--steps-at: 4;
+		}
+		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :not(:first-child)),
+		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(6)) > :not(:nth-child(3n + 1))) {
 			padding-inline-start: var(--so-space-md);
 		}
-		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(5))) > :not(:first-child))::before,
-		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(5)) > :not(:nth-child(3n + 1)))::before {
+		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :not(:first-child))::before,
+		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(6)) > :not(:nth-child(3n + 1)))::before {
 			display: block;
 		}
 

@@ -17,7 +17,7 @@
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
-		heading = 'Sample names: replace with your clients',
+		heading = 'Sample client names',
 		logos = [],
 		speed = 'standard',
 		direction = 'start',

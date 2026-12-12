@@ -297,7 +297,7 @@
 		padding-block: var(--so-space-2xl);
 		clip-path: none;
 	}
-	.cta__heading:where(.cta--layout-block *, .cta--layout-line *, .cta--layout-picture *) {
+	.cta__heading:where(.cta--layout-block *, .cta--layout-band *, .cta--layout-line *, .cta--layout-picture *) {
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
 		line-height: var(--so-text-h1-line-height);
@@ -311,6 +311,12 @@
 		.cta__panel:where(.cta--layout-block *) {
 			padding-inline-start: var(--so-space-lg);
 		}
+	}
+
+	/* Band: the field straight across the page, no step cut from it, the actions at the far edge. */
+	.cta__panel:where(.cta--layout-band *) {
+		padding-block: var(--so-space-3xl);
+		clip-path: none;
 	}
 
 	/* Line: the page's own ground and ink, whatever the tone. */

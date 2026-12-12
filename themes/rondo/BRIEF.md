@@ -60,7 +60,7 @@ Each is its own site, set entirely by tokens (`variations/index.ts`): ground, op
 | `faq`, `data` | A start rail with the heading beside rows with display-size questions; tables under a 2px ink rule, which on a phone scroll or, where the owner chooses, read one row under another. |
 | `blog` | The selected-work grid, opened by a heavy rule: each tile its index (the first on the accent tile), labels and arrow on one line, its display title and premise, then its 4:3 cover, the covers alone stepping down a row at a time on alternate sides and a short last row composed rather than left with a hole, the featured entry large, `alternating` as wide spreads (the picture eight columns, its words four, sides changing, a bar of the field colour stepping off its foot), and the `text` layout as a numbered, ruled project index with no thumbnails. |
 | `media` | Reel poster with a labelled square play action and a credits strip; galleries on mixed ratios with small captions. |
-| `cta` | A full-width solid field with its first step cut from the top corner, standing on the footer; a block of it in the page's end half (`block`); a rule and large words on the page's ground (`line`); or a picture with the ask standing on it (`picture`). Display-size heading and one action. |
+| `cta` | A full-width solid field with its first step cut from the top corner, standing on the footer; the same field with no step (`band`); a block of it in the page's end half (`block`); a rule and large words on the page's ground (`line`); or a picture with the ask standing on it (`picture`). Display-size heading and one action. |
 | `contact` | Ruled list of methods with the email set large; a form with square, strong-edged fields and labels above, arranged as a sheet, a panel on the field, form first or the direct routes first. Not connected to a service, it says so above the fields and puts the email address before Send. |
 | `layout`, `block`, `shop` | Same square, ruled, token-driven language, kept compact for columns and slots. |
 
@@ -115,10 +115,14 @@ Past the Home each kit is arranged for its trade, and no two open, tell or close
 | Kit | Inner pages | Its indexes and entries |
 | --- | --- | --- |
 | Form & Signal | The studio argues its position, then shows what leaves with the client; Start is a form on the field above a stair of three questions | Spreads whose covers run off the start edge; a case opens flooded, its cover climbing out of the field; a service is a spread around one tall picture |
-| Good Measure | Statements in blocks of lime and cobalt, the measuring as a stair; the call form comes first on its page | Solid blocks: cases half words and half campaign, services four tall columns side by side, industries a row of pictures over the situation each is in |
+| Good Measure | Statements in blocks of lime and cobalt, the measuring as a stair; the call form comes first on its page | Sheets of a report: a service is a ruled band, its name large, who it is for on a lime block; a case sets its campaign beside its title and what was changed on a cobalt one; industries are a row of pictures over the situation each is in |
 | Alex Rowan | First person, mostly type; Contact is a letter | Titles at display size with a small square cover; a project is read beside a tall picture that stays in view |
 | Frame Current | Stills at the proportion each service is delivered in; the reel is a wall of frames | One film to a screen; a film opens on its still, edge to edge |
 | Gathered Days | Four photographs down the stair of the year; packages as blocks | Tall portraits three to a line; a celebration opens on two pictures side by side |
+
+Alex Rowan's work index is a run of large prints, each cover standing on a vermilion field; Form & Signal sets a project's story in two columns beside its label.
+
+Each kit has a closing it mostly uses: Form & Signal the violet field, stepped or straight; Good Measure the lime field straight across; Alex Rowan a rule and large words; Frame Current a still beside the ask; Gathered Days a photograph or the emerald field. A picture an owner removes takes its frame, number and offset with it: rows and openings become words under a rule.
 
 ## Fonts
 

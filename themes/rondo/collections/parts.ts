@@ -86,13 +86,14 @@ export const rowCue = (b: ContentBuilder, id: string, label: string, color: stri
  * filters. It rises one spacing step (space.xl) into the Builder's space.3xl padding under the filters, so it sits
  * close to them rather than across a gap. The "Clear all" in the filter row is hidden until a filter is set
  * (base.css), and the rise is less than that padding, so nothing it shows reaches the lead.
+ * `flush` sets it at the page's start edge instead, straight under the filters.
  * Keep the lead to one sentence: at most two lines in the right half.
  */
-export function archiveLead(b: ContentBuilder, lead: string, opts: { note?: string; filters?: boolean } = {}): string {
+export function archiveLead(b: ContentBuilder, lead: string, opts: { note?: string; filters?: boolean; flush?: boolean } = {}): string {
   const rise = opts.filters
     ? { customCss: 'margin-block-start: calc(-1 * var(--so-space-xl))' }
     : { customCss: 'margin-block-start: calc(var(--so-space-md) - var(--so-space-3xl))' };
-  const step: ResponsiveStyles = { base: { layout: 'stack', gap: tok('space.sm'), width: '50%', marginInlineStart: 'auto' }, tablet: { width: '75%' }, phone: { width: 'fill' } };
+  const step: ResponsiveStyles = opts.flush ? { base: { layout: 'stack', gap: tok('space.sm') } } : { base: { layout: 'stack', gap: tok('space.sm'), width: '50%', marginInlineStart: 'auto' }, tablet: { width: '75%' }, phone: { width: 'fill' } };
   return b.el('lead', 'div', { name: 'Lead', styles: { base: { paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter'), ...rise } } }, [
     b.el('lead-frame', 'div', { name: 'Lead frame', styles: { base: { ...WIDTH } } }, [
       b.el('lead-step', 'div', { name: 'Lead step', styles: step }, [

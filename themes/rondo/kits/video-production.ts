@@ -121,7 +121,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
                 copy: ['Observational shorts and portraits. We agree what we will and will not show before the camera comes out.'],
                 actionLabel: 'How we film on location',
                 actionLink: pageLink('services'),
-                image: sampleImage('fc-ferry')
+                image: sampleImage('fc-set')
               },
               {
                 label: 'Brand',
@@ -215,7 +215,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
                 eyebrow: 'Documentary and interviews',
                 title: 'We arrive before the camera does',
                 text: 'Time on location first, then an agreement about what we will and will not show. The people in the film see the cut before you do.',
-                image: sampleImage('fc-ferry'),
+                image: sampleImage('fc-ferry-still'),
                 side: 'end',
                 linkLabel: 'Brief a documentary',
                 link: pageLink('contact')
@@ -245,33 +245,33 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             'content.steps',
             {
               eyebrow: 'Production process',
-              heading: 'Five gates from brief to delivery',
+              heading: 'Five decisions before the final cut',
               lead: 'Each gate ends with something you can approve. Work on the next one starts when you have.',
               steps: [
                 {
                   icon: 'clipboard-list',
                   title: 'Brief',
-                  description: 'A call and a one-page brief: what the film is for, who watches it, where it plays. You provide the audience, the date that matters and who signs off.'
+                  description: 'What the film is for, who watches it and where it plays. You name the date and who signs off.'
                 },
                 {
                   icon: 'map-pin',
-                  title: 'Pre-production',
-                  description: 'Treatment, shot list, schedule, locations and permissions, signed off before a day is booked. You provide access to people and places, and approval of the treatment.'
+                  title: 'Planning',
+                  description: 'Treatment, shot list, locations and permissions. You approve the treatment and open the doors.'
                 },
                 {
                   icon: 'camera',
                   title: 'Shoot',
-                  description: 'A small crew for one to three days, with the producer on set to keep the day to the plan. You provide someone who can make decisions on the day.'
+                  description: 'A small crew for one to three days, producer on set. You send someone who can decide.'
                 },
                 {
                   icon: 'scissors',
                   title: 'Post',
-                  description: 'Rough cut, fine cut, then grade, mix and captions. Two rounds of notes on the rough cut and one on the fine cut, each as a single document. You provide consolidated notes by the agreed date.'
+                  description: 'Rough cut, fine cut, grade, mix and captions. You send two rounds of notes, then one.'
                 },
                 {
                   icon: 'download',
                   title: 'Delivery',
-                  description: 'Masters and cut-downs in the shapes you asked for, with captions, a poster frame and delivery notes. You provide final sign-off and where the files should go.'
+                  description: 'Every shape you asked for, with captions and a poster frame. You say where the files go.'
                 }
               ],
               actionLabel: '',
@@ -283,7 +283,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             'data.table',
             {
               eyebrow: 'Deliverables',
-              heading: 'The shapes a film leaves in',
+              heading: 'What you are handed at the end',
               lead: 'Aspect ratios are agreed in the brief, not discovered in the edit. Ask for the ones you need and no others.',
               caption: 'Delivery formats and what comes with each',
               table: table(
@@ -354,8 +354,9 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             heading: 'Brief us in ten minutes.',
             lead: 'Format, audience, location, timing and scope. No uploads, and a reply within three working days.',
             primaryLabel: 'Send a production brief',
-            primaryLink: pageLink('contact')
-          }, { variant: { layout: 'block' } })
+            primaryLink: pageLink('contact'),
+            image: sampleImage('fc-tidewater')
+          }, { variant: { layout: 'picture' } })
         ]
       ),
       kitPage(

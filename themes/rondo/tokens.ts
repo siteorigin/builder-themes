@@ -28,6 +28,7 @@ export const RONDO_TOKENS: TokenDef[] = [
   { id: 'color.on-header', label: 'Text on the header', group: 'color', value: '#161616' },
   { id: 'color.header-action', label: 'Header button', group: 'color', value: '#5222ca' },
   { id: 'color.on-header-action', label: 'Header button text', group: 'color', value: '#ffffff' },
+  { id: 'color.header-mark', label: 'Header current page bar', group: 'color', value: '#5222ca' },
   // Every page's opening: shipped as the page's own colours and the solid field, so a style variation can flood it.
   { id: 'color.opening', label: 'Opening', group: 'color', value: '#f6f2e9' },
   { id: 'color.on-opening', label: 'Text on the opening', group: 'color', value: '#161616' },

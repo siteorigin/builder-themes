@@ -2,7 +2,7 @@
 	/**
 	 * Feature fields: solid colour fields of different sizes on one hairline-ruled grid, no shadows and no rounded corners. The
 	 * featured field is violet with white text, two cells wide and from desktop two rows tall; the second is lime with ink, the
-	 * third ink, the rest paper and warm paper, each counted in mono. Pictures run to the foot of their field. The featured
+	 * third ink, the rest paper and warm paper. Pictures run to the foot of their field. The featured
 	 * field can sit at either end of the row.
 	 */
 	import { has } from '../runtime/util.js';
@@ -197,7 +197,6 @@
 		--bento-rule: color-mix(in srgb, currentColor 30%, transparent);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		counter-reset: bento;
 		border-block-end: 1px solid var(--bento-rule);
 		border-inline-end: 1px solid var(--bento-rule);
 	}
@@ -213,7 +212,6 @@
 		border-radius: 0;
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
-		counter-increment: bento;
 	}
 	.bento__card:where(:nth-child(odd)) {
 		background: var(--so-color-surface-alt);
@@ -266,24 +264,10 @@
 		background: var(--so-color-on-inverse);
 		color: var(--so-color-inverse);
 	}
-	.bento__featured::before,
-	.bento__card::before {
-		content: counter(bento, decimal-leading-zero);
-		padding-block-start: var(--so-space-lg);
-		padding-inline: var(--so-space-lg);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		font-variant-numeric: tabular-nums;
-		opacity: 0.72;
-	}
-
 	.bento__body {
 		display: flex;
 		flex-direction: column;
-		padding-block: var(--so-space-md) var(--so-space-lg);
+		padding-block: var(--so-space-lg);
 		padding-inline: var(--so-space-lg);
 	}
 	.bento__title {
@@ -357,11 +341,6 @@
 		}
 		.bento__body {
 			padding-block-end: var(--so-space-xl);
-			padding-inline: var(--so-space-xl);
-		}
-		.bento__featured::before,
-		.bento__card::before {
-			padding-block-start: var(--so-space-xl);
 			padding-inline: var(--so-space-xl);
 		}
 		:where(.bento__featured) :global(.bento__featured-image) {

@@ -139,20 +139,20 @@ export const FREELANCE_DESIGNER_WORK_LAYOUT = collectionLayout(
   {
     id: 'freelance-designer-work',
     name: 'Selected work index',
-    description: 'The index of projects: a stepped lead, then a list led by type: each project’s title at display size over its disciplines and excerpt, a small square cover at the end of its row; the whole row is one link to the project.',
+    description: 'The index of projects: a stepped lead, then a large print for each project: its cover standing on a solid field of colour, its title, disciplines and excerpt beside it; the whole row is one link to the project.',
     tags: ['work', 'index', 'portfolio', 'projects', 'designer'],
     target: 'archive',
     kind: 'structured'
   },
   (b) => {
-    const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.md'), flexGrow: 1, minWidth: '0' } } }, [
+    const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.md'), flexGrow: 1, minWidth: '0', paddingBlockStart: tok('space.md') } } }, [
       b.text('row-disciplines', 'p', { $item: 'categories' }, { name: 'Disciplines', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-      rowTitle(b, 'row-title', 'h2', 'text.display'),
+      rowTitle(b, 'row-title', 'h2', 'text.h1'),
       b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: tok('container.reading') } }),
       rowCue(b, 'row-link', 'View the project')
     ]);
-    const picture = b.el('row-picture', 'div', { name: 'Cover', when: { $item: 'cardImage' }, styles: { base: { width: '26%', flexShrink: 0 }, phone: { width: 'fill' } } }, [
-      b.image('row-image', { $item: 'cardImage' }, { name: 'Cover', styles: { width: 'fill', aspectRatio: '1 / 1', objectFit: 'cover' } })
+    const picture = b.el('row-picture', 'div', { name: 'Cover', when: { $item: 'cardImage' }, styles: { base: { width: '58%', flexShrink: 0, paddingBlockStart: tok('space.2xl'), paddingInlineStart: tok('space.2xl'), background: tok('color.field') }, tablet: { paddingBlockStart: tok('space.xl'), paddingInlineStart: tok('space.xl') }, phone: { width: 'fill', paddingBlockStart: tok('space.lg'), paddingInlineStart: tok('space.lg') } } }, [
+      b.image('row-image', { $item: 'cardImage' }, { name: 'Cover', styles: { width: 'fill', aspectRatio: '3 / 2', objectFit: 'cover' } })
     ]);
     const row = b.el(
       'row',
@@ -161,16 +161,17 @@ export const FREELANCE_DESIGNER_WORK_LAYOUT = collectionLayout(
         name: 'Project',
         ...ROW_LINK,
         styles: {
-          base: { layout: 'row', align: 'start', gap: tok('space.xl'), paddingBlock: tok('space.xl'), borderBlockEnd: tok('border.default') },
+          base: { layout: 'row', align: 'stretch', gap: tok('space.xl'), paddingBlockEnd: tok('space.2xl') },
+          tablet: { align: 'start' },
           phone: { layout: 'stack', gap: tok('space.md') }
         }
       },
       [words, picture]
     );
     return [
-      archiveLead(b, 'Each project told the way it happened, for a fictional client.', { filters: true }),
+      archiveLead(b, 'Each project told the way it happened, for a fictional client.', { filters: true, flush: true }),
       archiveList(b, 'Projects on this page', row),
-      archiveClose(b, 'Make the next one with me.', 'Discuss a project', pageLink('contact'), 'line')
+      archiveClose(b, 'Tell me about the book, the tin or the screen.', 'Discuss a project', pageLink('contact'), 'line')
     ];
   }
 );

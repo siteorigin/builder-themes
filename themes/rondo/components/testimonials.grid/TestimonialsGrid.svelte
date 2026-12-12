@@ -12,7 +12,7 @@
 		eyebrow = 'Client notes',
 		heading = 'What clients say once the work is done',
 		headingLevel = 'h2',
-		lead = 'Illustrative quotes for a sample studio. Replace them with your clients’ own words, and say where each one came from.',
+		lead = 'Illustrative quotes for a sample studio. Each one says where it came from.',
 		items = [],
 		variant_tone = 'muted',
 		so_text,

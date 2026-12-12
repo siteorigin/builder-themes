@@ -104,10 +104,6 @@
 						{/if}
 					</div>
 				{/if}
-				{#if !showFigure}
-					<!-- The bare field: decoration only, after the words in reading order. -->
-					<div class="hero__board" aria-hidden="true"></div>
-				{/if}
 			</div>
 		{/if}
 		{#if showFigure}
@@ -361,35 +357,6 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
 	}
 
-	/* The bare field, with no picture published: a solid bar under the copy in the field's colour, on the copy's own
-	   columns and ending where the content does (never off the page, so it leads the eye back to the words), with one
-	   small square in the accent stepped down off its start (its end where the copy runs flush). On a phone it is a
-	   thin rule under the buttons, as hero.split's is. Decoration only. */
-	.hero__board {
-		--hero-field: var(--so-color-field, var(--so-color-brand));
-		position: relative;
-		block-size: var(--so-space-xs);
-		margin-block-start: var(--so-space-sm);
-		/* The square hangs below the bar; this keeps it inside the section rather than in the gap after it. */
-		margin-block-end: var(--so-space-sm);
-		background: var(--hero-field);
-	}
-	.hero__board::after {
-		content: '';
-		position: absolute;
-		inset-block-start: 100%;
-		inset-inline-start: 0;
-		inline-size: var(--so-space-sm);
-		block-size: var(--so-space-sm);
-		background: var(--so-color-accent);
-	}
-	:where(.hero--tone-inverse) .hero__board {
-		--hero-field: var(--so-color-accent);
-	}
-	:where(.hero--tone-inverse) .hero__board::after {
-		background: var(--so-color-on-inverse);
-	}
-
 	/* From tablet up the introduction and the picture sit on the site's grid, each across all of it and on a row of
 	   its own until desktop, so a span chosen for either lands on the same columns as the sections around it and they
 	   still stack. The copy steps in under the title to the far eight columns; the stacked layout runs it flush. */
@@ -440,18 +407,6 @@
 		:where(.hero--layout-centered) .hero__copy {
 			grid-column: 1 / -1;
 		}
-		.hero__board {
-			grid-column: var(--hero-step) / -1;
-			block-size: var(--so-space-2xl);
-			margin-block-end: var(--so-space-lg);
-		}
-		.hero__board::after {
-			inline-size: var(--so-space-lg);
-			block-size: var(--so-space-lg);
-		}
-		:where(.hero--layout-centered) .hero__board {
-			grid-column: 1 / -1;
-		}
 		/* Actions with no lead have nothing to step beside: they sit on the title's edge. */
 		.hero__copy:where(.hero__copy--actions) {
 			grid-column: 1 / -1;
@@ -499,21 +454,11 @@
 		.hero__copy {
 			grid-column: var(--hero-line) / -1;
 		}
-		.hero__board {
-			grid-column: var(--hero-line) / -1;
-		}
 		/* Flush at the start, as wide as it would be stepped in. */
 		.hero__copy:where(:first-child),
 		:where(.hero--layout-centered) .hero__copy,
-		:where(.hero--layout-centered) .hero__board {
-			grid-column: 1 / calc(var(--hero-columns) - var(--hero-span) + 1);
-		}
 		.hero__copy:where(.hero__copy--actions) {
 			grid-column: 1 / -1;
-		}
-		/* Under copy that runs flush, the square steps off the bar's end. */
-		:where(.hero--layout-centered) .hero__board::after {
-			inset-inline: auto 0;
 		}
 	}
 	/* Full: the picture edge to edge under the header, and the section's own ground stepping up into it with the heading.
@@ -610,6 +555,28 @@
 		}
 		.hero__inset:where(.hero--frame-full *) {
 			z-index: -1;
+		}
+		/* With no picture the statement takes the page at its largest, and the copy stands on a solid step off the end edge. */
+		.hero__title:where(.hero--frame-full.hero--bare *) {
+			grid-column: 1 / -1;
+		}
+		.hero__copy:where(.hero--frame-full.hero--bare.hero--layout-default *):where(:not(:first-child)) {
+			--so-surface-ink: var(--so-color-on-field, var(--so-color-on-brand));
+			--so-surface-ink-text: var(--so-color-field, var(--so-color-brand));
+			--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-field, var(--so-color-on-brand)) 88%, var(--so-color-field, var(--so-color-brand)));
+			--so-surface-ink-secondary: currentColor;
+			--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+			--so-surface-action: initial;
+			--so-surface-action-text: initial;
+			--so-surface-action-hover: initial;
+			--hero-step-ground: var(--so-color-field, var(--so-color-brand));
+			padding: var(--so-space-2xl);
+			background: var(--hero-step-ground);
+			color: var(--so-color-on-field, var(--so-color-on-brand));
+			border-image: linear-gradient(var(--hero-step-ground) 0 0) fill 0 / 0 / 0 100vmax 0 0;
+		}
+		.hero__copy:where(.hero--frame-full.hero--bare.hero--layout-default *):where(:not(:first-child)):where(:dir(rtl)) {
+			border-image-outset: 0 0 0 100vmax;
 		}
 	}
 </style>

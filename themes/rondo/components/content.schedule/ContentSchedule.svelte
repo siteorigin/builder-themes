@@ -223,7 +223,7 @@
 	}
 	.schedule__item {
 		display: grid;
-		grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 5.25rem) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		min-width: 0;
 		padding-block: var(--so-space-md);

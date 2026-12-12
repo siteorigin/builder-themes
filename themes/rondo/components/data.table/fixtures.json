@@ -4,7 +4,7 @@
       "eyebrow": "Rhythm",
       "heading": "Our working week",
       "lead": "When we take calls, when the desk is open and when we review work.",
-      "caption": "Sample timetable, replace with your own",
+      "caption": "Sample timetable",
       "table": {
         "columns": [
           {
@@ -88,7 +88,7 @@
   "rates-wide": {
     "props": {
       "heading": "Sample rates",
-      "caption": "Sample figures, replace with your own",
+      "caption": "Sample figures",
       "rowHeaders": true,
       "table": {
         "columns": [
@@ -282,7 +282,7 @@
   "rates-stacked": {
     "props": {
       "heading": "Sample rates",
-      "caption": "Sample figures, replace with your own",
+      "caption": "Sample figures",
       "rowHeaders": true,
       "table": {
         "columns": [

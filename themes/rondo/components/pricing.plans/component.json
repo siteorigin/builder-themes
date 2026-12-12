@@ -60,7 +60,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Sample prices: replace them with your own. Every fee is agreed in writing before work begins, and nothing is added without your say-so.",
+			"default": "Sample prices. Every fee is agreed in writing before work begins, and nothing is added without your say-so.",
 			"multiline": true,
 			"sampleDefault": true
 		},

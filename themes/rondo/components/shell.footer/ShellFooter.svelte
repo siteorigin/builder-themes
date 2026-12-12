@@ -480,6 +480,14 @@
 		.footer:where(.footer--layout-minimal) {
 			padding-block-start: var(--so-space-2xl);
 		}
+		/* Two to a row, so no link is left on a line by itself. */
+		:where(.footer--layout-minimal) .footer__list {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.footer--layout-minimal .footer__list) :global(.footer__link) {
+			justify-content: start;
+		}
 		.footer__top {
 			grid-template-columns: minmax(0, 1fr);
 		}

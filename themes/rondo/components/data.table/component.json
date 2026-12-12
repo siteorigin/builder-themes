@@ -72,7 +72,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "Sample timetable, replace with your own",
+			"default": "Sample timetable",
 			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
 			"sampleDefault": true
 		},

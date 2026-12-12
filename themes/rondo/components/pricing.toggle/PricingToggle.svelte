@@ -14,7 +14,7 @@
 		eyebrow = 'Retainers',
 		heading = 'Keep the studio on call',
 		headingLevel = 'h2',
-		lead = 'Sample prices: replace them with your own. Pay month to month, or for the year in one go.',
+		lead = 'Sample prices. Pay month to month, or for the year in one go.',
 		monthlyLabel = 'Monthly',
 		annualLabel = 'Annual',
 		switchLabel = 'Billing period',

@@ -14,7 +14,7 @@
 		eyebrow = 'Compare packages',
 		heading = 'What each package includes',
 		headingLevel = 'h2',
-		lead = 'Sample packages and prices: replace them with your own. Every package starts with the same conversation, and fees are agreed in writing before any work begins.',
+		lead = 'Sample packages and prices. Every package starts with the same conversation, and fees are agreed in writing before any work begins.',
 		planOne = { name: 'Identity sprint', price: '$4,000', period: 'From, fixed fee', actionLabel: '', actionLink: null },
 		planTwo = { name: 'Brand system', price: '$9,500', period: 'Fixed fee', actionLabel: '', actionLink: null },
 		planThree = { name: 'Brand and site', price: 'Custom', period: 'Quoted after a call', actionLabel: '', actionLink: null },

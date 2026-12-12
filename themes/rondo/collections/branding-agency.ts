@@ -109,14 +109,14 @@ export const CASE_LAYOUT = collectionLayout(
       { when: { $entry: 'field.approach' }, railed: true, outer: { paddingBlock: tok('space.xl') } }
     );
 
-    // The work: the case narrative in a reading column, starting further in than the approach.
+    // The work: the case narrative in two columns beside its label, like a printed page.
     const work = band(
       b,
       'work',
       'The work',
       [
         rail(b, 'work-label', 'The work', { columnStart: '1', columnSpan: '4' }),
-        b.el('work-column', 'div', { name: 'Text', when: { $entry: 'body' }, collapseEmpty: true, styles: { base: at(6, 6, { maxWidth: tok('container.reading') }) } }, [b.rich('body', { $entry: 'body' }, { name: 'Text' })])
+        b.el('work-column', 'div', { name: 'Text', when: { $entry: 'body' }, collapseEmpty: true, styles: { base: at(5, 8) } }, [b.rich('body', { $entry: 'body' }, { name: 'Text', styles: { desktop: { customCss: 'columns: 2; column-gap: 3rem' } } })])
       ],
       { when: { $entry: 'body' }, railed: true, outer: { paddingBlock: tok('space.xl') } }
     );
@@ -286,7 +286,7 @@ export const WORK_INDEX_LAYOUT = collectionLayout(
     return [
       archiveLead(b, 'Selected projects, each a demonstration for a fictional client.', { filters: true }),
       archiveList(b, 'Projects on this page', row),
-      archiveClose(b, 'Bring us the problem.', 'Start a project', pageLink('start'), 'corner')
+      archiveClose(b, 'Bring us the problem.', 'Start a project', pageLink('start'), 'field')
     ];
   }
 );

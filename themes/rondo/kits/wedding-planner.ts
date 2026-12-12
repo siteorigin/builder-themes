@@ -201,7 +201,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'cover' }, overrides: { container: { base: { 'var:copyShare': 4 } } } }),
         b.place('blog.posts', {
           eyebrow: 'Selected celebrations',
-          heading: 'Three days, written up',
+          heading: 'An orchard, a town hall, a headland',
           lead: 'Example celebrations: a supper in a walled orchard, a town hall wedding and an elopement on a coastal headland.',
           collection: CELEBRATIONS,
           count: 3,
@@ -309,7 +309,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
         }, { variant: { narrow: 'stack' } }),
         b.place('cta.banner', {
           eyebrow: 'Not sure which fits?',
-          heading: 'Send the date and the place, and we will say which package suits.',
+          heading: 'Send the date and the place. We will say which one fits.',
           lead: 'No date yet is fine. The first call is thirty minutes and carries no obligation.',
           primaryLabel: 'Enquire about your date',
           primaryLink: pageLink('enquire'),
@@ -337,7 +337,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           ],
           actionLabel: '',
           actionLink: { type: 'none', target: '' }
-        }),
+        }, { overrides: { stepImage: { base: { objectPosition: '72% 50%' } } } }),
         b.place('content.schedule', {
           eyebrow: 'The planning calendar',
           heading: 'When things usually happen',
@@ -537,7 +537,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
-            title: 'The Town Hall Wedding',
+            title: 'The Town\u00a0Hall Wedding',
             slug: 'town-hall-wedding',
             terms: { categories: ['ceremony'] },
             publishedAt: '2026-06-06',

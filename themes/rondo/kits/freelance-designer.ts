@@ -147,7 +147,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Identity, editorial and product design from {siteName}: what each service suits and what you receive.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Services',
-          heading: 'Books, brands, screens',
+          heading: 'Books, brands and screens',
           lead: 'Three trades that share one bench. Each has a fixed fee, quoted after we have talked.'
         }, { variant: { tone: 'default', layout: 'split' } }),
         b.place('features.alternating', {
@@ -204,16 +204,16 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             lead: 'Describe the project in a few lines and I will tell you which service fits, or whether I am the right designer at all.',
             primaryLabel: 'Discuss a project',
             primaryLink: pageLink('contact'),
-            secondaryLabel: '',
-            secondaryLink: NO_LINK
-          }, { variant: { layout: 'block' } })
+            secondaryLabel: 'Email hello@example.com',
+            secondaryLink: EMAIL
+          }, { variant: { layout: 'line' } })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: an independent designer working with independent publishers, food and drink brands and community projects.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'About',
           heading: 'I grew up above a newsagent.',
-          lead: 'It probably explains why I like things that are printed, folded and handed across a counter.',
+          lead: 'I’m Alex. Those first years probably explain why I like things that are printed, folded and handed across a counter.',
           image: sampleImage('ar-portrait')
         }, { variant: { tone: 'default', layout: 'side' }, overrides: { media: { base: { objectPosition: '50% 20%' } } } }),
         b.place('content.text', {
@@ -271,13 +271,13 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           'cta.banner',
           {
             eyebrow: 'Say hello',
-            heading: 'Have a project in mind?',
-            lead: 'Tell me about it in a few lines. I read every enquiry myself.',
+            heading: 'Tell me what needs printing, packing or building.',
+            lead: 'A few lines is enough. I read every enquiry myself.',
             primaryLabel: 'Discuss a project',
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
             secondaryLink: NO_LINK
-          }, { variant: { layout: 'line' } })
+          }, { variant: { layout: 'band' } })
       ]),
 
       // Not in the menu: the header's action is the way here.
@@ -366,7 +366,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
               '## The problem',
               'Saltmarsh Press publishes short books about the coast: essays, field notes and one memoir. Its first covers had been made one at a time, by whoever was free, so a shelf of four looked like four different publishers. The press wanted a series system that new titles could slot into without a fresh brief each time, and one that still looked considered at thumbnail size on a phone.',
               '## Decisions',
-              'Type does the work. Each cover is one letterform from the series typeface in black, cropped so large that only its curves and counters are left, running off the edge so the trim size becomes part of the picture. Colour carries the series: each title gets its own ground (marsh green, bone, rust), and the same two small blocks of violet and lime mark every book as Saltmarsh’s, so the three look right together on a table rather than only on their own.',
+              'Type does the work. Each cover is one letterform from the series typeface in black, cropped so large that only its curves and counters are left, running off the edge so the trim size becomes part of the picture. Colour carries the series: each title gets its own ground (marsh green, bone, rust), and the same small blocks of cobalt and lime mark every book as Saltmarsh’s, so the three look right together on a table rather than only on their own.',
               'Inside, I kept the margins generous and the running heads small, because most of these books are read slowly, outdoors, with one hand. I also fixed a rule that the spine reads in the same direction on every title, so they stack on a shelf. Small decisions like that are the series.',
               '## What was made',
               'Three paperback covers, an interior template with styles for essays, notes and captions, an embossing and spine specification for the printer, and a one-page guide that tells the press how to add the fourth book without me. All files were prepared for the printer, who proofed them with me.'

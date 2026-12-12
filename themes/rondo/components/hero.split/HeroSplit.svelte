@@ -514,6 +514,10 @@
 			background: var(--hero-field);
 			border-image: linear-gradient(var(--hero-field) 0 0) fill 0 / 0 / var(--hero-bleed-end);
 		}
+		/* A long statement needs the whole width, so nothing climbs beside it. */
+		.hero__copy:where(.hero__heading--long ~ *)::after {
+			content: none;
+		}
 		.hero__figure:where(.hero--layout-media-start:not(.hero--bare, .hero--layout-cover, .hero--layout-column, .hero--tone-brand) *) {
 			margin-block-start: calc(var(--so-space-lg) + var(--hero-step));
 		}

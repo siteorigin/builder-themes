@@ -1084,7 +1084,7 @@
 		inset-block-end: 0;
 		inset-inline: var(--so-header-link-x);
 		height: 4px;
-		background: var(--so-color-brand);
+		background: var(--so-color-header-mark, var(--so-color-brand));
 	}
 	:where(.so-header--surface-inverse) .so-header__link:where([aria-current='page'])::after,
 	:where(.so-header--surface-inverse .so-header__group--current) > .so-header__link::after {

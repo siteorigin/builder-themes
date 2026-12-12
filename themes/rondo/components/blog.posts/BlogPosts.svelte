@@ -337,6 +337,7 @@
 	/* The head line: the index, the labels as written, and the cue that the tile opens, pushed to the line's end. */
 	.posts__head {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: baseline;
 		column-gap: var(--so-space-sm);
 		min-width: 0;
@@ -359,7 +360,8 @@
 		box-shadow: none;
 	}
 	.posts__labels {
-		flex: 1 1 auto;
+		/* Room for a longish word beside the cue; on the narrowest phones the cue takes the next line instead. */
+		flex: 1 1 6.5em;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;

@@ -68,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Sample prices: replace them with your own. Book one piece of work or the whole project, and every price is agreed in writing before work begins.",
+			"default": "Sample prices. Book one piece of work or the whole project, and every price is agreed in writing before work begins.",
 			"multiline": true,
 			"sampleDefault": true
 		},

@@ -255,8 +255,8 @@
 		.gallery__item:where(:nth-child(4n + 4)) {
 			grid-column: calc(var(--gallery-narrow) + 1) / -1;
 		}
-		/* An odd last picture has no partner, so it closes the run as a wide one. */
-		.gallery__item:where(:last-child:nth-child(odd):not(:first-child)) {
+		/* An odd last picture has no partner, so it closes the run as a wide one; so does a picture on its own. */
+		.gallery__item:where(:last-child:nth-child(odd)) {
 			grid-column: 1 / -1;
 		}
 	}

@@ -18,6 +18,7 @@
 		variant_shape = 'default',
 		so_text,
 		so_oi,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -61,7 +62,8 @@
 		{/if}
 		<ul class={['alternating__rows', so_o?.rows]}>
 			{#each items as item (item.id)}
-				<li class={['alternating__row', item.side === 'start' && 'alternating__row--frame-start', so_o?.row, so_oi?.[item.id]?.row]}>
+				{@const pictured = has(item.image) || so_editing === true}
+				<li class={['alternating__row', !pictured && 'alternating__row--bare', item.side === 'start' && 'alternating__row--frame-start', so_o?.row, so_oi?.[item.id]?.row]}>
 					<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
 						{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
@@ -70,6 +72,8 @@
 							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
 						{/if}
 					</div>
+					<!-- With no picture set the published row is its words under a rule: no empty frame. -->
+					{#if pictured}
 					<figure class="alternating__frame">
 						<SoImage
 							image={item.image}
@@ -78,6 +82,7 @@
 							class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]}
 						/>
 					</figure>
+					{/if}
 				</li>
 			{/each}
 		</ul>
@@ -386,6 +391,48 @@
 		.alternating__title:where(.alternating--shape-mixed .alternating__row:nth-child(3n + 1) *) {
 			grid-column: 1;
 			grid-row: auto / span 2;
+		}
+	}
+
+	/* A row with no picture: its words alone under a rule, the title at the start and the rest from the half-way column. */
+	.alternating__row:where(.alternating__row--bare) {
+		padding-block-start: var(--so-space-lg);
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
+	}
+	/* Straight after another section's rule, with no heading of its own, the first row needs neither a second rule nor
+	   the space a picture stood in. */
+	.alternating:where(:has(> .alternating__inner > .alternating__rows:first-child > .alternating__row--bare:first-child)) {
+		padding-block-start: 0;
+	}
+	.alternating__row:where(.alternating__rows:first-child > .alternating__row--bare:first-child) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	.alternating__row:where(.alternating__row--bare)::before {
+		display: none;
+	}
+	.alternating__row:where(.alternating__row--bare + .alternating__row--bare) {
+		margin-block-start: calc(var(--so-space-xl) * -1);
+	}
+	@media (min-width: 1024px) {
+		.alternating__copy:where(.alternating__row--bare > *) {
+			grid-row: 1;
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
+			max-width: none;
+		}
+		.alternating__copy:where(.alternating__row--bare > *) > * {
+			grid-column: 2;
+		}
+		.alternating__row-eyebrow:where(.alternating__row--bare *),
+		.alternating__title:where(.alternating__row--bare *) {
+			grid-column: 1;
+			grid-row: auto / span 2;
+		}
+		.alternating__text:where(.alternating__row--bare *) {
+			margin-block-start: 0;
 		}
 	}
 </style>

@@ -20,7 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Sample names: replace with your clients",
+			"default": "Sample client names",
 			"sampleDefault": true
 		},
 		"logos": {

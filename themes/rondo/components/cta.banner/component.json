@@ -352,6 +352,9 @@
 				"block": {
 					"label": "Field at the side"
 				},
+				"band": {
+					"label": "Flat field across the page"
+				},
 				"line": {
 					"label": "Plain line"
 				},

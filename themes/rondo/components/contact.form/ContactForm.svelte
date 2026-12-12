@@ -865,6 +865,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
 	.so-form__routes {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		margin: 0;
@@ -902,7 +903,8 @@
 	}
 	:where(.so-form__route:first-child) :global(.so-form__route-value) {
 		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
+		/* A narrow rail shrinks an address before it would break one. */
+		font-size: min(var(--so-text-h3-size), 10cqi);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
@@ -1450,9 +1452,10 @@
 		align-items: center;
 		justify-items: center;
 	}
-	/* A phone's send button spans the form, under the thumb. */
+	/* A phone's buttons span the form, under the thumb. */
 	@media (max-width: 767.98px) {
-		:where(.so-form__actions) .so-form__send {
+		:where(.so-form__actions) .so-form__send,
+		:where(.so-form__actions) :global(.so-form__instead) {
 			width: 100%;
 		}
 	}
@@ -1701,8 +1704,22 @@
 		.so-form:where(.so-form--layout-panel) {
 			--form-hang: var(--so-space-section);
 		}
-		/* A rail longer than the form keeps its last line on the field. */
+		/* The heading at title size at the head of the field, the direct route a clear step beneath it, in the first screen. A
+		   rail longer than the form keeps its last line on the field. */
+		.so-form__heading:where(.so-form--layout-panel *) {
+			font-family: var(--so-text-h1-family);
+			/* Short of the title size, so a few words hold a line of the narrow column. */
+			font-size: calc(var(--so-text-h1-size) * 0.84);
+			line-height: var(--so-text-h1-line-height);
+			font-weight: var(--so-text-h1-weight);
+			letter-spacing: var(--so-text-h1-tracking);
+		}
+		.so-form__direct:where(.so-form--layout-panel *) {
+			margin-block-start: var(--so-space-xl);
+		}
 		.so-form__rail:where(.so-form--layout-panel *) {
+			position: static;
+			align-self: stretch;
 			padding-block-end: calc(var(--form-hang) + var(--so-space-xl));
 		}
 		.so-form__body:where(.so-form--layout-panel *) {

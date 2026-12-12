@@ -8,7 +8,12 @@
 import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import { toRichText } from '@shared/richtext';
+import type { RichTextBlock } from '@shared/richtext';
 import { defaultItems } from '../defaults';
+
+/** A heading inside a body of text, one level under the section's own. A text line starting with # stays plain text. */
+const subheading = (text: string): RichTextBlock => ({ type: 'h3', spans: [{ text }] });
 
 /** A page's own title over its introduction, with nothing else said yet. */
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
@@ -59,15 +64,15 @@ export const RONDO_LAYOUTS: PageLayout[] = [
     intro(b),
     b.place('content.text', {
       eyebrow: '',
-      heading: '',
+      heading: 'What we keep, and why',
       body: [
-        '## Who we are',
-        'This website is run by the business named in its header. Questions about this policy reach us through the contact page.',
-        '## What we collect',
-        'When you send us a message we receive your name, your address for a reply and whatever you write. We use them to answer you, and for nothing else.',
-        '## How long we keep it',
-        'We keep a message for as long as the conversation or the work it leads to needs it. Ask us at any time and we will tell you what we hold, correct it or delete it.'
-      ].join('\n\n')
+        subheading('Who we are'),
+        ...toRichText('This website is run by the business named in its header. Questions about this policy reach us through the contact page.'),
+        subheading('What we collect'),
+        ...toRichText('When you send us a message we receive your name, your address for a reply and whatever you write. We use them to answer you, and for nothing else.'),
+        subheading('How long we keep it'),
+        ...toRichText('We keep a message for as long as the conversation or the work it leads to needs it. Ask us at any time and we will tell you what we hold, correct it or delete it.')
+      ]
     }, { variant: { layout: 'stacked' } })
   ])
 ];

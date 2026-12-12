@@ -14,7 +14,7 @@
 		eyebrow = 'Packages',
 		heading = 'Three ways to start, one fee for each',
 		headingLevel = 'h2',
-		lead = 'Sample prices: replace them with your own. Every fee is agreed in writing before work begins, and nothing is added without your say-so.',
+		lead = 'Sample prices. Every fee is agreed in writing before work begins, and nothing is added without your say-so.',
 		plans = [],
 		variant_tone = 'default',
 		variant_opening = 'stepped',

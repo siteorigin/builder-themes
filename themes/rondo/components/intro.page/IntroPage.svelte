@@ -472,7 +472,8 @@
 			grid-column: 1 / calc(round(down, var(--intro-tracks) * 2 / 3, 1) + 1);
 			align-self: stretch;
 			z-index: -1;
-			margin-block-start: calc(-1 * var(--so-space-lg));
+			/* Past the picture's foot too, however short the heading. */
+			margin-block: calc(-1 * var(--so-space-lg)) calc(-1 * var(--so-space-md));
 			background: var(--intro-ground);
 			border-image: linear-gradient(var(--intro-ground) 0 0) fill 0 / 0 / var(--intro-bleed, 0 0 0 100vmax);
 		}

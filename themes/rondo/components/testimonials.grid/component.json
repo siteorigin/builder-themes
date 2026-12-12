@@ -60,7 +60,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Illustrative quotes for a sample studio. Replace them with your clients’ own words, and say where each one came from.",
+			"default": "Illustrative quotes for a sample studio. Each one says where it came from.",
 			"multiline": true,
 			"sampleDefault": true
 		},

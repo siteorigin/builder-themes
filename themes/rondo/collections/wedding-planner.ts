@@ -122,7 +122,7 @@ const celebration = collectionLayout(
       b.place('media.gallery', { eyebrow: 'More pictures', heading: 'The rest of the day', lead: '', images: { $entry: 'field.gallery' } }, { variant: { tone: 'muted' } })
     ]);
 
-    const enquire = enquiryRow(b, 'Where are you imagining the table?', 'Enquire about your date', pageLink('enquire'), 'corner');
+    const enquire = enquiryRow(b, 'Where are you imagining the table?', 'Enquire about your date', pageLink('enquire'), 'field');
     const nav = entryNav(b, 'Next celebration', 'Previous celebration', { label: 'All celebrations', link: collectionLink('celebrations') }, 'pair');
 
     return [b.el('article', 'article', { name: 'Celebration' }, [cover, opening, story, gallery, enquire, nav])];
@@ -131,7 +131,7 @@ const celebration = collectionLayout(
 
 /**
  * The celebrations index: a stepped lead (the Builder sets the collection's name as the page's h1 above it), then tall
- * pictures three to a line, each over its kind, its own example note while it has one, its title, excerpt and a cue, the
+ * pictures three to a line from edge to edge, each over its kind, its own example note while it has one, its title, excerpt and a cue, the
  * whole card one link to its page.
  */
 const celebrations = collectionLayout(
@@ -144,19 +144,19 @@ const celebrations = collectionLayout(
     kind: 'structured'
   },
   (b) => {
-    const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0' } } }, [
+    const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs'), flexGrow: 1, minWidth: '0', paddingInlineStart: tok('container.gutter'), paddingInlineEnd: tok('space.md') }, tablet: { paddingInline: tok('space.sm') } } }, [
       b.text('row-kind', 'p', { $item: 'categories' }, { name: 'Kind', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
       // The celebration's own note while it is an example, as on its page: a real one, its note cleared, shows none.
       b.text('row-example-note', 'p', { $item: 'field.exampleNote' }, { name: 'Example note', when: { $item: 'field.exampleNote' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
-      rowTitle(b, 'row-title', 'h2', 'text.h2'),
-      b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: tok('container.reading') } }),
+      rowTitle(b, 'row-title', 'h2', 'text.subhead'),
+      b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), flexGrow: 1, maxWidth: tok('container.reading') } }),
       rowCue(b, 'row-link', 'Read the celebration')
     ]);
-    // The portrait when the celebration has one, its cover cropped tall when it has not.
+    // The cover, cropped tall: the place is what tells one celebration from another. Its portrait when it has no cover.
     const tall = { width: 'fill', aspectRatio: '3 / 4', objectFit: 'cover' } as const;
     const picture = b.el('row-picture', 'div', { name: 'Picture', collapseEmpty: true }, [
-      b.image('row-portrait', { $item: 'field.portrait' }, { name: 'Portrait', when: { $item: 'field.portrait' }, styles: tall }),
-      b.image('row-image', { $item: 'cardImage' }, { name: 'Cover', unless: { $item: 'field.portrait' }, styles: tall })
+      b.image('row-portrait', { $item: 'field.portrait' }, { name: 'Portrait', when: { $item: 'field.portrait' }, unless: { $item: 'cardImage' }, styles: tall }),
+      b.image('row-image', { $item: 'cardImage' }, { name: 'Cover', when: { $item: 'cardImage' }, styles: tall })
     ]);
     const row = b.el(
       'row',
@@ -172,8 +172,8 @@ const celebrations = collectionLayout(
     );
     return [
       archiveLead(b, 'Weddings, elopements and gatherings: where each was held, when, and how much of it was planned.'),
-      archiveList(b, 'Celebrations on this page', row, { base: { layout: 'grid', columns: 3, columnGap: tok('space.lg'), rowGap: tok('space.2xl'), customCss: 'border: 0' }, tablet: { columns: 2 }, phone: { columns: 1, rowGap: tok('space.xl') } }),
-      archiveClose(b, 'Save us a dance.', 'Enquire about your date', pageLink('enquire'), 'field')
+      archiveList(b, 'Celebrations on this page', row, { base: { layout: 'grid', columns: 3, columnGap: tok('space.2xs'), rowGap: tok('space.2xl') }, phone: { columns: 1, rowGap: tok('space.xl') } }, true),
+      archiveClose(b, 'Save us a dance.', 'Enquire about your date', pageLink('enquire'), 'line')
     ];
   }
 );

@@ -324,6 +324,7 @@
 				translate: var(--so-space-xs) 0;
 			}
 			:where(.features--layout-two-columns .features__card:hover) .features__title,
+			:where(.features--layout-stair .features__card:hover) .features__title,
 			:where(.features--layout-four-columns .features__card:hover) .features__title {
 				translate: none;
 			}

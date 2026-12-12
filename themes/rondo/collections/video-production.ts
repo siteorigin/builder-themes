@@ -197,10 +197,10 @@ export const VIDEO_PRODUCTION_PROJECTS_LAYOUT: CollectionLayout = collectionLayo
         }
       },
       [
-        b.el('film-still', 'div', { name: 'Still', when: { $item: 'cardImage' }, styles: { base: { columnSpan: '12', paddingBlockEnd: tok('space.xs') }, phone: { columnSpan: '1' } } }, [
+        b.el('film-still', 'div', { name: 'Still', when: { $item: 'cardImage' }, styles: { base: { columnSpan: '12' }, phone: { columnSpan: '1' } } }, [
           b.image('film-image', { $item: 'cardImage' }, { name: 'Still', styles: { base: { width: 'fill', aspectRatio: '21 / 9', objectFit: 'cover' }, phone: { aspectRatio: '16 / 9' } } })
         ]),
-        b.el('film-name', 'div', { name: 'Title', styles: { base: { columnStart: '1', columnSpan: '7', layout: 'stack', gap: tok('space.xs'), minWidth: '0' }, phone: { columnSpan: '1' } } }, [
+        b.el('film-name', 'div', { name: 'Title', styles: { base: { columnStart: '1', columnSpan: '7', layout: 'stack', gap: tok('space.xs'), minWidth: '0', paddingBlockStart: tok('space.md') }, phone: { columnSpan: '1' } } }, [
           b.text('film-format', 'p', { $item: 'categories' }, { name: 'Format', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
           rowTitle(b, 'film-title', 'h2', 'text.h1')
         ]),
@@ -212,12 +212,12 @@ export const VIDEO_PRODUCTION_PROJECTS_LAYOUT: CollectionLayout = collectionLayo
       ]
     );
     return [
-      archiveLead(b, 'Demonstration films: the brief, our role, the credits and the stills.', { filters: true }),
+      archiveLead(b, 'Demonstration films: the brief, our role, the credits and the stills.', { filters: true, flush: true }),
       archiveList(b, 'Films on this page', film, {
         base: { layout: 'stack', gap: tok('space.3xl'), customCss: 'border: 0' },
         phone: { gap: tok('space.2xl') }
       }),
-      archiveClose(b, 'Where would we be filming?', 'Send a production brief', pageLink('contact'), 'corner')
+      archiveClose(b, 'Where would we be filming?', 'Send a production brief', pageLink('contact'), 'field')
     ];
   }
 );

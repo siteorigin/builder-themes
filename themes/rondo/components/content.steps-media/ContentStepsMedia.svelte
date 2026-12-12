@@ -21,6 +21,7 @@
 		variant_layout = 'default',
 		so_text,
 		so_oi,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -29,6 +30,9 @@
 	} = $props();
 
 	const uid = $props.id();
+	/** With no picture on any step the published section is its steps alone. */
+	const pictured = $derived(so_editing === true || steps.some((step) => has(step.image)));
+	const showPicture = (step) => so_editing === true || has(step.image);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 
 	/** The step the visitor chose; until then (or once it is removed) the first is open. */
@@ -66,7 +70,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['tour', 'so-section', `tour--tone-${variant_tone}`, `tour--layout-${variant_layout}`, so_o?.root, className]}
+	class={['tour', 'so-section', `tour--tone-${variant_tone}`, `tour--layout-${variant_layout}`, !pictured && 'tour--bare', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['tour__inner', so_o?.container]}>
@@ -91,7 +95,7 @@
 							onclick={(event) => choose(step.id, event.currentTarget)}
 							aria-expanded={open === step.id}
 							aria-disabled={open === step.id ? 'true' : undefined}
-							aria-controls={`${detailsId(step)} ${pictureId(step)}`}
+							aria-controls={showPicture(step) ? `${detailsId(step)} ${pictureId(step)}` : detailsId(step)}
 							><span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{#if has(step.title)}{step.title}{:else}Step {i + 1}{/if}</span><span
 								class="tour__mark"
 								aria-hidden="true"><SoIcon name="chevron-down" class="tour__chevron" /></span
@@ -100,20 +104,26 @@
 						<div class={['tour__details', open !== step.id && 'so-state-off']} id={detailsId(step)}>
 							<p data-so-text={so_text?.('steps.description', step.id)} class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
 							<!-- On a phone and in print the step's picture follows its own words; from tablet up it is the stage's. -->
+							{#if showPicture(step)}
 							<figure class="tour__inline">
 								<SoImage image={step.image} sizes="100vw" class={['tour__picture', so_o?.picture]} />
 							</figure>
+							{/if}
 						</div>
 					</li>
 				{/each}
 			</ol>
+			{#if pictured}
 			<div class={['tour__stage', so_o?.stage]}>
 				{#each steps as step (step.id)}
+					{#if showPicture(step)}
 					<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
 						<SoImage image={step.image} sizes={SIZES} class={['tour__picture', so_o?.picture]} />
 					</figure>
+					{/if}
 				{/each}
 			</div>
+			{/if}
 		</div>
 	</div>
 </section>
@@ -397,6 +407,11 @@
 		}
 		:where(.tour--layout-media-first) .tour__steps {
 			order: 2;
+		}
+		/* No pictures: the steps stand where the standfirst does, from the sixth column. */
+		.tour__steps:where(.tour--bare *) {
+			flex: 0 1 58%;
+			margin-inline-start: auto;
 		}
 		:where(.tour--layout-media-first) .tour__stage {
 			padding-inline: var(--so-space-md) 0;

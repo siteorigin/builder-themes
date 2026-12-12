@@ -10,7 +10,7 @@
 		eyebrow = 'Price list',
 		heading = 'What each piece of work costs',
 		headingLevel = 'h2',
-		lead = 'Sample prices: replace them with your own. Book one piece of work or the whole project, and every price is agreed in writing before work begins.',
+		lead = 'Sample prices. Book one piece of work or the whole project, and every price is agreed in writing before work begins.',
 		items,
 		note = '',
 		variant_tone = 'default',

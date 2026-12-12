@@ -19,7 +19,7 @@
 		heading = 'Our working week',
 		headingLevel = 'h2',
 		lead = '',
-		caption = 'Sample timetable, replace with your own',
+		caption = 'Sample timetable',
 		table,
 		rowHeaders = false,
 		variant_tone = 'default',
