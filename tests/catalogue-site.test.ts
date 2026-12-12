@@ -1,6 +1,12 @@
+import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { chromium } from 'playwright';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CatalogueIndex, CatalogueRelease, CatalogueTheme } from '@catalogue/catalogue-index';
-import worker, { PAGE_CACHE, READABLE_PATH, readIndex, renderPage } from '../catalogue/site/worker';
+import { PUBLISHED_THEMES } from '@themes/index';
+import ratings from '../catalogue/ratings.json';
+import { renderPage } from '../catalogue/site/page';
+import worker, { readIndex } from '../catalogue/site/worker';
 
 const release = (version: string, digest: string, status: CatalogueRelease['status'] = 'listed'): CatalogueRelease =>
   ({
@@ -10,10 +16,14 @@ const release = (version: string, digest: string, status: CatalogueRelease['stat
     archive: { url: `https://themes.siteorigin.com/releases/foundation/${version}/${digest}.sopack`, size: 5_259_818, sha256: digest },
     offers: {
       siteKits: [
-        { id: 'journal', name: 'Journal', home: 'home' },
-        { id: 'business', name: 'Business', home: 'start' }
+        { id: 'journal', name: 'Journal', home: 'home', siteTypes: ['publication'], tags: ['newsletter'] },
+        { id: 'business', name: 'Business', home: 'start', siteTypes: ['business'], tags: ['interiors'] }
       ],
       defaultKit: 'business',
+      styleVariations: [{ id: 'night', name: 'Night', swatches: [] }],
+      renders: [
+        { kit: 'business', page: 'start', viewport: 'desktop', url: 'https://themes.siteorigin.com/renders/full.webp', width: 2560, height: 4200, alt: 'Full home' }
+      ],
       covers: [
         // Another kit's Home, and another page of the default kit: the page shows the default kit's own Home.
         { kit: 'journal', page: 'home', viewport: 'desktop', url: 'https://themes.siteorigin.com/covers/journal.webp', width: 1280, height: 800, alt: 'Journal' },
@@ -55,9 +65,12 @@ describe('the catalogue home page', () => {
     );
     expect(html).toContain('<h2>Foundation</h2>');
     expect(html).toContain('<dd>0.10.0</dd>');
-    expect(html).toContain('covers/0.10.0.webp');
-    expect(html).not.toContain('covers/night.webp');
-    expect(html).not.toContain('covers/journal.webp');
+    expect(html).toContain('src="https://themes.siteorigin.com/covers/0.10.0.webp"');
+    expect(html).toContain('href="https://themes.siteorigin.com/renders/full.webp"');
+    // Other kits and variations can be previewed, but do not load on arrival.
+    expect(html).toContain('covers/night.webp');
+    expect(html).toContain('covers/journal.webp');
+    expect(html.match(/<img src=/g)).toHaveLength(1);
     expect(html).not.toContain('covers/about.webp');
     expect(html).not.toContain('Gone');
     expect(html).not.toContain('0.11.0');
@@ -66,9 +79,43 @@ describe('the catalogue home page', () => {
     expect(html).toContain('5.3 MB');
   });
 
+  it('gives each published theme one internal rating on the 0–10 scale', () => {
+    expect(Object.keys(ratings).sort()).toEqual(PUBLISHED_THEMES.map((theme) => theme.id).sort());
+    for (const [id, rating] of Object.entries(ratings)) {
+      expect(rating, id).toBeGreaterThanOrEqual(0);
+      expect(rating, id).toBeLessThanOrEqual(10);
+    }
+  });
+
+  it('sorts by unrounded rating without exposing scores or changing the index, leaving new themes in catalogue order', () => {
+    const ids = ['new-z', ...Object.keys(ratings).reverse(), 'new-a'];
+    const themes = ids.map((id) => theme({ id, name: id, releases: [release('1.0.0', id)] }));
+    const html = renderPage(index(themes));
+    const cards = [...html.matchAll(/<li class="theme"[\s\S]*?<h2>([^<]+)<\/h2>/g)].map((m) => m[1]);
+    const rated = Object.entries(ratings).reverse().sort(([, a], [, b]) => b - a).map(([id]) => id);
+    expect(cards).toEqual([...rated, 'new-z', 'new-a']);
+    expect(themes.map((t) => t.id)).toEqual(ids);
+    expect(html).not.toMatch(/data-(rating|score)|"rating"/);
+  });
+
+  it('keeps the file and installation help when a release lacks pictures, and shows an empty catalogue without controls', () => {
+    const noPictures = release('1.0.0', 'a');
+    noPictures.offers.covers = [];
+    noPictures.offers.renders = [];
+    const html = renderPage(index([theme({ releases: [noPictures] })]));
+    expect(html).toContain('download="foundation-1.0.0.sopack"');
+    expect(html).toContain('Settings → Themes');
+    expect(html).not.toContain('class="cover" href=');
+    const empty = renderPage(index([]));
+    expect(empty).toContain('No themes are available');
+    expect(empty).not.toContain('<search>');
+    expect(empty).not.toContain('<script>');
+  });
+
   it('escapes what the index says', () => {
     const html = renderPage(index([theme({ name: '<script>x</script>', description: 'a "b" & c', releases: [release('0.1.0', 'a')] })]));
-    expect(html).not.toContain('<script>');
+    expect(html).not.toContain('<script>x</script>');
+    expect(html.match(/<script>/g)).toHaveLength(1);
     expect(html).toContain('&lt;script&gt;');
     expect(html).toContain('a &quot;b&quot; &amp; c');
   });
@@ -86,18 +133,91 @@ describe('the catalogue home page', () => {
     vi.stubGlobal('fetch', got);
     const res = await worker.fetch(new Request('https://themes.siteorigin.com/'));
     expect(String(got.mock.calls[0][0])).toBe('https://themes.siteorigin.com/index.json');
-    expect(res.headers.get('cache-control')).toBe(PAGE_CACHE);
+    expect(res.headers.get('cache-control')).toBe('public, max-age=60');
     expect(res.headers.get('content-type')).toMatch(/^text\/html/);
-    expect(await res.text()).toContain('<h2>Foundation</h2>');
+    const html = await res.text();
+    expect(html).toContain('<h2>Foundation</h2>');
+    expect(html).toContain('<meta name="color-scheme" content="only light">');
+    const script = html.match(/<script>([\s\S]+?)<\/script>/)![1];
+    const hash = createHash('sha256').update(script).digest('base64');
+    expect(res.headers.get('content-security-policy')).toContain(`script-src 'sha256-${hash}';`);
   });
 
   it('serves the index readable at /themes.json, and nothing when it cannot be read', async () => {
     const i = index([theme({ releases: [release('0.1.0', 'a')] })]);
     vi.stubGlobal('fetch', vi.fn(async () => Response.json(signed(i))));
-    const res = await worker.fetch(new Request(`https://themes.siteorigin.com${READABLE_PATH}`));
+    const res = await worker.fetch(new Request('https://themes.siteorigin.com/themes.json'));
     expect(res.headers.get('content-type')).toMatch(/^application\/json/);
     expect(await res.text()).toBe(`${JSON.stringify(i, null, 2)}\n`);
     vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 500 })));
-    expect((await worker.fetch(new Request(`https://themes.siteorigin.com${READABLE_PATH}`))).status).toBe(503);
+    expect((await worker.fetch(new Request('https://themes.siteorigin.com/themes.json'))).status).toBe(503);
   });
+
+  it('preserves the JSON payload and HEAD response headers independently of the gallery', async () => {
+    const data = index([theme({ id: 'unrated' }), theme({ releases: [release('1.0.0', 'a')] })]);
+    vi.stubGlobal('fetch', async () => Response.json(signed(data)));
+    for (const path of ['/', '/themes.json']) {
+      const res = await worker.fetch(new Request('https://themes.siteorigin.com' + path, { method: 'HEAD' }));
+      expect(res.body).toBeNull();
+      expect(res.headers.get('cache-control')).toBe('public, max-age=60');
+    }
+    const res = await worker.fetch(new Request('https://themes.siteorigin.com/themes.json'));
+    expect(res.headers.get('access-control-allow-origin')).toBe('*');
+    expect(await res.json()).toEqual(data);
+  });
+
+  // Spotexec installs Chromium. CI also checks the server-rendered page on runners without a browser.
+  it.skipIf(!existsSync(chromium.executablePath()))('filters and previews matching site kits under the Worker policy', async () => {
+    const origin = 'https://themes.siteorigin.com';
+    const data = index([theme({ tags: ['newsletter', 'interiors'], releases: [release('1.0.0', 'a')] })]);
+    vi.stubGlobal('fetch', async () => Response.json(signed(data)));
+    const response = await worker.fetch(new Request(origin));
+    const body = await response.text();
+    const browser = await chromium.launch();
+    try {
+      const errors: string[] = [];
+      const openPage = async (javaScriptEnabled: boolean) => {
+        const page = await browser.newPage({ viewport: { width: 360, height: 800 }, hasTouch: true, colorScheme: 'dark', javaScriptEnabled });
+        page.on('pageerror', (e) => errors.push(e.message));
+        await page.route('**/*', (route) => route.request().url() === origin + '/'
+          ? route.fulfill({ body, headers: Object.fromEntries(response.headers) })
+          : route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="64"/>' }));
+        await page.goto(origin);
+        return page;
+      };
+      const plain = await openPage(false);
+      expect(await plain.locator('search:visible, #toggle:visible, .devices:visible').count()).toBe(0);
+      expect(await plain.locator('.theme summary').isVisible()).toBe(true);
+      expect(await plain.getByRole('link', { name: 'Download Foundation' }).isVisible()).toBe(true);
+      await plain.close();
+
+      const page = await openPage(true);
+      expect(await page.locator('html').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+      await page.getByRole('button', { name: 'Filters' }).click();
+      await page.getByLabel('Blog & magazine').check();
+      expect(await page.locator('.cover img').getAttribute('src')).toBe(origin + '/covers/journal.webp');
+      await page.getByRole('link', { name: 'Preview Foundation' }).click();
+      expect(await page.getByRole('dialog').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
+      expect(await page.locator('#kit').inputValue()).toBe('Journal');
+      await page.locator('#kit').selectOption({ label: 'Business' });
+      expect(await page.locator('#picture').getAttribute('src')).toBe(origin + '/renders/full.webp');
+      await page.locator('#style').selectOption({ label: 'Night' });
+      expect(await page.locator('#picture').getAttribute('src')).toBe(origin + '/covers/night.webp');
+      await page.locator('#style').selectOption({ label: 'Default' });
+      await page.getByRole('dialog').getByLabel('Mobile').check();
+      expect(await page.locator('#picture').getAttribute('src')).toBe(origin + '/covers/p.webp');
+      await page.keyboard.press('Escape');
+      // The Business kit matches this search but the Blog & magazine filter selects Journal.
+      await page.getByRole('searchbox').fill('interiors');
+      expect(await page.getByText('No matching themes').isVisible()).toBe(true);
+      await page.getByRole('button', { name: 'Show all themes' }).click();
+      expect(await page.locator('.theme').isVisible()).toBe(true);
+      await page.getByRole('searchbox').fill('Foundation NEWSLETTER');
+      expect(await page.locator('.cover img').getAttribute('src')).toBe(origin + '/covers/journal.webp');
+      expect(errors).toEqual([]);
+    } finally {
+      await browser.close();
+    }
+  }, 30_000);
 });
