@@ -516,7 +516,7 @@ Published, MIT-0. Brief: `themes/pavilion/BRIEF.md`.
   - Little Oaks Early Learning (preschool; Learning): painted blocks and toys across the top, the details under it.
   - Common Ground Forum (conference; Civic): the dates set very large over a wide picture of the hall.
 - **Looks:** its own; Civic (deep blue and lime); Gather (cream, brick and apricot, pill buttons); Learning (golden
-  yellow and teal, the roundest corners); Quiet (lavender and indigo, ruled lists in place of panels).
+  yellow and teal, the roundest corners); Quiet (lavender and indigo, near-square corners).
 - **Its own components:** `routes.audience` (routes for different visitors, as cells, rows, pictures or a week),
   `info.panel` (who, where, when, cost and what to bring), `hero.marked` (a piece of work with its correction).
 - **Layouts worth knowing:** twenty-one collection layouts, entries and indexes for programmes, stories, roles,
