@@ -430,15 +430,9 @@
 				{/if}
 			</div>
 		{/if}
-		<!-- The well: the promise, the notices and the form, one column beside the rail. -->
+		<!-- The well: the promise, the form and its notices, one column beside the rail. -->
 		<div class={['so-form__well', so_o?.body]}>
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
-			<!-- Live regions stay in the page, outside the busy form, so their changes are announced; empty, they take no room.
-			     Why the form cannot send yet comes before it, so it is said before anything is asked, and the form names it as
-			     its description. How sending went comes after the button, where the reader finishes. -->
-			<div class="so-form__messages">
-				<p class={['so-form__status', 'so-form__status--setup']} id={uid + '-status'} role="status">{ready ? '' : notice}</p>
-			</div>
 			<form
 				class={['so-form__form', oneRow && 'so-form__form--row']}
 				method="POST"
@@ -533,9 +527,14 @@
 						{status === 'sending' ? text().formSending : submitLabel || text().formSubmit}
 					</button>
 				</div>
+				<!-- Why the form cannot send yet, directly under the button it explains; the form names it as its description. A form
+				     in this state is never busy, so the line is announced from here. -->
+				<p class={['so-form__status', 'so-form__status--setup']} id={uid + '-status'} role="status">{ready ? '' : notice}</p>
 				<!-- Under the button, where it is read as the visitor decides to press it. -->
 				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
 			</form>
+			<!-- Live regions stay in the page, outside the busy form, so their changes are announced; empty, they take no room.
+			     How sending went is said after the form, where the reader finishes. -->
 			<div class="so-form__messages">
 				<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{ready ? notice : ''}</p>
 				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
@@ -853,16 +852,13 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
-	.so-form__status:where(:not(:empty)) {
+	.so-form__status:where(:not(:empty, .so-form__status--setup)) {
 		padding-inline-start: var(--so-space-sm);
 		border-inline-start: 2px solid currentColor;
 	}
-	/* Why the form cannot send yet is said in the full ink, in every frame: it is the one thing to read first. */
+	/* Why the form cannot send yet: a small line by the button, as quiet as the form's other small print. */
 	.so-form__status:where(.so-form__status--setup) {
-		color: inherit;
-	}
-	:where(.so-form--tone-inverse) .so-form__status:where(.so-form__status--setup) {
-		color: var(--so-color-on-inverse);
+		color: color-mix(in srgb, currentColor 74%, transparent);
 	}
 	.so-form__status:where(.so-form__status--error) {
 		color: var(--so-color-error);
@@ -927,6 +923,9 @@
 		.so-form__send:where(.so-form__form--row :dir(rtl)) {
 			border-radius: var(--so-radius-sm) 0 0 var(--so-radius-sm);
 		}
+		:where(.so-form__form--row) > .so-form__status {
+			grid-column: 1 / -1;
+		}
 		:where(.so-form__form--row) > :global(.so-form__privacy) {
 			grid-column: 1 / -1;
 			margin-block-start: var(--so-space-xs);
@@ -934,8 +933,8 @@
 	}
 
 	/*
-	 * A form that cannot send yet (no service connected) says so before it asks for anything (its notice comes first in
-	 * the source), and the fields take a dashed edge, so nothing looks ready to type into before the reader knows why.
+	 * A form that cannot send yet (no service connected) says so by its button, and its fields take a dashed edge, so
+	 * nothing looks ready to type into before the reader gets there.
 	 */
 	:where(.so-form__inner:has(.so-form__status--setup:not(:empty))) .so-form__control {
 		border-style: dashed;
@@ -946,13 +945,9 @@
 	:where(.so-form--frame-band) .so-form__eyebrow {
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	/* The lead, hints and privacy note a step quieter than the section's ink, as muted text is on every ground; the
-	   setup notice keeps the full ink, since it says why nothing can be sent. */
+	/* The lead, hints and privacy note a step quieter than the section's ink, as muted text is on every ground. */
 	:where(.so-form--frame-band) :is(.so-form__lead, .so-form__hint) {
 		color: color-mix(in srgb, currentColor 74%, transparent);
-	}
-	:where(.so-form--frame-band) .so-form__status--setup {
-		color: inherit;
 	}
 	:where(.so-form--frame-band .so-form__form) :global(.so-form__privacy) {
 		color: color-mix(in srgb, currentColor 74%, transparent);
@@ -974,7 +969,7 @@
 
 	/*
 	 * The section grid every headed band shares, from a signup 56 rem wide: the site's columns and gutter, the kicker and
-	 * heading in the rail (a quarter of the columns by default) and the promise, the notice and the form from the next column line,
+	 * heading in the rail (a quarter of the columns by default) and the promise and the form from the next column line,
 	 * the seam the story lists, text, questions and schedules start on too. The first line of the column sits level with
 	 * the kicker under the rail's rule.
 	 */
@@ -1034,25 +1029,5 @@
 		:where(.so-form--frame-poster .so-form__inner:has(> .so-form__intro)) > .so-form__well {
 			padding-block-start: 0;
 		}
-	}
-
-	/*
-	 * Not connected yet: a note on a tinted strip over the fields, its mark a small open square, so the state reads as a
-	 * designed part of the form and not as an error. What to do meanwhile is the form's own copy to say.
-	 */
-	.so-form__status:where(.so-form__status--setup:not(:empty)) {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
-		align-items: baseline;
-		column-gap: var(--so-space-xs);
-		padding: var(--so-space-xs) var(--so-space-sm);
-		border-inline-start: 0;
-		background-color: color-mix(in srgb, currentColor 9%, transparent);
-	}
-	.so-form__status:where(.so-form__status--setup:not(:empty))::before {
-		content: '';
-		inline-size: 0.5em;
-		block-size: 0.5em;
-		border: 0.125em solid currentColor;
 	}
 </style>

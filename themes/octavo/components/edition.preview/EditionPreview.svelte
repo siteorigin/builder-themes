@@ -373,22 +373,22 @@
 		 * With a picture the promise runs across the whole field, the picture lies under it on seven columns at its own
 		 * shape (nothing cut off), and the letter is a page laid beside it, under the promise's line and its action.
 		 */
-		.edition__promise:where(:has(> :global(.edition__promise-image))) {
+		.edition__promise:where(:has(:global(.edition__promise-image))) {
 			display: contents;
 		}
-		.edition__inner:where(:has(> .edition__promise > :global(.edition__promise-image))) {
+		.edition__inner:where(:has(> .edition__promise :global(.edition__promise-image))) {
 			grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
 			grid-template-rows: auto auto auto auto auto 1fr;
 			column-gap: var(--so-space-xl);
 			row-gap: 0;
 		}
-		:where(.edition__promise:has(> :global(.edition__promise-image))) > :is(.edition__promise-kicker, .edition__promise-heading) {
+		:where(.edition__promise:has(:global(.edition__promise-image))) > :is(.edition__promise-kicker, .edition__promise-heading) {
 			grid-column: 1 / -1;
 		}
-		:where(.edition__promise:has(> :global(.edition__promise-image))) > :is(.edition__promise-lead, .edition__promise-note) {
+		:where(.edition__promise:has(:global(.edition__promise-image))) > :is(.edition__promise-lead, .edition__promise-note) {
 			grid-column: 2;
 		}
-		:where(.edition__promise:has(> :global(.edition__promise-image))) > :global(.edition__promise-action) {
+		:where(.edition__promise:has(:global(.edition__promise-image))) > :global(.edition__promise-action) {
 			grid-column: 2;
 			justify-self: start;
 		}
@@ -413,11 +413,11 @@
 			padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-2xl);
 			min-block-size: 100svh;
 		}
-		.edition__promise-heading:where(.edition__promise:has(> :global(.edition__promise-image)) .edition__promise-heading) {
+		.edition__promise-heading:where(.edition__promise:has(:global(.edition__promise-image)) .edition__promise-heading) {
 			font-size: min(calc(var(--so-text-display-size) * 1.9), 8.7cqi);
 			line-height: 0.96;
 		}
-		.edition__sheet:where(.edition__promise:has(> :global(.edition__promise-image)) + .edition__sheet) {
+		.edition__sheet:where(.edition__promise:has(:global(.edition__promise-image)) + .edition__sheet) {
 			margin-block-start: var(--so-space-xl);
 			padding: var(--so-space-md) var(--so-space-md) var(--so-space-xl);
 			min-block-size: 0;
@@ -474,11 +474,11 @@
 
 	/* With no picture the promise is larger in its own columns and the letter is as long as its words. */
 	@container edition (min-width: 56rem) {
-		.edition__sheet:where(.edition--layout-opening .edition__inner:not(:has(> .edition__promise > :global(.edition__promise-image))) > .edition__sheet) {
+		.edition__sheet:where(.edition--layout-opening .edition__inner:not(:has(> .edition__promise :global(.edition__promise-image))) > .edition__sheet) {
 			min-block-size: 0;
 			padding-block-end: var(--so-space-xl);
 		}
-		.edition__promise-heading:where(.edition--layout-opening:not(.edition--long) .edition__promise:not(:has(> :global(.edition__promise-image))) .edition__promise-heading) {
+		.edition__promise-heading:where(.edition--layout-opening:not(.edition--long) .edition__promise:not(:has(:global(.edition__promise-image))) .edition__promise-heading) {
 			font-size: min(calc(var(--so-text-display-size) * 1.7), 7.6cqi);
 		}
 	}

@@ -6,7 +6,7 @@
 import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
-import { DATED, NOTE_COLUMN, SCHEDULED, WAVE, coverOpening, credits, editionSignup, entryHeader, figure, measure, metaLine, neighbours, onInk, reading, related, wide } from './parts';
+import { DATED, NOTE_COLUMN, SCHEDULED, WAVE, coverOpening, credits, editionSignup, entryHeader, figure, measure, metaLine, neighbours, onInk, reading, related, startEdge, wide } from './parts';
 
 export const ARTICLE_LAYOUT = collectionLayout(
   {
@@ -250,6 +250,7 @@ export const PERSON_LAYOUT = collectionLayout(
     b.el('person', 'article', { name: 'Contributor' }, [
       b.el('person-band', 'header', { name: 'Header', styles: { base: { layout: 'row', wrap: true, align: 'stretch', gap: 0, marginBlockEnd: tok('space.2xl'), background: tok('color.surface-alt') } } }, [
         b.image('portrait', { $entry: 'featuredImage' }, { name: 'Portrait', when: { $entry: 'featuredImage' }, styles: { base: { aspectRatio: '1 / 1', customCss: 'flex: 1 1 min(100%, 24rem); min-width: 0; max-width: 36rem; height: auto; object-fit: cover' }, phone: { customCss: 'flex: 1 1 100%; min-width: 0; max-width: 100%; height: auto; object-fit: cover' } } }),
+        startEdge(b),
         b.el('person-text', 'div', { name: 'Name and role', styles: { base: { layout: 'stack', gap: tok('space.sm'), justify: 'end', paddingBlock: tok('space.2xl'), customCss: 'flex: 1 1 24rem; min-width: 0; padding-inline: var(--so-space-xl) var(--so-container-gutter)' }, phone: { paddingBlock: tok('space.lg'), customCss: 'flex: 1 1 100%; min-width: 0; padding-inline: var(--so-container-gutter)' } } }, [
           b.text('role', 'p', { $entry: 'field.role' }, { name: 'Role', when: { $entry: 'field.role' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
           b.text('title', 'h1', { $entry: 'title' }, { name: 'Name', styles: { textStyle: tok('text.display'), customCss: 'font-size: min(calc(var(--so-text-display-size) * 1.4), 13vw); line-height: 0.98' } }),

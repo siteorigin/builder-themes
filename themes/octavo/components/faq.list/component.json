@@ -2,7 +2,7 @@
   "componentId": "faq.list",
   "contractVersion": 1,
   "name": "FAQ",
-  "description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications. With its answers shown, the questions stand in two columns under a large heading, for a handful of short answers.",
+  "description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications. With its answers shown, the questions stand in two columns under a large heading, for a handful of short answers, with an illustration beside them if you add one.",
   "category": "conversion",
   "tags": [
     "faq",
@@ -180,6 +180,15 @@
       "label": "Include in FAQ structured data",
       "default": true,
       "description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
+    },
+    "image": {
+      "type": "image",
+      "label": "Illustration",
+      "default": {
+        "assetId": null,
+        "alt": ""
+      },
+      "description": "Shown only with the answers shown: a drawing that stands beside the questions and reaches up over the band above. A picture cut out of its background looks best. Complete with no picture."
     }
   },
   "copyFields": [
@@ -187,7 +196,8 @@
     "heading",
     "lead",
     "items.question",
-    "items.answer"
+    "items.answer",
+    "image"
   ],
   "outline": {
     "root": {
@@ -386,6 +396,14 @@
         "maxWidth"
       ],
       "list": "items"
+    },
+    "image": {
+      "nodeId": "image",
+      "label": "Illustration",
+      "styleControls": [
+        "objectFit",
+        "objectPosition"
+      ]
     }
   },
   "handles": [

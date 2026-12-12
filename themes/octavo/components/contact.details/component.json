@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "A ruled list of the ways to get in touch: an icon, a label and a value for each (the value a link where it has one), under an optional heading, a line of copy and an action. Large addresses sets each one as a headline, for a page that is mostly an invitation to write; Departments gives each way in a block of its own beside a large heading.",
+	"description": "A ruled list of the ways to get in touch: an icon, a label and a value for each (the value a link where it has one), under an optional heading, a line of copy and an action. Invitation opens a page that is mostly a welcome to write: the heading set large, beside a picture of whoever answers when there is one, and each address under it. Departments gives each way in a block of its own beside a large heading.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -157,6 +157,16 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Picture",
+			"description": "Shown only in the Invitation layout: whoever answers, or where they write, filling the start of the section from edge to edge. Complete with no picture."
 		}
 	},
 	"copyFields": [
@@ -165,7 +175,8 @@
 		"lead",
 		"actionLabel",
 		"items.label",
-		"items.value"
+		"items.value",
+		"image"
 	],
 	"outline": {
 		"root": {
@@ -394,6 +405,14 @@
 				"background"
 			],
 			"list": "items"
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Picture",
+			"styleControls": [
+				"objectFit",
+				"objectPosition"
+			]
 		}
 	},
 	"handles": [
@@ -436,7 +455,7 @@
 					"label": "Ruled list"
 				},
 				"statement": {
-					"label": "Large addresses"
+					"label": "Invitation"
 				},
 				"desks": {
 					"label": "Departments"

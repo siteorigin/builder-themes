@@ -1303,7 +1303,7 @@
 			grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
 			column-gap: var(--so-space-lg);
 		}
-		:where(.posts--under .posts__card--numbered.posts__card--brief.posts__card--pictured) > :global(.posts__image) {
+		:where(.posts--under .posts__card--numbered.posts__card--brief.posts__card--pictured) :global(.posts__image) {
 			display: block;
 			grid-column: 3;
 			grid-row: 1;
@@ -1419,7 +1419,7 @@
 		grid-column: 2;
 		grid-row: 1;
 	}
-	:where(.posts__card--numbered.posts__card--pictured) > :global(.posts__image) {
+	:where(.posts__card--numbered.posts__card--pictured) :global(.posts__image) {
 		grid-column: 3;
 		grid-row: 1;
 	}
@@ -1443,7 +1443,7 @@
 		:where(.posts__card--numbered.posts__card--row.posts__card--pictured) > .posts__number {
 			grid-row: 1 / span 3;
 		}
-		:where(.posts__card--numbered.posts__card--row.posts__card--pictured) > :global(.posts__image) {
+		:where(.posts__card--numbered.posts__card--row.posts__card--pictured) :global(.posts__image) {
 			grid-row: 1 / span 3;
 		}
 		:where(.posts__card--numbered.posts__card--row.posts__card--pictured) :is(.posts__category, .posts__headline, .posts__meta) {
@@ -1473,7 +1473,7 @@
 		grid-template-columns: 2.25rem minmax(0, 1fr);
 		column-gap: var(--so-space-xs);
 	}
-	:where(.posts__card--numbered.posts__card--brief) > :global(.posts__image) {
+	:where(.posts__card--numbered.posts__card--brief) :global(.posts__image) {
 		display: none;
 	}
 	:where(.posts__card--numbered.posts__card--brief) .posts__text {
@@ -1599,6 +1599,13 @@
 	@container posts (max-width: 39.99rem) {
 		:where(.posts--opener.posts--under .posts__card--lead) :global(.posts__image) {
 			aspect-ratio: 3 / 2;
+		}
+		/* A numbered opening says which episode it is first: number, waveform and headline, then the whole picture. */
+		:where(.posts--opener.posts--under .posts__card--lead:has(.posts__cue)) :global(.posts__image) {
+			order: 1;
+		}
+		.posts__body:where(.posts--opener.posts--under .posts__card--lead:has(.posts__cue) > .posts__body) {
+			padding-block-start: var(--so-space-md);
 		}
 	}
 </style>

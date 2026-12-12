@@ -468,12 +468,6 @@
 		</div>
 		{/if}
 		<div class={['so-form__main', so_o?.body]}>
-		<!-- Live regions stay in the page, outside the busy form, so their changes are announced; empty, they take no room.
-		     Why the form cannot send yet comes before it, so it is said before anything is asked, and the form names it as
-		     its description. How sending went comes after the button, where the reader finishes. -->
-		<div class="so-form__messages">
-			<p class={['so-form__status', 'so-form__status--setup']} id={uid + '-status'} role="status">{ready ? '' : notice}</p>
-		</div>
 		<form
 			class={['so-form__form', so_o?.form]}
 			method="POST"
@@ -573,7 +567,11 @@
 				</button>
 			</div>
 		</form>
+		<!-- Live regions stay in the page, outside the busy form, so their changes are announced; empty, they take no room.
+		     Why the form cannot send yet is one quiet line beside the button it explains, and the form names it as its
+		     description. How sending went is said in the same place, where the reader finishes. -->
 		<div class="so-form__messages">
+			<p class={['so-form__status', 'so-form__status--setup']} id={uid + '-status'} role="status">{ready ? '' : notice}</p>
 			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{ready ? notice : ''}</p>
 			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 		</div>
@@ -835,7 +833,7 @@
 	}
 
 	/*
-	 * What the form says of its own progress: a plain line above the fields, marked by a rule as well as by its words. A
+	 * What the form says of its own progress: a plain line under the form, marked by a rule as well as by its words. A
 	 * form that cannot send yet gives its fields a dashed edge, so nothing looks ready to type into, as the signup does.
 	 */
 	:where(.so-form__main:has(.so-form__status--setup:not(:empty))) .so-form__control {
@@ -864,13 +862,13 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
-	.so-form__status:where(:not(:empty)) {
+	.so-form__status:where(:not(:empty, .so-form__status--setup)) {
 		padding-inline-start: var(--so-space-sm);
 		border-inline-start: 2px solid currentColor;
 	}
-	/* Why the form cannot send yet is said in the full ink, in every frame: it is the one thing to read first. */
+	/* Why the form cannot send yet: a small line by the button, as quiet as the form's other small print. */
 	.so-form__status:where(.so-form__status--setup) {
-		color: inherit;
+		color: color-mix(in srgb, currentColor 74%, transparent);
 	}
 	.so-form__status:where(.so-form__status--error) {
 		color: var(--so-color-error);
@@ -996,25 +994,5 @@
 			padding-block: var(--so-space-2xl);
 			padding-inline-start: var(--so-space-xl);
 		}
-	}
-
-	/*
-	 * Not connected yet: a note on a tinted strip over the fields, its mark a small open square, so the state reads as a
-	 * designed part of the form and not as an error. What to do meanwhile is the form's own copy to say.
-	 */
-	.so-form__status:where(.so-form__status--setup:not(:empty)) {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
-		align-items: baseline;
-		column-gap: var(--so-space-xs);
-		padding: var(--so-space-xs) var(--so-space-sm);
-		border-inline-start: 0;
-		background-color: color-mix(in srgb, currentColor 9%, transparent);
-	}
-	.so-form__status:where(.so-form__status--setup:not(:empty))::before {
-		content: '';
-		inline-size: 0.5em;
-		block-size: 0.5em;
-		border: 0.125em solid currentColor;
 	}
 </style>

@@ -11,6 +11,7 @@
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
@@ -19,6 +20,7 @@
 		headingLevel = 'h2',
 		lead = 'Short answers about how the quarterly works. If yours is missing, write to the editor.',
 		items,
+		image = { assetId: null, alt: '' },
 		structuredData = true,
 		variant_tone = 'default',
 		variant_layout = 'rows',
@@ -34,11 +36,13 @@
 	// With the answers shown, each question is a heading one level under the section's.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 
+	// Only questions with their answers shown leave room for an illustration.
+	const pictured = $derived(variant_layout === 'open' && has(image));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
 <section
-	class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, so_o?.root, className]}
+	class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, pictured && 'faq--pictured', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['faq__inner', so_o?.container]}>
@@ -75,6 +79,7 @@
 				{/each}
 			</div>
 		{/if}
+		{#if pictured}<SoImage {image} sizes="(min-width: 44rem) 46vw, 70vw" class={['faq__image', so_o?.image]} />{/if}
 	</div>
 </section>
 
@@ -244,5 +249,38 @@
 	}
 	:where(.faq--layout-open) .faq__answer {
 		padding-block-end: 0;
+	}
+
+	/*
+	 * An illustration stands at the end of the questions and reaches up over the band above, so the two read as one
+	 * page. On a phone it comes first, across the seam; from a tablet up the questions take one column beside it.
+	 */
+	:where(.faq--pictured) :global(.faq__image) {
+		order: -1;
+		position: relative;
+		inline-size: min(78%, 22rem);
+		block-size: auto;
+		margin-block-start: calc(-1 * var(--so-space-section) - var(--so-space-lg));
+		margin-inline-start: auto;
+	}
+	@container (min-width: 40rem) {
+		.faq__inner:where(.faq--pictured .faq__inner) {
+			display: grid;
+			grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-space-xl);
+		}
+		.faq__list:where(.faq--pictured .faq__list) {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--so-space-lg);
+		}
+		:where(.faq--pictured) :global(.faq__image) {
+			grid-column: 2;
+			grid-row: 1 / -1;
+			align-self: start;
+			inline-size: calc(100% + var(--so-space-lg));
+			max-inline-size: none;
+			margin-inline: 0 calc(-1 * var(--so-space-lg));
+		}
 	}
 </style>

@@ -80,6 +80,18 @@ export const onInk = (ink: CoverInk) => ({ background: tok(`color.${ink}`), colo
 /** The page's start and end edges for words on a band that itself runs to the window's edges. */
 const EDGE = 'max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
 
+/**
+ * The start edge for words whose picture stands before them, shown only while the entry has none: beside a picture the
+ * words keep `space.xl` from it, and with no picture they start where the page's other words do.
+ */
+export function startEdge(b: ContentBuilder): string {
+  return b.el('start-edge', 'div', {
+    name: 'Page edge',
+    unless: { $entry: 'featuredImage' },
+    styles: { base: { customCss: `flex: 0 0 0; margin-inline-end: calc(${EDGE} - var(--so-space-xl))` }, phone: { customCss: 'flex: 0 0 0; margin-inline-end: 0' } }
+  }, []);
+}
+
 export interface OpeningOptions {
   ink: CoverInk;
   /** Which side the picture fills. */
@@ -135,7 +147,7 @@ export function coverOpening(b: ContentBuilder, o: OpeningOptions): string {
     b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Deck', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty; max-width: 34em' } }),
     ...(o.facts?.length ? [b.el('facts', 'div', { name: 'Facts', collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.sm') } } }, [metaLine(b, 'meta', 'Facts', o.facts, true)])] : [])
   ]);
-  return b.el('header', 'header', { name: 'Opening', styles: { base: { layout: 'row', wrap: true, align: 'stretch', gap: 0, marginBlockEnd: tok('space.2xl'), ...onInk(o.ink) } } }, start ? [picture, words] : [words, picture]);
+  return b.el('header', 'header', { name: 'Opening', styles: { base: { layout: 'row', wrap: true, align: 'stretch', gap: 0, marginBlockEnd: tok('space.2xl'), ...onInk(o.ink) } } }, start ? [picture, startEdge(b), words] : [words, picture]);
 }
 
 /** Who made the entry, on the reading measure under an opening, shown only while the entry names someone. */

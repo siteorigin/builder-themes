@@ -107,6 +107,8 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Before you subscribe',
           lead: '',
+          // The letters kept, standing across the seam between the promise and the answers.
+          image: sampleImage('letters', 'A bundle of letters tied with red string, with a folding ruler and a torch'),
           items: [
             { id: 'q1', question: 'How often does it arrive?', answer: 'Once a week, on Friday morning. Some weeks there is nothing worth sending, and then nothing is sent.' },
             { id: 'q2', question: 'What does it cost?', answer: 'Nothing. It is free, and there is no paid edition.' },

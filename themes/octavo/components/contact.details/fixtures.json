@@ -413,5 +413,30 @@
 			"layout": "desks",
 			"tone": "inverse"
 		}
+	},
+	"invitation-picture": {
+		"props": {
+			"heading": "Write to the editor",
+			"headingLevel": "h1",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:portrait-nell",
+				"alt": "Portrait of the editor"
+			}
+		},
+		"variants": {
+			"layout": "statement"
+		}
 	}
 }

@@ -486,5 +486,16 @@
 		"variants": {
 			"layout": "open"
 		}
+	},
+	"answers-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:envelope",
+				"alt": "An open envelope, a map and keys"
+			}
+		},
+		"variants": {
+			"layout": "open"
+		}
 	}
 }

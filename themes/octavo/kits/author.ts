@@ -116,12 +116,13 @@ export const AUTHOR_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Ask Mara to read', lead: 'Bookshops, libraries and festivals: send a date and a place.', primaryLabel: 'Write to Mara', primaryLink: pageLink('contact'), secondaryLabel: 'See where she is reading', secondaryLink: collectionLink('events') }, { variant: { tone: 'cover' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Write to {siteName}.' }, (b) => [
-        // Two addresses, set as large as a title page: there is nothing else to find here.
+        // An invitation from the author herself: Mara at her table, a pen in her hand, and the two addresses under it.
         b.place('contact.details', {
           eyebrow: '',
           heading: 'Letters to Mara',
           headingLevel: 'h1',
           lead: 'About a book, or a date you would like her to read on. She answers them herself, usually within a week.',
+          image: sampleImage('mara-writing', 'Mara Linden at her table, writing a letter'),
           items: [
             { id: 'c1', icon: 'mail', label: 'Letters', value: 'hello@maralinden.example', link: { type: 'email', target: 'hello@maralinden.example' } },
             { id: 'c2', icon: 'mail', label: 'Readings and talks', value: 'events@maralinden.example', link: { type: 'email', target: 'events@maralinden.example' } }
