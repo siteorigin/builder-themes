@@ -455,7 +455,8 @@
 		}
 	}
 
-	/* The letter: the ledger is the letterhead, in a line across the top of the sheet; the words stand in from the
+	/* The letter: on a phone it reads in its own order, who is writing, what they say, then how to reach them. From a
+	   tablet up the ledger is the letterhead, in a line across the top of the sheet, and the words stand in from the
 	   margin, where a small portrait shows who is writing. */
 	.cta__panel:where(.cta--layout-letter .cta__panel) {
 		grid-template-columns: minmax(0, 1fr);
@@ -463,11 +464,8 @@
 		align-items: start;
 	}
 	.cta__ledger:where(.cta--layout-letter .cta__ledger) {
-		order: -1;
 		grid-template-columns: minmax(0, 1fr);
-		border-block-start: 0;
-		border-block-end: 1px solid currentColor;
-		padding-block-end: var(--so-space-md);
+		padding-block-start: var(--so-space-md);
 	}
 	.cta__row:where(.cta--layout-letter .cta__row) {
 		gap: 0;
@@ -499,8 +497,12 @@
 		}
 		.cta__ledger:where(.cta--layout-letter .cta__ledger) {
 			display: grid;
+			order: -1;
 			grid-column: 1 / -1;
 			grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+			border-block-start: 0;
+			border-block-end: 1px solid currentColor;
+			padding-block: 0 var(--so-space-md);
 			column-gap: var(--so-grid-gutter);
 		}
 		.cta__copy:where(.cta--layout-letter .cta__panel--portrait .cta__copy) {

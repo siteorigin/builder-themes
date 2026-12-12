@@ -190,7 +190,8 @@ const serviceEntry = (
     const side = b.el('side', 'div', { name: 'Adviser and facts', styles: { base: { layout: 'stack', gap: tok('space.xl') } } }, [advisedBy, facts]);
     return [
       put(b, 'intro.page', { eyebrow: { $entry: 'field.suitedTo' }, heading: { $entry: 'title' }, lead: { $entry: 'excerpt' }, showBreadcrumbs: true, ...(o.picture ? { image: { $entry: 'featuredImage' } } : {}) }, { variant: o.opening ?? {}, name: 'Title' }),
-      b.place('layout.split', {}, { variant: o.ground ?? {}, slots: o.factsFirst ? { primary: [side], secondary: [body] } : { primary: [body], secondary: [side] }, name: 'Description and facts' }),
+      // After an opening on the same paper, a phone keeps the opening's own air above the adviser rather than two sections'.
+      b.place('layout.split', {}, { variant: o.ground ?? {}, slots: o.factsFirst ? { primary: [side], secondary: [body] } : { primary: [body], secondary: [side] }, name: 'Description and facts', ...(o.opening?.layout === 'split' ? { overrides: { root: { phone: { paddingBlockStart: '0px' } } } } : {}) }),
       // On paper, so the conversation that closes the page stands alone on linen before the footer.
       put(
         b,
