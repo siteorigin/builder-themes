@@ -218,17 +218,17 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         researcherSection(b),
         b.place('team.grid', {
           eyebrow: '',
-          heading: 'Everyone on the staff',
+          heading: 'Five people, and what each of them does',
           headingLevel: 'h2',
           lead: 'Every report has a lead author, and a second reader on the staff who checks the method and the figures.',
           people: [
-            { portrait: { assetId: null, alt: '' }, name: 'Lena Ortiz', role: 'Director', bio: 'Leads the housing work and edits every report before its second reader sees it.', link: NO_LINK },
-            { portrait: { assetId: null, alt: '' }, name: 'Sam Adeyemi', role: 'Data editor', bio: 'Builds the tables, keeps the Data page and answers questions about how a figure was counted.', link: NO_LINK },
-            { portrait: { assetId: null, alt: '' }, name: 'Ruth Kimani', role: 'Transport research', bio: 'Studies the buses and ferries, and spends more nights at bus stops than anyone should.', link: NO_LINK },
-            { portrait: { assetId: null, alt: '' }, name: 'Tom Bell', role: 'Work and wages', bio: 'Researches shift work at the port and the warehouses around it.', link: NO_LINK },
-            { portrait: { assetId: null, alt: '' }, name: 'Mira Chen', role: 'Editor', bio: 'Turns drafts into reports people finish reading, and looks after the email list.', link: NO_LINK }
+            { portrait: { assetId: null, alt: '' }, name: 'Lena Ortiz', role: 'Director', bio: 'leads the housing work and edits every report before its second reader sees it.', link: NO_LINK },
+            { portrait: { assetId: null, alt: '' }, name: 'Sam Adeyemi', role: 'Data editor', bio: 'builds the tables, keeps the Data page and answers questions about how a figure was counted.', link: NO_LINK },
+            { portrait: { assetId: null, alt: '' }, name: 'Ruth Kimani', role: 'Transport research', bio: 'studies the buses and ferries, and spends more nights at bus stops than anyone should.', link: NO_LINK },
+            { portrait: { assetId: null, alt: '' }, name: 'Tom Bell', role: 'Work and wages', bio: 'researches shift work at the port and in the warehouses around it.', link: NO_LINK },
+            { portrait: { assetId: null, alt: '' }, name: 'Mira Chen', role: 'Editor', bio: 'turns drafts into reports people finish reading, and looks after the email list.', link: NO_LINK }
           ]
-        }, { variant: { layout: 'directory' } }),
+        }, { variant: { layout: 'sentences' }, overrides: { heading: { base: { textStyle: tok('text.h3') } } } }),
         // Who pays and who decides: the Institute's independence as a bill.
         billSection(b)
       ]),

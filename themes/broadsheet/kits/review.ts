@@ -280,7 +280,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
                 ? { answer: [{ type: 'p', spans: [{ text: 'We do. Send three hundred words about the place and the person at its centre, and say why you are the one to write it. We reply to every pitch within three weeks.' }] }] }
                 : {}
           )
-        }, { variant: { tone: 'muted', layout: 'beside' } })
+        }, { variant: { tone: 'muted', layout: 'notice' } })
       ]),
       kitPage({ key: 'letters', title: 'Letters', route: '/letters/', description: 'Write to the editors of {siteName}.' }, (b) => [
         // The page is a postcard to the editors: the letter on its ruled lines, and across the rule the current issue's

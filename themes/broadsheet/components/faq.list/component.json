@@ -393,7 +393,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"noticeScale": {
+					"css": "--faq-notice-scale",
+					"kind": "number",
+					"label": "Notice size",
+					"description": "In Printed notice, the size of the questions and answers, as a percentage of the layout’s own.",
+					"min": 70,
+					"max": 140,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 120,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"summary": {
 			"nodeId": "summary",
@@ -433,6 +459,9 @@
 				},
 				"beside": {
 					"label": "Heading beside the questions"
+				},
+				"notice": {
+					"label": "Printed notice, every answer open"
 				}
 			}
 		}

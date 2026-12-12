@@ -565,8 +565,9 @@
 	}
 	/* From desktop the words and the button share the row under the line. */
 	@media (min-width: 1024px) {
+		/* A line of small print more than the space inside a plan: each is whole, and the three still read together. */
 		.pricing__plans:where(.pricing--layout-lines .pricing__inner > *) {
-			row-gap: var(--so-space-lg);
+			row-gap: calc(var(--so-space-lg) + var(--so-text-small-size) * var(--so-text-small-line-height));
 		}
 		.pricing__terms:where(.pricing--layout-lines *) {
 			flex: 1 1 0;

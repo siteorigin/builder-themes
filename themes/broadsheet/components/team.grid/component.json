@@ -389,6 +389,30 @@
 							"label": "Equal"
 						}
 					]
+				},
+				"sentenceScale": {
+					"css": "--team-sentence-scale",
+					"kind": "number",
+					"label": "Sentence size",
+					"description": "In Sentences, the size of each person’s line, as a percentage of the layout’s own. Each name runs straight into the line about them, so write that line as the rest of the sentence.",
+					"min": 70,
+					"max": 140,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 120,
+							"label": "Large"
+						}
+					]
 				}
 			}
 		},
@@ -485,6 +509,9 @@
 				},
 				"directory": {
 					"label": "Directory"
+				},
+				"sentences": {
+					"label": "Sentences"
 				}
 			}
 		}

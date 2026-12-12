@@ -29,6 +29,10 @@
 		class: className = ''
 	} = $props();
 
+	/** In Sentences a name runs straight into the line about them, and the role closes it. */
+	const sentences = $derived(variant_layout === 'sentences');
+	/** A line that starts with a capital is a sentence of its own, so the name before it takes a full stop (a linked name has its arrow). */
+	const stopped = (person) => sentences && !has(person.link) && has(person.bio) && /^\p{Lu}/u.test(person.bio);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const portraits = $derived(Boolean(people?.some((person) => has(person.portrait))));
 	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
@@ -53,27 +57,30 @@
 						{#if has(person.portrait)}
 							<SoImage image={person.portrait} sizes="auto, (min-width: 1024px) 10rem, 6rem" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
 						{/if}
-						{#if has(person.name) || has(person.role)}
+						{#if has(person.name) || (has(person.role) && !sentences)}
 							<div class="team__head">
 								{#if has(person.name)}
 								<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
 									{#if has(person.link)}
 										<SoLink link={person.link} appearance="plain" class="team__link"><span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span><SoIcon name="arrow-right" class="team__arrow" /></SoLink>
 									{:else}
-										<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+										<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>{#if stopped(person)}.{/if}
 									{/if}
 								</svelte:element>
 								{/if}
-								{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
+								{#if !sentences}{@render role(person)}{/if}
 							</div>
 						{/if}
 						{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
+						{#if sentences}{@render role(person)}{/if}
 					</li>
 				{/each}
 			</ul>
 		{/if}
 	</div>
 </section>
+
+{#snippet role(person)}{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}{/snippet}
 
 <style>
 	.team {
@@ -153,6 +160,7 @@
 	.team__grid {
 		--team-portrait-scale: 100;
 		--team-directory-split: 5;
+		--team-sentence-scale: 100;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
@@ -353,11 +361,11 @@
 	.team__heading:where(.team--layout-directory *) {
 		max-width: none;
 	}
-	.team__intro:where(.team--layout-directory *) {
+	.team__intro:where(.team--layout-directory *, .team--layout-sentences *) {
 		align-items: start;
 		text-align: start;
 	}
-	.team__lead:where(.team--layout-directory *) {
+	.team__lead:where(.team--layout-directory *, .team--layout-sentences *) {
 		text-wrap: pretty;
 	}
 	.team__grid:where(.team--layout-directory *) {
@@ -394,5 +402,62 @@
 			line-height: var(--so-text-h2-line-height);
 			letter-spacing: var(--so-text-h2-tracking);
 		}
+	}
+
+	/* Sentences: the staff told in as many sentences as it has people, each across the page at the size of a heading.
+	 * The name in bold is the subject, the line about them the rest of the sentence, and the role closes it small. */
+	.team__grid:where(.team--layout-sentences *) {
+		--team-sentence-size: calc(var(--so-text-h2-size) * var(--team-sentence-scale) / 100);
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--so-space-lg);
+	}
+	.team__member:where(.team--layout-sentences *) {
+		display: block;
+		margin-block-start: 0;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--team-sentence-size);
+		line-height: 1.25;
+		overflow-wrap: break-word;
+		text-wrap: pretty;
+	}
+	.team__member:where(.team--layout-sentences .team__grid > *)::after {
+		content: none;
+	}
+	.team__head:where(.team--layout-sentences *),
+	.team__name:where(.team--layout-sentences *),
+	.team__bio:where(.team--layout-sentences *) {
+		display: inline;
+		margin: 0;
+	}
+	.team__name:where(.team--layout-sentences *),
+	.team__bio:where(.team--layout-sentences *) {
+		font-family: inherit;
+		font-size: inherit;
+		line-height: inherit;
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	/* Under the sentence on a phone, every time; from tablet it ends the last line, whole. */
+	.team__role:where(.team--layout-sentences *) {
+		display: block;
+		margin-block-start: var(--so-space-2xs);
+	}
+	@media (min-width: 768px) {
+		.team__role:where(.team--layout-sentences *) {
+			display: inline-block;
+			max-width: 100%;
+			margin-block-start: 0;
+			margin-inline-start: 0.25em;
+		}
+	}
+	:where(.team--layout-sentences .team__name) :global(.team__link) {
+		display: inline;
+	}
+	/* A portrait stands in the line, before its name. */
+	:where(.team--layout-sentences .team__member) :global(.team__portrait) {
+		display: inline-block;
+		width: calc(1.1em * var(--team-portrait-scale) / 100);
+		margin-inline-end: 0.15em;
+		vertical-align: -0.2em;
 	}
 </style>

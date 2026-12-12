@@ -34,6 +34,10 @@
 		class: className = ''
 	} = $props();
 
+	/** A printed notice: every question runs into its answer, all of them open, with nothing to press. */
+	const notice = $derived(variant_layout === 'notice');
+	/** A question in a notice sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
@@ -52,7 +56,14 @@
 			<div class={['faq__column', so_o?.questionsColumn]}>
 				<div class={['faq__list', so_o?.list]}>
 					{#each items as item (item.id)}
-						{#if has(item.question)}
+						{#if has(item.question) && notice}
+							<div class={['faq__entry', so_o?.item, so_oi?.[item.id]?.item]}>
+								<svelte:element this={itemHeading} data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</svelte:element>
+								<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+									<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+								</div>
+							</div>
+						{:else if has(item.question)}
 							<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
 								<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
 									<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
@@ -156,6 +167,7 @@
 	.faq__list {
 		display: flex;
 		flex-direction: column;
+		--faq-notice-scale: 100;
 		/* The plus stands in one end column close to the questions, at the end of a row that is clickable across. */
 		max-width: var(--so-container-reading);
 	}
@@ -286,5 +298,38 @@
 			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
 			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
+	}
+
+	/* Printed notice: the terms as a paper prints them, in two columns of large type on a desktop, each question in bold
+	 * running straight into its answer. An answer of several paragraphs runs on from its first. */
+	.faq__intro:where(.faq--layout-notice *) {
+		align-items: start;
+		text-align: start;
+	}
+	.faq__list:where(.faq--layout-notice *) {
+		--faq-notice-size: calc(var(--so-text-h3-size) * var(--faq-notice-scale) / 100);
+		display: block;
+		max-width: none;
+		margin-inline: 0;
+		columns: 22em 2;
+		column-gap: var(--so-space-2xl);
+		font-size: var(--faq-notice-size);
+	}
+	.faq__entry {
+		break-inside: avoid;
+		padding-block-end: 1em;
+		line-height: 1.45;
+		text-wrap: pretty;
+	}
+	.faq__question:where(.faq__entry > *),
+	.faq__answer:where(.faq__entry > *) {
+		display: inline;
+		padding: 0;
+		font-size: inherit;
+		line-height: inherit;
+	}
+	:where(.faq__entry .faq__answer) :global(.so-rich),
+	:where(.faq__entry .faq__answer) :global(:where(.so-rich) > p:where(:first-child)) {
+		display: inline;
 	}
 </style>
