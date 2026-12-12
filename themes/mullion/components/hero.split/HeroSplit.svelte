@@ -538,6 +538,7 @@
 			flex-direction: column;
 			max-width: 18em;
 			margin-block-end: -0.3em;
+			font-size: var(--so-text-body-size);
 		}
 		/* With a mat, the label stands on the line the print itself ends on. */
 		:where(.hero--layout-wall.hero--mat-mat) .hero__caption {
@@ -687,6 +688,12 @@
 		.hero__figure:where(.hero--layout-cover *) {
 			aspect-ratio: 4 / 5;
 			max-height: 64svh;
+		}
+	}
+	/* One print with a wall to itself is seen from further back, so where there is room its title is a step larger. */
+	@media (min-width: 1200px) {
+		:where(.hero--layout-wall) .hero__heading {
+			font-size: calc(var(--so-text-h1-size) * 1.14);
 		}
 	}
 </style>

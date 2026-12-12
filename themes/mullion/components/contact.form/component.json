@@ -102,7 +102,7 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "Shown in the Beside a picture arrangement.",
+			"description": "Shown in the Beside a picture and A sheet on the wall arrangements, and as the ground under the form when it is Pegged out on the ground.",
 			"group": "Media"
 		},
 		"captionTitle": {
@@ -405,7 +405,9 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"rowGap"
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
 			],
 			"variables": {
 				"introShare": {
@@ -477,6 +479,30 @@
 						{
 							"value": 8,
 							"label": "Wide sheet"
+						}
+					]
+				},
+				"stringGap": {
+					"css": "--form-string-gap",
+					"kind": "number",
+					"label": "Room inside the string",
+					"description": "How many rem of ground show between the sheet and the string round it, in the layout pegged out on the ground. A phone shows at most one.",
+					"min": 0.5,
+					"max": 3,
+					"step": 0.25,
+					"default": 1.25,
+					"presets": [
+						{
+							"value": 0.75,
+							"label": "Close"
+						},
+						{
+							"value": 1.25,
+							"label": "Original"
+						},
+						{
+							"value": 2.5,
+							"label": "Wide"
 						}
 					]
 				}
@@ -609,6 +635,13 @@
 		"formRail": {
 			"nodeId": "formRail",
 			"label": "Form side"
+		},
+		"ground": {
+			"nodeId": "ground",
+			"label": "Ground",
+			"styleControls": [
+				"objectPosition"
+			]
 		}
 	},
 	"handles": [
@@ -670,6 +703,9 @@
 				},
 				"wall": {
 					"label": "A sheet on the wall"
+				},
+				"site": {
+					"label": "Pegged out on the ground"
 				}
 			}
 		}

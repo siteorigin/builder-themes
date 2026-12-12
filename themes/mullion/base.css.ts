@@ -556,6 +556,34 @@ ${ALL_PANELS()}
   }
 }
 
+/* An address the site does not have is the place on the wall where a picture hung: the wall has faded round it, so its
+   patch keeps a deeper colour, with the nail still in. The words stand beside its foot as the label did; on a phone,
+   under it. The patch is cut from the look's own ground, so every look gets its own. */
+.so-not-found.so-not-found { overflow: clip; padding-block: var(--so-space-lg) var(--so-space-3xl); }
+.so-not-found .so-not-found__inner.so-not-found__inner { position: relative; max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); row-gap: var(--so-space-sm); }
+.so-not-found .so-not-found__inner::before {
+  content: ''; width: 100%; aspect-ratio: 1; margin-block-end: var(--so-space-sm);
+  background: linear-gradient(162deg, color-mix(in oklab, var(--so-color-background) 95%, black), color-mix(in oklab, var(--so-color-background) 91%, black));
+  box-shadow: 0 0 2px 1px color-mix(in oklab, var(--so-color-background) 95%, black);
+}
+/* The nail, and the shadow it throws down the patch. */
+.so-not-found .so-not-found__inner::after {
+  --nail: 0.7rem;
+  content: ''; position: absolute; inset-block-start: 2.5rem; inset-inline-start: 50%; width: var(--nail); height: 4.5rem; pointer-events: none;
+  background:
+    radial-gradient(circle closest-side at 50% 50%, color-mix(in oklab, white 50%, black) 0, color-mix(in oklab, white 28%, black) 80%, transparent 96%) 0 0 / var(--nail) var(--nail) no-repeat,
+    linear-gradient(to bottom, color-mix(in srgb, black 55%, transparent), transparent) 50% calc(var(--nail) * 0.6) / 3px 100% no-repeat;
+  transform: rotate(-28deg); transform-origin: 50% calc(var(--nail) / 2);
+}
+.so-not-found .so-not-found__inner > .so-not-found__heading { font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); }
+.so-not-found .so-not-found__inner > .so-not-found__message { max-inline-size: 26em; margin-block-end: var(--so-space-sm); font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); text-wrap: pretty; }
+@media (min-width: 768px) {
+  .so-not-found .so-not-found__inner.so-not-found__inner { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); grid-template-rows: 1fr auto auto; column-gap: var(--so-space-xl); align-items: end; justify-items: start; }
+  .so-not-found .so-not-found__inner::before { grid-row: 1 / -1; aspect-ratio: 3 / 2; max-height: max(24rem, 70svh); margin-block-end: 0; }
+  .so-not-found .so-not-found__inner > * { grid-column: 2; }
+  .so-not-found .so-not-found__inner::after { --nail: 0.9rem; inset-block-start: 3.5rem; inset-inline-start: 33.3%; height: 7rem; }
+}
+
 /* Two neighbouring sections on the same tone read as one band (from PageSugar's section wrapper, with the Section
    component): the second drops its top padding, so the space between their content is one section's padding rather
    than two. A jump to the second stops a little further below the sticky header, since its heading now sits at its

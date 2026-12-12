@@ -209,7 +209,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Discuss a project with Fieldline Architecture.' }, (b) => [
-        // One large line, then the form laid out as a drawing's title block, and the empty site every project starts from.
+        // The enquiry is set out where a house would be: pegs and string on the empty site every project starts from.
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Start with the site',
@@ -218,6 +218,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           directNote: 'Or write to the studio',
           directLabel: 'studio@fieldline.example',
           directLink: { type: 'email', target: 'studio@fieldline.example' },
+          image: sampleImage('ar-ground', ''),
           endpoint: '',
           accessKey: '',
           fields: [
@@ -230,19 +231,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             { id: 'f-phone', label: 'Telephone, if you prefer a call', name: 'phone', type: 'tel', required: false, placeholder: '' }
           ],
           submitLabel: 'Send enquiry'
-        }, { variant: { layout: 'columns' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl') } } } }),
-        b.place('hero.screenshot', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          primaryLabel: '',
-          secondaryLabel: '',
-          image: sampleImage('ar-site', 'Survey pegs and string marking out a small house in a mown meadow in low sun'),
-          frameTitle: '',
-          captionTitle: 'Setting out',
-          captionLink: NO_LINK,
-          caption: 'Pegs and string, before anything is drawn'
-        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } })
+        }, { variant: { layout: 'site' } })
       ])
     ],
     collections: [

@@ -394,3 +394,57 @@ export const ARTICLE_INDEX_LAYOUT = collectionLayout(
     ];
   }
 );
+
+/**
+ * Works at one scale: each print is as wide as its own centimetres make it, on a wall two metres across, hung on one
+ * centre line, so the widest and the smallest are seen for what they are. A series page hangs its own the same way.
+ */
+export const SCALE_INDEX_LAYOUT = collectionLayout(
+  {
+    id: 'scale-index',
+    name: 'Works, at one scale',
+    description: 'Every work hung at the same scale from its own width and height, so a small print is small beside a large one, with its title, size, series and availability under it.',
+    tags: ['artwork', 'artist', 'illustration', 'prints', 'index', 'archive', 'scale', 'size'],
+    target: 'archive',
+    kind: 'structured'
+  },
+  (b) => {
+    const availability = b.text('availability', 'p', { $item: 'field.availability' }, { name: 'Availability', when: { $item: 'field.availability' } });
+    const work = b.place('media.work', {
+      image: { $item: 'featuredImage' },
+      width: { $item: 'field.width' },
+      height: { $item: 'field.height' },
+      heading: { $item: 'title' },
+      series: { $item: 'categories' },
+      link: { $item: 'entryLink' }
+    }, { name: 'Work', slots: { details: [availability] } });
+    const loop = b.repeat('entries', 'entries', [work], { name: 'Works on this page' });
+    (b.nodes[loop] as { list: unknown }).list = { $archive: true };
+    const wall = b.el(
+      'wall',
+      'div',
+      {
+        name: 'Wall',
+        styles: {
+          base: { layout: 'row', wrap: true, columnGap: tok('space.xl'), rowGap: tok('space.3xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', align: 'center', containerType: 'inline-size' },
+          phone: { columnGap: tok('space.md'), rowGap: tok('space.2xl') }
+        }
+      },
+      [loop]
+    );
+    return [
+      b.el(
+        'section',
+        'section',
+        {
+          name: 'Works',
+          styles: {
+            base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.3xl'), paddingInline: tok('container.gutter'), customCss: 'margin-block-start: calc(var(--so-space-lg) * -1)' },
+            phone: { paddingBlockEnd: tok('space.2xl'), customCss: 'margin-block-start: 0px' }
+          }
+        },
+        [wall]
+      )
+    ];
+  }
+);

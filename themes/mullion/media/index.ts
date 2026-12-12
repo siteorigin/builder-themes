@@ -26,6 +26,7 @@ export const MULLION_MEDIA: PackMediaSource[] = [
   pic('ar-person-1', 'Portrait: Architect 1', 'A woman architect in her forties in a plain shirt, standing in a bright studio'),
   pic('ar-person-2', 'Portrait: Architect 2', 'A man architect in his fifties with short grey hair, in a simple jumper at a drawing table'),
   pic('ar-plan', 'Architecture: Plan', 'A line drawing of the floor plan of a small house on warm white paper'),
+  pic('ar-ground', 'Architecture: Ground', 'Mown meadow seen from straight above, a faint path walked across it, in low morning sun'),
   pic('ar-site', 'Architecture: Site', 'Survey pegs and taut string marking out a small house in a mown meadow, in low morning sun'),
   pic('ar-studio-1', 'Architecture: Studio 1', 'A small studio raised above a workshop yard, with a zinc roof and an exterior stair'),
   pic('ar-studio-2', 'Architecture: Studio 2', 'A long worktable under a rooflight in a plywood-lined studio'),

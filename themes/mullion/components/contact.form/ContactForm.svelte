@@ -3,7 +3,8 @@
 	 * Contact form as an enquiry. Arrangement says how it stands on the page: a short heading and line in a rail beside
 	 * one column of fields; a title across the page over two columns of fields; beside a picture that runs to the window's
 	 * edge; or as a sheet of paper hung on the wall, the title before it and a way to write directly after it, as a
-	 * label hangs beside a work. A visitor who would rather write directly has one line for it in each. Labels sit above their fields (a hairline-edged box, or a single line where the look sets one), with the privacy notice, one
+	 * label hangs beside a work; or on a picture of the ground, the whole enquiry inside a line strung between four pegs,
+	 * as a building is set out on its site. A visitor who would rather write directly has one line for it in each. Labels sit above their fields (a hairline-edged box, or a single line where the look sets one), with the privacy notice, one
 	 * send button and the form's own messages under them. Choices are drawn on the native inputs themselves, so the
 	 * markup stays the contract's.
 	 *
@@ -71,7 +72,8 @@
 		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
 	};
 
-	const pictured = $derived((variant_layout === 'picture' || variant_layout === 'wall') && (has(image) || so_editing === true));
+	const pictured = $derived((variant_layout === 'picture' || variant_layout === 'wall' || variant_layout === 'site') && (has(image) || so_editing === true));
+	const pegged = $derived(variant_layout === 'site' && pictured);
 	// Where the words that open the form stand beside it, in widths the owner divides between them.
 	const railed = $derived(variant_layout === 'default' || (variant_layout === 'picture' && !pictured));
 
@@ -470,9 +472,14 @@
 	{/if}
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, pegged && 'so-form--pegged', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	{#if pegged}
+		<div class={['so-form__ground', so_o?.ground]}>
+			<SoImage {image} sizes="(max-width: 767px) 300vw, 120vw" class="so-form__image" />
+		</div>
+	{/if}
 	<div class={['so-form__inner', so_o?.container]}>
-		{#if pictured}
+		{#if pictured && !pegged}
 			<figure class={['so-form__picture', so_o?.picture]}>
 				<div class={['so-form__plate', so_o?.plate]}>
 					<SoImage {image} sizes={`${cropped(image, 4 / 5, '(min-width: 1024px) 50vw')}, ${cropped(image, 5 / 4, '100vw')}`} class="so-form__image" />
@@ -673,6 +680,7 @@
 		--form-split: 5;
 		--form-picture-split: 5;
 		--form-sheet-split: 6;
+		--form-string-gap: 1.25;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -748,7 +756,7 @@
 		object-fit: cover;
 		overflow: hidden;
 	}
-	:where(.so-form__plate) :global(.so-form__image) {
+	:where(.so-form__plate, .so-form__ground) :global(.so-form__image) {
 		display: block;
 		width: 100%;
 		height: 100%;
@@ -779,6 +787,65 @@
 	}
 	:where(.so-form--layout-wall.so-form--tone-inverse) .so-form__body {
 		--so-form-sheet: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
+	}
+
+	/* Set out on its site: the picture is the ground the section stands on, and the enquiry a sheet laid on it, a line
+	   strung round it from peg to peg. The string runs a little past each peg, as it does when it is tied off. */
+	.so-form:where(.so-form--pegged) {
+		position: relative;
+		overflow: clip;
+		padding-block: calc(var(--so-space-lg) + 2.5rem);
+		padding-inline: calc(var(--so-space-sm) + 1.25rem);
+	}
+	.so-form__ground {
+		position: absolute;
+		inset: 0;
+		object-fit: cover;
+	}
+	:where(.so-form--pegged) .so-form__inner {
+		--so-form-field: transparent;
+		--form-string: color-mix(in srgb, white 88%, burlywood);
+		--form-string-inset: calc(-1rem * min(var(--form-string-gap), 1));
+		position: relative;
+		max-width: 64rem;
+		padding: clamp(1.25rem, 5cqi, 3rem);
+		background: var(--so-color-surface);
+	}
+	:where(.so-form--pegged.so-form--tone-inverse) .so-form__inner {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
+	}
+	:where(.so-form--pegged) .so-form__inner::before,
+	:where(.so-form--pegged) .so-form__inner::after {
+		content: '';
+		position: absolute;
+		pointer-events: none;
+	}
+	:where(.so-form--pegged) .so-form__inner::before {
+		inset: calc(var(--form-string-inset) - 0.5rem);
+		background:
+			linear-gradient(var(--form-string) 0 0) 0 0.5rem / 100% 2px no-repeat,
+			linear-gradient(var(--form-string) 0 0) 0 calc(100% - 0.5rem) / 100% 2px no-repeat,
+			linear-gradient(var(--form-string) 0 0) 0.5rem 0 / 2px 100% no-repeat,
+			linear-gradient(var(--form-string) 0 0) calc(100% - 0.5rem) 0 / 2px 100% no-repeat;
+		filter: drop-shadow(3px 4px 1px color-mix(in srgb, black 50%, transparent));
+	}
+	:where(.so-form--pegged) .so-form__inner::after {
+		--peg: linear-gradient(135deg, color-mix(in oklab, burlywood 65%, white), color-mix(in oklab, burlywood 88%, black));
+		inset: calc(var(--form-string-inset) - 0.4375rem);
+		background:
+			var(--peg) 0 0 / 0.9375rem 0.9375rem no-repeat,
+			var(--peg) 100% 0 / 0.9375rem 0.9375rem no-repeat,
+			var(--peg) 0 100% / 0.9375rem 0.9375rem no-repeat,
+			var(--peg) 100% 100% / 0.9375rem 0.9375rem no-repeat;
+		filter: drop-shadow(5px 6px 2px color-mix(in srgb, black 55%, transparent));
+	}
+	@container so-form (min-width: 56rem) {
+		.so-form:where(.so-form--pegged) {
+			padding-block: calc(var(--so-space-2xl) + 1rem);
+		}
+		:where(.so-form--pegged) .so-form__inner {
+			--form-string-inset: calc(-1rem * var(--form-string-gap));
+		}
 	}
 
 	.so-form__intro:where(.so-form:not(.so-form--layout-default) *) {
@@ -1220,24 +1287,24 @@
 
 		/* A title across the page, the way to write directly at its end, then the form: its line in three columns, its
 		   fields two to a row in nine, a long answer across both. */
-		:where(.so-form--layout-columns) .so-form__inner {
+		:where(.so-form--layout-columns, .so-form--layout-site) .so-form__inner {
 			--form-span: 3;
 			grid-template-rows: auto;
 			row-gap: var(--so-space-xl);
 		}
-		:where(.so-form--layout-columns) .so-form__intro {
+		:where(.so-form--layout-columns, .so-form--layout-site) .so-form__intro {
 			display: contents;
 		}
-		:where(.so-form--layout-columns) .so-form__eyebrow {
+		:where(.so-form--layout-columns, .so-form--layout-site) .so-form__eyebrow {
 			grid-column: 1 / -1;
 			margin-block-end: calc(var(--so-space-xs) - var(--so-space-xl));
 		}
-		:where(.so-form--layout-columns) .so-form__heading {
+		:where(.so-form--layout-columns, .so-form--layout-site) .so-form__heading {
 			grid-column: 1 / -4;
 			font-size: calc(var(--so-text-display-size) * 1.3);
 			line-height: 1;
 		}
-		:where(.so-form--layout-columns) .so-form__direct {
+		:where(.so-form--layout-columns, .so-form--layout-site) .so-form__direct {
 			grid-column: -4 / -1;
 			grid-row: 1;
 			align-self: end;
@@ -1245,27 +1312,27 @@
 			text-align: end;
 			margin-block-end: calc(-1 * var(--so-space-xs));
 		}
-		:where(.so-form--layout-columns:has(.so-form__eyebrow)) .so-form__direct {
+		:where(:is(.so-form--layout-columns, .so-form--layout-site):has(.so-form__eyebrow)) .so-form__direct {
 			grid-row: 2;
 		}
-		:where(.so-form--layout-columns) .so-form__lead {
+		:where(.so-form--layout-columns, .so-form--layout-site) .so-form__lead {
 			grid-column: 1 / span 3;
 		}
-		:where(.so-form--layout-columns) .so-form__body {
+		:where(.so-form--layout-columns, .so-form--layout-site) .so-form__body {
 			grid-column: 4 / -1;
 			grid-row: auto;
 		}
-		:where(.so-form--layout-columns) .so-form__form {
+		:where(.so-form--layout-columns, .so-form--layout-site) .so-form__form {
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			align-items: start;
 			column-gap: var(--so-space-2xl);
 			row-gap: var(--so-space-lg);
 		}
-		:where(.so-form--layout-columns .so-form__form) > :where(*) {
+		:where(:is(.so-form--layout-columns, .so-form--layout-site) .so-form__form) > :where(*) {
 			grid-column: 1 / -1;
 		}
-		.so-form__field:where(.so-form--layout-columns *):where(:not(:has(textarea), .so-form__choices)) {
+		.so-form__field:where(:is(.so-form--layout-columns, .so-form--layout-site) *):where(:not(:has(textarea), .so-form__choices)) {
 			grid-column: auto;
 		}
 

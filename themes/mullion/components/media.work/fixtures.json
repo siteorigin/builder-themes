@@ -1,0 +1,194 @@
+{
+	"square": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 40,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"upright": {
+		"props": {
+			"heading": "Strata",
+			"image": {
+				"assetId": "@media:ac-tide-2",
+				"alt": "A sea cliff"
+			},
+			"width": 28,
+			"height": 60,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"panorama": {
+		"props": {
+			"heading": "Long Shore",
+			"image": {
+				"assetId": "@media:ac-tide-3",
+				"alt": "A long shoreline"
+			},
+			"width": 90,
+			"height": 30,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"small": {
+		"props": {
+			"heading": "Small Cloud, Field",
+			"image": {
+				"assetId": "@media:ac-weather-1",
+				"alt": "A cloud"
+			},
+			"width": 12,
+			"height": 12,
+			"series": "Small Weather",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"too-wide": {
+		"props": {
+			"heading": "Long Shore",
+			"image": {
+				"assetId": "@media:ac-tide-3",
+				"alt": "A long shoreline"
+			},
+			"width": 420,
+			"height": 140,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"no-size": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 0,
+			"height": 0,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"no-picture": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"width": 42,
+			"height": 40,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"no-link": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 40,
+			"series": "Tide Lines",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "The Uninterrupted Shoreline Between the Harbour and the Lighthouse, Seen in November",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 20,
+			"height": 20,
+			"series": "Tide Lines and other shores",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"large-works": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 40,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:wallWidth": 100,
+					"var:phoneWallWidth": 40
+				}
+			}
+		}
+	},
+	"small-works": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 40,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:wallWidth": 320,
+					"var:phoneWallWidth": 160
+				}
+			}
+		}
+	}
+}
