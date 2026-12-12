@@ -176,7 +176,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
               b.text('docs-eyebrow', 'p', 'Documentation', { name: 'Eyebrow', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
               b.text('docs-title', 'h1', 'Guides', { name: 'Title', styles: { textStyle: tok('text.display') } }),
               b.text('docs-lead', 'p', 'Protect branches, read the status table, and run it in continuous integration.', { name: 'Lead', styles: { textStyle: tok('text.lead'), color: tok('color.muted'), marginBlockEnd: tok('space.lg') } }),
-              b.place('blog.posts', { collection: GUIDES, heading: '', eyebrow: '', count: 12, showDate: false, showAuthor: false, readMoreLabel: 'Read the guide' }, { variant: { layout: 'text' }, overrides: { root: { base: { paddingBlock: 0 } }, list: { base: { maxWidth: '34rem' } } } })
+              b.place('blog.posts', { collection: GUIDES, heading: '', eyebrow: '', emptyText: 'The guides are still being written. The commands on this page are enough to start with.', count: 12, showDate: false, showAuthor: false, readMoreLabel: 'Read the guide' }, { variant: { layout: 'text' }, overrides: { root: { base: { paddingBlock: 0 } }, list: { base: { maxWidth: '34rem' } } } })
             ],
             secondary: [
               b.place('code.block', { title: 'Run in any repository', language: 'bash', code: STATUS.command, output: statusText(false).join('\n'), showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: 'A sample. 0 ahead means merged.' }),
@@ -187,7 +187,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'changelog', title: 'Changelog', route: '/changelog/', description: 'Release notes for {siteName}.' }, (b) => [
-        b.place('blog.featured', { collection: RELEASES, eyebrow: '', heading: 'Changelog', headingLevel: 'h1', lead: 'The latest release. Earlier ones follow, newest first.' }, onStage),
+        b.place('blog.featured', { collection: RELEASES, eyebrow: '', heading: 'Changelog', headingLevel: 'h1', lead: 'The latest release. Earlier ones follow, newest first.', emptyText: 'Nothing is released yet. The notes for each version will appear here, newest first.' }, onStage),
         b.place('blog.posts', { collection: RELEASES, heading: 'Earlier releases', count: 20, skipNewest: true, showAuthor: false, readMoreLabel: 'Read the notes' }, { variant: { layout: 'text' } })
       ]),
       kitPage({ key: 'community', title: 'Community', route: '/community/', description: 'Where to ask questions and contribute to {siteName}.' }, (b) => [

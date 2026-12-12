@@ -7,7 +7,7 @@
 	 * picture, category or author simply leaves that part out.
 	 *
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
-	 * nothing when there are none. The Read more cue follows the title's link too, but is left out of the Tab order and
+	 * nothing when there are none, unless `emptyText` says so. The Read more cue follows the title's link too, but is left out of the Tab order and
 	 * hidden from screen readers, which hear the title's link once.
 	 */
 	import { has, isDate } from '../runtime/util.js';
@@ -19,6 +19,7 @@
 		heading = 'Latest articles',
 		headingLevel = 'h2',
 		lead = '',
+		emptyText = '',
 		collection = '',
 		category = '',
 		tag = '',
@@ -45,6 +46,8 @@
 	} = $props();
 
 	const entries = $derived(items.filter((item) => has(item.pageLink)).slice(skipNewest ? 1 : 0));
+	/** Nothing is published yet and there are words for it: they stand where the supporting text would, which speaks of the entries. */
+	const waiting = $derived(entries.length === 0 && has(emptyText));
 	const pictured = $derived(variant_layout !== 'text');
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
@@ -52,9 +55,10 @@
 	const withMeta = $derived(entries.some((item) => dated(item) || authored(item)));
 </script>
 
-<!-- A collection with no entries yet: a published page leaves the listing out, unless its heading is the page's title;
+<!-- A collection with no entries yet: a published page leaves the listing out, unless its heading is the page's title or
+     it has words for that;
      in Edit it stays, so the placement can be found and its collection chosen. -->
-{#if entries.length > 0 || so_editing || headingLevel === 'h1'}
+{#if entries.length > 0 || waiting || so_editing || headingLevel === 'h1'}
 <section
 	class={[
 		'posts',
@@ -70,13 +74,13 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['posts__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
+		{#if has(eyebrow) || has(heading) || has(lead) || waiting}
 			<div class={['posts__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if waiting}<p data-so-text={so_text?.('emptyText')} class={['posts__lead', so_o?.lead]}>{emptyText}</p>{:else if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if entries.length > 0}

@@ -492,10 +492,10 @@ h1, h2 { font-feature-settings: normal; }
 .so-btn--primary:where(:active) { box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.18); }
 /* Code and commands wherever rich text holds them: no ligatures (a flag's -- stays two hyphens), framed as a terminal. */
 .so-rich code { font-family: var(--so-font-mono); font-size: 0.9em; padding: 0.1em 0.35em; border-radius: var(--so-radius-sm); background: color-mix(in srgb, currentColor 8%, transparent); overflow-wrap: anywhere; font-variant-ligatures: none; }
-.so-rich pre { font-family: var(--so-font-mono); font-size: 0.875rem; line-height: 1.55; overflow-x: auto; padding: var(--so-space-md); border: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent); border-radius: var(--so-radius-lg); background: var(--so-color-inverse); color: var(--so-color-on-inverse); font-variant-ligatures: none; }
+.so-rich pre, html .so-rich.so-article-body pre { font-family: var(--so-font-mono); font-size: 0.875rem; line-height: 1.55; overflow-x: auto; padding: var(--so-space-md); border: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent); border-radius: var(--so-radius-lg); background: var(--so-color-inverse); color: var(--so-color-on-inverse); font-variant-ligatures: none; }
 .so-rich pre code { padding: 0; background: none; font-size: inherit; }
-/* An entry's text has the Builder's own rules for code, which come later: the longer selectors here outrank them. */
-html .so-rich.so-article-body :is(code, pre) { font-family: var(--so-font-mono); }
+/* An entry's text has the Builder's own rules for code, which come later and would leave a block's light text on a light ground: the longer selectors here and above outrank them. */
+html .so-rich.so-article-body code { font-family: var(--so-font-mono); }
 /* A small phone: a command or a terminal table of 39 columns fits inside the block. */
 @media (max-width: 479.98px) { .so-rich pre, html .so-rich.so-article-body pre { padding-inline: var(--so-space-sm); font-size: 0.71875rem; letter-spacing: -0.02em; } }
 /* Headings inside running text (a guide, a release note, a text section) are one step below the page's own h2. */

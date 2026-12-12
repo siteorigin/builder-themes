@@ -1592,6 +1592,16 @@
 			"lead": ""
 		}
 	},
+	"nothing-published": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Changelog",
+			"headingLevel": "h1",
+			"lead": "The latest release. Earlier ones follow, newest first.",
+			"emptyText": "Nothing is released yet. The notes for each version will appear here, newest first.",
+			"items": []
+		}
+	},
 	"rtl": {
 		"lang": "ar",
 		"props": {

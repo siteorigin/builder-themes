@@ -201,7 +201,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
       kitPage({ key: 'whats-new', title: 'What’s new', route: '/whats-new/', description: 'Release notes for {siteName}.' }, (b) => [
         // A release's picture is a phone screen: shown whole at its own proportions, beside the text, not cropped to 3:2,
         // and at three columns so it stays a phone's size beside one release's notes.
-        b.place('blog.featured', { collection: RELEASES, eyebrow: '', heading: 'What’s new', headingLevel: 'h1', lead: 'The latest version of the app.' }, { ...onStage, overrides: { card: { base: { 'var:pictureShare': 4 } }, cardImage: { base: { aspectRatio: '9/16' } } } }),
+        b.place('blog.featured', { collection: RELEASES, eyebrow: '', heading: 'What’s new', headingLevel: 'h1', lead: 'The latest version of the app.', emptyText: 'Nothing is released yet. What changes in each version of the app will appear here.' }, { ...onStage, overrides: { card: { base: { 'var:pictureShare': 4 } }, cardImage: { base: { aspectRatio: '9/16' } } } }),
         b.place('blog.posts', { collection: RELEASES, heading: 'Earlier releases', count: 12, skipNewest: true, showAuthor: false, readMoreLabel: 'Read the notes' }, { variant: { layout: 'text' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the makers of {siteName}.' }, (b) => [

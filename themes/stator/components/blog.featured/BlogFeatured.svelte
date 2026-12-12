@@ -5,7 +5,7 @@
 	 * sits beside the text or above it; an entry with no image is text alone.
 	 *
 	 * The Builder fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
-	 * `entry` pins; the component only draws it, and nothing when there is none.
+	 * `entry` pins; the component only draws it, and `emptyText`, when it is set, until there is one.
 	 */
 	import { has, isDate } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -16,6 +16,7 @@
 		heading = '',
 		headingLevel = 'h2',
 		lead = '',
+		emptyText = '',
 		collection = '',
 		category = '',
 		tag = '',
@@ -32,6 +33,8 @@
 	} = $props();
 
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	/** Nothing is published yet and there are words for it: they stand where the supporting text would, which speaks of the entries. */
+	const waiting = $derived(entries.length === 0 && has(emptyText));
 </script>
 
 <section
@@ -39,13 +42,13 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['featured-post__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
+		{#if has(eyebrow) || has(heading) || has(lead) || waiting}
 			<div class={['featured-post__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured-post__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['featured-post__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if waiting}<p data-so-text={so_text?.('emptyText')} class={['featured-post__lead', so_o?.lead]}>{emptyText}</p>{:else if has(lead)}<p data-so-text={so_text?.('lead')} class={['featured-post__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#each entries as item (item.id)}

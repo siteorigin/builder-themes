@@ -73,6 +73,13 @@
 			"default": "",
 			"multiline": true
 		},
+		"emptyText": {
+			"type": "string",
+			"label": "When nothing is published",
+			"default": "",
+			"multiline": true,
+			"description": "Shown in place of the supporting text until the first entry is published, so the page says what will come."
+		},
 		"collection": {
 			"type": "string",
 			"label": "Collection",
@@ -164,7 +171,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"emptyText"
 	],
 	"outline": {
 		"root": {
