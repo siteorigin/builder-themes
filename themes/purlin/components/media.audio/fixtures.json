@@ -86,5 +86,41 @@
 			},
 			"transcript": []
 		}
+	},
+	"narrow-intro": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "A title for the recording",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Who made it"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "A title for the recording",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Who made it"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
 	}
 }

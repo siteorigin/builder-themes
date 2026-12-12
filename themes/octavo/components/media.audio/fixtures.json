@@ -282,5 +282,33 @@
 				}
 			]
 		}
+	},
+	"narrow-intro": {
+		"props": {
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"props": {
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
 	}
 }

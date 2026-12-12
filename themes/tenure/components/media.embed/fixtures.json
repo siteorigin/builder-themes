@@ -44,5 +44,35 @@
 			"lead": "A sentence or two that introduces this section.",
 			"url": ""
 		}
+	},
+	"narrow-intro": {
+		"props": {
+			"heading": "Arrange a first conversation",
+			"lead": "Choose a half-hour that suits you. There is no charge, and nothing to prepare.",
+			"title": "Booking calendar",
+			"url": "https://example.com/booking"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"props": {
+			"heading": "Arrange a first conversation",
+			"lead": "Choose a half-hour that suits you. There is no charge, and nothing to prepare.",
+			"title": "Booking calendar",
+			"url": "https://example.com/booking"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
 	}
 }

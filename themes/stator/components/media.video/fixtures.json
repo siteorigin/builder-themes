@@ -108,5 +108,39 @@
 				"url": ""
 			}
 		}
+	},
+	"narrow-intro": {
+		"props": {
+			"heading": "Taskline in two minutes",
+			"lead": "A short tour of the board, the timeline and the review queue.",
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"props": {
+			"heading": "Taskline in two minutes",
+			"lead": "A short tour of the board, the timeline and the review queue.",
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
 	}
 }

@@ -103,6 +103,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.audio__inner {
+		--audio-split: 3;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -254,7 +255,7 @@
 	@container (min-width: 56rem) {
 		.audio__inner:where(.audio__inner--rail) {
 			--audio-columns: max(2, var(--so-grid-columns));
-			--audio-rail: round(max(1, var(--audio-columns) / 4), 1);
+			--audio-rail: round(max(1, min(var(--audio-columns) - 1, var(--audio-columns) * var(--audio-split) / 12)), 1);
 			display: grid;
 			grid-template-columns: repeat(var(--audio-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -263,6 +264,8 @@
 		/* The rail hangs from the ink rule every headed band's rail does, level with the recording's. */
 		.audio__intro {
 			grid-column: 1 / span var(--audio-rail);
+			min-width: 0;
+			max-width: none;
 			padding-block-start: var(--so-space-lg);
 			border-block-start: 1px solid currentColor;
 		}

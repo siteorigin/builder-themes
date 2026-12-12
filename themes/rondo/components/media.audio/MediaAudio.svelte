@@ -107,6 +107,7 @@
 	}
 
 	.audio__inner {
+		--audio-split: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -258,18 +259,23 @@
 	@media (min-width: 1024px) {
 		.audio__inner {
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			--audio-columns: max(2, var(--so-grid-columns));
+			--audio-rail: round(max(1, min(var(--audio-columns) - 1, var(--audio-columns) * var(--audio-split) / 12)), 1);
+			grid-template-columns: repeat(var(--audio-columns), minmax(0, 1fr));
 			align-items: start;
 			column-gap: var(--so-grid-gutter);
 		}
 		.audio__intro {
-			grid-column: 1 / span 5;
+			grid-column: 1 / span var(--audio-rail);
+			/* Keep a clear track before the recording where the introduction has room. */
+			--audio-inset: clamp(0, var(--audio-rail) - 3, 1);
+			padding-inline-end: calc((100% + var(--so-grid-gutter)) * var(--audio-inset) / var(--audio-rail));
 		}
 		.audio__card {
-			grid-column: 7 / -1;
+			grid-column: calc(var(--audio-rail) + 1) / -1;
 		}
 		.audio__card:where(:only-child) {
-			grid-column: 4 / -1;
+			grid-column: calc(round(var(--audio-columns) / 4, 1) + 1) / -1;
 		}
 	}
 </style>

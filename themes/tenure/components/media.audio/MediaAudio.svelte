@@ -112,6 +112,7 @@
 	}
 
 	.audio__inner {
+		--audio-split: 4;
 		display: flex;
 		flex-direction: column;
 		width: 100%;
@@ -237,11 +238,13 @@
 	@media (min-width: 1024px) {
 		.audio__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--audio-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.audio__intro {
+			min-width: 0;
+			max-width: none;
 			margin-block-end: 0;
 			padding-block-start: var(--so-space-md);
 			border-block-start: 1px solid var(--audio-edge);

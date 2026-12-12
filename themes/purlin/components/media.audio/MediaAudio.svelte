@@ -103,6 +103,7 @@
 		--audio-field: color-mix(in srgb, currentColor 8%, transparent);
 	}
 	.audio__inner {
+		--audio-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
@@ -161,11 +162,17 @@
 	:where(.audio__recording) :global(.audio__download) { display: inline-flex; align-items: center; min-height: 2.75rem; justify-self: start; font-weight: var(--so-text-h3-weight); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1.5px; }
 	@media (hover: hover) { .audio__summary:where(:hover) { text-decoration: underline; text-underline-offset: 4px; } }
 	@media (min-width: 1024px) {
-		.audio__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
-		.audio__intro { grid-column: 1 / span 4; }
-		.audio__recording { grid-column: 5 / -1; max-width: none; }
+		.audio__inner {
+			--audio-columns: max(2, var(--so-grid-columns));
+			--audio-rail: round(max(1, min(var(--audio-columns) - 1, var(--audio-columns) * var(--audio-split) / 12)), 1);
+			grid-template-columns: repeat(var(--audio-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.audio__intro { grid-column: 1 / span var(--audio-rail); max-width: none; }
+		.audio__recording { grid-column: calc(var(--audio-rail) + 1) / -1; max-width: none; }
 		.audio__intro:where(:only-child) { grid-column: 1 / -1; }
-		.audio__recording:where(:only-child) { grid-column: 1 / span 8; }
+		.audio__recording:where(:only-child) { grid-column: 1 / span round(var(--audio-columns) * 2 / 3, 1); }
 	}
 	@media (forced-colors: active) { .audio__eyebrow::before { background: Highlight; } }
 </style>

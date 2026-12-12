@@ -31,5 +31,35 @@
         "url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
       }
     }
+  },
+  "narrow-intro": {
+    "props": {
+      "lead": "A short recording from the studio. Swap in your own.",
+      "audio": {
+        "url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:introShare": 4
+        }
+      }
+    }
+  },
+  "wide-intro": {
+    "props": {
+      "lead": "A short recording from the studio. Swap in your own.",
+      "audio": {
+        "url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:introShare": 7
+        }
+      }
+    }
   }
 }

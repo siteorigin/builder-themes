@@ -97,6 +97,7 @@
 		padding-block: var(--so-space-section);
 	}
 	.audio__inner {
+		--audio-split: 4;
 		display: grid;
 		gap: var(--so-space-2xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -239,13 +240,13 @@
 	@media (min-width: 1024px) {
 		.audio__inner:where(:has(> .audio__intro)) {
 			--audio-columns: max(2, var(--so-grid-columns));
-			--audio-rail: round(max(1, min(var(--audio-columns) - 1, var(--audio-columns) * 4 / 12)), 1);
+			--audio-rail: round(max(1, min(var(--audio-columns) - 1, var(--audio-columns) * var(--audio-split) / 12)), 1);
 			grid-template-columns: repeat(var(--audio-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.audio__intro {
-			grid-column: 1 / span var(--audio-rail, 4);
+			grid-column: 1 / span var(--audio-rail);
 		}
 		:where(.audio__inner:has(> .audio__intro)) .audio__recording {
 			grid-column: calc(var(--audio-rail) + 1) / -1;

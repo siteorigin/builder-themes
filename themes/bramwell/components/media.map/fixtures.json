@@ -88,5 +88,37 @@
 			"longitude": "46.6753",
 			"title": "مكتبنا"
 		}
+	},
+	"narrow-intro": {
+		"props": {
+			"lead": "By appointment, on the second floor. Step-free access from the street.",
+			"title": "Northline Advisory",
+			"address": "21 Saltmarket Row, Leeds LS1 4AB",
+			"latitude": "53.7955",
+			"longitude": "-1.5400"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"props": {
+			"lead": "By appointment, on the second floor. Step-free access from the street.",
+			"title": "Northline Advisory",
+			"address": "21 Saltmarket Row, Leeds LS1 4AB",
+			"latitude": "53.7955",
+			"longitude": "-1.5400"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
 	}
 }

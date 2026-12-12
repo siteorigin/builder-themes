@@ -104,6 +104,7 @@
 		align-content: center;
 	}
 	.audio__inner {
+		--audio-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -247,7 +248,7 @@
 	@media (min-width: 1024px) {
 		.audio__inner {
 			display: grid;
-			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * 4 / 12)) minmax(0, 1fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--audio-split) / 12)) minmax(0, 1fr);
 			align-items: start;
 			column-gap: var(--so-space-2xl);
 		}

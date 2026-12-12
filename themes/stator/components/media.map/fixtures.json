@@ -84,5 +84,39 @@
 			"latitude": "",
 			"longitude": ""
 		}
+	},
+	"narrow-intro": {
+		"props": {
+			"heading": "Find the team",
+			"lead": "Come by on weekdays and say hello.",
+			"title": "The Taskline office",
+			"address": "1 Example Street, Example Town",
+			"latitude": "51.5007",
+			"longitude": "-0.1246"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"props": {
+			"heading": "Find the team",
+			"lead": "Come by on weekdays and say hello.",
+			"title": "The Taskline office",
+			"address": "1 Example Street, Example Town",
+			"latitude": "51.5007",
+			"longitude": "-0.1246"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
 	}
 }

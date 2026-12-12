@@ -44,7 +44,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['video__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<VideoPlayer {url} {title} {poster} {playback} class={['video__player', so_o?.player]} />
+		<div class={['video__main', so_o?.media]}>
+			<VideoPlayer {url} {title} {poster} {playback} class={['video__player', so_o?.player]} />
+		</div>
 	</div>
 </section>
 
@@ -65,7 +67,14 @@
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
+	.video__main {
+		min-width: 0;
+	}
+	.video__main:where(:empty) {
+		display: none;
+	}
 	.video__inner {
+		--video-split: 4;
 		display: grid;
 		gap: var(--so-space-2xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -140,15 +149,15 @@
 	@media (min-width: 1024px) {
 		.video__inner:where(:has(> .video__intro)) {
 			--video-columns: max(2, var(--so-grid-columns));
-			--video-rail: round(max(1, min(var(--video-columns) - 1, var(--video-columns) * 4 / 12)), 1);
+			--video-rail: round(max(1, min(var(--video-columns) - 1, var(--video-columns) * var(--video-split) / 12)), 1);
 			grid-template-columns: repeat(var(--video-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.video__intro {
-			grid-column: 1 / span var(--video-rail, 4);
+			grid-column: 1 / span var(--video-rail);
 		}
-		:where(.video__inner:has(> .video__intro)) :global(.video__player) {
+		:where(.video__inner:has(> .video__intro)) .video__main {
 			grid-column: calc(var(--video-rail) + 1) / -1;
 		}
 	}

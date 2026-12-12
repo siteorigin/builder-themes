@@ -36,7 +36,7 @@
 	class={['embed-section', 'so-section', `embed-section--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['embed-section__inner', !hasIntro && 'embed-section__inner--bare', so_o?.container]}>
+	<div class={['embed-section__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['embed-section__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="embed-section__eyebrow">{eyebrow}</p>{/if}
@@ -46,7 +46,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['embed-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['embed-section__frame', so_o?.frame]} />
+		<div class={['embed-section__main', so_o?.media]}>
+			<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['embed-section__frame', so_o?.frame]} />
+		</div>
 	</div>
 </section>
 
@@ -75,7 +77,14 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	.embed-section__main {
+		min-width: 0;
+	}
+	.embed-section__main:where(:empty) {
+		display: none;
+	}
 	.embed-section__inner {
+		--embed-section-split: 3;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-lg);
@@ -168,25 +177,27 @@
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	/*
-	 * The magazine layout: the introduction in the rail every headed band shares (a quarter of the columns), the frame
+	 * The magazine layout: the introduction in the rail every headed band shares (a quarter of the columns by default), the frame
 	 * from the next column line, the seam every band's content starts on.
 	 */
 	@container (min-width: 56rem) {
 		.embed-section__inner {
-			--media-columns: max(2, var(--so-grid-columns));
-			--media-rail: round(max(1, var(--media-columns) / 4), 1);
-			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
+			--embed-section-columns: max(2, var(--so-grid-columns));
+			--embed-section-rail: round(max(1, min(var(--embed-section-columns) - 1, var(--embed-section-columns) * var(--embed-section-split) / 12)), 1);
+			grid-template-columns: repeat(var(--embed-section-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		.embed-section__intro {
-			grid-column: 1 / span var(--media-rail);
+			grid-column: 1 / span var(--embed-section-rail);
+			min-width: 0;
+			max-width: none;
 			align-self: start;
 		}
-		:where(.embed-section__inner) > :global(.embed-section__frame) {
-			grid-column: calc(var(--media-rail) + 1) / -1;
+		.embed-section__main {
+			grid-column: calc(var(--embed-section-rail) + 1) / -1;
 		}
-		:where(.embed-section__inner--bare) > :global(.embed-section__frame) {
-			grid-column: 1 / span 9;
+		.embed-section__main:where(:only-child) {
+			grid-column: 1 / span round(var(--embed-section-columns) * 3 / 4, 1);
 		}
 	}
 </style>

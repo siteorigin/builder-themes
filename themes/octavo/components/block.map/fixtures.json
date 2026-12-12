@@ -24,14 +24,16 @@
 	"no-caption": {
 		"props": {
 			"address": "1 Example Street, Example Town",
-			"title": "Where the office is"
+			"title": "Where the office is",
+			"provider": "google"
 		}
 	},
 	"rtl": {
 		"props": {
 			"address": "1 شارع المثال، مدينة المثال",
 			"title": "موقع المكتب",
-			"caption": "المكتب مفتوح بموعد."
+			"caption": "المكتب مفتوح بموعد.",
+			"provider": "google"
 		},
 		"lang": "ar"
 	}

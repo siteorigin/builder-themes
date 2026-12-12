@@ -143,13 +143,38 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--map-section-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the map.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide map"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -171,6 +196,10 @@
 				"maxWidth"
 			]
 		},
+		"media": {
+			"nodeId": "media",
+			"label": "Map column"
+		},
 		"frame": {
 			"nodeId": "frame",
 			"label": "Map frame",
@@ -179,6 +208,21 @@
 			]
 		}
 	},
+	"fullListingOnly": true,
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and map",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"media"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -196,6 +240,5 @@
 				}
 			}
 		}
-	},
-	"fullListingOnly": true
+	}
 }

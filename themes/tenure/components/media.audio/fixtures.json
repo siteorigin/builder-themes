@@ -108,5 +108,41 @@
 			},
 			"transcript": []
 		}
+	},
+	"narrow-intro": {
+		"props": {
+			"heading": "Conversations about money and family",
+			"lead": "A short series in which our planners answer the questions clients ask most.",
+			"title": "Talking to your parents about care costs",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Samuel Lane and Mira Desai, 18 minutes"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"props": {
+			"heading": "Conversations about money and family",
+			"lead": "A short series in which our planners answer the questions clients ask most.",
+			"title": "Talking to your parents about care costs",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Samuel Lane and Mira Desai, 18 minutes"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
 	}
 }

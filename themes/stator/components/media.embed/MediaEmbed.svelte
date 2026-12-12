@@ -45,7 +45,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['embed-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['embed-section__frame', so_o?.frame]} />
+		<div class={['embed-section__main', so_o?.media]}>
+			<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['embed-section__frame', so_o?.frame]} />
+		</div>
 	</div>
 </section>
 
@@ -66,7 +68,14 @@
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
+	.embed-section__main {
+		min-width: 0;
+	}
+	.embed-section__main:where(:empty) {
+		display: none;
+	}
 	.embed-section__inner {
+		--embed-section-split: 4;
 		display: grid;
 		gap: var(--so-space-2xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -142,15 +151,15 @@
 	@media (min-width: 1024px) {
 		.embed-section__inner:where(:has(> .embed-section__intro)) {
 			--embed-section-columns: max(2, var(--so-grid-columns));
-			--embed-section-rail: round(max(1, min(var(--embed-section-columns) - 1, var(--embed-section-columns) * 4 / 12)), 1);
+			--embed-section-rail: round(max(1, min(var(--embed-section-columns) - 1, var(--embed-section-columns) * var(--embed-section-split) / 12)), 1);
 			grid-template-columns: repeat(var(--embed-section-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.embed-section__intro {
-			grid-column: 1 / span var(--embed-section-rail, 4);
+			grid-column: 1 / span var(--embed-section-rail);
 		}
-		:where(.embed-section__inner:has(> .embed-section__intro)) :global(.embed-section__frame) {
+		:where(.embed-section__inner:has(> .embed-section__intro)) .embed-section__main {
 			grid-column: calc(var(--embed-section-rail) + 1) / -1;
 		}
 	}

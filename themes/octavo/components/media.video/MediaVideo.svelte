@@ -35,7 +35,7 @@
 	class={['video', 'so-section', `video--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['video__inner', !hasIntro && 'video__inner--bare', so_o?.container]}>
+	<div class={['video__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['video__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="video__eyebrow">{eyebrow}</p>{/if}
@@ -45,7 +45,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['video__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<VideoPlayer {url} {title} {poster} {playback} class={['video__player', so_o?.player]} />
+		<div class={['video__main', so_o?.media]}>
+			<VideoPlayer {url} {title} {poster} {playback} class={['video__player', so_o?.player]} />
+		</div>
 	</div>
 </section>
 
@@ -74,7 +76,14 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	.video__main {
+		min-width: 0;
+	}
+	.video__main:where(:empty) {
+		display: none;
+	}
 	.video__inner {
+		--video-split: 3;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-lg);
@@ -164,25 +173,27 @@
 		}
 	}
 	/*
-	 * The magazine layout: the introduction in the rail every headed band shares (a quarter of the columns), the frame
+	 * The magazine layout: the introduction in the rail every headed band shares (a quarter of the columns by default), the frame
 	 * from the next column line, the seam every band's content starts on.
 	 */
 	@container (min-width: 56rem) {
 		.video__inner {
-			--media-columns: max(2, var(--so-grid-columns));
-			--media-rail: round(max(1, var(--media-columns) / 4), 1);
-			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
+			--video-columns: max(2, var(--so-grid-columns));
+			--video-rail: round(max(1, min(var(--video-columns) - 1, var(--video-columns) * var(--video-split) / 12)), 1);
+			grid-template-columns: repeat(var(--video-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		.video__intro {
-			grid-column: 1 / span var(--media-rail);
+			grid-column: 1 / span var(--video-rail);
+			min-width: 0;
+			max-width: none;
 			align-self: start;
 		}
-		:where(.video__inner) > :global(.video__player) {
-			grid-column: calc(var(--media-rail) + 1) / -1;
+		.video__main {
+			grid-column: calc(var(--video-rail) + 1) / -1;
 		}
-		:where(.video__inner--bare) > :global(.video__player) {
-			grid-column: 1 / span 9;
+		.video__main:where(:only-child) {
+			grid-column: 1 / span round(var(--video-columns) * 3 / 4, 1);
 		}
 	}
 </style>
