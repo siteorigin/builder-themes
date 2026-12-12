@@ -386,7 +386,7 @@
 		padding-block: 4px;
 		margin-block: -4px;
 		color: var(--so-color-text);
-		font-weight: 500;
+		font-weight: var(--so-text-h3-weight);
 	}
 	:where(.product-details--tone-inverse) :global(.product-details__help-link),
 	:where(.product-details--tone-inverse) :global(.product-details__assure-link) {
@@ -425,7 +425,7 @@
 		gap: var(--so-space-xs);
 		min-height: 44px;
 		color: inherit;
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 		text-decoration: none;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
@@ -482,7 +482,7 @@
 		padding-block: var(--so-space-xs);
 		cursor: pointer;
 		list-style: none;
-		font-weight: 500;
+		font-weight: var(--so-text-h3-weight);
 	}
 	.product-details__note-summary::-webkit-details-marker {
 		display: none;
@@ -513,7 +513,7 @@
 		padding-block: 12px;
 		margin-block: -12px;
 		color: var(--so-surface-ink, var(--so-color-text));
-		font-weight: 500;
+		font-weight: var(--so-text-h3-weight);
 	}
 	:where(.product-details--tone-inverse) .product-details__note-body {
 		color: inherit;

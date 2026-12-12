@@ -177,7 +177,7 @@
 	}
 	.team__role {
 		font-size: calc(var(--so-text-body-size) * 0.95);
-		font-weight: 500;
+		font-weight: var(--so-text-eyebrow-weight);
 		color: var(--so-color-brand);
 	}
 	:where(.team--tone-inverse) .team__role {

@@ -98,7 +98,7 @@
 	.registration__statement {
 		font-family: var(--so-font-display);
 		font-size: var(--so-text-h3-size);
-		font-weight: 400;
+		font-weight: var(--so-text-h3-weight);
 		line-height: 1.4;
 	}
 	.registration__details {

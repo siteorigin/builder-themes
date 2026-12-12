@@ -423,7 +423,7 @@
 		min-width: 44px;
 		color: var(--so-color-muted);
 		font-size: var(--so-text-body-size);
-		font-weight: 500;
+		font-weight: var(--so-text-h3-weight);
 		text-decoration: underline 2px transparent;
 		text-underline-offset: 0.55em;
 		transition: color 150ms ease, text-decoration-color 150ms ease;

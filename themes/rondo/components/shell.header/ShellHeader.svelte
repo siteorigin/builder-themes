@@ -1394,7 +1394,6 @@
 			color: color-mix(in srgb, currentColor 72%, transparent);
 			font-family: var(--so-text-body-family);
 			font-size: var(--so-text-body-size);
-			/* design-lint-allow literal-font-weight: a submenu link is the body weight, set again over the menu's heading weight */
 			font-weight: var(--so-text-body-weight);
 			letter-spacing: var(--so-text-body-tracking);
 		}
@@ -1526,7 +1525,6 @@
 		color: color-mix(in srgb, currentColor 72%, transparent);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
-		/* design-lint-allow literal-font-weight: a submenu link is the body weight, set again over the menu's heading weight */
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 	}
