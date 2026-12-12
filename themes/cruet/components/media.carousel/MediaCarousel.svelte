@@ -163,13 +163,15 @@
 	:where(.carousel__slide) :global(.carousel__card) {
 		display: grid;
 		align-content: start;
-		padding: var(--so-space-xs);
-		background: var(--so-color-surface);
-		border: 1px solid var(--so-color-border);
+		padding: var(--so-space-mat, var(--so-space-xs));
+		/* The paper is drawn only where there is a mat: at 0 it has no width, and the caption stands on the ground. */
+		background: linear-gradient(var(--mat-paper, var(--so-color-surface)) 0 0) 0 0 / calc(var(--so-space-mat, 1px) * 9999) 100% no-repeat;
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--so-color-border);
 		border-radius: var(--so-radius-sm);
+		overflow: clip;
 	}
 	:where(.carousel--tone-inverse .carousel__slide) :global(.carousel__card) {
-		background: color-mix(in srgb, currentColor 6%, transparent);
+		--mat-paper: color-mix(in srgb, currentColor 6%, transparent);
 		border-color: color-mix(in srgb, currentColor 22%, transparent);
 	}
 	.carousel__figure {

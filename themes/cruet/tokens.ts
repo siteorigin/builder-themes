@@ -85,6 +85,8 @@ export const CRUET_TOKENS: TokenDef[] = [
   { id: 'space.xl', label: 'XL', group: 'space', value: '32px' },
   { id: 'space.2xl', label: '2XL', group: 'space', value: '48px' },
   { id: 'space.3xl', label: '3XL', group: 'space', value: '72px' },
+  // The paper margin around a picture, and with it the hairline at its edge: none where a look runs its pictures bare.
+  { id: 'space.mat', label: 'Picture mat', group: 'space', value: '8px', description: 'The paper margin around a framed picture. 0 shows pictures without a frame.' },
   { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(3.25rem, 2rem + 4.4vw, 6rem)' },
 
   // Containers

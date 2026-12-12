@@ -305,7 +305,8 @@
 		border-block-start: 2px solid var(--hero-ink);
 		border-block-end: 1px solid var(--hero-edge);
 	}
-	:where(.hero--bare:is(.hero--layout-split, .hero--layout-picture-first)) .hero__intro::after {
+	/* (With facts the strip under it opens on that rule already.) */
+	:where(.hero--bare:is(.hero--layout-split, .hero--layout-picture-first):not(.hero--stripped)) .hero__intro::after {
 		content: '';
 		display: block;
 		block-size: 6px;
@@ -498,7 +499,7 @@
 			inline-size: auto;
 		}
 		:where(.hero__strip) .hero__facts {
-			gap: var(--so-space-xs);
+			gap: 0;
 		}
 		:where(.hero__strip) .hero__strip-inner {
 			gap: var(--so-space-md);
@@ -506,10 +507,21 @@
 		.hero__fact {
 			display: grid;
 			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-			align-items: start;
+			align-items: center;
 			column-gap: var(--so-space-md);
-			padding-block-start: var(--so-space-xs);
+			min-block-size: 44px;
 			border-block-start: 1px dotted color-mix(in srgb, currentColor 55%, transparent);
+		}
+		:where(.hero__fact) .hero__fact-label {
+			margin-block-end: 0;
+		}
+		/* Each linked fact is a row of its own height, so no two targets meet. */
+		:where(.hero__fact-text) :global(.hero__fact-link) {
+			display: flex;
+			align-items: center;
+			min-block-size: 44px;
+			padding-block: var(--so-space-2xs);
+			margin-block: 0;
 		}
 	}
 	@media (min-width: 768px) {
@@ -673,13 +685,13 @@
 	@media (min-width: 1024px) {
 		:where(.hero--layout-picture-first.hero--frame-plain .hero__frame) :global(.hero__media) {
 			aspect-ratio: auto;
-			block-size: clamp(18rem, 100svh - 24.1rem, 26.4rem);
+			block-size: clamp(18rem, 100svh - 23.6rem, 26.9rem);
 		}
 		:where(.hero--stripped.hero--layout-picture-first) .hero__intro {
 			display: grid;
 		}
 		:where(.hero--stripped.hero--layout-picture-first) .hero__heading {
-			font-size: min(var(--so-text-display-size), 6.1cqi);
+			font-size: min(var(--so-text-display-size), 5.9cqi);
 		}
 	}
 </style>

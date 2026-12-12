@@ -184,8 +184,8 @@
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
 		box-sizing: border-box;
-		padding: var(--so-space-2xs);
-		border: 1px solid var(--collection-grid-edge);
+		padding: min(var(--so-space-2xs), var(--so-space-mat, var(--so-space-2xs)));
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--collection-grid-edge);
 		border-radius: var(--so-radius-sm);
 		background-color: var(--collection-grid-ground);
 	}

@@ -101,6 +101,26 @@
 	// A hidden field is sent with the answers and never shown.
 	const isHidden = (field) => field?.type === 'hidden';
 	// A group's small heading sits over the first of its fields: a field whose group differs from the visible field before it.
+	/**
+	 * Short answers stand two to a row where the form is wide enough: every field in a run of them (between group
+	 * headings and wide fields) pairs with the next, and a last one left over takes the whole row.
+	 */
+	const SHORT_TYPES = ['text', 'email', 'tel', 'number', 'date', 'time', 'select'];
+	const paired = $derived.by(() => {
+		const out = fields.map(() => false);
+		let open = -1;
+		fields.forEach((field, i) => {
+			if (isHidden(field)) return;
+			if (startsGroup[i]) open = -1;
+			if (!SHORT_TYPES.includes(field?.type)) open = -1;
+			else if (open < 0) open = i;
+			else {
+				out[open] = out[i] = true;
+				open = -1;
+			}
+		});
+		return out;
+	});
 	const startsGroup = $derived.by(() => {
 		let previous = '';
 		return (fields ?? []).map((field) => {
@@ -559,7 +579,7 @@
 						{@render fieldError(i)}
 					</div>
 				{:else}
-					<div class="so-form__field">
+					<div class={['so-form__field', paired[i] && 'so-form__field--half']}>
 						<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
 						{@render control(field, i)}
 						{@render hint(field, i)}
@@ -667,8 +687,9 @@
 		color: var(--form-quiet);
 	}
 	.so-form__form {
+		container-type: inline-size;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		align-content: start;
 		gap: var(--so-space-lg);
 		margin-block-start: var(--so-space-2xl);
@@ -704,6 +725,18 @@
 		.so-form__messages:where(.so-form__inner--bare > *) {
 			--form-inset: round(var(--form-columns) / 6, 1);
 			grid-column: calc(1 + var(--form-inset)) / calc(-1 - var(--form-inset));
+		}
+	}
+
+	/* Every part of the form takes both its columns, and two short answers share a row where the form itself has the
+	   room, however wide the words beside it are set. */
+	.so-form__form > :where(*) {
+		grid-column: 1 / -1;
+	}
+	@container (min-width: 36rem) {
+		.so-form__form > :where(.so-form__field--half) {
+			grid-column: auto;
+			align-self: start;
 		}
 	}
 

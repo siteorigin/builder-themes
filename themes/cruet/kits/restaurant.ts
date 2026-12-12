@@ -78,7 +78,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           links: [],
           facts: [
             { label: 'Dinner', text: 'Tuesday to Sunday, from 5 pm', link: { ...pageLink('home'), anchor: 'hours' } },
-            { label: 'Weekend lunch', text: 'From 12 noon', link: { ...pageLink('menus'), anchor: 'lunch' } },
+            { label: 'Find us', text: '14 Juniper Lane', link: pageLink('visit') },
             { label: 'Call', text: PHONE.phone, link: PHONE.phoneLink }
           ],
           image: sampleImage('pasta-finish', 'Wide ribbons of pappardelle in tomato sauce as a hand scatters torn basil over them')
@@ -94,7 +94,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           secondaryLinkLabel: 'Weekend lunch menu',
           secondaryLink: { ...pageLink('menus'), anchor: 'lunch' },
           items: [
-            ...pick(DINNER, 'Handmade pappardelle', 'Pan-roasted hake', 'Catch of the day').map((dish) => ({ ...dish, category: 'Dinner, from 5 pm' })),
+            ...pick(DINNER, 'Pan-roasted hake', 'Whipped ricotta on grilled bread', 'Catch of the day').map((dish) => ({ ...dish, category: 'Dinner, from 5 pm' })),
             ...pick(LUNCH, 'Grilled flatbread with greens', 'Fish sandwich').map((dish) => ({ ...dish, category: 'Weekend lunch, from noon' }))
           ],
           note: 'Prices are in dollars. Please tell your server about any allergy before you order.',
@@ -201,7 +201,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
             { image: sampleImage('table-bread', 'Torn bread, olive oil and a glass of red wine'), caption: 'Bread and oil on the table', action: 'image' },
             { image: sampleImage('dish-tart', 'A plum and almond tart with one slice cut'), caption: 'Plum and almond tart', action: 'image' }
           ]
-        }, muted),
+        }, { variant: { tone: 'muted', layout: 'lead' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Come and see for yourself', lead: 'Ask for a table online, or ring us during opening hours.', primaryLabel: 'Request a table', primaryLink: pageLink('reservations'), secondaryLabel: `Call ${PHONE.phone}`, secondaryLink: PHONE.phoneLink })
       ]),
       kitPage({ key: 'private-dining', title: 'Private dining', route: '/private-dining/', description: 'The private room at {siteName} for seated dinners and lunches.' }, (b) => [
@@ -233,7 +233,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           heading: 'Tell us about your evening',
           lead: 'This is an enquiry. We reply within two working days to talk it through; nothing is held until we have confirmed it.',
           fields: [
-            field('Date you have in mind', 'date', 'date', { required: true, group: 'Your table' }),
+            field('Date you have in mind', 'date', 'date', { required: true, minDate: 'today', group: 'Your table' }),
             field('Number of guests', 'guests', 'number', { required: true, minNumber: '2', maxNumber: '12' }),
             field('Meal', 'meal', 'select', { options: choices('Lunch', 'Dinner', 'Not sure yet') }),
             field('Allergies or dietary needs', 'dietary', 'textarea'),
@@ -276,8 +276,8 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           heading: 'Request a table',
           lead: 'Tell us the day, the time and how many. Lunch is Saturday and Sunday only, dinner Tuesday to Sunday, and we are closed on Mondays. For parties above six, or for the private room, see private dining below.',
           fields: [
-            field('Day', 'date', 'date', { required: true, group: 'Your table' }),
-            field('Time', 'time', 'select', { required: true, options: choices('12 noon (weekends)', '1 pm (weekends)', '5 pm', '6 pm', '7 pm', '8 pm', '9 pm') }),
+            field('Day', 'date', 'date', { required: true, minDate: 'today', group: 'Your table' }),
+            field('Time', 'time', 'select', { required: true, options: choices('12 noon (weekends)', '1 pm (weekends)', '5 pm', '6 pm', '7 pm', '8 pm (Tuesday to Saturday)', '9 pm (Tuesday to Saturday)') }),
             field('Number of guests', 'guests', 'number', { required: true, minNumber: '1', maxNumber: '6' }),
             field('Your name', 'name', 'text', { required: true, group: 'About you' }),
             field('Email', 'email', 'email', { required: true }),

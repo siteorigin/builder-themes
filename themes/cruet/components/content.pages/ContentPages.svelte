@@ -229,9 +229,9 @@
 		block-size: auto;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		padding: var(--so-space-2xs);
+		padding: min(var(--so-space-2xs), var(--so-space-mat, var(--so-space-2xs)));
 		background: var(--so-color-surface);
-		border: 1px solid var(--so-color-border);
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--so-color-border);
 		border-radius: var(--so-radius-sm);
 	}
 	:where(.page-list--tone-inverse .page-list__card) > :global(.page-list__image) {

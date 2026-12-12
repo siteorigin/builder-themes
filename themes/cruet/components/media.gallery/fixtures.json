@@ -524,5 +524,95 @@
 				}
 			]
 		}
+	},
+	"lead-long-copy": {
+		"props": {
+			"eyebrow": "Around the kitchen",
+			"heading": "A long look inside the dining room, the pass and the back bench, set out for the whole neighbourhood to see",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more words than its defaults give. The long table, the walk-in, the window seats and the first loaves of the morning all wrap as they should.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Saturday's long table for twenty-two, set the night before with the good linen, candles lit at six and the first bread on the board by quarter past",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the second picture",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/second"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The pastry case",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Fennel and orange, shaved thin",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Dinner service, a quarter to seven",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "lead"
+		}
 	}
 }

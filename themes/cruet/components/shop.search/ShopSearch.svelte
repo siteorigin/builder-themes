@@ -303,8 +303,8 @@
 	/* design-lint-allow selector-weight: the runtime card's rules weigh two classes, so these repeat the class to match */
 	:where(.shop-search) :global(.shop-card__image.shop-card__image) {
 		aspect-ratio: 4 / 3;
-		padding: var(--so-space-2xs);
-		border: 1px solid var(--shop-search-edge);
+		padding: min(var(--so-space-2xs), var(--so-space-mat, var(--so-space-2xs)));
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--shop-search-edge);
 		border-radius: var(--so-radius-sm);
 		background-color: var(--shop-search-ground);
 	}

@@ -27,6 +27,7 @@
 		images = [],
 		imageEntrance = 'none',
 		variant_tone = 'default',
+		variant_layout = 'even',
 		so_text,
 		so_oi,
 		so_editing,
@@ -47,7 +48,7 @@
 
 {#if shown.length > 0 || so_editing}
 	<section
-		class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, shown.length > 0 && !pictured && 'gallery--text', so_o?.root, className]}
+		class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--layout-${variant_layout}`, shown.length > 0 && !pictured && 'gallery--text', so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
 		<div class={['gallery__inner', so_o?.container]}>
@@ -205,13 +206,15 @@
 		display: grid;
 		align-content: start;
 		gap: var(--so-space-xs);
-		padding: var(--so-space-xs);
-		background: var(--so-color-surface);
-		border: 1px solid var(--so-color-border);
+		padding: var(--so-space-mat, var(--so-space-xs));
+		/* The paper is drawn only where there is a mat: at 0 it has no width, and the caption stands on the ground. */
+		background: linear-gradient(var(--mat-paper, var(--so-color-surface)) 0 0) 0 0 / calc(var(--so-space-mat, 1px) * 9999) 100% no-repeat;
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--so-color-border);
 		border-radius: var(--so-radius-sm);
+		overflow: clip;
 	}
 	:where(.gallery--tone-inverse) .gallery__figure {
-		background: color-mix(in srgb, currentColor 6%, transparent);
+		--mat-paper: color-mix(in srgb, currentColor 6%, transparent);
 		border-color: color-mix(in srgb, currentColor 22%, transparent);
 	}
 	:where(.gallery__figure) :global(.gallery__image) {
@@ -294,6 +297,38 @@
 	}
 	:where(.gallery--tone-inverse) .gallery__ornament::before {
 		background: var(--so-color-accent);
+	}
+
+	/*
+	 * Large first picture: it takes two of the three columns and the height of the two beside it, and any more run in
+	 * threes beneath. On a phone it has the full width, with the rest in pairs under it.
+	 */
+	:where(.gallery--layout-lead:not(.gallery--text)) .gallery__grid:where(:has(> :nth-child(3))) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-md);
+	}
+	:where(.gallery--layout-lead:not(.gallery--text)) .gallery__item:where(:first-child:not(:nth-last-child(-n + 2))) {
+		grid-column: 1 / -1;
+	}
+	@media (min-width: 720px) {
+		:where(.gallery--layout-lead:not(.gallery--text)) .gallery__grid:where(:has(> :nth-child(3))) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--so-space-lg);
+		}
+		:where(.gallery--layout-lead:not(.gallery--text)) .gallery__item:where(:first-child:not(:nth-last-child(-n + 2))) {
+			grid-row: span 2;
+			grid-column: span 2;
+		}
+		:where(.gallery--layout-lead:not(.gallery--text) .gallery__item:first-child:not(:nth-last-child(-n + 2))) .gallery__figure {
+			grid-template-rows: minmax(0, 1fr) auto;
+			align-content: stretch;
+		}
+		/* The two beside it set the height: the large picture asks for none of its own. */
+		:where(.gallery--layout-lead:not(.gallery--text) .gallery__item:first-child:not(:nth-last-child(-n + 2)) .gallery__figure) :global(.gallery__image) {
+			aspect-ratio: auto;
+			block-size: 0;
+			min-block-size: 100%;
+		}
 	}
 
 	/*

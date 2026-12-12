@@ -24,7 +24,7 @@ const MENU = [
   { category: 'Bakes', name: 'Butter croissant', price: '$4', description: 'Folded over two days. Baked from 6 am.', tags: '' },
   { category: 'Bakes', name: 'Cardamom bun', price: '$4.50', description: 'Glazed and warm from the oven on Saturdays and Sundays.', tags: 'Seasonal' },
   { category: 'Bakes', name: 'Almond croissant', price: '$5', description: 'Filled with almond cream and baked twice.', tags: '' },
-  { category: 'Bakes', name: 'Sourdough loaf', price: '$9', description: 'The long-fermented house loaf; order a day ahead to be sure.', tags: '' },
+  { category: 'Bakes', name: 'Sourdough loaf', price: '$9', description: 'Our long-fermented house loaf. Order two days ahead for a whole one.', tags: '' },
   { category: 'Savoury', name: 'Cheese and chive scone', price: '$4.50', description: 'Best eaten warm.', tags: 'Vegetarian' },
   { category: 'Savoury', name: 'Toast with ricotta and honey', price: '$8', description: 'Thick slices of sourdough, whipped ricotta and local honey.', tags: 'Vegetarian' },
   { category: 'Savoury', name: 'Ham and gruyère toastie', price: '$10', description: 'On sourdough, with a small pickle.', tags: '' },
@@ -159,7 +159,7 @@ export const CAFE_KIT: SiteKit = siteKit(
             { image: sampleImage('buns', 'A tray of glazed cardamom buns'), caption: 'Cardamom buns out of the oven', action: 'image' },
             { image: sampleImage('sourdough', 'A sourdough loaf cut open'), caption: 'Long-ferment sourdough, open-crumbed', action: 'image' }
           ]
-        }, muted),
+        }, { variant: { tone: 'muted', layout: 'lead' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Come by for breakfast', lead: 'Open Tuesday to Sunday: from 7 am on weekdays, 8 am at the weekend.', primaryLabel: 'Hours and directions', primaryLink: pageLink('visit'), secondaryLabel: '' })
       ]),
       kitPage({ key: 'visit', title: 'Locations and hours', route: '/visit/', description: 'Where {siteName} is and when it is open.' }, (b) => [
@@ -214,7 +214,7 @@ export const CAFE_KIT: SiteKit = siteKit(
           heading: 'Order enquiry',
           lead: 'Start with the day you need it. Orders are collected from the counter; delivery is by arrangement, so ask. This is an enquiry: nothing is ordered until we confirm it with you.',
           fields: [
-            field('Day you need it', 'date', 'date', { required: true, group: 'Your order' }),
+            field('Day you need it', 'date', 'date', { required: true, minDate: 'today', group: 'Your order' }),
             field('What you need', 'order', 'textarea', { required: true, placeholder: 'For example: one carrot cake for 10, and four sourdough loaves' }),
             field('Number of people', 'people', 'number', { minNumber: '1' }),
             field('Collection or delivery', 'fulfilment', 'select', { options: choices('Collect from the bakery', 'Ask about delivery') }),

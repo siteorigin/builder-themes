@@ -14,6 +14,8 @@
 	 * - Single: one column at a reading measure, whatever its length.
 	 * - Set menu: one centred column, the course names between two hairlines and the dishes parted by short dotted
 	 *   rules, as a set or sample menu is printed.
+	 * - Spread: several set menus side by side on one sheet of paper, each category a menu of its own under its name,
+	 *   parted by fine upright rules, so they are compared at a glance. Below 1024 px they follow one another as set menus.
 	 * - Excerpt: a few dishes from a longer menu, as a home page shows them: the menu as a sheet of paper laid on the page,
 	 *   its title centred over the double rule, the courses side by side and the links to the full menus at its foot. With
 	 *   the optional plate picture, the dishes take one side of the sheet and the plate fills the other.
@@ -130,7 +132,7 @@
 	/** The plate picture belongs to an excerpt; the full menu layouts are the dishes alone. */
 	const pictured = $derived(excerpt && has(image));
 	/** A full menu that comes out as one column of dishes is set as a card, centred at the dishes' measure (cardShape). */
-	const card = $derived(!excerpt && variant_layout !== 'set' && columns.length === 1 && !flows);
+	const card = $derived(!excerpt && variant_layout !== 'set' && variant_layout !== 'spread' && columns.length === 1 && !flows);
 </script>
 
 {#snippet routeLinks()}
@@ -183,7 +185,7 @@
 <!-- A menu with no dishes, note or links has nothing to show a visitor, so it is left out (kept in the editor). -->
 {#if count > 0 || has(note) || routes.length > 0 || so_editing}
 	<section
-		class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, excerpt && (pictured ? 'menu--pictured' : 'menu--bare'), card && 'menu--card', so_o?.root, className]}
+		class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, variant_layout === 'spread' && 'menu--layout-set', excerpt && (pictured ? 'menu--pictured' : 'menu--bare'), card && 'menu--card', so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
 		<div class={['menu__inner', so_o?.container]}>
@@ -803,6 +805,89 @@
 		margin-block-start: var(--so-space-lg);
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px dotted var(--menu-rule);
+	}
+	/*
+	 * The spread: set menus side by side on a sheet with a keyline inside its edge, as a caterer lays out samples. Each
+	 * menu's name stands at the size of a section heading over a short double rule; the course links serve the stacked
+	 * menus of a narrow screen and go where the menus are all in view.
+	 */
+	:where(.menu--layout-spread) .menu__inner {
+		position: relative;
+		inline-size: calc(100% - 2 * var(--so-container-gutter));
+		max-inline-size: var(--so-container-content);
+		padding: var(--so-space-xl) var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+		box-shadow: var(--so-shadow-sm);
+	}
+	:where(.menu--layout-spread.menu--tone-inverse) .menu__inner {
+		background-color: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
+	}
+	:where(.menu--layout-spread) .menu__inner::before {
+		content: '';
+		position: absolute;
+		inset: var(--so-space-xs);
+		border: 1px solid var(--menu-rule);
+		border-radius: var(--so-radius-sm);
+		pointer-events: none;
+	}
+	:where(.menu--layout-spread) .menu__columns {
+		inline-size: 100%;
+		max-inline-size: none;
+	}
+	:where(.menu--layout-spread) .menu__line:where(:not(.menu__line--priced)) {
+		text-wrap: balance;
+	}
+	:where(.menu--layout-spread) .menu__column {
+		gap: var(--so-space-2xl);
+	}
+	.menu__category:where(.menu--layout-spread *) {
+		flex-direction: column;
+		align-items: center;
+		gap: var(--so-space-md);
+		margin-block-end: var(--so-space-md);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.menu__category:where(.menu--layout-spread *)::before {
+		content: none;
+	}
+	.menu__category:where(.menu--layout-spread *)::after {
+		flex: none;
+		inline-size: var(--so-space-2xl);
+		min-inline-size: 0;
+		block-size: 4px;
+		margin: 0;
+		border-block: 2px solid currentColor;
+		border-block-end: 1px solid var(--menu-rule);
+	}
+	@media (min-width: 1024px) {
+		:where(.menu--layout-spread) .menu__inner {
+			padding: var(--so-space-2xl) var(--so-space-xl);
+		}
+		:where(.menu--layout-spread) .menu__nav {
+			display: none;
+		}
+		:where(.menu--layout-spread) .menu__column {
+			grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+			gap: var(--so-space-2xl) 0;
+		}
+		:where(.menu--layout-spread) .menu__group {
+			padding-inline: var(--so-space-lg);
+		}
+		:where(.menu--layout-spread) .menu__group:where(:not(:first-child)) {
+			border-inline-start: 1px solid var(--menu-rule);
+		}
+		/* Names of one line and of two end on the same rule, so the dishes start level. */
+		.menu__category:where(.menu--layout-spread *) {
+			justify-content: flex-end;
+			min-block-size: calc(2lh + var(--so-space-md) + 4px);
+		}
 	}
 	.menu__figure {
 		position: relative;

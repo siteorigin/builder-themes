@@ -40,7 +40,7 @@ const MENU = [
   { category: 'Drinks and sweets', name: 'Sparkling water', price: '$2.50', description: '', tags: '' },
   { category: 'Drinks and sweets', name: 'Cardamom shortbread', price: '$3', description: 'Baked on Thursdays.', tags: 'Seasonal' }
 ];
-const MENU_NOTE = 'Please tell us about any allergy before you order; the truck is a small kitchen and shares surfaces. The menu is the same at every stop.';
+const MENU_NOTE = 'Please tell us about any allergy before you order; the truck is a small kitchen and shares surfaces.';
 
 const EVENT_SERVICES = [
   { icon: 'party-popper', title: 'Private parties', description: 'Birthdays and gatherings: the truck parks at your place and serves your guests from the hatch.', linkLabel: '', link: { type: 'none', target: '' } },
@@ -76,33 +76,20 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           actionLabel: 'Weather and changes',
           actionLink: { ...pageLink('find-us'), anchor: 'this-week' }
         }, { variant: { layout: 'masthead' } }),
-        // 2. The proposition, short: what the hatch serves, beside a plate of it.
-        b.place('content.media', {
-          eyebrow: 'Street food, made to order',
-          heading: 'Charred flatbreads from a truck with a hatch',
-          note: '',
-          body: ['Chicken, pork, halloumi or falafel in a flatbread from the hot plate, with crisp potatoes and charred corn on the side. The menu is the same at every stop.'],
-          points: [],
-          image: sampleImage('street-dish', 'A charred flatbread wrap with pickled onions and crisp potatoes in a paper tray'),
-          actionLabel: '',
-          actionLink: { type: 'none', target: '' },
-          linkLabel: 'See the menu',
-          link: { ...pageLink('home'), anchor: 'menu' }
-        }, { variant: { layout: 'rail', tone: 'muted' } }),
-        // 3. The menu, in full: ten things.
-        b.place('pricing.menu', { eyebrow: 'The menu', heading: 'Ten things, all cooked to order', lead: 'The same menu at every stop.', items: MENU, note: MENU_NOTE }, { anchor: 'menu' }),
-        // 4. The truck, in pictures: the truck itself, the flat-top and the hand-off. Each caption reads on its own.
+        // 2. The menu, in full: ten things.
+        b.place('pricing.menu', { eyebrow: 'The menu', heading: 'Ten things, all cooked to order', lead: 'The same menu at every stop.', items: MENU, note: MENU_NOTE }, { ...dark, anchor: 'menu' }),
+        // 3. The truck, in pictures: the flat-top, the hand-off and the truck itself. Each caption reads on its own.
         b.place('media.gallery', {
           eyebrow: 'The truck',
           heading: 'A look at the hatch',
           lead: 'From the grill to the picnic table.',
           images: [
-            { image: sampleImage('truck-street', 'A rust-red food truck with a cream awning beside two picnic tables at dusk'), caption: 'The truck, with picnic tables set out beside it', action: 'image' },
             { image: sampleImage('truck-grill', 'Charred vegetables and flatbreads cooking on a flat-top grill'), caption: 'Charred on the flat-top, to order', action: 'image' },
-            { image: sampleImage('truck-window', 'A wrapped flatbread being passed through the truck window'), caption: 'Wrapped hot and handed through the hatch', action: 'image' }
+            { image: sampleImage('truck-window', 'A wrapped flatbread being passed through the truck window'), caption: 'Wrapped hot and handed through the hatch', action: 'image' },
+            { image: sampleImage('truck-street', 'A rust-red food truck with a cream awning beside two picnic tables at dusk'), caption: 'The truck, with picnic tables set out beside it', action: 'image' }
           ]
-        }),
-        // 5. The private-event offer.
+        }, { variant: { layout: 'lead' } }),
+        // 4. The private-event offer.
         b.place('content.media', {
           eyebrow: 'Hire the truck',
           heading: 'Bring the truck to your party',
@@ -115,8 +102,8 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           linkLabel: 'Ask about an event',
           link: pageLink('event-catering')
         }, { variant: { layout: 'default', tone: 'muted' } }),
-        // 6. Contact: the page's one filled action, the header's being outlined as on the other kits.
-        b.place('cta.banner', { eyebrow: 'Say hello', heading: 'Questions before you come?', lead: 'Message us the morning of; we answer as soon as the truck is parked.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, dark)
+        // 5. Contact: the page's one filled action, the header's being outlined as on the other kits.
+        b.place('cta.banner', { eyebrow: 'Say hello', heading: 'Questions before you come?', lead: 'Message us the morning of; we answer as soon as the truck is parked.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' })
       ]),
       kitPage({ key: 'menu', title: 'Menu', route: '/menu/', description: 'The menu from the {siteName} truck, with prices.' }, (b) => [
         intro(b, { lead: 'Ten things, the same at every stop, each cooked to order.' }),
@@ -173,7 +160,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           lead: 'Start with the kind of event, the date and the place. This is an enquiry; nothing is booked until we have confirmed it with you.',
           fields: [
             field('Kind of event', 'event-type', 'select', { required: true, options: choices('Private party', 'Wedding or reception', 'Works lunch or launch', 'Something else'), group: 'The event' }),
-            field('Date', 'date', 'date', { required: true }),
+            field('Date', 'date', 'date', { required: true, minDate: 'today' }),
             field('Where is it?', 'location', 'text', { required: true, placeholder: 'A venue name or a town' }),
             field('Number of guests', 'guests', 'number', { required: true, minNumber: '10' }),
             field('Your name', 'name', 'text', { required: true, group: 'About you' }),
@@ -218,7 +205,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
             { image: sampleImage('truck-window', 'A wrapped flatbread being passed through the truck window'), caption: 'Wrapped hot and handed through the hatch', action: 'image' },
             { image: sampleImage('street-dish', 'A charred flatbread wrap in a paper tray'), caption: 'A flatbread and crisp potatoes', action: 'image' }
           ]
-        }, muted)
+        }, { variant: { tone: 'muted', layout: 'lead' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         intro(b, { lead: 'The quickest way to reach us is a message; we reply when the truck is parked.' }),

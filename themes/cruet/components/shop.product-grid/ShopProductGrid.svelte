@@ -211,8 +211,8 @@
 	/* design-lint-allow selector-weight: the runtime card's rules weigh two classes, so these repeat the class to match */
 	:where(.product-grid) :global(.shop-card__image.shop-card__image) {
 		aspect-ratio: 4 / 3;
-		padding: var(--so-space-2xs);
-		border: 1px solid var(--product-grid-edge);
+		padding: min(var(--so-space-2xs), var(--so-space-mat, var(--so-space-2xs)));
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--product-grid-edge);
 		border-radius: var(--so-radius-sm);
 		background-color: var(--product-grid-ground);
 	}

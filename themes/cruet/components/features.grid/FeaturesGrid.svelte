@@ -270,10 +270,11 @@
 	.features__figure {
 		inline-size: 100%;
 		margin-block-end: var(--so-space-md);
-		padding: var(--so-space-xs);
+		padding: var(--so-space-mat, var(--so-space-xs));
 		background: var(--so-color-surface);
-		border: 1px solid var(--so-color-border);
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--so-color-border);
 		border-radius: var(--so-radius-sm);
+		overflow: clip;
 	}
 	:where(.features--tone-inverse) .features__figure {
 		background: color-mix(in srgb, currentColor 6%, transparent);
@@ -401,6 +402,12 @@
 		}
 		:where(.features--layout-sticky-split .features__inner) > .features__grid {
 			grid-column: var(--features-line) / -1;
+		}
+	}
+	/* Four narrow columns on a desktop stand their pictures upright, so each keeps a size worth looking at. */
+	@media (min-width: 1024px) {
+		:where(.features--layout-four-columns .features__figure) :global(.features__image) {
+			aspect-ratio: 4 / 5;
 		}
 	}
 </style>

@@ -647,5 +647,69 @@
 				"target": "https://example.com/reserve"
 			}
 		}
+	},
+	"centered": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/lunch"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Dinner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dinner"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wine"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			],
+			"ctaLabel": "Reserve a table",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"showSearch": false,
+			"arrangement": "centered"
+		}
 	}
 }

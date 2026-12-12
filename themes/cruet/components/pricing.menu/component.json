@@ -464,6 +464,9 @@
 				},
 				"excerpt": {
 					"label": "Excerpt, with a picture"
+				},
+				"spread": {
+					"label": "Set menus side by side"
 				}
 			}
 		}

@@ -15,11 +15,11 @@
 
 	let {
 		eyebrow = 'From the bakery',
-		heading = 'Listen',
+		heading = 'A note from the baker',
 		headingLevel = 'h2',
-		lead = 'A short note from the baker about the loaf of the week. Press play, or read it below.',
+		lead = 'How the loaf of the week is made, read aloud or written out below.',
 		title = 'The loaf of the week',
-		artist = 'A note from the baker, read aloud',
+		artist = 'Mixing, resting and shaping',
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',

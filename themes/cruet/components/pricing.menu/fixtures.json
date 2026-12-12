@@ -700,5 +700,158 @@
 				}
 			}
 		}
+	},
+	"spread": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Three sample menus",
+			"lead": "",
+			"items": [
+				{
+					"id": "d0",
+					"category": "A summer garden table",
+					"name": "Flatbreads with whipped feta",
+					"price": "",
+					"description": "Made on the day.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "d1",
+					"category": "A summer garden table",
+					"name": "Slow-roasted lamb shoulder",
+					"price": "",
+					"description": "Made on the day.",
+					"tags": ""
+				},
+				{
+					"id": "d2",
+					"category": "A summer garden table",
+					"name": "Peach and almond tart",
+					"price": "",
+					"description": "Made on the day.",
+					"tags": ""
+				},
+				{
+					"id": "d3",
+					"category": "A working lunch",
+					"name": "Chickpea, spinach and lemon salad",
+					"price": "",
+					"description": "Made on the day.",
+					"tags": ""
+				},
+				{
+					"id": "d4",
+					"category": "A working lunch",
+					"name": "Seasonal fruit",
+					"price": "",
+					"description": "Made on the day.",
+					"tags": ""
+				},
+				{
+					"id": "d5",
+					"category": "A standing reception",
+					"name": "Smoked fish on rye",
+					"price": "",
+					"description": "Made on the day.",
+					"tags": ""
+				},
+				{
+					"id": "d6",
+					"category": "A standing reception",
+					"name": "Cheese board with seasonal preserves",
+					"price": "",
+					"description": "Made on the day.",
+					"tags": ""
+				},
+				{
+					"id": "d7",
+					"category": "A standing reception",
+					"name": "Small tarts and macarons",
+					"price": "",
+					"description": "Made on the day.",
+					"tags": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "spread"
+		}
+	},
+	"spread-inverse": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Three sample menus",
+			"lead": "",
+			"items": [
+				{
+					"id": "d0",
+					"category": "A summer garden table",
+					"name": "Flatbreads with whipped feta",
+					"price": "",
+					"description": "Made on the day.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "d1",
+					"category": "A summer garden table",
+					"name": "Slow-roasted lamb shoulder",
+					"price": "",
+					"description": "Made on the day.",
+					"tags": ""
+				},
+				{
+					"id": "d2",
+					"category": "A summer garden table",
+					"name": "Peach and almond tart",
+					"price": "",
+					"description": "Made on the day.",
+					"tags": ""
+				},
+				{
+					"id": "d3",
+					"category": "A working lunch",
+					"name": "Chickpea, spinach and lemon salad",
+					"price": "",
+					"description": "Made on the day.",
+					"tags": ""
+				},
+				{
+					"id": "d4",
+					"category": "A working lunch",
+					"name": "Seasonal fruit",
+					"price": "",
+					"description": "Made on the day.",
+					"tags": ""
+				},
+				{
+					"id": "d5",
+					"category": "A standing reception",
+					"name": "Smoked fish on rye",
+					"price": "",
+					"description": "Made on the day.",
+					"tags": ""
+				},
+				{
+					"id": "d6",
+					"category": "A standing reception",
+					"name": "Cheese board with seasonal preserves",
+					"price": "",
+					"description": "Made on the day.",
+					"tags": ""
+				},
+				{
+					"id": "d7",
+					"category": "A standing reception",
+					"name": "Small tarts and macarons",
+					"price": "",
+					"description": "Made on the day.",
+					"tags": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "spread",
+			"tone": "inverse"
+		}
 	}
 }

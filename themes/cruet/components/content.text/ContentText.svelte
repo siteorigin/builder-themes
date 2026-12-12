@@ -123,7 +123,7 @@
 		max-inline-size: var(--so-container-reading);
 	}
 
-	/* The reading column: 700px of DM Sans with Fraunces subheadings and a standfirst opening the text. */
+	/* The reading column: 700px of reading text with display-face subheadings and a standfirst opening the text. */
 	.text__body {
 		max-inline-size: var(--so-container-reading);
 		font-family: var(--so-text-body-family);

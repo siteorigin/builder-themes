@@ -124,6 +124,16 @@
 		transform: rotate(45deg);
 		background: var(--logos-mark);
 	}
+	/* On a phone the names are a list, one to a line, with no mark left hanging at a line's end. */
+	@media (max-width: 479.98px) {
+		.logos__row {
+			display: grid;
+			gap: var(--so-space-xs);
+		}
+		:where(.logos__item:not(:last-child))::after {
+			content: none;
+		}
+	}
 	.logos__wordmark {
 		color: var(--logos-name);
 		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));

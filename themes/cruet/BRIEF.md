@@ -15,26 +15,35 @@ designers; they edit prices, hours and stops, and never need to touch layout.
 
 ## Mood
 
-Welcoming, warm, a little tactile, quick to scan. Paper, ink and rust; the restraint of an editorial menu, not the
-costume of a rustic restaurant. No chalkboards, wood, script faces, gold-on-black or filters.
+Appetising, confident and quick to scan. The page opens the way a good menu does: one large line of type, one dish you
+want to eat, and what you need to act. The restraint of an editorial menu, not the costume of a rustic restaurant. No
+chalkboards, wood, script faces, gold-on-black or filters.
+
+## The signature: the opening and its strip
+
+Every page opens on a full ground of the look's own colour, from the header down (`color.opening` and its inks), set
+apart from the paper the rest of the page is printed on. A home page stacks a display heading against one large picture
+and closes on the **service strip**, a ruled band in the look's second colour (`color.service`) that carries two or
+three facts (hours, address, phone, or guests and distance) and the page's actions. Where the picture is a dish, its
+name runs to its price on a **dotted leader**, as it does in every menu below.
 
 ## Materials
 
-- **Faces.** Fraunces for the masthead, headings and menu type (weights 560/600, moderate; italics only for a short food
-  or origin note); DM Sans for reading, labels and buttons. DM Sans stands in for Source Sans 3 (not bundled), as the
-  package's fallback table and the specification both allow.
-- **Colour.** Cream paper `#FBF3E6`, warm ink `#3E2B23`, rust brand `#9E3D24` (the only button colour), muted brown
-  `#74584A`, paper-white panels `#FFFCF5`, tan alternate bands `#EFE1CE`, hairline tan `#D5BEA3`. A deep warm inverse
-  `#2B1C16` for the footer and the Evening Service variation. Olive is an ornament, never an action: `color.olive`
-  `#62744B` (a Cruet token, read with a fallback) for small marks, and a pale olive `color.accent` for labels on dark.
-- **Surfaces.** Flat paper. Panels are `color.surface` with a one-pixel tan hairline and a 2 to 6 px corner. No grain,
-  no texture, no shadow except on the one floating thing.
+- **Faces.** Source Sans 3 for reading, labels and buttons in every look. The display face belongs to the look: Fraunces
+  (Terracotta Kitchen, and at its heaviest in Neighbourhood Bakery), EB Garamond (Evening Service, Garden Party) and
+  Bricolage Grotesque (Street Corner).
+- **Colour.** A paper ground and warm ink, with one strong opening colour, one strip colour and one brand colour for
+  actions per look (see Variations). Dark bands are `color.inverse`. `color.olive` is an ornament for small marks, never
+  an action. The theme's own tokens are always read with a fallback to a core token.
+- **Surfaces.** Flat paper. Panels are `color.surface` with a one-pixel keyline just inside the edge, like a printed
+  card. No grain, no texture, and only a faint shadow under the menu sheet.
 - **Rules.** The signature: a **masthead rule** (a 2 px ink line over a 1 px hairline, like a printed masthead) under
   the header and over the page's key heads only (the hero, a page title, the menu, the visiting facts, the week's
   stops, the footer; ordinary section heads go without, so the rule keeps its weight), and **dotted hairlines** between menu rows and list entries.
-- **Shape.** Radii 2/4/6 px; buttons are modest rectangles (3 px), never pills. Type sets the personality.
-- **Imagery.** Natural-light food and place, 3:2 atmosphere and 4:3 detail crops, a small paper "mat" (a 1 px inner
-  border) rather than a frame. Never text over a busy dish; a solid backing when text must sit on a picture.
+- **Shape.** Corners belong to the look, from square to a few pixels; buttons are modest rectangles, never pills.
+- **Imagery.** Close, natural-light food and the hands that serve it. `space.mat` decides how a picture is framed: a paper
+  mat in Terracotta Kitchen and Evening Service, bare edges in the others. Galleries can lead with one large picture.
+  Never text over a busy dish; words stand on their own ground beside or below it.
 - **Motion.** 140 to 200 ms colour and fade transitions only. No parallax, no autoplay, no rotating offers, nothing
   animated on prices. Reduced motion and `so_editing` honoured.
 - **Voice.** Specific and warm: "See the lunch menu", "Find us this week", "Tell us about your event". No awards, "best
@@ -45,10 +54,10 @@ costume of a rustic restaurant. No chalkboards, wood, script faces, gold-on-blac
 | Finding | Decision |
 | --- | --- |
 | Responsive HTML text menus are the standard; PDF-only menus are the commonest failure. | Menus are text (`pricing.menu`), headed by anchored category chips; no menu is ever a picture. |
-| First screen answers what, where, when, how to act; a real food photo, a menu link and one reserve/order button. | Every kit's first screen has a menu route, one primary action and the visit facts (the visit strip). |
+| First screen answers what, where, when, how to act; a real food photo, a menu link and one reserve/order button. | Every kit's first screen has a menu route, one primary action and the visit facts (the service strip). |
 | Hours, address, click-to-call and directions belong at the top and in the footer, as text, with explicit "Closed". | `visit.strip` and the hours list carry address, today's supplied hours and a call or directions action as text; closed days are written out; no map is needed. |
 | Static sites cannot show "open now"; omit it rather than serve it stale. | No live badge; the timezone and an update note sit beside hours and stops. |
-| Designers are moving away from dotted leaders and right-aligned price columns (they invite price shopping). | The price follows the item name in the same row at the same size (a quiet end-aligned figure on a dotted hairline, no leader dots), and the item is read as one unit. |
+| Dotted leaders and right-aligned prices can invite price shopping, and are also what makes a menu read as a menu. | Leaders are used on purpose, as Cruet's signature; the column is kept narrow so name and price read as one unit, and a set menu carries no leader. |
 | Dietary labels must be text, not colour or icon alone. | Badges are visible words from the owner's Badges field; seed labels are plainly illustrative and never inferred. |
 | Sticky action bars must not hide content or focus (WCAG 2.4.11), targets 44 px. | No fixed bar. The header's one action and the strip's actions stay in flow; `scroll-margin` already clears the sticky header. |
 | Warm neutral paper, terracotta and olive read contemporary when tonal and restrained; avoid gold-on-black and rustic textures. | Palette above; no textures; Evening Service is a warm brown, not black and gold. |
@@ -78,17 +87,13 @@ owner has not supplied.
   the menu button is three rules (named Menu for screen readers only): on a food site a worded "Menu" button reads as
   the way to the dishes. The action is outlined and marked current on its own page, and its page stays out of the
   menus, so the header never offers the same page twice.
-- **hero**: `hero.split`, an unboxed masthead (one double rule across the composition, then eyebrow, display heading,
-  lead and two actions on the paper) beside a 3:2 picture on a paper mat, copy first on a phone; `hero.centered`, the name and the day's offer centred between rules with a note in italic; `hero.screenshot`,
-  re-imagined as a wide table picture under a centred masthead (no window chrome). Without a picture there is no
-  picture side and no empty mat: `hero.split`'s masthead takes the whole width (the heading larger over a full-width
-  double rule, the lead at the start, the actions and service note at the end), and `hero.screenshot`'s masthead
-  stands alone and closes on a double rule, its plate line and caption left out with the picture. `hero.split`'s
-  `masthead` layout is a restaurant's front page: the display heading across the whole width over the double rule, then
-  the lead, actions, service note and practical links (hours, a call) at the start and the picture inset at the end, in
-  the Copy width's columns; copy first on a phone.
-- **visit** (new, `visit.strip`): address, hours and the next action in three columns divided by dotted rules, directly
-  under the hero; a `stop` layout makes the date and place the headline for a truck.
+- **hero**: `hero.split` sets the copy beside a picture; its `masthead` layout is a restaurant's front page, the display
+  heading stacked against a tall dish with the dish's name and price under it. `hero.screenshot` is a wide picture under
+  a centred masthead, or above its words with the `picture-first` layout; `hero.centered` is the name and the day's offer
+  between rules. The first two take `facts`, which draw the service strip and move the actions into it. Without a
+  picture a hero keeps no empty side.
+- **visit** (new, `visit.strip`): address, hours and the next action in three columns divided by dotted rules, further down
+  the page, where the full week belongs; a `stop` layout makes the date and place the headline for a truck.
 - **intro**: a printed title: eyebrow, display title, double rule beneath, breadcrumb above.
 - **features / content**: dishes and products as open columns on dotted verticals, no cards (in a pictured set, an
   entry without a picture keeps its place with a paper panel and an olive diamond); alternating rows with 4:3
@@ -101,13 +106,14 @@ owner has not supplied.
   printer's ornament. An entry without a picture opens nothing; a gallery with nothing in it draws nothing.
 - **pricing**: `pricing.menu` is the menu: anchored category chips, category headings with a rule, item name, badges and
   price on one reading line, description beneath, two columns on wide screens; plans become set menus and packages.
-  Its `excerpt` layout is the menu on a home page: a few dishes from each menu as the menu prices them, the links into
+  Its `spread` layout sets several set menus side by side on one sheet, parted by upright rules.
+  Its `excerpt` layout is the menu on a home page, a keylined sheet of paper: a few dishes from each menu as the menu prices them, the links into
   each full menu between dotted hairlines under the head, the dishes at the reading measure and an optional 4:3 plate
   beside them (after them on a phone); without a plate, one centred card-width column.
 - **content.schedule**: dated rows (day, time, place) that turn into date and place cards on a phone; hours as a list.
   Its `masthead` layout is a truck's opening: a display heading with its supporting text beside it, the masthead
-  rule, then one line of the timetable per day (day, time, stop, street), tight enough that a usual week reads in one
-  screen at 390 and 1280; on a phone each day keeps its stop and time on one line, the street under them. Both layouts
+  rule, then one line of the timetable per day (day, time, stop, street), with an optional tall picture beside it and
+  the note and actions in the strip; on a phone each day keeps its stop and time on one line, the street under them. Both layouts
   follow the component's own width.
 - **faq**: question list on dotted hairlines in a heading rail, under one ink hairline (the double rule is for key
   heads only).
@@ -135,14 +141,32 @@ services, 5 pictures and 5 questions. Rolling Ember's home opens on its week (`c
 and `content.schedule` says "Schedule to be announced", with a way to ask, when it has no stops; `visit.strip`'s
 `stop` layout stays for a single next stop.
 
+The four openings differ in composition as well as colour, so no two read as one website:
+
+| Kit | Look | First screen | Below it |
+| --- | --- | --- | --- |
+| Juniper Table | Terracotta Kitchen | Cream; a three-line Fraunces heading and a priced dish beside a matted plate; tomato strip | The menu as a paper sheet beside the fish, story, hours, private room |
+| Morning Crumb | Neighbourhood Bakery | Gold; centred header and heading, the facts, then bread across the whole width | Four upright products, a small menu, the story, notes, the visit |
+| Gather Catering | Garden Party | Dark green; a full-width table first, the words under it | A ruled comparison of events, a lead gallery, a set menu on green, the steps |
+| Rolling Ember | Street Corner | Chilli red; the week's timetable beside the hatch; mustard strip | The whole menu on near-black, the grill, private hire, a red call to action |
+
+Gather Catering's menus page sets its three sample menus side by side (`pricing.menu`, `spread`).
+
 Every route is either a static kit page or a collection route, never both. No kit simulates a booking, order or
 confirmation: reservations and orders go to a real destination the owner connects; the forms are enquiries.
 
 ## Variations
 
-Terracotta Kitchen (default look), Evening Service (a warm deep-brown inverse for the whole shell and bands, ivory
-content), Neighbourhood Bakery (lighter cream, olive actions, smaller warm accents). Each keeps the same hierarchy and
-fonts and passes every contrast pair.
+| Look | Opening and strip | Display face | Pictures |
+| --- | --- | --- | --- |
+| Terracotta Kitchen (default) | cream, tomato strip | Fraunces | paper mat |
+| Evening Service | warm near-black, apricot actions | EB Garamond | dark mat |
+| Neighbourhood Bakery | gold, dark green actions | Fraunces, heavy | bare |
+| Garden Party | deep garden green, plum labels on paper | EB Garamond | bare, square |
+| Street Corner | chilli red, mustard strip | Bricolage Grotesque | bare |
+
+Every look sets token values only, keeps the hierarchy and passes every contrast pair. Each kit ships in a look of its
+own; Evening Service is there for any of them.
 
 ## Trends package (research overlay, December 2026)
 
@@ -206,3 +230,7 @@ one-way overlap contract still win where they conflict.
   (`labelLevel`) and open on one hairline there; collection entries open on Cruet's printed page title with a
   breadcrumb back to the index, and the kits' archives are ruled lists; closed days written into Rolling Ember's week;
   a phone and email beside every enquiry form; date fields draw their calendar in the field's own ink.
+- Openings redrawn, 2026-12-12: every page opens on its look's ground, the service strip, priced dishes on dotted leaders,
+  a look for each kit (Garden Party and Street Corner are new), Source Sans 3 for reading, four new pictures.
+- Every page and family, 2026-12-12: picture frames follow the look (`space.mat`), galleries lead with one picture,
+  set menus side by side, short form fields in pairs, the truck's menu straight after its week.

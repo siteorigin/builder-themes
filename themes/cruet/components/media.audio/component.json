@@ -33,7 +33,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Listen"
+			"default": "A note from the baker",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -70,7 +71,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A short note from the baker about the loaf of the week. Press play, or read it below.",
+			"default": "How the loaf of the week is made, read aloud or written out below.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -85,7 +86,7 @@
 		"artist": {
 			"type": "string",
 			"label": "Artist or subtitle",
-			"default": "A note from the baker, read aloud",
+			"default": "Mixing, resting and shaping",
 			"maxLength": 200,
 			"description": "Who made it, or a line about it, such as the show’s or the album’s name.",
 			"sampleDefault": true
@@ -106,7 +107,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Add the words of the recording here, so that anyone who cannot listen can read it instead."
+							"text": "We mix the dough in the afternoon with flour, water, salt and starter, then fold it a few times and leave it to rest overnight. In the morning we shape it by hand, let it stand again and bake it until the crust is dark."
 						}
 					]
 				}

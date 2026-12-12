@@ -431,6 +431,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "even",
+			"options": {
+				"even": {
+					"label": "Even rows"
+				},
+				"lead": {
+					"label": "Large first picture"
+				}
+			}
 		}
 	}
 }

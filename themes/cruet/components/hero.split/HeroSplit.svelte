@@ -54,6 +54,8 @@
 	const actioned = $derived(has(primaryLabel) || has(secondaryLabel));
 	/** With facts, the opening closes on the service strip, which takes the actions out of the copy. */
 	const stripped = $derived(has(facts));
+	/** A price in words rather than figures, or a long one, needs a line of its own on a phone. */
+	const wordedPrice = $derived(has(dishPrice) && (String(dishPrice).trim().length > 12 || !/\p{N}/u.test(String(dishPrice))));
 	const worded = $derived(headed || has(lead) || (actioned && !stripped) || has(note) || has(serviceLinks));
 </script>
 
@@ -111,7 +113,7 @@
 			<div class={['hero__content', so_o?.content]}>
 				{@render head()}
 				{#if has(dishName)}
-					<p class={['hero__dish', so_o?.dish]}>
+					<p class={['hero__dish', has(dishPrice) && 'hero__dish--priced', wordedPrice && 'hero__dish--worded', so_o?.dish]}>
 						<span data-so-text={so_text?.('dishName')} class="hero__dish-name">{dishName}</span>
 						{#if has(dishPrice)}<span data-so-text={so_text?.('dishPrice')} class="hero__dish-price">{dishPrice}</span>{/if}
 					</p>
@@ -435,11 +437,6 @@
 		}
 	}
 
-	/*
-	 * The service strip: the hours, the address and the page's actions as one ruled line that closes the opening. A band
-	 * in the theme's service colour (the brand colour on a theme without one), hung from the double rule drawn in its
-	 * own ink. Its buttons, links and focus rings take the colours of the band they sit on.
-	 */
 	/* The dish in the picture, set as the menu sets it. */
 	.hero__dish {
 		display: flex;
@@ -453,7 +450,16 @@
 		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
 		letter-spacing: var(--so-text-menu-item-tracking, var(--so-text-h3-tracking));
 	}
-	.hero__dish::before {
+	.hero__dish-name {
+		min-inline-size: 0;
+	}
+	/* With no picture the dish and its description keep to the start columns, under the heading's rule. */
+	@media (min-width: 1024px) {
+		.hero__dish:where(.hero--bare *) {
+			grid-column: 1 / var(--hero-bare-line);
+		}
+	}
+	.hero__dish--priced::before {
 		content: '';
 		order: 1;
 		flex: 1 1 1.5em;
@@ -465,12 +471,30 @@
 		white-space: nowrap;
 		font-variant-numeric: lining-nums tabular-nums;
 	}
+	/* A price in words ("Market price, ask your server") wraps at the end of the line, and goes under the dish on a phone. */
+	.hero__dish--worded :where(.hero__dish-price) {
+		flex: 0 1 auto;
+		max-inline-size: 45%;
+		white-space: normal;
+		text-align: end;
+	}
 	@media (max-width: 767.98px) {
+		.hero__dish--worded {
+			display: block;
+		}
+		.hero__dish--worded::before {
+			content: none;
+		}
+		.hero__dish--worded :where(.hero__dish-price) {
+			display: block;
+			max-inline-size: none;
+			text-align: start;
+		}
 		.hero__dish {
 			margin-block-start: var(--so-space-sm);
 			font-size: var(--so-text-menu-item-size, var(--so-text-lead-size));
 		}
-		.hero__dish::before {
+		.hero__dish--priced::before {
 			flex-basis: 0.75em;
 		}
 	}
@@ -479,6 +503,11 @@
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 	}
+	/*
+	 * The service strip: the hours, the address and the page's actions as one ruled line that closes the opening. A band
+	 * in the theme's service colour (the brand colour on a theme without one), hung from the double rule drawn in its
+	 * own ink. Its buttons, links and focus rings take the colours of the band they sit on.
+	 */
 	.hero__strip {
 		--strip-ink: var(--so-color-on-service, var(--so-color-on-brand));
 		--strip-ground: var(--so-color-service, var(--so-color-brand));
@@ -561,7 +590,7 @@
 			inline-size: auto;
 		}
 		:where(.hero__strip) .hero__facts {
-			gap: var(--so-space-xs);
+			gap: 0;
 		}
 		:where(.hero__strip) .hero__strip-inner {
 			gap: var(--so-space-md);
@@ -569,10 +598,21 @@
 		.hero__fact {
 			display: grid;
 			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-			align-items: start;
+			align-items: center;
 			column-gap: var(--so-space-md);
-			padding-block-start: var(--so-space-xs);
+			min-block-size: 44px;
 			border-block-start: 1px dotted color-mix(in srgb, currentColor 55%, transparent);
+		}
+		:where(.hero__fact) .hero__fact-label {
+			margin-block-end: 0;
+		}
+		/* Each linked fact is a row of its own height, so no two targets meet. */
+		:where(.hero__fact-text) :global(.hero__fact-link) {
+			display: flex;
+			align-items: center;
+			min-block-size: 44px;
+			padding-block: var(--so-space-2xs);
+			margin-block: 0;
 		}
 	}
 	@media (min-width: 768px) {

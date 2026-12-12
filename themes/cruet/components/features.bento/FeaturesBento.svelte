@@ -230,10 +230,11 @@
 	/* A paper mat: 3:2 for the feature, a small 4:3 thumbnail on each entry. */
 	.bento__figure,
 	.bento__thumb {
-		padding: var(--so-space-xs);
+		padding: var(--so-space-mat, var(--so-space-xs));
 		background: var(--so-color-surface);
-		border: 1px solid var(--so-color-border);
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--so-color-border);
 		border-radius: var(--so-radius-sm);
+		overflow: clip;
 	}
 	.bento__thumb {
 		grid-column: 2;
