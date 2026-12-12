@@ -29,7 +29,7 @@ const EMAIL = { type: 'email', target: 'hello@example.com' };
 const NO_LINK = { type: 'none', target: '' };
 
 /** The four services as the enquiry form offers them. */
-const SERVICE_NAMES = ['Search and content', 'Paid media', 'Email and lifecycle', 'Analytics and reporting set-up'];
+const SERVICE_NAMES = ['Search and content', 'Paid media', 'Email and lifecycle', 'Analytics'];
 const choice = (label: string, i: number) => ({ id: `choice-${i + 1}`, label, value: label });
 
 export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
@@ -160,7 +160,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
         b.place('team.grid', {
           eyebrow: 'The team',
           heading: 'Strategy, channels, numbers',
-          lead: 'Whoever takes your call runs the work.',
+          lead: 'Three people, and the same three do the work.',
           people: [
             { portrait: sampleImage('gm-person-2'), name: 'Daniel Okafor', role: 'Founder and strategist', bio: 'Ran marketing for owner-run businesses before starting {siteName}. Leads the discovery calls and writes the plans.', link: NO_LINK },
             { portrait: sampleImage('gm-person-1'), name: 'Priya Raman', role: 'Channel lead', bio: 'Plans and runs paid media and email. Keeps a list of every test and the reason it was run.', link: NO_LINK },
@@ -249,7 +249,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               heading: 'What people ask before they write',
               lead: 'If yours is not here, ask it on the call.',
               items: [
-                { question: 'Do you need logins to our accounts before we talk?', answer: [{ type: 'p', spans: [{ text: 'No. The call needs nothing from you. When work begins you add us as users to accounts you own; passwords never need to travel in an email or a form.' }] }] },
+                { question: 'Do you need logins to our accounts before we talk?', answer: [{ type: 'p', spans: [{ text: 'No. Last month’s numbers are enough for the call. When work begins you add us as users to accounts you own; passwords never need to travel in an email or a form.' }] }] },
                 { question: 'Will you promise results?', answer: [{ type: 'p', spans: [{ text: 'No, and be wary of anyone who does. We promise a written baseline, a plan with reasons, and reporting that includes what did not work.' }] }] },
                 { question: 'How is the work priced?', answer: [{ type: 'p', spans: [{ text: 'A monthly fee for the work, agreed after the discovery call and fixed for the quarter. Ad spend is separate, paid by you to the platforms and never marked up.' }] }] },
                 { question: 'How long is an engagement?', answer: [{ type: 'p', spans: [{ text: 'Plans are written for three months and reviewed monthly. You can stop at the end of any month.' }] }] },
@@ -270,7 +270,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           singularName: 'Service',
           route: '/services/',
           kind: 'structured',
-          description: 'Search and content, paid media, email and lifecycle, and analytics and reporting set-up from {siteName}.',
+          description: 'Search and content, paid media, email and lifecycle, and analytics from {siteName}.',
           fields: {
             channel: { type: 'string', label: 'Channel', default: '' },
             audience: { type: 'string', label: 'Who it is for', default: '' },
@@ -535,7 +535,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               shortName: 'Professional services',
               problem: 'Work arrives by recommendation, so it stops when a partner is away. The website describes the firm and does not answer the questions clients ask first.',
               firstMove: 'Write down the ten questions asked in every first meeting, and turn the answers into pages worth finding.',
-              services: 'Search and content, then analytics and reporting set-up so enquiries can be traced to a page.'
+              services: 'Search and content, then analytics so enquiries can be traced to a page.'
             },
             body: [
               '## What we usually find',
@@ -554,7 +554,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               shortName: 'Logistics',
               problem: 'Campaigns multiply faster than anyone can explain them, and what the adverts promise is not always what operations can deliver.',
               firstMove: 'Choose the one offer operations can keep, rebuild the account around it, and agree when each campaign gets turned off.',
-              services: 'Paid media, then analytics and reporting set-up.'
+              services: 'Paid media, then analytics.'
             },
             body: [
               '## What we usually find',

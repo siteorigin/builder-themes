@@ -305,7 +305,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             body: [
               '**Shoot days.** One day on one location is a different job from three days across a region.',
               '**Locations and permissions.** Public places, private premises and anywhere a permit is needed are quoted in the brief.',
-              '**Crew.** A director and a camera operator is one price; a producer on set, sound and a second camera is another.',
+              '**Crew.** The three of us is one price; a sound recordist, a gaffer and a second camera is another.',
               '**Music and licences.** Library music, a commissioned composer and archive footage are each quoted as their own line.',
               '**Versions.** Every extra aspect ratio, language or length is more edit time, so it is listed, not assumed.'
             ]
@@ -323,7 +323,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
                 },
                 {
                   question: 'What do you need from us at each stage?',
-                  answer: ['The five gates above list it. In short: a clear audience and sign-off at the brief, access at pre-production, a decision-maker on the shoot day, consolidated notes in post and a delivery destination at the end.']
+                  answer: ['The five gates above list it. In short: a clear audience and sign-off at the brief, access at planning, a decision-maker on the shoot day, consolidated notes in post and a delivery destination at the end.']
                 },
                 {
                   question: 'Who owns the finished film?',
@@ -584,7 +584,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               client: 'Tidewater Fish Co-op (fictional)',
               year: '2026',
               runtime: '30 s and 15 s',
-              studioRole: 'Production, camera and edit',
+              studioRole: 'Direction, production, camera and edit',
               deliverables: '16:9 spots with captions; 9:16 versions',
               synopsis: 'A harbour market at first light: ice, crates and the first customers of the day. Two spots, one shoot, built so the shorter one stands alone.',
               credits: credits('**Director:** Ines Duarte', '**Producer:** Kofi Mensah', '**Director of photography:** Lena Voss', '**Music:** library track, licensed for the stall and the cinema'),

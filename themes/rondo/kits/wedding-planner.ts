@@ -39,7 +39,7 @@ const FAQ = [
   {
     question: 'Do you only plan full weddings?',
     answer: answer(
-      'No. There are three packages, and the smallest hands you a finished plan and a planner on the day. We also plan suppers, civic ceremonies and elopements, down to a couple and two witnesses.'
+      'No. There are three packages, and the smallest takes the plan you have made and gives you a planner on the day. We also plan suppers, civic ceremonies and elopements, down to a couple and two witnesses.'
     )
   },
   {
@@ -579,7 +579,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
               setting: 'A grassy headland above a shingle beach',
               season: 'Spring',
               scope: 'Day coordination',
-              guestCount: 'Two guests and two witnesses',
+              guestCount: 'The couple and two witnesses',
               credits: '',
               exampleNote: 'Example celebration: fictional people and a fictional day.',
               portrait: sampleRef('gd-coast-portrait'),
@@ -611,7 +611,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
-        tagline: 'Wedding planning and design for suppers, city halls and headlands.',
+        tagline: 'Wedding planning and design for suppers, town halls and headlands.',
         copyright: '© {year} {siteName}.',
         contact: [
           { label: 'Enquire about your date', link: pageLink('enquire') },

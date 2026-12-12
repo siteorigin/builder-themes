@@ -85,7 +85,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             {
               icon: 'pen-tool',
               image: { assetId: null, alt: '' },
-              title: 'Identity, packaging and brand systems',
+              title: 'Identity and packaging',
               description: 'Marks, type and colour, and the rules for using them, drawn up so your team can keep them going without me.',
               linkLabel: 'What is included',
               link: pageLink('services')
@@ -358,7 +358,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
               'Type does the work. Each cover is one letterform from the series typeface in black, cropped so large that only its curves and counters are left, running off the edge so the trim size becomes part of the picture. Colour carries the series: each title gets its own ground (marsh green, bone, rust), and the same small blocks of cobalt and lime mark every book as Saltmarsh’s, so the three look right together on a table rather than only on their own.',
               'Inside, I kept the margins generous and the running heads small, because most of these books are read slowly, outdoors, with one hand. I also fixed a rule that the spine reads in the same direction on every title, so they stack on a shelf. Small decisions like that are the series.',
               '## What was made',
-              'Three paperback covers, an interior template with styles for essays, notes and captions, an embossing and spine specification for the printer, and a one-page guide that tells the press how to add the fourth book without me. All files were prepared for the printer, who proofed them with me.'
+              'Three paperback covers, an interior template with styles for essays, notes and captions, an embossing and spine specification for the printer, and a one-page guide that tells the press how to add the next book without me. All files were prepared for the printer, who proofed them with me.'
             ].join('\n\n')
           },
           {
@@ -385,7 +385,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
               '## The problem',
               'Tern & Co. blends and sells tea a few kilos at a time, mostly at markets and to a handful of independent shops. The packaging had been bought off the shelf and labelled by hand. They needed something that could be reproduced cheaply in short runs, that felt like one brand across tins, pouches and inserts, and that left room for new blends without a redesign.',
               '## Decisions',
-              'The mark is a stylised tern drawn from a few straight cuts, so it can be debossed, stamped or printed in one colour with no loss. Each blend gets its own colour on the same pale stock, with the name set in the same place every time, so a new flavour means changing an ink and a word.',
+              'The mark is a stylised tern drawn from a few straight cuts, so it can be debossed, stamped or printed in one colour with no loss. Each blend gets its own colours, with the mark and the name set in the same place every time, so a new flavour means changing an ink and a word.',
               'I kept each item to a few flat colours because short runs get expensive quickly, and I tested the mark at stamp size before anything else. The tissue and card inserts carry short, plain instructions for brewing rather than copy about the leaf.',
               '## What was made',
               'The bird mark and wordmark, deboss artwork for the tin lids, pouch labels, card inserts and tissue wrap for the first blends, a one-sheet colour and type guide, and print-ready files prepared to each supplier’s specification.'
@@ -407,7 +407,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
               scope: 'Research, user flows, wireframes, interface design, handoff notes',
               year: '2025',
               detailOne: sampleImage('ar-commonground-detail'),
-              detailOneCaption: 'Wireframing the rota screen on grid paper.',
+              detailOneCaption: 'Wireframing the map screen on grid paper.',
               detailTwo: sampleImage('ar-commonground-flow'),
               detailTwoCaption: 'The whole app as a user flow, laid out on cards and string.'
             },

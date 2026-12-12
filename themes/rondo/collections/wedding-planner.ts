@@ -152,8 +152,9 @@ const celebrations = collectionLayout(
       b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), flexGrow: 1, maxWidth: tok('container.reading') } }),
       rowCue(b, 'row-link', 'Read the celebration')
     ]);
-    // The cover, cropped tall: the place is what tells one celebration from another. Its portrait when it has no cover.
-    const tall = { width: 'fill', aspectRatio: '3 / 4', objectFit: 'cover' } as const;
+    // The cover, cropped tall (square on a phone, where it runs edge to edge and a taller crop would be soft): the place is
+    // what tells one celebration from another. Its portrait when it has no cover.
+    const tall = { base: { width: 'fill', aspectRatio: '3 / 4', objectFit: 'cover' }, phone: { aspectRatio: '1 / 1' } } as const;
     const picture = b.el('row-picture', 'div', { name: 'Picture', collapseEmpty: true }, [
       b.image('row-portrait', { $item: 'field.portrait' }, { name: 'Portrait', when: { $item: 'field.portrait' }, unless: { $item: 'cardImage' }, styles: tall }),
       b.image('row-image', { $item: 'cardImage' }, { name: 'Cover', when: { $item: 'cardImage' }, styles: tall })

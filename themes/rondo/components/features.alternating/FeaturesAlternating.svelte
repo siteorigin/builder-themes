@@ -35,6 +35,11 @@
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+	/**
+	 * The width each picture is asked for. Mixed stands every third picture, from the second, in a tall frame: a wide
+	 * picture cropped to it is drawn far wider than the frame on a phone, so the file asked for allows for the crop.
+	 */
+	const sizes = (index) => `(min-width: 1024px) 700px, (min-width: 768px) 100vw, ${variant_shape === 'mixed' && index % 3 === 1 ? '200vw' : '100vw'}`;
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -61,7 +66,7 @@
 			</div>
 		{/if}
 		<ul class={['alternating__rows', so_o?.rows]}>
-			{#each items as item (item.id)}
+			{#each items as item, index (item.id)}
 				{@const pictured = has(item.image) || so_editing === true}
 				<li class={['alternating__row', !pictured && 'alternating__row--bare', item.side === 'start' && 'alternating__row--frame-start', so_o?.row, so_oi?.[item.id]?.row]}>
 					<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
@@ -77,7 +82,7 @@
 					<figure class="alternating__frame">
 						<SoImage
 							image={item.image}
-							sizes="(min-width: 1024px) 700px, (min-width: 768px) 100vw, 100vw"
+							sizes={sizes(index)}
 							fallbackAlt=""
 							class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]}
 						/>

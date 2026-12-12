@@ -365,7 +365,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               approach: 'We took the fold of the paper bag as the mark: one geometric shape that can be stamped, printed or cut from card. The violet is the bilberry in Friday’s tart and the lime is the peel in its glaze: two loud colours on plain brown paper.',
               outcome: 'One shape, stamped by hand or printed on a box. The shop’s bags, cards and boxes now come from one short set of files.',
               detail: sampleImage('fs-kettle-detail'),
-              detailCaption: 'The fold closes the bag. The croissant is stamped by hand, and the counter card is brushed by whoever opens up.'
+              detailCaption: 'The double fold that closes the bag, and the mark drawn from it.'
             },
             body: [
               '## What the shop had',
@@ -373,7 +373,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               'Tomas spent a morning behind the counter before we wrote anything down. The staff already described the place in three words, warm, quick and a bit messy, and none of the three was visible from the pavement.',
               '## What we drew',
               'The bakers fold every bag the same way, a quick double crease that closes the top. That fold became the mark: an upright and two folded leaves, the shop’s initial, drawn to be read at the size of a thumbnail and cut from a single piece of card. It works as a stamp, a sticker, a sign and a die for the box.',
-              'The type is one sturdy grotesque in two weights. The colour comes from the counter: bilberry violet and lime on brown paper, with crust brown for the mark. The croissant stamp is cut by hand, so no two bags are quite the same.',
+              'The type is one sturdy grotesque in two weights. The colour comes from the counter: bilberry violet and lime on brown paper, with crust brown for the mark. Each bag, box and seal carries the same mark, and one quarter circle of colour at most.',
               '## What we handed over',
               'The shop got the mark in every format a printer or a stamp-maker asks for, a one-page guide to the palette and the type, and a set of price cards and bag templates the staff can print themselves. The guide is short enough to pin up next to the till.'
             ].join('\n\n')
@@ -392,7 +392,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               sector: 'Community health',
               year: '2026',
               brief: 'A new health co-operative, owned by its members, opening in a converted shop. It needed a look that did not feel like a clinic, and signs that work for people reading in a second language or in a hurry.',
-              approach: 'Three short sessions with staff and members came before any drawing, and every one ended in the same answer: stop shouting. A clear name on the door, a few pictograms drawn to be understood in half a second, one calm colour.',
+              approach: 'Three short sessions with staff and members came before any drawing, and every one ended in the same answer: stop shouting. A clear name on the door, a few pictograms drawn to be understood in half a second, a few flat colours.',
               detail: sampleImage('fs-marrow-detail'),
               detailCaption: 'Pictogram wayfinding signs along a corridor wall.'
             },
@@ -400,7 +400,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               '## Starting with the people who would use it',
               'Marrow is run by its members, so the first job was to ask them. Tomas held three short sessions, two with staff and one with members, in the empty shop before the fit-out began. We asked what they were nervous about when they walked into a health building. The same things came up each time: not knowing where to go, not understanding the form, and feeling like a number.',
               '## Plain, then warm',
-              'That list became the brief. The identity is built from one rounded wordmark and one soft green that appears on signs, cards and the door. Nothing is clinical white and nothing is cartoon. The leaflet, appointment card and entrance sign all use the same grid, so a person who has seen one can read the others.',
+              'That list became the brief. The identity is built from one mark of three overlapping circles and a few flat colours, teal, red and violet, that appear on signs, cards and the leaflet. Nothing is clinical white and nothing is cartoon. The leaflet, appointment card and entrance sign all use the same grid, so a person who has seen one can read the others.',
               'The wayfinding is a set of pictograms drawn on a heavy outline, each tested with members in the corridor itself. If someone had to stop and ask what a sign meant, we redrew it.',
               '## What we handed over',
               'The co-op received the identity, a pictogram set with the rules for adding new ones, and templates for leaflets and appointment cards that the front desk can edit and print. The rules for adding pictograms are one page, so the set can grow without us.'
@@ -458,7 +458,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               'Residents of Orchard Row meet the association in two places: the door of their home and the letters that arrive through it. Both had grown by accident. The door plates came from three different suppliers, and the letters from at least four different templates, each with its own idea of what a heading was.',
               '## One voice',
               'Tomas rewrote a sample of letters with the housing officers who sent them. The rule was simple: say what is being done, when, and who to call. Maya drew the typography around that rule, so the structure of a letter is the same whether it is about a repair or a rent review.',
-              'The door plate came last and set everything else. The row of houses and the number on a cream plate, in the same grotesque as the letters, so the home and the post it receives clearly belong together.',
+              'The door plate came first and set everything else. The row of houses and the number on a cream plate, in the same grotesque as the letters, so the home and the post it receives clearly belong together.',
               '## What we handed over',
               'The association has a short guidelines booklet, letter and newsletter templates its own team can edit, and a specification for the plates that any supplier can quote against. The annual report is laid out on the same grid, in the same two colours, and is considerably shorter than the one before.'
             ].join('\n\n')
