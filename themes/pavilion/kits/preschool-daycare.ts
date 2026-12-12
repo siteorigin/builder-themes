@@ -733,7 +733,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             title: 'What are the fees and opening hours?',
             publishedAt: demoDate(-28),
             draft: false,
-            values: { position: 3, answer: ['We explain fees and opening hours in full at a visit, with what is included. Phone or email if you would like them before you come.'] }
+            values: { position: 3, answer: ['We are open Monday to Friday, 8:00 to 18:00. We explain fees in full at a visit, with what is included. Phone or email if you would like them before you come.'] }
           },
           {
             title: 'Are there places available?',

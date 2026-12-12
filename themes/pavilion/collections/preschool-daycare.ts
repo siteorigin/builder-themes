@@ -63,7 +63,7 @@ export const PRESCHOOL_AGE_GROUP_LAYOUT = collectionLayout(
       {
         eyebrow: '',
         heading: 'Practical information',
-        lead: 'Hours, fees and group sizes are explained in full at a visit.',
+        lead: 'Fees and group sizes are explained in full at a visit.',
         items: { $entry: 'field.practical' },
         actionLabel: '',
         actionLink: NO_LINK

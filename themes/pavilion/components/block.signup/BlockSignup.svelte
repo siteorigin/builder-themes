@@ -659,6 +659,8 @@
 	}
 
 	.so-form__control {
+		/* A field jumped to, as the first wrong one is, stops below the header with its label in view. */
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 		display: block;
 		width: 100%;
 		min-width: 0;

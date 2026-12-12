@@ -213,7 +213,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             heading: 'What a lesson can look like',
             items: [
               { eyebrow: 'Working it out', title: 'Sketch the problem first', text: 'On paper or on a shared screen, we draw the problem before we solve it, so the learner can see why each step follows.', image: sampleImage('tutor-coach-tablet'), side: 'start', linkLabel: '', link: NO_LINK },
-              { eyebrow: 'Small groups', title: 'A table for a few learners', text: 'Small-group sessions bring together a few learners at a similar level, with time for each to talk through their thinking.', image: sampleImage('tutor-coach-table'), side: 'end', linkLabel: 'See the programmes', link: collectionLink('programmes') },
+              { eyebrow: 'Small groups', title: 'Time for each learner', text: 'Small-group sessions bring together a few learners at a similar level, with time for each to talk through their thinking.', image: sampleImage('tutor-coach-table'), side: 'end', linkLabel: 'See the programmes', link: collectionLink('programmes') },
               { eyebrow: 'Beyond the lesson', title: 'Reading and practice at home', text: 'Reading lists and short practice tasks are chosen with the learner, so that what happens between lessons is something they can do.', image: sampleImage('tutor-coach-shelf'), side: 'start', linkLabel: '', link: NO_LINK }
             ]
           },
@@ -311,6 +311,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             endpoint: '',
             accessKey: '',
             submitLabel: 'Send enquiry',
+            nextStep: 'Your message goes to Nadia, who replies by email.',
             privacyNotice: []
           },
           { variant: { tone: 'opening' } }
@@ -357,7 +358,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             publishedAt: demoDate(-120),
             draft: false,
             terms: { categories: ['maths'], levels: ['secondary'] },
-            excerpt: 'Secondary school learners, one-to-one. Rebuilding confidence with number and algebra, one step at a time.',
+            excerpt: 'Rebuilding confidence with number and algebra, one step at a time.',
             featuredImage: sampleRef('tutor-coach-maths'),
             body: 'For learners who feel they have lost the thread in maths. We go back to the last idea that was secure and rebuild from there, so that new topics have something to stand on. Lessons are planned around the learner’s own schoolwork where they are happy to bring it.',
             values: {
@@ -372,7 +373,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             publishedAt: demoDate(-100),
             draft: false,
             terms: { categories: ['english'], levels: ['primary'] },
-            excerpt: 'Primary school learners, in a small group. Reading together, talking about books and writing a little each week.',
+            excerpt: 'Reading together, talking about books and writing a little each week.',
             featuredImage: sampleRef('tutor-coach-shelf'),
             body: 'A small group of learners at a similar level, reading and writing together around a table. Books are chosen with the group, and writing is short, frequent and kind: the aim is to enjoy it enough to do it at home.',
             values: {
@@ -387,7 +388,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             publishedAt: demoDate(-80),
             draft: false,
             terms: { categories: ['study-skills'], levels: ['secondary', 'post-16'] },
-            excerpt: 'Secondary and sixth-form learners, online. Planning a week, taking notes and revising in a way that sticks.',
+            excerpt: 'Planning a week, taking notes and revising in a way that sticks.',
             featuredImage: sampleRef('tutor-coach-tablet'),
             body: 'Online sessions for learners who want to feel more in control of their work. We look at how the week is actually spent, then try planning, note-taking and revision methods until the learner finds a few that work for them. This programme builds habits; it does not promise any grade or result.',
             values: {
@@ -402,7 +403,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             publishedAt: demoDate(-60),
             draft: false,
             terms: { categories: ['maths', 'english'], levels: ['adult'] },
-            excerpt: 'Adult learners, one-to-one. Patient lessons for returning to study or refreshing everyday maths and English.',
+            excerpt: 'Patient lessons for returning to study or refreshing everyday maths and English.',
             featuredImage: sampleRef('tutor-coach-lesson'),
             body: 'For adults returning to study, preparing for a course or wanting to feel steadier with numbers and writing. Goals are the learner’s own, and so is the pace. There is no assumption about what you should already know.',
             values: {

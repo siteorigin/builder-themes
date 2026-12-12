@@ -60,6 +60,8 @@
 	/** A word too long for a narrow cell at the larger detail size, such as an email address. */
 	const LONG_WORD = /\S{22,}/;
 	const pictured = $derived(!!image?.src);
+	/* Every layout's picture runs the full width up to a small desktop, and the wide ones at every width. */
+	const pictureSizes = $derived(['stage', 'wide', 'bleed'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 60vw, 100vw');
 	/** A hero with nothing in it is left off the published page; the editor still shows it, to be filled. */
 	const shown = $derived(hasCopy || detailed || pictured || !!so_editing);
 </script>
@@ -107,7 +109,7 @@
 		{/if}
 		{#if pictured}
 			<figure class={['hero__figure', so_o?.figure]}>
-				<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes={pictureSizes} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 			</figure>
 		{/if}
 		{#if detailed}

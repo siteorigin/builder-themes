@@ -10,7 +10,7 @@ import { defaultItems } from '../defaults';
 import { APPLY_STEPS, JOIN_STEPS, NO_LINK, PEOPLE, START_STEPS, VOLUNTEER_STEPS, faq, planWords } from '../layouts/samples';
 
 const muted = { variant: { tone: 'muted' } };
-/** How a page ends above the dark footer: the closing call to action as a light band, edge to edge. */
+/** How a page ends above the dark footer: the closing call to action as a full-width band in the look's closing color. */
 const band = { variant: { layout: 'band' } };
 
 /** A closing band's buttons: one primary action to Contact, and no second one (a site without the page gets no button). */
@@ -159,7 +159,7 @@ export const PAVILION_PATTERNS: Pattern[] = [
   }),
 
   // Asking people to take part.
-  pattern({ id: 'volunteer-invitation', name: 'Volunteer invitation', description: 'How volunteering works in steps, then a closing call on a light band above the footer.', category: 'conversion', tags: ['volunteer', 'get involved', 'help', 'charity', 'community'] }, (b) => [
+  pattern({ id: 'volunteer-invitation', name: 'Volunteer invitation', description: 'How volunteering works in steps, then a closing call on a full-width band in the look’s closing color, above the footer.', category: 'conversion', tags: ['volunteer', 'get involved', 'help', 'charity', 'community'] }, (b) => [
     b.place('content.steps', { eyebrow: '', heading: 'How volunteering works', lead: '', steps: VOLUNTEER_STEPS }),
     b.place('cta.banner', closing({ heading: 'Ready to help?', lead: 'Tell us a little about yourself and when you are free.', primaryLabel: 'Ask about volunteering' }), band)
   ]),
@@ -179,7 +179,7 @@ export const PAVILION_PATTERNS: Pattern[] = [
     }),
     b.place('cta.banner', closing({ heading: 'Still have a question?', lead: 'Write to us and a person will reply.' }), band)
   ]),
-  pattern({ id: 'closing-call', name: 'Closing call to action', description: 'One calm closing call on a light band, edge to edge, to end a page above the footer.', category: 'conversion', tags: ['cta', 'banner', 'closing', 'get involved'] }, (b) => [
+  pattern({ id: 'closing-call', name: 'Closing call to action', description: 'One calm closing call on a full-width band in the look’s closing color, to end a page above the footer.', category: 'conversion', tags: ['cta', 'banner', 'closing', 'get involved'] }, (b) => [
     b.place('cta.banner', closing({ heading: 'Take the next step', lead: 'Ask a question, arrange a visit or tell us how you would like to help.' }), band)
   ]),
   pattern({ id: 'contact-and-form', name: 'Contact details and form', description: 'The ways to get in touch with where and when, then a contact form on a soft ground.', category: 'conversion', tags: ['contact', 'form', 'enquiry', 'find us'] }, (b) => [

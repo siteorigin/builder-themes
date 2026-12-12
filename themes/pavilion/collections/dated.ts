@@ -333,7 +333,8 @@ export function backBar(b: ContentBuilder, label: string, link: unknown): string
 /**
  * A card that turns on its own width: the picture over the words in a row of cards, beside them when the card has the
  * row to itself (a category with one entry). `picture` and `words` are the styles of its two halves; `CARD_ROW` the
- * grid, at most `across` to a row, that lets a lone card take the whole width.
+ * grid, at most `across` to a row, that lets a lone card take the whole width. The card is a
+ * query container: one with the row to itself sets its words together in the middle of their half, under a larger title.
  */
 export const CARD_ROW = (across: 2 | 3) =>
   `display: grid; grid-template-columns: repeat(auto-fit, minmax(max(min(100%, ${across === 2 ? '20rem' : '13rem'}), calc((100% - ${across - 1} * var(--so-space-lg)) / ${across})), 1fr)); gap: var(--so-space-lg)`;

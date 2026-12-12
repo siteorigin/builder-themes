@@ -21,7 +21,7 @@ import { APPLY_STEPS, JOIN_STEPS, NO_LINK, PEOPLE, SPEAKERS, START_STEPS, VOLUNT
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
 
 const muted = { variant: { tone: 'muted' } };
-/** How a page ends above the dark footer: the closing call to action as a light band, edge to edge. */
+/** How a page ends above the dark footer: the closing call to action as a full-width band in the look's closing color. */
 const band = { variant: { layout: 'band' } };
 
 /** The closing band's buttons: its natural page, and a second way to ask (a site without the page gets no button). */

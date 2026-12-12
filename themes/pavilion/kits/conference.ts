@@ -297,7 +297,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             secondaryLink: NO_LINK,
             dateLabel: 'Doors, both mornings',
             dateDay: '8:30',
-            dateTime: 'Sessions from 9:30',
+            dateTime: 'Sessions from 9:30 Thursday, 9:45 Friday',
             facts: [
             { label: 'Address', value: '12 Cedar Lane, Alder Bridge' },
             { label: 'Tram', value: 'Line 4 to Cedar Lane' }

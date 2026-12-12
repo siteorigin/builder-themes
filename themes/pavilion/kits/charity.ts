@@ -466,7 +466,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
               {
                 audience: 'Give money',
                 title: 'Donate',
-                description: 'Gifts pay for tools, seeds, ingredients and repair parts. The Donate page says how to give and where the money goes.',
+                description: 'Gifts pay for tools, seeds, ingredients, repair parts and the hire of the hall. The Donate page says how to give and where the money goes.',
                 linkLabel: 'How to give',
                 link: pageLink('donate')
               }
@@ -702,7 +702,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Ways to give',
             heading: 'How giving works here',
-            lead: 'Every gift pays for tools, seeds, ingredients and repair parts.',
+            lead: 'Gifts pay for tools, seeds, ingredients, repair parts and the hire of the hall.',
             items: [
               { label: 'How to give', value: 'Write or call, and we will tell you how to give and what your gift will pay for.', link: NO_LINK },
               { label: 'Other ways', value: NOT_SET, link: NO_LINK },

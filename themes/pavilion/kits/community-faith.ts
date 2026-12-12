@@ -550,7 +550,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
         b.place(
           'routes.audience',
           {
-            eyebrow: 'Every week',
+            eyebrow: 'Regular times',
             heading: 'A week at Cedar Hall',
             lead: '',
             items: [

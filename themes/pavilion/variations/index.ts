@@ -191,7 +191,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'quiet',
     name: 'Quiet',
-    description: 'Lavender: a soft violet-grey header and opening, ruled lists in place of panels, an indigo action, near-square 3px corners and slimmer Source Sans 3 headings.',
+    description: 'Lavender: a soft violet-grey header and opening, white panels with near-square 3px corners, an indigo action and slimmer Source Sans 3 headings.',
     tags: ['quiet', 'lavender', 'indigo', 'minimal', 'ruled', 'tutor', 'calm'],
     tokens: {
       'color.background': '#f6f6fb',

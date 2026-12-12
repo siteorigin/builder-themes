@@ -274,7 +274,7 @@ function card(b: ContentBuilder, id: string, opts: { ratio: string; moreLabel: s
   );
   const text = [
     b.text(`${id}-category`, 'p', item('categories'), { name: 'Category', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } } }),
-    b.text(`${id}-title`, 'h2', item('title'), { name: 'Title', styles: { base: { textStyle: tok('text.h3') } } })
+    b.text(`${id}-title`, 'h2', item('title'), { name: 'Title', styles: { base: { textStyle: tok('text.h3') }, 'cq-wide': { textStyle: tok('text.h2') } } })
   ];
   if (opts.showDate) {
     text.push(b.text(`${id}-date`, 'p', item('publishedAt'), { name: 'Date', datetime: item('publishedAt'), when: { $item: 'publishedAt' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') } } }));
@@ -284,13 +284,13 @@ function card(b: ContentBuilder, id: string, opts: { ratio: string; moreLabel: s
     ...(opts.facts ?? []).map((fact, at) =>
       b.text(`${id}-fact-${at}`, 'p', item(fact), { name: 'Detail', when: { $item: fact }, styles: { base: { textStyle: tok('text.small'), fontWeight: 650, ...(at ? {} : { marginBlockStart: tok('space.sm') }) } } })
     ),
-    b.text(`${id}-more`, 'p', opts.moreLabel, { name: 'Cue', styles: { base: { textStyle: tok('text.small'), color: tok('color.brand'), fontWeight: 650, marginBlockStart: 'auto', paddingBlockStart: tok('space.sm') } } })
+    b.text(`${id}-more`, 'p', opts.moreLabel, { name: 'Cue', styles: { base: { textStyle: tok('text.small'), color: tok('color.brand'), fontWeight: 650, marginBlockStart: 'auto', paddingBlockStart: tok('space.sm') }, 'cq-wide': { marginBlockStart: '0' } } })
   );
-  parts.push(b.el(`${id}-text`, 'div', { name: 'Card text', styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), customCss: TURNING_CARD.words } } }, text));
+  parts.push(b.el(`${id}-text`, 'div', { name: 'Card text', styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), customCss: TURNING_CARD.words }, 'cq-wide': { justify: 'center', gap: tok('space.sm'), paddingInline: tok('space.2xl') } } }, text));
   return b.el(id, 'article', {
     name: 'Entry',
     link: item('entryLink') as never,
-    styles: { base: { background: tok('color.surface'), border: tok('border.default'), radius: tok('radius.md'), overflow: 'hidden', height: '100%', customCss: TURNING_CARD.card } }
+    styles: { base: { background: tok('color.surface'), border: tok('border.default'), radius: tok('radius.md'), overflow: 'hidden', height: '100%', containerType: 'inline-size', customCss: TURNING_CARD.card } }
   }, parts);
 }
 

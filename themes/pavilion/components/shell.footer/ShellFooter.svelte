@@ -578,4 +578,15 @@
 			column-gap: var(--so-space-md);
 		}
 	}
+	/* A small desktop: the name and the contact panel take the whole row and the page links the next one, so the cells stay
+	   wide enough for an email address and a list for its longest page name. */
+	@media (min-width: 1024px) and (max-width: 1279.98px) {
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few)) .footer__lead:where(:has(> .footer__contact-panel)) {
+			grid-column: 1 / -1;
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__lead:has(> .footer__contact-panel)) + .footer__nav {
+			grid-column: 1 / -1;
+			grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+		}
+	}
 </style>
