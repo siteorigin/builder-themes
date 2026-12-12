@@ -9,6 +9,9 @@
  *   /services/                 Services index               collection `services` (structured), archive layout
  *   /services/<slug>/          Service (4 entries)          collection `services`, entry layout: wills, lasting
  *                                                           powers of attorney, trusts, estate administration
+ *   /planning-ahead/           Planning ahead               static page: the three documents and who to ask about each,
+ *                                                           reading the draft, when to look at a will again, what it
+ *                                                           costs, questions
  *   /after-a-death/            When someone has died        static page: the first days, what can wait, the months
  *                                                           of administration, questions, a way to talk
  *   /executors/                Executor services            static page: what an executor does, three ways we can
@@ -23,8 +26,8 @@
  *   /contact/                  Contact                      static page: the ledger, the form, the notice that it
  *                                                           makes no client relationship
  *
- * Linked from: the header (Services; When someone has died, with Executor services and Documents to gather under
- * it; Fixed fees; People; the action "Book a consultation"), the footer (grouped, plus Disclosures), Home (the two
+ * Linked from: the header (Planning ahead, with Documents to gather under it; When someone has died, with Executor
+ * services under it; Services; Fixed fees; People; the action "Book a consultation"), the footer (grouped, plus Disclosures), Home (the two
  * routes in the hero; the services and people lists are connected to their collections).
  *
  * Honest content: no client counts, years in practice, awards, testimonials or estate values. Fees are bracketed
@@ -53,6 +56,11 @@ const CONTACTS = [
   { label: 'Office hours', value: 'Monday to Friday, 9am to 5pm', link: { type: 'none', target: '' } }
 ];
 
+/** A service's entry ID, the two fields that name it, and a link to its page. */
+const serviceId = (slug: string) => `en_${slug.replace(/[^a-z0-9]/g, '')}`;
+const service = (slug: string) => ({ slug, entryId: serviceId(slug) });
+const serviceLink = (slug: string) => ({ type: 'entry', target: serviceId(slug) });
+
 /** A numbered stage of content.steps (its icon is not drawn in Tenure's design). */
 const step = (title: string, description: string, timing = '') => ({ icon: 'circle-check', title, timing, description });
 
@@ -60,7 +68,7 @@ const step = (title: string, description: string, timing = '') => ({ icon: 'circ
 /** Where each person's own work is explained, beside the button on their profile. */
 const WORK: Record<string, [string, LinkValue]> = {
   'catherine-ashby': ['What to bring for a will', pageLink('documents')],
-  'benedict-oyelaran': ['What it costs', pageLink('fees')],
+  'benedict-oyelaran': ['What to put in place now', pageLink('planning-ahead')],
   'hannah-lowe': ['Executor services', pageLink('executors')],
 };
 
@@ -94,7 +102,8 @@ function person(o: { name: string; slug: string; date: string; principal?: boole
   };
 }
 
-/** The estate administration half of the Fixed fees page. */
+/** The two halves of the Fixed fees page. */
+const PLANNING_FEES = { ...pageLink('fees'), anchor: 'planning-fees' };
 const ESTATE_FEES = { ...pageLink('fees'), anchor: 'estate-fees' };
 
 const consult = (heading: string, lead: string) => ({ eyebrow: '', heading, lead, primaryLabel: ACTION, primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null, contacts: CONTACTS });
@@ -117,7 +126,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           lead: '',
           image: sampleImage('wisteria-door'),
           routes: [
-            { label: 'I want to plan ahead', text: 'Wills, lasting powers of attorney and trusts', link: collectionLink('services') },
+            { label: 'I want to plan ahead', text: 'Wills, lasting powers of attorney and trusts', link: pageLink('planning-ahead') },
             { label: 'Someone has died', text: 'What needs doing first, and what can wait', link: pageLink('after-a-death') }
           ],
           primaryLabel: ACTION,
@@ -199,6 +208,66 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         // After the two routes, who will help; then how a will is made, and what is worth reading before a meeting.
         return [hero, people, will, services, doors, fees, begin];
       }),
+
+      kitPage({ key: 'planning-ahead', title: 'Planning ahead', route: '/planning-ahead/', description: 'Wills, lasting powers of attorney and trusts with {siteName}: what each is for, when to look at them again and what they cost.' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: 'Decide it now, while it is easy to talk about', lead: 'Who should have what, who would speak for you, and who would look after it all. Most people settle it in two meetings.', image: sampleImage('garden-bench') }, { variant: { tone: 'inverse', layout: 'split-start' } }),
+        b.place('features.grid', {
+          eyebrow: 'What you can put in place',
+          heading: 'Three documents, and the question each one answers',
+          lead: 'Many people need only the first two. We will say so if that is you.',
+          advisedByLabel: 'Ask',
+          items: [
+            { title: 'A will', description: 'Who receives what when you die, who sees to it, and who would bring up your children.', advisers: 'Catherine Ashby', portrait: sampleImage('p-catherine-ashby'), advisersLink: personLink('catherine-ashby'), linkLabel: '', link: serviceLink('wills') },
+            { title: 'A lasting power of attorney', description: 'Who would deal with your money, or your care, if one day you could not decide for yourself.', advisers: 'Hannah Lowe', portrait: sampleImage('p-hannah-lowe'), advisersLink: personLink('hannah-lowe'), linkLabel: '', link: serviceLink('lasting-powers-of-attorney') },
+            { title: 'A trust', description: 'How to set something aside for a person who is too young, or not able, to look after it alone.', advisers: 'Benedict Oyelaran', portrait: sampleImage('p-benedict-oyelaran'), advisersLink: personLink('benedict-oyelaran'), linkLabel: '', link: serviceLink('trusts') }
+          ]
+        }, { variant: { layout: 'ledger' } }),
+        b.place('content.media', {
+          eyebrow: 'Between the two meetings',
+          heading: 'Read it at home, as slowly as you like',
+          body: ['The draft comes with a letter in ordinary words. Change whatever you want to change; we meet again only when it says what you mean.'],
+          points: [],
+          image: sampleImage('reading-corner'),
+          actionLabel: '',
+          linkLabel: 'What to bring to the first meeting',
+          link: { ...pageLink('documents'), anchor: 'planning-ahead' }
+        }, { variant: { layout: 'plaque' } }),
+        b.place('content.steps', {
+          eyebrow: 'If you already have a will',
+          heading: 'When to take it out and read it again',
+          lead: '',
+          steps: [
+            step('You marry, or part', 'Either can change what your will does, or undo it.'),
+            step('A child is born', 'Name who would look after them, and who would look after the money.'),
+            step('You buy, sell or inherit', 'A gift of a house you no longer own gives nobody anything.'),
+            step('Someone you named has died', 'An executor, an attorney or a person you meant to provide for.')
+          ],
+          actionLabel: '',
+          actionLink: null
+        }, { variant: { tone: 'muted', numbering: 'plain' } }),
+        b.place('stats.row', {
+          eyebrow: '',
+          heading: 'What it costs',
+          lead: '',
+          items: [
+            { value: '£450', unit: '', label: 'for one person’s will, drafted, explained and signed', context: '', link: PLANNING_FEES, linkLabel: 'What a will includes' },
+            { value: '£700', unit: '', label: 'for a couple’s two wills, made together', context: '', link: PLANNING_FEES, linkLabel: 'What two wills include' },
+            { value: '£400', unit: '', label: 'for each lasting power of attorney, plus the fee to register it', context: '', link: PLANNING_FEES, linkLabel: 'What a power includes' }
+          ],
+          note: 'The amounts are examples.'
+        }, { variant: { tone: 'default', layout: 'three-columns' } }),
+        b.place('faq.list', {
+          eyebrow: 'Questions',
+          heading: 'What people ask before they begin',
+          lead: 'If yours is not here, call us. We are glad to answer it.',
+          items: [
+            { question: 'What happens if I never make a will?', answer: 'The law decides who inherits, in a fixed order. Someone you live with but have not married may receive nothing.' },
+            { question: 'Can my children come to the meeting?', answer: 'They can come with you. We will also want some time with you alone, so that what we write down is yours.' },
+            { question: 'Am I too young to choose an attorney?', answer: 'No. It can only be made while you are able to make it, and nobody knows how long that will be. You can change it later.' }
+          ]
+        }, muted),
+        b.place('cta.banner', { ...consult('Ask Catherine where to start', 'She will tell you in one call which of these you need, what each would cost, and what can wait.'), primaryLabel: 'Write to Catherine', primaryLink: { type: 'email', target: 'catherine@ashbyestates.example' }, secondaryLabel: ACTION, secondaryLink: pageLink('contact'), portrait: sampleImage('p-catherine-ashby') }, closing)
+      ]),
 
       kitPage({ key: 'after-a-death', title: 'When someone has died', route: '/after-a-death/', description: 'What to do in the first days after a death, what can wait, and how {siteName} helps families settle an estate.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'There is no need to do everything at once', lead: 'This page sets out the few things that matter in the first days, and what can wait until you are ready. Call us whenever you would like to talk it through.', image: sampleImage('valley-oak') }, { variant: { layout: 'panorama' } }),
@@ -504,7 +573,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         entries: [
           {
             title: 'Wills',
-            slug: 'wills',
+            ...service('wills'),
             draft: false,
             publishedAt: '2026-09-01',
             excerpt: 'A will drafted so clearly that the people you leave know exactly what you wanted.',
@@ -529,7 +598,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           },
           {
             title: 'Lasting powers of attorney',
-            slug: 'lasting-powers-of-attorney',
+            ...service('lasting-powers-of-attorney'),
             draft: false,
             publishedAt: '2026-09-02',
             excerpt: 'Choosing who would make decisions for you if one day you could not, while you can still choose.',
@@ -550,7 +619,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           },
           {
             title: 'Trusts',
-            slug: 'trusts',
+            ...service('trusts'),
             draft: false,
             publishedAt: '2026-09-03',
             excerpt: 'Setting money or property aside for someone, with rules about how and when they receive it.',
@@ -599,10 +668,11 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
     header: (b) =>
       header(b, {
         links: [
-          { label: 'Services', link: collectionLink('services') },
+          { label: 'Planning ahead', link: pageLink('planning-ahead') },
+          { label: 'Documents to gather', link: pageLink('documents'), sub: true },
           { label: 'When someone has died', link: pageLink('after-a-death') },
           { label: 'Executor services', link: pageLink('executors'), sub: true },
-          { label: 'Documents to gather', link: pageLink('documents'), sub: true },
+          { label: 'Services', link: collectionLink('services') },
           { label: 'Fixed fees', link: pageLink('fees') },
           { label: 'People', link: collectionLink('people') }
         ],
@@ -616,7 +686,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         tagline: 'Wills, lasting powers of attorney, trusts and estate administration, with fees agreed in advance.',
         disclosure: `${EXAMPLE_NOTICE} The information on this site is general information, not legal advice.`,
         columns: [
-          ['Planning ahead', [{ label: 'Services', link: collectionLink('services') }, { label: 'Documents to gather', link: pageLink('documents') }, { label: 'Fixed fees', link: pageLink('fees') }]],
+          ['Planning ahead', [{ label: 'Where to start', link: pageLink('planning-ahead') }, { label: 'Services', link: collectionLink('services') }, { label: 'Documents to gather', link: pageLink('documents') }, { label: 'Fixed fees', link: pageLink('fees') }]],
           ['After a death', [{ label: 'When someone has died', link: pageLink('after-a-death') }, { label: 'Executor services', link: pageLink('executors') }, { label: 'People', link: collectionLink('people') }, { label: 'Contact', link: pageLink('contact') }]]
         ],
         phone: PHONE,
