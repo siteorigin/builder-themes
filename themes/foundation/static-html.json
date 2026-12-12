@@ -171,8 +171,8 @@
 	},
 	"shell.footer": {
 		"check": "static",
-		"shipped": "6a4b4b269b1cab0c233d1453722e16f273e80ec1db5cc59fd44fd79d37848be3",
-		"unmarked": "b1a5d07b211448a1cd04fb0338bb7c140a461c6860da064e1aa5defe18ef16f7"
+		"shipped": "e1e83a552410a3c7777d5ba66effff63bd4c5cff10a8f50a2d38b64b4e518736",
+		"unmarked": "1a62b327e9b2fc44ca03757f6cfd0b1a3811d574ed72ce68cb9d164d76a1f5b9"
 	},
 	"shell.header": {
 		"check": "header",

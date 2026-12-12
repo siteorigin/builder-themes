@@ -306,6 +306,16 @@
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
 	}
+	/* The contact column is as wide as its longest word, up to a limit from tablet up, so an ordinary email address is
+	   never cut in two; only one longer than the limit, or than a phone, breaks. */
+	@media (min-width: 768px) {
+		.footer__contact {
+			max-width: 18rem;
+		}
+	}
+	:where(.footer__contact) .footer__list {
+		overflow-wrap: break-word;
+	}
 	:where(.footer--layout-minimal) .footer__list {
 		flex-direction: row;
 		flex-wrap: wrap;
@@ -380,6 +390,11 @@
 			min-width: 44px;
 			min-height: 44px;
 		}
+		/* A block rather than a flex box, in which a long address could not break. */
+		:where(.footer__contact) :global(.footer__link) {
+			display: block;
+			padding-block: calc((44px - 1lh) / 2);
+		}
 	}
 
 	/* Below desktop each link is a full touch target, and the rows of links start at the left. */
@@ -389,6 +404,9 @@
 			align-items: center;
 			min-width: 44px;
 			padding-block: var(--so-space-sm);
+		}
+		:where(.footer__contact) :global(.footer__link) {
+			display: block;
 		}
 		:where(.footer__legal, .footer--layout-minimal .footer__list) :global(.footer__link) {
 			justify-content: center;
@@ -452,13 +470,13 @@
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		/* Several columns of links take three to a row under the brand: two or four when there are that many groups. */
 		:where(.footer--columns) .footer__top {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(min-content, 1fr);
 		}
 		:where(.footer--groups-2) .footer__top {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		:where(.footer--groups-4) .footer__top {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(min-content, 1fr);
 		}
 		.footer__bottom {
 			flex-wrap: wrap;
@@ -469,17 +487,22 @@
 	}
 
 	@media (min-width: 1024px) {
+		/* One row: the brand, then each group in a column of its own, at least as wide as its longest word. */
 		.footer__top {
-			grid-template-columns: minmax(0, 2.2fr) repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+			grid-template-columns: minmax(0, 2.2fr);
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(min-content, 1fr);
 			column-gap: var(--so-space-2xl);
 		}
-		/* The brand, four columns of links and the contact details fit one row from the narrowest desktop up. */
 		:where(.footer--columns) .footer__top {
-			grid-template-columns: minmax(0, 1.8fr) repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+			grid-template-columns: minmax(0, 1.8fr);
 			column-gap: var(--so-space-xl);
 		}
 		.footer__brand {
 			grid-column: auto;
+		}
+		.footer__group {
+			min-width: 8rem;
 		}
 		/* The columns' headings stand level with the name's first line. */
 		.footer__group {
@@ -504,6 +527,17 @@
 		:where(.footer--layout-minimal) .footer__explore {
 			flex: 1 1 0;
 			min-width: 16rem;
+		}
+	}
+
+	/* Four columns of links and the contact details leave the brand no room on a small laptop: it keeps the first row. */
+	@media (min-width: 1024px) and (max-width: 1279.98px) {
+		:where(.footer--groups-5) .footer__top {
+			grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(min-content, 1fr);
+			grid-auto-flow: row;
+		}
+		:where(.footer--groups-5) .footer__brand {
+			grid-column: 1 / -1;
 		}
 	}
 

@@ -40,6 +40,8 @@
 	const sizes = $derived(
 		paired || trio ? '(min-width: 1024px) 700px, (min-width: 768px) 60vw, 100vw' : '(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw'
 	);
+	/** The large picture of three stands taller than it is wide, so a wide photo in it is cropped from a wider copy. */
+	const leadSizes = '(min-width: 1024px) 1200px, 110vw';
 </script>
 
 {#if hasIntro || shown.length || notes.length}
@@ -65,7 +67,7 @@
 										<div class="gallery__frame">
 											<SoImage
 												image={item.action === 'image' ? thumbnail(item.image) : item.image}
-												{sizes}
+												sizes={trio && item === shown[0] ? leadSizes : sizes}
 												class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
 												data-appear={imageEntrance === 'settle' ? 'settle' : undefined}
 												data-appear-stagger={imageEntrance === 'settle' ? `${uid} ${item.id}` : undefined}
