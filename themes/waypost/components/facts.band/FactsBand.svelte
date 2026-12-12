@@ -3,7 +3,8 @@
 	 * Facts band: a ruled row of labelled facts about a place, label over value, such as the number of rooms, the check-in
 	 * time, the setting and how people arrive. The facts are separated by hairlines, in one row from desktop up and in
 	 * two columns on a tablet and a phone. A fact with no label or no value is left out, and with none left the band
-	 * is not drawn. The overlap layout lifts the band onto the lower edge of the section above it, as a white panel.
+	 * is not drawn. The overlap layout joins the band to the title panel of the panorama above it, on the same ground, so the two
+	 * read as one panel.
 	 * The icon is optional and decorative; the label and the value carry the meaning.
 	 */
 	import { has } from '../runtime/util.js';
@@ -149,31 +150,32 @@
 		color: var(--facts-muted);
 	}
 
-	/* Overlap: the band is a white panel that rises onto the lower edge of the section above, ruled the same way inside.
-	   It continues the panorama's lifted title panel, so the two read as one panel with one shadow: the band's shadow
-	   falls to its sides and foot only, never up across the panel it meets. */
+	/* Overlap: the band continues the panorama's title panel: the same ground, from edge to edge on a phone and as wide
+	   as the content from a tablet up, joined to the panel with no gap and ruled from it. */
 	.facts:where(.facts--layout-overlap) {
 		position: relative;
 		z-index: 1;
 		margin-block-start: calc(-1 * var(--so-space-section));
-		padding-block: 0;
+		padding: 0;
 		background: transparent;
 	}
-	:where(.facts--layout-overlap) .facts__inner {
-		padding: var(--so-space-lg) var(--so-space-xl) var(--so-space-md);
-		background: var(--facts-ground);
-		border-block-start: 1px solid var(--facts-line);
-		box-shadow: var(--so-shadow-md);
-		clip-path: inset(0 -4rem -4rem -4rem);
+	.facts:where(.facts--layout-overlap.facts--tone-default) {
+		--facts-ground: var(--so-color-panel, var(--so-color-surface));
+		--facts-ink: var(--so-color-panel-text, var(--so-color-text));
+		--facts-muted: var(--so-color-panel-muted, var(--so-color-muted));
+		--facts-line: color-mix(in srgb, currentColor 24%, transparent);
 	}
-	:where(.facts--layout-overlap.facts--tone-default) .facts__inner {
-		--facts-ground: var(--so-color-surface);
+	/* Under a panorama whose panel runs from edge to edge, there is nothing to rise over: the band follows it at full width. */
+	:where(:global(.hero--layout-panel-below, .hero--layout-sequence)) + .facts:where(.facts--layout-overlap) {
+		margin-block-start: 0;
+		background: var(--facts-ground);
+	}
+	:where(.facts--layout-overlap) .facts__inner {
+		padding: 0 var(--so-container-gutter) var(--so-space-sm);
+		background: var(--facts-ground);
 	}
 	:where(.facts--layout-overlap) .facts__list {
 		border-block-end: 0;
-	}
-	:where(.facts--layout-overlap) .facts__item:where(:nth-child(-n + 2)) {
-		border-block-start: 0;
 	}
 
 	/* On a phone the facts are read in a scroll, close under the place they describe: the band and its rows tighten so
@@ -185,25 +187,20 @@
 		.facts__item {
 			padding-block: var(--so-space-sm);
 		}
-		:where(.facts--layout-overlap) .facts__inner {
-			padding: var(--so-space-md) var(--so-space-lg) var(--so-space-sm);
-		}
 	}
 
-	/* From a tablet up the lifted band keeps the column of the panorama's lifted title panel: from the start of the
-	   content width to the panel's end, which stops short of the picture's end (the picture breaks out 120px each way
-	   past the content width), so the panel and the band share both edges and their text starts on one line. */
 	@media (min-width: 768px) {
 		.facts__value {
 			font-size: var(--so-text-h3-size);
 		}
 		.facts:where(.facts--layout-overlap) {
-			--facts-frame: min(100%, calc(var(--so-container-content) + 240px));
+			padding-inline: var(--so-container-gutter);
 		}
 		:where(.facts--layout-overlap) .facts__inner {
-			width: min(calc(var(--facts-frame) - 4rem), 60rem);
-			max-width: none;
-			margin-inline: max(0px, calc((100% - var(--so-container-content)) / 2)) 0;
+			padding: 0 var(--so-space-panel-inset, var(--so-space-xl)) var(--so-space-md);
+		}
+		:where(:global(.hero--layout-panel-below, .hero--layout-sequence)) + :where(.facts--layout-overlap) .facts__inner {
+			padding-inline: 0;
 		}
 	}
 
@@ -231,22 +228,8 @@
 		.facts__item:where(:last-child:nth-child(odd)) {
 			grid-column: auto;
 		}
-		/* The lifted band keeps no padding of its own at any width, so it always meets the title panel's lower edge and
-		   the next section keeps its own full padding below it (the base styles never join a section to it). */
 		.facts:where(.facts--layout-overlap) {
 			padding-block: 0;
-		}
-		/* From a desktop up the lifted band and the panel above it span the content width, so they end where the
-		   sections below them do. */
-		:where(.facts--layout-overlap) .facts__inner {
-			width: min(100%, var(--so-container-content));
-			padding-inline: var(--so-space-2xl);
-		}
-		:where(.facts--layout-overlap) .facts__list {
-			border-block-start: 0;
-		}
-		:where(.facts--layout-overlap) .facts__item:where(:nth-child(-n + 2)) {
-			border-block-start: 0;
 		}
 	}
 </style>

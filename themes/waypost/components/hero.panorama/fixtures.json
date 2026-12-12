@@ -17,7 +17,7 @@
 			"note": "Request availability on the next page. A request is not a confirmed booking.",
 			"image": {
 				"assetId": "@media:alder-hero",
-				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
 			}
 		}
 	},
@@ -33,7 +33,7 @@
 			},
 			"image": {
 				"assetId": "@media:alder-hero",
-				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
 			}
 		},
 		"variants": {
@@ -53,7 +53,7 @@
 			},
 			"image": {
 				"assetId": "@media:ot-hero",
-				"alt": "Walkers on a headland path above a wide estuary in early light"
+				"alt": "Two walkers on a headland path above the sea"
 			}
 		},
 		"variants": {
@@ -72,7 +72,7 @@
 			},
 			"image": {
 				"assetId": "@media:alder-hero",
-				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
 			},
 			"image2": {
 				"assetId": "@media:alder-garden",
@@ -90,7 +90,7 @@
 			"lead": "A long stone house, a walled garden and the river at the bottom of the lane.",
 			"image": {
 				"assetId": "@media:alder-hero",
-				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
 			}
 		},
 		"variants": {
@@ -109,7 +109,7 @@
 			},
 			"image": {
 				"assetId": "@media:alder-hero",
-				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
 			}
 		}
 	},
@@ -125,7 +125,7 @@
 			},
 			"image": {
 				"assetId": "@media:alder-hero",
-				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
 			}
 		},
 		"variants": {
@@ -263,7 +263,7 @@
 			"note": "الطلب ليس حجزًا مؤكدًا.",
 			"image": {
 				"assetId": "@media:alder-hero",
-				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
 			}
 		}
 	},
@@ -285,7 +285,7 @@
 			"note": "Request availability on the next page. A request is not a confirmed booking.",
 			"image": {
 				"assetId": "@media:alder-hero",
-				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
 			}
 		},
 		"variants": {
@@ -347,7 +347,7 @@
 			"note": "Request availability on the next page. A request is not a confirmed booking.",
 			"image": {
 				"assetId": "@media:alder-hero",
-				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
 			}
 		},
 		"variants": {
@@ -410,7 +410,7 @@
 			"note": "Request availability on the next page. A request is not a confirmed booking.",
 			"image": {
 				"assetId": "@media:alder-hero",
-				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
 			}
 		},
 		"after": [
@@ -977,7 +977,7 @@
 			"note": "",
 			"image": {
 				"assetId": "@media:alder-hero",
-				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
 			}
 		},
 		"variants": {
@@ -1148,6 +1148,75 @@
 			"caption": "",
 			"facts": [],
 			"routes": []
+		}
+	},
+	"homes": {
+		"props": {
+			"eyebrow": "Estate agents for the harbour, the hill and the village",
+			"heading": "Homes by the harbour and hill",
+			"lead": "We sell a few homes at a time, and know the street each one stands on.",
+			"primaryLabel": "See the properties",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/properties"
+			},
+			"secondaryLabel": "Ask for a valuation",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/sell"
+			},
+			"image": {
+				"assetId": "@media:hh-hero",
+				"alt": "A cobbled street running down to a harbour"
+			},
+			"routesLabel": "",
+			"routes": [
+				{
+					"id": "r1",
+					"label": "Quay Cottage",
+					"text": "Harbour · 2 bedrooms",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": "Quay Cottage from the quay"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quay-cottage"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "Hillside Villa with the long garden",
+					"text": "Hill · 4 bedrooms",
+					"image": {
+						"assetId": "@media:hh-p2-1",
+						"alt": "Hillside Villa from the drive"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hillside-villa"
+					}
+				},
+				{
+					"id": "r3",
+					"label": "Mill House",
+					"text": "Village · 5 bedrooms",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/mill-house"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "homes"
 		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "hero.panorama",
 	"contractVersion": 1,
 	"name": "Panorama hero",
-	"description": "A location-led opening: a wide picture of the place with a solid title panel, so the title never sits on the photograph. It can carry the facts that decide a visit and a few routes in (buying and selling, or the tours on offer), so the place, the facts and the next step share the first screen. Six layouts: the panel over the picture's corner, joined under it, beside two pictures, beside the picture, with the routes as a rail, or as a drawing sheet with the facts in a column. For hotels, rentals, tours, estate agents and developments. With no picture it shows quiet contour lines.",
+	"description": "A location-led opening: a wide picture of the place meeting a solid title panel that steps up over its edge, so the title never sits on the photograph. It can carry the facts that decide a visit and a few routes in (tours on offer, homes for sale), so the place, the facts and the next step share the first screen. Seven layouts: the panel stepped onto the picture's foot, standing on it, beside it, with the routes as a full-height column, with homes cut into the panorama, as a drawing sheet, or with a second picture. For hotels, rentals, tours, estate agents and developments. With no picture it shows quiet contour lines.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -118,7 +118,7 @@
 				"alt": "Alder House, a long stone house beside the river at dusk"
 			},
 			"group": "Media",
-			"description": "A wide picture of the place. It shows at 2:1 on tablet and desktop and at 16:10 on a phone. With none, quiet contour lines show instead."
+			"description": "A wide picture of the place, with its subject clear of the lower start corner, where the title panel steps over it. With none, quiet contour lines show instead."
 		},
 		"image2": {
 			"type": "image",
@@ -190,7 +190,7 @@
 					"default": "Route",
 					"required": true,
 					"sampleDefault": true,
-					"description": "What the route is, such as Buying, Selling or the name of a tour."
+					"description": "What the route is, such as the name of a tour or of a home for sale."
 				},
 				"text": {
 					"type": "string",
@@ -210,7 +210,17 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "Where it leads. With no link label, the route's own name and picture are the link."
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Optional. Shown over the route's name, tall in the Homes layout."
 				}
 			},
 			"default": [],
@@ -218,7 +228,7 @@
 			"max": 6,
 			"titleField": "label",
 			"group": "Routes",
-			"description": "A few ways in, each with a label, a line of detail and an optional link: buying and selling, or the tours on offer. With none, nothing is drawn."
+			"description": "A few ways in, each with a label, a line of detail and an optional link and picture: the tours on offer, or homes for sale. With none, nothing is drawn."
 		}
 	},
 	"copyFields": [
@@ -235,6 +245,7 @@
 		"facts.value",
 		"routesLabel",
 		"routes.label",
+		"routes.image",
 		"routes.text",
 		"routes.linkLabel"
 	],
@@ -731,10 +742,10 @@
 		"tone": {
 			"label": "Panel",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "panel",
 			"options": {
-				"default": {
-					"label": "White"
+				"panel": {
+					"label": "Title panel"
 				},
 				"muted": {
 					"label": "Soft"
@@ -753,22 +764,25 @@
 			"default": "panel-overlap",
 			"options": {
 				"panel-overlap": {
-					"label": "Panel over the picture's corner"
+					"label": "Panel standing on the picture"
 				},
 				"panel-below": {
-					"label": "Panel joined under the picture"
-				},
-				"sequence": {
-					"label": "Two pictures beside the title"
+					"label": "Title stepped onto the picture"
 				},
 				"panel-beside": {
-					"label": "Panel beside the picture"
+					"label": "Title beside the picture"
 				},
 				"index": {
-					"label": "Routes as a rail beside the picture"
+					"label": "Routes as a column beside the picture"
+				},
+				"homes": {
+					"label": "Title first, picture cut into homes"
 				},
 				"sheet": {
-					"label": "Title strip over the picture, facts beside it"
+					"label": "Facts beside the picture, title at its foot"
+				},
+				"sequence": {
+					"label": "Two pictures over the title"
 				}
 			}
 		},
@@ -778,7 +792,7 @@
 			"default": "panorama",
 			"options": {
 				"panorama": {
-					"label": "Panorama (2:1)"
+					"label": "Panorama (5:2)"
 				},
 				"wide": {
 					"label": "Wide strip (3:1)"

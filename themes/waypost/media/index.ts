@@ -12,7 +12,7 @@ const LICENSE = 'CC0-1.0';
 const picture = (id: string, file: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${file}`, import.meta.url)), name, alt, license: LICENSE });
 
 export const WAYPOST_MEDIA: PackMediaSource[] = [
-  picture('alder-hero', 'alder-hero.jpg', 'Alder House exterior', 'A long low stone house with slate roof beside a river valley at dusk, lit windows and alder trees along the bank'),
+  picture('alder-hero', 'alder-hero.jpg', 'Alder House exterior', 'A long gabled stone country house across a lawn at dusk, its windows lit, with hydrangeas along the front'),
   picture('alder-garden', 'alder-garden.jpg', 'Walled garden', 'The walled garden at Alder House with clipped hedges, a stone path and the house behind'),
   picture('alder-lounge', 'alder-lounge.jpg', 'Lounge', 'A quiet lounge with a wood stove, linen sofas and tall windows over the valley'),
   picture('alder-dining', 'alder-dining.jpg', 'Breakfast room', 'A breakfast room with a long oak table and window seats overlooking the garden'),
@@ -43,7 +43,7 @@ export const WAYPOST_MEDIA: PackMediaSource[] = [
   picture('sw-terrace', 'sw-terrace.jpg', 'Terrace', 'A sheltered stone terrace with a table and chairs facing the sea'),
   picture('sw-garden', 'sw-garden.jpg', 'Garden', 'A small cottage garden with a path through long grass and wildflowers'),
   picture('sw-view', 'sw-view.jpg', 'Headland view', 'The view from the headland path over a pebble bay and the sea'),
-  picture('ot-hero', 'ot-hero.jpg', 'Coastal ridge path', 'A walking path along a coastal ridge with the sea on one side and green hills on the other'),
+  picture('ot-hero', 'ot-hero.jpg', 'Coastal ridge path', 'Two walkers with day packs on a headland path, cliffs and a green sea below them'),
   picture('ot-headland-1', 'ot-headland-1.jpg', 'Headland Path Day Walk', 'A path across open headland towards a stone waymarker'),
   picture('ot-headland-2', 'ot-headland-2.jpg', 'Headland walk detail', 'Walking boots and a thermos on a stone wall beside the coast path'),
   picture('ot-paddle-1', 'ot-paddle-1.jpg', 'Estuary Paddle', 'Two sea kayaks pulled up on a pebble beach in an estuary at low tide'),
@@ -57,7 +57,7 @@ export const WAYPOST_MEDIA: PackMediaSource[] = [
   picture('ot-guide-1', 'ot-guide-1.jpg', 'Portrait of Maren Holt', 'An outdoor guide in a green fleece, smiling slightly, with hills behind'),
   picture('ot-guide-2', 'ot-guide-2.jpg', 'Portrait of Idris Vane', 'An outdoor guide in a navy jacket, standing on a coast path'),
   picture('ot-meeting', 'ot-meeting.jpg', 'Meeting point', 'A wooden bench beside a stone wall where a coast path begins'),
-  picture('hh-hero', 'hh-hero.jpg', 'Harbour town', 'A hillside harbour town of stone houses stepping down to a quiet working harbour'),
+  picture('hh-hero', 'hh-hero.jpg', 'Street to the harbour', 'A cobbled street of white and stone cottages with painted doors, running down to fishing boats in a harbour'),
   picture('hh-area-harbour', 'hh-area-harbour.jpg', 'The harbour', 'Boats moored in a small harbour with a row of terraced houses behind'),
   picture('hh-area-hill', 'hh-area-hill.jpg', 'The hill', 'A tree-lined residential street climbing a hill with stone villas'),
   picture('hh-area-village', 'hh-area-village.jpg', 'The village', 'A small village green with a church spire and cottages in the late afternoon'),
@@ -81,7 +81,7 @@ export const WAYPOST_MEDIA: PackMediaSource[] = [
   picture('hh-p6-1', 'hh-p6-1.jpg', 'Orchard House exterior', 'A contemporary single-storey house with a green roof and a lawn'),
   picture('hh-p6-2', 'hh-p6-2.jpg', 'Orchard House living space', 'A light open-plan kitchen and living space with a view to an orchard'),
   picture('hh-p6-3', 'hh-p6-3.jpg', 'Orchard House bedroom', 'A bedroom with sliding doors to a gravel terrace'),
-  picture('sr-hero', 'sr-hero.jpg', 'Stonewater Residences rendering', 'Illustrative rendering of Stonewater Residences, a terraced limestone and timber residential building beside a waterfront promenade'),
+  picture('sr-hero', 'sr-hero.jpg', 'Stonewater Residences rendering', 'Illustrative rendering of Stonewater Residences: four linked limestone buildings with steep gables above a timber promenade, reflected in the water'),
   picture('sr-unit-a', 'sr-unit-a.jpg', 'Quay One living space', 'Illustrative rendering of a one-bedroom apartment living space with a balcony and water view'),
   picture('sr-unit-b', 'sr-unit-b.jpg', 'Quay Two living space', 'Illustrative rendering of a two-bedroom apartment living and dining space'),
   picture('sr-unit-c', 'sr-unit-c.jpg', 'Terrace Three kitchen', 'Illustrative rendering of a three-bedroom townhouse kitchen with a garden terrace'),

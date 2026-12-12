@@ -98,6 +98,12 @@
 					"label": "Point",
 					"default": "A short detail worth listing",
 					"sampleDefault": true
+				},
+				"detail": {
+					"type": "string",
+					"label": "Detail",
+					"default": "",
+					"description": "Optional: a line about the point, under its words. In the Programme layout it keeps each title short."
 				}
 			},
 			"default": [
@@ -172,6 +178,7 @@
 		"body",
 		"image",
 		"points.text",
+		"points.detail",
 		"actionLabel",
 		"linkLabel"
 	],

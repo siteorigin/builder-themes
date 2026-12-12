@@ -1,7 +1,8 @@
 /**
- * Waypost's tokens: cool stone grounds, deep teal actions and a teal-dark ink, a Playfair Display display face over Inter,
- * square 2 to 4 px corners and almost no shadow. `color.sand` is Waypost's own token (the sand tint of its fact and
- * location surfaces); components read it with a fallback.
+ * Waypost's tokens: the limestone look a site starts from, Playfair Display over Inter, square 0 to 4 px corners and
+ * almost no shadow. Beside the core tokens it has its own, which components read with a fallback and each style
+ * variation sets: the header's, the title panel's and the key column's colours, the sand tint of location surfaces, and
+ * the measures of the opening (the mat round the panorama, how far the title steps over it, the panel's inset).
  */
 import type { TokenDef } from '@shared/types';
 
@@ -10,22 +11,36 @@ const body = { token: 'font.body' };
 
 export const WAYPOST_TOKENS: TokenDef[] = [
   // Colors
-  { id: 'color.background', label: 'Background', group: 'color', value: '#f4f3ed' },
+  { id: 'color.background', label: 'Background', group: 'color', value: '#f7f5ef' },
   { id: 'color.surface', label: 'Cards and panels', group: 'color', value: '#ffffff' },
-  { id: 'color.surface-alt', label: 'Alternate background', group: 'color', value: '#eae7dc' },
-  { id: 'color.text', label: 'Primary text', group: 'color', value: '#153a43' },
-  { id: 'color.muted', label: 'Muted text', group: 'color', value: '#52656a' },
-  { id: 'color.brand', label: 'Brand', group: 'color', value: '#1e5a68' },
-  { id: 'color.brand-strong', label: 'Brand (strong)', group: 'color', value: '#143f4a' },
+  { id: 'color.surface-alt', label: 'Alternate background', group: 'color', value: '#ebe7dc' },
+  { id: 'color.text', label: 'Primary text', group: 'color', value: '#22302f' },
+  { id: 'color.muted', label: 'Muted text', group: 'color', value: '#586362' },
+  { id: 'color.brand', label: 'Brand', group: 'color', value: '#2c4a47' },
+  { id: 'color.brand-strong', label: 'Brand (strong)', group: 'color', value: '#1b3230' },
   { id: 'color.on-brand', label: 'Text on brand color', group: 'color', value: '#ffffff' },
-  { id: 'color.accent', label: 'Accent', group: 'color', value: '#d6b682' },
-  { id: 'color.inverse', label: 'Dark sections', group: 'color', value: '#173039' },
-  { id: 'color.on-inverse', label: 'Text on dark sections', group: 'color', value: '#f1efe7' },
-  { id: 'color.border', label: 'Border', group: 'color', value: '#ccd5d2' },
-  { id: 'color.sand', label: 'Sand tint', group: 'color', value: '#dccdb7', description: 'The sand of fact and location surfaces. Waypost\'s own token: components read it with a fallback.' },
+  { id: 'color.accent', label: 'Accent', group: 'color', value: '#cfae78' },
+  { id: 'color.inverse', label: 'Dark sections', group: 'color', value: '#22302f' },
+  { id: 'color.on-inverse', label: 'Text on dark sections', group: 'color', value: '#f4f1e8' },
+  { id: 'color.border', label: 'Border', group: 'color', value: '#d2cfc4' },
+  { id: 'color.sand', label: 'Sand tint', group: 'color', value: '#d9d4c7', description: 'The sand of fact and location surfaces. Waypost\'s own token: components read it with a fallback.' },
   { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: '#a85a00' },
   { id: 'color.error', label: 'Errors', group: 'color', value: '#a32a1f' },
   { id: 'color.error-on-inverse', label: 'Errors on dark sections', group: 'color', value: '#ff9e94' },
+  // Waypost's own colours: the bar, the title panel that meets the panorama, and the key column beside it. Each is a
+  // ground with what is drawn on it, so a style can make one saturated or dark and everything on it still reads.
+  { id: 'color.header', label: 'Header', group: 'color', value: '#f7f5ef', description: 'The bar at the top of every page.' },
+  { id: 'color.header-text', label: 'Text on the header', group: 'color', value: '#22302f' },
+  { id: 'color.header-action', label: 'Header button', group: 'color', value: '#2c4a47' },
+  { id: 'color.header-action-text', label: 'Header button text', group: 'color', value: '#ffffff' },
+  { id: 'color.panel', label: 'Title panel', group: 'color', value: '#d9d4c7', description: 'The solid surface that carries the title and the facts beside a panorama.' },
+  { id: 'color.panel-text', label: 'Text on the title panel', group: 'color', value: '#22302f' },
+  { id: 'color.panel-muted', label: 'Quiet text on the title panel', group: 'color', value: '#465150' },
+  { id: 'color.panel-accent', label: 'Labels on the title panel', group: 'color', value: '#2c4a47' },
+  { id: 'color.panel-action', label: 'Title panel button', group: 'color', value: '#2c4a47' },
+  { id: 'color.panel-action-text', label: 'Title panel button text', group: 'color', value: '#ffffff' },
+  { id: 'color.key', label: 'Key column', group: 'color', value: '#2c4a47', description: 'The column of routes beside a panorama, such as the days on offer.' },
+  { id: 'color.key-text', label: 'Text on the key column', group: 'color', value: '#f4f1e8' },
   // The secondary (outlined) button: its text follows the text around it, and its edge is a softer shade of that text,
   // until a site gives them colours of their own. On dark and brand grounds it always follows the text there.
   {
@@ -86,6 +101,11 @@ export const WAYPOST_TOKENS: TokenDef[] = [
   { id: 'space.3xl', label: '3XL', group: 'space', value: '72px' },
   { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(3.5rem, 2.1rem + 5.6vw, 6.75rem)' },
 
+  // The opening's measures (Waypost's own).
+  { id: 'space.panorama-inset', label: 'Panorama mat', group: 'space', value: '0px', description: 'The margin of panel colour left round the panorama. At none it runs to the window’s edges.' },
+  { id: 'space.panel-lift', label: 'Title panel step', group: 'space', value: '64px', description: 'How far the title panel steps up over the panorama.' },
+  { id: 'space.panel-inset', label: 'Title panel inset', group: 'space', value: '32px', description: 'The space inside a title panel that stands on the picture.' },
+
   // Containers
   { id: 'container.reading', label: 'Reading width', group: 'container', value: '720px' },
   { id: 'container.content', label: 'Content width', group: 'container', value: '1280px' },
@@ -132,8 +152,9 @@ export const WAYPOST_TOKENS: TokenDef[] = [
 
   // Borders and shadows
   { id: 'border.default', label: 'Standard border', group: 'border', value: '1px solid var(--so-color-border)' },
+  { id: 'border.ledger', label: 'Ledger rule', group: 'border', value: '1px solid var(--so-color-border)', description: 'The rule a row of facts hangs from.' },
   { id: 'border.strong', label: 'Strong border', group: 'border', value: '1px solid var(--so-color-text)' },
-  { id: 'shadow.sm', label: 'Small', group: 'shadow', value: '0 1px 2px rgb(21 58 67 / 0.07), 0 1px 1px rgb(21 58 67 / 0.04)' },
-  { id: 'shadow.md', label: 'Medium', group: 'shadow', value: '0 14px 28px -18px rgb(21 58 67 / 0.30), 0 1px 3px rgb(21 58 67 / 0.07)' },
-  { id: 'shadow.lg', label: 'Large', group: 'shadow', value: '0 34px 60px -30px rgb(21 58 67 / 0.40), 0 8px 18px -10px rgb(21 58 67 / 0.14)' }
+  { id: 'shadow.sm', label: 'Small', group: 'shadow', value: '0 1px 2px rgb(28 40 40 / 0.07), 0 1px 1px rgb(28 40 40 / 0.04)' },
+  { id: 'shadow.md', label: 'Medium', group: 'shadow', value: '0 14px 28px -18px rgb(28 40 40 / 0.30), 0 1px 3px rgb(28 40 40 / 0.07)' },
+  { id: 'shadow.lg', label: 'Large', group: 'shadow', value: '0 34px 60px -30px rgb(28 40 40 / 0.40), 0 8px 18px -10px rgb(28 40 40 / 0.14)' }
 ];

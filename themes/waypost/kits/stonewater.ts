@@ -116,11 +116,11 @@ export const STONEWATER_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     tags: ['property developer', 'new build', 'residential development', 'apartments', 'off-plan', 'floorplans', 'real estate', 'construction updates'],
     siteDescription: '{siteName} is a waterfront residential development. See the homes, the location and how building is going.',
-    variation: 'city',
+    variation: 'slate',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         b.place('hero.panorama', {
-          eyebrow: 'A waterfront development of four home types',
+          eyebrow: 'A new waterfront development',
           heading: 'Limestone homes by the water',
           headingLevel: 'h1',
           lead: 'Apartments, a townhouse and a penthouse above a waterfront promenade.',
@@ -138,14 +138,14 @@ export const STONEWATER_KIT: SiteKit = siteKit(
             { id: 'a3', label: 'Sizes', value: '54 to 128 m²' },
             { id: 'a4', label: 'Prices', value: 'On request' }
           ]
-        // A drawing sheet: the title strip on the limestone's sand, the rendering under it, the stage and sizes ruled beside it.
-        }, { variant: { layout: 'sheet', tone: 'sand' } }),
+        // A drawing sheet: the stage and sizes ruled down the start of the rendering, the title block across its foot.
+        }, { variant: { layout: 'sheet' } }),
         // The scheme is told by its drawing, at the drawing's own ratio: the plan's thin lines are this kit's place cue.
         b.place('floorplan.sheet', {
           eyebrow: 'The scheme',
           heading: 'A building that steps down to the promenade',
           headingLevel: 'h2',
-          lead: 'Three blocks of limestone and timber around a courtyard garden. Blocks A and B face the water either side of the garden, which opens onto the promenade; Block C runs along the access road behind it, beside the residents’ cycle store and parking.',
+          lead: 'Gabled limestone blocks around a courtyard garden. Blocks A and B face the water either side of the garden, which opens onto the promenade; Block C runs along the access road behind it, beside the residents’ cycle store and parking.',
           items: [{ id: 'm1', label: 'The site', image: sampleImage('sr-masterplan'), caption: 'Blocks A and B either side of the courtyard garden, Block C behind it on the access road', downloadLabel: '', downloadLink: NONE }],
           note: 'The masterplan is illustrative, not to scale, and may change.'
         }),

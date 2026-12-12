@@ -91,7 +91,7 @@
 							{#if showMedia}
 								<figure class="arrival__figure">
 									<div class={['arrival__media', styled(so_o?.media) && 'arrival__media--sized', so_o?.media]}>
-										<SoImage {image} sizes="(min-width: 1280px) 500px, (min-width: 768px) 45vw, 100vw" class={['arrival__image', so_o?.image]} />
+										<SoImage {image} sizes={variant_layout === 'stacked' ? '(min-width: 1280px) 1200px, 100vw' : '(min-width: 1280px) 500px, (min-width: 768px) 45vw, 100vw'} class={['arrival__image', so_o?.image]} />
 									</div>
 									{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['arrival__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 								</figure>
@@ -282,7 +282,57 @@
 		color: var(--arrival-muted);
 	}
 
+	/* Stacked with a picture: the opening's own shape again. The picture runs the width of the content and the panel joins
+	   its foot with no gap, the address stepping up over it. The picture's caption is a small solid tab in its top end
+	   corner; a map note follows the panel. */
+	.arrival:where(.arrival--layout-stacked:not(.arrival--no-media)) {
+		--arrival-lift: 2.75rem;
+		--arrival-inset: var(--so-space-lg);
+	}
+	:where(.arrival--layout-stacked:not(.arrival--no-media)) .arrival__body {
+		row-gap: 0;
+	}
+	:where(.arrival--layout-stacked:not(.arrival--no-media)) .arrival__aside {
+		display: contents;
+	}
+	:where(.arrival--layout-stacked:not(.arrival--no-media)) .arrival__figure {
+		position: relative;
+		order: -1;
+	}
+	:where(.arrival--layout-stacked:not(.arrival--no-media)) .arrival__caption {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-end: 0;
+		padding: var(--so-space-2xs) var(--so-space-sm);
+		background: var(--so-color-sand, var(--so-color-surface-alt));
+		color: var(--so-color-text);
+	}
+	:where(.arrival--layout-stacked:not(.arrival--no-media)) .arrival__map-note {
+		order: 1;
+		margin-block-start: var(--so-space-md);
+	}
+	:where(.arrival--layout-stacked:not(.arrival--no-media)) .arrival__panel {
+		position: relative;
+		z-index: 1;
+	}
+	.arrival__address:where(.arrival--layout-stacked:not(.arrival--no-media) *) {
+		position: relative;
+		margin-block-start: calc(-1 * var(--arrival-lift));
+	}
+	.arrival__address:where(.arrival--layout-stacked:not(.arrival--no-media) *)::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset-block: calc(-1 * var(--arrival-inset)) 0;
+		inset-inline: calc(-1 * var(--arrival-inset));
+		background: var(--so-color-sand, var(--so-color-surface-alt));
+	}
+
 	@media (min-width: 768px) {
+		.arrival:where(.arrival--layout-stacked:not(.arrival--no-media)) {
+			--arrival-lift: var(--so-space-panel-lift, 4rem);
+			--arrival-inset: var(--so-space-xl);
+		}
 		.arrival__panel {
 			padding: var(--so-space-xl);
 		}

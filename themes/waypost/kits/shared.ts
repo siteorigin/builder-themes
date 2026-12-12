@@ -127,6 +127,9 @@ export function listFrom(b: ContentBuilder, nodeId: string, collection: string, 
   return nodeId;
 }
 
+/** A link to an entry that has a stable ID. */
+export const entryLink = (id: string) => ({ type: 'entry', target: id });
+
 type Row = Record<string, string>;
 let rowCounter = 0;
 export const rows = (items: Row[]): Array<Row & { id: string }> => items.map((r) => ({ id: `r${++rowCounter}`, ...r }));
@@ -157,14 +160,17 @@ export interface ListingEntry {
   body: string[];
   extra?: Record<string, unknown>;
   slug?: string;
+  /** A stable ID for an entry a page links to by name (the homes in an estate agent's opening). */
+  entryId?: string;
   /** Keep the featured picture in the gallery too, for an entry whose page does not open on it (a plan-led home). */
   galleryKeepsImage?: boolean;
 }
 
 /** One sample entry of a listing collection; earlier entries carry later dates, so the newest-first order is the order written. */
-export function listing(entry: ListingEntry, n: number): Entry {
-  const { title, excerpt, image, kicker = '', facts = [], card = ['', '', '', ''], price = '', priceNote = '', status = '', statusKind = 'auto', gallery = [], particulars = [], body, extra = {}, slug, galleryKeepsImage = false } = entry;
+export function listing(entry: ListingEntry, n: number): Entry & { entryId?: string } {
+  const { title, excerpt, image, kicker = '', facts = [], card = ['', '', '', ''], price = '', priceNote = '', status = '', statusKind = 'auto', gallery = [], particulars = [], body, extra = {}, slug, entryId, galleryKeepsImage = false } = entry;
   return {
+    ...(entryId ? { entryId } : {}),
     title,
     ...(slug ? { slug } : {}),
     publishedAt: `2026-09-${String(30 - n).padStart(2, '0')}`,

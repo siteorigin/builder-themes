@@ -10,9 +10,17 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { listFrom, listing, listingFields, rows, contactFields } from './shared';
+import { entryLink, listFrom, listing, listingFields, rows, contactFields } from './shared';
 
 const NONE = { type: 'none', target: '' };
+/** The tours, named so the opening's column leads to each one's page. */
+const ID = {
+  headlandWalk: 'en_otheadlandwalk',
+  estuaryPaddle: 'en_otestuarypaddle',
+  ridgeDay: 'en_otridgeday',
+  marshBirds: 'en_otmarshbirds',
+  valleyCycle: 'en_otvalleycycle'
+};
 const PRICE_NOTE = 'Illustrative price';
 
 type Step = [time: string, title: string, place: string, text: string];
@@ -30,6 +38,7 @@ const TOURS = [
     {
       title: 'Headland Walk',
       slug: 'headland-walk',
+      entryId: ID.headlandWalk,
       kicker: 'Coast walk',
       excerpt: 'A day on the clifftop path between two bays, with a guide who knows the geology and the birds.',
       image: 'ot-headland-1',
@@ -62,6 +71,7 @@ const TOURS = [
     {
       title: 'Estuary Paddle',
       slug: 'estuary-paddle',
+      entryId: ID.estuaryPaddle,
       kicker: 'Sea kayak',
       excerpt: 'A slow paddle along the estuary on the rising tide, with time ashore on the sandbanks.',
       image: 'ot-paddle-1',
@@ -96,6 +106,7 @@ const TOURS = [
     {
       title: 'Ridge Day',
       slug: 'ridge-day',
+      entryId: ID.ridgeDay,
       kicker: 'Hill walk',
       excerpt: 'The long ridge above the valley, with views to both coasts on a clear day.',
       image: 'ot-ridge-1',
@@ -128,6 +139,7 @@ const TOURS = [
     {
       title: 'Marsh Birds',
       slug: 'marsh-birds',
+      entryId: ID.marshBirds,
       kicker: 'Wildlife walk',
       excerpt: 'A slow morning on the marsh boardwalks with a guide who can tell you what you are hearing.',
       image: 'ot-marsh-1',
@@ -161,6 +173,7 @@ const TOURS = [
     {
       title: 'Valley Cycle',
       slug: 'valley-cycle',
+      entryId: ID.valleyCycle,
       kicker: 'Cycle ride',
       excerpt: 'A gentle ride along the old railway line and quiet lanes, with a long lunch in a village.',
       image: 'ot-cycle-1',
@@ -201,7 +214,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
     siteTypes: ['hospitality', 'business'],
     tags: ['tour operator', 'guided tours', 'walking tours', 'outdoor activities', 'adventure', 'kayaking', 'cycling tours', 'itinerary', 'travel'],
     siteDescription: '{siteName} runs guided walks, paddles and rides on the coast and in the hills. See each tour and ask about dates.',
-    variation: 'coastal',
+    variation: 'headland',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         b.place('hero.panorama', {
@@ -223,11 +236,11 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           ],
           routesLabel: 'The five tours',
           routes: [
-            { id: 'r1', label: 'Headland Walk', text: 'Coast walk · 6 hours · moderate', linkLabel: '', link: NONE },
-            { id: 'r2', label: 'Estuary Paddle', text: 'Sea kayak · 4 hours · easy', linkLabel: '', link: NONE },
-            { id: 'r3', label: 'Ridge Day', text: 'Hill walk · 7 hours · brisk', linkLabel: '', link: NONE },
-            { id: 'r4', label: 'Marsh Birds', text: 'Wildlife walk · 3 hours · gentle', linkLabel: '', link: NONE },
-            { id: 'r5', label: 'Valley Cycle', text: 'Cycle · 5 hours · easy', linkLabel: '', link: NONE }
+            { id: 'r1', label: 'Headland Walk', text: 'Coast walk · 6 hours · moderate', linkLabel: '', link: entryLink(ID.headlandWalk) },
+            { id: 'r2', label: 'Estuary Paddle', text: 'Sea kayak · 4 hours · easy', linkLabel: '', link: entryLink(ID.estuaryPaddle) },
+            { id: 'r3', label: 'Ridge Day', text: 'Hill walk · 7 hours · brisk', linkLabel: '', link: entryLink(ID.ridgeDay) },
+            { id: 'r4', label: 'Marsh Birds', text: 'Wildlife walk · 3 hours · gentle', linkLabel: '', link: entryLink(ID.marshBirds) },
+            { id: 'r5', label: 'Valley Cycle', text: 'Cycle · 5 hours · easy', linkLabel: '', link: entryLink(ID.valleyCycle) }
           ]
         // The path is the rail: the five days out run down it beside the picture and the title.
         }, { variant: { layout: 'index', shape: 'wide' } }),

@@ -1,22 +1,23 @@
 <script>
 	/**
-	 * Panorama hero: a wide picture of the place and a solid title panel that carries the heading, the lead and the
-	 * actions. The title never sits on the photograph. It can carry the facts that decide a visit (a ruled row of label
-	 * over value) and a short list of routes (buying and selling, or the days on offer), so the place, the facts and the
-	 * next step share the first screen.
+	 * Panorama hero: a wide picture of the place meeting a solid title surface that carries the heading, the lead, the
+	 * actions and the facts that decide a visit (a label over a large value). The title never sits on the photograph:
+	 * the surface steps up over the picture's edge instead. It can also carry a few routes in (the days on offer, the
+	 * homes for sale), each with a picture of its own where it has one, so the place, the facts and the next step share
+	 * the first screen.
 	 *
-	 * Layouts, from a desktop up: panel-overlap lets the panel overlap the picture's lower start corner, with the facts
-	 * and routes joined under it; panel-below joins the panel to the picture's lower edge as one object; sequence puts a
-	 * smaller second picture in a column beside the first and the panel; panel-beside sets the picture beside a panel
-	 * that holds the title, the facts in two columns and the actions; index runs the routes as a rail down the end of
-	 * the picture and the panel, like a path; sheet (from a tablet up) puts the title in a strip across the top, as on a
-	 * drawing sheet, with the picture under it and the facts in a ruled column beside the picture. On a phone every
-	 * layout is the picture and then plain blocks of text under it, except the sheet, which keeps its title strip
-	 * first and the labelled picture under it. The shape sets the picture's proportion: a 2:1
-	 * panorama, or a wide 3:1 strip. With no picture, the frame shows quiet contour lines.
+	 * Layouts, from a desktop up: panel-below runs the picture across the window with the surface stepped onto its foot
+	 * and the facts in a row under the title; panel-beside stands the picture and the surface side by side, the title
+	 * stepping over the picture's edge; index runs the routes as a full-height column of the key colour; homes puts the
+	 * title first and cuts the panorama into lots, the picture and then a route to each column; sheet is a drawing sheet,
+	 * the facts a ruled ledger beside the picture and the title a block across its foot; panel-overlap stands a panel of
+	 * the content's width on the picture's foot, for a facts.band to join; sequence adds a second picture beside the
+	 * first. On a phone every layout is the picture, then the stepped title and plain blocks under it, except homes, whose
+	 * title comes first. With no picture, the frame shows quiet contour lines.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
+	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
@@ -36,7 +37,7 @@
 		facts = [],
 		routesLabel = '',
 		routes = [],
-		variant_tone = 'default',
+		variant_tone = 'panel',
 		variant_layout = 'panel-overlap',
 		variant_shape = 'panorama',
 		so_text,
@@ -117,7 +118,7 @@
 		<div class={['hero__inner', so_o?.container]}>
 			<figure class={['hero__media', so_o?.media]}>
 				{#if has(image)}
-					<SoImage {image} eager={so_eager} sizes="(min-width: 1520px) 1520px, 100vw" class={['hero__image', so_o?.image]} />
+					<SoImage {image} eager={so_eager} sizes="100vw" class={['hero__image', so_o?.image]} />
 				{:else}
 					{@render art()}
 				{/if}
@@ -179,8 +180,18 @@
 								{#each routes ?? [] as route (route.id)}
 									{#if routeList.includes(route)}
 										<li class={['hero__route', so_o?.route, so_oi?.[route.id]?.route]}>
-											<p data-so-text={so_text?.('routes.label', route.id)} class={['hero__route-label', so_o?.routeLabel, so_oi?.[route.id]?.routeLabel]}>{route.label}</p>
+											{#if has(route.image)}
+												<div class="hero__route-media"><SoImage image={route.image} eager={so_eager} sizes="(min-width: 768px) 30vw, 104px" class="hero__route-image" /></div>
+											{/if}
+											<p class={['hero__route-label', so_o?.routeLabel, so_oi?.[route.id]?.routeLabel]}>
+												{#if has(route.link) && !has(route.linkLabel)}
+													<SoLink data-so-text={so_text?.('routes.label', route.id)} link={route.link} appearance="plain" class="hero__route-name">{route.label}</SoLink>
+												{:else}
+													<span data-so-text={so_text?.('routes.label', route.id)}>{route.label}</span>
+												{/if}
+											</p>
 											{#if has(route.text)}<p data-so-text={so_text?.('routes.text', route.id)} class={['hero__route-text', so_o?.routeText, so_oi?.[route.id]?.routeText]}>{route.text}</p>{/if}
+											{#if variant_layout === 'index' && has(route.link) && !has(route.linkLabel)}<SoIcon name="arrow-right" class="hero__route-arrow" />{/if}
 											{#if has(route.linkLabel) && has(route.link)}
 												<SoLink data-so-text={so_text?.('routes.linkLabel', route.id)} link={route.link} appearance="text" class={['hero__route-link', so_o?.routeLink]}>{route.linkLabel}</SoLink>
 											{/if}
@@ -200,59 +211,80 @@
 {/if}
 
 <style>
-	/* The root is the page's ground; the tone paints the title panel and everything joined to it. */
+	/*
+	 * The panorama and the lifted particulars. The picture runs to the window's edges and the title surface meets it: a
+	 * solid ground (the site's title panel colours) whose start steps up over the picture, so the place and what decides a
+	 * visit are one object. Every layout keeps the same parts and the same step; what changes is where the surface stands.
+	 * Custom lengths and colours of Waypost's own (the panel's and the key column's colours, the mat round the picture,
+	 * the step's height) are read with fallbacks, so the opening holds together on any theme's site.
+	 */
 	.hero {
-		align-content: center;
-		--hero-ratio: 16 / 10;
-		--hero-overlap: 0px;
-		--hero-panel-ground: var(--so-color-surface);
-		--hero-panel-ink: var(--so-color-text);
-		--hero-panel-muted: var(--so-color-muted);
-		--hero-line: color-mix(in srgb, var(--hero-panel-ink) 18%, transparent);
+		--hero-panel-ground: var(--so-color-panel, var(--so-color-surface));
+		--hero-panel-ink: var(--so-color-panel-text, var(--so-color-text));
+		--hero-panel-muted: var(--so-color-panel-muted, var(--so-color-muted));
+		--hero-accent: var(--so-color-panel-accent, var(--so-color-brand));
+		--hero-key-ground: var(--so-color-key, var(--so-color-surface-alt));
+		--hero-key-ink: var(--so-color-key-text, var(--so-color-text));
+		--hero-line: color-mix(in srgb, var(--hero-panel-ink) 24%, transparent);
+		/* The text's edge: the content edge, wherever the window puts it. */
+		--hero-edge: max(var(--so-container-gutter), calc((100cqw - var(--so-container-content)) / 2));
+		--hero-mat: calc(var(--so-space-panorama-inset, 0px) / 2);
+		--hero-lift: 2.75rem;
+		--hero-tab: 76%;
 		--hero-pad: var(--so-space-lg);
-		padding-block: var(--so-space-xl) var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
-		background: var(--so-color-background);
-		color: var(--so-color-text);
+		--hero-ratio: 4 / 3;
+		--hero-display: var(--so-text-display-size);
+		overflow-x: clip;
+		align-content: center;
+		padding: 0;
+		background: var(--hero-panel-ground);
+		color: var(--hero-panel-ink);
+	}
+	/* The title panel's own buttons and focus ring: the panel can be a light or a saturated ground. */
+	.hero:where(.hero--tone-panel) {
+		--so-surface-ink: var(--so-color-panel-action, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-panel-action-text, var(--so-color-on-brand));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 86%, var(--hero-panel-ink));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 	}
 	.hero:where(.hero--tone-muted) {
 		--hero-panel-ground: var(--so-color-surface-alt);
+		--hero-panel-ink: var(--so-color-text);
+		--hero-panel-muted: var(--so-color-muted);
+		--hero-accent: var(--so-color-brand);
 	}
 	/* Sand: the stone of a façade. Muted text would fall under 4.5:1 on it, so everything on sand is the text colour. */
 	.hero:where(.hero--tone-sand) {
 		--hero-panel-ground: var(--so-color-sand, var(--so-color-surface-alt));
+		--hero-panel-ink: var(--so-color-text);
 		--hero-panel-muted: var(--so-color-text);
-		--hero-line: color-mix(in srgb, var(--so-color-text) 26%, transparent);
+		--hero-accent: var(--so-color-text);
 	}
 	.hero:where(.hero--tone-inverse) {
 		--hero-panel-ground: var(--so-color-inverse);
 		--hero-panel-ink: var(--so-color-on-inverse);
 		--hero-panel-muted: var(--so-color-on-inverse);
+		--hero-accent: var(--so-color-accent);
 	}
-	/* The wide shape is a long low strip (2:1 on a phone, 5:2 on a tablet, 3:1 from a desktop), so the title and the
-	   facts arrive on the first screen. A sheet's picture is 2:1 on a phone for the same reason. */
-	.hero:where(.hero--shape-wide, .hero--layout-sheet) {
-		--hero-ratio: 2 / 1;
-	}
-	/* A working opening (with facts or routes) is read, not admired: it closes up to the section after it, a deliberate
-	   step below the panel rather than a full section's space (a same-tone neighbour drops its own top padding). */
-	.hero:where(.hero--working) {
-		padding-block-end: var(--so-space-xl);
+	.hero:where(.hero--shape-wide) {
+		--hero-ratio: 3 / 2;
 	}
 
-	/* The picture may break out past the text column: the panel and the copy keep to the content width. */
 	.hero__inner {
 		container-type: inline-size;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		width: 100%;
-		max-width: calc(var(--so-container-content) + 240px);
 		margin-inline: auto;
 	}
 
+	/* The picture, in the panel's ground where the site mats it. */
 	.hero__media {
 		position: relative;
 		grid-column: 1 / -1;
+		min-width: 0;
+		margin: var(--hero-mat) var(--hero-mat) 0;
 	}
 	:where(.hero__media) :global(.hero__image),
 	.hero__art {
@@ -264,10 +296,10 @@
 	}
 	/* With no picture the contour art is the identity, not the subject: a low band, so the title arrives sooner. */
 	.hero__art {
-		aspect-ratio: var(--hero-art-ratio, 3 / 1);
+		aspect-ratio: var(--hero-art-ratio, 5 / 2);
 		overflow: clip;
-		background: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+		background: color-mix(in srgb, var(--hero-panel-ink) 7%, var(--hero-panel-ground));
+		color: var(--hero-panel-ink);
 	}
 	.hero__art-lines {
 		width: 100%;
@@ -276,21 +308,22 @@
 	.hero__contour,
 	.hero__river {
 		fill: none;
-		stroke: color-mix(in srgb, currentColor 17%, transparent);
+		stroke: color-mix(in srgb, currentColor 22%, transparent);
 		stroke-width: 1px;
 		vector-effect: non-scaling-stroke;
 	}
 	.hero__river {
-		stroke: color-mix(in srgb, var(--so-color-brand) 30%, transparent);
+		stroke: color-mix(in srgb, currentColor 44%, transparent);
 		stroke-width: 2px;
 	}
 
-	/* The picture's label. On a phone a strip under the picture on the panel's ground, ruled from the words below it,
-	   so a label of two lines never cuts into the photograph; from a tablet up a small solid tab, square, fixed to the
-	   picture's end corner. */
+	/* The picture's label: a small solid tab in the picture's top end corner, clear of the step at its foot. */
 	.hero__caption {
-		padding: var(--so-space-xs) var(--hero-pad);
-		border-block-end: 1px solid var(--hero-line);
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-end: 0;
+		max-width: 80%;
+		padding: var(--so-space-2xs) var(--so-space-sm);
 		background: var(--hero-panel-ground);
 		color: var(--hero-panel-ink);
 		font-family: var(--so-text-small-family);
@@ -305,8 +338,6 @@
 		margin: 0;
 		padding: var(--hero-pad);
 		border: 1px dashed var(--hero-line);
-		border-block-start: 0;
-		background: var(--hero-panel-ground);
 		color: var(--hero-panel-muted);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -314,30 +345,50 @@
 		text-align: center;
 	}
 
-	/* The body holds the panel and the routes joined under it: one object on one ground. */
 	.hero__body {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		grid-column: 1 / -1;
 		min-width: 0;
-		color: var(--hero-panel-ink);
 	}
 
+	/* The surface. It is a stacking context, so the step's ground lies over the picture and under the words. */
 	.hero__panel {
 		position: relative;
+		z-index: 1;
 		display: grid;
+		align-content: start;
 		gap: var(--so-space-lg);
-		/* On a phone the ground reaches the picture's edges, so the picture and its words are one object. */
-		padding: var(--hero-pad);
+		min-width: 0;
+		padding: 0 var(--hero-edge) var(--so-space-xl);
 		background: var(--hero-panel-ground);
 		color: var(--hero-panel-ink);
 	}
-
 	.hero__title {
-		container-type: inline-size;
+		position: relative;
 		display: grid;
-		gap: var(--so-space-xs);
+		gap: var(--so-space-sm);
 		align-content: start;
 		min-width: 0;
+		margin-block-start: calc(-1 * var(--hero-lift));
+		padding-block-start: var(--so-space-md);
+	}
+	/* The step: the surface's start rises over the picture's lower edge. The words on it are the label; a title with no
+	   label keeps its first line below the picture, so no line ever runs off the step. */
+	.hero__title::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset-block: 0;
+		inset-inline: -100vw calc(100% - var(--hero-tab));
+		background: var(--hero-panel-ground);
+	}
+	.hero__title:where(:not(:has(.hero__eyebrow))) {
+		padding-block-start: calc(var(--hero-lift) + var(--so-space-md));
+	}
+	/* Nothing to step over: no title, or the panel stands first. */
+	.hero__panel:where(:not(:has(.hero__title))) {
+		padding-block-start: var(--hero-pad);
 	}
 	.hero__details {
 		display: grid;
@@ -346,36 +397,29 @@
 		min-width: 0;
 	}
 	.hero__eyebrow {
+		max-width: calc(var(--hero-tab) - var(--so-space-md));
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-brand);
-	}
-	:where(.hero--tone-inverse) .hero__eyebrow {
-		color: var(--so-color-accent);
-	}
-	:where(.hero--tone-sand) .hero__eyebrow {
-		color: var(--so-color-text);
+		color: var(--hero-accent);
 	}
 
-	/* A 12-word title still fits: the size follows the panel's width and never passes the display style's own. */
+	/* The title is the display style at every width. A title of a dozen words takes the page-title style instead, so it
+	   stays within three or four lines. */
 	.hero__heading {
 		font-family: var(--so-text-display-family);
-		font-size: min(var(--so-text-display-size), 13cqi);
+		font-size: min(var(--hero-display), 12cqi);
 		line-height: var(--so-text-display-line-height);
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
 		text-wrap: balance;
 	}
-
-	/* A long title, a pair of pictures, or an opening that carries facts or routes takes the page-title size, so the
-	   title leaves room on the first screen for what decides the visit. */
-	.hero__heading:where(.hero__heading--long, .hero--layout-sequence *, .hero--working *) {
-		font-size: min(var(--so-text-h1-size), 15cqi);
+	.hero__heading:where(.hero__heading--long, .hero--layout-sequence *) {
+		font-size: min(var(--so-text-h1-size), 10cqi);
 		line-height: var(--so-text-h1-line-height);
 		font-family: var(--so-text-h1-family);
 		font-weight: var(--so-text-h1-weight);
@@ -389,7 +433,8 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
-		color: var(--hero-panel-muted);
+		color: var(--hero-panel-ink);
+		text-wrap: pretty;
 	}
 	/* Beside facts the lead is a sentence of context, not a paragraph: body size. */
 	.hero__lead:where(.hero--working *) {
@@ -399,11 +444,10 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 	}
-
 	.hero__actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--so-space-sm) var(--so-space-md);
+		gap: var(--so-space-sm);
 	}
 	.hero__note {
 		max-width: 34em;
@@ -414,8 +458,8 @@
 		color: var(--hero-panel-muted);
 	}
 
-	/* The facts: label over value, ruled above and below and from each other, in the panel. Two columns on a phone; one
-	   row from a tablet up in the joined layouts. */
+	/* The facts: a small label over a large value in the display face, ruled from each other. Two columns on a phone;
+	   one row across the surface's foot from a tablet up. */
 	.hero__facts {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -450,7 +494,7 @@
 	}
 	.hero__fact-value {
 		font-family: var(--so-text-h3-family);
-		font-size: calc(var(--so-text-h3-size) * 0.85);
+		font-size: var(--hero-fact-size, var(--so-text-h3-size));
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
@@ -459,14 +503,20 @@
 		text-wrap: balance;
 	}
 
-	/* The routes: a few labelled ways in (buying and selling, or the days on offer), joined under the panel on its
-	   ground, each ruled from the one before. */
+	/* The routes: a few labelled ways in (the days on offer, the homes for sale), on the key colour, each ruled from the
+	   one before. A route can carry a small picture; one with a link and no words for it is a link by its own name. */
 	.hero__routes {
 		display: grid;
 		gap: var(--so-space-sm);
-		padding: 0 var(--hero-pad) var(--hero-pad);
-		background: var(--hero-panel-ground);
-		color: var(--hero-panel-ink);
+		min-width: 0;
+		padding: var(--so-space-lg) var(--hero-edge) var(--so-space-xl);
+		background: var(--hero-key-ground);
+		color: var(--hero-key-ink);
+		--hero-line: color-mix(in srgb, var(--hero-key-ink) 28%, transparent);
+		--so-surface-ink: var(--hero-key-ink);
+		--so-surface-ink-text: var(--hero-key-ground);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 	}
 	.hero__routes-label {
 		font-family: var(--so-text-eyebrow-family);
@@ -475,10 +525,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--hero-panel-muted);
 	}
-	/* On a phone every route, in an index too, has a ruled row of its own, so a route's line of particulars (the kind,
-	   the hours, the pace) has the width to read as one line. */
 	.hero__route-list {
 		display: grid;
 		margin: 0;
@@ -486,8 +533,9 @@
 		list-style: none;
 	}
 	.hero__route {
+		position: relative;
 		display: grid;
-		align-content: start;
+		align-content: center;
 		gap: var(--so-space-2xs);
 		min-width: 0;
 		padding-block: var(--so-space-sm);
@@ -495,10 +543,16 @@
 	}
 	.hero__route-label {
 		font-family: var(--so-text-h3-family);
-		font-size: calc(var(--so-text-h3-size) * 0.85);
+		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
+	}
+	/* The name's link covers its whole cell, so the picture and the particulars are pressed too. */
+	:where(.hero__route-label) :global(.hero__route-name:where([href])::after) {
+		content: '';
+		position: absolute;
+		inset: 0;
 	}
 	.hero__route-text {
 		max-width: 34em;
@@ -506,7 +560,6 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
-		color: var(--hero-panel-muted);
 	}
 	:where(.hero__route) :global(.hero__route-link) {
 		display: inline-flex;
@@ -514,78 +567,172 @@
 		justify-self: start;
 		min-height: 44px;
 	}
+	/* In a column of routes, one that is a link by its name says so with an arrow at its end. */
+	.hero__route:where(:has(> :global(.hero__route-arrow))) {
+		padding-inline-end: var(--so-space-xl);
+	}
+	:where(.hero__route) :global(.hero__route-arrow) {
+		position: absolute;
+		inset-block-start: calc(50% - 0.6em);
+		inset-inline-end: 0;
+		width: 1.2em;
+		height: 1.2em;
+	}
+	:where(.hero__route) :global(.hero__route-arrow:where(:dir(rtl))) {
+		scale: -1 1;
+	}
+	@media (hover: hover) {
+		:where(.hero__route-label) :global(.hero__route-name:where([href]:hover)) {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.16em;
+		}
+	}
+	/* The focus ring is drawn round everything the link covers. */
+	:where(.hero__route-label) :global(.hero__route-name:where([href]:focus-visible)) {
+		outline: none;
+	}
+	:where(.hero__route-label) :global(.hero__route-name:where([href]:focus-visible)::after) {
+		outline: 2px solid currentColor;
+		outline-offset: -2px;
+	}
+	/* On a phone a route's picture is a small one at its start. */
+	.hero__route:where(:has(> .hero__route-media)) {
+		grid-template-columns: 6.5rem minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		align-content: start;
+	}
+	.hero__route-media {
+		grid-row: 1 / span 3;
+		align-self: center;
+		overflow: clip;
+	}
+	.hero__route-label:where(.hero__route:where(:has(> .hero__route-media)) > *) {
+		align-self: end;
+	}
+	:where(.hero__route-media) :global(.hero__route-image) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
 
-	/* The second picture of the sequence: smaller, offset down and to the end of the first. */
+	/* The second picture of the sequence: smaller, under the first on a phone. */
 	.hero__media--second {
-		z-index: 1;
-		width: 56%;
-		margin-block-start: calc(-1 * var(--so-space-2xl));
-		margin-inline-start: auto;
-		border: var(--so-space-xs) solid var(--so-color-background);
-		border-block-end: 0;
-		border-inline-end: 0;
+		margin-block-start: var(--so-space-xs);
 	}
 	:where(.hero__media--second) :global(.hero__image2) {
-		aspect-ratio: 3 / 2;
-	}
-	.hero__body:where(.hero__media--second + *) {
-		margin-block-start: var(--so-space-lg);
+		aspect-ratio: 5 / 2;
 	}
 
-	/* Tablet: the panel overlaps the picture's lower start corner, and the picture is a true 2:1 panorama (5:2 wide). */
+	/* Overlap: the surface is a panel of the content's width standing on the picture's foot, on the page's own ground. */
+	.hero:where(.hero--layout-panel-overlap) {
+		padding-block-end: var(--so-space-section);
+		background: var(--so-color-background);
+	}
+	.hero:where(.hero--layout-panel-overlap.hero--working) {
+		padding-block-end: var(--so-space-xl);
+	}
+
+	/* Homes: the title stands first and the picture and the homes follow it, so there is nothing to step over. */
+	:where(.hero--layout-homes) .hero__body {
+		display: contents;
+	}
+	:where(.hero--layout-homes) .hero__panel {
+		grid-row: 1;
+		padding-block: var(--so-space-xl) var(--so-space-lg);
+	}
+	:where(.hero--layout-homes) .hero__media {
+		grid-row: 2;
+		margin-block-start: 0;
+	}
+	:where(.hero--layout-homes) .hero__routes {
+		grid-row: 3;
+		background: transparent;
+		color: inherit;
+		--hero-key-ink: var(--hero-panel-ink);
+		padding-block-start: var(--so-space-sm);
+	}
+	:where(.hero--layout-homes) .hero__route:where(:first-child) {
+		border-block-start: 0;
+	}
+	:where(.hero--layout-homes) .hero__title {
+		margin: 0;
+		padding: 0;
+	}
+	:where(.hero--layout-homes) .hero__title::before {
+		content: none;
+	}
+	:where(.hero--layout-homes) .hero__eyebrow {
+		max-width: none;
+	}
+
+	/* On a phone each layout keeps its own shape. Beside: a square picture and a narrow step, the particulars hung in from
+	   the title. Index: the general facts close the panel, so the routes follow them. Sheet: the ledger of label and value. */
+	@media (max-width: 767.98px) {
+		.hero:where(.hero--layout-panel-beside) {
+			--hero-ratio: 1 / 1;
+			--hero-tab: 62%;
+		}
+		.hero__details:where(.hero--layout-panel-beside *) {
+			padding-inline-start: var(--so-space-xl);
+		}
+		.hero__facts:where(.hero--layout-index.hero--has-routes *) {
+			order: 1;
+			border-block-end: 0;
+			margin-block-end: calc(-1 * var(--so-space-md));
+		}
+		.hero__facts:where(.hero--layout-sheet *) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.hero__fact:where(.hero--layout-sheet *),
+		.hero__fact:where(.hero--layout-sheet *):where(:nth-child(even)) {
+			grid-template-columns: minmax(0, 32fr) minmax(0, 68fr);
+			align-items: baseline;
+			padding-inline: 0;
+			border-inline-start: 0;
+		}
+		:where(.hero__actions) > :global(*) {
+			flex: 1 1 auto;
+			min-height: 48px;
+		}
+	}
+
 	@media (min-width: 768px) {
 		.hero {
 			--hero-ratio: 2 / 1;
 			--hero-art-ratio: 4 / 1;
-			--hero-overlap: clamp(3rem, 9vw, 7rem);
-			--hero-pad: var(--so-space-xl);
-		}
-		.hero:where(.hero--working) {
-			padding-block-end: var(--so-space-2xl);
-		}
-		/* With no picture the panel only just rises onto the low band of contour lines. */
-		.hero:where(.hero--no-image) {
-			--hero-overlap: var(--so-space-xl);
-		}
-		.hero__caption {
-			position: absolute;
-			inset-block-end: 0;
-			inset-inline-end: 0;
-			max-width: 80%;
-			padding-inline: var(--so-space-md);
-			border-block-end: 0;
-			background: var(--so-color-surface);
-			color: var(--so-color-text);
+			--hero-mat: var(--so-space-panorama-inset, 0px);
+			--hero-lift: var(--so-space-panel-lift, 4rem);
+			--hero-tab: 64%;
 		}
 		.hero:where(.hero--shape-wide) {
 			--hero-ratio: 5 / 2;
 		}
-		/* facts.band's overlap layout repeats this column (the 240px break-out, then these widths), so a lifted band under
-		   the panel shares both its edges. */
-		.hero__body:where(.hero--layout-panel-overlap *) {
-			width: min(calc(100% - 4rem), 60rem);
-			margin-block-start: calc(-1 * var(--hero-overlap));
-			margin-inline-start: max(0px, calc((100% - var(--so-container-content)) / 2));
-			box-shadow: var(--so-shadow-md);
+		/* The label, then the title's first line, on the step: the step is as wide as the title's column. */
+		.hero__title {
+			padding-block-start: var(--so-space-lg);
 		}
-		/* The panel rises over the picture's lower edge, so a label there would be covered: it moves to the top corner. */
-		:where(.hero--layout-panel-overlap) .hero__caption {
-			inset-block: 0 auto;
+		.hero__title:where(:not(:has(.hero__eyebrow))) {
+			padding-block-start: var(--so-space-xl);
 		}
-		.hero__media--second {
-			width: 40%;
+		.hero__caption {
+			padding-inline: var(--so-space-md);
 		}
 
-		/* The facts run in one row from a tablet up, each ruled from the one before it. */
+		/* The facts run in one row, each ruled from the one before it, under one rule. */
 		.hero__facts {
 			grid-template-columns: none;
 			grid-auto-flow: column;
 			grid-auto-columns: minmax(0, 1fr);
-			border-block: 1px solid var(--hero-line);
+			border-block: var(--so-border-ledger, 1px solid var(--hero-line)) ;
+			border-block-color: var(--hero-line);
+			border-block-end: 0;
 		}
 		.hero__fact,
 		.hero__fact:where(:nth-child(even)) {
-			padding: var(--so-space-sm) var(--so-space-md);
+			padding: var(--so-space-md) var(--so-space-lg) 0;
 			border-block-start: 0;
 			border-inline-start: 1px solid var(--hero-line);
 		}
@@ -596,560 +743,399 @@
 		.hero__fact:where(:last-child:nth-child(odd)) {
 			grid-column: auto;
 		}
-		.hero__fact-value {
-			font-size: var(--so-text-h3-size);
-		}
 
-		/* The routes sit side by side, each a cell ruled from the one before it, on one top rule. */
 		.hero__route-list {
 			grid-auto-flow: column;
 			grid-auto-columns: minmax(0, 1fr);
+			column-gap: var(--so-space-lg);
 		}
-		.hero__route {
-			padding: var(--so-space-md) var(--so-space-lg) 0;
-			border-inline-start: 1px solid var(--hero-line);
-		}
-		.hero__route:where(:first-child) {
-			padding-inline-start: 0;
-			border-inline-start: 0;
-		}
-		/* An index keeps its grid on a tablet, two to a row (wide enough for a route's particulars on one line), each
-		   row starting flush; an odd last route leaves its neighbour's cell empty, as the rail leaves its foot. */
 		:where(.hero--layout-index) .hero__route-list {
 			grid-auto-flow: row;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		:where(.hero--layout-index) .hero__route:where(:nth-child(odd)) {
-			padding-inline-start: 0;
-			border-inline-start: 0;
+
+		.hero__body:where(.hero--layout-panel-overlap *) {
+			position: relative;
+			z-index: 1;
+			width: calc(100% - 2 * var(--hero-edge));
+			margin-block-start: calc(-1 * var(--hero-lift) - var(--so-space-xl));
+			margin-inline: auto;
 		}
-		:where(.hero--layout-index) .hero__route:where(:nth-child(even)) {
-			border-inline-start: 1px solid var(--hero-line);
+		:where(.hero--layout-panel-overlap) .hero__panel {
+			padding: var(--so-space-panel-inset, var(--so-space-xl));
+			padding-block-end: var(--so-space-xl);
+		}
+		:where(.hero--layout-panel-overlap) .hero__title {
+			margin: 0;
+			padding: 0;
+		}
+		:where(.hero--layout-panel-overlap) .hero__title::before {
+			content: none;
+		}
+		:where(.hero--layout-panel-overlap) .hero__eyebrow {
+			max-width: none;
+		}
+		:where(.hero--layout-panel-overlap) .hero__routes {
+			padding-inline: var(--so-space-panel-inset, var(--so-space-xl));
+		}
+
+		/* Homes: the panorama, then a home to each column under it. */
+		.hero__route:where(:has(> .hero__route-media)) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.hero__route-media {
+			grid-row: auto;
+			margin-block-end: var(--so-space-xs);
+		}
+		:where(.hero--layout-homes) .hero__route {
+			border-block-start: 0;
 		}
 	}
 
 	@media (min-width: 1024px) {
 		.hero {
-			--hero-overlap: clamp(5rem, 15cqw, 12rem);
-		}
-		.hero {
+			--hero-ratio: 5 / 2;
 			--hero-art-ratio: 5 / 1;
+			--hero-fact-size: calc(var(--so-text-h3-size) * 1.12);
 		}
 		.hero:where(.hero--shape-wide) {
-			--hero-ratio: 3 / 1;
-			--hero-overlap: clamp(3rem, 6cqw, 4.5rem);
+			--hero-ratio: 28 / 9;
 		}
-		.hero:where(.hero--no-image) {
-			--hero-overlap: var(--so-space-2xl);
+		:where(.hero__media) :global(.hero__image) {
+			max-height: 42rem;
 		}
-		.hero__panel {
-			padding: var(--so-space-xl) var(--so-space-2xl);
-		}
-		.hero__routes {
-			padding-inline: var(--so-space-2xl);
-		}
-		/* From a desktop up the lifted panel spans the content width, so its edges are the sections' below it. */
-		.hero__body:where(.hero--layout-panel-overlap *) {
-			width: min(100%, var(--so-container-content));
-		}
-		/* Two columns from a desktop up: three parts title, two parts copy. */
-		.hero__panel:where(:has(.hero__title, .hero__details)) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-			column-gap: 0;
-			align-items: stretch;
-		}
-		.hero__panel:where(:not(:has(.hero__title)), :not(:has(.hero__details))) {
-			grid-template-columns: minmax(0, 1fr);
+
+		/* The surface: the title's column, then the copy, the actions and their note beside it, then the facts across. */
+		.hero__panel:where(:has(.hero__title):has(.hero__lead, .hero__actions, .hero__note)) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-space-2xl);
+			row-gap: var(--so-space-lg);
 		}
-		/* The title alone at the start, ruled at its end edge all the way down, and the copy in the column beside it in
-		   reading order: the lead, the actions, then the note under the actions it qualifies, as on a phone. Spare
-		   height falls below the note. */
-		.hero__panel:where(:has(.hero__title):has(.hero__lead)) {
-			grid-template-areas: 'title lead' 'title actions' 'title note' 'facts facts';
-			grid-template-rows: auto auto 1fr auto;
-			row-gap: 0;
+		.hero__title:where(.hero__panel:where(:has(.hero__title):has(.hero__lead, .hero__actions, .hero__note)) > *) {
+			--hero-tab: 100%;
+			grid-column: 1;
+			grid-row: 1 / span 4;
 		}
-		:where(.hero__panel:has(.hero__title)) .hero__details {
+		.hero__details:where(.hero__panel:where(:has(.hero__title):has(.hero__lead, .hero__actions, .hero__note)) > *) {
 			display: contents;
 		}
-		:where(.hero__panel:has(.hero__title)) .hero__title {
-			grid-area: title;
-			padding-block-end: var(--so-space-lg);
+		:is(.hero__lead, .hero__actions, .hero__note):where(.hero__panel:where(:has(.hero__title):has(.hero__lead, .hero__actions, .hero__note)) *) {
+			grid-column: 2;
 		}
-		:where(.hero__panel:has(.hero__title):has(.hero__lead)) .hero__title {
-			padding-block-end: 0;
-			padding-inline-end: var(--so-space-2xl);
-			border-inline-end: 1px solid var(--hero-line);
-		}
-		:where(.hero__panel:has(.hero__title)) .hero__lead {
-			grid-area: lead;
-		}
-		:where(.hero__panel:has(.hero__title)) .hero__actions {
-			grid-area: actions;
-			align-self: start;
-		}
-		:where(.hero__panel:has(.hero__title)) .hero__note {
-			grid-area: note;
-			align-self: start;
-		}
-		:where(.hero__panel:has(.hero__title):has(.hero__lead)) :is(.hero__lead, .hero__actions, .hero__note) {
-			padding-inline-start: var(--so-space-xl);
-		}
-		:where(.hero__panel:has(.hero__title):has(.hero__lead)) :is(.hero__actions, .hero__note) {
-			padding-block-start: var(--so-space-md);
-		}
-		:where(.hero__panel:has(.hero__title)) :is(.hero__lead, .hero__note) {
-			max-width: none;
-		}
-		/* A lifted panel whose routes are its only ways in has no actions: its copy settles at the foot, beside the
-		   heading's last line and on the rule above the routes, rather than hanging from the top over an empty cell. */
-		.hero__panel:where(.hero--layout-panel-overlap.hero--has-routes *):where(:has(.hero__title):has(.hero__lead):not(:has(.hero__actions))) {
-			grid-template-rows: 1fr auto auto auto;
-		}
-		:where(.hero--layout-panel-overlap.hero--has-routes .hero__panel:has(.hero__title):not(:has(.hero__actions))) .hero__lead {
-			align-self: end;
-		}
-		/* No lead beside the title: one column, the title, the actions, their note, then the facts. */
-		.hero__panel:where(:has(.hero__title):not(:has(.hero__lead))) {
-			grid-template-columns: minmax(0, 1fr);
-			grid-template-areas: 'title' 'actions' 'note' 'facts';
+		.hero__panel:where(:has(.hero__title):has(.hero__lead, .hero__actions, .hero__note)) {
+			grid-template-rows: auto auto auto 1fr;
 			row-gap: 0;
 		}
-		:where(.hero__panel:has(.hero__title):not(:has(.hero__lead))) .hero__note {
+		.hero__lead:where(.hero__panel:where(:has(.hero__title)) *) {
+			grid-row: 1;
+			padding-block-start: var(--so-space-lg);
+		}
+		.hero__actions:where(.hero__panel:where(:has(.hero__title)) *) {
+			grid-row: 2;
 			padding-block-start: var(--so-space-md);
 		}
-
-		/* A working panel is short: two even columns, and the facts in a row across the foot of the panel, so they
-		   reach the first screen. */
-		.hero__panel:where(.hero--working *) {
-			padding-block: var(--so-space-lg);
+		.hero__note:where(.hero__panel:where(:has(.hero__title)) *) {
+			grid-row: 3;
+			padding-block-start: var(--so-space-sm);
 		}
-		.hero__panel:where(.hero--working *):where(:has(.hero__title):has(.hero__lead)) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		}
-		:where(.hero__panel:has(.hero__title)) .hero__facts {
-			grid-area: facts;
+		.hero__facts:where(.hero__panel:where(:has(.hero__title)) *) {
+			grid-column: 1 / -1;
+			grid-row: 5;
 			margin-block-start: var(--so-space-lg);
 		}
+		.hero__panel:where(.hero--working *) {
+			padding-block-end: var(--so-space-lg);
+		}
 
-		/* Sequence: the pictures lead, the second one a column of its own, offset below the first's top edge. */
+		/* Overlap: the panel's copy starts level with its title. */
+		.hero__lead:where(:where(.hero--layout-panel-overlap) .hero__panel:where(:has(.hero__title)) *) {
+			align-self: end;
+			padding-block-start: 0;
+		}
+
+		/* Sequence: the second picture is a column of its own beside the first. */
 		:where(.hero--layout-sequence.hero--pair) .hero__inner {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+			column-gap: var(--so-space-xs);
 		}
 		:where(.hero--layout-sequence.hero--pair) .hero__media:where(:not(.hero__media--second)) {
-			grid-column: 1 / span 9;
+			grid-column: 1;
 			grid-row: 1;
 		}
-		.hero__body:where(.hero--layout-sequence.hero--pair *) {
-			grid-column: 1 / span 9;
-			grid-row: 2;
-		}
 		.hero__media--second {
-			grid-column: 10 / -1;
-			grid-row: 1 / span 2;
-			width: auto;
-			margin: var(--so-space-2xl) 0 0;
-			border: 0;
+			grid-column: 2;
+			grid-row: 1;
+			margin: 0;
 		}
 		:where(.hero__media--second) :global(.hero__image2) {
 			height: 100%;
+			max-height: none;
 			aspect-ratio: auto;
-		}
-		.hero__body:where(.hero__media--second + *) {
-			margin-block-start: 0;
+			position: absolute;
+			inset: 0;
 		}
 
-		/* Beside: the picture takes seven columns and runs the full height of the panel beside it; the panel is one
-		   column: the title, the lead, the facts two by two, then the actions and their note. Nothing is lifted. */
+		/* Beside: the picture and the surface share the first screen, and the title steps over the picture's end edge. */
 		.hero__inner:where(.hero--layout-panel-beside *) {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			max-width: var(--so-container-content);
+			grid-template-columns: minmax(0, 13fr) minmax(0, 11fr);
 		}
 		:where(.hero--layout-panel-beside) .hero__media {
-			grid-column: 1 / span 7;
+			grid-column: 1;
 			grid-row: 1;
-			display: grid;
+			margin-block: var(--hero-mat);
+			margin-inline: var(--hero-mat) 0;
 		}
 		:where(.hero--layout-panel-beside .hero__media) :global(.hero__image),
 		:where(.hero--layout-panel-beside) .hero__art {
+			position: absolute;
+			inset: 0;
 			height: 100%;
-			min-height: 26rem;
+			max-height: none;
 			aspect-ratio: auto;
 		}
 		.hero__body:where(.hero--layout-panel-beside *) {
-			grid-column: 8 / -1;
+			grid-column: 2;
 			grid-row: 1;
-			align-content: stretch;
-			background: var(--hero-panel-ground);
+			min-height: 45rem;
 		}
-		.hero__panel:where(.hero--layout-panel-beside *) {
+		:where(.hero--layout-panel-beside) .hero__panel {
+			--hero-step: var(--so-space-3xl);
 			display: flex;
 			flex-direction: column;
-			gap: var(--so-space-md);
-			padding: var(--so-space-xl);
+			gap: var(--so-space-lg);
+			padding-block: 0 var(--so-space-xl);
+			padding-inline: var(--so-space-2xl) var(--hero-edge);
 		}
-		:where(.hero--layout-panel-beside .hero__panel) .hero__details {
+		.hero__title:where(:where(.hero--layout-panel-beside) .hero__panel > *) {
+			margin-block-start: 0;
+			margin-inline: calc(-1 * var(--hero-step)) 0;
+			padding-block: var(--so-space-2xl) var(--so-space-lg);
+		}
+		:where(.hero--layout-panel-beside) .hero__title::before {
+			inset-inline: calc(-1 * var(--so-space-2xl)) 0;
+		}
+		:where(.hero--layout-panel-beside) .hero__eyebrow {
+			max-width: none;
+		}
+		:where(.hero--layout-panel-beside) .hero__heading:where(:not(.hero__heading--long)) {
+			font-size: min(var(--hero-display), 6cqi);
+		}
+		.hero__details:where(:where(.hero--layout-panel-beside) .hero__panel > *) {
 			display: flex;
+			flex: 1;
 			flex-direction: column;
-			gap: var(--so-space-md);
+			gap: var(--so-space-lg);
 		}
-		:where(.hero--layout-panel-beside .hero__panel) :is(.hero__title, .hero__lead, .hero__actions, .hero__note) {
+		:is(.hero__lead, .hero__actions, .hero__note):where(:where(.hero--layout-panel-beside) .hero__panel *) {
 			padding: 0;
-			border: 0;
 		}
-		:where(.hero--layout-panel-beside .hero__panel) .hero__facts {
+		:where(.hero--layout-panel-beside) .hero__note {
+			margin-block-start: calc(-1 * var(--so-space-sm));
+		}
+		.hero__facts:where(:where(.hero--layout-panel-beside) .hero__panel *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			grid-auto-flow: row;
 			margin: 0;
+			border-block-end: 1px solid var(--hero-line);
 		}
-		:where(.hero--layout-panel-beside .hero__panel) .hero__fact,
-		:where(.hero--layout-panel-beside .hero__panel) .hero__fact:where(:nth-child(even)) {
-			padding-block: var(--so-space-sm);
+		:where(.hero--layout-panel-beside) .hero__fact,
+		:where(.hero--layout-panel-beside) .hero__fact:where(:nth-child(n)) {
+			padding-block: var(--so-space-md);
 			padding-inline: 0 var(--so-space-md);
 			border-inline-start: 0;
+		}
+		:where(.hero--layout-panel-beside) .hero__fact:where(:nth-child(n + 3)) {
 			border-block-start: 1px solid var(--hero-line);
 		}
-		:where(.hero--layout-panel-beside .hero__panel) .hero__fact:where(:nth-child(-n + 2)) {
-			border-block-start: 0;
-		}
-		:where(.hero--layout-panel-beside .hero__panel) .hero__fact:where(:nth-child(even)) {
-			padding-inline-start: var(--so-space-md);
+		:where(.hero--layout-panel-beside) .hero__fact:where(:nth-child(even)) {
+			padding-inline: var(--so-space-lg) 0;
 			border-inline-start: 1px solid var(--hero-line);
 		}
-		/* The last of an odd count has the row to itself, ruled on all its width, as on a phone. */
-		:where(.hero--layout-panel-beside .hero__panel) .hero__fact:where(:last-child:nth-child(odd)) {
+		:where(.hero--layout-panel-beside) .hero__fact:where(:last-child:nth-child(odd)) {
 			grid-column: 1 / -1;
 		}
 
-		/* Index: the routes run as a rail down the end of the picture and the panel: one rule with a mark at each stop. */
-		/* The picture and the panel keep their own heights, joined; a rail taller than both runs on below the panel over
-		   the page's ground (the third row), so no space ever opens inside the panel. */
+		/* Index: the routes are a full-height column of the key colour down the end of the picture and the title. */
 		.hero__inner:where(.hero--layout-index.hero--has-routes *) {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			grid-template-rows: auto auto 1fr;
-			column-gap: var(--so-grid-gutter);
+			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+			grid-template-rows: 1fr auto;
 		}
 		:where(.hero--layout-index.hero--has-routes) .hero__media {
-			--hero-ratio: 8 / 3;
-			grid-column: 1 / span 8;
+			--hero-ratio: 13 / 6;
+			display: grid;
+			grid-column: 1;
 			grid-row: 1;
+		}
+		/* A longer list of routes gives its height to the picture, never to a gap in the panel. */
+		:where(.hero--layout-index.hero--has-routes .hero__media) :global(.hero__image),
+		:where(.hero--layout-index.hero--has-routes) .hero__art {
+			max-height: none;
+			min-height: 100%;
 		}
 		.hero__body:where(.hero--layout-index.hero--has-routes *) {
 			display: contents;
 		}
 		:where(.hero--layout-index.hero--has-routes) .hero__panel {
-			grid-column: 1 / span 8;
+			grid-column: 1;
 			grid-row: 2;
+			padding-inline-end: var(--so-space-xl);
 		}
-		/* The rail runs at least the height of the picture and the panel, so a short one's rule ends at the panel's foot. */
-		:where(.hero--layout-index) .hero__routes {
-			grid-column: 9 / -1;
-			grid-row: 1 / span 3;
-			align-self: stretch;
-			display: flex;
-			flex-direction: column;
-			padding: 0;
-			background: transparent;
-			color: var(--so-color-text);
-			/* The rail is on the page's ground, not the panel's: an inverse panel's light ink would vanish here, so its
-			   links, their hover and the focus ring take the page's colours again. */
-			--so-surface-ink: initial;
-			--so-surface-ink-text: initial;
-			--so-surface-ink-hover: initial;
-			--so-surface-ink-secondary: initial;
-			--so-surface-ink-secondary-edge: initial;
+		.hero__panel:where(.hero--layout-index.hero--has-routes *):where(:has(.hero__title):has(.hero__lead, .hero__actions, .hero__note)) {
+			grid-template-columns: minmax(0, 13fr) minmax(0, 10fr);
+			column-gap: var(--so-space-xl);
 		}
-		:where(.hero--layout-index) .hero__routes-label {
-			padding-block-end: var(--so-space-xs);
-			color: var(--so-color-muted);
+		:where(.hero--layout-index.hero--has-routes) .hero__routes {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			grid-template-rows: auto 1fr;
+			gap: var(--so-space-md);
+			padding-block: var(--so-space-xl) var(--so-space-md);
+			padding-inline: var(--so-space-xl) var(--hero-edge);
 		}
-		:where(.hero--layout-index) .hero__route-list {
-			flex: 1;
+		:where(.hero--layout-index.hero--has-routes) .hero__route-list {
 			grid-template-columns: minmax(0, 1fr);
-			grid-auto-flow: row;
-			align-content: start;
-			border-inline-start: 1px solid var(--so-color-border);
+			grid-auto-rows: 1fr;
 		}
-		:where(.hero--layout-index) .hero__route,
-		:where(.hero--layout-index) .hero__route:where(:nth-child(n)) {
-			position: relative;
-			padding-block: var(--so-space-xs) var(--so-space-md);
-			padding-inline: var(--so-space-lg) 0;
-			border: 0;
+		:where(.hero--layout-index.hero--has-routes) .hero__route-label {
+			font-size: calc(var(--so-text-h3-size) * 1.2);
 		}
-		/* The mark at each stop: a small square on the rail, in the action colour. */
-		:where(.hero--layout-index) .hero__route::before {
-			content: '';
-			position: absolute;
-			inset-block-start: calc(var(--so-space-xs) + 0.55em);
-			inset-inline-start: -4px;
-			width: 7px;
-			height: 7px;
-			background: var(--so-color-brand);
-		}
-		:where(.hero--layout-index) .hero__route-text {
-			color: var(--so-color-muted);
-		}
-	}
 
-	/*
-	 * Sheet on a phone: still a drawing sheet, title first. The eyebrow, the heading and the lead are a strip on the
-	 * sheet's ground, then the labelled picture, then the facts two by two and the actions with their note. The panel
-	 * stays one box on the sheet's grid (a subgrid of its rows) and the picture is drawn over its third row, so the
-	 * ground runs unbroken from the strip down to the note.
-	 */
-	@media (max-width: 767.98px) {
-		/* The sheet sits as far below the header as it sits from the page's sides, and its parts close up, so the
-		   first action reaches a phone's first screen. */
-		.hero:where(.hero--layout-sheet) {
-			--hero-pad: var(--so-space-md);
-			padding-block-start: var(--so-container-gutter);
+		/* Homes: the title across the top and its copy beside it; under them the panorama is cut into lots, the picture
+		   first and then a home to each column, its name and particulars joined under it. */
+		.hero__inner:where(.hero--layout-homes *) {
+			grid-template-columns: var(--hero-edge) minmax(0, 15fr) minmax(0, 17fr) var(--hero-edge);
+			column-gap: 0;
 		}
-		.hero__inner:where(.hero--layout-sheet *) {
-			grid-template-rows: repeat(7, auto);
+		.hero__inner:where(.hero--layout-homes *) {
+			padding-block-end: var(--so-space-xl);
 		}
-		.hero__body:where(.hero--layout-sheet *) {
-			display: contents;
-		}
-		.hero__panel:where(.hero--layout-sheet *) {
+		:where(.hero--layout-homes) .hero__panel {
 			grid-column: 1 / -1;
-			grid-row: 1 / span 6;
-			grid-template-rows: subgrid;
-			gap: 0;
-			padding: 0;
 		}
-		:where(.hero--layout-sheet .hero__panel) .hero__details {
-			display: contents;
+		/* The copy settles on the title's last line. */
+		.hero__panel:where(.hero--layout-homes *):where(:has(.hero__title):has(.hero__lead, .hero__actions, .hero__note)) {
+			grid-template-rows: 1fr auto auto auto;
 		}
-		:where(.hero--layout-sheet .hero__panel) .hero__title {
-			grid-row: 1;
-			padding: var(--hero-pad) var(--hero-pad) 0;
+		.hero__lead:where(:where(.hero--layout-homes) .hero__panel *) {
+			align-self: end;
 		}
-		/* The strip keeps its lower padding whether the lead or the title closes it. */
-		:where(.hero--layout-sheet .hero__panel:not(:has(.hero__lead))) .hero__title {
-			padding-block-end: var(--hero-pad);
+		.hero__lead:where(:where(.hero--layout-homes) .hero__panel:where(:has(.hero__title)) *) {
+			padding-block-start: 0;
 		}
-		:where(.hero--layout-sheet .hero__panel) .hero__lead {
+		:where(.hero--layout-homes) .hero__media {
+			grid-column: 2;
 			grid-row: 2;
-			padding: var(--so-space-xs) var(--hero-pad) var(--so-space-md);
+			margin-block: 0;
+			margin-inline: 0 var(--so-space-xs);
 		}
-		:where(.hero--layout-sheet .hero__panel:not(:has(.hero__title))) .hero__lead {
-			padding-block-start: var(--hero-pad);
+		:where(.hero--layout-homes:not(.hero--has-routes)) .hero__media {
+			grid-column: 2 / 4;
+			margin: 0;
 		}
-		:where(.hero--layout-sheet) .hero__media {
-			z-index: 1;
-			grid-row: 3;
-		}
-		/* The facts hang from the picture's foot (its label's rule, or the picture's edge), so one rule runs above them. */
-		:where(.hero--layout-sheet .hero__panel) .hero__facts {
-			grid-row: 4;
-			margin: 0 var(--hero-pad);
-		}
-		:where(.hero--layout-sheet .hero__panel) .hero__fact {
-			padding-block: var(--so-space-xs);
-		}
-		:where(.hero--layout-sheet .hero__panel) .hero__fact:where(:nth-child(-n + 2)) {
-			border-block-start: 0;
-		}
-		:where(.hero--layout-sheet .hero__panel) .hero__actions {
-			grid-row: 5;
-			padding: var(--so-space-md) var(--hero-pad) 0;
-		}
-		:where(.hero--layout-sheet .hero__panel) .hero__note {
-			grid-row: 6;
-			padding: var(--so-space-sm) var(--hero-pad) 0;
-		}
-		/* Whatever comes last under the picture closes the sheet: the note, else the actions, else the facts. */
-		:where(.hero--layout-sheet .hero__panel) .hero__note,
-		:where(.hero--layout-sheet .hero__panel:not(:has(.hero__note))) .hero__actions,
-		:where(.hero--layout-sheet .hero__panel:not(:has(.hero__note, .hero__actions))) .hero__facts {
-			margin-block-end: var(--hero-pad);
-		}
-		:where(.hero--layout-sheet) .hero__routes {
-			grid-row: 7;
-		}
-	}
-
-	/*
-	 * Sheet, from a tablet up: the title is a strip across the top, as on a drawing sheet, and under it the picture and
-	 * the facts in a ruled column beside it, on the strip's ground, so the sheet keeps its structure wherever there is
-	 * room for two columns. The panel stays one box (its ground is the sheet's), laid on the sheet's own grid: it runs
-	 * under the picture, which is drawn over its lower start. Its details always lay their parts on that grid, so a
-	 * sheet with no title still places its copy.
-	 */
-	@media (min-width: 768px) {
-		/* On a tablet the strip is the title over the copy, then the picture in seven columns beside five of facts. */
-		.hero__inner:where(.hero--layout-sheet *) {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			grid-template-rows: repeat(6, auto);
-		}
-		.hero__body:where(.hero--layout-sheet *) {
-			display: contents;
-		}
-		.hero__panel:where(.hero--layout-sheet *) {
-			grid-column: 1 / -1;
-			grid-row: 1 / span 5;
-			grid-template-columns: subgrid;
-			grid-template-rows: subgrid;
-			grid-template-areas: none;
-			gap: 0;
-			padding: 0;
-		}
-		:where(.hero--layout-sheet .hero__panel) .hero__details {
-			display: contents;
-		}
-		:where(.hero--layout-sheet .hero__panel) .hero__title {
-			grid-column: 1 / -1;
-			grid-row: 1;
-			padding: var(--so-space-xl) var(--so-space-xl) 0;
-		}
-		:where(.hero--layout-sheet .hero__panel) :is(.hero__lead, .hero__actions, .hero__note) {
-			grid-column: 1 / -1;
-			padding-inline: var(--so-space-xl);
-		}
-		:where(.hero--layout-sheet .hero__panel) .hero__lead {
-			grid-row: 2;
-			padding-block: var(--so-space-md) 0;
-		}
-		:where(.hero--layout-sheet .hero__panel:not(:has(.hero__title))) .hero__lead {
-			padding-block-start: var(--so-space-xl);
-		}
-		/* A lead with nothing under it closes the strip itself. */
-		:where(.hero--layout-sheet .hero__panel:not(:has(.hero__actions, .hero__note))) .hero__lead {
-			padding-block-end: var(--so-space-lg);
-		}
-		:where(.hero--layout-sheet .hero__panel) .hero__actions {
-			grid-row: 3;
-			padding-block: var(--so-space-md) var(--so-space-lg);
-		}
-		:where(.hero--layout-sheet .hero__panel:has(.hero__note)) .hero__actions {
-			padding-block-end: 0;
-		}
-		:where(.hero--layout-sheet .hero__panel) .hero__note {
-			grid-row: 4;
-			padding-block: var(--so-space-md) var(--so-space-lg);
-		}
-		:where(.hero--layout-sheet) .hero__media {
-			z-index: 1;
-			grid-column: 1 / -1;
-			grid-row: 5;
-		}
-		/* Beside the facts the picture fills the row the facts set, cropped, never shorter than a low panorama. */
-		:where(.hero--layout-sheet.hero--has-facts) .hero__media {
-			grid-column: 1 / span 7;
-			min-height: 15rem;
-		}
-		:where(.hero--layout-sheet.hero--has-facts .hero__media) :global(.hero__image),
-		:where(.hero--layout-sheet.hero--has-facts) .hero__art {
+		:where(.hero--layout-homes.hero--has-routes .hero__media) :global(.hero__image),
+		:where(.hero--layout-homes.hero--has-routes) .hero__art {
 			position: absolute;
 			inset: 0;
 			height: 100%;
+			max-height: none;
 			aspect-ratio: auto;
 		}
-		:where(.hero--layout-sheet .hero__panel) .hero__facts {
-			grid-column: 8 / -1;
-			grid-row: 5;
-			grid-template-columns: minmax(0, 1fr);
-			grid-auto-flow: row;
-			align-content: start;
-			margin: 0;
-			padding: 0 var(--so-space-lg) var(--so-space-md);
-			border-block: 1px solid var(--hero-line);
-			border-block-end: 0;
-		}
-		:where(.hero--layout-sheet .hero__panel) .hero__fact,
-		:where(.hero--layout-sheet .hero__panel) .hero__fact:where(:nth-child(even)) {
-			padding: var(--so-space-sm) 0;
-			border-inline-start: 0;
-			border-block-end: 1px solid var(--hero-line);
-		}
-		:where(.hero--layout-sheet .hero__panel) .hero__fact-value {
-			font-size: calc(var(--so-text-h3-size) * 0.85);
-		}
-		:where(.hero--layout-sheet) .hero__routes {
-			grid-column: 1 / -1;
-			grid-row: 6;
-		}
-	}
-
-	/* From a desktop up the strip is one row: the title at the start, and the copy, the actions and their note in a ruled
-	   cell at its end; the picture under it takes eight columns, the facts the four beside it, so one rule runs from the
-	   top of the sheet down the picture's end edge. */
-	@media (min-width: 1024px) {
-		.hero__inner:where(.hero--layout-sheet *) {
-			grid-template-rows: auto auto 1fr auto auto;
-		}
-		.hero__panel:where(.hero--layout-sheet *) {
-			grid-row: 1 / span 4;
-		}
-		:where(.hero--layout-sheet .hero__panel) .hero__title {
-			grid-column: 1 / span 7;
-			grid-row: 1 / span 3;
-			padding: var(--so-space-xl) var(--so-space-2xl) var(--so-space-lg);
-		}
-		:where(.hero--layout-sheet .hero__panel) :is(.hero__lead, .hero__actions, .hero__note) {
-			grid-column: 8 / -1;
-			padding-inline: var(--so-space-xl) var(--so-space-2xl);
-		}
-		:where(.hero--layout-sheet.hero--has-facts .hero__panel) .hero__title {
-			grid-column: 1 / span 8;
-		}
-		:where(.hero--layout-sheet.hero--has-facts .hero__panel) :is(.hero__lead, .hero__actions, .hero__note) {
-			grid-column: 9 / -1;
-			padding-inline: var(--so-space-xl);
-		}
-		/* With no title the copy takes the strip's whole width. */
-		:where(.hero--layout-sheet .hero__panel:not(:has(.hero__title))) :is(.hero__lead, .hero__actions, .hero__note) {
-			grid-column: 1 / -1;
-			padding-inline: var(--so-space-2xl);
-		}
-		:where(.hero--layout-sheet .hero__panel) .hero__lead {
-			grid-row: 1;
-			padding-block: var(--so-space-xl) 0;
-		}
-		:where(.hero--layout-sheet .hero__panel:not(:has(.hero__actions, .hero__note))) .hero__lead {
-			padding-block-end: var(--so-space-lg);
-		}
-		:where(.hero--layout-sheet .hero__panel) .hero__actions {
+		:where(.hero--layout-homes) .hero__routes {
+			grid-column: 3;
 			grid-row: 2;
+			padding: 0;
 		}
-		:where(.hero--layout-sheet .hero__panel) .hero__note {
-			grid-row: 3;
+		:where(.hero--layout-homes) .hero__route-list {
+			column-gap: var(--so-space-xs);
+		}
+		:where(.hero--layout-homes) .hero__route {
+			align-content: start;
+			padding-block: 0;
+		}
+		/* A home with no picture keeps its name on the line of the others. */
+		.hero__route:where(.hero--layout-homes *):where(:not(:has(.hero__route-media))) {
+			align-content: end;
+		}
+		:where(.hero--layout-homes .hero__route-media) :global(.hero__route-image) {
+			aspect-ratio: 5 / 9;
+		}
+
+		/* Sheet: a drawing sheet. The particulars are a ruled ledger down the start of the picture, and the title is the
+		   block across the sheet's foot. */
+		.hero__inner:where(.hero--layout-sheet *) {
+			grid-template-columns: minmax(28.5rem, 1fr) minmax(0, 2fr);
+			grid-template-rows: minmax(29rem, auto) auto auto;
+		}
+		.hero__body:where(.hero--layout-sheet *) {
+			display: contents;
 		}
 		:where(.hero--layout-sheet) .hero__media {
-			grid-row: 4;
+			grid-column: 2;
+			grid-row: 1;
+			z-index: 2;
 		}
-		:where(.hero--layout-sheet.hero--has-facts) .hero__media {
-			grid-column: 1 / span 8;
-			display: grid;
-			min-height: 0;
+		:where(.hero--layout-sheet .hero__media) :global(.hero__image),
+		:where(.hero--layout-sheet) .hero__art {
+			position: absolute;
+			inset: 0;
+			height: 100%;
+			max-height: none;
+			aspect-ratio: auto;
 		}
-		:where(.hero--layout-sheet.hero--has-facts .hero__media) :global(.hero__image) {
-			position: static;
-			height: auto;
-			aspect-ratio: var(--hero-ratio);
+		:where(.hero--layout-sheet) .hero__panel:where(:nth-child(n)) {
+			grid-column: 1 / -1;
+			grid-row: 1 / span 2;
+			grid-template-columns: subgrid;
+			grid-template-rows: subgrid;
+			gap: 0;
+			padding: 0;
 		}
-		/* With no picture beside the facts, the contour lines fill the height the facts take. */
-		:where(.hero--layout-sheet.hero--has-facts) .hero__art {
-			position: static;
-			min-height: 12rem;
+		.hero__title:where(:where(.hero--layout-sheet) .hero__panel > *) {
+			grid-column: 1 / -1;
+			grid-row: 2;
+			margin: 0;
+			padding: var(--so-space-xl) var(--hero-edge) var(--so-space-2xl);
+			border-block-start: 1px solid var(--hero-line);
 		}
-		:where(.hero--layout-sheet .hero__panel) .hero__facts {
-			grid-column: 9 / -1;
-			grid-row: 4;
-			padding: 0 var(--so-space-xl) var(--so-space-lg);
+		:where(.hero--layout-sheet) .hero__title::before {
+			content: none;
 		}
-		:where(.hero--layout-sheet .hero__panel) .hero__fact,
-		:where(.hero--layout-sheet .hero__panel) .hero__fact:where(:nth-child(even)) {
-			padding: var(--so-space-md) 0;
+		:where(.hero--layout-sheet) .hero__eyebrow {
+			max-width: none;
 		}
-		:where(.hero--layout-sheet .hero__panel) .hero__fact-value {
-			font-size: var(--so-text-h3-size);
+		.hero__details:where(:where(.hero--layout-sheet) .hero__panel > *) {
+			grid-column: 1;
+			grid-row: 1;
+			display: flex;
+			flex-direction: column;
+			gap: var(--so-space-md);
+			padding-block: var(--so-space-xl) var(--so-space-lg);
+			padding-inline: var(--hero-edge) var(--so-space-lg);
+		}
+		:is(.hero__lead, .hero__actions, .hero__note):where(:where(.hero--layout-sheet) .hero__panel *) {
+			padding: 0;
+		}
+		:where(.hero--layout-sheet) .hero__actions {
+			margin-block-start: auto;
+		}
+		.hero__facts:where(:where(.hero--layout-sheet) .hero__panel *) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-auto-flow: row;
+			margin: 0;
+			border-block: 0;
+		}
+		:where(.hero--layout-sheet) .hero__fact,
+		:where(.hero--layout-sheet) .hero__fact:where(:nth-child(n)) {
+			grid-template-columns: 6.5rem minmax(0, 1fr);
+			align-items: baseline;
+			gap: var(--so-space-sm);
+			padding: var(--so-space-sm) 0;
+			border-inline-start: 0;
+			border-block-start: 1px solid var(--hero-line);
 		}
 		:where(.hero--layout-sheet) .hero__routes {
-			grid-row: 5;
+			grid-column: 1 / -1;
+			grid-row: 3;
 		}
 	}
 </style>

@@ -609,20 +609,15 @@
 	:where(.listing--slots-4) .listing__fact:where(.listing__fact--4) {
 		grid-column: 2;
 	}
-	/* Three facts on a narrow phone stand two in a line, the third across the band under them, so no value breaks thrice. */
+	/* Three facts on a narrow phone share one line, the middle one (the longest, such as the bed) the widest. */
 	@media (max-width: 479.98px) {
 		:where(.listing--slots-3) .listing__facts {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			grid-template-rows: auto auto;
+			grid-template-columns: minmax(0, 31fr) minmax(0, 42fr) minmax(0, 27fr);
 		}
-		:where(.listing--slots-3) .listing__facts::after {
-			grid-area: 2 / 1 / 3 / 3;
-			border-inline-start: 0;
-			border-block-start: 1px solid var(--listing-rule);
+		.listing__fact:where(.listing--slots-3 *) {
+			padding-inline: var(--so-space-sm) var(--so-space-2xs);
 		}
-		:where(.listing--slots-3) .listing__fact:where(.listing__fact--3) {
-			grid-row: 2;
-			grid-column: 1 / -1;
+		.listing__fact:where(.listing--slots-3 *):where(.listing__fact--1) {
 			padding-inline-start: 0;
 		}
 	}
@@ -634,6 +629,7 @@
 		overflow-wrap: anywhere;
 		margin: 0;
 		color: currentColor;
+		font-weight: var(--so-text-button-weight);
 	}
 
 	/* The price and its basis, then the cue at the end edge. */
@@ -654,6 +650,13 @@
 		align-items: flex-start;
 		padding-block-end: var(--so-space-xl);
 	}
+	/* On a phone, one entry to a row, the price and the cue share a line where they fit. */
+	@media (max-width: 479.98px) {
+		:where(.listing--layout-grid) .listing__foot {
+			flex-flow: row wrap;
+			align-items: center;
+		}
+	}
 	/*
 	 * From a tablet the cue stands at the foot of its track, so every cue in a row of cards sits on one line, an entry
 	 * with no price among them too. A lone entry keeps its cue right under its price.
@@ -668,12 +671,12 @@
 		margin-block-end: calc(-1 * var(--so-space-xl));
 	}
 	.listing__price {
-		font-family: var(--so-text-lead-family);
-		font-size: var(--so-text-lead-size);
-		line-height: var(--so-text-lead-line-height);
-		font-weight: var(--so-text-lead-weight);
-		letter-spacing: var(--so-text-lead-tracking);
-		font-variant-numeric: tabular-nums;
+		font-family: var(--so-text-h3-family);
+		font-size: calc(var(--so-text-h3-size) * 0.82);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		font-variant-numeric: lining-nums tabular-nums;
 	}
 	.listing__price-note {
 		font-family: var(--so-text-small-family);
@@ -755,9 +758,9 @@
 			align-self: end;
 		}
 		/*
-		 * Three to a row, on six tracks: each card takes two. A last row of two cards keeps its peers' width (the same
-		 * picture, facts and price) and stands centred in the row, so it reads as two more entries rather than featured
-		 * ones. A lone last card stays at the start, where the reading order puts it.
+		 * Three to a row, on six tracks: each card takes two. A list that would leave two over opens with them instead: its
+		 * first two entries share the first row, half of it each, and the rest follow three to a row, so every row is full.
+		 * A lone last card stays at the start, where the reading order puts it.
 		 */
 		:where(.listing--columns-3.listing--layout-grid) .listing__list {
 			grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -765,11 +768,8 @@
 		:where(.listing--columns-3.listing--layout-grid) .listing__item {
 			grid-column: span 2;
 		}
-		:where(.listing--columns-3.listing--layout-grid) .listing__item:where(:nth-child(3n + 1):nth-last-child(2)) {
-			grid-column: 2 / span 2;
-		}
-		:where(.listing--columns-3.listing--layout-grid) .listing__item:where(:nth-child(3n + 2):last-child) {
-			grid-column: 4 / span 2;
+		.listing__item:where(.listing--columns-3.listing--layout-grid .listing__list:has(> :nth-child(3n + 2):last-child) > :nth-child(-n + 2)) {
+			grid-column: span 3;
 		}
 	}
 

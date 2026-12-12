@@ -143,7 +143,7 @@
 	   ground's ink, and the hairlines are the text colour at a low strength. */
 	.footer {
 		--footer-line: color-mix(in srgb, currentColor 22%, transparent);
-		padding-block: var(--so-space-3xl) var(--so-space-xl);
+		padding-block: var(--so-space-2xl) var(--so-space-lg);
 		padding-inline: var(--so-container-gutter);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -322,9 +322,33 @@
 			grid-column: 1 / -1;
 		}
 	}
+	/* From a desktop up the destination's name stands large at the start, the social marks under it, and the columns
+	   hang beside it from one line, so the whole foot is one block. */
 	@media (min-width: 1024px) {
-		.footer__links {
+		.footer {
+			padding-block: max(var(--so-space-section) * 0.9, 4.5rem) var(--so-space-xl);
+		}
+		.footer__columns:where(:has(.footer__links)) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
 			column-gap: var(--so-space-2xl);
+			align-items: start;
+		}
+		.footer__links {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			column-gap: var(--so-space-2xl);
+			padding-block-start: var(--so-space-sm);
+			border-block-start: 0;
+		}
+		.footer__name {
+			font-family: var(--so-text-display-family);
+			font-size: calc(var(--so-text-display-size) * 0.8);
+			line-height: var(--so-text-display-line-height);
+			letter-spacing: var(--so-text-display-tracking);
+		}
+		.footer__tagline {
+			max-width: 24em;
 		}
 	}
 </style>

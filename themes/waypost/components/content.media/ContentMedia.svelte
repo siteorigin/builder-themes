@@ -67,7 +67,10 @@
 					{#each points as point (point.id)}
 						<li class="media__point">
 							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
-							<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+							<span class="media__point-copy">
+								<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+								{#if has(point.detail)}<span data-so-text={so_text?.('points.detail', point.id)} class="media__point-detail">{point.detail}</span>{/if}
+							</span>
 						</li>
 					{/each}
 				</ul>
@@ -186,6 +189,21 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 
+	/* A point's own line of detail, under its words. */
+	.media__point-copy {
+		display: grid;
+		gap: var(--so-space-2xs);
+		min-width: 0;
+	}
+	.media__point-detail {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		opacity: 0.84;
+		text-wrap: pretty;
+	}
 	/* The points: a ruled list, a check hung from the first line of each. */
 	.media__points {
 		display: flex;
@@ -354,6 +372,16 @@
 			font-weight: var(--so-text-h3-weight);
 			letter-spacing: var(--so-text-h3-tracking);
 			text-wrap: pretty;
+		}
+		.media__point-copy:where(.media--layout-programme *) {
+			gap: var(--so-space-sm);
+		}
+		.media__point-detail:where(.media--layout-programme *) {
+			font-family: var(--so-text-body-family);
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+			font-weight: var(--so-text-body-weight);
+			letter-spacing: var(--so-text-body-tracking);
 		}
 		:where(.media--layout-programme .media__point) .media__mark {
 			position: absolute;

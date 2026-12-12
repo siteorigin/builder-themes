@@ -136,7 +136,7 @@
 	const barFits = $derived.by(() => {
 		const links = groups.reduce((n, g) => n + String(g.item.label ?? '').length * 7.6 + (g.children.length ? 28 : 0), 0) + 24 * Math.max(0, groups.length - 1);
 		const action = ctaShown ? String(ctaLabel).length * 7.2 + 72 + 24 : 0;
-		const brand = (logo?.src ? 160 : 0) + (nameShown ? Math.max(name.length * 13.5, String(descriptor ?? '').length * 9.4) : 0) + 33 + 64;
+		const brand = (logo?.src ? 160 : 0) + (nameShown ? Math.max(name.length * 16, String(descriptor ?? '').length * 9.4) : 0) + 33 + 64;
 		return brand + links + action + (showSearch === true ? 76 : 0) <= 1010;
 	});
 	// Where the links fold into the menu, the action is drawn before the menu button, so it comes before it in the page
@@ -552,22 +552,32 @@
 	 * stays beside it. Square throughout, with no shadow except on an open submenu and the open phone menu.
 	 */
 	.so-header {
-		--so-header-ground: var(--so-color-background);
-		--so-header-panel: var(--so-color-surface);
-		--so-header-mark: var(--so-color-brand);
+		--so-header-ground: var(--so-color-header, var(--so-color-background));
+		--so-header-panel: var(--so-color-header, var(--so-color-surface));
+		--so-header-mark: var(--so-color-header-action, var(--so-color-brand));
 		--so-header-edge: max(var(--so-container-gutter), calc((100cqw - var(--so-container-content)) / 2));
 		--so-header-line: color-mix(in srgb, currentColor 16%, transparent);
-		/* Its own light ground: the theme's colours for what is drawn straight on it. */
-		--so-surface-ink: initial;
-		--so-surface-ink-text: initial;
-		--so-surface-ink-hover: initial;
-		--so-surface-ink-secondary: initial;
-		--so-surface-ink-secondary-edge: initial;
+		/* Its own ground, which a site can make any colour: the header's colours for what is drawn straight on it. */
+		--so-surface-ink: var(--so-color-header-action, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-header-action-text, var(--so-color-on-brand));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 86%, var(--so-header-ground));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 		position: relative;
 		z-index: 50;
 		container-type: inline-size;
 		border-block-end: 1px solid var(--so-color-border);
 		background: var(--so-header-ground);
+		color: var(--so-color-header-text, var(--so-color-text));
+	}
+	/* The site's other light grounds keep the light ground's own ink and button. */
+	.so-header:where(.so-header--surface-surface, .so-header--surface-subtle) {
+		--so-header-mark: var(--so-color-brand);
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
 		color: var(--so-color-text);
 	}
 	.so-header:where(.so-header--sticky) {
@@ -580,6 +590,7 @@
 		--so-header-panel: var(--so-color-background);
 	}
 	.so-header:where(.so-header--surface-subtle) {
+		--so-header-panel: var(--so-color-surface);
 		--so-header-ground: var(--so-color-surface-alt);
 	}
 	.so-header:where(.so-header--surface-inverse) {
@@ -1040,7 +1051,7 @@
 			border-inline-end: 1px solid var(--so-header-line);
 		}
 		.so-header__name:where(.so-header:not(.so-header--menu) *) {
-			font-size: var(--so-text-h3-size);
+			font-size: calc(var(--so-text-h3-size) * 1.2);
 		}
 		.so-header__search:where(.so-header:not(.so-header--menu) *) {
 			align-self: center;

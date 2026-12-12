@@ -74,11 +74,12 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
           headingLevel: 'h1',
           lead: 'A whitewashed cottage near the beach, with a wood stove for the evenings.',
           image: sampleImage('sw-hero'),
-          primaryLabel: 'Ask about dates',
-          primaryLink: pageLink('book'),
-          secondaryLabel: 'See the rooms',
-          secondaryLink: pageLink('accommodation'),
-          note: 'An enquiry is not a reservation. The owner replies with dates and the price.',
+          // The header's own action asks about dates on every screen, so the opening leads to the rooms and the pictures.
+          primaryLabel: 'See the rooms',
+          primaryLink: pageLink('accommodation'),
+          secondaryLabel: 'Look around',
+          secondaryLink: pageLink('gallery'),
+          note: 'Dates are by enquiry. The owner replies with what is free and the price.',
           factsLabel: 'The cottage at a glance',
           facts: [
             { id: 'a1', label: 'Sleeps', value: '5' },
@@ -127,7 +128,7 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
           primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '',
           details: [{ id: 'd1', label: 'The owner replies', value: 'With what is free and the price for those dates' }, { id: 'd2', label: 'Booked', value: 'Only once you have both agreed the terms' }],
           phone: '+44 1632 960245', email: 'owner@seawardcottage.example', note: 'An enquiry is not a reservation.'
-        }, { variant: { tone: 'sand' } })
+        })
       ]),
       kitPage({ key: 'accommodation', title: 'Accommodation', route: '/accommodation/', description: 'The rooms at {siteName}, bed by bed.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Accommodation', heading: 'Three bedrooms, one bathroom', headingLevel: 'h1', lead: 'Here is every room and every bed, so you can see who sleeps where.', showBreadcrumbs: false }),
@@ -208,15 +209,15 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
             { id: 'q5', question: 'Is there a signal for phones?', answer: ['The signal is patchy. Wi-Fi is available throughout the cottage.'] },
             { id: 'q6', question: 'Can the cottage take a cot or a high chair?', answer: ['Yes. Ask when you enquire and the owner will put them in place.'] },
             { id: 'q7', question: 'Is the cottage suitable for people who cannot manage steps?', answer: ['Not really. There are steps at the front door and a steep stair to the attic.'] },
-            { id: 'q8', question: 'How do I book?', answer: ['Send an enquiry from the Book page. The owner replies with dates and the price, and confirms the booking once you agree the terms.'] }
+            { id: 'q8', question: 'How do I book?', answer: ['Send an enquiry from the Ask about dates page. The owner replies with dates and the price, and confirms the booking once you agree the terms.'] }
           ],
           structuredData: true
         }),
         b.place('booking.panel', { eyebrow: '', heading: 'Tell the owner your dates', lead: 'Write with the dates you have in mind, who is coming and any dogs. The owner replies with what is free and the price.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'Sleeps', value: '5 in three bedrooms' }, { id: 'd2', label: 'Check-in', value: 'From 4pm' }, { id: 'd3', label: 'Check-out', value: 'By 10am' }], phone: '+44 1632 960245', email: 'owner@seawardcottage.example', note: 'An enquiry is not a reservation.' }, { variant: { tone: 'sand' } })
       ]),
-      kitPage({ key: 'book', title: 'Book', route: '/book/', description: 'Ask the owner of {siteName} about dates.' }, (b) => [
+      kitPage({ key: 'book', title: 'Ask about dates', route: '/book/', description: 'Ask the owner of {siteName} about dates.' }, (b) => [
         b.place('contact.form', {
-          eyebrow: 'Book',
+          eyebrow: 'Dates',
           heading: 'Ask about dates',
           headingLevel: 'h1',
           lead: 'Send the dates you have in mind. This is an enquiry, not a reservation: the owner replies with what is free and the price, and confirms once you agree.',
@@ -287,7 +288,7 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
           { id: 'f2', label: 'Amenities', link: pageLink('amenities'), column: '1' },
           { id: 'f3', label: 'Area guide', link: pageLink('area-guide'), column: '1' },
           { id: 'f4', label: 'FAQs', link: pageLink('faqs'), column: '1' },
-          { id: 'f5', label: 'Book', link: pageLink('book'), column: '1' }
+          { id: 'f5', label: 'Ask about dates', link: pageLink('book'), column: '1' }
         ],
         contactHeading: 'Contact',
         contact: [

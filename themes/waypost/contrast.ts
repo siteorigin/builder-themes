@@ -50,6 +50,17 @@ export const WAYPOST_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'sand-text', use: 'Text on sand surfaces', fg: 'color.text', bg: 'color.sand', state: 'rest', group: 'text' },
   { id: 'sand-brand', use: 'Brand-colored links on sand surfaces', fg: 'color.brand', bg: 'color.sand', state: 'rest', group: 'brand-text', fixable: false },
   { id: 'sand-focus', use: 'Keyboard focus outline on sand surfaces', fg: 'color.focus', bg: 'color.sand', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  // The header, the title panel and the key column: each a ground of its own, so what is drawn on it is checked on it. The
+  // focus ring on the panel takes the button's fill, and on the key column its text.
+  { id: 'header-text', use: 'Text in the header', fg: 'color.header-text', bg: 'color.header', state: 'rest', group: 'text', fixable: false },
+  { id: 'header-button', use: 'Header button text', fg: 'color.header-action-text', bg: 'color.header-action', state: 'rest', group: 'button', fixable: false },
+  { id: 'panel-text', use: 'Text on the title panel', fg: 'color.panel-text', bg: 'color.panel', state: 'rest', group: 'text', fixable: false },
+  { id: 'panel-muted', use: 'Quiet text on the title panel', fg: 'color.panel-muted', bg: 'color.panel', state: 'rest', group: 'muted', fixable: false },
+  { id: 'panel-accent', use: 'Labels on the title panel', fg: 'color.panel-accent', bg: 'color.panel', state: 'rest', group: 'brand-text', fixable: false },
+  { id: 'panel-button', use: 'Title panel button text', fg: 'color.panel-action-text', bg: 'color.panel-action', state: 'rest', group: 'button', fixable: false },
+  { id: 'panel-button-hover', use: 'Title panel button text on hover', fg: 'color.panel-action-text', bg: { mix: ['color.panel-action', 86, 'color.panel-text'] }, state: 'hover', group: 'button', fixable: false },
+  { id: 'panel-focus', use: 'Keyboard focus outline on the title panel', fg: 'color.panel-action', bg: 'color.panel', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'key-text', use: 'Text on the key column', fg: 'color.key-text', bg: 'color.key', state: 'rest', group: 'text', fixable: false },
   { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },
   { id: 'callout-muted', use: 'Muted text in callout boxes', fg: 'color.muted', bg: calloutTint, state: 'rest', group: 'muted' },
   { id: 'callout-brand', use: 'Brand-colored icons and eyebrows in callout boxes', fg: 'color.brand', bg: calloutTint, state: 'rest', group: 'brand-text', fixable: false },
