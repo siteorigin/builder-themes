@@ -439,7 +439,7 @@
 	"slots": {
 		"filters": {
 			"label": "Filters",
-			"description": "Beside the products, for the Collection filters block.",
+			"description": "Above the products, for the Collection filters block.",
 			"componentIds": [
 				"shop.collection-filters"
 			]

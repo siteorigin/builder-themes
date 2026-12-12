@@ -124,7 +124,8 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"group": "Media"
+			"group": "Media",
+			"description": "In Title over tall bays it shows only until there are products. After that, set the Campaign picture on the Product grid."
 		}
 	},
 	"copyFields": [

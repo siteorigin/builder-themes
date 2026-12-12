@@ -67,7 +67,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     b.place('shop.collection-grid', { heading: '' }),
     b.place('shop.product-grid', { heading: 'All products', pageSize: 12 }, { slots: { filters: [b.place('shop.collection-filters')] } })
   ]),
-  pageLayout({ id: 'shop-collection', name: 'Shop: category', description: 'A category page: the title, with filters and sorting beside the products. Place it at /collections/<handle>/ to show that collection.', category: 'other', tags: ['collection', 'category', 'products', 'filters'] }, (b) => [
+  pageLayout({ id: 'shop-collection', name: 'Shop: category', description: 'A category page: the title, then filters and sorting in a row above the products. Place it at /collections/<handle>/ to show that collection.', category: 'other', tags: ['collection', 'category', 'products', 'filters'] }, (b) => [
     b.place('intro.page', { eyebrow: 'Collection', heading: '{pageTitle}', lead: '', showBreadcrumbs: true }, campaign),
     b.place('shop.product-grid', { heading: '', pageSize: 12 }, { slots: { filters: [b.place('shop.collection-filters')] } })
   ]),

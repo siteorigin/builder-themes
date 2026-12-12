@@ -22,7 +22,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'neutral',
     name: 'Neutral',
-    description: 'Light: a white shop floor, charcoal campaigns and a deep mineral green for actions, in Manrope with strong headings and square pictures. For clothing, gifts and general goods.',
+    description: 'Light: a white shop floor, pale sage campaign panels, charcoal dark sections and a deep mineral green for actions, in Manrope with strong headings and square pictures. For clothing, gifts and general goods.',
     tags: ['neutral', 'white', 'charcoal', 'green', 'clean'],
     tokens: {}
   }),

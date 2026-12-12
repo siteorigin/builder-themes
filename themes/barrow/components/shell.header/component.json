@@ -106,6 +106,7 @@
 			"type": "enum",
 			"label": "Action style",
 			"default": "primary",
+			"description": "Link drawn as a search box is still a link: nobody can type in it. Set Action link to your search page.",
 			"options": [
 				{
 					"value": "primary",
@@ -117,7 +118,7 @@
 				},
 				{
 					"value": "search",
-					"label": "Search box"
+					"label": "Link drawn as a search box"
 				}
 			],
 			"group": "Action"
