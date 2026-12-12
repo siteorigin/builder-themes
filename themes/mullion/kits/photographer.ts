@@ -64,7 +64,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           heading: 'An hour of talk before the camera comes out',
           body: [
             'Mira Field photographs people at work and at home, and the workshops that make things by hand. The conversation comes first, and the pictures are better for it.',
-            'Sessions run in the client’s own space, in the light that is already there.'
+            'Most sessions run in the client’s own space, in the light that is already there.'
           ],
           image: sampleImage('ph-coffee-2', 'Hands making a pour-over coffee, steam rising from the dripper'),
           actionLabel: '',
@@ -337,11 +337,11 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               status: statusValue('Complete'),
               facts: facts([['Place', 'A coffee shop in town'], ['Type', 'Commercial, interior and detail'], ['Year', '2026'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
-                ['ph-coffee-1', 'The counter at opening time.'],
+                ['ph-coffee-1', 'The counter, an hour before opening.'],
                 ['ph-coffee-2', 'A pour-over, step three.']
               ])
             },
-            body: 'An illustrative interior study of the kind a café uses on its menu, website and window: the hour before opening, pendant lights off, daylight doing the work.'
+            body: 'An illustrative interior study of the kind a café uses on its menu, website and window: the hour before opening, pendant lights low, daylight doing the work.'
           },
           {
             title: 'Low Water',
@@ -396,7 +396,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
                 ['ph-roofs-2', 'An alley between brick houses.']
               ])
             },
-            body: 'Two weeks of walking the same streets at different hours. The pictures look up more than they look across.'
+            body: 'Two weeks of walking the same streets at different hours. The pictures look down on the roofs, then up from the alleys.'
           }
         ]
       }

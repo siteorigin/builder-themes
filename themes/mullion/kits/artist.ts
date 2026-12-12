@@ -102,7 +102,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
         b.place('blog.posts', {
           eyebrow: 'Series',
           heading: 'Night Garden',
-          lead: 'Glasshouses, moths and plants after dark, in ink blue and sage.',
+          lead: 'Glasshouses, moths and plants after dark, in ink blue, sage and ochre.',
           collection: '@collection:work',
           category: 'night-garden',
           count: 3,
@@ -204,7 +204,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           directNote: 'Or write to me directly',
           directLabel: 'studio@rowanvale.example',
           directLink: { type: 'email', target: 'studio@rowanvale.example' },
-          image: sampleImage('ac-garden-1', 'Large night-blue leaves under a pale moon, close up'),
+          image: sampleImage('ac-garden-1', 'Large sage-green leaves and pale flowers under a full moon in a night-blue garden'),
           captionTitle: '',
           caption: 'Night Garden I, detail',
           endpoint: '',
@@ -298,7 +298,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
               facts: tombstone('Gouache and linocut on paper', '40 × 42 cm', '2026', 'Available'),
               pictures: shots([['ac-garden-1', 'Night Garden I, 2026.']])
             },
-            body: 'The first of the Night Garden pieces: the same plants as the day garden, seen once the colour has gone.'
+            body: 'One of the Night Garden pieces: the same plants as the day garden, seen once the colour has gone.'
           },
           {
             title: 'Lantern Moths',

@@ -106,9 +106,9 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           heading: 'Two people, a few houses at a time',
           lead: 'Two drawing boards, one worktable. The people you meet are the people who draw.',
           image: sampleImage('ar-studio-2', 'A long timber table under a rooflight in a pale plywood room'),
-          captionTitle: 'Workshop studio',
+          captionTitle: 'Workshop Studio',
           captionLink: NO_LINK,
-          caption: 'Unbuilt study, 2025'
+          caption: 'Unbuilt study, 2026'
         }, { variant: { width: 'full' } }),
         // The heading in the margin and the text beside it, so the opening statement sits on the grid rather than
         // leaving most of its band empty.
@@ -366,7 +366,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
                 ['ar-studio-2', 'The long worktable under the rooflight.']
               ])
             },
-            body: 'A study for a makers’ studio. The workshop stays at ground level; the drawing and meeting room above is lit entirely from the roof.'
+            body: 'A study for a makers’ studio. The workshop stays at ground level; the drawing and meeting room above is lit mainly from the roof.'
           },
           {
             title: 'Orchard Pavilion',

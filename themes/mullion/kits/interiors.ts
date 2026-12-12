@@ -175,7 +175,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
                 lead: 'It starts with one room and a table of samples.',
                 steps: [
                   { id: 'c-1', title: 'Tell us about the room', description: 'How it is used now, and what does not work.' },
-                  { id: 'c-2', title: 'We reply within three working days', description: 'With a time to meet, at your home or by video.' },
+                  { id: 'c-2', title: 'We reply within three working days', description: 'With a time to visit you at home.' },
                   { id: 'c-3', title: 'We bring the samples', description: 'A morning at your table, and a written note on what to do first.' }
                 ],
                 actionLabel: 'Email the studio',
@@ -249,7 +249,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Kitchen'], ['Materials', 'Lacquered doors, terrazzo, oak floor'], ['Palette', 'Oxblood, white, cobalt'], ['Role', 'Interior design: Stillform']]),
               pictures: shots([
                 ['in-galley-1', 'The whole kitchen on one wall, in afternoon sun.'],
-                ['in-materials', 'The samples it was chosen from.']
+                ['in-materials', 'The first samples, for the colours: oxblood, cobalt and oak.']
               ])
             },
             body: 'A study for a kitchen seen from the sofa. Everything that stores, cooks or washes is behind one colour, so the room has one thing to look at and nothing to tidy.'
@@ -309,7 +309,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
                 ['in-kitchen-2', 'An oak door with a brass pull, beside the stone worktop.']
               ])
             },
-            body: 'The cooking happens on one wall, under the window; the other is storage, hidden behind oak doors. A simple plan, made warm by the detail of the handles and the edge of the stone.'
+            body: 'The sink sits under the window and the hob on the wall beside it; everything else is stored behind oak doors. A simple plan, made warm by the detail of the handles and the edge of the stone.'
           },
           {
             title: 'Reading Room',
@@ -329,7 +329,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
                 ['in-reading-3', 'The chair and a side table by the window.']
               ])
             },
-            body: 'A study for a room whose only job is to be sat in. The shelves are built in, the lamp is low, and the chair faces the window.'
+            body: 'A study for a room whose only job is to be sat in. The shelves are built in, the lamp is low, and the chair sits beside the window.'
           },
           {
             title: 'Studio Office',
@@ -344,7 +344,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               status: CONCEPT,
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Materials', 'Oak, plaster, linen'], ['Role', 'Interior design: Stillform']]),
               pictures: shots([
-                ['in-office-1', 'The desk under the window.'],
+                ['in-office-1', 'The desk along the wall, beside the window.'],
                 ['in-office-2', 'A lamp, a notebook and a cup.']
               ])
             },
@@ -396,7 +396,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             values: {
               status: statusValue('Whole home'),
               facts: facts([['Suits', 'A whole home or a floor of one'], ['Includes', 'Brief, concept, materials, plans, sourcing, site visits'], ['Fee', 'A fixed fee for each stage']]),
-              pictures: shots([['in-flat-1', 'Garden Flat: the room at the centre of a whole-home design.'], ['in-flat-2', 'The table and the lamp, close to.']])
+              pictures: shots([['in-flat-1', 'Garden Flat: the living room, where a whole-home design would begin.'], ['in-flat-2', 'The table and the lamp, close to.']])
             },
             body: ['For a home that needs rethinking as a whole. We design every room together, so the materials and the light run through the house.', 'You will be asked to decide a little at a time, at the end of each stage.'].join('\n\n')
           },
