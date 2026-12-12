@@ -61,7 +61,7 @@
 	const pictured = $derived(variant_layout !== 'text');
 	// Masonry sets each row of entries to one height, as wide as the row: an entry's width is its picture's width over
 	// its height (its share) times the row's height, so a row of shares adding up to S at H high fills the measure when
-	// H = (measure - gutters) / S. A share is held between 2:3 and 3:1, so a panorama fills its place at the row's
+	// H = (measure - gutters) / S. A share is held between 1:2 and 3:1, so a panorama fills its place at the row's
 	// height (it can't take most of a row of three) and a tall work keeps room for its title; a chosen shape gives
 	// every entry that shape's share, and an entry with no picture a square's, as narrow a gap as its caption allows.
 	// A short last row keeps the height of the row above it rather than growing, except that a lone
@@ -69,7 +69,7 @@
 	// where they were counted even when a held-down row leaves room at its end. Rows are counted at the columns set
 	// from desktop up, and at two on a tablet, except that a contact sheet of three stays one row of three.
 	const SHAPES = { '16/9': 16 / 9, '3/2': 3 / 2, '4/3': 4 / 3, '1/1': 1, '3/4': 3 / 4 };
-	const share = (item) => Math.min(3, Math.max(2 / 3, SHAPES[imageShape] ?? ratio(item.image) ?? (has(item.image) ? 1.5 : 1)));
+	const share = (item) => Math.min(3, Math.max(0.5, SHAPES[imageShape] ?? ratio(item.image) ?? (has(item.image) ? 1.5 : 1)));
 	const rowsOf = (list, size, first = size) => {
 		const out = new Map();
 		let above;
@@ -668,6 +668,17 @@
 		:where(.posts--layout-text .posts__body) :global(.posts__more) {
 			grid-column: 1 / span 7;
 			justify-self: start;
+		}
+		/* With no category, date or author to show, the one line takes their place on the title's row. */
+		:where(.posts--layout-text .posts__body:not(:has(.posts__category, .posts__meta))) > .posts__text {
+			grid-column: 6 / span 6;
+			grid-row: 1;
+			align-self: start;
+			margin-block-start: 0.15em;
+		}
+		:where(.posts--layout-text .posts__body:not(:has(.posts__category, .posts__meta))) > .posts__name {
+			grid-column: 1 / span 4;
+			align-self: start;
 		}
 	}
 	/* Text only on a tablet: a column more for the date, so a long one stays on one line. */

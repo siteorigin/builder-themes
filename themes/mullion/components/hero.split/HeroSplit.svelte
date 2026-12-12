@@ -360,22 +360,31 @@
 		:where(.hero__plate--upright) .hero__caption {
 			width: auto;
 		}
-		/* The pair: the first across the screen with its label, then the copy, and the second as the way on to the rest. */
+		/* The pair stays a pair: both on one line from edge to edge, then both captions, then the copy. */
 		.hero__plate:where(.hero__plate--pair) {
-			display: contents;
+			grid-template-columns: minmax(0, 16fr) minmax(0, 9fr);
+			grid-template-rows: auto;
+			column-gap: 0.625rem;
+			margin-inline: calc(-1 * var(--so-container-gutter));
 		}
-		:where(.hero__plate--pair) .hero__caption {
-			margin-block-start: calc(var(--so-space-sm) - var(--so-space-lg));
-		}
-		:where(.hero__plate--pair) .hero__figure:where(:not(.hero__figure--detail)) {
-			aspect-ratio: 1 / 1;
-		}
-		:where(.hero__plate--pair) .hero__figure--detail,
-		:where(.hero__plate--pair) .hero__caption--detail {
-			order: 2;
+		:where(.hero__plate--pair) .hero__figure {
+			grid-row: 1;
+			margin-inline: 0;
+			aspect-ratio: 3 / 4;
 		}
 		:where(.hero__plate--pair) .hero__figure--detail {
-			margin-block-start: var(--so-space-lg);
+			grid-row: 1;
+			grid-column: 2;
+			aspect-ratio: 5 / 8;
+		}
+		:where(.hero__plate--pair) .hero__caption {
+			grid-row: 2;
+			grid-column: 1 / -1;
+			margin-inline: var(--so-container-gutter);
+		}
+		:where(.hero__plate--pair) .hero__caption--detail {
+			grid-row: 3;
+			margin-block-start: 0;
 		}
 	}
 	/* A tablet: the plate across the page, then the title and the statement side by side under it. */
@@ -499,6 +508,11 @@
 		:where(.hero--width-full:not(.hero--layout-wall, .hero--mat-mat)) .hero__figure:where(:not(.hero__figure--detail)) {
 			aspect-ratio: 29 / 20;
 			border-radius: 0;
+		}
+		/* An upright picture runs to the edge whole, at its own shape, as wide as the columns it is given. */
+		:where(.hero--width-full:not(.hero--layout-wall, .hero--mat-mat) .hero__plate--upright) .hero__figure:where(:not(.hero__figure--detail)) {
+			aspect-ratio: max(var(--hero-own, 1), 0.8);
+			max-height: 52rem;
 		}
 		:where(.hero--width-full.hero--layout-media-start) .hero__figure:where(:not(.hero__figure--detail)) {
 			width: auto;

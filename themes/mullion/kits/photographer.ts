@@ -4,9 +4,10 @@
  * questions people ask; About and Contact finish it. Every name, place and project is invented, and no client, award
  * or review is claimed.
  */
+import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue, OVER_RULED_LIST } from './common';
+import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is an independent portrait and commercial photographer working in natural light, for people and small businesses.';
 
@@ -19,7 +20,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
   {
     id: 'mullion-photographer',
     name: 'Photographer',
-    description: 'For a portrait and commercial photographer: opens on a photograph, then a portfolio grid of recent work with a page for each project, priced services with an FAQ, an about page and an enquiry form.',
+    description: 'For a portrait and commercial photographer: opens on a photograph running to the edge of the window, then recent work hung by the shape of each picture, with a page for each project, priced services with an FAQ, an about page and an enquiry form.',
     siteTypes: ['portfolio', 'business'],
     tags: ['photographer', 'photography', 'portrait photography', 'family photos', 'commercial photography', 'landscape photography', 'portfolio', 'pricing'],
     siteDescription: DESCRIPTION,
@@ -73,7 +74,17 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Portrait sessions, commercial days and photographs for places, with the questions people ask.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Three ways of working: two with a starting price, and longer projects quoted after a first conversation.' }, OVER_RULED_LIST),
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'Services',
+          lead: 'Three ways of working: two with a starting price, and longer projects quoted after a first conversation.',
+          image: sampleImage('ph-salt-2', 'Hands shaping dough on a floured bench'),
+          captionTitle: 'Salt and Flour',
+          captionLink: NO_LINK,
+          caption: 'A baker at work, 2026'
+        }, { variant: { width: 'full' },
+          // A low plate, so the prices begin on the first screen.
+          overrides: { figure: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '5/4' } } } }),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: '',
@@ -138,24 +149,34 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About Mira Field and how a session works.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'About Mira', lead: 'A photographer who would rather make a few good pictures than many adequate ones.' }),
-        b.place('content.media', {
-          points: [],
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'About Mira',
+          lead: 'Mira trained as a printmaker before turning to photography, and still thinks of every session as a small edition: a few pictures, made carefully, that hold up on a wall.',
+          image: sampleImage('ph-mira', 'Mira Field in her studio doorway, holding a camera low'),
+          captionTitle: 'Mira Field',
+          captionLink: NO_LINK,
+          caption: 'In the studio doorway'
+        }, {
+          variant: { layout: 'media-start', width: 'full' },
+          // An upright portrait on five columns, whole, at the window's edge, with who she is beside it in a title's size.
+          overrides: { container: { base: { 'var:copyShare': 7 } }, lead: { base: { textStyle: tok('text.h2'), color: tok('color.text'), maxWidth: '24em' }, phone: { textStyle: tok('text.lead') } } }
+        }),
+        b.place('content.text', {
           eyebrow: '',
           heading: 'Slow sessions, honest pictures',
           body: [
-            'Mira trained as a printmaker before turning to photography, and still thinks of every session as a small edition: a few pictures, made carefully, that hold up on a wall.',
-            'She works with natural light and a single camera and lens, which keeps sessions calm and keeps the focus on the person in front of it.',
+            'Mira works with natural light and a single camera and lens, which keeps sessions calm and keeps the focus on the person in front of it.',
             'Outside commissions she photographs the estuary near her studio, a long-running personal project.'
-          ],
-          image: sampleImage('ph-mira', 'Mira Field in her studio doorway, holding a camera low'),
-          actionLabel: '',
-          actionLink: NO_LINK,
-          linkLabel: ''
-        }, {
-          // Her portrait is upright, so it is shown upright and uncut, as on the home page.
-          overrides: { container: { base: { 'var:pictureShare': 5 } }, media: { base: { aspectRatio: '4/5' } } }
+          ].join('\n\n')
         }),
+        // Her own project, the whole width of the page, between who she is and how she works.
+        b.place('media.gallery', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          images: [{ id: 'g-1', image: sampleImage('ph-estuary-pano', 'An estuary at dusk, channels of water shining in the mud'), caption: 'Low Water, a personal series on the estuary, 2025 to now.', action: 'none' }]
+        }, { variant: { layout: 'sequence' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } }),
         b.place('content.steps', {
           eyebrow: '',
           heading: 'How a session works',
@@ -206,7 +227,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           route: '/work/',
           pages: { detail: true, archive: true },
           taxonomies: {
-            categories: { label: 'Categories', terms: { portrait: { label: 'Portrait' }, commercial: { label: 'Commercial' }, landscape: { label: 'Landscape' } } }
+            categories: { label: 'Subject', terms: { portrait: { label: 'Portrait' }, commercial: { label: 'Commercial' }, landscape: { label: 'Landscape' } } }
           },
           fields: projectFields('Status', ['Complete', 'Ongoing']),
           cardFields: ['place', 'year'],

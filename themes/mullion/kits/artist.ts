@@ -6,7 +6,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, enquiry, PICTURES, choices, facts, shots, statusValue, OVER_RULED_LIST } from './common';
+import { NO_LINK, type NavLink, shellFor, enquiry, PICTURES, choices, facts, shots, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is an illustrator and printmaker making layered gouache and linocut work about shorelines, gardens and weather.';
 
@@ -48,7 +48,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
   {
     id: 'mullion-artist',
     name: 'Artist or illustrator',
-    description: 'For an illustrator, printmaker or painter: opens on a whole artwork, then work hung by series and a work index filtered by series and availability, medium and size on every piece, how commissions work with an FAQ, an about page and an enquiry form. Works are sold by enquiry, not a shop.',
+    description: 'For an illustrator, printmaker or painter: opens on one print in its mat on a painted ochre wall, then work hung by series and a work index filtered by series and availability, medium and size on every piece, how commissions work with an FAQ, an about page and an enquiry form. Works are sold by enquiry, not a shop.',
     variation: 'ochre',
     siteTypes: ['portfolio', 'personal', 'business'],
     tags: ['artist', 'illustrator', 'illustration', 'printmaker', 'painter', 'art portfolio', 'commissions', 'artwork'],
@@ -104,8 +104,8 @@ export const ARTIST_KIT: SiteKit = siteKit(
           lead: 'Glasshouses, moths and plants after dark, in ink blue and sage.',
           collection: '@collection:work',
           category: 'night-garden',
-          count: 2,
-          columns: '2',
+          count: 3,
+          columns: '3',
           imageShape: 'auto',
           showExcerpt: true,
           showCategories: false,
@@ -116,7 +116,15 @@ export const ARTIST_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'masonry' } })
       ]),
       kitPage({ key: 'commissions', title: 'Commissions', route: '/commissions/', description: 'How a commission works, from first message to delivery.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Commissions', lead: 'A commission is a conversation first. The steps below are how it goes.' }, OVER_RULED_LIST),
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'Commissions',
+          lead: 'A commission is a conversation first. The steps below are how it goes.',
+          image: sampleImage('ac-studio', 'A printmaker’s desk with carved lino blocks, a brayer, an ink slab, brushes and gouache pots'),
+          captionTitle: 'On the worktable',
+          captionLink: NO_LINK,
+          caption: 'Carved blocks, ink and gouache'
+        }, { variant: { layout: 'wall', mat: 'mat' } }),
         b.place('content.steps', {
           eyebrow: '',
           heading: '',
@@ -164,19 +172,19 @@ export const ARTIST_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About Rowan Vale and the studio.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'About', lead: 'An illustrator and printmaker working in layers.' }),
-        b.place('content.media', {
-          points: [],
-          eyebrow: '',
+        b.place('hero.split', {
+          eyebrow: 'About',
           heading: 'Rowan Vale',
-          body: ['Rowan Vale makes illustrations and prints from a small studio, working in carved linocut and gouache. The subjects are the ones near at hand: tidal shores, night gardens and passing weather.', 'Each piece is made in layers, so the finished work has a slightly different surface from every angle.'],
+          lead: 'An illustrator and printmaker working in layers.',
           image: sampleImage('ac-portrait', 'The artist at a worktable with paint on their hands'),
-          actionLabel: '',
-          actionLink: NO_LINK,
-          linkLabel: ''
-        }, {
-          // A portrait is upright, so it is shown upright and uncut, the picture and the copy in equal halves.
-          overrides: { container: { base: { 'var:pictureShare': 5 } }, media: { base: { aspectRatio: '4/5' } } }
+          captionTitle: 'At the worktable',
+          captionLink: NO_LINK,
+          caption: 'Painting over a first impression'
+        }, { variant: { layout: 'wall', mat: 'mat' } }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Carved, then painted',
+          body: ['Rowan Vale makes illustrations and prints from a small studio, working in carved linocut and gouache. The subjects are the ones near at hand: tidal shores, night gardens and passing weather.', 'Each piece is made in layers, so the finished work has a slightly different surface from every angle.'].join('\n\n')
         }),
         b.place('media.gallery', {
           eyebrow: '',
@@ -223,7 +231,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           fields: ARTWORK_FIELDS,
           cardFields: ['year', 'availability'],
           archivePreset: { layout: 'masonry', columns: 3, show: { categories: true } },
-          browse: { search: true, filters: ['terms.categories', 'field.availability'] },
+          browse: { search: false, filters: ['terms.categories', 'field.availability'] },
           pageSize: 12
         },
         entryLayout: 'artwork',
@@ -263,7 +271,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           {
             title: 'Long Shore',
             terms: { categories: ['tide-lines'] },
-            publishedAt: '2026-10-20',
+            publishedAt: '2026-05-20',
             draft: false,
             excerpt: 'A very wide, quiet shoreline, repeating one wave.',
             featuredImage: sampleRef('ac-tide-3'),
@@ -308,7 +316,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           {
             title: 'The Greenhouse at Night',
             terms: { categories: ['night-garden'] },
-            publishedAt: '2025-10-02',
+            publishedAt: '2026-11-02',
             draft: false,
             excerpt: 'A glasshouse lit from within, under the moon.',
             featuredImage: sampleRef('ac-garden-3'),

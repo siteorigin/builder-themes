@@ -260,10 +260,25 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    control's edge, the text at 60% as the contact form's fields do, rather than the hairline every rule on the site is
    drawn in, so the field can be found at rest. */
 .so-browse, .so-browse__more-band { --so-border-default: 1px solid color-mix(in srgb, var(--so-color-text) 60%, transparent); }
-/* Its labels in the theme's one heading weight (never bold), and its checkboxes ticked in the ink rather than the
-   browser's blue, a little larger than the browser's so they read as controls beside the 13.5px options. */
-.so-browse__label { font-weight: 500; }
-.so-browse input[type='checkbox'] { accent-color: var(--so-color-text); inline-size: 1.0625rem; block-size: 1.0625rem; }
+/* Set like captions: the filter's name in the quiet ink at the start of its line, then each choice as plain text after a
+   small square that fills with the ink when it is chosen. Every choice keeps its 44 px target. The class is doubled to
+   outweigh the Builder's own scoped rules for the same parts. */
+.so-browse.so-browse .so-browse__label { font-weight: 400; color: var(--so-color-muted); }
+.so-browse.so-browse .so-browse__controls { align-items: center; gap: 0 var(--so-space-2xl); }
+.so-browse.so-browse .so-browse__group { align-items: center; gap: 0 var(--so-space-lg); }
+.so-browse.so-browse .so-browse__group > legend { inline-size: auto; margin: 0; }
+.so-browse.so-browse .so-browse__option { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); cursor: pointer; }
+.so-browse.so-browse .so-browse__option:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.so-browse input[type='checkbox'] {
+  appearance: none; flex: none; inline-size: 0.75rem; block-size: 0.75rem; margin: 0; border: 1px solid var(--so-color-text); border-radius: 0; background: none; cursor: inherit;
+}
+.so-browse input[type='checkbox']:checked { background: var(--so-color-text); box-shadow: inset 0 0 0 2px var(--so-color-background); }
+@media (forced-colors: active) { .so-browse input[type='checkbox'] { appearance: auto; } }
+/* Clear all is a text action, and takes no room until there is something to clear. */
+.so-browse.so-browse .so-browse__controls > .so-browse__button {
+  padding-inline: 0; border: 0; font-size: var(--so-text-small-size); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em;
+}
+.so-browse.so-browse .so-browse__controls > .so-browse__button:disabled { display: none; }
 /* A collection index's title keeps a title's measure, however long the owner names the collection. */
 .so-archive__heading { max-width: 16em; }
 /* On a phone the index's heading band is drawn tighter (48px around it, 24 between the heading and the filters), so the

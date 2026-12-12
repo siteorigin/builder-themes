@@ -246,7 +246,7 @@
 		aspect-ratio: var(--gallery-ratio, 3 / 2);
 		object-fit: cover;
 		object-position: 50% 30%;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	:where(.gallery--fit-contain .gallery__figure) :global(.gallery__image) {
 		object-fit: contain;
@@ -295,6 +295,21 @@
 		color: var(--gallery-quiet, var(--so-color-muted));
 	}
 
+	/* A captioned picture that opens full size says so at the end of its caption, never over the picture. */
+	:where(.gallery__item) > :global(.so-action--image:has(figcaption))::after {
+		inset-block: auto 0.2em;
+		inset-inline-end: 0;
+		width: 0.875rem;
+		height: 0.875rem;
+		border-radius: 0;
+		background: linear-gradient(currentColor, currentColor);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / contain no-repeat;
+		opacity: 0.7;
+	}
+	:where(.gallery__item > :global(.so-action--image)) .gallery__caption {
+		padding-inline-end: 1.75rem;
+	}
+
 	/* Staggered on a phone: the pictures alternate in width, every other one set in from the start. */
 	:where(.gallery--layout-staggered) .gallery__item:where(:nth-child(even)) {
 		--gallery-ratio: 4 / 5;
@@ -311,6 +326,14 @@
 	@media (prefers-reduced-motion: no-preference) {
 		:where(.gallery__figure) :global(.gallery__image) {
 			transition: filter 200ms ease;
+		}
+	}
+
+	/* In a column of a split, a lone upright work stands at the column's end, next to the words about it. */
+	@media (min-width: 1024px) {
+		:where(.gallery--layout-sequence .gallery__item--plate.gallery__item--tall) .gallery__figure,
+		:where(.gallery--layout-sequence .gallery__item--plate.gallery__item--tall) > :global(.so-action--image) {
+			margin-inline-end: var(--nested-band, auto);
 		}
 	}
 

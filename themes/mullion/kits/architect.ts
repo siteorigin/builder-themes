@@ -7,7 +7,7 @@
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue, OVER_RULED_LIST } from './common';
+import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is a small architecture practice designing houses, extensions and small public buildings. The projects shown are concept studies.';
 
@@ -21,7 +21,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
   {
     id: 'mullion-architect',
     name: 'Architect',
-    description: 'For a small architecture practice: opens on a house study, then selected projects as a monograph sequence, each with a page of pictures and facts, plus the practice, services with an FAQ, a four-stage process, a journal (blog) and an enquiry form.',
+    description: 'For a small architecture practice: opens on one house across the whole window, then selected projects as a monograph sequence, each with a page of pictures and facts, plus the practice, services with an FAQ, a four-stage process, a journal (blog) and an enquiry form.',
     variation: 'bright',
     siteTypes: ['portfolio', 'business'],
     tags: ['architect', 'architecture', 'architecture practice', 'residential architect', 'house extension', 'new build', 'journal', 'portfolio'],
@@ -32,7 +32,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
         b.place('hero.screenshot', {
           eyebrow: '',
           heading: 'Houses for open ground',
-          lead: 'New houses, extensions and small community buildings in brick, timber and lime.',
+          lead: '',
           primaryLabel: 'Discuss your project',
           primaryLink: pageLink('contact'),
           secondaryLabel: '',
@@ -45,12 +45,12 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
         }, {
           variant: { width: 'full' },
           // Both ends of the house stay in the frame when a phone crops the panorama.
-          overrides: { frame: { base: { objectPosition: '92% 60%' } } }
+          overrides: { content: { base: { 'var:headingShare': 8 } }, frame: { base: { objectPosition: '92% 60%' } } }
         }),
         b.place('blog.posts', {
           eyebrow: '',
           heading: 'Concept projects',
-          lead: 'Unbuilt studies of houses and extensions: what each is for, where it would stand and how it meets its ground.',
+          lead: 'New houses, extensions and small community buildings in brick, timber and lime. Each is an unbuilt study.',
           collection: '@collection:projects',
           count: 3,
           columns: '3',
@@ -83,7 +83,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           heading: 'From the journal',
           lead: '',
           collection: '@collection:journal',
-          count: 1,
+          count: 3,
           columns: '3',
           imageShape: 'auto',
           showExcerpt: true,
@@ -95,13 +95,21 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           link: collectionLink('journal')
         }, {
           variant: { layout: 'text' },
-          // One essay close under its own heading. Its band joins the note's above it, as neighbouring sections on one
-          // ground do, so the note and the essay read as one short passage before the enquiry.
+          // The essays stand close under their heading. The band joins the note's above it, as neighbouring sections on
+          // one ground do.
           overrides: { container: { base: { gap: tok('space.lg') } } }
         })
       ]),
       kitPage({ key: 'practice', title: 'Practice', route: '/practice/', description: 'Who is behind Fieldline Architecture and how the practice works.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Practice', lead: 'A small studio, so the people you meet are the people who draw.' }),
+        b.place('hero.screenshot', {
+          eyebrow: 'Practice',
+          heading: 'Two people, a few houses at a time',
+          lead: 'A small studio, so the people you meet are the people who draw.',
+          image: sampleImage('ar-studio-2', 'A long timber table under a rooflight in a pale plywood room'),
+          captionTitle: 'Workshop studio',
+          captionLink: NO_LINK,
+          caption: 'Unbuilt study, 2025'
+        }, { variant: { width: 'full' } }),
         // The heading in the margin and the text beside it, so the opening statement sits on the grid rather than
         // leaving most of its band empty.
         b.place('content.text', {
@@ -120,7 +128,15 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'What Fieldline Architecture can do for a house, an extension or a small building.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Work can be taken in stages or as a whole, from the first sketch to the final inspection.' }, OVER_RULED_LIST),
+        b.place('hero.screenshot', {
+          eyebrow: 'Services',
+          heading: 'From first sketch to final visit',
+          lead: 'Work can be taken in stages or as a whole.',
+          image: sampleImage('ar-long-2', 'A long room with a timber ceiling and a wall of glass facing a meadow'),
+          captionTitle: 'Meadow House',
+          captionLink: NO_LINK,
+          caption: 'Unbuilt study, 2026'
+        }, { variant: { width: 'full' } }),
         b.place('features.grid', {
           eyebrow: '',
           heading: '',
@@ -147,7 +163,15 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'The four stages of a Fieldline project.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Process', lead: 'Four stages, each ending with something you can hold and decide on.' }, OVER_RULED_LIST),
+        b.place('hero.screenshot', {
+          eyebrow: 'Process',
+          heading: 'A model before a plan',
+          lead: 'Four stages, each ending with something you can hold and decide on.',
+          image: sampleImage('ar-model', 'A wood and card study model of a house on a desk beside pencils and tracing paper'),
+          captionTitle: 'Study model',
+          captionLink: NO_LINK,
+          caption: 'Wood and card'
+        }, { variant: { width: 'full' } }),
         b.place('content.steps', {
           eyebrow: '',
           heading: '',
@@ -163,16 +187,6 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           actionLabel: '',
           actionLink: NO_LINK
         }, { variant: { layout: 'default' } }),
-        b.place('content.media', {
-          points: [],
-          eyebrow: '',
-          heading: 'A model before a plan',
-          body: 'We build a study model at the start of every project. It is the quickest way to see light, mass and the way a building sits on its ground.',
-          image: sampleImage('ar-model', 'A wood and card study model of a house on a desk beside pencils and tracing paper'),
-          actionLabel: '',
-          actionLink: NO_LINK,
-          linkLabel: ''
-        }, { variant: { tone: 'muted', layout: 'media-end' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Discuss a project with Fieldline Architecture.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Discuss your project', lead: 'A few lines about the site and what you would like to change are enough. We reply within three working days.' }),
@@ -210,7 +224,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           hasBody: true,
           route: '/projects/',
           pages: { detail: true, archive: true },
-          taxonomies: { categories: { label: 'Categories', terms: { residential: { label: 'Residential' }, commercial: { label: 'Commercial' }, community: { label: 'Community' } } } },
+          taxonomies: { categories: { label: 'Building type', terms: { residential: { label: 'Residential' }, commercial: { label: 'Commercial' }, community: { label: 'Community' } } } },
           fields: projectFields('Status', ['Concept study']),
           cardFields: ['place', 'status'],
           archivePreset: { layout: 'grid', columns: 3, imageShape: '3/2', show: { categories: true } },
@@ -226,7 +240,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             terms: { categories: ['residential'] },
             publishedAt: '2026-02-12',
             draft: false,
-            excerpt: 'An unbuilt 2026 study for a long brick house on open moorland, one room deep behind a single line of windows.',
+            excerpt: 'A long brick house under one flat roof, low enough to sit out the wind.',
             featuredImage: sampleRef('ar-moor-1'),
             values: {
               place: 'Open moorland, seen from the track',
@@ -245,7 +259,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             terms: { categories: ['residential'] },
             publishedAt: '2026-10-02',
             draft: false,
-            excerpt: 'An unbuilt 2026 study for a long, low house on a sloping meadow, one room deep so every room has light on two sides.',
+            excerpt: 'Long, low and narrow, with light on two sides of every room.',
             featuredImage: sampleRef('ar-long-1'),
             values: {
               place: 'Sloping meadow, edge of a village',
@@ -264,7 +278,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             terms: { categories: ['residential'] },
             publishedAt: '2026-08-21',
             draft: false,
-            excerpt: 'An unbuilt 2026 study for a glazed room that turns the end of a brick terrace into a courtyard.',
+            excerpt: 'A glazed room turns the end of a brick terrace into a courtyard.',
             featuredImage: sampleRef('ar-court-1'),
             values: {
               place: 'End-of-terrace brick house',
@@ -284,7 +298,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             terms: { categories: ['residential'] },
             publishedAt: '2026-06-30',
             draft: false,
-            excerpt: 'An unbuilt 2026 study for a house that steps down a hillside, each room opening onto its own terrace.',
+            excerpt: 'The house steps down the hill, and each room opens onto a terrace of its own.',
             featuredImage: sampleRef('ar-terrace-1'),
             values: {
               place: 'Steep south-facing slope',
@@ -303,7 +317,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             terms: { categories: ['commercial'] },
             publishedAt: '2026-05-09',
             draft: false,
-            excerpt: 'An unbuilt 2026 study for a small shopfront that is mostly window, with a lime plaster counter inside.',
+            excerpt: 'A small shopfront that is mostly window, with a lime plaster counter behind it.',
             featuredImage: sampleRef('ar-corner-1'),
             values: {
               place: 'High street corner',
@@ -322,7 +336,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             terms: { categories: ['commercial'] },
             publishedAt: '2026-03-18',
             draft: false,
-            excerpt: 'An unbuilt 2026 study for a studio raised above a workshop yard, under a single zinc roof.',
+            excerpt: 'A studio lifted clear of a working yard, under a single zinc roof.',
             featuredImage: sampleRef('ar-studio-1'),
             values: {
               place: 'Former joinery yard',
@@ -341,7 +355,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             terms: { categories: ['community'] },
             publishedAt: '2025-12-04',
             draft: false,
-            excerpt: 'An unbuilt 2025 study for an open timber pavilion and a long table in a village orchard.',
+            excerpt: 'An oak roof, a long table and no walls, in a village orchard.',
             featuredImage: sampleRef('ar-orchard-1'),
             values: {
               place: 'Edge of a village, among fruit trees',

@@ -295,6 +295,9 @@
 		:where(.hero--width-full) .hero__figure {
 			order: -1;
 		}
+		.hero__intro:where(.hero--width-full *) {
+			gap: var(--so-space-lg);
+		}
 		:where(.hero--width-full) .hero__frame {
 			aspect-ratio: 12 / 5;
 		}
@@ -341,6 +344,15 @@
 			:where(.hero:not(.hero--layout-centered)) .hero__lead {
 				margin-block-end: -0.3em;
 			}
+		}
+		/* A line of type alone over a picture from edge to edge: larger, its action at the far end of the same line. */
+		:where(.hero--width-full:not(.hero--layout-centered) .hero__intro:not(:has(.hero__lead, .hero__eyebrow))) .hero__heading {
+			font-size: calc(var(--so-text-display-size) * 1.3);
+			line-height: 1;
+		}
+		:where(.hero--width-full:not(.hero--layout-centered) .hero__intro:not(:has(.hero__lead))) .hero__copy {
+			justify-content: end;
+			align-items: end;
 		}
 		/* The stacked layout keeps everything in one column, the statement under the heading. */
 		:where(.hero--layout-centered) .hero__copy {
