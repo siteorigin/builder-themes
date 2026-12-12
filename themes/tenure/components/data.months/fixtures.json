@@ -1,0 +1,165 @@
+{
+	"three-kinds": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Life cover",
+					"text": "Nothing this year. It pays the family if Sam dies while the policy runs.",
+					"from": 0,
+					"to": 0,
+					"single": false,
+					"link": {
+						"type": "external",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Income protection",
+					"text": "Part of Sam’s pay every month, after a three-month wait, until work starts again.",
+					"from": 6,
+					"to": 10,
+					"single": false,
+					"link": {
+						"type": "external",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Critical illness cover",
+					"text": "A single sum, if the illness is one the policy names and it meets the definition.",
+					"from": 5,
+					"to": 0,
+					"single": true,
+					"link": {
+						"type": "external",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"two-waits": {
+		"props": {
+			"heading": "Alex injures a hand in February and is back at work in September.",
+			"event": "The injury",
+			"eventMonth": 2,
+			"payLabel": "Alex’s pay",
+			"payText": "Sick pay to the end of March.",
+			"payUntil": 3,
+			"payAgain": 9,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "With a three-month wait",
+					"text": "Part of Alex’s pay each month from June.",
+					"from": 6,
+					"to": 8,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "With a one-month wait",
+					"text": "The same amount, from April. This policy costs more.",
+					"from": 4,
+					"to": 8,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"late-and-long": {
+		"props": {
+			"heading": "Unfallversicherung und Berufsunfähigkeitsversicherung im Jahresverlauf",
+			"event": "Die Arbeitsunfähigkeitsbescheinigung liegt vor",
+			"eventMonth": 10,
+			"payLabel": "Lohnfortzahlung durch den Arbeitgeber",
+			"payUntil": 11,
+			"payAgain": 0,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Berufsunfähigkeitsversicherung",
+					"text": "",
+					"from": 12,
+					"to": 0,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Schwerekrankheitenversicherung",
+					"text": "Eine einmalige Zahlung nach Anerkennung der Diagnose durch den Versicherer, sofern die Bedingungen erfüllt sind.",
+					"from": 12,
+					"to": 0,
+					"single": true,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"choices-alone": {
+		"props": {
+			"lead": "",
+			"payLabel": "",
+			"event": "",
+			"eventMonth": 0,
+			"months": "2027, 2028, 2029, 2030",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Paid each year",
+					"text": "",
+					"from": 1,
+					"to": 0,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Paid at the end",
+					"text": "",
+					"from": 4,
+					"to": 0,
+					"single": true,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	}
+}

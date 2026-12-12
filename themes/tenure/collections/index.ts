@@ -215,6 +215,34 @@ export const TENURE_PEOPLE_PRACTICE = peopleDirectory(
 
 type Closing = { others?: Record<string, string>; ask?: Ask; letter?: boolean };
 
+/** Who does this work and the facts about it, beside its description; with who it suits where the opening leaves that out. */
+const serviceSide = (b: ContentBuilder, o: { facts?: Record<string, string>; suits?: boolean }) => {
+  const facts = put(
+    b,
+    'block.facts',
+    { heading: 'At a glance', headingLevel: 'h2', items: { $entry: 'field.facts', fields: { label: 'label', value: 'value' } } },
+    { variant: o.facts ?? {}, name: 'At a glance' },
+    { when: { $entry: 'field.facts' } }
+  );
+  // Who does this work, first: their portrait beside their name, under the opening. The page closes with them too.
+  const advisedBy = b.el(
+    'advised-by',
+    'div',
+    { name: 'Advised by', when: { $entry: 'field.advisedBy' }, styles: { base: { layout: 'row', align: 'center', gap: tok('space.md') } } },
+    [
+      b.image('advised-by-portrait', { $entry: 'field.adviserPortrait' }, { name: 'Portrait', when: { $entry: 'field.adviserPortrait' }, styles: { width: '72px', aspectRatio: '4/5', objectFit: 'cover', radius: tok('radius.sm'), customCss: 'flex: none; object-position: 50% 20%' } }),
+      b.el('advised-by-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.2xs'), customCss: 'min-width: 0' } } }, [
+        b.text('advised-by-label', 'p', 'Who does this work', { name: 'Label', styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
+        // The names go to whoever the entry says: one adviser's own page.
+        linkedText(b, 'advised-by-names', 'p', { $entry: 'field.advisedBy' }, { $entry: 'field.adviserLink' }, { name: 'Names', styles: { textStyle: tok('text.h3') } })
+      ])
+    ]
+  );
+  // Where the opening leaves it out: who the service suits, over the facts.
+  const suits = o.suits ? b.text('suited-to', 'p', { $entry: 'field.suitedTo' }, { name: 'Who it suits', when: { $entry: 'field.suitedTo' }, styles: { textStyle: tok('text.lead') } }) : '';
+  return b.el('side', 'div', { name: 'Adviser and facts', styles: { base: { layout: 'stack', gap: tok('space.xl') } } }, [advisedBy, ...(o.suits ? [suits] : []), facts]);
+};
+
 /** The close of a service's page: the person who does this work, and an invitation in their name. */
 const invitation = (b: ContentBuilder, o: Closing) =>
   put(
@@ -270,30 +298,7 @@ const serviceEntry = (
   { ...about, tags: ['service', 'advice', 'detail'], target: 'entry', kind: 'structured' },
   (b) => {
     const body = b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' } });
-    const facts = put(
-      b,
-      'block.facts',
-      { heading: 'At a glance', headingLevel: 'h2', items: { $entry: 'field.facts', fields: { label: 'label', value: 'value' } } },
-      { variant: o.facts ?? {}, name: 'At a glance' },
-      { when: { $entry: 'field.facts' } }
-    );
-    // Who does this work, first: their portrait beside their name, under the opening. The page closes with them too.
-    const advisedBy = b.el(
-      'advised-by',
-      'div',
-      { name: 'Advised by', when: { $entry: 'field.advisedBy' }, styles: { base: { layout: 'row', align: 'center', gap: tok('space.md') } } },
-      [
-        b.image('advised-by-portrait', { $entry: 'field.adviserPortrait' }, { name: 'Portrait', when: { $entry: 'field.adviserPortrait' }, styles: { width: '72px', aspectRatio: '4/5', objectFit: 'cover', radius: tok('radius.sm'), customCss: 'flex: none; object-position: 50% 20%' } }),
-        b.el('advised-by-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.2xs'), customCss: 'min-width: 0' } } }, [
-          b.text('advised-by-label', 'p', 'Who does this work', { name: 'Label', styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
-          // The names go to whoever the entry says: one adviser's own page.
-          linkedText(b, 'advised-by-names', 'p', { $entry: 'field.advisedBy' }, { $entry: 'field.adviserLink' }, { name: 'Names', styles: { textStyle: tok('text.h3') } })
-        ])
-      ]
-    );
-    // Where the opening leaves it out: who the service suits, over the facts.
-    const suits = o.holdings || o.question ? b.text('suited-to', 'p', { $entry: 'field.suitedTo' }, { name: 'Who it suits', when: { $entry: 'field.suitedTo' }, styles: { textStyle: tok('text.lead') } }) : '';
-    const side = b.el('side', 'div', { name: 'Adviser and facts', styles: { base: { layout: 'stack', gap: tok('space.xl') } } }, [advisedBy, ...(o.holdings || o.question ? [suits] : []), facts]);
+    const side = serviceSide(b, { facts: o.facts, suits: o.holdings || o.question });
     if (o.question) return [...questionOpening(b), b.place('layout.split', {}, { slots: { primary: [body], secondary: [side] }, name: 'Description and facts' }), otherQuestions(b), invitation(b, o)];
     return [
       o.holdings ? put(
@@ -347,6 +352,50 @@ export const TENURE_SERVICE_INDEX = collectionLayout(
   (b) => [
     put(b, 'features.grid', { eyebrow: '', heading: '', lead: '', ...TO_PEOPLE }, { name: 'Services' }, { listSources: fromCollection('items', SERVICE_LIST_FIELDS, { direction: 'asc' }) }),
     conversation(b, 'Planning ahead, or settling an estate?', 'Tell us which, and we will suggest who to speak to and what to bring.', 'estate')
+  ]
+);
+
+/**
+ * Cover, drawn as the year it would pay in. The list shows the same year for every cover, so what differs between them
+ * is the drawing; each cover's page opens on an example year of its own.
+ */
+export const TENURE_COVER_ENTRY = collectionLayout(
+  { id: 'tenure-cover-entry', name: 'Cover, in an example year', description: 'One kind of cover: its title, then a year drawn month by month with when pay stops and what the cover would pay; its description beside the facts and who arranges it; the other covers; and an invitation from that person.', tags: ['service', 'insurance', 'cover', 'detail'], target: 'entry', kind: 'structured' },
+  (b) => [
+    put(b, 'intro.page', { eyebrow: '', heading: { $entry: 'title' }, lead: { $entry: 'excerpt' }, showBreadcrumbs: true }, { variant: { layout: 'statement' }, name: 'Title' }),
+    put(
+      b,
+      'data.months',
+      {
+        heading: { $entry: 'field.yearHeading' }, lead: '', event: { $entry: 'field.yearEvent' }, eventMonth: { $entry: 'field.yearEventMonth' },
+        payLabel: { $entry: 'field.yearPay' }, payText: { $entry: 'field.yearPayText' }, payUntil: { $entry: 'field.yearPayUntil' }, payAgain: { $entry: 'field.yearPayAgain' },
+        items: { $entry: 'field.year', fields: { title: 'title', text: 'text', from: 'from', to: 'to', single: 'single' } },
+        note: 'An example. Every policy has its own terms, and pays only within them.'
+      },
+      { variant: { tone: 'inverse' }, name: 'An example year' },
+      { when: { $entry: 'field.year' } }
+    ),
+    b.place('layout.split', {}, { slots: { primary: [b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' } })], secondary: [serviceSide(b, { suits: true })] }, name: 'Description and facts' }),
+    put(b, 'features.grid', { eyebrow: '', heading: 'The other kinds of cover', lead: '', ...TO_PEOPLE }, { variant: { tone: 'muted', layout: 'two-columns' }, name: 'Other cover' }, { listSources: fromCollection('items', SERVICE_LIST_FIELDS, { excludeCurrent: true, direction: 'asc' }) }),
+    invitation(b, { ask: 'broker', others: { tone: 'muted' } })
+  ]
+);
+export const TENURE_COVER_INDEX = collectionLayout(
+  { id: 'tenure-cover-index', name: 'Cover, the same year for each', description: 'Every kind of cover drawn against the same example year, month by month, so a visitor sees when each would pay and when it would not; then a way to have existing cover reviewed.', tags: ['services', 'insurance', 'cover', 'index'], target: 'archive', kind: 'structured' },
+  (b) => [
+    put(
+      b,
+      'data.months',
+      {
+        heading: 'Sam falls ill in March and goes back to work in November.',
+        lead: 'An example. This is what each kind of cover would do in that year.',
+        event: 'Sam falls ill', eventMonth: 3, payLabel: 'Sam’s pay', payText: 'The employer pays until the end of May.', payUntil: 5, payAgain: 11,
+        note: 'Every policy has its own terms, and pays only within them. We read them with you before you choose.'
+      },
+      { variant: { tone: 'inverse' }, name: 'The same year, each cover' },
+      { listSources: fromCollection('items', { title: 'title', text: 'field.inTheYear', from: 'field.from', to: 'field.to', single: 'field.single', link: 'entryLink' }, { direction: 'asc' }) }
+    ),
+    conversation(b, 'Have policies already?', 'Tell us what you have and we will read it with you before suggesting anything new.', 'broker')
   ]
 );
 
@@ -594,6 +643,8 @@ export const TENURE_COLLECTION_LAYOUTS: CollectionLayout[] = [
   TENURE_SERVICE_LEDGER,
   TENURE_SERVICE_SHEET_INDEX,
   TENURE_SERVICE_PICTURES,
+  TENURE_COVER_ENTRY,
+  TENURE_COVER_INDEX,
   TENURE_INSIGHT_ENTRY,
   TENURE_INSIGHT_GUIDE,
   TENURE_INSIGHT_LETTER,

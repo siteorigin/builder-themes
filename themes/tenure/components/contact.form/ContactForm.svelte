@@ -1351,11 +1351,15 @@
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 			margin-block-start: var(--so-space-xl);
 		}
-		/* The letter keeps a letter's measure. */
+		/* The letter takes the sheet's width, and its closing lines stand two across, the button after the last of them. */
 		.so-form__form:where(.so-form--layout-letter .so-form__form) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-2xl);
 			width: 100%;
-			max-width: 54rem;
 			margin-block-start: var(--so-space-xl);
+		}
+		.so-form__field:where(.so-form--layout-letter .so-form__form > :is(:nth-child(1 of .so-form__field), :has(textarea, select), .so-form__choices)) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

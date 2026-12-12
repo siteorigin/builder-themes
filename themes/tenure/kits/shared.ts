@@ -129,7 +129,7 @@ export function peopleSettings(description: string): CollectionSettings {
 }
 
 /** A Services collection's settings: the fields the service page reads. */
-export function servicesSettings(description: string): CollectionSettings {
+export function servicesSettings(description: string, fields: CollectionSettings['fields'] = {}): CollectionSettings {
   return {
     name: 'Services',
     singularName: 'Service',
@@ -151,11 +151,34 @@ export function servicesSettings(description: string): CollectionSettings {
         description: 'Everything a client has to keep track of, each in a few words, with the ones this service looks after marked bright. The page opens on them in the layout on a light sheet.',
         fields: { text: { type: 'string', label: 'Words', required: true }, bright: { type: 'boolean', label: 'Bright' } }
       },
-      question: { type: 'string', label: 'The question it answers', description: 'What the service settles, as a person would ask it, such as Who gets what? The statement layout sets it across the page.' }
+      question: { type: 'string', label: 'The question it answers', description: 'What the service settles, as a person would ask it, such as Who gets what? The statement layout sets it across the page.' },
+      ...fields
     },
     cardFields: ['suitedTo']
   };
 }
+
+/** A kind of cover's part in the example year the list of covers draws, and the example year its own page draws. */
+const MONTHS_PAID: CollectionSettings['fields'] = {
+  from: { type: 'number', label: 'First month paid', min: 0, max: 24, description: '1 is January. 0 when it pays nothing that year.' },
+  to: { type: 'number', label: 'Last month paid', min: 0, max: 24, description: '0 when it goes on past December.' },
+  single: { type: 'boolean', label: 'A single sum' }
+};
+export const COVER_FIELDS: CollectionSettings['fields'] = {
+  inTheYear: { type: 'string', label: 'In the list’s example year', description: 'What this cover would do in the example year drawn on the list of covers, in a sentence.' },
+  ...MONTHS_PAID,
+  yearHeading: { type: 'string', label: 'Its own example: what happens', description: 'A sentence that names the months, such as Alex injures a hand in February and is back at work in September.' },
+  yearEvent: { type: 'string', label: 'Its own example: beside the line', description: 'Two or three words that mark the month.' },
+  yearEventMonth: { type: 'number', label: 'Its own example: the month', min: 0, max: 24 },
+  yearPay: { type: 'string', label: 'Regular pay: name', description: 'Such as Alex’s pay.' },
+  yearPayText: { type: 'string', label: 'Regular pay: text' },
+  yearPayUntil: { type: 'number', label: 'Regular pay: last month', min: 0, max: 24 },
+  yearPayAgain: { type: 'number', label: 'Regular pay: starts again', min: 0, max: 24, description: '0 when it does not.' },
+  year: {
+    type: 'list', label: 'Its own example: what it pays', itemLabel: 'Choice', titleField: 'title',
+    fields: { title: { type: 'string', label: 'Name', required: true }, text: { type: 'string', label: 'What it pays, in words' }, ...MONTHS_PAID }
+  }
+};
 
 /** A guide's two choices and the drawing of what each leaves, which its page opens on in place of a photograph. */
 export const GUIDE_FIELDS: CollectionSettings['fields'] = {

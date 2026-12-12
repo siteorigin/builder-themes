@@ -32,7 +32,7 @@ import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
 import { clientDocument } from '../layouts/index';
-import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, exampleRegistration, registrationBlock, PRIVACY_LINE } from './shared';
+import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, COVER_FIELDS, NO_LINK, personDetails, underFirm, adviserQuestion, exampleRegistration, registrationBlock, PRIVACY_LINE } from './shared';
 
 const PHONE = '+44 20 7946 0587';
 const EMAIL = 'cover@fairwater.example';
@@ -517,9 +517,9 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
       },
       {
         key: 'cover',
-        settings: { ...servicesSettings('The kinds of cover {siteName} arranges, each explained.'), name: 'Cover', singularName: 'Cover type', route: '/cover/' },
-        entryLayout: 'tenure-service-split',
-        archiveLayout: 'tenure-service-pictures',
+        settings: { ...servicesSettings('The kinds of cover {siteName} arranges, each explained.', COVER_FIELDS), name: 'Cover', singularName: 'Cover type', route: '/cover/' },
+        entryLayout: 'tenure-cover-entry',
+        archiveLayout: 'tenure-cover-index',
         inMenu: true,
         entries: [
           {
@@ -528,7 +528,6 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-09-01',
             excerpt: 'A sum paid if you die during the policy, to clear a mortgage or keep the household going.',
-            featuredImage: sampleRef('family-porch'),
             values: {
               suitedTo: 'Anyone with people who depend on them',
               advisedBy: 'Joanna Wright and Kwame Mensah',
@@ -537,6 +536,21 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               adviserPortrait: sampleRef('p-joanna-wright'),
               inviteLabel: 'Write to Joanna',
               inviteLink: { type: 'email', target: 'joanna@fairwater.example' },
+              inTheYear: 'Nothing this year. It pays the family if Sam dies while the policy runs.',
+              from: 0,
+              to: 0,
+              single: false,
+              yearHeading: 'Suppose Sam dies in May, with nineteen years of the policy left to run.',
+              yearEvent: 'Sam’s death',
+              yearEventMonth: 5,
+              yearPay: 'Sam’s pay',
+              yearPayText: 'The last of it arrives in May.',
+              yearPayUntil: 5,
+              yearPayAgain: 0,
+              year: [
+                { title: 'As a single sum', text: 'Paid to the family once the claim is agreed, to clear the mortgage or to keep.', from: 7, to: 0, single: true },
+                { title: 'As an income', text: 'A smaller amount every month from July, until the nineteen years are up.', from: 7, to: 0, single: false }
+              ],
               facts: [row('Pays', 'A lump sum, or an income for the family'), row('Usually written', 'In trust, so it is paid quickly'), row('Review', 'When you move, marry or have a child')]
             },
             body: [
@@ -553,7 +567,6 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-09-02',
             excerpt: 'A monthly income if illness or injury stops you working, until you recover or retire.',
-            featuredImage: sampleRef('kitchen-table'),
             values: {
               suitedTo: 'The employed and the self-employed',
               advisedBy: 'Joanna Wright',
@@ -563,11 +576,29 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               inviteLabel: 'Write to Joanna',
               inviteLink: { type: 'email', target: 'joanna@fairwater.example' },
               adviserLink: personLink('joanna-wright'),
+              inTheYear: 'Part of Sam’s pay every month, after a three-month wait, until work starts again.',
+              from: 6,
+              to: 10,
+              single: false,
+              yearHeading: 'Alex injures a hand in February and is back at work in September.',
+              yearEvent: 'The injury',
+              yearEventMonth: 2,
+              yearPay: 'Alex’s pay',
+              yearPayText: 'Sick pay until the end of March.',
+              yearPayUntil: 3,
+              yearPayAgain: 9,
+              year: [
+                { title: 'With a three-month wait', text: 'Part of Alex’s pay each month from June. Nothing for April and May.', from: 6, to: 8, single: false },
+                { title: 'With a one-month wait', text: 'The same amount, from April. This policy costs more.', from: 4, to: 8, single: false }
+              ],
               facts: [row('Pays', 'Part of your income, monthly'), row('Starts', 'After a waiting period you choose'), row('Review', 'When your income changes')]
             },
             body: [
-              'Most people are far more likely to be off work for months than to die young. Income protection replaces part of your earnings while you cannot work.',
-              'We look first at what your employer already provides, so you pay only for the gap.'
+              'Income protection replaces part of your earnings while illness or injury keeps you from working. It can pay more than once, and for as long as the policy says.',
+              '## Start with what you already have',
+              'We look first at what your employer provides, so you pay only for the gap. If you work for yourself, the gap usually starts at once.',
+              '## How long could you wait?',
+              'The longer you can manage on savings before it begins, the less it costs. We work out that number of months with you.'
             ].join('\n\n')
           },
           {
@@ -576,7 +607,6 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-09-03',
             excerpt: 'A lump sum if you are diagnosed with a serious illness the policy names, to give you room to recover.',
-            featuredImage: sampleRef('garden-bench'),
             values: {
               suitedTo: 'Households that could not absorb a long illness',
               advisedBy: 'Kwame Mensah',
@@ -586,11 +616,29 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               inviteLabel: 'Write to Kwame',
               inviteLink: { type: 'email', target: 'kwame@fairwater.example' },
               adviserLink: personLink('kwame-mensah'),
+              inTheYear: 'A single sum, if the illness is one the policy names and it meets the definition.',
+              from: 5,
+              to: 0,
+              single: true,
+              yearHeading: 'Sam is diagnosed in April and goes on working.',
+              yearEvent: 'The diagnosis',
+              yearEventMonth: 4,
+              yearPay: 'Sam’s pay',
+              yearPayText: 'It never stops, so income protection would pay nothing.',
+              yearPayUntil: 12,
+              yearPayAgain: 0,
+              year: [
+                { title: 'If the illness meets the definition', text: 'A single sum, to spend on whatever the year needs.', from: 6, to: 0, single: true },
+                { title: 'If it does not', text: 'Nothing. Two policies can define the same illness differently.', from: 0, to: 0, single: false }
+              ],
               facts: [row('Pays', 'A lump sum on diagnosis'), row('Covers', 'The illnesses the policy defines'), row('Read with', 'Your broker, line by line')]
             },
             body: [
-              'Critical illness cover pays a lump sum if you are diagnosed with one of the conditions the policy defines. Policies differ more than most people expect.',
-              'We read the definitions with you, so you know what is and is not covered before you choose.'
+              'Critical illness cover pays a lump sum if you are diagnosed with one of the conditions the policy defines. It does not matter whether you carry on working.',
+              '## The definition decides',
+              'Policies differ more than most people expect: in the illnesses they name, and in how serious one has to be. We read the definitions with you, so you know what is and is not covered before you choose.',
+              '## What people use it for',
+              'Time off for someone else, travel to treatment, a mortgage paid down. The money is yours to decide about.'
             ].join('\n\n')
           }
         ]
