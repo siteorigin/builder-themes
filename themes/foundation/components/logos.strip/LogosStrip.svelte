@@ -288,9 +288,10 @@
 			gap: var(--so-space-xl);
 		}
 		.logos__row {
-			max-width: 1000px;
+			max-width: none;
 			margin-inline: auto;
-			gap: var(--so-space-xl) var(--so-space-2xl);
+			gap: var(--so-space-xl);
+			justify-content: space-evenly;
 		}
 		.logos__item {
 			width: auto;
@@ -301,7 +302,7 @@
 			max-width: 120px;
 		}
 		.logos__wordmark {
-			font-size: calc(var(--so-text-h3-size) * 1.25);
+			font-size: calc(var(--so-text-h3-size) * 1.15);
 		}
 	}
 

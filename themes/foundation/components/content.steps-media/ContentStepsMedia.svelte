@@ -208,7 +208,9 @@
 	}
 	.tour__step:where(.tour__step--open) {
 		padding-block-end: var(--so-space-lg);
-		box-shadow: var(--so-shadow-sm);
+		box-shadow:
+			inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand) 30%, transparent),
+			var(--so-shadow-sm);
 	}
 	/* The whole title row is the button, at least 44px tall however small the theme's h3 runs: the title, then its mark. */
 	:where(.tour__step) :global(.tour__trigger) {
@@ -287,7 +289,7 @@
 	:where(.tour__figure, .tour__inline) :global(.tour__picture) {
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		border-radius: var(--so-radius-lg);
+		border-radius: var(--so-radius-picture, var(--so-radius-lg));
 	}
 	/* Inside the card, the picture's corners follow the card's, less the inset between them. */
 	:where(.tour__inline) :global(.tour__picture) {

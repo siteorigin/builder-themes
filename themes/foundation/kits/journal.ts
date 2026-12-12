@@ -3,7 +3,7 @@
  * with four sample posts on Foundation's article layout, and About and Contact round it off.
  */
 import type { SiteKit } from '@catalogue/content';
-import { collectionLink, kitPage, pageLink, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 
 const JOURNAL = '@collection:journal';
 
@@ -12,25 +12,82 @@ export const JOURNAL_KIT: SiteKit = siteKit(
     id: 'journal',
     name: 'Journal',
     description:
-      'A blog-led site for a writer, studio or small publication: Home opens on the newest post in a frame, over an index of the rest and a newsletter signup, the journal is a collection of articles with categories and tags, and About and Contact round it off.',
+      'A blog-led site for a writer, studio or small publication: Home opens on the newest post in a frame, beside an index of the rest, then a newsletter signup, the journal is a collection of articles with categories and tags, About says why and who writes, and Contact takes letters and corrections.',
     siteTypes: ['publication', 'personal'],
     tags: ['blog', 'journal', 'newsletter', 'articles', 'writer', 'personal blog', 'magazine', 'editorial', 'news'],
     siteDescription: '{siteName}: notes on making calm, practical homes, from the people who design them.',
+    // A pale blue page with the lead story on white: a publication, not a studio.
+    variation: 'harbour',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        // The newest post opens the page, picture and words in one frame, with the rest as an index under it: one feed, so
+        // The newest post opens the page, picture and words in one frame, with the rest as an index beside it: one feed, so
         // no post shows twice.
         b.place(
           'blog.posts',
-          { collection: JOURNAL, heading: 'Notes on making a home work', headingLevel: 'h1', eyebrow: '', lead: 'Room by room, material by material: what we learn on every project, written down.', count: 4 },
+          { collection: JOURNAL, heading: 'Notes on making a home work', headingLevel: 'h1', eyebrow: '', lead: 'What each project teaches us, written down.', count: 4 },
           { variant: { layout: 'featured' } }
         ),
         // A block, so it goes in a section of its own, which gives it the page's gutters and room like its neighbours.
         // Not connected to any form service until the author connects it.
-        b.place('layout.section', {}, { slots: { content: [b.place('block.signup', { headingLevel: 'h2', endpoint: '', accessKey: '' })] } })
+        b.place('layout.section', {}, { slots: { content: [b.place('block.signup', { headingLevel: 'h2', heading: 'A new note, now and then', lead: 'We write when a project teaches us something. No spam, and you can leave at any time.', endpoint: '', accessKey: '' })] } }),
+        b.place('content.media', {
+          eyebrow: 'Who writes this',
+          heading: 'Written at the table, not from the showroom',
+          body: ['The people who design the rooms write the notes: what worked, what we changed and what we would do differently next time.'],
+          points: [],
+          image: sampleImage('studio'),
+          actionLabel: '',
+          linkLabel: 'About us',
+          link: pageLink('about')
+        }, { variant: { layout: 'media-end', tone: 'muted' } })
       ]),
-      kitPage({ key: 'about', title: 'About', route: '/about/', layout: 'about', description: 'Who writes {siteName}.' }),
-      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', layout: 'contact', description: 'Write to {siteName}.' })
+      // A publication's About: what it is for and who writes it, with no pictures of rooms to sell.
+      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who writes {siteName}.' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: 'A notebook kept in public', lead: 'Short, practical notes from the people who design the rooms.' }),
+        b.place('content.text', {
+          eyebrow: 'Why we write',
+          heading: 'So the next room starts further on',
+          body: [
+            'Every project leaves something worth keeping: a measurement that mattered, a paint that behaved badly, a question we should have asked sooner. We used to leave these in a drawer. Now we write them up.',
+            'Each note covers **one decision in one room**. If we change our minds later, we say so in the note itself and keep the date of the change.'
+          ]
+        }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Who holds the pen',
+          body: [
+            '**Hannah Wells** writes about kitchens, small rooms and the questions worth asking before anything is drawn.',
+            '**Sofia Alvarez** writes about color, paint and cloth, and tests each one on a real wall first.',
+            '**Marcus Lee** checks every measurement, price and date before a note goes out.'
+          ]
+        }, { variant: { tone: 'muted' } }),
+        b.place('blog.posts', { collection: JOURNAL, eyebrow: '', heading: 'Start with one of these', lead: '', count: 3 })
+      ]),
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Write to {siteName}.' }, (b) => [
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: 'Write to the editors',
+          headingLevel: 'h1',
+          lead: 'Spotted a mistake, or have a room you would like us to write about? We read every letter.',
+          items: [
+            { icon: 'mail', label: 'Letters and questions', value: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } },
+            { icon: 'pencil', label: 'Corrections', value: 'corrections@example.com', link: { type: 'email', target: 'corrections@example.com' } }
+          ],
+          actionLabel: ''
+        }),
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'Send a note',
+          lead: 'If it is about something we published, tell us which note. Corrections are made in the note itself, with the date.',
+          fields: [
+            { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+            { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+            { label: 'Your note', name: 'message', type: 'textarea', required: true, placeholder: '' }
+          ],
+          endpoint: '',
+          accessKey: ''
+        }, { variant: { tone: 'muted' } })
+      ])
     ],
     collections: [
       {
@@ -132,7 +189,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
     ]
   },
   {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}' })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', surface: 'inverse' })],
     footer: (b) => [b.place('shell.footer', { siteName: '{siteName}', tagline: 'Notes on making calm, practical homes.', copyright: '© {year} {siteName}.' })]
   }
 );

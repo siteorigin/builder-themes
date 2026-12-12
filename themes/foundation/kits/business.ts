@@ -73,17 +73,17 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'start' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Meet the team behind {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About', heading: 'A small studio with a long view', lead: '{siteName} was founded to make good design straightforward, personal and affordable.' }),
         b.place('content.media', {
-          eyebrow: 'Our story',
+          eyebrow: 'About the studio',
           heading: 'From one kitchen table to a small studio',
+          headingLevel: 'h1',
           body: [
-            'We started as a two-person practice working on family homes. Today we are a team of three, still working from the same small studio on Harbor Lane.',
+            'We started as a two-person practice working on family homes, to make good design straightforward and personal. Today we are three, still in the same small studio on Harbor Lane.',
             'One designer leads each project from the first visit to the final handover, so you always know who to call.'
           ],
           // The story's own section: the approach's checklist is on Home already.
           points: [],
-          image: sampleImage('dining'),
+          image: sampleImage('staircase'),
           actionLabel: '',
           actionLink: NO_LINK,
           linkLabel: ''
@@ -102,8 +102,8 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         b.place('cta.banner', { heading: 'Have a project in mind?', primaryLabel: 'Contact the studio', primaryLink: pageLink('contact'), secondaryLabel: '' })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Let’s talk', lead: 'Whether you are planning a single room or a whole building, we would love to hear about it.' }),
-        b.place('contact.details', { heading: 'Get in touch', eyebrow: '' }),
+        // The details open the page themselves: one greeting, then how to reach the studio.
+        b.place('contact.details', { heading: 'Let’s talk about your rooms', headingLevel: 'h1', eyebrow: '', lead: 'Whether you are planning a single room or a whole building, write or call. We reply within two working days.' }),
         b.place('faq.list', {}, { variant: { tone: 'muted' } })
       ])
     ]

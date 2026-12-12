@@ -574,7 +574,7 @@
 				<SoImage image={nameShown ? { ...logo, decorative: true } : logo} class={`so-header__logo so-header__logo--${logoBox}`} sizes={logoSizes} eager />
 			{/if}
 			{#if nameShown}
-				<span class={['so-header__name', so_o?.brand]}>{name}</span>
+				<span class={['so-header__name', String(name).trim().length <= 14 && 'so-header__name--short', so_o?.brand]}>{name}</span>
 			{/if}
 		</a>
 
@@ -868,6 +868,11 @@
 	   beside it has wrapped as far as it can (it gives up its room first), so a logo that fits keeps its size. */
 	.so-header__name {
 		flex-shrink: 1000;
+	}
+	/* A short name never gives way to the menu: it would break inside its one word. */
+	.so-header__name:where(.so-header__name--short) {
+		flex-shrink: 0;
+		white-space: nowrap;
 	}
 	:where(.so-header__brand--lockup) > .so-header__name {
 		padding-block: max(0px, calc((var(--so-header-mark) - 1.1em) / 2));

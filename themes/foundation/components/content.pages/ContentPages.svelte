@@ -191,7 +191,7 @@
 		margin-block-end: var(--so-space-xs);
 		aspect-ratio: 4/3;
 		object-fit: cover;
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-picture, var(--so-radius-md));
 	}
 	:where(.page-list__card) :global(.page-list__title) {
 		font-family: var(--so-text-h3-family);

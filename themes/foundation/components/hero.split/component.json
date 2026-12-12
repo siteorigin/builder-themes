@@ -435,7 +435,7 @@
 			},
 			"tone-muted": {
 				"background": {
-					"token": "color.surface-alt"
+					"token": "color.mat"
 				}
 			},
 			"tone-inverse": {
@@ -492,7 +492,7 @@
 								"part": "heading",
 								"rules": {
 									"base": {
-										"textStyle": "text.h1"
+										"textStyle": "text.display"
 									}
 								},
 								"text": {

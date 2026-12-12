@@ -416,6 +416,11 @@
 			flex-flow: row wrap;
 			column-gap: var(--so-space-lg);
 		}
+		/* Five or more would leave one alone on a second line, so they pair up. */
+		:where(.footer--layout-default:not(.footer--columns) .footer__explore) .footer__list:where(:has(> :nth-child(5))) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 		/* Several columns of links pair up on a phone; the contact details keep a row of their own. */
 		:where(.footer--columns) .footer__top {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -485,6 +490,16 @@
 		}
 		:where(.footer--layout-default) .footer__list {
 			gap: var(--so-space-sm);
+		}
+		/* A long menu runs in two columns, so it does not set the footer's height alone. */
+		:where(.footer--layout-default:not(.footer--columns) .footer__explore) .footer__list:where(:has(> :nth-child(7))) {
+			display: block;
+			column-count: 2;
+			column-gap: var(--so-space-lg);
+		}
+		:where(.footer--layout-default:not(.footer--columns) .footer__explore .footer__list:has(> :nth-child(7))) > li {
+			break-inside: avoid;
+			padding-block-end: var(--so-space-sm);
 		}
 		:where(.footer--layout-minimal) .footer__explore {
 			flex: 1 1 0;

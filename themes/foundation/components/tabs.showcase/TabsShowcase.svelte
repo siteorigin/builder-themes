@@ -255,19 +255,19 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* A faint frame of the text colour round the picture, its corners nested inside the frame's. */
+	/* The picture sits in the theme's wide coloured surround. */
 	.tabs__frame {
 		min-width: 0;
-		padding: var(--so-space-xs);
-		border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
-		border-radius: var(--so-radius-lg);
-		background: color-mix(in srgb, currentColor 4%, transparent);
-		box-shadow: var(--so-shadow-md);
+		padding: var(--so-space-mat, var(--so-space-lg));
+		border: var(--so-border-mat, 0 solid transparent);
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		background: var(--so-color-mat, var(--so-color-surface-alt));
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
 	}
 	:where(.tabs__frame) :global(.tabs__image) {
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		border-radius: calc(var(--so-radius-lg) - var(--so-space-xs));
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 
 	/* From tablet a panel lies on the site's grid: the copy takes its share of twelve of its columns (five by default)

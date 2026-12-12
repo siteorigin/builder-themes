@@ -36,6 +36,7 @@
 
 <section
 	class={[
+		headingLevel === 'h1' && 'alternating--opening',
 		'alternating',
 		'so-section',
 		`alternating--tone-${variant_tone}`,
@@ -104,6 +105,11 @@
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+
+	/* Opening a page, the first picture comes up close under the title. */
+	:where(.alternating--opening) .alternating__inner {
+		gap: var(--so-space-xl);
 	}
 
 	.alternating__intro {
@@ -276,6 +282,10 @@
 		}
 		:where(.alternating__row--frame-start) > .alternating__copy {
 			grid-column: var(--alternating-line) / -1;
+		}
+		/* The words stand a step further off the picture than a grid gutter. */
+		.alternating__copy:where(.alternating__row--frame-start > *) {
+			padding-inline-start: var(--so-space-xl);
 		}
 	}
 </style>

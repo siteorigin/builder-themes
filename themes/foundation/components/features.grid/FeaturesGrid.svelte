@@ -38,7 +38,12 @@
 	 * Any other stands as a mark of one height in every card: a square app icon or logo, a portrait, a wordmark or
 	 * banner far wider than tall, or one whose size is unknown.
 	 */
-	const wide = (image) => Number(image?.width) >= Number(image?.height) * 1.3 && Number(image?.width) <= Number(image?.height) * 2.5;
+	const landscape = (image) => Number(image?.width) >= Number(image?.height) * 1.3 && Number(image?.width) <= Number(image?.height) * 2.5;
+	/** Among photographs an upright one is a photograph too, not a mark: it is cropped to the shape its neighbours have. */
+	const upright = (image) => Number(image?.width) >= 320 && Number(image?.height) >= Number(image?.width) * 1.15 && Number(image?.height) <= Number(image?.width) * 2;
+	const photographs = $derived(items.some((item) => landscape(item.image)));
+	const cropped = (image) => photographs && upright(image);
+	const wide = (image) => landscape(image) || cropped(image);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -61,10 +66,10 @@
 			<ul class={['features__grid', so_o?.grid]}>
 				{#each items as item (item.id)}
 					<li class={['features__card', !has(item.image) && 'features__card--icon', so_o?.card, so_oi?.[item.id]?.card]}>
-						<div class="features__mark">
+						<div class={['features__mark', has(item.image) && wide(item.image) && 'features__mark--wide']}>
 							{#if has(item.image)}
 								{#if wide(item.image)}
-									<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+									<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', cropped(item.image) && 'features__image--cropped', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 								{:else}
 									<SoImage image={item.image} sizes="auto, 4rem" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 								{/if}
@@ -172,6 +177,11 @@
 		padding-block-start: var(--so-space-lg);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 	}
+	/* A wide picture is edge enough: no line over it. */
+	.features__card:where(:not(.features__card--icon):has(.features__mark--wide)) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
 	.features__mark {
 		display: flex;
 		align-items: center;
@@ -194,6 +204,10 @@
 		width: 100%;
 		height: auto;
 		border-radius: var(--so-radius-picture, var(--so-radius-sm));
+	}
+	:where(.features__mark) :global(.features__image--cropped) {
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
 	}
 	.features__title {
 		font-family: var(--so-text-h3-family);

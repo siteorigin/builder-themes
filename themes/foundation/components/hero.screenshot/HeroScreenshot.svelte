@@ -105,7 +105,7 @@
 
 <style>
 	.hero {
-		padding-block: clamp(4.5rem, 3rem + 5vw, 8rem);
+		padding-block: clamp(2rem, 1.4rem + 2.6vw, 3.5rem) clamp(3rem, 2rem + 4vw, 6rem);
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
@@ -179,13 +179,13 @@
 	}
 
 	.hero__heading {
-		max-width: 15em;
-		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
-		line-height: var(--so-text-h1-line-height);
-		font-weight: var(--so-text-h1-weight);
-		letter-spacing: var(--so-text-h1-tracking);
-		text-transform: var(--so-text-h1-transform, none);
+		max-width: 12em;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
 	}
 	:where(.hero--layout-centered) .hero__heading {
 		margin-inline: auto;
@@ -253,6 +253,13 @@
 		box-shadow: var(--so-shadow-md);
 	}
 
+	/* With no window round it the picture is a stage: the width of the page, in the theme's picture corners and edge. */
+	.hero__frame:where(.hero--frame-plain *) {
+		border: var(--so-border-mat, 1px solid transparent);
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
+	}
+
 	/* The window's bar: the dots at the start, the title centred, an empty column of the dots' width at the end. */
 	.hero__chrome {
 		display: grid;
@@ -313,6 +320,12 @@
 		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-muted);
 	}
+	/* Under a plain picture the caption is a note about the work, not a credit. */
+	:where(.hero--frame-plain) .hero__caption {
+		max-width: 76ch;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
 	:where(.hero--tone-inverse) .hero__caption {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
@@ -365,6 +378,9 @@
 		:where(.hero__frame) :global(.hero__media) {
 			aspect-ratio: 16 / 10;
 		}
+		:where(.hero--frame-plain .hero__frame) :global(.hero__media) {
+			aspect-ratio: 2 / 1;
+		}
 	}
 
 	/* From desktop the introduction lays out on the site's columns too: the title's share of twelve scaled to the
@@ -372,7 +388,7 @@
 	   resting on the same line. Centred, or with only one of them, it takes the whole width. */
 	@media (min-width: 1024px) {
 		.hero__inner {
-			row-gap: var(--so-space-3xl);
+			row-gap: var(--so-space-2xl);
 		}
 		.hero__intro,
 		.hero__figure {

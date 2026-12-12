@@ -513,6 +513,15 @@
 
 	/* On a tablet's narrower columns, the prices step down to the third heading's size, in the heading face, and four
 	   plans keep to tighter insets. */
+	/* On a tablet the plans' names take a size down and closer edges, so a long one stays whole. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.compare__plan {
+			padding-inline: var(--so-space-xs);
+		}
+		.compare__plan-name {
+			font-size: calc(var(--so-text-h3-size) * 0.88);
+		}
+	}
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		:where(.compare--four-plans) .compare__plan,
 		:where(.compare--four-plans) .compare__cell,

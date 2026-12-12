@@ -630,29 +630,14 @@
 							"features__grid"
 						],
 						"part": "grid",
-						"rules": {
-							"base": {
-								"background": {
-									"token": "color.surface"
-								}
-							}
-						},
 						"children": [
 							{
 								"tag": "li",
 								"classes": [
-									"features__card",
-									"so-surface"
+									"features__card"
 								],
 								"part": "card",
 								"each": "items",
-								"rules": {
-									"base": {
-										"color": {
-											"token": "color.text"
-										}
-									}
-								},
 								"children": [
 									{
 										"tag": "h3",
@@ -681,6 +666,12 @@
 												"color": {
 													"token": "color.muted"
 												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.78
 											}
 										},
 										"text": {

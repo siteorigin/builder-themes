@@ -102,7 +102,7 @@
 		padding-inline: var(--so-space-lg);
 		/* The frame that holds the theme's pictures holds the invitation too: a band of the surround's colour, the
 		   panel's own corners nested inside it on the same centre. */
-		border: clamp(10px, 0.4rem + 1vw, 20px) solid var(--so-color-mat, var(--so-color-surface-alt));
+		border: min(clamp(10px, 0.4rem + 1vw, 20px), calc(var(--so-space-mat, 30px) * 0.67)) solid var(--so-color-mat, var(--so-color-surface-alt));
 		border-radius: var(--so-radius-frame, var(--so-radius-lg));
 		background: var(--so-color-brand);
 		color: var(--so-color-on-brand);

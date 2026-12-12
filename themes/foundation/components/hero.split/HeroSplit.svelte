@@ -37,6 +37,8 @@
 	// The only action on the hero is its primary one, whichever field the owner filled: a primary with no destination
 	// yet is left out of the published site, so it does not count.
 	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
+	/** A sentence for a heading steps down a size, so it holds to three or four lines beside the picture. */
+	const longHeading = $derived(String(heading ?? '').length > 34);
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
 </script>
 
@@ -59,7 +61,7 @@
 					<svelte:element
 						data-so-text={so_text?.('heading')}
 						this={headingLevel}
-						class={['hero__heading', so_o?.heading]}
+						class={['hero__heading', longHeading && 'hero__heading--long', so_o?.heading]}
 						data-appear={headingEntrance === 'words' ? 'words' : undefined}
 					>{heading}</svelte:element>
 				{/if}
@@ -147,6 +149,15 @@
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
+	}
+
+	.hero__heading:where(.hero__heading--long) {
+		font-size: calc(var(--so-text-display-size) * 0.92);
+	}
+	@media (min-width: 1024px) {
+		.hero__heading:where(.hero__heading--long) {
+			font-size: calc(var(--so-text-display-size) * 0.8);
+		}
 	}
 
 	.hero__lead {

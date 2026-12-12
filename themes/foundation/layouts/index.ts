@@ -15,11 +15,11 @@ const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.plac
 
 const muted = { variant: { tone: 'muted' } };
 
-/** The Process page's step pictures, in the order of the steps' defaults: the brief, the build, the handover. */
-const STEP_PICTURES: Array<[string, string]> = [
-  ['studio', 'Drawings and material samples spread across a studio table'],
-  ['kitchen', 'A kitchen with timber cabinets and a stone worktop'],
-  ['dining', 'A finished dining room beside a tall window']
+/** What a client checks at each stage of the Process page, each with its picture. */
+export const REVIEWS = [
+  { title: 'The measured plan', description: 'Every wall, window and socket drawn to scale, with two ways to arrange the rooms. You mark it up and we redraw it.', image: sampleImage('studio', 'Drawings and material samples spread across a studio table') },
+  { title: 'The materials board', description: 'The timber, cloth and stone for each room laid out together, to handle in your own light before anything is ordered.', image: sampleImage('samples', 'Hands laying green wool beside timber blocks and a floor plan') },
+  { title: 'The finished-room checklist', description: 'We walk each room with you and write down every door, drawer and lamp that still needs attention, then put it right.', image: sampleImage('green-kitchen', 'A finished kitchen with a deep green island and oak stools') }
 ];
 const dark = { variant: { tone: 'inverse' } };
 
@@ -134,8 +134,7 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
       eyebrow: 'Along the way',
       heading: 'What you will review at each stage',
       lead: 'Three stages, each ending with something on paper or in the room for you to check.',
-      // A picture for each of the three default steps; a step added later starts without one.
-      steps: defaultItems('content.steps-media', 'steps', (_step, i) => (i < STEP_PICTURES.length ? { image: sampleImage(...STEP_PICTURES[i]) } : {}))
+      steps: REVIEWS
     }, muted),
     b.place('faq.list'),
     // On the brand colour: a dark panel here would sit straight on the dark footer.
