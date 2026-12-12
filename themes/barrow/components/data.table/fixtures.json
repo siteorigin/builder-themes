@@ -594,5 +594,1530 @@
 				"rows": []
 			}
 		}
+	},
+	"run": {
+		"props": {
+			"heading": "A table as the picture",
+			"lead": "A sentence about how to read it.",
+			"caption": "What the table lists",
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "Size"
+					},
+					{
+						"id": "col_2",
+						"label": "XS"
+					},
+					{
+						"id": "col_3",
+						"label": "S"
+					},
+					{
+						"id": "col_4",
+						"label": "M"
+					},
+					{
+						"id": "col_5",
+						"label": "L"
+					},
+					{
+						"id": "col_6",
+						"label": "XL"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "First measure"
+								}
+							],
+							"col_2": [
+								{
+									"text": "56"
+								}
+							],
+							"col_3": [
+								{
+									"text": "58"
+								}
+							],
+							"col_4": [
+								{
+									"text": "61"
+								}
+							],
+							"col_5": [
+								{
+									"text": "64"
+								}
+							],
+							"col_6": [
+								{
+									"text": "67"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Second measure"
+								}
+							],
+							"col_2": [
+								{
+									"text": "70"
+								}
+							],
+							"col_3": [
+								{
+									"text": "71"
+								}
+							],
+							"col_4": [
+								{
+									"text": "73"
+								}
+							],
+							"col_5": [
+								{
+									"text": "75"
+								}
+							],
+							"col_6": [
+								{
+									"text": "77"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Third"
+								}
+							],
+							"col_2": [
+								{
+									"text": "60"
+								}
+							],
+							"col_3": [
+								{
+									"text": "61"
+								}
+							],
+							"col_4": [
+								{
+									"text": "62"
+								}
+							],
+							"col_5": [
+								{
+									"text": "63"
+								}
+							],
+							"col_6": [
+								{
+									"text": "64"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"variants": {
+			"layout": "run",
+			"tone": "default"
+		}
+	},
+	"run-seven": {
+		"props": {
+			"heading": "A table as the picture",
+			"lead": "A sentence about how to read it.",
+			"caption": "What the table lists",
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "Size"
+					},
+					{
+						"id": "col_2",
+						"label": "XS"
+					},
+					{
+						"id": "col_3",
+						"label": "S"
+					},
+					{
+						"id": "col_4",
+						"label": "M"
+					},
+					{
+						"id": "col_5",
+						"label": "L"
+					},
+					{
+						"id": "col_6",
+						"label": "XL"
+					},
+					{
+						"id": "col_7",
+						"label": "XXL"
+					},
+					{
+						"id": "col_8",
+						"label": "3XL"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "First measure"
+								}
+							],
+							"col_2": [
+								{
+									"text": "56"
+								}
+							],
+							"col_3": [
+								{
+									"text": "58"
+								}
+							],
+							"col_4": [
+								{
+									"text": "61"
+								}
+							],
+							"col_5": [
+								{
+									"text": "64"
+								}
+							],
+							"col_6": [
+								{
+									"text": "67"
+								}
+							],
+							"col_7": [
+								{
+									"text": "70"
+								}
+							],
+							"col_8": [
+								{
+									"text": "73"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Second"
+								}
+							],
+							"col_2": [
+								{
+									"text": "70"
+								}
+							],
+							"col_3": [
+								{
+									"text": "71"
+								}
+							],
+							"col_4": [
+								{
+									"text": "73"
+								}
+							],
+							"col_5": [
+								{
+									"text": "75"
+								}
+							],
+							"col_6": [
+								{
+									"text": "77"
+								}
+							],
+							"col_7": [
+								{
+									"text": "79"
+								}
+							],
+							"col_8": [
+								{
+									"text": "81"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"variants": {
+			"layout": "run",
+			"tone": "inverse"
+		}
+	},
+	"run-words": {
+		"props": {
+			"heading": "A table as the picture",
+			"lead": "A sentence about how to read it.",
+			"caption": "What the table lists",
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "Method"
+					},
+					{
+						"id": "col_2",
+						"label": "First one"
+					},
+					{
+						"id": "col_3",
+						"label": "Second"
+					},
+					{
+						"id": "col_4",
+						"label": "Third"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "A measure"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A few words"
+								}
+							],
+							"col_3": [
+								{
+									"text": "One word"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A few more words than that"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Another"
+								}
+							],
+							"col_2": [
+								{
+									"text": "1 : 16"
+								}
+							],
+							"col_3": [
+								{
+									"text": "1 : 15"
+								}
+							],
+							"col_4": [
+								{
+									"text": "1 : 2"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"variants": {
+			"layout": "run",
+			"tone": "campaign"
+		}
+	},
+	"run-least": {
+		"props": {
+			"heading": "A table as the picture",
+			"lead": "A sentence about how to read it.",
+			"caption": "What the table lists",
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "Size"
+					},
+					{
+						"id": "col_2",
+						"label": "XS"
+					},
+					{
+						"id": "col_3",
+						"label": "S"
+					},
+					{
+						"id": "col_4",
+						"label": "M"
+					},
+					{
+						"id": "col_5",
+						"label": "L"
+					},
+					{
+						"id": "col_6",
+						"label": "XL"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "First measure"
+								}
+							],
+							"col_2": [
+								{
+									"text": "56"
+								}
+							],
+							"col_3": [
+								{
+									"text": "58"
+								}
+							],
+							"col_4": [
+								{
+									"text": "61"
+								}
+							],
+							"col_5": [
+								{
+									"text": "64"
+								}
+							],
+							"col_6": [
+								{
+									"text": "67"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Second measure"
+								}
+							],
+							"col_2": [
+								{
+									"text": "70"
+								}
+							],
+							"col_3": [
+								{
+									"text": "71"
+								}
+							],
+							"col_4": [
+								{
+									"text": "73"
+								}
+							],
+							"col_5": [
+								{
+									"text": "75"
+								}
+							],
+							"col_6": [
+								{
+									"text": "77"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Third"
+								}
+							],
+							"col_2": [
+								{
+									"text": "60"
+								}
+							],
+							"col_3": [
+								{
+									"text": "61"
+								}
+							],
+							"col_4": [
+								{
+									"text": "62"
+								}
+							],
+							"col_5": [
+								{
+									"text": "63"
+								}
+							],
+							"col_6": [
+								{
+									"text": "64"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"variants": {
+			"layout": "run",
+			"tone": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headScale": 60,
+					"var:firstScale": 85
+				}
+			}
+		}
+	},
+	"run-most": {
+		"props": {
+			"heading": "A table as the picture",
+			"lead": "A sentence about how to read it.",
+			"caption": "What the table lists",
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "Size"
+					},
+					{
+						"id": "col_2",
+						"label": "XS"
+					},
+					{
+						"id": "col_3",
+						"label": "S"
+					},
+					{
+						"id": "col_4",
+						"label": "M"
+					},
+					{
+						"id": "col_5",
+						"label": "L"
+					},
+					{
+						"id": "col_6",
+						"label": "XL"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "First measure"
+								}
+							],
+							"col_2": [
+								{
+									"text": "56"
+								}
+							],
+							"col_3": [
+								{
+									"text": "58"
+								}
+							],
+							"col_4": [
+								{
+									"text": "61"
+								}
+							],
+							"col_5": [
+								{
+									"text": "64"
+								}
+							],
+							"col_6": [
+								{
+									"text": "67"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Second measure"
+								}
+							],
+							"col_2": [
+								{
+									"text": "70"
+								}
+							],
+							"col_3": [
+								{
+									"text": "71"
+								}
+							],
+							"col_4": [
+								{
+									"text": "73"
+								}
+							],
+							"col_5": [
+								{
+									"text": "75"
+								}
+							],
+							"col_6": [
+								{
+									"text": "77"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Third"
+								}
+							],
+							"col_2": [
+								{
+									"text": "60"
+								}
+							],
+							"col_3": [
+								{
+									"text": "61"
+								}
+							],
+							"col_4": [
+								{
+									"text": "62"
+								}
+							],
+							"col_5": [
+								{
+									"text": "63"
+								}
+							],
+							"col_6": [
+								{
+									"text": "64"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"variants": {
+			"layout": "run",
+			"tone": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headScale": 110,
+					"var:firstScale": 125
+				}
+			}
+		}
+	},
+	"marks": {
+		"props": {
+			"heading": "A table as the picture",
+			"lead": "A sentence about how to read it.",
+			"caption": "What the table lists",
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "What"
+					},
+					{
+						"id": "col_2",
+						"label": "Product one"
+					},
+					{
+						"id": "col_3",
+						"label": "Second product"
+					},
+					{
+						"id": "col_4",
+						"label": "Third"
+					},
+					{
+						"id": "col_5",
+						"label": "Fourth product"
+					},
+					{
+						"id": "col_6",
+						"label": "Fifth"
+					},
+					{
+						"id": "col_7",
+						"label": "Sixth product"
+					},
+					{
+						"id": "col_8",
+						"label": "Seventh"
+					},
+					{
+						"id": "col_9",
+						"label": "Eighth one"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "First thing "
+								},
+								{
+									"text": "Second name",
+									"em": true
+								}
+							],
+							"col_2": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_3": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_4": [],
+							"col_5": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_6": [],
+							"col_7": [],
+							"col_8": [],
+							"col_9": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "A longer name for a thing "
+								},
+								{
+									"text": "Its other, longer name",
+									"em": true
+								}
+							],
+							"col_2": [],
+							"col_3": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_4": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_5": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_6": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_7": [],
+							"col_8": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_9": []
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Third thing"
+								}
+							],
+							"col_2": [],
+							"col_3": [],
+							"col_4": [],
+							"col_5": [],
+							"col_6": [],
+							"col_7": [],
+							"col_8": [],
+							"col_9": []
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Fourth "
+								},
+								{
+									"text": "Other",
+									"em": true
+								}
+							],
+							"col_2": [
+								{
+									"text": "2%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_4": [],
+							"col_5": [],
+							"col_6": [],
+							"col_7": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_8": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_9": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"variants": {
+			"layout": "marks",
+			"tone": "campaign"
+		}
+	},
+	"marks-dark": {
+		"props": {
+			"heading": "A table as the picture",
+			"lead": "A sentence about how to read it.",
+			"caption": "What the table lists",
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "What"
+					},
+					{
+						"id": "col_2",
+						"label": "Product one"
+					},
+					{
+						"id": "col_3",
+						"label": "Second product"
+					},
+					{
+						"id": "col_4",
+						"label": "Third"
+					},
+					{
+						"id": "col_5",
+						"label": "Fourth product"
+					},
+					{
+						"id": "col_6",
+						"label": "Fifth"
+					},
+					{
+						"id": "col_7",
+						"label": "Sixth product"
+					},
+					{
+						"id": "col_8",
+						"label": "Seventh"
+					},
+					{
+						"id": "col_9",
+						"label": "Eighth one"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "First thing "
+								},
+								{
+									"text": "Second name",
+									"em": true
+								}
+							],
+							"col_2": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_3": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_4": [],
+							"col_5": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_6": [],
+							"col_7": [],
+							"col_8": [],
+							"col_9": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "A longer name for a thing "
+								},
+								{
+									"text": "Its other, longer name",
+									"em": true
+								}
+							],
+							"col_2": [],
+							"col_3": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_4": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_5": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_6": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_7": [],
+							"col_8": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_9": []
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Third thing"
+								}
+							],
+							"col_2": [],
+							"col_3": [],
+							"col_4": [],
+							"col_5": [],
+							"col_6": [],
+							"col_7": [],
+							"col_8": [],
+							"col_9": []
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Fourth "
+								},
+								{
+									"text": "Other",
+									"em": true
+								}
+							],
+							"col_2": [
+								{
+									"text": "2%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_4": [],
+							"col_5": [],
+							"col_6": [],
+							"col_7": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_8": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_9": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"variants": {
+			"layout": "marks",
+			"tone": "inverse"
+		}
+	},
+	"marks-least": {
+		"props": {
+			"heading": "A table as the picture",
+			"lead": "A sentence about how to read it.",
+			"caption": "What the table lists",
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "What"
+					},
+					{
+						"id": "col_2",
+						"label": "Product one"
+					},
+					{
+						"id": "col_3",
+						"label": "Second product"
+					},
+					{
+						"id": "col_4",
+						"label": "Third"
+					},
+					{
+						"id": "col_5",
+						"label": "Fourth product"
+					},
+					{
+						"id": "col_6",
+						"label": "Fifth"
+					},
+					{
+						"id": "col_7",
+						"label": "Sixth product"
+					},
+					{
+						"id": "col_8",
+						"label": "Seventh"
+					},
+					{
+						"id": "col_9",
+						"label": "Eighth one"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "First thing "
+								},
+								{
+									"text": "Second name",
+									"em": true
+								}
+							],
+							"col_2": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_3": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_4": [],
+							"col_5": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_6": [],
+							"col_7": [],
+							"col_8": [],
+							"col_9": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "A longer name for a thing "
+								},
+								{
+									"text": "Its other, longer name",
+									"em": true
+								}
+							],
+							"col_2": [],
+							"col_3": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_4": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_5": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_6": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_7": [],
+							"col_8": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_9": []
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Third thing"
+								}
+							],
+							"col_2": [],
+							"col_3": [],
+							"col_4": [],
+							"col_5": [],
+							"col_6": [],
+							"col_7": [],
+							"col_8": [],
+							"col_9": []
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Fourth "
+								},
+								{
+									"text": "Other",
+									"em": true
+								}
+							],
+							"col_2": [
+								{
+									"text": "2%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_4": [],
+							"col_5": [],
+							"col_6": [],
+							"col_7": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_8": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_9": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"variants": {
+			"layout": "marks",
+			"tone": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headScale": 60,
+					"var:firstScale": 85
+				}
+			}
+		}
+	},
+	"marks-most": {
+		"props": {
+			"heading": "A table as the picture",
+			"lead": "A sentence about how to read it.",
+			"caption": "What the table lists",
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "What"
+					},
+					{
+						"id": "col_2",
+						"label": "Product one"
+					},
+					{
+						"id": "col_3",
+						"label": "Second product"
+					},
+					{
+						"id": "col_4",
+						"label": "Third"
+					},
+					{
+						"id": "col_5",
+						"label": "Fourth product"
+					},
+					{
+						"id": "col_6",
+						"label": "Fifth"
+					},
+					{
+						"id": "col_7",
+						"label": "Sixth product"
+					},
+					{
+						"id": "col_8",
+						"label": "Seventh"
+					},
+					{
+						"id": "col_9",
+						"label": "Eighth one"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "First thing "
+								},
+								{
+									"text": "Second name",
+									"em": true
+								}
+							],
+							"col_2": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_3": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_4": [],
+							"col_5": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_6": [],
+							"col_7": [],
+							"col_8": [],
+							"col_9": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "A longer name for a thing "
+								},
+								{
+									"text": "Its other, longer name",
+									"em": true
+								}
+							],
+							"col_2": [],
+							"col_3": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_4": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_5": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_6": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_7": [],
+							"col_8": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_9": []
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Third thing"
+								}
+							],
+							"col_2": [],
+							"col_3": [],
+							"col_4": [],
+							"col_5": [],
+							"col_6": [],
+							"col_7": [],
+							"col_8": [],
+							"col_9": []
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Fourth "
+								},
+								{
+									"text": "Other",
+									"em": true
+								}
+							],
+							"col_2": [
+								{
+									"text": "2%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_4": [],
+							"col_5": [],
+							"col_6": [],
+							"col_7": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_8": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_9": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"variants": {
+			"layout": "marks",
+			"tone": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headScale": 110,
+					"var:firstScale": 125
+				}
+			}
+		}
 	}
 }

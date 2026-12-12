@@ -32,6 +32,7 @@ import {
   sampleProductPages,
   productRoute,
   searchKitPage,
+  markTable,
   signupBand,
   shelf,
   shopFooter,
@@ -200,25 +201,32 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'ingredients', title: 'Ingredients', route: '/ingredients/', description: 'How to read an ingredient list, and the lists at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'What is in it, and why', lead: 'Every product page lists all of its ingredients, in the order the label does, starting with the most.' }, { variant: { layout: 'rail', tone: 'campaign' }, slots: { beside: [b.place('data.table', {
+        // Every product against the ingredients people ask about, read off the lists on the product pages: change both together.
+        b.place('data.table', {
+          eyebrow: '',
+          heading: 'Find it in the range',
+          headingLevel: 'h1',
+          lead: 'The ingredients people look for, and the products that list them. The whole list, in order, is on each product’s page.',
+          caption: 'Which products list each ingredient',
+          table: markTable(['Ingredient', 'Gel cleanser', 'Balancing toner', 'Clay mask', 'Daily serum', 'Daily moisturiser', 'Body oil', 'Hand balm', 'Lip balm'], [
+            ['Glycerine', 'Glycerin', '11111000'],
+            ['Pro-vitamin B5', 'Panthenol', '11110000'],
+            ['Vitamin B3', 'Niacinamide', '00010000'],
+            ['Hyaluronic acid salt', 'Sodium Hyaluronate', '00010000'],
+            ['Shea butter', 'Butyrospermum Parkii Butter', '00001011'],
+            ['Vitamin E', 'Tocopherol', '00001111'],
+            ['A preservative', 'Phenoxyethanol', '11111000']
+          ]),
+          rowHeaders: true
+        }, { variant: { layout: 'marks', tone: 'campaign' } }),
+        b.place('intro.page', { eyebrow: '', heading: 'What each one does', headingLevel: 'h2', lead: 'A label runs from the most to the least, down to one per cent; below that, in any order. If a list here differs from the label, go by the label. Patch test anything new for a day.' }, { variant: { layout: 'rail', tone: 'default' }, slots: { beside: [b.place('data.table', {
           eyebrow: '',
           heading: '',
           lead: '',
-          caption: 'Common ingredients and their job in the formula',
-          table: table(['Ingredient', 'INCI name', 'Function'], [['Water', 'Aqua', 'Solvent'], ['Glycerine', 'Glycerin', 'Humectant'], ['Vitamin B3', 'Niacinamide', 'Skin conditioning'], ['Hyaluronic acid salt', 'Sodium Hyaluronate', 'Humectant'], ['Pro-vitamin B5', 'Panthenol', 'Skin conditioning'], ['Phenoxyethanol', 'Phenoxyethanol', 'Preservative']]),
+          caption: 'Common ingredients, their names on a label and their job in the formula',
+          table: table(['Ingredient', 'On the label', 'Job'], [['Water', 'Aqua', 'Solvent'], ['Glycerine', 'Glycerin', 'Humectant'], ['Vitamin B3', 'Niacinamide', 'Skin conditioning'], ['Hyaluronic acid salt', 'Sodium Hyaluronate', 'Humectant'], ['Pro-vitamin B5', 'Panthenol', 'Skin conditioning'], ['Shea butter', 'Butyrospermum Parkii Butter', 'Skin conditioning'], ['Vitamin E', 'Tocopherol', 'Antioxidant'], ['Phenoxyethanol', 'Phenoxyethanol', 'Preservative']]),
           rowHeaders: true
-        })] } }),
-        // The product lists in the sample catalogue are sample text: a merchant replaces each with the exact list printed on
-        // the real product's label.
-        b.place('content.media', {
-          eyebrow: '',
-          heading: 'How to read a list',
-          body: ['Ingredients appear in descending order of amount, down to one per cent. Below that, they can appear in any order.', 'Names are in INCI, the international naming system, so Aqua is water and Glycerin is glycerine.'],
-          points: [{ text: 'The first five make up most of a product' }, { text: 'If a list here differs from the label, go by the label' }, { text: 'Patch test anything new for a day' }],
-          image: TEXTURE,
-          actionLabel: '',
-          linkLabel: ''
-        }, { variant: { layout: 'default' } })
+        })] } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The label behind {siteName}.' }, (b) => [
         // What the shop makes things from, the width of the page, under what it says about them.

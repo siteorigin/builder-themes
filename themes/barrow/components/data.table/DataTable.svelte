@@ -9,6 +9,13 @@
 	 * digit, figures alone keep their own reading order on a right-to-left page, and a table wider than the screen
 	 * scrolls sideways inside its own focusable region, so the page itself never does. That region is named by the
 	 * caption, else the heading. Printed, every column is on the sheet.
+	 *
+	 * Two layouts make the table the page's own picture:
+	 * - Large column headings: what is being chosen between (sizes, methods) stands across the page as its largest type,
+	 *   its figures under it, and the whole column lights up under the pointer or a tap.
+	 * - Marked grid: which has what. A cell of bold words alone is drawn as a solid disc, its words still read aloud; an
+	 *   empty cell stays empty, so the pattern is the answer. Italics in a row's heading are its second name, under it.
+	 *   On a phone the column names stand on end, so eight fit across.
 	 */
 	import SoTable from '../runtime/Table.svelte';
 
@@ -21,6 +28,7 @@
 		table,
 		rowHeaders = false,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -31,10 +39,13 @@
 
 	const text = (v) => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '');
 	const headingText = $derived(text(heading).trim());
+	// The large layouts size themselves by what they hold: how many columns share the width, and the longest word over one.
+	const names = $derived((Array.isArray(table?.columns) ? table.columns : []).slice(1).map((c) => text(c?.label)));
+	const longest = $derived(Math.max(2, ...names.flatMap((name) => name.split(/[\s\u00ad-]+/).map((word) => [...word].length))));
 	const empty = $derived(!Array.isArray(table?.rows) || table.rows.length === 0);
 </script>
 
-<section class={['so-table', 'so-section', `so-table--tone-${variant_tone}`, empty && 'so-table--empty', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['so-table', 'so-section', `so-table--tone-${variant_tone}`, `so-table--layout-${variant_layout}`, empty && 'so-table--empty', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-table__inner', so_o?.container]}>
 		{#if eyebrow || headingText || lead}
 			<div class={['so-table__intro', so_o?.intro]}>
@@ -52,7 +63,7 @@
 				{#if lead}<p data-so-text={so_text?.('lead')} class={['so-table__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="so-table__region">
+		<div class="so-table__region" style:--sheet-columns={Math.max(1, names.length)} style:--sheet-longest={longest}>
 			<SoTable {table} {caption} label={headingText} {rowHeaders} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
 		</div>
 	</div>
@@ -86,9 +97,22 @@
 	.so-table:where(.so-table--tone-muted) {
 		--so-table-pin-fill: var(--so-color-surface-alt);
 	}
+	.so-table:where(.so-table--tone-campaign) {
+		--so-table-pin-fill: var(--so-color-campaign, var(--so-color-surface-alt));
+		background: var(--so-color-campaign, var(--so-color-surface-alt));
+	}
+	:where(.so-table--tone-campaign) .so-table__lead {
+		color: inherit;
+	}
 	.so-table:where(.so-table--tone-inverse) {
 		--so-table-pin-fill: var(--so-color-inverse);
 		--so-table-pin-text: var(--so-color-on-inverse);
+	}
+	/* The Container part: how large the column headings stand and how wide the first column is, in the two large layouts,
+	   100 being as drawn. */
+	.so-table__inner {
+		--sheet-head: 100;
+		--sheet-first: 100;
 	}
 	.so-table__inner {
 		display: flex;
@@ -187,6 +211,188 @@
 			width: auto;
 			min-width: 0;
 			overflow-wrap: break-word;
+		}
+	}
+
+	/* ---- Large column headings, and the Marked grid ---- */
+	.so-table__inner:where(.so-table--layout-run *, .so-table--layout-marks *) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl);
+	}
+	.so-table__intro:where(.so-table--layout-run *, .so-table--layout-marks *) {
+		max-width: none;
+	}
+	.so-table__lead:where(.so-table--layout-run *, .so-table--layout-marks *) {
+		max-width: 34em;
+	}
+	.so-table__heading:where(.so-table--layout-run *, .so-table--layout-marks *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	/* The caption names the table for a screen reader; here the heading over it already does for the eye. */
+	.so-table__region:where(.so-table--layout-run *, .so-table--layout-marks *) :global(caption) {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	.so-table__region:where(.so-table--layout-run *, .so-table--layout-marks *) :global(table) {
+		table-layout: fixed;
+	}
+	.so-table__region:where(.so-table--layout-run *, .so-table--layout-marks *) :global(:is(th, td)) {
+		width: auto;
+		min-width: 0;
+		padding-inline: 0 0.3em;
+		overflow-wrap: break-word;
+		vertical-align: baseline;
+	}
+	.so-table__region:where(.so-table--layout-run *, .so-table--layout-marks *) :global(:is(th, td):where(:first-child)) {
+		max-width: none;
+		border-inline-end: 0;
+	}
+	.so-table__region:where(.so-table--layout-run *, .so-table--layout-marks *) :global(:is(th, td):where(:first-child)::after) {
+		content: none;
+	}
+
+	/* The headings take their size from the width each column has, so five sizes fill a phone as they fill a desktop. */
+	.so-table__region:where(.so-table--layout-run *) {
+		--sheet-size: calc(min((100cqi - 17cqi * var(--sheet-first) / 100) / (var(--sheet-columns) * var(--sheet-longest) * 0.88), 9rem) * var(--sheet-head) / 100);
+		--so-table-cell-padding-block: 0.65em;
+		font-size: clamp(calc(var(--so-text-body-size) * 1.06), 2.2cqi, calc(var(--so-text-body-size) * 1.75));
+		line-height: 1.2;
+	}
+	.so-table__region:where(.so-table--layout-run *) :global(:is(th, td)) {
+		text-align: start;
+		padding-inline-start: 0.35em;
+		font-variant-numeric: tabular-nums;
+	}
+	.so-table__region:where(.so-table--layout-run *) :global(:is(th, td):where(:first-child)) {
+		width: calc(17% * var(--sheet-first) / 100);
+		padding-inline: 0;
+		font-size: clamp(calc(var(--so-text-body-size) * 0.82), 1.5cqi, calc(var(--so-text-body-size) * 1.25));
+		font-weight: 400;
+	}
+	.so-table__region:where(.so-table--layout-run *) :global(th:where(thead *)) {
+		font-weight: 400;
+		padding-block: 0 0.12em;
+		border-block-end-width: 1px;
+		line-height: 1;
+	}
+	.so-table__region:where(.so-table--layout-run *) :global(th:where(thead *):where(:not(:first-child))) {
+		padding-inline: 0.05em 0;
+		font-family: var(--so-text-display-family);
+		font-size: var(--sheet-size);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		overflow-wrap: normal;
+	}
+	.so-table__region:where(.so-table--layout-run *) :global(:is(th, td):where(:not(:first-child))) {
+		transition: background-color 160ms ease, color 160ms ease;
+	}
+	/* The pointer lights up the whole column it is in: one size, read down. */
+	@media (hover: hover) {
+		.so-table__region:where(.so-table--layout-run *):where(:has(:global(:is(th, td):nth-child(2):hover))) :global(:is(th, td):where(:nth-child(2))),
+		.so-table__region:where(.so-table--layout-run *):where(:has(:global(:is(th, td):nth-child(3):hover))) :global(:is(th, td):where(:nth-child(3))),
+		.so-table__region:where(.so-table--layout-run *):where(:has(:global(:is(th, td):nth-child(4):hover))) :global(:is(th, td):where(:nth-child(4))),
+		.so-table__region:where(.so-table--layout-run *):where(:has(:global(:is(th, td):nth-child(5):hover))) :global(:is(th, td):where(:nth-child(5))),
+		.so-table__region:where(.so-table--layout-run *):where(:has(:global(:is(th, td):nth-child(6):hover))) :global(:is(th, td):where(:nth-child(6))),
+		.so-table__region:where(.so-table--layout-run *):where(:has(:global(:is(th, td):nth-child(7):hover))) :global(:is(th, td):where(:nth-child(7))),
+		.so-table__region:where(.so-table--layout-run *):where(:has(:global(:is(th, td):nth-child(8):hover))) :global(:is(th, td):where(:nth-child(8))),
+		.so-table__region:where(.so-table--layout-run *):where(:has(:global(:is(th, td):nth-child(9):hover))) :global(:is(th, td):where(:nth-child(9))) {
+			background: var(--so-color-brand);
+			color: var(--so-color-on-brand);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.so-table__region:where(.so-table--layout-run *) :global(:is(th, td):where(:not(:first-child))) {
+			transition: none;
+		}
+	}
+
+	@media screen and (max-width: 767.98px) {
+		.so-table__region:where(.so-table--layout-run *) :global(:is(th, td):where(:first-child)) {
+			/* Never narrower than a word of seven letters or so. */
+			width: max(calc(20cqi * var(--sheet-first) / 100), 4.4em);
+		}
+	}
+
+	/* The marks: one size of disc in every cell, on the middle line of its row. */
+	.so-table__region:where(.so-table--layout-marks *) {
+		--sheet-mark: clamp(0.875rem, 2.8cqi, 2.125rem);
+		--so-table-cell-padding-block: 0.7em;
+		font-size: clamp(calc(var(--so-text-body-size) * 1), 1.9cqi, calc(var(--so-text-body-size) * 1.5));
+		line-height: 1.2;
+	}
+	.so-table__region:where(.so-table--layout-marks *) :global(:is(th, td)) {
+		vertical-align: middle;
+		text-align: center;
+	}
+	.so-table__region:where(.so-table--layout-marks *) :global(:is(th, td):where(:first-child)) {
+		width: calc(27% * var(--sheet-first) / 100);
+		text-align: start;
+		font-weight: 400;
+	}
+	.so-table__region:where(.so-table--layout-marks *) :global(em:where(tbody th *)) {
+		display: block;
+		font-size: max(calc(var(--so-text-body-size) * 0.82), 0.62em);
+		font-style: normal;
+		opacity: 0.78;
+	}
+	.so-table__region:where(.so-table--layout-marks *) :global(th:where(thead *)) {
+		padding-block-end: var(--so-space-sm);
+		border-block-end-width: 1px;
+		font-size: calc(clamp(calc(var(--so-text-body-size) * 0.88), 1.15cqi, calc(var(--so-text-body-size) * 1.06)) * var(--sheet-head) / 100);
+		font-weight: 400;
+		vertical-align: bottom;
+	}
+	.so-table__region:where(.so-table--layout-marks *) :global(strong:where(td > :only-child)) {
+		display: inline-block;
+		inline-size: var(--sheet-mark);
+		block-size: var(--sheet-mark);
+		overflow: hidden;
+		border-radius: 50%;
+		background: currentColor;
+		text-indent: 200%;
+		white-space: nowrap;
+		vertical-align: middle;
+	}
+	@media screen and (max-width: 1023.98px) {
+		.so-table__region:where(.so-table--layout-marks *) :global(:is(th, td):where(:first-child)) {
+			width: calc(40% * var(--sheet-first) / 100);
+			padding-inline-end: 0.5em;
+		}
+		/* Each name lies along its line, then is turned about its own start to stand on the middle of its column. */
+		.so-table__region:where(.so-table--layout-marks *) {
+			--sheet-column: calc((100cqi - 40cqi * var(--sheet-first) / 100) / var(--sheet-columns));
+		}
+		.so-table__region:where(.so-table--layout-marks *) :global(th:where(thead *)) {
+			border-block-end: 0;
+		}
+		.so-table__region:where(.so-table--layout-marks *) :global(th:where(thead *):where(:not(:first-child))) {
+			height: 9em;
+			padding: 0;
+			line-height: 1.2;
+			text-align: start;
+			white-space: nowrap;
+			transform: translateX(calc(var(--sheet-column) / 2 + 0.6em)) rotate(-90deg) translateX(0.5em);
+			transform-origin: 0 100%;
+		}
+		.so-table__region:where(.so-table--layout-marks *) :global(th:where(thead *):where(:not(:first-child)):where(:dir(rtl))) {
+			transform: translateX(calc(var(--sheet-column) / -2 - 0.6em)) rotate(90deg) translateX(-0.5em);
+			transform-origin: 100% 100%;
+		}
+		.so-table__region:where(.so-table--layout-marks *) :global(:is(th, td):where(tbody:first-of-type > tr:first-child > *)) {
+			border-block-start: 1px solid currentColor;
+		}
+	}
+	@media screen and (forced-colors: active) {
+		.so-table__region:where(.so-table--layout-marks *) :global(strong:where(td > :only-child)) {
+			background: CanvasText;
+			forced-color-adjust: none;
 		}
 	}
 </style>

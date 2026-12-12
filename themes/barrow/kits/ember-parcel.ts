@@ -148,39 +148,31 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         })
       ),
       kitPage({ key: 'brewing', title: 'Brewing', route: '/brewing/', description: 'How to brew coffee at home, from {siteName}.' }, (b) => [
-        // The ratios are what the page is opened for, so they stand on its first screen.
-        b.place('intro.page', { eyebrow: '', heading: 'Start with the ratio', lead: 'Weight of coffee to weight of water. Change one thing at a time and taste the difference.' }, { variant: { layout: 'rail' }, overrides: { container: { base: { 'var:copyShare': 5 } }, heading: { base: { textStyle: { token: 'text.display' } } } }, slots: { beside: [b.place('data.table', {
+        // What each method needs, seen before it is read: the same coffee at four settings, coarse to powder, on one sheet.
+        b.place('intro.page', { eyebrow: '', heading: 'Start with the grind', lead: 'Coarse for a French press, close to powder for espresso. Then weigh the coffee and the water.' }, { variant: { layout: 'wide' } }),
+        b.place('features.grid', {
           eyebrow: '',
           heading: '',
-          lead: '',
-          caption: 'Ratio, grind and time for each brew method',
-          table: table(['Method', 'Ratio', 'Grind', 'Time'], [['Pour-over', '1 : 16', 'Medium', '3 min'], ['French press', '1 : 15', 'Coarse', '4 min'], ['Moka pot', 'Fill basket', 'Fine', '4 min'], ['Espresso', '1 : 2', 'Very fine', '25 to 30 s']]),
-          rowHeaders: true
-        })] } }),
-        b.place('hero.split', {
-          eyebrow: '',
-          heading: 'Espresso: one recipe, repeated',
           headingLevel: 'h2',
-          lead: '18\u00a0g in, 36\u00a0g out, in 25 to 30 seconds. Then change only the grind.',
-          primaryLabel: 'Shop blends',
-          primaryLink: collectionRoute('blends-and-decaf'),
-          secondaryLabel: '',
-          secondaryLink: NO_LINK,
-          image: sampleImage('ember-pull', 'Two streams of espresso falling into a speckled stoneware cup')
-        }, { variant: { tone: 'inverse', layout: 'media-start', height: 'story' } }),
-        b.place('content.steps', {
-          eyebrow: 'Pour-over',
-          heading: 'A pour-over, step by step',
           lead: '',
-          steps: [
-            { icon: 'scale', title: 'Weigh', description: '20\u00a0g of coffee, ground medium, and 320\u00a0g of water.' },
-            { icon: 'droplet', title: 'Bloom', description: 'Wet the grounds with twice their weight in water and wait 30 seconds.' },
-            { icon: 'timer', title: 'Pour', description: 'Add the rest in slow circles, finishing at about three minutes.' },
-            { icon: 'coffee', title: 'Drink', description: 'Swirl the server and taste.' }
-          ],
-          actionLabel: 'Shop single origins',
-          actionLink: collectionRoute('single-origin')
-        })
+          items: [
+            { image: sampleImage('ember-grind-coarse', 'Coarsely ground coffee, in chunky flakes, on orange paper'), title: 'French press', description: 'Coarse. 1\u00a0:\u00a015, coffee to water. 4\u00a0minutes.', linkLabel: '', link: NO_LINK },
+            { image: sampleImage('ember-grind-medium', 'Medium ground coffee, like coarse sand, on orange paper'), title: 'Pour-over', description: 'Medium. 1\u00a0:\u00a016, coffee to water. 3\u00a0minutes.', linkLabel: '', link: NO_LINK },
+            { image: sampleImage('ember-grind-fine', 'Finely ground coffee, like table salt, on orange paper'), title: 'Moka pot', description: 'Fine. Fill the basket, do not press it. 4\u00a0minutes.', linkLabel: '', link: NO_LINK },
+            { image: sampleImage('ember-grind-powder', 'Very finely ground coffee, close to powder, on orange paper'), title: 'Espresso', description: 'Very fine. 1\u00a0:\u00a02, coffee to espresso. 25\u00a0to\u00a030\u00a0seconds.', linkLabel: '', link: NO_LINK }
+          ]
+        }, { variant: { tone: 'inverse', cards: 'frames', layout: 'four-columns' }, overrides: { cardFrame: { base: { aspectRatio: '1/1' } }, cardTitle: { base: { textStyle: { token: 'text.h2' } } } } }),
+        b.place('content.guide', {
+          heading: 'Change one thing at a time',
+          headingLevel: 'h2',
+          lead: 'Keep the weights the same and taste again.',
+          image: { assetId: null, alt: '' },
+          body: [{ type: 'ul', items: [
+            [{ text: 'Fast, thin or sharp? Grind ' }, { text: 'finer', strong: true }, { text: '.' }],
+            [{ text: 'Slow, heavy or bitter? Grind ' }, { text: 'coarser', strong: true }, { text: '.' }]
+          ] }]
+        }, { variant: { layout: 'counter' } }),
+        HELP(b)
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The roastery behind {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'We taste it before you do', lead: 'At {siteName} every batch goes on the table before it goes in a bag.', image: sampleImage('ember-cupping', 'Cups of dark coffee in a row on a tasting table, with a spoon and roasted beans') }, { variant: { tone: 'inverse', layout: 'default', size: 'tall' }, overrides: { heading: { base: { textStyle: { token: 'text.display' } } } } }),

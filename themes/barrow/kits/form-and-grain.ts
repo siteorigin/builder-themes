@@ -216,23 +216,18 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
       ]),
       // Three materials, each with its picture, then one sheet of how to look after them.
       kitPage({ key: 'materials-and-care', title: 'Materials and care', route: '/materials-and-care/', description: 'Materials and care at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Oak, stoneware, linen and wool', lead: 'What each piece is made from, and how to keep it looking right.' }, { variant: { layout: 'rail', tone: 'campaign' }, slots: { beside: [b.place('data.table', {
+        // Care starts where two materials touch: the foot of a bowl, a mat, oiled oak.
+        b.place('intro.page', { eyebrow: '', heading: 'Put a mat under it', lead: 'Stoneware has a rough foot and oiled oak marks. A mat between them looks after both.', image: sampleImage('form-contact', 'The foot of a speckled stoneware bowl on a thin linen mat, on an oiled oak table top') }, { variant: { layout: 'panorama' }, overrides: { figure: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '4/3' } } } }),
+        b.place('data.table', {
           eyebrow: '',
-          heading: '',
+          heading: 'Oak, stoneware, linen and wool',
           lead: '',
           caption: 'Materials, finishes and their care',
           table: table(['Material', 'Finish', 'Care'], [['Solid oak', 'Natural or smoked, hand-oiled', 'Wipe damp, dry; re-oil once a year'], ['Stoneware', 'Speckled glaze', 'Hand wash, or dishwasher for tableware'], ['Linen', 'Stone-washed', 'Machine wash cool; dry flat or tumble low'], ['Wool', 'Heavy woven', 'Spot clean; dry clean when needed']]),
           rowHeaders: true
-        })] } }),
-        b.place('features.alternating', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          items: [
-            { eyebrow: 'Oak', title: 'Re-oil along the grain, once a year', text: 'Oiled oak darkens gently with light and shows marks, which is part of its character. Wipe up spills at once. Once a year, rub in a thin coat of hard-wax oil, leave it for twenty minutes and wipe off what is left.', image: sampleImage('form-story', 'A woodworking bench with oak boards, a hand plane and shavings'), side: 'start', linkLabel: 'Shop oak furniture', link: collectionRoute('furniture') },
-            { eyebrow: 'Stoneware and linen', title: 'Made to be used and washed', text: 'A matt glaze shows its speckle better with age, and linen softens every time. Wash both gently, and stand stoneware on a mat on oiled wood.', image: sampleImage('form-material', 'Oak grain, a speckled stoneware tile and a linen weave swatch arranged together on a pale surface'), side: 'end', linkLabel: 'Shop decor', link: collectionRoute('decor') }
-          ]
-        })
+        }),
+        b.place('intro.page', { eyebrow: '', heading: 'Re-oil along the grain, once a year', headingLevel: 'h2', lead: 'Rub in a thin coat of hard-wax oil, leave it for twenty minutes and wipe off what is left. Oak darkens gently with light, and wipes clean if you are quick.', image: sampleImage('form-grain', 'Bare oak seen close, half of it darkened by fresh oil, with a small pool of oil on the dry side') }, { variant: { layout: 'panorama' }, overrides: { figure: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '4/3' } } } }),
+        b.place('shop.collection-grid', { heading: 'See what they are made into', lead: '' }, { variant: { layout: 'board' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The workshop behind {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Fewer things, made properly', lead: '{siteName} is a workshop. We design furniture and decor in a few honest materials, and make them to last.', image: sampleImage('form-story', 'A woodworking bench with oak boards, a hand plane and shavings') }, { variant: { layout: 'wide', tone: 'default' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),

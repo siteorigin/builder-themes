@@ -170,25 +170,29 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         shelf(b, 6)
       ]),
       kitPage({ key: 'size-and-care', title: 'Size and care', route: '/size-and-care/', description: 'Sizing and care for {siteName} clothes.' }, (b) => [
-        // The chart is the page: it stands beside the title in the first screen.
-        b.place('intro.page', { eyebrow: '', heading: 'Size and care', lead: 'Measure a garment you already like, laid flat, and compare it with the chart.' }, { variant: { layout: 'rail', tone: 'default' }, slots: { beside: [b.place('data.table', {
+        // The chart is the page: the sizes stand across it as its largest type, each with its own measurements under it.
+        b.place('data.table', {
           eyebrow: '',
-          heading: 'Overshirts and shirts',
-          lead: 'In centimetres, measured flat across the garment. Between sizes, take the larger for layering.',
-          caption: 'Chest, length and sleeve by size',
-          table: table(['Size', 'Chest', 'Length', 'Sleeve'], [['XS', '56', '70', '60'], ['S', '58', '71', '61'], ['M', '61', '73', '62'], ['L', '64', '75', '63'], ['XL', '67', '77', '64']], [1, 2, 3]),
+          heading: 'Size and care',
+          headingLevel: 'h1',
+          lead: 'Overshirts and shirts, in centimetres, measured flat across the garment.',
+          caption: 'Chest, length and sleeve by size, in centimetres',
+          table: table(['Size', 'XS', 'S', 'M', 'L', 'XL'], [['Chest', '56', '58', '61', '64', '67'], ['Length', '70', '71', '73', '75', '77'], ['Sleeve', '60', '61', '62', '63', '64']]),
           rowHeaders: true
-        })] } }),
+        }, { variant: { layout: 'run' } }),
+        // How the first row is taken, on the overshirt itself.
+        b.place('intro.page', { eyebrow: '', heading: 'Measure one you already like', headingLevel: 'h2', lead: 'Button it, lay it flat and pull the tape straight across under the arms. Between sizes, take the larger for layering.', image: sampleImage('alder-measure', 'Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat') }, { variant: { layout: 'panorama' }, overrides: { figure: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '4/3' } }, media: { base: { objectPosition: '50% 42%' } } } }),
+        // Care, by the cloth in your hands: each up close, edge to edge.
         b.place('features.grid', {
-          eyebrow: 'Care',
-          heading: 'Washing, by fibre',
-          lead: 'Washing less, and gently, is the best thing for all of it.',
+          eyebrow: '',
+          heading: 'Wash less, and gently',
+          lead: '',
           items: [
-            { icon: 'droplet', image: { assetId: null, alt: '' }, title: 'Cotton and linen', description: 'Machine wash cool with similar colours. Hang or dry flat, or tumble cotton on low; iron damp for a crisp finish.', linkLabel: '', link: NO_LINK },
-            { icon: 'layers', image: { assetId: null, alt: '' }, title: 'Wool', description: 'Hand wash or use a wool cycle with a wool wash. Reshape wet and dry flat, away from heat.', linkLabel: '', link: NO_LINK },
-            { icon: 'tag', image: { assetId: null, alt: '' }, title: 'Leather', description: 'Wipe with a soft cloth and keep it dry. Let it dry slowly if it gets wet.', linkLabel: '', link: NO_LINK }
+            { image: sampleImage('alder-twill', 'Olive cotton twill seen close, with a felled seam and a dark button'), title: 'Cotton and linen', description: 'Machine wash cool with similar colours. Hang or dry flat, or tumble cotton on low; iron damp for a crisp finish.', linkLabel: '', link: NO_LINK },
+            { image: sampleImage('alder-knit', 'The folded cuff of an oat merino sweater seen close'), title: 'Wool', description: 'Hand wash or use a wool cycle with a wool wash. Reshape wet and dry flat, away from heat.', linkLabel: '', link: NO_LINK },
+            { image: sampleImage('alder-leather', 'Brown belt leather seen close, with an edge and a row of stitching'), title: 'Leather', description: 'Wipe with a soft cloth and keep it dry. Let it dry slowly if it gets wet.', linkLabel: '', link: NO_LINK }
           ]
-        }, { variant: { tone: 'inverse' } }),
+        }, { variant: { tone: 'inverse', cards: 'frames' }, overrides: { grid: { phone: { columns: 1 } }, cardFrame: { phone: { aspectRatio: '16/9' } } } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Fit questions',

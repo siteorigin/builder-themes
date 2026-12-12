@@ -284,6 +284,17 @@ export interface ProductNotes {
   careTitle?: string;
 }
 
+/** A grid of which has what, for the table's Marked grid: each row a name, its second name and a 1 or 0 for every column after. */
+export function markTable(columns: string[], rows: Array<[name: string, other: string, marks: string]>) {
+  return {
+    columns: columns.map((label, i) => ({ id: `col_${i + 1}`, label })),
+    rows: rows.map(([name, other, marks], r) => ({
+      id: `row_${r + 1}`,
+      cells: { col_1: [{ text: `${name} ` }, { text: other, em: true }], ...Object.fromEntries([...marks].map((mark, i) => [`col_${i + 2}`, mark === '1' ? [{ text: 'Yes', strong: true }] : []])) }
+    }))
+  };
+}
+
 /** Pages for the rest of a kit's sample catalogue, reached from its grids and search, with their own facts where `notes` has them. */
 export function sampleProductPages(samples: ShopSamples, featured: readonly string[], notes: Record<string, ProductNotes> = {}, look: ProductLook = {}): KitPage[] {
   return (samples.products ?? []).filter((product) => !featured.includes(product.handle)).map((product) => {
