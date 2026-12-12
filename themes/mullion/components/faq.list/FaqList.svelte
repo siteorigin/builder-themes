@@ -55,7 +55,7 @@
 		{#if hasPicture}
 			<figure class={['faq__picture', so_o?.picture]}>
 				<SoImage {image} sizes={`${cropped(image, 4 / 5, '(min-width: 1024px) 480px')}, ${cropped(image, 4 / 3, '100vw')}`} class={['faq__image', so_o?.image]} />
-				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class="faq__caption">{caption}</figcaption>{/if}
+				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['faq__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 			</figure>
 		{/if}
 		{#if hasIntro}
@@ -121,6 +121,7 @@
 	   up. */
 	.faq__inner {
 		--faq-split: 4;
+		--faq-picture-split: 5;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -164,7 +165,9 @@
 	}
 
 	/* Rows under one hairline, each ruled off below: rows, not boxes. */
+	/* How far the labels hang from one another, as a percentage of their full step. */
 	.faq__list {
+		--faq-label-step: 100;
 		display: flex;
 		flex-direction: column;
 		border-block-start: 1px solid var(--faq-rule);
@@ -330,16 +333,16 @@
 			align-items: start;
 		}
 		.faq__item:where(.faq--layout-labels *):where(:nth-child(even)) {
-			margin-block-start: var(--so-space-2xl);
+			margin-block-start: calc(var(--so-space-2xl) * var(--faq-label-step) / 100);
 		}
 		.faq__item:where(.faq--layout-labels *):where(:nth-child(odd):nth-child(n + 3)) {
-			margin-block-start: calc(-1 * var(--so-space-2xl));
+			margin-block-start: calc(var(--so-space-2xl) * var(--faq-label-step) / -100);
 		}
 		/* Beside a picture: the plate on five columns, the heading and its rows on the other seven, the plate held in
 		   view while a longer list passes it. */
 		.faq__inner:where(.faq__inner--picture) {
 			display: grid;
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--faq-picture-split) / 12) minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
 			column-gap: var(--so-space-2xl);
 			row-gap: var(--so-space-lg);

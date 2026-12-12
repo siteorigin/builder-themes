@@ -155,7 +155,7 @@
 						{@const row = sequence ? rows.get(item.id) : undefined}
 						<!-- In a sequence each picture is a plate or one of a pair; a pair's share of the row and shown ratio ride along. -->
 						<li
-							class={['gallery__item', tall(item.image) && 'gallery__item--tall', row && (row.pair ? 'gallery__item--pair' : 'gallery__item--plate'), row?.opens && 'gallery__item--opens', story && uprights.indexOf(item) % 2 === 1 && 'gallery__item--far']}
+							class={['gallery__item', tall(item.image) && 'gallery__item--tall', row && (row.pair ? 'gallery__item--pair' : 'gallery__item--plate'), row?.opens && 'gallery__item--opens', story && uprights.indexOf(item) % 2 === 1 && 'gallery__item--far', so_o?.tile, so_oi?.[item.id]?.tile]}
 							style:--gallery-own={ratio(item.image)}
 							style:--gallery-share={row?.pair ? row.share : undefined}
 						>
@@ -255,6 +255,7 @@
 
 	/* The pictures: a list, one column on a phone. */
 	.gallery__grid {
+		--gallery-picture-split: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-grid-gutter);
@@ -567,17 +568,17 @@
 		}
 		:where(.gallery--layout-story .gallery__item--tall:not(:first-child) .gallery__figure) > :global(*) {
 			grid-row: 1;
-			grid-column: 6 / -1;
+			grid-column: calc(13 - var(--gallery-picture-split)) / -1;
 		}
 		.gallery__caption:where(.gallery--layout-story .gallery__item--tall:not(:first-child) *) {
 			grid-row: 1;
-			grid-column: 1 / span 5;
+			grid-column: 1 / span calc(12 - var(--gallery-picture-split));
 		}
 		:where(.gallery--layout-story .gallery__item--far .gallery__figure) > :global(*) {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span var(--gallery-picture-split);
 		}
 		.gallery__caption:where(.gallery--layout-story .gallery__item--far.gallery__item--tall *) {
-			grid-column: 8 / -1;
+			grid-column: calc(var(--gallery-picture-split) + 1) / -1;
 		}
 	}
 </style>

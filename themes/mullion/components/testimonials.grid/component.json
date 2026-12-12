@@ -375,7 +375,8 @@
 			"label": "Grid",
 			"styleControls": [
 				"gridTemplate",
-				"gridAutoFlow"
+				"gridAutoFlow",
+				"rowGap"
 			]
 		},
 		"card": {
@@ -393,7 +394,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"columnGap"
 			],
 			"list": "items"
 		},
@@ -422,7 +424,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"columnGap"
 			],
 			"list": "items"
 		},

@@ -42,18 +42,20 @@
 >
 	<div class={['steps__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class={['steps__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+			<div class={['steps__intro-rail', so_o?.introRail]}>
+				<div class={['steps__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
 			</div>
 		{/if}
 		{#if has(steps)}
-			<ol class="steps__list">
+			<ol class={['steps__list', so_o?.list]}>
 				{#each steps as step (step.id)}
-					<li class="steps__step">
+					<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
 						<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true"></span>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
 						{#if has(step.description)}
@@ -92,7 +94,9 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	/* The Heading width: in the split, how many twelfths the heading takes beside the steps. */
 	.steps__inner {
+		--steps-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -101,6 +105,10 @@
 		margin-inline: auto;
 	}
 
+	/* The heading's side of the split fills its share; the measure is the intro's, inside it. */
+	.steps__intro-rail {
+		min-width: 0;
+	}
 	.steps__intro {
 		display: flex;
 		flex-direction: column;
@@ -216,14 +224,14 @@
 		/* The split: the heading and lead in a rail at the start, the rows beside them. */
 		:where(.steps--layout-split) .steps__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--steps-split) / 12) minmax(0, 1fr);
 			grid-template-areas: 'intro list' 'action list';
 			grid-template-rows: auto 1fr;
 			row-gap: var(--so-space-lg);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.steps--layout-split) .steps__intro {
+		:where(.steps--layout-split) .steps__intro-rail {
 			grid-area: intro;
 		}
 		/* In a third of the measure the heading is no larger than leaves a long word whole. */

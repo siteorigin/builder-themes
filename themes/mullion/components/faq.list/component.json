@@ -356,6 +356,30 @@
 							"label": "Questions a little wider"
 						}
 					]
+				},
+				"pictureShare": {
+					"css": "--faq-picture-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the picture takes beside the questions from desktop up, in the Beside a picture layout.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide questions"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
 				}
 			}
 		},
@@ -389,7 +413,33 @@
 			"label": "List",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"variables": {
+				"labelStep": {
+					"css": "--faq-label-step",
+					"kind": "number",
+					"label": "Label step",
+					"description": "How far every second label hangs below its neighbour from desktop up, in the labels layout, as a percentage of the full step.",
+					"min": 0,
+					"max": 150,
+					"step": 25,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Level"
+						},
+						{
+							"value": 50,
+							"label": "Half a step"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"item": {
 			"nodeId": "item",
@@ -407,7 +457,9 @@
 			"nodeId": "summary",
 			"label": "Question row",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			],
 			"list": "items"
 		},
@@ -446,6 +498,13 @@
 				"objectPosition",
 				"radius"
 			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -456,6 +515,18 @@
 			"variable": "headingShare",
 			"between": [
 				"intro",
+				"list"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Picture and questions",
+			"part": "container",
+			"variable": "pictureShare",
+			"between": [
+				"picture",
 				"list"
 			],
 			"of": 12,

@@ -473,6 +473,63 @@
 			"label": "Entries",
 			"styleControls": [
 				"maxWidth"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--posts-picture-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns each picture takes beside its words from tablet up, where pictures stand at one side.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Wide details"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide picture"
+						}
+					]
+				},
+				"rowHeightAdjustment": {
+					"css": "--posts-row-height",
+					"kind": "number",
+					"label": "Row height adjustment",
+					"description": "How much taller or lower a row of pictures may be than it starts, in rem, in the Masonry layout from tablet up. A row that already fills the page’s width can be made lower, not taller.",
+					"min": -6,
+					"max": 8,
+					"step": 1,
+					"default": 0,
+					"presets": [
+						{
+							"value": -4,
+							"label": "Lower rows"
+						},
+						{
+							"value": 0,
+							"label": "Original"
+						},
+						{
+							"value": 4,
+							"label": "Taller rows"
+						}
+					]
+				}
+			}
+		},
+		"rowGrid": {
+			"nodeId": "rowGrid",
+			"label": "Rows",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"card": {
@@ -544,7 +601,8 @@
 			"label": "Card excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardReadMore": {

@@ -68,6 +68,8 @@
 	// A picture's width over its height, for a masonry row that sets its pictures to one height.
 	const ratio = (image) => (Number(image?.width) > 0 && Number(image?.height) > 0 ? Number(image.width) / Number(image.height) : undefined);
 	const pictured = $derived(variant_layout !== 'text');
+	// The layouts whose rows stand apart from one another, by a gap the owner sets: the rest share or solve their rows.
+	const spaced = $derived(!['text', 'sequence', 'masonry'].includes(variant_layout));
 	// Masonry sets each row of entries to one height, as wide as the row: an entry's width is its picture's width over
 	// its height (its share) times the row's height, so a row of shares adding up to S at H high fills the measure when
 	// H = (measure - gutters) / S. A share is held between 1:2 and 3:1, so a panorama fills its place at the row's
@@ -207,10 +209,10 @@
 			</div>
 		{/if}
 		{#if entries.length > 0}
-			<ul class={['posts__list', sheet && 'posts__list--sheet', pair && 'posts__list--pair', rest > 0 && `posts__list--rest-${rest}`, so_o?.list]}>
+			<ul class={['posts__list', sheet && 'posts__list--sheet', pair && 'posts__list--pair', rest > 0 && `posts__list--rest-${rest}`, so_o?.list, spaced && so_o?.rowGrid]}>
 				{#each entries as item, i (item.id)}
 					<li
-						class={['posts__item', hung.has(item.id) && `posts__item--${hung.get(item.id)[0]}`, hung.get(item.id)?.[0] === 'plate' && hung.get(item.id)[2] === 13 && 'posts__item--plate-end']}
+						class={['posts__item', variant_layout === 'sequence' && 'posts__place', hung.has(item.id) && `posts__item--${hung.get(item.id)[0]}`, hung.get(item.id)?.[0] === 'plate' && hung.get(item.id)[2] === 13 && 'posts__item--plate-end']}
 						style:--posts-from={hung.get(item.id)?.[1]}
 						style:--posts-to={hung.get(item.id)?.[2]}
 						style:--posts-share={masonry ? share(item).toFixed(3) : undefined}
@@ -353,6 +355,8 @@
 
 	/* The entries: one column on a phone. */
 	.posts__list {
+		--posts-picture-split: 7;
+		--posts-row-height: 0;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-grid-gutter);
@@ -529,7 +533,7 @@
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 		:where(.posts--layout-masonry) .posts__list {
-			--posts-cap: 24rem;
+			--posts-cap: calc(24rem + var(--posts-row-height) * 1rem);
 			display: flex;
 			flex-wrap: wrap;
 			align-items: start;
@@ -537,10 +541,10 @@
 			container-type: inline-size;
 		}
 		:where(.posts--layout-masonry) .posts__list--sheet {
-			--posts-cap: 20rem;
+			--posts-cap: calc(20rem + var(--posts-row-height) * 1rem);
 		}
 		:where(.posts--layout-masonry) .posts__list--pair {
-			--posts-cap: 28rem;
+			--posts-cap: calc(28rem + var(--posts-row-height) * 1rem);
 		}
 		/* The row's height: the height that fills the measure, held to the cap; a row that would come within a sixth of
 		   filling the measure at the cap fills it instead, so a row ends at the measure or clearly short of it, never
@@ -609,28 +613,28 @@
 			font-size: var(--so-text-body-size);
 		}
 		:where(.posts--layout-image-left .posts__card, .posts--layout-image-right .posts__card, .posts--layout-alternating .posts__card) :global(.posts__image) {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span var(--posts-picture-split);
 			grid-row: 1;
 		}
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__body {
-			grid-column: 8 / -1;
+			grid-column: calc(var(--posts-picture-split) + 1) / -1;
 			grid-row: 1;
 			padding-block-start: var(--so-space-xs);
 			border-block-start: 1px solid var(--posts-rule, var(--so-color-border));
 		}
 		:where(.posts--layout-image-right .posts__card, .posts--layout-alternating .posts__item:nth-child(even) .posts__card) :global(.posts__image) {
-			grid-column: 6 / -1;
+			grid-column: calc(13 - var(--posts-picture-split)) / -1;
 		}
 		:where(.posts--layout-image-right) .posts__body,
 		:where(.posts--layout-alternating .posts__item:nth-child(even)) .posts__body {
-			grid-column: 1 / span 5;
+			grid-column: 1 / span calc(12 - var(--posts-picture-split));
 		}
 		/* Sequence: every row is two tracks, the pictures over their captions, so the pictures of a pair stand on one line
 		   and the captions start together. On a tablet plates run the measure and a pair shares it. */
 		:where(.posts--layout-sequence) .posts__list {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
-		:where(.posts--layout-sequence) .posts__item {
+		:where(.posts--layout-sequence) .posts__place {
 			grid-column: 1 / -1;
 			grid-row: span 2;
 			display: grid;
@@ -638,7 +642,7 @@
 			grid-template-rows: subgrid;
 			gap: var(--so-space-sm) var(--so-grid-gutter);
 		}
-		:where(.posts--layout-sequence) .posts__item:where(.posts__item--first, .posts__item--second) {
+		:where(.posts--layout-sequence) .posts__place:where(.posts__item--first, .posts__item--second) {
 			grid-column: var(--posts-from) / var(--posts-to);
 		}
 		:where(.posts--layout-sequence) .posts__card {
@@ -782,11 +786,11 @@
 			--posts-row-lone: var(--posts-lone, 0);
 		}
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__body {
-			grid-column: 9 / -1;
+			grid-column: calc(var(--posts-picture-split) + 2) / -1;
 		}
 		:where(.posts--layout-image-right) .posts__body,
 		:where(.posts--layout-alternating .posts__item:nth-child(even)) .posts__body {
-			grid-column: 1 / span 4;
+			grid-column: 1 / span calc(11 - var(--posts-picture-split));
 		}
 
 		/* Sequence from desktop: a plate is nine columns, its label in the three beside it, standing on the picture's foot. */

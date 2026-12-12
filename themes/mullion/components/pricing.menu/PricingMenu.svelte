@@ -66,9 +66,9 @@
 			</div>
 		{/if}
 		{#if has(groups)}
-			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single']}>
+			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single', so_o?.groups]}>
 				{#each groups as group (group.key)}
-					<div class={['menu__group', !has(group.label) && 'menu__group--plain']}>
+					<div class={['menu__group', !has(group.label) && 'menu__group--plain', so_o?.group]}>
 						{#if has(group.label)}
 							<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
 						{/if}
@@ -185,7 +185,9 @@
 	}
 
 	/* The groups run on from one another: each group's first hairline is the one that divides it from the last. */
+	/* How many of twelve columns a category takes beside its rows on desktop; a tablet gives it one more. */
 	.menu__groups {
+		--menu-category-split: 3;
 		display: flex;
 		flex-direction: column;
 		border-block-end: 1px solid var(--menu-rule);
@@ -288,11 +290,11 @@
 			column-gap: var(--so-grid-gutter);
 		}
 		.menu__category {
-			grid-column: 1 / 5;
+			grid-column: 1 / calc(var(--menu-category-split) + 2);
 			padding-block-start: var(--so-space-md);
 		}
 		.menu__items {
-			grid-column: 5 / -1;
+			grid-column: calc(var(--menu-category-split) + 2) / -1;
 		}
 		:where(.menu__group--plain) .menu__items {
 			grid-column: 1 / -1;
@@ -300,10 +302,10 @@
 	}
 	@media (min-width: 1024px) {
 		.menu__category {
-			grid-column: 1 / 4;
+			grid-column: 1 / calc(var(--menu-category-split) + 1);
 		}
 		.menu__items {
-			grid-column: 4 / -1;
+			grid-column: calc(var(--menu-category-split) + 1) / -1;
 		}
 		:where(.menu__group--plain) .menu__items {
 			grid-column: 1 / -1;

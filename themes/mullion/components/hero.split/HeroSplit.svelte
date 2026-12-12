@@ -181,6 +181,7 @@
 	   split is how many of twelve columns the copy takes beside the picture. */
 	.hero__container {
 		--hero-split: 3;
+		--hero-cover-panel: 26;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -237,7 +238,12 @@
 		padding-block: calc((44px - 1em * var(--so-text-button-line-height)) / 2);
 	}
 
+	/* The Picture and caption part. Two pictures share nine parts, the first taking five of them; on a phone the second
+	   stands in by a share of the page. On the wall the picture takes ten of thirteen parts, its label the rest. */
 	.hero__plate {
+		--hero-pair-share: 5;
+		--hero-detail-inset: 22;
+		--hero-wall-share: 10;
 		order: 0;
 		min-width: 0;
 	}
@@ -263,7 +269,7 @@
 	   column. */
 	:where(.hero__plate--upright) .hero__figure,
 	:where(.hero__plate--upright) .hero__caption {
-		width: min(100%, calc(min(80vh, 52rem) * var(--hero-own, 1)));
+		max-width: calc(min(80vh, 52rem) * var(--hero-own, 1));
 	}
 	:where(.hero__plate--upright, .hero__plate--panorama) .hero__figure {
 		aspect-ratio: var(--hero-own, 3 / 2);
@@ -338,8 +344,9 @@
 	/* A pair: two unequal uprights standing on one line, each over its own caption. */
 	.hero__plate:where(.hero__plate--pair) {
 		display: grid;
-		grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
-		column-gap: var(--so-space-picture, var(--so-grid-gutter));
+		--hero-pair-gap: var(--so-space-picture, var(--so-grid-gutter));
+		grid-template-columns: calc((100% - var(--hero-pair-gap)) * var(--hero-pair-share) / 9) minmax(0, 1fr);
+		column-gap: var(--hero-pair-gap);
 		align-items: end;
 	}
 	:where(.hero__plate--pair) .hero__figure {
@@ -359,7 +366,7 @@
 		padding-block-start: var(--so-space-lg);
 	}
 	:where(.hero--layout-wall) .hero__figure {
-		width: min(100%, calc(min(88vh, 51rem) * var(--hero-own, 1)));
+		max-width: calc(min(88vh, 51rem) * var(--hero-own, 1));
 		margin-inline: auto;
 		aspect-ratio: var(--hero-own, 1);
 	}
@@ -383,11 +390,12 @@
 			gap: var(--so-space-md);
 		}
 		:where(.hero--layout-wall) .hero__figure {
-			width: min(100%, calc(46vh * var(--hero-own, 1)));
+			max-width: calc(46vh * var(--hero-own, 1));
 			margin-inline: 0;
 		}
 		.hero__figure:where(:not(.hero__figure--detail, .hero--layout-wall *)) {
 			width: auto;
+			max-width: none;
 			margin-inline: calc(-1 * var(--so-container-gutter));
 			aspect-ratio: 5 / 4;
 			border-radius: 0;
@@ -399,7 +407,7 @@
 			aspect-ratio: max(var(--hero-own, 1), 0.8);
 		}
 		:where(.hero__plate--upright) .hero__caption {
-			width: auto;
+			max-width: none;
 		}
 		/* A pair parts, so neither is a sliver: the room opens the page edge to edge, then the words, then the detail
 		   large against the end edge. */
@@ -416,13 +424,13 @@
 			order: 2;
 			width: auto;
 			margin-block-start: var(--so-space-md);
-			margin-inline: 22% calc(-1 * var(--so-container-gutter));
+			margin-inline: calc(var(--hero-detail-inset) * 1%) calc(-1 * var(--so-container-gutter));
 			border-radius: 0;
 			aspect-ratio: 5 / 6;
 		}
 		:where(.hero__plate--pair) .hero__caption--detail {
 			order: 2;
-			margin-inline-start: 22%;
+			margin-inline-start: calc(var(--hero-detail-inset) * 1%);
 		}
 	}
 	/* A tablet: the plate across the page, then the title and the statement side by side under it. */
@@ -503,7 +511,7 @@
 			align-self: stretch;
 		}
 		.hero__plate:where(.hero__plate--pair) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+			grid-template-columns: calc((100% - var(--hero-pair-gap)) * var(--hero-pair-share) / 9) minmax(0, 1fr);
 		}
 		/* The picture first: the copy keeps its columns, at the end. */
 		:where(.hero--layout-media-start) .hero__container {
@@ -520,7 +528,7 @@
 			padding-block-start: var(--so-space-lg);
 		}
 		:where(.hero--layout-wall) .hero__plate {
-			grid-template-columns: minmax(0, 20fr) minmax(0, 6fr);
+			grid-template-columns: calc((100% - var(--so-space-md)) * var(--hero-wall-share) / 13) minmax(0, 1fr);
 			column-gap: var(--so-space-md);
 			grid-row: 1;
 			grid-template-rows: auto;
@@ -554,10 +562,12 @@
 		}
 		:where(.hero--width-full.hero--layout-media-start) .hero__figure:where(:not(.hero__figure--detail)) {
 			width: auto;
+			max-width: none;
 			margin-inline-start: var(--hero-bleed);
 		}
 		:where(.hero--width-full.hero--layout-default .hero__plate:not(.hero__plate--pair)) .hero__figure {
 			width: auto;
+			max-width: none;
 			margin-inline-end: var(--hero-bleed);
 		}
 		:where(.hero--width-full:not(.hero--layout-wall)) .hero__content {
@@ -602,7 +612,7 @@
 		.hero__container:where(.hero--layout-cover:has(.hero__plate) *) {
 			--hero-edge: calc(-1 * (var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2)));
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--hero-cover-panel) * 1rem));
 			grid-template-rows: minmax(0, 1fr) auto auto;
 			gap: 0;
 		}
@@ -613,10 +623,24 @@
 			grid-column: 1 / -1;
 			grid-row: 1 / 3;
 			width: auto;
-			height: clamp(30rem, calc(100svh - 8.5rem), 56rem);
+			--hero-cover-height: clamp(30rem, calc(100svh - 8.5rem), 56rem);
+			display: grid;
+			grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+			min-height: 0;
 			margin-inline: var(--hero-edge);
 			aspect-ratio: auto;
 			object-position: 50% 40%;
+		}
+		/* The window gives the picture its height until the owner gives it a shape: then the shape does. */
+		.hero__figure:where(.hero--layout-cover *)::before {
+			content: '';
+			grid-area: 1 / 1;
+			height: var(--hero-cover-height);
+		}
+		:where(.hero--layout-cover .hero__figure) :global(.hero__media) {
+			grid-area: 1 / 1;
+			height: 0;
+			min-height: 100%;
 		}
 		.hero__content:where(.hero--layout-cover:has(.hero__plate) *) {
 			display: flex;
@@ -656,7 +680,7 @@
 	/* On a wide window the picture is no taller than it can be and still end, with its title and action, on the first screen. */
 	@media (min-width: 1200px) {
 		.hero__figure:where(.hero--layout-cover *) {
-			height: clamp(30rem, min(100svh - 8.5rem, 54cqi), 56rem);
+			--hero-cover-height: clamp(30rem, min(100svh - 8.5rem, 54cqi), 56rem);
 		}
 	}
 	@media (max-width: 767.98px) {

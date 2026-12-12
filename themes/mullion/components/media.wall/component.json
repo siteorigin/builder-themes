@@ -246,14 +246,49 @@
 			"label": "Wall",
 			"styleControls": [
 				"background"
-			]
+			],
+			"variables": {
+				"wallScale": {
+					"css": "--wall-scale",
+					"kind": "number",
+					"label": "Work and furniture size",
+					"description": "How large the work and the furniture are drawn, together and still to one scale, as a percentage of their full size.",
+					"min": 75,
+					"max": 100,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "More wall"
+						},
+						{
+							"value": 90,
+							"label": "A step back"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"work": {
 			"nodeId": "work",
 			"label": "Work",
 			"styleControls": [
 				"border",
-				"shadow"
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"labelBand": {
+			"nodeId": "labelBand",
+			"label": "Label paper",
+			"styleControls": [
+				"paddingBlock"
 			]
 		},
 		"container": {
@@ -273,12 +308,21 @@
 				"maxWidth"
 			]
 		},
+		"details": {
+			"nodeId": "details",
+			"label": "Label details",
+			"styleControls": [
+				"rowGap",
+				"width"
+			]
+		},
 		"caption": {
 			"nodeId": "caption",
 			"label": "Label line",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "facts"
 		},
@@ -295,7 +339,8 @@
 			"label": "Note on the size",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

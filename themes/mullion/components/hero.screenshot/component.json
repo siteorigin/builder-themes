@@ -451,6 +451,15 @@
 				"maxWidth"
 			]
 		},
+		"frameTitle": {
+			"nodeId": "frameTitle",
+			"label": "Title above the picture",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"marginBlockEnd"
+			]
+		},
 		"frame": {
 			"nodeId": "frame",
 			"label": "Picture frame",
@@ -488,7 +497,8 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

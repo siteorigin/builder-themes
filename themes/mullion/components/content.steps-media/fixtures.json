@@ -389,5 +389,59 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"handles-set": {
+		"props": {
+			"eyebrow": "Along the way",
+			"heading": "What you will review at each stage",
+			"lead": "Three stages, each ending with something on paper or in the room for you to check.",
+			"steps": [
+				{
+					"title": "Plan together",
+					"description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "Drawings and material samples spread across a studio table"
+					}
+				},
+				{
+					"title": "Design the details",
+					"description": "Layouts, materials and finishes take shape through a few focused reviews, so nothing surprises you later.",
+					"image": {
+						"assetId": "@media:in-kitchen-1",
+						"alt": "A kitchen with timber cabinets and a stone worktop"
+					}
+				},
+				{
+					"title": "Build and hand over",
+					"description": "The trades build it while we keep you informed, then we walk you through every finished detail.",
+					"image": {
+						"assetId": "@media:in-flat-2",
+						"alt": "A finished dining room beside a tall window"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"step": {
+				"base": {
+					"paddingBlock": "32px",
+					"paddingInline": "16px",
+					"rowGap": "24px"
+				}
+			},
+			"stepTitle": {
+				"base": {
+					"paddingBlock": "12px",
+					"paddingInline": "12px",
+					"minHeight": "80px"
+				}
+			},
+			"stepText": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			}
+		}
 	}
 }

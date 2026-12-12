@@ -64,12 +64,14 @@
 			<article class={['featured-post__card', so_o?.card]}>
 				{#if has(item.image)}<SoImage image={item.image} sizes={cropped(item.image, 3 / 2, variant_layout === 'standard' ? '100vw' : '(min-width: 1024px) 66vw, 100vw')} class={['featured-post__image', so_o?.cardImage]} />{/if}
 				<div class={['featured-post__body', so_o?.cardBody]}>
-					<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
-					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-					{#if has(item.dateLabel) || has(item.byline)}
-						<p class={['featured-post__meta', so_o?.cardMeta]}>{#if has(item.dateLabel)}{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}{/if}{#if has(item.dateLabel) && has(item.byline)},&nbsp;{/if}{#if has(item.byline)}<span>{item.byline}</span>{/if}</p>
-					{/if}
-					{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+					<div class={['featured-post__words', so_o?.cardTitleColumn]}>
+						<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
+						{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+						{#if has(item.dateLabel) || has(item.byline)}
+							<p class={['featured-post__meta', so_o?.cardMeta]}>{#if has(item.dateLabel)}{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}{/if}{#if has(item.dateLabel) && has(item.byline)},&nbsp;{/if}{#if has(item.byline)}<span>{item.byline}</span>{/if}</p>
+						{/if}
+					</div>
+					{#if has(item.excerpt)}<div class={['featured-post__excerpt', so_o?.cardExcerptColumn]}><p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p></div>{/if}
 				</div>
 			</article>
 		{/each}
@@ -173,12 +175,27 @@
 	:where(.featured-post--layout-standard) {
 		--featured-ratio: 2 / 1;
 	}
+	/* The Card text's split, from tablet up in the Standard layout: how many of twelve columns the title takes beside the
+	   excerpt, the last of them left as air between the two. */
 	.featured-post__body {
+		--featured-heading-split: 6;
 		display: flex;
 		flex-wrap: wrap;
 		align-content: flex-start;
 		min-width: 0;
 		max-width: 52ch;
+	}
+	.featured-post__words {
+		flex: 0 0 100%;
+		display: flex;
+		flex-wrap: wrap;
+		align-content: flex-start;
+		row-gap: inherit;
+		min-width: 0;
+	}
+	.featured-post__excerpt {
+		flex: 0 0 100%;
+		min-width: 0;
 	}
 	:where(.featured-post__body) :global(.featured-post__title) {
 		flex: 0 0 100%;
@@ -210,7 +227,6 @@
 		content: ',\00a0';
 	}
 	.featured-post__text {
-		flex: 0 0 100%;
 		margin-block-start: var(--so-space-lg);
 		color: var(--so-color-muted);
 	}
@@ -246,17 +262,29 @@
 			align-content: start;
 			max-width: none;
 		}
+		:where(.featured-post--layout-standard) .featured-post__words {
+			display: grid;
+			grid-column: 1 / span var(--featured-heading-split);
+			grid-row: 1;
+			grid-template-columns: subgrid;
+		}
+		/* Beside a longer excerpt, the title, category and date are spread down its height. */
+		:where(.featured-post--layout-standard) .featured-post__words:where(:has(.featured-post__category):has(.featured-post__meta)) {
+			align-content: stretch;
+		}
 		:where(.featured-post--layout-standard .featured-post__body) :global(.featured-post__title),
 		:where(.featured-post--layout-standard) .featured-post__category,
 		:where(.featured-post--layout-standard) .featured-post__meta {
-			grid-column: 1 / span 5;
+			grid-column: 1 / -2;
 		}
 		:where(.featured-post--layout-standard) .featured-post__category:where(:has(+ .featured-post__meta))::after {
 			content: none;
 		}
+		:where(.featured-post--layout-standard) .featured-post__excerpt {
+			grid-column: calc(var(--featured-heading-split) + 1) / -1;
+			grid-row: 1;
+		}
 		:where(.featured-post--layout-standard) .featured-post__text {
-			grid-column: 7 / -1;
-			grid-row: 1 / span 3;
 			margin-block-start: 0;
 		}
 	}

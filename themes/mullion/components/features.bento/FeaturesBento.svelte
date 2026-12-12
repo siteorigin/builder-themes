@@ -72,7 +72,7 @@
 				{#if has(featured?.title) || has(featured?.description) || has(featured?.linkLabel)}
 					<div class={['bento__body', so_o?.featuredBody]}>
 						{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__title">{featured.title}</svelte:element>{/if}
-						{#if has(featured?.description)}<p class="bento__text">{@render prose(featured.description)}</p>{/if}
+						{#if has(featured?.description)}<p class={['bento__text', so_o?.featuredText]}>{@render prose(featured.description)}</p>{/if}
 						{#if has(featured?.linkLabel)}
 							<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
 						{/if}
@@ -84,7 +84,7 @@
 				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
 					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
+						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['bento__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
 						{#if has(item.linkLabel)}
 							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
 						{/if}
@@ -256,6 +256,8 @@
 	@media (min-width: 1024px) {
 		.bento__grid {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
+			/* A featured card given another row span still starts on the first row, and the cards fill in around it. */
+			grid-auto-flow: dense;
 			align-items: start;
 		}
 		.bento__featured {

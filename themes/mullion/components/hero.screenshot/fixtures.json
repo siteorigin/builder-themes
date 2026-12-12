@@ -188,5 +188,57 @@
 			"lead": "",
 			"caption": ""
 		}
+	},
+	"handles-set": {
+		"variants": {
+			"frame": "window"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-3",
+				"alt": "A panoramic illustration of a long shoreline with rhythmic wave lines"
+			},
+			"frameTitle": "Tide Lines, 2024",
+			"caption": "Gouache and linocut on paper. Original available, enquire for prints.",
+			"eyebrow": "Original works",
+			"heading": "Illustrations of the shore, made in layers",
+			"lead": "Each picture is cut, inked and painted by hand."
+		},
+		"overrides": {
+			"frameTitle": {
+				"base": {
+					"marginBlockEnd": "48px"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "14em"
+				}
+			}
+		}
+	},
+	"full-caption-narrow": {
+		"variants": {
+			"width": "full"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A panoramic estuary horizon at dusk"
+			},
+			"caption": "Estuary at dusk, 2024. A three by one print is available."
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"maxWidth": "640px"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "16em"
+				}
+			}
+		}
 	}
 }

@@ -513,5 +513,74 @@
 				}
 			}
 		}
+	},
+	"handles-set": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "Founder’s name"
+					},
+					"name": "Founder’s name",
+					"role": "Founder and principal",
+					"bio": "Leads every project from the first visit to handover.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": "Designer’s name"
+					},
+					"name": "Designer’s name",
+					"role": "Senior designer",
+					"bio": "Draws and details the work, and visits site through the build.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": "Studio manager’s name"
+					},
+					"name": "Studio manager’s name",
+					"role": "Studio manager",
+					"bio": "Looks after enquiries, schedules and the paperwork.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:ar-person-1",
+						"alt": "Fourth person’s name"
+					},
+					"name": "Fourth person’s name",
+					"role": "Role",
+					"bio": "A line about them.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"bio": {
+				"base": {
+					"maxWidth": "12em"
+				}
+			}
+		}
 	}
 }

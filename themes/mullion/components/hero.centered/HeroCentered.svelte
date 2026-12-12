@@ -106,7 +106,9 @@
 	/* An opening with no picture: the title is the exhibit. The wide layout sets it large across the page, and its
 	   statement begins on the line the pictures of other pages begin on, a quarter of the way in; the narrow one holds
 	   everything to a reading column. */
+	/* How many twelfths in the wide layout's statement, buttons and note begin. */
 	.hero__content {
+		--hero-statement-inset: 3;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -176,7 +178,7 @@
 		.hero__lead:where(.hero--layout-default *),
 		.hero__actions:where(.hero--layout-default *),
 		.hero__note:where(.hero--layout-default *) {
-			margin-inline-start: calc((100% + var(--so-grid-gutter)) / 4);
+			margin-inline-start: calc((100% + var(--so-grid-gutter)) * var(--hero-statement-inset) / 12);
 		}
 		.hero__lead:where(.hero--layout-default *) {
 			margin-block-start: var(--so-space-xl);

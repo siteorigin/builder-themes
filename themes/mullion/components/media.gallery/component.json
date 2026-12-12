@@ -323,7 +323,41 @@
 				"gridAutoRows",
 				"gridAutoColumns",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--gallery-picture-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns an upright picture takes beside its words from tablet up, in the Story layout.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide words"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
+		},
+		"tile": {
+			"nodeId": "tile",
+			"label": "Picture and its space",
+			"styleControls": [
+				"marginBlockEnd"
+			],
+			"list": "images"
 		},
 		"item": {
 			"nodeId": "item",
@@ -361,7 +395,8 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

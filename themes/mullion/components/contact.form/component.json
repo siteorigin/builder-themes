@@ -412,7 +412,7 @@
 					"css": "--form-split",
 					"kind": "number",
 					"label": "Introduction width",
-					"description": "How many twelfths of the available width the introduction takes beside the form.",
+					"description": "How many twelfths of the available width the introduction takes beside the form, in the plain arrangement.",
 					"min": 4,
 					"max": 7,
 					"step": 1,
@@ -431,6 +431,54 @@
 							"label": "Wide introduction"
 						}
 					]
+				},
+				"pictureShare": {
+					"css": "--form-picture-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the picture takes beside the form from desktop up, in the Beside a picture layout.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide form"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"sheetShare": {
+					"css": "--form-sheet-split",
+					"kind": "number",
+					"label": "Sheet width",
+					"description": "How many of twelve columns the sheet takes between the words and the picture from desktop up, in the layout on the wall.",
+					"min": 4,
+					"max": 8,
+					"step": 2,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Narrow sheet"
+						},
+						{
+							"value": 6,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide sheet"
+						}
+					]
 				}
 			}
 		},
@@ -443,7 +491,11 @@
 		},
 		"body": {
 			"nodeId": "body",
-			"label": "Form fields"
+			"label": "Form fields",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -475,7 +527,15 @@
 			"nodeId": "form",
 			"label": "Form",
 			"styleControls": [
-				"columnGap"
+				"columnGap",
+				"rowGap"
+			]
+		},
+		"fieldGroup": {
+			"nodeId": "fieldGroup",
+			"label": "Question",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"label": {
@@ -541,6 +601,14 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"introRail": {
+			"nodeId": "introRail",
+			"label": "Introduction side"
+		},
+		"formRail": {
+			"nodeId": "formRail",
+			"label": "Form side"
 		}
 	},
 	"handles": [
@@ -550,7 +618,19 @@
 			"part": "container",
 			"variable": "introShare",
 			"between": [
-				"intro",
+				"introRail",
+				"formRail"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Picture and form",
+			"part": "container",
+			"variable": "pictureShare",
+			"between": [
+				"picture",
 				"body"
 			],
 			"of": 12,

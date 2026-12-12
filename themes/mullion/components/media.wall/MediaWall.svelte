@@ -50,10 +50,10 @@
 			{#if has(furniture)}<div class="wall__furniture"><SoImage image={furniture} eager={so_eager} sizes="(min-width: 768px) 85vw, 130vw" class="wall__piece" /></div>{/if}
 		</div>
 	{/if}
-	<div class="wall__paper"><div class={['wall__label', so_o?.container]}>
+	<div class={['wall__paper', so_o?.labelBand]}><div class={['wall__label', so_o?.container]}>
 		{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['wall__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
 		{#if has(lines) || has(linkLabel) || has(scaleNote)}
-			<div class="wall__details">
+			<div class={['wall__details', so_o?.details]}>
 				{#if has(lines)}
 					<dl class="wall__facts">
 						{#each facts as fact (fact.id)}
@@ -90,9 +90,10 @@
 
 	/* The wall. --wall-across and --wall-up are how many centimetres of it are in view. */
 	.wall__room {
+		--wall-scale: 100;
 		--wall-across: max(112, var(--wall-work-width) + 16);
 		--wall-up: max(88, var(--wall-work-height) + 34);
-		--cm: calc(min(100cqi, 100rem) / var(--wall-across));
+		--cm: calc(min(100cqi, 100rem) / var(--wall-across) * var(--wall-scale) / 100);
 		/* The look's own mount would change a measured work's size, so it goes: the paper round the print is drawn here. */
 		--so-space-mount: 0px;
 		position: relative;
@@ -167,6 +168,7 @@
 		flex-direction: column;
 		align-items: flex-start;
 		row-gap: var(--so-space-xs);
+		max-width: 100%;
 	}
 	.wall__facts {
 		margin: 0;
@@ -201,7 +203,8 @@
 			flex: 1 1 0;
 		}
 		.wall__details {
-			flex: 0 1 24em;
+			flex: 0 1 auto;
+			width: 24em;
 			padding-block-start: 0.5em;
 		}
 	}

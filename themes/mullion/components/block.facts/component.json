@@ -265,7 +265,33 @@
 				"paddingInline",
 				"gap",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"labelShare": {
+					"css": "--facts-label-split",
+					"kind": "number",
+					"label": "Label width",
+					"description": "How many of twelve columns each label takes beside its value. The value takes the rest. Compact rows keep a narrower label, and labels above their values take the whole row.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide values"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",

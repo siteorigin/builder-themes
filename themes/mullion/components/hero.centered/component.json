@@ -248,7 +248,33 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"statementInset": {
+					"css": "--hero-statement-inset",
+					"kind": "number",
+					"label": "Statement inset",
+					"description": "How many of twelve columns in from the heading the supporting text, buttons and note begin, from desktop up in the wide layout.",
+					"min": 0,
+					"max": 4,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 2,
+							"label": "Shallow inset"
+						},
+						{
+							"value": 3,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",

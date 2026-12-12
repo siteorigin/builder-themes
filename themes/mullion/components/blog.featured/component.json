@@ -371,7 +371,41 @@
 				"rowGap",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--featured-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the title takes beside the excerpt in the Standard layout, from tablet up.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide excerpt"
+						},
+						{
+							"value": 6,
+							"label": "Original"
+						},
+						{
+							"value": 7,
+							"label": "Wide title"
+						}
+					]
+				}
+			}
+		},
+		"cardTitleColumn": {
+			"nodeId": "cardTitleColumn",
+			"label": "Title and details"
+		},
+		"cardExcerptColumn": {
+			"nodeId": "cardExcerptColumn",
+			"label": "Excerpt column"
 		},
 		"cardCategory": {
 			"nodeId": "cardCategory",
@@ -402,7 +436,8 @@
 			"label": "Excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -418,6 +453,18 @@
 			],
 			"of": 12,
 			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Title and excerpt",
+			"part": "cardBody",
+			"variable": "headingShare",
+			"between": [
+				"cardTitleColumn",
+				"cardExcerptColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
 		}
 	],
 	"variantAxes": {

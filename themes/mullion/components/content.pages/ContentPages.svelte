@@ -81,7 +81,7 @@
 			</div>
 		{/if}
 		{#if filtering}
-			<div class="page-list__filter so-filter" role="group" aria-label={text().filterLabel} {@attach remember}>
+			<div class={['page-list__filter', 'so-filter', so_o?.filters]} role="group" aria-label={text().filterLabel} {@attach remember}>
 				<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
 				{#each categories as category (category.key)}
 					<button type="button" class="so-filter__pill" aria-pressed={active === category.key} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>

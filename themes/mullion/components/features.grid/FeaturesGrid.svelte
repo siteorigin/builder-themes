@@ -76,7 +76,9 @@
 				{#each items as item (item.id)}
 					<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
 						{#if has(item.image)}
-							<SoImage image={item.image} sizes={cropped(item.image, 3 / 2, sizes)} class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+							<div class={['features__frame', so_o?.imageFrame, so_oi?.[item.id]?.imageFrame]}>
+								<SoImage image={item.image} sizes={cropped(item.image, 3 / 2, sizes)} class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+							</div>
 						{:else}
 							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 						{/if}
@@ -181,10 +183,17 @@
 		height: 1.5em;
 		color: var(--features-quiet);
 	}
-	:where(.features__card) :global(.features__image) {
+	/* The frame holds the shape and the picture takes it, so a height set on the picture itself still sizes both. */
+	.features__frame {
 		width: 100%;
+		height: max-content;
 		aspect-ratio: 3 / 2;
 		margin-block-end: var(--so-space-xs);
+	}
+	:where(.features__frame) :global(.features__image) {
+		display: block;
+		width: 100%;
+		aspect-ratio: inherit;
 		border-radius: var(--so-radius-sm);
 		object-fit: cover;
 	}
@@ -227,12 +236,12 @@
 			column-gap: 0;
 		}
 		:where(.features--layout-default) :global(.features__icon),
-		:where(.features--layout-default) :global(.features__image) {
+		:where(.features--layout-default) .features__frame {
 			align-self: start;
 			margin-block-end: 0;
 			margin-inline-end: var(--so-grid-gutter);
 		}
-		:where(.features--layout-default) :global(.features__image) {
+		:where(.features--layout-default) .features__frame {
 			width: 7rem;
 		}
 		:where(.features--layout-default) .features__title,
@@ -241,7 +250,8 @@
 		}
 		/* Each part keeps its own column, so a row without a mark, a line or a link leaves that column empty rather
 		   than shifting its other parts into the wrong ones. */
-		:where(.features--layout-default) :global(:is(.features__icon, .features__image)) {
+		:where(.features--layout-default) :global(.features__icon),
+		:where(.features--layout-default) .features__frame {
 			grid-column: 1;
 		}
 		:where(.features--layout-default) .features__title {

@@ -367,6 +367,30 @@
 							"label": "Equal"
 						}
 					]
+				},
+				"coverPanelWidth": {
+					"css": "--hero-cover-panel",
+					"kind": "number",
+					"label": "Cover panel width",
+					"description": "How wide the words cut into the picture are, in rem, in the Cut into the picture layout from tablet up.",
+					"min": 18,
+					"max": 34,
+					"step": 1,
+					"default": 26,
+					"presets": [
+						{
+							"value": 20,
+							"label": "Narrow panel"
+						},
+						{
+							"value": 26,
+							"label": "Original"
+						},
+						{
+							"value": 32,
+							"label": "Wide panel"
+						}
+					]
 				}
 			}
 		},
@@ -375,7 +399,9 @@
 			"label": "Copy",
 			"styleControls": [
 				"rowGap",
-				"align"
+				"align",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -455,7 +481,10 @@
 			"nodeId": "figure",
 			"label": "Picture",
 			"styleControls": [
-				"aspectRatio"
+				"aspectRatio",
+				"paddingBlock",
+				"paddingInline",
+				"maxWidth"
 			]
 		},
 		"media": {
@@ -495,7 +524,81 @@
 		},
 		"plate": {
 			"nodeId": "plate",
-			"label": "Picture and caption"
+			"label": "Picture and caption",
+			"variables": {
+				"mainPictureShare": {
+					"css": "--hero-pair-share",
+					"kind": "number",
+					"label": "Main picture width",
+					"description": "How many of nine parts the first of two pictures takes from tablet up. The second takes the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide second picture"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Wide first picture"
+						}
+					]
+				},
+				"detailInset": {
+					"css": "--hero-detail-inset",
+					"kind": "number",
+					"label": "Second picture inset",
+					"description": "How far in the second of two pictures starts on a phone, as a percentage of the page.",
+					"min": 0,
+					"max": 35,
+					"step": 1,
+					"default": 22,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 12,
+							"label": "Shallow inset"
+						},
+						{
+							"value": 22,
+							"label": "Original"
+						}
+					]
+				},
+				"wallPictureShare": {
+					"css": "--hero-wall-share",
+					"kind": "number",
+					"label": "Wall picture width",
+					"description": "How many of thirteen parts the picture takes beside its label, in the Centred on the wall layout from desktop up.",
+					"min": 8,
+					"max": 11,
+					"step": 1,
+					"default": 10,
+					"presets": [
+						{
+							"value": 8,
+							"label": "Wide label"
+						},
+						{
+							"value": 10,
+							"label": "Original"
+						},
+						{
+							"value": 11,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
 		},
 		"detailFigure": {
 			"nodeId": "detailFigure",

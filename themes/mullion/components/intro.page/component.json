@@ -137,8 +137,47 @@
 			"label": "Copy",
 			"styleControls": [
 				"maxWidth",
+				"rowGap",
+				"paddingBlockEnd"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--intro-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the title takes beside the description, where there is room for both side by side; the description takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide introduction"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						}
+					]
+				}
+			}
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Title column",
+			"styleControls": [
 				"rowGap"
 			]
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Description column",
+			"styleControls": []
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -167,6 +206,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Title and introduction",
+			"part": "content",
+			"variable": "headingShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

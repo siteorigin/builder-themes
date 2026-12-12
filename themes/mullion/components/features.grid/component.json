@@ -339,7 +339,8 @@
 				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
-				"gridAutoColumns"
+				"gridAutoColumns",
+				"rowGap"
 			]
 		},
 		"card": {
@@ -357,7 +358,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -376,6 +378,14 @@
 			"styleControls": [
 				"color",
 				"maxWidth"
+			],
+			"list": "items"
+		},
+		"imageFrame": {
+			"nodeId": "imageFrame",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio"
 			],
 			"list": "items"
 		},

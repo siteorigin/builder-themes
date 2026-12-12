@@ -445,5 +445,177 @@
 			]
 		},
 		"lang": "ar"
+	},
+	"step-back": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 40,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "",
+					"value": "Gouache and linocut on paper"
+				},
+				{
+					"id": "f1",
+					"label": "",
+					"value": "42 × 40 cm"
+				},
+				{
+					"id": "f2",
+					"label": "",
+					"value": "2026"
+				},
+				{
+					"id": "f3",
+					"label": "",
+					"value": "Available"
+				}
+			]
+		},
+		"overrides": {
+			"wall": {
+				"base": {
+					"var:wallScale": 75
+				}
+			}
+		}
+	},
+	"step-back-upright": {
+		"props": {
+			"heading": "Strata",
+			"image": {
+				"assetId": "@media:ac-tide-2",
+				"alt": "A sea cliff"
+			},
+			"width": 28,
+			"height": 60,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "",
+					"value": "Gouache and linocut on paper"
+				},
+				{
+					"id": "f1",
+					"label": "",
+					"value": "28 × 60 cm"
+				},
+				{
+					"id": "f2",
+					"label": "",
+					"value": "2026"
+				},
+				{
+					"id": "f3",
+					"label": "",
+					"value": "Available"
+				}
+			]
+		},
+		"overrides": {
+			"wall": {
+				"base": {
+					"var:wallScale": 75
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 40,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "",
+					"value": "Gouache and linocut on paper"
+				},
+				{
+					"id": "f1",
+					"label": "",
+					"value": "42 × 40 cm"
+				},
+				{
+					"id": "f2",
+					"label": "",
+					"value": "2026"
+				},
+				{
+					"id": "f3",
+					"label": "",
+					"value": "Available"
+				}
+			]
+		},
+		"overrides": {
+			"labelBand": {
+				"base": {
+					"paddingBlock": "120px"
+				}
+			},
+			"details": {
+				"base": {
+					"rowGap": "32px",
+					"width": "360px"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "14em"
+				}
+			},
+			"note": {
+				"base": {
+					"maxWidth": "12em"
+				}
+			},
+			"work": {
+				"base": {
+					"paddingBlock": "48px",
+					"paddingInline": "48px"
+				}
+			}
+		}
 	}
 }

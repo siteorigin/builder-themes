@@ -929,5 +929,98 @@
 				}
 			]
 		}
+	},
+	"handles-set": {
+		"props": {
+			"eyebrow": "Recent work",
+			"heading": "Six projects from this year",
+			"lead": "Drag, swipe or use the arrows.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six, Margate, 2024"
+					},
+					"caption": "Salt, a bakery at six, Margate, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+					},
+					"caption": "Chapter, an afternoon at home, Leeds, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics, the glaze room, Stoke, 2024"
+					},
+					"caption": "Ceramics, the glaze room, Stoke, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary, low tide, Essex, 2022"
+					},
+					"caption": "Estuary, low tide, Essex, 2022",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October, Porto, 2023"
+					},
+					"caption": "Roofs, October, Porto, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Coffee, early shift, Bristol, 2024"
+					},
+					"caption": "Coffee, early shift, Bristol, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"slideFigure": {
+				"base": {
+					"rowGap": "36px"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "12em"
+				}
+			}
+		}
 	}
 }

@@ -513,5 +513,109 @@
 			"heading": "A heading for this section",
 			"items": []
 		}
+	},
+	"handles-set": {
+		"props": {
+			"eyebrow": "",
+			"heading": "All work",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "The long house",
+					"description": "Suffolk, 2025. Timber-clad house in a meadow.",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "A long timber-clad house in a meadow at dusk"
+					},
+					"group": "Houses"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Courtyard room",
+					"description": "Norwich, 2024. Brick extension with a glazed courtyard.",
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "A brick extension with a glazed courtyard room"
+					},
+					"group": "Houses"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Terraced garden house",
+					"description": "Devon, 2025. Concrete and timber on a slope.",
+					"image": {
+						"assetId": "@media:ar-terrace-1",
+						"alt": "A house stepping down a hillside in terraces"
+					},
+					"group": "Houses"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Workshop studio",
+					"description": "Leeds, 2023. Zinc-roofed studio above a yard.",
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "A small studio raised above a workshop yard"
+					},
+					"group": "Studios"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/5"
+					},
+					"title": "Garden flat",
+					"description": "Bristol, 2024. Living room opening to a small garden.",
+					"image": {
+						"assetId": "@media:in-flat-1",
+						"alt": "A garden-flat living room with a linen sofa"
+					},
+					"group": "Interiors"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/6"
+					},
+					"title": "Reading room",
+					"description": "Bath, 2025. Built-in oak shelves and an armchair.",
+					"image": {
+						"assetId": "@media:in-reading-1",
+						"alt": "A small reading room with built-in oak shelves"
+					},
+					"group": "Interiors"
+				}
+			]
+		},
+		"overrides": {
+			"filters": {
+				"base": {
+					"columnGap": "48px"
+				}
+			},
+			"cardText": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			}
+		}
 	}
 }

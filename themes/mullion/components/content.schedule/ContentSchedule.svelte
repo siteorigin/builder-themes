@@ -63,9 +63,9 @@
 			</div>
 		{/if}
 		{#if has(days) || has(actionLabel)}
-			<div class="schedule__body">
+			<div class={['schedule__body', so_o?.days]}>
 				{#each days as day (day.id)}
-					<div class="schedule__day">
+					<div class={['schedule__day', so_o?.dayGroup]}>
 						{#if has(day.label)}
 							<svelte:element this={dayHeading} class={['schedule__day-heading', so_o?.day]}>{day.label}</svelte:element>
 						{/if}
@@ -75,7 +75,7 @@
 									<!-- A time reads in its own direction, so "10:30–11:15" never runs backwards in right-to-left text. -->
 									{#if has(words(item.time))}<p class={['schedule__time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>{/if}
 									{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
-									{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class="schedule__details">{item.details}</p>{/if}
+									{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.details]}>{item.details}</p>{/if}
 									{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class="schedule__place">{item.place}</p>{/if}
 								</li>
 							{/each}
@@ -156,7 +156,9 @@
 		color: var(--schedule-quiet);
 	}
 
+	/* The Day label width: how many twelfths a day's name takes beside its items. */
 	.schedule__body {
+		--schedule-day-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -250,11 +252,11 @@
 			column-gap: var(--so-grid-gutter);
 		}
 		.schedule__day-heading {
-			flex: 4 1 0;
+			flex: var(--schedule-day-split) 1 0;
 			min-width: 0;
 		}
 		.schedule__items {
-			flex: 8 1 0;
+			flex: calc(12 - var(--schedule-day-split)) 1 0;
 		}
 		:where(.schedule__day:not(:has(.schedule__day-heading))) .schedule__items {
 			flex: 1 1 auto;

@@ -72,6 +72,8 @@
 	};
 
 	const pictured = $derived((variant_layout === 'picture' || variant_layout === 'wall') && (has(image) || so_editing === true));
+	// Where the words that open the form stand beside it, in widths the owner divides between them.
+	const railed = $derived(variant_layout === 'default' || (variant_layout === 'picture' && !pictured));
 
 	const uid = $props.id();
 	// Each arrival on a page, the form's first included: a form in the header or footer stays as the visitor moves on.
@@ -484,7 +486,7 @@
 			</figure>
 		{/if}
 		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={['so-form__intro', so_o?.intro]}>
+			<div class={['so-form__intro', so_o?.intro, railed && so_o?.introRail]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 				{#if has(heading)}
@@ -505,7 +507,7 @@
 				<SoLink data-so-text={so_text?.('directLabel')} link={directLink} class="so-form__address">{directLabel}</SoLink>
 			</p>
 		{/if}
-		<div class={['so-form__body', so_o?.body]}>
+		<div class={['so-form__body', so_o?.body, railed && so_o?.formRail]}>
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -531,7 +533,7 @@
 						<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
 						     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 						     group is required: a required checkbox would have to be ticked itself. -->
-						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+						<fieldset class={['so-form__field', 'so-form__choices', so_o?.fieldGroup]} role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
 							{#each choicesOf(field) as choice, j (choice.key)}
 								<label class="so-form__option">
@@ -557,7 +559,7 @@
 						<!-- Never shown: its value, else the page it is sent from, as the router has it now. -->
 						<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
 					{:else if field.type === 'checkbox'}
-						<div class="so-form__field">
+						<div class={['so-form__field', so_o?.fieldGroup]}>
 							<label class="so-form__option">
 								<input
 									class="so-form__toggle"
@@ -579,7 +581,7 @@
 							{@render fieldError(i)}
 						</div>
 					{:else}
-						<div class="so-form__field">
+						<div class={['so-form__field', so_o?.fieldGroup]}>
 							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
 							{@render control(field, i)}
 							{@render hint(field, i)}
@@ -669,6 +671,8 @@
 	/* Stacked, the heading sits close over the form (a column of a split, a phone), so the first field comes up sooner. */
 	.so-form__inner {
 		--form-split: 5;
+		--form-picture-split: 5;
+		--form-sheet-split: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -1268,11 +1272,12 @@
 		/* Beside a picture: the plate on five columns and out to the window's edge, the words and the form on the other
 		   seven; the plate stays in view while a longer form passes it. */
 		:where(.so-form--layout-picture) .so-form__inner {
+			--form-picture-span: round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-picture-split) / 12)), 1);
 			row-gap: var(--so-space-lg);
 			grid-template-rows: auto auto 1fr;
 		}
 		:where(.so-form--layout-picture) .so-form__picture {
-			grid-column: 1 / span 5;
+			grid-column: 1 / span var(--form-picture-span);
 			grid-row: 1 / span 3;
 			position: sticky;
 			inset-block-start: var(--so-space-lg);
@@ -1286,14 +1291,15 @@
 		:where(.so-form--layout-picture .so-form__inner:has(.so-form__picture)) > .so-form__intro,
 		:where(.so-form--layout-picture .so-form__inner:has(.so-form__picture)) > .so-form__direct,
 		:where(.so-form--layout-picture .so-form__inner:has(.so-form__picture)) > .so-form__body {
-			grid-column: 6 / -1;
+			grid-column: calc(var(--form-picture-span) + 1) / -1;
 			grid-row: auto;
 		}
 
 		/* On the wall: the title in the first three columns, the sheet in the middle, the direct line after it, standing
 		   on the line the sheet ends on. */
 		:where(.so-form--layout-wall) .so-form__inner {
-			--form-span: 3;
+			/* The sheet's columns, with as many on either side of it for the words and the picture. */
+			--form-span: round(max(1, var(--form-columns) * (12 - var(--form-sheet-split)) / 24), 1);
 			grid-template-rows: auto;
 			column-gap: var(--so-grid-gutter);
 		}
@@ -1315,15 +1321,15 @@
 			margin-block-start: -0.22em;
 		}
 		:where(.so-form--layout-wall) .so-form__body {
-			grid-column: 4 / -4;
+			grid-column: calc(var(--form-span) + 1) / calc(-1 * var(--form-span) - 1);
 			grid-row: 1;
 		}
 		:where(.so-form--layout-wall) .so-form__picture {
-			grid-column: -4 / -1;
+			grid-column: calc(-1 * var(--form-span) - 1) / -1;
 			grid-row: 1;
 		}
 		:where(.so-form--layout-wall) .so-form__direct {
-			grid-column: -4 / -1;
+			grid-column: calc(-1 * var(--form-span) - 1) / -1;
 			grid-row: 1;
 			align-self: end;
 			margin-block-end: calc(-1 * var(--so-space-xs));

@@ -104,7 +104,7 @@
 		{#if hasFigure}
 		<figure class={['hero__figure', so_o?.figure]}>
 			{#if variant_frame === 'window' && has(frameTitle)}
-				<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
+				<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.frameTitle]}>{frameTitle}</p>
 			{/if}
 			<div class={['hero__frame', so_o?.frame]}>
 				<SoImage {image} eager={so_eager} sizes={sizes} class={['hero__media', so_o?.media]} />
@@ -300,6 +300,11 @@
 	:where(.hero--width-full) .hero__frame {
 		margin-inline: calc((100% - 100cqi) / 2 - var(--so-container-gutter));
 		border-radius: 0;
+	}
+	/* Centred, so a narrower figure narrows its caption and the picture still reaches both sides of the window. */
+	:where(.hero--width-full) .hero__figure {
+		align-self: center;
+		width: 100%;
 	}
 	.hero:where(.hero--width-full) {
 		container-type: inline-size;

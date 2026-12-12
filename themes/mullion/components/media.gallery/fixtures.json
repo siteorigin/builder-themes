@@ -1366,5 +1366,223 @@
 				}
 			]
 		}
+	},
+	"story-narrow-picture": {
+		"variants": {
+			"layout": "story"
+		},
+		"props": {
+			"heading": "Cold Water",
+			"headingLevel": "h1",
+			"lead": "Three friends who swim off the harbour steps every morning, whatever the month.",
+			"images": [
+				{
+					"id": "s-ph-swim-2",
+					"image": {
+						"assetId": "@media:ph-swim-2",
+						"alt": "Three women going down harbour steps"
+					},
+					"caption": "Going in.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-swim",
+					"image": {
+						"assetId": "@media:ph-swim",
+						"alt": "Three women laughing in the water"
+					},
+					"caption": "Ten minutes later, a few seconds after the joke.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-swim-3",
+					"image": {
+						"assetId": "@media:ph-swim-3",
+						"alt": "A woman in a towel with a mug"
+					},
+					"caption": "And then, at last, tea.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-shore-2",
+					"image": {
+						"assetId": "@media:ph-shore-2",
+						"alt": "A woman against a harbour wall"
+					},
+					"caption": "A second upright takes the other side.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:pictureShare": 5
+				}
+			}
+		}
+	},
+	"story-wide-picture": {
+		"variants": {
+			"layout": "story"
+		},
+		"props": {
+			"heading": "Cold Water",
+			"headingLevel": "h1",
+			"lead": "Three friends who swim off the harbour steps every morning, whatever the month.",
+			"images": [
+				{
+					"id": "s-ph-swim-2",
+					"image": {
+						"assetId": "@media:ph-swim-2",
+						"alt": "Three women going down harbour steps"
+					},
+					"caption": "Going in.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-swim",
+					"image": {
+						"assetId": "@media:ph-swim",
+						"alt": "Three women laughing in the water"
+					},
+					"caption": "Ten minutes later, a few seconds after the joke.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-swim-3",
+					"image": {
+						"assetId": "@media:ph-swim-3",
+						"alt": "A woman in a towel with a mug"
+					},
+					"caption": "And then, at last, tea.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-shore-2",
+					"image": {
+						"assetId": "@media:ph-shore-2",
+						"alt": "A woman against a harbour wall"
+					},
+					"caption": "A second upright takes the other side.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"variants": {
+			"layout": "story"
+		},
+		"props": {
+			"heading": "Cold Water",
+			"headingLevel": "h1",
+			"lead": "Three friends who swim off the harbour steps every morning, whatever the month.",
+			"images": [
+				{
+					"id": "s-ph-swim-2",
+					"image": {
+						"assetId": "@media:ph-swim-2",
+						"alt": "Three women going down harbour steps"
+					},
+					"caption": "Going in.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-swim",
+					"image": {
+						"assetId": "@media:ph-swim",
+						"alt": "Three women laughing in the water"
+					},
+					"caption": "Ten minutes later, a few seconds after the joke.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-swim-3",
+					"image": {
+						"assetId": "@media:ph-swim-3",
+						"alt": "A woman in a towel with a mug"
+					},
+					"caption": "And then, at last, tea.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-shore-2",
+					"image": {
+						"assetId": "@media:ph-shore-2",
+						"alt": "A woman against a harbour wall"
+					},
+					"caption": "A second upright takes the other side.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"tile": {
+				"base": {
+					"marginBlockEnd": "24px"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "10em"
+				}
+			}
+		}
 	}
 }

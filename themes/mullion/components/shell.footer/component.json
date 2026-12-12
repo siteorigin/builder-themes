@@ -280,15 +280,43 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"container": {
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
-			]
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"minimalBrandShare": {
+					"css": "--footer-minimal-split",
+					"kind": "number",
+					"label": "Brand width",
+					"description": "How many of twelve columns the studio takes beside the prompt and the links in One row, from desktop up.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Wide links"
+						},
+						{
+							"value": 3,
+							"label": "Original"
+						},
+						{
+							"value": 4,
+							"label": "Wide studio"
+						}
+					]
+				}
+			}
 		},
 		"prompt": {
 			"nodeId": "prompt",
@@ -330,6 +358,61 @@
 			"label": "Columns",
 			"styleControls": [
 				"rowGap"
+			],
+			"variables": {
+				"brandShare": {
+					"css": "--footer-brand-split",
+					"kind": "number",
+					"label": "Brand width",
+					"description": "How many of twelve columns the studio takes beside the links and the contact details in Columns, from desktop up.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide links"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Wide studio"
+						}
+					]
+				}
+			}
+		},
+		"studioRail": {
+			"nodeId": "studioRail",
+			"label": "Studio",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"linksRail": {
+			"nodeId": "linksRail",
+			"label": "Links and contact details"
+		},
+		"minimalStudioRail": {
+			"nodeId": "minimalStudioRail",
+			"label": "Studio in One row",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"minimalLinksRail": {
+			"nodeId": "minimalLinksRail",
+			"label": "Beside the studio in One row"
+		},
+		"linkGroups": {
+			"nodeId": "linkGroups",
+			"label": "Link columns",
+			"styleControls": [
+				"columnGap"
 			]
 		},
 		"logo": {
@@ -346,6 +429,20 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"tagline": {
+			"nodeId": "tagline",
+			"label": "Tagline",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"smallPrint": {
+			"nodeId": "smallPrint",
+			"label": "Small print",
+			"styleControls": [
+				"paddingBlock"
 			]
 		},
 		"copyright": {
@@ -378,6 +475,32 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Studio and links",
+			"part": "columns",
+			"variable": "brandShare",
+			"between": [
+				"studioRail",
+				"linksRail"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Studio and footer content",
+			"part": "container",
+			"variable": "minimalBrandShare",
+			"between": [
+				"minimalStudioRail",
+				"minimalLinksRail"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"slots": {
 		"newsletter": {
 			"label": "Newsletter sign-up",
