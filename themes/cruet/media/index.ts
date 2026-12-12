@@ -50,6 +50,7 @@ export const CRUET_MEDIA: PackMediaSource[] = [
   photo('evening-table', 'Garden table at dusk', 'A long table with candles and plum-coloured leaves laid under garden trees at dusk'),
   photo('tray-service', 'Canapés on a tray', 'A server in a green apron carrying a round tray of canapés at a garden party'),
   photo('feast-table', 'A feast round bare cloth', 'A dark green tablecloth seen from above, ringed with roast vegetables, sliced lamb, peas, tomatoes and a plum tart, two guests’ hands reaching in'),
+  photo('upright-table', 'A shared lunch, upright', 'A dark green table seen from above with a plum tart, peas, sliced lamb and tomatoes round its edges, two guests helping themselves'),
   photo('linen-table', 'Lunch on linen', 'Hands passing a platter of roasted vegetables across a linen-covered table, seen from above, with salad, bread and white flowers'),
   photo('wedding-service', 'Serving a wedding table', 'A server setting down a platter of sliced roast meat among white flowers and green leaves on a garden table'),
   photo('private-dinner', 'Plated at home', 'A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above'),

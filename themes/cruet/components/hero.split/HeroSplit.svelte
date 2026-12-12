@@ -8,7 +8,8 @@
 	 * - The `masthead` layout sets the heading at display size, stacked beside a picture that fills the other side of the
 	 *   opening to its full height. The other layouts set it a size down over the double rule, beside a 3:2 picture.
 	 * - The `banquet` layout lays the picture across the whole opening, a table seen from above with food round its edges,
-	 *   and sets the words on the bare cloth in the middle of it.
+	 *   and sets the words on the bare cloth in the middle of it. A phone is the other way up, so it can have a picture of
+	 *   its own, as tall as the table seems from there: the words keep to its bare middle and the links follow on linen.
 	 * - The `tablecloth` layout sets the words on the bare part of one wide picture, such as a table seen from above: the
 	 *   picture runs to the window's edge at the end and fades into the page's ground under the words, so they always
 	 *   stand on the ground's own colour whatever the picture is.
@@ -45,6 +46,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		phoneImage = { assetId: null, alt: '' },
 		so_oi,
 		so_o = undefined,
 		so_px = undefined,
@@ -56,6 +58,8 @@
 	} = $props();
 
 	const pictured = $derived(has(image));
+	/** The laid table has a picture of its own for a phone. */
+	const tall = $derived(variant_layout === 'banquet' && pictured && has(phoneImage));
 	/** The practical links, each shown only with both its words and its destination. */
 	const serviceLinks = $derived((Array.isArray(links) ? links : []).filter((item) => has(item?.label) && has(item?.link)));
 	const headed = $derived(has(eyebrow) || has(heading) || has(dishName));
@@ -90,8 +94,25 @@
 {#snippet picture()}
 	{#if pictured}
 		<figure class={['hero__figure', so_o?.figure]}>
-			<SoImage {image} eager={so_eager} sizes={variant_layout === 'banquet' ? 'max(100vw, 178vh)' : '100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
+			<!-- Only one of the two is ever seen, and the other asks for its smallest file. -->
+			{#if tall}<SoImage image={phoneImage} eager={so_eager} sizes="(min-width: 640px) 1px, 100vw" class={['hero__media', 'hero__media--phone']} />{/if}
+			<SoImage {image} eager={so_eager} sizes={tall ? '(max-width: 639px) 1px, max(100vw, 178vh)' : variant_layout === 'banquet' ? 'max(100vw, 178vh)' : '100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 		</figure>
+	{/if}
+{/snippet}
+
+{#snippet service()}
+	{#if has(note) || has(serviceLinks)}
+		<div class="hero__service">
+			{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
+			{#if has(serviceLinks)}
+				<ul class={['hero__links', so_o?.links]} role="list">
+					{#each serviceLinks as item (item.id)}
+						<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance={menuLinks ? 'plain' : 'text'} class="hero__link">{item.label}</SoLink></li>
+					{/each}
+				</ul>
+			{/if}
+		</div>
 	{/if}
 {/snippet}
 
@@ -114,6 +135,7 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		pictured ? 'hero--picture' : 'hero--bare',
+		tall && 'hero--tall',
 		!pictured && !has(lead) && 'hero--bare-unled',
 		!worded && 'hero--unworded',
 		stripped && 'hero--stripped', (stripped || variant_tone === 'default') && 'hero--spacing-none',
@@ -136,20 +158,10 @@
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if !stripped}{@render buttons()}{/if}
-				{#if has(note) || has(serviceLinks)}
-					<div class="hero__service">
-						{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
-						{#if has(serviceLinks)}
-							<ul class={['hero__links', so_o?.links]} role="list">
-								{#each serviceLinks as item (item.id)}
-									<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance={menuLinks ? 'plain' : 'text'} class="hero__link">{item.label}</SoLink></li>
-								{/each}
-							</ul>
-						{/if}
-					</div>
-				{/if}
+				{#if !tall}{@render service()}{/if}
 			</div>
 		{/if}
+		{#if tall}{@render service()}{/if}
 		{#if !pictureFirst}{@render picture()}{/if}
 	</div>
 	{#if stripped}
@@ -1027,6 +1039,80 @@
 		}
 		:where(.hero--layout-banquet.hero--picture .hero__links) :global(.hero__link)::after {
 			content: none;
+		}
+	}
+
+	:where(.hero--layout-banquet.hero--picture.hero--tall) .hero__service {
+		position: relative;
+		text-align: center;
+	}
+	:where(.hero--tall .hero__figure) > :global(.hero__media--phone) {
+		display: none;
+	}
+	/* On a phone the table stands upright: the picture keeps its own shape and the words its bare middle, and the ways
+	   into the menus follow on linen. Longer words make the opening taller, and the picture grows with them. */
+	@media (max-width: 639.98px) {
+		:where(.hero--tall .hero__figure) > :global(.hero__media--phone) {
+			display: block;
+		}
+		:where(.hero--tall .hero__figure) > :global(.hero__media:where(:not(.hero__media--phone))) {
+			display: none;
+		}
+		:where(.hero--layout-banquet.hero--picture.hero--tall) .hero__container {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: 0;
+			min-block-size: 0;
+			padding-block: 0;
+		}
+		:where(.hero--layout-banquet.hero--picture.hero--tall) .hero__figure {
+			position: relative;
+			grid-area: 1 / 1;
+			overflow: clip;
+		}
+		:where(.hero--tall .hero__figure) > :global(.hero__media--phone) {
+			position: absolute;
+			inset: 0;
+			inline-size: 100%;
+			block-size: 100%;
+			object-fit: cover;
+		}
+		:where(.hero--layout-banquet.hero--picture.hero--tall) .hero__content {
+			grid-area: 1 / 1;
+			justify-content: center;
+			max-inline-size: 78vw;
+			min-block-size: 180vw;
+			padding-block: 39vw 33vw;
+		}
+		:where(.hero--layout-banquet.hero--picture.hero--tall) .hero__heading {
+			font-size: min(calc(var(--so-text-display-size) * 1.1), 14cqi);
+			line-height: 1;
+		}
+		:where(.hero--layout-banquet.hero--picture.hero--tall) .hero__service {
+			margin-block-start: 0;
+			padding-block: var(--so-space-lg) var(--so-space-md);
+			border-image: conic-gradient(var(--so-color-background) 0 0) 0 fill / 0 / 0 100vw;
+			color: var(--so-color-text);
+			text-align: start;
+		}
+		:where(.hero--layout-banquet.hero--picture.hero--tall) .hero__note {
+			margin: 0;
+			color: var(--so-color-muted);
+		}
+		:where(.hero--layout-banquet.hero--picture.hero--tall) .hero__links {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			justify-content: stretch;
+			gap: 0;
+		}
+		:where(.hero--layout-banquet.hero--picture.hero--tall .hero__links) > :where(li + li) {
+			border-block-start: 1px solid var(--so-color-border);
+		}
+		:where(.hero--layout-banquet.hero--picture.hero--tall .hero__links) :global(.hero__link) {
+			justify-content: space-between;
+			inline-size: 100%;
+			min-block-size: 3.25rem;
+			font-size: var(--so-text-h3-size);
 		}
 	}
 

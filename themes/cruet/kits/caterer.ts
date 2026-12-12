@@ -148,7 +148,8 @@ export const CATERER_KIT: SiteKit = siteKit(
             { label: 'A standing reception', link: pageLink('menus') }
           ],
           facts: [],
-          image: sampleImage('feast-table', 'A table laid from edge to edge with roast vegetables, sliced lamb, peas, tomatoes and a plum tart, seen from above, two guests reaching in')
+          image: sampleImage('feast-table', 'A table laid from edge to edge with roast vegetables, sliced lamb, peas, tomatoes and a plum tart, seen from above, two guests reaching in'),
+          phoneImage: sampleImage('upright-table', 'A dark green table seen from above with a plum tart, peas, sliced lamb and tomatoes round its edges, two guests helping themselves')
         }, { variant: { tone: 'inverse', layout: 'banquet' } }),
         // 2. The four kinds of event, a plate each in one stack: how many guests largest, then service and notice.
         b.place('services.compare', {

@@ -1105,5 +1105,56 @@
 			"layout": "banquet",
 			"tone": "inverse"
 		}
+	},
+	"banquet-phone-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Catering for anniversaries, weddings and enormous working lunches",
+			"lead": "From 8 guests to 300.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"note": "Three menus to start from",
+			"links": [
+				{
+					"id": "l1",
+					"label": "A summer garden table",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "A working lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l3",
+					"label": "A standing reception",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:feast-table",
+				"alt": "A sample picture"
+			},
+			"phoneImage": {
+				"assetId": "@media:upright-table",
+				"alt": "A table laid for a garden lunch, seen from above"
+			}
+		},
+		"variants": {
+			"layout": "banquet",
+			"tone": "inverse"
+		}
 	}
 }

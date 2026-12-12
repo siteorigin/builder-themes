@@ -1165,6 +1165,7 @@
 		--card-count: 2;
 		--card-space: var(--so-space-sm);
 		--card-foot: 20px;
+		--card-words: 1;
 	}
 	:where(.menu--layout-cabinet.menu--tone-muted) {
 		--card-ground: var(--so-color-surface);
@@ -1185,6 +1186,7 @@
 	@media (min-width: 1024px) {
 		:where(.menu--layout-cabinet) {
 			--card-count: 5;
+			--card-words: 1.08;
 		}
 	}
 	:where(.menu--layout-cabinet) .menu__intro {
@@ -1247,7 +1249,7 @@
 	/* The flutes are rounded to a whole number, so the last is never cut. */
 	.menu__item:where(.menu--layout-cabinet *) {
 		--card-paper: var(--card-ground);
-		--menu-quiet: color-mix(in srgb, currentColor 86%, transparent);
+		--menu-quiet: currentColor;
 		--menu-mark: currentColor;
 		position: relative;
 		container-type: inline-size;
@@ -1256,7 +1258,7 @@
 		flex: none;
 		flex-direction: column;
 		inline-size: calc((100% - (var(--card-count) - 1) * var(--card-gap)) / var(--card-count));
-		padding: calc(var(--so-space-sm) + 10px) var(--so-space-sm) var(--so-space-md);
+		padding: calc(var(--so-space-sm) + 10px) var(--so-space-xs) var(--so-space-md);
 		background:
 			radial-gradient(ellipse at 50% 100%, var(--card-paper) 69%, transparent 71%) 0 0 / 24px 10px round no-repeat,
 			linear-gradient(var(--card-paper), var(--card-paper)) 0 9px / 100% calc(100% - 9px) no-repeat;
@@ -1302,11 +1304,12 @@
 		order: 1;
 		justify-content: center;
 		margin-block-start: var(--so-space-xs);
+		font-size: calc(var(--so-text-body-size) * var(--card-words) * 0.96);
 	}
 	.menu__description:where(.menu--layout-cabinet *) {
 		margin: var(--so-space-xs) auto 0;
-		font-size: var(--so-text-small-size);
-		line-height: 1.35;
+		font-size: calc(var(--so-text-body-size) * var(--card-words));
+		line-height: 1.3;
 		text-wrap: balance;
 	}
 	.menu__price:where(.menu--layout-cabinet *) {

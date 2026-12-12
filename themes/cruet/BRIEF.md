@@ -167,7 +167,7 @@ a market price, one signature dish with no picture, 7 opening days and 6 questio
 4 menu categories of 14 items, one location, 2 seasonal notes (a collection at `/notes/` with its own pages) and 5
 questions; Gather Catering, 4 event types (a structured collection listed at `/events/`), 3 sample menus, 3 service
 formats, a gallery told as one lunch, a running order of 4 and 6 questions; Rolling Ember, 10 menu items in 3 categories, 5 stops, 3 event
-services, 5 pictures and 5 questions. Rolling Ember's home opens on its week (`content.schedule`, `masthead` layout),
+services, 5 pictures and 5 questions. Rolling Ember's home opens on its week (`content.schedule`, `painted` layout: the title lettered on the truck, the week on paper),
 and `content.schedule` says "Schedule to be announced", with a way to ask, when it has no stops; `visit.strip`'s
 `stop` layout stays for a single next stop.
 
@@ -178,7 +178,7 @@ The four openings differ in composition as well as colour, so no two read as one
 | Juniper Table | Terracotta Kitchen | A menu laid open: the pasta large to the window's edge, beside it a keylined page with the heading centred and its price as large; tomato strip | The menu as a paper sheet beside the fish, the kitchen pass, private room, questions, the visit |
 | Morning Crumb | Neighbourhood Bakery | Gold; centred header and heading, the facts, then bread across the whole width | Four upright products, a small menu, the story, the visit, orders, notes |
 | Gather Catering | Garden Party | Dark green; a tray being served, to the window's edge, beside the words and three menus to follow | A ruled comparison of events, three pictured ways to serve, a set menu in three columns on green, the area, questions |
-| Rolling Ember | Street Corner | Chilli red; the week's timetable beside the hatch; mustard strip | The flatbreads on near-black, private hire, the grill, a red call to action |
+| Rolling Ember | Street Corner | Dark truck red; a painted sign over the week on paper, beside the hatch; a quiet dark strip | The flatbreads on near-black, private hire, the grill, a red call to action |
 
 Past Home, every kit carries its own composition:
 
@@ -200,7 +200,7 @@ confirmation: reservations and orders go to a real destination the owner connect
 | Evening Service | warm near-black, oxblood strip, apricot actions | EB Garamond | dark mat |
 | Neighbourhood Bakery | gold, dark green actions | Fraunces, heavy | bare |
 | Garden Party | deep garden green, plum labels on paper | EB Garamond | bare, square |
-| Street Corner | chilli red, mustard strip | Bricolage Grotesque | bare |
+| Street Corner | dark truck red, mustard strip | Bricolage Grotesque | bare |
 
 Every look sets token values only, keeps the hierarchy and passes every contrast pair. Each kit ships in a look of its
 own; Evening Service is there for any of them.
@@ -241,7 +241,7 @@ one-way overlap contract still win where they conflict.
 - `intro.page`: `facts` (label, value, link) and an `image`; eight layouts and a `page` tone.
 - `content.media`: a `rail` layout. `cta.banner`: `ruled` and `band` layouts.
 - `content.schedule`: per-stop `actionLabel` and `actionLink`; `emptyText` with its own `emptyActionLabel` and
-  `emptyActionLink`; layouts `default`, `masthead` (the week as a page's opening), `poster` and `story`, and a `brand` tone.
+  `emptyActionLink`; layouts `default`, `masthead` (the week as a page's opening), `painted` (the same under a painted sign), `poster` and `story`, and a `brand` tone.
 - `contact.form`: a per-field `group` heading; layouts `reservation`, `order`, `brief`, `poster` and `table`.
 - `shell.footer`: layouts `centered`, `letter` and `poster`, and a `brand` tone.
 - `content.media`: a `note` property. `content.steps`: no icon. `logos.strip`: no ticker.

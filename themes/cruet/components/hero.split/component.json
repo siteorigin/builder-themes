@@ -203,6 +203,16 @@
 			},
 			"group": "Media",
 			"description": "A natural-light photograph of the food or the room, about 3:2, on a thin paper mat. The layouts that run it to the edge show no mat. Where the words stand on the picture, choose a wide one with its subject at the far side: the side by the words fades out. Left empty, there is no picture side: the masthead takes the whole width."
+		},
+		"phoneImage": {
+			"type": "image",
+			"label": "Image on phones",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "A second picture for the Laid table layout, shown on a phone in place of the wide one: an upright table seen from above, about 5:9, with food at every edge and its middle half bare for the words. Left empty, the wide picture is used."
 		}
 	},
 	"copyFields": [
@@ -215,6 +225,7 @@
 		"secondaryLabel",
 		"note",
 		"image",
+		"phoneImage",
 		"links.label",
 		"facts.label",
 		"facts.text"

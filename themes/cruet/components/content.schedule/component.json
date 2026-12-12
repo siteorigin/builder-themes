@@ -576,6 +576,9 @@
 				"masthead": {
 					"label": "Page opening (the week as the masthead)"
 				},
+				"painted": {
+					"label": "Painted sign (page opening, the week on paper)"
+				},
 				"poster": {
 					"label": "Poster"
 				},

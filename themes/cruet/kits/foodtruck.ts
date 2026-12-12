@@ -59,7 +59,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
         // 1. The week first: the page's one headline is where to find the truck, every usual stop in one screen. It
         //    is the spec's "next stop" and "upcoming schedule" in one place, so the week is never typed twice on Home.
         b.place('content.schedule', {
-          eyebrow: 'Flatbreads from the hatch',
+          eyebrow: '',
           heading: 'Find the truck',
           headingLevel: 'h1',
           lead: 'Our usual week. If a stop changes, it goes on the Find us page first.',
@@ -72,7 +72,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           emptyActionLink: pageLink('contact'),
           actionLabel: 'Weather and changes',
           actionLink: { ...pageLink('find-us'), anchor: 'this-week' }
-        }, { variant: { layout: 'masthead' } }),
+        }, { variant: { layout: 'painted' } }),
         // 2. The flatbreads, and the way to the whole menu.
         b.place('pricing.menu', { eyebrow: 'The menu', heading: 'Flatbreads, hot off the flat-top', lead: 'The same menu at every stop, each one cooked to order.', showNav: false, items: TRUCK_FLATBREADS, note: '', linkLabel: 'Sides, drinks and the rest', link: pageLink('menu') }, { ...dark, anchor: 'menu' }),
         // 3. The end of the week's list: an empty space, and whose it could be. What the truck needs of a venue is the offer.
