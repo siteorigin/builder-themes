@@ -32,6 +32,8 @@
 		class: className = ''
 	} = $props();
 
+	/** The lift and the columns hold six services: more than that are listed under a wide picture instead. */
+	const layout = $derived(['lift', 'columns'].includes(variant_layout) && services?.length > 6 ? 'stacked' : variant_layout);
 	// The canvas also supplies a class for picking an unstyled part.
 	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 </script>
@@ -39,7 +41,7 @@
 {#snippet picture()}
 	{#if image?.src || so_text}
 	<figure class={['hero__figure', styled(so_o?.figure) && 'hero__figure--sized', so_o?.figure]}>
-		<SoImage {image} eager={so_eager} sizes={['stacked', 'photo-first', 'plate', 'centered', 'pipes', 'portrait'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
+		<SoImage {image} eager={so_eager} sizes={['stacked', 'photo-first', 'plate', 'centered', 'pipes', 'portrait', 'breakers', 'lift', 'columns', 'wipe'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 	</figure>
 	{/if}
 {/snippet}
@@ -49,7 +51,7 @@
 		'hero',
 		'so-section',
 		`hero--tone-${variant_tone}`,
-		`hero--layout-${variant_layout}`,
+		`hero--layout-${layout}`,
 		so_o?.root,
 		className
 	]}
@@ -579,6 +581,327 @@
 		.hero__heading:where(.hero--layout-portrait *, .hero--layout-portrait .hero__container:has(> .hero__figure) *) { font-size: min(calc(var(--so-text-display-size) * 1.4), 8.4 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); }
 		.hero__services:where(.hero--layout-portrait *) { position: relative; z-index: 1; grid-column: 1 / var(--hero-line); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: 0; padding-inline: 0; padding-block-end: var(--so-space-lg); }
 		.hero__service:where(.hero--layout-portrait *, .hero--layout-portrait :not(:first-child)) { min-height: 0; margin: 0; padding: var(--so-space-sm) 0; border: 0; border-block-start: 1px solid var(--hero-sheet-rule); }
+	}
+	/*
+	 * The fuse board: the services are a row of switches on one rail, each printed with its name, and the main action is
+	 * the main switch at the end of the board. The first switch has tripped; the others are up. A photograph lies under
+	 * the board. The faces take the sign's words' colour and the levers its button's, so a board reads on every ground.
+	 */
+	:where(.hero--layout-breakers, .hero--layout-lift) { --hero-ground: var(--so-color-sign, var(--so-color-brand)); --hero-lever: var(--so-surface-ink, var(--so-color-brand)); }
+	:where(:is(.hero--layout-breakers, .hero--layout-lift).hero--tone-default) { --hero-ground: var(--so-color-background); }
+	:where(:is(.hero--layout-breakers, .hero--layout-lift).hero--tone-muted) { --hero-ground: var(--so-color-surface-alt); }
+	:where(:is(.hero--layout-breakers, .hero--layout-lift).hero--tone-inverse) { --hero-ground: var(--so-color-inverse); }
+	:where(:is(.hero--layout-breakers, .hero--layout-lift).hero--tone-reversed) { --hero-ground: var(--so-color-sign-action, var(--so-color-brand-strong)); }
+	.hero__services:where(.hero--layout-breakers *) { position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; padding-block: var(--so-space-sm) var(--so-space-lg); background: none; color: inherit; }
+	/* The rail the switches clip to, out to both edges of the screen. */
+	.hero__services:where(.hero--layout-breakers *)::before { content: ''; position: absolute; inset-inline: 0; inset-block: calc(var(--so-space-sm) + 1.25rem) calc(var(--so-space-lg) + 1.25rem); border-block: 0.5rem solid color-mix(in srgb, currentColor 26%, var(--hero-ground)); }
+	.hero__service:where(.hero--layout-breakers *, .hero--layout-breakers :not(:first-child)) {
+		--hero-slot: 5.5rem;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		min-height: 0;
+		margin: 0;
+		padding: calc(var(--hero-slot) + 2 * var(--so-space-sm)) var(--so-space-sm) var(--so-space-sm);
+		border: 0;
+		border-radius: 0.375rem;
+		background: linear-gradient(color-mix(in srgb, var(--hero-ground) 22%, currentColor) 0 0) no-repeat 0 100% / 100% 0.375rem, currentColor;
+	}
+	.hero__service-copy:where(.hero--layout-breakers *) { grid-template-columns: minmax(0, 1fr); color: var(--hero-ground); }
+	.hero__service-copy:where(.hero--layout-breakers *)::before { display: none; }
+	.hero__service-note:where(.hero--layout-breakers *) { grid-column: 1; }
+	:where(.hero--layout-breakers .hero__service) :global(.hero__service-arrow) { display: none; }
+	/* The slot, and the lever standing up in it. */
+	:where(.hero--layout-breakers) .hero__service::before, :where(.hero--layout-breakers) .hero__service::after { content: ''; position: absolute; inset-inline: 0; width: 58%; margin-inline: auto; }
+	:where(.hero--layout-breakers) .hero__service::before { inset-block-start: var(--so-space-sm); height: var(--hero-slot); border-radius: 0.25rem; background: var(--hero-ground); }
+	:where(.hero--layout-breakers) .hero__service::after {
+		inset-block-start: calc(var(--so-space-sm) + 0.3rem);
+		width: calc(58% - 0.6rem);
+		height: calc(var(--hero-slot) * 0.56);
+		border-radius: 0.2rem;
+		background: linear-gradient(color-mix(in srgb, var(--hero-lever) 78%, currentColor) 18%, var(--hero-lever) 18% 84%, color-mix(in srgb, var(--hero-lever) 70%, var(--hero-ground)) 84%);
+		pointer-events: none;
+	}
+	:where(.hero--layout-breakers) .hero__service:where(:first-child)::after { translate: 0 calc(var(--hero-slot) * 0.44 - 0.6rem); scale: 1 -1; }
+	:where(.hero--layout-breakers .hero__service) :global(a.hero__service-name:where(:focus-visible))::after { outline: 3px solid var(--hero-lever); outline-offset: 2px; }
+	@media (hover: hover) {
+		:where(.hero--layout-breakers) .hero__service:where(:first-child:has(a:hover))::after { translate: 0; scale: 1; }
+		:where(.hero--layout-breakers) .hero__service:where(:not(:first-child):has(a:hover))::after { filter: brightness(1.08); }
+	}
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		:where(.hero--layout-breakers) .hero__service::after { transition: translate 120ms cubic-bezier(0.2, 0, 0, 1); }
+	}
+	@media (max-width: 1023.98px) {
+		.hero__figure:where(.hero--layout-breakers *) { order: 1; }
+		:where(.hero--layout-breakers .hero__service) :global(.hero__service-name) { font-size: clamp(var(--so-text-body-size), 5.1cqi, var(--so-text-h3-size)); }
+	}
+	/* The main switch: the first action as a wide block with its own lever. */
+	.hero__actions:where(.hero--layout-breakers *) { align-items: center; column-gap: var(--so-space-lg); }
+	:where(.hero--layout-breakers .hero__actions) :global(.so-btn--primary) { position: relative; justify-content: flex-start; min-height: 5rem; padding-inline: 5.5rem var(--so-space-lg); border-radius: 0.375rem; font-size: var(--so-text-h3-size); text-align: start; }
+	:where(.hero--layout-breakers .hero__actions) :global(.so-btn--primary)::before { content: ''; position: absolute; inset-block: 0.75rem; inset-inline-start: 0.75rem; width: 3.5rem; border-radius: 0.25rem; background: linear-gradient(currentColor 0 0) no-repeat 50% 0.25rem / calc(100% - 0.5rem) 52%, color-mix(in srgb, currentColor 30%, transparent); }
+	:where(.hero--layout-breakers .hero__actions) :global(.so-btn--secondary) { padding-inline: 0; border-color: transparent; background: none; color: inherit; text-decoration: underline; text-underline-offset: 0.3em; }
+	@media (min-width: 600px) and (max-width: 1023.98px) {
+		.hero__services:where(.hero--layout-breakers :has(> :nth-child(4):last-child)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	}
+	@media (min-width: 1024px) {
+		.hero__container:where(.hero--layout-breakers .hero__container, .hero--layout-breakers .hero__container:not(:has(> .hero__figure))) { grid-template-rows: auto auto auto; min-height: 0; }
+		.hero__content:where(.hero--layout-breakers *, .hero--layout-breakers :not(:has(~ .hero__figure))) {
+			grid-row: 1;
+			grid-column: 1 / -1;
+			max-width: none;
+			grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+			column-gap: 0.75rem;
+			row-gap: var(--so-space-sm);
+			padding: var(--so-space-xl) 0 var(--so-space-md);
+		}
+		:where(.hero--layout-breakers .hero__content) > * { grid-column: 1; }
+		.hero__heading:where(.hero--layout-breakers *) { font-size: min(calc(var(--so-text-display-size) * 1.3), 7.6 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); line-height: 0.96; }
+		.hero__lead:where(.hero--layout-breakers *) { max-width: 38em; }
+		/* The main switch stands over the last switch of the row, as tall as the words beside it. */
+		:where(.hero--layout-breakers .hero__content) > .hero__actions { grid-column: 2; grid-row: 1 / span 3; display: grid; grid-template-rows: minmax(0, 1fr) auto; align-self: stretch; justify-items: stretch; gap: var(--so-space-xs); margin: 0; }
+		:where(.hero--layout-breakers .hero__actions) :global(.so-btn--primary) { align-items: flex-end; width: 100%; min-height: 12rem; padding: 7rem var(--so-space-md) var(--so-space-md); }
+		:where(.hero--layout-breakers .hero__actions) :global(.so-btn--primary)::before { inset-block: var(--so-space-md) auto; inset-inline: var(--so-space-md); width: auto; height: calc(100% - var(--so-space-md) - 4rem); min-height: 5rem; }
+		.hero__services:where(.hero--layout-breakers *, .hero--layout-breakers :has(> :nth-child(5))) { grid-row: 2; grid-template-columns: repeat(var(--hero-count), minmax(0, 1fr)); gap: 0.75rem; padding-block: 0 var(--so-space-xl); }
+		.hero__services:where(.hero--layout-breakers *)::before { inset-block: 1.75rem calc(var(--so-space-xl) + 1.75rem); border-block-width: 0.75rem; }
+		.hero__service:where(.hero--layout-breakers *, .hero--layout-breakers :not(:first-child)) { --hero-slot: 10.5rem; min-height: 18rem; padding: calc(var(--hero-slot) + 2 * var(--so-space-md)) var(--so-space-md) var(--so-space-md); }
+		:where(.hero--layout-breakers) .hero__service::before { inset-block-start: var(--so-space-md); }
+		:where(.hero--layout-breakers) .hero__service::after { inset-block-start: calc(var(--so-space-md) + 0.3rem); }
+		:where(.hero--layout-breakers .hero__service) :global(.hero__service-name) { font-size: clamp(var(--so-text-body-size), 2.1cqi, 1.25 * var(--so-text-h3-size)); }
+		.hero__figure:where(.hero--layout-breakers *) { grid-row: 3; grid-column: 1 / -1; margin-inline: calc(-1 * var(--hero-edge)); aspect-ratio: 5 / 2; }
+	}
+	/*
+	 * The car on the lift: a picture seen from the side, its front at the left and cut out of its ground, with up to six
+	 * services named above and under it and a line from each to its own part of the car. In order: the bonnet, the front
+	 * brake, the rear tyre, the dashboard, the rear suspension and the rear lamp. The lines follow the picture, so they
+	 * keep their places in a language read from the right. Without a picture the names stand as a plain board.
+	 */
+	.hero__container:where(.hero--layout-lift .hero__container) { --hero-car: 100cqi; }
+	/* The posts run down into the floor and stop short of the headline. */
+	.hero:where(.hero--layout-lift) { overflow: clip; }
+	.hero__heading:where(.hero--layout-lift *) { background: var(--hero-ground); }
+	.hero__figure:where(.hero--layout-lift *) { grid-area: 2 / 1; align-self: center; margin-block-end: var(--so-space-lg); aspect-ratio: 1536 / 573; overflow: visible; background: none; }
+	:where(.hero--layout-lift .hero__figure) :global(:is(picture, img, .so-img--placeholder):where(:not(picture > img))) { inset: -35.7% 0 auto; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+	:where(.hero--layout-lift .hero__figure) :global(picture > img) { height: 100%; }
+	.hero__services:where(.hero--layout-lift *) { position: relative; z-index: 2; direction: ltr; grid-area: 2 / 1; grid-template-rows: 1fr calc(573 / 1536 * var(--hero-car)) 1fr; grid-template-columns: 33.3% 41.7% 25%; column-gap: 0; background: none; color: inherit; padding-block-end: var(--so-space-lg); }
+	.hero__services:where(.hero--layout-lift .hero__container:not(:has(> .hero__figure)) > *) { grid-template-rows: auto auto; row-gap: var(--so-space-lg); }
+	.hero__service:where(.hero--layout-lift *, .hero--layout-lift :not(:first-child)) { grid-template-columns: minmax(0, 1fr); align-items: start; align-self: end; min-height: 0; margin: 0; padding-block: 0 var(--so-space-2xs); padding-inline: 0 var(--so-space-2xs); border: 0; }
+	.hero__service-copy:where(.hero--layout-lift *) { grid-template-columns: minmax(0, 1fr); justify-self: start; width: fit-content; padding-block: 0.15em; background: var(--hero-ground); }
+	.hero__service-copy:where(.hero--layout-lift *)::before { display: none; }
+	.hero__service-note:where(.hero--layout-lift *) { grid-column: 1; }
+	:where(.hero--layout-lift .hero__service) :global(.hero__service-arrow) { display: none; }
+	.hero__service:where(.hero--layout-lift .hero__services > :nth-child(1)) { grid-area: 1 / 1; --hero-x: 0.15; --hero-from: 0; --hero-drop: 0.15; }
+	.hero__service:where(.hero--layout-lift .hero__services > :nth-child(4)) { grid-area: 1 / 2; --hero-x: 0.39; --hero-from: 0.333; --hero-drop: 0.095; }
+	.hero__service:where(.hero--layout-lift .hero__services > :nth-child(6)) { grid-area: 1 / 3; --hero-x: 0.93; --hero-from: 0.75; --hero-drop: 0.135; }
+	.hero__service:where(.hero--layout-lift .hero__services > :nth-child(2)) { grid-area: 3 / 1; --hero-x: 0.174; --hero-from: 0; --hero-drop: 0.08; }
+	.hero__service:where(.hero--layout-lift .hero__services > :nth-child(3)) { grid-area: 3 / 2; --hero-x: 0.6; --hero-from: 0.333; --hero-drop: 0.08; }
+	/* The tyre's name stands where its line comes down. */
+	.hero__service-copy:where(.hero--layout-lift .hero__figure ~ .hero__services > :nth-child(3) *) { margin-inline-start: calc(0.19 * var(--hero-car)); }
+	.hero__service:where(.hero--layout-lift .hero__services > :nth-child(5)) { grid-area: 3 / 3; --hero-x: 0.824; --hero-from: 0.75; --hero-drop: 0.18; }
+	.hero__service:where(.hero--layout-lift .hero__container:not(:has(> .hero__figure)) .hero__services > :nth-child(n)) { align-self: start; }
+	.hero__service:where(.hero--layout-lift .hero__container:not(:has(> .hero__figure)) .hero__services > :is(:nth-child(2), :nth-child(3), :nth-child(5))) { grid-row: 2; }
+	.hero__service:where(.hero--layout-lift .hero__figure ~ .hero__services > :is(:nth-child(2), :nth-child(3), :nth-child(5))) { align-self: start; padding-block: var(--so-space-2xs) 0; }
+	/* A line, and the dot it ends in, measured along the picture: how far across it stands and how far into the car it goes. */
+	:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service::before, :where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service::after { content: ''; position: absolute; pointer-events: none; inset-block-start: 100%; inset-inline-start: calc((var(--hero-x) - var(--hero-from)) * var(--hero-car)); }
+	:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service::before { width: 2px; height: calc(var(--hero-drop) * var(--hero-car)); background: currentColor; box-shadow: 0 0 0 1px color-mix(in srgb, var(--hero-ground) 55%, transparent); }
+	:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service::after { width: 0.875rem; height: 0.875rem; margin-block: calc(var(--hero-drop) * var(--hero-car)) 0; margin-inline: calc(1px - 0.4375rem) 0; border: 3px solid currentColor; border-radius: 50%; background: var(--hero-ground); }
+	:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service:where(:is(:nth-child(2), :nth-child(3), :nth-child(5)))::before { inset-block: auto 100%; }
+	:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service:where(:is(:nth-child(2), :nth-child(3), :nth-child(5)))::after { inset-block: auto 100%; margin-block: 0 calc(var(--hero-drop) * var(--hero-car)); }
+	/* The tyre's line turns the corner to reach the tread. */
+	:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(3))::before { width: calc(0.152 * var(--hero-car)); border-block-start: 2px solid currentColor; border-inline-start: 2px solid currentColor; background: none; box-shadow: none; }
+	:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(3))::after { margin-inline-start: calc(0.152 * var(--hero-car)); margin-block-end: calc(var(--hero-drop) * var(--hero-car) - 0.5rem); }
+	@media (max-width: 599.98px) {
+		.hero__services:where(.hero--layout-lift *) { margin-inline: calc(-1 * var(--hero-edge)); padding-inline: 0; }
+		.hero__service-note:where(.hero--layout-lift *) { display: none; }
+		:where(.hero--layout-lift .hero__service) :global(.hero__service-name) { font-size: clamp(0.76 * var(--so-text-body-size), 4cqi, var(--so-text-h3-size)); overflow-wrap: break-word; hyphens: auto; }
+	}
+	@media (max-width: 1023.98px) {
+		.hero__service:where(.hero--layout-lift .hero__services > *) { display: block; }
+		.hero__services:where(.hero--layout-lift *) { margin-inline: calc(-1 * var(--hero-edge)); padding-inline: 0; }
+		.hero__service:where(.hero--layout-lift .hero__services > *) { padding-inline: var(--so-space-2xs) 0; }
+		.hero__service:where(.hero--layout-lift .hero__services > :is(:nth-child(1), :nth-child(2))) { padding-inline-start: var(--so-container-gutter); }
+		.hero__container:where(.hero--layout-lift .hero__container) { grid-template-rows: auto auto; }
+		.hero__content:where(.hero--layout-lift *) { padding-block-end: var(--so-space-2xl); }
+	}
+	@media (min-width: 1024px) {
+		.hero__container:where(.hero--layout-lift .hero__container, .hero--layout-lift .hero__container:not(:has(> .hero__figure))) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto auto;
+			--hero-car: calc(0.86 * (min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter)) - 2 * var(--so-container-gutter)));
+		}
+		.hero__content:where(.hero--layout-lift *, .hero--layout-lift :not(:has(~ .hero__figure))) { position: relative; z-index: 1; grid-area: 1 / 1; max-width: none; grid-template-columns: minmax(0, 72fr) minmax(0, 28fr); gap: 0; column-gap: var(--so-space-lg); padding: var(--so-space-lg) 0 var(--so-space-sm); }
+		:where(.hero--layout-lift .hero__content) > .hero__eyebrow { grid-row: 1; grid-column: 1 / -1; align-self: start; }
+		.hero__heading:where(.hero--layout-lift *) { grid-row: 2 / span 2; grid-column: 1; font-size: min(calc(var(--so-text-display-size) * 1.2), 7.4 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); line-height: 0.96; }
+		.hero__lead:where(.hero--layout-lift *) { grid-row: 2; grid-column: 2; align-self: start; font-size: var(--so-text-body-size); }
+		.hero__actions:where(.hero--layout-lift *) { grid-row: 3; grid-column: 2; align-self: end; margin: 0; padding-block-start: var(--so-space-sm); }
+		:where(.hero--layout-lift .hero__actions) :global(.so-btn) { width: 100%; }
+		.hero__figure:where(.hero--layout-lift *) { inline-size: var(--hero-car); margin-inline: 0; aspect-ratio: 1536 / 573; }
+		.hero__services:where(.hero--layout-lift *, .hero--layout-lift :has(> :nth-child(5))) { grid-area: 2 / 1; inline-size: var(--hero-car); margin-inline: 0; padding-inline: 0; grid-template-columns: 33.3% 41.7% 25%; }
+		:where(.hero--layout-lift .hero__service) :global(.hero__service-name) { font-size: clamp(var(--so-text-body-size), 2.2cqi, 1.3 * var(--so-text-h3-size)); }
+	}
+	/*
+	 * One picture in columns: it runs the whole width of the screen, and each service has its own upright part of it,
+	 * named at the foot, so a picture made of as many strips (a garden in four seasons) is the choice itself. The names
+	 * stand on a fade of the job sheet's colour; on a phone they stand under their strip.
+	 */
+	.hero__figure:where(.hero--layout-columns *) { grid-row: 2; grid-column: 1; aspect-ratio: 3 / 2; }
+	.hero__services:where(.hero--layout-columns *) { position: relative; z-index: 1; grid-row: 2; grid-column: 1; margin-inline: calc(-1 * var(--hero-edge)); padding: 0; grid-template-columns: repeat(var(--hero-count), minmax(0, 1fr)); column-gap: 0; background: none; }
+	.hero__services:where(.hero--layout-columns .hero__container:not(:has(> .hero__figure)) > *) { background: var(--so-color-sheet, var(--so-color-surface)); }
+	.hero__service:where(.hero--layout-columns *, .hero--layout-columns :not(:first-child)) { grid-template-columns: minmax(0, 1fr); align-content: end; align-items: start; min-height: 0; margin: 0; padding: var(--so-space-sm); border: 0; }
+	.hero__service-copy:where(.hero--layout-columns *) { grid-template-columns: minmax(0, 1fr); }
+	.hero__service-copy:where(.hero--layout-columns *)::before { display: none; }
+	.hero__service-note:where(.hero--layout-columns *) { grid-column: 1; }
+	:where(.hero--layout-columns .hero__service) :global(.hero__service-arrow) { display: none; }
+	@media (max-width: 599.98px) {
+		.hero__service:where(.hero--layout-columns *) { align-content: start; padding-block: var(--so-space-sm); padding-inline: var(--so-space-xs) var(--so-space-2xs); background: var(--so-color-sheet, var(--so-color-surface)); }
+		.hero__service:where(.hero--layout-columns .hero__figure ~ .hero__services > *) { padding-block-start: calc(100cqi / 1.5 + var(--so-space-sm)); background: linear-gradient(transparent calc(100cqi / 1.5), var(--so-color-sheet, var(--so-color-surface)) 0); }
+		.hero__service:where(.hero--layout-columns .hero__service:not(:first-child)) { border-inline-start: 1px solid var(--hero-sheet-rule); }
+		.hero__service-note:where(.hero--layout-columns *) { display: none; }
+		:where(.hero--layout-columns .hero__service) :global(.hero__service-name) { font-size: var(--so-text-body-size); overflow-wrap: anywhere; }
+		/* More than four names need the room of a list under the picture. */
+		.hero__services:where(.hero--layout-columns :has(> :nth-child(5))) { grid-row: 3; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.hero__service:where(.hero--layout-columns :has(> :nth-child(5)) > *) { padding: var(--so-space-sm) var(--so-container-gutter); background: var(--so-color-sheet, var(--so-color-surface)); border-block-end: 1px solid var(--hero-sheet-rule); }
+	}
+	@media (min-width: 600px) {
+		.hero__service:where(.hero--layout-columns .hero__figure ~ .hero__services > *) { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--so-color-sheet, var(--so-color-surface)) 84%, transparent) 80%, var(--so-color-sheet, var(--so-color-surface))); }
+		.hero__service:where(.hero--layout-columns .hero__services > *) { padding: var(--so-space-md); }
+		.hero__service:where(.hero--layout-columns .hero__services > :first-child) { padding-inline-start: min(var(--hero-edge), 4rem); }
+		:where(.hero--layout-columns .hero__service) :global(.hero__service-name) { font-size: clamp(var(--so-text-h3-size), 2.6cqi, 1.7 * var(--so-text-h3-size)); }
+		:where(.hero--layout-columns .hero__services:has(> :nth-child(5))) :global(.hero__service-name) { font-size: var(--so-text-h3-size); }
+	}
+	@media (min-width: 1024px) {
+		.hero__container:where(.hero--layout-columns .hero__container) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(27rem, 1fr); }
+		.hero__container:where(.hero--layout-columns .hero__container:not(:has(> .hero__figure))) { grid-template-rows: auto auto; min-height: 0; }
+		.hero__content:where(.hero--layout-columns *, .hero--layout-columns :not(:has(~ .hero__figure))) { grid-row: 1; grid-column: 1; max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); column-gap: var(--so-space-2xl); row-gap: var(--so-space-sm); align-items: end; padding: var(--so-space-lg) 0; }
+		:where(.hero--layout-columns .hero__content) > * { grid-column: 1; }
+		:where(.hero--layout-columns .hero__content) > .hero__heading { grid-row: 2 / span 2; align-self: end; font-size: min(calc(var(--so-text-display-size) * 1.15), 7 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); line-height: 0.98; }
+		:where(.hero--layout-columns .hero__content) > .hero__eyebrow { grid-row: 1; }
+		:where(.hero--layout-columns .hero__content) > .hero__lead { grid-column: 2; grid-row: 2; align-self: end; }
+		:where(.hero--layout-columns .hero__content) > .hero__actions { grid-column: 2; grid-row: 3; margin: 0; }
+		.hero__figure:where(.hero--layout-columns *) { margin-inline: calc(-1 * var(--hero-edge)); aspect-ratio: auto; min-height: 24rem; }
+		.hero__services:where(.hero--layout-columns *, .hero--layout-columns :has(> :nth-child(5))) { grid-row: 2; grid-column: 1; grid-template-columns: repeat(var(--hero-count), minmax(0, 1fr)); }
+	}
+	@media (hover: hover) and (min-width: 600px) {
+		:where(.hero--layout-columns .hero__figure ~ .hero__services) > .hero__service:where(:has(a:hover)) { background: linear-gradient(transparent 40%, var(--so-color-sheet, var(--so-color-surface)) 82%); }
+	}
+
+	/* One pass across the pane. Keep the copy and the links in the cleared two thirds.
+	   The mask also keeps the type legible if the owner replaces the cut-out with a photo. */
+	.hero:where(.hero--layout-wipe) { position: relative; overflow: clip; }
+	.hero__container:where(.hero--layout-wipe *) {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto auto;
+		align-content: center;
+		padding-block: var(--so-space-2xl);
+	}
+	.hero__content:where(.hero--layout-wipe *) {
+		grid-area: auto / 1;
+		max-inline-size: none;
+		padding: 0;
+		container-type: inline-size;
+	}
+	/* Size the lettering against the cleared space. Beyond the site grid, the outer
+	   gutters keep growing but the words have little more room. */
+	.hero__heading:where(.hero--layout-wipe *) {
+		font-size: min(calc(1.7 * var(--so-text-display-size)), 15cqi);
+		line-height: 0.96;
+	}
+	.hero__lead:where(.hero--layout-wipe *) { text-wrap: balance; }
+	.hero__figure:where(.hero--layout-wipe *) {
+		position: absolute;
+		inset-block: -7% 0;
+		inset-inline: 0;
+		margin: 0;
+		background: none;
+		aspect-ratio: auto;
+		pointer-events: none;
+		/* Crop in the photograph's own direction, then mirror the whole pane. */
+		direction: ltr;
+	}
+	.hero__figure:where(.hero--layout-wipe :dir(rtl)) { scale: -1 1; }
+	:where(.hero--layout-wipe .hero__figure) :global(img) { object-fit: fill; }
+	.hero__services:where(.hero--layout-wipe *) {
+		grid-area: auto / 1;
+		grid-template-columns: minmax(0, 1fr);
+		margin: 0;
+		padding: 0;
+		background: none;
+		color: inherit;
+	}
+	.hero__services:where(.hero--layout-wipe .hero__content ~ *) { margin-block-start: var(--so-space-xl); }
+	.hero__service:where(.hero--layout-wipe *) {
+		align-items: center;
+		min-block-size: clamp(3.5rem, 4.5cqi, 5rem);
+		margin: 0;
+		padding: var(--so-space-xs) 0;
+		border: 0;
+		border-block-start: 1px solid color-mix(in srgb, currentColor 36%, transparent);
+	}
+	.hero__service-copy:where(.hero--layout-wipe *) { grid-template-columns: minmax(0, 1fr) fit-content(40%); align-items: center; }
+	.hero__service-copy:where(.hero--layout-wipe *)::before { display: none; }
+	:where(.hero--layout-wipe .hero__service) :global(.hero__service-name) {
+		display: flex;
+		align-items: center;
+		min-block-size: 2.75rem;
+		font-size: clamp(1.2 * var(--so-text-h3-size), 2.4cqi, 1.5 * var(--so-text-h3-size));
+	}
+	:where(.hero--layout-wipe .hero__service) :global(.hero__service-arrow) { inline-size: 1.6rem; block-size: 1.6rem; }
+
+	@media (min-width: 768px) {
+		.hero__container:where(.hero--layout-wipe :has(> .hero__figure)) {
+			padding-inline-end: calc(41cqi - var(--hero-edge) + var(--so-container-gutter));
+			--hero-clearance: max(var(--so-space-3xl), 6cqi);
+			padding-block: var(--hero-clearance);
+			min-block-size: max(min(50cqi, var(--so-container-content)), min(72cqi, var(--so-opening-height, 42.4375rem)));
+		}
+		/* Keep the blade at the same point on a taller pane by cropping through the handle.
+		   So the froth never meets the words, its two edges fade inside the padding. */
+		.hero__figure:where(.hero--layout-wipe *) {
+			container-type: size;
+			mask: linear-gradient(90deg, transparent 59%, currentColor 62%),
+				linear-gradient(currentColor 9%, transparent calc(6% + var(--hero-clearance)) calc(100% - var(--hero-clearance)), currentColor calc(100% - var(--hero-clearance) + var(--so-space-md)));
+		}
+		:where(.hero--layout-wipe .hero__figure) :global(img) {
+			--hero-pane: max(100cqi, 125cqb);
+			inline-size: var(--hero-pane);
+			margin-inline-start: calc((100cqi - var(--hero-pane)) * 0.65);
+		}
+		.hero__heading:where(.hero--layout-wipe:has(.hero__service:nth-child(5)) *) {
+			font-size: min(var(--so-text-display-size), 10cqi);
+		}
+	}
+	@media (max-width: 1023.98px) {
+		.hero__service-copy:where(.hero--layout-wipe *) { grid-template-columns: minmax(0, 1fr); }
+		.hero__service-note:where(.hero--layout-wipe *) { grid-column: 1; }
+		:where(.hero--layout-wipe .hero__service) :global(.hero__service-name) {
+			font-size: var(--so-text-h3-size);
+			padding-block: var(--so-space-xs);
+			margin-block: calc(-1 * var(--so-space-xs));
+		}
+	}
+	@media (max-width: 767.98px) {
+		/* On a narrow pane the blade pulls down, stopping just past the last link. */
+		.hero__container:where(.hero--layout-wipe :has(> .hero__figure)) {
+			padding-block: var(--so-space-xl) 64cqi;
+			padding-inline: 11cqi 13cqi;
+		}
+		.hero__heading:where(.hero--layout-wipe:has(.hero__service:nth-child(5)) *) { font-size: min(var(--so-text-display-size), 12.5cqi); }
+		.hero__figure:where(.hero--layout-wipe *) {
+			/* Crop the transparent margin above the foam, now at the end edge. */
+			--hero-blade: 107cqi;
+			inset-block: auto -1px;
+			inline-size: var(--hero-blade);
+			block-size: calc(1.5 * var(--hero-blade));
+			mask: linear-gradient(transparent, currentColor 12%) intersect,
+				linear-gradient(90deg, currentColor 7%, transparent 9% 89%, currentColor 90%),
+				linear-gradient(transparent 59%, currentColor 62%);
+		}
+		:where(.hero--layout-wipe .hero__figure) :global(:is(img, picture, .so-img--placeholder):where(:not(picture > img))) {
+			inline-size: calc(1.5 * var(--hero-blade));
+			block-size: var(--hero-blade);
+			inset: auto;
+			inset-inline-start: calc(-0.25 * var(--hero-blade));
+			inset-block-start: calc(0.25 * var(--hero-blade));
+			rotate: 90deg;
+		}
 	}
 	@media (forced-colors: active) { .hero__eyebrow::before, .hero__service-copy::before { background: Highlight; } }
 </style>

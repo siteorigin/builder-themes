@@ -78,22 +78,25 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
           inMenu: false
         },
         (b) => [
+          // The car is on the lift and every job is named at the part it is about.
           b.place('hero.split', {
-            eyebrow: 'Independent garage · Westside',
+            eyebrow: '',
             heading: 'Car servicing and repairs in Westside',
-            lead: 'Tell us the car and what it needs. We contact you to agree a day, look the car over and call you with the price.',
+            lead: 'What is the car doing? Tell us what you have noticed. We agree a day, look it over and ring you with the price.',
             primaryLabel: 'Request a booking',
             primaryLink: pageLink('contact'),
-            secondaryLabel: 'Location and hours',
-            secondaryLink: pageLink('location'),
-            image: sampleImage('westside-hero'),
+            secondaryLabel: '',
+            secondaryLink: NO_LINK,
+            image: sampleImage('westside-raised'),
             services: [
               { label: 'Servicing', note: 'Oil, filters and checks', link: entryLink('en_wwservice') },
               { label: 'Brakes', note: 'Pads, discs and fluid', link: entryLink('en_wwbrakes') },
               { label: 'Tyres', note: 'Fitting and punctures', link: entryLink('en_wwtyres') },
-              { label: 'Warning lights', note: 'Read, then checked by hand', link: entryLink('en_wwwarning') }
+              { label: 'Warning lights', note: 'Read, then checked by hand', link: entryLink('en_wwwarning') },
+              { label: 'Suspension', note: 'Knocks and uneven wear', link: entryLink('en_wwsuspension') },
+              { label: 'Electrics', note: 'Batteries, bulbs, odd faults', link: entryLink('en_wwbattery') }
             ]
-          }, { variant: { layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
+          }, { variant: { layout: 'lift' } }),
           b.place(
             'block.facts',
             {
@@ -108,19 +111,6 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             },
             { variant: { layout: 'grid' } }
           ),
-          b.place('features.grid', {
-            eyebrow: 'Services',
-            heading: 'What we work on',
-            lead: 'The jobs most cars need, without the jargon. We quote each one after we have seen the car. Services has more on each.',
-            items: [
-              card('wrench', 'Car servicing', 'Oil, filters and the checks a service covers, written up so you know what was done.', 'More on servicing', entryLink('en_wwservice')),
-              card('car', 'Brake repairs', 'Pads, discs and fluid, looked at first and replaced only if they need it.', 'More on brakes', entryLink('en_wwbrakes')),
-              card('settings', 'Suspension and steering', 'Knocks, pulling and uneven tyre wear, traced to the part that is causing them.', 'More on suspension', entryLink('en_wwsuspension')),
-              card('search', 'Warning lights and faults', 'We read what the car reports, then check it by hand before we suggest a repair.', 'More on warning lights', entryLink('en_wwwarning')),
-              card('life-buoy', 'Tyres and wheels', 'Fitting, balancing and puncture repairs, and a look at wear while the wheel is off.', 'More on tyres', entryLink('en_wwtyres')),
-              card('battery-charging', 'Batteries and electrics', 'Battery tests and replacements, bulbs, and faults that come and go.', 'More on electrics', entryLink('en_wwbattery'))
-            ]
-          }),
           b.place(
             'content.media',
             {
@@ -136,27 +126,10 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             },
             { variant: { tone: 'muted', layout: 'media-end' } }
           ),
-          b.place(
-            'content.steps',
-            {
-              eyebrow: 'Booking a visit',
-              heading: 'How a booking request works',
-              lead: 'Sending the form asks for a time. It does not reserve one.',
-              steps: [
-                step('send', 'Send a request', 'Tell us the car, what it needs and the day you would prefer.'),
-                step('phone-call', 'We contact you', 'We reply to agree a day. Your booking is confirmed when we do.'),
-                step('key', 'Bring the car in', 'Drop it in during opening hours, or leave the keys in the drop box.'),
-                step('clipboard-check', 'Approve the work', 'We tell you what we found and what it costs before we go ahead.')
-              ],
-              actionLabel: '',
-              actionLink: pageLink('contact')
-            },
-            { variant: { tone: 'inverse' } }
-          ),
           b.place('cta.banner', {
-            eyebrow: 'Booking',
+            eyebrow: '',
             heading: 'Ask for a time for your car',
-            lead: 'Send the car and the job. We contact you to agree a day.',
+            lead: 'The form asks for a time, it does not reserve one. We ring to agree the day, and nothing gets done until you have heard the price.',
             primaryLabel: 'Request a booking',
             primaryLink: pageLink('contact'),
             secondaryLabel: 'Call ' + PHONE,

@@ -120,7 +120,7 @@
 		"image": {
 			"type": "image",
 			"label": "Image",
-			"description": "In Services in pictures this shows on phones and tablets only; on wide screens each service’s own picture is used.",
+			"description": "Window wipe takes a wide cut-out with a clear path from the start edge to a squeegee two thirds across. Services in pictures uses this image on phones and tablets and each service’s picture on wide screens.",
 			"default": {
 				"assetId": null,
 				"alt": ""
@@ -386,7 +386,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest. Not used by Centred, photo under or by Services in pictures.",
+					"description": "How many of twelve columns the copy takes beside the picture on desktop. The picture takes the rest. The split has no effect on Window wipe, Services in pictures or Centred, photo under.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -624,6 +624,18 @@
 				},
 				"portrait": {
 					"label": "Large cut-out portrait"
+				},
+				"breakers": {
+					"label": "Fuse board of services"
+				},
+				"lift": {
+					"label": "Car on the lift, lines to services"
+				},
+				"columns": {
+					"label": "Wide photo in columns, one for each service"
+				},
+				"wipe": {
+					"label": "Window wipe"
 				}
 			}
 		}

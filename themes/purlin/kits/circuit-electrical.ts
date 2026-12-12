@@ -37,6 +37,27 @@ const PLACES = [
   { name: 'Marlow', note: 'The newer estates and the small business park.' }
 ];
 
+/** A row of the circuit chart on the home page: the circuit, what we do with it, when to ask. */
+const circuit = (id: string, name: string, work: string, when: string) => ({
+  id,
+  cells: { col_circuit: [{ text: name }], col_work: [{ text: work }], col_when: [{ text: when }] }
+});
+const CIRCUIT_CHART = {
+  columns: [
+    { id: 'col_circuit', label: 'Circuit' },
+    { id: 'col_work', label: 'What we do' },
+    { id: 'col_when', label: 'Ask us when' }
+  ],
+  rows: [
+    circuit('row_board', 'The board itself', 'Replace a fuse board, or rewire a room or a whole house.', 'It still has fuse wire, or it has run out of ways.'),
+    circuit('row_lights', 'Lights', 'Downlights, pendants and outdoor lighting, fitted and wired.', 'They flicker, or they are in the wrong place.'),
+    circuit('row_sockets', 'Sockets', 'New sockets, on circuits that can carry the load.', 'You are living off extension leads.'),
+    circuit('row_faults', 'Faults', 'Trace the cause and repair it.', 'Something trips, or a socket is dead.'),
+    circuit('row_shop', 'Shops and offices', 'Sockets, data points and lighting laid out around how the space is used.', 'You are fitting out or moving in.'),
+    circuit('row_test', 'Testing', 'Check an installation and report what needs attention.', 'You do not know how old the wiring is.')
+  ]
+};
+
 export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
   {
     id: 'circuit-electrical',
@@ -48,40 +69,33 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
     siteDescription: '{siteName}: electrical work for homes and businesses in Fernhill, Ashgrove, Riverside and Marlow.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Electrical work for homes and businesses in Fernhill, Ashgrove, Riverside and Marlow.' }, (b) => [
+        // The open fuse board is the way in: one switch for each common job, and the main switch asks for the quote.
         b.place('hero.split', {
-          eyebrow: 'Electrical work · Fernhill',
-          heading: 'Electricians for Fernhill homes and businesses',
-          lead: 'Fault finding, lighting, sockets and full rewires in Fernhill, Ashgrove, Riverside and Marlow.',
+          eyebrow: '',
+          heading: 'Electricians for Fernhill homes and shops',
+          lead: 'Something has stopped working, or you want something wired in. Find it on the board.',
           primaryLabel: 'Request a quote',
           primaryLink: pageLink('contact'),
-          secondaryLabel: `Call ${PHONE}`,
-          secondaryLink: TEL,
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
           image: sampleImage('circuit-hero'),
           services: [
-            { label: 'Fault finding', note: 'Tripping circuits, dead sockets', link: pageLink('contact') },
+            { label: 'Fault finding', note: 'Trips, flickers, dead sockets', link: pageLink('contact') },
             { label: 'Consumer units', note: 'Replaced, tested, labelled', link: entryLink('en_ceunit') },
             { label: 'Garden lighting', note: 'Paths, walls and patios', link: entryLink('en_cegarden') },
-            { label: 'Shops and offices', note: 'Fit-out wiring and data', link: pageLink('commercial') }
+            { label: 'Shops and offices', note: 'Power, data and lighting', link: pageLink('commercial') }
           ]
-        }, { variant: { layout: 'selector' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
-        b.place('blog.posts', { eyebrow: 'Example work', heading: 'Projects like yours', lead: '', collection: PROJECTS, count: 3, showDate: false, showAuthor: false, showCategories: true, showExcerpt: true, showReadMore: true, readMoreLabel: 'Read about the project' }),
-        b.place(
-          'features.grid',
-          {
-            eyebrow: 'What we do',
-            heading: 'Common electrical jobs',
-            lead: '',
-            items: [
-              { icon: 'zap', title: 'Consumer units and rewires', description: 'Replace the fuse board, or rewire a room or a whole house.', linkLabel: '', link: NO_LINK },
-              { icon: 'lightbulb', title: 'Lighting', description: 'Downlights, pendants and outdoor lighting, fitted and wired.', linkLabel: '', link: NO_LINK },
-              { icon: 'plug', title: 'Sockets and extra circuits', description: 'More sockets where you need them, on circuits that can carry the load.', linkLabel: '', link: NO_LINK },
-              { icon: 'search', title: 'Fault finding and repairs', description: 'Tripping circuits, dead sockets and lights that flicker.', linkLabel: '', link: NO_LINK },
-              { icon: 'building', title: 'Office and shop wiring', description: 'Sockets, data points and lighting laid out around how the space is used.', linkLabel: '', link: NO_LINK },
-              { icon: 'clipboard-check', title: 'Inspection and testing', description: 'Check an installation and report what needs attention.', linkLabel: '', link: NO_LINK }
-            ]
-          },
-          { variant: { tone: 'inverse' } }
-        ),
+        }, { variant: { layout: 'breakers' }, overrides: { media: { base: { objectPosition: '50% 38%' } } } }),
+        b.place('blog.posts', { eyebrow: '', heading: 'Switched on lately', lead: '', collection: PROJECTS, count: 3, showDate: false, showAuthor: false, showCategories: true, showExcerpt: true, showReadMore: true, readMoreLabel: 'Read about the project' }),
+        // The chart inside the lid: each kind of circuit, what it feeds and when to ask about it.
+        b.place('data.table', {
+          eyebrow: '',
+          heading: 'What each switch is for',
+          lead: 'Every board we leave has a chart inside the lid. This is ours.',
+          caption: 'The electrical jobs we take on',
+          table: CIRCUIT_CHART,
+          rowHeaders: true
+        }, { variant: { tone: 'inverse' } }),
         areasStrip(b, {
           intro: { eyebrow: 'Where we work', heading: 'Four areas around Fernhill', lead: 'Homes and businesses in each of them.' },
           areas: PLACES,

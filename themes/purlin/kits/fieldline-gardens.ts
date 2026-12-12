@@ -59,22 +59,23 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} designs, builds and looks after gardens in Meadowvale, Corbin Heath, Alder Bank and Southfield.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: garden design, building and upkeep in Meadowvale, Corbin Heath, Alder Bank and Southfield.', inMenu: false }, (b) => [
+        // One garden through the year, left to right from winter: each season opens the work that belongs to it.
         b.place('hero.split', {
           eyebrow: '',
           heading: 'Gardens built and kept in Meadowvale',
-          lead: 'We design and build patios, walls, lawns and planting, then look after them through the year.',
+          lead: 'One garden, all year. Pick the season you are in, or the job you have in mind.',
           primaryLabel: 'Request a site visit',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'Garden maintenance',
-          secondaryLink: pageLink('maintenance'),
-          image: sampleImage('fieldline-hero'),
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          image: sampleImage('fieldline-seasons'),
           services: [
-            { label: 'Patios and walls', note: '', link: entryLink('en_fgpatio') },
-            { label: 'Lawns', note: '', link: entryLink('en_fglawn') },
-            { label: 'Planting', note: '', link: entryLink('en_fgborder') },
-            { label: 'Upkeep', note: '', link: pageLink('maintenance') }
+            { label: 'Upkeep', note: 'Winter. Hedges cut back while nothing is nesting in them.', link: pageLink('maintenance') },
+            { label: 'Lawns', note: 'Spring. Scarified, fed, and cut high the first time.', link: entryLink('en_fglawn') },
+            { label: 'Planting', note: 'Summer. Borders at their best, and the gaps in them plain to see.', link: entryLink('en_fgborder') },
+            { label: 'Patios and walls', note: 'Autumn. Built while the ground is still dry and workable.', link: entryLink('en_fgpatio') }
           ]
-        }, { variant: { layout: 'photo-first' } }),
+        }, { variant: { layout: 'columns' } }),
         b.place('blog.posts', { collection: PROJECTS, eyebrow: 'Example work', heading: 'A garden like yours', lead: '', count: 1, columns: '2', imageShape: '3/2', showDate: false, showAuthor: false, showCategories: true, showReadMore: true, readMoreLabel: 'See the garden' }, { variant: { layout: 'featured' } }),
         b.place('content.routes', {
           eyebrow: 'Two ways we work',

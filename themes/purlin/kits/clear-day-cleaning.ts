@@ -52,38 +52,46 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: home and workplace cleaning in Brightwater, Old Mill, Cranmore and Seaview.', inMenu: false }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'One-off and regular cleans',
-          heading: 'Home and workplace cleaning in Brightwater',
-          lead: 'One-off, regular or deep cleans, with a written list of what each one covers.',
+          eyebrow: 'Cleaning in Brightwater',
+          heading: 'One clean sweep',
+          lead: 'A written checklist for every home and workplace we clean.',
           primaryLabel: 'Get a cleaning quote',
           primaryLink: pageLink('contact'),
-          secondaryLabel: '',
-          image: sampleImage('clearday-hero'),
+          image: sampleImage('clearday-wipe'),
           services: [
             { label: 'Home cleaning', note: 'Houses and flats', link: pageLink('home-cleaning') },
             { label: 'Commercial cleaning', note: 'Offices, shops and studios', link: pageLink('commercial-cleaning') },
             { label: 'Cleaning options', note: 'One-off, regular or deep', link: pageLink('service-options') }
           ]
-        }, { variant: { layout: 'framed' }, overrides: { container: { base: { 'var:copyShare': 5 } }, media: { tablet: { objectPosition: '50% 18%' }, phone: { objectPosition: '50% 18%' } } } }),
-        b.place('content.media', {
-          eyebrow: 'What is included',
+        }, { variant: { layout: 'wipe' } }),
+        b.place('content.routes', {
+          eyebrow: 'On the list',
           heading: 'A clean you can check',
-          body: ['Every clean follows a written list. It is yours to check off when you come home.'],
-          points: points('Kitchen: worktops, hob, sink, outside of appliances', 'Bathroom: basin, bath or shower, toilet, mirror', 'Floors vacuumed and mopped throughout', 'Dusting of reachable surfaces'),
-          image: sampleImage('clearday-kitchen'),
-          actionLabel: 'See all the lists',
-          actionLink: pageLink('service-options'),
-          linkLabel: '',
-          link: NO_LINK
-        }, { variant: { layout: 'media-end' } }),
+          lead: 'We agree the list with you. Tell us what to add or leave off.',
+          signsLabel: '',
+          startLabel: '',
+          jumpLinks: false,
+          routes: [
+            {
+              tag: '', title: 'At home', summary: '',
+              signs: signs('Wipe worktops, hob, sink and appliance fronts', 'Clean the bath or shower, basin, toilet and mirror', 'Dust surfaces within reach', 'Vacuum and mop the floors', 'Empty the bins'),
+              start: '', linkLabel: 'See the home list', link: pageLink('home-cleaning'), note: ''
+            },
+            {
+              tag: '', title: 'At work', summary: '',
+              signs: signs('Wipe desks and shared surfaces', 'Clean the kitchen', 'Clean toilets and restock with your supplies', 'Vacuum and mop the floors', 'Empty the bins'),
+              start: '', linkLabel: 'See the workplace list', link: pageLink('commercial-cleaning'), note: ''
+            }
+          ]
+        }, { variant: { layout: 'panels', emphasis: 'equal' } }),
         b.place('features.grid', {
-          eyebrow: 'How often',
-          heading: 'Once, every week or top to bottom',
-          lead: 'The same written list each time. We quote for your property after you send the details.',
+          eyebrow: 'Cleaning options',
+          heading: 'Which clean fits?',
+          lead: '',
           items: [
-            { icon: 'sparkles', title: 'One-off clean', description: 'The standard list, for one visit.', linkLabel: '', link: { type: 'none', target: '' } },
-            { icon: 'calendar', title: 'Regular clean', description: 'Weekly, every two weeks or monthly, on a set day.', linkLabel: '', link: { type: 'none', target: '' } },
-            { icon: 'clipboard-list', title: 'Deep clean', description: 'The standard list plus oven, grout, skirting and window sills.', linkLabel: '', link: { type: 'none', target: '' } }
+            { icon: 'clock', title: 'One-off clean', description: 'We work through your list in one visit.', linkLabel: '', link: { type: 'none', target: '' } },
+            { icon: 'calendar', title: 'Regular clean', description: 'Pick a set day each week, fortnight or month.', linkLabel: '', link: { type: 'none', target: '' } },
+            { icon: 'clipboard-list', title: 'Deep clean', description: 'We do the usual jobs, then tackle the oven, grout, skirting boards and window sills.', linkLabel: '', link: { type: 'none', target: '' } }
           ]
         }, { variant: { tone: 'muted' } }),
         b.place('faq.list', {
@@ -94,14 +102,14 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
             { question: 'Do I need to be home during a clean?', answer: 'No. Tell us how to get in and where to leave things.' },
             { question: 'Do you bring your own supplies?', answer: 'Yes. If you want us to use a product of yours, say so in your request.' },
             { question: 'How is a quote worked out?', answer: 'From the property type, its size, how often you want a clean and the area. We ask if we need more.' },
-            { question: 'What if something is missed?', answer: 'Tell us what was missed and where, and we will talk it through with you.' },
+            { question: 'What if something is missed?', answer: 'Call us with your list handy. Tell us what we missed and in which room.' },
             { question: 'Can I change or stop a regular clean?', answer: 'Yes. Tell us before the next visit and we will adjust it.' }
           ]
         }, { variant: { tone: 'default' } }),
         b.place('cta.banner', {
           eyebrow: 'Next step',
           heading: 'Tell us about the property',
-          lead: 'Send the type, rough size and how often, and we will quote for it.',
+          lead: 'Tell us how big it is and how often you’d like us to come. We’ll send a quote.',
           primaryLabel: 'Get a cleaning quote',
           primaryLink: pageLink('contact'),
           secondaryLabel: `Call ${PHONE}`,
