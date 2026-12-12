@@ -90,6 +90,9 @@ describe("Foundation's content", () => {
       ['model', 'Card model', 'A hand setting a tiny stool into a card model of a kitchen with a green island', 'CC0-1.0'],
       ['midday', 'Garden room at noon', 'A low plaster bench under an arched window, with a sharp patch of sun on the floor', 'CC0-1.0'],
       ['team', 'Three at the table', 'Three designers at a messy oak table, working on a card model of a kitchen', 'CC0-1.0'],
+      ['hours', 'One room, four hours', 'One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp', 'CC0-1.0'],
+      ['green-door', 'Green door in the rain', 'A dark green shopfront on a wet morning, its door half open and its windows lit', 'CC0-1.0'],
+      ['bring', 'Things to bring', 'A floor plan drawn on a napkin, four instant photographs and an old brass lamp on an oak table', 'CC0-1.0'],
       ['person-1', 'Portrait 1', 'Portrait of Hannah Wells', 'CC0-1.0'],
       ['person-2', 'Portrait 2', 'Portrait of Marcus Lee', 'CC0-1.0'],
       ['person-3', 'Portrait 3', 'Portrait of Sofia Alvarez', 'CC0-1.0']
@@ -189,7 +192,7 @@ describe('the Business kit', () => {
     const ids = (pageId: string) => sections(pageId).map((n) => n.definitionId.replace(/^foundation\./, ''));
     expect(ids(home.id)).toEqual(['hero.split', 'hero.split', 'media.gallery', 'pricing.menu', 'cta.banner']);
     expect(ids(about.id)).toEqual(['hero.split', 'content.steps', 'hero.screenshot', 'team.grid', 'cta.banner']);
-    expect(ids(contact.id)).toEqual(['hero.split', 'contact.details', 'faq.list']);
+    expect(ids(contact.id)).toEqual(['hero.screenshot', 'contact.details', 'hero.screenshot', 'features.grid', 'faq.list']);
 
     const [hero, model, gallery, prices, cta] = sections(home.id);
     expect(hero.props).toMatchObject({
@@ -237,9 +240,16 @@ describe('the Business kit', () => {
       ['Sofia Alvarez', 'Interior designer', null]
     ]);
     expect(invitation.props).toMatchObject({ primaryLabel: 'Arrange a call', primaryLink: { type: 'page', target: contact.id }, secondaryLabel: '' });
-    const visit = sections(contact.id)[0];
-    expect(visit.props).toMatchObject({ eyebrow: 'Visit or call', heading: 'Look for the green door', primaryLink: { type: 'tel', target: '+15550134' }, secondaryLink: { type: 'email', target: 'hello@example.com' } });
-    expect((visit.props.image as ImageValue).assetId).toBe(picture('shopfront'));
+    // Contact is the shop itself: its name for the door across the front, and how to reach it on the same paint.
+    const [visit, plate] = sections(contact.id);
+    expect(visit.props).toMatchObject({ heading: 'Look for the green door' });
+    expect((visit.props.image as ImageValue).assetId).toBe(picture('green-door'));
+    expect((plate.props.items as Array<{ value: string; link: unknown }>).map((i) => [i.value, i.link])).toEqual([
+      ['12 Harbor Lane, Millbrook', { type: 'none', target: '' }],
+      ['Monday to Friday, 9am to 5pm', { type: 'none', target: '' }],
+      ['+1 555 0134', { type: 'tel', target: '+15550134' }],
+      ['hello@example.com', { type: 'email', target: 'hello@example.com' }]
+    ]);
 
     const header = Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;
     expect(header.props).toMatchObject({ siteName: 'Harbor Studio', ctaLabel: 'Get in touch', ctaLink: { type: 'page', target: contact.id } });

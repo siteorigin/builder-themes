@@ -4,6 +4,8 @@
  */
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
+import type { InstanceNode, ResponsiveStyles } from '@shared/types';
+import type { ContentBuilder } from '@catalogue/content-dsl';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import { REVIEWS } from '../layouts';
 import { OPEN_FACTS, OPEN_FORM } from '../layouts/parts';
@@ -12,6 +14,51 @@ import { OPEN_FACTS, OPEN_FORM } from '../layouts/parts';
 const OPEN_INVITATION = {
   root: { base: { paddingBlock: tok('space.3xl'), background: tok('color.background') } },
   panel: { base: { layout: 'stack', align: 'start', customCss: 'flex-wrap: nowrap', gap: tok('space.lg'), background: 'transparent', border: '0px solid transparent', radius: '0px', paddingBlock: '0px', paddingInline: '0px' } }
+};
+
+/** A picture the width of the window with nothing round it, close under its words. */
+const EDGE_TO_EDGE = {
+  root: { base: { paddingInline: '0px', paddingBlockEnd: '0px' } },
+  container: { base: { maxWidth: 'none', rowGap: '0px' } },
+  heading: { base: { textStyle: tok('text.h1'), maxWidth: 'none' } },
+  content: { base: { 'var:split': 8, paddingBlockEnd: tok('space.xl'), maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', paddingInline: tok('container.gutter') } },
+  frame: { base: { border: '0px solid transparent', radius: '0px', shadow: 'none' } },
+  media: { base: { aspectRatio: '5/2' }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '2/1' } }
+};
+
+/** The light of each strip carried down into its column: the ground, and the ink that reads on it. */
+const HOURS: Record<string, [ground: string, ink: string]> = {
+  dawn: ['color.surface-alt', 'color.text'],
+  noon: ['color.on-inverse', 'color.inverse'],
+  four: ['color.accent', 'color.inverse'],
+  dark: ['color.inverse', 'color.on-inverse']
+};
+const hourStyles = (style: (hour: [string, string]) => ResponsiveStyles) => ({ list: 'items', items: Object.fromEntries(Object.entries(HOURS).map(([id, hour]) => [id, style(hour)])) });
+
+/** Four columns as wide as the picture's four strips, each on the light of its own hour; on a phone, four bands down the page. */
+const UNDER_THE_STRIPS = {
+  root: { base: { paddingBlock: '0px', paddingInline: '0px' } },
+  container: { base: { maxWidth: 'none' } },
+  grid: { base: { gridTemplate: 'repeat(4, minmax(0, 1fr))', gap: '0px' }, phone: { gridTemplate: 'minmax(0, 1fr)' } },
+  card: {
+    base: { borderBlockStart: '0px solid transparent', paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') },
+    tablet: { paddingInline: tok('space.md'), paddingBlock: tok('space.lg') },
+    phone: { customCss: 'column-gap: 0', paddingInline: tok('container.gutter'), paddingBlock: tok('space.lg') }
+  },
+  // The strip of the picture over each column is its sign, so it needs no icon.
+  cardIcon: { base: { hidden: true } },
+  cardTitle: { base: { textStyle: tok('text.h2'), customCss: 'font-size: clamp(1.5rem, 2.9vw, 3.25rem)' }, tablet: { textStyle: tok('text.h3') }, phone: { textStyle: tok('text.h2'), customCss: 'font-size: var(--so-text-h2-size)' } }
+};
+
+/** The fields as sheets of pale paper on the dark page, the lightest thing beside the lit door. */
+const WRITING_PAPER = { base: { background: tok('color.on-inverse'), color: tok('color.inverse') } };
+
+const lit = (b: ContentBuilder, id: string) => {
+  (b.nodes[id] as InstanceNode).itemOverrides = {
+    card: hourStyles(([ground, ink]) => ({ base: { background: tok(ground), color: tok(ink) } })),
+    cardText: hourStyles(([, ink]) => ({ base: { color: tok(ink) } }))
+  };
+  return id;
 };
 
 export const STUDIO_KIT: SiteKit = siteKit(
@@ -104,26 +151,28 @@ export const STUDIO_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Show us your room', lead: 'Tell us where it is and when you use it. We reply within two working days.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' }, overrides: OPEN_INVITATION })
       ]),
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How {siteName} takes a project from the first conversation to handover.' }, (b) => [
-        // The judgement somebody pays for: cloth and timber compared by hand. Then the four stages, each named by its time.
-        b.place('hero.split', {
+        // One room, one day: four strips of the same photograph from first light to after dark, edge to edge, and each
+        // stage of the work standing under the hour it is named for.
+        b.place('hero.screenshot', {
           eyebrow: '',
           heading: 'We begin with the clock',
-          lead: 'North light turns this green gray by four. So we choose nothing until we know when you will be in the room.',
-          primaryLabel: 'Book a home visit',
-          primaryLink: pageLink('contact'),
+          lead: 'North light turns a green wall gray by four. So we choose nothing until we know when you will be in the room.',
+          primaryLabel: '',
           secondaryLabel: '',
-          image: sampleImage('samples')
-        }, { overrides: { heading: { base: { textStyle: tok('text.h1') } }, figure: { base: { aspectRatio: '5/4' } } } }),
-        b.place('content.steps', {
+          image: sampleImage('hours'),
+          caption: ''
+        }, { variant: { frame: 'plain' }, overrides: EDGE_TO_EDGE }),
+        lit(b, b.place('features.grid', {
           eyebrow: '',
-          heading: 'Four stages, each with its own hour',
-          lead: 'Every stage has a fixed fee, agreed before it starts. The first call is free.',
-          steps: [
-            { icon: 'clock', title: 'The first fifteen minutes', description: 'On a short call you tell us which room matters most, and when you are usually in it. That hour becomes the brief.' },
-            { icon: 'sun', title: 'At your hour', description: 'We visit at that time of day, measure everything, and mark on the floor where the light lands and where it gives out.' },
-            { icon: 'palette', title: 'A week in your light', description: 'Plans come with timber, cloth and paint to leave in the room. You live with them, and we redraw whatever is wrong.' },
-            { icon: 'lamp', title: 'After dark', description: 'Once the trades have gone we come back in the evening, set every lamp with you and list anything still to put right.' }
-          ], actionLabel: '' }, { variant: { layout: 'split', tone: 'muted' } }),
+          heading: '',
+          lead: '',
+          items: [
+            { id: 'dawn', icon: 'phone', title: 'First light', description: 'The first call. Fifteen minutes, free. You say which room matters most and when you are usually in it.', linkLabel: '' },
+            { id: 'noon', icon: 'ruler', title: 'Noon', description: 'The visit. Two hours, $350. We measure everything, and mark on the floor where the light lands and where it gives out.', linkLabel: '' },
+            { id: 'four', icon: 'palette', title: 'Four o’clock', description: 'A week of samples. Timber, cloth and paint stay in the room with you. We redraw whatever looks wrong by then.', linkLabel: '' },
+            { id: 'dark', icon: 'lamp', title: 'After dark', description: 'The last evening. Once the trades have gone we come back, set every lamp with you and list what is still to put right.', linkLabel: '' }
+          ]
+        }, { id: 'hours', variant: { layout: 'four-columns' }, overrides: UNDER_THE_STRIPS })),
         b.place('content.steps-media', { eyebrow: '', heading: 'Things to hold along the way', lead: 'One stage ends with a plan to mark up, the last with a walk through every room.', steps: [REVIEWS[0], { ...REVIEWS[2], image: sampleImage('dining-dusk') }] }),
         b.place('cta.banner', { eyebrow: '', heading: 'Start with two hours at your table', lead: 'The first visit is a fixed $350, and the notes are yours to keep.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' } })
       ]),
@@ -189,11 +238,11 @@ export const STUDIO_KIT: SiteKit = siteKit(
                 submitLabel: 'Send message',
                 endpoint: '',
                 accessKey: ''
-              }, { overrides: OPEN_FORM })
+              }, { overrides: { ...OPEN_FORM, field: WRITING_PAPER } })
             ]
           },
           overrides: {
-            container: { base: { 'var:primaryShare': 5, columnGap: tok('space.2xl') } },
+            container: { base: { 'var:primaryShare': 6, columnGap: tok('space.2xl') } },
             primary: { base: { gap: tok('space.lg') } }
           }
         }),

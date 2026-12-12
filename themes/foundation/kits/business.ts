@@ -17,6 +17,9 @@ const KEYLINE = `10px solid var(--so-color-background)`;
 /** On a phone and a tablet the model keeps to the start of the page and climbs into the picture above it. */
 const STACKED_MODEL = { aspectRatio: '4/3', width: '82%', alignSelf: 'start', marginBlockStart: 'calc(-1 * var(--hero-room) - var(--hero-after-picture, 0) * clamp(4.5rem, 18vw, 9rem))', marginInlineStart: 'calc(-1 * var(--hero-bleed))', marginInlineEnd: '0px' };
 
+/** On a phone the model climbs higher, so the room and the model of it are both whole on the first screen. */
+const PHONE_MODEL = { ...STACKED_MODEL, width: '78%', marginBlockStart: 'calc(-1 * var(--hero-room) - var(--hero-after-picture, 0) * 24vw)' };
+
 /** The price list set large, as a shop window would letter it: the name and the price in the display face. */
 const PRICE_LEDGER = {
   name: { base: { textStyle: tok('text.h2'), customCss: 'font-size: calc(var(--so-text-h2-size) * 0.72)' }, phone: { textStyle: tok('text.h3'), customCss: 'font-size: var(--so-text-h3-size)' } },
@@ -34,6 +37,42 @@ const closing = (b: ContentBuilder, heading: string, lead: string, label: string
       lead: { base: { color: tok('color.text') } }
     }
   });
+
+/** A painted shopfront: the words across its sign board as large as the board is wide, and the front itself edge to edge under them. */
+const SHOPFRONT = {
+  root: { base: { paddingInline: '0px', paddingBlockStart: tok('space.xl'), paddingBlockEnd: '0px' }, phone: { paddingBlockStart: tok('space.lg') } },
+  container: { base: { maxWidth: 'none', rowGap: '0px' } },
+  content: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.lg') } },
+  heading: { base: { maxWidth: 'none', customCss: 'font-size: min(10vw, 14rem); line-height: 1' }, phone: { customCss: 'font-size: 17vw; line-height: 0.95' } },
+  frame: { base: { border: '0px solid transparent', radius: '0px', shadow: 'none', background: 'transparent' } },
+  media: { base: { aspectRatio: '5/2' }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '4/5' } }
+};
+
+/** The table as wide as the window, close under its words. */
+const TABLETOP = {
+  root: { base: { paddingInline: '0px', paddingBlockStart: tok('space.3xl'), paddingBlockEnd: '0px' }, phone: { paddingBlockStart: tok('space.2xl') } },
+  container: { base: { maxWidth: 'none', rowGap: '0px' } },
+  content: { base: { paddingBlockEnd: tok('space.xl'), maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', paddingInline: tok('container.gutter') } },
+  heading: { base: { maxWidth: 'none' } },
+  frame: SHOPFRONT.frame,
+  media: { base: { aspectRatio: '2/1', objectPosition: '50% 30%' }, phone: { aspectRatio: '3/2' } }
+};
+
+/** Three columns as wide as the table's three groups of things, on the surround's color. */
+const UNDER_THE_THINGS = {
+  root: { base: { paddingBlock: tok('space.xl'), paddingInline: '0px', background: tok('color.mat-soft') } },
+  container: { base: { maxWidth: 'none' } },
+  grid: { base: { gridTemplate: 'repeat(3, minmax(0, 1fr))', gap: '0px' }, phone: { gridTemplate: 'minmax(0, 1fr)' } },
+  card: { base: { border: '0px solid transparent', paddingBlock: tok('space.md'), paddingInline: '4.5vw' }, tablet: { paddingInline: tok('space.md') }, phone: { paddingInline: tok('container.gutter') } },
+  cardText: { base: { color: tok('color.text') } }
+};
+
+/** The four lines by the door, side by side on the same paint. */
+const DOOR_PLATE = {
+  root: { base: { paddingBlock: tok('space.lg') } },
+  list: { base: { gridTemplate: 'repeat(4, minmax(0, auto))', justifyContent: 'space-between' }, tablet: { gridTemplate: 'repeat(2, minmax(0, 1fr))' }, phone: { gridTemplate: 'minmax(0, 1fr)' } },
+  method: { base: { border: '0px solid transparent', paddingBlock: tok('space.md') } }
+};
 
 export const BUSINESS_KIT: SiteKit = siteKit(
   {
@@ -58,7 +97,9 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           image: sampleImage('green-kitchen')
         }, {
           overrides: {
-            container: { base: { 'var:copyShare': 4 } },
+            root: { phone: { paddingBlockStart: tok('space.md') } },
+            container: { base: { 'var:copyShare': 4 }, phone: { rowGap: tok('space.md') } },
+            figure: { phone: { aspectRatio: '4/3' } },
             content: { base: { align: 'start', alignSelf: 'start', paddingBlockStart: tok('space.xl'), paddingBlockEnd: `calc(var(--hero-room) - var(--hero-pictured, 0) * var(--hero-before-picture, 0) * (var(--hero-room) - ${LIFT} - 1.25rem))` }, tablet: { paddingBlockStart: '0px', paddingBlockEnd: '0px' }, phone: { paddingBlockStart: '0px', paddingBlockEnd: '0px' } },
             heading: { base: { textStyle: tok('text.h1') } },
             actions: { base: { marginBlockStart: tok('space.xs') } },
@@ -83,7 +124,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
               phone: { paddingBlock: '0px', customCss: 'display: flex' }
             },
             heading: { base: { textStyle: tok('text.h2') } },
-            figure: { base: { width: 'calc(43% + var(--hero-bleed))', aspectRatio: '3/2', minHeight: '0px', alignSelf: 'start', marginBlockStart: `calc(-1 * var(--hero-after-picture, 0) * ${LIFT})`, marginInlineStart: 'calc(-1 * var(--hero-bleed))', marginInlineEnd: '0px', borderBlockStart: KEYLINE, borderInlineEnd: KEYLINE }, tablet: STACKED_MODEL, phone: STACKED_MODEL }
+            figure: { base: { width: 'calc(43% + var(--hero-bleed))', aspectRatio: '3/2', minHeight: '0px', alignSelf: 'start', marginBlockStart: `calc(-1 * var(--hero-after-picture, 0) * ${LIFT})`, marginInlineStart: 'calc(-1 * var(--hero-bleed))', marginInlineEnd: '0px', borderBlockStart: KEYLINE, borderInlineEnd: KEYLINE }, tablet: STACKED_MODEL, phone: PHONE_MODEL }
           }
         }),
         b.place('media.gallery', {
@@ -156,29 +197,51 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         closing(b, 'There is a chair free', 'The first call takes fifteen minutes and costs nothing. A two-hour visit is a fixed $350.', 'Arrange a call')
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
-        // Where to come, with the place itself in the frame, then every other way to reach it.
-        b.place('hero.split', {
-          eyebrow: 'Visit or call',
+        // The shop itself: its sign board across the page, lettered with the one thing to look for, and the door under it.
+        b.place('hero.screenshot', {
+          eyebrow: '',
           heading: 'Look for the green door',
-          lead: '12 Harbor Lane, Millbrook. Open Monday to Friday, 9am to 5pm. Bring your floor plan, or call first and we will have the samples out.',
-          primaryLabel: 'Call +1 555 0134',
-          primaryLink: { type: 'tel', target: '+15550134' },
-          secondaryLabel: 'Email us',
-          secondaryLink: { type: 'email', target: 'hello@example.com' },
-          image: sampleImage('shopfront')
-        }, { variant: { tone: 'muted' }, overrides: { figure: { base: { aspectRatio: '5/4' } } } }),
+          lead: '',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('green-door'),
+          caption: ''
+        }, { variant: { frame: 'plain', layout: 'centered', tone: 'inverse' }, overrides: SHOPFRONT }),
+        // What is painted by a shop's door: where, when, and how to ring the bell.
         b.place('contact.details', {
           eyebrow: '',
-          heading: 'Before you come',
-          lead: 'None of it needs to be tidy. If you have nothing yet, come anyway.',
+          heading: '',
+          lead: '',
           items: [
-            { icon: 'ruler', label: 'A floor plan', value: 'A pencil sketch with rough measurements will do', link: NO_LINK },
-            { icon: 'camera', label: 'Photographs', value: 'One from each corner of the room', link: NO_LINK },
-            { icon: 'heart', label: 'What stays', value: 'A list of the pieces you want to keep', link: NO_LINK }
+            { icon: 'map-pin', label: 'Come in', value: '12 Harbor Lane, Millbrook', link: NO_LINK },
+            { icon: 'clock', label: 'Open', value: 'Monday to Friday, 9am to 5pm', link: NO_LINK },
+            { icon: 'phone', label: 'Call first', value: '+1 555 0134', link: { type: 'tel', target: '+15550134' } },
+            { icon: 'mail', label: 'Or write', value: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }
           ],
           actionLabel: ''
-        }, { overrides: { root: { base: { paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } } } }),
-        b.place('faq.list', { heading: 'Asked at the first visit' }, { variant: { tone: 'muted' } })
+        }, { variant: { tone: 'inverse' }, overrides: DOOR_PLATE }),
+        // The studio's table from above, with what to bring already on it, and each thing's line right under the thing.
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: 'Put it on the table',
+          headingLevel: 'h2',
+          lead: 'None of it needs to be tidy. If you have nothing yet, come anyway.',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('bring'),
+          caption: ''
+        }, { variant: { frame: 'plain' }, overrides: TABLETOP }),
+        b.place('features.grid', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          items: [
+            { icon: 'ruler', title: 'A plan on a napkin', description: 'Rough measurements will do. Mark the door, and where you sit.', linkLabel: '' },
+            { icon: 'camera', title: 'One photo from each corner', description: 'Taken on an ordinary day, with the dishes still out.', linkLabel: '' },
+            { icon: 'heart', title: 'The old thing that stays', description: 'A lamp, a chair, a door. We draw the room round it.', linkLabel: '' }
+          ]
+        }, { overrides: UNDER_THE_THINGS }),
+        b.place('faq.list', { heading: 'Asked at the first visit' }, {})
       ])
     ]
   },
