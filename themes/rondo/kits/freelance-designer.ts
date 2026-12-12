@@ -134,7 +134,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           actionLink: NO_LINK,
           linkLabel: 'Read the full biography',
           link: pageLink('about')
-        }, { variant: { tone: 'muted', layout: 'default' } }),
+        }, { variant: { tone: 'muted', layout: 'default' }, overrides: { container: { base: { 'var:pictureShare': 7 } } } }),
         // Availability is an ordinary sentence the owner rewrites when the diary changes, not a live indicator.
         b.place('content.text', {
           eyebrow: 'Availability',
@@ -274,7 +274,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           actionLink: NO_LINK,
           linkLabel: '',
           link: NO_LINK
-        }, { variant: { layout: 'default' }, overrides: { media: { base: { objectPosition: '50% 15%' } } } }),
+        }, { variant: { layout: 'default' }, overrides: { container: { base: { 'var:pictureShare': 7 } }, media: { base: { objectPosition: '50% 15%' } } } }),
         // Plain profile facts, set as a ruled list beside one honest sentence about fit.
         b.place('layout.split', {}, {
           variant: { tone: 'muted' },

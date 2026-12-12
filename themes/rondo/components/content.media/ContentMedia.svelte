@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Content with picture: a stepped split. The picture takes five or seven of twelve columns (or the split the owner drags),
+	 * Content with picture: a stepped split. The picture takes its share of the site grid,
 	 * laid on an offset solid field and stepped down from the copy's first line, with the copy and its actions beside it. The
 	 * points are ruled rows, each counted in mono and ended with a tick, and the actions close the section. On a phone and a
 	 * tablet everything stacks in reading order: the copy, the picture it talks about, the points, the actions. From desktop
@@ -106,7 +106,7 @@
 	   grid's gutter. Its split is how many of twelve columns the picture takes beside the copy from desktop up: the
 	   owner drags it between the two. */
 	.media__inner {
-		--media-split: 7;
+		--media-split: 6;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
@@ -114,11 +114,6 @@
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
-	}
-	/* With points under it, the copy beside the picture carries a longer heading over a list that runs the full width:
-	   half the columns each, unless the owner has dragged the split. */
-	.media__inner:where(:has(> .media__points)) {
-		--media-split: 6;
 	}
 
 	.media__content {
@@ -312,7 +307,7 @@
 			grid-template-columns: 3.5rem minmax(0, 1fr) auto;
 		}
 	}
-	/* From desktop the picture takes its share of twelve of the site's columns (seven by default), first unless the
+	/* From desktop the picture takes its share of twelve of the site's columns (half by default), first unless the
 	   layout puts it last, and the copy the rest, a grid gutter apart. The picture's share is rounded once to whole
 	   columns, never all of them, and the copy starts on the line after it (or ends on the line before it), so on any
 	   column count the two fill one row. The picture steps down from the copy's first line. With no points, the actions

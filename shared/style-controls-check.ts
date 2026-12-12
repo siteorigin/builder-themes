@@ -251,6 +251,9 @@ export function styleControlProblems(def: StyleControlsSubject): string[] {
         const set = baseDeclarationsOn(sheet, place.classes).findLast((d) => d.property === name);
         if (!set) problems.push(`${partId} declares ${id}, and .${place.classes[0]} does not set ${name} to its default.`);
         else if (!/^-?(\d+\.?\d*|\.\d+)$/.test(set.value.trim()) || Number(set.value) !== variable.default) problems.push(`${partId} declares ${id} with the default ${variable.default}, and .${place.classes[0]} sets ${name} to ${set.value}.`);
+        // The Inspector and keyboard nudges start at the manifest default, even in a variant or at a breakpoint.
+        else if (declarationsOn(sheet, place.classes).some((d) => d.property === name && Number(d.value) !== variable.default))
+          problems.push(`${partId} declares ${id} with the default ${variable.default}, but a second rule changes ${name}. Set the other value on the placement.`);
       }
       if (!sheet.declarations.some((d) => new RegExp(`var\\(\\s*${name}\\s*[,)]`).test(d.value))) problems.push(`${partId} declares ${id}, and the stylesheet never reads ${name}.`);
     }

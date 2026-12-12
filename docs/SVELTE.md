@@ -306,7 +306,9 @@ top-level `handles` entry draws a divider between them on the canvas:
   what it looks like, never in an order a mirrored layout reverses ("Wide picture", "Equal"); it reaches the component
   in the part's class, so it is never a prop.
 - **Its default is set on the part's own class**, outside any media query (`.hero__inner { --hero-split: 5; }`), so the
-  owner's class, one heavier, wins. The stylesheet reads it (`var(--hero-split)`), never through a fallback alone; the
+  owner's class, one heavier, wins. The Inspector and keyboard both start at that default. Keep it the same across
+  variants and breakpoints. Give a kit its own starting split through a placement override such as
+  `overrides: { card: { base: { 'var:pictureShare': 4 } } }`. The stylesheet reads it (`var(--hero-split)`), never through a fallback alone; the
   Builder refuses a variable it never reads.
 - **`sizing` says how the split sizes its parts**, and the CSS does exactly that, since the canvas draws the divider
   and reads a drag by the same rule. `tracks`: the part is a grid and `between[0]` covers its first

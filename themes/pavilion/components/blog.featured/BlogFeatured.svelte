@@ -6,9 +6,8 @@
 	 * category. The whole card is the title's link, underlined on hover; no unlabelled arrow stands in for it. The title
 	 * is a heading one level below the section's (and set a step smaller than it when the section has a heading of its
 	 * own), and comes before the picture in the markup, so it is what a screen reader meets first; an optional "more"
-	 * cue (Read the story) names where the card goes. The compact layout keeps the picture to a third of the card beside
-	 * the text from tablets up, and on a phone sets it above the text as a wide strip, so it reads as this entry's
-	 * picture, for a story that supports a page rather than leads it.
+	 * cue (Read the story) names where the card goes. The compact layout uses a wide strip of picture, with the words beside it
+	 * from tablet up. The charity kit gives the picture a third of the card for a supporting story.
 	 *
 	 * The Builder fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
 	 * `entry` pins; the component only draws it. With none it draws nothing at all, so a heading never stands over an
@@ -209,7 +208,7 @@
 
 	/*
 	 * The card is a white surface on a hairline with its picture inset (so nothing is clipped). Its split is how many of
-	 * twelve columns the picture takes beside the text in the image-left layout.
+	 * twelve columns the picture takes beside the text in Image left and Compact.
 	 */
 	.featured-post__card {
 		--featured-split: 6;
@@ -404,22 +403,17 @@
 	 * Image left: side by side from tablets up, the picture on the left whichever way the text runs; an entry without a
 	 * picture has its text across the whole card. The picture takes exactly its share of what the card's gap leaves.
 	 */
-	/* Compact, on a phone: the picture above the text as the other layouts have it, wider than tall. */
+	:where(.featured-post--layout-compact) :global(.featured-post__image) {
+		aspect-ratio: 2/1;
+	}
 	@media (max-width: 767.98px) {
 		.featured-post__card:where(.featured-post--layout-compact *) {
 			gap: var(--so-space-md);
-		}
-		:where(.featured-post--layout-compact) :global(.featured-post__image) {
-			aspect-ratio: 2/1;
 		}
 	}
 	@media (min-width: 768px) {
 		.featured-post__card {
 			padding: var(--so-space-lg);
-		}
-		/* Compact: the picture a third of the card, the text beside it from its top. */
-		.featured-post__card:where(.featured-post--layout-compact *) {
-			--featured-split: 4;
 		}
 		:where(.featured-post--layout-compact) .featured-post__card:where(:has(.featured-post__media)) {
 			flex-direction: row;
