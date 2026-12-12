@@ -50,14 +50,14 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
         b.place('blog.posts', { collection: ARTICLES, heading: '', eyebrow: '', headingLevel: 'h1', railLabel: 'More stories', count: 7 }, { variant: { layout: 'lead' } }),
         // Topic sections pass over the stories the front page already shows (its lead group and the rail beside it), so a
         // reader meets each story once. Each repeats the front page's two levels, one large story and a rail, the second
-        // the other way round.
+        // with its picture right across the page.
         b.place('blog.posts', { collection: ARTICLES, category: 'streets', skip: 3, heading: 'Streets', eyebrow: '', railLabel: 'Also in Streets', count: 6, hideWhenEmpty: true, actionLabel: 'More in Streets', actionLink: termLink('articles', 'categories', 'streets') }, { variant: { layout: 'feature', tone: 'muted' } }),
-        b.place('blog.posts', { collection: ARTICLES, category: 'rooms', skip: 1, heading: 'Rooms', eyebrow: '', railLabel: 'Also in Rooms', count: 4, hideWhenEmpty: true, actionLabel: 'More in Rooms', actionLink: termLink('articles', 'categories', 'rooms') }, { variant: { layout: 'feature', side: 'end' } }),
+        b.place('blog.posts', { collection: ARTICLES, category: 'rooms', skip: 1, heading: 'Rooms', eyebrow: '', railLabel: 'Also in Rooms', count: 4, hideWhenEmpty: true, actionLabel: 'More in Rooms', actionLink: termLink('articles', 'categories', 'rooms') }, { variant: { layout: 'feature', side: 'across' } }),
         b.place('team.grid', { eyebrow: 'Contributors', heading: 'Who writes here', lead: 'Three writers, each on their own beat.', people: CONTRIBUTORS }, { variant: { tone: 'muted' } }),
         signupSection(b, { eyebrow: '', heading: 'Get the next issue', lead: 'One email when a new issue is out.', endpoint: '', accessKey: '' }, 'inverse', 'subscribe')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'What {siteName} is and who writes it.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'About', lead: 'A small magazine about everyday design: the objects, streets and rooms people use without noticing.' }),
+        b.place('intro.page', { eyebrow: '', heading: 'About', lead: 'A small magazine about everyday design: the objects, streets and rooms people use without noticing.' }, { variant: { tone: 'cover-2' } }),
         b.place('content.media', {
           eyebrow: '',
           heading: 'What we cover',

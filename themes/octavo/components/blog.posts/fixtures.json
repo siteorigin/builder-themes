@@ -216,5 +216,35 @@
 			"tag": "",
 			"count": 3
 		}
+	},
+	"feature-labelled": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"count": 3,
+			"leadLabel": "Latest episode",
+			"railLabel": "Earlier episodes",
+			"showAuthor": false,
+			"showReadMore": true,
+			"readMoreLabel": "Read the episode notes"
+		},
+		"variants": {
+			"layout": "feature",
+			"side": "end",
+			"thumbnail": "square"
+		}
+	},
+	"books-pair": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Also by the author",
+			"columns": "2",
+			"count": 2,
+			"showAuthor": false
+		},
+		"variants": {
+			"layout": "grid",
+			"thumbnail": "portrait"
+		}
 	}
 }

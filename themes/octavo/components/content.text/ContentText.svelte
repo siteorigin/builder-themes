@@ -117,7 +117,7 @@
 	 * scaled to the site's own column count. The text's first line sits level with the kicker under the rail's rule.
 	 */
 	@container (min-width: 56rem) {
-		:where(.text:not(.text--layout-stacked)) .text__inner {
+		:where(.text:not(.text--layout-stacked, .text--layout-passage)) .text__inner {
 			--text-columns: max(2, var(--so-grid-columns));
 			--text-rail: round(max(1, min(var(--text-columns) - 1, var(--text-columns) * var(--text-split) / 12)), 1);
 			display: grid;
@@ -125,13 +125,13 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.text:not(.text--layout-stacked)) .text__intro {
+		:where(.text:not(.text--layout-stacked, .text--layout-passage)) .text__intro {
 			grid-column: 1 / span var(--text-rail);
 		}
-		:where(.text:not(.text--layout-stacked)) .text__content {
+		:where(.text:not(.text--layout-stacked, .text--layout-passage)) .text__content {
 			grid-column: calc(var(--text-rail) + 1) / -1;
 		}
-		:where(.text:not(.text--layout-stacked) .text__intro + .text__content) {
+		:where(.text:not(.text--layout-stacked, .text--layout-passage) .text__intro + .text__content) {
 			padding-block-start: calc(var(--so-space-sm) + 1px);
 		}
 	}
@@ -146,8 +146,40 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 	/* Beside a heading the text is a short passage, not a reading page: a measure of about seventy characters. */
-	:where(.text:not(.text--layout-stacked) .text__content) :global(.text__body) {
+	:where(.text:not(.text--layout-stacked, .text--layout-passage) .text__content) :global(.text__body) {
 		max-inline-size: min(100%, 32em);
+	}
+
+	/*
+	 * Typeset passage: the words themselves are the picture. The heading steps down to a running line over the text, and
+	 * the text is set near the second heading's size across ten columns, each new paragraph indented as in a book.
+	 */
+	.text__intro:where(.text--layout-passage .text__intro) {
+		flex-flow: row wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-md);
+	}
+	:where(.text--layout-passage) .text__heading {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+	}
+	:where(.text--layout-passage .text__content) :global(.text__body) {
+		max-inline-size: 31em;
+		font-size: calc(var(--so-text-lead-size) * 1.22);
+		line-height: 1.38;
+		letter-spacing: var(--so-text-lead-tracking);
+		text-wrap: pretty;
+	}
+	@container (min-width: 48rem) {
+		:where(.text--layout-passage .text__content) :global(.text__body) {
+			font-size: calc(var(--so-text-lead-size) * 1.48);
+		}
+	}
+	:where(.text--layout-passage .text__content) :global(.text__body > p + p) {
+		margin-block-start: 0;
+		text-indent: 1.6em;
 	}
 
 	/*

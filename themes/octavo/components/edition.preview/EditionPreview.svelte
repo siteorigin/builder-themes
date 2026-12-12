@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Edition preview: a newsletter shows itself before it asks for an address. Two layouts.
+	 * Edition preview: a newsletter shows itself before it asks for an address. Three layouts.
 	 *
 	 * Open (the default) sets the edition as a page of the site: it hangs from one ink rule across the section, its folio
 	 * (the kicker, then the issue number in ink and the date, in small tabular figures) stands in the site grid's start rail, and the
@@ -10,12 +10,18 @@
 	 * Sheet is the specimen: a paper-white page framed by a 1px rule on the section's ground, the folio as a masthead line
 	 * across its top, for a sample shown on its own (a Subscribe page).
 	 *
+	 * Opening is a page's first screen: the promise set very large on a field of cover ink, and the edition itself, a white
+	 * letter, lying on the same field at the end. The letter is as long as it is, so on a wide page the
+	 * promise's illustration lies under it, off the page's edge and half under the letter; with no illustration the
+	 * promise stays in view while the letter is read past it. Narrower, the promise comes first and the letter under it.
+	 *
 	 * Either way the excerpt ends on a whole sentence at full contrast rather than fading out, and every part is
 	 * optional, so a short specimen (a headline and a deck) is as complete.
 	 *
 	 * The date is shown as written: this is a label for an edition, not a calendar value.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
@@ -30,20 +36,42 @@
 		actionLabel = '',
 		actionLink = null,
 		note = '',
+		promiseKicker = '',
+		promise = '',
+		promiseLead = '',
+		promiseLabel = '',
+		promiseLink = null,
+		promiseNote = '',
+		promiseImage = { assetId: null, alt: '' },
+		variant_ink = 'first',
 		variant_tone = 'default',
 		variant_layout = 'open',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_eager = false,
 		class: className = ''
 	} = $props();
 
+	const opening = $derived(variant_layout === 'opening');
 	const masthead = $derived(has(eyebrow) || has(issue) || has(date));
 </script>
 
-<section class={['edition', 'so-section', `edition--tone-${variant_tone}`, `edition--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
+<section class={['edition', 'so-section', `edition--tone-${variant_tone}`, `edition--layout-${variant_layout}`, opening && `edition--ink-${variant_ink}`, opening && String(promise ?? '').length > 48 && 'edition--long', so_o?.root, className]} id={so_id}>
 	<div class="edition__inner">
-		<article class={['edition__sheet', variant_layout === 'sheet' && 'so-surface', so_o?.sheet]}>
+		{#if opening && (has(promise) || has(promiseLead) || has(promiseLabel))}
+			<header class={['edition__promise', so_o?.promise]}>
+				{#if has(promiseKicker)}<p data-so-text={so_text?.('promiseKicker')} class="edition__promise-kicker">{promiseKicker}</p>{/if}
+				{#if has(promise)}<h1 data-so-text={so_text?.('promise')} class={['edition__promise-heading', so_o?.promiseHeading]}>{promise}</h1>{/if}
+				{#if has(promiseLead)}<p data-so-text={so_text?.('promiseLead')} class={['edition__promise-lead', so_o?.promiseLead]}>{promiseLead}</p>{/if}
+				{#if has(promiseLabel)}
+					<SoLink data-so-text={so_text?.('promiseLabel')} link={promiseLink} appearance="primary" class={['edition__promise-action', so_o?.promiseAction]}>{promiseLabel}</SoLink>
+				{/if}
+				{#if has(promiseNote)}<p data-so-text={so_text?.('promiseNote')} class="edition__promise-note">{promiseNote}</p>{/if}
+				{#if has(promiseImage)}<SoImage image={promiseImage} eager={so_eager} sizes="(min-width: 64rem) 58vw, 100vw" class={['edition__promise-image', so_o?.promiseImage]} />{/if}
+			</header>
+		{/if}
+		<article class={['edition__sheet', variant_layout !== 'open' && 'so-surface', so_o?.sheet]}>
 			{#if masthead}
 				<header class={['edition__masthead', so_o?.masthead]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="edition__eyebrow">{eyebrow}</p>{/if}
@@ -141,6 +169,102 @@
 		--edition-ink: var(--so-color-text);
 	}
 
+	/*
+	 * Opening: a field of cover ink under the masthead. The section's tone is set aside for the ink; the letter keeps the
+	 * page's own paper and ink, and is flat and square, with no edge but its colour.
+	 */
+	.edition:where(.edition--ink-first) {
+		--edition-field: var(--so-color-cover, var(--so-color-brand));
+		--edition-on-field: var(--so-color-on-cover, var(--so-color-on-brand));
+	}
+	.edition:where(.edition--ink-second) {
+		--edition-field: var(--so-color-cover-2, var(--so-color-inverse));
+		--edition-on-field: var(--so-color-on-cover-2, var(--so-color-on-inverse));
+	}
+	.edition:where(.edition--ink-third) {
+		--edition-field: var(--so-color-cover-3, var(--so-color-accent));
+		--edition-on-field: var(--so-color-on-cover-3, var(--so-color-inverse));
+	}
+	.edition:where(.edition--layout-opening) {
+		align-content: start;
+		padding-block: var(--so-space-lg) var(--so-space-section);
+		background-color: var(--edition-field);
+		color: var(--edition-on-field);
+		--so-surface-ink: var(--edition-on-field);
+		--so-surface-ink-text: var(--edition-field);
+		--so-surface-ink-hover: color-mix(in srgb, var(--edition-on-field) 86%, var(--edition-field));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	.edition__inner:where(.edition--layout-opening .edition__inner) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-xl);
+	}
+	.edition__promise {
+		display: grid;
+		justify-items: start;
+		align-content: start;
+		min-width: 0;
+	}
+	.edition__promise-kicker {
+		margin-block-end: var(--so-space-sm);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.edition__promise-heading {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 1.12);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+		text-wrap: balance;
+	}
+	.edition__promise-lead {
+		max-width: 26em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	:where(.edition__promise) :global(.edition__promise-action) {
+		margin-block-start: var(--so-space-lg);
+	}
+	.edition__promise-note {
+		max-width: 30em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	/* The promise's illustration, drawn for the field it lies on, so it has no frame and runs off the page's edge. */
+	:where(.edition__promise) :global(.edition__promise-image) {
+		inline-size: calc(100% + 2 * var(--so-container-gutter));
+		max-inline-size: none;
+		margin-block-start: var(--so-space-md);
+		margin-inline: calc(-1 * var(--so-container-gutter));
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+	.edition__sheet:where(.edition--layout-opening .edition__sheet) {
+		align-content: start;
+		padding: var(--so-space-md) var(--so-space-md) var(--so-space-xl);
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+		--edition-kicker: var(--so-color-brand);
+		--edition-muted: var(--so-color-muted);
+		--edition-ink: var(--so-color-text);
+	}
+
 	/* The folio: the kicker, then the issue and its date. In a sheet it is ruled off from the page below. */
 	.edition__masthead {
 		display: flex;
@@ -151,7 +275,7 @@
 		row-gap: var(--so-space-xs);
 		width: 100%;
 	}
-	.edition__masthead:where(.edition--layout-sheet .edition__masthead) {
+	.edition__masthead:where(:is(.edition--layout-sheet, .edition--layout-opening) .edition__masthead) {
 		padding-block-end: var(--so-space-sm);
 		border-block-end: 1px solid var(--so-color-text);
 	}
@@ -230,6 +354,45 @@
 		.edition__sheet:where(.edition--layout-sheet .edition__sheet) {
 			padding: var(--so-space-xl);
 			row-gap: var(--so-space-lg);
+		}
+	}
+
+	/* Opening, on a wide page: the promise on seven columns, held in view; the letter on five, starting under the masthead. */
+	@container edition (min-width: 56rem) {
+		.edition__inner:where(.edition--layout-opening .edition__inner) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-space-xl);
+			align-items: start;
+		}
+		.edition__promise {
+			position: sticky;
+			inset-block-start: var(--so-space-lg);
+			padding-block-start: var(--so-space-md);
+		}
+		.edition__promise:where(:has(> :global(.edition__promise-image))) {
+			position: static;
+		}
+		:where(.edition__promise:has(> :global(.edition__promise-image))) .edition__promise-lead {
+			max-width: none;
+			margin-block-start: var(--so-space-sm);
+		}
+		:where(.edition__promise) :global(.edition__promise-image) {
+			--edition-bleed: calc(var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2));
+			inline-size: calc(100% + var(--edition-bleed) + var(--so-space-2xl));
+			margin-inline: calc(-1 * var(--edition-bleed)) 0;
+			margin-block-start: var(--so-space-sm);
+		}
+		/* A short promise fills its columns, three or four lines of it; a longer one keeps the display size. */
+		.edition__promise-heading:where(.edition--layout-opening:not(.edition--long) .edition__promise-heading) {
+			font-size: min(calc(var(--so-text-display-size) * 1.5), 6.6cqi);
+			line-height: 0.98;
+		}
+		.edition__sheet:where(.edition--layout-opening .edition__sheet) {
+			position: relative;
+			grid-column: 2;
+			align-self: start;
+			padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-2xl);
+			min-block-size: 100svh;
 		}
 	}
 

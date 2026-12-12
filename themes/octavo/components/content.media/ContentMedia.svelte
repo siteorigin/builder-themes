@@ -282,6 +282,79 @@
 		}
 	}
 
+	/*
+	 * Poster: the picture fills five of twelve columns, the section's whole height and the page's edge; the heading takes
+	 * the first heading's size at the top of the other side and the text stands at its foot.
+	 */
+	.media:where(.media--layout-poster, .media--layout-poster-end) {
+		padding-block: 0;
+	}
+	.media__inner:where(:is(.media--layout-poster, .media--layout-poster-end) .media__inner) {
+		row-gap: 0;
+	}
+	:where(.media--layout-poster, .media--layout-poster-end) .media__frame {
+		order: -1;
+		max-inline-size: none;
+		margin-inline: calc(-1 * var(--so-container-gutter));
+	}
+	:where(:is(.media--layout-poster, .media--layout-poster-end) .media__frame) :global(.media__image) {
+		aspect-ratio: 1;
+		border-radius: 0;
+	}
+	:where(.media--layout-poster, .media--layout-poster-end) .media__caption {
+		padding: 0 var(--so-container-gutter);
+	}
+	:where(.media--layout-poster, .media--layout-poster-end) .media__content {
+		padding-block: var(--so-space-lg) var(--so-space-section);
+	}
+	:where(.media--layout-poster, .media--layout-poster-end) .media__title {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.media--layout-poster, .media--layout-poster-end) .media__heading {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	@container (min-width: 40rem) {
+		.media__inner:where(:is(.media--layout-poster, .media--layout-poster-end) .media__inner) {
+			/* The picture takes one twelfth more than its share, so it stands as a poster beside the words. */
+			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * (var(--media-split) + 1) / 12)), 1);
+			--media-bleed: calc(var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2));
+			align-items: stretch;
+		}
+		:where(.media--layout-poster, .media--layout-poster-end) .media__frame {
+			margin-inline: calc(-1 * var(--media-bleed)) 0;
+		}
+		:where(.media--layout-poster-end) .media__frame {
+			grid-column: calc(var(--media-columns) - var(--media-span) + 1) / -1;
+			margin-inline: 0 calc(-1 * var(--media-bleed));
+		}
+		:where(:is(.media--layout-poster, .media--layout-poster-end) .media__frame) :global(.media__image) {
+			flex: 1 1 auto;
+			block-size: 0;
+			min-block-size: clamp(22rem, 42cqi, 34rem);
+			aspect-ratio: auto;
+		}
+		:where(.media--layout-poster, .media--layout-poster-end) .media__content {
+			justify-content: flex-end;
+			row-gap: var(--so-space-md);
+			padding-block: var(--so-space-xl);
+		}
+		:where(.media--layout-poster) .media__content {
+			padding-inline-start: var(--so-space-lg);
+		}
+		:where(.media--layout-poster-end) .media__content {
+			grid-column: 1 / calc(var(--media-columns) - var(--media-span) + 1);
+			padding-inline-end: var(--so-space-lg);
+		}
+		:where(.media--layout-poster, .media--layout-poster-end) .media__text {
+			margin-block-start: 0;
+		}
+	}
+
 	/* On wider pages the title and text share the space beside the picture, on the publication’s heading rail. */
 	@container (min-width: 56rem) {
 		:where(.media--layout-media-end, .media--text-only) .media__content {

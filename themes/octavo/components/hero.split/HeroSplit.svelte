@@ -109,7 +109,36 @@
 		--hero-kicker: var(--so-color-accent);
 	}
 
+	/*
+	 * A cover ink: the statement printed on a field that meets the picture with no gap, the picture off the page's edge and
+	 * the section's whole height, as a front page's lead story is.
+	 */
+	.hero:where(.hero--tone-cover) {
+		--hero-field: var(--so-color-cover, var(--so-color-brand));
+		--hero-on-field: var(--so-color-on-cover, var(--so-color-on-brand));
+	}
+	.hero:where(.hero--tone-cover-2) {
+		--hero-field: var(--so-color-cover-2, var(--so-color-inverse));
+		--hero-on-field: var(--so-color-on-cover-2, var(--so-color-on-inverse));
+	}
+	.hero:where(.hero--tone-cover-3) {
+		--hero-field: var(--so-color-cover-3, var(--so-color-accent));
+		--hero-on-field: var(--so-color-on-cover-3, var(--so-color-inverse));
+	}
+	.hero:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) {
+		background-color: var(--hero-field);
+		color: var(--hero-on-field);
+		--so-surface-ink: var(--hero-on-field);
+		--so-surface-ink-text: var(--hero-field);
+		--so-surface-ink-hover: color-mix(in srgb, var(--hero-on-field) 86%, var(--hero-field));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--hero-muted: var(--hero-on-field);
+		--hero-kicker: var(--hero-on-field);
+	}
+
 	.hero {
+		container-type: inline-size;
 		align-content: center;
 		padding-block: var(--so-space-2xl);
 	}
@@ -202,6 +231,30 @@
 		color: var(--hero-muted);
 	}
 
+	.hero:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) {
+		padding-block: 0;
+	}
+	:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__container {
+		row-gap: 0;
+	}
+	:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) :is(.hero__content, .hero__figure) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__content {
+		padding-block: var(--so-space-lg) var(--so-space-xl);
+	}
+	:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__figure {
+		order: -1;
+		margin-inline: calc(-1 * var(--so-container-gutter));
+	}
+	:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__caption {
+		padding-inline: var(--so-container-gutter);
+	}
+	:where(:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__figure) :global(.hero__media) {
+		border-radius: 0;
+	}
+
 	@media (min-width: 1024px) {
 		.hero__container {
 			--hero-columns: max(2, var(--so-grid-columns));
@@ -227,6 +280,26 @@
 		}
 		:where(.hero--layout-media-start) .hero__figure {
 			grid-column: 1 / var(--hero-line);
+		}
+		:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__container {
+			min-block-size: clamp(34rem, 100svh - 7rem, 44rem);
+		}
+		:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__content {
+			align-content: end;
+			padding-block: var(--so-space-xl);
+			padding-inline-end: var(--so-space-md);
+		}
+		:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__figure {
+			order: 0;
+			grid-template-rows: minmax(0, 1fr) auto;
+			margin-inline: 0 calc(-1 * (var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content) - 2 * var(--so-container-gutter)) / 2)));
+		}
+		:where(:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3).hero--layout-media-start) .hero__figure {
+			margin-inline: calc(-1 * (var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content) - 2 * var(--so-container-gutter)) / 2))) 0;
+		}
+		:where(:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__figure) :global(.hero__media) {
+			height: 100%;
+			aspect-ratio: auto;
 		}
 		/* No picture: the statement stands alone across the first eight columns. */
 		:where(.hero--bare) .hero__content {

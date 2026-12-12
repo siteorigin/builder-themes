@@ -517,5 +517,20 @@
 				"target": "https://example.com/excerpt"
 			}
 		}
+	},
+	"jacket": {
+		"props": {
+			"cover": {
+				"assetId": null,
+				"alt": ""
+			},
+			"coverTitle": "The Salt Ledger",
+			"coverAuthor": "Mara Linden",
+			"body": [],
+			"retailers": []
+		},
+		"variants": {
+			"layout": "jacket"
+		}
 	}
 }

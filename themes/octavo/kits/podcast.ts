@@ -31,20 +31,15 @@ export const PODCAST_KIT: SiteKit = siteKit(
     description: 'For an interview podcast: Home leads with the show’s premise and newest episode, then earlier episodes, the host and a newsletter. Includes episode pages with show notes and selected transcripts, guest profiles, a Listen page, About and Contact. It hosts no audio.',
     siteTypes: ['publication', 'personal'],
     tags: ['podcast', 'interview podcast', 'show notes', 'transcripts', 'episodes', 'guests', 'host'],
+    // The show's own look: aubergine-black, apricot and the episode's art at poster size.
+    variation: 'evening',
     siteDescription: '{siteName}: conversations about how people keep their notes.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        // The show's premise heads its newest episode: one opening section, the episode its largest headline.
-        b.place('nav.topics', { label: 'Browse by topic', links: topics, allLabel: 'All episodes', allLink: collectionLink('episodes') }, { variant: { rule: 'none' } }),
-        b.place('blog.featured', {
-          collection: '@collection:episodes',
-          eyebrow: 'A podcast',
-          heading: 'How people keep their notes',
-          headingLevel: 'h1',
-          lead: '',
-          readMoreLabel: 'Read the episode notes'
-        }, { variant: { layout: 'image-left', picture: 'square' }, overrides: { card: { base: { 'var:pictureShare': 3 } } } }),
-        b.place('blog.posts', { collection: '@collection:episodes', heading: 'Earlier episodes', eyebrow: '', count: 6, skip: 1, hideWhenEmpty: true, showAuthor: false, actionLabel: 'All episodes', actionLink: collectionLink('episodes') }, { variant: { layout: 'rows', tone: 'muted', thumbnail: 'square' } }),
+        // The newest episode as a poster: its square art fills one side of the screen, the earlier ones list beside it.
+        b.place('blog.posts', { collection: '@collection:episodes', heading: '', eyebrow: '', headingLevel: 'h1', railLabel: 'Earlier episodes', leadLabel: 'Latest episode', count: 3, showAuthor: false, showReadMore: true, readMoreLabel: 'Read the episode notes' }, { variant: { layout: 'feature', thumbnail: 'square', side: 'end' } }),
+        b.place('nav.topics', { label: 'Browse by topic', links: topics, allLabel: 'All episodes', allLink: collectionLink('episodes') }),
+        b.place('blog.posts', { collection: '@collection:episodes', heading: 'From the archive', eyebrow: '', count: 6, skip: 3, hideWhenEmpty: true, showAuthor: false, actionLabel: 'All episodes', actionLink: collectionLink('episodes') }, { variant: { layout: 'text', tone: 'muted' } }),
         b.place('content.media', {
           eyebrow: 'Your host',
           heading: 'Ellis Marlow',
@@ -55,7 +50,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
           points: [],
           linkLabel: 'About the show',
           link: pageLink('about')
-        }, { variant: { layout: 'media-end' } }),
+        }, { variant: { layout: 'poster' } }),
         b.place('content.text', {
           eyebrow: 'Listen',
           heading: 'Where new episodes appear',
@@ -64,7 +59,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
         signupSection(b, { eyebrow: 'Newsletter', heading: 'A note when an episode is out', lead: 'One short email per episode, with its notes. Nothing else.', ...signup }, 'inverse')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About', heading: 'About the show', lead: 'Conversations about the way people keep their notes, one guest at a time.' }),
+        b.place('intro.page', { eyebrow: 'About', heading: 'About the show', lead: 'Conversations about the way people keep their notes, one guest at a time.' }, { variant: { tone: 'cover' } }),
         b.place('content.text', {
           eyebrow: '',
           heading: 'How an episode works',
@@ -78,10 +73,10 @@ export const PODCAST_KIT: SiteKit = siteKit(
           credit: '',
           body: ['Ellis Marlow hosts the show and edits every episode himself, from a corner of a spare room.', 'This is a short sample profile for a fictional host.'],
           points: []
-        }, { variant: { layout: 'media-end', tone: 'muted' } })
+        }, { variant: { layout: 'poster', tone: 'muted' } })
       ]),
       kitPage({ key: 'listen', title: 'Listen', route: '/listen/', description: 'How to listen to {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Listen', heading: 'Episode notes and transcripts', lead: 'Every episode is on this site, with its notes and, where there is one, a transcript. The show is not in a listening app yet.' }),
+        b.place('intro.page', { eyebrow: 'Listen', heading: 'Episode notes and transcripts', lead: 'Every episode is on this site, with its notes and, where there is one, a transcript. The show is not in a listening app yet.' }, { variant: { tone: 'cover' } }),
         // The notes themselves, newest first, so the masthead's Show notes lands on them rather than on a signpost.
         b.place('blog.posts', { collection: '@collection:episodes', heading: 'Latest episodes', eyebrow: '', count: 3, showAuthor: false, readMoreLabel: 'Read the notes' }, { variant: { layout: 'rows', thumbnail: 'square' } }),
         b.place('content.pages', {
@@ -96,7 +91,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Write to {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Contact', lead: 'Suggest a guest, correct an episode or ask a question.' }),
+        b.place('intro.page', { eyebrow: '', heading: 'Contact', lead: 'Suggest a guest, correct an episode or ask a question.' }, { variant: { tone: 'cover' } }),
         b.place('contact.details', {
           eyebrow: '',
           heading: 'Write to the show',

@@ -324,6 +324,30 @@
 				"color": {
 					"token": "color.text"
 				}
+			},
+			"tone-cover": {
+				"background": {
+					"token": "color.cover"
+				},
+				"color": {
+					"token": "color.on-cover"
+				}
+			},
+			"tone-cover-2": {
+				"background": {
+					"token": "color.cover-2"
+				},
+				"color": {
+					"token": "color.on-cover-2"
+				}
+			},
+			"tone-cover-3": {
+				"background": {
+					"token": "color.cover-3"
+				},
+				"color": {
+					"token": "color.on-cover-3"
+				}
 			}
 		},
 		"children": [
@@ -463,6 +487,15 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"cover": {
+					"label": "Cover ink 1"
+				},
+				"cover-2": {
+					"label": "Cover ink 2"
+				},
+				"cover-3": {
+					"label": "Cover ink 3"
 				}
 			}
 		},

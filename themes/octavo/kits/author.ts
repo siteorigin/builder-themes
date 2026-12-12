@@ -30,6 +30,8 @@ export const AUTHOR_KIT: SiteKit = siteKit(
     description: 'For a novelist or nonfiction author: Home leads with the new book, an excerpt and the backlist, then a biography, readings and the journal. Includes a books catalogue with a page for each book, an events list, a journal blog, About, Contact and a newsletter signup.',
     siteTypes: ['personal', 'publication'],
     tags: ['author', 'writer', 'novelist', 'books', 'book launch', 'readings', 'events', 'literary'],
+    // The author's own look: salmon paper, burgundy ink and open columns.
+    variation: 'paper',
     siteDescription: '{siteName}: novels and essays, with news of readings and a journal of short pieces.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
@@ -39,6 +41,9 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           headingLevel: 'h1',
           subtitle: 'A quiet novel about a family that keeps the tide tables for a small harbour, and the winter one of them stops.',
           cover: sampleImage('cover-salt-ledger', 'Cover of The Salt Ledger: a tidal flat with a small red boat'),
+          // The artwork has no lettering, so the jacket's is typeset over it.
+          coverTitle: 'The Salt Ledger',
+          coverAuthor: 'Mara Linden',
           // The same facts, in the same words, as the book's own page (author-data.ts).
           facts: [
             { id: 'f1', label: 'Format', value: 'Hardback' },
@@ -52,7 +57,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           // has its own page. (A kit cannot link to one entry: it has no entry IDs to name.)
           actionLabel: 'Browse the books',
           actionLink: collectionLink('books')
-        }),
+        }, { variant: { layout: 'jacket' } }),
         b.place('content.text', {
           eyebrow: 'An excerpt',
           heading: 'From the first chapter',
@@ -61,8 +66,8 @@ export const AUTHOR_KIT: SiteKit = siteKit(
             'She had checked it twice. She had checked it so many times that the numbers had stopped being numbers and become a kind of weather.',
             '*This is a sample excerpt for a fictional book.*'
           ]
-        }, { anchor: 'excerpt', variant: { tone: 'muted' } }),
-        b.place('blog.posts', { collection: '@collection:books', heading: 'Also by Mara Linden', eyebrow: '', count: 3, skip: 1, hideWhenEmpty: true, showExcerpt: true, showDate: true }, { variant: { layout: 'ledger' } }),
+        }, { anchor: 'excerpt', variant: { tone: 'muted', layout: 'passage' } }),
+        b.place('blog.posts', { collection: '@collection:books', heading: 'Also by Mara Linden', eyebrow: '', columns: '2', count: 3, skip: 1, hideWhenEmpty: true, showExcerpt: true, showDate: true, showAuthor: false }, { variant: { layout: 'grid', thumbnail: 'portrait' } }),
         b.place('content.media', {
           eyebrow: 'The author',
           heading: 'About Mara',
@@ -73,7 +78,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           points: [],
           linkLabel: 'More about Mara',
           link: pageLink('about')
-        }, { variant: { layout: 'media-end', tone: 'muted' } }),
+        }, { variant: { layout: 'poster-end', tone: 'muted' } }),
         b.place('content.schedule', {
           eyebrow: 'Readings and talks',
           heading: 'Appearances',
@@ -91,7 +96,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
         signupSection(b, { eyebrow: 'News', heading: 'New books and readings', lead: 'Occasional news of a new book or a reading: a few emails a year, and no more.', ...signup }, 'inverse')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About', heading: 'About Mara Linden', lead: 'Novels and essays about small places and the people who keep them going.' }),
+        b.place('intro.page', { eyebrow: 'About', heading: 'About Mara Linden', lead: 'Novels and essays about small places and the people who keep them going.' }, { variant: { tone: 'cover-2' } }),
         b.place('content.media', {
           eyebrow: '',
           heading: 'A writer by the sea',
@@ -100,11 +105,11 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           credit: '',
           body: ['Mara has published three books: a novel, a book of linked stories and a collection of essays.', 'This is a short sample biography for a fictional author.'],
           points: []
-        }, { variant: { layout: 'media-end' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Invite Mara to read', lead: 'For readings, talks and workshops, write with a date and a place.', primaryLabel: 'Get in touch', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { tone: 'muted' } })
+        }, { variant: { layout: 'poster-end' } }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Invite Mara to read', lead: 'For readings, talks and workshops, write with a date and a place.', primaryLabel: 'Get in touch', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { tone: 'cover' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Write to {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Contact', lead: 'For readings, talks, interviews and questions about the books.' }),
+        b.place('intro.page', { eyebrow: '', heading: 'Contact', lead: 'For readings, talks, interviews and questions about the books.' }, { variant: { tone: 'cover-2' } }),
         b.place('contact.details', {
           eyebrow: '',
           heading: 'Write to Mara',

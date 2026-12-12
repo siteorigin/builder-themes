@@ -2,7 +2,7 @@
 	"componentId": "edition.preview",
 	"contractVersion": 1,
 	"name": "Edition preview",
-	"description": "A sample edition of a newsletter: its folio (kicker, issue and date), the headline, a deck and an excerpt set in the reading serif, then a link to the full edition. Open sets it as a page of the site, the folio in the start rail and the text from the column seam; Sheet frames it as a paper specimen. Use it on a newsletter's home or subscribe page to show what a subscriber gets before asking for an address.",
+	"description": "A sample edition of a newsletter: its folio (kicker, issue and date), the headline, a deck and an excerpt set in the reading serif, then a link to the full edition. Open sets it as a page of the site, the folio in the start rail and the text from the column seam; Sheet frames it as a paper specimen. Use it on a newsletter's home or subscribe page to show what a subscriber gets before asking for an address. The Opening layout is a newsletter’s first screen: the promise very large on a field of cover ink, the sample edition beside it as a white letter.",
 	"category": "content",
 	"tags": [
 		"newsletter",
@@ -145,6 +145,62 @@
 			"label": "Note",
 			"default": "",
 			"description": "A small line under the link, such as how often the edition comes out or where the rest of it is."
+		},
+		"promiseKicker": {
+			"type": "string",
+			"label": "Promise kicker",
+			"default": "",
+			"group": "Opening",
+			"description": "Shown only in the Opening layout: a few words over the promise, such as “A free weekly email”."
+		},
+		"promise": {
+			"type": "string",
+			"label": "Promise",
+			"default": "",
+			"group": "Opening",
+			"description": "Shown only in the Opening layout, as the page’s Heading 1: what a reader gets and how often, in under ten words."
+		},
+		"promiseLead": {
+			"type": "string",
+			"label": "Promise deck",
+			"default": "",
+			"group": "Opening",
+			"description": "Shown only in the Opening layout: one sentence under the promise.",
+			"multiline": true
+		},
+		"promiseLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Opening",
+			"description": "Shown only in the Opening layout: the one action, such as “Get the Friday email”."
+		},
+		"promiseLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Opening"
+		},
+		"promiseNote": {
+			"type": "string",
+			"label": "Promise note",
+			"default": "",
+			"group": "Opening",
+			"description": "Shown only in the Opening layout: a short line of reassurance under the button.",
+			"multiline": true
+		},
+		"promiseImage": {
+			"type": "image",
+			"label": "Illustration",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Opening",
+			"description": "Shown only in the Opening layout: a picture that runs off the page’s edge under the promise. It looks best drawn on the field’s own colour."
 		}
 	},
 	"copyFields": [
@@ -155,7 +211,13 @@
 		"lead",
 		"body",
 		"actionLabel",
-		"note"
+		"note",
+		"promiseKicker",
+		"promise",
+		"promiseLead",
+		"promiseLabel",
+		"promiseNote",
+		"promiseImage"
 	],
 	"outline": {
 		"root": {
@@ -163,6 +225,71 @@
 			"id": "root",
 			"tag": "section",
 			"children": [
+				{
+					"kind": "element",
+					"id": "promise",
+					"tag": "header",
+					"children": [
+						{
+							"kind": "text",
+							"id": "promiseKicker",
+							"tag": "p",
+							"text": {
+								"$prop": "promiseKicker"
+							},
+							"when": {
+								"$prop": "promiseKicker"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "promiseHeading",
+							"tag": "h1",
+							"text": {
+								"$prop": "promise"
+							},
+							"when": {
+								"$prop": "promise"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "promiseLead",
+							"tag": "p",
+							"text": {
+								"$prop": "promiseLead"
+							},
+							"when": {
+								"$prop": "promiseLead"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "promiseAction",
+							"link": {
+								"$prop": "promiseLink"
+							},
+							"label": {
+								"$prop": "promiseLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "promiseLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "promiseNote",
+							"tag": "p",
+							"text": {
+								"$prop": "promiseNote"
+							},
+							"when": {
+								"$prop": "promiseNote"
+							}
+						}
+					]
+				},
 				{
 					"kind": "element",
 					"id": "sheet",
@@ -310,6 +437,30 @@
 				"color": {
 					"token": "color.on-inverse"
 				}
+			},
+			"layout-opening": {
+				"background": {
+					"token": "color.cover"
+				},
+				"color": {
+					"token": "color.on-cover"
+				}
+			},
+			"ink-second": {
+				"background": {
+					"token": "color.cover-2"
+				},
+				"color": {
+					"token": "color.on-cover-2"
+				}
+			},
+			"ink-third": {
+				"background": {
+					"token": "color.cover-3"
+				},
+				"color": {
+					"token": "color.on-cover-3"
+				}
 			}
 		},
 		"children": [
@@ -320,6 +471,73 @@
 				],
 				"children": [
 					{
+						"tag": "header",
+						"classes": [
+							"edition__promise"
+						],
+						"part": "promise",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"edition__promise-kicker"
+								],
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow"
+									}
+								},
+								"text": {
+									"prop": "promiseKicker"
+								}
+							},
+							{
+								"tag": "h1",
+								"classes": [
+									"edition__promise-heading"
+								],
+								"part": "promiseHeading",
+								"rules": {
+									"base": {
+										"textStyle": "text.display"
+									}
+								},
+								"text": {
+									"prop": "promise"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"edition__promise-lead"
+								],
+								"part": "promiseLead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "promiseLead"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"edition__promise-note"
+								],
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								},
+								"text": {
+									"prop": "promiseNote"
+								}
+							}
+						]
+					},
+					{
 						"tag": "article",
 						"classes": [
 							"edition__sheet"
@@ -327,6 +545,14 @@
 						"part": "sheet",
 						"rules": {
 							"layout-sheet": {
+								"background": {
+									"token": "color.surface"
+								},
+								"color": {
+									"token": "color.text"
+								}
+							},
+							"layout-opening": {
 								"background": {
 									"token": "color.surface"
 								},
@@ -568,6 +794,50 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"promise": {
+			"nodeId": "promise",
+			"label": "Promise",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"promiseHeading": {
+			"nodeId": "promiseHeading",
+			"label": "Promise headline",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"promiseLead": {
+			"nodeId": "promiseLead",
+			"label": "Promise deck",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"promiseAction": {
+			"nodeId": "promiseAction",
+			"label": "Promise button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"promiseImage": {
+			"nodeId": "promiseImage",
+			"label": "Illustration",
+			"styleControls": []
 		}
 	},
 	"variantAxes": {
@@ -581,6 +851,9 @@
 				},
 				"sheet": {
 					"label": "Framed sheet"
+				},
+				"opening": {
+					"label": "Page opening, letter beside it"
 				}
 			}
 		},
@@ -597,6 +870,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"ink": {
+			"label": "Opening’s ink",
+			"prop": "variant_ink",
+			"default": "first",
+			"options": {
+				"first": {
+					"label": "Cover ink 1"
+				},
+				"second": {
+					"label": "Cover ink 2"
+				},
+				"third": {
+					"label": "Cover ink 3"
 				}
 			}
 		}

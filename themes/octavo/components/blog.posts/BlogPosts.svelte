@@ -26,6 +26,7 @@
 		headingLevel = 'h2',
 		lead = '',
 		railLabel = 'Latest',
+		leadLabel = '',
 		collection = '',
 		category = '',
 		tag = '',
@@ -140,6 +141,7 @@
 		{#if kind === 'ledger'}{@render meta(item, kind)}{/if}
 		{#if picture}<SoImage image={item.image} sizes={SIZES[kind]} class={['posts__image', so_o?.cardImage]} />{/if}
 		<div class={['posts__body', so_o?.cardBody]}>
+			{#if kind === 'lead' && has(leadLabel)}<p data-so-text={so_text?.('leadLabel')} class="posts__lead-label">{leadLabel}</p>{/if}
 			{#if show.kicker && kickered(item)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
 			<svelte:element this={headingFor(kind)} class="posts__headline">
 				<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
@@ -354,6 +356,20 @@
 		aspect-ratio: 1;
 	}
 
+	/* What the large story is ("Latest episode"), printed as a square tab of ink over its kicker. */
+	.posts__lead-label {
+		grid-column: 1 / -1;
+		justify-self: start;
+		align-self: flex-start;
+		padding: var(--so-space-2xs) var(--so-space-sm);
+		background-color: var(--so-surface-ink, var(--so-color-brand));
+		color: var(--so-surface-ink-text, var(--so-color-on-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+	}
 	.posts__category {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -518,7 +534,7 @@
 		grid-template-columns: auto minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 	}
-	:where(.posts--group .posts__card--lead) .posts__body > :where(:not(.posts__category, .posts__meta)) {
+	:where(.posts--group .posts__card--lead) .posts__body > :where(:not(.posts__category, .posts__meta, .posts__lead-label)) {
 		grid-column: 1 / -1;
 	}
 	:where(.posts--group .posts__card--lead .posts__body:has(> .posts__category)) .posts__meta {
@@ -526,6 +542,47 @@
 		grid-row: 1;
 		align-self: baseline;
 		text-align: end;
+	}
+	/* With a label, the three stand on the one line: the tab, the topic, the byline. */
+	.posts__body:where(.posts--group .posts__card--lead .posts__body:has(> .posts__lead-label):has(> .posts__category):has(> .posts__meta)) {
+		grid-template-columns: auto auto minmax(0, 1fr);
+		align-items: center;
+	}
+	:where(.posts--group .posts__card--lead .posts__body:has(> .posts__lead-label):has(> .posts__category):has(> .posts__meta)) > .posts__lead-label {
+		grid-column: 1;
+		grid-row: 1;
+	}
+	:where(.posts--group .posts__card--lead .posts__body:has(> .posts__lead-label):has(> .posts__category):has(> .posts__meta)) > .posts__category {
+		grid-column: 2;
+		grid-row: 1;
+	}
+	:where(.posts--group .posts__card--lead .posts__body:has(> .posts__lead-label):has(> .posts__category):has(> .posts__meta)) > .posts__meta {
+		grid-column: 3;
+		grid-row: 1;
+		align-self: center;
+	}
+	/* Too narrow for the three: the tab has the first line, the topic and byline the second. */
+	@container posts (max-width: 24rem) {
+		.posts__body:where(.posts--group .posts__card--lead .posts__body:has(> .posts__lead-label):has(> .posts__category):has(> .posts__meta)) {
+			grid-template-columns: auto minmax(0, 1fr);
+		}
+		:where(.posts--group .posts__card--lead .posts__body:has(> .posts__lead-label):has(> .posts__category):has(> .posts__meta)) > .posts__lead-label {
+			grid-column: 1 / -1;
+		}
+		:where(.posts--group .posts__card--lead .posts__body:has(> .posts__lead-label):has(> .posts__category):has(> .posts__meta)) > .posts__category {
+			grid-column: 1;
+			grid-row: 2;
+		}
+		:where(.posts--group .posts__card--lead .posts__body:has(> .posts__lead-label):has(> .posts__category):has(> .posts__meta)) > .posts__meta {
+			grid-column: 2;
+			grid-row: 2;
+		}
+	}
+	/* The large story's way in is set as a heading's link is, in weight and size. */
+	:where(.posts__card--lead) .posts__more {
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		text-decoration-thickness: 2px;
 	}
 	.posts__card:where(.posts--cover-first .posts__card--lead, .posts--cover-second .posts__card--lead, .posts--cover-third .posts__card--lead) {
 		row-gap: 0;
@@ -555,6 +612,9 @@
 	.posts:where(.posts--opener) {
 		--posts-bleed: calc(var(--posts-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2));
 		padding-block-start: 0;
+	}
+	.posts:where(.posts--opener.posts--layout-feature) {
+		padding-block-end: 0;
 	}
 	.posts__card:where(.posts--opener .posts__card--lead) {
 		margin-inline: calc(-1 * var(--posts-gutter));
@@ -766,6 +826,40 @@
 	}
 	:where(.posts__card--text) .posts__headline {
 		flex: 1 1 18em;
+		font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
+	}
+
+	/* Too narrow for the date at the end of the line: it closes up under its headline, clear of the next rule. */
+	@container posts (max-width: 39.99rem) {
+		:where(.posts__card--text) :global(.posts__title) {
+			padding-block-end: 0;
+		}
+		:where(.posts__card--text) .posts__body {
+			padding-block-end: var(--so-space-sm);
+		}
+	}
+
+	/* Books as a pair: each cover whole and large, its words beside it and level with its foot. */
+	.posts__card:where(.posts--layout-grid.posts--thumbnail-portrait .posts__card--pictured) {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		column-gap: var(--so-space-md);
+		align-items: end;
+	}
+	:where(.posts--layout-grid.posts--thumbnail-portrait .posts__card--pictured) :global(.posts__image) {
+		grid-column: 1;
+		grid-row: 1;
+		aspect-ratio: 2 / 3;
+	}
+	:where(.posts--layout-grid.posts--thumbnail-portrait .posts__card--pictured) .posts__body {
+		grid-column: 2;
+		grid-row: 1;
+	}
+
+	:where(.posts--layout-grid.posts--thumbnail-portrait .posts__card--pictured) .posts__text {
+		display: block;
+		-webkit-line-clamp: unset;
+		line-clamp: none;
+		overflow: visible;
 	}
 
 	/* Hover is the card's, since the whole card is the link. */
@@ -871,6 +965,23 @@
 		}
 	}
 
+	/* A book's row is the same on a phone: the cover at the start, all its words in one block beside it. */
+	@container posts (max-width: 39.99rem) {
+		.posts__card:where(.posts--thumbnail-portrait .posts__card--row.posts__card--pictured) {
+			grid-template-rows: auto;
+			column-gap: var(--so-space-md);
+		}
+		:where(.posts--thumbnail-portrait .posts__card--row.posts__card--pictured) :global(.posts__image) {
+			grid-column: 1;
+			grid-row: 1;
+		}
+		:where(.posts--thumbnail-portrait .posts__card--row.posts__card--pictured) .posts__body {
+			display: flex;
+			flex-direction: column;
+			grid-column: 2;
+		}
+	}
+
 	/* From tablet up. */
 	@container posts (min-width: 40rem) {
 		.posts__list--grouped {
@@ -916,7 +1027,7 @@
 		.posts__card:where(.posts__card--support.posts__card--pictured) {
 			grid-template-columns: minmax(0, 1fr) clamp(8rem, 26cqi, 12rem);
 			column-gap: var(--so-space-lg);
-			align-items: start;
+			align-items: center;
 		}
 		:where(.posts__card--support.posts__card--pictured) :global(.posts__image) {
 			grid-column: 2;
@@ -999,7 +1110,7 @@
 		 */
 		.posts__card:where(.posts--railed.posts--opener .posts__card--lead) {
 			block-size: 100%;
-			grid-template-rows: minmax(clamp(20rem, 100svh - 25rem, min(34rem, 32.5vw)), 1fr) auto;
+			grid-template-rows: minmax(clamp(20rem, 100svh - 25.5rem, min(34rem, 31.5vw)), 1fr) auto;
 			margin-inline: calc(-1 * var(--posts-bleed)) 0;
 		}
 		.posts__card:where(.posts--railed.posts--opener.posts--side-end .posts__card--lead) {
@@ -1020,7 +1131,7 @@
 		}
 		.posts__body:where(.posts--railed.posts--opener.posts--layout-lead .posts__card--lead > .posts__body) {
 			row-gap: var(--so-space-xs);
-			padding-block: var(--so-space-sm) var(--so-space-md);
+			padding-block: var(--so-space-md) calc(var(--so-space-md) + var(--so-space-2xs));
 		}
 		:where(.posts--railed.posts--opener.posts--layout-lead .posts__card--lead) .posts__text {
 			max-inline-size: 64ch;
@@ -1086,6 +1197,31 @@
 		.posts__rail:where(.posts--railed.posts--layout-feature.posts--side-end .posts__rail) {
 			grid-column: 1 / calc(14 - var(--posts-split));
 		}
+		/* Across: the picture runs the whole width as a panorama, the large story's words and the rail side by side under it. */
+		:where(.posts--railed.posts--headed.posts--layout-feature.posts--side-across) .posts__stories {
+			grid-template-rows: auto auto;
+			row-gap: var(--so-space-lg);
+		}
+		:where(.posts--railed.posts--headed.posts--layout-feature.posts--side-across) :is(.posts__list--grouped, .posts__item--lead, .posts__card--lead) {
+			row-gap: var(--so-space-lg);
+		}
+		:where(.posts--railed.posts--headed.posts--layout-feature.posts--side-across .posts__card--lead) :global(.posts__image) {
+			grid-column: 1 / -1;
+			grid-row: 1;
+			block-size: auto;
+			min-block-size: 0;
+			aspect-ratio: 5 / 2;
+		}
+		.posts__body:where(.posts--railed.posts--headed.posts--layout-feature.posts--side-across .posts__card--lead > .posts__body) {
+			grid-column: 1 / 8;
+			grid-row: 2;
+			padding-block-end: 0;
+		}
+		.posts__rail:where(.posts--railed.posts--headed.posts--layout-feature.posts--side-across .posts__rail) {
+			grid-column: 8 / -1;
+			grid-row: 2;
+			align-self: start;
+		}
 		/* Opening a page, the picture runs from the masthead down one side of the screen and off its edge. */
 		:where(.posts--railed.posts--opener.posts--layout-feature .posts__card--lead) :global(.posts__image) {
 			inline-size: calc(100% + var(--posts-bleed));
@@ -1097,6 +1233,10 @@
 		}
 		.posts__body:where(.posts--railed.posts--opener.posts--layout-feature .posts__card--lead > .posts__body) {
 			padding-block-start: var(--so-space-xl);
+		}
+		/* Beside art at poster size the headline is one too. */
+		:where(.posts--railed.posts--opener.posts--layout-feature.posts--thumbnail-square .posts__card--lead) .posts__headline {
+			font-size: calc(var(--so-text-display-size) * 1.2);
 		}
 		:where(.posts--railed.posts--opener.posts--layout-feature) .posts__rail {
 			padding-block-end: var(--so-space-md);

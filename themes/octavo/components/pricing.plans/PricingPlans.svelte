@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Ruled plans: membership plans as hairline columns, the recommended one marked in words and by a heavier rule.
+	 * Ruled plans: membership plans as hairline columns, the recommended one marked in words and by a field of cover ink.
 	 *
-	 * The strong move: no cards and no shadows. Each plan is a column hung from a rule (the recommended plan from a
-	 * three-times heavier one, with its label above the name), with the same six rows in every column on the grid's own
+	 * The strong move: no cards and no shadows. Each plan is a column hung from a rule (the recommended plan set on a
+	 * field of ink, with its label above the name), with the same six rows in every column on the grid's own
 	 * rows (a subgrid), so names, prices, features and buttons line up. Prices are tabular figures in the statistic style;
 	 * buttons are the theme's square ones, the recommended plan's the primary.
 	 */
@@ -162,9 +162,21 @@
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid currentColor;
 	}
-	/* The recommended plan: its label says so in text, and its rule is the strong one, three times as heavy. */
+	/* The recommended plan: its label says so in text, and the whole column is printed on the cover ink. */
 	.pricing__plan--featured {
-		border-block-start-width: 3px;
+		margin-inline: calc(-1 * var(--so-space-xs));
+		padding: var(--so-space-md);
+		border-block-start-color: transparent;
+		background-color: var(--so-color-cover, var(--so-color-brand));
+		color: var(--so-color-on-cover, var(--so-color-on-brand));
+		--pricing-rule: currentColor;
+		--pricing-muted: currentColor;
+		--pricing-kicker: currentColor;
+		--so-surface-ink: var(--so-color-on-cover, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-cover, var(--so-color-brand));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-cover, var(--so-color-on-brand)) 86%, var(--so-color-cover, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 	}
 	.pricing__badge {
 		font-family: var(--so-text-eyebrow-family);
@@ -244,6 +256,10 @@
 	@media (min-width: 768px) {
 		.pricing__plans {
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+		}
+		/* Three plans are always compared side by side, never two and a stray. */
+		.pricing__plans:where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 </style>

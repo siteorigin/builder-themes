@@ -63,5 +63,26 @@
 			"lead": "How a city is drawn, and what the drawing leaves out.",
 			"showBreadcrumbs": true
 		}
+	},
+	"cover-ink": {
+		"props": {
+			"eyebrow": "Topic",
+			"heading": "Streets",
+			"lead": "Crossings, kerbs, benches and the slow redesign of the places we walk through."
+		},
+		"variants": {
+			"tone": "cover"
+		}
+	},
+	"cover-ink-2": {
+		"props": {
+			"eyebrow": "Essay",
+			"heading": "A very long title for a page, long enough to run over three lines on a phone, with an unbroken-looking-word-such-as-Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch inside it",
+			"lead": "A deck of two sentences, to show how the header holds more text than its default gives. It stays at a reading measure and never stretches the width of the page.",
+			"showBreadcrumbs": true
+		},
+		"variants": {
+			"tone": "cover-2"
+		}
 	}
 }

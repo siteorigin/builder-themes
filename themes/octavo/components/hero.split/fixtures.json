@@ -122,5 +122,40 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"cover-ink": {
+		"props": {
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "A red-framed bus shelter on a quiet street at dusk"
+			},
+			"caption": "The shelter on Marsh Road, photographed in February.",
+			"primaryLabel": "Read the story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			}
+		},
+		"variants": {
+			"tone": "cover"
+		}
+	},
+	"cover-ink-start": {
+		"props": {
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "A red-framed bus shelter on a quiet street at dusk"
+			},
+			"caption": "The shelter on Marsh Road, photographed in February.",
+			"primaryLabel": "Read the story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			}
+		},
+		"variants": {
+			"tone": "cover-2",
+			"layout": "media-start"
+		}
 	}
 }

@@ -236,5 +236,26 @@
 			}
 		},
 		"lang": "ar"
+	},
+	"opening": {
+		"props": {
+			"promiseKicker": "A free weekly email",
+			"promise": "One small, useful thing, every Friday",
+			"promiseLead": "A short email about what is worth buying, keeping or reading twice.",
+			"promiseLabel": "Get the Friday email",
+			"promiseLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"promiseNote": "A whole sample edition is here. Leave whenever you like.",
+			"actionLabel": "Browse every edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions"
+			}
+		},
+		"variants": {
+			"layout": "opening"
+		}
 	}
 }

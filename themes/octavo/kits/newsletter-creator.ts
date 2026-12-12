@@ -9,7 +9,7 @@
  *   /subscribe/          Subscribe (page)
  */
 import type { SiteKit } from '@catalogue/content';
-import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
+import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import type { LinkValue } from '@shared/types';
 import { NEWSLETTER_COLLECTIONS } from './newsletter-data';
 import { colophon, masthead, navLink, termLink, underAbove } from './helpers';
@@ -37,21 +37,20 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
     description: 'For an independent email newsletter writer: Home states the weekly promise and shows a whole sample edition before the signup. Includes an archive of editions by topic, a page for every edition, About with how to leave and write back, and a Subscribe page with questions answered.',
     siteTypes: ['publication', 'personal'],
     tags: ['newsletter', 'email newsletter', 'writer', 'weekly', 'archive', 'creator', 'subscribe'],
+    // The newsletter's own look: cobalt, Sora, and its letter in white.
+    variation: 'modern',
     siteDescription: '{siteName}: a short weekly note of small, useful things for ordinary life.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        b.place('hero.centered', {
-          eyebrow: 'A free weekly email',
-          heading: 'One small, useful thing, every Friday',
-          lead: 'A short email about what is worth buying, keeping or reading twice.',
-          // The sample edition follows on the same screen, so the one action goes to the signup after it.
-          primaryLabel: 'Get the Friday email',
-          primaryLink: { type: 'anchor', target: 'signup' },
-          secondaryLabel: '',
-          secondaryLink: null,
-          note: 'A whole sample edition is below. Every edition stays in the archive, and you can leave whenever you like.'
-        }),
+        // The promise on the cobalt field and a whole edition beside it, as the letter a subscriber gets.
         b.place('edition.preview', {
+          promiseKicker: 'A free weekly email',
+          promise: 'One small, useful thing, every Friday',
+          promiseLead: 'What is worth buying, keeping or reading twice, in one short letter.',
+          promiseLabel: 'Get the Friday email',
+          promiseLink: { type: 'anchor', target: 'signup' },
+          promiseNote: '',
+          promiseImage: sampleImage('envelope', 'An open envelope, a folded map and two keys, drawn on cobalt blue'),
           eyebrow: 'A sample edition',
           issue: 'No. 31',
           date: 'December 4, 2026',
@@ -78,20 +77,19 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'Browse every edition',
           actionLink: collectionLink('editions')
-        }, { anchor: 'sample' }),
+        }, { anchor: 'sample', variant: { layout: 'opening' } }),
         signupSection(b, { eyebrow: 'Fridays', heading: 'Get the next edition', lead: 'One email a week: one short piece, and nothing you have to click. Each edition is also kept in the archive.', ...signup }, 'inverse', 'signup'),
         b.place('blog.posts', { collection: EDITIONS, heading: 'Recent editions', eyebrow: '', count: 4, hideWhenEmpty: true, showExcerpt: true, showAuthor: false }, { variant: { layout: 'ledger' } }),
         b.place('content.text', {
           eyebrow: 'Who writes it',
           heading: 'Iris Vane',
           body: [
-            'Useful on Fridays is written by Iris Vane, from a spare room, between other work. Each edition is one page of things she has tried and would try again.',
-            `She replies to every message that has a question in it: reply to any edition, or write to [${EMAIL}](mailto:${EMAIL}).`
+            `Useful on Fridays is written by Iris Vane, from a spare room, between other work. Each edition is one page of things she has tried and would try again. She answers every question: write to [${EMAIL}](mailto:${EMAIL}).`
           ]
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { tone: 'muted', layout: 'passage' } }),
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'What {siteName} is, and who writes it.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About', heading: 'A short weekly note', lead: 'What it is, who writes it, how to leave and how to write back.' }),
+        b.place('intro.page', { eyebrow: 'About', heading: 'A short weekly note', lead: 'What it is, who writes it, how to leave and how to write back.' }, { variant: { tone: 'cover' } }),
         b.place('content.text', {
           eyebrow: '',
           heading: 'How it works',
@@ -121,7 +119,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
         signupSection(b, { eyebrow: 'Fridays', heading: 'Subscribe', lead: 'One short email each Friday: one small, useful piece about everyday tools or small money, and a link to the archive. Nothing else is sent.', ...signup }, 'muted')
       ]),
       kitPage({ key: 'subscribe', title: 'Subscribe', route: '/subscribe/', description: 'Subscribe to {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Subscribe', heading: 'Get it on Fridays', lead: 'One short email a week. No accounts, nothing to click.' }),
+        b.place('intro.page', { eyebrow: 'Subscribe', heading: 'Get it on Fridays', lead: 'One short email a week. No accounts, nothing to click.' }, { variant: { tone: 'cover' } }),
         signupSection(b, { eyebrow: '', heading: 'Subscribe by email', lead: 'Each edition links to the archive and to a way to leave.', ...signup }),
         b.place('faq.list', {
           eyebrow: '',
@@ -144,7 +142,9 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
       links: [navLink('n1', 'Archive', collectionLink('editions')), ...underAbove(editionTopics), navLink('n2', 'About', pageLink('about'))],
       ctaLabel: 'Subscribe',
       ctaLink: pageLink('subscribe'),
-      ctaStyle: 'secondary'
+      ctaStyle: 'secondary',
+      // On the same cobalt as the opening under it, on every page.
+      surface: 'cover'
     }),
     footer: (b) => colophon(b, { tagline: 'A short weekly note of small, useful things, by Iris Vane.', linksHeading: 'Editions', links2Heading: 'The newsletter', links: [
       { id: 'f1', label: 'Every edition', link: collectionLink('editions'), column: '1' },

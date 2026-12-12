@@ -87,6 +87,12 @@
 			"default": "Latest",
 			"description": "The small heading over the rail of compact rows in the Lead story layout."
 		},
+		"leadLabel": {
+			"type": "string",
+			"label": "Large story label",
+			"default": "",
+			"description": "A short label over the large story in the Lead and Feature layouts, such as “Latest episode”. Empty shows none."
+		},
 		"collection": {
 			"type": "string",
 			"label": "Collection",
@@ -305,7 +311,8 @@
 		"lead",
 		"readMoreLabel",
 		"emptyText",
-		"actionLabel"
+		"actionLabel",
+		"leadLabel"
 	],
 	"outline": {
 		"root": {
@@ -673,6 +680,9 @@
 				},
 				"end": {
 					"label": "At the end"
+				},
+				"across": {
+					"label": "Across the page (Feature)"
 				}
 			}
 		}

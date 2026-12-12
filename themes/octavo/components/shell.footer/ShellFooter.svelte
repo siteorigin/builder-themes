@@ -177,7 +177,7 @@
 	/* Both tones are light and sit on the page's own ground or the soft one; the strong rule above them is the masthead's. */
 	.footer {
 		container-type: inline-size;
-		padding-block: var(--so-space-xl) var(--so-space-lg);
+		padding-block: var(--so-space-lg) var(--so-space-md);
 		padding-inline: var(--so-container-gutter);
 		border-block-start: var(--so-border-strong);
 		background-color: var(--so-color-background);

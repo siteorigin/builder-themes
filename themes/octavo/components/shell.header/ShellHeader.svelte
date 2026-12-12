@@ -1083,9 +1083,18 @@
 			margin-block-start: var(--so-space-xs);
 			padding-inline: var(--so-space-md);
 		}
+		.so-header__inner:where(:not(:has(.so-header__name--mid, .so-header__name--long))) {
+			flex-wrap: nowrap;
+			column-gap: var(--so-space-sm);
+		}
+		.so-header__inner:where(:not(:has(.so-header__name--mid, .so-header__name--long)):has(.so-header__menu[open])) {
+			flex-wrap: wrap;
+		}
 		:where(.so-header__inner:not(:has(.so-header__name--mid, .so-header__name--long))) :global(.so-header__cta) {
 			order: 0;
 			margin-block-start: 0;
+			padding-inline: var(--so-space-sm);
+			white-space: nowrap;
 		}
 		:where(.so-header__inner:not(:has(.so-header__name--mid, .so-header__name--long))) .so-header__menu {
 			order: 1;
