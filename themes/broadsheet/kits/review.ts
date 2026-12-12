@@ -87,6 +87,36 @@ const CONTENTS_14 = [
 /** The current issue's cover, at the end of every piece in it. */
 const CROSSINGS = sampleImage('issue-14-cover', 'The cover of Issue 14, Crossings: a white bridge drawn on red');
 
+/**
+ * How an essay gets into print, as the proof it comes back on: one run of prose, with each editor's name written in over
+ * the line in red, above a caret, where their work is mentioned. In the markup a name follows its job, so it reads aloud
+ * as a sentence does.
+ */
+function proofSection(b: ContentBuilder): string {
+  const words = { textStyle: tok('text.h3'), customCss: 'font-weight: 400; line-height: inherit; letter-spacing: 0' };
+  const insertion = (id: string, job: string, name: string) =>
+    b.el(`${id}-insert`, 'span', { name, styles: { base: { customCss: 'display: inline-flex; flex-direction: column-reverse; align-items: flex-start; vertical-align: text-bottom; margin-block-start: -2.5rem; line-height: normal; white-space: nowrap' } } }, [
+      b.text(`${id}-job`, 'span', job, { name: 'Job', styles: { textStyle: tok('text.h3'), customCss: 'font-weight: 400; line-height: normal; letter-spacing: 0' } }),
+      b.icon(`${id}-caret`, 'chevron-up', { name: 'Caret', styles: { base: { color: tok('color.brand'), width: '1.125rem', height: '1.125rem', customCss: 'margin-block: -0.35rem -0.3rem; margin-inline-start: 0.5rem' } } }),
+      b.text(`${id}-name`, 'span', name, { name: 'Name', styles: { base: { textStyle: tok('text.lead'), color: tok('color.brand'), customCss: 'font-style: italic; line-height: 1.1; margin-inline-end: -1.5rem' } } })
+    ]);
+  const paragraph = (id: string, parts: (string | [string, string])[]) =>
+    b.el(id, 'p', { name: 'Paragraph', styles: { base: { textStyle: tok('text.h3'), customCss: 'line-height: 3.75rem' }, phone: { customCss: 'line-height: 3.25rem' } } },
+      parts.map((part, i) => (typeof part === 'string' ? b.text(`${id}-${i}`, 'span', part, { name: 'Text', styles: words }) : insertion(`${id}-${i}`, part[0], part[1])))
+    );
+  return b.el('proof', 'section', { name: 'From pitch to print', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.section'), background: tok('color.surface-alt') } } }, [
+    b.el('proof-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.lg'), width: 'fill', maxWidth: '50rem', marginInline: 'auto' } } }, [
+      b.text('proof-heading', 'h2', 'What happens to your essay', { name: 'Heading', styles: { base: { textStyle: tok('text.h1'), paddingBlockEnd: tok('space.lg'), customCss: 'text-wrap: balance' } } }),
+      paragraph('proof-pitch', ['Send us three hundred words on the piece and why you are the one to write it. Our ', ['editor reads', 'Joan Halloran'], ' every pitch. We answer within three weeks, yes or no.']),
+      paragraph('proof-terms', ['If it is yes, an editor calls to settle the length, the deadline and the fee before you write a word. Our ', ['managing editor', 'Ines Calder'], ' keeps the schedule.']),
+      paragraph('proof-edits', ['There are two rounds of edits. Our ', ['deputy editor', 'Samuel Petrakis'], ' edits the lead essay, and our ', ['research editor', 'Priya Natarajan'], ' checks the final draft line by line against your notes.']),
+      paragraph('proof-print', ['Our ', ['art director', 'Owen Brandt'], ' designs the issue and commissions its maps and plates. Our ', ['publisher takes', 'Leo Hartmann'], ' it to the family press upstate that prints us.']),
+      paragraph('proof-paid', ['Your essay runs in the next issue. You are paid on publication and sent ten copies.']),
+      b.link('proof-link', pageLink('letters'), 'Write to the editors', 'text', { name: 'Link', icon: 'arrow-right', iconPosition: 'end', styles: { textStyle: tok('text.lead'), marginBlockStart: tok('space.md') } })
+    ])
+  ]);
+}
+
 export const REVIEW_KIT: SiteKit = siteKit(
   {
     id: 'review',
@@ -198,12 +228,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             'If you have a story about the place where you live, the pitch guide below says how to send it.'
           ]
         }, { variant: { layout: 'default' } }),
-        b.place('team.grid', {
-          eyebrow: '',
-          heading: 'The people who make {siteName}',
-          people: defaultItems('team.grid', 'people', (person, i) => (i === 0 ? { bio: 'Started the quarterly after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.' } : {}))
-        }, { variant: { tone: 'muted' } }),
-        b.place('content.steps', { eyebrow: '', actionLabel: 'Write to the editors', actionLink: pageLink('letters') })
+        proofSection(b)
       ]),
       kitPage({ key: 'subscribe', title: 'Subscribe', route: '/subscribe/', description: 'Subscribe to {siteName}: online, in print or as a gift.' }, (b) => [
         // The page opens on the year itself, as it stands on a shelf: the last three covers, then the empty place the
@@ -484,7 +509,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
-        tagline: 'A quarterly of long essays about cities, published in March, June, September and December.',
+        tagline: 'March, June, September, December',
         linksHeading: 'Read',
         links2Heading: 'The magazine',
         links: [
@@ -499,8 +524,8 @@ export const REVIEW_KIT: SiteKit = siteKit(
           { label: 'subscriptions@example.com', link: { type: 'email', target: 'subscriptions@example.com' } },
           { label: 'Above the hardware store, Wren Street', link: { type: 'none', target: '' } }
         ],
-        copyright: '© {year} {siteName}. Printed and posted four times a year.'
-      })
+        copyright: '© {year} {siteName}. A quarterly of long essays about cities, in print and by post.'
+      }, { variant: { layout: 'statement' } })
     ]
   }
 );

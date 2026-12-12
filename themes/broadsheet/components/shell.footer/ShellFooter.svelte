@@ -5,8 +5,10 @@
 	 * site grid; an index group in each of the others: up to four columns of page links, each under its heading (a link
 	 * shows in the column its Column names), and the contact details under theirs, set apart by space alone; then the
 	 * copyright and the policy links, the last row of small print under the footer's one hairline. With One row, the
-	 * name, every page link in one line, the social links and the small print. A link to the page being shown is marked
-	 * as the current page.
+	 * name, every page link in one line, the social links and the small print. Closing line and Sign-off end the page on
+	 * a sentence instead: the tagline, large, with the name under it, then every page link in one line and the contact
+	 * details; the Closing line from the start edge, across the page, and the Sign-off as a letter is signed, in the
+	 * middle and in italics. A link to the page being shown is marked as the current page.
 	 *
 	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore).
 	 *
@@ -46,12 +48,13 @@
 	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && (link.href.length > 1 && link.href.endsWith('/') ? link.href.slice(0, -1) : link.href) === current;
 
 	const oneRow = $derived(variant_layout === 'minimal');
+	const closing = $derived(variant_layout === 'statement' || variant_layout === 'signoff');
 	// A link has to have words to be named, so one whose label is blank is left out, and a group left empty goes too.
 	const contactShown = $derived((Array.isArray(contact) ? contact : []).filter((item) => has(item?.label)));
 	const legalShown = $derived((Array.isArray(legal) ? legal : []).filter((item) => has(item?.label)));
 	/**
 	 * The columns of page links: each one that has links, in order, under its heading and named by it for screen
-	 * readers (by its number while it has none). A link with no column of its own is in the first. One row is a single
+	 * readers (by its number while it has none). A link with no column of its own is in the first. One row, Closing line and Sign-off have a single
 	 * list of every link, named by the first column's heading.
 	 */
 	const columns = $derived.by(() => {
@@ -63,7 +66,7 @@
 		];
 		// A link has to have words to be named, so one whose label is blank is left out.
 		const items = (Array.isArray(links) ? links : []).filter((item) => has(item?.label));
-		if (oneRow) return items.length ? [{ ...all[0], items }] : [];
+		if (oneRow || closing) return items.length ? [{ ...all[0], items }] : [];
 		const columnOf = (item) => (all.some((c) => c.key === item.column) ? item.column : '1');
 		return all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
 	});
@@ -75,8 +78,9 @@
 			{@render name()}
 		{:else}
 			<div class={['footer__lead', so_o?.lead]}>
-				{@render name()}
+				{#if !closing}{@render name()}{/if}
 				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
+				{#if closing}{@render name()}{/if}
 				{@render socialLinks()}
 			</div>
 		{/if}
@@ -84,7 +88,7 @@
 			<div class={['footer__columns', !oneRow && so_o?.columns]}>
 				{#each columns as column (column.key)}
 					<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
-						{#if has(column.heading) && !oneRow}
+						{#if has(column.heading) && !oneRow && !closing}
 							{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
 							{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
 							{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
@@ -99,7 +103,7 @@
 				{/each}
 				{#if contactShown.length && !oneRow}
 					<div class="footer__column footer__column--contact">
-						{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
+						{#if has(contactHeading) && !closing}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
 						<ul class="footer__list">
 							{#each contactShown as item (item.id)}
 								<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
@@ -260,7 +264,7 @@
 	}
 	/* The hairline stands three quarters of space.section below the index's last words (REVIEW.md D3): the last link's target reaches half of
 	 * what its capitals leave of its row below its baseline, so the index gives that back. */
-	.footer__columns:where(:not(.footer--layout-minimal *)) {
+	.footer__columns:where(.footer--layout-default *) {
 		margin-block-end: calc((1cap - var(--footer-row)) / 2);
 	}
 	.footer__column {
@@ -382,13 +386,13 @@
 	/* From tablet the index groups take three equal tracks the site grid's gutter apart (REVIEW.md D18) under the
 	 * sign-off, the tracks desktop gives them; fewer groups leave the last empty, so the columns keep their edges. */
 	@media (min-width: 768px) {
-		.footer__columns:where(:not(.footer--layout-minimal *)) {
+		.footer__columns:where(.footer--layout-default *) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		/* The tagline over the index keeps to two of its three tracks (and never past the reading measure), so it reads
 		 * as the sign-off's line, not a banner across the colophon; from desktop it takes the first span (below). */
-		.footer__tagline:where(:not(.footer--layout-minimal *)) {
+		.footer__tagline:where(.footer--layout-default *) {
 			max-width: min(var(--so-container-reading), calc((100cqi - 2 * var(--so-grid-gutter)) * 2 / 3 + var(--so-grid-gutter)));
 		}
 		.footer__column:where(:nth-child(n)) {
@@ -400,14 +404,14 @@
 	 * grid's gutter apart, which on its twelve columns are four spans of three. The name and tagline take the first and
 	 * the index groups one each of the others, wrapping under them past three; the small print runs across all four. */
 	@media (min-width: 1024px) {
-		.footer__inner:where(:not(.footer--layout-minimal *)) {
+		.footer__inner:where(.footer--layout-default *) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
-		.footer__inner:where(:not(.footer--layout-minimal *)) > :global(*) {
+		.footer__inner:where(.footer--layout-default *) > :global(*) {
 			grid-column: 1 / -1;
 		}
-		.footer__lead:where(:not(.footer--layout-minimal *)) {
+		.footer__lead:where(.footer--layout-default *) {
 			grid-column: 1 / span var(--footer-brand-split);
 			padding-block-end: 0;
 		}
@@ -442,5 +446,67 @@
 	/* Its one line of links is no closer to the hairline than the copyright is (REVIEW.md D3). */
 	.footer__imprint:where(.footer--layout-minimal *) {
 		margin-block-start: var(--so-space-xl);
+	}
+
+	/* Closing line and Sign-off: the page ends on a sentence, the tagline at the size of a headline, then the name, then
+	 * the links in one line with the contact details. */
+	.footer__lead:where(.footer--layout-statement *, .footer--layout-signoff *) {
+		gap: var(--so-space-xl);
+		padding-block-end: var(--so-space-xl);
+	}
+	.footer__tagline:where(.footer--layout-statement *, .footer--layout-signoff *) {
+		color: inherit;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-style: normal;
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+	}
+	.footer__columns:where(.footer--layout-statement *, .footer--layout-signoff *) {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+	}
+	.footer__list:where(.footer--layout-statement *, .footer--layout-signoff *) {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: var(--so-space-lg);
+	}
+	.footer__imprint:where(.footer--layout-statement *, .footer--layout-signoff *) {
+		margin-block-start: var(--so-space-2xl);
+	}
+	.footer__lead:where(.footer--layout-signoff *) {
+		align-items: center;
+		text-align: center;
+	}
+	.footer__tagline:where(.footer--layout-signoff *) {
+		font-style: italic;
+		font-weight: var(--so-text-body-weight);
+	}
+	.footer__name:where(.footer--layout-signoff *) {
+		font-size: var(--so-text-h3-size);
+	}
+	.footer__list:where(.footer--layout-signoff *),
+	.footer__imprint:where(.footer--layout-signoff *) {
+		justify-content: center;
+		text-align: center;
+	}
+	.footer__imprint:where(.footer--layout-signoff *) {
+		border-block-start: 0;
+		margin-block-start: var(--so-space-lg);
+	}
+	@media (min-width: 1024px) {
+		/* The closing line runs the width of the page, a step over its headlines. */
+		.footer__tagline:where(.footer--layout-statement *) {
+			font-size: calc(var(--so-text-h1-size) * 1.15);
+		}
+		.footer__columns:where(.footer--layout-statement *) {
+			flex-flow: row wrap;
+			justify-content: space-between;
+			column-gap: var(--so-space-2xl);
+		}
 	}
 </style>

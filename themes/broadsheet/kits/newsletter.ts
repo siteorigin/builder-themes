@@ -61,6 +61,36 @@ const BY_EMAIL = { alternativeLabel: 'Or write to letters@example.com', alternat
  */
 const SIGNUP_COPY = { ...BY_EMAIL, heading: 'Get the letter on Friday', headingLevel: 'h2', lead: 'One email a week and nothing else. Every letter ends with a link to stop them, and it works the first time.', submitLabel: 'Sign up', align: 'spread' };
 
+/**
+ * What goes into a letter, told by last Friday's: from the top of the garden to the fence at the bottom, each passage a
+ * step lower and a step further in, the way the cold went.
+ */
+function slopeSection(b: ContentBuilder): string {
+  const passages = [
+    ['The week’s weather', 'Tuesday, seven in the morning. Clear, no wind.', '29°F at the top of the garden. 24°F by the compost bins.'],
+    ['What I saw', 'Green lawn up here, white lawn down there.', 'Same grass, same night, forty feet apart.'],
+    ['Why it happens', 'Cold air runs downhill like water.', 'It pools where the fence stops it, and the dahlias there go first.'],
+    ['One job for the weekend', 'Move the tender plants up the slope.', 'Before the next clear night, not after it.']
+  ];
+  return b.el('slope', 'section', { name: 'What goes into a letter', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
+    b.el('slope-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { gap: tok('space.xl') } } }, [
+      b.el('slope-intro', 'div', { name: 'Heading and introduction', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
+        b.text('slope-heading', 'h2', 'What goes into the Friday letter', { name: 'Heading', styles: { base: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } } }),
+        b.text('slope-lead', 'p', 'Last week’s, from the top of the garden down to the fence.', { name: 'Introduction', styles: { textStyle: tok('text.lead'), customCss: 'font-style: italic' } })
+      ]),
+      ...passages.map(([part, line, detail], i) =>
+        b.el(`slope-${i + 1}`, 'div', { name: part, styles: { base: { layout: 'stack', gap: tok('space.xs'), maxWidth: '34rem', marginInlineStart: `${i * 16}%` }, tablet: { marginInlineStart: `${i * 10}%` }, phone: { marginInlineStart: `${i}rem` } } }, [
+          b.text(`slope-${i + 1}-line`, 'p', line, { name: 'Line', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } } }),
+          b.text(`slope-${i + 1}-detail`, 'p', detail, { name: 'Detail', styles: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty' } })
+        ])
+      ),
+      b.el('slope-more', 'div', { name: 'More letters', styles: { base: { marginInlineStart: '48%' }, tablet: { marginInlineStart: '30%' }, phone: { marginInlineStart: '3rem' } } }, [
+        b.link('slope-link', collectionLink('issues'), 'Read every letter', 'text', { name: 'Link', icon: 'arrow-right', iconPosition: 'end' })
+      ])
+    ])
+  ]);
+}
+
 export const NEWSLETTER_KIT: SiteKit = siteKit(
   {
     id: 'newsletter',
@@ -138,17 +168,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             ]
           }
         }),
-        b.place('features.grid', {
-          heading: 'What goes into the Friday letter',
-          lead: '',
-          // Each item's number is its one mark (REVIEW.md D16).
-          items: [
-            { title: 'The week’s weather', description: 'What the notebook says: rain, frost, wind and sun, and how this week compares with the same week in other years.', linkLabel: '', link: { type: 'none', target: '' } },
-            { title: 'The work', description: 'What I did in the garden, what worked and what I would do differently.', linkLabel: '', link: { type: 'none', target: '' } },
-            { title: 'One plant', description: 'A single plant looked at closely: where it likes to grow and what it will put up with.', linkLabel: '', link: { type: 'none', target: '' } },
-            { title: 'This weekend', description: 'One job worth doing before Monday, and why now rather than next month.', linkLabel: '', link: { type: 'none', target: '' } }
-          ]
-        }, { variant: { layout: 'four-columns' } }),
+        slopeSection(b),
         signupSection(b, SIGNUP_COPY, { tone: 'muted', width: 'default' })
       ]),
       kitPage({ key: 'sponsor', title: 'Sponsor', route: '/sponsor/', description: 'Sponsor an issue of {siteName}.' }, (b) => [
@@ -391,8 +411,8 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
     ],
     footer: (b) => [
       b.place('shell.footer', {
-        siteName: '{siteName}',
-        tagline: 'A weekly letter about gardening and the weather, sent every Friday morning.',
+        siteName: WRITER,
+        tagline: 'Until Friday,',
         linksHeading: 'The letter',
         links: [
           { label: 'Archive', link: collectionLink('issues'), column: '1' },
@@ -404,8 +424,8 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           { label: 'letters@example.com', link: { type: 'email', target: 'letters@example.com' } },
           { label: 'sponsor@example.com', link: { type: 'email', target: 'sponsor@example.com' } }
         ],
-        copyright: '© {year} {siteName}. Written and sent by one person.'
-      })
+        copyright: '© {year} {siteName}. A weekly letter about gardening and the weather, written and sent by one person.'
+      }, { variant: { layout: 'signoff' } })
     ]
   }
 );

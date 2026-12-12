@@ -8,7 +8,7 @@
  * and Search starts from a word or from a figure.
  */
 import type { SiteKit } from '@catalogue/content';
-import type { LinkValue } from '@shared/types';
+import type { GraphNode, LinkValue } from '@shared/types';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
@@ -16,15 +16,23 @@ import { defaultItems } from '../defaults';
 import { signupSection } from '../layouts';
 
 const REPORTS = '@collection:reports';
-/** Fill a figures section from the reports: each one's own figure, what it means, and a link to the report. */
-function reportFigures(b: ContentBuilder, id: string): string {
-  (b.nodes[id] as unknown as { listSources: unknown }).listSources = {
-    items: {
-      query: { collectionId: 'reports', sort: [{ field: 'publishedAt', direction: 'desc' }], limit: 4 },
-      fields: { value: 'field.figure', unit: 'field.figureUnit', label: 'field.figureMeaning', context: 'title', link: 'entryLink' }
-    }
-  };
-  return id;
+/** The questions the reports tagged with a word answer, beside the word: one word, and the different things it leads to. */
+function wordRow(b: ContentBuilder, word: string, tag: string): string {
+  (b.nodes as Record<string, GraphNode>)[`${tag}-loop`] = {
+    id: `${tag}-loop`,
+    kind: 'repeat',
+    name: `Questions about “${word}”`,
+    list: { $query: { collectionId: REPORTS, where: [{ field: 'terms.tags', op: 'contains', value: tag }, { field: 'field.question', op: 'exists' }], sort: [{ field: 'publishedAt', direction: 'desc' }], limit: 3 }, empty: 'No report on this yet.' },
+    children: [
+      b.el(`${tag}-question`, 'div', { name: 'Question', styles: { base: { textStyle: tok('text.h2'), customCss: 'font-weight: 400; text-wrap: balance' }, phone: { textStyle: tok('text.h3') } } }, [
+        b.link(`${tag}-link`, { $item: 'entryLink' }, { $item: 'field.question' }, 'plain', { name: 'Link', styles: { customCss: 'display: inline-block; padding-block: 0.25rem' } })
+      ])
+    ]
+  } as GraphNode;
+  return b.el(`${tag}-row`, 'div', { name: word, styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', columnGap: tok('space.lg'), align: 'center' }, phone: { layout: 'stack', align: 'start', gap: tok('space.sm') } } }, [
+    b.text(`${tag}-word`, 'h3', word, { name: 'Word', styles: { base: { textStyle: tok('text.display'), color: tok('color.brand'), customCss: 'font-size: calc(var(--so-text-display-size) * 1.4); line-height: 1' } } }),
+    b.el(`${tag}-questions`, 'div', { name: 'Questions', styles: { base: { layout: 'stack', gap: tok('space.sm') }, phone: { paddingInlineStart: tok('space.lg') } } }, [`${tag}-loop`])
+  ]);
 }
 const NO_LINK = { type: 'none', target: '' };
 /** The email sign-up on Home, where the masthead's action leads. */
@@ -207,10 +215,15 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
-        b.place('site.search', { eyebrow: '', heading: 'Search the reports', headingLevel: 'h1', lead: 'Every report, data note and method the Lab has published. Search by title, by a place or by a figure you remember.', placeholder: 'A title, a place or a figure' }),
-        // A figure is what people remember of a report, so each opens the report it was found in: the collection's own,
-        // newest first. The section's one row of its own shows only if that connection is ever removed.
-        reportFigures(b, b.place('stats.row', { heading: 'Or start from a figure', lead: '', note: '', items: [{ value: 'All', unit: 'reports', label: 'Every one we have published, newest first', context: '', link: collectionLink('reports') }] }, { variant: { layout: 'index', tone: 'muted' } }))
+        b.place('site.search', { eyebrow: '', heading: 'Search the reports', headingLevel: 'h1', lead: 'Every report, data note and method the Lab has published. Search by a word, a place or a figure you remember.', placeholder: 'A title, a place or a figure' }),
+        // What a search is for, shown before one is made: the same word, and the two reports it can mean.
+        b.el('words', 'section', { name: 'One word, two reports', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } } }, [
+          b.el('words-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.3xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { gap: tok('space.2xl') } } }, [
+            b.text('words-heading', 'h2', 'One word can lead to two reports.', { name: 'Heading', styles: { base: { textStyle: tok('text.h3'), customCss: 'font-style: italic; font-weight: 400' } } }),
+            wordRow(b, 'terminal', 'terminal'),
+            wordRow(b, 'bus', 'buses')
+          ])
+        ])
       ])
     ],
     collections: [
@@ -223,11 +236,13 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           kind: 'editorial',
           taxonomies: {
             categories: { label: 'Subjects', terms: { housing: { label: 'Housing' }, transport: { label: 'Transport' }, work: { label: 'Work' } } },
-            tags: { label: 'Tags', terms: { rents: { label: 'Rents' }, buses: { label: 'Buses' }, ferries: { label: 'Ferries' }, shifts: { label: 'Shift work' } } }
+            tags: { label: 'Tags', terms: { rents: { label: 'Rents' }, buses: { label: 'Buses' }, ferries: { label: 'Ferries' }, shifts: { label: 'Shift work' }, terminal: { label: 'The terminal' } } }
           },
-          // The one figure each report is remembered by, which the Search page lists and the Reports page leads with.
+          // The one figure each report is remembered by, which the Reports page leads with.
           fields: {
             figure: { type: 'string', label: 'Key figure', default: '' },
+            // Beside the words it is searched by, on the Search page.
+            question: { type: 'string', label: 'The question it answers', default: '' },
             figureUnit: { type: 'string', label: 'Key figure’s unit', default: '' },
             figureMeaning: { type: 'string', label: 'What the figure is', default: '', multiline: true },
             // What a reader needs to check it, in the report's margin.
@@ -242,12 +257,12 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         entries: [
           {
             title: 'Rents near the port, 2016 to 2026',
-            terms: { categories: ['housing'], tags: ['rents'] },
+            terms: { categories: ['housing'], tags: ['rents', 'terminal'] },
             publishedAt: '2026-11-18',
             draft: false,
             authors: [{ credit: 'Lena Ortiz' }, { credit: 'Sam Adeyemi' }],
             excerpt: 'Asking rents within half a mile of the container terminal rose by more than three quarters, the most of any distance band we measured. Ten years of listings, matched to the streets they came from.',
-            values: { figure: '$1,860', figureUnit: 'a month', figureMeaning: 'The asking rent for a one-bedroom apartment within half a mile of the terminal', checkedBy: 'Ruth Kimani', source: 'One-bedroom listings on three rental sites, first week of January, 2016 to 2026. Each figure is the median of its distance band.', tables: pageLink('data') },
+            values: { question: 'What does it cost to live near the terminal?', figure: '$1,860', figureUnit: 'a month', figureMeaning: 'The asking rent for a one-bedroom apartment within half a mile of the terminal', checkedBy: 'Ruth Kimani', source: 'One-bedroom listings on three rental sites, first week of January, 2016 to 2026. Each figure is the median of its distance band.', tables: pageLink('data') },
             body: [
               'In 2016 the streets closest to the container terminal were the cheapest place to rent a one-bedroom apartment in Harbor City. Ten years later they are the most expensive.',
               '## What we did',
@@ -267,7 +282,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Ruth Kimani' }],
             excerpt: 'Most riders after midnight are going to or from work. A survey on four night routes, and what it says about where the next cuts should not fall.',
-            values: { figure: '69%', figureUnit: 'of riders', figureMeaning: 'On the N9 night bus are going to or from work', checkedBy: 'Sam Adeyemi', source: 'Our own rider survey on routes N1, N4, N7 and N9, October 2026. Each rider gave one main reason.', tables: pageLink('data') },
+            values: { question: 'Who takes the bus after midnight?', figure: '69%', figureUnit: 'of riders', figureMeaning: 'On the N9 night bus are going to or from work', checkedBy: 'Sam Adeyemi', source: 'Our own rider survey on routes N1, N4, N7 and N9, October 2026. Each rider gave one main reason.', tables: pageLink('data') },
             body: [
               'Night buses are the first thing a transit budget looks at when it needs to save money, because so few people seem to ride them.',
               'We spent October on four night routes and asked every rider who would talk to us why they were traveling. Most were going to work or coming home from it.',
@@ -281,12 +296,12 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           },
           {
             title: 'Shift work at the terminal',
-            terms: { categories: ['work'], tags: ['shifts'] },
+            terms: { categories: ['work'], tags: ['shifts', 'terminal'] },
             publishedAt: '2026-09-30',
             draft: false,
             authors: [{ credit: 'Tom Bell' }],
             excerpt: 'Twelve-hour shifts, rotas posted four days ahead, and what that does to childcare, second jobs and sleep.',
-            values: { figure: '4', figureUnit: 'days', figureMeaning: 'Between the rota going up at the terminal and the first shift on it', checkedBy: 'Lena Ortiz', source: 'Interviews with forty people who work at the terminal, summer 2026.' },
+            values: { question: 'How much notice do shift workers get?', figure: '4', figureUnit: 'days', figureMeaning: 'Between the rota going up at the terminal and the first shift on it', checkedBy: 'Lena Ortiz', source: 'Interviews with forty people who work at the terminal, summer 2026.' },
             body: [
               'The terminal runs around the clock, and so do the people who work there. We interviewed forty of them over the summer about how their shifts are set.',
               'The rota is posted four days ahead. Almost everyone we spoke to said that was the hardest part of the job: harder than the hours, harder than the weather.',
@@ -299,12 +314,12 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           },
           {
             title: 'Ferry fares and the east side',
-            terms: { categories: ['transport'], tags: ['ferries'] },
+            terms: { categories: ['transport'], tags: ['ferries', 'buses'] },
             publishedAt: '2026-08-26',
             draft: false,
             authors: [{ credit: 'Ruth Kimani' }],
             excerpt: 'The ferry is the fastest way across the harbor and the most expensive. Who pays the fare, who takes the long way round, and what a single fare would change.',
-            values: { figure: '11', figureUnit: 'minutes', figureMeaning: 'To cross the harbor by ferry. The bus takes forty', checkedBy: 'Sam Adeyemi', source: 'A hundred east side commuters, followed for one week.' },
+            values: { question: 'Who pays for the ferry, and who takes the bus?', figure: '11', figureUnit: 'minutes', figureMeaning: 'To cross the harbor by ferry. The bus takes forty', checkedBy: 'Sam Adeyemi', source: 'A hundred east side commuters, followed for one week.' },
             body: [
               'For people on the east side of the harbor the ferry takes eleven minutes to reach the city center. The bus takes forty, and costs a third as much.',
               'We followed a hundred commuters for a week to see which they chose, and why.',
@@ -343,7 +358,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
-        tagline: 'Independent research on housing, transport and work in Harbor City.',
+        tagline: 'Free to reuse with credit.',
         linksHeading: 'Read',
         links: [
           { label: 'Reports', link: collectionLink('reports'), column: '1' },
@@ -355,8 +370,8 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           { label: 'lab@example.com', link: { type: 'email', target: 'lab@example.com' } },
           { label: 'Third floor, 40 Quay Street, Harbor City', link: NO_LINK }
         ],
-        copyright: '© {year} {siteName}. Reports and data free to reuse with credit.'
-      })
+        copyright: '© {year} {siteName}. Independent research on housing, transport and work in Harbor City.'
+      }, { variant: { layout: 'statement' }, overrides: { tagline: { base: { color: tok('color.accent') } } } })
     ]
   }
 );

@@ -376,6 +376,26 @@
 			],
 			"list": "items"
 		},
+		"label": {
+			"nodeId": "md-label",
+			"label": "Method name",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"color"
+			],
+			"list": "items"
+		},
+		"value": {
+			"nodeId": "md-value",
+			"label": "Method details",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"color"
+			],
+			"list": "items"
+		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
 			"label": "Eyebrow",

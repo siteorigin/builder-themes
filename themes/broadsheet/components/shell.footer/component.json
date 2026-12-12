@@ -250,7 +250,7 @@
 					"css": "--footer-brand-split",
 					"kind": "number",
 					"label": "Brand width",
-					"description": "How many of the footer’s four columns the name and tagline take beside the links, from desktop up; the links wrap in the rest.",
+					"description": "How many of the footer’s four columns the name and tagline take beside the links, from desktop up; the links wrap in the rest. Only in Columns.",
 					"min": 1,
 					"max": 2,
 					"step": 1,
@@ -280,6 +280,7 @@
 			"label": "Site name",
 			"styleControls": [
 				"textStyle",
+				"fontSize",
 				"color"
 			]
 		},
@@ -288,6 +289,7 @@
 			"label": "Tagline",
 			"styleControls": [
 				"textStyle",
+				"fontSize",
 				"color",
 				"maxWidth"
 			]
@@ -353,6 +355,12 @@
 				},
 				"minimal": {
 					"label": "One row"
+				},
+				"statement": {
+					"label": "Closing line"
+				},
+				"signoff": {
+					"label": "Sign-off"
 				}
 			}
 		}
