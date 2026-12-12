@@ -82,4 +82,11 @@ export const BARROW_MEDIA: PackMediaSource[] = [
   photo("kindred-serum", "kindred-serum.jpg", "Serum", "A 30ml amber glass dropper bottle with a blank paper label"),
   photo("ember-grinder", "ember-grinder.jpg", "Hand grinder", "A compact hand coffee grinder in brushed steel and walnut wood"),
   photo("ember-grinder-wide", "ember-grinder-wide.jpg", "Hand grinder, landscape", "A compact hand coffee grinder in brushed steel and walnut wood, its crank out to one side, with sand-coloured space around it"),
+  photo("form-hallway", "form-hallway.jpg", "Hallway", "A hallway with a round oak mirror over a turned oak stool and a tall stoneware vase, a coat hanging at one side"),
+  photo("form-gap", "form-gap.jpg", "Between sofa and table", "The space between a linen sofa and a low oak coffee table, with room for a person’s knees"),
+  photo("form-oiling", "form-oiling.jpg", "Oiling oak", "A hand rubbing oil along the grain of an oak table top with a cotton cloth"),
+  photo("form-reading", "form-reading.jpg", "Reading light", "An oak floor lamp with a linen shade lighting an open book on an armchair in a dark room"),
+  photo("ember-station", "ember-station.jpg", "Washing station", "Long raised beds of drying coffee at a washing station among green hills"),
+  photo("ember-bloom", "ember-bloom.jpg", "Coffee blooming", "Wet coffee grounds blooming in a paper filter, seen from straight above"),
+  photo("kindred-two", "kindred-two.jpg", "Cleanser and moisturiser", "A pale green bottle of cleanser and an open jar of cream on a wet glass shelf"),
 ];

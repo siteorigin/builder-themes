@@ -356,7 +356,7 @@
 					"css": "--product-bay-wide",
 					"kind": "number",
 					"label": "Tall bays: first bay width",
-					"description": "How many of twelve columns the first of every three products takes from desktop up; the other two share the rest.",
+					"description": "How many of twelve columns the first of every three products takes on a wide screen (1100 pixels and up); the other two share the rest.",
 					"min": 5,
 					"max": 8,
 					"step": 1,

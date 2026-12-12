@@ -352,7 +352,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
       {
         key: 'guides',
         settings: { name: 'Guides', singularName: 'Guide', route: '/guides/', kind: 'editorial' },
-        entryLayout: 'article',
+        entryLayout: 'guide-plain',
         archiveLayout: 'titles',
         inMenu: true,
         entries: [
@@ -363,7 +363,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Kindred Form' }],
             excerpt: 'Order matters, names are in Latin and English, and the first few lines tell you most.',
             featuredImage: sampleRef('kindred-texture'),
-            body: ['A list is written from the greatest amount to the least. The first five or so ingredients make up most of a product.', '## Names', 'Water is Aqua. Glycerin is glycerine. Plant oils are listed by their Latin names, often with a common name in brackets.', '## Using the list', 'Look for anything you already know does not suit you, and patch test a new product before using it all over.', 'The [daily serum](/products/daily-serum/) lists all of its ingredients on its page, in the label’s order.'].join('\n\n')
+            body: ['A list is written from the greatest amount to the least. The first five or so ingredients make up most of a product.', '- **Aqua** The name for water.\n- **Glycerin** Glycerine, which holds water in the skin.\n- **Niacinamide** Vitamin B3.\n- **A Latin name** Usually a plant oil, often with its common name in brackets.', '## Using the list', 'Look for anything you already know does not suit you, and patch test a new product before using it all over.', 'The [daily serum](/products/daily-serum/) lists all of its ingredients on its page, in the label’s order.'].join('\n\n')
           },
           {
             title: 'Building a simple routine',
@@ -371,8 +371,8 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Kindred Form' }],
             excerpt: 'Start with a cleanser and a moisturiser. Add only when you miss something.',
-            featuredImage: sampleRef('kindred-story'),
-            body: ['A routine you can keep is better than a long one you cannot.', '## Start small', 'Cleanse and moisturise, morning and evening, for a few weeks.', '## Then add one thing at a time', 'Introduce a serum or a mask on its own, so you can tell how your skin gets on with it.', 'Start with the [gel cleanser and toner](/collections/cleanse-and-tone/), then the [serum and moisturiser](/collections/treat-and-moisturise/).'].join('\n\n')
+            featuredImage: sampleRef('kindred-two'),
+            body: ['A routine you can keep is better than a long one you cannot.', '- **Cleanse** Morning and evening, for a few weeks.\n- **Moisturise** Straight after, each time.\n- **Add one thing** A serum or a mask, on its own, so you can tell how your skin gets on with it.\n- **Wait** Give it a few weeks before you think about another.', 'Start with the [gel cleanser and toner](/collections/cleanse-and-tone/), then the [serum and moisturiser](/collections/treat-and-moisturise/).'].join('\n\n')
           },
           {
             title: 'Patch testing a new product',
@@ -381,7 +381,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Kindred Form' }],
             excerpt: 'Try a little on the inside of your forearm and wait a day before it goes on your face.',
             featuredImage: sampleRef('kindred-drop'),
-            body: ['Before a new product goes on your face, try a little where the skin is less visible.', '## How', 'Apply a small amount to the inside of your forearm, leave it for a day and watch for redness or itching. If anything bothers you, rinse it off and stop using it.', 'If a reaction is severe, speak to a doctor or pharmacist.', 'The unscented daily moisturiser and the rest of [Treat and moisturise](/collections/treat-and-moisturise/) can be tried this way.'].join('\n\n')
+            body: ['Before a new product goes on your face, try a little where the skin is less visible.', '- **Where** The inside of your forearm.\n- **How much** A small amount.\n- **How long** A day.\n- **Watch for** Redness or itching. If anything bothers you, rinse it off and stop using it.', 'If a reaction is severe, speak to a doctor or pharmacist.', 'The unscented daily moisturiser and the rest of [Treat and moisturise](/collections/treat-and-moisturise/) can be tried this way.'].join('\n\n')
           }
         ]
       }

@@ -1,0 +1,1747 @@
+{
+	"room": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:form-gap",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence that says what the words below are for."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "40 cm",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						],
+						[
+							{
+								"text": "Two thirds",
+								"strong": true
+							},
+							{
+								"text": " A longer explanation that runs over a line or two, so the row below it starts lower than the one above."
+							}
+						],
+						[
+							{
+								"text": "Behind your shoulder",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A heading"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph under the heading, with "
+						},
+						{
+							"text": "a link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "room"
+		}
+	},
+	"plain": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:kindred-two",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence that says what the words below are for."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "First term",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						],
+						[
+							{
+								"text": "Second term",
+								"strong": true
+							},
+							{
+								"text": " A longer explanation that runs over a line or two, so the row below it starts lower than the one above."
+							}
+						],
+						[
+							{
+								"text": "A third, longer term",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A heading"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph under the heading, with "
+						},
+						{
+							"text": "a link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "plain"
+		}
+	},
+	"counter": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:ember-bloom",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence about what to have ready."
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Add "
+							},
+							{
+								"text": "30 g of the first thing",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						],
+						[
+							{
+								"text": "Pour in "
+							},
+							{
+								"text": "500 g of the second",
+								"strong": true
+							},
+							{
+								"text": " and wait "
+							},
+							{
+								"text": "four minutes",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Then"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Too strong? Use "
+							},
+							{
+								"text": "less",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing sentence."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter"
+		}
+	},
+	"landscape": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:ember-station",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "An opening sentence about the place, long enough to run over two or three lines of the page at its large size."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What happens here"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph about the work, a few sentences long. It says who does it and when."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What comes of it"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing paragraph."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "landscape"
+		}
+	},
+	"room-no-picture": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence that says what the words below are for."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "40 cm",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						],
+						[
+							{
+								"text": "Two thirds",
+								"strong": true
+							},
+							{
+								"text": " A longer explanation that runs over a line or two, so the row below it starts lower than the one above."
+							}
+						],
+						[
+							{
+								"text": "Behind your shoulder",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A heading"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph under the heading, with "
+						},
+						{
+							"text": "a link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "room"
+		}
+	},
+	"plain-no-picture": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence that says what the words below are for."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "First term",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						],
+						[
+							{
+								"text": "Second term",
+								"strong": true
+							},
+							{
+								"text": " A longer explanation that runs over a line or two, so the row below it starts lower than the one above."
+							}
+						],
+						[
+							{
+								"text": "A third, longer term",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A heading"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph under the heading, with "
+						},
+						{
+							"text": "a link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "plain"
+		}
+	},
+	"counter-no-picture": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence about what to have ready."
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Add "
+							},
+							{
+								"text": "30 g of the first thing",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						],
+						[
+							{
+								"text": "Pour in "
+							},
+							{
+								"text": "500 g of the second",
+								"strong": true
+							},
+							{
+								"text": " and wait "
+							},
+							{
+								"text": "four minutes",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Then"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Too strong? Use "
+							},
+							{
+								"text": "less",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing sentence."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter"
+		}
+	},
+	"landscape-no-picture": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "An opening sentence about the place, long enough to run over two or three lines of the page at its large size."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What happens here"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph about the work, a few sentences long. It says who does it and when."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What comes of it"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing paragraph."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "landscape"
+		}
+	},
+	"room-long-title": {
+		"props": {
+			"heading": "A much longer title for a guide, one that runs over three or four lines and has an uncommonlylongword in it",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:form-gap",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence that says what the words below are for."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "40 cm",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						],
+						[
+							{
+								"text": "Two thirds",
+								"strong": true
+							},
+							{
+								"text": " A longer explanation that runs over a line or two, so the row below it starts lower than the one above."
+							}
+						],
+						[
+							{
+								"text": "Behind your shoulder",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A heading"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph under the heading, with "
+						},
+						{
+							"text": "a link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "room"
+		}
+	},
+	"plain-long-title": {
+		"props": {
+			"heading": "A much longer title for a guide, one that runs over three or four lines and has an uncommonlylongword in it",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:kindred-two",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence that says what the words below are for."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "First term",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						],
+						[
+							{
+								"text": "Second term",
+								"strong": true
+							},
+							{
+								"text": " A longer explanation that runs over a line or two, so the row below it starts lower than the one above."
+							}
+						],
+						[
+							{
+								"text": "A third, longer term",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A heading"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph under the heading, with "
+						},
+						{
+							"text": "a link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "plain"
+		}
+	},
+	"counter-long-title": {
+		"props": {
+			"heading": "A much longer title for a guide, one that runs over three or four lines and has an uncommonlylongword in it",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:ember-bloom",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence about what to have ready."
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Add "
+							},
+							{
+								"text": "30 g of the first thing",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						],
+						[
+							{
+								"text": "Pour in "
+							},
+							{
+								"text": "500 g of the second",
+								"strong": true
+							},
+							{
+								"text": " and wait "
+							},
+							{
+								"text": "four minutes",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Then"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Too strong? Use "
+							},
+							{
+								"text": "less",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing sentence."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter"
+		}
+	},
+	"landscape-long-title": {
+		"props": {
+			"heading": "A much longer title for a guide, one that runs over three or four lines and has an uncommonlylongword in it",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:ember-station",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "An opening sentence about the place, long enough to run over two or three lines of the page at its large size."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What happens here"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph about the work, a few sentences long. It says who does it and when."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What comes of it"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing paragraph."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "landscape"
+		}
+	},
+	"room-least": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:form-gap",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence that says what the words below are for."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "40 cm",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						],
+						[
+							{
+								"text": "Two thirds",
+								"strong": true
+							},
+							{
+								"text": " A longer explanation that runs over a line or two, so the row below it starts lower than the one above."
+							}
+						],
+						[
+							{
+								"text": "Behind your shoulder",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A heading"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph under the heading, with "
+						},
+						{
+							"text": "a link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "room"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 3,
+					"var:textInset": 8
+				}
+			},
+			"content": {
+				"base": {
+					"var:boldScale": 70
+				}
+			}
+		}
+	},
+	"room-most": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:form-gap",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence that says what the words below are for."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "40 cm",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						],
+						[
+							{
+								"text": "Two thirds",
+								"strong": true
+							},
+							{
+								"text": " A longer explanation that runs over a line or two, so the row below it starts lower than the one above."
+							}
+						],
+						[
+							{
+								"text": "Behind your shoulder",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A heading"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph under the heading, with "
+						},
+						{
+							"text": "a link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "room"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 6,
+					"var:textInset": 32
+				}
+			},
+			"content": {
+				"base": {
+					"var:boldScale": 130
+				}
+			}
+		}
+	},
+	"plain-least": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:kindred-two",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence that says what the words below are for."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "First term",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						],
+						[
+							{
+								"text": "Second term",
+								"strong": true
+							},
+							{
+								"text": " A longer explanation that runs over a line or two, so the row below it starts lower than the one above."
+							}
+						],
+						[
+							{
+								"text": "A third, longer term",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A heading"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph under the heading, with "
+						},
+						{
+							"text": "a link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "plain"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:termShare": 25,
+					"var:boldScale": 70
+				}
+			}
+		}
+	},
+	"plain-most": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:kindred-two",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence that says what the words below are for."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "First term",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						],
+						[
+							{
+								"text": "Second term",
+								"strong": true
+							},
+							{
+								"text": " A longer explanation that runs over a line or two, so the row below it starts lower than the one above."
+							}
+						],
+						[
+							{
+								"text": "A third, longer term",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A heading"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph under the heading, with "
+						},
+						{
+							"text": "a link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "plain"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:termShare": 50,
+					"var:boldScale": 130
+				}
+			}
+		}
+	},
+	"counter-least": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:ember-bloom",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence about what to have ready."
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Add "
+							},
+							{
+								"text": "30 g of the first thing",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						],
+						[
+							{
+								"text": "Pour in "
+							},
+							{
+								"text": "500 g of the second",
+								"strong": true
+							},
+							{
+								"text": " and wait "
+							},
+							{
+								"text": "four minutes",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Then"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Too strong? Use "
+							},
+							{
+								"text": "less",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing sentence."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:boldScale": 70
+				}
+			}
+		}
+	},
+	"counter-most": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:ember-bloom",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence about what to have ready."
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Add "
+							},
+							{
+								"text": "30 g of the first thing",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						],
+						[
+							{
+								"text": "Pour in "
+							},
+							{
+								"text": "500 g of the second",
+								"strong": true
+							},
+							{
+								"text": " and wait "
+							},
+							{
+								"text": "four minutes",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Then"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Too strong? Use "
+							},
+							{
+								"text": "less",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing sentence."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:boldScale": 130
+				}
+			}
+		}
+	},
+	"story-least": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:ember-station",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "An opening sentence about the place, long enough to run over two or three lines of the page at its large size."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What happens here"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph about the work, a few sentences long. It says who does it and when."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What comes of it"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing paragraph."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "landscape"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:storyInset": 0
+				}
+			}
+		}
+	},
+	"story-most": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:ember-station",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "An opening sentence about the place, long enough to run over two or three lines of the page at its large size."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What happens here"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph about the work, a few sentences long. It says who does it and when."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What comes of it"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing paragraph."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "landscape"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:storyInset": 50
+				}
+			}
+		}
+	},
+	"every-size-set": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:kindred-two",
+				"alt": ""
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence that says what the words below are for."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "First term",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						],
+						[
+							{
+								"text": "Second term",
+								"strong": true
+							},
+							{
+								"text": " A longer explanation that runs over a line or two, so the row below it starts lower than the one above."
+							}
+						],
+						[
+							{
+								"text": "A third, longer term",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A heading"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph under the heading, with "
+						},
+						{
+							"text": "a link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "plain"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"minHeight": "900px",
+					"background": {
+						"token": "color.surface-alt"
+					},
+					"paddingBlock": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": {
+						"token": "space.xl"
+					}
+				}
+			},
+			"head": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					}
+				}
+			},
+			"content": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"picture": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "420px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "320px"
+				}
+			}
+		}
+	}
+}

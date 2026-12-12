@@ -407,22 +407,22 @@
 					"kind": "number",
 					"label": "Name width",
 					"description": "Order on top: how many of twelve columns the name takes beside the order, from tablet up; the order takes the rest.",
-					"min": 3,
+					"min": 4,
 					"max": 6,
 					"step": 1,
 					"default": 4,
 					"presets": [
 						{
-							"value": 3,
-							"label": "Wide order"
-						},
-						{
 							"value": 4,
 							"label": "Standard"
 						},
 						{
+							"value": 5,
+							"label": "Wider name"
+						},
+						{
 							"value": 6,
-							"label": "Wide name"
+							"label": "Widest name"
 						}
 					]
 				},
@@ -456,7 +456,7 @@
 					"label": "Middle bay width",
 					"description": "Measured: how wide the picture stands between the measurement and the order, from desktop up. 100 is as drawn.",
 					"min": 75,
-					"max": 125,
+					"max": 110,
 					"step": 5,
 					"default": 100,
 					"presets": [
@@ -469,7 +469,7 @@
 							"label": "Standard"
 						},
 						{
-							"value": 120,
+							"value": 110,
 							"label": "Wide"
 						}
 					]

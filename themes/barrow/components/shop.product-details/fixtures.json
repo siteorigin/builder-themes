@@ -438,7 +438,7 @@
 		"overrides": {
 			"columns": {
 				"base": {
-					"var:nameShare": 3,
+					"var:nameShare": 4,
 					"var:orderGalleryShare": 6
 				}
 			}
@@ -570,7 +570,7 @@
 			},
 			"columns": {
 				"base": {
-					"var:bayPictureScale": 125
+					"var:bayPictureScale": 110
 				}
 			}
 		}

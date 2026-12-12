@@ -335,7 +335,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
       {
         key: 'brew-guides',
         settings: { name: 'Brew guides', singularName: 'Guide', route: '/brew-guides/', kind: 'editorial' },
-        entryLayout: 'article',
+        entryLayout: 'guide-counter',
         inMenu: true,
         entries: [
           {
@@ -344,8 +344,8 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Ember Parcel' }],
             excerpt: 'Twenty grams, three hundred and twenty of water and about three minutes.',
-            featuredImage: sampleRef('ember-hero'),
-            body: ['A pour-over is the simplest way to taste a coffee clearly.', '## You will need', 'A dripper, a paper filter, a scale, a kettle and 20\u00a0g of coffee, ground medium.', '## Brew', 'Rinse the paper, add the coffee, bloom with 40\u00a0g of water for 30 seconds, then pour to 320\u00a0g in slow circles. It should finish around three minutes.', 'The [ceramic dripper and hand grinder](/collections/brewing-gear/) are in Brewing gear; for a first pour-over, try a [single origin](/collections/single-origin/).'].join('\n\n')
+            featuredImage: sampleRef('ember-bloom'),
+            body: ['A dripper, a paper filter, a scale and a kettle. It is the simplest way to taste a coffee clearly.', '1. Rinse the paper, then add **20\u00a0g of coffee**, ground medium.\n2. Bloom with **40\u00a0g of water** for **30 seconds**.\n3. Pour to **320\u00a0g** in slow circles.\n4. It should finish around **three minutes**.', 'The [ceramic dripper and hand grinder](/collections/brewing-gear/) are in Brewing gear; for a first pour-over, try a [single origin](/collections/single-origin/).'].join('\n\n')
           },
           {
             title: 'Brewing espresso at home',
@@ -354,7 +354,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Ember Parcel' }],
             excerpt: 'Weigh the dose, weigh the shot and change only the grind.',
             featuredImage: sampleRef('ember-pull'),
-            body: ['A good home espresso comes from repeating one recipe.', '## Start with', '18\u00a0g of ground coffee in, 36\u00a0g of espresso out, in 25 to 30 seconds.', '## Then adjust', 'If it runs fast and tastes sharp, grind finer. If it runs slowly and tastes bitter, grind coarser. Change one thing at a time.', 'The [house espresso](/collections/blends-and-decaf/) is roasted for this recipe.'].join('\n\n')
+            body: ['A good home espresso comes from repeating one recipe.', '- **18\u00a0g** of ground coffee in.\n- **36\u00a0g** of espresso out.\n- All of it in **25 to 30 seconds**.', '## Then adjust', '- Fast and sharp? Grind **finer**.\n- Slow and bitter? Grind **coarser**.', 'Change one thing at a time. The [house espresso](/collections/blends-and-decaf/) is roasted for this recipe.'].join('\n\n')
           },
           {
             title: 'Choosing a grind',
@@ -363,7 +363,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Ember Parcel' }],
             excerpt: 'Grind is named by how you brew, so you pick the method and we do the rest.',
             featuredImage: sampleRef('ember-grinder-wide'),
-            body: ['Grind size controls how fast water moves through the coffee.', '## By method', 'Espresso is very fine, a moka pot fine, a pour-over medium, a French press coarse. Whole bean is best if you own a grinder.', '## If it tastes off', 'Sour and thin usually means too coarse; bitter and heavy, too fine.', 'Each coffee is sold whole or ground for your method: choose the grind on its page, as on [Lantern, honey process](/products/lantern-honey/).'].join('\n\n')
+            body: ['Grind size controls how fast water moves through the coffee. Whole bean is best if you own a grinder.', '- Espresso: **very fine**\n- Moka pot: **fine**\n- Pour-over: **medium**\n- French press: **coarse**', '## If it tastes off', '- Sour and thin is usually **too coarse**.\n- Bitter and heavy, **too fine**.', 'Each coffee is sold whole or ground for your method: choose the grind on its page, as on [Lantern, honey process](/products/lantern-honey/).'].join('\n\n')
           }
         ]
       },
@@ -372,7 +372,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         // certification, premium or impact it cannot document.
         key: 'producers',
         settings: { name: 'Producers', singularName: 'Producer', route: '/producers/', kind: 'editorial' },
-        entryLayout: 'article',
+        entryLayout: 'guide-landscape',
         archiveLayout: 'stories',
         inMenu: true,
         entries: [
@@ -391,7 +391,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Ember Parcel' }],
             excerpt: 'A washing station in the Ethiopian highlands and the small farms around it, the home of Ridge.',
-            featuredImage: sampleRef('ember-story'),
+            featuredImage: sampleRef('ember-station'),
             body: ['Ridge comes from Cooperativa Alto Vale, a washing station in the Ethiopian highlands that takes in the cherries of the small farms around it.', '## The process', 'Ridge is washed: the cherries are sorted and pulped, and the beans soaked and rinsed clean of fruit before they dry on raised beds. That is where its bright, tea-like cup comes from.', '## Here', 'It reaches us as green coffee in jute sacks, and we roast it light, in small batches, to keep that brightness. The roast date is printed on every bag.', '## The coffee', 'Ridge, washed, is in [Single origin](/collections/single-origin/), roasted to order.'].join('\n\n')
           }
         ]

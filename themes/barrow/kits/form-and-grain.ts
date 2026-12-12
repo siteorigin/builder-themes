@@ -85,6 +85,29 @@ export const FORM_AND_GRAIN_SHOP = {
 
 const STOOL_ROOM = sampleImage('form-hero', 'A turned oak stool seen close, a low speckled stoneware bowl on its seat, against a burnt-orange wall with a shaft of late light across it');
 
+/** What each piece in a room is called and how large it stands, the first thing to know before it goes in one. */
+const PIECES = {
+  'oak-coffee-table': { title: 'Oak coffee table', link: 'See the table', size: '120\u00a0cm wide, 32\u00a0cm high', image: sampleImage('form-table', 'A wide low oak coffee table, seen at an angle') },
+  'floor-lamp': { title: 'Floor lamp', link: 'See the lamp', size: '155\u00a0cm high', image: sampleImage('form-lamp', 'A tall slim oak and linen floor lamp') },
+  'stoneware-vase': { title: 'Tall vase', link: 'See the vase', size: 'About 34\u00a0cm high', image: sampleImage('form-vase', 'A tall matt stoneware vase with a speckled pale glaze') },
+  'wool-throw': { title: 'Wool throw', link: 'See the throw', size: '130\u00a0×\u00a0180\u00a0cm', image: sampleImage('form-throw', 'An oat wool throw folded in a stack') },
+  'linen-cushion': { title: 'Linen cushion', link: 'See the cushion', size: '50\u00a0×\u00a050\u00a0cm', image: sampleImage('form-cushion', 'A square linen cushion in sage green') },
+  'oak-stool': { title: 'Oak stool', link: 'See the stool', size: '35\u00a0cm across, 46\u00a0cm high', image: sampleImage('form-stool', 'A round oak stool with turned legs') },
+  'round-mirror': { title: 'Round mirror', link: 'See the mirror', size: '60 or 80\u00a0cm across', image: sampleImage('form-mirror', 'A round mirror with a slim oak frame leaning on a wall') }
+};
+
+/** One room: the picture the width of the page, then the very pieces standing in it, taken out and laid side by side. */
+const room = (b: ContentBuilder, what: { level?: 'h1' | 'h2'; heading: string; lead: string; image: typeof ROOM; position: string; pieces: Array<keyof typeof PIECES> }): string[] => [
+  b.place('intro.page', { eyebrow: '', heading: what.heading, headingLevel: what.level ?? 'h2', lead: what.lead, image: what.image }, { variant: { layout: 'panorama' }, overrides: { figure: { base: { aspectRatio: '5/3' } }, media: { base: { objectPosition: what.position } } } }),
+  b.place('features.grid', {
+    eyebrow: '',
+    heading: '',
+    headingLevel: 'h3',
+    lead: '',
+    items: what.pieces.map((handle) => ({ image: PIECES[handle].image, title: PIECES[handle].title, description: PIECES[handle].size, linkLabel: PIECES[handle].link, link: productRoute(handle) }))
+  }, { variant: { cards: 'frames', layout: what.pieces.length === 2 ? 'two-columns' : 'default' }, overrides: { cardFrame: { base: { aspectRatio: what.pieces.length === 2 ? '1/1' : '4/5' } }, grid: { phone: { columns: what.pieces.length } } } })
+];
+
 export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
   {
     id: 'form-and-grain',
@@ -187,17 +210,9 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         })
       ),
       kitPage({ key: 'rooms', title: 'Rooms', route: '/rooms/', description: 'The pieces from {siteName} in use.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'A room starts low', lead: 'Choose the table first. The lamp, the throw and everything on the shelf follow from it.', image: ROOM }, { variant: { layout: 'panorama' }, overrides: { media: { base: { objectPosition: '50% 62%' } } } }),
-        b.place('features.alternating', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          items: [
-            { eyebrow: 'Bedroom', title: 'Something to fold, something to lean on', text: 'A heavy throw at the foot of the bed and one cushion in a colour. That is the whole room.', image: sampleImage('form-bedroom', 'An oat wool throw and a sage linen cushion on a low oak bench at the foot of a bed'), side: 'end', linkLabel: 'See the textiles', link: collectionRoute('textiles') },
-            { eyebrow: 'Hallway', title: 'Small pieces that earn their place', text: 'A stool, a vase and a round mirror give a hall somewhere to put things down and a place to look up.', image: sampleImage('form-hero', 'A turned oak stool seen close, a low speckled stoneware bowl on its seat'), side: 'start', linkLabel: 'See the oak stool', link: productRoute('oak-stool') }
-          ]
-        }),
-        b.place('shop.product-grid', { heading: 'From the shop', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, source: 'manual', pageSize: 6, showBadge: true }, { variant: { layout: 'three-columns', tone: 'muted' } })
+        ...room(b, { level: 'h1', heading: 'A room starts low', lead: 'Choose the table first. The lamp stands a little behind it, and one tall vase is enough on top.', image: ROOM, position: '50% 45%', pieces: ['oak-coffee-table', 'floor-lamp', 'stoneware-vase'] }),
+        ...room(b, { heading: 'Something to fold, something to lean on', lead: 'A heavy throw at the foot of the bed and one cushion in a colour. The bedroom needs nothing else.', image: sampleImage('form-bedroom', 'An oat wool throw and a sage linen cushion on a low oak bench at the foot of a bed'), position: '50% 80%', pieces: ['wool-throw', 'linen-cushion'] }),
+        ...room(b, { heading: 'Somewhere to stop on the way out', lead: 'A stool to tie your shoes on and a mirror at eye height. The hallway keeps its floor.', image: sampleImage('form-hallway', 'A narrow hallway: a round oak mirror on a limewashed wall, a turned oak stool and a tall stoneware vase under it'), position: '50% 60%', pieces: ['oak-stool', 'round-mirror'] })
       ]),
       // Three materials, each with its picture, then one sheet of how to look after them.
       kitPage({ key: 'materials-and-care', title: 'Materials and care', route: '/materials-and-care/', description: 'Materials and care at {siteName}.' }, (b) => [
@@ -402,7 +417,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
       {
         key: 'guides',
         settings: { name: 'Guides', singularName: 'Guide', route: '/guides/', kind: 'editorial' },
-        entryLayout: 'article',
+        entryLayout: 'guide-room',
         inMenu: true,
         entries: [
           {
@@ -411,8 +426,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Form & Grain' }],
             excerpt: 'Height, length and the gap to the sofa: three measurements settle most of it.',
-            featuredImage: sampleRef('form-table'),
-            body: ['A coffee table should sit a little lower than the seat of your sofa, so cups are within easy reach.', '## Three measurements', 'Leave about 40\u00a0cm between the table and the sofa for legs. Choose a length around two thirds of the sofa. Pick a height a little below the seat, up to about 10\u00a0cm.', '## Then the finish', 'Natural oak shows the grain and lightens a room; smoked oak is deeper and hides marks better.', 'The [oak coffee table](/products/oak-coffee-table/) is 120\u00a0cm long, 60\u00a0cm deep and 32\u00a0cm high.'].join('\n\n')
+            featuredImage: sampleRef('form-gap'),
+            body: ['A coffee table should sit a little lower than the seat of your sofa, so cups are within easy reach.', '- **40\u00a0cm** between the table and the sofa, or close to it, for legs.\n- **Two thirds** of the length of the sofa, roughly.\n- **10\u00a0cm** below the seat at the most.', '## Then the finish', 'Natural oak shows the grain and lightens a room; smoked oak is deeper and hides marks better.', 'The [oak coffee table](/products/oak-coffee-table/) is 120\u00a0cm long, 60\u00a0cm deep and 32\u00a0cm high.'].join('\n\n')
           },
           {
             title: 'Looking after oiled oak',
@@ -420,8 +435,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Form & Grain' }],
             excerpt: 'A yearly coat of oil and a damp cloth is nearly all it needs.',
-            featuredImage: sampleRef('form-story'),
-            body: ['Oiled oak is a living surface. It is easy to care for and easy to repair.', '## Day to day', 'Wipe with a damp cloth and dry it. Use coasters for hot or wet things.', '## Once a year', 'Rub in a thin coat of hard-wax oil along the grain, leave it for twenty minutes and wipe off what is left.', 'The coffee table and the shelving unit are solid oak, hand-oiled: see the [oak furniture](/collections/furniture/).'].join('\n\n')
+            featuredImage: sampleRef('form-oiling'),
+            body: ['Oiled oak is a living surface. It is easy to care for and easy to repair.', '## Day to day', 'Wipe with a damp cloth and dry it. Use coasters for hot or wet things.', '## Once a year', '- **A thin coat** of hard-wax oil, rubbed in along the grain.\n- **Twenty minutes** to soak in.\n- **A dry cloth** to wipe off what is left.', 'The coffee table and the shelving unit are solid oak, hand-oiled: see the [oak furniture](/collections/furniture/).'].join('\n\n')
           },
           {
             title: 'Lighting a living room',
@@ -429,8 +444,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Form & Grain' }],
             excerpt: 'Two or three low lights beat one bright one.',
-            featuredImage: sampleRef('form-room'),
-            body: ['A single ceiling light flattens a room. Layer your light instead.', '## Low and warm', 'A floor lamp beside the sofa and a small lamp on a shelf give an even, warm evening light.', '## Keep one task light', 'A reading corner needs a lamp that reaches the page without glare: shade it, and put it behind your shoulder.', 'The floor lamp has an oak stem and a linen shade; it is in [Furniture](/collections/furniture/).'].join('\n\n')
+            featuredImage: sampleRef('form-reading'),
+            body: ['A single ceiling light flattens a room. Layer your light instead.', '- **Beside the sofa** a floor lamp, for an even, warm evening light.\n- **On a shelf** a small lamp, to fill the far side of the room.\n- **Behind your shoulder** a shaded lamp that reaches the page without glare.', 'The floor lamp has an oak stem and a linen shade; it is in [Furniture](/collections/furniture/).'].join('\n\n')
           }
         ]
       }

@@ -116,7 +116,7 @@
 		</nav>
 	{/if}
 	{#if showVendor && has(shop.product?.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
-	<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{name}</svelte:element>
+	<svelte:element this={headingLevel} class={['product-details__title', name?.length > 40 && 'product-details__title--long', so_o?.title]}>{name}</svelte:element>
 	{#if built && !away}<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={['product-details__price', so_o?.price]} />{/if}
 {/snippet}
 
@@ -888,6 +888,17 @@
 		.product-details__copy:where(.product-details__stage:not(:has(.product-details__column--gallery)) + *, .product-details__stage:has(.product-details__column--gallery > :global(.shop-gallery > .shop-gallery__frame > div.shop-gallery__image)) + *) {
 			grid-column: 1 / span 8;
 			padding-inline-start: var(--so-container-gutter);
+		}
+	}
+	/* A long name beside the order, or over the measurement, is set smaller, so it reads in a few lines. */
+	@media (min-width: 768px) {
+		.product-details__title--long:where(.product-details--layout-order *) {
+			font-size: calc(var(--so-text-h1-size) * 0.82);
+		}
+	}
+	@media (min-width: 1024px) {
+		.product-details__title--long:where(.product-details--layout-bay *) {
+			font-size: calc(var(--so-text-h1-size) * 0.66);
 		}
 	}
 	@media (min-width: 1100px) {
