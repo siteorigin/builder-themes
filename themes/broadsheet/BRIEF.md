@@ -245,7 +245,8 @@ poster size and its bar figure. Inside, a page opens on its own business instead
   rates as headlines over the questions as a printed notice, Letters the form as a postcard with its postscript.
 - Newsletter: About a navy head with its own print over the letter, whose first sentence is as large as a headline, Sponsor the Fridays themselves as the rates, after a sample of the
   paragraph sold, Questions the readers and the writer answering each other across the page.
-- Institute: People five sentences, one a person, Data the tables with their sources in the margin and the newest year large,
+- Institute: People five sentences, one a person, Data the city as rings round the terminal, to scale,
+  each with its rent, over the tables with their sources in the margin and the newest year large,
   Contact a correction to finish as a sentence, then its desks.
 
 The Review's search page has the issue's index by subject under the field, and the Newsletter's lists its letters by their

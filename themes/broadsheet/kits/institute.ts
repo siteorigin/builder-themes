@@ -159,6 +159,49 @@ function billSection(b: ContentBuilder): string {
   ]);
 }
 
+/**
+ * The rents as a map: the city in rings round the terminal, drawn to scale (half a mile, a mile and two miles across the
+ * same centre), and the rest of it the ground outside them. The shapes hold no words; the rents lie over them as one
+ * list, nearest first, stacked from the terminal up, so a screen reader hears them in the table's order. Each line is as
+ * tall as its ring is wide. On a phone the rings keep their size and run off both edges.
+ */
+function ringsSection(b: ContentBuilder): string {
+  const ring = (id: string, name: string, tint: number, size: [string, string, string]) =>
+    b.el(`ring-${id}`, 'div', { name, styles: {
+      base: { customCss: `grid-column: 1; grid-row: 1; place-self: end center; width: ${size[0]}; aspect-ratio: 2 / 1; border-radius: 100vw 100vw 0 0; background-color: color-mix(in srgb, var(--so-color-brand) ${tint}%, var(--so-color-background))` },
+      tablet: { customCss: `grid-column: 1; grid-row: 1; place-self: end center; width: ${size[1]}; aspect-ratio: 2 / 1; border-radius: 100vw 100vw 0 0; background-color: color-mix(in srgb, var(--so-color-brand) ${tint}%, var(--so-color-background))` },
+      phone: { customCss: `grid-column: 1; grid-row: 1; place-self: end center; width: ${size[2]}; aspect-ratio: 2 / 1; border-radius: 100vw 100vw 0 0; background-color: color-mix(in srgb, var(--so-color-brand) ${tint}%, var(--so-color-background))` }
+    } }, []);
+  const lines: [string, [string, string, string], string][] = [
+    ['near', ['min(8.5rem, 12.5vw)', '6.5rem', '5rem'], 'color.on-brand'],
+    ['mile', ['min(8.5rem, 12.5vw)', '6.5rem', '5rem'], 'color.text'],
+    ['two', ['min(17rem, 25vw)', '13rem', '10rem'], 'color.text'],
+    ['rest', ['9rem', '6.5rem', '5.5rem'], 'color.text']
+  ];
+  // The nearest rent stands on the base line, where its small ring is widest.
+  const place = (height: string, first: boolean) => `height: ${height}; display: flex; flex-direction: column; align-items: center; justify-content: ${first ? 'flex-end; padding-block-end: 0.375rem' : 'center'}`;
+  return b.el('rings', 'section', { name: 'The rents as a map', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), overflow: 'hidden' } } }, [
+    b.el('rings-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.md'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.el('rings-sheet', 'div', { name: 'Title and map', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 1fr)' }, tablet: { layout: 'stack', gap: tok('space.md') }, phone: { layout: 'stack', gap: tok('space.md') } } }, [
+        b.text('rings-title', 'h1', 'The tables behind the reports', { name: 'Title', styles: { base: { textStyle: tok('text.h1'), customCss: 'grid-column: 1; grid-row: 1; place-self: start; max-width: 6.5em; text-wrap: balance' }, tablet: { customCss: 'max-width: none; text-wrap: balance' }, phone: { customCss: 'max-width: none; text-wrap: balance' } } }),
+        b.text('rings-lead', 'p', 'The tables from two reports, each with its source. Reuse them freely, with credit.', { name: 'Introduction', styles: { base: { textStyle: tok('text.lead'), customCss: 'grid-column: 1; grid-row: 1; place-self: start end; max-width: 15rem; font-style: italic; text-wrap: pretty' }, tablet: { customCss: 'max-width: none; font-style: italic; text-wrap: pretty' }, phone: { customCss: 'max-width: none; font-style: italic; text-wrap: pretty' } } }),
+        b.el('rings-map', 'div', { name: 'Map', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 1fr)', customCss: 'grid-column: 1; grid-row: 1; align-self: end' }, tablet: { customCss: 'align-self: stretch; grid-template-columns: minmax(0, 1fr)' }, phone: { customCss: 'align-self: stretch; grid-template-columns: minmax(0, 1fr)' } } }, [
+          ring('two', 'Two miles', 14, ['min(68rem, 100vw)', '52rem', '40rem']),
+          ring('mile', 'A mile', 32, ['min(34rem, 50vw)', '26rem', '20rem']),
+          ring('half', 'Half a mile', 100, ['min(17rem, 25vw)', '13rem', '10rem']),
+          b.el('rings-rents', 'ol', { name: 'Rents, nearest the terminal first', ariaLabel: 'Asking rent for a one-bedroom apartment in January 2026, nearest the container terminal first', styles: { base: { customCss: 'grid-column: 1; grid-row: 1; place-self: end stretch; display: flex; flex-direction: column-reverse; list-style-type: none; margin: 0; padding: 0; text-align: center' } } },
+            lines.map(([id, height, ink], i) => b.el(`rent-${id}`, 'li', { name: RENTS[i][0], styles: { base: { color: tok(ink), customCss: place(height[0], i === 0) }, tablet: { customCss: place(height[1], i === 0) }, phone: { customCss: place(height[2], i === 0) } } }, [
+              b.text(`rent-${id}-sum`, 'span', RENTS[i].at(-1)!, { name: 'Rent', styles: { base: { textStyle: tok('text.h1'), customCss: 'line-height: 1.1; font-variant-numeric: lining-nums; white-space: nowrap' }, tablet: { textStyle: tok('text.h2'), customCss: 'line-height: 1.1; font-variant-numeric: lining-nums; white-space: nowrap' }, phone: { textStyle: tok('text.h2'), customCss: 'line-height: 1.1; font-variant-numeric: lining-nums; white-space: nowrap' } } }),
+              b.text(`rent-${id}-place`, 'span', RENTS[i][0], { name: 'Distance', styles: { textStyle: tok('text.small'), customCss: 'line-height: 1.25' } })
+            ]))
+          )
+        ])
+      ]),
+      b.text('rings-note', 'p', 'The median monthly asking rent for a one-bedroom apartment, January 2026, by distance from the container terminal. The rings are drawn to scale.', { name: 'What the map shows', styles: { base: { textStyle: tok('text.small'), color: tok('color.muted'), customCss: 'align-self: center; text-align: center; max-width: 34rem; text-wrap: balance' } } })
+    ])
+  ]);
+}
+
 export const INSTITUTE_KIT: SiteKit = siteKit(
   {
     id: 'institute',
@@ -233,11 +276,8 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         billSection(b)
       ]),
       kitPage({ key: 'data', title: 'Data', route: '/data/', description: 'The tables behind the reports of {siteName}, with their sources.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Data',
-          heading: 'The tables behind the reports',
-          lead: 'The tables from two reports, each with its source. Reuse them freely, with credit.'
-        }, { variant: { tone: 'default', layout: 'across' } }),
+        // The first table drawn: the city as rings round the terminal.
+        ringsSection(b),
         b.place('data.table', {
           eyebrow: '',
           heading: 'Asking rents near the port',
