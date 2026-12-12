@@ -584,7 +584,7 @@
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		--header-hair: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -596,7 +596,7 @@
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -759,7 +759,7 @@
 		min-height: 44px;
 		padding-inline: var(--so-space-sm);
 		/* The same edge as a secondary button, so the control's boundary clears 3:1 on every ground. */
-		border: 1px solid color-mix(in srgb, currentColor 52%, transparent);
+		border: 1px solid color-mix(in srgb, currentColor 62%, transparent);
 		border-radius: var(--so-radius-sm);
 		color: inherit;
 		font-family: var(--so-text-button-family);

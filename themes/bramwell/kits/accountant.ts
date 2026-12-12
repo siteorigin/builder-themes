@@ -65,6 +65,12 @@ const QUESTIONS = [
   { question: 'Can you help if my bookkeeping or filings are behind?', answer: 'Often, yes. Tell us roughly how far behind you are, and we will explain how we would catch up, what we would need from you and how long it is likely to take, before any work begins.' }
 ];
 
+/** A link straight to one entry: a row that names a service opens that service. */
+const entry = (entryId: string) => ({ type: 'entry', target: entryId });
+/** An entry with an ID of its own, so that a row on Home can name it. The kit type leaves `entryId` out. */
+type KitEntry = NonNullable<SiteKit['collections']>[number]['entries'][number];
+const known = (entryId: string, fields: KitEntry): KitEntry => ({ ...fields, entryId }) as KitEntry;
+
 export const ACCOUNTANT_KIT: SiteKit = siteKit(
   {
     id: 'accountant',
@@ -87,10 +93,10 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           factsHeading: '',
           // The kit opens on what the firm does: the four services as one large index, each a way into them.
           facts: [
-            { label: 'Bookkeeping', value: '', link: collectionLink('services') },
-            { label: 'Payroll', value: '', link: collectionLink('services') },
-            { label: 'Accounts and tax', value: '', link: collectionLink('services') },
-            { label: 'Reports you can read', value: '', link: collectionLink('services') }
+            { label: 'Bookkeeping', value: '', link: entry('en_bookkeeping') },
+            { label: 'Accounts and tax', value: '', link: entry('en_accounts') },
+            { label: 'Payroll', value: '', link: entry('en_payroll') },
+            { label: 'Reports you can read', value: '', link: entry('en_reports') }
           ]
         }, { variant: { panel: 'index', layout: 'column' } }),
         // The kit routes by kind of client first: three cells across straight under the hero, on the muted ground, before
@@ -355,7 +361,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
         archiveLayout: 'accountant-service-archive',
         inMenu: false,
         entries: [
-          {
+          known('en_bookkeeping', {
             title: 'Bookkeeping',
             slug: 'bookkeeping',
             draft: false,
@@ -380,8 +386,8 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
               '## What it does not include',
               'Payroll, year-end accounts and tax returns are separate services, though many clients take them together. If you are behind with your bookkeeping, tell us at the first conversation and we will explain how we would catch up.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_accounts', {
             title: 'Annual accounts and tax returns',
             slug: 'accounts-and-tax-returns',
             draft: false,
@@ -405,8 +411,8 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
               '## If your records are incomplete',
               'We tell you what is missing and agree how to fill the gaps. You always see the accounts before they are filed.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_payroll', {
             title: 'Payroll',
             slug: 'payroll',
             draft: false,
@@ -430,8 +436,8 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
               '## Where it stops',
               'We do the calculations and filings from the information you give us. Decisions about contracts and employment terms stay with you, and for legal questions about employment we suggest you speak to an employment lawyer.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_reports', {
             title: 'Management reports and planning',
             slug: 'management-reports',
             draft: false,
@@ -453,7 +459,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
               '## What it is not',
               'It is not a forecast for lenders or investors, and it does not replace your own judgment about the business. It is a clear, regular view of where you are.'
             ].join('\n\n')
-          }
+          })
         ]
       }
     ]

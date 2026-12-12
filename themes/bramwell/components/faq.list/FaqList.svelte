@@ -180,6 +180,7 @@
 		cursor: pointer;
 	}
 	.faq__question {
+		text-wrap: balance;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);

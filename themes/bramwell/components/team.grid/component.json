@@ -370,7 +370,7 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"gap"
+				"columnGap"
 			]
 		},
 		"card": {
@@ -383,7 +383,7 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
+				"columnGap",
 				"translateX",
 				"translateY",
 				"scale",

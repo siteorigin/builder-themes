@@ -746,7 +746,7 @@
 		--so-form-ink: var(--so-color-on-inverse);
 		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 		--so-form-field: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
-		--so-form-edge: color-mix(in srgb, var(--so-color-on-inverse) 50%, transparent);
+		--so-form-edge: color-mix(in srgb, var(--so-color-on-inverse) 62%, transparent);
 		--so-form-edge-hover: color-mix(in srgb, var(--so-color-on-inverse) 80%, transparent);
 		--so-form-raised: color-mix(in srgb, var(--so-color-on-inverse) 13%, var(--so-color-inverse));
 		--so-form-tick: var(--so-color-on-inverse);

@@ -615,7 +615,8 @@
 			min-height: min(calc(100vh - 4.0625rem), 46rem);
 			padding-block-start: calc(var(--so-space-2xl) + var(--so-space-2xs));
 		}
-		.hero:where(.hero--aside-none) {
+		/* Text alone, or a short record with no picture, is as tall as what it says. */
+		.hero:where(.hero--aside-none, .hero--aside-panel.hero--panel-ledger:not(.hero--layout-column, .hero--layout-foot)) {
 			min-height: 0;
 		}
 		.hero__inner {
@@ -630,7 +631,8 @@
 		.hero__masthead {
 			grid-row: 1;
 			grid-column: 1 / -1;
-			padding-block-end: var(--so-space-2xl);
+			/* A look with larger openings takes the room back here, so the field's last row stays above the fold. */
+			padding-block-end: max(var(--so-space-lg), calc(var(--so-space-2xl) - 2 * max(0px, var(--so-text-display-size) - 4.75rem)));
 		}
 		/* The rail opens on one ink rule, level with the field's top edge. */
 		.hero__content {
@@ -842,6 +844,32 @@
 			font-size: calc(var(--so-text-h1-size) * 0.84);
 		}
 
+		/* A short index beside the text is the firm's register: each title as large as a section's heading, its line under it. */
+		:where(.hero--aside-panel.hero--panel-index:not(.hero--layout-column, .hero--layout-foot) .hero__facts:not(.hero__facts--paired)) .hero__fact {
+			grid-template-columns: 4rem minmax(0, 1fr);
+			column-gap: 0;
+			align-items: baseline;
+			padding-block: var(--so-space-sm);
+		}
+		:where(.hero--aside-panel.hero--panel-index:not(.hero--layout-column, .hero--layout-foot) .hero__facts:not(.hero__facts--paired)) .hero__fact::before {
+			font-size: calc(var(--so-text-h2-size) * 0.68);
+		}
+		:where(.hero--aside-panel.hero--panel-index:not(.hero--layout-column, .hero--layout-foot) .hero__facts:not(.hero__facts--paired)) .hero__fact-label {
+			font-family: var(--so-text-h2-family);
+			font-size: calc(var(--so-text-h2-size) * 0.92);
+			line-height: var(--so-text-h2-line-height);
+			font-weight: var(--so-text-h2-weight);
+			letter-spacing: var(--so-text-h2-tracking);
+		}
+		:where(.hero--aside-panel.hero--panel-index:not(.hero--layout-column, .hero--layout-foot) .hero__facts:not(.hero__facts--paired)) .hero__fact-value {
+			grid-column: 2;
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+		}
+		:where(.hero--aside-panel.hero--panel-index:not(.hero--layout-column, .hero--layout-foot) .hero__facts:not(.hero__facts--paired)) .hero__fact:where(.hero__fact--linked)::after {
+			font-size: calc(var(--so-text-h2-size) * 0.8);
+		}
+
 		/* Along the foot: the heading has the whole width, the text stands in the wide column under it, and the field is a
 		   band from one edge of the window to the other, its rows side by side. */
 		:where(.hero--layout-foot) .hero__inner {
@@ -909,6 +937,7 @@
 			flex: 1 1 auto;
 		}
 		:where(.hero--layout-foot.hero--panel-routes) .hero__fact-label {
+			padding-inline-end: 1.1em;
 			font-family: var(--so-text-display-family);
 			font-size: var(--so-text-display-size);
 			line-height: var(--so-text-display-line-height);
@@ -942,7 +971,8 @@
 		}
 		:where(.hero--layout-panorama) .hero__figure {
 			flex: 0 0 auto;
-			height: clamp(18rem, 44vh, 26rem);
+			/* A look with larger openings takes the room from the picture, so the heading stays on the first screen. */
+			height: calc(clamp(18rem, 44vh, 26rem) - 4 * max(0px, var(--so-text-display-size) - 4.75rem));
 			min-height: 0;
 		}
 		:where(.hero--layout-panorama) .hero__panel {

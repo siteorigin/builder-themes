@@ -127,7 +127,7 @@
 		align-content: center;
 	}
 	.steps:where(.steps--tone-inverse) {
-		--steps-quiet: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--steps-quiet: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
 
 	/* The Container part. Its split is how many of twelve columns the heading rail takes beside the steps, from

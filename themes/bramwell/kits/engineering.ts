@@ -219,7 +219,7 @@ const RESOURCES = [
     title: 'Drawing and file requirements',
     slug: 'drawing-and-file-requirements',
     date: '2026-05-04',
-    format: 'PDF',
+    format: 'PDF on request',
     specSummary: 'How to supply drawings, models and revisions so a quotation can start without a round of questions: the file types we work from, what the title block needs to say, and how to mark the features that matter most.',
     // No file yet: the owner attaches their own; until then the record offers the quotation request.
     file: NO_LINK,
@@ -239,7 +239,7 @@ const RESOURCES = [
     title: 'Materials and finishes we work with',
     slug: 'materials-and-finishes',
     date: '2026-05-05',
-    format: 'PDF',
+    format: 'PDF on request',
     specSummary: 'The material families we machine and fabricate, the finishes we arrange with partners, and what to put on a drawing when you need one of them.',
     // No file yet: the owner attaches their own; until then the record offers the quotation request.
     file: NO_LINK,
@@ -257,7 +257,7 @@ const RESOURCES = [
     title: 'Inspection report: what it contains',
     slug: 'inspection-report-contents',
     date: '2026-05-06',
-    format: 'PDF',
+    format: 'PDF on request',
     specSummary: 'What an inspection report from us records: the drawing and revision, the features measured, what was found, and who signed it off.',
     // No file: the record shows its "no file attached yet" state and offers the quotation request instead.
     file: NO_LINK,
@@ -331,31 +331,6 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           }, { variant: { panel: 'ledger', layout: 'column' }, overrides: { media: { base: { objectPosition: '100% 60%' } } } }),
           rows,
           b.place(
-            'logos.strip',
-            {
-              heading: 'Sectors we make parts for',
-              logos: [
-                { name: 'Industrial machinery', detail: 'Frames, guards, brackets and machined spares' },
-                { name: 'Test and measurement equipment', detail: 'Manifolds, housings and fixture plates' },
-                { name: 'Food and packaging equipment', detail: 'Stainless parts, guarding and change parts' }
-              ]
-            },
-            muted
-          ),
-          b.place('content.steps', {
-            eyebrow: 'How a job moves',
-            heading: 'From drawing to shipped parts, in one building',
-            lead: 'Four stages, in the order a job moves through the building.',
-            steps: [
-              { title: 'We read the drawing', description: 'The person who will program it and the person who will inspect it read it together, and send any questions back first.', outcome: 'A quotation' },
-              { title: 'We set up and make', description: 'Machining and fabrication run in the same building, so the first part is checked before the batch is released.', outcome: 'A first part checked against the drawing' },
-              { title: 'We assemble and finish', description: 'Assembly, deburring and, where the drawing asks, finishing arranged with partners.', outcome: 'Parts packed in the order they are used' },
-              { title: 'We inspect and ship', description: 'Measured against the drawing revision you named. Anything out of tolerance is reported with the batch.', outcome: 'Inspected parts, with a report where you asked for one' }
-            ],
-            actionLabel: 'Request a quotation',
-            actionLink: pageLink('quote')
-          }),
-          b.place(
             'content.media',
             {
               eyebrow: 'An example project',
@@ -372,14 +347,38 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             },
             { variant: { layout: 'media-end', tone: 'muted' } }
           ),
+          // The job on its way through the building, each stage with its picture: no other kit shows its process this way.
+          b.place('content.steps-media', {
+            eyebrow: 'How a job moves',
+            heading: 'From drawing to shipped parts, in one building',
+            lead: 'Four stages, in the order a job moves through the building.',
+            steps: [
+              { title: 'We read the drawing', description: 'The person who will program it and the person who will inspect it read it together, and send any questions back first. You get a quotation.', image: sampleImage('technical-drawings') },
+              { title: 'We set up and make', description: 'Machining and fabrication run in the same building. A first part is checked against the drawing before the batch is released.', image: sampleImage('machine-shop') },
+              { title: 'We assemble and finish', description: 'Assembly, deburring and, where the drawing asks, finishing arranged with partners. Parts are packed in the order they are used.', image: sampleImage('shopfloor-team') },
+              { title: 'We inspect and ship', description: 'Measured against the drawing revision you named, with a report where you asked for one. Anything out of tolerance is reported with the batch.', image: sampleImage('inspection-bench') }
+            ]
+          }, { overrides: { layout: { base: { 'var:stepsShare': 4 } } } }),
+          b.place(
+            'logos.strip',
+            {
+              heading: 'Sectors we make parts for',
+              logos: [
+                { name: 'Industrial machinery', detail: 'Frames, guards, brackets and machined spares' },
+                { name: 'Test and measurement equipment', detail: 'Manifolds, housings and fixture plates' },
+                { name: 'Food and packaging equipment', detail: 'Stainless parts, guarding and change parts' }
+              ]
+            },
+            muted
+          ),
           resources,
           b.place(
             'cta.banner',
             {
               note: '',
               eyebrow: 'Request a quotation',
-              heading: 'Send us the drawing and the quantity',
-              lead: 'Tell us the material, the quantity and when you need it. We reply by email, and you can send the drawings once we have.',
+              heading: 'Tell us about the part',
+              lead: 'Tell us the material, the quantity and when you need it. We reply by email, and you answer with the drawing.',
               primaryLabel: 'Request a quotation',
               primaryLink: pageLink('quote'),
               secondaryLabel: 'About the shop',

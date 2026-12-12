@@ -374,12 +374,12 @@
 		display: flex;
 		align-items: stretch;
 		min-height: 52px;
-		border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+		border: 1px solid color-mix(in srgb, currentColor 62%, transparent);
 		border-radius: var(--so-radius-sm);
 		background: var(--search-field);
 	}
 	.site-search__field:where(:has(.site-search__input:focus-visible)) {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	.site-search__input {
@@ -561,7 +561,7 @@
 		outline: none;
 	}
 	.site-search__link:where(:focus-visible)::after {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: -2px;
 	}
 </style>

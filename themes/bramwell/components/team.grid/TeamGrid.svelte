@@ -359,6 +359,33 @@
 			flex-direction: column;
 			gap: var(--so-space-md);
 		}
+		/* Along a row every name, role, specialism and bio starts on one line, whatever the others hold. */
+		:where(.team__grid:not(.team__grid--pair, .team__grid--plain)) .team__member {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: subgrid;
+			grid-row: span 5;
+			row-gap: 0;
+		}
+		:where(.team__grid:not(.team__grid--pair, .team__grid--plain)) .team__text {
+			display: grid;
+			grid-template-rows: subgrid;
+			grid-row: 2 / -1;
+			gap: 0;
+			margin-block-start: var(--so-space-md);
+		}
+		:where(.team__grid:not(.team__grid--pair, .team__grid--plain)) .team__role {
+			grid-row: 2;
+			margin-block-start: var(--so-space-xs);
+		}
+		:where(.team__grid:not(.team__grid--pair, .team__grid--plain)) .team__specialism {
+			grid-row: 3;
+			margin-block-start: var(--so-space-xs);
+		}
+		:where(.team__grid:not(.team__grid--pair, .team__grid--plain)) .team__bio {
+			grid-row: 4;
+			margin-block-start: var(--so-space-xs);
+		}
 		/* One or two people are entries in a directory rather than a gallery: each a ruled row across the wide column,
 		   the portrait at its start and the words beside it. */
 		.team__grid:where(.team__grid--pair) {

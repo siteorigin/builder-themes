@@ -30,7 +30,7 @@ const SURFACES = `:where(
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
   --so-table-pin-fill: var(--so-color-inverse);
   --so-surface-ink-secondary: currentColor;
-  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 }
 :where(${ends('--tone-brand')}) {
   --so-surface-ink: var(--so-color-on-brand);
@@ -38,7 +38,7 @@ const SURFACES = `:where(
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
   --so-table-pin-fill: var(--so-color-brand);
   --so-surface-ink-secondary: currentColor;
-  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 }`;
 
 
@@ -112,9 +112,9 @@ h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
 /* A word too long for its line (a German compound in a display heading) hyphenates where the page's language allows,
    in browsers with a dictionary for it. Only words of 12 letters or more, at least 5 from either end, so a shorter
    word still moves to the next line whole; the body's overflow-wrap stays the last resort. */
-h1, h2, h3, h4, h5, h6 { font-stretch: var(--so-space-heading-width); font-weight: inherit; font-size: inherit; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+h1, h2, h3, h4, h5, h6 { font-stretch: var(--so-space-heading-width); font-weight: inherit; font-size: inherit; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 16 6 6; }
 /* Narrow boxes that hold a word or two, a submenu link or a table cell, hyphenate long words on the same terms. */
-nav, th, td { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+nav, th, td { hyphens: auto; hyphenate-limit-chars: 16 6 6; }
 /* WebKit (the only engine with the prefixed hyphenation limits) breaks at a word's first hyphenation point even when
    the letters before it are wider than the line, and never wraps those letters, so at an enlarged text size a heading
    ran past the page's edge. Its headings, navigation and table cells wrap long words by the body's overflow-wrap alone. */

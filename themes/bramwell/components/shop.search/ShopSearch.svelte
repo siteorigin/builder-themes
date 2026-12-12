@@ -219,7 +219,7 @@
 		width: 100%;
 		min-height: 48px;
 		padding: var(--so-space-sm) var(--so-space-md);
-		border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+		border: 1px solid color-mix(in srgb, currentColor 62%, transparent);
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);

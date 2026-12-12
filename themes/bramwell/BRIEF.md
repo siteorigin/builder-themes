@@ -128,7 +128,7 @@ No two kits share a look or a first screen. The rail and the field are what they
 | --- | --- | --- | --- | --- |
 | `consultant` | Northline Advisory | the theme's own: mineral and petroleum | one piece of work, its picture and its record | Discuss your needs |
 | `accountant` | Clearbrook Accounting | `ledger`: white, yellow, black | four services as a full-height yellow index | Request a consultation |
-| `law-firm` | Alder Practice | `paper`: cream and umber | a large quiet headline over four practice areas | Contact the firm |
+| `law-firm` | Alder Practice | `paper`: cream and umber | a quiet headline over an umber register of four practice areas | Contact the firm |
 | `financial-adviser` | Westmere Planning | `evergreen`: olive and straw | a panorama over a deep green opening | Arrange an introduction |
 | `recruitment` | Bridgefield Talent | `signal`: persimmon, condensed headings | two doors, one for each side of a hire | Register a vacancy; Send your details |
 | `it-services` | Northpoint Technology | `slate`: blue and navy | an engineer at the rack beside a six-part index | Discuss your business needs |

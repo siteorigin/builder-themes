@@ -128,7 +128,7 @@ export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
       actions: (b) => [
         b.link('download', field('file'), 'Download the file', 'primary', { name: 'Download', when: field('file'), icon: 'download' }),
         b.link('ask', { ...pageLink('quote'), anchor: 'documents' }, 'Request this document', 'primary', { name: 'Request this document', unless: field('file') }),
-        b.text('no-file', 'p', 'Sent on request: no file is attached here yet. We email the current revision.', {
+        b.text('no-file', 'p', 'Ask for the current revision and we send the PDF by email.', {
           name: 'No file yet',
           unless: field('file'),
           styles: { textStyle: tok('text.small'), color: tok('color.muted') }

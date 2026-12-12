@@ -509,6 +509,28 @@
 			padding-inline-end: 0;
 		}
 	}
+	/* Across a row of cells the marks, titles, tags and texts each start on one line, whatever the others hold. */
+	@media (min-width: 640px) {
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__card {
+			display: grid;
+			grid-template-rows: subgrid;
+			grid-row: span 4;
+			grid-template-columns: minmax(0, 1fr);
+			justify-items: start;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__mark {
+			grid-row: 1;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__title {
+			grid-row: 2;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__tag {
+			grid-row: 3;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__more {
+			grid-row: 4;
+		}
+	}
 	@media (min-width: 768px) {
 		:where(.features--layout-index) .features__card {
 			grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 1.35fr) 1.5rem;

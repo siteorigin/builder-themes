@@ -279,8 +279,16 @@
 		row-gap: var(--so-space-md);
 		padding-block: var(--so-space-lg);
 	}
+	/* Side by side, the cards of a row share one height, and their last lines one baseline. */
 	:where(.posts--columns) .posts__card {
-		align-content: start;
+		height: 100%;
+		grid-template-rows: minmax(0, 1fr);
+	}
+	:where(.posts--columns) .posts__card--pictured {
+		grid-template-rows: auto minmax(0, 1fr);
+	}
+	:where(.posts--columns) .posts__more {
+		margin-block-start: auto;
 	}
 	.posts__media {
 		min-width: 0;

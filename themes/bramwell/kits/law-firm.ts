@@ -46,6 +46,12 @@ const CONTACT = [
   { icon: 'clock', label: 'Hours', value: 'Monday to Friday, 9am to 5pm', link: NO_LINK }
 ];
 
+/** A link straight to one entry: a row that names a service opens that service. */
+const entry = (entryId: string) => ({ type: 'entry', target: entryId });
+/** An entry with an ID of its own, so that a row on Home can name it. The kit type leaves `entryId` out. */
+type KitEntry = NonNullable<SiteKit['collections']>[number]['entries'][number];
+const known = (entryId: string, fields: KitEntry): KitEntry => ({ ...fields, entryId }) as KitEntry;
+
 export const LAW_FIRM_KIT: SiteKit = siteKit(
   {
     id: 'law-firm',
@@ -62,36 +68,22 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           'hero.split',
           {
             eyebrow: 'Solicitors for people and businesses',
-            heading: 'Legal advice in plain words, from a small firm',
+            heading: 'Plain legal advice from a small firm',
             lead: 'We explain each step before we take it, and tell you early whether we are the right firm for your matter.',
             primaryLabel: 'Contact the firm',
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
             factsHeading: '',
-            // The practice areas along the foot of the page, as they would run along the foot of a letterhead.
+            // The firm's register of work: four areas, each row opening its own page.
             facts: [
-              { label: 'Property and tenancy', value: 'Buying, selling and letting', link: collectionLink('practice-areas') },
-              { label: 'Employment', value: 'For employees and employers', link: collectionLink('practice-areas') },
-              { label: 'Wills and estates', value: 'Wills, powers and probate', link: collectionLink('practice-areas') },
-              { label: 'Business agreements', value: 'Contracts and partnerships', link: collectionLink('practice-areas') }
+              { label: 'Property and tenancy', value: 'Buying, selling, letting and lease disputes', link: entry('en_property') },
+              { label: 'Employment', value: 'Agreements and disputes, for both sides', link: entry('en_employment') },
+              { label: 'Wills and estates', value: 'Wills, powers of attorney and administration', link: entry('en_wills') },
+              { label: 'Business agreements', value: 'Formation, contracts and shareholders', link: entry('en_business') }
             ]
           },
-          { variant: { panel: 'steps', layout: 'foot' } }
-        );
-        const areas = connect(
-          b,
-          b.place(
-            'features.grid',
-            {
-              eyebrow: 'Practice areas',
-              heading: 'Four areas, each with its own page',
-              lead: 'Every page says what we do, who we act for and how we usually begin.'
-            },
-            { variant: { layout: 'index' } }
-          ),
-          'items',
-          PRACTICE,
-          { title: 'title', description: 'excerpt', link: 'entryLink' }
+          // One line across the page, as a firm's name is set across its letterhead.
+          { variant: { panel: 'index' }, overrides: { heading: { desktop: { maxWidth: '18em' } } } }
         );
         const people = connect(
           b,
@@ -138,7 +130,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'brand' } }
         );
-        return [hero, areas, people, steps, article, contact];
+        return [hero, people, steps, article, contact];
       }),
       kitPage({ key: 'our-approach', title: 'Our approach', route: '/our-approach/', description: 'How {siteName} works with clients: the first conversation, agreeing scope and costs in writing, and keeping you informed.' }, (b) => [
         b.place('intro.page', {
@@ -294,7 +286,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
         archiveLayout: 'law-firm-practice-archive',
         inMenu: true,
         entries: [
-          {
+          known('en_property', {
             title: 'Property purchases, leases and tenancy disputes',
             slug: 'property-and-tenancy',
             draft: false,
@@ -316,8 +308,8 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
               '## What we ask of you',
               'Bring every document you have, including emails and anything you have signed. A rough timeline on one page helps more than you would expect.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_employment', {
             title: 'Employment agreements and workplace disputes',
             slug: 'employment',
             draft: false,
@@ -339,8 +331,8 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
               '## Before you act',
               'If a deadline is running, tell us first. Some steps are time-limited, and we would rather you heard that on the first call than after it has passed.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_wills', {
             title: 'Wills, powers of attorney and estate administration',
             slug: 'wills-and-estates',
             draft: false,
@@ -362,8 +354,8 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
               '## Taking your time',
               'There is usually less hurry than it feels like. We will tell you which dates matter and leave the rest for when you are ready.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_business', {
             title: 'Business formation, contracts and shareholder agreements',
             slug: 'business-agreements',
             draft: false,
@@ -385,7 +377,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
               '## Changing ownership',
               'Buying into, selling or leaving a business involves many documents and a fixed order of events. We map the steps, deal with the other side and keep you informed throughout.'
             ].join('\n\n')
-          }
+          })
         ]
       },
       {

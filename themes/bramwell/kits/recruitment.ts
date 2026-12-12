@@ -246,7 +246,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
       kitPage({ key: 'candidates', title: 'For candidates', route: '/candidates/', description: 'How {siteName} works with candidates, the roles open now and how to send your details.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'For candidates',
-          heading: 'A recruiter who talks before they send anything anywhere',
+          heading: 'You decide who sees your CV',
           lead: 'We hear what you are looking for first. Your details go to an employer only when you have agreed to the role and the introduction.'
         }),
         b.place(
@@ -313,7 +313,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
               'We stay in a few sectors on purpose. A consultant who has recruited for the same kinds of team for a long time knows what the work is, who does it well and what a believable pay range looks like.'
             ],
             points: [{ text: 'A named consultant for every employer and every candidate' }, { text: 'No introductions without the candidate’s agreement' }, { text: 'Plain talk about what the market will bear' }],
-            image: sampleImage('open-office'),
+            image: sampleImage('interview-room'),
             actionLabel: 'Get in touch',
             actionLink: pageLink('contact')
           },

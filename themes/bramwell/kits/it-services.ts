@@ -42,6 +42,12 @@ const SERVICES_INDEX = collectionLink('services');
 const CONTACT = pageLink('contact');
 const NOTE = 'We reply by email.';
 
+/** A link straight to one entry: a row that names a service opens that service. */
+const entry = (entryId: string) => ({ type: 'entry', target: entryId });
+/** An entry with an ID of its own, so that a row on Home can name it. The kit type leaves `entryId` out. */
+type KitEntry = NonNullable<SiteKit['collections']>[number]['entries'][number];
+const known = (entryId: string, fields: KitEntry): KitEntry => ({ ...fields, entryId }) as KitEntry;
+
 export const IT_SERVICES_KIT: SiteKit = siteKit(
   {
     id: 'it-services',
@@ -64,14 +70,14 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           image: sampleImage('rack-technician'),
           factsHeading: '',
           facts: [
-            { label: 'Managed support', value: '', link: SERVICES_INDEX },
-            { label: 'Networks', value: '', link: SERVICES_INDEX },
-            { label: 'Cloud migration', value: '', link: SERVICES_INDEX },
-            { label: 'Backup and recovery', value: '', link: SERVICES_INDEX },
-            { label: 'Technology planning', value: '', link: SERVICES_INDEX },
+            { label: 'Managed support', value: '', link: entry('en_managed') },
+            { label: 'Networks', value: '', link: entry('en_networks') },
+            { label: 'Cloud migration', value: '', link: entry('en_cloud') },
+            { label: 'Backup and recovery', value: '', link: entry('en_backup') },
+            { label: 'Technology planning', value: '', link: entry('en_planning') },
             { label: 'Example projects', value: '', link: collectionLink('projects') }
           ]
-        }, { variant: { panel: 'index', layout: 'picture-rail' }, overrides: { media: { base: { objectPosition: '26% 50%' } } } }),
+        }, { variant: { panel: 'index', layout: 'picture-rail' }, overrides: { media: { base: { objectPosition: '26% 50%' }, desktop: { objectPosition: '74% 50%' } } } }),
         // The work first: the example projects, with their pictures, right under the opening, which no other kit leads with.
         b.place(
           'blog.posts',
@@ -406,7 +412,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
         archiveLayout: 'it-services-service-archive',
         inMenu: false,
         entries: [
-          {
+          known('en_managed', {
             title: 'Managed IT support',
             slug: 'managed-it-support',
             publishedAt: '2026-11-05',
@@ -423,8 +429,8 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
               '## Where it stops',
               'Support covers the setup we have written down. Large changes, such as moving to a new system or rebuilding the network, are agreed as separate projects so you know what they involve before they start. Response expectations are agreed in writing, not assumed.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_networks', {
             title: 'Network and infrastructure',
             slug: 'network-and-infrastructure',
             publishedAt: '2026-11-04',
@@ -441,8 +447,8 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
               '## Afterwards',
               'We hand over the documentation and explain it. You can look after the network yourselves, or we can support it as part of a managed service.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_cloud', {
             title: 'Cloud and workplace migration',
             slug: 'cloud-and-workplace-migration',
             publishedAt: '2026-11-03',
@@ -459,8 +465,8 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
               '## Afterwards',
               'You receive a record of how it is set up, and a plan for who looks after it. We can do that as a managed service or leave it with you.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_backup', {
             title: 'Backup and recovery planning',
             slug: 'backup-and-recovery-planning',
             publishedAt: '2026-11-02',
@@ -477,8 +483,8 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
               '## What it does not do',
               'No backup arrangement removes every risk, and we do not promise one. We tell you what is covered, what is not and what it would take to cover more.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_planning', {
             title: 'Technology planning',
             slug: 'technology-planning',
             publishedAt: '2026-11-01',
@@ -495,7 +501,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
               '## What it is not',
               'It is not a sales document. If the right answer is to leave something alone, the plan says so.'
             ].join('\n\n')
-          }
+          })
         ]
       },
       {

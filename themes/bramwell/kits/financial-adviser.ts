@@ -91,24 +91,24 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           'services',
           { title: 'title', description: 'excerpt', link: 'entryLink' }
         );
+        // What a client leaves with, not the stages again: Our process has those in full.
         const process = b.place(
-          'content.steps',
+          'content.media',
           {
             eyebrow: 'How we work together',
-            heading: 'From a first conversation to regular reviews',
-            lead: 'The pace is yours. These are the five stages, in order.',
-            steps: [
-              { title: 'First conversation', description: 'We listen to your situation and what you want from the next few years, and you ask us anything.', outcome: 'Your decision on whether to go further' },
-              { title: 'Understanding your position', description: 'We gather the facts together with you: the figures, the documents and what matters most to you.', outcome: 'A written summary you can correct' },
-              { title: 'A plan in writing', description: 'A second meeting to go through the options with you, in plain words, and answer your questions.', outcome: 'A written plan: the options, our recommendation and why' },
-              { title: 'Putting it in place', description: 'Applications, transfers and the providers: we deal with them and tell you what happens next.', outcome: 'The plan in place, once you have decided' },
-              { title: 'Review at intervals you choose', description: 'Life changes. We look at the plan again at agreed intervals and whenever something important changes.', outcome: 'A plan that changes when your life does' }
+            heading: 'What you take away',
+            body: ['Planning should leave you with something you can read again a year later. After each stage we write down what we heard, what we suggest and why, in plain words.'],
+            points: [
+              { text: 'A summary of where you stand, for you to correct' },
+              { text: 'A written plan: the options, our recommendation and the reasons' },
+              { text: 'A review at intervals you choose, and when life changes' }
             ],
+            image: sampleImage('planning-table'),
             actionLabel: 'More on our process',
-            actionStyle: 'secondary',
-            actionLink: pageLink('our-process')
+            actionLink: pageLink('our-process'),
+            linkLabel: ''
           },
-          { variant: { tone: 'inverse' } }
+          { variant: { layout: 'media-end', tone: 'inverse' } }
         );
         const team = b.place('team.grid', {
           eyebrow: 'Team',

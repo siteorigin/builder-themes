@@ -775,6 +775,16 @@
 		"variants": {
 			"panel": "index",
 			"layout": "picture-rail"
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"objectPosition": "26% 50%"
+				},
+				"desktop": {
+					"objectPosition": "74% 50%"
+				}
+			}
 		}
 	},
 	"panorama-steps": {
