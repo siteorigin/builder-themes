@@ -1172,5 +1172,76 @@
 		"variants": {
 			"layout": "hatch"
 		}
+	},
+	"rear-truck": {
+		"props": {
+			"eyebrow": "",
+			"heading": "We reply when we’re parked",
+			"lead": "The truck moves, so there is no address to visit.",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Phone",
+					"text": "+1 555 0188",
+					"link": {
+						"type": "tel",
+						"target": "+15550188"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Email",
+					"text": "hello.there@a-rather-long-example-address.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"links": [
+				{
+					"id": "a",
+					"label": "This week’s stops",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Hire the truck",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rear",
+			"tone": "default"
+		}
+	},
+	"rear-one-door": {
+		"props": {
+			"eyebrow": "Contact",
+			"heading": "Ring us whenever, and we will ring you back from the next stop",
+			"lead": "",
+			"facts": [],
+			"links": [
+				{
+					"id": "a",
+					"label": "This week’s stops",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rear",
+			"tone": "inverse"
+		}
 	}
 }

@@ -546,6 +546,9 @@
 				},
 				"rail": {
 					"label": "Picture last, or heading in a rail without one"
+				},
+				"parking": {
+					"label": "Parking space (the picture between painted lines)"
 				}
 			}
 		}

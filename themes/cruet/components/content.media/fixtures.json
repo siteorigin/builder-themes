@@ -357,5 +357,51 @@
 				}
 			}
 		}
+	},
+	"parking-no-picture": {
+		"props": {
+			"eyebrow": "Hire",
+			"heading": "Would there be room for the whole truck somewhere at your place?",
+			"note": "Seven metres of level ground.",
+			"points": [
+				{
+					"id": "a",
+					"text": "Our own generator"
+				},
+				{
+					"id": "b",
+					"text": "Cooked to order"
+				}
+			],
+			"actionLabel": "Hire the truck",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"linkLabel": "Ask first",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/ask"
+			}
+		},
+		"variants": {
+			"layout": "parking",
+			"tone": "inverse"
+		}
+	},
+	"parking-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Can we park at yours?",
+			"note": "",
+			"points": [],
+			"image": {
+				"assetId": "@media:truck-street",
+				"alt": "A rust-red food truck"
+			}
+		},
+		"variants": {
+			"layout": "parking"
+		}
 	}
 }

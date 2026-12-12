@@ -497,6 +497,16 @@
 			},
 			"description": "Where the button goes. A label needs a link.",
 			"group": "Next step"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "What shows through the window of the bread bag in the Bread bag layout. Left empty, the bag has no window."
 		}
 	},
 	"parts": {
@@ -571,6 +581,30 @@
 						{
 							"value": 18,
 							"label": "Wide address"
+						}
+					]
+				},
+				"bagWidth": {
+					"css": "--visit-bag-width",
+					"kind": "number",
+					"label": "Bag width",
+					"description": "How wide the bag is in the Bread bag layout, in hundredths of its own width.",
+					"min": 60,
+					"max": 140,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Narrow"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 125,
+							"label": "Wide"
 						}
 					]
 				}
@@ -669,6 +703,9 @@
 				},
 				"stop": {
 					"label": "Next stop (date and place first)"
+				},
+				"bag": {
+					"label": "Bread bag (the next step first)"
 				}
 			}
 		}

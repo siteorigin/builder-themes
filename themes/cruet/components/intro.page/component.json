@@ -511,6 +511,9 @@
 				},
 				"hatch": {
 					"label": "Open hatch (picture framed under the title)"
+				},
+				"rear": {
+					"label": "Back of the truck (contact painted on it)"
 				}
 			}
 		}

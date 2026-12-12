@@ -12,6 +12,8 @@
 	 * - Poster: the title as large as its words allow, the facts in the theme's service band under it.
 	 * - Open hatch: the title as large as its words allow, and under it the picture as what is seen through a truck's
 	 *   hatch: the lifted door over it, a frame round it, the counter along its foot. The words follow below.
+	 * - Back of the truck: the title and the facts painted on the rear of a truck standing on the service colour, the links
+	 *   its two doors, over the bumper and the wheels. A picture, if it has one, follows below.
 	 * - Board: the title at the start, the facts ruled off one under another at the end, as a counter board lists them.
 	 *
 	 * Without a picture or facts each layout closes up around what it has. A title is set by its own width, never so
@@ -50,6 +52,8 @@
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
 	// The links to the page's parts that have both a label and somewhere to go.
 	const jumps = $derived(Array.isArray(links) ? links.filter((item) => has(item?.label) && has(item?.link)) : []);
+	// A lone link is a text link with its arrow, but on the truck it is still a door.
+	const oneLink = $derived(jumps.length === 1 && variant_layout !== 'rear');
 	const shown = $derived(Array.isArray(facts) ? facts.filter((item) => has(item?.label) || has(item?.text)) : []);
 	const pictured = $derived(has(image));
 	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || jumps.length > 0);
@@ -89,6 +93,19 @@
 	</dl>
 {/snippet}
 
+{#snippet ways()}
+	{#if jumps.length}
+		<!-- Named by the page's title, in its own language. -->
+		<nav class={['intro__contents', oneLink && 'intro__contents--one', so_o?.links]} aria-labelledby={has(heading) ? headingId : undefined}>
+			<ul class={['intro__jumps', so_o?.jumps]} role="list">
+				{#each jumps as item (item.id)}
+					<li class="intro__jump-item"><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance={oneLink ? 'text' : 'plain'} class={oneLink ? 'intro__go' : 'intro__jump'}>{item.label}</SoLink></li>
+				{/each}
+			</ul>
+		</nav>
+	{/if}
+{/snippet}
+
 {#snippet title()}
 	<div class={['intro__content', so_o?.content]}>
 		{#if steps.length}
@@ -113,16 +130,7 @@
 			<svelte:element this={headingLevel} id={headingId} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
-		{#if jumps.length}
-			<!-- Named by the page's title, in its own language. -->
-			<nav class={['intro__contents', jumps.length === 1 && 'intro__contents--one', so_o?.links]} aria-labelledby={has(heading) ? headingId : undefined}>
-				<ul class={['intro__jumps', so_o?.jumps]} role="list">
-					{#each jumps as item (item.id)}
-						<li class="intro__jump-item"><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance={jumps.length === 1 ? 'text' : 'plain'} class={jumps.length === 1 ? 'intro__go' : 'intro__jump'}>{item.label}</SoLink></li>
-					{/each}
-				</ul>
-			</nav>
-		{/if}
+		{@render ways()}
 	</div>
 {/snippet}
 
@@ -145,7 +153,22 @@
 	style:--intro-word={word} style:--intro-half={half}
 >
 	{#if place === 'first'}{@render picture()}{/if}
-	{#if paired}
+	{#if variant_layout === 'rear'}
+		<div class={['intro__inner', so_o?.container]}>
+			<div class="intro__truck">
+				<div class={['intro__content', so_o?.content]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} id={headingId} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+				</div>
+				{#if shown.length}{@render details()}{/if}
+				{@render ways()}
+			</div>
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+			{#if pictured}{@render picture()}{/if}
+		</div>
+	{:else if paired}
 		<div class={['intro__pair', so_o?.picturePair]}>
 			<div class={['intro__words', so_o?.wordsColumn]}>{@render words()}</div>
 			<div class={['intro__side', so_o?.pictureColumn]}>{@render picture()}</div>
@@ -860,6 +883,164 @@
 			aspect-ratio: 2 / 1;
 			object-position: 50% 63%;
 		}
+	}
+
+	/*
+	 * The back of the truck: its bodywork is the section's own ground, standing on the service colour. The title and facts
+	 * are painted on it, the links are its doors with a handle each at the seam, and under them are the bumper with its
+	 * lamps and the wheels. The body grows with what is painted on it.
+	 */
+	.intro:where(.intro--layout-rear) {
+		padding-block: var(--so-space-xl) var(--so-space-xl);
+		background-color: var(--so-color-service, var(--so-color-brand));
+	}
+	:where(.intro--layout-rear) .intro__inner {
+		max-inline-size: calc(54rem + 2 * var(--so-container-gutter));
+	}
+	.intro__truck {
+		container-type: inline-size;
+		--truck-seam: color-mix(in srgb, var(--intro-ink) 50%, transparent);
+		--truck-bumper: clamp(1.75rem, 3.6vw, 2.75rem);
+		--truck-wheel: clamp(1rem, 2.4vw, 1.75rem);
+		position: relative;
+		margin-block-end: var(--truck-wheel);
+		padding-block: clamp(1.75rem, 4vw, 3rem) var(--truck-bumper);
+		border-radius: clamp(0.9rem, 2.4vw, 1.75rem) clamp(0.9rem, 2.4vw, 1.75rem) 0 0;
+		background-color: var(--intro-ground);
+		color: var(--intro-ink);
+		text-align: center;
+	}
+	/* With no doors, the words still clear the bumper. */
+	.intro__truck:where(:not(:has(.intro__contents))) {
+		padding-block-end: calc(var(--truck-bumper) + var(--so-space-lg));
+	}
+	/* The bumper, standing out past the body, a lamp at each end. */
+	.intro__truck::before {
+		content: '';
+		position: absolute;
+		z-index: 1;
+		inset-inline: calc(var(--so-space-2xs) * -1);
+		inset-block-end: 0;
+		block-size: var(--truck-bumper);
+		background:
+			radial-gradient(circle, var(--so-color-accent) 0 0.5rem, transparent 0.55rem) 0 50% / 3rem 100% no-repeat,
+			radial-gradient(circle, var(--so-color-accent) 0 0.5rem, transparent 0.55rem) 100% 50% / 3rem 100% no-repeat,
+			var(--so-color-inverse);
+	}
+	/* The wheels, a little of each showing under the bumper. */
+	.intro__truck::after {
+		content: '';
+		position: absolute;
+		inset-inline: 9%;
+		inset-block-start: 100%;
+		block-size: var(--truck-wheel);
+		background:
+			linear-gradient(var(--so-color-inverse), var(--so-color-inverse)) 0 0 / clamp(2.5rem, 9%, 4.5rem) 100% no-repeat,
+			linear-gradient(var(--so-color-inverse), var(--so-color-inverse)) 100% 0 / clamp(2.5rem, 9%, 4.5rem) 100% no-repeat;
+	}
+	:where(.intro__truck) .intro__content {
+		align-items: center;
+		padding-inline: var(--so-space-sm);
+	}
+	:where(.intro__truck) .intro__heading {
+		font-size: min(calc(var(--so-text-display-size) * 1.15), 100cqi / (var(--intro-word) * 0.6), 13.5cqi);
+		line-height: 0.95;
+		text-wrap: balance;
+	}
+	:where(.intro__truck) .intro__heading::after {
+		display: none;
+	}
+	:where(.intro__truck) .intro__facts {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		margin: var(--so-space-lg) 0 0;
+		padding-inline: var(--so-space-sm);
+		border: 0;
+	}
+	:where(.intro__truck) .intro__fact {
+		display: block;
+		padding: 0;
+		border: 0;
+	}
+	/* Painted as they are said: what a telephone number is needs no label but the one read aloud. */
+	:where(.intro__truck) .intro__fact-label {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	:where(.intro__truck) .intro__fact-text {
+		font-family: var(--so-text-h2-family);
+		font-size: min(var(--so-text-h2-size), 8.4cqi);
+		line-height: 1.15;
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		overflow-wrap: anywhere;
+	}
+	:where(.intro__truck .intro__fact-text) :global(:where(a).intro__fact-link) {
+		display: inline-block;
+		padding-block: 0.3em;
+	}
+	:where(.intro__truck) .intro__contents {
+		margin-block-start: var(--so-space-lg);
+		border: 0;
+		border-block-start: 2px solid var(--truck-seam);
+	}
+	:where(.intro__truck) .intro__jumps {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0;
+		margin: 0;
+	}
+	:where(.intro__truck) .intro__jump-item {
+		position: relative;
+		flex: 1 1 8rem;
+		display: grid;
+		border-inline-start: 2px solid var(--truck-seam);
+	}
+	:where(.intro__truck) .intro__jump-item:where(:first-child) {
+		border-inline-start: 0;
+	}
+	:where(.intro__truck) :global(.intro__jump)::before {
+		display: none;
+	}
+	/* The handle of each door, hard by the seam. */
+	:where(.intro__truck) .intro__jump-item::after {
+		content: '';
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: 0.7rem;
+		inline-size: 5px;
+		block-size: 1.9rem;
+		margin-block-start: -0.95rem;
+		border-radius: 3px;
+		background-color: var(--intro-ink);
+		pointer-events: none;
+	}
+	:where(.intro__truck) .intro__jump-item:where(:first-child:not(:last-child))::after {
+		inset-inline: auto 0.7rem;
+	}
+	:where(.intro__truck) :global(.intro__jump) {
+		display: grid;
+		place-content: center;
+		min-block-size: clamp(6.5rem, 14vw, 9rem);
+		padding: var(--so-space-sm) 1.4rem;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		text-align: center;
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.2em;
+	}
+	:where(.intro--layout-rear) .intro__lead {
+		max-inline-size: 26em;
+		margin: var(--so-space-lg) auto 0;
+		color: var(--so-color-on-service, var(--so-color-on-brand));
+		text-align: center;
 	}
 
 	/* Board: the title at the start; the facts hang from an ink rule at the end. */

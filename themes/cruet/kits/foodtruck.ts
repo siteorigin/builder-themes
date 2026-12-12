@@ -81,21 +81,28 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'masthead' } }),
         // 2. The flatbreads, and the way to the whole menu.
         b.place('pricing.menu', { eyebrow: 'The menu', heading: 'Flatbreads, hot off the flat-top', lead: 'The same menu at every stop, each one cooked to order.', showNav: false, items: TRUCK_FLATBREADS, note: '', linkLabel: 'Sides, drinks and the rest', link: pageLink('menu') }, { ...dark, anchor: 'menu' }),
-        // 3. The private-event offer.
+        // 3. The end of the week's list: an empty space, and whose it could be. What the truck needs of a venue is the offer.
         b.place('content.media', {
-          eyebrow: 'Hire the truck',
-          heading: 'Bring the truck to your party',
-          note: 'Weddings, launches and works lunches.',
-          body: ['The truck can park at your venue and serve your guests from the hatch. Tell us the date, the place and the numbers, and we reply with what is possible and a price.'],
-          points: [{ text: 'We cook to order from the hatch' }, { text: 'Menu adjusted for your guests' }, { text: 'We need level ground and a place to park' }],
+          eyebrow: '',
+          heading: 'Can we park at yours?',
+          note: 'All it takes is about seven metres of level ground, and a clear way in and out.',
+          body: ['From about ten guests. We bring our own generator, light the grill and cook to order from the hatch. Tell us the day and the place, and we reply with a price.'],
+          points: [],
           image: sampleImage('truck-street', 'A rust-red food truck with a cream awning beside two picnic tables at dusk'),
-          actionLabel: '',
-          actionLink: { type: 'none', target: '' },
-          linkLabel: 'Ask about an event',
-          link: pageLink('event-catering')
-        }, { variant: { layout: 'default', tone: 'muted' } }),
-        // 4. Contact: the page's one filled action, the header's being outlined as on the other kits.
-        b.place('cta.banner', { eyebrow: 'Say hello', heading: 'Questions before you come?', lead: 'Message us the morning of; we answer as soon as the truck is parked.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'band' } })
+          actionLabel: 'Hire the truck',
+          actionLink: pageLink('event-catering'),
+          linkLabel: '',
+          link: { type: 'none', target: '' }
+        }, { variant: { layout: 'parking', tone: 'inverse' } }),
+        // 4. And for someone on their way to a stop: what stops them coming, answered.
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Coming to a stop?',
+          body: [
+            `Pay by card or cash at the hatch; there is no ordering ahead, and the queue moves quickly. Last orders are 15 minutes before closing, or ${SATURDAY_LAST_ORDERS} on Saturdays.`,
+            { type: 'p', spans: [{ text: 'The halloumi and falafel flatbreads and all the sides are meat-free. Ask about allergies at the hatch, or ' }, { text: 'send us a message', link: pageLink('contact') }, { text: ' and we answer when we are parked.' }] }
+          ]
+        }, muted)
       ]),
       kitPage({ key: 'menu', title: 'Menu', route: '/menu/', description: 'The menu from the {siteName} truck, with prices.' }, (b) => [
         intro(b, {
@@ -203,21 +210,23 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
-        // A truck has no address to visit: the phone first, then the email, then where it is this week.
+        // The truck as it is seen leaving a stop: how to reach it painted across its back, the week and the hire on its two doors.
         intro(b, {
-          lead: 'The truck moves, so there is no address to visit. Call or write, and we reply when it is parked.',
-          image: sampleImage('truck-window', 'A wrapped flatbread being passed across the counter of the truck'),
+          heading: 'We reply when we’re parked',
+          lead: 'The truck moves, so there is no address to visit. Ring or write, and we answer at the next stop.',
           facts: [
             { label: 'Phone', text: '+1 555 0188', link: { type: 'tel', target: '+15550188' } },
-            { label: 'Email', text: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } },
-            { label: 'This week', text: 'The truck’s stops', link: pageLink('find-us') },
-            { label: 'Events', text: 'Hire the truck', link: pageLink('event-catering') }
+            { label: 'Email', text: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }
+          ],
+          links: [
+            { label: 'This week’s stops', link: pageLink('find-us') },
+            { label: 'Hire the truck', link: pageLink('event-catering') }
           ]
-        }, { layout: 'board' }),
+        }, { layout: 'rear' }),
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Send us a message',
-          lead: 'We read every message and reply when we can.',
+          heading: 'Leave us a message',
+          lead: '',
           fields: [field('Your name', 'name', 'text', { required: true }), field('Email', 'email', 'email', { required: true }), field('Message', 'message', 'textarea', { required: true })],
           endpoint: '',
           accessKey: '',

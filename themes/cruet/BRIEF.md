@@ -99,17 +99,20 @@ owner has not supplied.
   between rules. The first two take `facts`, which draw the service strip and move the actions into it. Without a
   picture a hero keeps no empty side.
 - **visit** (new, `visit.strip`): address, hours and the next action in three columns divided by dotted rules, further down
-  the page, where the full week belongs; a `stop` layout makes the date and place the headline for a truck.
+  the page, where the full week belongs; a `stop` layout makes the date and place the headline for a truck, and a `bag` layout
+  prints a bakery's orders on a paper bag, a loaf in its window and the address on its fold.
 - **intro**: a page title in eight layouts: ruled (eyebrow, title, double rule), a centred title page, beside a picture
   at either side, a wide picture over a title band or with the title stepped into it, a poster with its facts in the
   strip, and a counter board with the facts ruled off at the end. Facts are set in menu type.
-  Its `hatch` layout frames the picture as a truck's opening: the lifted door over it, the counter along its foot.
+  Its `hatch` layout frames the picture as a truck's opening: the lifted door over it, the counter along its foot. Its `rear`
+  layout is the truck from behind: the phone and email painted on it, the links its two doors.
 - **features / content**: dishes and products as open columns on dotted verticals, no cards (in a pictured set, an
   entry without a picture keeps its place with a paper panel and an olive diamond); alternating rows with 4:3
   pictures on mats, which without a picture become ruled steps (the numeral and title at the start, the text
   beside them); story sections, which without one become a spread (heading and text at the start, the note, points and
   actions beside them across a dotted vertical) or one reading column; `content.media`'s `rail` layout sets a short
-  passage without a picture with its heading in a rail and the text and link beside it; numbered process steps joined
+  passage without a picture with its heading in a rail and the text and link beside it; its `parking` layout is an empty space between two
+  painted lines with the truck parked in it; numbered process steps joined
   by a dotted line. `features.alternating`'s `overnight` layout tells a loaf by its light: the evening in the dark under a thin
   moon, the dough a pale dome coming up out of it, and the day's pictures on the light ground it rises into.
 - **gallery**: pictures on paper mats with italic captions; with no pictures at all the section is left off the
