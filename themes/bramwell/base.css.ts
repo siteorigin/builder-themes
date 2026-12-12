@@ -318,14 +318,12 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 :is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* On a touch screen a text button is still a 44px target: the extra height is padding, centred on its words. */
-@media (pointer: coarse), (max-width: 47.99em) { .so-btn--text { min-height: 44px; min-width: 44px; padding-block: max(0.2em, calc((44px - 1.2em) / 2)); } }
+@media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; padding-block: max(0.2em, calc((44px - 1.2em) / 2)); } }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
-.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; }
+.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; align-content: center; }
 .so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
-:is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; }
-/* With reduced motion the arrow stays put: the hover is the colour and underline alone. */
-@media (prefers-reduced-motion: reduce) { :is(a, button).so-btn--text:hover::after { inset-inline-start: 0; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { :is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; } }
 /* Right to left, the arrow points the way the text runs and moves that way. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
 /* A text button with an icon of its own (a way back, a download) shows that icon and no forward arrow. */

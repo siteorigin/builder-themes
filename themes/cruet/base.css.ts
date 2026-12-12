@@ -315,10 +315,12 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    leaving it at the far edge. The arrow holds still (Cruet's motion is colour and fade only); the pointer over the
    link underlines its words. */
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; align-content: center; text-align: start; }
+@media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; } }
 .so-btn--text::after { content: '→'; content: '→' / ''; margin-inline-start: 0.4em; }
 :is(a, button).so-btn--text:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 /* Right to left, the arrow points the way the text runs and moves that way. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
+.so-btn--text:has(.so-link__icon)::after { content: none; }
 .so-btn--light { --so-btn-bg: var(--so-color-on-brand); --so-btn-fg: var(--so-color-brand-strong); --so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand)); }
 :is(a, button).so-btn--light:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); }
 /* The tab chosen, or a choice that is on, is marked by more than its state: its border, an inner ring on a filled

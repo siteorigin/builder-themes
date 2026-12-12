@@ -233,6 +233,7 @@
 		/* The target grows by the same amount it is pulled back, so linked and plain rows keep one rhythm. */
 		:where(.cta__value) :global(.cta__value-link) {
 			display: inline-block;
+			min-height: 44px;
 			padding-block: max(0px, calc((2.75rem - 1lh) / 2));
 			margin-block: min(0px, calc((1lh - 2.75rem) / 2));
 		}

@@ -150,6 +150,7 @@
 	.intro__crumb-link {
 		display: inline-flex;
 		align-items: center;
+		min-width: 44px;
 		min-height: 44px;
 		color: inherit;
 		text-decoration: none;

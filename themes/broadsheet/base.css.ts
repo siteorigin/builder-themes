@@ -334,19 +334,20 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge. The arrow stands out of the flow, straight after the last word and in the padding kept
    for it: an underline marks the words and never runs under the arrow (REVIEW.md D21), and the arrow can't wrap to a
-   line of its own, as an inline block would. Beside an icon the label is a flex row, and the arrow keeps to its end. */
-.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; }
+   line of its own, as an inline block would. An icon chosen for the link takes the arrow’s place. */
+.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; align-content: center; }
 .so-btn--text::after { content: '→'; content: '→' / ''; position: absolute; margin-inline-start: 0.4em; }
-.so-btn--text:has(.so-link__icon)::after { inset-inline-end: 0; }
+.so-btn--text:has(.so-link__icon) { padding-inline-end: 0; }
 /* Still on hover: the label darkens on light grounds and takes an underline everywhere; the arrow stays put. */
 :is(a, button).so-btn--text:hover { color: var(--so-surface-ink, var(--so-color-brand-strong)); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 /* Pressed, the underline thickens. */
 :is(a, button).so-btn--text:active { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
 /* A text button standing alone is at least 24 px tall, and 44 px on a touch screen. */
 .so-btn--text { min-block-size: 24px; }
-@media (pointer: coarse) { .so-btn--text { min-block-size: 44px; padding-block: max(0.2em, calc((44px - 1.2em) / 2)); } }
-/* Right to left, the arrow points the way the text runs and moves that way. */
+@media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; padding-block: max(0.2em, calc((44px - 1.2em) / 2)); } }
+/* Right to left, the arrow points the way the text runs. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
+.so-btn--text:has(.so-link__icon)::after { content: none; }
 .so-btn--light { --so-btn-bg: var(--so-color-on-brand); --so-btn-fg: var(--so-color-brand-strong); --so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand)); }
 :is(a, button).so-btn--light:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); }
 /* The tab chosen, or a choice that is on, is marked by more than its state: its border, an inner ring on a filled

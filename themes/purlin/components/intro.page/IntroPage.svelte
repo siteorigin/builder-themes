@@ -92,7 +92,7 @@
 	@media (max-width: 599.98px) {
 		.intro__crumb:where(:last-child:not(:first-child)) { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 	}
-	.intro__crumb-link { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; }
+	.intro__crumb-link { display: inline-flex; align-items: center; min-width: 44px; min-height: 2.75rem; color: inherit; }
 	.intro__eyebrow {
 		display: flex;
 		align-items: center;

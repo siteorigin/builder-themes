@@ -316,12 +316,13 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge. */
-.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; }
+.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; align-content: center; }
 .so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; }
 /* The arrow stays put; hovering darkens the label to the strong brand colour and underlines it, for pointers that hover. */
 @media (hover: hover) { :is(a, button).so-btn--text:hover { --so-btn-fg: var(--so-surface-ink-hover, var(--so-color-brand-strong)); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; } }
 /* Right to left, the arrow points the way the text runs. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
+.so-btn--text:has(.so-link__icon)::after { content: none; }
 .so-btn--light { --so-btn-bg: var(--so-color-on-brand); --so-btn-fg: var(--so-color-brand-strong); --so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand)); }
 :is(a, button).so-btn--light:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); }
 /* The tab chosen, or a choice that is on, is marked by more than its state: its border, an inner ring on a filled
@@ -477,7 +478,7 @@ body { font-variant-numeric: proportional-nums; }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 14%, var(--so-color-background)); color: var(--so-color-text); }
 .so-btn:where(:not(.so-btn--text)) { min-height: 48px; }
 /* A standalone arrow link is a whole action on a phone: its touch target reaches 44px without changing how it reads. */
-@media (any-pointer: coarse) { .so-btn--text { padding-block: max(0.2em, calc((2.75rem - 1lh) / 2)); } }
+@media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; padding-block: max(0.2em, calc((2.75rem - 1lh) / 2)); } }
 .so-btn--primary { box-shadow: none; }
 /* The focus ring follows the theme's 2px corners, like the buttons and fields it rings. */
 :focus-visible { border-radius: var(--so-radius-sm); }

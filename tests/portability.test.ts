@@ -33,6 +33,14 @@ describe('the theme contract', () => {
   });
 });
 
+describe('a text button, on any theme', () => {
+  // The Builder supplies the icon on either side. A theme that adds a forward arrow must let an explicit icon
+  // replace it, including when the page direction reverses the arrow.
+  it.each(THEMES.filter((t) => t.baseCss.includes('.so-btn--text::after')).map((t) => [t.id, t] as const))('%s lets the chosen icon replace its arrow', (_id, theme) => {
+    expect(theme.baseCss).toMatch(/\.so-btn--text:has\(\.so-link__icon\)::after\s*\{[^}]*content:\s*none/);
+  });
+});
+
 describe('a secondary button, on any ground', () => {
   it("takes Foundation's site-wide colours and edge, and the text around it on dark and brand grounds", () => {
     const rule = /\.so-btn--secondary \{[^}]*\}/.exec(FOUNDATION_BASE_CSS)?.[0] ?? '';
