@@ -537,7 +537,8 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"grid": {
@@ -545,15 +546,44 @@
 			"label": "Columns",
 			"styleControls": [
 				"gap",
-				"gridTemplate"
-			]
+				"gridTemplate",
+				"maxWidth"
+			],
+			"variables": {
+				"stopAddressWeight": {
+					"css": "--visit-stop-address-weight",
+					"kind": "number",
+					"label": "Address column width",
+					"description": "In the Next stop layout with three columns side by side, how wide the address column is against the other two, at 10 each.",
+					"min": 10,
+					"max": 20,
+					"step": 1,
+					"default": 14,
+					"presets": [
+						{
+							"value": 10,
+							"label": "Equal columns"
+						},
+						{
+							"value": 14,
+							"label": "Original"
+						},
+						{
+							"value": 18,
+							"label": "Wide address"
+						}
+					]
+				}
+			}
 		},
 		"where": {
 			"nodeId": "where",
 			"label": "Address column",
 			"styleControls": [
 				"paddingInline",
-				"border"
+				"border",
+				"paddingBlock",
+				"rowGap"
 			]
 		},
 		"when": {
@@ -561,7 +591,9 @@
 			"label": "Hours column",
 			"styleControls": [
 				"paddingInline",
-				"border"
+				"border",
+				"paddingBlock",
+				"rowGap"
 			]
 		},
 		"next": {
@@ -569,7 +601,9 @@
 			"label": "Next step column",
 			"styleControls": [
 				"paddingInline",
-				"border"
+				"border",
+				"paddingBlock",
+				"rowGap"
 			]
 		},
 		"address": {
@@ -578,6 +612,13 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"contactText": {
+			"nodeId": "contact-text",
+			"label": "Next step text",
+			"styleControls": [
+				"maxWidth"
 			]
 		},
 		"hours-row": {
@@ -594,7 +635,10 @@
 			"label": "Button",
 			"styleControls": [
 				"background",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},

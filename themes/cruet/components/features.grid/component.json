@@ -85,7 +85,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A 4:3 detail picture shown on a paper mat. Without one the entry is numbered and shows its icon."
+					"description": "A detail picture on a paper mat, cropped to 4:3, or upright (4:5) in Four columns on wide screens. Without one the entry is numbered and shows its icon."
 				},
 				"title": {
 					"type": "string",
@@ -338,7 +338,7 @@
 					"css": "--features-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the pinned heading takes beside the entries in the sticky-split layout, from desktop up; the entries take the rest.",
+					"description": "How many of twelve columns the pinned heading takes beside the entries in the Heading pinned beside entries layout, from desktop up; the entries take the rest.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
@@ -393,8 +393,35 @@
 				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
-				"gridAutoColumns"
-			]
+				"gridAutoColumns",
+				"rowGap"
+			],
+			"variables": {
+				"gutterScale": {
+					"css": "--features-gap-scale",
+					"kind": "number",
+					"label": "Card column spacing",
+					"description": "The space between the columns, as a percentage of the layout’s own; the dotted rule stays in its middle.",
+					"min": 50,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Close"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 125,
+							"label": "Open"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -411,7 +438,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -430,6 +458,15 @@
 			"styleControls": [
 				"color",
 				"maxWidth"
+			],
+			"list": "items"
+		},
+		"cardFrame": {
+			"nodeId": "cardFrame",
+			"label": "Picture frame",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			],
 			"list": "items"
 		},

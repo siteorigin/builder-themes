@@ -118,6 +118,7 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		color: var(--table-quiet);
+		text-wrap: balance;
 	}
 
 	/*

@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "The opening of a page as a printed menu's masthead: an eyebrow, a heading, supporting text and up to two actions on a paper card hung from a double rule, beside a 3:2 picture on a paper mat, the picture placed first or last. Without a picture the masthead takes the whole width: the heading larger over a full-width double rule, the supporting text at the start and the actions and service note at the end.",
+	"description": "The opening of a page as a printed menu's masthead: an eyebrow, a heading, supporting text and up to two actions beside a picture on a paper mat, the picture placed first or last, or a large stacked heading beside a full-height picture. An optional service strip (hours, address, phone) closes the opening with the buttons at its end. Without a picture the heading takes the whole width over a double rule.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -87,6 +87,19 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"dishName": {
+			"type": "string",
+			"label": "Dish",
+			"default": "",
+			"description": "The dish in the picture, set as the menu sets it. The supporting text reads as its description.",
+			"group": "Text"
+		},
+		"dishPrice": {
+			"type": "string",
+			"label": "Dish price",
+			"default": "",
+			"group": "Text"
+		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
@@ -150,6 +163,37 @@
 			"max": 3,
 			"titleField": "label"
 		},
+		"facts": {
+			"type": "list",
+			"label": "Service strip",
+			"itemLabel": "Fact",
+			"description": "Up to three practical facts (the hours, the address, a phone number) set as one line that closes the opening, with the buttons at its end. Leave the list empty and the buttons stay under the text.",
+			"group": "Service strip",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Open"
+				},
+				"text": {
+					"type": "string",
+					"label": "Fact",
+					"default": "Tuesday to Sunday, from 5 pm",
+					"multiline": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 3,
+			"titleField": "label"
+		},
 		"image": {
 			"type": "image",
 			"label": "Image",
@@ -158,18 +202,22 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A natural-light photograph of the food or the room, about 3:2. It sits on a thin paper mat. Left empty, there is no picture side: the masthead takes the whole width."
+			"description": "A natural-light photograph of the food or the room, about 3:2, on a thin paper mat. The layouts that run it to the edge show no mat. Where the words stand on the picture, choose a wide one with its subject at the far side: the side by the words fades out. Left empty, there is no picture side: the masthead takes the whole width."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"dishName",
+		"dishPrice",
 		"primaryLabel",
 		"secondaryLabel",
 		"note",
 		"image",
-		"links.label"
+		"links.label",
+		"facts.label",
+		"facts.text"
 	],
 	"outline": {
 		"root": {
@@ -303,6 +351,52 @@
 							]
 						}
 					]
+				},
+				{
+					"kind": "element",
+					"id": "strip",
+					"tag": "div",
+					"when": {
+						"$prop": "facts"
+					},
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-fact",
+							"list": "facts",
+							"children": [
+								{
+									"kind": "element",
+									"id": "fact",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-fact-label",
+											"tag": "dt",
+											"text": {
+												"$item": "label"
+											},
+											"when": {
+												"$item": "label"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-fact-text",
+											"tag": "dd",
+											"text": {
+												"$item": "text"
+											},
+											"when": {
+												"$item": "text"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -324,14 +418,15 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap",
-				"align"
+				"align",
+				"minHeight"
 			],
 			"variables": {
 				"copyShare": {
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest. In the masthead layout, the columns under the heading.",
+					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -367,7 +462,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"marginBlockStart"
 			]
 		},
 		"eyebrow": {
@@ -456,8 +552,36 @@
 			"nodeId": "figure",
 			"label": "Picture mat",
 			"styleControls": [
-				"aspectRatio"
-			]
+				"aspectRatio",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"variables": {
+				"photoReach": {
+					"css": "--hero-photo-reach",
+					"kind": "number",
+					"label": "Photo reach",
+					"description": "How much of the opening's width the picture reaches across behind the words, in hundredths, in the Tablecloth layout from desktop up.",
+					"min": 58,
+					"max": 78,
+					"step": 1,
+					"default": 72,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Narrow"
+						},
+						{
+							"value": 72,
+							"label": "Original"
+						},
+						{
+							"value": 78,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"media": {
 			"nodeId": "media",
@@ -475,6 +599,31 @@
 			"label": "Practical links",
 			"styleControls": [
 				"gap"
+			]
+		},
+		"strip": {
+			"nodeId": "strip",
+			"label": "Service strip",
+			"styleControls": [
+				"maxWidth",
+				"paddingBlock"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Service fact",
+			"styleControls": [
+				"paddingInline"
+			],
+			"list": "facts"
+		},
+		"dish": {
+			"nodeId": "dish",
+			"label": "Dish",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -521,7 +670,16 @@
 					"label": "Picture first on wide screens"
 				},
 				"masthead": {
-					"label": "Masthead across the page, picture inset"
+					"label": "Large heading beside a full-height picture"
+				},
+				"serving": {
+					"label": "Picture to the edge, links as a menu"
+				},
+				"tablecloth": {
+					"label": "Words on the picture’s own cloth"
+				},
+				"menu": {
+					"label": "Framed menu page beside the picture"
 				}
 			}
 		}

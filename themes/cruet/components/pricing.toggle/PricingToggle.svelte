@@ -157,8 +157,8 @@
 	}
 
 	.billing__intro {
-		display: grid;
-		justify-items: start;
+		display: flex;
+		flex-direction: column;
 		margin-block-end: var(--so-space-2xl);
 	}
 	.billing__eyebrow {
@@ -189,6 +189,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		color: var(--billing-quiet);
+		text-wrap: balance;
 	}
 
 	/* The switch: one near-square track holding two choices; the one that is on is filled in the brand colour. */

@@ -319,7 +319,8 @@
 			"label": "Intro",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"gap",
+				"rowGap"
 			]
 		},
 		"heading": {
@@ -381,7 +382,8 @@
 			"nodeId": "row",
 			"label": "Row",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"paddingBlock"
 			],
 			"list": "items"
 		},
@@ -389,7 +391,8 @@
 			"nodeId": "rowCopy",
 			"label": "Row copy",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -410,6 +413,15 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			],
+			"list": "items"
+		},
+		"rowFrame": {
+			"nodeId": "rowFrame",
+			"label": "Picture frame",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			],
 			"list": "items"
 		},

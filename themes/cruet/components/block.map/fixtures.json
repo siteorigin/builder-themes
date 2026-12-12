@@ -29,5 +29,15 @@
 			"title": "",
 			"caption": "A caption that says what the map shows."
 		}
+	},
+	"padded-frame": {
+		"overrides": {
+			"frame": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "48px"
+				}
+			}
+		}
 	}
 }

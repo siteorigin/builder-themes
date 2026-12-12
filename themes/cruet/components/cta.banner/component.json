@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing panel in the look of a printed ticket: a heading, a short line of copy, one button and an optional text link, on rust, paper or dark brown.",
+	"description": "A closing panel in the look of a printed ticket: a heading, a short line of copy, one button and an optional text link, on the brand color, paper or a dark ground.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -276,7 +276,10 @@
 				"fontWeight",
 				"letterSpacing",
 				"textTransform",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},
@@ -287,7 +290,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Rust panel"
+					"label": "Brand color panel"
 				},
 				"muted": {
 					"label": "Paper panel"
@@ -307,6 +310,12 @@
 				},
 				"centered": {
 					"label": "Centred"
+				},
+				"ruled": {
+					"label": "No panel, under a rule (any tone)"
+				},
+				"band": {
+					"label": "Across the window"
 				}
 			}
 		}

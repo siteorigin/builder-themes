@@ -67,8 +67,12 @@
 								>{item.quote}</p>
 							</blockquote>
 							{#if has(item.portrait) || has(item.name) || has(item.role) || has(item.source)}
-								<div class={['testimonials__person', has(item.portrait) && 'testimonials__person--pictured']}>
-									{#if has(item.portrait)}<SoImage image={item.portrait} sizes="auto, 100vw" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
+								<div class={['testimonials__person', has(item.portrait) && 'testimonials__person--pictured', so_o?.attribution, so_oi?.[item.id]?.attribution]}>
+									{#if has(item.portrait)}
+										<div class="testimonials__figure">
+											<SoImage image={item.portrait} sizes="auto, 100vw" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />
+										</div>
+									{/if}
 									{#if has(item.name)}<cite data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</cite>{/if}
 									{#if has(item.role)}<span data-so-text={so_text?.('items.role', item.id)} class="testimonials__role">{item.role}</span>{/if}
 									{#if has(item.source)}<span data-so-text={so_text?.('items.source', item.id)} class="testimonials__source">{item.source}</span>{/if}
@@ -111,7 +115,8 @@
 
 	/* The introduction, unruled: the masthead rule is kept for a page's key heads. */
 	.testimonials__intro {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xs);
 		margin-block-end: var(--so-space-2xl);
 	}
@@ -136,6 +141,7 @@
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		color: var(--so-color-muted);
+		text-wrap: balance;
 	}
 	:where(.testimonials--tone-inverse) .testimonials__lead {
 		color: color-mix(in srgb, currentColor 78%, transparent);
@@ -216,15 +222,19 @@
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
 		align-items: start;
+		column-gap: var(--so-space-sm);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
-	:where(.testimonials) :global(.testimonials__portrait) {
+	.testimonials__figure {
 		grid-column: 1;
 		grid-row: 1 / span 3;
+	}
+	:where(.testimonials) :global(.testimonials__portrait) {
+		display: block;
 		inline-size: 3rem;
-		block-size: 3rem;
-		margin-inline-end: var(--so-space-sm);
+		block-size: auto;
+		aspect-ratio: 1;
 		object-fit: cover;
 		border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		border-radius: var(--so-radius-sm);

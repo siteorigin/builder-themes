@@ -164,7 +164,7 @@
 			"options": [
 				{
 					"value": "background",
-					"label": "Page background"
+					"label": "Opening (the page background unless the look sets one)"
 				},
 				{
 					"value": "surface",
@@ -179,6 +179,22 @@
 					"label": "Dark"
 				}
 			]
+		},
+		"arrangement": {
+			"type": "enum",
+			"label": "Arrangement",
+			"default": "start",
+			"options": [
+				{
+					"value": "start",
+					"label": "Name first, links beside it"
+				},
+				{
+					"value": "centered",
+					"label": "Name centered, links and button either side"
+				}
+			],
+			"description": "How the bar is laid out on wide screens. Centered suits a short name and up to four links."
 		},
 		"sticky": {
 			"type": "boolean",
@@ -206,7 +222,16 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"minHeight"
+				"minHeight",
+				"maxWidth"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
 			]
 		},
 		"brand": {
@@ -220,6 +245,13 @@
 				"textTransform",
 				"letterSpacing",
 				"color"
+			]
+		},
+		"navList": {
+			"nodeId": "navList",
+			"label": "Navigation",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"link": {

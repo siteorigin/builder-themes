@@ -86,5 +86,93 @@
 			"showAuthor": false,
 			"showCategories": false
 		}
+	},
+	"picture-share-narrow": {
+		"props": {
+			"count": 2
+		},
+		"variants": {
+			"layout": "alternating"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"picture-share-wide": {
+		"props": {
+			"count": 2
+		},
+		"variants": {
+			"layout": "alternating"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:pictureShare": 7
+				}
+			}
+		}
+	},
+	"featured-share-wide": {
+		"props": {
+			"count": 4
+		},
+		"variants": {
+			"layout": "featured"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:pictureShare": 7
+				}
+			}
+		}
+	},
+	"small-thumbnails": {
+		"overrides": {
+			"list": {
+				"base": {
+					"var:thumbnailScale": 75
+				}
+			}
+		}
+	},
+	"large-thumbnails-roomy": {
+		"overrides": {
+			"list": {
+				"base": {
+					"var:thumbnailScale": 140,
+					"gap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"cardText": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			}
+		}
+	},
+	"masonry-roomy": {
+		"props": {
+			"count": 6
+		},
+		"variants": {
+			"layout": "masonry"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"gap": {
+						"token": "space.3xl"
+					}
+				}
+			}
+		}
 	}
 }

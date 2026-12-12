@@ -290,6 +290,36 @@
 				"maxWidth"
 			]
 		},
+		"track": {
+			"nodeId": "track",
+			"label": "Slides",
+			"variables": {
+				"slideGapScale": {
+					"css": "--carousel-gap-scale",
+					"kind": "number",
+					"label": "Slide spacing",
+					"description": "The space between the slides, as a percentage of the design’s own.",
+					"min": 50,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Close"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 125,
+							"label": "Open"
+						}
+					]
+				}
+			}
+		},
 		"slide": {
 			"nodeId": "slide",
 			"label": "Slide",
@@ -306,6 +336,13 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
+			]
+		},
+		"slideFigure": {
+			"nodeId": "slideFigure",
+			"label": "Picture and caption",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"image": {

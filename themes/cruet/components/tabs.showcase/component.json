@@ -439,6 +439,31 @@
 				}
 			}
 		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Panel",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"panelCopy": {
+			"nodeId": "panelCopy",
+			"label": "Panel text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"panelAction": {
+			"nodeId": "panelAction",
+			"label": "Panel link",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
 		"frame": {
 			"nodeId": "frame",
 			"label": "Image frame",

@@ -1,7 +1,7 @@
 /**
- * Cruet's layout for a collection's entries: the page's printed title (Page introduction: the trail back through the
- * collection's index, the category, the title over the double rule and the excerpt as its standfirst), then in one
- * reading column a line of date, author and reading time, the featured image and the text; and links to the previous
+ * Cruet's layout for a collection's entries: a title page (Page introduction: the trail back through the
+ * collection's index, the category, the title and the excerpt, centred over the featured image), then in one reading
+ * column a line of date, author and reading time and the text; and links to the previous
  * and next entries. A one-minute read says no reading time. Every element reads the entry it is shown for through `{ $entry: field }`, so a new
  * collection starts with a clean page that the author then edits like any page.
  */
@@ -15,7 +15,7 @@ export const ARTICLE_LAYOUT = collectionLayout(
   {
     id: 'article',
     name: 'Note or article',
-    description: 'The printed page title with a breadcrumb back to the index, the category, title and excerpt; the date, author and reading time, the featured image and the text in one reading column; and links to the previous and next entries.',
+    description: 'A centered title page with a breadcrumb back to the index, the category, title and excerpt over the featured image; the date, author and reading time and the text in one reading column; and links to the previous and next entries.',
     tags: ['blog', 'post', 'news', 'article', 'journal', 'notes'],
     target: 'entry',
     kind: 'editorial'
@@ -23,7 +23,7 @@ export const ARTICLE_LAYOUT = collectionLayout(
   (b) => {
     const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', ...extra });
     // The title as every inner page of the theme has it, with the trail back to the collection's index.
-    const intro = b.place('intro.page', { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: true });
+    const intro = b.place('intro.page', { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: true, image: { $entry: 'featuredImage' } }, { variant: { tone: 'default', layout: 'centered' } });
     const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
       b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, [
         b.el('meta', 'p', { name: 'Date, author and reading time', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), textStyle: tok('text.small'), color: tok('color.muted') } } }, [
@@ -32,7 +32,6 @@ export const ARTICLE_LAYOUT = collectionLayout(
           // A short notice is not worth timing: the reading time shows from two minutes.
           b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' }, unless: { ref: { $entry: 'readingTime' }, eq: 1 } })
         ]),
-        b.image('image', { $entry: 'featuredImage' }, { name: 'Featured image', when: { $entry: 'featuredImage' }, styles: { width: 'fill', radius: tok('radius.sm') } }),
         b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
         b.rich('tags', { $entry: 'tags.links' }, { name: 'Tags', when: { $entry: 'tags.links' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
       ])

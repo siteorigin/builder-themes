@@ -99,7 +99,7 @@
 			{#if showNext}
 			<div class={['visit__col', 'visit__next', so_o?.next]}>
 				{#if has(contactHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('contactHeading')} class="visit__label">{contactHeading}</svelte:element>{/if}
-				{#if has(contactText)}<p data-so-text={so_text?.('contactText')} class="visit__text">{contactText}</p>{/if}
+				{#if has(contactText)}<p data-so-text={so_text?.('contactText')} class={['visit__text', so_o?.contactText]}>{contactText}</p>{/if}
 				{#if has(phoneLink) && has(phone)}
 					<SoLink data-so-text={so_text?.('phone')} link={phoneLink} appearance="link" class="visit__link visit__phone">{phone}</SoLink>
 				{/if}
@@ -164,11 +164,12 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform);
 		text-wrap: balance;
-		max-width: 28ch;
+		max-width: 20em;
 	}
 
 	/* The masthead rule over the columns: 2 px ink over a 1 px hairline. */
 	.visit__grid {
+		--visit-stop-address-weight: 14;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		border-block-start: 2px solid currentColor;
@@ -226,12 +227,14 @@
 
 	/* The address and the next step's words are set in the display face, a size up from the body. */
 	.visit__address {
+		text-wrap: balance;
 		font-style: normal;
 		white-space: pre-line;
-		font-family: var(--so-text-h3-family, var(--so-font-display));
-		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
+		font-family: var(--so-text-menu-category-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-category-size, var(--so-text-h3-size));
+		line-height: var(--so-text-menu-category-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-menu-category-weight, var(--so-text-h3-weight));
+		letter-spacing: var(--so-text-menu-category-tracking, var(--so-text-h3-tracking));
 	}
 	.visit__text {
 		max-width: 34ch;
@@ -257,7 +260,7 @@
 		flex-wrap: wrap;
 		justify-content: space-between;
 		column-gap: var(--so-space-md);
-		padding-block: var(--so-space-2xs, 0.3rem);
+		padding-block: var(--so-space-xs);
 		border-block-end: 1px dotted var(--so-color-border);
 		font-variant-numeric: tabular-nums;
 	}
@@ -348,7 +351,8 @@
 			border-color: color-mix(in srgb, var(--so-color-on-inverse) 28%, transparent);
 		}
 		:where(.visit--layout-stop.visit--cols-3) .visit__grid {
-			grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+			/* The address takes its weight against ten for each of the others. */
+			grid-template-columns: minmax(0, calc(100% * var(--visit-stop-address-weight) / (var(--visit-stop-address-weight) + 20))) repeat(2, minmax(0, 1fr));
 		}
 	}
 

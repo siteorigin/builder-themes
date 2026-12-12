@@ -18,8 +18,13 @@ export const field = (label: string, name: string, type: string, extra: Record<s
 /** A list of facts as written for a person: a row per period, a closed day said as Closed. */
 export const hours = (...rows: Array<[days: string, time: string]>) => rows.map(([days, time]) => ({ days, time }));
 
-/** The page that follows the title: a page's own title over its introduction. */
-export const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
+/**
+ * An inner page's opening: its title, in the layout and on the ground that suit that page (`intro.page`). The header
+ * stands on the opening ground, the default one here. Layouts: the ruled title, a centred title page, beside a picture
+ * at either side, a wide picture first, a poster and a board of facts.
+ */
+export const intro = (b: ContentBuilder, props: Record<string, unknown> = {}, variant: { tone?: string; layout?: string } = {}) =>
+  b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props }, { variant: { tone: 'default', ...variant } });
 
 /** A paragraph of rich text, for an answer that links to another page. */
 type RichParagraph = { type: 'p'; spans: Array<{ text: string; link?: ReturnType<typeof pageLink> }> };
@@ -27,9 +32,6 @@ type RichParagraph = { type: 'p'; spans: Array<{ text: string; link?: ReturnType
 /** Question and answer lists: answers are plain paragraphs, written by the owner (rich ones where an answer links on). */
 export const faqs = (...pairs: Array<[question: string, answer: string | RichParagraph[]]>) =>
   pairs.map(([question, answer]) => ({ question, answer: typeof answer === 'string' ? [answer] : answer }));
-
-/** The note that goes under every form until the author connects it: a request is not a confirmation. */
-export const requestNote = 'Sending this is a request, not a booking. We reply by email or phone to confirm.';
 
 export { pageLink };
 

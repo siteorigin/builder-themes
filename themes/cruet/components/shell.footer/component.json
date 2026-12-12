@@ -47,7 +47,7 @@
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
-			"default": "Seasonal plates, a long table and a short wine list, cooked in the open kitchen on Alder Lane.",
+			"default": "Seasonal plates, a long table and a short wine list, cooked in the open kitchen on Juniper Lane.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -147,7 +147,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "14 Alder Lane, Millbrook",
+					"label": "14 Juniper Lane, Harbour Quarter",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -155,7 +155,7 @@
 				},
 				{
 					"id": "item-2",
-					"label": "(555) 0134",
+					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
 						"target": "+15550134"
@@ -163,15 +163,15 @@
 				},
 				{
 					"id": "item-3",
-					"label": "hello@junipertable.example",
+					"label": "hello@example.com",
 					"link": {
 						"type": "email",
-						"target": "hello@junipertable.example"
+						"target": "hello@example.com"
 					}
 				},
 				{
 					"id": "item-4",
-					"label": "Tuesday to Sunday, 5 to 10",
+					"label": "Dinner, Tuesday to Sunday",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -263,7 +263,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"container": {
@@ -278,14 +279,76 @@
 			"label": "Columns",
 			"styleControls": [
 				"rowGap"
+			],
+			"variables": {
+				"brandWeight": {
+					"css": "--footer-brand-weight",
+					"kind": "number",
+					"label": "Brand width",
+					"description": "How wide the name's column is beside the link and contact columns, in tenths of one of them, in the Default layout from desktop up.",
+					"min": 12,
+					"max": 26,
+					"step": 1,
+					"default": 19,
+					"presets": [
+						{
+							"value": 14,
+							"label": "Narrow"
+						},
+						{
+							"value": 19,
+							"label": "Original"
+						},
+						{
+							"value": 24,
+							"label": "Wide"
+						}
+					]
+				},
+				"letterBrandShare": {
+					"css": "--footer-letter-split",
+					"kind": "number",
+					"label": "Brand width, letterhead",
+					"description": "How many of eleven shares the name takes beside the contact details, in the Letter layout from desktop up; the details take the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide contact"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Wide brand"
+						}
+					]
+				}
+			}
+		},
+		"about": {
+			"nodeId": "about",
+			"label": "Name and tagline",
+			"styleControls": [
+				"paddingBlock"
 			]
+		},
+		"contact": {
+			"nodeId": "contact",
+			"label": "Contact details"
 		},
 		"logo": {
 			"nodeId": "logo",
 			"label": "Logo",
 			"styleControls": [
 				"height",
-				"maxWidth"
+				"maxWidth",
+				"maxHeight"
 			]
 		},
 		"brand": {
@@ -294,6 +357,22 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"tagline": {
+			"nodeId": "tagline",
+			"label": "Tagline",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"social": {
+			"nodeId": "social",
+			"label": "Social links",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"copyright": {
@@ -347,6 +426,9 @@
 				},
 				"light": {
 					"label": "Light (tan paper)"
+				},
+				"brand": {
+					"label": "Service strip color"
 				}
 			}
 		},
@@ -360,8 +442,31 @@
 				},
 				"minimal": {
 					"label": "One row"
+				},
+				"centered": {
+					"label": "Centered"
+				},
+				"letter": {
+					"label": "Letterhead (contact details large)"
+				},
+				"poster": {
+					"label": "Poster (the name across the page)"
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Name and contact details",
+			"part": "columns",
+			"variable": "letterBrandShare",
+			"between": [
+				"about",
+				"contact"
+			],
+			"of": 11,
+			"sizing": "space"
+		}
+	]
 }

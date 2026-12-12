@@ -1,19 +1,24 @@
 <script>
 	/**
-	 * Split hero, Cruet's masthead: the opening of a page as a printed menu's masthead. The copy (eyebrow, heading,
-	 * supporting text and up to two actions) sits straight on the paper, the heading over the double rule (a heavy ink
-	 * line over a hairline, as a page title has it), beside a 3:2 picture on a thin paper mat (Image first puts the
-	 * picture at the start). Only the picture is framed, and no rule runs over the hero: the header's own rule is right
-	 * above it. The copy takes the share of twelve site-grid columns its split sets,
-	 * from desktop up; below that the copy comes first, so the offer and its action are on a phone's first screen, and
-	 * the picture follows. With no picture there is no picture side at all: the masthead takes the whole width, the
-	 * heading set larger across it over the double rule, then the supporting text at the start and the actions and service
-	 * note at the end, so the opening is a finished printed masthead rather than copy beside a gap.
+	 * Split hero, Cruet's masthead: the opening of a page as a printed menu's front. The copy (eyebrow, heading,
+	 * supporting text and up to two actions) sits straight on the paper beside a picture on a thin paper mat (Image
+	 * first puts the picture at the start). The copy takes the share of twelve site-grid columns its split sets, from
+	 * desktop up; below that the copy comes first and the picture follows.
 	 *
-	 * The `masthead` layout keeps that full-width masthead with a picture as well: the heading at display size across
-	 * the page over the double rule, then the supporting text, actions and service note at the start and the picture,
-	 * smaller, beside them at the end (after them on a phone). Under the service note an optional line of practical
-	 * links (the hours on this page, a phone number) gives the visit facts a way in from the first screen.
+	 * - The `masthead` layout sets the heading at display size, stacked beside a picture that fills the other side of the
+	 *   opening to its full height. The other layouts set it a size down over the double rule, beside a 3:2 picture.
+	 * - The `tablecloth` layout sets the words on the bare part of one wide picture, such as a table seen from above: the
+	 *   picture runs to the window's edge at the end and fades into the page's ground under the words, so they always
+	 *   stand on the ground's own colour whatever the picture is.
+	 * - The `menu` layout is a printed menu laid open beside the dish: the picture runs large to the window's edge, and
+	 *   the words are a page of their own inside a keyline, centred over the double rule, with the dish's price set as
+	 *   large as a heading at the end of its dotted line.
+	 * - With a dish, the one in the picture is set between the heading and the text as the menu sets it: its name, a
+	 *   dotted leader and its price, the supporting text reading as its description.
+	 * - With facts (the hours, the address, a phone number) every layout closes on the service strip: one ruled band
+	 *   across the page with the facts in a line and the actions at its end. On a phone the action opens the strip.
+	 * - With no picture there is no picture side: the heading runs across the page over the double rule, then the
+	 *   supporting text at the start and the actions and service note at the end.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -25,16 +30,20 @@
 		headingLevel = 'h1',
 		headingEntrance = 'none',
 		lead = 'A short menu that follows the market, a long table by the window and a kitchen you can watch. Walk in, or hold a table for the evening.',
+		dishName = '',
+		dishPrice = '',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
 		note = '',
 		links = [],
+		facts = [],
 		image = { src: null, alt: '' },
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -47,14 +56,34 @@
 	const pictured = $derived(has(image));
 	/** The practical links, each shown only with both its words and its destination. */
 	const serviceLinks = $derived((Array.isArray(links) ? links : []).filter((item) => has(item?.label) && has(item?.link)));
-	const masthead = $derived(variant_layout === 'masthead');
-	const headed = $derived(has(eyebrow) || has(heading));
-	/** The pictured masthead sets its head across the page above the copy and the picture, which sit side by side under it. */
-	const ownHead = $derived(masthead && pictured);
-	/** The copy beside the masthead's picture: the lead, actions and service lines. */
-	const bodied = $derived(has(lead) || has(primaryLabel) || has(secondaryLabel) || has(note) || has(serviceLinks));
-	const worded = $derived(has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel) || has(note) || has(serviceLinks));
+	const headed = $derived(has(eyebrow) || has(heading) || has(dishName));
+	const actioned = $derived(has(primaryLabel) || has(secondaryLabel));
+	/** With facts, the opening closes on the service strip, which takes the actions out of the copy. */
+	const stripped = $derived(has(facts));
+	/** A price in words rather than figures, or a long one, needs a line of its own on a phone. */
+	const wordedPrice = $derived(has(dishPrice) && (String(dishPrice).trim().length > 12 || !/\p{N}/u.test(String(dishPrice))));
+	const worded = $derived(headed || has(lead) || (actioned && !stripped) || has(note) || has(serviceLinks));
+	/** The picture comes before the copy: beside it at the start, above it on a phone. */
+	const pictureFirst = $derived(['media-start', 'serving', 'tablecloth', 'menu'].includes(variant_layout));
+	/** The letters in the heading's longest word, so the menu page can set it whole inside its frame. A script written
+	 *  without spaces breaks anywhere, so the count stops at 18. */
+	const longest = $derived(Math.min(18, Math.max(10, ...String(heading ?? '').split(/[\s-]+/).map((word) => word.length))));
+	/** The layouts whose practical links are lines of a menu. */
+	const menuLinks = $derived(variant_layout === 'serving' || variant_layout === 'tablecloth');
 </script>
+
+{#snippet buttons()}
+	{#if has(primaryLabel) || has(secondaryLabel)}
+		<div class={['hero__actions', so_o?.actions]}>
+			{#if has(primaryLabel)}
+				<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+			{/if}
+			{#if has(secondaryLabel)}
+				<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+			{/if}
+		</div>
+	{/if}
+{/snippet}
 
 {#snippet picture()}
 	{#if pictured}
@@ -64,19 +93,16 @@
 	{/if}
 {/snippet}
 
-{#snippet head(own)}
-	<!-- The head and body groups only lay out the pictured masthead; elsewhere their children are the content's own. -->
-	<div class={['hero__head', own && 'hero__head--own']}>
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-		{#if has(heading)}
-			<svelte:element
-				this={headingLevel}
-				data-so-text={so_text?.('heading')}
-				data-appear={headingEntrance === 'words' ? 'words' : undefined}
-				class={['hero__heading', so_o?.heading]}
-			>{heading}</svelte:element>
-		{/if}
-	</div>
+{#snippet head()}
+	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+	{#if has(heading)}
+		<svelte:element
+			this={headingLevel}
+			data-so-text={so_text?.('heading')}
+			data-appear={headingEntrance === 'words' ? 'words' : undefined}
+			class={['hero__heading', so_o?.heading]}
+		>{heading}</svelte:element>
+	{/if}
 {/snippet}
 
 <section
@@ -88,47 +114,64 @@
 		pictured ? 'hero--picture' : 'hero--bare',
 		!pictured && !has(lead) && 'hero--bare-unled',
 		!worded && 'hero--unworded',
-		ownHead && !bodied && 'hero--copyless',
+		stripped && 'hero--stripped', (stripped || variant_tone === 'default') && 'hero--spacing-none',
 		so_o?.root,
 		className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	style:--hero-word={variant_layout === 'menu' ? longest : undefined}
 >
 	<div class={['hero__container', so_o?.container]}>
-		{#if variant_layout === 'media-start'}{@render picture()}{/if}
-		{#if ownHead && headed}{@render head(true)}{/if}
-		{#if ownHead ? bodied : worded}
+		{#if pictureFirst}{@render picture()}{/if}
+		{#if worded}
 			<div class={['hero__content', so_o?.content]}>
-				{#if !ownHead}{@render head(false)}{/if}
-				<div class="hero__body">
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-					{#if has(primaryLabel) || has(secondaryLabel)}
-						<div class={['hero__actions', so_o?.actions]}>
-							{#if has(primaryLabel)}
-								<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-							{/if}
-							{#if has(secondaryLabel)}
-								<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-							{/if}
-						</div>
-					{/if}
-					{#if has(note) || has(serviceLinks)}
-						<div class="hero__service">
-							{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
-							{#if has(serviceLinks)}
-								<ul class={['hero__links', so_o?.links]} role="list">
-									{#each serviceLinks as item (item.id)}
-										<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="text" class="hero__link">{item.label}</SoLink></li>
-									{/each}
-								</ul>
-							{/if}
-						</div>
-					{/if}
-				</div>
+				{@render head()}
+				{#if has(dishName)}
+					<p class={['hero__dish', has(dishPrice) && 'hero__dish--priced', wordedPrice && 'hero__dish--worded', so_o?.dish]}>
+						<span data-so-text={so_text?.('dishName')} class="hero__dish-name">{dishName}</span>
+						{#if has(dishPrice)}<span data-so-text={so_text?.('dishPrice')} class="hero__dish-price">{dishPrice}</span>{/if}
+					</p>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if !stripped}{@render buttons()}{/if}
+				{#if has(note) || has(serviceLinks)}
+					<div class="hero__service">
+						{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
+						{#if has(serviceLinks)}
+							<ul class={['hero__links', so_o?.links]} role="list">
+								{#each serviceLinks as item (item.id)}
+									<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance={menuLinks ? 'plain' : 'text'} class="hero__link">{item.label}</SoLink></li>
+								{/each}
+							</ul>
+						{/if}
+					</div>
+				{/if}
 			</div>
 		{/if}
-		{#if variant_layout !== 'media-start'}{@render picture()}{/if}
+		{#if !pictureFirst}{@render picture()}{/if}
 	</div>
+	{#if stripped}
+		<div class="hero__strip">
+			<div class={['hero__strip-inner', so_o?.strip]}>
+				{#if has(facts)}
+					<dl class="hero__facts">
+						{#each facts as item (item.id)}
+							<div class={['hero__fact', so_o?.fact, so_oi?.[item.id]?.fact]}>
+								{#if has(item.label)}<dt data-so-text={so_text?.('facts.label', item.id)} class="hero__fact-label">{item.label}</dt>{/if}
+								{#if has(item.text)}
+									<dd class="hero__fact-text">
+										{#if has(item.link)}<SoLink data-so-text={so_text?.('facts.text', item.id)} link={item.link} appearance="plain" class="hero__fact-link">{item.text}</SoLink>
+										{:else}<span data-so-text={so_text?.('facts.text', item.id)}>{item.text}</span>{/if}
+									</dd>
+								{/if}
+							</div>
+						{/each}
+					</dl>
+				{/if}
+				{@render buttons()}
+			</div>
+		</div>
+	{/if}
 </section>
 
 <style>
@@ -138,15 +181,24 @@
 	 */
 	:where(.hero--tone-default) {
 		--hero-card: var(--so-color-surface);
-		--hero-edge: var(--so-color-border);
-		--hero-ink: var(--so-color-text);
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+		--hero-edge: color-mix(in srgb, currentColor 34%, transparent);
+		--hero-ink: var(--so-color-on-opening, var(--so-color-text));
+		--hero-quiet: var(--so-color-opening-muted, var(--so-color-muted));
+		--hero-label: var(--so-color-opening-accent, var(--so-color-brand));
+		--so-surface-ink: var(--so-color-opening-accent, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-on-opening-accent, var(--so-color-on-brand));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-color-opening, var(--so-color-background)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
+		background-color: var(--so-color-opening, var(--so-color-background));
+		color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	:where(.hero--tone-muted) {
 		--hero-card: var(--so-color-surface);
 		--hero-edge: var(--so-color-border);
 		--hero-ink: var(--so-color-text);
+		--hero-quiet: var(--so-color-muted);
+		--hero-label: var(--so-color-brand);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
@@ -154,6 +206,8 @@
 		--hero-card: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
 		--hero-edge: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
 		--hero-ink: var(--so-color-on-inverse);
+		--hero-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
+		--hero-label: var(--so-color-accent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -187,16 +241,13 @@
 
 	.hero__eyebrow {
 		margin-block-end: var(--so-space-xs);
-		color: var(--so-color-brand);
+		color: var(--hero-label);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-	}
-	:where(.hero--tone-inverse) .hero__eyebrow {
-		color: var(--so-color-accent);
 	}
 
 	.hero__heading {
@@ -210,7 +261,7 @@
 	}
 	/* In one column (below desktop) a masthead's heading runs the column, so its rule meets the picture's edge. */
 	@media (max-width: 1023.98px) {
-		:where(.hero--bare, .hero--layout-masthead) .hero__heading {
+		:where(.hero--bare) .hero__heading {
 			max-width: none;
 			text-wrap: balance;
 		}
@@ -223,17 +274,6 @@
 		margin-block-start: var(--so-space-md);
 		border-block-start: 2px solid var(--hero-ink);
 		border-block-end: 1px solid var(--hero-edge);
-	}
-
-	/* The head and body only group the masthead layout's parts; in the other layouts they lay out nothing. */
-	.hero__head,
-	.hero__body {
-		display: contents;
-	}
-	/* The pictured masthead's head, across the page above the copy and the picture. */
-	.hero__head--own {
-		display: block;
-		min-width: 0;
 	}
 
 	/* The service note: one practical line (hours, address) under the actions, on a dotted hairline, in small type,
@@ -260,7 +300,7 @@
 	}
 	.hero__note {
 		margin: 0;
-		color: var(--so-color-muted);
+		color: var(--hero-quiet);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -268,22 +308,17 @@
 		font-variant-numeric: tabular-nums lining-nums;
 		text-wrap: pretty;
 	}
-	:where(.hero--tone-inverse) .hero__note {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
-	}
 
 	.hero__lead {
 		max-width: 30em;
 		margin-block-start: var(--so-space-md);
-		color: var(--so-color-muted);
+		color: var(--hero-quiet);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
-	}
-	:where(.hero--tone-inverse) .hero__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
+		text-wrap: balance;
 	}
 
 	.hero__actions {
@@ -305,7 +340,9 @@
 	}
 
 	/* The picture on its mat: a paper margin, a hairline, and a second hairline inside the picture's own edge. */
+	/* How much of the opening's width the tablecloth picture reaches across, in hundredths. */
 	.hero__figure {
+		--hero-photo-reach: 72;
 		display: flex;
 		align-self: stretch;
 		justify-self: stretch;
@@ -333,13 +370,6 @@
 	:where(.hero--picture) .hero__figure {
 		margin-block-start: var(--so-space-md);
 	}
-	/* Under the pictured masthead's head the container's row gap alone parts the rows: the lead and the picture add no
-	   margin of their own on top of it, and from desktop up the two start level. */
-	.hero__lead:where(.hero__head--own ~ .hero__content > .hero__body > :first-child),
-	.hero__figure:where(.hero__head--own ~ *) {
-		margin-block-start: 0;
-	}
-
 	@media (min-width: 1024px) {
 		.hero__container {
 			--hero-columns: max(2, var(--so-grid-columns));
@@ -391,7 +421,7 @@
 		:where(.hero--bare) :is(.hero__eyebrow, .hero__heading) {
 			grid-column: 1 / -1;
 		}
-		:where(.hero--bare, .hero--layout-masthead) .hero__heading {
+		:where(.hero--bare) .hero__heading {
 			max-width: none;
 			font-family: var(--so-text-display-family);
 			font-size: var(--so-text-display-size);
@@ -400,7 +430,7 @@
 			letter-spacing: var(--so-text-display-tracking);
 			text-wrap: balance;
 		}
-		:where(.hero--bare, .hero--layout-masthead) .hero__heading::after {
+		:where(.hero--bare) .hero__heading::after {
 			margin-block-start: var(--so-space-lg);
 		}
 		:where(.hero--bare) .hero__lead {
@@ -419,34 +449,616 @@
 			margin-block-start: var(--so-space-lg);
 		}
 
-		/*
-		 * The masthead layout with a picture: the head across the whole width at display size over the double rule, then
-		 * the copy (lead, actions, service lines) in the Copy width's columns and the picture, inset, in the rest: the two
-		 * parts side by side under the head, as the canvas divider between them says.
-		 */
-		:where(.hero--layout-masthead.hero--picture) .hero__head {
-			grid-row: 1;
+		:where(.hero--unworded) .hero__figure {
 			grid-column: 1 / -1;
-		}
-		:where(.hero--layout-masthead.hero--picture) .hero__content {
-			align-self: start;
-			padding-inline-end: var(--so-space-xl);
-		}
-		:where(.hero--layout-masthead.hero--picture) .hero__figure {
-			align-self: start;
-		}
-		/* Under the head when there is one. */
-		.hero__content:where(.hero__head--own ~ *),
-		.hero__figure:where(.hero__head--own ~ *) {
-			grid-row: 2;
-		}
-		/* A masthead with nothing but its picture, or only its head over it: the picture takes the masthead's width. */
-		:where(.hero--layout-masthead:is(.hero--unworded, .hero--copyless)) .hero__figure {
-			grid-column: 1 / -1;
-		}
-		:where(.hero--layout-masthead.hero--unworded) .hero__figure {
-			margin-block-start: 0;
 		}
 	}
 
+	/* The dish in the picture, set as the menu sets it. */
+	.hero__dish {
+		display: flex;
+		align-items: baseline;
+		column-gap: var(--so-space-sm);
+		align-self: stretch;
+		margin-block-start: var(--so-space-lg);
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
+		letter-spacing: var(--so-text-menu-item-tracking, var(--so-text-h3-tracking));
+	}
+	.hero__dish-name {
+		min-inline-size: 0;
+	}
+	/* With no picture the dish and its description keep to the start columns, under the heading's rule. */
+	@media (min-width: 1024px) {
+		.hero__dish:where(.hero--bare *) {
+			grid-column: 1 / var(--hero-bare-line);
+		}
+	}
+	.hero__dish--priced::before {
+		content: '';
+		order: 1;
+		flex: 1 1 1.5em;
+		border-block-end: 2px dotted color-mix(in srgb, currentColor 50%, transparent);
+	}
+	.hero__dish-price {
+		order: 2;
+		flex: none;
+		white-space: nowrap;
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	/* A price in words ("Market price, ask your server") wraps at the end of the line, and goes under the dish on a phone. */
+	.hero__dish--worded :where(.hero__dish-price) {
+		flex: 0 1 auto;
+		max-inline-size: 45%;
+		white-space: normal;
+		text-align: end;
+	}
+	@media (max-width: 767.98px) {
+		.hero__dish--worded {
+			display: block;
+		}
+		.hero__dish--worded::before {
+			content: none;
+		}
+		.hero__dish--worded :where(.hero__dish-price) {
+			display: block;
+			max-inline-size: none;
+			text-align: start;
+		}
+		.hero__dish {
+			margin-block-start: var(--so-space-sm);
+			font-size: var(--so-text-menu-item-size, var(--so-text-lead-size));
+		}
+		.hero__dish--priced::before {
+			flex-basis: 0.75em;
+		}
+	}
+	:where(.hero__dish) + .hero__lead {
+		margin-block-start: var(--so-space-2xs);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	/*
+	 * The service strip: the hours, the address and the page's actions as one ruled line that closes the opening. A band
+	 * in the theme's service colour (the brand colour on a theme without one), hung from the double rule drawn in its
+	 * own ink. Its buttons, links and focus rings take the colours of the band they sit on.
+	 */
+	.hero__strip {
+		--strip-ink: var(--so-color-on-service, var(--so-color-on-brand));
+		--strip-ground: var(--so-color-service, var(--so-color-brand));
+		--so-surface-ink: var(--so-color-service-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-service-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--strip-ground));
+		--so-surface-ink-secondary: var(--strip-ink);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, var(--strip-ink) 62%, transparent);
+		background-color: var(--strip-ground);
+		color: var(--strip-ink);
+	}
+	.hero__strip::before {
+		content: '';
+		display: block;
+		block-size: 6px;
+		border-block-start: 2px solid var(--strip-ground);
+		border-block-end: 1px solid color-mix(in srgb, var(--strip-ink) 55%, transparent);
+	}
+	.hero__strip-inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		inline-size: 100%;
+		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding: var(--so-space-lg) var(--so-container-gutter);
+	}
+	.hero__facts {
+		display: grid;
+		gap: var(--so-space-md);
+		margin: 0;
+	}
+	.hero__fact {
+		min-inline-size: 0;
+	}
+	.hero__fact-label {
+		margin-block-end: var(--so-space-2xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.hero__fact-text {
+		margin: 0;
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-lead-size);
+		line-height: 1.25;
+		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
+		font-variant-numeric: lining-nums;
+		white-space: pre-line;
+	}
+	:where(.hero__fact-text) :global(.hero__fact-link) {
+		display: inline-block;
+		padding-block: var(--so-space-sm);
+		margin-block: calc(var(--so-space-sm) * -1);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.22em;
+		text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+	}
+	@media (hover: hover) {
+		:where(.hero__fact-text) :global(.hero__fact-link:where(:hover)) {
+			text-decoration-color: currentColor;
+		}
+	}
+	:where(.hero__strip) .hero__actions {
+		margin-block-start: 0;
+	}
+	@media (max-width: 767.98px) {
+		/* On a phone the action opens the strip, the facts ruled off one under another beneath it. */
+		:where(.hero__strip) .hero__actions {
+			order: -1;
+			flex-flow: row wrap;
+			gap: var(--so-space-xs);
+		}
+		:where(.hero__strip .hero__actions) :global(.hero__action) {
+			flex: 1 1 auto;
+			inline-size: auto;
+		}
+		:where(.hero__strip) .hero__facts {
+			gap: 0;
+		}
+		:where(.hero__strip) .hero__strip-inner {
+			gap: var(--so-space-md);
+		}
+		.hero__fact {
+			display: grid;
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			align-items: center;
+			column-gap: var(--so-space-md);
+			min-block-size: 44px;
+			border-block-start: 1px dotted color-mix(in srgb, currentColor 55%, transparent);
+		}
+		:where(.hero__fact) .hero__fact-label {
+			margin-block-end: 0;
+		}
+		/* Each linked fact is a row of its own height, so no two targets meet. */
+		:where(.hero__fact-text) :global(.hero__fact-link) {
+			display: flex;
+			align-items: center;
+			min-block-size: 44px;
+			padding-block: var(--so-space-2xs);
+			margin-block: 0;
+		}
+	}
+	@media (min-width: 768px) {
+		.hero__facts {
+			flex: 0 1 auto;
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, auto);
+			justify-content: start;
+			gap: 0;
+		}
+		.hero__fact {
+			padding-inline: var(--so-space-lg);
+			border-inline-start: 1px dotted color-mix(in srgb, currentColor 55%, transparent);
+		}
+		.hero__fact:where(:first-child) {
+			padding-inline-start: 0;
+			border-inline-start: 0;
+		}
+		:where(.hero__strip) .hero__actions {
+			align-items: center;
+		}
+		.hero__strip-inner {
+			flex-flow: row wrap;
+			align-items: center;
+			justify-content: space-between;
+			padding-block: var(--so-space-md) calc(var(--so-space-md) + var(--so-space-2xs));
+		}
+	}
+
+	/*
+	 * The masthead layout: the heading at the display size, stacked large beside a picture that takes the other half of
+	 * the opening and the whole of its height, so the first screen is the name of the dish, the dish, and (with facts)
+	 * the strip under them. The heading's size gives way to its own column, so a long word never breaks in two.
+	 */
+	:where(.hero--layout-masthead.hero--picture) .hero__content {
+		container-type: inline-size;
+		align-items: stretch;
+	}
+	:where(.hero--layout-masthead.hero--picture) .hero__heading {
+		max-width: none;
+		font-family: var(--so-text-display-family);
+		font-size: min(var(--so-text-display-size), 16.5cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	:where(.hero--layout-masthead.hero--picture) .hero__heading::after {
+		content: none;
+	}
+	.hero:where(.hero--layout-masthead.hero--picture) {
+		padding-block-start: clamp(var(--so-space-lg), 2.6vw, var(--so-space-xl));
+	}
+	@media (max-width: 767.98px) {
+		:where(.hero--layout-masthead.hero--picture) .hero__container {
+			row-gap: var(--so-space-md);
+		}
+		:where(.hero--layout-masthead.hero--picture) .hero__figure {
+			aspect-ratio: 8 / 5;
+			margin-block-start: 0;
+			padding: var(--so-space-xs);
+		}
+		.hero__strip-inner {
+			padding-block-start: var(--so-space-md);
+		}
+	}
+	.hero:where(.hero--stripped) {
+		padding-block-end: 0;
+	}
+	:where(.hero--stripped) .hero__container {
+		padding-block-end: var(--so-space-xl);
+	}
+	@media (max-width: 767.98px) {
+		:where(.hero--stripped.hero--layout-masthead) .hero__container {
+			padding-block-end: var(--so-space-md);
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.hero--layout-masthead.hero--picture) .hero__container {
+			min-block-size: clamp(30rem, 100svh - 12.7rem, 37.3rem);
+		}
+		:where(.hero--layout-masthead.hero--picture) .hero__content {
+			padding-inline-end: var(--so-space-md);
+		}
+		:where(.hero--layout-masthead.hero--picture) .hero__figure {
+			aspect-ratio: auto;
+		}
+		:where(.hero--layout-masthead.hero--picture.hero--stripped) .hero__container {
+			padding-block-end: var(--so-space-xl);
+		}
+	}
+
+	/*
+	 * The serving layout: the picture fills the start of the opening from the header down and runs on to the window's
+	 * edge; beside it the heading at the display size and, under the actions, the links as lines of a menu, each in the
+	 * menu's own type on a dotted rule, so the way into the menus is as plain to see as the request.
+	 */
+	.hero:where(.hero--layout-serving.hero--picture) {
+		padding-block-start: 0;
+		overflow-x: clip;
+	}
+	:where(.hero--layout-serving, .hero--layout-tablecloth) .hero__content {
+		container-type: inline-size;
+		align-items: stretch;
+	}
+	:where(.hero--layout-serving, .hero--layout-tablecloth) .hero__heading {
+		max-width: none;
+		font-family: var(--so-text-display-family);
+		font-size: min(var(--so-text-display-size), 15cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	:where(.hero--layout-serving, .hero--layout-tablecloth) .hero__heading::after {
+		content: none;
+	}
+	:where(.hero--layout-serving, .hero--layout-tablecloth) .hero__lead {
+		margin-block-start: var(--so-space-lg);
+	}
+	:where(.hero--layout-serving, .hero--layout-tablecloth) .hero__service {
+		max-width: none;
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.hero--layout-serving, .hero--layout-tablecloth) .hero__links {
+		display: grid;
+		gap: 0;
+		margin-block-start: var(--so-space-xs);
+		border-block-start: 1px solid currentColor;
+	}
+	:where(.hero--layout-serving, .hero--layout-tablecloth) .hero__links > :where(li) {
+		border-block-end: 1px dotted color-mix(in srgb, currentColor 45%, transparent);
+	}
+	:where(:is(.hero--layout-serving, .hero--layout-tablecloth) .hero__links) :global(.hero__link) {
+		display: flex;
+		inline-size: 100%;
+		min-block-size: 52px;
+		padding: var(--so-space-2xs) 0;
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
+		color: inherit;
+		text-decoration: none;
+	}
+	/* The arrow at the line's end, where a menu has its price. */
+	:where(:is(.hero--layout-serving, .hero--layout-tablecloth) .hero__links) :global(.hero__link)::after {
+		content: '';
+		flex: none;
+		inline-size: 0.45em;
+		block-size: 0.45em;
+		margin-inline: auto var(--so-space-2xs);
+		border-block-start: 2px solid var(--hero-label);
+		border-inline-end: 2px solid var(--hero-label);
+		rotate: 45deg;
+	}
+	:where(:is(.hero--layout-serving, .hero--layout-tablecloth) .hero__links) :global(.hero__link:where(:dir(rtl)))::after {
+		rotate: -45deg;
+	}
+	@media (hover: hover) {
+		:where(:is(.hero--layout-serving, .hero--layout-tablecloth) .hero__links) :global(.hero__link:where(:hover)) {
+			color: var(--hero-label);
+		}
+	}
+	:where(.hero--layout-serving) .hero__figure {
+		margin: 0 calc(var(--so-container-gutter) * -1);
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		aspect-ratio: 5 / 4;
+	}
+	:where(.hero--layout-serving .hero__figure) :global(.hero__media) {
+		border-radius: 0;
+		outline: 0;
+	}
+	.hero:where(.hero--layout-serving) {
+		padding-block-end: var(--so-space-xl);
+	}
+	@media (min-width: 1024px) {
+		.hero:where(.hero--layout-serving) {
+			padding-block-end: 0;
+		}
+		:where(.hero--layout-serving.hero--picture) .hero__container {
+			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
+			min-block-size: clamp(34rem, 100svh - 5.6rem, 44rem);
+		}
+		:where(.hero--layout-serving) .hero__content {
+			padding-block: var(--so-space-2xl);
+		}
+		:where(.hero--layout-serving.hero--picture) .hero__content {
+			grid-column: var(--hero-line) / -1;
+			padding-inline: var(--so-space-xl) 0;
+		}
+		:where(.hero--layout-serving) .hero__figure {
+			position: relative;
+			grid-column: 1 / var(--hero-line);
+			aspect-ratio: auto;
+			margin: 0;
+			margin-inline-start: calc((100vw - min(100vw, var(--so-container-content) + 2 * var(--so-container-gutter))) / -2 - var(--so-container-gutter));
+		}
+		/* It takes the height the words give the row, and none of its own. */
+		:where(.hero--layout-serving .hero__figure) :global(.hero__media) {
+			block-size: 0;
+			min-block-size: 100%;
+		}
+	}
+	/*
+	 * The tablecloth layout: one wide picture, its bare part under the words. It runs from the header down and on to the
+	 * window's edge, and its inner side fades into the ground, so the heading, the action and the links are read on plain
+	 * colour and what is on the table reaches across towards them. It stands on the page's own ground, not the opening's.
+	 */
+	:where(.hero--layout-tablecloth.hero--tone-default) {
+		--hero-ink: var(--so-color-text);
+		--hero-quiet: var(--so-color-muted);
+		--hero-label: var(--so-color-brand);
+		--hero-edge: var(--so-color-border);
+		--so-surface-ink: var(--so-color-brand);
+		--so-surface-ink-text: var(--so-color-on-brand);
+		--so-surface-ink-hover: var(--so-color-brand-strong);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.hero:where(.hero--layout-tablecloth.hero--picture) {
+		position: relative;
+		padding-block: 0 var(--so-space-xl);
+		overflow-x: clip;
+	}
+	:where(.hero--layout-tablecloth) .hero__figure {
+		margin: 0 calc(var(--so-container-gutter) * -1);
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		aspect-ratio: 6 / 5;
+	}
+	:where(.hero--layout-tablecloth .hero__figure) :global(.hero__media) {
+		border-radius: 0;
+		outline: 0;
+		object-position: 86% 50%;
+		mask-image: linear-gradient(to bottom, currentColor 78%, transparent);
+	}
+	/* On a phone the words start on the cloth the picture fades into. */
+	:where(.hero--layout-tablecloth.hero--picture) .hero__container {
+		row-gap: 0;
+	}
+	:where(.hero--layout-tablecloth) .hero__content {
+		position: relative;
+	}
+	@media (min-width: 1024px) {
+		.hero:where(.hero--layout-tablecloth.hero--picture) {
+			padding-block: 0;
+		}
+		:where(.hero--layout-tablecloth.hero--picture) .hero__container {
+			min-block-size: clamp(34rem, 100svh - 5.6rem, 46rem);
+		}
+		:where(.hero--layout-tablecloth.hero--picture) .hero__content {
+			padding-block: var(--so-space-2xl);
+			/* Clear of where the picture starts to show, so the words read on a dark ground too. */
+			padding-inline-end: var(--so-space-2xl);
+		}
+		:where(.hero--layout-tablecloth.hero--picture) .hero__figure {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-end: 0;
+			inline-size: calc(1% * var(--hero-photo-reach));
+			margin: 0;
+			aspect-ratio: auto;
+		}
+		:where(.hero--layout-tablecloth .hero__figure) :global(.hero__media) {
+			object-position: 100% 50%;
+			mask-image: linear-gradient(to right, transparent 17%, currentColor 36%);
+		}
+		:where(.hero--layout-tablecloth .hero__figure) :global(.hero__media:where(:dir(rtl))) {
+			/* The picture is not mirrored, so its busy side is the one by the words: it starts to show beyond them. */
+			mask-image: linear-gradient(to left, transparent 27%, currentColor 46%);
+		}
+	}
+
+	/*
+	 * The menu layout: the dish and the page of the menu it is on. The picture runs from the header down to the strip and
+	 * on to the window's edge; the page beside it has a keyline inside its edge, the heading centred over the double rule
+	 * and the dish under it, its price as large as a heading.
+	 */
+	.hero:where(.hero--layout-menu.hero--picture) {
+		padding-block-start: 0;
+		overflow-x: clip;
+	}
+	.hero__container:where(.hero--layout-menu.hero--picture *) {
+		row-gap: 0;
+		padding-block-end: var(--so-space-md);
+	}
+	:where(.hero--layout-menu) .hero__figure {
+		margin: 0 calc(var(--so-container-gutter) * -1);
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		aspect-ratio: 3 / 2;
+	}
+	:where(.hero--layout-menu .hero__figure) :global(.hero__media) {
+		border-radius: 0;
+		outline: 0;
+	}
+	:where(.hero--layout-menu.hero--picture) .hero__content {
+		position: relative;
+		container-type: inline-size;
+		align-items: stretch;
+		padding: var(--so-space-lg) var(--so-space-md) var(--so-space-md);
+		background-color: var(--so-color-opening, var(--so-color-background));
+		/* On a phone the page lies over the foot of the picture. */
+		margin-block-start: calc(var(--so-space-xl) * -1);
+	}
+	:where(.hero--layout-menu.hero--picture.hero--tone-muted) .hero__content {
+		background-color: var(--so-color-surface-alt);
+	}
+	:where(.hero--layout-menu.hero--picture.hero--tone-inverse) .hero__content {
+		background-color: var(--so-color-inverse);
+	}
+	/* The keyline: a heavy line and a hairline inside it, as round a printed menu. */
+	:where(.hero--layout-menu.hero--picture) .hero__content::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border: 1px solid var(--hero-ink);
+		outline: 1px solid var(--hero-edge);
+		outline-offset: -6px;
+		pointer-events: none;
+	}
+	:where(.hero--layout-menu.hero--picture) :is(.hero__eyebrow, .hero__heading) {
+		text-align: center;
+	}
+	:where(.hero--layout-menu.hero--picture) .hero__heading {
+		max-width: none;
+		font-family: var(--so-text-display-family);
+		font-size: min(var(--so-text-display-size), 16.5cqi, 165cqi / var(--hero-word, 10));
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	:where(.hero--layout-menu.hero--picture) .hero__dish {
+		align-items: last baseline;
+		margin-block-start: var(--so-space-md);
+	}
+	.hero__dish-price:where(.hero--layout-menu.hero--picture .hero__dish:not(.hero__dish--worded) *) {
+		color: var(--hero-label);
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.5), 27cqi);
+		line-height: 0.9;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	/* The page is too narrow for a price in words beside the dish, so it goes under it at every width. */
+	:where(.hero--layout-menu.hero--picture) .hero__dish--worded {
+		display: block;
+	}
+	.hero__dish--worded:where(.hero--layout-menu.hero--picture *)::before {
+		content: none;
+	}
+	.hero__dish-price:where(.hero--layout-menu.hero--picture .hero__dish--worded *) {
+		display: block;
+		max-inline-size: none;
+		color: var(--hero-label);
+		text-align: start;
+	}
+	:where(.hero--layout-menu.hero--picture) .hero__lead {
+		max-width: 24em;
+	}
+	@media (min-width: 768px) {
+		:where(.hero--layout-menu.hero--picture) .hero__content {
+			padding: var(--so-space-xl) var(--so-space-xl) var(--so-space-lg);
+		}
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.hero--layout-menu) .hero__figure {
+			aspect-ratio: 2 / 1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.hero__container:where(.hero--layout-menu.hero--picture *) {
+			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
+			min-block-size: clamp(30rem, 100svh - 10.2rem, 40rem);
+			padding-block-end: 0;
+		}
+		:where(.hero--layout-menu.hero--picture) .hero__content {
+			grid-column: var(--hero-line) / -1;
+			align-self: stretch;
+			justify-content: center;
+			margin-block: var(--so-space-md);
+			padding: var(--so-space-lg);
+		}
+		:where(.hero--layout-menu) .hero__figure {
+			position: relative;
+			grid-column: 1 / var(--hero-line);
+			aspect-ratio: auto;
+			margin: 0;
+			margin-inline-start: calc((100vw - min(100vw, var(--so-container-content) + 2 * var(--so-container-gutter))) / -2 - var(--so-container-gutter));
+		}
+		:where(.hero--layout-menu .hero__figure) :global(.hero__media) {
+			block-size: 0;
+			min-block-size: 100%;
+		}
+	}
+
+	/* Either of them with no picture: the words at the start and the action with its menu lines at the end, level from the top. */
+	@media (min-width: 1024px) {
+		.hero:where(:is(.hero--layout-serving, .hero--layout-tablecloth).hero--bare) {
+			padding-block: var(--so-space-lg);
+		}
+		.hero__content:where(:is(.hero--layout-serving, .hero--layout-tablecloth).hero--bare *) {
+			grid-template-rows: auto 1fr auto;
+		}
+		.hero__heading:where(:is(.hero--layout-serving, .hero--layout-tablecloth).hero--bare *),
+		.hero__lead:where(:is(.hero--layout-serving, .hero--layout-tablecloth).hero--bare *) {
+			grid-column: 1 / var(--hero-bare-line);
+			grid-row: 3;
+		}
+		.hero__heading:where(:is(.hero--layout-serving, .hero--layout-tablecloth).hero--bare *) {
+			grid-row: 1 / span 2;
+		}
+		.hero__actions:where(:is(.hero--layout-serving, .hero--layout-tablecloth).hero--bare *) {
+			grid-row: 1;
+			margin-block-start: var(--so-space-xs);
+		}
+		.hero__service:where(:is(.hero--layout-serving, .hero--layout-tablecloth).hero--bare *) {
+			grid-row: 2 / span 2;
+			margin-block-start: var(--so-space-md);
+		}
+	}
 </style>

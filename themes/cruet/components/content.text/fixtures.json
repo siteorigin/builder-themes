@@ -442,5 +442,21 @@
 		"props": {
 			"body": []
 		}
+	},
+	"narrow-heading-text": {
+		"overrides": {
+			"intro": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "13rem"
+				}
+			}
+		}
 	}
 }

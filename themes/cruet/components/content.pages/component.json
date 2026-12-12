@@ -235,6 +235,55 @@
 				"gap"
 			]
 		},
+		"opening": {
+			"nodeId": "opening",
+			"label": "Heading and supporting text",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--pages-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the supporting text, from desktop up; the supporting text takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide supporting text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						},
+						{
+							"value": 8,
+							"label": "Widest heading"
+						}
+					]
+				}
+			}
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Heading column",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Supporting text column",
+			"styleControls": []
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -258,7 +307,8 @@
 			"label": "Index",
 			"styleControls": [
 				"columns",
-				"columnGap"
+				"columnGap",
+				"rowGap"
 			]
 		},
 		"card": {
@@ -299,6 +349,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and supporting text",
+			"part": "opening",
+			"variable": "headingShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

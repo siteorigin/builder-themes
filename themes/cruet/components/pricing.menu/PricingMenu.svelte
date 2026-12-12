@@ -3,9 +3,8 @@
 	 * The menu, set like a printed one. Under the menu's own masthead (eyebrow, title, lead, the double rule) comes a
 	 * line of course links, each marked with a small olive diamond between two dotted hairlines, like the contents of a
 	 * printed menu. Each course is a group: its name with a hairline running on to the end of the column, then one
-	 * reading unit per dish (its name and the price at the end of the same line, its badges as quiet words beneath, the
-	 * description after), each closed by a dotted hairline. No dot leaders: the price follows the name and a visitor
-	 * reads the dish, not a column of figures.
+	 * reading unit per dish (its name, a dotted leader and the price on one line, its badges as quiet words beneath, the
+	 * description after).
 	 *
 	 * How the courses are composed depends on the layout and on how much there is to read:
 	 * - Default and Columns: two columns of whole courses on wide screens (from 1024 or 768 px), split here by how tall
@@ -15,17 +14,27 @@
 	 * - Single: one column at a reading measure, whatever its length.
 	 * - Set menu: one centred column, the course names between two hairlines and the dishes parted by short dotted
 	 *   rules, as a set or sample menu is printed.
-	 * - Excerpt: a few dishes from a longer menu, as a home page shows them. One column at a reading measure, the links
-	 *   to the full menus straight under the masthead (where the course links would be), and the optional plate picture
-	 *   on a paper mat beside the dishes from desktop up (after them on a phone). With no picture the whole excerpt,
-	 *   masthead included, is one card-width column centred on the page, so no half of the band is left empty.
-	 * On phones everything is one column, in the same order.
+	 * - Spread: several set menus side by side on one sheet of paper, each category a menu of its own under its name,
+	 *   parted by fine upright rules, so they are compared at a glance. Below 1024 px they follow one another as set menus.
+	 * - Excerpt: a few dishes from a longer menu, as a home page shows them: the menu as a sheet of paper laid on the page,
+	 *   its title centred over the double rule, the courses side by side and the links to the full menus at its foot. With
+	 *   the optional plate picture, the dishes take one side of the sheet and the plate fills the other from 1280 px;
+	 *   on a narrower screen the plate lies across the foot of the sheet.
+	 * - Folio: a restaurant's menu laid open, two facing pages inside a double keyline with the fold between them. Each
+	 *   price stands large in the margin before its dish and the course names hang over the dishes. A short menu is a
+	 *   single leaf.
+	 * - Cabinet: the counter of a bakery. Every item is a price card on a stand along a shelf, two abreast on a phone
+	 *   and up to five on a wide screen; an item with badges has a card in the accent colour, so it is found at a glance.
+	 * - Suite: each category is a menu card of its own, on its own stock, as a caterer sends several to choose from.
+	 * - Board: an order board. Each category is a board under a dark bar, and each item a row between heavy lines that
+	 *   ends in a solid block with the price; the boards stand side by side on a wide screen.
+	 * On phones everything but the cabinet is one column, in the same order.
 	 *
 	 * Items that name the same category are listed together under it, in the order each is first named; items that name
 	 * none come first, under the section's own heading. An item's badges are the words between the commas of its
 	 * Badges field. A menu with no heading of its own gives its course names the heading level it was set to, so the
 	 * outline skips no level under the page's title. Up to two optional links close the menu under its note, such as to
-	 * the full menus page when one sample is set on another page (in an excerpt they come first, under the masthead).
+	 * the full menus page when one sample is set on another page (in an excerpt they are its foot).
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -87,7 +96,7 @@
 	});
 	const count = $derived(groups.reduce((sum, g) => sum + g.items.length, 0));
 	/** Whether the layout may set the menu in two columns at all: a set menu and the Single layout never do. */
-	const split = $derived(variant_layout === 'default' || variant_layout === 'columns');
+	const split = $derived(variant_layout === 'default' || variant_layout === 'columns' || variant_layout === 'folio');
 	/** Fewer dishes than this read better as one column than as two short ones. */
 	const SHORT = 6;
 	/** How tall an item sets, in lines: its name (a long one wraps), its badges and its description. */
@@ -116,7 +125,7 @@
 		return shorter < longer / 2 ? [groups] : [groups.slice(0, best), groups.slice(best)];
 	});
 	/** One long course flows into two columns inside itself, under its one heading. */
-	const flows = $derived(split && groups.length === 1 && count >= SHORT);
+	const flows = $derived(split && variant_layout !== 'folio' && groups.length === 1 && count >= SHORT);
 	const navGroups = $derived(groups.filter((g) => g.label));
 	/** A lone category named as the section is (a "Weekend lunch" list under "Weekend lunch") would only repeat it. */
 	const echoes = (group) => groups.length === 1 && words(group.label).toLowerCase() === words(heading).toLowerCase();
@@ -129,10 +138,12 @@
 		].filter((route) => has(route.label) && has(route.link))
 	);
 	const excerpt = $derived(variant_layout === 'excerpt');
+	/** The layouts that keep a place of fixed width for the price, so a long figure is set smaller, never cut in two. */
+	const sized = $derived(variant_layout === 'folio' || variant_layout === 'board');
 	/** The plate picture belongs to an excerpt; the full menu layouts are the dishes alone. */
 	const pictured = $derived(excerpt && has(image));
 	/** A full menu that comes out as one column of dishes is set as a card, centred at the dishes' measure (cardShape). */
-	const card = $derived(!excerpt && variant_layout !== 'set' && columns.length === 1 && !flows);
+	const card = $derived(!excerpt && !['set', 'spread', 'cabinet', 'suite', 'board'].includes(variant_layout) && columns.length === 1 && !flows);
 </script>
 
 {#snippet routeLinks()}
@@ -145,38 +156,45 @@
 	{/if}
 {/snippet}
 
+{#snippet courses(column)}
+	<div class={['menu__column', so_o?.courseArray]}>
+		{#each column as group (group.key)}
+			<div class={['menu__group', so_o?.courseGroup]}>
+				{#if has(group.label) && !echoes(group)}
+					<svelte:element this={courseHeading} id={group.anchor} class={['menu__category', so_o?.category]}><span class="menu__course">{group.label}</span></svelte:element>
+				{/if}
+				<ul class={['menu__items', flows && 'menu__items--flow']} role="list" aria-labelledby={has(group.label) && !echoes(group) ? group.anchor : undefined}>
+					{#each group.items as item (item.id)}
+						<li class={['menu__item', so_o?.item]}>
+							<!-- The name and its price, read as one pair before anything else about the dish; its badges under the name. -->
+							<div class={['menu__line', has(item.price) && 'menu__line--priced', worded(item.price) && 'menu__line--worded']}>
+								{#if has(item.name)}<p class={['menu__name', so_o?.name]}><span class="menu__dish" data-so-text={so_text?.('items.name', item.id)}>{item.name}</span></p>{/if}
+								<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
+								{#if has(item.price)}<p class={['menu__price', so_o?.price]} style:--menu-price-length={sized && !worded(item.price) ? Math.max(3, String(item.price).trim().length) : undefined}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}
+								{#if has(badges(item.tags))}
+									<ul class="menu__badges" role="list">
+										{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
+									</ul>
+								{/if}
+							</div>
+							{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
+						</li>
+					{/each}
+				</ul>
+			</div>
+		{/each}
+	</div>
+{/snippet}
+
 {#snippet dishes()}
 	{#if groups.length}
-		<div class={['menu__columns', columns.length === 2 && 'menu__columns--two', flows && 'menu__columns--flow']}>
-			{#each columns as column, c (c)}
-				<div class="menu__column">
-					{#each column as group (group.key)}
-						<div class="menu__group">
-							{#if has(group.label) && !echoes(group)}
-								<svelte:element this={courseHeading} id={group.anchor} class={['menu__category', so_o?.category]}><span class="menu__course">{group.label}</span></svelte:element>
-							{/if}
-							<ul class={['menu__items', flows && 'menu__items--flow']} role="list" aria-labelledby={has(group.label) && !echoes(group) ? group.anchor : undefined}>
-								{#each group.items as item (item.id)}
-									<li class={['menu__item', so_o?.item]}>
-										<!-- The name and its price, read as one pair before anything else about the dish; its badges under the name. -->
-										<div class={['menu__line', has(item.price) && 'menu__line--priced', worded(item.price) && 'menu__line--worded']}>
-											{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
-											<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
-											{#if has(item.price)}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}
-											{#if has(badges(item.tags))}
-												<ul class="menu__badges" role="list">
-													{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
-												</ul>
-											{/if}
-										</div>
-										{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
-									</li>
-								{/each}
-							</ul>
-						</div>
-					{/each}
-				</div>
-			{/each}
+		<div class={['menu__columns', columns.length === 2 && 'menu__columns--two', flows && 'menu__columns--flow', so_o?.courseColumns]}>
+			{#if columns.length === 2}
+				<div class={['menu__page', so_o?.firstCourseColumn]}>{@render courses(columns[0])}</div>
+				<div class={['menu__page', 'menu__page--second', so_o?.secondCourseColumn]}>{@render courses(columns[1])}</div>
+			{:else}
+				{@render courses(columns[0])}
+			{/if}
 		</div>
 	{/if}
 	{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
@@ -185,7 +203,7 @@
 <!-- A menu with no dishes, note or links has nothing to show a visitor, so it is left out (kept in the editor). -->
 {#if count > 0 || has(note) || routes.length > 0 || so_editing}
 	<section
-		class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, excerpt && (pictured ? 'menu--pictured' : 'menu--bare'), card && 'menu--card', so_o?.root, className]}
+		class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, (variant_layout === 'spread' || variant_layout === 'suite') && 'menu--layout-set', excerpt && (pictured ? 'menu--pictured' : 'menu--bare'), card && 'menu--card', so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
 		<div class={['menu__inner', so_o?.container]}>
@@ -198,7 +216,6 @@
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
 			{/if}
-			{#if excerpt}{@render routeLinks()}{/if}
 			{#if showNav && !excerpt && navGroups.length > 1}
 				<!-- The links are named by the menu's own heading, in its language; a menu with none falls back to plain words. -->
 				<nav class={['menu__nav', so_o?.nav]} aria-labelledby={has(heading) ? `${uid}-h` : undefined} aria-label={has(heading) ? undefined : 'Menu categories'}>
@@ -210,14 +227,14 @@
 				</nav>
 			{/if}
 			{#if pictured}
-				<div class={['menu__body', so_o?.body]}>{@render dishes()}</div>
+				<div class={['menu__body', so_o?.body]}>{@render dishes()}{@render routeLinks()}</div>
 			{:else}
 				{@render dishes()}
 			{/if}
-			{#if !excerpt}{@render routeLinks()}{/if}
+			{#if !pictured}{@render routeLinks()}{/if}
 			{#if pictured}
 				<figure class={['menu__figure', so_o?.figure]}>
-					<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 40vw, 100vw" class={['menu__image', so_o?.media]} />
+					<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 90rem, 100vw" class={['menu__image', so_o?.media]} />
 				</figure>
 			{/if}
 		</div>
@@ -254,7 +271,7 @@
 	}
 	:where(.menu--tone-inverse) {
 		--menu-mark: var(--so-color-accent);
-		--menu-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--menu-quiet: color-mix(in srgb, var(--so-color-on-inverse) 90%, var(--so-color-inverse));
 		--menu-label: var(--so-color-accent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -267,10 +284,15 @@
 	}
 
 	/* The section keeps the page's start edge and its width, the same as the masthead rule over it. */
+	/* The place kept for prices: the folio's margin and the board's column, in quarters of a rem. */
+	/* The space between the cabinet's cards, in hundredths of its own. */
 	.menu__inner {
 		--menu-split: 6;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		--menu-folio-price-width: 17;
+		--menu-board-price-width: 24;
+		--menu-cabinet-gap-scale: 100;
+		display: flex;
+		flex-direction: column;
 		inline-size: 100%;
 		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -279,8 +301,9 @@
 
 	/* The menu's masthead: eyebrow, title, lead, kept to a reading measure and start aligned, under the double rule. */
 	.menu__intro {
-		display: grid;
-		justify-items: start;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
 		margin-block-end: var(--menu-lead-gap);
 		padding-block-start: var(--so-space-lg);
 		/* The masthead rule: a heavy line over a light one, like the head of a printed menu. */
@@ -384,10 +407,15 @@
 
 	/* The courses: one column, or two of whole courses across the full width of the masthead rule, so the menu holds
 	   one frame. A short menu, or the Single layout, keeps one column to a reading measure. */
+	/* How many of twelve shares the first of two columns of courses takes. */
 	.menu__columns {
 		display: grid;
 		gap: var(--menu-gap);
 		max-inline-size: var(--menu-measure);
+		--menu-course-share: 6;
+	}
+	.menu__page {
+		min-inline-size: 0;
 	}
 	.menu__column {
 		display: grid;
@@ -404,12 +432,14 @@
 		:where(.menu--layout-default) .menu__columns:where(.menu__columns--two, .menu__columns--flow) {
 			max-inline-size: none;
 		}
-		/* Under two columns the note keeps within the first. */
+		/* Under two columns the note closes both, over one hairline across the menu. */
 		:where(.menu--layout-default .menu__columns--two, .menu--layout-default .menu__columns--flow) ~ .menu__note {
-			--menu-note: min(34em, (100% - var(--so-space-2xl) - var(--so-space-lg)) / 2);
+			--menu-note: none;
+			padding-block-start: var(--so-space-sm);
+			border-block-start: 1px dotted var(--menu-rule);
 		}
 		:where(.menu--layout-default) .menu__columns--two {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: calc((100% - (var(--so-space-2xl) + var(--so-space-lg))) * var(--menu-course-share) / 12) minmax(0, 1fr);
 			column-gap: calc(var(--so-space-2xl) + var(--so-space-lg));
 		}
 	}
@@ -418,10 +448,12 @@
 			max-inline-size: none;
 		}
 		:where(.menu--layout-columns .menu__columns--two, .menu--layout-columns .menu__columns--flow) ~ .menu__note {
-			--menu-note: min(34em, (100% - var(--so-space-2xl)) / 2);
+			--menu-note: none;
+			padding-block-start: var(--so-space-sm);
+			border-block-start: 1px dotted var(--menu-rule);
 		}
 		:where(.menu--layout-columns) .menu__columns--two {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--menu-course-share) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 		}
 	}
@@ -490,7 +522,6 @@
 	   description beneath. */
 	.menu__item {
 		padding-block: var(--so-space-sm);
-		border-block-end: 1px dotted var(--menu-rule);
 		break-inside: avoid;
 	}
 	/* The price takes at most two fifths of the row it is in, whatever the column's width, so the dish keeps the rest. */
@@ -498,7 +529,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) fit-content(40%);
 		align-items: baseline;
-		column-gap: var(--so-space-md);
+		column-gap: var(--so-space-sm);
 	}
 	/* In a priced row, a price that wraps ("Market price, ask your server") takes its lines beside the badges, not
 	   above them. (A price is only ever in a priced row; outside a grid the badges' column means nothing.) */
@@ -516,6 +547,22 @@
 		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
 		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
 		letter-spacing: var(--so-text-menu-item-tracking, var(--so-text-h3-tracking));
+	}
+	/* Dotted leaders carry the eye from a dish to its price, as a printed menu sets them; a dish with no price has none,
+	   and neither has one whose price sits on a line of its own. */
+	:where(.menu:not(.menu--layout-set) .menu__line--priced) .menu__name {
+		display: flex;
+		align-items: last baseline;
+		gap: var(--so-space-sm);
+	}
+	:where(.menu:not(.menu--layout-set) .menu__line--priced) .menu__name::after {
+		content: '';
+		flex: 1 0 1.5em;
+		block-size: 0;
+		border-block-end: 2px dotted var(--menu-rule);
+	}
+	.menu__dish {
+		min-inline-size: 0;
 	}
 	/* The price is the name's size, lighter, set in tabular figures; a long one ("Market price, ask your server") wraps
 	   in its own cell. */
@@ -535,6 +582,9 @@
 		.menu__line--priced:where(.menu:not(.menu--layout-set) .menu__line--worded) {
 			grid-template-columns: minmax(0, 1fr);
 		}
+		:where(.menu:not(.menu--layout-set) .menu__line--worded) .menu__name::after {
+			content: none;
+		}
 		:where(.menu:not(.menu--layout-set) .menu__line--worded) .menu__price {
 			grid-row: auto;
 			grid-column: 1;
@@ -553,6 +603,12 @@
 		line-height: var(--so-text-body-line-height);
 		color: var(--menu-quiet);
 		text-wrap: pretty;
+	}
+
+	/* On a dark ground small type thins, so it stands a little further from the dish's name and is leaded more. */
+	.menu__description:where(.menu--tone-inverse *) {
+		margin-block-start: var(--so-space-xs);
+		line-height: calc(var(--so-text-body-line-height) + 0.1);
 	}
 
 	/* Badges are words, set quietly under the dish's name and price, each after a small olive diamond: never a box, a
@@ -588,7 +644,7 @@
 	.menu__note {
 		margin: var(--so-space-lg) 0 0;
 		max-inline-size: var(--menu-note, 34em);
-		text-wrap: pretty;
+		text-wrap: balance;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -615,7 +671,7 @@
 	   name sits between two hairlines, a dish's price (if it has one) follows its name on the same line, and the
 	   dishes of a course are parted by a short dotted rule. */
 	:where(.menu--layout-set) .menu__intro {
-		justify-items: center;
+		align-items: center;
 		text-align: center;
 	}
 	:where(.menu--layout-set) {
@@ -652,6 +708,15 @@
 		:where(.menu--layout-set) .menu__category::after {
 			flex-basis: 1.25em;
 			min-inline-size: 1.25em;
+		}
+	}
+	/* Side by side set menus stack on a phone, so their dishes close up and the space goes between the menus. */
+	@media (max-width: 767.98px) {
+		.menu__item:where(.menu--layout-spread *) {
+			padding-block: var(--so-space-xs);
+		}
+		.menu__item:where(.menu--layout-spread *):where(:not(:first-child))::before {
+			margin-block-end: var(--so-space-sm);
 		}
 	}
 	:where(.menu--layout-set) .menu__item {
@@ -695,42 +760,187 @@
 		justify-content: center;
 	}
 
-	/* The excerpt: the links to the full menus sit under the masthead, between the dotted hairlines the course links
-	   would have, and the dishes keep one column at the reading measure. */
-	:where(.menu--layout-excerpt) .menu__routes {
-		margin: 0 0 var(--menu-lead-gap);
-		border-block: 1px dotted var(--menu-rule);
-	}
-	/* With no picture, the whole excerpt is one card-width column, centred: the masthead rule, the links and the dishes
-	   share one measure, so the band holds a menu card rather than a list with an empty half beside it. */
-	:where(.menu--bare) .menu__inner {
-		max-inline-size: calc(var(--menu-measure) + 2 * var(--so-container-gutter));
-	}
 	/* A full menu of one column (a short menu, one course, or the Single layout) is set the same way, as a card: the
 	   masthead rule ends where the dishes do, rather than running on over an empty half of the band. */
 	:where(.menu--card) .menu__inner {
 		max-inline-size: calc(var(--menu-measure) + 2 * var(--so-container-gutter));
 	}
-	/* Below desktop a pictured excerpt stacks its plate under the dishes, so it is the same card: rule, links, dishes
-	   and plate on one measure. */
-	@media (max-width: 1023.98px) {
-		:where(.menu--pictured) .menu__inner {
-			max-inline-size: calc(var(--menu-measure) + 2 * var(--so-container-gutter));
+	/* Where a centred card would stand only a step in from the page's edge (a small tablet), it runs the container
+	   instead, so its start lines up with the sections around it. */
+	@media (max-width: 51.99rem) {
+		:where(.menu--card) .menu__inner {
+			max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		}
+		:where(.menu--card) .menu__columns {
+			max-inline-size: none;
 		}
 	}
-	/* The plate: a 4:3 picture on a paper mat, after the dishes below desktop and as wide as they are, so a tablet's
-	   band has no empty half beside it. */
-	.menu__figure {
-		max-inline-size: var(--menu-measure);
-		margin: var(--menu-gap) 0 0;
-		padding: var(--so-space-xs);
-		background: var(--so-color-surface);
-		border: 1px solid var(--so-color-border);
-		border-radius: var(--so-radius-sm);
+
+	/*
+	 * The excerpt is the menu itself, laid on the page: a sheet of paper with a keyline inside its edge, its title
+	 * centred at the size of a page heading over the double rule, the courses side by side and the ways into the full
+	 * menus at its foot. With a picture the title and the courses take one side of the sheet and the plate the other,
+	 * from the sheet's top edge to its bottom.
+	 */
+	:where(.menu--layout-excerpt) {
+		--sheet-inset: var(--so-space-xs);
+		--sheet-pad: var(--so-space-lg);
 	}
-	:where(.menu--tone-inverse) .menu__figure {
-		background: color-mix(in srgb, currentColor 6%, transparent);
-		border-color: color-mix(in srgb, currentColor 22%, transparent);
+	:where(.menu--layout-excerpt) .menu__inner {
+		position: relative;
+		inline-size: calc(100% - 2 * var(--so-container-gutter));
+		max-inline-size: var(--so-container-content);
+		padding: calc(var(--sheet-pad) + var(--sheet-inset));
+		border-radius: var(--so-radius-md);
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+		box-shadow: var(--so-shadow-sm);
+	}
+	:where(.menu--layout-excerpt.menu--tone-inverse) .menu__inner {
+		background-color: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
+	}
+	:where(.menu--layout-excerpt) .menu__inner::before {
+		content: '';
+		position: absolute;
+		inset: var(--sheet-inset);
+		border: 1px solid var(--menu-rule);
+		border-radius: var(--so-radius-sm);
+		pointer-events: none;
+	}
+	:where(.menu--layout-excerpt) .menu__intro {
+		align-items: center;
+		padding-block: var(--so-space-xs) calc(var(--so-space-lg) + 6px);
+		border-block-start: 0;
+		background:
+			linear-gradient(currentColor, currentColor) 0 calc(100% - 4px) / 100% 2px no-repeat,
+			linear-gradient(var(--menu-rule), var(--menu-rule)) 0 100% / 100% 1px no-repeat;
+		text-align: center;
+	}
+	:where(.menu--layout-excerpt) .menu__heading {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	:where(.menu--layout-excerpt.menu--pictured) .menu__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	:where(.menu--layout-excerpt) .menu__columns {
+		max-inline-size: none;
+	}
+	:where(.menu--layout-excerpt) .menu__category {
+		justify-content: center;
+		text-align: center;
+	}
+	:where(.menu--layout-excerpt) .menu__category::after {
+		content: none;
+	}
+	:where(.menu--layout-excerpt) .menu__category {
+		color: var(--menu-label);
+	}
+	:where(.menu--layout-excerpt) .menu__note {
+		margin-inline: auto;
+		text-align: center;
+	}
+	:where(.menu--layout-excerpt) .menu__routes {
+		justify-content: center;
+		margin-block-start: var(--so-space-lg);
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px dotted var(--menu-rule);
+	}
+	/*
+	 * The spread: set menus side by side on a sheet with a keyline inside its edge, as a caterer lays out samples. Each
+	 * menu's name stands at the size of a section heading over a short double rule; the course links serve the stacked
+	 * menus of a narrow screen and go where the menus are all in view.
+	 */
+	:where(.menu--layout-spread) .menu__inner {
+		position: relative;
+		inline-size: calc(100% - 2 * var(--so-container-gutter));
+		max-inline-size: var(--so-container-content);
+		padding: var(--so-space-xl) var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+		box-shadow: var(--so-shadow-sm);
+	}
+	:where(.menu--layout-spread.menu--tone-inverse) .menu__inner {
+		background-color: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
+	}
+	:where(.menu--layout-spread) .menu__inner::before {
+		content: '';
+		position: absolute;
+		inset: var(--so-space-xs);
+		border: 1px solid var(--menu-rule);
+		border-radius: var(--so-radius-sm);
+		pointer-events: none;
+	}
+	:where(.menu--layout-spread) .menu__columns {
+		inline-size: 100%;
+		max-inline-size: none;
+	}
+	:where(.menu--layout-spread) .menu__line:where(:not(.menu__line--priced)) {
+		text-wrap: balance;
+	}
+	:where(.menu--layout-spread) .menu__column {
+		gap: var(--so-space-2xl);
+	}
+	.menu__category:where(.menu--layout-spread *) {
+		flex-direction: column;
+		align-items: center;
+		gap: var(--so-space-md);
+		margin-block-end: var(--so-space-md);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.menu__category:where(.menu--layout-spread *)::before {
+		content: none;
+	}
+	.menu__category:where(.menu--layout-spread *)::after {
+		flex: none;
+		inline-size: var(--so-space-2xl);
+		min-inline-size: 0;
+		block-size: 4px;
+		margin: 0;
+		border-block: 2px solid currentColor;
+		border-block-end: 1px solid var(--menu-rule);
+	}
+	@media (min-width: 1024px) {
+		:where(.menu--layout-spread) .menu__inner {
+			padding: var(--so-space-2xl) var(--so-space-xl);
+		}
+		:where(.menu--layout-spread) .menu__nav {
+			display: none;
+		}
+		:where(.menu--layout-spread) .menu__column {
+			grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+			gap: var(--so-space-2xl) 0;
+		}
+		:where(.menu--layout-spread) .menu__group {
+			padding-inline: var(--so-space-lg);
+		}
+		:where(.menu--layout-spread) .menu__group:where(:not(:first-child)) {
+			border-inline-start: 1px solid var(--menu-rule);
+		}
+		/* Names of one line and of two end on the same rule, so the dishes start level. */
+		.menu__category:where(.menu--layout-spread *) {
+			justify-content: flex-end;
+			min-block-size: calc(2lh + var(--so-space-md) + 4px);
+		}
+	}
+	.menu__figure {
+		position: relative;
+		margin: var(--so-space-lg) 0 0;
+		min-block-size: 0;
 	}
 	:where(.menu__figure) :global(.menu__image) {
 		display: block;
@@ -739,46 +949,591 @@
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
-		outline: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-		outline-offset: -1px;
 	}
-	/* Where a centred card would stand only a step in from the page's edge (a small tablet), it runs the container
-	   instead, its dishes and plate as wide as its rule, so its start lines up with the sections around it. */
-	@media (max-width: 51.99rem) {
-		:where(.menu--bare, .menu--card, .menu--pictured) .menu__inner {
-			max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+	@media (min-width: 768px) {
+		:where(.menu--layout-excerpt) {
+			--sheet-pad: var(--so-space-2xl);
+			--sheet-inset: var(--so-space-sm);
 		}
-		:where(.menu--bare, .menu--card, .menu--pictured) :is(.menu__columns, .menu__figure) {
-			max-inline-size: none;
+		:where(.menu--bare) .menu__column {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+			column-gap: var(--so-space-2xl);
 		}
 	}
-	/* From desktop up the plate sits beside the dishes, from the links down, level with the first course. */
-	@media (min-width: 1024px) {
+	/* Too narrow for the plate beside the menu, where it would be a thin strip: the courses side by side over it. */
+	@media (min-width: 1024px) and (max-width: 1279.98px) {
+		:where(.menu--pictured) .menu__column {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+			column-gap: var(--so-space-2xl);
+		}
+		:where(.menu--pictured .menu__figure) :global(.menu__image) {
+			aspect-ratio: 16 / 9;
+		}
+	}
+	/* The plate beside the menu is cropped to the menu's height, so it loads by that height, not by its own width. */
+	@media (min-width: 1280px) {
+		:where(.menu--pictured) {
+			--sheet-pad: var(--so-space-xl);
+		}
 		:where(.menu--pictured) .menu__inner {
-			--menu-gutter: calc(var(--so-space-2xl) + var(--so-space-lg));
-			grid-template-columns: calc((100% - var(--menu-gutter)) * var(--menu-split) / 10) minmax(0, 1fr);
-			grid-template-areas: 'intro intro' 'routes routes' 'body figure';
-			column-gap: var(--menu-gutter);
+			display: grid;
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--menu-split) / 10) minmax(0, 1fr);
+			grid-template-areas: 'intro figure' 'body figure';
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
 		:where(.menu--pictured) .menu__intro {
 			grid-area: intro;
 		}
-		:where(.menu--pictured) .menu__routes {
-			grid-area: routes;
-		}
 		:where(.menu--pictured) .menu__body {
 			grid-area: body;
 			min-inline-size: 0;
 		}
-		/* The plate keeps its own 4:3, level with the first course; on a long list it stays in view beside the dishes
-		   as they scroll past, below the site header. */
+		/* The plate fills its side of the sheet to the keyline. */
 		:where(.menu--pictured) .menu__figure {
 			grid-area: figure;
+			align-self: stretch;
+			margin-block: calc(var(--sheet-pad) * -1);
+			margin-inline: 0 calc(var(--sheet-pad) * -1);
+		}
+		:where(.menu--pictured .menu__figure) :global(.menu__image) {
+			position: absolute;
+			inset: 0;
+			block-size: 100%;
+			aspect-ratio: auto;
+		}
+	}
+
+	/*
+	 * The folio: a restaurant's menu laid open on the page. A sheet with a double keyline, its title centred over the
+	 * double rule; each price stands large in the margin before its dish, and the course names hang over the dishes.
+	 */
+	:where(.menu--layout-folio) .menu__inner {
+		--folio-margin: calc(var(--menu-folio-price-width) * 0.25rem);
+		--folio-pad: var(--so-space-md);
+		position: relative;
+		inline-size: calc(100% - 2 * var(--so-container-gutter));
+		max-inline-size: var(--so-container-content);
+		padding: var(--so-space-xl) var(--folio-pad);
+		border: 1px solid currentColor;
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	:where(.menu--layout-folio.menu--tone-inverse) .menu__inner {
+		background-color: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
+	}
+	:where(.menu--layout-folio) .menu__inner::before {
+		content: '';
+		position: absolute;
+		inset: 5px;
+		border: 1px solid var(--menu-rule);
+		pointer-events: none;
+	}
+	:where(.menu--layout-folio) .menu__intro {
+		align-items: center;
+		padding-block: 0 calc(var(--so-space-lg) + 6px);
+		border-block-start: 0;
+		background:
+			linear-gradient(currentColor, currentColor) 0 calc(100% - 4px) / 100% 2px no-repeat,
+			linear-gradient(var(--menu-rule), var(--menu-rule)) 0 100% / 100% 1px no-repeat;
+		text-align: center;
+	}
+	:where(.menu--layout-folio) .menu__heading {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	:where(.menu--layout-folio) .menu__columns,
+	:where(.menu--layout-folio) .menu__nav {
+		max-inline-size: none;
+	}
+	:where(.menu--layout-folio) .menu__index {
+		text-align: center;
+	}
+	:where(.menu--layout-folio) .menu__category {
+		margin-block-end: var(--so-space-sm);
+		padding-inline-start: calc(var(--folio-margin) + var(--so-space-sm));
+		color: var(--menu-label);
+	}
+	.menu__category:where(.menu--layout-folio *)::after {
+		content: none;
+	}
+	.menu__category:where(.menu--layout-folio *):where(:target) {
+		text-decoration: underline 2px;
+		text-underline-offset: 0.2em;
+	}
+	/* The price in the margin, then everything about its dish in the one column after it. */
+	.menu__item:where(.menu--layout-folio *) {
+		display: grid;
+		grid-template-columns: var(--folio-margin) minmax(0, 1fr);
+		grid-template-rows: auto auto 1fr;
+		align-items: baseline;
+		column-gap: var(--so-space-sm);
+		padding-block: var(--so-space-sm);
+	}
+	.menu__line:where(.menu--layout-folio *) {
+		display: contents;
+	}
+	.menu__name:where(.menu--layout-folio *) {
+		grid-column: 2;
+		display: block;
+	}
+	.menu__name:where(.menu--layout-folio *)::after {
+		content: none;
+	}
+	.menu__price:where(.menu--layout-folio *) {
+		grid-column: 1;
+		grid-row: 1 / span 3;
+		color: var(--menu-label);
+		font-size: min(var(--so-text-menu-item-size, var(--so-text-h3-size)) * 1.55, var(--folio-margin) / (var(--menu-price-length, 3) * 0.57));
+		line-height: 1;
+		white-space: nowrap;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		font-variant-numeric: lining-nums;
+	}
+	.menu__price:where(.menu--layout-folio .menu__line--worded *) {
+		margin: 0;
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-body-size);
+		line-height: 1.15;
+		letter-spacing: normal;
+		white-space: normal;
+		text-align: end;
+		overflow-wrap: break-word;
+	}
+	.menu__badges:where(.menu--layout-folio *),
+	.menu__description:where(.menu--layout-folio *) {
+		grid-column: 2;
+	}
+	:where(.menu--layout-folio) .menu__note {
+		max-inline-size: none;
+		margin-block-start: var(--so-space-xl);
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--menu-rule);
+		text-align: center;
+	}
+	:where(.menu--layout-folio) .menu__routes {
+		justify-content: center;
+	}
+	:where(.menu--layout-folio.menu--card) .menu__inner {
+		max-inline-size: 44rem;
+	}
+	@media (min-width: 768px) {
+		:where(.menu--layout-folio) .menu__inner {
+			--folio-margin: calc(var(--menu-folio-price-width) * 0.25rem * 22 / 17);
+			--folio-pad: var(--so-space-2xl);
+			padding-block: var(--so-space-2xl) var(--so-space-xl);
+		}
+	}
+	@media (min-width: 1024px) {
+		/* Two facing pages: the fold is a rule with a soft shade to each side of it. */
+		:where(.menu--layout-folio) .menu__columns--two {
+			grid-template-columns: calc((100% - 2 * var(--folio-pad)) * var(--menu-course-share) / 12) minmax(0, 1fr);
+			column-gap: calc(2 * var(--folio-pad));
+		}
+		.menu__page--second:where(.menu--layout-folio *) {
+			position: relative;
+		}
+		.menu__page--second:where(.menu--layout-folio *)::before {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-end: 100%;
+			inline-size: calc(2 * var(--folio-pad));
+			background:
+				linear-gradient(var(--menu-rule), var(--menu-rule)) center / 1px 100% no-repeat,
+				linear-gradient(to right, transparent, color-mix(in srgb, currentColor 7%, transparent), transparent);
+		}
+	}
+
+	/*
+	 * The cabinet: price cards standing along the shelves of a counter. A card is as tall as its words need and has the
+	 * fluted top of a tart case; its stand grips it from below. Each card draws the whole of the shelf under its row (the
+	 * list clips it to its own width), so a row with one card still has its full shelf.
+	 */
+	:where(.menu--layout-cabinet) {
+		--card-ground: var(--so-color-surface-alt);
+		--card-ink: var(--so-color-text);
+		--card-marked: var(--so-color-brand);
+		--card-on-marked: var(--so-color-on-brand);
+		--card-shelf: var(--so-color-brand);
+		--card-count: 2;
+		--card-space: var(--so-space-sm);
+		--card-foot: 20px;
+	}
+	:where(.menu--layout-cabinet.menu--tone-muted) {
+		--card-ground: var(--so-color-surface);
+	}
+	:where(.menu--layout-cabinet.menu--tone-inverse) {
+		--card-ground: var(--so-color-on-inverse);
+		--card-ink: var(--so-color-inverse);
+		--card-marked: var(--so-color-accent);
+		--card-on-marked: var(--so-color-inverse);
+		--card-shelf: var(--so-color-accent);
+	}
+	@media (min-width: 640px) {
+		:where(.menu--layout-cabinet) {
+			--card-count: 3;
+			--card-space: var(--so-space-md);
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.menu--layout-cabinet) {
+			--card-count: 5;
+		}
+	}
+	:where(.menu--layout-cabinet) .menu__intro {
+		align-items: center;
+		padding-block-start: 0;
+		border-block-start: 0;
+		background: none;
+		text-align: center;
+	}
+	/* The title is painted as large as the counter allows. */
+	:where(.menu--layout-cabinet) .menu__heading {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 1.9);
+		line-height: 0.9;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		overflow-wrap: anywhere;
+	}
+	:where(.menu--layout-cabinet) .menu__lead {
+		margin-block-start: calc(var(--so-text-display-size) * 0.42);
+		text-wrap: balance;
+	}
+	:where(.menu--layout-cabinet) .menu__index {
+		text-align: center;
+	}
+	:where(.menu--layout-cabinet) .menu__entry {
+		margin-inline: calc(var(--menu-index-gap) / 2);
+	}
+	:where(.menu--layout-cabinet) .menu__columns {
+		max-inline-size: none;
+		text-align: center;
+	}
+	:where(.menu--layout-cabinet) .menu__category {
+		justify-content: center;
+		margin-block-end: var(--so-space-md);
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		color: var(--menu-label);
+	}
+	.menu__category:where(.menu--layout-cabinet *)::after {
+		content: none;
+	}
+	.menu__category:where(.menu--layout-cabinet *):where(:target) {
+		text-decoration: underline 2px;
+		text-underline-offset: 0.16em;
+	}
+	.menu__items:where(.menu--layout-cabinet *) {
+		--card-gap: calc(var(--card-space) * var(--menu-cabinet-gap-scale) / 100);
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: flex-end;
+		gap: calc(var(--so-space-lg) + var(--card-foot)) var(--card-gap);
+		padding-block-end: calc(var(--card-foot) + 6px);
+		overflow-x: clip;
+	}
+	/* The flutes are rounded to a whole number, so the last is never cut. */
+	.menu__item:where(.menu--layout-cabinet *) {
+		--card-paper: var(--card-ground);
+		--menu-quiet: color-mix(in srgb, currentColor 86%, transparent);
+		--menu-mark: currentColor;
+		position: relative;
+		container-type: inline-size;
+		box-sizing: border-box;
+		display: flex;
+		flex: none;
+		flex-direction: column;
+		inline-size: calc((100% - (var(--card-count) - 1) * var(--card-gap)) / var(--card-count));
+		padding: calc(var(--so-space-sm) + 10px) var(--so-space-sm) var(--so-space-md);
+		background:
+			radial-gradient(ellipse at 50% 100%, var(--card-paper) 69%, transparent 71%) 0 0 / 24px 10px round no-repeat,
+			linear-gradient(var(--card-paper), var(--card-paper)) 0 9px / 100% calc(100% - 9px) no-repeat;
+		color: var(--card-ink);
+	}
+	.menu__item:where(.menu--layout-cabinet *):where(:has(.menu__badges)) {
+		--card-paper: var(--card-marked);
+		color: var(--card-on-marked);
+	}
+	/* The stand, its clip over the foot of the card, and the shelf. */
+	.menu__item:where(.menu--layout-cabinet *)::before {
+		content: '';
+		position: absolute;
+		inset-block-start: calc(100% - 6px);
+		inset-inline-start: calc(50% - 1.5rem);
+		inline-size: 3rem;
+		block-size: calc(var(--card-foot) + 6px);
+		background-color: var(--card-stand, color-mix(in srgb, var(--card-shelf) 66%, var(--so-color-inverse)));
+		clip-path: polygon(20% 0, 80% 0, 80% 34%, 54% 34%, 54% 75%, 90% 83%, 100% 100%, 0 100%, 10% 83%, 46% 75%, 46% 34%, 20% 34%);
+	}
+	.menu__item:where(.menu--layout-cabinet *)::after {
+		content: '';
+		position: absolute;
+		inset-block-start: calc(100% + var(--card-foot));
+		inset-inline: -100vw;
+		block-size: 6px;
+		background-color: var(--card-shelf);
+	}
+	/* The name at the head of the card and the price at its foot, whatever is written between them. */
+	.menu__line:where(.menu--layout-cabinet *) {
+		display: contents;
+	}
+	.menu__name:where(.menu--layout-cabinet *) {
+		display: block;
+		line-height: 1.12;
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+	}
+	.menu__name:where(.menu--layout-cabinet *)::after {
+		content: none;
+	}
+	.menu__badges:where(.menu--layout-cabinet *) {
+		order: 1;
+		justify-content: center;
+		margin-block-start: var(--so-space-xs);
+	}
+	.menu__description:where(.menu--layout-cabinet *) {
+		margin: var(--so-space-xs) auto 0;
+		font-size: var(--so-text-small-size);
+		line-height: 1.35;
+		text-wrap: balance;
+	}
+	.menu__price:where(.menu--layout-cabinet *) {
+		order: 2;
+		padding-block-start: var(--so-space-sm);
+		font-family: var(--so-text-display-family);
+		font-size: min(var(--so-text-h1-size), 27cqi);
+		line-height: 1;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-align: center;
+	}
+	.menu__price:where(.menu--layout-cabinet .menu__line:not(.menu__line--worded) *) {
+		margin-block-start: auto;
+	}
+	.menu__price:where(.menu--layout-cabinet .menu__line--worded *) {
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		line-height: 1.1;
+	}
+	:where(.menu--layout-cabinet) .menu__note {
+		margin-inline: auto;
+		text-align: center;
+	}
+	:where(.menu--layout-cabinet) .menu__routes {
+		justify-content: center;
+	}
+
+	/*
+	 * The suite: every category a menu card of its own, on its own stock: paper, the service colour, the opening's. The
+	 * cards lie on the section's ground one after another on a phone and side by side, each at its own height, from 1024.
+	 */
+	:where(.menu--layout-suite) .menu__columns {
+		inline-size: 100%;
+		max-inline-size: 34rem;
+	}
+	:where(.menu--layout-suite) .menu__column {
+		gap: var(--so-space-lg);
+	}
+	.menu__group:where(.menu--layout-suite *) {
+		--menu-quiet: color-mix(in srgb, currentColor 84%, transparent);
+		--menu-mark: currentColor;
+		padding: var(--so-space-2xl) var(--so-space-lg);
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-md));
+	}
+	.menu__group:where(.menu--layout-suite *):where(:nth-child(3n + 2)) {
+		background-color: var(--so-color-service, var(--so-color-brand));
+		color: var(--so-color-on-service, var(--so-color-on-brand));
+	}
+	.menu__group:where(.menu--layout-suite *):where(:nth-child(3n)) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	.menu__category:where(.menu--layout-suite *) {
+		flex-direction: column;
+		align-items: center;
+		gap: var(--so-space-lg);
+		margin-block-end: var(--so-space-lg);
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.menu__category:where(.menu--layout-suite *)::before {
+		content: none;
+	}
+	.menu__category:where(.menu--layout-suite *)::after {
+		flex: none;
+		inline-size: 1px;
+		min-inline-size: 0;
+		block-size: var(--so-space-2xl);
+		margin: 0;
+		border-block-start: 0;
+		background-color: currentColor;
+	}
+	.menu__item:where(.menu--layout-suite *) {
+		padding-block: var(--so-space-sm);
+	}
+	.menu__name:where(.menu--layout-suite *) {
+		display: block;
+		text-wrap: balance;
+	}
+	.menu__price:where(.menu--layout-suite *) {
+		display: block;
+		margin-inline: 0;
+	}
+	.menu__item:where(.menu--layout-suite *)::before {
+		content: none;
+	}
+	@media (min-width: 1024px) {
+		:where(.menu--layout-suite) .menu__nav {
+			display: none;
+		}
+		:where(.menu--layout-suite) .menu__columns {
 			max-inline-size: none;
-			position: sticky;
-			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-md));
-			margin: 0;
+		}
+		:where(.menu--layout-suite) .menu__column {
+			grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+			align-items: start;
+		}
+		/* Names of one line and of two end on the same rule. */
+		.menu__category:where(.menu--layout-suite *) {
+			justify-content: flex-end;
+			min-block-size: calc(2lh + var(--so-space-lg) + var(--so-space-2xl));
+			font-size: var(--so-text-h2-size);
+		}
+		.menu__group:where(.menu--layout-suite *):where(:nth-child(3n + 2)) {
+			margin-block-start: var(--so-space-3xl);
+		}
+	}
+
+	/*
+	 * The board: the boards at a truck's hatch, read from a queue. A dark bar names each, heavy lines part its items, and
+	 * the prices run down the end of it in one solid column. On a phone the boards run to the window's edges.
+	 */
+	:where(.menu--layout-board) .menu__columns {
+		max-inline-size: none;
+	}
+	:where(.menu--layout-board) .menu__column {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-lg);
+	}
+	.menu__group:where(.menu--layout-board *) {
+		flex: 1 1 min(100%, 19rem);
+		min-inline-size: 0;
+		--board-ink: var(--so-color-text);
+		--board-price: calc(var(--menu-board-price-width) * 0.25rem);
+		display: flex;
+		flex-direction: column;
+		border: 3px solid var(--board-ink);
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	.menu__category:where(.menu--layout-board *) {
+		margin: 0;
+		padding: var(--so-space-sm) var(--so-space-md) calc(var(--so-space-sm) + 3px);
+		background-color: var(--board-ink);
+		color: var(--so-color-background);
+	}
+	.menu__category:where(.menu--layout-board *)::after {
+		content: none;
+	}
+	.menu__items:where(.menu--layout-board *) {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+	}
+	.menu__item:where(.menu--layout-board *) {
+		position: relative;
+		display: grid;
+		flex: 1 0 auto;
+		align-content: center;
+		min-block-size: 5rem;
+		padding-block: var(--so-space-sm);
+		padding-inline: var(--so-space-md);
+		--menu-mark: var(--so-color-brand);
+	}
+	.menu__item:where(.menu--layout-board *):where(:not(:first-child)) {
+		border-block-start: 3px solid var(--board-ink);
+	}
+	/* The words keep clear of the price column, however the row is padded. */
+	.menu__line:where(.menu--layout-board *),
+	.menu__description:where(.menu--layout-board *) {
+		display: block;
+		margin-inline-end: var(--board-price);
+	}
+	.menu__name:where(.menu--layout-board *) {
+		display: block;
+		line-height: 1.1;
+		text-wrap: balance;
+	}
+	.menu__name:where(.menu--layout-board *)::after {
+		content: none;
+	}
+	.menu__price:where(.menu--layout-board *) {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-end: 0;
+		display: grid;
+		place-items: center;
+		inline-size: var(--board-price);
+		margin: 0;
+		padding-inline: var(--so-space-2xs);
+		border-inline-start: 3px solid var(--board-ink);
+		background-color: var(--so-color-service, var(--so-color-brand));
+		color: var(--so-color-on-service, var(--so-color-on-brand));
+		font-family: var(--so-text-display-family);
+		font-size: min(var(--so-text-menu-item-size, var(--so-text-h3-size)) * 1.6, var(--board-price) / (var(--menu-price-length, 3) * 0.68));
+		line-height: 1;
+		white-space: nowrap;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-align: center;
+	}
+	.menu__price:where(.menu--layout-board .menu__line--worded *) {
+		font-size: var(--so-text-body-size);
+		line-height: 1.1;
+		letter-spacing: normal;
+		white-space: normal;
+	}
+	@media (max-width: 767.98px) {
+		:where(.menu--layout-board) .menu__columns {
+			margin-inline: calc(var(--so-container-gutter) * -1);
+		}
+		.menu__group:where(.menu--layout-board *) {
+			border-inline: 0;
+		}
+		:where(.menu--layout-board) .menu__column {
+			gap: 0;
+		}
+		.menu__category:where(.menu--layout-board *),
+		.menu__item:where(.menu--layout-board *) {
+			padding-inline-start: var(--so-container-gutter);
+		}
+	}
+
+	/* With no heading of its own the menu belongs to the opening above it, so it starts closer to it. */
+	.menu:where(:not(:has(.menu__intro)):not(.menu--layout-spread, .menu--layout-suite)) {
+		padding-block-start: var(--so-space-2xl);
+	}
+	/* On a phone the board hangs straight from the opening, edge to edge with it. */
+	@media (max-width: 767.98px) {
+		.menu--layout-board:where(:not(:has(.menu__intro, .menu__nav))) {
+			padding-block-start: 0;
 		}
 	}
 </style>

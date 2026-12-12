@@ -337,7 +337,54 @@
 		"content": {
 			"nodeId": "content",
 			"label": "Copy column",
-			"styleControls": []
+			"styleControls": [
+				"rowGap",
+				"paddingInline"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--media-head-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the note and points where there is no picture, from desktop up; they take the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide detail"
+						},
+						{
+							"value": 5,
+							"label": "Detail a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"head": {
+			"nodeId": "head",
+			"label": "Heading and text",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Note, points and buttons",
+			"styleControls": [
+				"paddingInline"
+			]
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -455,6 +502,18 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Heading and detail",
+			"part": "content",
+			"variable": "headingShare",
+			"between": [
+				"head",
+				"detail"
+			],
+			"of": 12,
+			"sizing": "tracks"
 		}
 	],
 	"variantAxes": {
@@ -486,7 +545,7 @@
 					"label": "Picture last"
 				},
 				"rail": {
-					"label": "Heading in a rail, picture last"
+					"label": "Picture last, or heading in a rail without one"
 				}
 			}
 		}

@@ -525,5 +525,699 @@
 				}
 			}
 		}
+	},
+	"brief-narrow-margin": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "Wholegrain sourdough, marmalades and Wednesday’s farmers’ market",
+			"submitLabel": "Send my request",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your answers only to reply about your event. Read our "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"fields": [
+				{
+					"id": "g1",
+					"label": "Date of the event",
+					"name": "event-date",
+					"group": "Your event",
+					"type": "date",
+					"required": true,
+					"minDate": "today",
+					"hint": "We like at least two weeks' notice."
+				},
+				{
+					"id": "g2",
+					"label": "How will guests eat?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "c0",
+							"label": "Seated dinner",
+							"value": "Seated dinner"
+						},
+						{
+							"id": "c1",
+							"label": "Buffet",
+							"value": "Buffet"
+						},
+						{
+							"id": "c2",
+							"label": "Canapés and drinks",
+							"value": "Canapés and drinks"
+						}
+					]
+				},
+				{
+					"id": "g3",
+					"label": "Which of these do you need?",
+					"name": "extras",
+					"type": "checkboxes",
+					"required": false,
+					"options": [
+						{
+							"id": "c0",
+							"label": "Servers",
+							"value": "Servers"
+						},
+						{
+							"id": "c1",
+							"label": "Table setting",
+							"value": "Table setting"
+						},
+						{
+							"id": "c2",
+							"label": "Clean-up",
+							"value": "Clean-up"
+						},
+						{
+							"id": "c3",
+							"label": "A tasting first",
+							"value": "A tasting first"
+						}
+					]
+				},
+				{
+					"id": "g4",
+					"label": "A menu or a photo for reference",
+					"name": "reference",
+					"type": "file",
+					"required": false,
+					"accept": ".pdf,image/*",
+					"hint": "PDF or a photo, up to 5 MB"
+				},
+				{
+					"id": "g5",
+					"label": "Your name",
+					"name": "name",
+					"group": "About you",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "g6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "g7",
+					"label": "Send me a copy of this request",
+					"name": "copy",
+					"type": "checkbox",
+					"required": false
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:briefRailShare": 3
+				}
+			},
+			"intro": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		},
+		"variants": {
+			"layout": "brief"
+		}
+	},
+	"brief-wide-margin": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "Request a quote for your event",
+			"submitLabel": "Send my request",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your answers only to reply about your event. Read our "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"fields": [
+				{
+					"id": "g1",
+					"label": "Date of the event",
+					"name": "event-date",
+					"group": "Your event",
+					"type": "date",
+					"required": true,
+					"minDate": "today",
+					"hint": "We like at least two weeks' notice."
+				},
+				{
+					"id": "g2",
+					"label": "How will guests eat?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "c0",
+							"label": "Seated dinner",
+							"value": "Seated dinner"
+						},
+						{
+							"id": "c1",
+							"label": "Buffet",
+							"value": "Buffet"
+						},
+						{
+							"id": "c2",
+							"label": "Canapés and drinks",
+							"value": "Canapés and drinks"
+						}
+					]
+				},
+				{
+					"id": "g3",
+					"label": "Which of these do you need?",
+					"name": "extras",
+					"type": "checkboxes",
+					"required": false,
+					"options": [
+						{
+							"id": "c0",
+							"label": "Servers",
+							"value": "Servers"
+						},
+						{
+							"id": "c1",
+							"label": "Table setting",
+							"value": "Table setting"
+						},
+						{
+							"id": "c2",
+							"label": "Clean-up",
+							"value": "Clean-up"
+						},
+						{
+							"id": "c3",
+							"label": "A tasting first",
+							"value": "A tasting first"
+						}
+					]
+				},
+				{
+					"id": "g4",
+					"label": "A menu or a photo for reference",
+					"name": "reference",
+					"type": "file",
+					"required": false,
+					"accept": ".pdf,image/*",
+					"hint": "PDF or a photo, up to 5 MB"
+				},
+				{
+					"id": "g5",
+					"label": "Your name",
+					"name": "name",
+					"group": "About you",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "g6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "g7",
+					"label": "Send me a copy of this request",
+					"name": "copy",
+					"type": "checkbox",
+					"required": false
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:briefRailShare": 5
+				}
+			},
+			"intro": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		},
+		"variants": {
+			"layout": "brief"
+		}
+	},
+	"poster-narrow-heading": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "Request a quote for your event",
+			"submitLabel": "Send my request",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your answers only to reply about your event. Read our "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"fields": [
+				{
+					"id": "g1",
+					"label": "Date of the event",
+					"name": "event-date",
+					"group": "Your event",
+					"type": "date",
+					"required": true,
+					"minDate": "today",
+					"hint": "We like at least two weeks' notice."
+				},
+				{
+					"id": "g2",
+					"label": "How will guests eat?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "c0",
+							"label": "Seated dinner",
+							"value": "Seated dinner"
+						},
+						{
+							"id": "c1",
+							"label": "Buffet",
+							"value": "Buffet"
+						},
+						{
+							"id": "c2",
+							"label": "Canapés and drinks",
+							"value": "Canapés and drinks"
+						}
+					]
+				},
+				{
+					"id": "g3",
+					"label": "Which of these do you need?",
+					"name": "extras",
+					"type": "checkboxes",
+					"required": false,
+					"options": [
+						{
+							"id": "c0",
+							"label": "Servers",
+							"value": "Servers"
+						},
+						{
+							"id": "c1",
+							"label": "Table setting",
+							"value": "Table setting"
+						},
+						{
+							"id": "c2",
+							"label": "Clean-up",
+							"value": "Clean-up"
+						},
+						{
+							"id": "c3",
+							"label": "A tasting first",
+							"value": "A tasting first"
+						}
+					]
+				},
+				{
+					"id": "g4",
+					"label": "A menu or a photo for reference",
+					"name": "reference",
+					"type": "file",
+					"required": false,
+					"accept": ".pdf,image/*",
+					"hint": "PDF or a photo, up to 5 MB"
+				},
+				{
+					"id": "g5",
+					"label": "Your name",
+					"name": "name",
+					"group": "About you",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "g6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "g7",
+					"label": "Send me a copy of this request",
+					"name": "copy",
+					"type": "checkbox",
+					"required": false
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 5
+				}
+			},
+			"field": {
+				"base": {
+					"minHeight": "80px"
+				}
+			}
+		},
+		"variants": {
+			"layout": "poster"
+		}
+	},
+	"brief-sizes": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "Request a quote for your event",
+			"submitLabel": "Send my request",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your answers only to reply about your event. Read our "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"fields": [
+				{
+					"id": "g1",
+					"label": "Date of the event",
+					"name": "event-date",
+					"group": "Your event",
+					"type": "date",
+					"required": true,
+					"minDate": "today",
+					"hint": "We like at least two weeks' notice."
+				},
+				{
+					"id": "g2",
+					"label": "How will guests eat?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "c0",
+							"label": "Seated dinner",
+							"value": "Seated dinner"
+						},
+						{
+							"id": "c1",
+							"label": "Buffet",
+							"value": "Buffet"
+						},
+						{
+							"id": "c2",
+							"label": "Canapés and drinks",
+							"value": "Canapés and drinks"
+						}
+					]
+				},
+				{
+					"id": "g3",
+					"label": "Which of these do you need?",
+					"name": "extras",
+					"type": "checkboxes",
+					"required": false,
+					"options": [
+						{
+							"id": "c0",
+							"label": "Servers",
+							"value": "Servers"
+						},
+						{
+							"id": "c1",
+							"label": "Table setting",
+							"value": "Table setting"
+						},
+						{
+							"id": "c2",
+							"label": "Clean-up",
+							"value": "Clean-up"
+						},
+						{
+							"id": "c3",
+							"label": "A tasting first",
+							"value": "A tasting first"
+						}
+					]
+				},
+				{
+					"id": "g4",
+					"label": "A menu or a photo for reference",
+					"name": "reference",
+					"type": "file",
+					"required": false,
+					"accept": ".pdf,image/*",
+					"hint": "PDF or a photo, up to 5 MB"
+				},
+				{
+					"id": "g5",
+					"label": "Your name",
+					"name": "name",
+					"group": "About you",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "g6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "g7",
+					"label": "Send me a copy of this request",
+					"name": "copy",
+					"type": "checkbox",
+					"required": false
+				}
+			]
+		},
+		"overrides": {
+			"form": {
+				"base": {
+					"paddingInline": "64px",
+					"paddingBlock": "32px",
+					"columnGap": "48px",
+					"rowGap": "32px"
+				}
+			}
+		},
+		"variants": {
+			"layout": "brief"
+		}
+	},
+	"order-sizes": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "Request a quote for your event",
+			"submitLabel": "Send my request",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your answers only to reply about your event. Read our "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"fields": [
+				{
+					"id": "g1",
+					"label": "Date of the event",
+					"name": "event-date",
+					"group": "Your event",
+					"type": "date",
+					"required": true,
+					"minDate": "today",
+					"hint": "We like at least two weeks' notice."
+				},
+				{
+					"id": "g2",
+					"label": "How will guests eat?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "c0",
+							"label": "Seated dinner",
+							"value": "Seated dinner"
+						},
+						{
+							"id": "c1",
+							"label": "Buffet",
+							"value": "Buffet"
+						},
+						{
+							"id": "c2",
+							"label": "Canapés and drinks",
+							"value": "Canapés and drinks"
+						}
+					]
+				},
+				{
+					"id": "g3",
+					"label": "Which of these do you need?",
+					"name": "extras",
+					"type": "checkboxes",
+					"required": false,
+					"options": [
+						{
+							"id": "c0",
+							"label": "Servers",
+							"value": "Servers"
+						},
+						{
+							"id": "c1",
+							"label": "Table setting",
+							"value": "Table setting"
+						},
+						{
+							"id": "c2",
+							"label": "Clean-up",
+							"value": "Clean-up"
+						},
+						{
+							"id": "c3",
+							"label": "A tasting first",
+							"value": "A tasting first"
+						}
+					]
+				},
+				{
+					"id": "g4",
+					"label": "A menu or a photo for reference",
+					"name": "reference",
+					"type": "file",
+					"required": false,
+					"accept": ".pdf,image/*",
+					"hint": "PDF or a photo, up to 5 MB"
+				},
+				{
+					"id": "g5",
+					"label": "Your name",
+					"name": "name",
+					"group": "About you",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "g6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "g7",
+					"label": "Send me a copy of this request",
+					"name": "copy",
+					"type": "checkbox",
+					"required": false
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"paddingBlock": "96px",
+					"paddingInline": "120px"
+				}
+			},
+			"field": {
+				"base": {
+					"minHeight": "64px"
+				}
+			}
+		},
+		"variants": {
+			"layout": "order"
+		}
 	}
 }

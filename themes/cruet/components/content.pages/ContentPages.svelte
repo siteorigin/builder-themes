@@ -67,11 +67,21 @@
 	<div class={['page-list__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['page-list__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="page-list__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['page-list__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['page-list__lead', so_o?.lead]}>{lead}</p>{/if}
+				<div class={['page-list__opening', has(lead) && 'page-list__opening--paired', so_o?.opening]}>
+					{#if has(eyebrow) || has(heading)}
+						<div class={['page-list__titles', so_o?.titleColumn]}>
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="page-list__eyebrow">{eyebrow}</p>{/if}
+							{#if has(heading)}
+								<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['page-list__heading', so_o?.heading]}>{heading}</svelte:element>
+							{/if}
+						</div>
+					{/if}
+					{#if has(lead)}
+						<div class={['page-list__note', so_o?.leadColumn]}>
+							<p data-so-text={so_text?.('lead')} class={['page-list__lead', so_o?.lead]}>{lead}</p>
+						</div>
+					{/if}
+				</div>
 			</div>
 		{/if}
 		{#if filtering}
@@ -132,6 +142,23 @@
 		row-gap: var(--so-space-xs);
 		margin-block-end: var(--so-space-2xl);
 	}
+	/* The titles and the note: stacked, one space between every line (the intro's own), and side by side from desktop up,
+	   the titles their share of what the gutter leaves. */
+	.page-list__opening {
+		--pages-heading-split: 7;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: inherit;
+	}
+	.page-list__titles {
+		display: flex;
+		flex-direction: column;
+		row-gap: inherit;
+		min-inline-size: 0;
+	}
+	.page-list__note {
+		min-inline-size: 0;
+	}
 	.page-list__eyebrow {
 		margin: 0;
 		color: var(--so-surface-ink, var(--so-color-brand));
@@ -157,20 +184,29 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		color: color-mix(in srgb, currentColor 82%, transparent);
+		text-wrap: balance;
 	}
 	:where(.page-list--tone-default, .page-list--tone-muted) .page-list__lead {
 		color: var(--so-color-muted);
 	}
 	@media (min-width: 1024px) {
-		:where(.page-list__intro:has(.page-list__lead)) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		.page-list__opening:where(.page-list__opening--paired) {
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--pages-heading-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
-		.page-list__lead {
+		.page-list__note {
 			grid-column: 2;
-			grid-row: 1 / span 2;
 			align-self: end;
+		}
+		.page-list__lead {
 			margin-block-start: 0;
+		}
+		/* Beside a taller note the eyebrow and heading share the room it adds; one alone keeps a small space under it. */
+		:where(.page-list__opening--paired .page-list__titles) > * {
+			flex: 1 0 auto;
+		}
+		:where(.page-list__opening--paired) .page-list__titles:where(:has(> :only-child)) {
+			padding-block-end: var(--so-space-xs);
 		}
 	}
 	.page-list__filter {
@@ -229,9 +265,9 @@
 		block-size: auto;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		padding: var(--so-space-2xs);
+		padding: min(var(--so-space-2xs), var(--so-space-mat, var(--so-space-2xs)));
 		background: var(--so-color-surface);
-		border: 1px solid var(--so-color-border);
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--so-color-border);
 		border-radius: var(--so-radius-sm);
 	}
 	:where(.page-list--tone-inverse .page-list__card) > :global(.page-list__image) {

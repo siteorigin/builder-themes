@@ -28,7 +28,11 @@
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
 		<div class={['logos__inner', so_o?.container]}>
-			{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
+			{#if has(heading)}
+				<div class={['logos__label', so_o?.labelColumn]}>
+					<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>
+				</div>
+			{/if}
 			<ul class={['logos__row', so_o?.row]}>
 				{#each logos as logo (logo.id)}
 					<li class="logos__item">
@@ -74,6 +78,7 @@
 		padding-block: var(--so-space-xl);
 	}
 	.logos__inner {
+		--logos-split: 3;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
@@ -108,7 +113,10 @@
 
 	/* The names run as one line of type, wrapping like text, each parted from the next by a small olive diamond. */
 	.logos__row {
-		display: block;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		min-width: 0;
 	}
 	.logos__item {
 		display: inline-block;
@@ -123,6 +131,16 @@
 		vertical-align: middle;
 		transform: rotate(45deg);
 		background: var(--logos-mark);
+	}
+	/* On a phone the names are a list, one to a line, with no mark left hanging at a line's end. */
+	@media (max-width: 479.98px) {
+		.logos__row {
+			display: grid;
+			gap: var(--so-space-xs);
+		}
+		:where(.logos__item:not(:last-child))::after {
+			content: none;
+		}
 	}
 	.logos__wordmark {
 		color: var(--logos-name);
@@ -143,11 +161,11 @@
 		object-fit: contain;
 	}
 
-	/* From tablet the label stands in a rail at the start, the names beside it. */
+	/* From tablet the label stands in a rail at the start, its share of what the gutter leaves, the names beside it. */
 	@media (min-width: 768px) {
 		.logos__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--logos-split) / 12) minmax(0, 1fr);
 			align-items: center;
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-sm);
@@ -156,9 +174,10 @@
 		.logos__inner::after {
 			grid-column: 1 / -1;
 		}
-		.logos__heading {
+		.logos__label {
 			grid-column: 1;
 			grid-row: 2;
+			min-width: 0;
 		}
 		.logos__row {
 			grid-column: 2;

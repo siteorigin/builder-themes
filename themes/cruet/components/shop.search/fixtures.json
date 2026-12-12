@@ -33,5 +33,20 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"roomy-form": {
+		"props": {},
+		"overrides": {
+			"form": {
+				"base": {
+					"rowGap": "32px"
+				}
+			},
+			"results": {
+				"base": {
+					"rowGap": "48px"
+				}
+			}
+		}
 	}
 }

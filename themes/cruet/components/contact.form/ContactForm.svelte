@@ -4,6 +4,10 @@
 	 * the start and the form sits beside it, one column, each label above its field. Fields may name a group
 	 * ("Your event", "About you"): the first field of a group is headed by a small label over a dotted hairline. An error
 	 * is words under its field and a doubled edge on it, never colour alone. The send button is the one primary action.
+	 * The other layouts ask in the way of one kind of business, with the same fields and behaviour: a reservation slip
+	 * whose questions are the cells of one ruled ticket, an order pad with each answer on a dotted line, an event brief
+	 * with its groups as headings in the rail and answers written on rules, and a poster with big edges and answers to
+	 * tick as tiles.
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -42,6 +46,7 @@
 		privacyNotice = [],
 		redirect = null,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -101,6 +106,34 @@
 	// A hidden field is sent with the answers and never shown.
 	const isHidden = (field) => field?.type === 'hidden';
 	// A group's small heading sits over the first of its fields: a field whose group differs from the visible field before it.
+	/**
+	 * Short answers share a row where the form is wide enough: every run of them (between group headings and wide
+	 * fields) goes two to a row, a last one left over taking the whole of it. A ticket and a poster set a run of three
+	 * as three. A brief opens on one question alone, the first, as its title line. Each field's share of the row, and
+	 * whether it opens the row.
+	 */
+	const SHORT_TYPES = ['text', 'email', 'tel', 'number', 'date', 'time', 'select'];
+	const firstShown = $derived((fields ?? []).findIndex((field) => !isHidden(field)));
+	const shares = $derived.by(() => {
+		const out = (fields ?? []).map(() => '');
+		let run = [];
+		const close = () => {
+			const size = run.length % 3 === 0 && ['reservation', 'poster'].includes(variant_layout) ? 3 : 2;
+			run.forEach((at, n) => {
+				if (n < run.length - (run.length % size)) out[at] = (size === 3 ? 'third' : 'half') + (n % size === 0 ? ' opens' : '');
+			});
+			run = [];
+		};
+		(fields ?? []).forEach((field, i) => {
+			if (isHidden(field)) return;
+			if (startsGroup[i]) close();
+			if (variant_layout === 'brief' && i === firstShown) close();
+			else if (SHORT_TYPES.includes(field?.type)) run.push(i);
+			else close();
+		});
+		close();
+		return out;
+	});
 	const startsGroup = $derived.by(() => {
 		let previous = '';
 		return (fields ?? []).map((field) => {
@@ -461,22 +494,24 @@
 	{/if}
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', bare && 'so-form__inner--bare', so_o?.container]}>
 		{#if !bare}
 			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 				{#if has(heading)}
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
-					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
-					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
-					{/if}
+					<div class={['so-form__title-side', so_o?.titleColumn]}>
+						{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+						{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
+						{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+						{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+						{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+						{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+						{/if}
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}<div class={['so-form__lead-side', so_o?.leadColumn]}><p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p></div>{/if}
 			</div>
 		{/if}
 		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
@@ -559,7 +594,7 @@
 						{@render fieldError(i)}
 					</div>
 				{:else}
-					<div class="so-form__field">
+					<div class={['so-form__field', shares[i].startsWith('half') && 'so-form__field--half', shares[i].startsWith('third') && 'so-form__field--third', shares[i].endsWith('opens') && 'so-form__field--opens']}>
 						<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
 						{@render control(field, i)}
 						{@render hint(field, i)}
@@ -602,12 +637,17 @@
 		--form-mark: var(--so-color-olive, var(--so-color-muted));
 		--form-field: var(--so-color-surface);
 		--form-error: var(--so-color-error);
+		--form-ground: var(--so-color-background);
+		--form-ink: var(--so-color-text);
+		/* What lies behind a field's words: its own fill, or the form's ground where a layout gives it none. */
+		--form-fill: var(--form-field);
 	}
 	:where(.so-form--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.so-form--tone-muted) {
+		--form-ground: var(--so-color-surface-alt);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
@@ -617,6 +657,8 @@
 		--form-mark: var(--so-color-accent);
 		--form-field: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
 		--form-error: var(--so-color-error-on-inverse);
+		--form-ground: var(--so-color-inverse);
+		--form-ink: var(--so-color-on-inverse);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		/* The browser's own parts (the date picker's popup, autofill, the caret) drawn for a dark ground. */
@@ -624,8 +666,10 @@
 	}
 
 	/* One column on a phone; from desktop the words hang in a rail and the form sits beside them. */
+	/* How many of twelve shares the brief's margin takes beside the answers, from desktop up. */
 	.so-form__inner {
 		--form-split: 4;
+		--form-brief-rail-share: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		inline-size: 100%;
@@ -633,7 +677,9 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
+	/* How many of eleven shares the heading takes beside the supporting text, where they stand side by side. */
 	.so-form__intro {
+		--form-heading-split: 7;
 		display: grid;
 		min-width: 0;
 	}
@@ -665,10 +711,12 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		color: var(--form-quiet);
+		text-wrap: balance;
 	}
 	.so-form__form {
+		container-type: inline-size;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: repeat(6, minmax(0, 1fr));
 		align-content: start;
 		gap: var(--so-space-lg);
 		margin-block-start: var(--so-space-2xl);
@@ -704,6 +752,22 @@
 		.so-form__messages:where(.so-form__inner--bare > *) {
 			--form-inset: round(var(--form-columns) / 6, 1);
 			grid-column: calc(1 + var(--form-inset)) / calc(-1 - var(--form-inset));
+		}
+	}
+
+	/* Every part of the form takes all its columns, and short answers share a row where the form itself has the
+	   room, however wide the words beside it are set. */
+	.so-form__form > :where(*) {
+		grid-column: 1 / -1;
+	}
+	@container (min-width: 36rem) {
+		.so-form__form > :where(.so-form__field--half) {
+			grid-column: span 3;
+			align-self: start;
+		}
+		.so-form__form > :where(.so-form__field--third) {
+			grid-column: span 2;
+			align-self: start;
 		}
 	}
 
@@ -758,6 +822,21 @@
 		font: inherit;
 		line-height: var(--so-text-body-line-height);
 	}
+	/* A form sent too soon jumps to its first wrong field: clear of a header that stays, with the field's label in view. */
+	.so-form__control {
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
+	}
+	.so-form__toggle {
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 5rem);
+	}
+	/* The browser's autofill keeps the field's own fill, ink and edge; its tint is clipped from under the edge. */
+	.so-form__control:where(:autofill) {
+		-webkit-text-fill-color: var(--form-ink);
+		caret-color: var(--form-ink);
+		border-color: color-mix(in srgb, var(--form-ink) 62%, transparent);
+		background-clip: padding-box;
+		box-shadow: inset 0 0 0 100vmax var(--form-fill);
+	}
 	textarea.so-form__control {
 		min-block-size: 9rem;
 		resize: vertical;
@@ -793,7 +872,7 @@
 	/* The browser's calendar and clock buttons, drawn in the field's own ink: the browser's icon stays black, which
 	   all but vanishes on a dark field (the Evening Service variation, an inverse form). */
 	.so-form__control::-webkit-calendar-picker-indicator {
-		background-color: currentColor;
+		background: currentColor;
 		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3C/svg%3E") center / 1.125em no-repeat;
 		forced-color-adjust: none;
 		cursor: pointer;
@@ -808,17 +887,15 @@
 	.so-form__control:where(:read-only:not(select)) {
 		color: var(--form-quiet);
 	}
-	.so-form__control:where([aria-invalid='true']),
-	.so-form__choices:where([aria-invalid='true']) {
+	.so-form__control:where([aria-invalid='true']) {
 		border-color: var(--form-error);
 		box-shadow: inset 0 0 0 1px var(--form-error);
 	}
+	/* Round the question and its answers together: a fieldset's border would be drawn through its question. */
 	.so-form__choices:where([aria-invalid='true']) {
-		padding-inline: var(--so-space-sm);
-		padding-block-end: var(--so-space-sm);
 		border-radius: var(--so-radius-md);
-		border-style: solid;
-		border-width: 1px;
+		outline: 2px solid var(--form-error);
+		outline-offset: var(--so-space-xs);
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.so-form__control {
@@ -865,10 +942,50 @@
 		inline-size: 1.25rem;
 		block-size: 1.25rem;
 		margin: max(0px, calc((1lh - 1.25rem) / 2)) 0 0;
-		accent-color: var(--so-color-brand);
+		/* Drawn in the form's own ink, not by the browser: its empty circle is solid white on a dark look, as if chosen. */
+		--toggle-set: var(--so-color-brand);
+		--toggle-mark: var(--so-color-on-brand);
+		appearance: none;
+		display: grid;
+		place-items: center;
+		border: 1px solid color-mix(in srgb, currentColor 70%, transparent);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--form-field);
+		color: inherit;
+		cursor: pointer;
 	}
 	:where(.so-form--tone-inverse) .so-form__toggle {
-		accent-color: var(--so-color-accent);
+		--toggle-set: var(--so-color-on-inverse);
+		--toggle-mark: var(--so-color-inverse);
+	}
+	.so-form__toggle:where([type='radio']) {
+		border-radius: var(--so-radius-pill);
+	}
+	.so-form__toggle:where(:checked) {
+		border-color: var(--toggle-set);
+		background-color: var(--toggle-set);
+	}
+	.so-form__toggle:where(:checked)::before {
+		content: '';
+		inline-size: 1rem;
+		block-size: 1rem;
+		background-color: var(--toggle-mark);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+	.so-form__toggle:where([type='radio']:checked)::before {
+		inline-size: 0.5rem;
+		block-size: 0.5rem;
+		border-radius: var(--so-radius-pill);
+		mask: none;
+	}
+	/* Forced colours drop these grounds, so the browser draws its own there. */
+	@media (forced-colors: active) {
+		.so-form__toggle {
+			appearance: auto;
+		}
+		.so-form__toggle:where(:checked)::before {
+			content: none;
+		}
 	}
 
 	:where(.so-form__form) :global(.so-form__privacy) {
@@ -903,36 +1020,21 @@
 		}
 	}
 
-	/* How sending is going: nothing until there is something to say, and then under the form, by the button. Why the
-	   form cannot send yet (it is not connected, or its questions clash) stays where it is in the page, between the
-	   introduction and the questions, so it is read before anyone fills them in. */
+	/* How sending is going, or why the form cannot send yet (it is not connected, or its questions clash): a quiet line
+	   under the form, by the button it is about. It comes before the form in the page, so it is read out first. */
 	.so-form__messages {
 		order: 1;
 		display: grid;
 		gap: var(--so-space-xs);
-		margin-block-start: var(--so-space-md);
-	}
-	:where(.so-form__inner:has(.so-form__status--setup:not(:empty))) > .so-form__messages {
-		order: 0;
-		margin-block-start: var(--so-space-lg);
-	}
-	/* From desktop it closes the rail, under the introduction, beside the first questions. */
-	@media (min-width: 1024px) {
-		:where(.so-form__inner:not(.so-form__inner--bare):has(.so-form__status--setup:not(:empty))) > .so-form__messages {
-			grid-column: 1 / var(--form-line);
-		}
+		margin-block-start: var(--so-space-sm);
 	}
 	.so-form__status {
 		margin: 0;
-		padding-block: var(--so-space-sm);
-		border-block: 1px dotted var(--form-rule);
 		color: var(--form-quiet);
 	}
-	/* The note that the form is not connected yet is the owner's to act on: full ink, marked on the form's own mark. */
 	.so-form__status--setup {
-		padding-inline-start: var(--so-space-sm);
-		border-inline-start: 2px solid var(--form-mark);
-		color: inherit;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
 	}
 	.so-form__status:where(:empty) {
 		display: none;
@@ -944,5 +1046,424 @@
 	.so-form__status--error {
 		color: var(--form-error);
 		font-weight: var(--so-text-button-weight);
+	}
+
+	/*
+	 * The reservation slip: the words centred over one ruled ticket, each question a cell of it with its label inside,
+	 * so the day, the time and the party read across in one line as they are said on the phone.
+	 */
+	:where(.so-form--layout-reservation) .so-form__inner {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+		max-inline-size: calc(62rem + 2 * var(--so-container-gutter));
+	}
+	:where(.so-form--layout-reservation) :is(.so-form__intro, .so-form__form, .so-form__messages) {
+		grid-column: 1 / -1;
+		grid-row: auto;
+	}
+	:where(.so-form--layout-reservation) .so-form__intro {
+		justify-items: center;
+		text-align: center;
+	}
+	:where(.so-form--layout-reservation) .so-form__form {
+		gap: 1px;
+		margin-block-start: var(--so-space-xl);
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.so-form--layout-reservation) .so-form__group {
+		margin: 0;
+		padding-block: var(--so-space-lg) var(--so-space-sm);
+		border-block-start: 0;
+		text-align: center;
+	}
+	:where(.so-form--layout-reservation) .so-form__field {
+		gap: 0;
+		align-content: start;
+		align-self: stretch;
+		/* A cell's edge lies in the hairline between it and the next, so two neighbours share one line. */
+		box-shadow: 0 0 0 1px var(--form-edge);
+		background-color: var(--form-field);
+	}
+	:where(.so-form--layout-reservation .so-form__field) > .so-form__label {
+		padding: var(--so-space-sm) var(--so-space-md) 0;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--form-quiet);
+	}
+	:where(.so-form--layout-reservation) .so-form__control {
+		min-block-size: 52px;
+		padding-block: var(--so-space-2xs) var(--so-space-sm);
+		border-color: transparent;
+		background-color: transparent;
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
+		outline-offset: -4px;
+	}
+	:where(.so-form--layout-reservation) textarea.so-form__control {
+		min-block-size: 5rem;
+		font: inherit;
+	}
+	:where(.so-form--layout-reservation .so-form__field) > :is(.so-form__hint, .so-form__error) {
+		padding: 0 var(--so-space-md) var(--so-space-sm);
+	}
+	:where(.so-form--layout-reservation) .so-form__choices {
+		padding-inline: var(--so-space-md);
+	}
+	:where(.so-form--layout-reservation) .so-form__actions {
+		justify-items: center;
+		margin-block-start: var(--so-space-lg);
+	}
+	:where(.so-form--layout-reservation) .so-form__messages {
+		justify-items: center;
+		text-align: center;
+	}
+	.so-form__control:where(.so-form--layout-reservation *):where([aria-invalid='true']) {
+		border-color: var(--form-error);
+	}
+
+	/*
+	 * The order pad: a sheet of paper with a keyline, the words at its head and every question on a line of its own, the
+	 * answer written over dots, as at a bakery's counter.
+	 */
+	:where(.so-form--layout-order) .so-form__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		position: relative;
+		box-sizing: border-box;
+		inline-size: calc(100% - 2 * var(--so-container-gutter));
+		max-inline-size: 50rem;
+		padding: clamp(var(--so-space-xl), 5vw, var(--so-space-3xl)) clamp(var(--so-space-lg), 6vw, var(--so-space-3xl));
+		border-radius: var(--so-radius-lg);
+		background-color: var(--form-field);
+		box-shadow: var(--so-shadow-sm);
+	}
+	:where(.so-form--layout-order) .so-form__inner::before {
+		content: '';
+		position: absolute;
+		inset: var(--so-space-xs);
+		border: 1px solid var(--form-rule);
+		border-radius: var(--so-radius-md);
+		pointer-events: none;
+	}
+	:where(.so-form--layout-order) .so-form__intro {
+		justify-items: center;
+		text-align: center;
+	}
+	:where(.so-form--layout-order) .so-form__form {
+		position: relative;
+		gap: 0;
+		margin-block-start: var(--so-space-lg);
+	}
+	:where(.so-form--layout-order .so-form__form) > .so-form__field {
+		grid-column: 1 / -1;
+	}
+	:where(.so-form--layout-order) .so-form__group {
+		margin: 0;
+		padding-block: var(--so-space-xl) var(--so-space-2xs);
+		border-block-start: 0;
+		font-family: var(--so-text-menu-category-family, var(--so-text-h3-family));
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: none;
+	}
+	.so-form__group:where(.so-form--layout-order *):where(:not(.so-form__field ~ .so-form__group)) {
+		padding-block-start: var(--so-space-sm);
+	}
+	:where(.so-form--layout-order) .so-form__control {
+		border-width: 0 0 2px;
+		border-style: dotted;
+		border-radius: 0;
+		background-color: transparent;
+		padding-inline: var(--so-space-2xs);
+	}
+	:where(.so-form--layout-order) textarea.so-form__control {
+		min-block-size: 5.5rem;
+	}
+	:where(.so-form--layout-order) .so-form__field {
+		gap: 0;
+		padding-block-start: var(--so-space-md);
+	}
+	@container (min-width: 34rem) {
+		:where(.so-form--layout-order) .so-form__field:where(:not(.so-form__choices)) {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			align-items: baseline;
+			column-gap: var(--so-space-md);
+			padding-block-start: var(--so-space-sm);
+		}
+		:where(.so-form--layout-order .so-form__field:not(.so-form__choices)) > :is(.so-form__hint, .so-form__error) {
+			grid-column: 2;
+			padding-block-start: var(--so-space-2xs);
+		}
+	}
+	/* A note under an answer stands clear of the dots it is written on. */
+	:where(.so-form--layout-order .so-form__field) > .so-form__hint:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-xs);
+	}
+	:where(.so-form--layout-order) .so-form__actions {
+		margin-block-start: var(--so-space-xl);
+	}
+	:where(.so-form--layout-order) .so-form__send {
+		inline-size: 100%;
+	}
+	:where(.so-form--layout-order) .so-form__messages {
+		justify-items: center;
+		text-align: center;
+	}
+
+	/*
+	 * The event brief: a sheet of paper with a tinted margin, as a brief is prepared before a meeting. Each part has its
+	 * name in the margin, set as a heading, and its answers beside it, written on rules. The first question is the
+	 * brief's title line, the rest of the first part is written large, and the parts after it are in plain type.
+	 */
+	:where(.so-form--layout-brief) .so-form__inner {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+	}
+	:where(.so-form--layout-brief) :is(.so-form__intro, .so-form__form, .so-form__messages) {
+		grid-column: 1 / -1;
+		grid-row: auto;
+	}
+	:where(.so-form--layout-brief) .so-form__form {
+		--brief-pad: var(--so-space-md);
+		position: relative;
+		margin-block-start: var(--so-space-lg);
+		padding: 0 var(--brief-pad) var(--so-space-lg);
+		border: 1px solid var(--form-rule);
+		border-block-start: 6px solid var(--form-label);
+		background-color: var(--form-field);
+		gap: var(--so-space-lg) var(--so-space-xl);
+		overflow: clip;
+	}
+	:where(.so-form--layout-brief) .so-form__group {
+		position: relative;
+		margin: var(--so-space-lg) 0 0;
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 0;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: none;
+		text-wrap: balance;
+	}
+	/* The rule over a part runs the width of the sheet, over the margin and the answers: the sheet cuts it at its edges. */
+	:where(.so-form--layout-brief) .so-form__group::before {
+		content: '';
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline: -100vw;
+		border-block-start: 1px solid var(--form-rule);
+	}
+	/* The sheet's own edge is the first part's rule. */
+	.so-form__group:where(.so-form--layout-brief *):where(:not(.so-form__field ~ .so-form__group))::before {
+		content: none;
+	}
+	.so-form__group:where(.so-form--layout-brief *):where(:not(.so-form__field ~ .so-form__group)) {
+		margin-block-start: 0;
+		padding-block-start: var(--so-space-lg);
+	}
+	:where(.so-form--layout-brief) .so-form__control {
+		padding-inline: 0;
+		border-width: 0 0 1px;
+		border-radius: 0;
+		background-color: transparent;
+		font-size: var(--so-text-lead-size);
+	}
+	/* The first part is what the brief is about, so its answers are written large, in the face of the headings. */
+	.so-form__control:where(.so-form--layout-brief *):where(:not(.so-form__group ~ .so-form__group ~ * *, textarea)) {
+		border-block-end-width: 2px;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.so-form__control:where(.so-form--layout-brief .so-form__form > .so-form__field:not(.so-form__field ~ *) *):where(:not(textarea)) {
+		min-block-size: 60px;
+		border-block-end: 4px double var(--form-label);
+		color: var(--form-label);
+		font-size: var(--so-text-h2-size);
+		line-height: 1.2;
+		background-size: 0.5rem 0.5rem;
+	}
+	/* An answer with a problem has its rule in the error colour, heavy: a frame would run through its first letter. */
+	.so-form__control:where(.so-form--layout-brief *):where([aria-invalid='true']) {
+		border-color: transparent;
+		border-block-end: 3px solid var(--form-error);
+		box-shadow: none;
+	}
+	:where(.so-form--layout-brief) select.so-form__control {
+		padding-inline-end: 1.75rem;
+		background-position: calc(100% - 0.6rem) 50%, calc(100% - 0.25rem) 50%;
+	}
+	:where(.so-form--layout-brief) select.so-form__control:where(:dir(rtl)) {
+		background-position: 0.25rem 50%, 0.6rem 50%;
+	}
+	:where(.so-form--layout-brief) textarea.so-form__control {
+		min-block-size: 6rem;
+	}
+	/* Wide: the part's name takes the first two of the six columns and its answers the other four, short ones in pairs. */
+	@container (min-width: 44rem) {
+		/* The margin: tinted, the depth of the sheet, under the parts' names. */
+		:where(.so-form--layout-brief .so-form__form)::before {
+			content: '';
+			position: absolute;
+			grid-column: 1 / span 2;
+			inset-block: 0;
+			inset-inline: -100vw calc(var(--so-space-xl) / -2);
+			background-color: color-mix(in srgb, var(--form-label) 9%, transparent);
+		}
+		:where(.so-form--layout-brief .so-form__form) > .so-form__group {
+			grid-column: 1 / span 2;
+		}
+		:where(.so-form--layout-brief .so-form__form) > .so-form__field {
+			grid-column: 3 / -1;
+		}
+		:where(.so-form--layout-brief .so-form__form) > .so-form__field--half {
+			grid-column: 5 / span 2;
+		}
+		.so-form__field--opens:where(.so-form--layout-brief .so-form__field--half) {
+			grid-column: 3 / span 2;
+		}
+		/* The first answers of a part stand level with its name, under its rule. */
+		.so-form__field:where(.so-form--layout-brief .so-form__group + .so-form__field, .so-form--layout-brief .so-form__group + .so-form__field--opens + .so-form__field--half) {
+			margin-block-start: var(--so-space-lg);
+			padding-block-start: var(--so-space-lg);
+		}
+		.so-form__field:where(.so-form--layout-brief .so-form__group:not(.so-form__field ~ *) + .so-form__field, .so-form--layout-brief .so-form__group:not(.so-form__field ~ *) + .so-form__field--opens + .so-form__field--half) {
+			margin-block-start: 0;
+		}
+	}
+
+	/* The button and the line about sending stand under the answers. */
+	@media (min-width: 768px) {
+		:where(.so-form--layout-brief) .so-form__form {
+			--brief-pad: var(--so-space-lg);
+			padding-block-end: var(--so-space-xl);
+		}
+	}
+	@media (min-width: 1024px) {
+		/* The margin is the first two of the six columns, whatever its share; the answers divide the rest evenly. */
+		:where(.so-form--layout-brief) .so-form__form {
+			--brief-rail: calc((100% - 2 * var(--so-space-xl)) * var(--form-brief-rail-share) / 12);
+			grid-template-columns: repeat(2, calc((var(--brief-rail) - var(--so-space-xl)) / 2)) repeat(4, minmax(0, 1fr));
+		}
+		:where(.so-form--layout-brief) .so-form__actions {
+			grid-column: 3 / -1;
+			align-self: start;
+		}
+		:where(.so-form--layout-brief) .so-form__messages {
+			margin-inline-start: calc((100% - 2 * var(--so-space-lg) - 2 * var(--so-space-xl)) * var(--form-brief-rail-share) / 12 + var(--so-space-xl) + var(--so-space-lg));
+		}
+	}
+
+	/* The poster: heavy edges, the display face for every question and a button the width of the form. */
+	:where(.so-form--layout-poster) .so-form__inner {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+	}
+	:where(.so-form--layout-poster) :is(.so-form__intro, .so-form__form, .so-form__messages) {
+		grid-column: 1 / -1;
+		grid-row: auto;
+	}
+	:where(.so-form--layout-poster) .so-form__heading {
+		max-inline-size: none;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	:where(.so-form--layout-poster) .so-form__form {
+		margin-block-start: var(--so-space-lg);
+		padding-block-start: var(--so-space-lg);
+		border-block-start-width: 4px;
+	}
+	:where(.so-form--layout-poster) .so-form__group {
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 4px solid currentColor;
+		color: inherit;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: none;
+	}
+	/* The first group stands under the form's own rule, so it draws none. */
+	.so-form__group:where(.so-form--layout-poster *):where(:not(.so-form__field ~ .so-form__group)) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.so-form--layout-poster) .so-form__label {
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
+	}
+	:where(.so-form--layout-poster) .so-form__control {
+		min-block-size: 60px;
+		border: 2px solid currentColor;
+		font-size: var(--so-text-lead-size);
+	}
+	.so-form__control:where(.so-form--layout-poster *):where(:autofill) {
+		border-color: var(--form-ink);
+	}
+	.so-form__control:where(.so-form--layout-poster *):where([aria-invalid='true']) {
+		border-color: var(--form-error);
+	}
+	/* Answers to pick from are tiles, side by side where they fit; the one picked is filled. */
+	:where(.so-form--layout-poster) .so-form__choices {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+		gap: var(--so-space-sm);
+	}
+	:where(.so-form--layout-poster .so-form__choices) > :is(.so-form__label, .so-form__hint, .so-form__error) {
+		grid-column: 1 / -1;
+	}
+	:where(.so-form--layout-poster .so-form__choices) > .so-form__option {
+		align-items: center;
+		min-block-size: 60px;
+		padding: var(--so-space-xs) var(--so-space-md);
+		border: 2px solid currentColor;
+		border-radius: var(--so-radius-md);
+		background-color: var(--form-field);
+		font-weight: var(--so-text-button-weight);
+		cursor: pointer;
+	}
+	:where(.so-form--layout-poster .so-form__choices) > .so-form__option:where(:has(:checked)) {
+		background-color: var(--so-color-accent);
+		color: var(--so-color-inverse);
+	}
+	/* On its filled tile the mark takes the tile's ink: the brand colour is close to the accent in some looks. */
+	:where(.so-form--layout-poster .so-form__choices) .so-form__toggle:where(:checked) {
+		--toggle-set: currentColor;
+		--toggle-mark: var(--so-color-accent);
+	}
+	:where(.so-form--layout-poster) .so-form__send {
+		inline-size: 100%;
+		min-block-size: 68px;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+	}
+	:where(.so-form--layout-poster) .so-form__actions {
+		justify-items: stretch;
+	}
+	@media (min-width: 1024px) {
+		/* The words across the head: the heading at the start and the supporting text level with its last line. */
+		:where(.so-form--layout-brief, .so-form--layout-poster) .so-form__intro:where(:has(> .so-form__lead-side):has(> .so-form__title-side)) {
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--form-heading-split) / 11) minmax(0, 1fr);
+			column-gap: var(--so-space-2xl);
+			align-items: end;
+		}
+		:where(.so-form--layout-brief, .so-form--layout-poster) .so-form__eyebrow {
+			grid-column: 1 / -1;
+		}
 	}
 </style>

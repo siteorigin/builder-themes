@@ -539,7 +539,8 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
 			]
 		},
 		"head": {
@@ -562,7 +563,8 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"lead": {
@@ -570,7 +572,8 @@
 			"label": "Supporting text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"table": {
@@ -598,6 +601,16 @@
 			],
 			"list": "items"
 		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Row summary",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
 		"foot": {
 			"nodeId": "foot",
 			"label": "Foot",
@@ -605,11 +618,23 @@
 				"gap"
 			]
 		},
+		"note": {
+			"nodeId": "note",
+			"label": "Small print",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"action": {
 			"nodeId": "action",
 			"label": "Button",
 			"styleControls": [
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"link": {

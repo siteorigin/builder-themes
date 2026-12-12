@@ -1,10 +1,10 @@
 <script>
 	/**
 	 * Where to find us: an eyebrow, a heading and supporting copy in a rail, and beside it one place on an OpenStreetMap or
-	 * Google Maps map in the site's runtime map frame, set in a thin paper mat with the address as text beneath it and a
-	 * link to directions. The address and the way there are always shown, before the map is asked for or without it.
+	 * Google Maps map in the site's runtime map frame: the address large on a nameplate, with the map's button and a link to
+	 * directions under it. The address and the way there are always shown, before the map is asked for or without it.
 	 *
-	 * The frame shows a placeholder with a Show map button that names the place and the provider, and loads the
+	 * The nameplate has a Show map button that names the place and the provider, and loads the
 	 * provider's map only when a visitor presses it; the directions link works without it. Settings that name no place
 	 * show no map.
 	 */
@@ -15,9 +15,9 @@
 		eyebrow = 'Visit us',
 		heading = 'Find us',
 		headingLevel = 'h2',
-		lead = 'We are on the corner of Orchard Row and Mill Lane, under the green awning, a short walk from the market square.',
+		lead = 'The door is on the side street, opposite the bakery, a short walk from the market square.',
 		provider = 'openstreetmap',
-		address = '28 Orchard Row, Millbrook',
+		address = '14 Juniper Lane, Harbour Quarter',
 		latitude = '51.5',
 		longitude = '-0.12',
 		title = 'Map showing where to find us',
@@ -60,13 +60,8 @@
 	}
 	/* The colours the parts read, set at no weight so each tone below can restate them. */
 	:where(.map-section) {
-		--map-rule: color-mix(in srgb, currentColor 38%, transparent);
 		--map-quiet: var(--so-color-muted);
 		--map-label: var(--so-color-brand);
-		--map-link: var(--so-color-brand);
-		--map-pin: var(--so-color-brand);
-		--map-pin-ink: var(--so-color-on-brand);
-		--map-mat: var(--so-color-surface);
 	}
 	:where(.map-section--tone-default) {
 		background-color: var(--so-color-background);
@@ -79,10 +74,6 @@
 	:where(.map-section--tone-inverse) {
 		--map-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 		--map-label: var(--so-color-accent);
-		--map-link: var(--so-color-accent);
-		--map-pin: var(--so-color-accent);
-		--map-pin-ink: var(--so-color-inverse);
-		--map-mat: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -118,8 +109,9 @@
 		}
 	}
 	.map-section__intro {
-		display: grid;
-		justify-items: start;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
 	}
 	.map-section__eyebrow {
 		margin: 0 0 var(--so-space-xs);
@@ -144,67 +136,125 @@
 		margin: var(--so-space-sm) 0 0;
 		max-inline-size: 26em;
 		color: var(--map-quiet);
+		text-wrap: balance;
 	}
 
-	/* The paper mat: the map and its address sit on a panel with a hairline edge, so the picture has a margin like a print. */
-	.map-section__inner :global(.map-section__map) {
-		box-sizing: border-box;
-		padding: var(--so-space-xs) var(--so-space-xs) var(--so-space-sm);
-		border: 1px solid var(--map-rule);
-		border-radius: var(--so-radius-md);
-		background-color: var(--map-mat);
-	}
-	.map-section__inner :global(.so-map__links) {
-		padding-inline: var(--so-space-xs);
-	}
 	/*
-	 * The runtime's map frame draws the placeholder, the Show map button, the address and the directions link; these rules
-	 * set its look from the section. They are a step heavier than the runtime's own (which carries its scoping class), so
-	 * this design leads, and a part's styles set in the Inspector still lead it.
+	 * The nameplate: the address at a heading's size on the look's service colour inside a double keyline, as on an enamel
+	 * street sign, with Show map and the directions beneath it. The address is the picture until the map is asked for, and
+	 * stays over the map once it is. The runtime's map frame draws all of it; these rules are a step heavier than its own
+	 * (which carries its scoping class), so this design leads, and a part's styles set in the Inspector still lead it.
 	 */
 	.map-section__inner :global(.map-section__map) {
-		gap: var(--so-space-sm);
-	}
-	/* The frame: its own thin edge inside the paper mat, and until the map is asked for a quiet dotted paper rather
-	   than a drawn street plan, so the pin and its button are the only things on it. */
-	.map-section__inner :global(.so-map__frame) {
-		border: 1px solid var(--map-rule);
-		border-radius: var(--so-radius-sm);
-		background-color: color-mix(in srgb, currentColor 4%, transparent);
-		background-image: radial-gradient(color-mix(in srgb, currentColor 16%, transparent) 1px, transparent 1.5px);
-		background-size: 18px 18px;
-	}
-	.map-section__inner :global(.so-map__frame)::before {
-		aspect-ratio: 3 / 2;
-	}
-	.map-section__inner :global(.so-map__icon) {
-		border-radius: var(--so-radius-sm);
-		background: var(--map-pin);
-		color: var(--map-pin-ink);
-	}
-	.map-section__inner :global(.so-map__label) {
-		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
-		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
-		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
-		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
-	}
-	.map-section__inner :global(.so-map__note) {
-		opacity: 1;
-		color: var(--map-quiet);
-	}
-	/* The address is always text under the map, with the way there beside it. */
-	.map-section__inner :global(.so-map__links) {
+		--map-plate: var(--so-color-service, var(--so-color-brand));
+		--map-plate-ink: var(--so-color-on-service, var(--so-color-on-brand));
+		position: relative;
+		box-sizing: border-box;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-md) var(--so-space-lg);
+		align-content: center;
 		align-items: center;
-		padding-block-start: var(--so-space-sm);
-		border-block-start: 1px dotted var(--map-rule);
+		justify-items: center;
+		padding: clamp(var(--so-space-xl), 6cqi, var(--so-space-3xl)) clamp(var(--so-space-lg), 6cqi, var(--so-space-2xl));
+		border-radius: var(--so-radius-md);
+		background-color: var(--map-plate);
+		color: var(--map-plate-ink);
+		text-align: center;
+	}
+	.map-section__inner :global(.map-section__map)::before {
+		content: '';
+		position: absolute;
+		inset: var(--so-space-xs);
+		border: 3px double currentColor;
+		border-radius: var(--so-radius-sm);
+		pointer-events: none;
+	}
+	.map-section__main {
+		container-type: inline-size;
+	}
+	/* The address is read first; it takes no focus, so the buttons keep their order. */
+	.map-section__inner :global(.so-map__links) {
+		display: contents;
 	}
 	.map-section__inner :global(.so-map__address) {
-		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
-		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
-		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
-		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
+		order: -1;
+		grid-column: 1 / -1;
+		max-inline-size: 14em;
+		padding-block-end: var(--so-space-xs);
+		font-family: var(--so-text-display-family);
+		font-size: min(var(--so-text-h1-size), 10cqi);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	.map-section__inner :global(.so-map__frame) {
+		position: relative;
+		inline-size: 100%;
+		min-block-size: 0;
+		border: 0;
+		border-radius: var(--so-radius-sm);
+		background: none;
+	}
+	.map-section__inner :global(.so-map__frame)::before {
+		content: none;
+	}
+	.map-section__inner :global(.so-map__frame:has(iframe)) {
+		aspect-ratio: 3 / 2;
+		min-block-size: 20rem;
+	}
+	.map-section__inner :global(.so-map__show) {
+		display: grid;
+		grid-template-columns: auto auto;
+		justify-content: center;
+		align-items: center;
+		gap: 0 var(--so-space-xs);
+		inline-size: auto;
+		justify-self: center;
+		min-block-size: 52px;
+		padding: var(--so-space-xs) var(--so-space-lg);
+		border: 1px solid currentColor;
+		border-radius: var(--so-radius-sm);
+		background: none;
+		color: inherit;
+		outline-offset: -5px;
+	}
+	.map-section__inner :global(.so-map__icon) {
+		grid-row: 1 / span 2;
+		inline-size: 1.75rem;
+		block-size: 1.75rem;
+		padding: 0;
+		background: none;
+		color: inherit;
+	}
+	.map-section__inner :global(.so-map__label) {
+		text-align: start;
+		font-weight: var(--so-text-button-weight);
+	}
+	/* The place is already written over the button; its name stays for screen readers. */
+	.map-section__inner :global(.so-map__title) {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.map-section__inner :global(.so-map__note) {
+		grid-column: 2;
+		text-align: start;
+		opacity: 1;
+		color: inherit;
+		font-size: var(--so-text-small-size);
 	}
 	.map-section__inner :global(.so-map__directions) {
-		color: var(--map-link);
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+		color: inherit;
+		font-weight: var(--so-text-button-weight);
+		text-decoration: underline;
+		text-underline-offset: 0.22em;
 	}
 </style>

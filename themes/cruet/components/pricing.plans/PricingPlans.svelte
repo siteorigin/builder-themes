@@ -124,8 +124,8 @@
 	}
 
 	.pricing__intro {
-		display: grid;
-		justify-items: start;
+		display: flex;
+		flex-direction: column;
 		margin-block-end: var(--so-space-2xl);
 	}
 	.pricing__eyebrow {
@@ -156,13 +156,15 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		color: var(--pricing-quiet);
+		text-wrap: balance;
 	}
 
 	/* The plans: columns that share their rows, so every price and action sits level. */
 	.pricing__plans {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		column-gap: var(--so-grid-gutter, var(--so-space-lg));
+		/* Room for the recommended plan's panel, which reaches into the gutters, to stand clear of its neighbours. */
+		column-gap: calc(var(--so-grid-gutter, var(--so-space-lg)) + var(--so-space-md));
 		row-gap: 0;
 		list-style: none;
 		margin: 0;

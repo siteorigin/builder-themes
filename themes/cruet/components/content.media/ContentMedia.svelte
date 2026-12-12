@@ -7,7 +7,8 @@
 	 *
 	 * With no picture there is no mat. From desktop up the copy is set as a spread instead: the eyebrow, heading and
 	 * text in a reading column at the start, and the italic note, the points and the actions beside it, across a dotted
-	 * vertical rule; with no note or points to go beside the text (actions alone included), the copy keeps one reading column. Below desktop it is one column.
+	 * vertical rule. With no note or points the text itself stands beside the heading, as in the rail below. Below
+	 * desktop it is one column.
 	 *
 	 * The `rail` layout is for a short passage set without a picture: the eyebrow and heading in a rail at the start, and
 	 * the text with its note, points and actions beside them across the dotted vertical, like a ruled section of a
@@ -49,7 +50,7 @@
 	const beside = $derived(has(note) || has(points));
 	const headed = $derived(has(eyebrow) || has(heading) || has(body));
 	/** The rail: the head alone at the start, the text going with the detail beside it (only without a picture). */
-	const rail = $derived(variant_layout === 'rail' && !pictured && (has(eyebrow) || has(heading)) && (has(body) || detailed));
+	const rail = $derived(!pictured && (has(eyebrow) || has(heading)) && (variant_layout === 'rail' ? has(body) || detailed : has(body) && !beside));
 	const spread = $derived(rail || (beside && headed));
 	/** The picture after the copy: the media-end layout, and the rail's when it has one. */
 	const pictureLast = $derived(variant_layout === 'media-end' || variant_layout === 'rail');
@@ -83,7 +84,7 @@
 	<div class={['media__inner', so_o?.container]}>
 		{#if !pictureLast}{@render picture()}{/if}
 		<div class={['media__content', so_o?.content]}>
-			<div class="media__head">
+			<div class={['media__head', so_o?.head]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -91,7 +92,7 @@
 				{#if !rail}{@render text()}{/if}
 			</div>
 			{#if detailed || rail}
-				<div class="media__detail">
+				<div class={['media__detail', so_o?.detail]}>
 					{#if rail}{@render text()}{/if}
 					{#if has(note)}<p data-so-text={so_text?.('note')} class={['media__note', so_o?.note]}>{note}</p>{/if}
 					{#if has(points)}
@@ -165,6 +166,7 @@
 		.media__content {
 			grid-row: 1;
 			grid-column: var(--media-line) / -1;
+			padding-inline-start: var(--so-space-xl);
 		}
 		:where(.media--layout-media-end, .media--layout-rail) .media__inner {
 			--media-line: calc(var(--media-columns) - var(--media-span) + 1);
@@ -174,15 +176,17 @@
 		}
 		:where(.media--layout-media-end, .media--layout-rail) .media__content {
 			grid-column: 1 / var(--media-line);
+			padding-inline: 0 var(--so-space-xl);
 		}
 	}
 	/* The picture: 3:2 on a paper mat. */
 	.media__frame {
 		min-inline-size: 0;
-		padding: var(--so-space-xs);
+		padding: var(--so-space-mat, var(--so-space-xs));
 		background: var(--so-color-surface);
-		border: 1px solid var(--so-color-border);
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--so-color-border);
 		border-radius: var(--so-radius-sm);
+		overflow: clip;
 	}
 	:where(.media--tone-inverse) .media__frame {
 		background: color-mix(in srgb, currentColor 6%, transparent);
@@ -206,6 +210,7 @@
 
 	/* The copy: the eyebrow, heading, text, an italic note and the points. */
 	.media__content {
+		--media-head-share: 5;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -306,18 +311,19 @@
 	}
 	/*
 	 * No picture, from desktop up. A spread: the heading and text in a reading column at the start, the note, points and
-	 * actions beside them across a dotted vertical rule, each column starting at the top. With nothing to set beside the
-	 * text, one reading column.
+	 * actions beside them across a dotted vertical rule, each column starting at the top, the heading's column as wide as
+	 * the Copy column's split sets it. With nothing to set beside the text, one reading column.
 	 */
 	@media (min-width: 1024px) {
 		:where(.media--spread, .media--column) .media__content {
 			grid-column: 1 / -1;
+			padding-inline: 0;
 		}
 		:where(.media--column) .media__content {
 			max-inline-size: var(--so-container-reading);
 		}
 		:where(.media--spread) .media__content {
-			--media-head-line: calc(round(var(--media-columns) * 5 / 12, 1) + 1);
+			--media-head-line: calc(round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-head-share) / 12)), 1) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);

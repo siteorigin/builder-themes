@@ -41,7 +41,7 @@
 		"address": {
 			"type": "string",
 			"label": "Address",
-			"default": "28 Orchard Row, Millbrook",
+			"default": "14 Juniper Lane, Harbour Quarter",
 			"maxLength": 300,
 			"description": "The place’s address on one line, such as “12 Harbour Street, Bristol BS1 4RN”. Visitors read it beside the map, and Google Maps finds the place from it.",
 			"sampleDefault": true
@@ -73,7 +73,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "On the corner of Orchard Row and Mill Lane, under the green awning.",
+			"default": "The door is on the side street, opposite the bakery.",
 			"maxLength": 300,
 			"sampleDefault": true
 		}
@@ -99,7 +99,9 @@
 			"nodeId": "frame",
 			"label": "Map frame",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"caption": {

@@ -60,11 +60,13 @@
 				{#each people ?? [] as person (person.id)}
 					{#if shown.includes(person)}
 						<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
-							{#if has(person.portrait)}
-								<SoImage image={person.portrait} sizes="auto, 6rem" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
-							{:else}
-								<span class={['team__portrait', 'team__monogram', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initialsOf(person.name)}</span>
-							{/if}
+							<div class="team__figure">
+								{#if has(person.portrait)}
+									<SoImage image={person.portrait} sizes="auto, 6rem" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
+								{:else}
+									<span class={['team__portrait', 'team__monogram', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initialsOf(person.name)}</span>
+								{/if}
+							</div>
 							<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
 								{#if has(person.link)}
 									<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
@@ -111,7 +113,8 @@
 
 	/* The introduction, unruled: the masthead rule is kept for a page's key heads. */
 	.team__intro {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xs);
 		margin-block-end: var(--so-space-2xl);
 	}
@@ -134,6 +137,7 @@
 	.team__lead {
 		max-inline-size: 34em;
 		color: var(--so-color-muted);
+		text-wrap: balance;
 	}
 	:where(.team--tone-inverse) .team__lead {
 		color: color-mix(in srgb, currentColor 78%, transparent);
@@ -147,7 +151,7 @@
 	}
 	.team__member {
 		display: grid;
-		grid-template-columns: 6rem minmax(0, 1fr);
+		grid-template-columns: auto minmax(0, 1fr);
 		grid-template-rows: auto auto 1fr;
 		column-gap: var(--so-space-md);
 		align-content: start;
@@ -156,12 +160,16 @@
 		border-block-start: 1px dotted color-mix(in srgb, currentColor 40%, transparent);
 	}
 
-	/* The portrait sits on a paper mat; the monogram is the same mat with the initials in the display face. */
-	:where(.team) :global(.team__portrait),
-	.team__monogram {
+	/* The portrait's own width sets the column it stands in. */
+	.team__figure {
 		grid-column: 1;
 		grid-row: 1 / span 3;
 		align-self: start;
+	}
+	/* The portrait sits on a paper mat; the monogram is the same mat with the initials in the display face. */
+	:where(.team) :global(.team__portrait),
+	.team__monogram {
+		display: block;
 		inline-size: 6rem;
 		aspect-ratio: 4 / 5;
 		padding: var(--so-space-xs);

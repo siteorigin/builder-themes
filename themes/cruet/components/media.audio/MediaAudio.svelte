@@ -15,11 +15,11 @@
 
 	let {
 		eyebrow = 'From the bakery',
-		heading = 'Listen',
+		heading = 'A note from the baker',
 		headingLevel = 'h2',
-		lead = 'A short note from the baker about the loaf of the week. Press play, or read it below.',
+		lead = 'How the loaf of the week is made, read aloud or written out below.',
 		title = 'The loaf of the week',
-		artist = 'A note from the baker, read aloud',
+		artist = 'Mixing, resting and shaping',
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',
@@ -58,7 +58,7 @@
 		{#if has(title) || has(artist) || src || has(transcript) || download}
 			<figure class={['audio__recording', so_o?.card]}>
 				{#if has(title) || has(artist)}
-					<figcaption class="audio__caption">
+					<figcaption class={['audio__caption', so_o?.caption]}>
 						{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio__title', so_o?.title]}>{title}</p>{/if}
 						{#if has(artist)}<p data-so-text={so_text?.('artist')} class={['audio__artist', so_o?.artist]}>{artist}</p>{/if}
 					</figcaption>
@@ -102,7 +102,8 @@
 		padding-block: var(--so-space-section);
 	}
 	.audio__inner {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-2xl);
 		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -138,6 +139,7 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
+		text-wrap: balance;
 	}
 	:where(.audio--tone-inverse) .audio__lead {
 		color: color-mix(in srgb, currentColor 82%, transparent);
@@ -145,7 +147,8 @@
 
 	/* The recording: one paper panel, as wide as a reading column and a half. */
 	.audio__recording {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-md);
 		max-inline-size: 46rem;
 		margin: 0;
@@ -159,7 +162,8 @@
 		border-color: color-mix(in srgb, currentColor 22%, transparent);
 	}
 	.audio__caption {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
 	.audio__title {

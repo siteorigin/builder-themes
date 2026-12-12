@@ -65,9 +65,9 @@
 
 	/* The head: eyebrow and heading, unruled (the masthead rule is kept for a page's key heads). */
 	.text__intro {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xs);
-		align-content: start;
 	}
 	.text__eyebrow {
 		margin: 0;
@@ -123,7 +123,7 @@
 		max-inline-size: var(--so-container-reading);
 	}
 
-	/* The reading column: 700px of DM Sans with Fraunces subheadings and a standfirst opening the text. */
+	/* The reading column: 700px of reading text with display-face subheadings and a standfirst opening the text. */
 	.text__body {
 		max-inline-size: var(--so-container-reading);
 		font-family: var(--so-text-body-family);

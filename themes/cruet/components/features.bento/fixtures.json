@@ -264,5 +264,79 @@
 		"variants": {
 			"layout": "featured-end"
 		}
+	},
+	"heading-narrowest-feature-narrowest": {
+		"props": {},
+		"overrides": {
+			"introColumns": {
+				"base": {
+					"var:headingShare": 5
+				}
+			},
+			"grid": {
+				"base": {
+					"var:featuredShare": 5
+				}
+			}
+		}
+	},
+	"heading-widest-feature-widest-end": {
+		"props": {},
+		"variants": {
+			"layout": "featured-end"
+		},
+		"overrides": {
+			"introColumns": {
+				"base": {
+					"var:headingShare": 8
+				}
+			},
+			"grid": {
+				"base": {
+					"var:featuredShare": 8
+				}
+			}
+		}
+	},
+	"roomy-frame": {
+		"props": {},
+		"overrides": {
+			"intro": {
+				"base": {
+					"gap": "24px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "380px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "300px"
+				}
+			},
+			"featuredImage": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			},
+			"featuredFrame": {
+				"base": {
+					"paddingBlock": "32px",
+					"paddingInline": "16px"
+				}
+			},
+			"featuredText": {
+				"base": {
+					"maxWidth": "280px"
+				}
+			},
+			"cardText": {
+				"base": {
+					"maxWidth": "200px"
+				}
+			}
+		}
 	}
 }

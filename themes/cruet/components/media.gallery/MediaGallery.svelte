@@ -9,11 +9,11 @@
 	 * shows a smaller copy), follow its link, or nothing. With the Settle in entrance each picture is marked for the
 	 * site's entrances, the ones that come into view together one after another.
 	 *
-	 * An entry without a picture is never an empty frame. With no pictures at all the gallery becomes a list of its
-	 * captions, each on a dotted rule after an olive diamond, in the same columns; in a set where others have pictures,
-	 * an entry without one keeps their shape as a paper panel with its caption set in italic over a printer's ornament,
-	 * like a table card. Neither opens or links anywhere, and an entry with neither picture nor caption is left out. A
-	 * gallery left with no introduction and no entries draws nothing on the site; in the editor it keeps its place.
+	 * An entry without a picture is never an empty frame. In a set where others have pictures it keeps their shape as a
+	 * paper panel with its caption set in italic over a printer's ornament, like a table card, which opens and links
+	 * nowhere; one with neither picture nor caption is left out. With no pictures at all the gallery draws nothing on the
+	 * site, since captions mean nothing without them, unless its heading is the page's title, which stays. As it is
+	 * edited it keeps its place and lists its captions, each on a dotted rule after an olive diamond.
 	 */
 	import { has, thumbnail } from '../runtime/util.js';
 	import SoAction from '../runtime/Action.svelte';
@@ -27,6 +27,7 @@
 		images = [],
 		imageEntrance = 'none',
 		variant_tone = 'default',
+		variant_layout = 'even',
 		so_text,
 		so_oi,
 		so_editing,
@@ -40,14 +41,16 @@
 	const uid = $props.id();
 	const settle = $derived(imageEntrance === 'settle');
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** The entries with something to show, and whether any of them has a picture. */
-	const shown = $derived((Array.isArray(images) ? images : []).filter((item) => has(item?.image) || has(item?.caption)));
-	const pictured = $derived(shown.some((item) => has(item.image)));
+	/** Whether any entry has a picture, and the entries to show: with no pictures at all, the captions only as it is edited. */
+	const pictured = $derived((Array.isArray(images) ? images : []).some((item) => has(item?.image)));
+	const shown = $derived(pictured || so_editing ? (Array.isArray(images) ? images : []).filter((item) => has(item?.image) || has(item?.caption)) : []);
+	/** The large first picture, where the layout has one: it spans rows of the grid, so its cell can be made taller. */
+	const opener = $derived(variant_layout === 'lead' && pictured && shown.length > 2 ? shown[0] : undefined);
 </script>
 
-{#if shown.length > 0 || so_editing}
+{#if shown.length > 0 || so_editing || (hasIntro && headingLevel === 'h1')}
 	<section
-		class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, shown.length > 0 && !pictured && 'gallery--text', so_o?.root, className]}
+		class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--layout-${variant_layout}`, shown.length > 0 && !pictured && 'gallery--text', so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
 		<div class={['gallery__inner', so_o?.container]}>
@@ -65,7 +68,7 @@
 					{#each images ?? [] as item (item.id)}
 						{#if shown.includes(item)}
 							{#if has(item.image)}
-								<li class={['gallery__item', item.action !== 'none' && 'gallery__item--live']}>
+								<li class={['gallery__item', item.action !== 'none' && 'gallery__item--live', item === opener && so_o?.leadCell]}>
 									<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 										<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
 											<SoImage
@@ -80,7 +83,7 @@
 									</SoAction>
 								</li>
 							{:else}
-								<li class="gallery__item">
+								<li class={['gallery__item', item === opener && so_o?.leadCell]}>
 									<div class={['gallery__card', so_o?.item, so_oi?.[item.id]?.item]}>
 										<p data-so-text={so_text?.('images.caption', item.id)} class={['gallery__text', so_o?.caption]}>{item.caption}</p>
 										<span class="gallery__ornament" aria-hidden="true"></span>
@@ -113,7 +116,8 @@
 		padding-block: var(--so-space-section);
 	}
 	.gallery__inner {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-2xl);
 		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -153,6 +157,7 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
+		text-wrap: balance;
 	}
 	:where(.gallery--tone-inverse) .gallery__lead {
 		color: color-mix(in srgb, currentColor 82%, transparent);
@@ -205,13 +210,15 @@
 		display: grid;
 		align-content: start;
 		gap: var(--so-space-xs);
-		padding: var(--so-space-xs);
-		background: var(--so-color-surface);
-		border: 1px solid var(--so-color-border);
+		padding: var(--so-space-mat, var(--so-space-xs));
+		/* The paper is drawn only where there is a mat: at 0 it has no width, and the caption stands on the ground. */
+		background: linear-gradient(var(--mat-paper, var(--so-color-surface)) 0 0) 0 0 / calc(var(--so-space-mat, 1px) * 9999) 100% no-repeat;
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--so-color-border);
 		border-radius: var(--so-radius-sm);
+		overflow: clip;
 	}
 	:where(.gallery--tone-inverse) .gallery__figure {
-		background: color-mix(in srgb, currentColor 6%, transparent);
+		--mat-paper: color-mix(in srgb, currentColor 6%, transparent);
 		border-color: color-mix(in srgb, currentColor 22%, transparent);
 	}
 	:where(.gallery__figure) :global(.gallery__image) {
@@ -294,6 +301,38 @@
 	}
 	:where(.gallery--tone-inverse) .gallery__ornament::before {
 		background: var(--so-color-accent);
+	}
+
+	/*
+	 * Large first picture: it takes two of the three columns and the height of the two beside it, and any more run in
+	 * threes beneath. On a phone it has the full width, with the rest in pairs under it.
+	 */
+	:where(.gallery--layout-lead:not(.gallery--text)) .gallery__grid:where(:has(> :nth-child(3))) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-md);
+	}
+	:where(.gallery--layout-lead:not(.gallery--text)) .gallery__item:where(:first-child:not(:nth-last-child(-n + 2))) {
+		grid-column: 1 / -1;
+	}
+	@media (min-width: 720px) {
+		:where(.gallery--layout-lead:not(.gallery--text)) .gallery__grid:where(:has(> :nth-child(3))) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--so-space-lg);
+		}
+		:where(.gallery--layout-lead:not(.gallery--text)) .gallery__item:where(:first-child:not(:nth-last-child(-n + 2))) {
+			grid-row: span 2;
+			grid-column: span 2;
+		}
+		:where(.gallery--layout-lead:not(.gallery--text) .gallery__item:first-child:not(:nth-last-child(-n + 2))) .gallery__figure {
+			grid-template-rows: minmax(0, 1fr) auto;
+			align-content: stretch;
+		}
+		/* The two beside it set the height: the large picture asks for none of its own. */
+		:where(.gallery--layout-lead:not(.gallery--text) .gallery__item:first-child:not(:nth-last-child(-n + 2)) .gallery__figure) :global(.gallery__image) {
+			aspect-ratio: auto;
+			block-size: 0;
+			min-block-size: 100%;
+		}
 	}
 
 	/*

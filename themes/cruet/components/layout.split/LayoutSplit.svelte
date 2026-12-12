@@ -97,7 +97,7 @@
 
 	@media (min-width: 768px) {
 		.split__container {
-			--split-columns: 12;
+			--split-columns: max(2, var(--so-grid-columns));
 			--split-span: round(max(1, min(var(--split-columns) - 1, var(--split-columns) * var(--split-share) / 12)), 1);
 			--split-line: calc(var(--split-span) + 1);
 			grid-template-columns: repeat(var(--split-columns), minmax(0, 1fr));
@@ -142,11 +142,6 @@
 			position: sticky;
 			align-self: start;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
-		}
-	}
-	@media (min-width: 1024px) {
-		.split__container {
-			--split-columns: max(2, var(--so-grid-columns));
 		}
 	}
 </style>

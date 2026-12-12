@@ -2,7 +2,8 @@
 	/**
 	 * Alternating rows like the spreads of a menu: a numeral, an eyebrow, a title and text on one side and a 4:3 picture
 	 * on a paper mat on the other, a dotted rule between rows. The picture comes first in the source so a phone shows
-	 * it above its copy; each row's side puts it at the start or the end from tablet up.
+	 * it above its copy; each row's side puts it at the start or the end from tablet up. A row without a picture has no
+	 * empty frame on the site: its numeral and title stand beside its text instead, as a ruled step.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -18,6 +19,7 @@
 		variant_shape = 'default',
 		so_text,
 		so_oi,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -47,22 +49,36 @@
 			<div class={['alternating__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="alternating__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
+					<div class="alternating__heading-box">
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}
+					<div class="alternating__lead-box">
+						<p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p>
+					</div>
+				{/if}
 			</div>
 		{/if}
 		{#if has(items)}
 			<ul class={['alternating__rows', so_o?.rows]}>
 				{#each items as item (item.id)}
 					<li class={['alternating__row', `alternating__row--side-${item.side === 'start' ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
-						<div class="alternating__figure">
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-						</div>
+						{#if has(item.image) || so_editing}
+							<div class={['alternating__figure', so_o?.rowFrame, so_oi?.[item.id]?.rowFrame]}>
+								<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							</div>
+						{/if}
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
 							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
-							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
-							{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
+							<div class="alternating__name">
+								<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
+							</div>
+							{#if has(item.text)}
+								<div class="alternating__words">
+									<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>
+								</div>
+							{/if}
 							{#if has(item.linkLabel)}
 								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
 							{/if}
@@ -99,7 +115,7 @@
 		padding-inline: var(--so-container-gutter);
 	}
 
-	/* The section head: the heading and its note, with no rule over them. */
+	/* The section head: the heading and its note, with no rule over them, each keeping its own measure in its column. */
 	.alternating__intro {
 		display: grid;
 		row-gap: var(--so-space-xs);
@@ -130,6 +146,7 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		color: color-mix(in srgb, currentColor 82%, transparent);
+		text-wrap: balance;
 	}
 	:where(.alternating--tone-default, .alternating--tone-muted) .alternating__lead {
 		color: var(--so-color-muted);
@@ -139,10 +156,12 @@
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-grid-gutter);
 		}
-		.alternating__lead {
+		.alternating__lead-box {
 			grid-column: 2;
 			grid-row: 2 / span 2;
 			align-self: end;
+		}
+		.alternating__lead {
 			margin-block-start: 0;
 		}
 	}
@@ -187,10 +206,11 @@
 
 	/* A paper mat; 4:3 by default, square or wide by the shape option. */
 	.alternating__figure {
-		padding: var(--so-space-xs);
+		padding: var(--so-space-mat, var(--so-space-xs));
 		background: var(--so-color-surface);
-		border: 1px solid var(--so-color-border);
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--so-color-border);
 		border-radius: var(--so-radius-sm);
+		overflow: clip;
 	}
 	:where(.alternating--tone-inverse) .alternating__figure {
 		background: color-mix(in srgb, currentColor 6%, transparent);
@@ -238,6 +258,12 @@
 	:where(.alternating--tone-inverse) .alternating__copy::before {
 		color: var(--so-color-accent);
 	}
+	/* The title and the text each fill the copy's width, and keep their own measure inside it. */
+	.alternating__name,
+	.alternating__words {
+		inline-size: 100%;
+		min-inline-size: 0;
+	}
 	.alternating__row-eyebrow {
 		margin: 0 0 var(--so-space-xs);
 		color: var(--so-surface-ink, var(--so-color-brand));
@@ -271,5 +297,31 @@
 		min-block-size: 2.75rem;
 		margin-block-start: var(--so-space-xs);
 		padding-inline: 0;
+	}
+
+	/* No picture: from tablet up the numeral, eyebrow and title keep the start, and the text and link stand beside them. */
+	@media (min-width: 768px) {
+		.alternating__copy:where(:first-child) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-rows: auto auto auto 1fr;
+			column-gap: var(--alternating-gap);
+		}
+		.alternating__copy:where(:first-child)::before,
+		:where(.alternating__copy:first-child) > :is(.alternating__row-eyebrow, .alternating__name) {
+			grid-column: 1;
+		}
+		.alternating__words:where(.alternating__copy:first-child > *) {
+			grid-column: 2;
+			grid-row: 1 / span 3;
+		}
+		.alternating__text:where(.alternating__copy:first-child *) {
+			margin-block-start: 0;
+		}
+		:where(.alternating__copy:first-child) > :global(.alternating__link) {
+			grid-column: 2;
+			grid-row: 4;
+			justify-self: start;
+		}
 	}
 </style>

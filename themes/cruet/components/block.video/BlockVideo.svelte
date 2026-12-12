@@ -88,6 +88,19 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	/* Widescreen unless its shape is set, and taller when a long title needs it: clipping rather than hiding what runs
+	   over keeps the height its words ask for. */
+	/* design-lint-allow selector-weight: outweighs the runtime player's own minimum height */
+	:where(.video-block) :global(.so-video.so-video.so-video.so-video) {
+		aspect-ratio: 16 / 9;
+		min-block-size: auto;
+		overflow: clip;
+	}
+	/* What holds the frame open keeps the player's own shape. */
+	/* design-lint-allow selector-weight: matches the runtime player's weight */
+	:where(.video-block) :global(.so-video.so-video.so-video)::before {
+		aspect-ratio: inherit;
+	}
 	/* design-lint-allow selector-weight: matches the runtime player's weight */
 	:where(.video-block) :global(.so-video__icon.so-video__icon.so-video__icon) {
 		border-radius: var(--so-radius-sm);

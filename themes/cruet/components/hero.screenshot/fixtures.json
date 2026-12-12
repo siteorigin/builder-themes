@@ -171,5 +171,131 @@
 		"variants": {
 			"layout": "split"
 		}
+	},
+	"picture-first-strip": {
+		"props": {
+			"primaryLabel": "Request a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "Menus",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Call",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "picture-first",
+			"frame": "plain"
+		}
+	},
+	"picture-first-long": {
+		"props": {
+			"primaryLabel": "Request a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "Menus",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner at the long table",
+					"text": "Tuesday to Sunday, from 5 pm, and at other times when there is a party in the room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us at the long table",
+					"text": "14 Juniper Lane, and at other times when there is a party in the room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Call at the long table",
+					"text": "+1 555 0142, and at other times when there is a party in the room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "Long tables, good food and a team that stays well out of your way on the day of the party"
+		},
+		"variants": {
+			"layout": "picture-first",
+			"frame": "plain"
+		}
+	},
+	"picture-area-sizes": {
+		"props": {
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "See the menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"image": {
+				"assetId": "@media:table-bread",
+				"alt": "A sample picture"
+			}
+		},
+		"overrides": {
+			"stage": {
+				"base": {
+					"maxWidth": "960px"
+				}
+			},
+			"frame": {
+				"base": {
+					"paddingBlock": "32px",
+					"paddingInline": "32px"
+				}
+			}
+		}
 	}
 }
