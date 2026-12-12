@@ -328,13 +328,26 @@ export const JOURNAL_KIT: SiteKit = siteKit(
     ]
   },
   {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', surface: 'inverse' })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', surface: 'inverse' }, { overrides: { link: { phone: { textStyle: tok('text.h3'), fontWeight: '400', fontSize: '1.75rem', paddingBlock: tok('space.xs'), customCss: 'font-style: italic' } } } })],
+    // The back of the notebook: who kept it and where to write, set in the middle of a plain page as a colophon is.
     footer: (b) => [b.place('shell.footer', {
-      linksHeading: 'Read',
-      contactHeading: 'Write to us',
+      linksHeading: '',
+      contactHeading: '',
       contact: [
         { label: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } },
         { label: 'corrections@example.com', link: { type: 'email', target: 'corrections@example.com' } }
-      ], siteName: '{siteName}', tagline: 'Notes on making calm, practical homes.', copyright: '© {year} {siteName}.' })]
+      ],
+      siteName: '{siteName}',
+      tagline: 'Kept in Millbrook by Hannah Wells, Marcus Lee and Sofia Alvarez. Letters and corrections are welcome.',
+      copyright: '© {year} {siteName}.'
+    }, { variant: { tone: 'light' }, overrides: {
+      root: { base: { background: tok('color.surface'), paddingBlock: tok('space.3xl'), customCss: 'text-align: center' }, phone: { paddingBlock: tok('space.2xl') } },
+      columns: { base: { customCss: 'grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 15rem)); justify-content: center; gap: var(--so-space-xl) var(--so-space-lg)' }, phone: { customCss: 'grid-template-columns: minmax(0, 1fr)' } },
+      brandStack: { base: { gap: tok('space.sm'), customCss: 'grid-column: 1 / -1; align-items: center' } },
+      brand: { base: { textStyle: tok('text.h2'), customCss: 'font-style: italic; font-weight: 400' } },
+      tagline: { base: { textStyle: tok('text.h3'), color: tok('color.text'), maxWidth: '26em', customCss: 'font-weight: 400; line-height: 1.6; text-wrap: balance' } },
+      linkGroup: { base: { customCss: 'align-items: center' } },
+      copyright: { base: { customCss: 'max-width: none; width: 100%; text-align: center' } }
+    } })]
   }
 );

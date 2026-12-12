@@ -42,7 +42,9 @@ picture tilts. Components read each with a fallback to a core token, so they ren
 - **Contact:** one ruled list of methods beside the heading.
 - **Invitations:** a panel in the brand colour, or the surround's colour from edge to edge with nothing boxed in (Business).
 - **Forms:** one quiet line by the button says when a form cannot send yet.
-- **Shell:** a quiet header with one outlined action, and a footer that sets the name large, as a colophon.
+- **Shell:** a quiet header with one outlined action, and a footer that says one thing only that business would:
+  Business's is a turned-over piece of card, Studio's a lamp left low in the corner, Journal's a centred colophon.
+  The open phone menu sets its links as headings.
 
 ## Kits
 
@@ -57,13 +59,14 @@ Three sites that no one should take for the same one.
 Each kit carries its opening through its own pages:
 
 - **Business, try it small first:** the Home opens on the card model as wide as the window, standing in the kitchen it
-  became, then shows that kitchen finished, and its prices as a large ruled
-  list. About is the table: where it began, what it taught them, and the three at work round the model. Contact turns
+  became, then follows one corner of it: in the way, cut round with scissors, and built at full size. Its prices are a
+  large ruled list. About is the table: where it began, what it taught them, and the three at work round the model. Contact turns
   the opening to sand with the shopfront, the hours and the phone number first, then what to bring and the first questions.
 - **Studio, a dark stage and the hour:** Home opens on one corner twice, at breakfast and after dark, edge to edge, then
   asks three large questions about the visitor's own day. Work is one house through a day, and the page goes dark as it
-  does: pale at seven, black under the last lamp, each picture narrower than the one before. Process opens on cloth and timber compared by hand, then its stages are
-  a ledger named by the hour.
+  does: pale at seven, black under the last lamp, each picture narrower than the one before. Process is one
+  room at four hours with a stage under each, then the plan unrolled on that room's floor for the visitor to draw on, then
+  the last evening as one passage of things to try in the dark.
   About is a statement on full mint, then the practice at its table. Contact is the site's question with the phone and
   email under it and the lit door, beside the form.
 - **Journal, a notebook kept in public:** Home is two pages of it, the newest note and then the table it was written at, with
@@ -80,7 +83,9 @@ looks and are no kit's default.
 
 Original photographs in the public domain (`media/NOTICE.md`). Each kit leads with one nobody else leads with: the card
 model, the breakfast corner at two hours, the cobalt chair. The inner pages have their own: the shopfront for
-Business, the finished green kitchen and the team round the model, the midday bench, the round table, the window seat at four hours the breakfast corner by day and by night and the lamp left on for Studio, the desk for Journal. Business and Studio share no
+Business, the card corner before and after, the finished green kitchen and the team round the model; the midday bench,
+the round table, the window seat at four hours, the breakfast corner by day and by night, the plan on the floor and the
+lamp left on for Studio; the desk for Journal. Business and Studio share no
 picture, and a picture does not repeat within a page.
 
 ## Rules

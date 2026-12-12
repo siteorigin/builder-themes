@@ -222,6 +222,12 @@ describe('a new theme', () => {
     expect(restated.some((i) => 'id' in i)).toBe(false);
   });
 
+  it('starts with nothing moving for a visitor who asks for less motion but what names what it moves', () => {
+    // Given a duration alone, every property of every element moves, and type can be drawn at a size it is leaving.
+    const reduced = pack.baseCss.split('@media (prefers-reduced-motion: reduce)')[1]!;
+    expect(reduced).toMatch(/\*, ::before, ::after \{ transition-property: none; \}[^\n]*transition-duration: 0\.01ms !important/);
+  });
+
   it('meets the theme contract, starts no button that goes nowhere, and passes the checks every theme’s components are held to', () => {
     expect(themeContractProblems(pack)).toEqual([]);
     expect(pack.components.flatMap((c) => strandedIn(Object.fromEntries(Object.entries(c.properties).map(([k, p]) => [k, (p as { default?: unknown }).default])), c.componentId!))).toEqual([]);

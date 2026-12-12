@@ -7,7 +7,6 @@ import type { SiteKit } from '@catalogue/content';
 import type { InstanceNode, ResponsiveStyles } from '@shared/types';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { REVIEWS } from '../layouts';
 
 /** An invitation with nothing round it, its button under its words: the Home alone has the lit panel. */
 const OPEN_INVITATION = {
@@ -68,6 +67,14 @@ const ACROSS: ResponsiveStyles['base'] = { width: 'fill', maxWidth: 'calc(var(--
 /** Both pictures of the corner cut alike, so the table, the chair and the lamp stand in the same place in each. */
 const SAME_SPOT: ResponsiveStyles['base'] = { width: 'fill', aspectRatio: '6/5', objectFit: 'cover', objectPosition: '50% 72%', radius: '0px' };
 const SAME_SPOT_NARROW: ResponsiveStyles['base'] = { aspectRatio: '4/7', objectPosition: '34% 50%' };
+
+/** The last walk through the finished rooms: a thing to do, and the question it answers. */
+const WALK = [
+  ['Sit down.', 'Can you read without seeing the bulb?'],
+  ['Open the cupboard.', 'Does its door stand in its own light?'],
+  ['Go up to bed.', 'Can you find the first step?'],
+  ['Come back down for water.', 'Did you need the big light?']
+] as const;
 
 /** What is asked before anything is drawn, each with a room that answers it and how much of the row it takes. */
 const QUESTIONS: { id: string; name: string; asks: string; answer: string; room: string; roomFirst?: boolean; columns: string; shape: ResponsiveStyles }[] = [
@@ -232,8 +239,29 @@ export const STUDIO_KIT: SiteKit = siteKit(
             { id: 'dark', icon: 'lamp', title: 'After dark', description: 'The last evening. Once the trades have gone we come back, set every lamp with you and list what is still to put right.', linkLabel: '' }
           ]
         }, { id: 'hours', variant: { layout: 'four-columns' }, overrides: UNDER_THE_STRIPS })),
-        b.place('content.steps-media', { eyebrow: '', heading: 'Things to hold along the way', lead: 'One stage ends with a plan to mark up, the last with a walk through every room.', steps: [REVIEWS[0], { ...REVIEWS[2], image: sampleImage('dining-dusk') }] }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Start with two hours at your table', lead: 'The first visit is a fixed $350, and the notes are yours to keep.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' } })
+        // What there is to hold: the plan, unrolled on the floor of the room it is of, in that room's own light.
+        b.el('plan', 'section', { name: 'The plan', styles: { base: { layout: 'stack', gap: tok('space.xl'), paddingBlockStart: tok('space.3xl') }, phone: { gap: tok('space.lg'), paddingBlockStart: tok('space.2xl') } } }, [
+          b.el('plan-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.md') } } }, [
+            b.text('plan-title', 'h2', 'Yours to draw on', { name: 'Heading', styles: { base: { textStyle: tok('text.display') } } }),
+            b.text('plan-text', 'p', 'We unroll the plan on the floor of the room itself, every wall, window and socket to scale, with two ways to arrange it. Take the blue pencil. The sofa in this one was better off in the sun, so we drew it again.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '38em', customCss: 'text-wrap: pretty' } } })
+          ]),
+          b.image('plan-picture', sampleImage('plan-floor'), { name: 'Picture', styles: { base: { width: 'fill', aspectRatio: '2/1', objectFit: 'cover', radius: '0px' }, phone: { aspectRatio: '5/4', objectPosition: '45% 50%' } } })
+        ]),
+        // The last evening, as one passage: what to do in the dark, and in the lamp's colour what to ask when you have.
+        b.el('last-walk', 'section', { name: 'The last walk', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.3xl'), background: tok('color.inverse'), color: tok('color.on-inverse') }, phone: { paddingBlock: tok('space.2xl') } } }, [
+          b.el('last-walk-inner', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+            b.text('walk-title', 'h2', 'On the last evening, walk it with us in the dark', { name: 'Heading', styles: { base: { textStyle: tok('text.h3'), color: tok('color.on-inverse') } } }),
+            b.el('walk-passage', 'p', { name: 'What to try', styles: { base: { textStyle: tok('text.h1'), customCss: 'display: block; font-weight: 400; line-height: 1.28; text-wrap: pretty' }, phone: { customCss: 'display: block; font-weight: 400; font-size: 1.75rem; line-height: 1.32' } } }, WALK.flatMap(([act, ask], n) => [
+              b.text(`walk-do-${n + 1}`, 'span', act, { name: 'Do', styles: { base: { color: tok('color.on-inverse') } } }),
+              b.text(`walk-ask-${n + 1}`, 'span', ask, { name: 'Ask', styles: { base: { color: tok('color.accent') } } })
+            ])),
+            b.text('walk-text', 'p', 'We check every door, drawer and lamp together and write down what is left. The list is yours. Putting it right is ours.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), color: tok('color.on-inverse'), maxWidth: '34em' } } }),
+            b.el('first-visit', 'div', { name: 'The first visit', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.xl'), rowGap: tok('space.md'), paddingBlockStart: tok('space.2xl') }, phone: { paddingBlockStart: tok('space.lg') } } }, [
+              b.link('visit-button', pageLink('contact'), 'Arrange the first visit', 'light', { name: 'Button', styles: { base: { background: tok('color.on-inverse'), color: tok('color.inverse') } } }),
+              b.text('visit-text', 'p', 'Two hours at home, $350. The notes are yours to keep.', { name: 'What it costs', styles: { base: { textStyle: tok('text.body'), color: tok('color.on-inverse') } } })
+            ])
+          ])
+        ])
       ]),
       // The About layout, telling the studio's own story: who does what on a project.
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The people behind {siteName}.' }, (b) => [
@@ -314,7 +342,17 @@ export const STUDIO_KIT: SiteKit = siteKit(
     ]
   },
   {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Start a project', ctaLink: pageLink('contact'), ctaStyle: 'secondary' })],
-    footer: (b) => [b.place('shell.footer', { siteName: '{siteName}', tagline: 'Interior design, space planning and furnishing for homes and small workplaces.', copyright: '© {year} {siteName}.' })]
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Start a project', ctaLink: pageLink('contact'), ctaStyle: 'secondary' }, { overrides: { link: { phone: { textStyle: tok('text.h2'), paddingBlock: tok('space.xs') } } } })],
+    // The last thing on every page is a lamp left on low in one corner, and the one question to answer by phone.
+    footer: (b) => [b.place('shell.footer', {
+      siteName: '{siteName}',
+      tagline: 'Tell us when you are usually home. We will come then.',
+      copyright: '© {year} {siteName}. Interior design for homes and small workplaces.'
+    }, { overrides: {
+      root: { base: { paddingBlock: tok('space.3xl'), customCss: 'background-image: radial-gradient(ellipse 46rem 24rem at 12% 112%, color-mix(in srgb, var(--so-color-accent) 46%, transparent), transparent)' }, phone: { customCss: 'background-image: radial-gradient(ellipse 26rem 18rem at 12% 106%, color-mix(in srgb, var(--so-color-accent) 46%, transparent), transparent)' } },
+      brand: { base: { textStyle: tok('text.h3') } },
+      tagline: { base: { textStyle: tok('text.h1'), color: tok('color.on-inverse'), maxWidth: '11em', customCss: 'text-wrap: balance' } },
+      columns: { base: { customCss: 'row-gap: var(--so-space-2xl)' } }
+    } })]
   }
 );

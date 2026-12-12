@@ -104,6 +104,9 @@ describe("Foundation's content", () => {
       ['four-lights', 'Window seat, four hours', 'One green window seat in four strips: at dawn, at midday, in late sun and after dark under a lamp', 'CC0-1.0'],
       ['corner-morning', 'Corner at breakfast', 'A round table and a green chair by a window in early sun, with half a slice of toast left on a plate', 'CC0-1.0'],
       ['corner-night', 'Corner after dark', 'The same table and chair at night, under one lit globe lamp, with a glass of wine', 'CC0-1.0'],
+      ['corner-square', 'Corner, before', 'A card model of a kitchen island with a square end, a curve pencilled on its corner and a tiny stool jammed against it', 'CC0-1.0'],
+      ['corner-round', 'Corner, cut round', 'The same card island with its end cut round, the stool standing clear and scissors beside the offcuts', 'CC0-1.0'],
+      ['plan-floor', 'Plan on the floor', 'A large drawing of a room unrolled on bare floorboards in the sun, a sofa circled in blue and moved nearer the window', 'CC0-1.0'],
       ['table-long', 'Table along the wall', 'A card model of a kitchen from above, its table lengthways and in the way of the door', 'CC0-1.0'],
       ['table-turned', 'Table turned', 'The same card model from above, its table turned and the way in clear', 'CC0-1.0'],
       ['person-1', 'Portrait 1', 'Portrait of Hannah Wells', 'CC0-1.0'],
@@ -203,12 +206,13 @@ describe('the Business kit', () => {
     expect(contact.seo.description).toBe('Contact Harbor Studio.');
     const sections = (pageId: string) => instances(s, pageId).filter((n) => s.pages[pageId].rootIds.includes(n.id));
     const ids = (pageId: string) => sections(pageId).map((n) => n.definitionId.replace(/^foundation\./, ''));
-    expect(ids(home.id)).toEqual(['hero.split', 'hero.screenshot', 'media.gallery', 'pricing.menu', 'cta.banner']);
+    expect(ids(home.id)).toEqual(['hero.split', 'hero.screenshot', 'pricing.menu', 'cta.banner']);
     expect(ids(about.id)).toEqual(['hero.screenshot', 'team.grid', 'media.gallery', 'content.text', 'cta.banner']);
     expect(ids(contact.id)).toEqual(['hero.screenshot', 'contact.details', 'hero.screenshot', 'features.grid', 'faq.list']);
 
-    const [hero, finished, gallery, prices, cta] = sections(home.id);
-    // The card model leads, and the kitchen it became is the first thing shown at full size.
+    const [hero, finished, prices, cta] = sections(home.id);
+    // The card model leads, then one corner of it before and after the scissors, then the kitchen it became.
+    expect(Object.values(home.nodes).flatMap((n) => (n.kind === 'image' ? [(n.image as ImageValue).assetId] : []))).toEqual([picture('corner-square'), picture('corner-round')]);
     expect(hero.variants).toEqual({ layout: 'media-start', tone: 'inverse' });
     expect(hero.props).toMatchObject({
       eyebrow: '',
@@ -221,10 +225,6 @@ describe('the Business kit', () => {
     expect(finished.anchor).toBe('work');
     expect(finished.props).toMatchObject({ heading: 'Then, at full size', headingLevel: 'h2' });
     expect((finished.props.image as ImageValue).assetId).toBe(picture('green-kitchen'));
-    expect((gallery.props.images as Array<{ image: ImageValue; caption: string }>).map((i) => [i.image.assetId, i.caption])).toEqual([
-      [picture('hero'), 'Millbrook living room. The seating gathers by the window, so the daylight leads and the screen stays out of sight.'],
-      [picture('reading'), 'Old Mill reading room. A deep chair and a low lamp make a corner of the fitted shelves.']
-    ]);
     expect(prices.variants).toEqual({ tone: 'muted' });
     expect((prices.props.items as Array<{ name: string; price: string }>).map((i) => [i.name, i.price])).toEqual([
       ['A first call', 'Free'],
@@ -263,7 +263,7 @@ describe('the Business kit', () => {
     expect(header.props).toMatchObject({ siteName: 'Harbor Studio', ctaLabel: 'Get in touch', ctaLink: { type: 'page', target: contact.id } });
     expect((header.props.links as Array<{ label: string }>).map((l) => l.label)).toEqual(['Home', 'About', 'Contact']);
     const footer = Object.values(s.site.shell.footer!.nodes)[0] as InstanceNode;
-    expect(footer.props).toMatchObject({ tagline: 'Interior design for homes and small workplaces in Millbrook.', copyright: '© {year} Harbor Studio. All rights reserved.' });
+    expect(footer.props).toMatchObject({ tagline: 'The first thing we make you is easy to change.', copyright: '© {year} Harbor Studio. Interior design for homes and small workplaces in Millbrook.' });
   });
 });
 

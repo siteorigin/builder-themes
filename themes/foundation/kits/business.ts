@@ -28,6 +28,12 @@ const MODEL_FIRST = {
   heading: { base: { textStyle: tok('text.display'), maxWidth: 'none' } }
 };
 
+/** A picture with nothing round it, square at its corners as cut card is. */
+const PLAIN_PICTURE = { width: 'fill', aspectRatio: '5/4', objectFit: 'cover', radius: '0px' } as const;
+
+/** A strip of the card turned over along the top, its other side the brand's, cut off at a slant at its far end. */
+const FOLD = 'background-image: linear-gradient(to bottom right, var(--so-color-inverse) 50%, transparent 50%), linear-gradient(var(--so-color-inverse), var(--so-color-inverse)); background-repeat: no-repeat; background-size: 1.75rem 1.75rem, calc(100% - 1.75rem) 1.75rem; background-position: 100% 0, 0 0';
+
 /** The price list set large, as a shop window would letter it: the name and the price in the display face. */
 const PRICE_LEDGER = {
   name: { base: { textStyle: tok('text.h2'), customCss: 'font-size: calc(var(--so-text-h2-size) * 0.72)' }, phone: { textStyle: tok('text.h3'), customCss: 'font-size: var(--so-text-h3-size)' } },
@@ -103,24 +109,24 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           secondaryLabel: '',
           image: sampleImage('model')
         }, { variant: { layout: 'media-start', tone: 'inverse' }, overrides: MODEL_FIRST }),
-        // The same kitchen, finished: the first thing seen at full size, then two other rooms under it.
+        // One change, made in card: the corner in the way, and the same corner after the scissors, larger and clear of it.
+        b.el('cut', 'section', { name: 'The corner', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } } }, [
+          b.el('cut-pair', 'div', { name: 'Before and after', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', columnGap: tok('space.2xl'), rowGap: tok('space.lg'), align: 'end', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, tablet: { columnGap: tok('space.lg') }, phone: { gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', columnGap: tok('space.sm'), rowGap: tok('space.md') } } }, [
+            b.image('corner-before', sampleImage('corner-square'), { name: 'Before', styles: { base: PLAIN_PICTURE, phone: { aspectRatio: '1/1', objectPosition: '85% 50%' } } }),
+            b.image('corner-after', sampleImage('corner-round'), { name: 'After', styles: { base: PLAIN_PICTURE, phone: { aspectRatio: '1/1', objectPosition: '80% 50%' } } }),
+            b.text('before-words', 'p', 'This corner would have caught your hip every time you went to the sink.', { name: 'What was wrong', styles: { base: { textStyle: tok('text.lead'), maxWidth: '20em', customCss: 'align-self: start; text-wrap: pretty' }, phone: { customCss: 'align-self: start; font-size: 1rem; line-height: 1.5' } } }),
+            b.text('after-words', 'h2', 'So we cut it off', { name: 'What we did', styles: { base: { textStyle: tok('text.display'), customCss: 'align-self: start; text-wrap: balance' }, phone: { textStyle: tok('text.h2') } } })
+          ])
+        ]),
+        // And the curve, built: the finished kitchen across the window.
         b.place('hero.screenshot', {
           eyebrow: '',
           heading: 'Then, at full size',
           headingLevel: 'h2',
-          lead: '',
+          lead: 'The stonemason got the piece of card. The curve you walk past is the one you tried.',
           image: sampleImage('green-kitchen'),
-          caption: 'The same kitchen, with bread on the counter.'
-        }, { variant: { frame: 'plain' }, anchor: 'work', overrides: { heading: { base: { textStyle: tok('text.h1') } }, root: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.lg') }, phone: { paddingBlockStart: tok('space.2xl') } }, container: { base: { rowGap: tok('space.lg') } }, media: { base: { aspectRatio: '2/1', objectPosition: '50% 60%' }, phone: { aspectRatio: '4/3' } } } }),
-        b.place('media.gallery', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          images: [
-            { image: sampleImage('hero'), caption: 'Millbrook living room. The seating gathers by the window, so the daylight leads and the screen stays out of sight.', action: 'image' },
-            { image: sampleImage('reading'), caption: 'Old Mill reading room. A deep chair and a low lamp make a corner of the fitted shelves.', action: 'image' }
-          ]
-        }, { overrides: { root: { base: { paddingBlockStart: '0px' } } } }),
+          caption: ''
+        }, { variant: { frame: 'plain' }, anchor: 'work', overrides: { ...SHOPFRONT, root: { base: { paddingInline: '0px', paddingBlockStart: '0px', paddingBlockEnd: '0px' } }, heading: { base: { textStyle: tok('text.h1'), maxWidth: 'none' } }, content: { base: { maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.xl') } }, media: { base: { aspectRatio: '2/1', objectPosition: '50% 60%' }, phone: { aspectRatio: '1/1', objectPosition: '70% 50%' } } } }),
         // What can be bought, in the order a project takes it, each with its price.
         b.place('pricing.menu', {
           eyebrow: '',
@@ -229,13 +235,17 @@ export const BUSINESS_KIT: SiteKit = siteKit(
     ]
   },
   {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Get in touch', ctaLink: pageLink('contact'), ctaStyle: 'secondary' })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Get in touch', ctaLink: pageLink('contact'), ctaStyle: 'secondary' }, { overrides: { link: { phone: { textStyle: tok('text.h2'), paddingBlock: tok('space.xs') } } } })],
+    // Every page ends on the card the models are cut from: its far edge folded back, and the corner off the fold.
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
-        tagline: 'Interior design for homes and small workplaces in Millbrook.',
-        copyright: '© {year} {siteName}. All rights reserved.'
-      })
+        tagline: 'The first thing we make you is easy to change.',
+        copyright: '© {year} {siteName}. Interior design for homes and small workplaces in Millbrook.'
+      }, { variant: { tone: 'light' }, overrides: {
+        root: { base: { background: 'color-mix(in srgb, var(--so-color-accent) 14%, var(--so-color-surface-alt))', paddingBlock: tok('space.3xl'), customCss: FOLD }, phone: { paddingBlock: tok('space.2xl') } },
+        tagline: { base: { textStyle: tok('text.h3'), color: tok('color.text'), maxWidth: '16em', customCss: 'text-wrap: balance' } }
+      } })
     ]
   }
 );
