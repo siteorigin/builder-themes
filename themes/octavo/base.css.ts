@@ -84,8 +84,10 @@ export const SHARED_BASE_CSS = `*, *::before, *::after { box-sizing: border-box;
 /* A jump within the page is a jump: nothing glides down a long page (the brief allows motion only as a tone change). */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* A placement's styles for a code component are important; ":not(#so-motion)" (an id no element has) gives the
-   reduced-motion rule an id's weight, so it still wins over them. */
-@media (prefers-reduced-motion: reduce) { :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+   reduced-motion rule an id's weight, so it still wins over them. A duration alone would set every property of every
+   element moving, its type size among them, and a page could be drawn for a moment at a size it was leaving: so only
+   an element that names what it moves has anything to move. */
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-property: none; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 body {
   margin: 0;
   background: var(--so-color-background);
@@ -626,6 +628,39 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
 }
 /* The list opens on a hairline: level with the heading's strong rule beside it, or under the heading on a narrow screen. */
 .so-archive .so-archive__inner > ul.so-archive__list { border-block-start: 1px solid var(--so-color-border); }
+
+/*
+ * A topic's page, or a writer's (an archive reached from the whole collection, drawn as a grid), opens as a section of a
+ * printed magazine does: its name as wide as the page on a plate of cover ink, with the stories' pictures laid over the
+ * plate's foot. Stories left over from the last full row lie on their sides, picture first, and share the width, so a
+ * topic with one story, four or five ends on a whole row.
+ */
+.so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) { padding-block-start: 0; overflow-x: clip; }
+.so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > .so-archive__header { margin-inline: calc(50% - 50vw); padding: var(--so-space-lg) max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2)) clamp(5rem, 13vw, 10rem); background-color: var(--so-color-cover); color: var(--so-color-on-cover); }
+.so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > .so-archive__header * { color: inherit; }
+.so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > .so-archive__header .so-archive__heading { max-inline-size: none; margin-inline-start: -0.045em; font-size: clamp(3rem, 16cqi, 13.5rem); line-height: 0.86; letter-spacing: -0.045em; text-wrap: balance; hyphens: auto; overflow-wrap: break-word; }
+.so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid { position: relative; margin-block-start: calc(-1 * clamp(3.5rem, 10vw, 7.5rem) - var(--so-space-lg)); }
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid > li:last-child:nth-child(odd):not(:first-child) > .so-archive__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--so-grid-gutter); align-items: start; }
+}
+@media (min-width: 1024px) {
+  .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid > li { grid-column: span 2; }
+  .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid > li:nth-child(3n + 1):nth-last-child(2), .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid > li:nth-child(3n + 2):last-child { grid-column: span 3; }
+  .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid > li:nth-child(3n + 1):last-child { grid-column: 1 / -1; }
+  .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid > li:is(:nth-child(3n + 1):nth-last-child(2), :nth-child(3n + 2):last-child) > .so-archive__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--so-grid-gutter); align-items: start; }
+  .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid > li:nth-child(3n + 1):last-child > .so-archive__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--so-grid-gutter); align-items: end; }
+  .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid > li:nth-child(3n + 1):last-child .so-archive__title { font-family: var(--so-text-h1-family); font-size: var(--so-text-h1-size); line-height: var(--so-text-h1-line-height); font-weight: var(--so-text-h1-weight); letter-spacing: var(--so-text-h1-tracking); }
+}
+
+/* One or two stories are the whole row over the plate, so their words keep clear of it: two stand upright side by side,
+   and one has its picture two thirds of the page wide with its words at the foot. */
+@media (min-width: 1024px) {
+  .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid > li:is(:first-child:nth-last-child(2), :nth-child(2):last-child) > .so-archive__card { display: flex; }
+  .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid > li:first-child:last-child > .so-archive__card { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; }
+  .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid > li:first-child:last-child .so-archive__title { font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); font-weight: var(--so-text-h2-weight); letter-spacing: var(--so-text-h2-tracking); }
+}
 
 /* Rows: one ruled run, a medium space each side of the rule between two entries, as wide as its column. */
 .so-archive .so-archive__inner > ul.so-archive__list { gap: 0; max-inline-size: none; border-block-end: 1px solid var(--so-color-border); }

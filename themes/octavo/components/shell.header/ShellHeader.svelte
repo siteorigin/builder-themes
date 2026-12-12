@@ -977,6 +977,28 @@
 	.so-header__group {
 		position: relative;
 	}
+	/* Until the script starts the button is not there, so its chevron is drawn in its place, taking the same room: the
+	   route does not step aside when the button arrives. The submenu opens on hover meanwhile. */
+	@media (hover: hover) and (min-width: 768px) {
+		.so-header__group:where(.so-header:not(.so-header--live) .so-header__group)::after {
+			content: '';
+			flex: none;
+			align-self: center;
+			box-sizing: border-box;
+			width: 0.4375rem;
+			height: 0.4375rem;
+			margin-inline: 0.375rem calc(44px - min(var(--so-space-lg), 44px - 0.8125rem) - 0.8125rem);
+			border-inline-end: 1.5px solid currentColor;
+			border-block-end: 1.5px solid currentColor;
+			transform: translateY(-2px) rotate(45deg);
+		}
+		.so-header__group:where(.so-header:not(.so-header--live) .so-header__group:has(> .so-header__sub-toggle--label))::after {
+			margin-inline-end: 0;
+		}
+		.so-header__group:where(.so-header:not(.so-header--live) .so-header__group:dir(rtl))::after {
+			transform: translateY(-2px) rotate(-45deg);
+		}
+	}
 	/* Until the header's script is running, on a screen that cannot hover a submenu has no way to open, so its links
 	   stay in the line; the header's own live state (not the page's script marker) switches them to their buttons. */
 	@media (hover: none) and (min-width: 768px) {

@@ -8,6 +8,7 @@
  *   /contributors/         Contributors (collection index)
  *   /contributors/<slug>/  Contributor detail (entry)
  *   /about/  /contact/     About and Contact (pages)
+ *   /search/               Search (page), linked from the footer's topics
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
@@ -101,6 +102,10 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'desks' } }),
         // Not connected to any form service until its owner connects one; the desks above take email meanwhile.
         b.place('contact.form', { eyebrow: '', heading: 'Anything else', lead: 'A letter to the editors, or a street we ought to walk down.', endpoint: '', accessKey: '' }, { variant: { tone: 'muted' } })
+      ]),
+      // A reader remembers a story as "something about a bench", so the search is that line, with the rest left to write.
+      kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Find a story in {siteName}.' }, (b) => [
+        b.place('site.search', { eyebrow: '', heading: 'Something about', headingLevel: 'h1', lead: '', label: 'What the story is about', placeholder: 'a bench', buttonLabel: 'Find it', noResultsMessage: 'Try the thing itself: a bench, a drawer, a key.' }, { variant: { layout: 'sentence', ink: 'second' } })
       ])
     ],
     collections: PUBLICATION_COLLECTIONS
@@ -117,6 +122,7 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
       { id: 'f2', label: 'Streets', link: termLink('articles', 'categories', 'streets'), column: '1' },
       { id: 'f3', label: 'Rooms', link: termLink('articles', 'categories', 'rooms'), column: '1' },
       { id: 'f6', label: 'All stories', link: collectionLink('articles'), column: '1' },
+      { id: 'f8', label: 'Find a story', link: pageLink('search'), column: '1' },
       { id: 'f4', label: 'Contributors', link: collectionLink('contributors'), column: '2' },
       { id: 'f5', label: 'About', link: pageLink('about'), column: '2' },
       { id: 'f7', label: 'Subscribe', link: homeSection('subscribe'), column: '2' }

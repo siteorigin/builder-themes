@@ -1521,6 +1521,18 @@
 			grid-column: 1;
 			grid-row: 2;
 		}
+		/* Among portraits, one without a picture is a plate of the same height, its name large at the foot. */
+		.posts__card:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__list:has(.posts__card--pictured) .posts__card:not(.posts__card--pictured)) {
+			align-content: end;
+			block-size: 100%;
+			padding: var(--so-space-md);
+			border-block-start: 0;
+			background-color: color-mix(in srgb, currentColor 12%, transparent);
+		}
+		:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__list:has(.posts__card--pictured) .posts__card:not(.posts__card--pictured)) .posts__headline {
+			font-size: var(--so-text-h1-size);
+			line-height: 1;
+		}
 	}
 
 	/* The page's own title over its list. */
