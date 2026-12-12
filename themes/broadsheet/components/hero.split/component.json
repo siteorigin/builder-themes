@@ -367,6 +367,13 @@
 				"radius",
 				"shadow"
 			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture side",
+			"styleControls": [
+				"marginBlockStart"
+			]
 		}
 	},
 	"handles": [
@@ -377,7 +384,7 @@
 			"variable": "copyShare",
 			"between": [
 				"content",
-				"media"
+				"figure"
 			],
 			"of": 12,
 			"sizing": "tracks"

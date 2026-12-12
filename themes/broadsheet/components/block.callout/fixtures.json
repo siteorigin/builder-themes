@@ -33,5 +33,28 @@
 				"target": "https://example.com/book"
 			}
 		}
+	},
+	"sized": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"minHeight": "24rem"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			},
+			"text": {
+				"base": {
+					"maxWidth": "24rem"
+				}
+			}
+		}
 	}
 }

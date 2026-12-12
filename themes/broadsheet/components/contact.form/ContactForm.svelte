@@ -534,6 +534,108 @@
 	{/if}
 {/snippet}
 
+<!-- A question answered in one control: its name, the control, then what it takes and what is wrong with it. -->
+{#snippet answer(field, i)}
+	<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{labelOf(field, i)}{@render required(field)}</label>
+	{@render control(field, i)}
+	{@render hint(field, i)}
+	{@render fieldError(i)}
+{/snippet}
+
+{#snippet entry(field, i)}
+	{#if field.type === 'choice' || field.type === 'checkboxes'}
+		<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
+		     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
+		     group is required: a required checkbox would have to be ticked itself. -->
+		<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+			<legend class={['so-form__label', so_o?.label]}>{labelOf(field, i)}{@render required(field)}</legend>
+			{#if asksSome(field)}<p class={['so-form__hint', problems[i] && 'so-form__hint--error']} id={uid + '-' + i + '-some'}>{problems[i] || text().formChooseSome}</p>{/if}
+			{@render setupFlag(field)}
+			{#each choicesOf(field) as choice, j (choice.key)}
+				<label class="so-form__option">
+					<input
+						class="so-form__toggle"
+						type={field.type === 'choice' ? 'radio' : 'checkbox'}
+						name={names[i]}
+						value={choice.value}
+						data-field={j === 0 ? i : undefined}
+						data-draft-field={field.id ?? i}
+						data-draft-choice={choice.id || undefined}
+						required={field.type === 'choice' && field.required}
+						aria-describedby={describedBy(field, i)}
+						oninput={(event) => edited(i, event)}
+					/>
+					{@render box(field.type === 'choice')}<span class={['so-form__option-text', so_o?.label]}>{choice.label}</span>
+				</label>
+			{/each}
+			{@render hint(field, i)}
+			{@render fieldError(i)}
+		</fieldset>
+	{:else if isHidden(field)}
+		<!-- Never shown: its value, else the page it is sent from, as the router has it now. -->
+		<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
+	{:else if field.type === 'checkbox'}
+		{#if so_editing || !blindConsent(field)}
+		<div class="so-form__field">
+			<label class="so-form__option">
+				<input
+					class="so-form__toggle"
+					id={uid + '-' + i}
+					type="checkbox"
+					name={names[i]}
+					value="yes"
+					data-field={i}
+					data-draft-field={field.id ?? i}
+					required={field.required}
+					disabled={status === 'sending'}
+					aria-invalid={problems[i] ? 'true' : undefined}
+					aria-describedby={describedBy(field, i)}
+					oninput={(event) => edited(i, event)}
+				/>
+				{@render box(false)}<span class={['so-form__option-text', so_o?.label]}>{labelOf(field, i)}{@render required(field)}</span>
+			</label>
+			{@render setupFlag(field)}
+			{@render hint(field, i)}
+			{@render fieldError(i)}
+		</div>
+		{/if}
+	{:else}
+		<div class={['so-form__field', postcard && (i === message ? 'so-form__field--message' : 'so-form__field--line')]}>
+			{@render answer(field, i)}
+		</div>
+	{/if}
+{/snippet}
+
+<!-- Why the form cannot send yet, over its fields. -->
+{#snippet whyNot()}
+	{#if setup}<p class="so-form__setup" id={uid + '-setup'} lang={setupLang}><svg class="so-form__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" /><path d="M8 7.5v3.75" /><circle cx="8" cy="4.9" r="0.9" fill="currentColor" stroke="none" /></svg><span>{setup}</span></p>
+	{:else if ready && waiting}<p class={['so-form__setup', 'so-state-off']} id={uid + '-script'} lang={scriptLang}><svg class="so-form__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" /><path d="M8 7.5v3.75" /><circle cx="8" cy="4.9" r="0.9" fill="currentColor" stroke="none" /></svg><span>{NEEDS_SCRIPT[tableLanguage(NEEDS_SCRIPT)]}</span></p>{/if}
+{/snippet}
+
+<!-- What closes the form: the spam trap, the privacy notice and the button. -->
+{#snippet closing()}
+	<!-- The spam trap: hidden from people and their screen readers, filled in by bots. Web3Forms' is a checkbox, which
+	     is only sent when ticked. -->
+	<div class="so-form__trap so-visually-hidden" aria-hidden="true">
+		{#if provider === 'web3forms'}
+			<input class="so-form__bait" type="checkbox" name={honeypot} tabindex="-1" autocomplete="off" />
+		{:else}
+			<label>{text().formHoneypot} <input class="so-form__bait" type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
+		{/if}
+	</div>
+	{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
+	{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
+	<!-- While a message sends the button keeps its focus and says so; it cannot send again until the reply. -->
+	<div class="so-form__actions">
+		<!-- Both words share one cell, so the button keeps the wider one's size while it sends; only the one in force
+		     is read out. -->
+		<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked || waiting} aria-disabled={status === 'sending' ? 'true' : undefined}>
+			<span class={['so-form__send-label', status === 'sending' && 'so-form__send-label--off']} aria-hidden={status === 'sending' ? 'true' : undefined}>{String(submitLabel ?? '').trim() || text().formSubmit}</span>
+			<span class={['so-form__send-label', status !== 'sending' && 'so-form__send-label--off']} aria-hidden={status !== 'sending' ? 'true' : undefined}>{text().formSending}</span>
+		</button>
+	</div>
+{/snippet}
+
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, postcard && 'so-form--postcard', postcard && message !== 0 && 'so-form--postcard-below', postcard && message < 0 && 'so-form--postcard-plain', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
@@ -541,15 +643,17 @@
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 				{#if has(heading)}
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
-					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
-					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
-					{/if}
+					<div class={['so-form__title', postcard && so_o?.postcardTitle]}>
+						{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+						{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
+						{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+						{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+						{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+						{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+						{/if}
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}<div class={['so-form__standfirst', postcard && so_o?.postcardLead]}><p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p></div>{/if}
 			</div>
 		{/if}
 		<form
@@ -582,94 +686,21 @@
 			<!-- Why it cannot send yet, before the first field, so it is read before anything is typed: the form is described by
 			     it, and its button stays disabled. Without scripts, a form that must check its answers first says so here too, in
 			     the visitor's language; it goes once the page's script runs. -->
-			{#if setup}<p class="so-form__setup" id={uid + '-setup'} lang={setupLang}><svg class="so-form__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" /><path d="M8 7.5v3.75" /><circle cx="8" cy="4.9" r="0.9" fill="currentColor" stroke="none" /></svg><span>{setup}</span></p>
-			{:else if ready && waiting}<p class={['so-form__setup', 'so-state-off']} id={uid + '-script'} lang={scriptLang}><svg class="so-form__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" /><path d="M8 7.5v3.75" /><circle cx="8" cy="4.9" r="0.9" fill="currentColor" stroke="none" /></svg><span>{NEEDS_SCRIPT[tableLanguage(NEEDS_SCRIPT)]}</span></p>{/if}
-			{#each fields as field, i (field.id)}
-				{#if field.type === 'choice' || field.type === 'checkboxes'}
-					<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
-					     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
-					     group is required: a required checkbox would have to be ticked itself. -->
-					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
-						<legend class={['so-form__label', so_o?.label]}>{labelOf(field, i)}{@render required(field)}</legend>
-						{#if asksSome(field)}<p class={['so-form__hint', problems[i] && 'so-form__hint--error']} id={uid + '-' + i + '-some'}>{problems[i] || text().formChooseSome}</p>{/if}
-						{@render setupFlag(field)}
-						{#each choicesOf(field) as choice, j (choice.key)}
-							<label class="so-form__option">
-								<input
-									class="so-form__toggle"
-									type={field.type === 'choice' ? 'radio' : 'checkbox'}
-									name={names[i]}
-									value={choice.value}
-									data-field={j === 0 ? i : undefined}
-									data-draft-field={field.id ?? i}
-									data-draft-choice={choice.id || undefined}
-									required={field.type === 'choice' && field.required}
-									aria-describedby={describedBy(field, i)}
-									oninput={(event) => edited(i, event)}
-								/>
-								{@render box(field.type === 'choice')}<span class={['so-form__option-text', so_o?.label]}>{choice.label}</span>
-							</label>
-						{/each}
-						{@render hint(field, i)}
-						{@render fieldError(i)}
-					</fieldset>
-				{:else if isHidden(field)}
-					<!-- Never shown: its value, else the page it is sent from, as the router has it now. -->
-					<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
-				{:else if field.type === 'checkbox'}
-					{#if so_editing || !blindConsent(field)}
-					<div class="so-form__field">
-						<label class="so-form__option">
-							<input
-								class="so-form__toggle"
-								id={uid + '-' + i}
-								type="checkbox"
-								name={names[i]}
-								value="yes"
-								data-field={i}
-								data-draft-field={field.id ?? i}
-								required={field.required}
-								disabled={status === 'sending'}
-								aria-invalid={problems[i] ? 'true' : undefined}
-								aria-describedby={describedBy(field, i)}
-								oninput={(event) => edited(i, event)}
-							/>
-							{@render box(false)}<span class={['so-form__option-text', so_o?.label]}>{labelOf(field, i)}{@render required(field)}</span>
-						</label>
-						{@render setupFlag(field)}
-						{@render hint(field, i)}
-						{@render fieldError(i)}
-					</div>
-					{/if}
-				{:else}
-					<div class={['so-form__field', postcard && (i === message ? 'so-form__field--message' : 'so-form__field--line')]}>
-						<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{labelOf(field, i)}{@render required(field)}</label>
-						{@render control(field, i)}
-						{@render hint(field, i)}
-						{@render fieldError(i)}
-					</div>
-				{/if}
-			{/each}
-			<!-- The spam trap: hidden from people and their screen readers, filled in by bots. Web3Forms' is a checkbox, which
-			     is only sent when ticked. -->
-			<div class="so-form__trap so-visually-hidden" aria-hidden="true">
-				{#if provider === 'web3forms'}
-					<input class="so-form__bait" type="checkbox" name={honeypot} tabindex="-1" autocomplete="off" />
-				{:else}
-					<label>{text().formHoneypot} <input class="so-form__bait" type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
-				{/if}
-			</div>
-			{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
-			{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
-			<!-- While a message sends the button keeps its focus and says so; it cannot send again until the reply. -->
-			<div class="so-form__actions">
-				<!-- Both words share one cell, so the button keeps the wider one's size while it sends; only the one in force
-				     is read out. -->
-				<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked || waiting} aria-disabled={status === 'sending' ? 'true' : undefined}>
-					<span class={['so-form__send-label', status === 'sending' && 'so-form__send-label--off']} aria-hidden={status === 'sending' ? 'true' : undefined}>{String(submitLabel ?? '').trim() || text().formSubmit}</span>
-					<span class={['so-form__send-label', status !== 'sending' && 'so-form__send-label--off']} aria-hidden={status !== 'sending' ? 'true' : undefined}>{text().formSending}</span>
-				</button>
-			</div>
+			{#if postcard && message === 0}
+				<!-- The card's two sides: the message, and the sender's lines under the stamp. -->
+				<div class={['so-form__field', 'so-form__field--message', so_o?.messageSide]}>
+					{@render answer(fields[0], 0)}
+				</div>
+				<div class={['so-form__sender', so_o?.senderSide]}>
+					{@render whyNot()}
+					{#each fields as field, i (field.id)}{#if i > 0}{@render entry(field, i)}{/if}{/each}
+					{@render closing()}
+				</div>
+			{:else}
+				{@render whyNot()}
+				{#each fields as field, i (field.id)}{@render entry(field, i)}{/each}
+				{@render closing()}
+			{/if}
 		</form>
 		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
 		     yet or how sending goes, and an error. Empty, they show nothing. -->
@@ -726,6 +757,7 @@
 		align-items: start;
 	}
 	.so-form__intro {
+		--postcard-title-split: 7;
 		display: grid;
 		min-width: 0;
 	}
@@ -778,8 +810,15 @@
 		text-wrap: pretty;
 	}
 
+	.so-form__title,
+	.so-form__standfirst {
+		min-width: 0;
+	}
+
 	/* The form: one field under another, each label 8px over its field and fields 24px apart. */
 	.so-form__form {
+		--postcard-message-split: 7;
+		--postcard-stamp-scale: 100;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-lg);
@@ -1215,7 +1254,7 @@
 	}
 	.so-form__form:where(.so-form--postcard *) {
 		--so-form-field: var(--so-color-surface);
-		--form-stamp: 5.5rem;
+		--form-stamp: calc(5.5rem * var(--postcard-stamp-scale) / 100);
 		position: relative;
 		max-width: none;
 		margin-block-start: 0;
@@ -1304,6 +1343,13 @@
 		order: 2;
 		margin-block-start: 0;
 	}
+	/* The sender's side: its lines, the reason it cannot send yet and the button, as far apart as the form's fields. */
+	.so-form__sender {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: inherit;
+		min-width: 0;
+	}
 	/* With other fields before the message, or no message, they start below the stamp. */
 	.so-form__form:where(.so-form--postcard-below *) {
 		padding-block-start: calc(var(--form-stamp) * 1.25 + var(--so-space-2xl));
@@ -1322,20 +1368,22 @@
 		}
 		/* The title over the message, the standfirst over the sender's half. */
 		.so-form__intro:where(.so-form--postcard *) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--postcard-title-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: end;
 		}
 		.so-form__eyebrow:where(.so-form--postcard *) {
 			grid-column: 1 / -1;
 		}
-		.so-form__lead:where(.so-form--postcard *) {
+		.so-form__standfirst:where(.so-form--postcard *) {
 			grid-column: 2;
+		}
+		.so-form__lead:where(.so-form--postcard *) {
 			margin-block-start: 0;
 		}
 		.so-form__form:where(.so-form--postcard *) {
-			--form-stamp: 7rem;
-			--form-half: calc(100% * 7 / 12);
+			--form-stamp: calc(7rem * var(--postcard-stamp-scale) / 100);
+			--form-half: calc(100% * var(--postcard-message-split) / 12);
 			min-block-size: 30rem;
 			align-content: end;
 			row-gap: var(--so-space-md);
@@ -1375,6 +1423,23 @@
 			inline-size: calc(var(--form-half) - var(--so-space-xl) * 2);
 			display: flex;
 			flex-direction: column;
+		}
+		/* The message first: the card is two lanes, the message's share of twelve and the sender's, with their insets inside
+		   them, so the rule stands on the line between. The message fills its lane, however tall the card is. */
+		.so-form__form:where(.so-form--postcard *):where(:has(> .so-form__sender)) {
+			grid-template-columns: minmax(0, var(--form-half)) minmax(0, 1fr);
+			align-content: stretch;
+			padding: 0;
+		}
+		.so-form__field:where(.so-form__form:has(> .so-form__sender) > .so-form__field--message) {
+			position: static;
+			inline-size: auto;
+			padding: var(--so-space-xl);
+		}
+		.so-form__sender {
+			align-content: end;
+			padding: var(--so-space-xl);
+			padding-block-start: calc(var(--form-stamp) * 1.25 + var(--so-space-xl) + var(--so-space-lg));
 		}
 		.so-form__label:where(.so-form__field--message > *) {
 			min-block-size: 0;

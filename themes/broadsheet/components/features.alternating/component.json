@@ -247,7 +247,7 @@
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-row",
+									"id": "row",
 									"tag": "li",
 									"children": [
 										{
@@ -400,6 +400,14 @@
 		"copy": {
 			"nodeId": "copy",
 			"label": "Row content",
+			"list": "items",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Row",
 			"list": "items",
 			"styleControls": [
 				"rowGap"

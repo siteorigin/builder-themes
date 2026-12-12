@@ -95,6 +95,9 @@
 		display: flex;
 		flex-direction: column;
 		align-items: start;
+		/* A taller minimum height, set by the owner, centres the notice in it. */
+		justify-content: center;
+		row-gap: var(--so-space-md);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -117,11 +120,8 @@
 	 * headline `space.md` over the standfirst and the standfirst `space.xl` over the button, so the standfirst reads
 	 * with the headline above it rather than with the button; with no standfirst the button keeps `space.xl` under the
 	 * headline. */
-	.cta__aside:where(.cta__head + *) {
-		margin-block-start: var(--so-space-md);
-	}
-	.cta__aside:where(.cta__head + *):where(:not(:has(> .cta__lead))) {
-		margin-block-start: var(--so-space-xl);
+	.cta__panel:where(:not(:has(.cta__lead))) {
+		row-gap: var(--so-space-xl);
 	}
 
 	.cta__eyebrow {
@@ -239,6 +239,7 @@
 			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--cta-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
+			align-content: center;
 		}
 		.cta__head:where(.cta--layout-start *) {
 			grid-column: 1;
@@ -247,7 +248,6 @@
 		.cta__aside:where(.cta--layout-start *) {
 			grid-column: 2;
 			align-items: start;
-			margin-block-start: 0;
 		}
 		/* Without a headline the narrow column would stand alone at the start: it takes the full measure instead. */
 		.cta__aside:where(.cta--layout-start *):where(:only-child) {

@@ -540,7 +540,7 @@
 				{/if}
 				{#if pictured}
 					<figure class="so-form__figure">
-						<div class={['so-form__print', printed && 'so-form__print--inked']}><SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['so-form__image', so_o?.image]} /></div>
+						<div class={['so-form__print', printed && 'so-form__print--inked', so_o?.print]}><SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['so-form__image', so_o?.image]} /></div>
 						{#if has(imageCaption)}<figcaption data-so-text={so_text?.('imageCaption')} class={['so-form__caption', so_o?.imageCaption]}>{imageCaption}</figcaption>{/if}
 					</figure>
 				{/if}
@@ -644,7 +644,7 @@
 							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{labelOf(field, i)}{@render required(field)}{#if so_editing && unlabelled(field)}<span class="so-form__flag">Give this field a label: it is what the visitor is asked for.</span>{/if}</label>
 							{#if oneRow}
 								<!-- The problem sits right under the field, before the button when they stack and under both when they join. -->
-								<div class={['so-form__row', `so-form__row--send-${sendSize}`, field.type === 'email' && String(field.placeholder ?? '').trim() && !longExample(field) && 'so-form__row--example']}>
+								<div class={['so-form__row', `so-form__row--send-${sendSize}`, field.type === 'email' && String(field.placeholder ?? '').trim() && !longExample(field) && 'so-form__row--example', so_o?.fieldRow]}>
 									{@render exampleHint(field, i)}
 									{@render control(field, i)}
 									{@render fieldError(i)}
@@ -748,7 +748,10 @@
 	   edge, the form `space.xl` under the standfirst, at least as far as the standfirst sits under its heading, so the
 	   standfirst reads with the heading and the form as the next step (REVIEW.md D19). */
 	.so-form__inner {
+		--signup-copy-balance: 0;
 		display: grid;
+		/* Made taller, it keeps the sign-up on its middle. */
+		align-content: center;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
 		max-inline-size: var(--so-container-reading);
@@ -878,7 +881,7 @@
 	}
 	@container so-form (min-width: 58rem) {
 		.so-form__inner:where(.so-form--align-spread *) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * (6 + var(--signup-copy-balance)) / 12)) minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
 			column-gap: var(--so-grid-gutter);
 			max-inline-size: none;
@@ -922,11 +925,11 @@
 	/* Wide, the letter and its field take the larger share, on the reading measure, so the heading stacks beside them. */
 	@container so-form (min-width: 68rem) {
 		.so-form__inner:where(.so-form--align-spread *) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * (5 + var(--signup-copy-balance)) / 12)) minmax(0, 1fr);
 		}
 		/* Signed, the letter and the field have half the page each. */
 		.so-form__inner:where(.so-form--align-spread *):where(:has(.so-form__signature)) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * (6 + var(--signup-copy-balance)) / 12)) minmax(0, 1fr);
 		}
 		.so-form__lead:where(.so-form--align-spread *),
 		.so-form__body:where(.so-form--align-spread *) {
@@ -944,7 +947,9 @@
 		margin-block: var(--so-space-lg);
 	}
 	.so-form__print {
+		--signup-print-bleed: 0;
 		position: relative;
+		max-inline-size: 100%;
 		overflow: hidden;
 	}
 	:where(.so-form__print) :global(.so-form__image) {
@@ -1025,7 +1030,7 @@
 	 * section's own edge where the section keeps that much space, so a plant grows out of it. The writer signs the picture, in its end corner, as a print is signed. */
 	@container so-form (min-width: 58rem) {
 		.so-form__inner:where(.so-form--align-spread.so-form--pictured *) {
-			grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * (6 + var(--signup-copy-balance)) / 11)) minmax(0, 1fr);
 			grid-template-rows: auto auto 1fr auto;
 			align-items: start;
 			row-gap: 0;
@@ -1056,7 +1061,8 @@
 		.so-form__print:where(.so-form--align-spread *) {
 			position: absolute;
 			inset-block-end: 0;
-			inset-inline-end: calc(-1 * var(--so-space-lg));
+			inset-inline-end: calc(-1 * var(--so-space-lg) - var(--signup-print-bleed) * 1rem);
+			max-inline-size: none;
 			inline-size: min(100cqi + var(--so-space-2xl) + var(--so-space-lg), 100cqb + var(--so-space-md));
 		}
 		.so-form__caption:where(.so-form--align-spread *) {
@@ -1074,7 +1080,7 @@
 	}
 	@container so-form (min-width: 68rem) {
 		.so-form__inner:where(.so-form--align-spread.so-form--pictured *) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * (5 + var(--signup-copy-balance)) / 11)) minmax(0, 1fr);
 		}
 	}
 	/* Beside its picture the promise is one line over the field. */

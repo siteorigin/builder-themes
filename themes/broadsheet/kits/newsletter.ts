@@ -156,7 +156,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
         // the one dark block in it. The sheet runs off the band's edge, as a letter runs on.
         b.place('layout.split', {}, {
           variant: { tone: 'inverse' },
-          overrides: { root: { base: { paddingBlockEnd: '0' } }, container: { base: { 'var:primaryShare': 5, align: 'start', width: 'fill' } }, secondary: { base: { width: 'fill', maxWidth: 'none' } } },
+          overrides: { root: { base: { paddingBlockEnd: '0' } }, container: { base: { 'var:primaryShare': 5, align: 'start', width: 'fill' } } },
           slots: {
             primary: [
               b.text('sponsor-label', 'p', 'Sponsor', { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.accent') } }),

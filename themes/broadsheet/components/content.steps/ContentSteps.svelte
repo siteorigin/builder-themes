@@ -226,8 +226,9 @@
 	 * by a column rule (REVIEW.md D11). */
 	@media (min-width: 768px) {
 		.steps__intro:where(.steps--layout-default *) {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		.steps__lead:where(.steps--layout-default *) {

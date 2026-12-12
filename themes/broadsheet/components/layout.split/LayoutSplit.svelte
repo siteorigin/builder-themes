@@ -133,8 +133,7 @@
 	 * From 42rem of room (a tablet's page, or a slot as wide) the columns stand side by side in their proportions,
 	 * mirrored for the other side. The wider column is the article measure wide and the other its share of that, and the
 	 * grid is only as wide as the two columns and the gap between them, so the article never runs past its measure.
-	 * Primary's track is its share of twelve of what the gap leaves (a percentage of the grid, which takes its width from
-	 * the two columns first) and Secondary takes the rest, so where the room is narrower the columns give way together,
+	 * Primary's track is its share of twelve of what the gap leaves of the grid's width and Secondary takes the rest, so where the room is narrower the columns give way together,
 	 * in their proportions. What the page has left over collects after Secondary, as a page's outer margin does.
 	 */
 	@container split (min-width: 42rem) {
@@ -142,18 +141,14 @@
 			--split-pn: var(--split-share);
 			--split-sn: calc(12 - var(--split-share));
 			--split-wide: max(var(--split-pn), var(--split-sn));
-			inline-size: fit-content;
-			max-inline-size: 100%;
+			inline-size: min(100%, calc(var(--split-measure) * 12 / var(--split-wide) + var(--split-gap)));
 			grid-template-columns: minmax(0, calc((100% - var(--split-gap)) * var(--split-share) / 12)) minmax(0, 1fr);
 		}
-		/* Each column asks for its share of the measure, which sets the grid's width; it never runs past its track. */
-		.split__primary {
-			inline-size: calc(var(--split-measure) * var(--split-pn) / var(--split-wide));
-			max-inline-size: 100%;
-		}
+		/* Each column fills its track, so the line between them is where the share says, also where the author gives the
+		   Columns the whole width. */
+		.split__primary,
 		.split__secondary {
-			inline-size: calc(var(--split-measure) * var(--split-sn) / var(--split-wide));
-			max-inline-size: 100%;
+			max-width: none;
 		}
 		.split__primary {
 			grid-column: 1;

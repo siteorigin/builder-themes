@@ -422,7 +422,33 @@
 			"label": "Issue list",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"variables": {
+				"coverWidth": {
+					"css": "--issues-row-cover",
+					"kind": "number",
+					"label": "Archive cover width",
+					"description": "In Rows, how wide each cover stands beside its issue, in rems, from tablet up.",
+					"min": 10,
+					"max": 20,
+					"step": 1,
+					"default": 16,
+					"presets": [
+						{
+							"value": 12,
+							"label": "Small"
+						},
+						{
+							"value": 16,
+							"label": "Original"
+						},
+						{
+							"value": 18,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"issue": {
 			"nodeId": "issue",
@@ -434,6 +460,44 @@
 				"paddingInline"
 			],
 			"list": "items"
+		},
+		"currentIssue": {
+			"nodeId": "currentIssue",
+			"label": "Current issue",
+			"variables": {
+				"coverShare": {
+					"css": "--issues-cover-split",
+					"kind": "number",
+					"label": "Cover width",
+					"description": "How many of twelve parts of the width the cover takes beside the contents, where one issue stands alone; the contents take the rest.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Narrow cover"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"currentCover": {
+			"nodeId": "currentCover",
+			"label": "Current cover"
+		},
+		"currentStory": {
+			"nodeId": "currentStory",
+			"label": "Current issue’s contents"
 		},
 		"issueCover": {
 			"nodeId": "issueCover",
@@ -598,6 +662,20 @@
 					}
 				]
 			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Cover and contents",
+			"part": "currentIssue",
+			"variable": "coverShare",
+			"between": [
+				"currentCover",
+				"currentStory"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	]
 }

@@ -700,5 +700,209 @@
 			"layout": "postcard",
 			"tone": "inverse"
 		}
+	},
+	"postcard-least": {
+		"props": {
+			"eyebrow": "Letters",
+			"heading": "Write back to any essay",
+			"lead": "Agree, disagree or tell us what we missed. Say which essay you are answering.",
+			"submitLabel": "Send the letter",
+			"fields": [
+				{
+					"label": "Dear editors,",
+					"name": "letter",
+					"type": "textarea",
+					"required": true,
+					"placeholder": "",
+					"options": []
+				},
+				{
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": "",
+					"options": []
+				},
+				{
+					"label": "Town",
+					"name": "town",
+					"type": "text",
+					"required": false,
+					"placeholder": "",
+					"options": []
+				},
+				{
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"options": []
+				}
+			],
+			"endpoint": "",
+			"accessKey": ""
+		},
+		"variants": {
+			"layout": "postcard",
+			"tone": "default"
+		},
+		"overrides": {
+			"form": {
+				"base": {
+					"var:messageShare": 5,
+					"var:stampScale": 75
+				}
+			},
+			"intro": {
+				"base": {
+					"var:titleShare": 5
+				}
+			}
+		}
+	},
+	"postcard-most": {
+		"props": {
+			"eyebrow": "Letters",
+			"heading": "Write to the editors about anything you read in the Review",
+			"lead": "Agree, disagree or tell us what we missed. Say which essay you are answering.",
+			"submitLabel": "Send the letter",
+			"fields": [
+				{
+					"label": "Dear editors,",
+					"name": "letter",
+					"type": "textarea",
+					"required": true,
+					"placeholder": "",
+					"options": []
+				},
+				{
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": "",
+					"options": []
+				},
+				{
+					"label": "Town",
+					"name": "town",
+					"type": "text",
+					"required": false,
+					"placeholder": "",
+					"options": []
+				},
+				{
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"options": []
+				}
+			],
+			"endpoint": "",
+			"accessKey": ""
+		},
+		"variants": {
+			"layout": "postcard",
+			"tone": "default"
+		},
+		"overrides": {
+			"form": {
+				"base": {
+					"var:messageShare": 8,
+					"var:stampScale": 150
+				}
+			},
+			"intro": {
+				"base": {
+					"var:titleShare": 8
+				}
+			}
+		}
+	},
+	"postcard-sized": {
+		"props": {
+			"eyebrow": "Letters",
+			"heading": "Write back to any essay",
+			"lead": "Agree, disagree or tell us what we missed. Say which essay you are answering.",
+			"submitLabel": "Send the letter",
+			"fields": [
+				{
+					"label": "Dear editors,",
+					"name": "letter",
+					"type": "textarea",
+					"required": true,
+					"placeholder": "",
+					"options": []
+				},
+				{
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": "",
+					"options": []
+				},
+				{
+					"label": "Town",
+					"name": "town",
+					"type": "text",
+					"required": false,
+					"placeholder": "",
+					"options": []
+				},
+				{
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"options": []
+				}
+			],
+			"endpoint": "",
+			"accessKey": ""
+		},
+		"variants": {
+			"layout": "postcard",
+			"tone": "default"
+		},
+		"overrides": {
+			"form": {
+				"base": {
+					"minHeight": "44rem",
+					"rowGap": "2.5rem"
+				}
+			},
+			"field": {
+				"base": {
+					"minHeight": "4rem"
+				}
+			},
+			"messageSide": {
+				"base": {
+					"paddingBlock": "4rem",
+					"paddingInline": "4rem"
+				}
+			},
+			"senderSide": {
+				"base": {
+					"paddingInline": "1rem"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			}
+		}
 	}
 }

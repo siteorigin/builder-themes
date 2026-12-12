@@ -70,7 +70,7 @@
 				{#if has(items)}
 					<dl class={['stats__grid', so_o?.grid]}>
 						{#each items as item (item.id)}
-							<div class="stats__figure">
+							<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
 								<dt class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>
 									{#if has(item.link)}
 										<SoLink link={item.link} appearance="plain" class="stats__link"><span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span><span class="stats__tail" aria-hidden="true">&#8288;<SoIcon name="arrow-right" class="stats__arrow" /></span></SoLink>
@@ -87,7 +87,7 @@
 						{/each}
 					</dl>
 				{/if}
-				{#if has(note)}<p data-so-text={so_text?.('note')} class="stats__note">{note}</p>{/if}
+				{#if has(note)}<p data-so-text={so_text?.('note')} class={['stats__note', so_o?.note]}>{note}</p>{/if}
 			</div>
 		{/if}
 	</div>
@@ -166,6 +166,7 @@
 
 	/* One entry under another on a phone, parted by space. */
 	.stats__grid {
+		--stats-index-share: 5; /* How many of twelve parts of the row a figure takes beside its sentence in the index. */
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
@@ -325,7 +326,7 @@
 	}
 	@media (min-width: 768px) {
 		.stats__figure:where(.stats--layout-index *) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--stats-index-share) / 12)) minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
 			gap: 0 var(--so-grid-gutter);
 		}
@@ -351,8 +352,9 @@
 			row-gap: var(--so-space-2xl);
 		}
 		.stats__intro:where(.stats--across *) {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		.stats__grid:where(.stats--across *) {

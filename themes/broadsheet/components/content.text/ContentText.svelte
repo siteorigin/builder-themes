@@ -31,15 +31,17 @@
 	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, `text--initial-${variant_initial}`, (has(eyebrow) || has(heading)) && 'text--opening', (variant_initial === 'large' || (variant_initial === 'default' && (has(eyebrow) || has(heading)))) && 'text--initial', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow) || has(heading)}
-		<div class="text__head">
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['text__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-		</div>
-	{/if}
-	{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} />{/if}
+	<div class={['text__inner', so_o?.container]}>
+		{#if has(eyebrow) || has(heading)}
+			<div class="text__head">
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['text__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+			</div>
+		{/if}
+		{#if has(body)}<div class="text__column"><SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} /></div>{/if}
+	</div>
 </section>
 
 <style>
@@ -61,6 +63,12 @@
 	.text:where(.text--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* The heading and the text. The heading's width is how many of twelve parts it takes beside the text, from desktop
+	   up: at its default the text has the article's measure whole, and each step gives a twelfth to one or the other. */
+	.text__inner {
+		--text-split: 4;
 	}
 
 	/* The opening to the text is the item tier, space.2xl, at every width. */
@@ -187,6 +195,9 @@
 			margin-inline: auto;
 			text-align: center;
 		}
+		.text__heading {
+			margin-inline: auto;
+		}
 		/* A byline alone belongs to the text under it, so it takes the text's start edge. */
 		.text__head:where(:not(:has(> .text__heading))) {
 			text-align: start;
@@ -198,17 +209,21 @@
 	/* Heading beside text, from desktop: the opening takes all the room beside the article's column, at least 20rem,
 	 * on its own start edge, so a headline keeps its lines. Text with no opening stays on the axis. */
 	@media (min-width: 1024px) {
-		.text:where(.text--layout-default.text--opening) {
+		.text__inner:where(.text--layout-default.text--opening > *) {
 			display: grid;
-			grid-template-columns: minmax(20rem, 1fr) minmax(0, var(--text-measure));
+			grid-template-columns: minmax(20rem, 1fr) minmax(0, calc(var(--text-measure) + (4 - var(--text-split)) * 100% / 12));
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
 		/* The column rule between the headline and its text, a seventh of the gutter nearer the headline (REVIEW.md D44). */
-		:where(.text--layout-default.text--opening) :global(.text__body) {
+		.text__column:where(.text--layout-default.text--opening *) {
 			position: relative;
 		}
-		:where(.text--layout-default.text--opening) :global(.text__body)::before {
+		/* Beside its heading the text fills the column the heading's width leaves it. */
+		:where(.text--layout-default.text--opening) :global(.text__body) {
+			max-width: none;
+		}
+		.text__column:where(.text--layout-default.text--opening *)::before {
 			content: '';
 			position: absolute;
 			inset-block: 0;
@@ -219,6 +234,9 @@
 			max-width: none;
 			margin: 0;
 			text-align: start;
+		}
+		:where(.text--layout-default) .text__heading {
+			margin-inline: 0;
 		}
 	}
 </style>

@@ -167,5 +167,176 @@
 			"heading": "From the winter issue",
 			"lead": "A selection from the winter issue, led by its opening essay."
 		}
+	},
+	"pictured": {
+		"props": {
+			"featured": {
+				"title": "The long way back to the library",
+				"description": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
+				"image": {
+					"assetId": "@media:issue-14",
+					"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+				},
+				"linkLabel": "Read the essay",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/library"
+				}
+			}
+		}
+	},
+	"pictured-end": {
+		"props": {
+			"featured": {
+				"title": "The long way back to the library",
+				"description": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
+				"image": {
+					"assetId": "@media:issue-14",
+					"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+				},
+				"linkLabel": "Read the essay",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/library"
+				}
+			}
+		},
+		"variants": {
+			"layout": "featured-end"
+		}
+	},
+	"split-least": {
+		"props": {
+			"featured": {
+				"title": "The long way back to the library",
+				"description": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
+				"image": {
+					"assetId": "@media:issue-14",
+					"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+				},
+				"linkLabel": "Read the essay",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/library"
+				}
+			}
+		},
+		"overrides": {
+			"featured": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"featured": {
+				"title": "The long way back to the library",
+				"description": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
+				"image": {
+					"assetId": "@media:issue-14",
+					"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+				},
+				"linkLabel": "Read the essay",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/library"
+				}
+			}
+		},
+		"overrides": {
+			"featured": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"split-least-end": {
+		"props": {
+			"featured": {
+				"title": "The long way back to the library",
+				"description": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
+				"image": {
+					"assetId": "@media:issue-14",
+					"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+				},
+				"linkLabel": "Read the essay",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/library"
+				}
+			}
+		},
+		"variants": {
+			"layout": "featured-end"
+		},
+		"overrides": {
+			"featured": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"split-most-end": {
+		"props": {
+			"featured": {
+				"title": "The long way back to the library",
+				"description": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
+				"image": {
+					"assetId": "@media:issue-14",
+					"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+				},
+				"linkLabel": "Read the essay",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/library"
+				}
+			}
+		},
+		"variants": {
+			"layout": "featured-end"
+		},
+		"overrides": {
+			"featured": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"sized": {
+		"props": {
+			"featured": {
+				"title": "The long way back to the library",
+				"description": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
+				"image": {
+					"assetId": "@media:issue-14",
+					"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+				},
+				"linkLabel": "Read the essay",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/library"
+				}
+			}
+		},
+		"overrides": {
+			"featuredImage": {
+				"base": {
+					"aspectRatio": "1 / 1",
+					"marginBlockStart": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"featuredLead": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
 	}
 }

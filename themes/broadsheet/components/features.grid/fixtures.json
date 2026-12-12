@@ -182,5 +182,108 @@
 				}
 			}
 		}
+	},
+	"logos": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "Crossings"
+					},
+					"title": "Crossings",
+					"description": "A sentence about this one, and who it is for.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "Departures"
+					},
+					"title": "Departures",
+					"description": "A sentence about this one, and who it is for.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "Common ground"
+					},
+					"title": "Common ground",
+					"description": "A sentence about this one, and who it is for.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"sized": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "Crossings"
+					},
+					"title": "Crossings",
+					"description": "A sentence about this one, and who it is for.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "Departures"
+					},
+					"title": "Departures",
+					"description": "A sentence about this one, and who it is for.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "Common ground"
+					},
+					"title": "Common ground",
+					"description": "A sentence about this one, and who it is for.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"cardLogo": {
+				"base": {
+					"height": "5rem"
+				}
+			}
+		}
 	}
 }

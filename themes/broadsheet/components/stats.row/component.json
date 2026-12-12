@@ -373,7 +373,33 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"valueShare": {
+					"css": "--stats-index-share",
+					"kind": "number",
+					"label": "Figure width",
+					"description": "How many of twelve parts of each row the figure takes beside its sentence in Index of figures, from tablet up; the sentence takes the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide sentence"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"value": {
 			"nodeId": "value",
@@ -404,6 +430,23 @@
 		"lead": {
 			"nodeId": "lead",
 			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Figure and its words",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
 			"styleControls": [
 				"textStyle",
 				"color",

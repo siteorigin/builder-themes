@@ -45,7 +45,6 @@
 		const wrap = button.style.whiteSpace;
 		button.style.whiteSpace = 'nowrap';
 		const over = button.scrollWidth > button.clientWidth + 0.5;
-		button.style.whiteSpace = wrap;
 		if (over) buy.setAttribute('data-stacked', '');
 	}
 	$effect(() => {
@@ -82,7 +81,7 @@
 
 <div bind:this={root} class={['product-purchase', !showQuantity && 'product-purchase--no-quantity', so_o?.root, className]} id={so_id}>
 	{#if shop}
-		<ShopPurchase {showQuantity} quantityLabel={has(quantityLabel) ? quantityLabel : ''} buttonLabel={has(buttonLabel) ? buttonLabel : ''} quantityClass={so_o?.quantity} buttonClass={so_o?.button} stockClass={so_o?.stock} />
+		<ShopPurchase {showQuantity} quantityLabel={has(quantityLabel) ? quantityLabel : ''} buttonLabel={has(buttonLabel) ? buttonLabel : ''} rootClass={so_o?.order} quantityClass={so_o?.quantity} buttonClass={so_o?.button} stockClass={so_o?.stock} />
 	{:else}
 		<ShopHint needs="Product details" />
 	{/if}
@@ -95,7 +94,8 @@
 	 */
 	.product-purchase {
 		container: product-purchase / inline-size;
-		inline-size: min(100%, 26rem);
+		inline-size: 100%;
+		max-inline-size: 26rem;
 		min-width: 0;
 		gap: var(--so-space-sm) var(--so-space-md);
 	}

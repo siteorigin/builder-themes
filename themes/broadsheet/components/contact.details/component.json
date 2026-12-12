@@ -289,7 +289,8 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"rowGap"
 			],
 			"variables": {
 				"introShare": {
@@ -335,7 +336,33 @@
 				"columns",
 				"gridAutoFlow",
 				"gridAutoRows"
-			]
+			],
+			"variables": {
+				"labelShare": {
+					"css": "--contact-line-split",
+					"kind": "number",
+					"label": "Label width",
+					"description": "In Large addresses, how many of twelve parts of the width the names take beside the addresses, from tablet up.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Narrow label"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"method": {
 			"nodeId": "method",

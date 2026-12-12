@@ -188,5 +188,31 @@
 				}
 			}
 		}
+	},
+	"own-spacing": {
+		"overrides": {
+			"title": {
+				"base": {
+					"maxWidth": "8em"
+				}
+			},
+			"description": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			},
+			"order": {
+				"base": {
+					"columnGap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"thumbnail": {
+				"base": {
+					"minHeight": "120px"
+				}
+			}
+		}
 	}
 }

@@ -245,7 +245,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"ratesShare": {
+					"css": "--menu-rates-split",
+					"kind": "number",
+					"label": "Rates width",
+					"description": "How many of twelve parts of the width the rates take beside the closing note in a menu without categories, from desktop up; the note takes the rest.",
+					"min": 8,
+					"max": 10,
+					"step": 1,
+					"default": 9,
+					"presets": [
+						{
+							"value": 8,
+							"label": "Wide note"
+						},
+						{
+							"value": 9,
+							"label": "Original"
+						},
+						{
+							"value": 10,
+							"label": "Wide rates"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -263,8 +289,44 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"groups": {
+			"nodeId": "groups",
+			"label": "Categories and rates",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"items": {
+			"nodeId": "items",
+			"label": "Item list",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"terms": {
+			"nodeId": "terms",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Rates and note",
+			"part": "container",
+			"variable": "ratesShare",
+			"between": [
+				"groups",
+				"terms"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

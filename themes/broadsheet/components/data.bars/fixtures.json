@@ -117,7 +117,101 @@
 			],
 			"note": "Median monthly asking rent, January 2026, by distance from the container terminal."
 		},
-		"variant": {
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"figure-least": {
+		"props": {
+			"heading": "What a one-bedroom apartment rents for",
+			"chiefLabel": "a month, under half a mile from the port",
+			"items": [
+				{
+					"id": "a",
+					"label": "Under half a mile from the port",
+					"value": 1860,
+					"display": "$1,860",
+					"highlight": true
+				},
+				{
+					"id": "b",
+					"label": "Half a mile to a mile",
+					"value": 1720,
+					"display": "$1,720",
+					"highlight": false
+				},
+				{
+					"id": "c",
+					"label": "One to two miles",
+					"value": 1610,
+					"display": "$1,610",
+					"highlight": false
+				},
+				{
+					"id": "d",
+					"label": "The rest of the city",
+					"value": 1580,
+					"display": "$1,580",
+					"highlight": false
+				}
+			],
+			"note": "Median monthly asking rent, January 2026, by distance from the container terminal."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:figureShare": 4
+				}
+			}
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"figure-most": {
+		"props": {
+			"heading": "What a one-bedroom apartment rents for",
+			"chiefLabel": "a month, under half a mile from the port",
+			"items": [
+				{
+					"id": "a",
+					"label": "Under half a mile from the port",
+					"value": 1860,
+					"display": "$1,860",
+					"highlight": true
+				},
+				{
+					"id": "b",
+					"label": "Half a mile to a mile",
+					"value": 1720,
+					"display": "$1,720",
+					"highlight": false
+				},
+				{
+					"id": "c",
+					"label": "One to two miles",
+					"value": 1610,
+					"display": "$1,610",
+					"highlight": false
+				},
+				{
+					"id": "d",
+					"label": "The rest of the city",
+					"value": 1580,
+					"display": "$1,580",
+					"highlight": false
+				}
+			],
+			"note": "Median monthly asking rent, January 2026, by distance from the container terminal."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:figureShare": 7
+				}
+			}
+		},
+		"variants": {
 			"layout": "lead"
 		}
 	}

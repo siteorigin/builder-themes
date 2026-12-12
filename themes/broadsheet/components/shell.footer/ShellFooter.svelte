@@ -70,18 +70,18 @@
 </script>
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
-	<div class="footer__inner">
+	<div class={['footer__inner', so_o?.container]}>
 		{#if oneRow}
 			{@render name()}
 		{:else}
-			<div class="footer__lead">
+			<div class={['footer__lead', so_o?.lead]}>
 				{@render name()}
-				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 				{@render socialLinks()}
 			</div>
 		{/if}
 		{#if columns.length || (contactShown.length && !oneRow)}
-			<div class="footer__columns">
+			<div class={['footer__columns', !oneRow && so_o?.columns]}>
 				{#each columns as column (column.key)}
 					<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
 						{#if has(column.heading) && !oneRow}
@@ -164,6 +164,8 @@
 		 * ends on the small print's own strip under the hairline, with `space.xl` above and below its words, so the
 		 * copyright sits in the middle of its strip rather than floating over a second section edge (REVIEW.md D3). */
 		padding-block: var(--so-space-section) var(--so-space-xl);
+		/* Made taller, it keeps the colophon on its middle. */
+		align-content: center;
 		/* One row for the index, the social marks and the small print, at every width: 44 px from one link to the next,
 		 * which is also its touch target (REVIEW.md D3). */
 		--footer-row: 44px;
@@ -184,6 +186,7 @@
 
 	/* The colophon: the name and tagline, the index, then the small print. */
 	.footer__inner {
+		--footer-brand-split: 1; /* How many of desktop's four tracks the name and tagline take beside the index. */
 		--footer-rule: 1px solid color-mix(in srgb, currentColor 24%, transparent);
 		container-type: inline-size;
 		display: grid;
@@ -405,11 +408,12 @@
 			grid-column: 1 / -1;
 		}
 		.footer__lead:where(:not(.footer--layout-minimal *)) {
-			grid-column: 1;
+			grid-column: 1 / span var(--footer-brand-split);
 			padding-block-end: 0;
 		}
 		.footer__columns:where(.footer__lead + *) {
-			grid-column: 2 / -1;
+			grid-column: calc(var(--footer-brand-split) + 1) / -1;
+			grid-template-columns: subgrid;
 		}
 		:where(.footer__list) :global(.footer__link) {
 			overflow-wrap: break-word;

@@ -434,14 +434,14 @@
 
 <header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', sticky && revealed && 'so-header--revealed', sticky && pinned && 'so-header--pinned', cramped && 'so-header--cramped', live && 'so-header--live', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
-		<p class="so-header__notice">
+		<p class={['so-header__notice', so_o?.notice]}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
 			{#if noticeLinked}
 				<SoLink data-so-text={so_text?.('noticeLabel')} link={noticeLink} data-siteorigin-event={noticeLink.event} onclick={chose} class="so-header__notice-link">{noticeLabel}</SoLink>
 			{/if}
 		</p>
 	{/if}
-	<div class="so-header__inner">
+	<div class={['so-header__inner', so_o?.container]}>
 		<!-- The nameplate's start side: search as a magnifier, named "Search" for screen readers, and one utility link. -->
 		{#if searchRoute || startShown}
 			<div class="so-header__start">
@@ -458,13 +458,13 @@
 		{/if}
 		<!-- Without a visible name or a logo's own words, the link is still named for screen readers. -->
 		<a
-			class={['so-header__brand', `so-header__brand--${logoSize}`]}
+			class={['so-header__brand', `so-header__brand--${logoSize}`, so_o?.nameplate]}
 			href={resolve(home())}
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
-			<span class="so-header__plate">
-				{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
+			<span class={['so-header__plate', so_o?.logo && 'so-header__plate--set']}>
+				{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
 				{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>
 				{:else if !logo?.src}<span class={['so-header__name', so_o?.brand]} aria-hidden="true">{text().home}</span>{/if}
 			</span>
@@ -496,7 +496,7 @@
 			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
 				<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
 				{#if groups.length}
-					<ul class="so-header__list">
+					<ul class={['so-header__list', so_o?.navigation]}>
 						{#each groups as { item, children } (item.id)}
 							{#if children.length}
 								<!-- A link with others under it keeps going to its own page; the button beside it shows and hides them. -->
@@ -663,8 +663,11 @@
 			align-items: center;
 			gap: var(--so-space-xs);
 			padding-block: var(--so-space-xs);
+			/* With less padding than this the strip still holds the link's whole target. */
+			min-height: 44px;
 		}
 		:where(.so-header__notice) :global(.so-header__notice-link) {
+			position: relative;
 			display: inline-flex;
 			align-items: center;
 			min-height: 44px;
@@ -750,6 +753,11 @@
 	:where(.so-header__brand--large) :global(.so-header__logo) {
 		height: 56px;
 		width: auto;
+	}
+
+	/* A logo set to a height of its own keeps its shape where the row is too narrow for it. */
+	:where(.so-header__plate--set) :global(.so-header__logo) {
+		object-fit: contain;
 	}
 
 	/* The nameplate's two sides, each centred on the nameplate's height: search and a utility link at the start, a
@@ -1023,6 +1031,18 @@
 		:where(.so-header__end) :global(.so-header__cta) {
 			padding-inline: 0.5em;
 			letter-spacing: var(--so-text-small-tracking);
+		}
+	}
+
+	/* On a phone a logo set to a height of its own gives way, in its own shape, before the name beside it breaks inside
+	 * a word or runs under the action. */
+	@media (max-width: 767.98px) {
+		:where(.so-header__plate--set) :global(.so-header__logo) {
+			min-width: 0;
+		}
+		.so-header__name:where(.so-header__plate--set *) {
+			min-width: min-content;
+			overflow-wrap: break-word;
 		}
 	}
 

@@ -639,7 +639,9 @@ describe("Broadsheet's article", () => {
     expect(manifest.variantAxes.layout.default).toBe('stacked');
     const source = readFileSync(`${folder}/ContentText.svelte`, 'utf8');
     expect(source).toContain("variant_layout = 'stacked'");
-    expect(source).toContain('grid-template-columns: minmax(20rem, 1fr) minmax(0, var(--text-measure));');
+    // At its default the heading's width leaves the text its whole measure.
+    expect(source).toContain('--text-split: 4;');
+    expect(source).toContain('grid-template-columns: minmax(20rem, 1fr) minmax(0, calc(var(--text-measure) + (4 - var(--text-split)) * 100% / 12));');
     expect(manifest.properties.body.default.map((block: { type: string }) => block.type)).not.toContain('blockquote');
   });
   it.each(['kits/review.ts', 'kits/institute.ts', 'kits/newsletter.ts', 'patterns/index.ts', 'layouts/index.ts'])('indents no aside as a quote in %s (REVIEW.md D37)', (file) => {
@@ -710,7 +712,8 @@ describe("Broadsheet's staff box", () => {
     expect(source).not.toContain('padding-inline-end');
   });
   it('shows a portrait at 160 px on a wide screen and 96 below (REVIEW.md D43)', () => {
-    expect(source.match(/grid-template-columns: \d+rem/g)).toEqual(['grid-template-columns: 6rem', 'grid-template-columns: 10rem']);
+    expect(source).toContain('--team-portrait-scale: 100;');
+    expect(source.match(/grid-template-columns: calc\(\d+rem \* var\(--team-portrait-scale\) \/ 100\)/g)).toEqual(['6rem', '10rem'].map((width) => `grid-template-columns: calc(${width} * var(--team-portrait-scale) / 100)`));
   });
 });
 
@@ -739,7 +742,7 @@ describe("Broadsheet's plans", () => {
       expect(tracks).toMatch(/^(minmax\(0, (1fr|var\(--so-container-reading\))\)|repeat\([234], minmax\(0, 1fr\)\))$/);
     }
     expect(source).toMatch(new RegExp(`\\.${block}__body \\{\\s*grid-row: 2 / span 2;\\s*grid-template-rows: subgrid;`));
-    expect(source).toMatch(new RegExp(`\\.${block}__intro \\{\\s*display: grid;\\s*justify-items: center;\\s*text-align: center;`));
+    expect(source).toMatch(new RegExp(`\\.${block}__intro \\{\\s*display: flex;\\s*flex-direction: column;\\s*align-items: center;\\s*text-align: center;`));
   });
   it.each([['pricing.plans', 'PricingPlans'], ['pricing.toggle', 'PricingToggle']])('can stand in thin frames with no tint or shadow in %s (REVIEW.md D47)', (id, name) => {
     const { layout } = JSON.parse(readFileSync(`themes/broadsheet/components/${id}/component.json`, 'utf8')).variantAxes;
@@ -764,7 +767,7 @@ describe("Broadsheet's comparison", () => {
     expect(tablet).toMatch(/\.compare__feature,\s*\.compare__cell \{\s*border-block-end: var\(--compare-rule\);/);
   });
   it('centres its opening from tablet (REVIEW.md D48)', () => {
-    expect(rule(tablet, '.compare__intro')).toMatch(/justify-items: center;\s*text-align: center;/);
+    expect(rule(tablet, '.compare__intro')).toMatch(/align-items: center;\s*text-align: center;/);
   });
   it('sets its small print under the last line, beside the buttons (REVIEW.md D48)', () => {
     expect(source.slice(source.indexOf('<tr class="compare__actions"')).split('</td>')[0]).toContain('class="compare__note"');
@@ -875,7 +878,8 @@ describe("Broadsheet's front page", () => {
 describe("Broadsheet's lead story", () => {
   it('fits a story set in type to its words, so its column rule stands between the words and the note (REVIEW.md D44, D61)', () => {
     const style = readFileSync('themes/broadsheet/components/blog.featured/BlogFeatured.svelte', 'utf8').split('<style>')[1];
-    expect(style).toMatch(/\.featured__inner:where\(\.featured--type \*\) \{\s*grid-template-columns: fit-content\(calc\(var\(--so-container-reading\) \* 1\.2\)\) minmax\(16rem, 1fr\);/);
+    expect(style).toContain('--featured-story-measure: 100;');
+    expect(style).toMatch(/\.featured__inner:where\(\.featured--type \*\) \{\s*grid-template-columns: fit-content\(calc\(var\(--so-container-reading\) \* 1\.2 \* var\(--featured-story-measure\) \/ 100\)\) minmax\(16rem, 1fr\);/);
     expect(style).toMatch(/\.featured__inner:where\(\.featured--type \*\) \{\s*grid-template-columns: fit-content\(/);
   });
 });

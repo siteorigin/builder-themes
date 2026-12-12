@@ -63,7 +63,7 @@
 						{/if}
 						<div class="features__mark">
 							{#if has(item.image) && !wide(item.image)}
-								<SoImage image={item.image} sizes="auto, 4rem" class="features__logo" />
+								<SoImage image={item.image} sizes="auto, 4rem" class={['features__logo', so_o?.cardLogo, so_oi?.[item.id]?.cardLogo]} />
 							{/if}
 						</div>
 						<div class="features__copy">
@@ -252,8 +252,9 @@
 		/* The opening stands on the masthead's axis over the columns, as every section front does from tablet width (the
 		 * pinned layout keeps its start rail). */
 		.features__intro:where(:not(.features--layout-sticky-split *)) {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		.features__grid {

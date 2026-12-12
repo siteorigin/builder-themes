@@ -67,12 +67,12 @@
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
 >
-	<div class="featured__inner">
+	<div class={['featured__inner', so_o?.spread]}>
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured__issue">{eyebrow}</p>{/if}
 		{#each entries as item (item.id)}
 			<article class={['featured__card', has(item.image) && 'featured__card--pictured', so_o?.card]}>
 				{#if has(item.image)}
-					<div class="featured__media">
+					<div class={['featured__media', so_o?.pictureColumn]}>
 						<SoImage
 							image={item.image}
 							sizes={variant_layout === 'image-left' ? '(min-width: 1024px) 400px, (min-width: 768px) 40vw, 100vw' : '(min-width: 1024px) 800px, 100vw'}
@@ -99,11 +99,11 @@
 			</article>
 		{/each}
 		{#if hasNote}
-			<div class="featured__note">
+			<div class={['featured__note', entries.length > 0 && pictured && so_o?.editorialRail]}>
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={noteLevel} class={['featured__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="featured__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['featured__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 	</div>
@@ -130,6 +130,8 @@
 
 	/* Phone first: the issue line, the story, then the editor's note under it. */
 	.featured__inner {
+		--featured-story-split: 8;
+		--featured-story-measure: 100;
 		--featured-rule: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		/* A picture fills the story's column, so the rule beside one stands in the gutter's middle. */
 		--featured-lean: 0px;
@@ -301,7 +303,7 @@
 	/* Set all in type beside its note, the story is the front page: its headline takes the lead headline's size, in lines
 	   up to 1.1 times the standfirst's measure, which is as wide as the story's column then grows (D61). */
 	.featured__title:where(.featured--type *) {
-		max-width: min(100%, calc(var(--so-container-reading) * 1.1));
+		max-width: min(100%, calc(var(--so-container-reading) * 1.1 * var(--featured-story-measure) / 100));
 		font-family: var(--so-text-headline-family, var(--so-text-h1-family));
 		font-size: var(--so-text-headline-size, var(--so-text-h1-size));
 		line-height: var(--so-text-headline-line-height, var(--so-text-h1-line-height));
@@ -407,14 +409,15 @@
 	   the note reads as the story's companion rather than a strip at the edge. */
 	@container featured (min-width: 900px) {
 		.featured__inner:where(.featured--noted *) {
-			grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--featured-story-split) / 12)) minmax(0, 1fr);
 			grid-template-areas: 'issue issue' 'story note';
 			column-gap: var(--so-grid-gutter);
 		}
 		.featured__inner:where(.featured--type *) {
-			grid-template-columns: fit-content(calc(var(--so-container-reading) * 1.2)) minmax(16rem, 1fr);
+			grid-template-columns: fit-content(calc(var(--so-container-reading) * 1.2 * var(--featured-story-measure) / 100)) minmax(16rem, 1fr);
 		}
 		.featured__note:where(.featured--noted *) {
+			max-width: none;
 			margin-block-start: 0;
 		}
 		/* The rule runs the height of the spread, whichever column is the longer. */

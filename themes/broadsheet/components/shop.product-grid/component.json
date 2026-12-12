@@ -235,7 +235,8 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"lead": {
@@ -243,7 +244,15 @@
 			"label": "Supporting text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"main": {
+			"nodeId": "main",
+			"label": "Collections, filters and products",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"shelves": {
@@ -252,6 +261,13 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"shelfList": {
+			"nodeId": "shelfList",
+			"label": "Collection links",
+			"styleControls": [
+				"columnGap"
 			]
 		},
 		"grid": {

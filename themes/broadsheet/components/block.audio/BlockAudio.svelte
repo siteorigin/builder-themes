@@ -158,10 +158,12 @@
 </div>
 
 <style>
+	/* The parts down the column, each as wide as its own cap allows; a taller minimum height centres them. */
 	.audio-block {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		justify-items: start;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: start;
 		width: 100%;
 		margin: 0;
 		/* Plain paints nothing: the sidebar takes the column's own ground and ink, and its byline a quieter share of
@@ -199,7 +201,8 @@
 	}
 	/* Under the player, the recording's title and its credit and running time, set together as its caption. */
 	.audio-block__caption {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		row-gap: var(--so-space-2xs);
 		margin-block-start: var(--so-space-sm);
 	}

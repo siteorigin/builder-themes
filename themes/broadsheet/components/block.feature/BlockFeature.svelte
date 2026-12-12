@@ -50,12 +50,12 @@
 </div>
 
 <style>
-	/* Each part on a row of its own at the column's start: the picture or mark, the title, the description, the link. */
+	/* Each part under the last at the column's start: the picture or mark, the title, the description, the link. They
+	   keep to the top of a taller box, so briefs side by side start level. */
 	.feature {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		justify-items: start;
-		align-content: start;
+		display: flex;
+		flex-direction: column;
+		align-items: start;
 		width: 100%;
 		min-width: 0;
 		background-color: var(--so-color-background);

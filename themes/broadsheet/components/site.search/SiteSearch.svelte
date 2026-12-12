@@ -259,7 +259,7 @@
 	<!-- Stays in the page while it is empty, so screen readers announce what it says next. -->
 	<p class="site-search__status" id={uid + '-status'} role="status" data-search-ignore>{message}{#if status === 'done' && found}{#each outcome as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if found.total === 0}{' '}{words(noResultsMessage) || text().searchAdvice}{/if}{/if}</p>
 	{#if status === 'done' && found && shown}
-		<ol class={['site-search__results', found.results.some((result) => sectionOf(result)) && 'site-search__results--sectioned']} aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
+		<ol class={['site-search__results', found.results.some((result) => sectionOf(result)) && 'site-search__results--sectioned', so_o?.results]} aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
 			{#each found.results as result (result.route)}
 				{@const section = sectionOf(result)}
 				<li class="site-search__result">

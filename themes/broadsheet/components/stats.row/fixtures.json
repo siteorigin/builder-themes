@@ -281,5 +281,76 @@
 		"variants": {
 			"layout": "index"
 		}
+	},
+	"index-least": {
+		"props": {},
+		"variants": {
+			"layout": "index"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:valueShare": 4
+				}
+			},
+			"figure": {
+				"base": {
+					"paddingBlockStart": {
+						"token": "space.xl"
+					},
+					"paddingBlockEnd": {
+						"token": "space.xl"
+					}
+				}
+			}
+		}
+	},
+	"index-most": {
+		"props": {},
+		"variants": {
+			"layout": "index"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:valueShare": 7
+				}
+			},
+			"figure": {
+				"base": {
+					"paddingBlockStart": {
+						"token": "space.xl"
+					},
+					"paddingBlockEnd": {
+						"token": "space.xl"
+					}
+				}
+			}
+		}
+	},
+	"resized-parts": {
+		"props": {},
+		"overrides": {
+			"figure": {
+				"base": {
+					"paddingBlockStart": {
+						"token": "space.lg"
+					},
+					"paddingBlockEnd": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"note": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
 	}
 }

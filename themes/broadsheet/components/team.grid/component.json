@@ -340,7 +340,57 @@
 				"columns",
 				"gridAutoFlow",
 				"gridAutoRows"
-			]
+			],
+			"variables": {
+				"portraitScale": {
+					"css": "--team-portrait-scale",
+					"kind": "number",
+					"label": "Portrait size",
+					"description": "The size of every portrait beside its person, in hundredths of the layout’s own.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 120,
+							"label": "Large"
+						}
+					]
+				},
+				"nameShare": {
+					"css": "--team-directory-split",
+					"kind": "number",
+					"label": "Name column width",
+					"description": "In Directory, how many of twelve parts of the width the names take beside the lines about them, from tablet up, where a person has no portrait.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide biography"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -355,7 +405,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"paddingBlock"
 			],
 			"list": "people"
 		},

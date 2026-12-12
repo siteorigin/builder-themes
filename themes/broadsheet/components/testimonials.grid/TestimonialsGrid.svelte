@@ -69,7 +69,7 @@
 							>{item.quote}</p>
 						</blockquote>
 						<div class="testimonials__person">
-							{#if has(item.portrait)}<SoImage image={item.portrait} sizes="48px" class="testimonials__portrait" />{/if}
+							{#if has(item.portrait)}<SoImage image={item.portrait} sizes="48px" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
 							<div class="testimonials__signature">
 								<cite data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</cite>
 								{#if has(item.role)}<span data-so-text={so_text?.('items.role', item.id)} class="testimonials__role">{item.role}</span>{/if}
@@ -242,8 +242,9 @@
 			gap: var(--so-space-2xl);
 		}
 		.testimonials__intro {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		.testimonials__lead {

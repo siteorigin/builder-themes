@@ -119,6 +119,13 @@
 				"minHeight"
 			]
 		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"card": {
 			"nodeId": "card",
 			"label": "Product card",

@@ -107,7 +107,7 @@
 					{@const authored = showAuthor && has(item.byline)}
 					{@const filed = showCategories && has(item.category)}
 					{@const cue = more && has(item.title)}
-					<li class={['posts__item', first && 'posts__item--lead']}>
+					<li class={['posts__item', first && 'posts__item--lead', so_o?.row]}>
 						<article
 							class={[
 								'posts__card',
@@ -151,9 +151,6 @@
 <style>
 	.posts {
 		align-content: center;
-		/* The dated index's date column: wide enough for the longest English date in its tracked capitals ("September
-		 * 30, 2026") on one line; a longer localised date wraps. */
-		--posts-date-track: 12rem;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
@@ -227,7 +224,14 @@
 		text-wrap: pretty;
 	}
 
+	/* The dated index's date column in rem, wide enough for the longest English date in its tracked capitals ("September
+	 * 30, 2026") on one line, a longer localised date wrapping; then the picture beside the text, as a percentage of what
+	 * the gutter leaves, and the lead entry's, in twelfths of it. */
 	.posts__list {
+		--posts-date-width: 12;
+		--posts-side-picture: 40;
+		--posts-lead-picture: 4;
+		--posts-date-track: calc(var(--posts-date-width) * 1rem);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
@@ -457,7 +461,7 @@
 			gap: 0 var(--posts-gutter);
 		}
 		.posts__card--lead:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--posts-gutter)) * var(--posts-lead-picture) / 12));
 		}
 		:where(.posts__card--lead) .posts__media {
 			grid-area: 1 / 2;
@@ -469,8 +473,9 @@
 		/* Under the centred masthead the section opens on the page's axis: the kicker, heading and standfirst centred over
 		 * the entries, which fill the measure or keep to a centred column of their own. */
 		.posts__intro {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		/* The entries, the lead among them, start on their columns' edges under the centred opening (REVIEW.md D11). */
@@ -566,17 +571,18 @@
 			grid-area: 5 / 1;
 		}
 
-		/* Image left, Image right and Alternating: the picture beside the text, two parts to three. */
+		/* Image left, Image right and Alternating: the picture beside the text, two parts to three unless the owner
+		 * sets another width. */
 		.posts__card--side {
 			display: grid;
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-columns: minmax(0, calc((100% - var(--posts-gutter)) * var(--posts-side-picture) / 100)) minmax(0, 1fr);
 			align-items: start;
 			gap: 0 var(--posts-gutter);
 		}
 		/* Image left and Image right keep their side of the screen whichever way the text runs; Alternating starts where reading starts. */
 		.posts__card--flip,
 		.posts__card--side:where(.posts--layout-image-right *:dir(ltr), .posts--layout-image-left *:dir(rtl)) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--posts-gutter)) * var(--posts-side-picture) / 100));
 		}
 		:where(.posts__card--flip, .posts--layout-image-right .posts__card--side:dir(ltr), .posts--layout-image-left .posts__card--side:dir(rtl)) .posts__media {
 			grid-area: 1 / 2;

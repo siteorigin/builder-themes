@@ -127,7 +127,7 @@ export const ESSAY_LAYOUT = collectionLayout(
     ]);
     // The line lifted from the piece stands in the margin beside the text that says it. A narrower page has
     // no margin, and the line is in the text, so it is not said twice there. An entry without one leaves the margin clear.
-    const quote = b.el('pull-quote', 'aside', { name: 'Pull quote', when: { $entry: 'field.pullQuote' }, styles: { base: { customCss: 'grid-column: 1; grid-row: 1; justify-self: end; max-width: 15rem; padding-block-start: 19rem' }, tablet: { hidden: true }, phone: { hidden: true } } }, [
+    const quote = b.el('pull-quote', 'aside', { name: 'Pull quote', when: { $entry: 'field.pullQuote' }, styles: { base: { maxWidth: '15rem', paddingBlockStart: '19rem', customCss: 'grid-column: 1; grid-row: 1; justify-self: end' }, tablet: { hidden: true }, phone: { hidden: true } } }, [
       b.text('quote', 'p', { $entry: 'field.pullQuote' }, { name: 'Quote', styles: { base: { textStyle: tok('text.story'), color: tok('color.brand'), customCss: 'font-style: italic; font-weight: 400; text-wrap: pretty' } } })
     ]);
     // The end of a printed piece: a square in the second ink, the note about it, the issue it ran in, all on the text's own edge.
@@ -188,7 +188,7 @@ export const PRINT_LETTER_LAYOUT = collectionLayout(
       b.text('signature', 'p', { $entry: 'author' }, { name: 'Signature', when: { $entry: 'author' }, styles: { base: { textStyle: tok('text.h1'), customCss: italic } } }),
       b.text('postscript', 'p', { $entry: 'field.postscript' }, { name: 'Postscript', when: { $entry: 'field.postscript' }, styles: { base: { textStyle: tok('text.body'), customCss: 'font-style: italic' } } })
     ]);
-    const sheet = b.el('sheet', 'article', { name: 'Letter', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: 'calc(var(--so-container-reading) + 12rem)', marginInline: 'auto', background: tok('color.background'), color: tok('color.text'), paddingBlock: tok('space.2xl'), customCss: 'padding-inline: 6rem' }, tablet: { customCss: 'padding-inline: var(--so-space-2xl)' }, phone: { gap: tok('space.xl'), customCss: 'padding-inline: var(--so-space-md)', paddingBlock: tok('space.lg') } } }, [
+    const sheet = b.el('sheet', 'article', { name: 'Letter', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: 'calc(var(--so-container-reading) + 12rem)', marginInline: 'auto', background: tok('color.background'), color: tok('color.text'), paddingBlock: tok('space.2xl'), paddingInline: '6rem' }, tablet: { paddingInline: tok('space.2xl') }, phone: { gap: tok('space.xl'), paddingInline: tok('space.md'), paddingBlock: tok('space.lg') } } }, [
       head,
       b.el('writing', 'div', { name: 'Greeting and text', styles: { base: { layout: 'stack', gap: tok('space.md') } } }, [greeting, text]),
       job, sign

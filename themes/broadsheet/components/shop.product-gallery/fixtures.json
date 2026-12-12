@@ -43,5 +43,60 @@
 				}
 			}
 		}
+	},
+	"own-sizes": {
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "34rem"
+				}
+			},
+			"layout": {
+				"base": {
+					"gap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "5rem"
+				}
+			},
+			"thumbnail": {
+				"base": {
+					"minHeight": "120px"
+				}
+			}
+		}
+	},
+	"beside-own-sizes": {
+		"variants": {
+			"thumbnails": "beside"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "34rem"
+				}
+			},
+			"layout": {
+				"base": {
+					"gap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "5rem"
+				}
+			},
+			"thumbnail": {
+				"base": {
+					"minHeight": "120px"
+				}
+			}
+		}
 	}
 }

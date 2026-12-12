@@ -178,7 +178,7 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-card",
+											"id": "fileRow",
 											"tag": "div",
 											"link": {
 												"$item": "file"
@@ -259,7 +259,8 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"list": {
@@ -291,6 +292,16 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"fileRow": {
+			"nodeId": "fileRow",
+			"label": "File row",
+			"list": "files",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},

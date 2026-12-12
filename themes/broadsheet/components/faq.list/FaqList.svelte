@@ -40,7 +40,7 @@
 <section class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['faq__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="faq__intro">
+			<div class={['faq__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['faq__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -49,20 +49,22 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<div class={['faq__list', so_o?.list]}>
-				{#each items as item (item.id)}
-					{#if has(item.question)}
-						<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-							<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
-								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
-								<span class="faq__mark" aria-hidden="true"><SoIcon name="plus" class="faq__toggle-icon" /></span>
-							</summary>
-							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
-							</div>
-						</details>
-					{/if}
-				{/each}
+			<div class={['faq__column', so_o?.questionsColumn]}>
+				<div class={['faq__list', so_o?.list]}>
+					{#each items as item (item.id)}
+						{#if has(item.question)}
+							<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+								<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+									<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+									<span class="faq__mark" aria-hidden="true"><SoIcon name="plus" class="faq__toggle-icon" /></span>
+								</summary>
+								<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+									<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+								</div>
+							</details>
+						{/if}
+					{/each}
+				</div>
 			</div>
 		{/if}
 	</div>
@@ -88,6 +90,7 @@
 	/* The opening over what it introduces at `space.xl`, under the item tier (`space.2xl`) its entries keep, so the
 	   heading reads as theirs (REVIEW.md D1). */
 	.faq__inner {
+		--faq-split: 5;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-xl);
@@ -145,6 +148,10 @@
 		text-wrap: pretty;
 	}
 
+	.faq__intro,
+	.faq__column {
+		min-width: 0;
+	}
 	/* One column on the reading measure, each question and its answer over a hairline (REVIEW.md D50). */
 	.faq__list {
 		display: flex;
@@ -232,16 +239,16 @@
 			row-gap: var(--so-space-2xl);
 		}
 		.faq__intro {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		.faq__lead {
 			text-wrap: balance;
 		}
 		.faq__list {
-			justify-self: center;
-			width: 100%;
+			margin-inline: auto;
 		}
 	}
 	@media (min-width: 1024px) {
@@ -253,23 +260,26 @@
 		}
 		/* Heading beside the questions: the heading holds the start column while the questions run down the wider one
 		 * across the gutter, parted by the column rule, so a page of questions opens on its questions. */
-		.faq__inner:where(.faq--layout-beside *:has(> .faq__intro):has(> .faq__list)) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		.faq__inner:where(.faq--layout-beside *:has(> .faq__intro):has(> .faq__column)) {
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--faq-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.faq__intro:where(.faq--layout-beside *) {
-			justify-items: start;
+			align-items: start;
 			text-align: start;
 		}
 		.faq__lead:where(.faq--layout-beside *) {
 			text-wrap: pretty;
 		}
-		.faq__list:where(.faq--layout-beside .faq__intro + *) {
-			position: relative;
+		.faq__list:where(.faq--layout-beside .faq__intro + * > *) {
 			max-width: none;
+			margin-inline: 0;
 		}
-		.faq__list:where(.faq--layout-beside .faq__intro + *)::after {
+		.faq__column:where(.faq--layout-beside .faq__intro + *) {
+			position: relative;
+		}
+		.faq__column:where(.faq--layout-beside .faq__intro + *)::after {
 			content: '';
 			position: absolute;
 			inset-block: 0;

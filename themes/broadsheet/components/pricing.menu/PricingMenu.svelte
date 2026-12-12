@@ -70,13 +70,13 @@
 			</div>
 		{/if}
 		{#if has(groups)}
-			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single', groups.some((group) => has(group.label)) && 'menu__groups--named']}>
+			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single', groups.some((group) => has(group.label)) && 'menu__groups--named', so_o?.groups]}>
 				{#each groups as group (group.key)}
 					<div class={['menu__group', !has(group.label) && 'menu__group--plain']}>
 						{#if has(group.label)}
 							<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
 						{/if}
-						<ul class="menu__items">
+						<ul class={['menu__items', so_o?.items]}>
 							{#each group.items as item (item.id)}
 								<li class={['menu__item', so_o?.item]}>
 									<div class="menu__line">
@@ -97,7 +97,7 @@
 				{/each}
 			</div>
 		{/if}
-		{#if has(note)}<p data-so-text={so_text?.('note')} class="menu__note">{note}</p>{/if}
+		{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.terms]}>{note}</p>{/if}
 	</div>
 </section>
 
@@ -120,8 +120,10 @@
 	}
 
 	/* The opening over what it introduces at `space.xl`, under the item tier (`space.2xl`) its entries keep, so the
-	   heading reads as theirs (REVIEW.md D1). */
+	   heading reads as theirs (REVIEW.md D1). The split is how many of twelve parts of the width the rates of a menu
+	   without categories take beside its closing note from desktop up. */
 	.menu__inner {
+		--menu-rates-split: 9;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-xl);
@@ -290,8 +292,9 @@
 	@media (min-width: 768px) {
 		/* The opening stands on the masthead's axis, as every section front does from tablet width. */
 		.menu__intro {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		/* The kinds and their rates as one centred block: a rail as wide as a kind's name, the rates on the reading
@@ -361,7 +364,7 @@
 	/* Rate sheet: ruled rows across the page, each price as large as a figure. The opening starts on the same edge, and a
 	 * line in the full ink opens each kind. */
 	.menu__intro:where(.menu--layout-sheet *) {
-		justify-items: start;
+		align-items: start;
 		text-align: start;
 	}
 	.menu__group:where(.menu--layout-sheet *) {
@@ -423,7 +426,7 @@
 	/* From desktop, a menu without categories sets its closing note in a narrow terms rail beside the rates. */
 	@media (min-width: 1024px) {
 		.menu__inner:where(.menu--terms-rail *) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-xl)) * var(--menu-rates-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 		}
 		.menu__intro:where(.menu--terms-rail *) {
@@ -432,6 +435,16 @@
 		.menu__note:where(.menu--terms-rail *) {
 			grid-column: 2;
 			align-self: start;
+			max-width: none;
+		}
+		/* A rate sheet's note keeps its inset inside its share. */
+		.menu__note:where(.menu--terms-rail.menu--layout-sheet *) {
+			margin-inline-start: 0;
+			padding-inline-start: calc((100% - var(--so-grid-gutter)) * 0.25 + var(--so-grid-gutter));
+		}
+		/* Its prices come down with a narrower share, so they leave the names the same room. */
+		.menu__price:where(.menu--terms-rail.menu--layout-sheet *) {
+			font-size: calc(var(--so-text-display-size) * min(1, var(--menu-rates-split) / 9));
 		}
 	}
 </style>

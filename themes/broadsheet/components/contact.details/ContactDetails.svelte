@@ -104,6 +104,11 @@
 	}
 	.contact__inner {
 		--contact-split: 5;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		/* Over the list the opening stands `space.xl` from the first method, closer than the methods sit to each other
+		   (REVIEW.md D1). */
+		row-gap: var(--so-space-xl);
 		width: 100%;
 		margin-inline: auto;
 	}
@@ -122,13 +127,6 @@
 		flex-direction: column;
 		align-items: start;
 		max-width: var(--so-container-reading);
-	}
-	/* Over the list until desktop, where the two stand side by side: `space.xl` over the first method, closer than the
-	   methods sit to each other (REVIEW.md D1). */
-	@media (max-width: 1023.98px) {
-		.contact__intro:where(.contact--paired *) {
-			margin-block-end: var(--so-space-xl);
-		}
 	}
 	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
 	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
@@ -188,6 +186,7 @@
 	 * address goes under its name.
 	 */
 	.contact__list {
+		--contact-line-split: 5;
 		--contact-name: min(9rem, 40%);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -381,10 +380,8 @@
 	}
 	@media (min-width: 1024px) {
 		.contact__inner:where(.contact--layout-desks.contact--paired *) {
-			display: block;
-		}
-		.contact__intro:where(.contact--layout-desks.contact--paired *) {
-			margin-block-end: var(--so-space-2xl);
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: var(--so-space-2xl);
 		}
 		.contact__list:where(.contact--layout-desks *) {
 			padding-block-start: 0;
@@ -413,18 +410,19 @@
 	.contact__lead:where(.contact--layout-lines *) {
 		max-width: var(--so-container-reading);
 	}
-	.contact__list:where(.contact--layout-lines *:not(.contact__list--styled)) {
-		display: block;
+	.contact__list:where(.contact--layout-lines *) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
 		padding-block-start: 0;
 	}
-	.contact__method:where(.contact--layout-lines .contact__list:not(.contact__list--styled) > *) {
+	.contact__method:where(.contact--layout-lines .contact__list > *) {
 		padding-block: var(--so-space-lg);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 	}
-	.contact__method:where(.contact--layout-lines .contact__list:not(.contact__list--styled) > :first-child) {
+	.contact__method:where(.contact--layout-lines .contact__list > :first-child) {
 		border-block-start-color: currentColor;
 	}
-	.contact__method:where(.contact--layout-lines .contact__list:not(.contact__list--styled) > :last-child) {
+	.contact__method:where(.contact--layout-lines .contact__list > :last-child) {
 		border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 	}
 	:where(.contact--layout-lines .contact__method) :global(.contact__value) {
@@ -443,8 +441,9 @@
 		color: var(--so-color-accent);
 	}
 	@media (min-width: 768px) {
-		.contact__method:where(.contact--layout-lines .contact__list:not(.contact__list--styled) > *) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		.contact__method:where(.contact--layout-lines .contact__list > *) {
+			display: grid;
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--contact-line-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: baseline;
 		}
@@ -461,10 +460,8 @@
 	}
 	@media (min-width: 1024px) {
 		.contact__inner:where(.contact--layout-lines.contact--paired *) {
-			display: block;
-		}
-		.contact__intro:where(.contact--layout-lines.contact--paired *) {
-			margin-block-end: var(--so-space-2xl);
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: var(--so-space-2xl);
 		}
 	}
 </style>

@@ -108,5 +108,40 @@
 				}
 			}
 		}
+	},
+	"resized-panel": {
+		"props": {},
+		"overrides": {
+			"panel": {
+				"base": {
+					"rowGap": {
+						"token": "space.3xl"
+					},
+					"minHeight": "40rem",
+					"background": {
+						"token": "color.surface-alt"
+					}
+				}
+			}
+		}
+	},
+	"resized-panel-centred": {
+		"props": {},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"rowGap": {
+						"token": "space.3xl"
+					},
+					"minHeight": "40rem",
+					"background": {
+						"token": "color.surface-alt"
+					}
+				}
+			}
+		}
 	}
 }

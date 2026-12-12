@@ -151,6 +151,8 @@
 
 	/* The staff list: one column on a phone. */
 	.team__grid {
+		--team-portrait-scale: 100;
+		--team-directory-split: 5;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
@@ -169,7 +171,7 @@
 		min-width: 0;
 	}
 	.team__member:where(.team__member--portrait) {
-		grid-template-columns: 6rem minmax(0, 1fr);
+		grid-template-columns: calc(6rem * var(--team-portrait-scale) / 100) minmax(0, 1fr);
 		grid-template-areas: 'portrait head' 'bio bio';
 		column-gap: var(--so-space-md);
 	}
@@ -306,8 +308,9 @@
 			row-gap: var(--so-space-2xl);
 		}
 		.team__intro {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		.team__lead {
@@ -326,7 +329,7 @@
 
 	@media (min-width: 1024px) {
 		.team__member:where(.team__member--portrait) {
-			grid-template-columns: 10rem minmax(0, 1fr);
+			grid-template-columns: calc(10rem * var(--team-portrait-scale) / 100) minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 		}
 		/* Three across without portraits. */
@@ -351,7 +354,7 @@
 		max-width: none;
 	}
 	.team__intro:where(.team--layout-directory *) {
-		justify-items: start;
+		align-items: start;
 		text-align: start;
 	}
 	.team__lead:where(.team--layout-directory *) {
@@ -376,7 +379,7 @@
 	}
 	@media (min-width: 768px) {
 		.team__member:where(.team--layout-directory .team__grid > :not(.team__member--portrait)) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--team-directory-split) / 12)) minmax(0, 1fr);
 			grid-template-rows: auto;
 			grid-template-areas: 'head bio';
 			column-gap: var(--so-grid-gutter);

@@ -745,5 +745,68 @@
 			"layout": "boxes",
 			"tone": "inverse"
 		}
+	},
+	"boxes-resized": {
+		"props": {},
+		"variants": {
+			"layout": "boxes"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:boxGapScale": 200
+				}
+			},
+			"plan": {
+				"base": {
+					"paddingBlockStart": {
+						"token": "space.2xl"
+					},
+					"paddingBlockEnd": {
+						"token": "space.xl"
+					},
+					"paddingInlineStart": {
+						"token": "space.2xl"
+					},
+					"paddingInlineEnd": {
+						"token": "space.xl"
+					}
+				}
+			}
+		}
+	},
+	"boxes-tight": {
+		"props": {},
+		"variants": {
+			"layout": "boxes"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:boxGapScale": 50
+				}
+			}
+		}
+	},
+	"columns-resized": {
+		"props": {},
+		"overrides": {
+			"plan": {
+				"base": {
+					"paddingBlockStart": {
+						"token": "space.md"
+					},
+					"paddingBlockEnd": {
+						"token": "space.md"
+					},
+					"paddingInlineStart": {
+						"token": "space.md"
+					},
+					"paddingInlineEnd": {
+						"token": "space.md"
+					}
+				}
+			}
+		}
 	}
 }

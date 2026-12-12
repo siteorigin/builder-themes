@@ -116,10 +116,10 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class={['product-grid__main', controlled && 'product-grid__main--controlled']}>
+		<div class={['product-grid__main', controlled && 'product-grid__main--controlled', so_o?.main]}>
 			{#if shelved}
 				<nav class={['product-grid__shelves', so_o?.shelves]} aria-label={has(heading) ? `${heading}: shelves` : 'Shelves'}>
-					<ul class="product-grid__shelf-list">
+					<ul class={['product-grid__shelf-list', so_o?.shelfList]}>
 						{#each shelves.value as item (item.id)}
 							{@const current = item.title === grid.title}
 							<li><a class={['so-plain-link', 'product-grid__shelf', current && 'product-grid__shelf--current']} href={collectionHref(item.handle)} aria-current={current ? 'page' : undefined}>{item.title}</a></li>

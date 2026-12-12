@@ -50,29 +50,33 @@
 			<p class={['bars__chief', so_o?.chief]} style:--bars-chars={Math.max(3, written(chief).length)} aria-hidden={has(chiefLabel) ? undefined : 'true'}>{written(chief)}
 				{#if has(chiefLabel)}<span data-so-text={so_text?.('chiefLabel')} class="bars__chief-name">{chiefLabel}</span>{:else if has(chief.label)}<span class="bars__chief-name">{chief.label}</span>{/if}</p>
 		{/if}
-		{#if hasIntro}
-			<div class="bars__intro">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['bars__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['bars__heading', so_o?.heading]}>{heading}</svelte:element>
+		{#if hasIntro || has(items) || has(note)}
+			<div class={['bars__chart', so_o?.chart]}>
+				{#if hasIntro}
+					<div class="bars__intro">
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['bars__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['bars__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['bars__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['bars__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(items)}
+					<dl class={['bars__list', so_o?.list]}>
+						{#each items as item (item.id)}
+							<div class={['bars__row', item.highlight && 'bars__row--marked']}>
+								<dt data-so-text={so_text?.('items.label', item.id)} class={['bars__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+								<dd class="bars__measure" style:--bars-share={share(item)}>
+									<span class={['bars__bar', so_o?.bar, so_oi?.[item.id]?.bar]} aria-hidden="true"></span>
+									<span data-so-text={so_text?.('items.display', item.id)} class={['bars__amount', so_o?.amount, so_oi?.[item.id]?.amount]}>{written(item)}</span>
+								</dd>
+							</div>
+						{/each}
+					</dl>
+				{/if}
+				{#if has(note)}<p data-so-text={so_text?.('note')} class={['bars__note', so_o?.note]}>{note}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
-			<dl class={['bars__list', so_o?.list]}>
-				{#each items as item (item.id)}
-					<div class={['bars__row', item.highlight && 'bars__row--marked']}>
-						<dt data-so-text={so_text?.('items.label', item.id)} class={['bars__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-						<dd class="bars__measure" style:--bars-share={share(item)}>
-							<span class={['bars__bar', so_o?.bar, so_oi?.[item.id]?.bar]} aria-hidden="true"></span>
-							<span data-so-text={so_text?.('items.display', item.id)} class={['bars__amount', so_o?.amount, so_oi?.[item.id]?.amount]}>{written(item)}</span>
-						</dd>
-					</div>
-				{/each}
-			</dl>
-		{/if}
-		{#if has(note)}<p data-so-text={so_text?.('note')} class={['bars__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
 
@@ -94,8 +98,13 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* Beside the chart, the lead figure takes its share of twelve of what the gutter leaves: half unless it is dragged. */
 	.bars__inner {
+		--bars-figure-split: 6;
 		width: 100%;
+	}
+	.bars__chart {
+		min-width: 0;
 	}
 	.bars__intro {
 		margin-block-end: var(--so-space-lg);
@@ -256,21 +265,20 @@
 	@container bars (min-width: 960px) {
 		.bars__inner:where(.bars--layout-lead *):where(:has(> .bars__chief)) {
 			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			grid-template-rows: auto auto 1fr;
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--bars-figure-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.bars__chief {
-			grid-area: 1 / 1 / span 3;
+			grid-column: 1;
+			grid-row: 1;
 			margin-block-end: 0;
-			font-size: min(calc(var(--so-text-display-size) * 2.4), calc(47cqi / (var(--bars-chars, 6) * 0.58)));
+			font-size: min(calc(var(--so-text-display-size) * 2.4), calc(47cqi * var(--bars-figure-split) / 6 / (var(--bars-chars, 6) * 0.58)));
 			line-height: 0.8;
 		}
-		.bars__intro:where(.bars--layout-lead *),
-		.bars__list:where(.bars--layout-lead *),
-		.bars__note:where(.bars--layout-lead *) {
+		.bars__chart:where(.bars--layout-lead *) {
 			grid-column: 2;
+			grid-row: 1;
 		}
 	}
 

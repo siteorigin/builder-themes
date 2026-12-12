@@ -30,7 +30,15 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"maxWidth"
+			]
+		},
+		"layout": {
+			"nodeId": "layout",
+			"label": "Picture, caption and thumbnails",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"image": {
@@ -40,6 +48,13 @@
 				"aspectRatio",
 				"radius",
 				"background"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"maxWidth"
 			]
 		},
 		"thumbnails": {
@@ -54,7 +69,8 @@
 			"label": "Thumbnail",
 			"styleControls": [
 				"border",
-				"radius"
+				"radius",
+				"minHeight"
 			]
 		}
 	},

@@ -470,7 +470,9 @@
 			"styleControls": [
 				"gap",
 				"background",
-				"radius"
+				"radius",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"grid": {
@@ -480,7 +482,33 @@
 				"columns",
 				"gridAutoFlow",
 				"gridAutoRows"
-			]
+			],
+			"variables": {
+				"boxGapScale": {
+					"css": "--billing-box-gap-scale",
+					"kind": "number",
+					"label": "Space between boxes",
+					"description": "How far apart the plans stand in Boxes, as a percentage of the usual space. In Columns the site’s gutter parts them.",
+					"min": 50,
+					"max": 200,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"value": 70,
+							"label": "Tight"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 150,
+							"label": "Loose"
+						}
+					]
+				}
+			}
 		},
 		"plan": {
 			"nodeId": "plan",
@@ -495,7 +523,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"paddingBlock",
+				"paddingInline"
 			],
 			"list": "plans"
 		},

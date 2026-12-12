@@ -135,8 +135,8 @@
 
 	/* The words: one column, the text and the points on the reading measure where the column is wider. */
 	.media__content {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
 		row-gap: var(--so-space-lg);
 		min-width: 0;
 	}
@@ -261,6 +261,7 @@
 			grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--so-space-2xl)) * var(--media-split) / 12));
 		}
 		.media__content:where(.media--plain > * > *):where(:has(> .media__head + .media__copy)) {
+			display: grid;
 			grid-template-columns: minmax(20rem, 1fr) minmax(0, var(--so-container-reading));
 			column-gap: var(--so-space-2xl);
 			align-items: start;

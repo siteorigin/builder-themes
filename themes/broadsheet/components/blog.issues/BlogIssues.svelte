@@ -66,30 +66,43 @@
 			{#each items ?? [] as item (item.id)}
 				{#if so_editing || visible(item)}
 					<li class={['issues__issue', has(item.cover) && 'issues__issue--covered', so_o?.issue, so_oi?.[item.id]?.issue]}>
-						{#if has(item.cover)}
-							<SoImage image={item.cover} sizes={lone ? '(min-width: 768px) 40vw, 100vw' : '(min-width: 768px) 16rem, 14rem'} class={['issues__cover', so_o?.issueCover, so_oi?.[item.id]?.issueCover]} />
-						{/if}
-						{#if has(item.number) || has(item.date)}
-							<p class="issues__rail">
-								{#if has(item.number)}<span data-so-text={so_text?.('items.number', item.id)} class={['issues__number', so_o?.issueNumber, so_oi?.[item.id]?.issueNumber]}>{item.number}</span>{/if}
-								{#if has(item.date)}<span data-so-text={so_text?.('items.date', item.id)} class={['issues__date', so_o?.issueDate, so_oi?.[item.id]?.issueDate]}>{item.date}</span>{/if}
-							</p>
-						{/if}
-						{#if has(item.title) || has(item.contents)}
-							<div class="issues__body">
-								{#if has(item.title)}
-									<svelte:element this={itemHeading} class={['issues__title', so_o?.issueTitle, so_oi?.[item.id]?.issueTitle]}>
-										{#if has(item.link)}
-											<SoLink link={item.link} appearance="plain" class="issues__title-link"><span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span><svg class="issues__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></SoLink>
-										{:else}
-											<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
-										{/if}
-									</svelte:element>
-								{/if}
-								{#if has(item.contents)}
-									<SoRichText data-so-text={so_text?.('items.contents', item.id)} value={item.contents} class={['issues__contents', so_o?.issueContents, so_oi?.[item.id]?.issueContents]} />
-								{/if}
+						{#snippet words()}
+							{#if has(item.number) || has(item.date)}
+								<p class="issues__rail">
+									{#if has(item.number)}<span data-so-text={so_text?.('items.number', item.id)} class={['issues__number', so_o?.issueNumber, so_oi?.[item.id]?.issueNumber]}>{item.number}</span>{/if}
+									{#if has(item.date)}<span data-so-text={so_text?.('items.date', item.id)} class={['issues__date', so_o?.issueDate, so_oi?.[item.id]?.issueDate]}>{item.date}</span>{/if}
+								</p>
+							{/if}
+							{#if has(item.title) || has(item.contents)}
+								<div class="issues__body">
+									{#if has(item.title)}
+										<svelte:element this={itemHeading} class={['issues__title', so_o?.issueTitle, so_oi?.[item.id]?.issueTitle]}>
+											{#if has(item.link)}
+												<SoLink link={item.link} appearance="plain" class="issues__title-link"><span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span><svg class="issues__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></SoLink>
+											{:else}
+												<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
+											{/if}
+										</svelte:element>
+									{/if}
+									{#if has(item.contents)}
+										<SoRichText data-so-text={so_text?.('items.contents', item.id)} value={item.contents} class={['issues__contents', so_o?.issueContents, so_oi?.[item.id]?.issueContents]} />
+									{/if}
+								</div>
+							{/if}
+						{/snippet}
+						<!-- The current number on its own: the cover at the start, everything said about it beside it. -->
+						{#if lone && has(item.cover)}
+							<div class={['issues__spread', so_o?.currentIssue]}>
+								<div class={['issues__plate', so_o?.currentCover]}>
+									<SoImage image={item.cover} sizes="(min-width: 768px) 40vw, 100vw" class={['issues__cover', so_o?.issueCover, so_oi?.[item.id]?.issueCover]} />
+								</div>
+								<div class={['issues__story', so_o?.currentStory]}>{@render words()}</div>
 							</div>
+						{:else}
+							{#if has(item.cover)}
+								<SoImage image={item.cover} sizes="(min-width: 768px) 16rem, 14rem" class={['issues__cover', so_o?.issueCover, so_oi?.[item.id]?.issueCover]} />
+							{/if}
+							{@render words()}
 						{/if}
 					</li>
 				{/if}
@@ -169,6 +182,7 @@
 	}
 
 	.issues__list {
+		--issues-row-cover: 16;
 		--issues-rule: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -342,7 +356,7 @@
 		/* Rows, an issue with a cover: the cover at the start, then the number and date on one line over the title and
 		   contents, the words centred on the cover's height. */
 		.issues__issue:where(.issues--layout-rows .issues__issue--covered) {
-			grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+			grid-template-columns: minmax(0, calc(var(--issues-row-cover) * 1rem)) minmax(0, 1fr);
 			grid-template-rows: 1fr auto auto 1fr;
 			column-gap: var(--so-space-2xl);
 		}
@@ -449,7 +463,7 @@
 		}
 		/* An issue with a cover keeps its own two columns, out of the contents page's. */
 		.issues__issue:where(.issues--layout-rows .issues__issue--covered) {
-			grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+			grid-template-columns: minmax(0, calc(var(--issues-row-cover) * 1rem)) minmax(0, 1fr);
 		}
 		.issues__body:where(.issues--layout-rows .issues__issue--covered *) {
 			display: block;
@@ -485,7 +499,27 @@
 		padding-block: var(--so-space-sm);
 		border-block-start: var(--issues-rule);
 	}
+	/* Its split is how many of twelve parts of the row the cover takes. */
+	.issues__spread {
+		--issues-cover-split: 5;
+	}
+	.issues__plate,
+	.issues__story {
+		min-width: 0;
+	}
 	@container issues (min-width: 680px) {
+		.issues__issue:where(.issues--lone .issues__issue--covered) {
+			display: block;
+		}
+		.issues__spread {
+			display: grid;
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--issues-cover-split) / 12)) minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.issues__story {
+			align-self: center;
+		}
 		.issues__list:where(.issues--lone *) {
 			grid-template-columns: minmax(0, 1fr);
 		}

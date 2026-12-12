@@ -121,7 +121,7 @@
 	{/if}
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['page-list__lead', so_o?.lead]}>{lead}</p>{/if}
 	{#if filtering}
-		<div class="page-list__filter so-filter" role="group" aria-label={text().filterLabel} {@attach remember}>
+		<div class={['page-list__filter', 'so-filter', so_o?.filter]} role="group" aria-label={text().filterLabel} {@attach remember}>
 			<button type="button" class="so-filter__pill page-list__pill" aria-pressed={ready ? active === null : undefined} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
 			{#each categories as category (category.key)}
 				<button type="button" class="so-filter__pill page-list__pill" aria-pressed={ready ? active === category.key : undefined} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>
@@ -147,7 +147,7 @@
 							<SoImage image={item.image} sizes="auto, (min-width: 768px) 50vw, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 						{/if}
 						{#if has(item.group)}<p class="page-list__section">{item.group}</p>{/if}
-						<div class="page-list__copy">
+						<div class={['page-list__copy', so_o?.cardCopy]}>
 							<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}<SoIcon name="arrow-right" class="page-list__arrow" /></SoLink>
 							{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
 						</div>
@@ -217,6 +217,8 @@
 		text-wrap: pretty;
 	}
 	.page-list__filter {
+		display: flex;
+		flex-wrap: wrap;
 		margin-block-end: 0;
 	}
 	.page-list__filter:where(:not(:first-child)) {
@@ -228,6 +230,7 @@
 	 * the gutter before it; the first column's falls outside the list, which clips it (leaving room for a focus ring).
 	 */
 	.page-list__cards {
+		--page-list-thumb-scale: 100; /* How large the contents list's small pictures are, as a percentage of their size at each width. */
 		--page-list-gap: var(--so-grid-gutter);
 		/* How far a column rule stands from the gutter's middle towards the text before it (REVIEW.md D44). */
 		--page-list-lean: calc(var(--so-grid-gutter) / 7);
@@ -359,7 +362,7 @@
 	 * directly over its title and the picture stays small at the end.
 	 */
 	.page-list__cards:where(.page-list--layout-default *) {
-		--page-list-thumb: 5rem;
+		--page-list-thumb: calc(5rem * var(--page-list-thumb-scale) / 100);
 		row-gap: var(--so-space-2xl);
 	}
 	.page-list__entry:where(.page-list--layout-default *) {
@@ -385,7 +388,7 @@
 	}
 	@media (min-width: 600px) {
 		.page-list__cards:where(.page-list--layout-default *) {
-			--page-list-thumb: 8rem;
+			--page-list-thumb: calc(8rem * var(--page-list-thumb-scale) / 100);
 		}
 		.page-list__entry:where(.page-list--layout-default *) {
 			grid-template-columns: minmax(0, var(--so-container-reading)) var(--page-list-thumb);

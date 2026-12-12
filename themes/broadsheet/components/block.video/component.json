@@ -92,7 +92,8 @@
 			"nodeId": "player",
 			"label": "Player",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"aspectRatio"
 			]
 		},
 		"caption": {
