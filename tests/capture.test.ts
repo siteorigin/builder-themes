@@ -52,6 +52,18 @@ describe('a component on another theme’s site', () => {
     expect(cases.map((c) => c.name)).toContain('default');
   });
 
+  it('includes a dragged split in its own capture and keeps it out of the default', async () => {
+    const project = componentProject(root, packs.get('foundation')!, 'foundation', 'hero.split');
+    const wide = project.cases.findIndex((c) => c.name === 'photo-media-start-wide-image');
+    const rendered = await renderCases(project);
+    try {
+      expect(rendered.html(wide)).toMatch(/--hero-split:\s*4\b/);
+      expect(rendered.html(0)).not.toMatch(/--hero-split:\s*4\b/);
+    } finally {
+      rendered.dispose();
+    }
+  });
+
   it('captures a theme’s own component as before when no other site is named', () => {
     const source = packs.get('foundation')!;
     const { state, cases } = componentProject(root, source, 'foundation', 'faq.list');

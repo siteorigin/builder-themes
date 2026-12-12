@@ -22,7 +22,7 @@ import { createStarterState, type StarterId } from '@catalogue/starters';
 import { resolveRefs } from '@engine/theme-content';
 import { provisionalSamples } from '@pipeline/site-kits';
 import { installComponent, makeInstance } from '@engine/install';
-import { STYLES_DIR, generateProject, pageFile, routeId } from '@generator/index';
+import { STYLES_DIR, generateProject, pageFile, routeCssFile, routeId } from '@generator/index';
 import type { ThemePack } from '@catalogue/pack';
 import { ADOPTED_COMPONENTS } from '../themes/index';
 import { loadFixtures } from '../shared/fixtures';
@@ -314,8 +314,10 @@ export async function renderCases(project: CaptureProject, opts: { shell?: boole
         const { body, head } = module.render(module.pages[i], { props: {} });
         const lang = c.lang ?? 'en';
         const dirAttr = RTL.has(lang.split('-')[0]) ? ' dir="rtl"' : '';
+        // The published site can split placement overrides out of site.css. Inline only this page's own rules.
+        const pageCss = generated.get(routeCssFile({ kind: 'page', id: c.pageId })) ?? '';
         const main = opts.shell ? body : `<main id="main">${body}</main>`;
-        return `<!doctype html><html lang="${lang}"${dirAttr} class="so-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style>${head}</head><body>${main}</body></html>`;
+        return `<!doctype html><html lang="${lang}"${dirAttr} class="so-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${pageCss}</style>${head}</head><body>${main}</body></html>`;
       } finally {
         delete g.__soCapturePage;
       }
