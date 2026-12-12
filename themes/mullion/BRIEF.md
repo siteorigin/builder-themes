@@ -23,8 +23,8 @@ A photographic monograph. One large, uncrowded picture opens the page with a cap
 The title stands level with the picture's top edge, the statement and the one action stand on its foot, and the caption
 begins at the picture's own edge. One axis runs through the theme: three columns of words, nine of picture.
 
-**The signature move** is that opening. It exhibits one named work: the caption's first words are the work's title, a
-link into the work, so the picture is the way in and the page needs a single button. Below it, work is hung by the shape
+**The signature move** is that opening. It exhibits one named work: the caption's first words are the work's title, which an
+owner can link to that work's page, and the page needs a single button. Below it, work is hung by the shape
 of each picture: a panorama takes the whole measure, a lone landscape nine columns with its label in the margin, and an
 upright and a landscape stand as a pair on one line, large and small changing sides down the page.
 
@@ -38,11 +38,17 @@ Each kit hangs its work differently, in a look of its own, and keeps that hang o
 | Kit | Look | Ground and ink | The hang | Type |
 | --- | --- | --- | --- | --- |
 | Photographer | the theme's own values | warm grey paper `#f3f1ec`, charcoal green | a photograph running out to the window's left edge, straight under the header, words in the right-hand rail | Plus Jakarta Sans 500, display size |
-| Architect | `bright` | pure white `#ffffff`, near-black | one line of large type over a panorama from edge to edge; project plates with labels in the margin | Manrope 550, tight |
+| Architect | `bright` | pure white `#ffffff`, near-black | one line of large type over a panorama from edge to edge; its index a sequence of plates, left, right, paired and full width | Manrope 550, tight |
 | Interior designer | `clay` | deep umber `#492d26`, ivory, apricot action | a room and a closer view of it, two unequal uprights standing on one line | Plus Jakarta Sans 450 |
 | Artist | `ochre` | painted wall `#dba63f`, midnight ink | one print in a cream mat, centred on the wall, its label to the right on the line the print ends on | Plus Jakarta Sans 600 |
 
-`paper` (mounting-board grey `#e1dbcd`, umber ink, wide margins and mats) is a fifth look, for anyone.
+`paper` (mounting-board grey `#e1dbcd`, umber ink, light 400 headings) is a fifth look, for anyone: every picture is set in
+a pale window mount (`space.mount`, `color.mount`), an even margin of board round the photograph.
+
+No two pages of a site open alike, and no two Contact pages are one page. The photographer's is a choice of session
+beside the studio where it happens; the architect's a site brief in two columns under one large line, over the empty
+plot; the interior designer's a consultation step by step at the sample table; the artist's a sheet of paper hung on
+the wall with a detail of a print beside it.
 
 ## Materials
 
@@ -53,8 +59,9 @@ Each kit hangs its work differently, in a look of its own, and keeps that hang o
   green `#3c4338` for the one filled button. `color.mat` is the mat round a contained work.
 - **Space:** 128px between sections on a desktop, 24px from the header to the first picture, 20px between two pictures
   of a pair. Each look sets its own margins, gutters and mat (`container.gutter`, `grid.gutter`, `space.picture`,
-  `space.mat`, `space.opening`).
-- **Shape:** pictures are square and unframed (`radius.picture`); buttons and fields 2px, or 0 in Bright.
+  `space.mat`, `space.mount`, `space.opening`).
+- **Shape:** pictures are square and unframed (`radius.picture`); buttons and fields 2px, or 0 in Bright and Paper. Bright's fields are
+  single lines to write on (`space.field-edge`).
 - **Pictures:** original, fictional, CC0 (`media/NOTICE.md`). Native proportions are protected: 3:2, 4:5, 3:1 and tall
   works are all first-class, and an artwork is never cropped.
 - **Motion:** a fade on entrance; a picture's tone lowers under a pointer. Nothing moves.
@@ -67,7 +74,7 @@ Each kit hangs its work differently, in a look of its own, and keeps that hang o
   the picture's axis, then the links and the email, under a single rule.
 - `hero`: `hero.split` is the opening described above, with axes for the side, the wall, the mat and an edge-to-edge
   plate, and an optional second picture. `hero.screenshot` opens on one wide picture, on the page or edge to edge.
-  `hero.centered` is type alone, starting on the grid.
+  `hero.centered` is type alone, set large, its statement beginning on the picture's axis.
 - `intro`: a page title at the start and its line at the end of one row, over a hairline; used where a page has no
   picture of its own (an index, a contact page, a project's title).
 - `blog`: `blog.posts` is the work index. Sequence hangs pictures by their shape as above; Masonry stands a row of works
@@ -76,11 +83,15 @@ Each kit hangs its work differently, in a look of its own, and keeps that hang o
   `media.carousel` is a strip of one height.
 - `content` and `features`: `content.media` sets a picture beside its words, which stand on its foot in a narrow rail and
   follow the heading in a wide one. Lists are ruled rows, never boxes.
-- `pricing`, `faq`, `data`, `contact`, `stats`, `testimonials`, `cta`, `team`, `shop`, `block`: rows on hairlines, square
+- `contact`: `contact.form` has four arrangements (a title in a rail; two columns of fields under a large title; beside a
+  picture; a sheet on the wall), each with one line for a visitor who would rather write directly.
+- Proof is hung like work: a featured quote at a title's size across nine columns with its speaker as the label in the
+  other three, figures large under firm rules, names in the ink.
+- `pricing`, `faq`, `data`, `stats`, `testimonials`, `cta`, `team`, `shop`, `block`: rows on hairlines, square
   corners, no card chrome. Proof appears only where an owner supplies it.
 - **Collections:** a project opens with its title and one line close above its first picture; the notes and the facts
   come after the pictures. An artwork keeps its note, medium, size and availability beside it as a wall label. Indexes
-  hang the way their work does: photographs large in two columns, buildings one large plate to a row with its label in the margin, rooms in three
+  hang the way their work does: photographs large in two columns, buildings in a sequence of plates (at the start, at the end, two unequal ones on a line, one across the page), rooms in three
   columns, artworks on a line at one height.
 
 ## Its own components

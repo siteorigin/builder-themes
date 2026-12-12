@@ -90,8 +90,8 @@
 		/* The hairline and the muted ink, retoned for a dark ground below. */
 		--product-details-rule: var(--so-color-border);
 		--product-details-muted: var(--so-color-muted);
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		/* A minimum height set on the section leaves room; the content sits in the middle of it. */

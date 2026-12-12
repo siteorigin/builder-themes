@@ -7,27 +7,27 @@
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, choices, facts, projectFields, shots, statusValue } from './common';
 
-const DESCRIPTION = '{siteName} is a small architecture practice designing houses, extensions and small public buildings. The projects shown are concept studies.';
+const DESCRIPTION = '{siteName} is a two-person architecture practice designing houses, extensions and village buildings. The projects shown are concept studies.';
 
 const answer = (text: string) => [{ type: 'p', spans: [{ text }] }];
 const CONCEPT = statusValue('Concept study');
 
 const NAV: NavLink[] = [['Projects', collectionLink('projects')], ['Practice', pageLink('practice')], ['Services', pageLink('services')], ['Process', pageLink('process')], ['Journal', collectionLink('journal')], ['Contact', pageLink('contact')]];
-const SHELL = shellFor({ nav: NAV, action: 'Discuss your project', actionLink: pageLink('contact'), tagline: 'Architecture for houses and small buildings. Projects shown are concept studies.', prompt: 'Thinking about a house or an extension? Tell us about the site.', email: 'studio@fieldline.example', plainHeader: true });
+const SHELL = shellFor({ nav: NAV, action: 'Discuss your project', actionLink: pageLink('contact'), tagline: 'Architecture for houses and village buildings. Projects shown are concept studies.', prompt: 'Thinking about a house or an extension? Tell us about the site.', email: 'studio@fieldline.example', plainHeader: true });
 
 export const ARCHITECT_KIT: SiteKit = siteKit(
   {
     id: 'mullion-architect',
     name: 'Architect',
-    description: 'For a small architecture practice: opens on one house across the whole window, then selected projects as a monograph sequence, each with a page of pictures and facts, plus the practice, services with an FAQ, a four-stage process, a journal (blog) and an enquiry form.',
+    description: 'For an architecture practice: opens on one house across the whole window, then selected projects as a monograph sequence, each with a page of pictures and facts, plus the practice, services with an FAQ, a four-stage process, a journal (blog) and an enquiry form.',
     variation: 'bright',
     siteTypes: ['portfolio', 'business'],
     tags: ['architect', 'architecture', 'architecture practice', 'residential architect', 'house extension', 'new build', 'journal', 'portfolio'],
     siteDescription: DESCRIPTION,
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Houses, extensions and small public buildings in brick, timber and lime.' }, (b) => [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Houses, extensions and village buildings in brick, timber and lime.' }, (b) => [
         // One building, the whole width of the window, under a single line of type.
         b.place('hero.screenshot', {
           eyebrow: '',
@@ -37,20 +37,20 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: '',
           secondaryLink: NO_LINK,
-          image: sampleImage('ar-moor-1', 'A long low house in dark brick across a moor of silver grass, one window lit'),
+          image: sampleImage('ar-moor-1', 'A long dark brick house at dusk, someone reading beside a table in its one large lit room'),
           frameTitle: '',
           captionTitle: 'Moor House',
-          captionLink: collectionLink('projects'),
+          captionLink: NO_LINK,
           caption: 'Unbuilt study in dark brick, 2026'
         }, {
           variant: { width: 'full' },
-          // Both ends of the house stay in the frame when a phone crops the panorama.
-          overrides: { content: { base: { 'var:headingShare': 8 } }, frame: { base: { objectPosition: '92% 60%' } } }
+          // A phone crops the panorama to the lit room, so it still fills the opening there.
+          overrides: { content: { base: { 'var:headingShare': 8 } }, frame: { phone: { aspectRatio: '5/4' } }, media: { base: { objectPosition: '72% 60%' } } }
         }),
         b.place('blog.posts', {
           eyebrow: '',
           heading: 'Concept projects',
-          lead: 'New houses, extensions and small community buildings in brick, timber and lime. Each is an unbuilt study.',
+          lead: 'New houses, extensions and village buildings in brick, timber and lime. Each is an unbuilt study.',
           collection: '@collection:projects',
           count: 3,
           columns: '3',
@@ -77,7 +77,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
               ]
             }
           ]
-        }),
+        }, { variant: { tone: 'muted' } }),
         b.place('blog.posts', {
           eyebrow: '',
           heading: 'From the journal',
@@ -104,7 +104,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
         b.place('hero.screenshot', {
           eyebrow: 'Practice',
           heading: 'Two people, a few houses at a time',
-          lead: 'A small studio, so the people you meet are the people who draw.',
+          lead: 'Two drawing boards, one worktable. The people you meet are the people who draw.',
           image: sampleImage('ar-studio-2', 'A long timber table under a rooflight in a pale plywood room'),
           captionTitle: 'Workshop studio',
           captionLink: NO_LINK,
@@ -127,16 +127,18 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           ]
         }, { variant: { tone: 'muted' } })
       ]),
-      kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'What Fieldline Architecture can do for a house, an extension or a small building.' }, (b) => [
-        b.place('hero.screenshot', {
-          eyebrow: 'Services',
+      kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'What Fieldline Architecture can do for a house, an extension or a village hall.' }, (b) => [
+        // Words first: the page opens on the offer itself, and the room it leads to hangs below.
+        b.place('hero.centered', {
+          eyebrow: '',
           heading: 'From first sketch to final visit',
           lead: 'Work can be taken in stages or as a whole.',
-          image: sampleImage('ar-long-2', 'A long room with a timber ceiling and a wall of glass facing a meadow'),
-          captionTitle: 'Meadow House',
-          captionLink: NO_LINK,
-          caption: 'Unbuilt study, 2026'
-        }, { variant: { width: 'full' } }),
+          primaryLabel: '',
+          primaryLink: NO_LINK,
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          note: ''
+        }, { variant: { layout: 'start' }, overrides: { root: { base: { paddingBlockEnd: '0px' } } } }),
         b.place('features.grid', {
           eyebrow: '',
           heading: '',
@@ -149,7 +151,19 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             { id: 's-3', icon: 'hammer', image: { assetId: null, alt: '' }, title: 'Technical design and site', description: 'Drawings a builder can price and build from, and visits during construction to see them followed.', linkLabel: '', link: NO_LINK },
             { id: 's-4', icon: 'file-text', image: { assetId: null, alt: '' }, title: 'Advice by the hour', description: 'A second opinion on a plan, a builder’s quote or a planning decision, without commissioning a full design.', linkLabel: '', link: NO_LINK }
           ]
-        }, { variant: { layout: 'two-columns' } }),
+        }, { variant: { layout: 'two-columns' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } }, cardIcon: { base: { hidden: true } }, cardTitle: { base: { textStyle: tok('text.h2') } } } }),
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('ar-long-2', 'A long room with a timber ceiling and a wall of glass facing a meadow'),
+          frameTitle: '',
+          captionTitle: 'Meadow House',
+          captionLink: NO_LINK,
+          caption: 'Unbuilt study, 2026'
+        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlock: '0px' } } } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions',
@@ -160,58 +174,63 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             { id: 'q-3', question: 'Can you work outside your own area?', answer: answer('Within reason. Site visits are part of the work, so the first conversation covers travel.') }
           ],
           structuredData: false
-        }, { variant: { tone: 'muted' } })
+        })
       ]),
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'The four stages of a Fieldline project.' }, (b) => [
-        b.place('hero.screenshot', {
-          eyebrow: 'Process',
-          heading: 'A model before a plan',
-          lead: 'Four stages, each ending with something you can hold and decide on.',
-          image: sampleImage('ar-model', 'A wood and card study model of a house on a desk beside pencils and tracing paper'),
-          captionTitle: 'Study model',
-          captionLink: NO_LINK,
-          caption: 'Wood and card'
-        }, { variant: { width: 'full' } }),
-        b.place('content.steps', {
+        // Each stage beside the thing it leaves on the table: the pegs, the model, the plan, the joint.
+        b.place('content.steps-media', {
           eyebrow: '',
-          heading: '',
-          // No section heading: the page title above is its heading, so each row's title is the next level down.
+          heading: 'A model before a plan',
           headingLevel: 'h1',
-          lead: '',
+          lead: 'Four stages, each ending with something you can hold and decide on.',
           steps: [
-            { id: 'st-1', title: 'Brief', description: 'We visit the site, listen, and write down what the building has to do. You receive a short brief and a range for cost and time.' },
-            { id: 'st-2', title: 'Concept', description: 'A study model and sketches test two or three ideas. You choose one to develop.' },
-            { id: 'st-3', title: 'Design development', description: 'Plans, sections and a materials palette are resolved and agreed, and the application is prepared.' },
-            { id: 'st-4', title: 'Delivery', description: 'Drawings for the builder, then regular visits to see the work built as drawn.' }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }, { variant: { layout: 'default' } }),
+            { id: 'st-1', title: 'Brief', description: 'We visit the site, listen, and write down what the building has to do. You receive a short brief and a range for cost and time.', image: sampleImage('ar-site', 'Survey pegs and string marking out a small house in a meadow') },
+            { id: 'st-2', title: 'Concept', description: 'A study model and sketches test two or three ideas. You choose one to develop.', image: sampleImage('ar-model', 'A wood and card study model of a house on a desk') },
+            { id: 'st-3', title: 'Design development', description: 'Plans, sections and a materials palette are resolved and agreed, and the application is prepared.', image: sampleImage('ar-plan', 'A line drawing of the floor plan of a small house') },
+            { id: 'st-4', title: 'Delivery', description: 'Drawings for the builder, then regular visits to see the work built as drawn.', image: sampleImage('ar-orchard-2', 'A close view of a timber joint and column') }
+          ]
+        }, { overrides: { heading: { base: { textStyle: tok('text.display'), maxWidth: 'none' }, phone: { textStyle: tok('text.h1') } } } }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'What you keep',
+          body: answer('Each stage leaves you with something of your own: the brief, the model, the drawings. You can stop after any of them, build later, or take the drawings to a builder you already know.')
+        })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Discuss a project with Fieldline Architecture.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Discuss your project', lead: 'A few lines about the site and what you would like to change are enough. We reply within three working days.' }),
-        enquiry(
-          b,
-          {
-            heading: 'Write directly',
-            items: [
-              { id: 'c-mail', icon: 'mail', label: 'Email', value: 'studio@fieldline.example', link: { type: 'email', target: 'studio@fieldline.example' } },
-              { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'Visits by appointment', link: NO_LINK }
-            ]
-          },
-          {
-            heading: 'Tell us about the project',
-            fields: [
-              { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-              { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-              { id: 'f-type', label: 'Type of project', name: 'type', type: 'select', required: true, options: choices('New house\nExtension or alteration\nSmall public or commercial building\nAdvice only'), placeholder: '' },
-              { id: 'f-message', label: 'What would you like to build or change?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'A few lines about the site and the brief, and a rough budget if you have one. If a project on this site is close, name it.' },
-              { id: 'f-site', label: 'Where is the site?', name: 'site', type: 'text', required: false, placeholder: '' },
-              { id: 'f-time', label: 'When would you like to begin?', name: 'timing', type: 'select', required: false, options: choices('Within three months\nIn three to twelve months\nMore than a year away\nJust exploring'), placeholder: '' }
-            ],
-            submitLabel: 'Send enquiry'
-          }
-        )
+        // One large line, then the form laid out as a drawing's title block, and the empty site every project starts from.
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'Start with the site',
+          headingLevel: 'h1',
+          lead: 'A few lines about the place and what you would like to change are enough. We reply within three working days.',
+          directNote: 'Or write to the studio',
+          directLabel: 'studio@fieldline.example',
+          directLink: { type: 'email', target: 'studio@fieldline.example' },
+          endpoint: '',
+          accessKey: '',
+          fields: [
+            { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+            { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+            { id: 'f-site', label: 'Where is the site?', name: 'site', type: 'text', required: false, placeholder: '' },
+            { id: 'f-type', label: 'Type of project', name: 'type', type: 'select', required: true, options: choices('New house\nExtension or alteration\nVillage or commercial building\nAdvice only'), placeholder: '' },
+            { id: 'f-message', label: 'What would you like to build or change?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'The site, the brief, and a rough budget if you have one. If a project here is close, name it.' },
+            { id: 'f-time', label: 'When would you like to begin?', name: 'timing', type: 'select', required: false, options: choices('Within three months\nIn three to twelve months\nMore than a year away\nJust exploring'), placeholder: '' },
+            { id: 'f-phone', label: 'Telephone, if you prefer a call', name: 'phone', type: 'tel', required: false, placeholder: '' }
+          ],
+          submitLabel: 'Send enquiry'
+        }, { variant: { layout: 'columns' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } }),
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('ar-site', 'Survey pegs and string marking out a small house in a mown meadow in low sun'),
+          frameTitle: '',
+          captionTitle: 'Setting out',
+          captionLink: NO_LINK,
+          caption: 'Pegs and string, before anything is drawn'
+        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } })
       ])
     ],
     collections: [
@@ -243,13 +262,13 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             excerpt: 'A long brick house under one flat roof, low enough to sit out the wind.',
             featuredImage: sampleRef('ar-moor-1'),
             values: {
-              place: 'Open moorland, seen from the track',
+              place: 'Open moorland',
               year: '2026',
               status: CONCEPT,
               facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'New house'], ['Site', 'Open moorland'], ['Materials', 'Dark brick, oak windows, lime plaster'], ['Role', 'Architect, concept design: Fieldline']]),
               pictures: shots([
-                ['ar-moor-1', 'The whole house from the track, one lamp lit.'],
-                ['ar-model', 'An early study model, testing the chimney against the roofline.']
+                ['ar-moor-1', 'The long room from the grass, after sunset.'],
+                ['ar-model', 'An early study model, testing one roof over a line of rooms.']
               ])
             },
             body: ['A study for a house that has to stand up to weather and still look at it. The plan is a single line of rooms, so every one of them faces the moor.', 'It is a concept: the site and the household are invented, and the house has not been built.'].join('\n\n')
@@ -291,7 +310,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
                 ['ar-plan', 'Concept drawing: an illustrative ground floor plan, not a measured survey.']
               ])
             },
-            body: 'A study for a family who needed a kitchen and a place to eat without losing their small garden. A glazed room and a tree make a courtyard at the back of the house, and the plan hangs on it.'
+            body: 'A study for a family who needed a kitchen and a place to eat without losing the garden. A glazed room and a tree make a courtyard at the back of the house, and the plan hangs on it.'
           },
           {
             title: 'Terrace House',
@@ -317,7 +336,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             terms: { categories: ['commercial'] },
             publishedAt: '2026-05-09',
             draft: false,
-            excerpt: 'A small shopfront that is mostly window, with a lime plaster counter behind it.',
+            excerpt: 'A shopfront that is mostly window, with a lime plaster counter behind it.',
             featuredImage: sampleRef('ar-corner-1'),
             values: {
               place: 'High street corner',

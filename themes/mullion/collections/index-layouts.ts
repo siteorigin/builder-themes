@@ -3,8 +3,8 @@
  * cards. Each entry is one link: its picture, then a caption under it set like a gallery label (the title, then a
  * small line of what, where and when). The archive's own heading, filters and page links come before and after.
  *
- * Three hangs. Plates give each project a row of its own, the picture on nine of twelve columns with its label in the
- * margin, for buildings. In columns keeps every picture at its own proportions, as wide as its column, the columns
+ * Three hangs. Plates are large pictures in a sequence, most on nine of twelve columns with their label in the margin,
+ * on one side and then the other, with a pair and a full-width plate between them, for buildings. In columns keeps every picture at its own proportions, as wide as its column, the columns
  * running down the page: large pictures in two for photographs, smaller ones in three for rooms. Hung on a line keeps
  * every picture at its own proportions, all at one height, as many to a row as fit, with one gutter between them and
  * the row's slack at its end (as a wall is hung), for artwork. Each reads the entry through `{ $item: field }`, so a
@@ -64,7 +64,7 @@ function field(b: ContentBuilder, id: string, binding: string): string {
 }
 
 /** A line hang's picture height: a few pictures to a desktop row, two to a tablet's. */
-const LINE_HEIGHT = { base: '18rem', tablet: '13.5rem' };
+const LINE_HEIGHT = { base: '18rem', tablet: '10.25rem' };
 
 /**
  * One entry: its picture, then its title and the caption line, all one link to the entry's page. Hung on a line, the
@@ -144,7 +144,8 @@ function entry(b: ContentBuilder, hang: Hang): string {
           }
         : hang.kind === 'plates'
         ? {
-            // One plate to a row: the picture on nine of the twelve columns, its label in the last three, on its foot.
+            // A plate takes nine of the twelve columns with its label in the other three, on its foot. The base
+            // stylesheet hangs the sequence over this (.so-archive + section > section).
             base: { pointerEvents: 'none', customCss: 'display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); column-gap: var(--so-grid-gutter); align-items: end; margin-block-end: var(--so-space-3xl)' },
             tablet: { customCss: 'grid-template-columns: minmax(0, 1fr)' },
             phone: { customCss: 'grid-template-columns: minmax(0, 1fr); margin-block-end: var(--so-space-2xl)' }
@@ -169,7 +170,8 @@ function index(b: ContentBuilder, hang: Hang): string[] {
   (b.nodes[loop] as { list: unknown }).list = { $archive: true };
   const list = b.el(
     'list',
-    'div',
+    // The base stylesheet knows a list of plates by its element.
+    hang.kind === 'plates' ? 'section' : 'div',
     {
       name: 'Entries list',
       styles: {
@@ -177,7 +179,8 @@ function index(b: ContentBuilder, hang: Hang): string[] {
           hang.kind === 'line'
             ? { layout: 'row', wrap: true, alignItems: 'start', columnGap: tok('space.xl'), rowGap: '0px', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }
             : { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...(hang.kind === 'columns' ? { customCss: `columns: ${hang.columns ?? 2}; column-gap: var(--so-space-xl)` } : {}) },
-        ...(hang.kind === 'columns' ? { tablet: { customCss: 'columns: 2' }, phone: { customCss: 'columns: 1' } } : {})
+        ...(hang.kind === 'columns' ? { tablet: { customCss: 'columns: 2' }, phone: { customCss: 'columns: 1' } } : {}),
+        ...(hang.kind === 'line' ? { tablet: { columnGap: tok('space.md') } } : {})
       }
     },
     [loop]
@@ -209,7 +212,7 @@ export const PROJECT_INDEX_LAYOUT = collectionLayout(
   {
     id: 'project-index',
     name: 'Project plates, labels in the margin',
-    description: 'One large plate to a row across nine of twelve columns, every picture at its own proportions, with the project’s title and a small line of category, place and status in the margin, standing on its foot.',
+    description: 'Large plates at their own proportions, hung in a sequence: at the start, at the end, two unequal ones on a line, one across the page. The project’s title and a small line of category, place and status stand beside or under each.',
     tags: ['projects', 'portfolio', 'architecture', 'interior', 'index', 'archive', 'plates'],
     target: 'archive',
     kind: 'structured'

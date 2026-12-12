@@ -102,8 +102,8 @@
 
 <style>
 	.tour {
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
 		--tour-quiet: var(--so-color-muted);
@@ -217,6 +217,18 @@
 	}
 	:where(.tour__step--open) :global(.tour__trigger) {
 		color: inherit;
+	}
+	/* A closed step ends in a plus, so it reads as something to open. */
+	:where(.tour__step:not(.tour__step--open)) :global(.tour__trigger)::after {
+		content: '';
+		flex: none;
+		align-self: center;
+		width: 11px;
+		height: 11px;
+		margin-inline-start: auto;
+		background:
+			linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+			linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
 	}
 	.tour__text {
 		max-width: 32em;

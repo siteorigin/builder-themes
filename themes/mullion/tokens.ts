@@ -25,6 +25,13 @@ export const MULLION_TOKENS: TokenDef[] = [
     value: '#2f352c',
     description: 'The field a work sits in when it is shown whole, on a mat.'
   },
+  {
+    id: 'color.mount',
+    label: 'Picture mount',
+    group: 'color',
+    value: '#00000000',
+    description: 'The board a picture is mounted on, where a look gives its pictures a mount margin.'
+  },
   { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: '#2558c2' },
   { id: 'color.error', label: 'Errors', group: 'color', value: '#ad3237' },
   { id: 'color.error-on-inverse', label: 'Errors on dark sections', group: 'color', value: '#ff8a80' },
@@ -100,11 +107,25 @@ export const MULLION_TOKENS: TokenDef[] = [
     description: 'The space between two pictures hung together.'
   },
   {
+    id: 'space.mount',
+    label: 'Picture mount margin',
+    group: 'space',
+    value: '0%',
+    description: 'The margin of board round every picture, as a share of its width. At 0% pictures hang bare.'
+  },
+  {
     id: 'space.mat',
     label: 'Mat margin',
     group: 'space',
     value: '64px',
     description: 'How far a work shown on a mat stands in from its edge.'
+  },
+  {
+    id: 'space.field-edge',
+    label: 'Field side edges',
+    group: 'space',
+    value: '1px',
+    description: 'The edges round a form field other than the one under it. At 0 a field is a single line to write on.'
   },
 
   // Containers

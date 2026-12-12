@@ -6,7 +6,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, enquiry, PICTURES, choices, facts, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, PICTURES, choices, facts, shots, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is an illustrator and printmaker making layered gouache and linocut work about shorelines, gardens and weather.';
 
@@ -65,7 +65,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           secondaryLink: NO_LINK,
           image: sampleImage('ac-garden-3', 'An illustration of a moonlit greenhouse full of plants in ink blue and sage'),
           captionTitle: 'The Greenhouse at Night',
-          captionLink: collectionLink('work'),
+          captionLink: NO_LINK,
           caption: 'Gouache and linocut on paper\n40 × 40 cm, 2025'
         }, {
           // One print in a narrow mat, alone in the middle of a painted wall, with its label beside it.
@@ -91,7 +91,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           points: [],
           eyebrow: 'In the studio',
           heading: 'Cut, inked and painted by hand',
-          body: ['Each piece starts as a drawing, becomes a carved block, and is finished in gouache so no two impressions are the same.', 'Work is made in a small studio, a few pieces at a time.'],
+          body: ['Each piece starts as a drawing, becomes a carved block, and is finished in gouache so no two impressions are the same.', 'Two or three blocks are on the bench at once.'],
           image: sampleImage('ac-studio', 'A printmaker’s desk with carved lino blocks, a brayer, an ink slab, brushes and gouache pots'),
           actionLabel: '',
           actionLink: NO_LINK,
@@ -118,13 +118,13 @@ export const ARTIST_KIT: SiteKit = siteKit(
       kitPage({ key: 'commissions', title: 'Commissions', route: '/commissions/', description: 'How a commission works, from first message to delivery.' }, (b) => [
         b.place('hero.split', {
           eyebrow: '',
-          heading: 'Commissions',
-          lead: 'A commission is a conversation first. The steps below are how it goes.',
-          image: sampleImage('ac-studio', 'A printmaker’s desk with carved lino blocks, a brayer, an ink slab, brushes and gouache pots'),
-          captionTitle: 'On the worktable',
+          heading: 'Made for your wall',
+          lead: 'A place, a person or a garden, carved and painted as one print.',
+          image: sampleImage('ac-detail', 'Thick strokes of green, blue and ochre gouache, seen close enough to show the paper'),
+          captionTitle: 'Gouache, close up',
           captionLink: NO_LINK,
-          caption: 'Carved blocks, ink and gouache'
-        }, { variant: { layout: 'wall', mat: 'mat' } }),
+          caption: 'The last layer, over the print'
+        }, { variant: { width: 'full' } }),
         b.place('content.steps', {
           eyebrow: '',
           heading: '',
@@ -133,7 +133,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           lead: '',
           steps: [
             { id: 'st-1', title: 'Tell me what you have in mind', description: 'A subject, a size, and where it will hang. A few lines is enough.' },
-            { id: 'st-2', title: 'A sketch and a quote', description: 'I reply with a small sketch, a price and a time. You decide whether to go on.' },
+            { id: 'st-2', title: 'A sketch and a quote', description: 'I reply with a thumbnail sketch, a price and a time. You decide whether to go on.' },
             { id: 'st-3', title: 'Making', description: 'The piece is carved, printed and painted, with a photograph sent along the way.' },
             { id: 'st-4', title: 'Delivery', description: 'Framed or unframed, packed flat and sent with a signed note about the piece.' }
           ],
@@ -184,37 +184,41 @@ export const ARTIST_KIT: SiteKit = siteKit(
         b.place('content.text', {
           eyebrow: '',
           heading: 'Carved, then painted',
-          body: ['Rowan Vale makes illustrations and prints from a small studio, working in carved linocut and gouache. The subjects are the ones near at hand: tidal shores, night gardens and passing weather.', 'Each piece is made in layers, so the finished work has a slightly different surface from every angle.'].join('\n\n')
+          body: ['Rowan Vale makes illustrations and prints at one long bench, working in carved linocut and gouache. The subjects are the ones near at hand: tidal shores, night gardens and passing weather.', 'Each piece is made in layers, so the finished work has a slightly different surface from every angle.'].join('\n\n')
         }),
         b.place('media.gallery', {
           eyebrow: '',
           heading: 'Surface and process',
           lead: '',
           images: [
-            { id: 'g-1', image: sampleImage('ac-detail', 'A close view of the layered, brush-marked surface of a gouache illustration on textured paper'), caption: 'The surface of a layered gouache.', action: 'image' },
+            { id: 'g-1', image: sampleImage('ac-weather-2', 'Wind moving through tall grass, in sage and cream'), caption: 'Wind in the Grass, cut in three blocks.', action: 'image' },
             { id: 'g-2', image: sampleImage('ac-studio', 'A printmaker’s desk with carved lino blocks, a brayer, an ink slab, brushes and gouache pots'), caption: 'Blocks, ink and gouache on the worktable.', action: 'image' }
           ]
-        }, { variant: { tone: 'muted' } })
+        }, { variant: { tone: 'muted', layout: 'sequence' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask about a commission or a work.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Ask about a commission', lead: 'Or about a work you have seen. I reply within a week.' }),
-        enquiry(
-          b,
-          {
-            heading: 'Write directly',
-            items: [{ id: 'c-mail', icon: 'mail', label: 'Email', value: 'studio@rowanvale.example', link: { type: 'email', target: 'studio@rowanvale.example' } }]
-          },
-          {
-            heading: 'Tell me what you have in mind',
-            fields: [
-              { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-              { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-              { id: 'f-about', label: 'What are you asking about?', name: 'about', type: 'select', required: true, options: choices('A commission\nA work that is available\nA work that is enquiry only\nSomething else'), placeholder: '' },
-              { id: 'f-message', label: 'Tell me more', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'For a work: its title from the Work page. For a commission: the subject, roughly what size, where it will hang, and any date it is needed by.' }
-            ],
-            submitLabel: 'Send message'
-          }
-        )
+        // A sheet of paper hung where a print would be, its label the address.
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'Ask about a commission',
+          headingLevel: 'h1',
+          lead: 'Or about a work you have seen. I reply within a week.',
+          directNote: 'Or write to me directly',
+          directLabel: 'studio@rowanvale.example',
+          directLink: { type: 'email', target: 'studio@rowanvale.example' },
+          image: sampleImage('ac-garden-1', 'Large night-blue leaves under a pale moon, close up'),
+          captionTitle: '',
+          caption: 'Night Garden I, detail',
+          endpoint: '',
+          accessKey: '',
+          fields: [
+            { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+            { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+            { id: 'f-about', label: 'What are you asking about?', name: 'about', type: 'select', required: true, options: choices('A commission\nA work that is available\nA work that is enquiry only\nSomething else'), placeholder: '' },
+            { id: 'f-message', label: 'Tell me what you have in mind', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'For a work, its title. For a commission, the subject, the size, where it will hang and any date it is needed by.' }
+          ],
+          submitLabel: 'Send message'
+        }, { variant: { layout: 'wall' } })
       ])
     ],
     collections: [

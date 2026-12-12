@@ -59,6 +59,9 @@
 	/* On the page's ground it takes the ground's ink (a dark section's too), its quieter text and rules mixed from it;
 	   a tone with a ground of its own sets its own. */
 	.testimonial {
+		/* Its small pictures are never mounted, whatever the look does with photographs. */
+		--so-space-mount: 0px;
+		--so-color-mount: transparent;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -95,11 +98,11 @@
 	}
 	:where(.testimonial--size-featured) .testimonial__quote {
 		max-width: 24em;
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
 	}
 
 	/* Who said it, beneath: a square portrait (or initials) beside the name and what they had done. */

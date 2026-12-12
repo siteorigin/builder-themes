@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing band set between two hairlines on the page ground: a line, a short sentence and one action, with an optional text link.",
+	"description": "A closing band hung from a hairline on the page ground: a large line, a short sentence and one action, with an optional text link.",
 	"category": "conversion",
 	"tags": [
 		"cta",

@@ -462,6 +462,9 @@
 
 <style>
 	.so-header {
+		/* Its small pictures are never mounted, whatever the look does with photographs. */
+		--so-space-mount: 0px;
+		--so-color-mount: transparent;
 		/* Its own light ground: the theme's colours for what is drawn straight on it (focus rings, the action). */
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;

@@ -55,6 +55,9 @@
 
 <style>
 	.logos {
+		/* Its small pictures are never mounted, whatever the look does with photographs. */
+		--so-space-mount: 0px;
+		--so-color-mount: transparent;
 		--logos-rule: color-mix(in srgb, currentColor 20%, transparent);
 		--logos-muted: var(--so-color-muted);
 		/* Compact by design: a credit line is a quiet interval between larger sections. */
@@ -100,7 +103,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--so-space-lg) var(--so-space-2xl);
+		gap: var(--so-space-lg) var(--so-space-xl);
 		min-width: 0;
 	}
 	.logos__item {
@@ -118,12 +121,12 @@
 		filter: grayscale(1);
 	}
 	.logos__wordmark {
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
-		color: var(--logos-muted);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		color: inherit;
 		overflow-wrap: anywhere;
 	}
 

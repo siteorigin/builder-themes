@@ -241,6 +241,9 @@
 	:where(.hero__plate--upright, .hero__plate--panorama) .hero__figure {
 		aspect-ratio: var(--hero-own, 3 / 2);
 	}
+	:where(.hero--mat-mat) .hero__figure {
+		--so-space-mount: 0px;
+	}
 	/* On a mat: the work whole, in the middle of the mat, with the same generous margin on its tightest sides. */
 	:where(.hero--mat-mat) .hero__figure {
 		padding: clamp(1.75rem, 5vw, var(--so-space-mat, 4rem));
@@ -329,7 +332,7 @@
 		padding-block-start: var(--so-space-lg);
 	}
 	:where(.hero--layout-wall) .hero__figure {
-		width: min(100%, calc(min(82vh, 46rem) * var(--hero-own, 1)));
+		width: min(100%, calc(min(88vh, 51rem) * var(--hero-own, 1)));
 		margin-inline: auto;
 		aspect-ratio: var(--hero-own, 1);
 	}
@@ -344,6 +347,17 @@
 		}
 		.hero__container {
 			gap: var(--so-space-lg);
+		}
+		/* A work on the wall keeps its action on the first screen: close under the header, the print a little smaller. */
+		.hero:where(.hero--layout-wall) {
+			padding-block-start: var(--so-space-xs);
+		}
+		.hero__container:where(.hero--layout-wall *) {
+			gap: var(--so-space-md);
+		}
+		:where(.hero--layout-wall) .hero__figure {
+			width: min(100%, calc(46vh * var(--hero-own, 1)));
+			margin-inline: 0;
 		}
 		.hero__figure:where(:not(.hero__figure--detail, .hero--layout-wall *)) {
 			width: auto;
@@ -482,8 +496,8 @@
 			padding-block-start: var(--so-space-lg);
 		}
 		:where(.hero--layout-wall) .hero__plate {
-			grid-template-columns: minmax(0, 20fr) minmax(0, 7fr);
-			column-gap: var(--so-grid-gutter);
+			grid-template-columns: minmax(0, 20fr) minmax(0, 6fr);
+			column-gap: var(--so-space-md);
 			grid-row: 1;
 			grid-template-rows: auto;
 		}

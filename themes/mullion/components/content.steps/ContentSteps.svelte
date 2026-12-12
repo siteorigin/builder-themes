@@ -71,8 +71,8 @@
 
 <style>
 	.steps {
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
 		--steps-quiet: var(--so-color-muted);
@@ -188,6 +188,13 @@
 	:where(.steps) :global(.steps__action) {
 		align-self: flex-start;
 	}
+	/* Split, the action stands with the heading: under it in the rail, and straight after it on a phone. */
+	:where(.steps--layout-split) .steps__list {
+		order: 2;
+	}
+	:where(.steps--layout-split) :global(.steps__action) {
+		order: 1;
+	}
 
 	@media (min-width: 1024px) {
 		/* Rows: the number, the title and the words on one line, the words beginning where the title's column ends. */
@@ -209,7 +216,9 @@
 		:where(.steps--layout-split) .steps__inner {
 			display: grid;
 			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-			grid-template-areas: 'intro list' '. action';
+			grid-template-areas: 'intro list' 'action list';
+			grid-template-rows: auto 1fr;
+			row-gap: var(--so-space-lg);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}

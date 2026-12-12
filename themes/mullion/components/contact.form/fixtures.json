@@ -810,5 +810,70 @@
 				}
 			}
 		}
+	},
+	"columns-with-address": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"beside-a-picture": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"image": {
+				"assetId": "@media:ph-window",
+				"alt": "A chair and a camera on a tripod beside a tall studio window"
+			},
+			"captionTitle": "The studio",
+			"caption": "By appointment"
+		},
+		"variants": {
+			"layout": "picture"
+		}
+	},
+	"sheet-and-print": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"image": {
+				"assetId": "@media:ph-window",
+				"alt": "A chair and a camera on a tripod beside a tall studio window"
+			},
+			"captionTitle": "The studio",
+			"caption": "By appointment"
+		},
+		"variants": {
+			"layout": "wall"
+		}
+	},
+	"picture-missing": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			}
+		},
+		"variants": {
+			"layout": "picture"
+		}
 	}
 }

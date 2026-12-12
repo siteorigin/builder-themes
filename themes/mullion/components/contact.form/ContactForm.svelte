@@ -1,7 +1,9 @@
 <script>
 	/**
-	 * Contact form as a one-column enquiry: a short heading and line in a rail at the start from desktop up, beside the
-	 * form, whose labels sit above their fields (a hairline-edged box, square corners), with the privacy notice, one
+	 * Contact form as an enquiry. Arrangement says how it stands on the page: a short heading and line in a rail beside
+	 * one column of fields; a title across the page over two columns of fields; beside a picture that runs to the window's
+	 * edge; or as a sheet of paper hung on the wall, the title before it and a way to write directly after it, as a
+	 * label hangs beside a work. A visitor who would rather write directly has one line for it in each. Labels sit above their fields (a hairline-edged box, or a single line where the look sets one), with the privacy notice, one
 	 * send button and the form's own messages under them. Choices are drawn on the native inputs themselves, so the
 	 * markup stays the contract's.
 	 *
@@ -22,6 +24,8 @@
 	import { has, isDate } from '../runtime/util.js';
 	import { visitorText } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
@@ -30,6 +34,12 @@
 		heading = 'Enquire about a project',
 		headingLevel = 'h2',
 		lead = 'Tell me what you have in mind, where it is and roughly when. I reply within two working days.',
+		directNote = '',
+		directLabel = '',
+		directLink = null,
+		image = null,
+		captionTitle = '',
+		caption = '',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',
@@ -42,13 +52,17 @@
 		privacyNotice = [],
 		redirect = null,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing,
 		class: className = ''
 	} = $props();
+
+	const pictured = $derived((variant_layout === 'picture' || variant_layout === 'wall') && (has(image) || so_editing === true));
 
 	const uid = $props.id();
 	// Each arrival on a page, the form's first included: a form in the header or footer stays as the visitor moves on.
@@ -445,8 +459,21 @@
 	{/if}
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', so_o?.container]}>
+		{#if pictured}
+			<figure class={['so-form__picture', so_o?.picture]}>
+				<div class={['so-form__plate', so_o?.plate]}>
+					<SoImage {image} sizes="(min-width: 1024px) 50vw, 100vw" class="so-form__image" />
+				</div>
+				{#if has(captionTitle) || has(caption)}
+					<figcaption class={['so-form__caption', so_o?.caption]}>
+						{#if has(captionTitle)}<span data-so-text={so_text?.('captionTitle')} class="so-form__work">{captionTitle}</span>{/if}
+						{#if has(caption)}<span data-so-text={so_text?.('caption')}>{caption}</span>{/if}
+					</figcaption>
+				{/if}
+			</figure>
+		{/if}
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -462,6 +489,12 @@
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
+		{/if}
+		{#if has(directLabel)}
+			<p class={['so-form__direct', so_o?.direct]}>
+				{#if has(directNote)}<span data-so-text={so_text?.('directNote')} class="so-form__note">{directNote}</span>{/if}
+				<SoLink data-so-text={so_text?.('directLabel')} link={directLink} class="so-form__address">{directLabel}</SoLink>
+			</p>
 		{/if}
 		<div class={['so-form__body', so_o?.body]}>
 			<!-- Why the form cannot send yet, before the first field rather than after the last, so nobody fills it in first.
@@ -661,6 +694,7 @@
 		text-transform: var(--so-text-h3-transform, none);
 	}
 	.so-form__lead {
+		text-wrap: balance;
 		max-width: 24em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -668,6 +702,92 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		color: var(--so-form-muted);
+	}
+
+	/* The other way to write: a quiet word, then the address in the ink. */
+	.so-form__direct {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		min-width: 0;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-form-muted);
+	}
+	:where(.so-form__direct) :global(.so-form__address) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		max-width: 100%;
+		overflow-wrap: anywhere;
+		font-size: var(--so-text-body-size);
+		color: var(--so-form-ink);
+	}
+
+	/* The picture beside the form, its caption starting at the page's own edge. */
+	.so-form__picture {
+		min-width: 0;
+	}
+	.so-form__plate {
+		aspect-ratio: 4 / 5;
+		background: var(--so-color-surface-alt);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
+		object-fit: cover;
+		overflow: hidden;
+	}
+	:where(.so-form__plate) :global(.so-form__image) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		aspect-ratio: inherit;
+		object-fit: inherit;
+		object-position: inherit;
+	}
+	.so-form__caption {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 var(--so-space-md);
+		margin-block-start: var(--so-space-sm);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-form-muted);
+	}
+	.so-form__work {
+		font-weight: var(--so-text-button-weight);
+		color: var(--so-form-ink);
+	}
+
+	/* A sheet on the wall: the form on the theme's card surface, in from its edge as a work is in its mat. */
+	:where(.so-form--layout-wall) .so-form__body {
+		--so-form-field: transparent;
+		padding: clamp(1.25rem, 5cqi, var(--so-space-mat, 2.5rem));
+		background: var(--so-color-surface);
+	}
+	:where(.so-form--layout-wall.so-form--tone-inverse) .so-form__body {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
+	}
+
+	.so-form__intro:where(.so-form:not(.so-form--layout-default) *) {
+		gap: var(--so-space-md);
+	}
+	/* As the page's title, the heading takes a title's size, in every arrangement but the plain one. */
+	.so-form__heading:where(.so-form:not(.so-form--layout-default) *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.so-form:where(.so-form--layout-picture, .so-form--layout-wall) {
+		padding-block-start: var(--nested-band, var(--so-space-opening, var(--so-space-lg)));
+	}
+	/* On a phone the picture opens the page edge to edge. */
+	@container so-form (max-width: 55.99rem) {
+		.so-form__plate {
+			aspect-ratio: 5 / 4;
+			margin-inline: calc(-1 * var(--nested-band, var(--so-container-gutter)));
+			border-radius: 0;
+		}
 	}
 
 	.so-form__body {
@@ -709,8 +829,12 @@
 		min-height: 46px;
 		margin: 0;
 		padding-block: var(--so-space-xs);
-		padding-inline: var(--so-space-md);
+		/* A look whose fields are single lines has no side edges, and its answers start where the line does. */
+		--so-form-pad: min(var(--so-space-md), var(--so-space-field-edge, 1px) * 100);
+		padding-inline: var(--so-form-pad);
 		border: 1px solid var(--so-form-edge);
+		border-block-start-width: var(--so-space-field-edge, 1px);
+		border-inline-width: var(--so-space-field-edge, 1px);
 		border-radius: var(--so-radius-sm);
 		background: var(--so-form-field);
 		color: var(--so-form-ink);
@@ -728,16 +852,16 @@
 	/* A dropdown draws its own chevron in the muted ink, at the end the page's text runs to. */
 	.so-form__control:where(select) {
 		appearance: none;
-		padding-inline-end: calc(var(--so-space-md) * 2 + 12px);
+		padding-inline-end: calc(var(--so-form-pad) + var(--so-space-md) + 12px);
 		/* One wedge from one gradient, so it has no seam down its middle: twelve pixels wide, six deep. */
 		background-image: conic-gradient(from -45deg at 50% 100%, var(--so-form-muted) 90deg, transparent 0);
-		background-position: calc(100% - var(--so-space-md)) 50%;
+		background-position: calc(100% - var(--so-form-pad)) 50%;
 		background-size: 12px 6px;
 		background-repeat: no-repeat;
 		opacity: 1;
 	}
 	.so-form__control:where(select:dir(rtl)) {
-		background-position: var(--so-space-md) 50%;
+		background-position: var(--so-form-pad) 50%;
 	}
 	@media (forced-colors: active) {
 		.so-form__control:where(select) {
@@ -991,6 +1115,37 @@
 		}
 	}
 
+	/* A phone reads the sheet on the wall before the picture beside it. */
+	@container so-form (max-width: 39.99rem) {
+		.so-form__picture:where(.so-form--layout-wall *) {
+			order: 1;
+		}
+	}
+	/* A tablet keeps the picture beside the words that open the page, the form across the width below them both. */
+	@container so-form (min-width: 40rem) and (max-width: 55.99rem) {
+		.so-form__inner:where(:has(.so-form__picture)) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-space-xl);
+		}
+		.so-form__picture {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+		}
+		.so-form__plate {
+			aspect-ratio: 1;
+			margin-inline-end: 0;
+		}
+		.so-form__intro:where(.so-form__picture ~ *),
+		.so-form__direct:where(.so-form__picture ~ *) {
+			grid-column: 2;
+		}
+		.so-form__body:where(.so-form__picture ~ *) {
+			grid-column: 1 / -1;
+		}
+	}
+
 	/* Wide enough, the heading takes the first columns and the form the later ones. In a column of a split it stays one
 	   stack: the heading over the form. */
 	@container so-form (min-width: 56rem) {
@@ -1002,8 +1157,16 @@
 			letter-spacing: var(--so-text-h2-tracking);
 			text-transform: var(--so-text-h2-transform, none);
 		}
+		.so-form__heading:where(.so-form:not(.so-form--layout-default) *) {
+			font-family: var(--so-text-display-family);
+			font-size: var(--so-text-display-size);
+			line-height: var(--so-text-display-line-height);
+			font-weight: var(--so-text-display-weight);
+			letter-spacing: var(--so-text-display-tracking);
+		}
 		.so-form__inner {
 			display: grid;
+			grid-template-rows: auto;
 			--form-columns: max(2, var(--so-grid-columns));
 			--form-span: round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-split) / 12)), 1);
 			grid-template-columns: repeat(var(--form-columns), minmax(0, 1fr));
@@ -1018,6 +1181,121 @@
 		}
 		.so-form__body {
 			grid-column: calc(var(--form-span) + 1) / -1;
+			grid-row: 1 / span 2;
+		}
+		.so-form__direct {
+			grid-column: 1 / span var(--form-span);
+		}
+		.so-form__inner:where(:has(.so-form__direct)) {
+			grid-template-rows: auto 1fr;
+		}
+
+		/* A title across the page, the way to write directly at its end, then the form: its line in three columns, its
+		   fields two to a row in nine, a long answer across both. */
+		:where(.so-form--layout-columns) .so-form__inner {
+			--form-span: 3;
+			grid-template-rows: auto;
+			row-gap: var(--so-space-2xl);
+		}
+		:where(.so-form--layout-columns) .so-form__intro {
+			display: contents;
+		}
+		:where(.so-form--layout-columns) .so-form__eyebrow {
+			grid-column: 1 / -1;
+			margin-block-end: calc(var(--so-space-xs) - var(--so-space-2xl));
+		}
+		:where(.so-form--layout-columns) .so-form__heading {
+			grid-column: 1 / -4;
+			font-size: calc(var(--so-text-display-size) * 1.3);
+			line-height: 1;
+		}
+		:where(.so-form--layout-columns) .so-form__direct {
+			grid-column: -4 / -1;
+			grid-row: 1;
+			align-self: end;
+			align-items: end;
+			text-align: end;
+			margin-block-end: calc(-1 * var(--so-space-xs));
+		}
+		:where(.so-form--layout-columns:has(.so-form__eyebrow)) .so-form__direct {
+			grid-row: 2;
+		}
+		:where(.so-form--layout-columns) .so-form__lead {
+			grid-column: 1 / span 3;
+		}
+		:where(.so-form--layout-columns) .so-form__body {
+			grid-column: 4 / -1;
+			grid-row: auto;
+		}
+		:where(.so-form--layout-columns) .so-form__form {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: start;
+			column-gap: var(--so-space-2xl);
+			row-gap: var(--so-space-xl);
+		}
+		:where(.so-form--layout-columns .so-form__form) > :where(*) {
+			grid-column: 1 / -1;
+		}
+		.so-form__field:where(.so-form--layout-columns *):where(:not(:has(textarea), .so-form__choices)) {
+			grid-column: auto;
+		}
+
+		/* Beside a picture: the plate on five columns and out to the window's edge, the words and the form on the other
+		   seven; the plate stays in view while a longer form passes it. */
+		:where(.so-form--layout-picture) .so-form__inner {
+			row-gap: var(--so-space-lg);
+			grid-template-rows: auto auto 1fr;
+		}
+		:where(.so-form--layout-picture) .so-form__picture {
+			grid-column: 1 / span 5;
+			grid-row: 1 / span 3;
+			position: sticky;
+			inset-block-start: var(--so-space-lg);
+		}
+		:where(.so-form--layout-picture) .so-form__plate {
+			max-height: 52rem;
+			width: auto;
+			margin-inline-start: min(0px, -1 * var(--nested-band, calc(var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2))));
+			border-radius: 0;
+		}
+		:where(.so-form--layout-picture .so-form__inner:has(.so-form__picture)) > .so-form__intro,
+		:where(.so-form--layout-picture .so-form__inner:has(.so-form__picture)) > .so-form__direct,
+		:where(.so-form--layout-picture .so-form__inner:has(.so-form__picture)) > .so-form__body {
+			grid-column: 6 / -1;
+			grid-row: auto;
+		}
+
+		/* On the wall: the title in the first three columns, the sheet in the middle, the direct line after it, standing
+		   on the line the sheet ends on. */
+		:where(.so-form--layout-wall) .so-form__inner {
+			--form-span: 3;
+			grid-template-rows: auto;
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.so-form--layout-wall) .so-form__intro {
+			align-self: stretch;
+			padding-inline-end: 0;
+		}
+		:where(.so-form--layout-wall) .so-form__lead {
+			margin-block-start: auto;
+		}
+		:where(.so-form--layout-wall) .so-form__heading:where(:first-child) {
+			margin-block-start: -0.22em;
+		}
+		:where(.so-form--layout-wall) .so-form__body {
+			grid-column: 4 / -4;
+			grid-row: 1;
+		}
+		:where(.so-form--layout-wall) .so-form__picture {
+			grid-column: -4 / -1;
+			grid-row: 1;
+		}
+		:where(.so-form--layout-wall) .so-form__direct {
+			grid-column: -4 / -1;
+			grid-row: 1;
+			align-self: end;
+			margin-block-end: calc(-1 * var(--so-space-xs));
 		}
 		/* Alone, the form starts at the start edge and keeps to a reading width. */
 		.so-form__body:where(:only-child) {

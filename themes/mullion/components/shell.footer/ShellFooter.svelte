@@ -170,6 +170,9 @@
 
 <style>
 	.footer {
+		/* Its small pictures are never mounted, whatever the look does with photographs. */
+		--so-space-mount: 0px;
+		--so-color-mount: transparent;
 		--footer-rule: color-mix(in srgb, currentColor 20%, transparent);
 		--footer-muted: var(--so-color-muted);
 		padding-block: var(--so-space-3xl);

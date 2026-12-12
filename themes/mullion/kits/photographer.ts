@@ -7,9 +7,9 @@
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, choices, facts, projectFields, shots, statusValue } from './common';
 
-const DESCRIPTION = '{siteName} is an independent portrait and commercial photographer working in natural light, for people and small businesses.';
+const DESCRIPTION = '{siteName} is an independent portrait and commercial photographer working in natural light, for people and the places they work.';
 
 const answer = (text: string) => [{ type: 'p', spans: [{ text }] }];
 
@@ -36,7 +36,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           secondaryLink: NO_LINK,
           image: sampleImage('ph-shore-1', 'Two friends in indigo work jackets talking beside a grey sea'),
           captionTitle: 'Off Season',
-          captionLink: collectionLink('work'),
+          captionLink: NO_LINK,
           caption: 'Two friends on the harbour wall, 2026'
         }, { variant: { layout: 'media-start', width: 'full' } }),
         b.place('blog.posts', {
@@ -59,10 +59,10 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'An hour of talk before the camera comes out',
           body: [
-            'Mira Field photographs people at work and at home, and the small businesses that make things by hand. The conversation comes first, and the pictures are better for it.',
+            'Mira Field photographs people at work and at home, and the workshops that make things by hand. The conversation comes first, and the pictures are better for it.',
             'Sessions run in the client’s own space, in the light that is already there.'
           ],
-          image: sampleImage('ph-mira', 'Mira Field in her studio doorway, holding a camera low'),
+          image: sampleImage('ph-coffee-2', 'Hands making a pour-over coffee, steam rising from the dripper'),
           actionLabel: '',
           actionLink: NO_LINK,
           linkLabel: 'More about Mira',
@@ -78,10 +78,10 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Services',
           lead: 'Three ways of working: two with a starting price, and longer projects quoted after a first conversation.',
-          image: sampleImage('ph-salt-2', 'Hands shaping dough on a floured bench'),
-          captionTitle: 'Salt and Flour',
+          image: sampleImage('ph-chapter-2', 'Two friends in their sixties laughing together on a sofa at home'),
+          captionTitle: 'Chapter Two',
           captionLink: NO_LINK,
-          caption: 'A baker at work, 2026'
+          caption: 'A portrait session at home, 2026'
         }, { variant: { width: 'full' },
           // A low plate, so the prices begin on the first screen.
           overrides: { figure: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '5/4' } } } }),
@@ -127,7 +127,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               priceNote: '',
               description: 'Long-form projects about a place: a stretch of coast, a street, a building that is about to change.',
               badge: '',
-              features: [{ type: 'ul', items: [[{ text: 'A written proposal and quote' }], [{ text: 'Prints and a small book are possible' }]] }],
+              features: [{ type: 'ul', items: [[{ text: 'A written proposal and quote' }], [{ text: 'Prints and a bound book are possible' }]] }],
               actionLabel: 'Enquire about a project',
               actionLink: pageLink('contact')
             }
@@ -191,29 +191,29 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Enquire about a session with Mira Field Photography.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Enquire about a session', lead: 'A few details are enough. Mira replies within two working days.' }),
-        enquiry(
-          b,
-          {
-            heading: 'Write directly',
-            items: [
-              { id: 'c-mail', icon: 'mail', label: 'Email', value: 'hello@mirafield.example', link: { type: 'email', target: 'hello@mirafield.example' } },
-              { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'By appointment, on the north coast', link: NO_LINK }
-            ]
-          },
-          {
-            heading: 'Tell Mira about the session',
-            fields: [
-              { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-              { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-              { id: 'f-service', label: 'What are you asking about?', name: 'service', type: 'select', required: true, options: choices('Portrait session\nCommercial day\nPlaces and landscape\nSomething else'), placeholder: '' },
-              { id: 'f-message', label: 'Who or what needs photographing?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'A few lines are enough. If a project from the Work page is close to what you want, name it.' },
-              { id: 'f-place', label: 'Where would the session be?', name: 'place', type: 'text', required: false, placeholder: '' },
-              { id: 'f-when', label: 'Roughly when?', name: 'when', type: 'text', required: false, placeholder: '', hint: 'A month or a season is enough.' }
-            ],
-            submitLabel: 'Send enquiry'
-          }
-        )
+        // The room the session happens in, hung as Home hangs its picture, with the enquiry beside it.
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'Choose a session',
+          headingLevel: 'h1',
+          lead: 'A few details are enough. Mira replies within two working days.',
+          directNote: 'Or write to her directly',
+          directLabel: 'hello@mirafield.example',
+          directLink: { type: 'email', target: 'hello@mirafield.example' },
+          image: sampleImage('ph-window', 'An empty chair beside a tall studio window, a camera on a tripod turned towards it'),
+          captionTitle: 'The studio',
+          caption: 'By appointment, on the north coast',
+          endpoint: '',
+          accessKey: '',
+          fields: [
+            { id: 'f-service', label: 'Which session?', name: 'service', type: 'choice', required: true, options: choices('Portrait session, from £320\nCommercial day, from £780\nPlaces and landscape, by commission\nNot sure yet'), placeholder: '' },
+            { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+            { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+            { id: 'f-message', label: 'Who or what needs photographing?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'A few lines are enough. If a project from the Work page is close to what you want, name it.' },
+            { id: 'f-when', label: 'Roughly where and when?', name: 'when', type: 'text', required: false, placeholder: '', hint: 'A town and a month, or a season.' }
+          ],
+          submitLabel: 'Send enquiry'
+        }, { variant: { layout: 'picture' } })
       ])
     ],
     collections: [
@@ -263,7 +263,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             terms: { categories: ['portrait'] },
             publishedAt: '2026-04-18',
             draft: false,
-            excerpt: 'A small bakery at five in the morning, and the woman who runs it.',
+            excerpt: 'A bakery at five in the morning, and the woman who runs it.',
             featuredImage: sampleRef('ph-salt-1'),
             values: {
               place: 'North coast',
@@ -275,7 +275,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
                 ['ph-salt-2', 'Dough on the bench, shaped by hand.']
               ])
             },
-            body: ['An illustrative portrait study: the owner of a small bakery and the work she does before anyone arrives.', 'The pictures keep to the light from one east-facing window, as a real session would.'].join('\n\n')
+            body: ['An illustrative portrait study: the owner of a bakery and the work she does before anyone arrives.', 'The pictures keep to the light from one east-facing window, as a real session would.'].join('\n\n')
           },
           {
             title: 'Chapter Two',
@@ -301,7 +301,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             terms: { categories: ['commercial'] },
             publishedAt: '2026-09-12',
             draft: false,
-            excerpt: 'A sample product study: stoneware from a small pottery, photographed as still life.',
+            excerpt: 'A sample product study: stoneware from one kiln, photographed as still life.',
             featuredImage: sampleRef('ph-ceramics-1'),
             values: {
               place: 'The potter’s studio',

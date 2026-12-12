@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Contact form",
-	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page. Arrange it with its title in a rail, as two columns of fields, beside a picture, or as a sheet on the wall, with a line for anyone who would rather write directly.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -71,6 +71,51 @@
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"directNote": {
+			"type": "string",
+			"label": "Direct line",
+			"default": "",
+			"description": "Words before the address, such as \"Or write directly\".",
+			"group": "Write directly"
+		},
+		"directLabel": {
+			"type": "string",
+			"label": "Address",
+			"default": "",
+			"description": "An email address or telephone number for a visitor who would rather not fill in a form. Left empty, the line is not shown.",
+			"group": "Write directly"
+		},
+		"directLink": {
+			"type": "link",
+			"label": "Address link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Write directly"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Shown in the Beside a picture arrangement.",
+			"group": "Media"
+		},
+		"captionTitle": {
+			"type": "string",
+			"label": "Picture title",
+			"default": "",
+			"group": "Media"
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"group": "Media"
 		},
 		"fields": {
 			"type": "list",
@@ -468,6 +513,34 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"direct": {
+			"nodeId": "direct",
+			"label": "Direct line",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture and caption"
+		},
+		"plate": {
+			"nodeId": "plate",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -498,6 +571,25 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Arrangement",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Title in a rail"
+				},
+				"columns": {
+					"label": "Two columns of fields"
+				},
+				"picture": {
+					"label": "Beside a picture"
+				},
+				"wall": {
+					"label": "A sheet on the wall"
 				}
 			}
 		}

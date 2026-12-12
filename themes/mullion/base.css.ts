@@ -281,6 +281,29 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-browse.so-browse .so-browse__controls > .so-browse__button:disabled { display: none; }
 /* A collection index's title keeps a title's measure, however long the owner names the collection. */
 .so-archive__heading { max-width: 16em; }
+/* The sequence of an index hung in plates (collections/index-layouts.ts), by place in the list, so it holds whatever is
+   filtered or replaced. Seven to a turn: a plate at the start, one at the end with its label before it, two unequal
+   ones on a line, a plate at the start, one across the page, and one at the end. A tablet keeps the sides and the
+   pair, its labels under the pictures. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .so-archive + section > section { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
+  .so-archive + section > section > .so-card-link { grid-column: 1 / -1; }
+  .so-archive + section > section > .so-card-link:nth-of-type(7n + 2) { grid-column: 3 / -1; }
+  .so-archive + section > section > .so-card-link:nth-of-type(7n + 3):not(:last-of-type) { grid-column: span 7; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .so-archive + section > section > .so-card-link:nth-of-type(7n + 4) { grid-column: span 5; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .so-archive + section > section > .so-card-link:is(:nth-of-type(7n + 3):not(:last-of-type), :nth-of-type(7n + 4)) > div { align-self: start; }
+  .so-archive + section > section > .so-card-link:nth-of-type(7n + 5) { grid-column: 1 / span 10; }
+}
+@media (min-width: 1024px) {
+  .so-archive + section > section { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
+  .so-archive + section > section > .so-card-link { grid-column: 1 / -1; }
+  .so-archive + section > section > .so-card-link:nth-of-type(7n + 2), .so-archive + section > section > .so-card-link:nth-of-type(7n) { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+  .so-archive + section > section > .so-card-link:nth-of-type(7n + 2) > img, .so-archive + section > section > .so-card-link:nth-of-type(7n) > img { order: 1; }
+  .so-archive + section > section > .so-card-link:nth-of-type(7n + 3):not(:last-of-type), .so-archive + section > section > .so-card-link:nth-of-type(7n + 4) { grid-column: span 7; grid-row: span 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 0; }
+  .so-archive + section > section > .so-card-link:nth-of-type(7n + 4) { grid-column: span 5; }
+  .so-archive + section > section > .so-card-link:is(:nth-of-type(7n + 3):not(:last-of-type), :nth-of-type(7n + 4)) > div { align-self: start; }
+  .so-archive + section > section > .so-card-link:nth-of-type(7n + 6) { grid-template-columns: minmax(0, 1fr); }
+}
 /* On a phone the index's heading band is drawn tighter (48px around it, 24 between the heading and the filters), so the
    first work comes up into the first screen. Only the band's own spacing reads these two; its filters use smaller steps. */
 @media (max-width: 767.98px) {
@@ -371,6 +394,10 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 :is(.so-btn--text, .so-link, .so-plain-link):where([aria-selected='true'], [aria-pressed='true']) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
 .so-img { width: 100%; height: auto; object-fit: cover; }
+/* A look may hang its pictures on a mount: an even margin of board round each photograph, a share of its own width up to a board's
+   usual margin, so a panorama is not sunk in one. A
+   logo and a work already on a mat set --so-space-mount to 0 and have none. */
+.so-img:not(.so-img--placeholder) { box-sizing: border-box; padding: min(var(--so-space-mount), 2.75rem); background: var(--so-color-mount); }
 .so-img--placeholder {
   display: grid; place-items: center; width: 100%; min-height: 160px; aspect-ratio: 4 / 3;
   /* A quiet frame with its own ground and ink: muted on the soft ground (a checked pair), or on a dark or brand section

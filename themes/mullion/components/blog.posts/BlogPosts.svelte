@@ -69,7 +69,8 @@
 	// where they were counted even when a held-down row leaves room at its end. Rows are counted at the columns set
 	// from desktop up, and at two on a tablet, except that a contact sheet of three stays one row of three.
 	const SHAPES = { '16/9': 16 / 9, '3/2': 3 / 2, '4/3': 4 / 3, '1/1': 1, '3/4': 3 / 4 };
-	const share = (item) => Math.min(3, Math.max(0.5, SHAPES[imageShape] ?? ratio(item.image) ?? (has(item.image) ? 1.5 : 1)));
+	// Rounded once, here, so a row's total is exactly what its pictures add up to and never a hair more than the row.
+	const share = (item) => Number(Math.min(3, Math.max(0.5, SHAPES[imageShape] ?? ratio(item.image) ?? (has(item.image) ? 1.5 : 1))).toFixed(3));
 	const rowsOf = (list, size, first = size) => {
 		const out = new Map();
 		let above;
@@ -282,8 +283,8 @@
 	}
 
 	.posts {
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
 		align-content: center;
 	}
@@ -683,7 +684,7 @@
 	}
 	/* Text only on a tablet: a column more for the date, so a long one stays on one line. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:where(.posts--layout-text) .posts__name {
+		:where(.posts--layout-text .posts__body:has(.posts__category, .posts__meta)) > .posts__name {
 			grid-column: 1 / span 6;
 		}
 		:where(.posts--layout-text) .posts__category {

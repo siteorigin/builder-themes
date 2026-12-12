@@ -10,7 +10,7 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Before we start',
+		heading = 'Questions',
 		headingLevel = 'h2',
 		lead = 'If your question is not here, write and I will reply within two working days.',
 		items,
@@ -62,8 +62,8 @@
 		/* The hairline and the muted ink, retoned for a dark ground below. */
 		--faq-rule: var(--so-color-border);
 		--faq-muted: var(--so-color-muted);
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
@@ -148,11 +148,11 @@
 	}
 	.faq__question {
 		min-width: 0;
-		font-family: var(--so-text-lead-family);
-		font-size: var(--so-text-lead-size);
-		line-height: var(--so-text-lead-line-height);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-lead-tracking);
+		letter-spacing: var(--so-text-h3-tracking);
 	}
 	/* A plus drawn from two hairlines, one line of the question tall so it stays level with the question's first line
 	   however it wraps. Open, the upright one closes and it reads as a minus. */
@@ -161,7 +161,7 @@
 		flex: none;
 		width: 0.875rem;
 		height: 1lh;
-		font-size: var(--so-text-lead-size);
+		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-lead-line-height);
 		color: var(--faq-muted);
 	}
