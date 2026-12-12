@@ -80,6 +80,7 @@
 		padding-block: var(--so-space-section);
 	}
 	.contact__inner {
+		--contact-split: 4;
 		display: grid;
 		gap: var(--so-space-2xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -207,7 +208,7 @@
 	@media (min-width: 1024px) {
 		.contact__inner {
 			--contact-columns: max(2, var(--so-grid-columns));
-			--contact-rail: round(max(1, min(var(--contact-columns) - 1, var(--contact-columns) * 4 / 12)), 1);
+			--contact-rail: round(max(1, min(var(--contact-columns) - 1, var(--contact-columns) * var(--contact-split) / 12)), 1);
 			grid-template-columns: repeat(var(--contact-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;

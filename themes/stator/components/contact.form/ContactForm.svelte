@@ -598,6 +598,7 @@
 		padding-block: var(--so-space-section);
 	}
 	.so-form__inner {
+		--form-split: 6;
 		display: grid;
 		gap: var(--so-space-2xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -941,17 +942,19 @@
 	@media (min-width: 1024px) {
 		.so-form__inner {
 			--form-columns: max(2, var(--so-grid-columns));
-			--form-intro: round(max(1, min(var(--form-columns) - 1, var(--form-columns) * 5 / 12)), 1);
-			--form-panel: round(max(1, min(var(--form-columns) - var(--form-intro), var(--form-columns) * 6 / 12)), 1);
+			--form-span: round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-split) / 12)), 1);
 			grid-template-columns: repeat(var(--form-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.so-form__intro {
-			grid-column: 1 / span var(--form-intro);
+			grid-column: 1 / span var(--form-span);
+			/* Keep the last track clear inside the rail while it has at least four. The divider stays on the gutter. */
+			--form-inset: clamp(0, var(--form-span) - 3, 1);
+			padding-inline-end: calc((100% + var(--so-grid-gutter)) * var(--form-inset) / var(--form-span));
 		}
 		.so-form__panel {
-			grid-column: span var(--form-panel) / -1;
+			grid-column: calc(var(--form-span) + 1) / -1;
 		}
 		/* No rail: the panel takes the reading width, at the start. */
 		.so-form__inner--bare {

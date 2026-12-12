@@ -514,7 +514,7 @@
 		<!-- The rail: what the form is for, what happens once it is sent, and the ways to write or call instead. It rides
 		     beside a long form on a wide screen; on a narrow one the ways to write or call come before the first field and
 		     the steps after the button. -->
-		<div class="so-form__rail">
+		<div class={['so-form__rail', so_o?.intro]}>
 		{#if intro}
 			<div class="so-form__intro">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -567,7 +567,7 @@
 		{/if}
 		</div>
 		{/if}
-		<div class="so-form__body">
+		<div class={['so-form__body', so_o?.body]}>
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -758,6 +758,7 @@
 
 	/* In one column the parts sit a step closer, so the first field is reached sooner. */
 	.so-form__inner {
+		--form-split: 4;
 		display: grid;
 		gap: var(--so-space-lg);
 		max-width: var(--so-container-reading);
@@ -789,10 +790,10 @@
 	}
 	@media (min-width: 1024px) {
 		/* On the site's grid, so the form hangs from the same line as the theme's other ruled lists: the rail takes
-		   four of twelve columns and the form the rest. */
+		   four of twelve columns to start and the form the rest. */
 		.so-form__inner:where(.so-form__inner--split) {
 			--form-columns: max(2, var(--so-grid-columns));
-			--form-line: calc(round(max(1, var(--form-columns) / 3), 1) + 1);
+			--form-line: calc(round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-split) / 12)), 1) + 1);
 			grid-template-columns: repeat(var(--form-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-xl);

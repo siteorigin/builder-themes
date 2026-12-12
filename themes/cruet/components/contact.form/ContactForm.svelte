@@ -463,18 +463,22 @@
 
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', bare && 'so-form__inner--bare', so_o?.container]}>
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-		<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
-		{#if has(heading)}
-			{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
-			{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
-			{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
-			{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
-			{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
-			{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
-			{/if}
+		{#if !bare}
+			<div class={['so-form__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
+				{#if has(heading)}
+					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
+					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+					{/if}
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
 		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
 		     yet or how sending goes, and an error. Empty, they show nothing. They come before the form, so why it cannot
 		     send yet is read before its questions; the stylesheet shows how sending goes under the form, by the button. -->
@@ -621,12 +625,17 @@
 
 	/* One column on a phone; from desktop the words hang in a rail and the form sits beside them. */
 	.so-form__inner {
+		--form-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		inline-size: 100%;
 		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
+	}
+	.so-form__intro {
+		display: grid;
+		min-width: 0;
 	}
 	.so-form__eyebrow {
 		margin: 0 0 var(--so-space-xs);
@@ -672,28 +681,29 @@
 	}
 	@media (min-width: 1024px) {
 		.so-form__inner {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			grid-template-rows: auto auto auto 1fr;
+			--form-columns: max(2, var(--so-grid-columns));
+			--form-line: calc(round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-split) / 12)), 1) + 1);
+			grid-template-columns: repeat(var(--form-columns), minmax(0, 1fr));
+			grid-template-rows: auto 1fr;
 			column-gap: var(--so-grid-gutter, var(--so-space-lg));
 			align-items: start;
 		}
-		/* The rail every Cruet section shares beside a list: a third for the words, the rest for the form. */
-		.so-form__eyebrow,
-		.so-form__heading,
-		.so-form__lead {
-			grid-column: 1 / span 4;
+		/* The rail every Cruet section shares beside a list: a third for the words to start, the rest for the form. */
+		.so-form__intro {
+			grid-column: 1 / var(--form-line);
 		}
 		.so-form__form {
-			grid-column: 5 / -1;
-			grid-row: 1 / span 4;
+			grid-column: var(--form-line) / -1;
+			grid-row: 1 / span 2;
 			margin-block-start: 0;
 		}
 		.so-form__messages {
-			grid-column: 5 / -1;
+			grid-column: var(--form-line) / -1;
 		}
 		.so-form__form:where(.so-form__inner--bare > *),
 		.so-form__messages:where(.so-form__inner--bare > *) {
-			grid-column: 3 / span 8;
+			--form-inset: round(var(--form-columns) / 6, 1);
+			grid-column: calc(1 + var(--form-inset)) / calc(-1 - var(--form-inset));
 		}
 	}
 
@@ -909,7 +919,7 @@
 	/* From desktop it closes the rail, under the introduction, beside the first questions. */
 	@media (min-width: 1024px) {
 		:where(.so-form__inner:not(.so-form__inner--bare):has(.so-form__status--setup:not(:empty))) > .so-form__messages {
-			grid-column: 1 / span 4;
+			grid-column: 1 / var(--form-line);
 		}
 	}
 	.so-form__status {

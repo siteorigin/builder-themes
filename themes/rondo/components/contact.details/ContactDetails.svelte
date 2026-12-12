@@ -246,6 +246,7 @@
 	@media (min-width: 768px) {
 		.contact__inner {
 			display: grid;
+			--contact-line: calc(round(var(--so-grid-columns) * 5 / 12, 1) + 1);
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-3xl);
@@ -269,10 +270,10 @@
 			grid-column: 1 / -1;
 		}
 		.contact__lead {
-			grid-column: 6 / -1;
+			grid-column: var(--contact-line) / -1;
 		}
 		:where(.contact__content) > :global(.so-btn) {
-			grid-column: 6 / -1;
+			grid-column: var(--contact-line) / -1;
 			justify-self: start;
 		}
 		.contact__list {

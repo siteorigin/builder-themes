@@ -603,7 +603,7 @@
 			{/if}
 			</div>
 		{/if}
-		<div class="so-form__body">
+		<div class={['so-form__body', so_o?.body]}>
 			{#if setup && !direct}{@render setupNotice()}{/if}
 			<form
 				class={['so-form__form', so_o?.form]}
@@ -767,6 +767,7 @@
 	}
 
 	.so-form__inner {
+		--form-split: 6;
 		display: grid;
 		gap: var(--so-space-2xl);
 		max-width: var(--so-container-reading);
@@ -785,19 +786,22 @@
 			max-width: max(var(--so-container-reading), 45rem);
 		}
 	}
-	/* From desktop the rail takes the site's first five columns of twelve, the sixth is left clear, and the form starts
+	/* From desktop the rail starts on the site's first five columns of twelve, the sixth is clear and the form starts
 	   on the half-way column one step lower, so the page descends from the rail into the form. The rail stays beside
 	   a long form as it scrolls. */
 	@media (min-width: 1024px) {
 		.so-form__inner:where(.so-form__inner--split) {
-			--so-form-tracks: max(2, var(--so-grid-columns));
-			--so-form-step: calc(round(down, var(--so-form-tracks) / 2, 1) + 1);
-			grid-template-columns: repeat(var(--so-form-tracks), minmax(0, 1fr));
+			--form-columns: max(2, var(--so-grid-columns));
+			--form-span: round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-split) / 12)), 1);
+			grid-template-columns: repeat(var(--form-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.so-form__rail:where(.so-form__inner--split > *) {
-			grid-column: 1 / max(2, calc(var(--so-form-step) - 1));
+			grid-column: 1 / span var(--form-span);
+			/* Keep the last track clear inside the rail while it has at least four. The divider stays on the gutter. */
+			--form-inset: clamp(0, var(--form-span) - 3, 1);
+			padding-inline-end: calc((100% + var(--so-grid-gutter)) * var(--form-inset) / var(--form-span));
 		}
 	}
 	/* The rail stays beside a long form only on a screen tall enough to show all of it under the header; on a shorter
@@ -810,7 +814,7 @@
 	}
 	@media (min-width: 1024px) {
 		.so-form__body:where(.so-form__inner--split > *) {
-			grid-column: var(--so-form-step) / -1;
+			grid-column: calc(var(--form-span) + 1) / -1;
 			margin-block-start: var(--so-space-xl);
 		}
 	}

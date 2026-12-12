@@ -429,6 +429,43 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--form-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the form.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide form"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide introduction"
+						}
+					]
+				}
+			}
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Form fields"
+		},
+		"rail": {
+			"nodeId": "rail",
+			"label": "Rail",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"eyebrow": {
@@ -455,14 +492,6 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
-		},
-		"rail": {
-			"nodeId": "rail",
-			"label": "Rail",
-			"styleControls": [
-				"maxWidth",
-				"gap"
 			]
 		},
 		"direct": {
@@ -538,6 +567,20 @@
 			"list": "details"
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and form",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"rail",
+				"body"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

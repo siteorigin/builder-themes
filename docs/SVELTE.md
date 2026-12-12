@@ -317,8 +317,9 @@ top-level `handles` entry draws a divider between them on the canvas:
   Foundation's splits are all `of: 12`.
 - **The share is `between[0]`'s**, counted from its outer edge, so the divider reads the same in a mirrored layout and
   right to left. A layout that puts the other part first moves `between[0]`'s columns in CSS, never the declaration.
-- **`between` are two parts the variable's part lays out**: the variable's part is the nearest part above each in the
-  markup, neither is `root` or a part repeated for each item of a list, and neither declares `columnSpan` or
+- **`between` are two parts the variable's part lays out.** The variable belongs on their nearest enclosing part in
+  the markup. All three must be parts other than `root` and appear once, outside any repeated list. Where the section
+  itself lays the two out, put the layout on an inner container and attach the variable there. Neither side declares `columnSpan` or
   `columnStart`. Each fills the box its share gives it, since the canvas places the divider from their edges: neither
   offers `width`, `minWidth` or `maxWidth`, and a reading measure goes on a part inside it (a heading, the text, an
   inner column). A variable with no handle (one share for every row of a list, say) is still offered in the

@@ -448,7 +448,7 @@
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class="so-form__intro">
+			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 				{#if has(heading)}
@@ -463,7 +463,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="so-form__body">
+		<div class={['so-form__body', so_o?.body]}>
 			<!-- Why the form cannot send yet, before the first field rather than after the last, so nobody fills it in first.
 			     The form names it as its description. -->
 			{#if !ready && notice}<p class="so-form__setup" id={uid + '-setup'}>{notice}</p>{/if}
@@ -626,6 +626,7 @@
 
 	/* Stacked, the heading sits close over the form (a column of a split, a phone), so the first field comes up sooner. */
 	.so-form__inner {
+		--form-split: 5;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -1003,19 +1004,24 @@
 		}
 		.so-form__inner {
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			--form-columns: max(2, var(--so-grid-columns));
+			--form-span: round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-split) / 12)), 1);
+			grid-template-columns: repeat(var(--form-columns), minmax(0, 1fr));
 			align-items: start;
 			column-gap: var(--so-grid-gutter);
 		}
 		.so-form__intro {
-			grid-column: 1 / 5;
+			grid-column: 1 / span var(--form-span);
+			/* Keep the last track clear inside the rail while it has at least four. The divider stays on the gutter. */
+			--form-inset: clamp(0, var(--form-span) - 3, 1);
+			padding-inline-end: calc((100% + var(--so-grid-gutter)) * var(--form-inset) / var(--form-span));
 		}
 		.so-form__body {
-			grid-column: 6 / -1;
+			grid-column: calc(var(--form-span) + 1) / -1;
 		}
 		/* Alone, the form starts at the start edge and keeps to a reading width. */
 		.so-form__body:where(:only-child) {
-			grid-column: 1 / 9;
+			grid-column: 1 / span round(var(--form-columns) * 2 / 3, 1);
 		}
 	}
 </style>
