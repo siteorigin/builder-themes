@@ -169,6 +169,7 @@
 	}
 	.passes__pass {
 		--passes-ground: var(--so-color-accent);
+		--passes-ink: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		container-type: inline-size;
 		flex: 0 1 19rem;
 		display: flex;
@@ -180,6 +181,7 @@
 	}
 	.passes__pass:where(:nth-child(even)) {
 		--passes-ground: var(--so-color-surface);
+		--passes-ink: var(--so-color-text);
 		margin-block-start: calc(var(--so-space-2xl) * var(--passes-drop) / 100);
 		rotate: 1deg;
 	}
@@ -215,7 +217,7 @@
 		padding-inline: min(11cqi, var(--so-space-sm));
 		border-radius: var(--so-radius-board, var(--so-radius-lg));
 		background: var(--passes-ground);
-		color: var(--so-color-text);
+		color: var(--passes-ink);
 	}
 	.passes__slot {
 		position: absolute;

@@ -254,7 +254,7 @@
 		min-width: 3.5rem;
 		padding: var(--so-space-xs) var(--so-space-sm);
 		background: var(--so-color-accent);
-		color: var(--so-color-text);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		border-radius: var(--so-radius-sm);
 		font-family: var(--so-text-h3-family);
 		font-variant-numeric: tabular-nums;

@@ -353,7 +353,7 @@
 		min-width: 0;
 		padding: var(--so-space-md) var(--hero-pad);
 		background: var(--so-color-accent);
-		color: var(--so-color-text);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 	}
 	.hero__date-label,
 	.hero__fact-label {
@@ -1298,9 +1298,9 @@
 		--hero-title-ink: currentColor;
 		--hero-title-muted: var(--so-color-on-opening-muted, var(--so-color-muted));
 		--hero-cell: var(--so-color-accent);
-		--hero-cell-ink: var(--so-color-text);
-		--hero-cell-muted: var(--so-color-text);
-		--hero-rule: color-mix(in srgb, var(--so-color-text) 24%, var(--so-color-accent));
+		--hero-cell-ink: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
+		--hero-cell-muted: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
+		--hero-rule: color-mix(in srgb, var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h)) 24%, var(--so-color-accent));
 	}
 	.hero:where(.hero--layout-arch:is(.hero--tone-brand, .hero--tone-inverse)) {
 		--hero-title-muted: currentColor;

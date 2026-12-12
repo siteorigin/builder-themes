@@ -642,6 +642,7 @@
 	}
 	.schedule__item:where(.schedule__item--ground-3) {
 		--schedule-ground: var(--so-color-accent);
+		--schedule-ink: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 	}
 	.schedule__item:where(.schedule__item--ground-4) {
 		--schedule-ground: var(--so-color-inverse);

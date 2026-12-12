@@ -730,7 +730,7 @@
 		padding: 0.1em var(--so-space-xs);
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-accent);
-		color: var(--so-color-text);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		font-weight: var(--so-text-button-weight);
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;

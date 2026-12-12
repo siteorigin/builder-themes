@@ -15,6 +15,7 @@ export const PAVILION_TOKENS: TokenDef[] = [
   { id: 'color.brand-strong', label: 'Brand (strong)', group: 'color', value: '#0f3f5a' },
   { id: 'color.on-brand', label: 'Text on brand color', group: 'color', value: '#ffffff' },
   { id: 'color.accent', label: 'Highlight', group: 'color', value: '#d3ec6a' },
+  { id: 'color.on-accent', label: 'Text on the highlight', group: 'color', value: '#12303f' },
   { id: 'color.inverse', label: 'Dark sections', group: 'color', value: '#0e2f40' },
   { id: 'color.on-inverse', label: 'Text on dark sections', group: 'color', value: '#f1f7f4' },
   { id: 'color.border', label: 'Border', group: 'color', value: '#c6d6d2' },

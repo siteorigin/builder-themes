@@ -254,6 +254,7 @@
 	.credential__foot {
 		padding: var(--so-space-sm) var(--so-space-md);
 		background: var(--so-color-accent);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: 1.1;

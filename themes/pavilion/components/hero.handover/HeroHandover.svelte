@@ -144,7 +144,7 @@
 	.handover__foot {
 		position: relative;
 		padding-block: var(--so-space-lg) var(--so-space-xl);
-		color: var(--so-color-text);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 	}
 	/* The second ground, out to the page's edges. Behind a picture it rises to the middle of it. */
 	.handover__foot::before {
@@ -206,7 +206,7 @@
 		overflow-wrap: break-word;
 	}
 	:where(.handover__start) :global(.handover__action:where(:focus-visible)) {
-		outline-color: var(--so-color-text);
+		outline-color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 	}
 
 	@media (min-width: 768px) {
@@ -249,7 +249,7 @@
 			grid-column: 2;
 			min-width: 0;
 			padding-inline-start: var(--so-space-lg);
-			color: var(--so-color-text);
+			color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		}
 		.handover__figure {
 			aspect-ratio: 5 / 2;
@@ -272,7 +272,7 @@
 			grid-column: 2;
 			padding-block: var(--so-space-lg) var(--so-space-xl);
 			padding-inline-start: var(--so-space-lg);
-			color: var(--so-color-text);
+			color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		}
 		.handover__end:where(:not(:empty)) {
 			margin-block-start: 0;

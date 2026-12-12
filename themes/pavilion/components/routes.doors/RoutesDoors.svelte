@@ -146,7 +146,7 @@
 	}
 	.doors__door {
 		--doors-ground: var(--so-color-accent);
-		--doors-ink: var(--so-color-text);
+		--doors-ink: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		position: relative;
 		display: flex;
 		flex-direction: column;
@@ -158,6 +158,7 @@
 	}
 	.doors__door:where(:nth-child(3n)) {
 		--doors-ground: var(--so-color-surface);
+		--doors-ink: var(--so-color-text);
 	}
 	/* The doorway: as tall as it is wide on a phone, taller than that beside another. */
 	.doors__arch {

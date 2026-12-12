@@ -128,7 +128,7 @@
 		--marked-pen: var(--so-color-brand);
 		--marked-quiet: var(--so-color-muted);
 		--marked-mark: var(--so-color-accent);
-		--marked-mark-ink: var(--so-color-text);
+		--marked-mark-ink: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		--marked-line: color-mix(in srgb, var(--so-color-border) 62%, var(--marked-paper));
 		--marked-square: 2rem;
 		--marked-edge: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);

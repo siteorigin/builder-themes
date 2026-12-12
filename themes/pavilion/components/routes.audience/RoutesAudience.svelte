@@ -816,7 +816,7 @@
 	}
 	.routes__item:where(.routes--layout-pictures :nth-child(3n + 2)) {
 		--routes-cell: var(--so-color-accent);
-		--routes-cell-ink: var(--so-color-text);
+		--routes-cell-ink: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 	}
 	.routes__item:where(.routes--layout-pictures :nth-child(3n + 3)) {
 		--routes-cell: var(--so-color-inverse);

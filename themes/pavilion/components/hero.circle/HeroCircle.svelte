@@ -325,6 +325,7 @@
 		grid-template-columns: minmax(0, 1fr);
 		align-content: center;
 		padding: 34% 8% 20%;
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 	}
 	.circle__room::before {
 		content: '';

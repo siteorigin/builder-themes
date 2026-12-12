@@ -297,7 +297,7 @@
 		order: -1;
 		justify-content: space-between;
 		background: var(--so-color-accent);
-		color: var(--so-color-text);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		min-block-size: 44px;
 		padding-block: var(--so-space-md);
 		font-size: var(--so-text-h3-size);

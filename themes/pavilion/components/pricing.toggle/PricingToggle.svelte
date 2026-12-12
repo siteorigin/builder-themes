@@ -257,7 +257,7 @@
 		padding: var(--so-space-2xs) var(--so-space-xs);
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-accent);
-		color: var(--so-color-text);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);

@@ -238,7 +238,7 @@
 		padding-inline: 0.16em;
 		border-radius: 0.2em 0.12em 0.24em 0.14em / 0.14em 0.26em 0.12em 0.22em;
 		background: var(--so-color-accent);
-		color: var(--so-color-text);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 	}
 	/* A slip, with the teacher's pen round it: it reads as someone's working before a word beside it is read. */
 	.worked__slip {
@@ -284,7 +284,7 @@
 	}
 	.worked__box:where(.worked__box--marked) {
 		background: var(--so-color-accent);
-		color: var(--so-color-text);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 	}
 	.worked__words {
 		display: grid;

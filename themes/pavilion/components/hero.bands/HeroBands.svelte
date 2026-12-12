@@ -173,7 +173,7 @@
 	}
 	.bands__item:where(:nth-child(3n + 2)) {
 		--bands-ground: var(--so-color-accent);
-		--bands-ink: var(--so-color-text);
+		--bands-ink: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		--bands-joint: 1;
 	}
 	.bands__item:where(:nth-child(3n)) {

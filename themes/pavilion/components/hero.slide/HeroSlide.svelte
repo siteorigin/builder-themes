@@ -179,6 +179,7 @@
 		gap: var(--so-space-2xs) var(--so-space-lg);
 		padding: var(--so-space-sm) var(--so-space-md);
 		background: var(--so-color-accent);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);

@@ -427,7 +427,7 @@
 		padding-inline: var(--so-space-2xs);
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-accent);
-		color: var(--so-color-text);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 	}
 
 	/* The search is one large bar: the box and its button joined on a single edge, the full width of the results. */

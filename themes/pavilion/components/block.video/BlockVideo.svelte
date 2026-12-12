@@ -88,7 +88,7 @@
 		height: 3.5rem;
 		padding: 0.95rem;
 		background: var(--so-color-accent);
-		color: var(--so-color-text);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	@media (hover: hover) {

@@ -166,7 +166,7 @@
 		padding: var(--so-space-md) var(--so-space-lg) var(--so-space-lg);
 		border-radius: 0 0 var(--so-radius-board, var(--so-radius-lg)) var(--so-radius-board, var(--so-radius-lg));
 		background: var(--so-color-accent);
-		color: var(--so-color-text);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 	}
 	.notice__date {
 		display: flex;
