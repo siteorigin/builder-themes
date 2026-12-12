@@ -69,7 +69,8 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           actionLink: collectionLink('editions')
         }, { anchor: 'sample', variant: { layout: 'opening' } }),
         signupSection(b, { eyebrow: 'Fridays', heading: 'Get the next edition', lead: 'One email a week: one piece, and nothing you have to click. Each edition is also kept in the archive.', ...signup }, 'default', 'signup'),
-        b.place('blog.posts', { collection: EDITIONS, heading: 'Recent editions', eyebrow: '', count: 4, hideWhenEmpty: true, showExcerpt: true, showAuthor: false }, { variant: { layout: 'ledger', tone: 'muted' } }),
+        // The editions before the one above, each with the object it is about.
+        b.place('blog.posts', { collection: EDITIONS, skip: 1, heading: 'Earlier Fridays', eyebrow: '', columns: '3', count: 4, hideWhenEmpty: true, showExcerpt: true, showAuthor: false, showCategories: false, actionLabel: 'Every edition', actionLink: collectionLink('editions') }, { variant: { layout: 'grid', tone: 'muted', thumbnail: 'square' }, overrides: { cardImage: { base: { aspectRatio: '4 / 3' } } } }),
         b.place('content.text', {
           eyebrow: 'Who writes it',
           heading: 'Iris Vane',
