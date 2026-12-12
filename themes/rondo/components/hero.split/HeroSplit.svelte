@@ -416,6 +416,41 @@
 			margin-block-start: -5rem;
 			padding-block: calc(5rem + var(--so-space-lg)) var(--so-space-xl);
 		}
+
+		/* With the picture first, a phone keeps the stair: the picture runs off the start edge, the field climbs past it at
+		   the far end, and its foot drops one more step back at the start. */
+		.hero:where(.hero--layout-media-start.hero--tone-default:not(.hero--bare)) {
+			--hero-riser: 4.5rem;
+			--hero-rise: calc((100vw - var(--hero-riser)) * 0.75 - 5rem + var(--so-space-xl));
+		}
+		.hero__figure:where(.hero--layout-media-start.hero--tone-default:not(.hero--bare) *) {
+			width: calc(100% + 2 * var(--so-container-gutter) - var(--hero-riser));
+			margin-block-start: calc(var(--so-space-lg) + var(--so-space-xl));
+			margin-inline-start: calc(-1 * var(--so-container-gutter));
+			padding-inline-start: 0;
+			aspect-ratio: 4 / 3;
+			max-width: none;
+		}
+		.hero__copy:where(.hero--layout-media-start.hero--tone-default:not(.hero--bare) *) {
+			margin-block-end: var(--hero-step);
+		}
+		.hero__copy:where(.hero--layout-media-start.hero--tone-default:not(.hero--bare) *)::before {
+			inset: calc(-1 * var(--hero-rise)) calc(-1 * var(--so-container-gutter)) calc(-1 * var(--hero-step));
+			border-image: none;
+			clip-path: polygon(
+				calc(100% - var(--hero-riser)) 0,
+				100% 0,
+				100% calc(100% - var(--hero-step)),
+				50% calc(100% - var(--hero-step)),
+				50% 100%,
+				0 100%,
+				0 var(--hero-rise),
+				calc(100% - var(--hero-riser)) var(--hero-rise)
+			);
+		}
+		.hero__copy:where(.hero--layout-media-start.hero--tone-default:not(.hero--bare) *):where(:dir(rtl))::before {
+			transform: scaleX(-1);
+		}
 	}
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		.hero {

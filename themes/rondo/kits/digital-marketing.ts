@@ -9,7 +9,7 @@
  *   /case-studies/          collection    Case studies (archive: blocks of words and picture); /case-studies/<slug>/
  *   /industries/            collection    Industries (archive); detail pages /industries/<slug>/
  *   /about/                 static page   About
- *   /contact/               static page   Contact (enquiry form with the direct route beside it, five questions)
+ *   /contact/               static page   Contact (the half hour by the clock, the enquiry form, five questions)
  * Menus (header and footer links are filled by the Builder, pages first, then the collections marked inMenu):
  *   Home, About, Contact, Services, Case studies, Industries. The header's action is "Book a call".
  *
@@ -213,11 +213,31 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
 
       // Not in the menu: the header's action is the way here, so the row is not two routes to one page.
       kitPage({ key: 'contact', title: 'Contact', inMenu: false, route: '/contact/', description: 'Request a discovery call with {siteName}.' }, (b) => {
+        // The half hour itself: what it is in one line, then what happens in each ten minutes of it.
+        const opening = b.place(
+          'intro.page',
+          { eyebrow: 'Discovery call', heading: 'Thirty minutes.', lead: 'By video or phone, with Daniel, who writes the plans. Bring last month’s numbers.' },
+          { variant: { tone: 'brand', layout: 'split' }, overrides: { root: { base: { paddingBlock: tok('space.2xl') } }, heading: { base: { textStyle: tok('text.h1') } } } }
+        );
+        const agenda = b.place(
+          'stats.row',
+          {
+            eyebrow: '',
+            heading: '',
+            lead: '',
+            items: [
+              { value: '0:00', unit: '', label: 'You talk', context: 'You describe the business, and what you spend on marketing now' },
+              { value: '0:10', unit: '', label: 'We ask', context: 'We ask what you have tried and look at last month’s numbers together' },
+              { value: '0:20', unit: '', label: 'We answer', context: 'We say what we would look at first, or that you do not need us' }
+            ],
+            note: ''
+          },
+          { variant: { layout: 'three-columns', tone: 'inverse' }, overrides: { root: { base: { paddingBlock: tok('space.xl') } }, value: { base: { textStyle: tok('text.display') } }, figure: { base: { paddingBlock: tok('space.md') } } } }
+        );
         const form = b.place('contact.form', {
-          eyebrow: 'Discovery call',
-          heading: 'Thirty minutes. Bring last month’s numbers.',
-          headingLevel: 'h1',
-          lead: 'Tell us what you sell and what you want to change. Never send logins or passwords: when work begins, you add us as a user.',
+          eyebrow: '',
+          heading: 'Ask for a time',
+          lead: 'Never send logins or passwords. When work begins, you add us as a user.',
           fields: [
             { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
@@ -228,19 +248,16 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           ],
           endpoint: '',
           accessKey: '',
-          directHeading: 'How the thirty minutes go',
-          details: [
-            { label: 'First ten', value: 'You describe the business, and what you spend on marketing now', link: NO_LINK },
-            { label: 'Next ten', value: 'We ask what you have tried and look at last month’s numbers together', link: NO_LINK },
-            { label: 'Last ten', value: 'We say what we would look at first, or that you do not need us', link: NO_LINK },
-            { label: 'Rather write?', value: 'hello@example.com', link: EMAIL }
-          ],
+          directHeading: 'Rather write?',
+          details: [{ label: 'Email', value: 'hello@example.com', link: EMAIL }],
           actionNote: 'We reply within two working days with a few times for a call.',
           submitLabel: 'Send my enquiry',
           successMessage: 'Thank you. We will reply within two working days with a few times for a call.',
           errorMessage: 'We could not confirm that your message arrived. Try again in a moment, or email us.'
-        }, { variant: { layout: 'form-first' } });
+        }, { overrides: { container: { base: { 'var:introShare': 4 } } } });
         return [
+          opening,
+          agenda,
           form,
           b.place(
             'faq.list',

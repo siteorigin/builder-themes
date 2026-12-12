@@ -197,8 +197,8 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           secondaryLabel: 'See recent celebrations',
           secondaryLink: collectionLink('celebrations'),
           image: sampleImage('gd-celebration')
-        // The celebration itself first, then the statement beneath it.
-        }, { variant: { layout: 'cover' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
+        // The celebration itself first, held at the photograph's top so both heads stay whole, then the statement.
+        }, { variant: { layout: 'cover' }, overrides: { container: { base: { 'var:copyShare': 5 } }, media: { base: { objectPosition: '50% 0%' } } } }),
         b.place('blog.posts', {
           eyebrow: 'Selected celebrations',
           heading: 'An orchard, a town hall, a headland',

@@ -10,7 +10,7 @@
  *   /work/<slug>/   Project detail: the collection's entry layout `freelance-designer-case`
  *   /services/      Services (static page: three services, what each delivers and what moves its fee, questions)
  *   /about/         About (static page: full biography, profile facts, working style)
- *   /contact/       Contact (static page: a letter: the email at title size, then a short form)
+ *   /contact/       Contact (static page: the designer's stationery, then the enquiry as a letter)
  *
  * Navigation (header and footer are filled by the Builder): the pages in order, Home, Services, About, Contact, then
  * the collections marked `inMenu`, so Selected work comes last. Home has the header's wordmark as well.
@@ -271,30 +271,49 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
 
       // Not in the menu: the header's action is the way here.
       kitPage({ key: 'contact', title: 'Contact', inMenu: false, route: '/contact/', description: 'Discuss a project with {siteName}: email directly or send a short enquiry.' }, (b) => [
-        // Not connected to any form service until the owner connects one.
-        b.place('contact.form', {
+        // The designer's own stationery, then the enquiry written on it.
+        b.place('intro.page', {
           eyebrow: 'Contact',
           heading: 'Write me a letter.',
-          headingLevel: 'h1',
-          lead: 'Tell me what you are making, who will hold it and when it has to exist. I read everything myself, usually over the first coffee, and I write back.',
+          lead: 'I read everything myself, usually over the first coffee, and I write back within three working days.',
+          image: sampleImage('ar-letter')
+        }, { variant: { tone: 'brand', layout: 'side' }, overrides: { heading: { base: { textStyle: tok('text.display') } } } }),
+        // The fields are the letter's own lines, from the greeting to the signature. Not connected to any form service
+        // until the owner connects one.
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'Dear Alex,',
+          lead: '',
           fields: [
-            { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
-            { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-            { label: 'About the project', name: 'project', type: 'textarea', required: true, placeholder: '', hint: 'What you are making, who it is for, and what you need from a designer.' },
-            { label: 'Timeframe (optional)', name: 'timeframe', type: 'text', required: false, placeholder: '', hint: 'For example: launching in the spring, or no fixed date.' }
+            { label: 'I am making', name: 'project', type: 'textarea', required: true, placeholder: '', hint: 'What it is, who will hold it, and what you need from a designer.' },
+            { label: 'It has to exist by (optional)', name: 'timeframe', type: 'text', required: false, placeholder: '', hint: 'A date, a season, or no fixed date.' },
+            { label: 'Write back to (your email)', name: 'email', type: 'email', required: true, placeholder: '' },
+            { label: 'Yours, (your name)', name: 'name', type: 'text', required: true, placeholder: '' }
           ],
           endpoint: '',
           accessKey: '',
-          directHeading: 'Yours, Alex',
-          details: [
-            { label: 'Email', value: 'hello@example.com', link: EMAIL },
-            { label: 'Where', value: 'Working remotely, and meeting in person by arrangement', link: NO_LINK }
-          ],
-          actionNote: 'I read every enquiry myself and reply within three working days.',
-          submitLabel: 'Send enquiry',
-          successMessage: 'Thank you. I read every enquiry myself and will reply within three working days.',
-          errorMessage: 'I could not confirm that your enquiry arrived. Please try again, or email me.'
-        }, { variant: { layout: 'direct-first' }, overrides: { heading: { base: { textStyle: tok('text.display') } } } })
+          directHeading: '',
+          details: [],
+          actionNote: '',
+          submitLabel: 'Send my letter',
+          successMessage: 'Thank you. I read every letter myself and will reply within three working days.',
+          errorMessage: 'I could not confirm that your letter arrived. Please try again, or email me.'
+        }, { variant: { layout: 'sheet' }, overrides: {
+          heading: { base: { textStyle: tok('text.display') } },
+          label: { base: { textStyle: tok('text.h3') } },
+          field: { base: { textStyle: tok('text.lead') } }
+        } }),
+        b.place(
+          'cta.banner',
+          {
+            eyebrow: '',
+            heading: 'Or use your own paper',
+            lead: 'An email does just as well. I work remotely, and meet in person by arrangement.',
+            primaryLabel: 'hello@example.com',
+            primaryLink: EMAIL,
+            secondaryLabel: '',
+            secondaryLink: NO_LINK
+          }, { variant: { layout: 'letter' } })
       ])
     ],
     collections: [

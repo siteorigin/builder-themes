@@ -38,6 +38,7 @@ export const RONDO_MEDIA: PackMediaSource[] = [
   photo('gm-person-3', 'Portrait: Sasha Brenner', 'Portrait of Sasha Brenner, analyst'),
   photo('ar-editorial', 'Book and jacket', 'A large book open at a cobalt spread over a jacket of bold vermilion and cobalt shapes'),
   photo('ar-portrait', 'Portrait: Alex Rowan', 'Portrait of Alex Rowan, a designer with short wavy dark hair, holding up a large print of one vermilion circle'),
+  photo('ar-letter', 'Letter paper', 'A blank letter with a vermilion half circle at its head, an envelope lined in cobalt, a sealed vermilion one and a fountain pen'),
   photo('ar-desk', 'Desk', 'A book with a vermilion cover on a cutting mat with a steel ruler, a scalpel and cobalt and vermilion prints'),
   photo('ar-saltmarsh-cover', 'Saltmarsh Press cover', 'Three type-led paperback covers in marsh green, bone and rust fanned on a pale surface'),
   photo('ar-saltmarsh-spread', 'Saltmarsh Press spread', 'An open book spread with a pull quote shape and generous margins'),
