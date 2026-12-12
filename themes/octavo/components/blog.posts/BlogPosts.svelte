@@ -385,9 +385,12 @@
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
 	}
-	/* Square row pictures, for cover art (an episode's, an edition's) that the archive shows square too. */
+	/* Square row pictures, for cover art (an episode's, an edition's) that the archive shows square too. Art is shown whole,
+	   so a wide picture among the squares keeps both its ends. */
 	:where(.posts--thumbnail-square .posts__card--row) :global(.posts__image) {
 		aspect-ratio: 1;
+		object-fit: contain;
+		object-position: top;
 	}
 
 	/* What the large story is ("Latest episode"), printed as a square tab of ink over its kicker. */
@@ -1420,13 +1423,35 @@
 		grid-column: 3;
 		grid-row: 1;
 	}
-	/* At every width a numbered row keeps its three columns: the number, the words in one block, the picture. */
+	/* A numbered row keeps its three columns at every width: the number, the words, the picture. */
 	.posts__card:where(.posts__card--numbered.posts__card--row) {
 		grid-template-rows: auto;
 	}
 	.posts__body:where(.posts__card--numbered.posts__card--row > .posts__body) {
 		display: flex;
 		flex-direction: column;
+	}
+	/* On a phone the summary runs on under the picture, rather than down a strip beside it. */
+	@container posts (max-width: 39.99rem) {
+		.posts__card:where(.posts__card--numbered.posts__card--row.posts__card--pictured) {
+			grid-template-rows: auto auto 1fr;
+			row-gap: var(--so-space-xs);
+		}
+		.posts__body:where(.posts__card--numbered.posts__card--row.posts__card--pictured > .posts__body) {
+			display: contents;
+		}
+		:where(.posts__card--numbered.posts__card--row.posts__card--pictured) > .posts__number {
+			grid-row: 1 / span 3;
+		}
+		:where(.posts__card--numbered.posts__card--row.posts__card--pictured) > :global(.posts__image) {
+			grid-row: 1 / span 3;
+		}
+		:where(.posts__card--numbered.posts__card--row.posts__card--pictured) :is(.posts__category, .posts__headline, .posts__meta) {
+			grid-column: 2;
+		}
+		:where(.posts__card--numbered.posts__card--row.posts__card--pictured) .posts__text {
+			grid-column: 2 / -1;
+		}
 	}
 	/* In the rail and among headlines the number keeps the headline's size, on its baseline. */
 	:where(.posts__card--brief, .posts__card--text) > .posts__number {

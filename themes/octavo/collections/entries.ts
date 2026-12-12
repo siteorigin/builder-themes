@@ -4,8 +4,9 @@
  * picture, and show a fact only while the entry has it.
  */
 import { tok } from '@catalogue/dsl';
+import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
-import { DATED, NOTE_COLUMN, SCHEDULED, coverOpening, credits, editionSignup, entryHeader, figure, measure, metaLine, neighbours, onInk, reading, related, wide } from './parts';
+import { DATED, NOTE_COLUMN, SCHEDULED, WAVE, coverOpening, credits, editionSignup, entryHeader, figure, measure, metaLine, neighbours, onInk, reading, related, wide } from './parts';
 
 export const ARTICLE_LAYOUT = collectionLayout(
   {
@@ -60,39 +61,67 @@ export const CONTRIBUTED_ARTICLE_LAYOUT = collectionLayout(
       }),
       credits(b, [{ id: 'author', label: 'By', field: 'authors.links' }]),
       reading(b, { tags: 'More by', topics: true }),
-      neighbours(b, 'reading', DATED)
+      neighbours(b, 'stacked', DATED)
     ]),
     related(b, 'More stories', 'grid')
   ]
 );
 
+/** One fact in an episode's margin: its label over its value, shown only while the entry has it. */
+const marginFact = (b: ContentBuilder, id: string, label: string, field: string, kind: 'text' | 'date' | 'links' = 'text') =>
+  b.el(`${id}-fact`, 'div', { name: label, when: { $entry: field }, styles: { base: { layout: 'stack', gap: 0, customCss: 'flex: 1 1 9rem; min-width: 0' } } }, [
+    b.text(`${id}-label`, 'p', label, { name: 'Label', styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
+    kind === 'links'
+      ? b.rich(id, { $entry: field }, { name: label, styles: { textStyle: tok('text.h4') } })
+      : b.text(id, 'p', { $entry: field }, { name: label, ...(kind === 'date' ? { datetime: { $entry: field } } : {}), styles: { textStyle: tok('text.h4') } })
+  ]);
+
+/**
+ * A recording's page, not an article's: the title runs the whole width over a band of waveform, and under it the
+ * sleeve and the facts hold the margin while the notes and the conversation run beside them. The room between the two
+ * is where the speakers' names hang (base.css.ts).
+ */
 export const EPISODE_LAYOUT = collectionLayout(
   {
     id: 'episode',
     name: 'Episode',
-    description: 'The title (which opens with the episode’s number), summary, length and date on a field of cover ink, the artwork filling the other side of the page; then the guests, the show notes and transcript in one reading column, the topic links, previous and next, and more episodes by number.',
+    description: 'The title (which opens with the episode’s number) across the whole page with its summary, over a drawn waveform; then the artwork, guest, length, date and topic in the margin, and the show notes and transcript beside them with each speaker’s name at the side; previous and next, and more episodes by number.',
     tags: ['podcast', 'episode', 'show notes', 'transcript', 'audio'],
     target: 'entry',
     kind: 'editorial'
   },
   (b) => [
     b.el('episode', 'article', { name: 'Episode' }, [
-      coverOpening(b, {
-        ink: 'cover-2',
-        picture: 'end',
-        shape: 'auto',
-        wave: true,
-        // Its title opens with its number, which every list draws as a numeral, so the band says it once.
-        facts: [
-          { id: 'length', field: 'field.length', name: 'Length' },
-          { id: 'date', field: 'publishedAt', name: 'Date', datetime: true }
-        ]
-      }),
-      credits(b, [{ id: 'guest', label: 'With', field: 'tags.links' }]),
-      reading(b, { topics: true }),
-      neighbours(b, 'reading', DATED)
+      b.el('header', 'header', { name: 'Opening', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), marginBlockEnd: tok('space.2xl'), ...onInk('cover-2') }, phone: { paddingBlock: tok('space.xl'), marginBlockEnd: tok('space.xl') } } }, [
+        b.el('header-column', 'div', { name: 'Headline', styles: { base: wide({ gap: tok('space.lg') }) } }, [
+          b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.display'), customCss: 'font-size: min(calc(var(--so-text-display-size) * 1.75), 10.5vw); line-height: 0.96; text-wrap: balance' } }),
+          b.el('wave', 'div', { name: 'Waveform', styles: { base: { customCss: WAVE } } }, []),
+          b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), customCss: 'max-width: 34em; text-wrap: pretty' } })
+        ])
+      ]),
+      b.el('recording', 'div', { name: 'Notes and facts', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.2xl') } } }, [
+        b.el('recording-columns', 'div', { name: 'Columns', styles: {
+          base: wide({ layout: 'grid', gridTemplate: 'minmax(0, 18rem) minmax(0, 1fr)', columnGap: '11rem', rowGap: tok('space.xl'), align: 'start' }),
+          tablet: { gridTemplate: '13rem minmax(0, 1fr)', columnGap: tok('space.xl') },
+          phone: { gridTemplate: 'minmax(0, 1fr)' }
+        } }, [
+          b.el('margin', 'aside', { name: 'Margin', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg'), position: 'sticky', top: 'calc(var(--so-header-offset, 0px) + 1.5rem)' }, phone: { position: 'static' } } }, [
+            b.image('art', { $entry: 'featuredImage' }, { name: 'Artwork', when: { $entry: 'featuredImage' }, styles: { base: { width: 'fill', customCss: 'height: auto' }, phone: { customCss: 'height: auto; max-width: 15rem' } } }),
+            b.el('facts', 'div', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), rowGap: tok('space.md') } } }, [
+              marginFact(b, 'guest', 'Guest', 'tags.links', 'links'),
+              marginFact(b, 'length', 'Length', 'field.length'),
+              marginFact(b, 'date', 'Out on', 'publishedAt', 'date'),
+              marginFact(b, 'topic', 'Topic', 'categories.links', 'links')
+            ])
+          ]),
+          b.el('notes', NOTE_COLUMN, { name: 'Notes and transcript', styles: { base: { layout: 'stack', gap: tok('space.xl'), customCss: 'max-width: 44rem; min-width: 0' } } }, [
+            b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
+            neighbours(b, 'inline', DATED)
+          ])
+        ])
+      ])
     ]),
-    // Episode art is square wherever it is shown, so the rows keep it square here too.
+    // Episode art is square wherever it is listed, so the rows keep it square here too.
     related(b, 'More episodes', 'rows', 3, false, 'square', true)
   ]
 );

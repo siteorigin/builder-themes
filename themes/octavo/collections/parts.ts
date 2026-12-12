@@ -88,8 +88,6 @@ export interface OpeningOptions {
   shape: string;
   kicker?: string;
   facts?: Array<MetaCell | MetaCell[]>;
-  /** A row of bars over the headline, drawn as a voice's waveform: an ornament for a show's episodes. */
-  wave?: boolean;
 }
 
 /**
@@ -97,8 +95,9 @@ export interface OpeningOptions {
  * factor keep the row from repeating within a page's width.
  */
 const WAVE_BARS: Array<[beat: number, height: number, offset: number]> = [[1, 9, 0], [2, 20, 0], [3, 34, 1], [5, 48, 2], [7, 62, 3], [11, 78, 4], [13, 90, 9], [17, 100, 6]];
-const WAVE = [
-  'height: 4.5rem',
+/** A row of bars drawn as a voice's waveform: an ornament for a show's episodes. Nothing plays. */
+export const WAVE = [
+  'height: clamp(4rem, 9vw, 8rem)',
   `background-image: ${WAVE_BARS.map(() => 'linear-gradient(90deg,currentColor 3px,#0000 0)').join(',')}`,
   `background-size: ${WAVE_BARS.map(([beat, height]) => `${beat * 8}px ${height}%`).join(', ')}`,
   `background-position: ${WAVE_BARS.map(([, , offset]) => `${offset * 8}px 50%`).join(', ')}`,
@@ -113,11 +112,10 @@ const WAVE = [
  */
 export function coverOpening(b: ContentBuilder, o: OpeningOptions): string {
   const start = o.picture === 'start';
-  // Beside the words the picture keeps its own shape, so a wide one is never cut at its sides by a tall band.
   const picture = b.image('art', { $entry: 'featuredImage' }, {
     name: 'Picture',
     when: { $entry: 'featuredImage' },
-    styles: { base: { aspectRatio: o.shape, customCss: `flex: ${o.shape === 'auto' ? '1.6' : '1'} 1 min(100%, 34rem); min-width: 0; max-width: 100%; height: auto; min-height: ${o.shape === 'auto' ? '0' : 'min(34rem, 70svh)'}; object-fit: cover` }, phone: { customCss: 'flex: 1 1 100%; min-width: 0; max-width: 100%; height: auto; min-height: 0; object-fit: cover' } }
+    styles: { base: { aspectRatio: o.shape, customCss: 'flex: 1 1 min(100%, 34rem); min-width: 0; max-width: 100%; height: auto; min-height: min(34rem, 70svh); object-fit: cover' }, phone: { customCss: 'flex: 1 1 100%; min-width: 0; max-width: 100%; height: auto; min-height: 0; object-fit: cover' } }
   });
   const words = b.el('header-column', 'div', {
     name: 'Headline',
@@ -133,7 +131,6 @@ export function coverOpening(b: ContentBuilder, o: OpeningOptions): string {
     }
   }, [
     ...(o.kicker ? [b.text('kicker', 'p', { $entry: o.kicker }, { name: 'Kicker', when: { $entry: o.kicker }, styles: { textStyle: tok('text.eyebrow') } })] : []),
-    ...(o.wave ? [b.el('wave', 'div', { name: 'Waveform', styles: { base: { customCss: WAVE } } }, [])] : []),
     b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.display'), customCss: 'text-wrap: balance; max-width: 16em' } }),
     b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Deck', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty; max-width: 34em' } }),
     ...(o.facts?.length ? [b.el('facts', 'div', { name: 'Facts', collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.sm') } } }, [metaLine(b, 'meta', 'Facts', o.facts, true)])] : [])
@@ -145,7 +142,7 @@ export function coverOpening(b: ContentBuilder, o: OpeningOptions): string {
 export function credits(b: ContentBuilder, rows: Array<{ id: string; label: string; field: string }>): string {
   return b.el('credits-band', 'div', { name: 'Credits', collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.lg'), paddingInline: tok('container.gutter') } } }, [
     b.el('credits', 'div', { name: 'Credits', collapseEmpty: true, styles: { base: measure({ layout: 'row', wrap: true, columnGap: tok('space.lg'), rowGap: tok('space.2xs'), align: 'baseline' }) } }, rows.map((r) =>
-      b.el(`${r.id}-credit`, 'div', { name: r.label, collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.xs'), align: 'baseline', textStyle: tok('text.small') } } }, [
+      b.el(`${r.id}-credit`, 'div', { name: r.label, collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.xs'), align: 'baseline', textStyle: tok('text.h4') } } }, [
         b.text(`${r.id}-credit-label`, 'span', r.label, { name: 'Label', when: { $entry: r.field }, styles: { color: tok('color.muted') } }),
         b.rich(`${r.id}-names`, { $entry: r.field }, { name: 'Names', when: { $entry: r.field } })
       ])
@@ -261,13 +258,14 @@ export const SCHEDULED: [string, string] = ['Later', 'Earlier'];
 /**
  * Previous and next entries, closing the reading measure before the related band: two cells hung from a hairline,
  * each one link holding its direction and the entry's title in heading type, so the link names where it goes. A lone
- * link keeps the start edge. `inline` places it inside a layout's own text column, at that column's width.
+ * link keeps the start edge. `inline` places it inside a layout's own text column, at that column's width; `stacked` gives each link the
+ * whole measure, for stories whose headlines run long.
  */
-export function neighbours(b: ContentBuilder, place: 'reading' | 'inline' = 'reading', labels: [string, string] = ['Previous', 'Next']): string {
+export function neighbours(b: ContentBuilder, place: 'reading' | 'inline' | 'stacked' = 'reading', labels: [string, string] = ['Previous', 'Next']): string {
   const span = place === 'inline' ? (extra: Record<string, unknown>) => ({ layout: 'row', width: 'fill', ...extra }) : measure;
   const band: StyleProps = place === 'inline' ? { paddingBlockStart: tok('space.lg') } : { paddingBlockStart: 0, paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') };
   const cell = (id: string, field: 'prevEntry' | 'nextEntry', label: string) =>
-    b.el(id, 'div', { name: label, link: { $entry: field }, interactionGroup: true, when: { $entry: field }, styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlock: tok('space.sm'), borderBlockStart: tok('border.default'), color: tok('color.text'), customCss: 'flex: 1 1 14rem; min-width: 0; min-height: 44px' } } }, [
+    b.el(id, 'div', { name: label, link: { $entry: field }, interactionGroup: true, when: { $entry: field }, styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlock: tok('space.sm'), borderBlockStart: tok('border.default'), color: tok('color.text'), customCss: `flex: 1 1 ${place === 'stacked' ? '100%' : '14rem'}; min-width: 0; min-height: 44px` } } }, [
       b.text(`${id}-label`, 'span', label, { name: 'Direction', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
       b.text(`${id}-title`, 'span', { $entry: `${field}.title` }, {
         name: 'Title',

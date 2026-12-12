@@ -47,7 +47,9 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
           '**Ellis**\\\nWhat is the first thing you write in a new notebook?',
           '**Ada**\\\nThe date, and a sentence about why I started it. Not a plan, just a sentence.',
           '**Ellis**\\\nAnd when it is full?',
-          '**Ada**\\\nI read it from the beginning, once, and write one page about it. Then it goes on the shelf.'
+          '**Ada**\\\nI read it from the beginning, once, and write one page about it. Then it goes on the shelf.',
+          '**Ellis**\\\nDo you ever take one down again?',
+          '**Ada**\\\nMore than I open anything on my phone. I know roughly where things are. It was the year of the green cover, near the back, on the left.'
         )
       },
       {
@@ -81,7 +83,9 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
           'Suri opens a drawer of old notes for the first time in a decade and talks through what is in it.',
           '## Transcript (excerpt)',
           '**Ellis**\\\nWhat is the oldest thing in there?',
-          '**Suri**\\\nA list of things to do before moving house. Two of them are still not done.'
+          '**Suri**\\\nA list of things to do before moving house. Two of them are still not done.',
+          '**Ellis**\\\nDoes that bother you?',
+          '**Suri**\\\nNo. It is the only proof that I lived there.'
         )
       },
       {
@@ -93,7 +97,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         excerpt: 'Why the notes from dull days are the ones worth keeping.',
         featuredImage: sampleRef('episode-art-diary'),
         values: { length: '35 minutes', number: 'Episode 3' },
-        body: md('## In this episode', 'A short conversation about noticing and recording dull days.')
+        body: md('## In this episode', 'Ada comes back to talk about the pages nobody plans to keep: the weather, the bus, what was for lunch. Read years later, they are the ones that bring a day back.', '## Notes', '- One line a day is enough.', '- Why she never goes back to fill in a gap.', '- The week she wrote only about the rain.')
       },
       {
         title: '2. Index cards, still',
@@ -104,7 +108,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         excerpt: 'Why a stack of cards is still a good way to think.',
         featuredImage: sampleRef('episode-art-cards'),
         values: { length: '31 minutes', number: 'Episode 2' },
-        body: md('## In this episode', 'Joaquim shuffles a deck of index cards and explains why.')
+        body: md('## In this episode', 'Joaquim shuffles a deck of index cards and explains why. A card holds one thought, can be moved, and shows at a glance when there is too much of it.', '## Notes', '- One idea to a card, and nothing on the back.', '- Sorting by hand, on the floor, once a month.', '- What goes in the box and what goes in the bin.')
       },
       {
         title: '1. Why keep notes at all',
@@ -112,10 +116,10 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         publishedAt: '2026-09-24',
         draft: false,
         authors: [{ credit: 'Ellis Marlow' }, { credit: 'Suri Hale' }],
-        excerpt: 'The first episode: what this show is for and who is on it.',
+        excerpt: 'The first episode: what this show is for and who is on it. With part of the transcript.',
         featuredImage: sampleRef('episode-art-first'),
         values: { length: '28 minutes', number: 'Episode 1' },
-        body: md('## In this episode', 'Ellis explains the premise of the show and asks Suri the first question.')
+        body: md('## In this episode', 'Ellis explains the premise of the show: one guest, one notebook, opened on the table. Then Suri is asked the question every guest will get.', '## Transcript (excerpt)', '**Ellis**\\\nWhat is the first thing you write in a new notebook?', '**Suri**\\\nNothing, for about a week. Then something I am sure I will not need.', '**Ellis**\\\nAnd do you?', '**Suri**\\\nAlways.')
       }
     ]
   },

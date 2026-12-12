@@ -309,7 +309,7 @@
 	}
 	/* Departments: a tinted block for each, its name as the headline and the way in at its foot. */
 	.contact__list:where(.contact--layout-desks .contact__list) {
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
 		gap: var(--so-space-sm);
 	}
 	.contact__method:where(.contact--layout-desks .contact__method) {
