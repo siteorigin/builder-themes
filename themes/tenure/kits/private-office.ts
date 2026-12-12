@@ -145,16 +145,17 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is a private office looking after the investments, planning and family affairs of a small number of households.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: a private office for families whose affairs have grown more than one person can keep track of.' }, (b) => {
-        const hero = b.place('hero.split', {
+        // What one family has to keep track of, then the office that would: gold on black, and nothing else.
+        const hero = b.place('hero.holdings', {
           eyebrow: 'Private wealth management',
-          heading: 'One office for your family’s wealth',
+          items: ['The company.', 'Two pensions.', 'The house.', 'A trust your father set up.', 'Shares nobody has looked at since 1998.', 'School fees for three.', 'The flat in Lisbon.'].map((text) => ({ text })),
+          heading: 'One office for all of it.',
           lead: 'One principal looks after your investments, pensions and family plans together.',
-          image: sampleImage('office-at-work'),
           primaryLabel: ACTION,
           primaryLink: pageLink('contact'),
           secondaryLabel: 'Our philosophy',
           secondaryLink: pageLink('philosophy')
-        }, { variant: { stance: 'column' }, overrides: { container: { base: { 'var:copyShare': 5 } } } });
+        });
         const figures = b.place(
           'stats.row',
           {

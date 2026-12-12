@@ -109,28 +109,39 @@ function person(o: { name: string; slug: string; date: string; role: string; foc
 /** The risk warning under the portfolios, for the owner to replace with their regulator's wording. */
 const RISK = 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns.';
 
+/** A service's slug, with the entry id its slug makes, so the home page can lead straight to it. */
+const service = (slug: string) => ({ slug, entryId: personId(slug) });
+/** A link to a service's own page: the entry is given the id its slug makes. */
+const serviceLink = (slug: string) => ({ type: 'entry', target: personId(slug) });
+
 export const PLANNER_KIT: SiteKit = siteKit(
   {
     id: 'planner',
     name: 'Financial planner',
     description:
-      'An independent financial planner or financial adviser firm for families, retirement and business owners. Leads with a photo hero, figures that link to the process and fees, the planners by name, services with who advises on each, and what happens in the first meeting; then how we work, investment portfolios with a risk notice, a fee schedule with a worked bill, an adviser directory with profiles, an insights blog, disclosures and an enquiry form.',
+      'An independent financial planner or financial adviser firm for families, retirement and business owners. Leads with the question of where you want to get to and four pictured ways on, figures that link to the process and fees, the planners by name, services with who advises on each, and what happens in the first meeting; then how we work, investment portfolios with a risk notice, a fee schedule with a worked bill, an adviser directory with profiles, an insights blog, disclosures and an enquiry form.',
     siteTypes: ['business'],
     variation: 'claret',
     tags: ['financial planner', 'financial adviser', 'financial advisor', 'retirement planning', 'pensions', 'investments', 'independent advice', 'fee schedule', 'adviser profiles', 'blog'],
     siteDescription: '{siteName} is an independent financial planning firm for families, people approaching retirement and business owners.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: independent financial planning, from a named planner who stays with you.' }, (b) => {
-        const hero = b.place('hero.split', {
+        // Where people are trying to get to, as four pairs of shoes about to set off: no adviser, no table.
+        const hero = b.place('hero.routes', {
           eyebrow: 'Independent financial planning',
-          heading: 'Advice from people you will know by name',
-          lead: 'We help families and business owners plan for retirement, protect what they own and pass it on.',
-          image: sampleImage('planner-consultation'),
+          heading: 'Where do you want to get to?',
+          lead: 'We help families and business owners plan for what comes next.',
           primaryLabel: 'Arrange a first conversation',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'How we work',
-          secondaryLink: pageLink('approach')
-        }, { overrides: { container: { base: { 'var:copyShare': 5 } }, media: { base: { objectPosition: '55% 6%' } } } });
+          secondaryLink: pageLink('approach'),
+          items: [
+            { image: sampleImage('shoes-walking'), label: 'Stopping work', text: 'What you can spend, and for how long', link: serviceLink('retirement-planning') },
+            { image: sampleImage('shoes-work'), label: 'Selling the business', text: 'Before, during and after the sale', link: serviceLink('business-owners') },
+            { image: sampleImage('shoes-school'), label: 'Helping the children', text: 'What to give, and when', link: serviceLink('families-and-protection') },
+            { image: sampleImage('shoes-slippers'), label: 'Growing old at home', text: 'Later life, planned with Eleanor', link: personLink('eleanor-harrow') }
+          ]
+        });
         const figures = b.place(
           'stats.row',
           {
@@ -343,30 +354,30 @@ export const PLANNER_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: 'Start with a conversation', heading: 'Ask us for a quote', lead: 'After a first conversation we send you the fee for your plan in writing within a week. Nothing is charged until you agree it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, closing)
       ]),
 
-      kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: '',
-          heading: 'What our regulator asks us to publish',
-          lead: 'All in one place. Please ask if anything here is unclear.',
-          routes: [
-            { label: 'Documents to read first', text: 'The client agreement, our fees and our privacy notice', link: { type: 'anchor', target: 'documents' } },
-            { label: 'If something goes wrong', text: 'How to complain, and what we do about it', link: { type: 'anchor', target: 'complaints' } }
-          ]
-        }),
-        b.place('layout.section', {}, { variant: { tone: 'muted' }, slots: { content: [b.place('block.download', { heading: 'Documents to read before we meet', headingLevel: 'h2', files: [
-            clientDocument('Client agreement', 'How we work together, what we charge and how either of us can end the arrangement.'),
-            clientDocument('Guide to our fees', 'Every fee we charge, with a worked example from first meeting to second year.'),
-            clientDocument('Privacy notice', 'What we keep about you, why we keep it and for how long.')
-          ] })] }, anchor: 'documents', name: 'Documents' }),
-        b.place('layout.split', {}, {
-          anchor: 'complaints',
-          slots: {
-            primary: [b.place('block.disclosure', { label: 'How to complain', text: 'Tell your planner, or write to the office. We reply in writing within five working days to say who is looking into it, and send you our answer when they have finished. If you are still unhappy, you can take your complaint to the independent complaints service for our profession at no charge.' }), b.place('block.disclosure', { label: 'Investment risk', text: RISK })],
-            secondary: [registrationBlock(b, 'Example: the firm’s legal name, and the regulator that authorises it to give financial advice.')]
-          },
-          name: 'Complaints and registration'
-        })
-      ]),
+      kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => {
+        // One sheet of the questions a client may ask any planner, each answered where it is asked: the document that
+        // answers it, or the words.
+        const document = (title: string, description: string) => b.place('block.download', { heading: '', files: [clientDocument(title, description)] });
+        const asked = (id: string, question: string, answer: string) =>
+          b.el(id, 'div', { name: question, anchor: id, styles: {
+            base: { layout: 'grid', columns: 1, rowGap: tok('space.md'), paddingBlock: tok('space.lg'), customCss: 'align-items: start; column-gap: var(--so-grid-gutter)' },
+            desktop: { columns: 2 }
+          } }, [b.text(`${id}-question`, 'h2', question, { styles: { base: { textStyle: tok('text.h1'), maxWidth: '12em' }, phone: { textStyle: tok('text.h2') } } }), answer]);
+        const words = (id: string, text: string) => b.text(`${id}-answer`, 'p', text, { styles: { textStyle: tok('text.lead'), paddingBlockStart: tok('space.md'), customCss: 'border-style: solid none none; border-width: 1px 0 0; border-color: var(--so-color-text)' } });
+        return [
+          b.place('intro.page', { eyebrow: '', heading: 'Six questions to ask any planner', lead: 'Our regulator asks us to publish the answers. These are ours.' }, { variant: { layout: 'plaque' } }),
+          b.place('layout.section', {}, { name: 'Questions and answers', slots: { content: [
+            b.el('questions', 'div', { name: 'Questions and answers', styles: { layout: 'stack', gap: '0px' } }, [
+              asked('registration', 'Are you allowed to advise me?', registrationBlock(b, 'Example: the firm’s legal name, and the regulator that authorises it to give financial advice.')),
+              asked('documents', 'What will I be signing?', document('Client agreement', 'How we work together, what we charge and how either of us can end the arrangement.')),
+              asked('fees', 'What will it cost me?', document('Guide to our fees', 'Every fee we charge, with a worked example from first meeting to second year.')),
+              asked('risk', 'Could I lose money?', words('risk', `Yes. ${RISK}`)),
+              asked('privacy', 'What will you keep about me?', document('Privacy notice', 'What we keep about you, why we keep it and for how long.')),
+              asked('complaints', 'What if I am unhappy?', words('complaints', 'Tell your planner, or write to the office. We reply in writing within five working days to say who is looking into it, and send you our answer when they have finished. If you are still unhappy, you can take your complaint to the independent complaints service for our profession at no charge.'))
+            ])
+          ] } })
+        ];
+      }),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange a first conversation with {siteName}.' }, (b) => {
         return [
@@ -419,7 +430,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
         entries: [
           {
             title: 'Retirement planning',
-            slug: 'retirement-planning',
+            ...service('retirement-planning'),
             draft: false,
             publishedAt: '2026-09-01',
             excerpt: 'Knowing when you can stop, what you can spend, and how to draw on what you have saved without running short.',
@@ -444,7 +455,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
           },
           {
             title: 'Families and protection',
-            slug: 'families-and-protection',
+            ...service('families-and-protection'),
             draft: false,
             publishedAt: '2026-09-02',
             excerpt: 'Making sure the people who depend on you would be looked after, and that what you leave goes where you mean it to.',
@@ -466,7 +477,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
           },
           {
             title: 'Business owners',
-            slug: 'business-owners',
+            ...service('business-owners'),
             draft: false,
             publishedAt: '2026-09-03',
             excerpt: 'Where your company and your own finances meet: how you take money out, pensions for directors, and the day you step back.',

@@ -1,0 +1,107 @@
+{
+	"pictured": {
+		"props": {
+			"primaryLabel": "Arrange a first conversation",
+			"secondaryLabel": "How we work",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:shoes-walking",
+						"alt": ""
+					},
+					"label": "Stopping work",
+					"text": "What you can spend, and for how long",
+					"link": {
+						"type": "external",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:shoes-work",
+						"alt": ""
+					},
+					"label": "Selling the business",
+					"text": "Before, during and after the sale",
+					"link": {
+						"type": "external",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:shoes-school",
+						"alt": ""
+					},
+					"label": "Helping the children",
+					"text": "What to give, and when",
+					"link": {
+						"type": "external",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:shoes-slippers",
+						"alt": ""
+					},
+					"label": "Growing old at home",
+					"text": "Later life, planned with Eleanor",
+					"link": {
+						"type": "external",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		}
+	},
+	"long-words": {
+		"props": {
+			"heading": "Wohin soll die Vermögensnachfolgeplanung führen?",
+			"primaryLabel": "Erstgespräch vereinbaren",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:shoes-work",
+						"alt": ""
+					},
+					"label": "Unternehmensnachfolgeberatung",
+					"text": "Vor, während und nach dem Verkauf eines Familienunternehmens",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"label": "Ruhestand",
+					"text": "Ohne Bild",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-ways": {
+		"props": {
+			"items": []
+		},
+		"variants": {
+			"tone": "default"
+		}
+	}
+}

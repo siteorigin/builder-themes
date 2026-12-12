@@ -1,0 +1,32 @@
+{
+	"actions": {
+		"props": {
+			"primaryLabel": "Request an introduction",
+			"secondaryLabel": "Our philosophy"
+		}
+	},
+	"long-words": {
+		"props": {
+			"heading": "Ein einziges Vermögensverwaltungsbüro.",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "Unternehmensbeteiligungen."
+				},
+				{
+					"id": "item-2",
+					"text": "Grundstücksverkehrsgenehmigungen."
+				}
+			],
+			"primaryLabel": "Erstgespräch vereinbaren"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"sentence-alone": {
+		"props": {
+			"items": []
+		}
+	}
+}
