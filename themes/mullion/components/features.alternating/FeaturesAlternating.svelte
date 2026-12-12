@@ -236,5 +236,25 @@
 		:where(.alternating__row--side-end) :global(.alternating__picture) {
 			grid-column: calc(var(--alternating-split) + 2) / -1;
 		}
+		/* A row with no picture reads across the measure: its title, then its words where the picture would begin. */
+		:where(.alternating__row:not(:has(:global(.alternating__picture)))) .alternating__copy {
+			display: grid;
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+			align-items: baseline;
+		}
+		:where(.alternating__row:not(:has(:global(.alternating__picture)))) .alternating__row-eyebrow {
+			grid-column: 1 / -1;
+		}
+		:where(.alternating__row:not(:has(:global(.alternating__picture)))) .alternating__title {
+			grid-column: 1 / span 5;
+		}
+		:where(.alternating__row:not(:has(:global(.alternating__picture))) .alternating__copy) > :global(:where(.alternating__text, .alternating__link)) {
+			grid-column: 6 / -1;
+			justify-self: start;
+		}
+		.alternating__rows:where(:not(:has(:global(.alternating__picture)))) {
+			gap: var(--so-space-xl);
+		}
 	}
 </style>

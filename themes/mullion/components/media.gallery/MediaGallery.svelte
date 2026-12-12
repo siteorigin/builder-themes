@@ -94,7 +94,8 @@
 	);
 </script>
 
-{#if hasIntro || has(shown) || so_editing === true}
+<!-- Published with no pictures there is no gallery, and no heading over nothing. -->
+{#if has(shown) || so_editing === true}
 <section
 	class={[
 		'gallery',

@@ -1280,6 +1280,13 @@
 		:where(.so-form--layout-wall) .so-form__lead {
 			margin-block-start: auto;
 		}
+		:where(.so-form--layout-wall .so-form__direct) :global(.so-form__address) {
+			font-size: var(--so-text-small-size);
+		}
+		/* Three columns of words: no larger than leaves a long word whole. */
+		:where(.so-form--layout-wall) .so-form__heading {
+			font-size: calc(var(--so-text-h1-size) * 0.84);
+		}
 		:where(.so-form--layout-wall) .so-form__heading:where(:first-child) {
 			margin-block-start: -0.22em;
 		}

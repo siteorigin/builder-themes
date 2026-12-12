@@ -225,6 +225,10 @@
 		:where(.steps--layout-split) .steps__intro {
 			grid-area: intro;
 		}
+		/* In a third of the measure the heading is no larger than leaves a long word whole. */
+		:where(.steps--layout-split) .steps__heading {
+			font-size: calc(var(--so-text-h2-size) * 0.85);
+		}
 		:where(.steps--layout-split) .steps__list {
 			grid-area: list;
 		}

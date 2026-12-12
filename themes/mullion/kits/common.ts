@@ -104,3 +104,19 @@ export function enquiry(b: ContentBuilder, details: Record<string, unknown>, for
   const sheet = b.place('contact.form', { eyebrow: '', lead: '', endpoint: '', accessKey: '', ...form });
   return b.place('layout.split', {}, { name: 'Enquiry', slots: { primary: [ways], secondary: [sheet] }, variant: { side: 'start', divider: 'none' }, overrides: { container: { base: { 'var:primaryShare': 5 } } } });
 }
+
+/** The work a page layout or pattern opens on: a picture of the theme's own, its label and the line beside it. */
+export const OPENING = {
+  eyebrow: 'Recent project',
+  heading: 'Courtyard Extension',
+  lead: 'A glazed room at the back of a brick terrace, opened to its garden.',
+  image: sampleImage('ar-court-1'),
+  captionTitle: 'Courtyard Extension',
+  caption: 'Concept study, 2026'
+};
+
+/** The people of a studio, for a layout that shows them. */
+export const PEOPLE = [
+  { id: 'p-1', portrait: sampleImage('ar-person-1'), name: 'Ines Calder', role: 'Founder', bio: 'Leads the design, from the first visit to the last.', link: NO_LINK },
+  { id: 'p-2', portrait: sampleImage('ar-person-2'), name: 'Tomas Wren', role: 'Partner', bio: 'Draws the details and follows the work on site.', link: NO_LINK }
+];

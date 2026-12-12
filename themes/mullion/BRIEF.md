@@ -94,6 +94,9 @@ the wall with a detail of a print beside it.
   hang the way their work does: photographs large in two columns, buildings in a sequence of plates (at the start, at the end, two unequal ones on a line, one across the page), rooms in three
   columns, artworks on a line at one height.
 
+Without pictures the theme is set type on hairlines: an opening keeps its full margins and its title, a work index
+becomes a ruled list across the measure, steps take the whole width, and a gallery with nothing in it is not shown.
+
 ## Its own components
 
 None. The work index is `blog.posts` fed from a Projects collection, and the gallery's extra layouts and the `contain`

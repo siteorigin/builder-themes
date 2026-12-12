@@ -30,6 +30,7 @@
 		variant_frame = 'plain',
 		variant_width = 'content',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -39,7 +40,10 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel));
+	/** Published with no picture, the opening is its words alone: no empty frame, and no caption under nothing. */
+	const hasFigure = $derived(has(image) || so_editing === true);
 </script>
+{#if hasIntro || hasFigure}
 <section
 	class={[
 		'hero',
@@ -86,6 +90,7 @@
 				{/if}
 			</div>
 		{/if}
+		{#if hasFigure}
 		<figure class={['hero__figure', so_o?.figure]}>
 			{#if variant_frame === 'window' && has(frameTitle)}
 				<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
@@ -100,8 +105,10 @@
 				</figcaption>
 			{/if}
 		</figure>
+		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.hero {
@@ -289,7 +296,7 @@
 
 	/* Edge to edge on a phone, the picture opens the page and the words follow it. */
 	@media (max-width: 767.98px) {
-		.hero:where(.hero--width-full) {
+		.hero:where(.hero--width-full:has(.hero__figure)) {
 			padding-block-start: 0;
 		}
 		:where(.hero--width-full) .hero__figure {

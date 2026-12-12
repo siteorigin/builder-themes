@@ -856,10 +856,10 @@
 			aspect-ratio: auto;
 		}
 	}
-	/* A Sequence, Masonry or Grid with no pictures at all has no plates to set out: its entries become one ruled list
+	/* A layout of pictures with no pictures at all has no plates to set out: its entries become one ruled list
 	   across the measure, each title and caption on its own hairline, as Text only is, rather than captions scattered
 	   in the places pictures would have taken. */
-	:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) .posts__list:where(:not(:has(:global(.posts__image)))) {
+	:where(.posts:not(.posts--layout-text, .posts--layout-standard)) .posts__list:where(:not(:has(:global(.posts__image)))) {
 		display: flex;
 		flex-direction: column;
 		flex-wrap: nowrap;
@@ -867,13 +867,14 @@
 		gap: 0;
 		border-block-end: 1px solid var(--posts-rule, var(--so-color-border));
 	}
-	:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__item {
+	:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__item {
 		width: auto;
 		margin: 0;
 	}
-	:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__card {
+	:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__card {
 		display: flex;
 		flex-direction: column;
+		align-items: stretch;
 		gap: var(--so-space-2xs);
 		padding-block: var(--so-space-md);
 		border-block-start: 1px solid var(--posts-rule, var(--so-color-border));
@@ -881,43 +882,54 @@
 	/* From a tablet up, those ruled entries read across as Text only's do: the title, then its caption at the far side,
 	   so a list without pictures uses the measure rather than stacking every line in its first third. */
 	@media (min-width: 768px) {
-		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__body {
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__body {
 			display: grid;
+			align-self: stretch;
+			margin-block-end: 0;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: baseline;
 			max-width: none;
 		}
-		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__name {
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__name {
 			grid-column: 1 / span 7;
 		}
-		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) :is(.posts__category, .posts__meta) {
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) :is(.posts__category, .posts__meta) {
 			grid-row: 1;
 			grid-column: 8 / -1;
 		}
-		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__category:where(:has(+ .posts__meta)) {
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__category:where(:has(+ .posts__meta)) {
 			grid-column: 8 / span 3;
 		}
-		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__category:where(:has(+ .posts__meta))::after {
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__category:where(:has(+ .posts__meta))::after {
 			content: none;
 		}
-		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__meta:where(.posts__category + .posts__meta) {
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__meta:where(.posts__category + .posts__meta) {
 			grid-column: 11 / -1;
 		}
-		:where(.posts--layout-sequence .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-masonry .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-grid .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-featured .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__more) {
-			grid-column: 1 / span 7;
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard) .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__more) {
+			grid-column: 1 / span 5;
+			grid-row: 3;
 			justify-self: start;
 		}
-		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__text {
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__text {
 			grid-column: 1 / span 6;
 			grid-row: 2;
 		}
-		/* Featured first with no pictures has no opener to set apart: its first entry is a row like the others. */
-		:where(.posts--layout-featured) .posts__body:where(.posts__list:not(:has(:global(.posts__image))) *) {
+		/* With no category, date or author to show, the words take their place on the title's row. */
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard) .posts__list:not(:has(:global(.posts__image))) .posts__body:not(:has(.posts__category, .posts__meta))) > .posts__text {
+			grid-column: 7 / -1;
+			grid-row: 1 / span 3;
+		}
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard) .posts__list:not(:has(:global(.posts__image))) .posts__body:not(:has(.posts__category, .posts__meta))) > .posts__name {
+			grid-column: 1 / span 5;
+		}
+		/* With no pictures there is no opener to set apart, and the row's own rule is the only one. */
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) .posts__body:where(.posts__list:not(:has(:global(.posts__image))) *) {
 			padding-block-start: 0;
 			border-block-start: 0;
 		}
-		:where(.posts--layout-featured .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__title) {
+		:where(.posts--layout-featured .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-sequence .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__title) {
 			font-family: var(--so-text-body-family);
 			font-size: var(--so-text-body-size);
 			line-height: var(--so-text-body-line-height);

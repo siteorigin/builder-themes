@@ -4,7 +4,7 @@
  */
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
-import { enquiry } from '../kits/common';
+import { enquiry, OPENING } from '../kits/common';
 
 const muted = { variant: { tone: 'muted' } };
 
@@ -17,18 +17,24 @@ const PICTURES = [
   { image: sampleImage('ac-tide-1'), caption: 'Gouache and linocut on paper.', action: 'image' }
 ];
 
+const ARTWORKS = [
+  { image: sampleImage('ac-tide-1'), caption: 'Wading Birds, Low Tide.', action: 'image' },
+  { image: sampleImage('ac-garden-1'), caption: 'Night Garden I.', action: 'image' },
+  { image: sampleImage('ac-weather-2'), caption: 'Wind in the Grass.', action: 'image' }
+];
+
 export const MULLION_PATTERNS: Pattern[] = [
   // Openings.
   pattern({ id: 'featured-project', name: 'Featured project', description: 'A large picture of your best project with its title and one line beside it, and a way to enquire.', category: 'hero', tags: ['hero', 'opening', 'featured', 'project', 'portfolio'] }, (b) => [
-    b.place('hero.split', { primaryLabel: 'Enquire', primaryLink: pageLink('contact'), secondaryLabel: 'See the work', secondaryLink: pageLink('work'), image: sampleImage('ph-estuary-1') })
+    b.place('hero.split', { ...OPENING, primaryLabel: 'Enquire', primaryLink: pageLink('contact'), secondaryLabel: 'See the work', secondaryLink: pageLink('work') })
   ]),
   pattern({ id: 'statement-opener', name: 'Statement', description: 'A type-only opening: what you do and where, set at the start of the page with one action.', category: 'hero', tags: ['hero', 'statement', 'text only'] }, (b) => [
     b.place('hero.centered', { primaryLabel: 'Enquire', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start' } })
   ]),
 
   // Work.
-  pattern({ id: 'selected-work', name: 'Selected work', description: 'The latest projects from a collection as a captioned grid.', category: 'blog', tags: ['work', 'projects', 'portfolio', 'grid'] }, (b) => [
-    b.place('blog.posts', { eyebrow: '', heading: 'Selected work', lead: '', collection: '@collection:projects', count: 6, columns: '3', imageShape: '3/2', showExcerpt: false, showDate: false, showAuthor: false }, { variant: { layout: 'grid' } })
+  pattern({ id: 'selected-work', name: 'Selected work', description: 'The latest projects from a collection in rows of one height, every picture whole.', category: 'blog', tags: ['work', 'projects', 'portfolio', 'grid'] }, (b) => [
+    b.place('blog.posts', { eyebrow: '', heading: 'Selected work', lead: '', collection: '@collection:projects', count: 6, columns: '3', imageShape: 'auto', showExcerpt: false, showDate: false, showAuthor: false }, { variant: { layout: 'masonry' } })
   ]),
   pattern({ id: 'project-sequence', name: 'Project sequence', description: 'One large picture to a row, each with its caption, for a project told in order.', category: 'media', tags: ['gallery', 'sequence', 'project', 'photography'] }, (b) => [
     b.place('media.gallery', { eyebrow: '', heading: '', lead: '', images: PICTURES.slice(0, 3) }, { variant: { layout: 'sequence' } })
@@ -37,7 +43,7 @@ export const MULLION_PATTERNS: Pattern[] = [
     b.place('media.gallery', { eyebrow: '', heading: '', lead: '', images: PICTURES }, { variant: { layout: 'staggered' } })
   ]),
   pattern({ id: 'artwork-gallery', name: 'Artwork gallery', description: 'Pictures shown whole on a quiet ground, never cropped, for paintings, prints and drawings.', category: 'media', tags: ['gallery', 'artwork', 'contain', 'illustration'] }, (b) => [
-    b.place('media.gallery', { eyebrow: '', heading: '', lead: '', images: PICTURES.slice(3) }, { variant: { layout: 'grid', fit: 'contain', tone: 'muted' } })
+    b.place('media.gallery', { eyebrow: '', heading: '', lead: '', images: ARTWORKS }, { variant: { layout: 'grid', fit: 'contain', tone: 'muted' } })
   ]),
 
   // Content.

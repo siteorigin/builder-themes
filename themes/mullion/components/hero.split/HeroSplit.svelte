@@ -328,7 +328,7 @@
 	}
 
 	/* Centred on the wall: the work keeps its own shape, held to the screen's height, and a mat is a narrow, even one. */
-	.hero:where(.hero--layout-wall) {
+	.hero:where(.hero--layout-wall:has(.hero__plate)) {
 		padding-block-start: var(--so-space-lg);
 	}
 	:where(.hero--layout-wall) .hero__figure {
@@ -349,7 +349,7 @@
 			gap: var(--so-space-lg);
 		}
 		/* A work on the wall keeps its action on the first screen: close under the header, the print a little smaller. */
-		.hero:where(.hero--layout-wall) {
+		.hero:where(.hero--layout-wall:has(.hero__plate)) {
 			padding-block-start: var(--so-space-xs);
 		}
 		.hero__container:where(.hero--layout-wall *) {
@@ -492,7 +492,7 @@
 			grid-column: 1 / var(--hero-line);
 		}
 		/* On the wall: the title in the first three columns, the work in the middle six, its label in the last three. */
-		.hero:where(.hero--layout-wall) {
+		.hero:where(.hero--layout-wall:has(.hero__plate)) {
 			padding-block-start: var(--so-space-lg);
 		}
 		:where(.hero--layout-wall) .hero__plate {
@@ -547,6 +547,10 @@
 		/* A picture with no copy beside it takes the whole width; copy with no picture takes the grid as a type-only opener. */
 		:where(.hero__container:not(:has(.hero__content))) .hero__plate {
 			grid-column: 1 / -1;
+		}
+		/* Words alone: the statement stands clear of the title, as it does beside a picture. */
+		.hero__lead:where(.hero__container:not(:has(.hero__plate)) .hero__heading + *) {
+			margin-block-start: var(--so-space-sm);
 		}
 		:where(.hero__container:not(:has(.hero__plate))) .hero__content {
 			grid-column: 1 / -1;
