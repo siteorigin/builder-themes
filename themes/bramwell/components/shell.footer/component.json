@@ -123,7 +123,8 @@
 		"contactHeading": {
 			"type": "string",
 			"label": "Contact heading",
-			"default": "Contact"
+			"default": "Contact",
+			"description": "Shown on phones and tablets in the Columns layout. Elsewhere only screen readers say it."
 		},
 		"contact": {
 			"type": "list",

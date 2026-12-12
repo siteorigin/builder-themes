@@ -145,6 +145,7 @@
 			"type": "list",
 			"label": "Fields",
 			"itemLabel": "Field",
+			"description": "For the First choice question large layout, put a single or multiple choice field first.",
 			"fields": {
 				"group": {
 					"type": "string",
@@ -737,7 +738,7 @@
 					"label": "One column"
 				},
 				"guided": {
-					"label": "First question as the opening"
+					"label": "First choice question large"
 				},
 				"sheet": {
 					"label": "Specification sheet"

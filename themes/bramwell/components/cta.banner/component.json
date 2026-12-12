@@ -105,7 +105,7 @@
 			"type": "string",
 			"label": "Note",
 			"default": "We reply by the end of the next working day.",
-			"description": "A short line under the actions saying what happens next. Leave it empty to hide it.",
+			"description": "A short line under the actions saying what happens next. Leave it empty to hide it. One line, small shows it on phones and tablets only.",
 			"group": "Actions",
 			"sampleDefault": true
 		}

@@ -174,7 +174,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'signal',
     name: 'Signal',
-    description: 'Loud and direct: persimmon against near-black, two halves of one opening, very large condensed headings, thick button edges and short sections.',
+    description: 'Loud and direct: persimmon against near-black, two halves of one opening, very large condensed headings, thick button edges and short sections. Sections set to Dark are persimmon.',
     tags: ['persimmon', 'orange', 'condensed', 'loud', 'saturated'],
     tokens: {
       'color.background': '#FFF3EA',

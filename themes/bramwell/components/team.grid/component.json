@@ -474,10 +474,10 @@
 					"label": "Beside the heading"
 				},
 				"wide": {
-					"label": "Large portraits across"
+					"label": "Large portraits across (with portraits)"
 				},
 				"rows": {
-					"label": "One person to a row"
+					"label": "One person to a row (with portraits)"
 				}
 			}
 		}
