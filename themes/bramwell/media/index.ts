@@ -84,6 +84,8 @@ export const BRAMWELL_MEDIA: PackMediaSource[] = [
   photo("solberg-papers", "The biscuit tin", "Ingrid Solberg helping an older man sort a tin of old papers and photographs into piles at a dining table"),
   photo("roller-lifted", "Roller out of its bracket", "Two hands holding a small roller on its pin just above a bare steel bracket, beside a sheet of paper"),
   photo("coated-fold", "Coated and bare", "The corner of a blue powder-coated bracket beside the bare turned end of a roller"),
+  photo("jaws", "A pair of vise jaws", "Two aluminum vise jaws facing each other on a dark bench, each milled with half the outline of one part"),
+  photo("jaw-drawer", "The drawer of old jaws", "A steel drawer packed with used vise jaws, every pair milled with a different pocket"),
   photo("table-1", "The first meeting", "Two mugs of tea and a pair of reading glasses on an otherwise empty oak table"),
   photo("table-2", "The facts, corrected", "One sheet of pencilled notes with two circles and a crossing out, on the same oak table"),
   photo("table-3", "The plan", "A slim bound document squared to the edge of the same oak table"),

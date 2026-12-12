@@ -495,6 +495,41 @@ ${AFTER_INTRO} { padding-block-start: var(--so-space-xl); }
   color: var(--so-color-on-intro);
 }
 .so-archive__heading { text-wrap: balance; }
+/* The page at an address the site does not have: the strong ground, its heading as large as the window takes, and a blank
+   sheet of paper sliding out of the corner of the window, the page that should have been here. */
+.so-not-found.so-not-found {
+  --so-surface-ink: var(--so-color-on-field);
+  --so-surface-ink-text: var(--so-color-field);
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: min(82svh, 56rem);
+  padding-block: var(--so-space-2xl);
+  overflow: clip;
+  background: var(--so-color-field);
+  color: var(--so-color-on-field);
+}
+.so-not-found.so-not-found::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 9%;
+  inset-inline-end: -5%;
+  width: clamp(15rem, 40vw, 44rem);
+  aspect-ratio: 1 / 1.414;
+  background: var(--so-color-surface);
+  /* Its edge is drawn, so the sheet shows on a ground as pale as itself. */
+  outline: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  box-shadow: var(--so-shadow-lg);
+  transform: rotate(11deg);
+}
+.so-not-found.so-not-found:dir(rtl)::before { transform: rotate(-11deg); }
+.so-not-found .so-not-found__inner.so-not-found__inner { position: relative; width: 100%; max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); margin-inline: auto; }
+.so-not-found .so-not-found__heading.so-not-found__heading { max-width: 5.2em; font-size: clamp(3.5rem, 9.5vw, 9.5rem); line-height: 0.94; overflow-wrap: anywhere; }
+.so-not-found .so-not-found__message.so-not-found__message { max-width: 26em; text-wrap: pretty; }
+@media (max-width: 767.98px) {
+  .so-not-found.so-not-found { min-height: min(84svh, 44rem); }
+  .so-not-found.so-not-found::before { inset-block-start: -22%; inset-inline-end: -24%; }
+}
 `;
 
 /**

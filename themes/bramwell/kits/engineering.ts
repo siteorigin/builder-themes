@@ -35,6 +35,62 @@ import { tok } from '@catalogue/dsl';
 
 const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
 
+/** The shop by the things it makes to hold other people's parts: one pair of vise jaws, then the drawer they go back to. */
+function madeToHoldYours(b: ContentBuilder): string[] {
+  const person = (id: string, portrait: string, name: string, role: string, text: string) =>
+    b.el(id, 'div', { name, styles: { base: { customCss: 'display: grid; grid-template-columns: clamp(6rem, 12vw, 10rem) minmax(0, 1fr); column-gap: var(--so-space-lg); align-items: start' } } }, [
+      b.image(`${id}-portrait`, sampleImage(portrait), { name: 'Portrait', styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '50% 20%' } } }),
+      b.el(`${id}-words`, 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+        b.text(`${id}-name`, 'h3', name, { name: 'Name', styles: { textStyle: tok('text.h3') } }),
+        b.text(`${id}-role`, 'p', role, { name: 'Role', styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
+        b.text(`${id}-text`, 'p', text, { name: 'What they do', styles: { textStyle: tok('text.body'), maxWidth: '28em', customCss: 'text-wrap: pretty; margin-block-start: var(--so-space-xs)' } })
+      ])
+    ]);
+  const area = (id: string, title: string, text: string) =>
+    b.el(id, 'li', { name: title, styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+      b.text(`${id}-title`, 'h3', title, { name: 'Area', styles: { textStyle: tok('text.h2') } }),
+      b.text(`${id}-text`, 'p', text, { name: 'What happens there', styles: { textStyle: tok('text.lead'), maxWidth: '30em', customCss: 'text-wrap: pretty' } })
+    ]);
+  const across = { base: { ...COLUMN, gap: tok('space.md') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } as const;
+  return [
+    b.el('jaws', 'section', { name: 'The jaws', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse') } } }, [
+      b.image('jaws-picture', sampleImage('jaws'), { name: 'A pair of vise jaws', styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover' }, tablet: { aspectRatio: '3/2' }, desktop: { aspectRatio: '2/1', maxHeight: '52rem' } } }),
+      b.el('jaws-words', 'div', { name: 'Introduction', styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+        b.el('jaws-column', 'div', { name: 'Introduction', styles: across }, [
+          b.text('jaws-title', 'h1', 'We made these to hold one housing', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '7' } } }),
+          b.text('jaws-text', 'p', 'They grip it by the side that is finished, so we can machine the other without marking it. The housing goes to you. The jaws stay here.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '5' } } })
+        ])
+      ])
+    ]),
+    b.el('drawer', 'section', { name: 'The drawer', styles: { base: { background: tok('color.surface'), color: tok('color.text') } } }, [
+      b.image('drawer-picture', sampleImage('jaw-drawer'), { name: 'The drawer of old jaws', styles: { base: { width: 'fill', aspectRatio: '4/3', objectFit: 'cover' }, tablet: { aspectRatio: '2/1' }, desktop: { aspectRatio: '21/9' } } }),
+      b.el('drawer-words', 'div', { name: 'Who works it out', styles: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+        b.el('drawer-column', 'div', { name: 'Who works it out', styles: { base: { ...COLUMN, gap: tok('space.xl') } } }, [
+          b.el('drawer-head', 'div', { name: 'Who works it out', styles: across }, [
+            b.text('drawer-title', 'h2', 'Every odd shape in here was somebody’s part', { name: 'Heading', styles: { base: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '7' } } }),
+            b.text('drawer-text', 'p', 'How to hold a part is worked out before we quote it, by the people who will see it through. If another shop would make it better, that is when we say so.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '5' } } })
+          ]),
+          b.el('people', 'div', { name: 'People', styles: { base: { customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--so-space-xl) var(--so-grid-gutter)' } } }, [
+            person('gareth', 'p-gareth-pryce', 'Gareth Pryce', 'Production manager', 'Reads every drawing, and works out how the part will be held, in what order it is cut and when it can run.'),
+            person('lena', 'p-lena-fischer', 'Lena Fischer', 'Quality lead', 'Agrees with you how the part will be checked, measures it, and signs the report that goes in the box.')
+          ])
+        ])
+      ])
+    ]),
+    b.el('areas', 'section', { name: 'One roof', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('areas-column', 'div', { name: 'One roof', styles: { base: { ...COLUMN, gap: tok('space.xl') } } }, [
+        b.el('areas-list', 'ol', { name: 'Working areas', styles: { base: { customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--so-space-xl) var(--so-grid-gutter); list-style-type: none; padding-inline-start: 0' } } }, [
+          area('area-cut', 'Milled and turned', 'In the machine shop, on CNC mills and lathes.'),
+          area('area-bend', 'Cut, bent and welded', 'In the fabrication bay: the laser, the press brake, the welding bench.'),
+          area('area-fit', 'Put together', 'At the assembly bench, then packed as a kit if that is how you want it.'),
+          area('area-check', 'Measured', 'At the inspection bench, against the revision you named.')
+        ]),
+        b.text('areas-text', 'p', 'It all happens under one roof. Your drawings stay here too: we use them to quote and make your parts, and for nothing else. If you need an agreement signed first, say so when you write.', { name: 'Your drawings', styles: { textStyle: tok('text.lead'), maxWidth: '36em', customCss: 'text-wrap: pretty' } })
+      ])
+    ])
+  ];
+}
+
 /** Three sectors by the one thing each one's part must do, and the part doing it: seated in its slot, on its size, washed clean. */
 function whatThePartMustDo(b: ContentBuilder): string[] {
   const about = (id: string, title: string, text: string) =>
@@ -484,49 +540,8 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The shop, the way we work with drawings and revisions, and the people who answer your quotation request.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Machine shop, fabrication bay, one roof', lead: '{siteName} makes parts to your drawings. The people who quote a job are the people who see it through.', image: sampleImage('machine-shop') }, { variant: { tone: 'field', layout: 'plate' } }),
-        b.place(
-          'content.media',
-          {
-            eyebrow: '',
-            heading: 'Four working areas',
-            body: [
-              'The shop is organized around the path a part takes. Raw material comes in at one end and finished, inspected parts go out of the other.',
-              'The areas below are what we run today. If your part needs something that is not on the list, ask us before you look elsewhere: we will say whether we can do it, partner for it or point you to someone who can.'
-            ],
-            points: [
-              { text: 'Machining area: CNC milling and turning centers' },
-              { text: 'Fabrication bay: laser cutting, press-brake forming and welding' },
-              { text: 'Assembly bench: mechanical assembly, kitting and packing' },
-              { text: 'Inspection bench: dimensional inspection and reports' }
-            ],
-            image: sampleImage('fabrication-bay')
-          },
-          { variant: { layout: 'media-end', ratio: 'three-two' } }
-        ),
-        b.place(
-          'content.text',
-          {
-            eyebrow: 'How we work',
-            heading: 'Drawings, revisions and straight answers',
-            body: [
-              '**We work from your drawing.** We quote and build against the revision you name, and the inspection record carries the same revision. If a drawing changes, tell us and we will confirm what changes in the quotation.',
-              '**We say what we cannot do.** If a part is better made elsewhere, or by a process we do not run, we tell you at quotation rather than after the first batch.',
-              '**We keep your drawings confidential.** Drawings and specifications are used only to prepare your quotation and make your parts. If you need an agreement signed first, say so in your request.'
-            ]
-          },
-          muted
-        ),
-        b.place('team.grid', {
-          eyebrow: 'People',
-          heading: 'Who answers your request',
-          lead: 'Quotation requests are read by the people who will run the job.',
-          people: [
-            { portrait: sampleImage('p-gareth-pryce', 'Portrait of Gareth Pryce'), name: 'Gareth Pryce', role: 'Production manager', specialism: 'Machining and scheduling', bio: 'Reads every drawing before it is quoted and decides how the job will run through the shop.', link: NO_LINK },
-            { portrait: sampleImage('p-lena-fischer', 'Portrait of Lena Fischer'), name: 'Lena Fischer', role: 'Quality lead', specialism: 'Inspection and reports', bio: 'Agrees the inspection plan with you at quotation and signs off the report that goes with the batch.', link: NO_LINK }
-          ]
-        }, { variant: { layout: 'rows' } }),
-        b.place('cta.banner', { note: '', eyebrow: '', heading: 'Have a part in mind?', lead: 'Send the drawing, the material and the quantity.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'brand' } })
+        ...madeToHoldYours(b),
+        b.place('cta.banner', { note: '', eyebrow: '', heading: 'What shape is yours?', lead: 'Send the drawing, the material and the quantity.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'brand' } })
       ]),
 
       kitPage({ key: 'quote', title: 'Request a quotation', route: '/request-a-quote/', description: 'Tell us the part, the material, the quantity and when you need it. We reply by email.', inMenu: false }, (b) => [
