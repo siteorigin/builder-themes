@@ -444,7 +444,7 @@ function header(b: B, o: EntryOptions): string {
   if (opening === 'picture')
     return b.el('header', 'header', { name: 'Opening', styles: { base: { ...INTRO_GROUND, customCss: 'overflow-x: clip' } } }, [
       b.el('header-grid', 'div', { name: 'Words and picture', styles: { base: column({ layout: 'stack' }), desktop: { customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr))' } } }, [
-        b.el('header-title', 'div', { name: 'Title and summary', styles: { base: { layout: 'stack', gap: tok('space.xl'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingInline: '0', paddingBlock: tok('space.2xl'), justify: 'between', customCss: `padding-inline: max(0px, calc(${BLEED} - (100vw - 100%) / 2)) var(--so-space-xl)` } } }, [
+        b.el('header-title', 'div', { name: 'Title and summary', styles: { base: { layout: 'stack', gap: tok('space.xl'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingInline: '0', paddingBlock: tok('space.2xl'), justify: 'between', customCss: `padding-inline: calc(${BLEED} - max(0px, (100vw - var(--so-container-content)) / 2)) var(--so-space-xl)` } } }, [
           b.el('header-start', 'div', { name: 'Way back', styles: { base: { layout: 'stack', align: 'start' } } }, back),
           b.el('header-words', 'div', { name: 'Kind, title and summary', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [kicker, title, ...lead, ...after])
         ]),

@@ -1494,7 +1494,8 @@
 		:where(.hero--layout-doors.hero--panel-routes) .hero__fact-label {
 			padding-inline-end: 0;
 			font-family: var(--so-text-display-family);
-			font-size: calc(var(--so-text-display-size) * 1.3);
+			/* design-lint-allow literal-font-size: the display size, capped by the window so a door's words never run off a small laptop */
+			font-size: min(calc(var(--so-text-display-size) * 1.3), 9vw);
 			line-height: 0.92;
 			white-space: nowrap;
 			font-weight: var(--so-text-display-weight);
@@ -1502,7 +1503,8 @@
 		}
 		:where(.hero--layout-doors.hero--panel-routes) .hero__fact:where(.hero__fact--linked)::after {
 			inset-block-start: var(--so-space-lg);
-			font-size: calc(var(--so-text-display-size) * 1.3);
+			/* design-lint-allow literal-font-size: the arrow keeps the size of the words beside it, with the same cap */
+			font-size: min(calc(var(--so-text-display-size) * 1.3), 9vw);
 			line-height: 1;
 		}
 		:where(.hero--layout-doors.hero--panel-routes) .hero__fact-value {

@@ -705,6 +705,14 @@
 			letter-spacing: var(--so-text-h3-tracking);
 		}
 	}
+	/* On a small laptop the three-part footer leaves the contact column too narrow for the large type: an email address
+	   stays whole at the size of the links. */
+	@media (min-width: 1024px) and (max-width: 1279.98px) {
+		:where(.footer--layout-default:is(.footer--groups-1, .footer--groups-2):not(.footer--no-contact, .footer--no-links)) .footer__value {
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+		}
+	}
 	@media (max-width: 767.98px) {
 		.footer__notice {
 			margin-block-start: var(--so-space-lg);
