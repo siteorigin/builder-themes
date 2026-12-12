@@ -159,13 +159,13 @@ describe.each(FOUNDATIONS)("%s, on Foundation's content", (themeId) => {
     }
   });
 
-  it('sends the plans’ buttons to Contact, or shows none without it', () => {
-    const plansOf = (st: ProjectState, pageId: string) => instances(st, pageId).find((n) => n.definitionId.endsWith('pricing.plans'))!.props.plans as Array<{ actionLabel: string; actionLink: LinkValue }>;
+  it('sends each package on the pricing layout to Contact, or shows no link without it', () => {
+    const linksOf = (st: ProjectState, pageId: string) => Object.values(st.pages[pageId].nodes).flatMap((n) => (n.kind === 'link' ? [n as unknown as { text: string; link: LinkValue }] : []));
     const withContact = applyOperations(siteWithPages(themeId), [{ type: 'page.create', title: 'Prices', route: '/prices/', layoutId: 'pricing' }]);
     const contact = pageAt(withContact.state, '/contact/');
-    expect(plansOf(withContact.state, withContact.results[0].pageId as string).map((p) => p.actionLink)).toEqual([0, 1, 2].map(() => ({ type: 'page', target: contact.id })));
+    expect(linksOf(withContact.state, withContact.results[0].pageId as string).map((l) => l.link)).toEqual([0, 1, 2].map(() => ({ type: 'page', target: contact.id })));
     const without = applyOperations(createStarterState('blank', 'Harbor Studio', false, themeId), [{ type: 'page.create', title: 'Prices', route: '/prices/', layoutId: 'pricing' }]);
-    expect(plansOf(without.state, without.results[0].pageId as string).map((p) => [p.actionLabel, p.actionLink.type])).toEqual([0, 1, 2].map(() => ['', 'none']));
+    expect(linksOf(without.state, without.results[0].pageId as string).map((l) => l.link.type)).toEqual(['none', 'none', 'none']);
   });
 });
 

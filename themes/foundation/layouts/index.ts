@@ -10,7 +10,7 @@ import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { defaultItems, teamWithPortraits } from '../defaults';
 import { cardAndIndex, indexHeading, letterForm, OPEN_FACTS } from './parts';
-import { policyPage, processPage, questionsPage, servicesPage } from './pages';
+import { aboutPage, contactPage, policyPage, portfolioPage, pricingPage, processPage, questionsPage, servicesPage, teamPage } from './pages';
 import { tok } from '@catalogue/dsl';
 
 /** A page's own title over its introduction, with nothing else said yet. */
@@ -48,35 +48,9 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   // The page starters every theme offered before layouts: the same sections, in the same order.
   pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title on its own, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
   pageLayout({ id: 'services', name: 'Services', description: 'What each service costs, in a column of the brand color down the page, with what happens and what you keep beside it.', category: 'services', tags: ['services', 'what we do', 'offer'] }, (b) => servicesPage(b)),
-  pageLayout({ id: 'about', name: 'About', description: 'An introduction, the story beside a picture, and the team.', category: 'about', tags: ['about', 'story', 'team', 'who we are'] }, (b) => [
-    intro(b, { lead: 'Who we are, how we work and the people you will meet.' }),
-    // Its button and link would have nowhere to go from the About page itself. A kit with its own story says it in its
-    // own About page (the Studio kit does).
-    b.place('content.media', {
-      eyebrow: 'Our story',
-      heading: 'A small studio, one designer per project',
-      body: ['We started as a two-person practice working on family homes. Today three of us share one studio, and one designer leads each project from the first visit to the final handover.'],
-      // The approach's checklist belongs to Home; the story stands on its own.
-      points: [],
-      image: sampleImage('dining'),
-      actionLabel: '',
-      linkLabel: ''
-    }, { variant: { layout: 'media-end' } }),
-    b.place('team.grid', { people: teamWithPortraits() }, muted),
-    // An invitation any kind of site can close its About page on, a journal's as much as a studio's.
-    b.place('cta.banner', { eyebrow: '', heading: 'Questions, or a project in mind?', lead: 'Write to us and we will reply within two working days.', primaryLabel: 'Get in touch', primaryLink: pageLink('contact'), secondaryLabel: '' })
-  ]),
-  pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, the ways to get in touch, and a contact form.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry'] }, (b) => [
-    intro(b, { lead: 'Ask a question or tell us about a project.' }),
-    b.place('contact.details', { eyebrow: '' }),
-    // Not connected to any form service until the author connects it.
-    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
-  ]),
-  pageLayout({ id: 'pricing', name: 'Pricing', description: 'An introduction, the plans side by side, and the questions people ask about them.', category: 'pricing', tags: ['pricing', 'plans', 'prices', 'packages'] }, (b) => [
-    intro(b),
-    b.place('pricing.plans', { eyebrow: '', ...plans('pricing.plans') }),
-    b.place('faq.list', { eyebrow: '', heading: 'Questions about pricing' }, muted)
-  ]),
+  pageLayout({ id: 'about', name: 'About', description: 'What has changed and what has not, on either side of a very large ampersand, and an invitation to come and see.', category: 'about', tags: ['about', 'story', 'team', 'who we are'] }, (b) => aboutPage(b)),
+  pageLayout({ id: 'contact', name: 'Contact', description: 'Every way to reach you in one large sentence, the phone number and email address links in it, and a contact form.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry'] }, (b) => contactPage(b)),
+  pageLayout({ id: 'pricing', name: 'Pricing', description: 'The packages hang side by side in bands of color, longer the more there is in them.', category: 'pricing', tags: ['pricing', 'plans', 'prices', 'packages'] }, (b) => pricingPage(b)),
   pageLayout({ id: 'faq', name: 'Questions', description: 'The questions at the size of headlines, each opening to its answer, and a line for the question that is missing.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => questionsPage(b)),
 
   // Home pages.
@@ -133,38 +107,8 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
     b.place('cta.banner', { primaryLabel: 'See the plans', primaryLink: { type: 'anchor', target: 'plans' }, secondaryLabel: '' }, dark)
   ]),
   pageLayout({ id: 'process', name: 'How we work', description: 'Who does what: your part on one side and ours on the other, meeting in a band at the end of each stage.', category: 'services', tags: ['process', 'how it works', 'method', 'steps'] }, (b) => processPage(b)),
-  pageLayout({ id: 'team', name: 'Team', description: 'An introduction, the people, a passage about how they work together and a call to action.', category: 'team', tags: ['team', 'people', 'staff', 'who we are'] }, (b) => [
-    intro(b),
-    b.place('team.grid'),
-    b.place('content.text', {}, muted),
-    b.place('cta.banner', ctaLinks)
-  ]),
-  pageLayout({ id: 'portfolio', name: 'Portfolio', description: 'An introduction, a gallery of work, projects in alternating rows and a call to action.', category: 'portfolio', tags: ['portfolio', 'work', 'projects', 'gallery', 'case studies'] }, (b) => [
-    intro(b, { lead: 'Rooms we have planned, drawn and seen through to handover.' }),
-    b.place('media.gallery', {
-      images: [
-        { image: sampleImage('kitchen'), caption: 'Kitchen', action: 'image' },
-        { image: sampleImage('bedroom'), caption: 'Bedroom', action: 'image' },
-        { image: sampleImage('reading'), caption: 'Reading room', action: 'image' },
-        { image: sampleImage('dining'), caption: 'Dining room', action: 'image' }
-      ]
-    }),
-    // Notes on the work itself, each beside a picture the gallery above does not already show: what the rooms show and
-    // why, rather than the process, which has its own page.
-    b.place('features.alternating', {
-      eyebrow: 'Project notes',
-      heading: 'A closer look at the choices',
-      lead: 'Two of the decisions behind rooms like these, and the reasons for them.',
-      items: defaultItems('features.alternating', 'items', (_item, i) => ({
-        image: sampleImage(['hero', 'studio'][i] ?? 'hero', ['A bright living room with oak furniture and linen curtains', 'Drawings and material samples spread across a studio table'][i] ?? ''),
-        ...[
-          { eyebrow: 'Living room', title: 'Arranged around the window', text: 'The sofa faces the light rather than the wall, and linen curtains soften the sun without shutting it out. Oak and wool keep the room warm once it has gone.' },
-          { eyebrow: 'Materials', title: 'Every finish chosen side by side', text: 'Fabric, tile and timber samples are laid out together before anything is ordered, so the floor, the joinery and the curtains are judged as one room rather than three decisions.' }
-        ][i]
-      })).slice(0, 2)
-    }, muted),
-    b.place('cta.banner', ctaLinks)
-  ]),
+  pageLayout({ id: 'team', name: 'Team', description: 'A band of color for each person, with the name very large and what to ask them.', category: 'team', tags: ['team', 'people', 'staff', 'who we are'] }, (b) => teamPage(b)),
+  pageLayout({ id: 'portfolio', name: 'Portfolio', description: 'A cover for each project, edge to edge, with a large shape taken from the room. Set a photograph as its background to take the place of the shape.', category: 'portfolio', tags: ['portfolio', 'work', 'projects', 'gallery', 'case studies'] }, (b) => portfolioPage(b)),
   pageLayout({ id: 'legal', name: 'Policy', description: 'A privacy policy or terms: the whole of it in a few large lines first, then the full text.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => policyPage(b, POLICY)),
   // One feed: a featured post above a grid of the latest would show the newest post twice.
   pageLayout({ id: 'blog', name: 'Blog', description: "An introduction, then the latest posts in a grid: the site's journal or news page.", category: 'blog', tags: ['blog', 'news', 'journal', 'posts', 'articles'] }, (b) => [
