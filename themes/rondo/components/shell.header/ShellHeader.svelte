@@ -791,7 +791,7 @@
 	   holds a 44 px target. The arrow is joined to the last word, so it never starts a line alone. */
 	.so-header__notice-action {
 		margin-inline-end: -12px;
-		padding-block: 14px;
+		padding-block: max(0px, calc((44px - 1em) / 2));
 		padding-inline: 12px;
 		color: inherit;
 		font-weight: var(--so-text-button-weight);
@@ -1395,7 +1395,7 @@
 			font-family: var(--so-text-body-family);
 			font-size: var(--so-text-body-size);
 			/* design-lint-allow literal-font-weight: a submenu link is the body weight, set again over the menu's heading weight */
-			font-weight: 400;
+			font-weight: var(--so-text-body-weight);
 			letter-spacing: var(--so-text-body-tracking);
 		}
 		.so-header__cta {
@@ -1527,7 +1527,7 @@
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		/* design-lint-allow literal-font-weight: a submenu link is the body weight, set again over the menu's heading weight */
-		font-weight: 400;
+		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 	}
 	:where(.so-header--compact) .so-header__cta {

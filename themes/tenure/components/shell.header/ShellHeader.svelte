@@ -576,7 +576,7 @@
 		align-items: center;
 		min-height: 2.75rem;
 		color: var(--so-color-on-inverse);
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 	}
 	@media (hover: hover) {
 		.hdr__reach-link:where(:hover) {
@@ -611,9 +611,17 @@
 	}
 	:where(.so-header__notice) :global(.so-header__notice-link) {
 		color: var(--so-color-brand);
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 		text-decoration: underline;
 		text-underline-offset: 3px;
+	}
+	@media (max-width: 767.98px), (any-pointer: coarse) {
+		:where(.so-header__notice) :global(.so-header__notice-link) {
+			min-height: 44px;
+			min-width: 44px;
+			padding-block: max(0px, calc((44px - 1lh) / 2));
+			margin-block: min(0px, calc((1lh - 44px) / 2));
+		}
 	}
 
 	/* The row: wordmark at the start, navigation at the end. */
@@ -639,7 +647,7 @@
 	.so-header__name {
 		font-family: var(--so-font-display);
 		font-size: var(--so-text-h3-size);
-		font-weight: 400;
+		font-weight: var(--so-text-h3-weight);
 		line-height: 1.1;
 		text-wrap: balance;
 			}
@@ -696,7 +704,7 @@
 		color: var(--hdr-ink);
 		font-family: var(--so-font-body);
 		font-size: var(--so-text-small-size);
-		font-weight: 500;
+		font-weight: var(--so-text-small-weight);
 		text-decoration: none;
 		text-underline-offset: 6px;
 		text-decoration-thickness: 1px;
@@ -878,7 +886,7 @@
 			padding-inline: var(--so-space-sm);
 			color: var(--hdr-mark);
 			font-size: var(--so-text-small-size);
-			font-weight: 600;
+			font-weight: var(--so-text-button-weight);
 		}
 		.so-header__toggle {
 			font-family: var(--so-font-body);
@@ -891,7 +899,7 @@
 			border-radius: var(--so-radius-sm);
 			color: var(--hdr-ink);
 			font-size: var(--so-text-small-size);
-			font-weight: 600;
+			font-weight: var(--so-text-button-weight);
 			white-space: nowrap;
 			overflow-wrap: normal;
 			list-style: none;
@@ -971,7 +979,7 @@
 			color: var(--so-color-text);
 			font-family: var(--so-font-display);
 			font-size: var(--so-text-h3-size);
-			font-weight: 400;
+			font-weight: var(--so-text-h3-weight);
 		}
 		:where(.so-header__item--current) > :global(.so-header__link) {
 			color: var(--so-color-brand);

@@ -620,6 +620,24 @@
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 	}
+	/* A linked notice wraps the action as a unit. Its full touch target stays inside the strip. */
+	@media (max-width: 767.98px), (any-pointer: coarse) {
+		.so-header__notice:where(:has(:global(.so-header__notice-link))) {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--so-space-xs);
+			padding-block: var(--so-space-xs);
+		}
+		:where(.so-header__notice) :global(.so-header__notice-link) {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+			min-width: 44px;
+			margin-inline-start: 0;
+			margin-block: calc(-1 * var(--so-space-xs));
+		}
+	}
 
 	.so-header__inner {
 		display: flex;

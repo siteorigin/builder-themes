@@ -650,10 +650,33 @@
 	:where(.so-header__notice) :global(.so-header__notice-link) {
 		margin-inline-start: 0.5em;
 		color: inherit;
-		font-weight: 600;
+		font-weight: var(--so-text-h3-weight);
 		text-decoration: underline;
 		text-decoration-color: color-mix(in srgb, currentColor 72%, transparent);
 		text-underline-offset: 0.2em;
+	}
+	/* A linked notice wraps the action as a unit. Its full touch target stays inside the strip. */
+	@media (max-width: 767.98px), (any-pointer: coarse) {
+		.so-header__notice:where(:has(:global(.so-header__notice-link))) {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--so-space-xs);
+			padding-block: var(--so-space-xs);
+		}
+		:where(.so-header__notice) :global(.so-header__notice-link) {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+			min-width: 44px;
+			margin-inline-start: 0;
+			margin-block: calc(-1 * var(--so-space-xs));
+		}
+	}
+	@media (min-width: 768px) and (any-pointer: coarse) {
+		.so-header__notice {
+			justify-content: center;
+		}
 	}
 
 	/* On a phone the nameplate's row holds the name, the action and the Menu button (REVIEW.md D13). The Menu button

@@ -171,13 +171,13 @@
 	},
 	"shell.footer": {
 		"check": "static",
-		"shipped": "22e3b37ea31bad6c0c66977f7336a3484f550b981f01e0ef27141e90e079a4a0",
-		"unmarked": "8cef3088bb17a3a333a7e9d2ec628c2ec9bd6486828a9a1dc6b3274b54ce84db"
+		"shipped": "1d16aa5cf7948bc666b92278ebe73173881cf3d6f6f4a006aa71a765cb2c040a",
+		"unmarked": "2caa9744c2862780ecfeceea0c92a0c074b1829a9a3152715d822a293cf054dd"
 	},
 	"shell.header": {
 		"check": "header",
-		"shipped": "a16e7b33e8ac1efa2cef620748660b30b5875179f961f943db68faf053543789",
-		"unmarked": "0567453c07cd9d42e1f2b020a556f7473622839ca9eae6cfdc8f787e72c58230"
+		"shipped": "62c4f55fd015b67ad241a29bf4a58472d12efb6ff325ae128694292182a29373",
+		"unmarked": "1c34697ef3b6340c76237234ec63b09c9f474f38a68ec5416a066383cb0360d3"
 	},
 	"logos.strip": {
 		"check": "ticker",
