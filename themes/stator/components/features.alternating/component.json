@@ -101,6 +101,15 @@
 						"alt": ""
 					}
 				},
+				"imagePhone": {
+					"type": "image",
+					"label": "Picture for phones",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Optional. A picture drawn for a narrow screen, shown whole in place of the picture above on phones."
+				},
 				"code": {
 					"type": "string",
 					"label": "Code",

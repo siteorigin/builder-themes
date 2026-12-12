@@ -27,6 +27,9 @@
 		outputMaxHeight = 20,
 		moreLabel = '',
 		moreLink = null,
+		checkLabel = 'To check',
+		checkQuote = '',
+		check = '',
 		note = '',
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -42,6 +45,7 @@
 
 	const uid = $props.id();
 	const limit = $derived(Number(outputMaxHeight) > 0 ? Number(outputMaxHeight) : 0);
+	const checks = $derived(has(checkQuote) || has(check));
 	const code = $derived(variant_format === 'code');
 
 	// The output is capped only once the page's script has measured it as taller than the limit.
@@ -87,7 +91,7 @@
 					{#if has(provenance)}<p data-so-text={so_text?.('provenance')} class={['example__provenance', so_o?.provenance]}>{provenance}</p>{/if}
 				</div>
 			{/if}
-			<div class={['example__body', so_o?.body]}>
+			<div class={['example__body', checks && 'example__body--checked', so_o?.body]}>
 				<div class={['example__input', so_o?.inputPanel]}>
 					{#if has(inputLabel)}<p data-so-text={so_text?.('inputLabel')} class={['example__label', so_o?.inputLabel]}>{inputLabel}</p>{/if}
 					<!-- dir="auto": an example in another language reads in its own direction. -->
@@ -112,6 +116,13 @@
 						<SoLink data-so-text={so_text?.('moreLabel')} link={moreLink} appearance="text" class={['example__more', so_o?.more]}>{moreLabel}</SoLink>
 					{/if}
 				</div>
+				{#if checks}
+					<div class="example__check">
+						{#if has(checkLabel)}<p data-so-text={so_text?.('checkLabel')} class="example__label">{checkLabel}</p>{/if}
+						{#if has(checkQuote)}<p class="example__quote"><mark dir="auto" data-so-text={so_text?.('checkQuote')} class="example__mark">{checkQuote}</mark></p>{/if}
+						{#if has(check)}<p data-so-text={so_text?.('check')} class="example__advice">{check}</p>{/if}
+					</div>
+				{/if}
 			</div>
 		</div>
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['example__note', so_o?.note]}>{note}</p>{/if}
@@ -366,5 +377,109 @@
 		max-width: var(--so-container-reading);
 		/* A shade of the text around it, so it reads on a light page and inside a dark section alike. */
 		color: color-mix(in srgb, currentColor 72%, transparent);
+	}
+
+	/* Product stage: the section opens a page on the theme's stage colour. */
+	:where(.example--tone-stage) {
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 88% 8%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	.example__eyebrow:where(.example--tone-stage *), .example__lead:where(.example--tone-stage *) {
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.example__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.example__heading:where(h1):where(.example--tone-stage *) {
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.example__frame:where(.example--tone-stage *) {
+		border-color: var(--so-color-frame-edge, var(--so-color-border));
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-lg));
+	}
+	.example__note:where(.example--tone-stage *) {
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
+	.example__intro:where(.example--tone-stage *) {
+		max-width: 56rem;
+	}
+
+	/* To check: a third panel, the words that need a decision under a highlighter mark. Under the pair on a tablet, at
+	   the end of the row on a wide screen. */
+	.example__check {
+		display: grid;
+		align-content: start;
+		justify-items: start;
+		gap: var(--so-space-sm);
+		padding: var(--so-space-lg);
+		border-block-start: 1px solid var(--so-color-border);
+	}
+	.example__quote {
+		font-family: var(--so-text-h3-family);
+		font-size: max(var(--so-text-h3-size) * 1.2, var(--so-text-h2-size) * 0.66);
+		line-height: 1.3;
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.example__mark {
+		padding: 0.08em 0.2em;
+		margin-inline-start: -0.2em;
+		background-color: var(--so-color-stage-soft, var(--so-color-surface-alt));
+		color: inherit;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+	.example__advice {
+		max-width: 34em;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		color: var(--so-color-muted);
+	}
+	@media (max-width: 479.98px) {
+		.example__check {
+			padding-inline: var(--so-space-md);
+		}
+	}
+	@media (min-width: 768px) {
+		.example__check:where(.example:not(.example--layout-stacked) *) {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.example__body:where(.example__body--checked):where(.example:not(.example--layout-stacked) *) {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr);
+		}
+		.example__check:where(.example:not(.example--layout-stacked) *) {
+			grid-column: auto;
+			border-block-start: 0;
+			border-inline-start: 1px solid var(--so-color-border);
+		}
+	}
+
+	/* With something to check, bold words in the output carry the same mark, so a reader meets them where they stand. */
+	:where(.example__body--checked .example__output) :global(strong) {
+		padding: 0.05em 0.15em;
+		font-weight: inherit;
+		background-color: var(--so-color-stage-soft, var(--so-color-surface-alt));
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
 	}
 </style>

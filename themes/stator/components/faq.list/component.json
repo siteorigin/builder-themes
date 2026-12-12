@@ -411,6 +411,25 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading beside the questions"
+				},
+				"split": {
+					"label": "Heading on the stage, to the edge"
+				},
+				"cards": {
+					"label": "Open cards, two to a row"
 				}
 			}
 		}

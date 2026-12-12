@@ -701,5 +701,13 @@
 				}
 			]
 		}
+	},
+	"panels": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "panels"
+		}
 	}
 }

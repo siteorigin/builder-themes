@@ -22,6 +22,7 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
+		imagePhone = null,
 		frameTitle = 'Launch plan / Board',
 		caption = 'The board view of a sample launch plan. Task names and owners are illustrative.',
 		variant_tone = 'default',
@@ -90,7 +91,8 @@
 				{#if variant_frame === 'window' && has(frameTitle)}
 					<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
 				{/if}
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1240px, 100vw" class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager && !has(imagePhone)} sizes="(min-width: 1280px) 1240px, 100vw" class={['hero__media', has(imagePhone) && 'hero__media--wide', so_o?.media]} />
+				{#if has(imagePhone)}<SoImage image={imagePhone} sizes="100vw" class={['hero__media', 'hero__media--phone', so_o?.media]} />{/if}
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
@@ -405,6 +407,23 @@
 		}
 		:where(.hero__actions) :global(.hero__action) {
 			flex: 1 1 auto;
+		}
+	}
+
+	/* A picture of its own for phones, shown whole at its own proportions in place of the wide one. */
+	@media (max-width: 767.98px) {
+		:where(.hero__frame) :global(.hero__media--wide) {
+			display: none;
+		}
+		:where(.hero__frame) :global(.hero__media--phone) {
+			aspect-ratio: auto;
+			height: auto;
+			max-height: none;
+		}
+	}
+	@media (min-width: 768px) {
+		:where(.hero__frame) :global(.hero__media--phone) {
+			display: none;
 		}
 	}
 </style>

@@ -24,6 +24,7 @@
 		imageEntrance = 'none',
 		variant_tone = 'default',
 		variant_shape = 'landscape',
+		variant_arrangement = 'wall',
 		so_text,
 		so_editing,
 		so_oi,
@@ -43,7 +44,7 @@
 <!-- With no picture to show and nothing above them, the section leaves the page rather than stand as an empty band. -->
 {#if hasIntro || (has(images) && anyShown)}
 <section
-	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--shape-${variant_shape}`, so_o?.root, className]}
+	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--shape-${variant_shape}`, `gallery--arrangement-${variant_arrangement}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['gallery__inner', so_o?.container]}>
@@ -280,5 +281,89 @@
 		.gallery__item:where(.gallery--shape-screen *) {
 			flex-basis: calc((100% - 2 * var(--so-grid-gutter)) / 3);
 		}
+	}
+
+	/* Product stage: the section opens a page on the theme's stage colour. */
+	:where(.gallery--tone-stage) {
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 50% 70%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	.gallery__eyebrow:where(.gallery--tone-stage *), .gallery__lead:where(.gallery--tone-stage *) {
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.gallery__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.gallery__heading:where(h1):where(.gallery--tone-stage *) {
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.gallery__figure:where(.gallery--tone-stage *) {
+		box-shadow: none;
+	}
+	.gallery__figure:where(.gallery--tone-stage.gallery--shape-screen *) {
+		padding-block-start: 0;
+		background-color: transparent;
+		color: inherit;
+	}
+	.gallery__caption:where(.gallery--tone-stage.gallery--shape-screen *) {
+		color: inherit;
+	}
+
+	/* Strip: one row from the page's start edge out past its end, so the last picture in view is cut by the screen's
+	   edge and says there is more; it scrolls sideways and stops on a picture. */
+	.gallery:where(.gallery--arrangement-strip) {
+		overflow: clip;
+	}
+	.gallery__grid:where(.gallery--arrangement-strip *) {
+		--gallery-bleed: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: stretch;
+		justify-content: start;
+		gap: var(--so-space-lg);
+		margin-inline: calc(var(--gallery-bleed) * -1);
+		padding-inline: var(--gallery-bleed);
+		/* Room for a focus ring and the pictures' shadow inside the scrolling box. */
+		padding-block: var(--so-space-xs) var(--so-space-md);
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x proximity;
+		scroll-padding-inline: var(--gallery-bleed);
+		scrollbar-width: thin;
+		scrollbar-color: color-mix(in srgb, currentColor 45%, transparent) transparent;
+	}
+	.gallery__item:where(.gallery--arrangement-strip *) {
+		flex: 0 0 min(78vw, 30rem);
+		scroll-snap-align: start;
+	}
+	.gallery__item:where(.gallery--arrangement-strip.gallery--shape-screen *) {
+		flex-basis: clamp(13.5rem, 32vw, 21.5rem);
+	}
+	:where(.gallery--arrangement-strip.gallery--shape-screen .gallery__figure) :global(.gallery__image) {
+		width: 100%;
+	}
+	.gallery__figure:where(.gallery--arrangement-strip.gallery--shape-screen *) {
+		padding-block-start: 0;
+		background-color: transparent;
+	}
+	.gallery__caption:where(.gallery--arrangement-strip.gallery--shape-screen *) {
+		padding: var(--so-space-sm) var(--so-space-2xs) 0;
 	}
 </style>

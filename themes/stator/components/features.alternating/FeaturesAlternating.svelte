@@ -79,7 +79,8 @@
 							</div>
 						{:else}
 							<div class="alternating__field">
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', item.phoneCrop && item.phoneCrop !== 'start' && `alternating__picture--crop-${item.phoneCrop}`, so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', has(item.imagePhone) && 'alternating__picture--wide', item.phoneCrop && item.phoneCrop !== 'start' && `alternating__picture--crop-${item.phoneCrop}`, so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							{#if has(item.imagePhone)}<SoImage image={item.imagePhone} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', 'alternating__picture--phone', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />{/if}
 							</div>
 						{/if}
 					</li>
@@ -476,6 +477,30 @@
 		:where(.alternating__stage) :global(.alternating__picture) {
 			flex: none;
 			width: min(18rem, 100%);
+		}
+	}
+
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.alternating__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+
+	/* A picture of its own for phones, shown whole in place of the wide one. */
+	@media (max-width: 767.98px) {
+		:where(.alternating__field) :global(.alternating__picture--wide) {
+			display: none;
+		}
+		:where(.alternating__field) :global(.alternating__picture--phone) {
+			aspect-ratio: auto;
+		}
+	}
+	@media (min-width: 768px) {
+		:where(.alternating__field) :global(.alternating__picture--phone) {
+			display: none;
 		}
 	}
 </style>

@@ -20,6 +20,7 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
+		imagePhone = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -38,7 +39,8 @@
 {#snippet picture()}
 	{#if has(image) || so_editing}
 		<figure class={['hero__figure', so_o?.figure]}>
-			<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+			<SoImage {image} eager={so_eager && !has(imagePhone)} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', has(imagePhone) && 'hero__media--wide', so_o?.media]} />
+				{#if has(imagePhone)}<SoImage image={imagePhone} sizes="100vw" class={['hero__media', 'hero__media--phone', so_o?.media]} />{/if}
 		</figure>
 	{/if}
 {/snippet}
@@ -306,6 +308,92 @@
 		}
 		.hero__lead {
 			margin-block-end: var(--so-space-sm);
+		}
+	}
+
+	/* A picture of its own for phones, shown whole at its own proportions in place of the wide one. */
+	@media (max-width: 767.98px) {
+		:where(.hero__figure) :global(.hero__media--wide) {
+			display: none;
+		}
+		:where(.hero__figure) :global(.hero__media--phone) {
+			aspect-ratio: auto;
+			height: auto;
+			max-height: none;
+		}
+	}
+	@media (min-width: 768px) {
+		:where(.hero__figure) :global(.hero__media--phone) {
+			display: none;
+		}
+	}
+
+	/* Above: the whole opening is the stage, the words centred at the top of it and the picture a sheet the width of the
+	   container, standing on the opening's foot. */
+	:where(.hero--layout-above) {
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 50% 120%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	.hero:where(.hero--layout-above) {
+		padding-block: var(--so-space-2xl) 0;
+	}
+	.hero__container:where(.hero--layout-above *) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl);
+		min-height: 0;
+	}
+	.hero__content:where(.hero--layout-above *) {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		padding: 0;
+	}
+	.hero__lead:where(.hero--layout-above *),
+	.hero__eyebrow:where(.hero--layout-above *) {
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
+	.hero__figure:where(.hero--layout-above *) {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		margin: 0;
+		padding: 0;
+		background: none;
+	}
+	:where(.hero--layout-above .hero__figure) :global(.hero__media) {
+		max-height: none;
+		border-block-end: 0;
+		border-end-start-radius: 0;
+		border-end-end-radius: 0;
+		box-shadow: none;
+	}
+	@media (min-width: 768px) {
+		.hero__content:where(.hero--layout-above *) {
+			flex-flow: row wrap;
+			align-items: center;
+			justify-content: center;
+			gap: var(--so-space-md) var(--so-space-xl);
+			text-align: center;
+		}
+		.hero__heading:where(.hero--layout-above *) {
+			flex: 1 0 100%;
+			margin: 0;
+			font-size: calc(var(--so-text-display-size) * 0.82);
+		}
+		.hero__eyebrow:where(.hero--layout-above *) {
+			flex: 1 0 100%;
+		}
+		.hero__lead:where(.hero--layout-above *) {
+			margin: 0;
+			text-align: start;
 		}
 	}
 </style>

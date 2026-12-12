@@ -31,6 +31,7 @@
 		showCategories = true,
 		showReadMore = false,
 		readMoreLabel = 'Read more',
+		skipNewest = false,
 		items = [],
 		so_editing = false,
 		variant_tone = 'default',
@@ -43,7 +44,7 @@
 		class: className = ''
 	} = $props();
 
-	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	const entries = $derived(items.filter((item) => has(item.pageLink)).slice(skipNewest ? 1 : 0));
 	const pictured = $derived(variant_layout !== 'text');
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
@@ -487,7 +488,8 @@
 		}
 		/* With no heading there is no rail: the list starts on the section's start edge, at the same measure. */
 		.posts__list:where(.posts--layout-text *, .posts--layout-standard *):where(:first-child) {
-			grid-column: 1 / span calc(var(--posts-columns) - var(--posts-rail));
+			grid-column: 1 / -1;
+			max-width: 50rem;
 		}
 	}
 	@media (max-width: 767.98px) {
@@ -497,5 +499,23 @@
 		:where(.posts--layout-text) .posts__meta {
 			order: -1;
 		}
+	}
+
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.posts__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+
+	/* Text rows carry the page by themselves, so their words are a size up from a card's. */
+	:where(.posts--layout-text .posts__card) :global(.posts__title) {
+		font-size: calc(var(--so-text-h3-size) * 1.2);
+	}
+	.posts__text:where(.posts--layout-text *) {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
 	}
 </style>

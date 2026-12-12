@@ -1,7 +1,7 @@
 /**
  * Stator's sample pictures: original, fictional interface screens in the public domain (see NOTICE.md), shown by its site
- * kits, layouts and patterns through `sampleImage('<id>')`. They show invented products only. Taskline's thirteen screens
- * are drawn from one set of sample data by `screens/render.ts`, Draftwise's nine by `screens/draftwise.ts` from the
+ * kits, layouts and patterns through `sampleImage('<id>')`. They show invented products only. Taskline's fifteen screens
+ * are drawn from one set of sample data by `screens/render.ts`, Draftwise's ten by `screens/draftwise.ts` from the
  * documents its kit prints as text, and Trailnote's six phone screens by `screens/trailnote.ts`. Branchkit, a command
  * line tool, has no pictures: its kit shows the tool's output as real text (`kits/branchkit-samples.ts`). The build
  * makes each into `media/<id>.webp`.
@@ -16,6 +16,8 @@ const picture = (id: string, file: string, name: string, alt: string): PackMedia
 
 export const STATOR_MEDIA: PackMediaSource[] = [
   picture('taskline-hero', 'taskline-hero.jpg', 'Taskline board', 'A sample project board for a website relaunch in three columns, This week, In review and Done; Draft homepage copy is selected, due Thu 12 and assigned to Maya Chen, and one task this week waits on Maya'),
+  picture('taskline-hero-phone', 'taskline-hero-phone.jpg', 'Taskline board, for phones', 'A sample task, Homepage hero design, moving from This week, where its place is an empty outline, to In review, where it needs a review and belongs to Lena Ortiz'),
+  picture('taskline-timeline-phone', 'taskline-timeline-phone.jpg', 'Taskline timeline, for phones', 'A sample timeline: Homepage hero design has moved two days later, Build pricing page moved with it, and the line runs on from there to the launch on 23 December'),
   picture('taskline-timeline', 'taskline-timeline.jpg', 'Taskline timeline', 'A sample timeline of working days from 9 December: Homepage hero design has moved two days later, its old dates outlined, and Build pricing page, which waits on it, moved with it; Set up analytics waits on Draft homepage copy; the launch is on Monday 23'),
   picture('taskline-task', 'taskline-task.jpg', 'Taskline task panel', 'A sample task, Draft homepage copy, open beside the week’s list, with its owner, due date, a checklist two of three done and two comments'),
   picture('taskline-review', 'taskline-review.jpg', 'Taskline review queue', 'A sample review request, Homepage hero design from Lena Ortiz, open with a small preview of the page, a note and Approve and Request changes buttons'),
@@ -28,7 +30,8 @@ export const STATOR_MEDIA: PackMediaSource[] = [
   picture('taskline-timeline-tab', 'taskline-timeline-tab.jpg', 'Taskline timeline, compact', 'A sample timeline across two weeks: Homepage hero design moved two days later, its old dates outlined, and Build pricing page, which waits on it, moved with it; Set up analytics waits on Draft homepage copy'),
   picture('taskline-review-tab', 'taskline-review-tab.jpg', 'Taskline review, compact', 'A sample review queue: Homepage hero design from Lena Ortiz, needing review, with a note and Approve and Request changes buttons, then Pricing page copy from Priya Nair'),
   picture('taskline-weekly-tab', 'taskline-weekly-tab.jpg', 'Taskline weekly summary, compact', 'A sample weekly summary: 8 tasks finished, 6 under way and 1 blocked, each project with its finished, under way and blocked tasks, and the two tasks carried over'),
-  picture('draftwise-hero', 'draftwise-hero.jpg', 'Draftwise brief and first draft', 'A sample drafting app: a short brief with three facts, the follow-up email drafted from it, and its last line, Please reply by Wednesday, highlighted as not in the brief, with Take out and Keep buttons'),
+  picture('draftwise-hero', 'draftwise-hero.jpg', 'Draftwise draft, marked', 'A sample sheet: a brief of three facts beside the follow-up email drafted from them and, set large under both with a yellow highlighter mark, the line the draft added, Please reply by Wednesday, labelled Not in the brief'),
+  picture('draftwise-hero-phone', 'draftwise-hero-phone.jpg', 'Draftwise draft, marked, for phones', 'A sample draft of a follow-up email and, set large under it with a yellow highlighter mark, the line the draft added, Please reply by Wednesday, labelled Not in the brief'),
   picture('draftwise-brief', 'draftwise-brief.jpg', 'Draftwise brief', 'A sample brief for a meeting follow-up, with its audience, goal, tone and three key points, beside the three sections the draft will have: What was decided, Who owns what and What to do next'),
   picture('draftwise-draft', 'draftwise-draft.jpg', 'Draftwise first draft', 'A sample first draft, Follow-up: website relaunch planning, each paragraph under the section it fills, with the brief it came from beside it'),
   picture('draftwise-review', 'draftwise-review.jpg', 'Draftwise review', 'A sample draft under review: the line Please reply by Wednesday is marked as not in the brief, with Keep and Take out under it; beside it the checklist, dates and names confirmed, one item waiting, and Mark as reviewed not yet available'),

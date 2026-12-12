@@ -223,7 +223,7 @@
 		content: '←';
 		content: '←' / '';
 	}
-	.page-list__card > :global(*) {
+	:where(.page-list__card) > :global(*) {
 		grid-column: 1 / -1;
 	}
 	:where(.page-list__card) :global(.page-list__image) {
@@ -287,6 +287,78 @@
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		.page-list__cards:where(:has(> :nth-child(3):last-child)) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.page-list__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	/* Rows: one page to a row across the whole width, its title large, what it holds beside it, the arrow at the end. */
+	.page-list__cards:where(.page-list--layout-rows *) {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 0;
+		border-block-end: 1px solid var(--pages-rule);
+	}
+	.page-list__card:where(.page-list--layout-rows *) {
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: var(--so-space-lg);
+		align-items: baseline;
+		padding-block: var(--so-space-lg);
+		border-color: var(--pages-rule);
+	}
+	.page-list__card:where(.page-list--layout-rows *):where(:first-child) {
+		border-color: currentColor;
+	}
+	.page-list__card:where(.page-list--layout-rows *)::before {
+		display: none;
+	}
+	.page-list__card:where(.page-list--layout-rows *)::after {
+		font-size: var(--so-text-h2-size);
+		line-height: 1;
+	}
+	:where(.page-list--layout-rows .page-list__card) > :global(*) {
+		grid-column: 1;
+	}
+	:where(.page-list--layout-rows .page-list__card) :global(.page-list__title) {
+		grid-column: 1;
+		font-family: var(--so-text-h1-family);
+		font-size: max(var(--so-text-h2-size), var(--so-text-h1-size) * 0.8);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.page-list__text:where(.page-list--layout-rows *) {
+		max-width: 34em;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	:where(.page-list--layout-rows .page-list__card) :global(.page-list__image) {
+		max-width: 20rem;
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.page-list__cards:where(.page-list--layout-rows *):where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	@media (min-width: 1024px) {
+		.page-list__card:where(.page-list--layout-rows *) {
+			grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) auto;
+			padding-block: var(--so-space-xl);
+		}
+		.page-list__card:where(.page-list--layout-rows *)::after {
+			grid-column: 3;
+		}
+		.page-list__text:where(.page-list--layout-rows *) {
+			grid-column: 2;
+			margin-block-start: 0;
+		}
+		.page-list__text:where(.page-list--layout-rows *):where(:not(:global(.page-list__image) ~ *)) {
+			grid-row: 1;
 		}
 	}
 </style>

@@ -102,6 +102,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.stage-soft': '#132348',
       'color.stage-soft-line': '#1b2f5e',
       'color.frame-edge': '#4a659c',
+      'picture.light': '0.9',
       ...headings(550, '-0.035em', { display: 'clamp(2.375rem, 1.6rem + 3.4vw, 4.5rem)', h1: 'clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)', h2: 'clamp(1.75rem, 1.25rem + 1.8vw, 2.625rem)', stat: 'clamp(2.25rem, 1.7rem + 2vw, 3.25rem)' }),
       'space.section': 'clamp(3.5rem, 2rem + 6vw, 7rem)',
       'space.stage-inset': 'clamp(1rem, 0.4rem + 2.6vw, 2.5rem)',

@@ -446,4 +446,62 @@
 		:where(.billing__plans--count-1, .billing__plans--count-2) :global(.billing__action) { justify-self: start; }
 		.billing__plan:where(.billing__plan--featured, .billing__plan--featured + *) { border-inline-start-color: transparent; }
 	}
+
+	/* Product stage: the heading and the switch on the stage colour, the plans' panel coming down off its foot onto the
+	   page. */
+	:where(.billing--tone-stage) {
+		--billing-muted: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+		--billing-panel: var(--so-color-surface);
+		--billing-line: var(--so-color-border);
+		--billing-track: transparent;
+		position: relative;
+		isolation: isolate;
+		background-color: var(--so-color-background);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+	}
+	.billing:where(.billing--tone-stage)::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset: 0 0 calc(var(--so-space-section) + 9rem);
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 88% 110%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+	}
+	.billing__intro:where(.billing--tone-stage *),
+	.billing__period:where(.billing--tone-stage *) {
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	.billing__switch:where(.billing--tone-stage *) {
+		border-color: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	.billing__heading:where(h1):where(.billing--tone-stage *) {
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.billing__plans:where(.billing--tone-stage *) {
+		--billing-muted: var(--so-color-muted);
+		color: var(--so-color-text);
+		box-shadow: var(--so-shadow-lg);
+	}
+	/* Over the stage the recommended plan takes its soft shade: the full colour would run into the ground behind. */
+	.billing__plan--featured:where(.billing--tone-stage *) {
+		--billing-muted: color-mix(in srgb, var(--so-color-text) 80%, var(--so-color-stage-soft, var(--so-color-surface-alt)));
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		background: var(--so-color-stage-soft, var(--so-color-surface-alt));
+		color: var(--so-color-text);
+		box-shadow: none;
+	}
 </style>

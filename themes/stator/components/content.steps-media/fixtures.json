@@ -271,5 +271,13 @@
 				}
 			]
 		}
+	},
+	"stage": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "stage"
+		}
 	}
 }

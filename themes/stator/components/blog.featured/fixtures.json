@@ -247,5 +247,13 @@
 			]
 		},
 		"variants": {}
+	},
+	"stage": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "stage"
+		}
 	}
 }

@@ -262,5 +262,20 @@
 				}
 			]
 		}
+	},
+	"stage": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"to-check": {
+		"props": {
+			"checkLabel": "Not in the notes",
+			"checkQuote": "ships Tuesday",
+			"check": "Confirm the day with the person who owns the page, or take the line out."
+		}
 	}
 }

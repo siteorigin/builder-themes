@@ -327,6 +327,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
 				}
 			}
 		},
@@ -340,6 +343,19 @@
 				},
 				"screen": {
 					"label": "Phone screens, shown whole"
+				}
+			}
+		},
+		"arrangement": {
+			"label": "Arrangement",
+			"prop": "variant_arrangement",
+			"default": "wall",
+			"options": {
+				"wall": {
+					"label": "Rows that wrap"
+				},
+				"strip": {
+					"label": "One row that scrolls sideways"
 				}
 			}
 		}

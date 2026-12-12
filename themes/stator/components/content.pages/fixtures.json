@@ -507,5 +507,13 @@
 				}
 			]
 		}
+	},
+	"rows": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "rows"
+		}
 	}
 }

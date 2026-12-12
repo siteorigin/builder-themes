@@ -264,4 +264,74 @@
 			min-width: 0;
 		}
 	}
+
+	/* Product stage: the section opens a page on the theme's stage colour. */
+	:where(.featured-post--tone-stage) {
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 85% 80%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--featured-muted: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
+	.featured-post__eyebrow:where(.featured-post--tone-stage *), .featured-post__lead:where(.featured-post--tone-stage *) {
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
+	/* On the stage the entry is the opening: the section's own heading is the line above it, and the entry's title takes
+	   the display size. */
+	.featured-post__inner:where(.featured-post--tone-stage *) {
+		gap: var(--so-space-lg);
+	}
+	.featured-post__heading:where(.featured-post--tone-stage *) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.featured-post__intro:where(.featured-post--tone-stage *) {
+		gap: var(--so-space-2xs);
+	}
+	.featured-post__lead:where(.featured-post--tone-stage *) {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	.featured-post__card:where(.featured-post--tone-stage *) {
+		padding-block-start: var(--so-space-xl);
+		border-color: color-mix(in srgb, currentColor 34%, transparent);
+	}
+	:where(.featured-post--tone-stage .featured-post__card) :global(.featured-post__title) {
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+		max-width: 16em;
+	}
+	.featured-post__category:where(.featured-post--tone-stage *) {
+		color: currentColor;
+	}
+	.featured-post__text:where(.featured-post--tone-stage *) {
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+	}
+	@media (hover: hover) {
+		:where(.featured-post--tone-stage .featured-post__card:hover) :global(.featured-post__title) {
+			color: inherit;
+			text-decoration: underline;
+			text-decoration-thickness: 0.06em;
+			text-underline-offset: 0.12em;
+		}
+	}
+
+	.featured-post__body:where(.featured-post--tone-stage *)::after {
+		font-size: var(--so-text-h2-size);
+		line-height: 1;
+		color: currentColor;
+	}
 </style>

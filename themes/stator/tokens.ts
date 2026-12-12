@@ -99,6 +99,10 @@ export const STATOR_TOKENS: TokenDef[] = [
   { id: 'container.content', label: 'Content width', group: 'container', value: '1240px' },
   { id: 'container.gutter', label: 'Page gutter', group: 'container', value: 'clamp(1.25rem, 0.55rem + 2.8vw, 3rem)' },
 
+  // How brightly pictures are shown. A dark look turns them down a little, so a white product screen sits in the room
+  // instead of glaring out of it.
+  { id: 'picture.light', label: 'Picture brightness', group: 'container', value: '1', description: '1 shows pictures as they are; a dark look can lower it, such as 0.9.' },
+
   // The site grid: the columns and the space between them that sections lay out on and the Builder's column grid
   // shows. The Builder has no group of its own for them yet, so the count sits with the page widths and the gutter
   // with the spacing sizes (docs/builder-gaps.md). The count is the desktop one: a section that lays out on it narrows

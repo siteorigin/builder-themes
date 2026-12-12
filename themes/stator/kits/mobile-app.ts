@@ -27,15 +27,16 @@ const STORES = [
   { platform: 'android', label: 'Download for Android', link: { type: 'url', target: 'https://example.com/trailnote/android' } }
 ];
 
-/** The install close every page that sells the app ends on: the store buttons on the stage. */
-const downloadBand = (b: ContentBuilder, anchor: string) =>
+/** The install close every page that sells the app ends on: the store buttons, on the stage, or on the page where the
+ * section above is the stage. */
+const downloadBand = (b: ContentBuilder, anchor: string, tone: 'stage' | 'default' = 'stage') =>
   b.place('layout.section', {}, {
     anchor,
-    variant: { tone: 'stage' },
+    variant: { tone },
     slots: {
       content: [
         b.text(`${anchor}-heading`, 'h2', 'Take it on your next walk', { name: 'Heading', styles: { textStyle: tok('text.h1'), marginBlockEnd: tok('space.lg') } }),
-        b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' }, { variant: { tone: 'stage' } })
+        b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' }, { variant: { tone } })
       ]
     }
   });
@@ -63,7 +64,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'stage' } }),
         b.place('features.grid', {
           eyebrow: 'What it does',
-          heading: 'Three things, done well',
+          heading: 'Mark it, save it, share it',
           lead: 'A map you can write on, notes that stay with the place and walks you can share.',
           items: [
             { icon: 'map-pin', image: { assetId: null, alt: '' }, title: 'Notes on the map', description: 'Drop a pin and write what you saw. Add a photo and tags to find it again.', linkLabel: '', link: NO_LINK },
@@ -91,42 +92,39 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
             { label: 'Account', value: 'Not needed to write notes', link: NO_LINK }
           ]
         }, { variant: { layout: 'grid' } })], 'default', 'default', { join: true }),
-        b.place('faq.list', {
-          eyebrow: 'Questions',
-          heading: 'Before you download',
-          lead: 'The FAQs page has more.',
-          items: [
-            { question: 'Does it work without a signal?', answer: paragraphs('Yes, for any map area you saved to your phone. Notes can be written anywhere.') },
-            { question: 'Can I use it on a tablet?', answer: paragraphs('It is made for phones. It runs on a tablet but is not laid out for one.') },
-            { question: 'Can I take a walk into another app?', answer: paragraphs('Yes. On a walk’s share screen, choose Route file to export it as GPX, which most outdoor and mapping apps open.') }
+        b.place('media.gallery', {
+          eyebrow: 'On your phone',
+          heading: 'One walk, start to finish',
+          images: [
+            { image: sampleImage('trailnote-walks'), caption: 'Choose a walk', action: 'image' },
+            { image: sampleImage('trailnote-map'), caption: 'Follow it on the map', action: 'image' },
+            { image: sampleImage('trailnote-note'), caption: 'Pin what you find', action: 'image' },
+            { image: sampleImage('trailnote-share'), caption: 'Share it', action: 'image' },
+            { image: sampleImage('trailnote-pdf'), caption: 'Or print it', action: 'image' }
           ]
-        }, muted),
+        }, { variant: { tone: 'muted', shape: 'screen', arrangement: 'strip' } }),
         downloadBand(b, 'download')
       ]),
       kitPage({ key: 'features', title: 'Features', route: '/features/', description: 'What {siteName} does: notes on the map, offline use and sharing.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Features', heading: 'Made for the time between the trailhead and the car', lead: 'Three groups of features, each built around being outdoors.' }, onStage),
-        b.place('features.alternating', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
+        b.place('features.bento', {
+          eyebrow: 'Features',
+          heading: 'Made for the time between the trailhead and the car',
+          headingLevel: 'h1',
+          lead: 'Three groups of features, each built around being outdoors.',
+          featured: { title: 'Notes tied to places', description: 'Write a note, attach a photo and tag it. Each note stays pinned to the place you wrote it, numbered on the map in the order you walked.', image: sampleImage('trailnote-note'), linkLabel: 'See the screenshots', link: pageLink('screenshots') },
           items: [
-            { eyebrow: 'Record', title: 'Notes tied to places', text: 'Write a note, attach a photo and tag it. Each note stays pinned to the place you wrote it.', image: sampleImage('trailnote-note'), linkLabel: '', link: NO_LINK },
-            { eyebrow: 'Offline', title: 'A map that comes with you', text: 'Save areas to your phone over Wi-Fi. When you have no signal, the map and your notes still open.', image: sampleImage('trailnote-offline'), side: 'start', linkLabel: '', link: NO_LINK },
-            { eyebrow: 'Share', title: 'Send a walk, not a screenshot', text: 'Anyone with the link can view the walk while sharing is on. Or export it as a PDF, or as a GPX route file for other apps.', image: sampleImage('trailnote-share'), linkLabel: 'See the screenshots', link: pageLink('screenshots') }
+            { title: 'A map that comes with you', description: 'Save areas to your phone over Wi-Fi. When you have no signal, the map and your notes still open.', image: sampleImage('trailnote-offline'), linkLabel: '', link: NO_LINK },
+            { title: 'Send a walk, not a screenshot', description: 'Anyone with the link can view the walk while sharing is on. Or export it as a PDF, or as a GPX route file for other apps.', image: sampleImage('trailnote-share'), linkLabel: '', link: NO_LINK }
           ]
-        }, { variant: { shape: 'phone' }, overrides: { rows: { base: { 'var:copyShare': 6 } } } }),
-        downloadBand(b, 'features-download')
+        }, { variant: { layout: 'panels' } }),
+        downloadBand(b, 'features-download', 'default')
       ]),
       kitPage({ key: 'screenshots', title: 'Screenshots', route: '/screenshots/', description: 'Screenshots of {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Screenshots', heading: 'The app, screen by screen', lead: 'One walk, from the map to sharing it. The walks and notes in them are samples.' }, onStage),
-        b.place('layout.section', {}, {
-          variant: { tone: 'default', width: 'default', spacing: 'compact' },
-          overrides: { root: { base: { paddingBlockEnd: tok('space.md') } } },
-          slots: { content: [b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' })] }
-        }),
         b.place('media.gallery', {
-          eyebrow: '',
-          heading: '',
+          eyebrow: 'Screenshots',
+          heading: 'The app, screen by screen',
+          headingLevel: 'h1',
+          lead: 'One walk, from the map to sharing it. The walks and notes in them are samples.',
           images: [
             { image: sampleImage('trailnote-map'), caption: 'A walk on the map', action: 'image' },
             { image: sampleImage('trailnote-note'), caption: 'A pinned note', action: 'image' },
@@ -135,29 +133,44 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
             { image: sampleImage('trailnote-share'), caption: 'Sharing a walk', action: 'image' },
             { image: sampleImage('trailnote-pdf'), caption: 'Exporting a PDF', action: 'image' }
           ]
-        }, { variant: { shape: 'screen' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl') } } } })
+        }, { variant: { tone: 'stage', shape: 'screen', arrangement: 'strip' } }),
+        downloadBand(b, 'screenshots-download', 'default')
       ]),
       kitPage({ key: 'support', title: 'Support', route: '/support/', description: 'Help with {siteName}: common problems and how to reach us.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Support', heading: 'Help with the app', lead: 'The answers people look for most. If yours is not here, write to us.' }, onStage),
-        b.place('faq.list', { lead: '',
+        // The question asked most, answered beside the screen it is about; the rest follow.
+        b.place('content.media', {
+          eyebrow: 'Support',
+          heading: 'A saved map will not open?',
+          headingLevel: 'h1',
+          body: ['Nearly always, the area stopped saving halfway. Finish it once over Wi-Fi and it opens anywhere.'],
+          points: [{ text: 'Open Offline maps from the bar at the foot of the app' }, { text: 'Find the area. A tick means it is on the phone; Save means it is not' }, { text: 'Tap Save again over Wi-Fi and leave the app open until the tick shows' }],
+          image: sampleImage('trailnote-offline'),
+          actionLabel: '',
+          actionLink: NO_LINK,
+          linkLabel: '',
+          link: NO_LINK
+        }, { variant: { layout: 'media-end', shape: 'phone' }, overrides: { container: { base: { 'var:pictureShare': 5 } } } }),
+        b.place('faq.list', {
           eyebrow: '',
-          heading: '',
+          heading: 'Other fixes',
+          lead: '',
           items: [
-            { question: 'My saved map will not open offline.', answer: paragraphs('Open Offline maps and check the area shows as saved. If it does not, save it again over Wi-Fi.') },
             { question: 'A photo is missing from a note.', answer: paragraphs('Check the app has permission to read your photos in your phone’s settings, then open the note again.') },
             { question: 'How do I move my notes to a new phone?', answer: paragraphs('Your walks and notes are kept on your phone and go into its own backup (iCloud or Google). Restore that backup on the new phone, then open the app. To keep a single walk, export it as a PDF or a route file first.') },
             { question: 'How do I delete a walk?', answer: paragraphs('Open the walk, then choose Delete. Its notes are deleted with it.') },
             { question: 'The share link does not open.', answer: paragraphs('Links work only while sharing is on for that walk. Turn it on again from the walk’s share screen.') },
+            { question: 'The app takes up too much space.', answer: paragraphs('Open Offline maps and remove an area you have finished with. Its walks and notes stay; only the saved map goes.') },
             { question: 'How do I report a bug?', answer: linked('Write to us from the ', { text: 'contact page', link: pageLink('contact') }, ' or to the support address below. Tell us your phone, its software version and what you did.') }
           ]
-        }),
-        b.place('contact.details', { eyebrow: '', heading: 'Still stuck?', lead: 'Write to support with your phone, its software version and what you did, and a person will reply.', items: [{ icon: 'life-buoy', label: 'Support', value: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }], actionLabel: '', actionLink: NO_LINK }, muted)
+        }, { variant: { tone: 'muted', layout: 'cards' } }),
+        b.place('contact.details', { eyebrow: '', heading: 'Still stuck?', lead: 'Write to support with your phone, its software version and what you did, and a person will reply.', items: [{ icon: 'life-buoy', label: 'Support', value: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }], actionLabel: '', actionLink: NO_LINK }, onStage)
       ]),
       kitPage({ key: 'faq', title: 'FAQs', route: '/faq/', description: 'Questions about {siteName}: platforms, privacy and what is included.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'FAQs', heading: 'Your walks, your maps, your privacy', lead: 'About what it runs on, what it keeps and what it costs.' }, onStage),
-        b.place('faq.list', { lead: '',
-          eyebrow: '',
-          heading: '',
+        b.place('faq.list', {
+          eyebrow: 'FAQs',
+          heading: 'Your walks, your maps, your privacy',
+          headingLevel: 'h1',
+          lead: 'About what it runs on, what it keeps and what it costs.',
           items: [
             { question: 'Which phones does it run on?', answer: paragraphs('iPhones with iOS 16 or newer and Android phones with Android 10 or newer.') },
             { question: 'Is there a version for my computer?', answer: paragraphs('No. It is a phone app. You can export a walk as a PDF to read on a computer.') },
@@ -166,28 +179,23 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
             { question: 'Can I export my notes?', answer: paragraphs('Yes. Export a walk with its notes as a PDF or a route file.') }
           ],
           structuredData: true
-        }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Get help with the app', lead: 'Start with the support page, or write to us.', primaryLabel: 'Open support', primaryLink: pageLink('support'), secondaryLabel: 'Contact us', secondaryLink: pageLink('contact') })
+        }, { ...onStage, overrides: { container: { base: { 'var:headingShare': 5 } } } }),
+        b.place('contact.details', { eyebrow: '', heading: 'Not answered here?', lead: 'Support has the fixes people look for most. Or write, and a person will reply.', items: [{ icon: 'life-buoy', label: 'Support', value: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }], actionLabel: 'Open support', actionLink: pageLink('support') })
       ]),
       kitPage({ key: 'whats-new', title: 'What’s new', route: '/whats-new/', description: 'Release notes for {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'What’s new', heading: 'Release notes', lead: 'What changed in each version of the app.' }, onStage),
         // A release's picture is a phone screen: shown whole at its own proportions, beside the text, not cropped to 3:2,
         // and at three columns so it stays a phone's size beside one release's notes.
-        b.place('blog.featured', { collection: RELEASES, heading: 'Latest release' }, { overrides: { card: { base: { 'var:pictureShare': 3 } }, cardImage: { base: { aspectRatio: '9/16' } } } }),
-        b.place('blog.posts', { collection: RELEASES, heading: 'All releases', count: 12, showAuthor: false, readMoreLabel: 'Read the notes' }, { variant: { layout: 'text' } })
+        b.place('blog.featured', { collection: RELEASES, eyebrow: '', heading: 'What’s new', headingLevel: 'h1', lead: 'The latest version of the app.' }, { ...onStage, overrides: { card: { base: { 'var:pictureShare': 4 } }, cardImage: { base: { aspectRatio: '9/16' } } } }),
+        b.place('blog.posts', { collection: RELEASES, heading: 'Earlier releases', count: 12, skipNewest: true, showAuthor: false, readMoreLabel: 'Read the notes' }, { variant: { layout: 'text' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the makers of {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Write to us', lead: 'Questions, bug reports and ideas are all welcome.' }, onStage),
-        b.place('contact.details', { eyebrow: '', heading: 'Ways to reach us', items: [
-          { icon: 'mail', label: 'General', value: 'hello@trailnote.example', link: { type: 'email', target: 'hello@trailnote.example' } },
-          { icon: 'life-buoy', label: 'Support', value: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }
-        ], lead: 'Support helps with the app; anything else goes to the general address.', actionLabel: '', actionLink: NO_LINK }),
         contactForm(b, {
-          heading: 'Send us a note',
+          heading: 'Write to us',
           lead: 'For a bug, tell us your phone, its software version and what you did. We reply by email.',
+          contacts: [['General', 'hello@trailnote.example'], ['Support', 'support@trailnote.example']],
           topics: [['Something is not working', 'bug'], ['An idea for the app', 'idea']],
           message: 'What happened, or what would you like it to do?'
-        })
+        }, { tone: 'muted', layout: 'centered', title: true })
       ])
     ],
     collections: [

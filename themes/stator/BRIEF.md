@@ -31,7 +31,7 @@ floating "Introducing" pills, fake window dots and decorative abstract shapes.
 ## The signature: the product stage
 
 A field of the kit's own colour with fine concentric rings, and the working product raised on it at a size a visitor can
-read before scrolling. It opens every page (the hero on Home, `intro.page` elsewhere, with the header on the same
+read before scrolling. It opens Home and the pages whose product belongs on it (with the header on the same
 colour where the kit asks for it), fills the recommended plan, and closes the page in `cta.banner`. Feature pictures
 stand on its soft version, with no rings. Never two stages in a row.
 
@@ -85,6 +85,22 @@ stand on its soft version, with no rings. Never two stages in a row.
   showpiece: Stator is not a shop theme.
 - `layout` and `block`: tokens and the frame language only.
 
+## Inner pages
+
+Each kit carries its own composition past Home, and its pages open in different ways:
+
+- `saas-product`: work steps down off the blue stage. Features is a tabbed product on it, Pricing is the plans panel
+  straddling its foot, Contact is a form on it; Workflows and FAQs stay on the light page.
+- `ai-product`: the highlighter. Use cases marks its title, Examples opens on a brief, draft and the line to check, How
+  it works, FAQs and Contact split white and yellow to the edge.
+- `mobile-app`: phones on green. Screenshots is a sideways row on the stage, Features rounded colour panels, Support opens
+  on the first question with the screen it is about, What's new leads with the release.
+- `developer-tool`: printed text. Docs and Getting started keep a rail beside commands and output, the Changelog sets the
+  newest version large on mint, Community is three large rows, Contact is two large addresses.
+
+Every one of these is a layout or tone an owner can pick on any kit. The opening band followed by a two-column section is
+the habit to avoid.
+
 ## Its own components
 
 - `hero.install`: a developer tool's first screen is an install command. No existing ID has a copy control, command
@@ -105,7 +121,7 @@ Four products by four companies. Each has its own look, its own dominant colour 
 | Kit | Look | Dominant colour | First screen | Type and edges |
 |---|---|---|---|---|
 | `saas-product` (Taskline, a project board) | base | electric blue | blue opening, a three-lane board the width of the page | Sora, 12px |
-| `ai-product` (Draftwise, a drafting tool) | `marker` | highlighter yellow on white | split: the claim on white, a brief and its draft on yellow | Inter 700, square |
+| `ai-product` (Draftwise, a drafting tool) | `marker` | highlighter yellow on white | all yellow: the claim above one white sheet, the line the draft added marked across it | Inter 650, square |
 | `mobile-app` (Trailnote, notes for walks) | `field` | forest green, orange actions | all green, two phones cut by the fold | DM Sans 700, pills |
 | `developer-tool` (Branchkit, a git tool) | `console` | near-black and mint | black copy over a mint band of printed output, no picture | JetBrains Mono, square |
 

@@ -71,6 +71,58 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"contacts": {
+			"type": "list",
+			"label": "Other ways to write",
+			"itemLabel": "Address",
+			"description": "Addresses listed under the supporting text, beside the form.",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Email"
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 6,
+			"titleField": "label"
+		},
+		"insteadText": {
+			"type": "string",
+			"label": "While the form cannot send",
+			"default": "Email works in the meantime:",
+			"description": "Shown with the first address while the form is not connected to a form service.",
+			"group": "Sending"
+		},
+		"insteadLabel": {
+			"type": "string",
+			"label": "Address shown then",
+			"default": "",
+			"group": "Sending",
+			"description": "Leave it empty to use the first address listed beside the form."
+		},
+		"insteadLink": {
+			"type": "link",
+			"label": "Link for that address",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Sending"
+		},
 		"fields": {
 			"type": "list",
 			"label": "Fields",
@@ -359,7 +411,10 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"contacts.label",
+		"contacts.value",
+		"insteadText"
 	],
 	"parts": {
 		"root": {
@@ -436,6 +491,13 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"contacts": {
+			"nodeId": "contacts",
+			"label": "Addresses",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"panel": {
@@ -521,6 +583,25 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Words beside the form"
+				},
+				"split": {
+					"label": "Form on the page, words on the stage"
+				},
+				"centered": {
+					"label": "Centred, one column"
 				}
 			}
 		}

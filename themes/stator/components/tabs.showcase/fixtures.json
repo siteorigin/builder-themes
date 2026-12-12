@@ -1096,5 +1096,24 @@
 				}
 			}
 		}
+	},
+	"stage": {
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"wide": {
+		"variants": {
+			"layout": "wide"
+		}
+	},
+	"wide-stage": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "wide"
+		}
 	}
 }

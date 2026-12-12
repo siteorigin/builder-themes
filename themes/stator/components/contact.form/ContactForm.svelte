@@ -21,6 +21,7 @@
 	import { has, isDate } from '../runtime/util.js';
 	import { visitorText } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
@@ -29,6 +30,10 @@
 		heading = 'Send us a message',
 		headingLevel = 'h2',
 		lead = 'Tell us what you need and we will reply by email.',
+		contacts = [],
+		insteadText = 'Email works in the meantime:',
+		insteadLabel = '',
+		insteadLink = null,
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',
@@ -41,6 +46,7 @@
 		privacyNotice = [],
 		redirect = null,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -69,7 +75,9 @@
 		live = true;
 		today = localDay();
 	});
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Where to write while the form cannot send: its own address, or the first one listed beside the form. */
+	const instead = $derived(has(insteadLabel) ? { label: insteadLabel, link: insteadLink } : { label: contacts?.[0]?.value, link: contacts?.[0]?.link });
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || has(contacts));
 	// What the form says of its own progress, in the language of the page.
 	const text = visitorText();
 
@@ -449,7 +457,7 @@
 	{/if}
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, variant_layout === 'split' && 'so-form--ends-on-stage', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', !hasIntro && 'so-form__inner--bare', so_o?.container]}>
 		{#if hasIntro}
 		<div class={['so-form__intro', so_o?.intro]}>
@@ -465,6 +473,16 @@
 			{/if}
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+		{#if has(contacts)}
+			<ul class={['so-form__contacts', so_o?.contacts]}>
+				{#each contacts as contact (contact.id)}
+					<li class="so-form__contact">
+						<span data-so-text={so_text?.('contacts.label', contact.id)} class="so-form__contact-label">{contact.label}</span>
+						<SoLink data-so-text={so_text?.('contacts.value', contact.id)} link={contact.link} appearance="plain" class="so-form__contact-value">{contact.value}</SoLink>
+					</li>
+				{/each}
+			</ul>
+		{/if}
 		</div>
 		{/if}
 		<div class={['so-form__panel', 'so-surface', so_o?.panel]}>
@@ -568,8 +586,11 @@
 		</form>
 		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
 		     yet or how sending goes, and an error. Empty, they show nothing. -->
-		<div class="so-form__messages">
+		<div class={['so-form__messages', !ready && 'so-form__messages--setup']}>
 			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
+			{#if !connected && has(instead.label)}
+				<p class="so-form__instead"><span data-so-text={so_text?.('insteadText')}>{insteadText}</span> <SoLink link={instead.link} appearance="link" class="so-form__instead-link">{instead.label}</SoLink></p>
+			{/if}
 			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 		</div>
 		</div>
@@ -967,6 +988,213 @@
 	@media (max-width: 767.98px) {
 		.so-form__send {
 			width: 100%;
+		}
+	}
+
+	/* Product stage: the section opens a page on the theme's stage colour. */
+	:where(.so-form--tone-stage) {
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 10% 115%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	.so-form__eyebrow:where(.so-form--tone-stage *), .so-form__lead:where(.so-form--tone-stage *) {
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.so-form__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.so-form__heading:where(h1):where(.so-form--tone-stage *, .so-form--layout-split *, .so-form--layout-centered *) {
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.so-form__panel:where(.so-form--tone-stage *) {
+		border-color: transparent;
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-lg));
+	}
+
+	/* Addresses under the words: a ruled list, the label small over the value. */
+	.so-form__contacts {
+		display: grid;
+		justify-self: stretch;
+		margin-block-start: var(--so-space-lg);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+	}
+	.so-form__contact {
+		display: grid;
+		gap: var(--so-space-2xs);
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+	}
+	.so-form__contact-label {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	.so-form__contact-label:where(.so-form--tone-inverse *) {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
+	}
+	.so-form__contact-label:where(.so-form--tone-stage *, .so-form--layout-split *) {
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
+	:where(.so-form__contact) :global(.so-form__contact-value) {
+		justify-self: start;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		color: inherit;
+		overflow-wrap: anywhere;
+	}
+	/* A linked address is a 44px target: it pads out and the neighbours' spacing takes it back. */
+	:where(.so-form__contact) :global(a.so-form__contact-value) {
+		padding-block: var(--so-space-xs);
+		margin-block: calc(var(--so-space-xs) * -1);
+	}
+	@media (hover: hover) {
+		:where(.so-form__contact) :global(a.so-form__contact-value):where(:hover) {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+
+	/* Split: the form open on the page at the start, the words on the stage at the end, out to the page's edge. On a
+	   phone the words' stage sits across the top. */
+	.so-form:where(.so-form--layout-split) {
+		overflow: clip;
+	}
+	.so-form__intro:where(.so-form--layout-split *) {
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		position: relative;
+		isolation: isolate;
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+	}
+	.so-form__intro:where(.so-form--layout-split *)::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset-block: -100vh calc(var(--so-space-xl) * -1);
+		inset-inline: -100vw;
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 70% 100%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+	}
+	.so-form__lead:where(.so-form--layout-split *),
+	.so-form__eyebrow:where(.so-form--layout-split *) {
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
+	.so-form__panel:where(.so-form--layout-split *) {
+		padding: var(--so-space-sm) 0 0;
+		border: 0;
+		background: transparent;
+	}
+	@media (min-width: 1024px) {
+		.so-form__intro:where(.so-form--layout-split *) {
+			grid-column: calc(var(--form-columns) - var(--form-span) + 1) / -1;
+			grid-row: 1;
+			padding-inline: var(--so-space-2xl) 0;
+		}
+		.so-form__intro:where(.so-form--layout-split *)::before {
+			inset-block: -100vh;
+			inset-inline: 0 -100vw;
+		}
+		.so-form__panel:where(.so-form--layout-split *) {
+			grid-column: 1 / calc(var(--form-columns) - var(--form-span) + 1);
+			grid-row: 1;
+			padding-block: 0;
+			padding-inline: 0 var(--so-space-2xl);
+		}
+	}
+
+	/* Centred: the words over the form, one column down the middle. */
+	.so-form__inner:where(.so-form--layout-centered *) {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: calc(46rem + 2 * var(--so-container-gutter));
+		row-gap: var(--so-space-xl);
+	}
+	.so-form__intro:where(.so-form--layout-centered *) {
+		grid-column: 1;
+		justify-items: center;
+		padding-inline: 0;
+		text-align: center;
+	}
+	.so-form__panel:where(.so-form--layout-centered *) {
+		grid-column: 1;
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-lg);
+	}
+	.so-form__contacts:where(.so-form--layout-centered *) {
+		grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+		margin-block-start: var(--so-space-md);
+		border: 0;
+	}
+	.so-form__contact:where(.so-form--layout-centered *) {
+		justify-items: center;
+		padding-block: var(--so-space-xs);
+		border: 0;
+	}
+	:where(.so-form--layout-centered .so-form__contact) :global(.so-form__contact-value) {
+		justify-self: center;
+	}
+	@media (min-width: 768px) {
+		.so-form__panel:where(.so-form--layout-centered *) {
+			padding: var(--so-space-xl);
+		}
+	}
+
+	/* Not connected yet: the reason and the address to use meanwhile come first, above the fields, as one notice. */
+	.so-form__panel:where(:has(.so-form__messages--setup)) {
+		display: flex;
+		flex-direction: column;
+	}
+	.so-form__messages:where(.so-form__messages--setup) {
+		order: -1;
+		margin-block-end: var(--so-space-lg);
+		padding: var(--so-space-md);
+		border-inline-start: 3px solid var(--so-color-brand);
+		background-color: var(--so-color-surface-alt);
+	}
+	.so-form__status:where(.so-form__messages--setup *):where(:not(:empty)) {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+	}
+	.so-form__instead {
+		margin-block-start: var(--so-space-2xs);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		overflow-wrap: anywhere;
+	}
+
+	/* A phone: the fallback address in the notice's own size, so a long one stays whole. */
+	@media (max-width: 479.98px) {
+		.so-form__instead {
+			font-size: var(--so-text-small-size);
+			line-height: var(--so-text-small-line-height);
 		}
 	}
 </style>

@@ -415,6 +415,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Words beside the list"
+				},
+				"directory": {
+					"label": "Large addresses, full width"
 				}
 			}
 		}

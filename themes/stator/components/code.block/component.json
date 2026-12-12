@@ -44,6 +44,14 @@
 			"sampleDefault": true,
 			"description": "The code as plain text, one line per line. Spaces and tabs are kept. These commands are placeholders: replace them with your own."
 		},
+		"output": {
+			"type": "string",
+			"label": "What it prints",
+			"default": "",
+			"group": "Code",
+			"multiline": true,
+			"description": "Optional. The result of the code, shown under it on the same sheet. Copy leaves it out."
+		},
 		"showCopy": {
 			"type": "boolean",
 			"label": "Show Copy button",

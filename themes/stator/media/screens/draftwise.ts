@@ -8,8 +8,8 @@
  *   npx tsx --tsconfig tsconfig.json themes/stator/media/screens/draftwise.ts review     those whose ID ends so
  *   ... --out <dir>                                                                     somewhere else, to compare
  *
- * Each is drawn to be read where the kit shows it. The hero's brief and draft stand on the split hero's stage at nearly
- * its own size (544 × 520 CSS pixels); the three How it works steps
+ * Each is drawn to be read where the kit shows it. The hero's sheet stands across the opening at nearly its own size (1136 × 440
+ * CSS pixels), with one of its own for phones (332 × 364); the three How it works steps
  * (640 × 400) and the template picker (720 × 450) fill a step or a feature row at 16:10; the four
  * documents, one each, fill a use-case or example card and its entry page (420 × 280, 3:2). Phones crop a picture from
  * its top start, so the start of each wide view holds what its copy talks about. There is no window chrome: the theme's
@@ -124,20 +124,25 @@ body { font: 500 14px/1.45 Inter, sans-serif; color: var(--ink); background: var
 .card.added .t { color: var(--added); }
 .card .acts { display: flex; gap: 6px; margin-top: 6px; }
 
-/* Hero: what went in, on ink; what came back, on paper. */
-.duo { background: #fff; }
-.in { padding: 18px 26px 20px; background: #141414; color: #fff; }
-.in .label, .out .label { display: block; font-size: 13px; }
-.in .label { color: #c9c7bd; }
-.in p { margin-top: 10px; font-size: 20px; line-height: 1.36; font-weight: 500; letter-spacing: -.012em; }
-.out { flex: 1; display: flex; flex-direction: column; padding: 20px 26px 22px; }
-.out h1 { margin: 10px 0 14px; font-size: 27px; line-height: 1.14; font-weight: 680; letter-spacing: -.032em; }
-.out p { font-size: 20.5px; line-height: 1.42; margin-bottom: 14px; letter-spacing: -.008em; }
-.out .hl { background: #ffd836; box-shadow: 0 0 0 4px #ffd836; -webkit-box-decoration-break: clone; }
-.out .ask { margin-top: 10px; font-size: 27px; line-height: 1.3; font-weight: 650; letter-spacing: -.025em; }
-.decide { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 12px 12px 16px; border: 1.5px solid #141414; background: #fff; color: #141414; font-size: 19px; }
-.decide .i { width: 22px; height: 22px; }
-.decide .btn { height: 44px; padding: 0 18px; border-radius: 4px; font-size: 16px; }
+/* Hero: a sheet, what went in and what came back, then the added line at the size of a headline. */
+.sheet { padding: 38px 48px 0; background: #fff; }
+.sheet .label { display: flex; align-items: center; gap: 12px; font: 600 15px/1.2 Inter, sans-serif; letter-spacing: -.01em; text-transform: none; color: var(--muted); }
+.sheet .label i { padding: 2px 7px; border: 1px solid var(--line-2); font-style: normal; font-size: 12.5px; font-weight: 500; }
+.sheet .pair { display: grid; grid-template-columns: 350px 1fr; gap: 44px; }
+.sheet .pair > section + section { border-inline-start: 1px solid var(--line-2); padding-inline-start: 40px; }
+.sheet ul { list-style: none; margin-top: 14px; font-size: 22px; line-height: 1.6; letter-spacing: -.01em; }
+.sheet h1 { margin: 14px 0 8px; font-size: 28px; line-height: 1.2; font-weight: 680; letter-spacing: -.03em; }
+.sheet section p { font-size: 22px; line-height: 1.5; letter-spacing: -.008em; max-width: 34em; }
+.sheet .ask { margin-top: 50px; font-size: 86px; line-height: 1.16; font-weight: 700; letter-spacing: -.055em; white-space: nowrap; }
+.sheet .hl { padding: 0 12px 4px; margin-inline-start: -12px; background: #ffd836; box-shadow: none; -webkit-box-decoration-break: clone; }
+.sheet .why { display: flex; align-items: center; gap: 10px; margin-top: 22px; font-size: 24px; letter-spacing: -.01em; white-space: pre-wrap; }
+.sheet .why .i { width: 26px; height: 26px; }
+.sheet.small { padding: 22px 20px 0; }
+.sheet.small h1 { font-size: 21px; }
+.sheet.small section p { font-size: 16px; line-height: 1.45; }
+.sheet.small .ask { margin-top: 18px; font-size: 41px; line-height: 1.14; white-space: normal; }
+.sheet.small .hl { padding: 0 8px 2px; margin-inline-start: -8px; }
+.sheet.small .why { margin-top: 16px; font-size: 16px; line-height: 1.35; align-items: flex-start; white-space: normal; }
 .kv { display: grid; grid-template-columns: 76px 1fr; gap: 8px; font-size: 14.5px; line-height: 1.4; }
 .kv b { font-weight: 600; color: var(--muted); }
 .kv ul { list-style: none; display: flex; flex-direction: column; gap: 2px; }
@@ -213,14 +218,26 @@ const ADDED = DOCS.followup.draft[2].p;
 const briefRows = (d: Doc) => `${d.brief.map(([k, v]) => `<div class="kv"><b>${k}</b><span>${v}</span></div>`).join('')}${d.points.length ? `<div class="kv"><b>Key points</b><ul>${d.points.map((p) => `<li>${p}</li>`).join('')}</ul></div>` : ''}`;
 const checkCard = (c: Check, actions = true) => `<div class="card ${c.state}"><div class="t">${checkIcon(c.state)}${c.label}</div><p>${c.detail}</p>${c.state === 'added' && actions ? '<div class="acts"><span class="btn sm">Keep</span><span class="btn sm">Take out</span></div>' : ''}</div>`;
 
-/** The hero, nearly square: the few words that went in, the draft that came back, and the one line it added, marked and
- * waiting for a decision. A phone's crop and a small card both still show the marked line. */
-const workspace = () => {
+/** The hero, a sheet the width of the page: what went in beside what came back, then the one line the draft added, set
+ * larger than everything else and marked, with what it waits for written under it. It is a page and not a screen: it
+ * carries no buttons, so nothing in it looks as if it could be pressed. */
+const sheet = () => {
   const d = DOCS.followup;
-  return `<div class="app duo">
-    <section class="in"><span class="label">Your brief</span><p>${d.points.join('. ')}.</p></section>
-    <section class="out"><span class="label">First draft</span><h1>${d.title}</h1>${d.draft.map((x) => (x.p === ADDED ? `<p class="ask"><span class="hl">${x.p}</span></p>` : `<p>${x.p}</p>`)).join('')}
-      <div class="decide">${icon('flag')}<b>Not in your brief</b><span class="grow"></span><span class="btn">Take out</span><span class="btn primary">Keep</span></div></section>
+  const kept = d.draft.filter((x) => x.p !== ADDED);
+  return `<div class="app sheet">
+    <div class="pair"><section><span class="label">The brief</span><ul>${d.points.map((p) => `<li>${p}</li>`).join('')}</ul></section>
+    <section><span class="label">The draft<i>Sample</i></span><h1>${d.title}</h1><p>${kept.map((x) => x.p).join(' ')}</p></section></div>
+    <p class="ask"><span class="hl">${ADDED}</span></p>
+    <p class="why">${icon('flag')}<b>Not in the brief.</b> The draft added it. Keep it, or take it out.</p>
+  </div>`;
+};
+/** The same sheet for a phone: the draft alone, down to the line it added. */
+const sheetPhone = () => {
+  const d = DOCS.followup;
+  return `<div class="app sheet small">
+    <section><span class="label">The draft<i>Sample</i></span><h1>${d.title}</h1><p>${d.draft[0].p}</p></section>
+    <p class="ask"><span class="hl">${ADDED}</span></p>
+    <p class="why">${icon('flag')}<span><b>Not in the brief.</b> Keep it, or take it out.</span></p>
   </div>`;
 };
 
@@ -281,7 +298,8 @@ const single = (d: Doc) => () => {
 
 /** Each picture: its CSS canvas and the size it is saved at (16:10 for the workspace views, 3:2 for the documents). */
 const SCREENS: Record<string, { width: number; height: number; out: [number, number]; draw: () => string }> = {
-  'draftwise-hero': { width: 544, height: 520, out: [1904, 1820], draw: workspace },
+  'draftwise-hero': { width: 1136, height: 504, out: [2272, 1008], draw: sheet },
+  'draftwise-hero-phone': { width: 332, height: 364, out: [1328, 1456], draw: sheetPhone },
   'draftwise-brief': { width: 640, height: 400, out: [2048, 1280], draw: brief },
   'draftwise-draft': { width: 640, height: 400, out: [2048, 1280], draw: draft },
   'draftwise-review': { width: 640, height: 400, out: [2048, 1280], draw: review },

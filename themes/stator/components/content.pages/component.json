@@ -348,6 +348,9 @@
 				},
 				"two-columns": {
 					"label": "Two columns"
+				},
+				"rows": {
+					"label": "Large rows"
 				}
 			}
 		}

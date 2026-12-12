@@ -442,6 +442,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
 				}
 			}
 		},

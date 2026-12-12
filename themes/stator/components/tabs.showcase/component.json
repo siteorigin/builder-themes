@@ -143,6 +143,15 @@
 						"assetId": null,
 						"alt": ""
 					}
+				},
+				"imagePhone": {
+					"type": "image",
+					"label": "Picture for phones",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Optional. A picture drawn for a narrow screen, shown whole in place of the image above on phones."
 				}
 			},
 			"default": [
@@ -168,6 +177,10 @@
 						"target": ""
 					},
 					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
 						"assetId": null,
 						"alt": ""
 					}
@@ -196,6 +209,10 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
 					}
 				},
 				{
@@ -222,6 +239,10 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
 					}
 				},
 				{
@@ -246,6 +267,10 @@
 						"target": ""
 					},
 					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
 						"assetId": null,
 						"alt": ""
 					}
@@ -474,7 +499,7 @@
 			"nodeId": "list",
 			"label": "Tab list",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"panels": {
@@ -563,6 +588,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Tabs beside the picture"
+				},
+				"wide": {
+					"label": "Tabs in a row over a wide picture"
 				}
 			}
 		}

@@ -393,6 +393,9 @@
 				},
 				"media-first": {
 					"label": "Picture first"
+				},
+				"stage": {
+					"label": "Picture on the stage, to the edge"
 				}
 			}
 		}

@@ -15,6 +15,7 @@
 		lead = 'Taskline keeps a small team on the same page: plan the week, assign the work, review what ships.',
 		showBreadcrumbs = false,
 		variant_tone = 'muted',
+		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -35,7 +36,7 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', so_o?.container]}>
 		{#if hasContent}
 			<div class={['intro__content', so_o?.content]}>
@@ -213,4 +214,38 @@
 			padding-block: var(--so-space-3xl);
 		}
 	}
+
+	/* Marked: the title runs large across the page with the stage colour drawn behind each of its lines, as a
+	   highlighter would leave it. The title is inline, so the mark follows the words and not their box. */
+	.intro:where(.intro--layout-marked) {
+		border-block-end: 0;
+		padding-block: var(--so-space-3xl) var(--so-space-xl);
+	}
+	.intro__content:where(.intro--layout-marked *) {
+		display: block;
+		max-width: 62rem;
+		text-wrap: balance;
+	}
+	.intro__eyebrow:where(.intro--layout-marked *) {
+		margin-block-end: var(--so-space-md);
+	}
+	.intro__heading:where(.intro--layout-marked *) {
+		display: inline;
+		padding-inline: 0.06em;
+		margin-inline-start: -0.06em;
+		background-image: linear-gradient(transparent 46%, var(--so-color-stage, var(--so-color-brand)) 46% 88%, transparent 88%);
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+		font-size: var(--so-text-display-size);
+		line-height: 1.12;
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.intro__heading:where(.intro--layout-marked.intro--tone-stage *) {
+		background-image: none;
+	}
+	.intro__lead:where(.intro--layout-marked *) {
+		margin-block-start: var(--so-space-lg);
+		text-wrap: pretty;
+	}
+	/* A saturated stage under dark words or light ones: the words on it take the colour that reads on it. */
 </style>

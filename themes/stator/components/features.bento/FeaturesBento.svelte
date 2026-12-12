@@ -420,4 +420,105 @@
 			grid-column: span 4;
 		}
 	}
+
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.bento__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	/* Panels: the featured item on the stage colour across the row, its words beside a tall screen; the others two to a
+	   row on the soft stage, each screen rising from the panel's foot. Made for phone screens, which show at a phone's
+	   size and are cut by the panel rather than shrunk. */
+	.bento__grid:where(.bento--layout-panels *) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-md);
+	}
+	.bento__featured:where(.bento--layout-panels *),
+	.bento__card:where(.bento--layout-panels *) {
+		display: grid;
+		grid-column: auto;
+		grid-row: auto;
+		align-content: space-between;
+		gap: var(--so-space-xl);
+		margin: 0;
+		padding: var(--so-space-xl) var(--so-space-lg) 0;
+		overflow: clip;
+		border: 0;
+		border-radius: var(--so-radius-lg);
+	}
+	.bento__featured:where(.bento--layout-panels *) {
+		--bento-muted: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 82% 70%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+	}
+	.bento__card:where(.bento--layout-panels *) {
+		--bento-muted: color-mix(in srgb, var(--so-color-text) 78%, var(--so-color-stage-soft, var(--so-color-surface-alt)));
+		background: var(--so-color-stage-soft, var(--so-color-surface-alt));
+		color: var(--so-color-text);
+	}
+	.bento__body:where(.bento--layout-panels *) {
+		padding-inline: 0;
+	}
+	.bento__body:where(.bento--layout-panels *)::before {
+		display: none;
+	}
+	.bento__title:where(.bento--layout-panels *) {
+		font-family: var(--so-text-h2-family);
+		font-size: max(var(--so-text-h3-size) * 1.2, var(--so-text-h2-size) * 0.7);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.bento__title:where(.bento--layout-panels .bento__featured *) {
+		font-size: var(--so-text-h2-size);
+	}
+	:where(.bento--layout-panels) :global(:is(.bento__featured-image, .bento__card-image)) {
+		justify-self: center;
+		align-self: end;
+		width: min(17rem, 100%);
+		max-width: none;
+		max-height: none;
+		aspect-ratio: 4 / 5;
+		margin: 0;
+		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
+		border-block-end: 0;
+		border-radius: var(--so-radius-lg) var(--so-radius-lg) 0 0;
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
+		object-fit: cover;
+		object-position: top center;
+	}
+	@media (min-width: 768px) {
+		.bento__grid:where(.bento--layout-panels *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--so-grid-gutter);
+		}
+		.bento__featured:where(.bento--layout-panels *) {
+			grid-column: 1 / -1;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			align-items: center;
+			padding: var(--so-space-2xl) var(--so-space-2xl) 0;
+		}
+		.bento__body:where(.bento--layout-panels .bento__featured *) {
+			padding-block-end: var(--so-space-2xl);
+		}
+		:where(.bento--layout-panels) :global(.bento__featured-image) {
+			width: min(22rem, 100%);
+		}
+		.bento__card:where(.bento--layout-panels *) {
+			padding: var(--so-space-xl) var(--so-space-xl) 0;
+		}
+	}
 </style>

@@ -484,5 +484,20 @@
 				}
 			]
 		}
+	},
+	"strip": {
+		"variants": {
+			"arrangement": "strip"
+		}
+	},
+	"strip-stage": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "stage",
+			"arrangement": "strip",
+			"shape": "screen"
+		}
 	}
 }

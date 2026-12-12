@@ -126,6 +126,16 @@
 			},
 			"group": "Media",
 			"description": "A wide screenshot of the product, about 4:3. It is cropped from its top-left corner, so keep the important controls there."
+		},
+		"imagePhone": {
+			"type": "image",
+			"label": "Picture for phones",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Optional. A picture drawn for a narrow screen, shown whole in place of the picture above on phones.",
+			"group": "Media"
 		}
 	},
 	"copyFields": [
@@ -414,6 +424,9 @@
 				},
 				"media-start": {
 					"label": "Image first on wide screens"
+				},
+				"above": {
+					"label": "Words above, picture rising from the foot"
 				}
 			}
 		}

@@ -65,7 +65,7 @@
 {/snippet}
 
 <section
-	class={['tour', 'so-section', `tour--tone-${variant_tone}`, `tour--layout-${variant_layout}`, so_o?.root, className]}
+	class={['tour', 'so-section', `tour--tone-${variant_tone}`, `tour--layout-${variant_layout}`, variant_layout === 'stage' && 'tour--ends-on-stage', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['tour__inner', so_o?.container]}>
@@ -395,6 +395,83 @@
 			order: 0;
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+		}
+	}
+
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.tour__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	/* Stage: the words and the steps at the start, and the rest of the section, out to the page's edge, is the stage the
+	   picture stands on. */
+	.tour:where(.tour--layout-stage) {
+		overflow: clip;
+	}
+	.tour__figure:where(.tour--layout-stage *) {
+		padding: 0;
+		border: 0;
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		background: transparent;
+	}
+	:where(.tour--layout-stage .tour__figure) :global(.tour__picture) {
+		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		box-shadow: none;
+	}
+	@media (max-width: 1023.98px) {
+		.tour__figure:where(.tour--layout-stage *) {
+			padding: var(--so-space-lg);
+			border-radius: var(--so-radius-lg);
+			background: var(--so-color-stage, var(--so-color-brand));
+		}
+	}
+	@media (min-width: 1024px) {
+		.tour__inner:where(.tour--layout-stage *) {
+			--tour-split: 4;
+			grid-template-columns: minmax(0, calc(var(--tour-split) * 1fr)) minmax(0, calc((12 - var(--tour-split)) * 1fr));
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-space-3xl);
+		}
+		.tour__intro:where(.tour--layout-stage *) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-column: 1;
+		}
+		.tour__lead:where(.tour--layout-stage *) {
+			grid-column: 1;
+			margin-block-start: var(--so-space-sm);
+		}
+		.tour__layout:where(.tour--layout-stage *) {
+			display: contents;
+		}
+		.tour__steps:where(.tour--layout-stage *) {
+			grid-column: 1;
+			align-self: start;
+		}
+		.tour__stage:where(.tour--layout-stage *) {
+			position: relative;
+			isolation: isolate;
+			inset-block-start: 0;
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			align-self: stretch;
+			align-content: center;
+		}
+		.tour__stage:where(.tour--layout-stage *)::before {
+			content: '';
+			position: absolute;
+			z-index: -1;
+			inset-block: -100vh;
+			inset-inline: calc(var(--so-space-2xl) * -1) -100vw;
+			background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 40% 60%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
 		}
 	}
 </style>

@@ -173,6 +173,17 @@ body { font: 500 14px/1.4 Inter, sans-serif; color: var(--ink); background: var(
 .who { display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 10px 0 7px; border-radius: 8px; background: #fff; color: var(--ink); font-size: 15.5px; font-weight: 600; }
 .who .i { margin-inline-start: auto; }
 
+/* The phone's board and timeline. */
+.top.hero.slim { height: 54px; padding: 0 16px; gap: 12px; }
+.move { position: relative; display: flex; flex-direction: column; gap: 0; flex: 1; padding: 12px; }
+.move .lane { padding-bottom: 12px; }
+.was { display: flex; align-items: center; height: 50px; padding: 0 14px; border-radius: 10px; border: 1.5px dashed #7d95d8; color: #3c56a8; font-size: 16px; font-weight: 600; }
+.step { display: flex; align-items: center; gap: 8px; height: 40px; padding-inline-start: 14px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.move .lane .bc.on { height: 148px; padding: 14px; }
+.move .bc.on b { font-size: 21px; }
+.move .bc.on .st { font-size: 16px; }
+.pname { position: absolute; z-index: 1; padding-inline-end: 6px; background: var(--panel); font-size: 14.5px; font-weight: 600; line-height: 20px; white-space: nowrap; color: var(--ink); }
+
 /* The task alone, and one open request: each large enough to read in a half-width picture. */
 .split.tight { grid-template-columns: 400px 1fr; }
 .split.tight .list { border-inline: 1px solid var(--line); }
@@ -360,6 +371,17 @@ const board = () => `<div class="main" style="height:100%">
     </section>
   </div></div>`;
 
+/** The hero for a phone: one task, whole, as it moves from one lane to the next. Where it was is an empty outline, where
+ * it is now is the filled card, with its owner and what it waits for. */
+const boardPhone = () => `<div class="main" style="height:100%">
+  <header class="top hero slim"><span class="mark">${icon('check')}</span><div class="crumb"><b>Website relaunch</b></div></header>
+  <div class="move">
+    <section class="lane week"><h3>This week</h3><div class="was">Homepage hero design</div></section>
+    <span class="step"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v15M6.5 13.5 12 19l5.5-5.5"/></svg>Moved today</span>
+    <section class="lane review"><h3>In review</h3>
+      <div class="bc on"><b>Homepage hero design</b><span class="st">Needs review</span><span class="who">${avatar('lena')}Lena Ortiz</span></div></section>
+  </div></div>`;
+
 // The timeline counts working days (Mon 9 Dec is 0, Mon 16 is 5, Mon 23 is 10), one scale for the week rules, bars, old
 // positions, arrows and the launch. Task names sit in a column at the start, so a phone's crop from the left keeps the
 // names, the old outlines and the arrows together. Today is Thu 12 (3.5). A bar that began earlier runs in from the edge.
@@ -401,6 +423,21 @@ const timeline = () => {
     <span class="row-name" style="top:${y(4) - 8}px">Launch</span>
     <div class="diamond" style="left:${launch - 8}px;top:${y(4) + 1}px"></div><span class="ms" style="left:${launch + 16}px;top:${y(4) - 2}px">Mon 23</span>
     <div class="note" style="left:16px;top:${y(5) + 10}px">${icon('check')}Hero design moved 2 days. Pricing page followed.</div>
+  </div></div>`;
+};
+
+/** The timeline for a phone: each task's name over its own bar, from the move to the launch that depends on it. */
+const timelinePhone = () => {
+  const x = (d: number) => 18 + d * 24;
+  const y = [78, 158, 238];
+  const row = (i: number, name: string, was: number, from: number, to: number, cls: string, owner: string) => `<span class="pname" style="top:${y[i] - 24}px;left:18px">${name}</span><div class="ghost" style="left:${x(was)}px;top:${y[i]}px;width:${(to - from) * 24 - 4}px"></div><div class="bar ${cls}" style="left:${x(from)}px;top:${y[i]}px;width:${(to - from) * 24 - 4}px">${avatar(owner, 'sm')}</div>`;
+  return `<div class="main" style="height:100%">
+  <header class="top hero slim"><span class="mark">${icon('check')}</span><div class="crumb"><b>Website relaunch</b></div></header>
+  <div class="tl"><div class="weeks">${[0, 5, 10].map((d) => `<span style="left:${d ? x(d) : 0}px">${9 + (d / 5) * 7} Dec</span>`).join('')}</div>${[5, 10].map((d) => `<div class="rule" style="left:${x(d)}px"></div>`).join('')}
+    <svg class="link" style="left:0;top:0" width="332" height="360"><path d="M${x(4) - 14} ${y[0] + 34} V${y[1] + 17} H${x(4) + 1}"/><path d="M${x(6) - 14} ${y[1] + 34} V${y[2] + 17} H${x(10) - 12}"/></svg>
+    ${row(0, 'Homepage hero design', 0, 2, 4, 'review', 'lena')}${row(1, 'Build pricing page', 2, 4, 6, 'week', 'tom')}
+    <span class="pname" style="top:${y[2] - 4}px;left:${x(10) - 66}px"></span><div class="diamond" style="left:${x(10) - 8}px;top:${y[2] + 9}px"></div><span class="pname" style="top:${y[2] + 30}px;left:${x(10) - 46}px;width:92px;text-align:center">Launch</span>
+    <div class="note" style="left:16px;bottom:16px">${icon('check')}Moved 2 days, and what follows it</div>
   </div></div>`;
 };
 
@@ -511,6 +548,8 @@ const weeklyTab = () => `<div class="main" style="height:100%">${mini('Week of 9
 /** Each picture: its CSS canvas and the size it is saved at (16:9 for the hero, 16:10 for the workspace views, 3:2 for the focused ones). */
 const SCREENS: Record<string, { width: number; height: number; out: [number, number]; draw: () => string }> = {
   'taskline-hero': { width: 864, height: 486, out: [2400, 1350], draw: board },
+  'taskline-hero-phone': { width: 332, height: 430, out: [1328, 1720], draw: boardPhone },
+  'taskline-timeline-phone': { width: 332, height: 400, out: [1328, 1600], draw: timelinePhone },
   'taskline-timeline': { width: 800, height: 500, out: [2048, 1280], draw: timeline },
   'taskline-task': { width: 640, height: 400, out: [2048, 1280], draw: taskTab },
   'taskline-review': { width: 560, height: 350, out: [2048, 1280], draw: reviewOne },

@@ -546,5 +546,30 @@
 				}
 			]
 		}
+	},
+	"stage": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"split": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"cards": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "cards"
+		}
 	}
 }

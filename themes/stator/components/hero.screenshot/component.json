@@ -131,6 +131,16 @@
 			"description": "A wide picture, about 16:10: a screenshot of the product. It is cropped from its top-left corner; on a phone a taller part of it shows, around its Image focus.",
 			"group": "Picture"
 		},
+		"imagePhone": {
+			"type": "image",
+			"label": "Picture for phones",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Optional. A picture drawn for a narrow screen, shown whole in place of the picture above on phones.",
+			"group": "Picture"
+		},
 		"frameTitle": {
 			"type": "string",
 			"label": "Window title",

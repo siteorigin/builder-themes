@@ -65,5 +65,13 @@
 			"copiedLabel": "تم النسخ",
 			"caption": "تظل الشيفرة من اليسار إلى اليمين في الصفحات العربية."
 		}
+	},
+	"with-output": {
+		"props": {
+			"title": "Terminal",
+			"language": "Shell",
+			"code": "example-cli list --assigned-to me",
+			"output": "Review the launch checklist   due friday\nWrite the release notes       due monday"
+		}
 	}
 }

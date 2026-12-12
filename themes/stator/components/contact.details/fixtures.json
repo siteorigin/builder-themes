@@ -189,5 +189,18 @@
 				}
 			}
 		}
+	},
+	"stage": {
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"directory": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "directory"
+		}
 	}
 }

@@ -1636,5 +1636,23 @@
 		"variants": {
 			"layout": "text"
 		}
+	},
+	"page-title": {
+		"props": {
+			"heading": "Guides",
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "text"
+		}
+	},
+	"skip-newest": {
+		"props": {
+			"skipNewest": true,
+			"heading": "Earlier releases"
+		},
+		"variants": {
+			"layout": "text"
+		}
 	}
 }

@@ -150,5 +150,10 @@
 				"target": "https://example.com/tour"
 			}
 		}
+	},
+	"above": {
+		"variants": {
+			"layout": "above"
+		}
 	}
 }

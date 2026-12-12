@@ -112,6 +112,13 @@
 			"description": "The most entries shown, newest first.",
 			"group": "Entries shown"
 		},
+		"skipNewest": {
+			"type": "boolean",
+			"label": "Leave out the newest",
+			"default": false,
+			"group": "Entries shown",
+			"description": "For a list under a Featured post, which already shows the newest entry."
+		},
 		"columns": {
 			"type": "enum",
 			"label": "Columns",

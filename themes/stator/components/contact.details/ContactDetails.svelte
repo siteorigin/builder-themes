@@ -17,6 +17,7 @@
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -28,7 +29,7 @@
 </script>
 
 <section
-	class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]}
+	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['contact__inner', so_o?.container]}>
@@ -231,6 +232,65 @@
 		:where(.contact__method) :global(.contact__value) {
 			grid-column: 1 / -1;
 			font-size: var(--so-text-body-size);
+		}
+	}
+
+	/* Product stage: the section opens a page on the theme's stage colour. */
+	:where(.contact--tone-stage) {
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 90% 120%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--contact-muted: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
+	.contact__eyebrow:where(.contact--tone-stage *), .contact__lead:where(.contact--tone-stage *) {
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.contact__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	/* Directory: the words across the top, then every address as large as its line allows, one to a row. */
+	.contact__inner:where(.contact--layout-directory *) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.contact__content:where(.contact--layout-directory *),
+	.contact__list:where(.contact--layout-directory *) {
+		grid-column: 1 / -1;
+	}
+	.contact__list:where(.contact--layout-directory *) {
+		container-type: inline-size;
+	}
+	.contact__method:where(.contact--layout-directory *) {
+		grid-template-columns: auto minmax(0, 1fr);
+		row-gap: var(--so-space-sm);
+		padding-block: var(--so-space-xl);
+	}
+	:where(.contact--layout-directory .contact__method) :global(.contact__value) {
+		grid-column: 1 / -1;
+		grid-row: 2;
+		font-family: var(--so-text-h1-family);
+		font-size: clamp(var(--so-text-body-size), 5.2cqi, var(--so-text-display-size));
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		overflow-wrap: anywhere;
+	}
+	@media (min-width: 1024px) {
+		.contact__intro:where(.contact--layout-directory *) {
+			max-width: var(--so-container-reading);
 		}
 	}
 </style>

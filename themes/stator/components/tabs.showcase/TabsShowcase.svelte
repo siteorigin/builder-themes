@@ -22,6 +22,7 @@
 		tabIcons = true,
 		tabs,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -58,7 +59,7 @@
 	}
 </script>
 
-<section class={['tabs', 'so-section', `tabs--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['tabs', 'so-section', `tabs--tone-${variant_tone}`, `tabs--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['tabs__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['tabs__intro', so_o?.intro]}>
@@ -72,7 +73,7 @@
 		<!-- With no tabs there is no tab list to name, only the section's own words. -->
 		{#if has(tabs)}
 			<div class={['tabs__layout', so_o?.layout]}>
-				<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-orientation="vertical" aria-label={has(heading) ? heading : 'Tabs'}>
+				<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-orientation={variant_layout === 'wide' ? 'horizontal' : 'vertical'} aria-label={has(heading) ? heading : 'Tabs'}>
 					{#each tabs as tab, i (tab.id)}
 						<button
 							type="button"
@@ -109,7 +110,8 @@
 						>
 							{#if has(tab.image)}
 								<figure class={['tabs__frame', so_o?.frame]}>
-									<SoImage image={tab.image} eager={so_eager} sizes="100vw" class={['tabs__image', so_o?.image]} />
+									<SoImage image={tab.image} eager={so_eager} sizes="100vw" class={['tabs__image', has(tab.imagePhone) && 'tabs__image--wide', so_o?.image]} />
+									{#if has(tab.imagePhone)}<SoImage image={tab.imagePhone} sizes="100vw" fallbackAlt="" class={['tabs__image', 'tabs__image--phone', so_o?.image]} />{/if}
 								</figure>
 							{/if}
 							<div class="tabs__content" data-figure={index(i)}>
@@ -374,7 +376,7 @@
 	@media (max-width: 767.98px) {
 		:where(.tabs__frame) :global(.tabs__image:where(:not(.so-img--placeholder))) {
 			align-self: flex-start;
-			width: 135%;
+			width: var(--tabs-crop, 135%);
 			max-width: none;
 		}
 	}
@@ -448,6 +450,136 @@
 		}
 		.tabs__content {
 			max-width: calc(100% * var(--tabs-split) / 12);
+		}
+	}
+
+	/* Product stage: the section opens a page on the theme's stage colour. */
+	:where(.tabs--tone-stage) {
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 80% 60%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--tabs-muted: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+		--tabs-line: color-mix(in srgb, currentColor 30%, transparent);
+		--tabs-mark: currentColor;
+		--tabs-rule: currentColor;
+		--tabs-ink: currentColor;
+	}
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.tabs__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.tabs__heading:where(h1):where(.tabs--tone-stage *) {
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	:where(.tabs--tone-stage) .tabs__frame {
+		padding: 0;
+		border: 1px solid var(--so-color-frame-edge, transparent);
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-lg));
+	}
+	:where(.tabs--tone-stage .tabs__frame) :global(.tabs__image) {
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	/* Wide: the tabs in one row, the picture under them across the whole container. */
+	.tabs__layout:where(.tabs--layout-wide *) {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-lg);
+	}
+	.tabs__list:where(.tabs--layout-wide *) {
+		grid-column: 1 / -1;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: var(--so-grid-gutter);
+		border-block-end: 0;
+	}
+	.tabs__panels:where(.tabs--layout-wide *) {
+		grid-column: 1 / -1;
+	}
+	.tabs__content:where(.tabs--layout-wide *) {
+		max-width: none;
+	}
+	@media (min-width: 768px) {
+		.tabs__list:where(.tabs--layout-wide *) {
+			grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+		}
+		.tabs__content:where(.tabs--layout-wide *) {
+			grid-template-columns: auto minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.tabs--layout-wide .tabs__content) :global(.tabs__copy) {
+			grid-column: 3;
+			margin-block-start: 0;
+		}
+		:where(.tabs--layout-wide .tabs__content) :global(.tabs__action) {
+			grid-column: 3;
+		}
+	}
+	/* On the stage the wide picture comes down off it: the colour stops behind the picture and the caption reads on the
+	   page. */
+	.tabs:where(.tabs--layout-wide.tabs--tone-stage) {
+		position: relative;
+		isolation: isolate;
+		padding-block-end: var(--so-space-2xl);
+		background: var(--so-color-background);
+	}
+	.tabs:where(.tabs--layout-wide.tabs--tone-stage)::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset: 0 0 clamp(16rem, 30vw, 27rem);
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 80% 60%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+	}
+	.tabs__content:where(.tabs--layout-wide.tabs--tone-stage *) {
+		--tabs-muted: var(--so-color-muted);
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		color: var(--so-color-text);
+	}
+
+	@media (min-width: 768px) {
+		:where(.tabs--layout-wide .tabs__frame) :global(.tabs__image) {
+			aspect-ratio: 2 / 1;
+		}
+	}
+
+	/* A picture drawn for phones takes the wide one's place there, whole. */
+	@media (max-width: 767.98px) {
+		:where(.tabs__frame) :global(.tabs__image--wide) {
+			display: none;
+		}
+		:where(.tabs__frame) :global(.tabs__image--phone) {
+			--tabs-crop: 100%;
+			aspect-ratio: auto;
+		}
+	}
+	@media (min-width: 768px) {
+		:where(.tabs__frame) :global(.tabs__image--phone) {
+			display: none;
 		}
 	}
 </style>

@@ -44,5 +44,20 @@
 		"variants": {
 			"tone": "stage"
 		}
+	},
+	"marked": {
+		"variants": {
+			"tone": "default",
+			"layout": "marked"
+		}
+	},
+	"marked-long": {
+		"props": {
+			"heading": "A much longer title that runs over two or three lines, to show the marker following every one of them"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "marked"
+		}
 	}
 }

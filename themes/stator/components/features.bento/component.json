@@ -534,6 +534,9 @@
 				},
 				"featured-end": {
 					"label": "Featured card on the end side"
+				},
+				"panels": {
+					"label": "Colour panels, for phone screens"
 				}
 			}
 		}

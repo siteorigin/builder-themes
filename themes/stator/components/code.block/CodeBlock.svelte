@@ -2,7 +2,7 @@
 	/**
 	 * Code block: a code sample on a dark code surface with a slim header (the file name or label at the start, the
 	 * language and a Copy button at the end) and an optional caption under it. The code is plain text: no syntax
-	 * highlighting, no line numbers. Long lines scroll sideways inside the block (which stays focusable, so the
+	 * highlighting, no line numbers. What the code prints can follow it under a rule; Copy takes the code alone. Long lines scroll sideways inside the block (which stays focusable, so the
 	 * keyboard can scroll it) or, when Wrap lines is on, wrap; the page itself never widens.
 	 *
 	 * The Copy button exists only where the browser can copy (the Clipboard API, or the textarea fallback) and shows
@@ -22,6 +22,7 @@
 		copyLabel = 'Copy',
 		copiedLabel = 'Copied',
 		copyFailedLabel = 'Not copied: the code is selected, copy it by hand',
+		output = '',
 		caption = '',
 		wrap = false,
 		so_text,
@@ -121,6 +122,7 @@
 			tabindex={wrap ? undefined : 0}
 		>
 			<pre class={['codeblock__pre', wrap && 'codeblock__pre--wrap']}><code bind:this={codeEl} data-so-text={so_text?.('code')} class={['codeblock__code', so_o?.code]}>{source}</code></pre>
+			{#if has(output)}<pre data-so-text={so_text?.('output')} class={['codeblock__pre', 'codeblock__output', wrap && 'codeblock__pre--wrap', so_o?.output]}>{output}</pre>{/if}
 		</div>
 		<!-- The status line: hidden while it only confirms a copy (the button says so), shown when a copy was refused. -->
 		<span class={[failed && has(copyFailedLabel) ? 'codeblock__status' : 'so-visually-hidden']} role="status" aria-live="polite">{copied && has(copiedLabel) ? copiedLabel : failed && has(copyFailedLabel) ? copyFailedLabel : ''}</span>
@@ -288,5 +290,11 @@
 			padding-inline: var(--so-space-sm);
 			font-size: calc(var(--so-text-small-size) * 0.93);
 		}
+	}
+
+	/* What the code prints: the same sheet under a rule, in the quieter ink. */
+	.codeblock__output {
+		border-block-start: 1px solid var(--codeblock-edge);
+		color: var(--codeblock-quiet);
 	}
 </style>

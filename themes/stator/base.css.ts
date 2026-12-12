@@ -342,7 +342,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 :is(.so-btn--primary, .so-btn--light):where([aria-selected='true'], [aria-pressed='true']) { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--so-btn-fg, currentColor) 72%, transparent); }
 :is(.so-btn--text, .so-link, .so-plain-link):where([aria-selected='true'], [aria-pressed='true']) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
-.so-img { width: 100%; height: auto; object-fit: cover; }
+.so-img { width: 100%; height: auto; object-fit: cover; filter: brightness(var(--so-picture-light, 1)); }
 .so-img--placeholder {
   display: grid; place-items: center; width: 100%; min-height: 160px; aspect-ratio: 4 / 3;
   /* A quiet frame with its own ground and ink: muted on the soft ground (a checked pair), or on a dark or brand section

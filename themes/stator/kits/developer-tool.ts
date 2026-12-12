@@ -94,27 +94,15 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
         }, { variant: { format: 'code', layout: 'stacked' } }),
         b.place('features.grid', {
           eyebrow: 'What it does',
-          heading: 'Four commands, one small file',
-          lead: 'Each prints plain text you can read, pipe or check in a script.',
+          heading: 'Four commands, one settings file',
+          lead: 'Read the output, pipe it or check it in a script.',
           items: [
             { icon: 'list', image: { assetId: null, alt: '' }, title: 'status', description: 'Each branch other than main, with its distance from it and whether its checks pass.', linkLabel: '', link: NO_LINK },
-            { icon: 'route', image: { assetId: null, alt: '' }, title: 'graph', description: 'Commits and where branches meet, drawn in plain text.', linkLabel: '', link: NO_LINK },
+            { icon: 'route', image: { assetId: null, alt: '' }, title: 'graph', description: 'Commits and where branches meet, drawn in characters.', linkLabel: '', link: NO_LINK },
             { icon: 'check', image: { assetId: null, alt: '' }, title: 'tidy', description: 'Deletes merged branches you have not protected. A dry run shows what it would remove first.', linkLabel: '', link: NO_LINK },
             { icon: 'settings', image: { assetId: null, alt: '' }, title: 'config', description: 'Shows the settings in .branchkit.toml: the main branch and the branches never to delete.', linkLabel: '', link: NO_LINK }
           ]
         }, { variant: { tone: 'muted', layout: 'four-columns' } }),
-        b.place('content.steps', {
-          eyebrow: 'Getting started',
-          heading: 'From install to your first tidy',
-          lead: '',
-          steps: [
-            { icon: 'download', title: 'Install', description: 'With npm, pnpm or Homebrew. It is one file with no dependencies.' },
-            { icon: 'list', title: 'Run status', description: 'In any repository. Merged branches show 0 ahead.' },
-            { icon: 'circle-check', title: 'Preview, then tidy', description: 'Read the dry run, then run tidy without the flag.' }
-          ],
-          actionLabel: 'Getting started',
-          actionLink: pageLink('getting-started')
-        }),
         inSection(b, [b.place('block.facts', { heading: 'What it runs on', items: [
           { label: 'git', value: REQUIRES.git, link: NO_LINK },
           { label: 'Systems', value: REQUIRES.systems, link: NO_LINK },
@@ -126,81 +114,105 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
           heading: 'Read on',
           lead: '',
           items: [
+            { pageLink: pageLink('getting-started'), title: 'Getting started', description: 'Install it, run status, then preview a tidy before you run one.', image: { assetId: null, alt: '' }, group: '' },
             { pageLink: pageLink('docs'), title: 'Documentation', description: 'Short guides: protect branches, read the status table, run it in CI.', image: { assetId: null, alt: '' }, group: '' },
             { pageLink: pageLink('changelog'), title: 'Changelog', description: 'Every release, newest first, with what was added and fixed.', image: { assetId: null, alt: '' }, group: '' },
             { pageLink: pageLink('community'), title: 'Community', description: 'Ask a question, report a bug or send a change.', image: { assetId: null, alt: '' }, group: '' }
           ]
-        }, muted)
+        }, { variant: { layout: 'rows', tone: 'muted' } })
       ]),
       kitPage({ key: 'features', title: 'Features', route: '/features/', description: 'What {siteName} does: status, graph, tidy and config.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Features', heading: 'Four commands', lead: 'Each prints plain text you can read, pipe or check in a script. The output here is a sample.' }, onStage),
         b.place('features.alternating', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
+          eyebrow: 'Features',
+          heading: 'Four commands',
+          headingLevel: 'h1',
+          lead: 'Read the output, pipe it or check it in a script. The output here is a sample.',
           items: [
             { eyebrow: STATUS.command, title: 'Each branch at a glance', text: 'A verdict, then one row for each branch other than main: commits main lacks (ahead), commits it lacks (behind) and its checks. 0 ahead means merged.', code: session(STATUS.command, statusText(false)), image: { assetId: null, alt: '' }, side: 'end', linkLabel: 'Read the guides', link: pageLink('docs') },
-            { eyebrow: GRAPH.command, title: 'See how branches meet', text: 'Commits and branch names in plain text, readable in a terminal or a log file. A long run of commits folds into one line.', code: session(GRAPH.command, graphText()), image: { assetId: null, alt: '' }, side: 'start', linkLabel: '', link: NO_LINK },
+            { eyebrow: GRAPH.command, title: 'See how branches meet', text: 'Commits and branch names, readable in a terminal or a log file. A long run of commits folds into one line.', code: session(GRAPH.command, graphText()), image: { assetId: null, alt: '' }, side: 'start', linkLabel: '', link: NO_LINK },
             { eyebrow: TIDY.command, title: 'Delete what is merged, nothing else', text: 'A dry run names each branch tidy would delete, and each protected branch it keeps. Run it again without the flag to delete them. A branch with commits main lacks is never touched.', code: [session(DRY_RUN.command, dryRunText()), session(TIDY.command, tidyText())].join('\n\n'), image: { assetId: null, alt: '' }, side: 'end', linkLabel: '', link: NO_LINK },
-            { eyebrow: 'branchkit config', title: 'One small file', text: 'Name your main branch and the branches tidy must never delete in .branchkit.toml. Config prints the settings in effect and where they came from.', code: [`# .branchkit.toml\n${CONFIG}`, session('branchkit config', configText())].join('\n\n'), image: { assetId: null, alt: '' }, side: 'start', linkLabel: 'Read the guides', link: pageLink('docs') }
+            { eyebrow: 'branchkit config', title: 'One settings file', text: 'Name your main branch and the branches tidy must never delete in .branchkit.toml. Config prints the settings in effect and where they came from.', code: [`# .branchkit.toml\n${CONFIG}`, session('branchkit config', configText())].join('\n\n'), image: { assetId: null, alt: '' }, side: 'start', linkLabel: 'Read the guides', link: pageLink('docs') }
           ]
         }),
         b.place('cta.banner', { eyebrow: '', heading: 'Try it on a repository', lead: 'Install it and run status. Nothing changes until you tidy.', primaryLabel: 'Get started', primaryLink: pageLink('getting-started'), secondaryLabel: '' }, { ...stage, overrides: { root: { base: { paddingBlockStart: tok('space.2xs') } } } })
       ]),
       kitPage({ key: 'getting-started', title: 'Getting started', route: '/getting-started/', description: 'Install {siteName} and run your first command.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Getting started', heading: 'From install to your first tidy', lead: 'Three steps. You need git and a repository. The commands and output on this page are examples.' }, onStage),
-        b.place('layout.section', {}, { variant: { tone: 'default', width: 'reading', spacing: 'compact' }, slots: { content: [
-          b.place('block.facts', { heading: 'Before you start', headingLevel: 'h2', items: [
-            { label: 'git', value: REQUIRES.git, link: NO_LINK },
-            { label: 'Systems', value: REQUIRES.systems, link: NO_LINK },
-            { label: 'Installed size', value: 'One file, no dependencies', link: NO_LINK }
-          ] }, { variant: { layout: 'grid' } }),
-          b.el('steps', 'ol', { name: 'Steps', styles: { base: { layout: 'stack', gap: tok('space.3xl'), marginBlockStart: tok('space.2xl') } } }, [
-            gettingStartedStep(b, 1, 'Install it', 'Pick your package manager. These are example commands for a sample tool: on your own site, put your tool’s here.', ...COMMANDS.map((c) => b.place('code.block', { title: c.label, language: '', code: c.command, showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: true, caption: '' }))),
-            gettingStartedStep(b, 2, 'See your branches', 'Run status in any repository. Each row is a branch, with how far it is ahead of and behind main, and its checks. A branch 0 ahead is merged.',
-              b.place('code.block', { title: 'Terminal', language: 'bash', code: ['cd my-app', STATUS.command].join('\n'), showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '' }),
-              b.place('code.block', { title: 'What it prints', language: '', code: statusText(false).join('\n'), showCopy: false, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: 'A sample. fix/login-typo and chore/bump-deps are merged; release/2.4 is merged but protected.' })),
-            gettingStartedStep(b, 3, 'Preview, then tidy', 'A dry run names what tidy would delete and changes nothing. Read it, then tidy for real. Protected branches are never touched.',
-              b.place('code.block', { title: 'Preview', language: 'bash', code: DRY_RUN.command, showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '' }),
-              b.place('code.block', { title: 'What it prints', language: '', code: dryRunText().join('\n'), showCopy: false, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '' }),
-              b.place('code.block', { title: 'Then tidy', language: 'bash', code: TIDY.command, showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '' }),
-              b.place('code.block', { title: 'What it prints', language: '', code: tidyText().join('\n'), showCopy: false, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '' }))
-          ])
-        ] } }),
+        // What you need stays in view at the start while the steps go by beside it.
+        b.place('layout.split', {}, {
+          variant: { sticky: 'pin-primary' },
+          overrides: { container: { base: { 'var:primaryShare': 5 } } },
+          slots: {
+            primary: [
+              b.text('start-eyebrow', 'p', 'Getting started', { name: 'Eyebrow', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
+              b.text('start-title', 'h1', 'From install to your first tidy', { name: 'Title', styles: { textStyle: tok('text.h1') } }),
+              b.text('start-lead', 'p', 'Three steps. You need git and a repository. The commands and output on this page are examples.', { name: 'Lead', styles: { textStyle: tok('text.lead'), color: tok('color.muted'), marginBlockEnd: tok('space.lg') } }),
+              b.place('block.facts', { heading: 'Requirements', headingLevel: 'h2', items: [
+                { label: 'git', value: REQUIRES.git, link: NO_LINK },
+                { label: 'Systems', value: REQUIRES.systems, link: NO_LINK },
+                { label: 'Installed size', value: 'One file, no dependencies', link: NO_LINK }
+              ] }, { variant: { layout: 'stacked' } })
+            ],
+            secondary: [
+                b.el('steps', 'ol', { name: 'Steps', styles: { base: { layout: 'stack', gap: tok('space.3xl') } } }, [
+                  gettingStartedStep(b, 1, 'Install it', 'Pick your package manager. These are example commands for a sample tool: on your own site, put your tool’s here.', ...COMMANDS.map((c) => b.place('code.block', { title: c.label, language: '', code: c.command, showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: true, caption: '' }))),
+                  gettingStartedStep(b, 2, 'See your branches', 'Run status in any repository. Each row is a branch, with how far it is ahead of and behind main, and its checks. A branch 0 ahead is merged.',
+                    b.place('code.block', { title: 'Terminal', language: 'bash', code: ['cd my-app', STATUS.command].join('\n'), output: statusText(false).join('\n'), showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: 'A sample. fix/login-typo and chore/bump-deps are merged; release/2.4 is merged but protected.' })),
+                  gettingStartedStep(b, 3, 'Preview, then tidy', 'A dry run names what tidy would delete and changes nothing. Read it, then tidy for real. Protected branches are never touched.',
+                    b.place('code.block', { title: 'Preview', language: 'bash', code: DRY_RUN.command, output: dryRunText().join('\n'), showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '' }),
+                    b.place('code.block', { title: 'Then tidy', language: 'bash', code: TIDY.command, output: tidyText().join('\n'), showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '' }))
+                ])
+            ]
+          }
+        }),
         b.place('cta.banner', { eyebrow: '', heading: 'Next: the guides', lead: 'Protect branches, read the status table and run it in CI.', primaryLabel: 'Documentation', primaryLink: pageLink('docs'), secondaryLabel: '' }, stage)
       ]),
       kitPage({ key: 'docs', title: 'Documentation', route: '/docs/', description: 'Guides for {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Documentation', heading: 'Guides', lead: 'Protect branches, read the status table, and run it in continuous integration.' }, onStage),
-        b.place('blog.posts', { collection: GUIDES, heading: '', eyebrow: '', count: 12, showDate: false, showAuthor: false, readMoreLabel: 'Read the guide' }, { variant: { layout: 'text' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } }),
-        inSection(b, [b.place('code.block', { title: 'Example: every command’s options', language: 'bash', code: 'branchkit --help', showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: 'Each command lists its own, as in branchkit tidy --help. These are example commands for a sample tool.' })], 'muted', 'reading')
+        // The guides beside the command they are about and what it prints, so the page shows the tool and not only a list.
+        b.place('layout.split', {}, {
+          variant: { sticky: 'pin-secondary' },
+          overrides: { container: { base: { 'var:primaryShare': 6 } } },
+          slots: {
+            primary: [
+              b.text('docs-eyebrow', 'p', 'Documentation', { name: 'Eyebrow', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
+              b.text('docs-title', 'h1', 'Guides', { name: 'Title', styles: { textStyle: tok('text.display') } }),
+              b.text('docs-lead', 'p', 'Protect branches, read the status table, and run it in continuous integration.', { name: 'Lead', styles: { textStyle: tok('text.lead'), color: tok('color.muted'), marginBlockEnd: tok('space.lg') } }),
+              b.place('blog.posts', { collection: GUIDES, heading: '', eyebrow: '', count: 12, showDate: false, showAuthor: false, readMoreLabel: 'Read the guide' }, { variant: { layout: 'text' }, overrides: { root: { base: { paddingBlock: 0 } }, list: { base: { maxWidth: '34rem' } } } })
+            ],
+            secondary: [
+              b.place('code.block', { title: 'Run in any repository', language: 'bash', code: STATUS.command, output: statusText(false).join('\n'), showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: 'A sample. 0 ahead means merged.' }),
+              b.place('code.block', { title: '.branchkit.toml', language: 'toml', code: CONFIG, showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: 'The main branch, and the ones tidy must never delete.' }),
+              b.place('code.block', { title: 'Every command’s options', language: 'bash', code: 'branchkit --help', showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: 'Example commands for a sample tool.' })
+            ]
+          }
+        })
       ]),
       kitPage({ key: 'changelog', title: 'Changelog', route: '/changelog/', description: 'Release notes for {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Changelog', heading: 'What changed, and when', lead: 'Every release, newest first.' }, onStage),
-        b.place('blog.posts', { collection: RELEASES, heading: '', count: 20, showAuthor: false, readMoreLabel: 'Read the notes' }, { variant: { layout: 'text' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } })
+        b.place('blog.featured', { collection: RELEASES, eyebrow: '', heading: 'Changelog', headingLevel: 'h1', lead: 'The latest release. Earlier ones follow, newest first.' }, onStage),
+        b.place('blog.posts', { collection: RELEASES, heading: 'Earlier releases', count: 20, skipNewest: true, showAuthor: false, readMoreLabel: 'Read the notes' }, { variant: { layout: 'text' } })
       ]),
       kitPage({ key: 'community', title: 'Community', route: '/community/', description: 'Where to ask questions and contribute to {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Community', heading: 'Ask, report, contribute', lead: 'Where to go depends on what you need.' }, onStage),
         b.place('content.pages', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
+          eyebrow: 'Community',
+          heading: 'Ask, report, contribute',
+          headingLevel: 'h1',
+          lead: 'Where to go depends on what you need.',
           items: [
             { pageLink: { type: 'url', target: 'https://example.com/branchkit/discussions' }, title: 'Ask a question', description: 'How-to questions and ideas go in Discussions, answered in public so the next person finds them too.', image: { assetId: null, alt: '' }, group: '' },
-            { pageLink: { type: 'url', target: 'https://example.com/branchkit/issues' }, title: 'Report a bug', description: 'Say what you ran, what you expected and what happened, with the output of branchkit --version and git --version.', image: { assetId: null, alt: '' }, group: '' },
-            { pageLink: { type: 'url', target: 'https://example.com/branchkit/contributing' }, title: 'Contribute', description: 'How to set up the project, run its tests and send a change. Small fixes are welcome without asking first.', image: { assetId: null, alt: '' }, group: '' }
+            { pageLink: { type: 'url', target: 'https://example.com/branchkit/issues' }, title: 'Report a bug', description: 'Say what you ran, what you expected and what happened, with the output of branchkit -\u2060-\u2060version and git -\u2060-\u2060version.', image: { assetId: null, alt: '' }, group: '' },
+            { pageLink: { type: 'url', target: 'https://example.com/branchkit/contributing' }, title: 'Contribute', description: 'How to set up the project, run its tests and send a change. Send a fix without asking; ask about a new command.', image: { assetId: null, alt: '' }, group: '' }
           ]
-        }),
+        }, { variant: { layout: 'rows' } }),
         inSection(b, [b.place('block.callout', { icon: 'users', heading: 'Be kind', headingLevel: 'h2', text: 'Assume good intent, stay on the subject and be patient with people who are new to git. The code of conduct applies everywhere the project talks.', actionLabel: 'Read the code of conduct', actionLink: { type: 'url', target: 'https://example.com/branchkit/code-of-conduct' } }, muted)], 'default')
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the makers of {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Write to the maintainers', lead: 'For anything that does not belong in public.' }, onStage),
-        b.place('contact.details', { eyebrow: '', heading: 'Ways to reach us', items: [
+        b.place('contact.details', { eyebrow: 'Contact', heading: 'Write to the maintainers', headingLevel: 'h1', items: [
           { icon: 'mail', label: 'Maintainers', value: 'maintainers@branchkit.example', link: { type: 'email', target: 'maintainers@branchkit.example' } },
           { icon: 'shield-check', label: 'Security reports', value: 'security@branchkit.example', link: { type: 'email', target: 'security@branchkit.example' } }
-        ], lead: 'Report a security problem to its own address, never in a public issue. Everything else private goes to the maintainers.', actionLabel: '', actionLink: NO_LINK }),
+        ], lead: 'Report a security problem to its own address, never in a public issue. Everything else private goes to the maintainers.', actionLabel: '', actionLink: NO_LINK }, { variant: { layout: 'directory' } }),
         contactForm(b, {
           heading: 'Send the maintainers a message',
           lead: 'Questions and bugs belong in Discussions and the issue tracker, where others can find the answer. Use this for anything that should stay private.',
+          instead: 'maintainers@branchkit.example',
           topics: [['Using it at work', 'work'], ['Talks, articles or interviews', 'press']],
           message: 'What would you like to ask?'
         })
