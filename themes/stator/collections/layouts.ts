@@ -3,9 +3,11 @@
  * collection starts with a clean page the author then edits like any page:
  *
  * - `article`: a dated piece in one reading column (what a new blog starts with);
- * - `detail`: a product page for a feature, a use case or a guide: a muted header band that says, before the text,
- *   where it is available and what it needs (the entry's `availability` and `requires` fields, when it has them), the
- *   picture in an interface frame and the text in one reading column;
+ * - `detail`: a product page, such as a use case or a workflow: a muted header band, the picture in an interface frame
+ *   and the text in one reading column;
+ * - `feature` and `guide`: the same page with one fact before the text, for a collection that has the field: where the
+ *   feature is available (`availability`), or what the guide needs (`requires`). A layout shows only fields its
+ *   collection has, since the Builder reports any other as a problem;
  * - `release`: a release note, with the kind of change in mono over a title that names the version, then the date and version;
  * - `example`: a hand-written example, labelled as static and with where it comes from before its text, undated.
  *
@@ -95,20 +97,33 @@ export const ARTICLE_LAYOUT = collectionLayout(
   ]
 );
 
+/** A product page: the band, with the one fact the collection's entries carry (when they carry one) before the reading
+ * time, then the picture in its frame, the text and the next entry. */
+const productPage = (id: string, name: string, fact?: { field: string; name: string }) => (b: ContentBuilder) => [
+  b.el(id, 'article', { name }, [
+    band(b, { $entry: 'categories' }, [
+      ...(fact ? [b.text(fact.field, 'span', { $entry: `field.${fact.field}` }, { name: fact.name, when: { $entry: `field.${fact.field}` } })] : []),
+      b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })
+    ]),
+    figure(b, false, WIDE_ON_PHONE),
+    content(b, [body(b), tags(b)]),
+    more(b)
+  ])
+];
+
 export const DETAIL_LAYOUT = collectionLayout(
-  { id: 'detail', name: 'Product detail', description: 'A feature, use case or guide page: a muted header band with the title and lead, the picture in an interface frame, the text in one reading column and links to the next and previous entries.', tags: ['feature', 'use case', 'guide', 'documentation', 'product'], target: 'entry' },
-  (b) => [
-    b.el('detail', 'article', { name: 'Detail' }, [
-      band(b, { $entry: 'categories' }, [
-        b.text('availability', 'span', { $entry: 'field.availability' }, { name: 'Where it is available', when: { $entry: 'field.availability' } }),
-        b.text('requires', 'span', { $entry: 'field.requires' }, { name: 'What it needs', when: { $entry: 'field.requires' } }),
-        b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })
-      ]),
-      figure(b, false, WIDE_ON_PHONE),
-      content(b, [body(b), tags(b)]),
-      more(b)
-    ])
-  ]
+  { id: 'detail', name: 'Product detail', description: 'A use case, workflow or other product page: a muted header band with the title and lead, the picture in an interface frame, the text in one reading column and links to the next and previous entries.', tags: ['use case', 'workflow', 'product', 'detail'], target: 'entry' },
+  productPage('detail', 'Detail')
+);
+
+export const FEATURE_LAYOUT = collectionLayout(
+  { id: 'feature', name: 'Feature', description: 'A feature page: a muted header band that says where the feature is available (the Availability field) under the title and lead, the picture in an interface frame, the text in one reading column and links to the next and previous entries.', tags: ['feature', 'product', 'plan', 'availability'], target: 'entry' },
+  productPage('feature', 'Feature', { field: 'availability', name: 'Where it is available' })
+);
+
+export const GUIDE_LAYOUT = collectionLayout(
+  { id: 'guide', name: 'Guide', description: 'A guide: a muted header band that says what the guide needs (the Requires field) under the title and lead, the picture in an interface frame, the text in one reading column and links to the next and previous entries.', tags: ['guide', 'documentation', 'how to', 'tutorial'], target: 'entry' },
+  productPage('guide', 'Guide', { field: 'requires', name: 'What it needs' })
 );
 
 export const RELEASE_LAYOUT = collectionLayout(
@@ -147,4 +162,4 @@ export const EXAMPLE_LAYOUT = collectionLayout(
   ]
 );
 
-export const STATOR_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, DETAIL_LAYOUT, RELEASE_LAYOUT, EXAMPLE_LAYOUT];
+export const STATOR_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, DETAIL_LAYOUT, FEATURE_LAYOUT, GUIDE_LAYOUT, RELEASE_LAYOUT, EXAMPLE_LAYOUT];

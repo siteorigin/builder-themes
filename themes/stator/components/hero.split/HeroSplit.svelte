@@ -280,7 +280,6 @@
 		.hero__content:where(.hero--bare *) {
 			grid-column: 1 / span min(var(--hero-columns), 8);
 			padding: 0;
-			padding-block-end: var(--so-space-section);
 		}
 	}
 
@@ -395,5 +394,14 @@
 			margin: 0;
 			text-align: start;
 		}
+	}
+
+	/* With no buttons beside it, the lead is centred like the heading it stands under. */
+	.hero__lead:where(.hero--layout-above *):where(:last-child) {
+		text-align: center;
+	}
+	/* No picture: the stage ends under the words, so it keeps a full section's room above and below them. */
+	.hero:where(.hero--bare) {
+		padding-block: var(--so-space-section);
 	}
 </style>

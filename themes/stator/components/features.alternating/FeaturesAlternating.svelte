@@ -56,7 +56,7 @@
 		{#if has(items)}
 			<ul class={['alternating__rows', so_o?.rows]}>
 				{#each items as item (item.id)}
-					<li class={['alternating__row', `alternating__row--side-${item.side === 'start' ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
+					<li class={['alternating__row', `alternating__row--side-${item.side === 'start' ? 'start' : 'end'}`, !has(item.code) && !has(item.image) && !so_editing && 'alternating__row--bare', so_o?.row, so_oi?.[item.id]?.row]}>
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
 							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
 							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
@@ -501,6 +501,32 @@
 	@media (min-width: 768px) {
 		:where(.alternating__field) :global(.alternating__picture--phone) {
 			display: none;
+		}
+	}
+
+	/* No picture: the rows close up into a ruled list, the title on one side and its text on the other. */
+	.alternating__row:where(.alternating__row--bare) {
+		padding-block: var(--so-space-lg) 0;
+		border-block-start: 1px solid var(--alternating-line);
+	}
+	.alternating__rows:where(:has(> .alternating__row--bare)):where(:not(:has(> :not(.alternating__row--bare)))) {
+		row-gap: var(--so-space-xl);
+	}
+	@media (min-width: 768px) {
+		.alternating__copy:where(.alternating__row--bare *) {
+			grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+			align-content: start;
+		}
+		.alternating__title:where(.alternating__row--bare *) {
+			grid-area: 2 / 1 / span 2 / span 2;
+		}
+		.alternating__text:where(.alternating__row--bare *) {
+			grid-area: 2 / 3;
+			margin-block-start: var(--so-space-xs);
+		}
+		:where(.alternating__row--bare) :global(.alternating__link) {
+			grid-area: 3 / 3;
+			margin-block-start: var(--so-space-md);
 		}
 	}
 </style>

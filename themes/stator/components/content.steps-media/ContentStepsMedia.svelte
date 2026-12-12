@@ -474,4 +474,13 @@
 		);
 		}
 	}
+
+	/* Without pictures there is no stage: the steps take its side of the row. */
+	@media (min-width: 1024px) {
+		.tour__steps:where(.tour--layout-stage .tour__layout--bare *) {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			max-width: none;
+		}
+	}
 </style>

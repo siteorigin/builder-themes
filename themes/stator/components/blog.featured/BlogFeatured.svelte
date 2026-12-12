@@ -308,6 +308,7 @@
 		border-color: color-mix(in srgb, currentColor 34%, transparent);
 	}
 	:where(.featured-post--tone-stage .featured-post__card) :global(.featured-post__title) {
+		text-wrap: balance;
 		font-size: var(--so-text-display-size);
 		line-height: var(--so-text-display-line-height);
 		letter-spacing: var(--so-text-display-tracking);

@@ -222,7 +222,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
       {
         key: 'guides',
         settings: { name: 'Guides', singularName: 'Guide', route: '/guide/', kind: 'editorial', pages: { detail: true, archive: false }, fields: { requires: { type: 'string', label: 'Needs', default: '' } }, taxonomies: { categories: { label: 'Topics', terms: { basics: { label: 'Basics' }, automation: { label: 'Automation' } } } } },
-        entryLayout: 'detail',
+        entryLayout: 'guide',
         // Lists show the newest first, so the dates set the reading order: the two basics, then automation.
         entries: [
           { title: 'Protect branches from tidy', terms: { categories: ['basics'] }, publishedAt: '2026-03-13', draft: false, excerpt: 'Name the branches that must never be deleted, with patterns.', values: { requires: 'Version 0.3.0 or newer' }, body: ['Some branches should outlive every tidy: main, release branches, long-running work.', '## Name them', 'List them under `protect` in `.branchkit.toml`. Patterns with `*` match any ending.', '```toml\nprotect = ["main", "release/*"]\n```', '## Check it', 'Run `branchkit tidy --dry-run` (version 0.3.0 or newer). A protected branch is listed as kept, never as deleted:', '```text\n' + dryRunText().join('\n') + '\n```'].join('\n\n') },

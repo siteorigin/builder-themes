@@ -47,6 +47,7 @@
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
 		(has(image) || so_editing) && variant_tone !== 'stage' && 'hero--ends-on-stage',
+		!(has(image) || so_editing) && 'hero--bare',
 		so_o?.root,
 		className
 	]}
@@ -425,5 +426,10 @@
 		:where(.hero__frame) :global(.hero__media--phone) {
 			display: none;
 		}
+	}
+
+	/* No picture: nothing descends from the stage, so the words keep a full section's room above and below. */
+	.hero:where(.hero--bare) {
+		padding-block: var(--so-space-section);
 	}
 </style>

@@ -40,6 +40,9 @@
 	let chosen = $state(null);
 	const open = $derived(activeItem(tabs, chosen, 0));
 
+	/** Whether the open tab has a picture: without one the stage has nothing to stand on its edge, and carries it all. */
+	const pictured = $derived(has((tabs ?? []).find((tab) => tab.id === open)?.image));
+
 	const tabId = (tab) => `${uid}-tab-${itemKey(tab.id)}`;
 	const panelId = (tab) => `${uid}-panel-${itemKey(tab.id)}`;
 	const nameId = (tab) => `${uid}-name-${itemKey(tab.id)}`;
@@ -59,7 +62,7 @@
 	}
 </script>
 
-<section class={['tabs', 'so-section', `tabs--tone-${variant_tone}`, `tabs--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['tabs', 'so-section', `tabs--tone-${variant_tone}`, `tabs--layout-${variant_layout}`, !pictured && 'tabs--bare', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['tabs__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['tabs__intro', so_o?.intro]}>
@@ -533,13 +536,13 @@
 	}
 	/* On the stage the wide picture comes down off it: the colour stops behind the picture and the caption reads on the
 	   page. */
-	.tabs:where(.tabs--layout-wide.tabs--tone-stage) {
+	.tabs:where(.tabs--layout-wide.tabs--tone-stage:not(.tabs--bare)) {
 		position: relative;
 		isolation: isolate;
 		padding-block-end: var(--so-space-2xl);
 		background: var(--so-color-background);
 	}
-	.tabs:where(.tabs--layout-wide.tabs--tone-stage)::before {
+	.tabs:where(.tabs--layout-wide.tabs--tone-stage:not(.tabs--bare))::before {
 		content: '';
 		position: absolute;
 		z-index: -1;
@@ -551,7 +554,7 @@
 			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
 		);
 	}
-	.tabs__content:where(.tabs--layout-wide.tabs--tone-stage *) {
+	.tabs__content:where(.tabs--layout-wide.tabs--tone-stage:not(.tabs--bare) *) {
 		--tabs-muted: var(--so-color-muted);
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;

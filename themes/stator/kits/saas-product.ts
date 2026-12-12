@@ -133,7 +133,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           eyebrow: 'Features',
           heading: 'Four parts, one workspace',
           headingLevel: 'h1',
-          lead: 'Plan, track, review and report in one place. Choose a part to see its screen.',
+          lead: 'Plan, track, review and report in one place. Choose a part to see what it does.',
           tabs: [
             { label: 'Board', icon: 'layout-grid', heading: 'Where the week lives', copy: paragraphs('Columns for each stage, cards for each task with its owner and date. A blocked card says who it waits on.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-board-tab'), imagePhone: sampleImage('taskline-board-focus') },
             { label: 'Timeline', icon: 'calendar-days', heading: 'Where the plan lives', copy: paragraphs('Bars for each task across the weeks, with dependencies drawn between them.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-timeline-tab'), imagePhone: sampleImage('taskline-timeline-phone') },
@@ -246,7 +246,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           fields: { availability: { type: 'string', label: 'Available on', default: '' } },
           taxonomies: { categories: { label: 'Parts', terms: { plan: { label: 'Plan' }, track: { label: 'Track' }, review: { label: 'Review' } } } }
         },
-        entryLayout: 'detail',
+        entryLayout: 'feature',
         entries: [
           {
             title: 'A board that stays current',

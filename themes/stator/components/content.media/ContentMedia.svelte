@@ -365,4 +365,31 @@
 			grid-column: 1;
 		}
 	}
+
+	/* No picture: the heading takes one side of the row and what it introduces the other, so no column stands empty. */
+	@media (min-width: 768px) {
+		.media__content:where(.media--bare *) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-rows: auto auto auto 1fr;
+			column-gap: var(--so-space-2xl);
+			align-content: start;
+		}
+		.media__eyebrow:where(.media--bare *) {
+			grid-area: 1 / 1;
+		}
+		.media__heading:where(.media--bare *) {
+			grid-area: 2 / 1 / span 3;
+		}
+		:where(.media--bare) :global(.media__body) {
+			grid-area: 2 / 2;
+			margin-block-start: 0;
+		}
+		.media__points:where(.media--bare *) {
+			grid-area: 3 / 2;
+		}
+		.media__actions:where(.media--bare *) {
+			grid-area: 4 / 2;
+			align-self: start;
+		}
+	}
 </style>

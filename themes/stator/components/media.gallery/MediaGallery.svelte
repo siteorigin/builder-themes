@@ -41,8 +41,9 @@
 	const anyShown = $derived(!!so_editing || (images ?? []).some((item) => has(item.image)));
 </script>
 
-<!-- With no picture to show and nothing above them, the section leaves the page rather than stand as an empty band. -->
-{#if hasIntro || (has(images) && anyShown)}
+<!-- With no picture to show the section leaves the page, rather than stand as a heading over nothing; only a gallery
+     whose heading is the page's title stays, as that title. -->
+{#if (hasIntro && (so_editing || headingLevel === 'h1')) || (has(images) && anyShown)}
 <section
 	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--shape-${variant_shape}`, `gallery--arrangement-${variant_arrangement}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}

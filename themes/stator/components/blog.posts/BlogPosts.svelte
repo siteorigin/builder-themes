@@ -518,4 +518,27 @@
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 	}
+
+	/* In the layouts with a picture at the side, a post without one sets its title on one side and its text on the other. */
+	@media (min-width: 768px) {
+		.posts__body:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare *) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			column-gap: var(--so-space-2xl);
+		}
+		.posts__category:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare *) {
+			grid-column: 1 / -1;
+		}
+		:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare) :global(.posts__title) {
+			grid-area: 2 / 1;
+		}
+		.posts__meta:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare *) {
+			grid-area: 3 / 1;
+		}
+		.posts__text:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare *) {
+			grid-area: 2 / 2;
+		}
+		:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare) :global(.posts__more) {
+			grid-area: 3 / 2;
+		}
+	}
 </style>

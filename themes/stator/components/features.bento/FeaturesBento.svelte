@@ -77,7 +77,7 @@
 				{/if}
 			</li>
 			{#each items as item (item.id)}
-				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
+				<li class={['bento__card', !has(item.image) && 'bento__card--bare', so_o?.card, so_oi?.[item.id]?.card]}>
 					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
 						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
@@ -519,6 +519,21 @@
 		}
 		.bento__card:where(.bento--layout-panels *) {
 			padding: var(--so-space-xl) var(--so-space-xl) 0;
+		}
+	}
+
+	/* Panels without a picture close after their words, with the room above them repeated below. */
+	.bento__card:where(.bento--layout-panels .bento__card--bare) {
+		padding-block-end: var(--so-space-xl);
+	}
+	@media (max-width: 767.98px) {
+		.bento__featured:where(.bento--layout-panels .bento__featured--bare) {
+			padding-block-end: var(--so-space-xl);
+		}
+	}
+	@media (min-width: 768px) {
+		.bento__body:where(.bento--layout-panels .bento__featured--bare *) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

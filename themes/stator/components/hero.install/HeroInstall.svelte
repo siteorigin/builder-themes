@@ -58,6 +58,9 @@
 	const several = $derived(shown.length > 1);
 	const hasOutput = $derived(has(output));
 	const hasImage = $derived(has(image));
+	/** Output of several lines is edited in its field, not typed over on the page, where an edit is kept as one line: so it
+	 * is drawn in Edit as visitors see it, its verdict and states marked. */
+	const typed = $derived(!String(output ?? '').includes('\n'));
 	const hasFigure = $derived(hasOutput || hasImage);
 
 	/** The output, each line cut at the words that say a state, so a passing, waiting or failing line can be told apart
@@ -263,7 +266,7 @@
 						<!-- Output reads left to right whatever the page's direction. A line wider than the panel scrolls inside
 						     it, so the panel is focusable and named for the keyboard. -->
 						<div class="install__screen" dir="ltr" role="region" aria-label={has(frameTitle) ? frameTitle : 'Terminal output'} tabindex="0">
-							<pre class="install__pre"><code data-so-text={so_text?.('output')} class={['install__output', so_o?.output]}>{#if so_editing}{output}{:else}{#if verdict < 0}{@render rows(lines)}{:else}<span class="install__result">{@render rows(lines.slice(0, verdict))}{#if verdict}{'\n'}{/if}<span class="install__verdict">{@render parts(halves[0])}</span>{#if halves[1]}<span class="install__aside"><span class="install__dot">{' · '}</span>{@render parts(halves[1])}</span>{/if}{'\n\n'}</span><span class="install__evidence">{@render rows(lines.slice(verdict + 2))}</span>{/if}{/if}</code></pre>
+							<pre class="install__pre"><code data-so-text={typed ? so_text?.('output') : undefined} class={['install__output', so_o?.output]}>{#if so_editing && typed}{output}{:else}{#if verdict < 0}{@render rows(lines)}{:else}<span class="install__result">{@render rows(lines.slice(0, verdict))}{#if verdict}{'\n'}{/if}<span class="install__verdict">{@render parts(halves[0])}</span>{#if halves[1]}<span class="install__aside"><span class="install__dot">{' · '}</span>{@render parts(halves[1])}</span>{/if}{'\n\n'}</span><span class="install__evidence">{@render rows(lines.slice(verdict + 2))}</span>{/if}{/if}</code></pre>
 						</div>
 					{:else}
 						<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['install__media', so_o?.media]} />
