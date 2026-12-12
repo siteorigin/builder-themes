@@ -1,11 +1,8 @@
 # Component build playbook
 
-The order to make, port or refine one component in, for any theme, so the design review starts
-from a good component instead of spending its rounds on things we already know. `docs/DESIGN.md`
-is the standard; this file is the sequence. It is adapted from PageSugar's
-`reference/pagesugar/catalogue/PLAYBOOK.md` and `AUTHORING.md` beside it, and keeps their
-lessons: each step lists what reviews kept catching when it was skipped.
-`catalogue/port-plan.json` is history: the plan Foundation's first ports were made from.
+Use this sequence to build, port or refine a component before its scored design review. The design standard
+is in `docs/DESIGN.md`. This playbook carries forward what recursive reviews of the early PageSugar component
+catalogue taught us about structure, content and interaction states.
 
 Keep the mission in view the whole way: a person who is not a designer will insert this
 section, type their own copy into it and publish, and their site might be a clinic, a bakery,
@@ -16,43 +13,28 @@ builder's default.
 
 - **Name the theme.** Every component belongs to one theme (`themes/<theme>/components/`), and
   the issue says which. Two themes can each have a `hero.split` of their own design.
-- **One issue per target.** Several references often land on one component (the port plan put
-  five PageSugar footers onto Foundation's `shell.footer`). Work a target as one issue with
-  every source listed, so it gets one design, not five patches.
-- **Branch** from `develop`; open the pull request against `develop`. Do not edit `builder/`
-  (the pinned Builder submodule) or `reference/` (PageSugar, kept as it was).
+- **One issue per target.** Collect the relevant examples in one issue so they inform a coherent design.
+- **Branch** from `develop` and open the pull request against `develop`. Make Builder changes in the Builder
+  repository and update the submodule once they land.
 - **Tooling** is `npm run typecheck`, `npm test` (every theme builds into a release Builder
   loads, and the fixture shares every contract), `npm run build` (releases and
   Insert thumbnails in `dist/`; `-- --only <theme>` for one) and `npm run capture` (design
   review captures, step 10).
 
-## Step 1: Read the reference
+## Step 1: Read the brief and relevant components
 
-When the component ports or draws on a PageSugar component, everything about it is under
-`reference/pagesugar/catalogue/components/<category>/<slug>/` (`reference/pagesugar/README.md`
-maps the rest). A component with no PageSugar reference starts from DESIGN §4's family notes and
-the theme's own sections instead.
+Start with the family notes in DESIGN §4, the theme's brief and the closest sections in the theme. When a
+change draws on an existing component, read its manifest, Svelte source and review fixtures together.
+Review its captures if they are available, especially at a phone width and with its interactive states open.
 
-- `component.json`: the description, props, states, `knownLimitations` and the customisation
-  guide. The props are a list of what a real use needs, not a contract to copy.
-- `source/`: read it for the decisions, not the syntax. Note each structural choice (rail,
-  subgrid, one control row), each state, each RTL and CJK rule, and each comment explaining
-  why. Comments that record an owner override are House taste: carry them over.
-- `preview/fixtures.json` and `preview/Preview.svelte`: the default content, the stress cases
-  and how the preview puts them together. Its Halcyon copy is PageSugar's house product; the
-  target theme has its own house business (DESIGN §3.9), so translate the content, do not copy
-  it. The pictures it shows are in `reference/pagesugar/preview-media/<slug>/`.
-- `usage.md`: what the component deliberately does not do.
-- The thumbnail, `reference/pagesugar/thumbnails/<slug>.webp`, is the reviewed result at
-  1100 px. It is the only capture there is: PageSugar's capture harness stayed behind. Other
-  widths and states are seen once the port exists, with this repository's capture (step 10).
+- In the manifest, look for the author-facing properties, parts, layout options and known limits.
+- In the source, look for the decisions behind the structure, states, text direction and writing-system
+  rules. Carry forward deliberate owner decisions and their reasons.
+- In the fixtures, look for the sample and stress cases. Give the new design content from its own theme
+  and exercise the same kinds of edge cases.
 
-Write down, in the issue, the component's strong move in one sentence and the list of
-techniques it uses. For each technique, find the Builder equivalent now (DESIGN §3.10), or mark
-it as a gap (see "When the editor can't do something").
-
-_Skipped, this cost:_ PageSugar's reviews repeatedly spent their first round on things the
-reference already solved.
+Record the component's strong move in one sentence and list the techniques that create it. Find the Builder
+equivalent for each technique (DESIGN §3.10) and record gaps under “When the editor can't do something”.
 
 ## Step 2: Decide upgrade or new, and the contract
 
@@ -224,14 +206,14 @@ fixes on its FAQ and pricing grid.
    A capture proves the rendering; that the handle appears and writes that style is seen in the
    Builder's canvas. A split (SVELTE.md, "Splits") gets a case at each end of its range, in each
    layout that mirrors it: both parts still read, and their edges still meet the grid's lines.
-4. Then the design review against DESIGN §7, with §2 House taste as constraints, the captures
-   and, for a port, the PageSugar thumbnail as the bar to meet or beat. Re-score the final
+4. Review against DESIGN §7 and §2 House taste. Use the existing captures or reviewed reference when
+   available to judge whether the new rendering carries forward the intended structure. Re-score the final
    round's fixes before ending. `/recursive-design-improvement <theme> --component <componentId>`
    (`.claude/skills/recursive-design-improvement/`) runs this step: it captures the component on its own theme
    and on the other themes' sites (`npm run capture -- --site <theme>`), runs the measurable gates, has Codex
    score each round, and lands one commit.
-5. Pull request into `develop` with the strong move, the before and after captures at 360 and
-   1280 px, the PageSugar sources it draws on, any contract change, and any gap filed.
+5. Open a pull request into `develop` with the strong move, before and after captures at 360 and
+   1280 px, relevant design references, any contract change and any gap filed.
 
 ## When the editor can't do something
 

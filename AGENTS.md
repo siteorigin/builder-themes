@@ -45,12 +45,9 @@ themes, then those in progress. This repository's build, scripts and tests use i
 - When this repository needs something the Builder can't do (an editing capability for Svelte components, a
   pack-format field), the change is made in the Builder through an issue on `siteorigin/builder`, and the submodule is
   moved forward once it lands. Never patch `builder/` in place. `docs/builder-gaps.md` lists what is open.
-- `builder/` is the only submodule. `reference/pagesugar/` holds PageSugar, an earlier catalogue of hand-written
-  Svelte + Tailwind components with a strong design process, as plain files: its component sources, manifests, usage
-  notes and previews, its reviewed thumbnails, and its design, playbook and authoring documents (its `README.md` maps
-  them). It is reading material, never built, shipped or tested (`tests/reference.test.ts`). Its components are the
-  reference for ports: their structure, states, fixtures and polish are carried over into the theme that owns the
-  port, rewritten to this repository's conventions (scoped CSS on theme tokens, no Tailwind).
+- `builder/` is the only submodule. PageSugar was an early reference for component structure. Its reviewed components
+  were developed through recursive design, and the lessons still inform `docs/DESIGN.md`, `docs/PLAYBOOK.md`, and
+  the recursive design improvement workflow. The Builder themes own their component sources, fixtures and previews.
 
 ## Where things live
 
@@ -77,11 +74,9 @@ themes/
   foundation-alt/       the development fixture: Foundation's components with other tokens
 shared/                 build-time helpers shared between themes (never Svelte components)
 scaffold/components/    the plain templates a new theme starts from: Foundation's contracts, rendered plainly
-catalogue/port-plan.json  history: how PageSugar's components were first mapped onto Foundation
 catalogue/featured.json   the designs the theme catalogue leads with, in order
 catalogue/debuts.json     when themes and kits first appeared, for releases the index no longer lists
 catalogue/revoked.json    withdrawn releases
-reference/pagesugar/     PageSugar's catalogue, thumbnails and design docs: reading material, never built
 scripts/                build, capture, showcase, foundations, new-theme, new-component, builder (try and check in the Builder)
 tests/
 docs/
