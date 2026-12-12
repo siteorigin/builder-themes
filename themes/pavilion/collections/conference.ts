@@ -10,7 +10,7 @@
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import { ENTRY_COLUMNS, ENTRY_COLUMNS_PHONE, entryListPanel, OPENING, OPENING_INK, OPENING_LINK, ROW, TAP_TARGET, action, agendaIntro, agendaList, emptyNote, entryBody, entryOpening, entryReturn, linkedTitle, phoneOrder } from './dated';
+import { ENTRY_COLUMNS, ENTRY_COLUMNS_PHONE, entryListPanel, OPENING, OPENING_LINK, ROW, TAP_TARGET, action, agendaIntro, agendaList, emptyNote, entryBody, entryOpening, entryReturn, linkedTitle, phoneOrder } from './dated';
 
 /** Dates and times use tabular numerals (BRIEF.md). */
 const TABULAR = 'font-variant-numeric: tabular-nums';
@@ -203,7 +203,7 @@ const SPEAKER_LAYOUT = collectionLayout(
     kind: 'structured'
   },
   (b) => {
-    const band = b.el('header', 'header', { name: 'Header band', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), ...OPENING, customCss: OPENING_INK } } }, [
+    const band = b.el('header', 'header', { name: 'Header band', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), ...OPENING } } }, [
       // On the page's start edge at the content width, as the session pages and every other detail page are.
       b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ layout: 'row', wrap: true, align: 'center', gap: tok('space.xl'), maxWidth: tok('container.content') }) } }, [
         b.image('portrait', { $entry: 'featuredImage' }, { name: 'Portrait', when: { $entry: 'featuredImage' }, styles: { aspectRatio: '1 / 1', objectFit: 'cover', radius: tok('radius.md'), customCss: 'width: 18rem; max-width: 100%' } }),

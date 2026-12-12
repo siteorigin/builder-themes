@@ -17,22 +17,29 @@ import { ROW, TAP_TARGET, action, agendaIntro, agendaList, agendaPanel, emptyNot
 const EVENTS = { type: 'collection', target: '@collection:events' };
 const GROUPS = { type: 'collection', target: '@collection:groups' };
 
-/** The whole entry page: the opening with its facts and next step, the picture and text, and the neighbouring entries. */
+/** The whole entry page: the opening with its facts and next step, the picture and text, the neighbouring entries, and a closing step. */
 function entryPage(
   b: ContentBuilder,
   opts: Omit<Parameters<typeof entryOpening>[1], 'actions'> & {
     neighbours: { newer: string; older: string; byTime?: boolean };
     actions: (b: ContentBuilder) => string[];
+    /** The closing band: the easiest next step from this kind of page. */
+    next: { eyebrow: string; heading: string; lead: string; label: string; link: unknown };
     details?: Parameters<typeof entryBody>[1];
   }
 ): string[] {
-  const { neighbours, actions, details, ...opening } = opts;
+  const { neighbours, actions, details, next, ...opening } = opts;
   return [
     b.el('article', 'article', { name: 'Article' }, [
       entryOpening(b, { ...opening, actions: actions(b) }),
       entryBody(b, details),
       entryNeighbours(b, neighbours, neighbours.byTime)
-    ])
+    ]),
+    b.place(
+      'cta.banner',
+      { eyebrow: next.eyebrow, heading: next.heading, lead: next.lead, primaryLabel: next.label, primaryLink: next.link, secondaryLabel: '', secondaryLink: { type: 'none', target: '' } },
+      { variant: { layout: 'band' } }
+    )
   ];
 }
 
@@ -49,6 +56,7 @@ export const EVENT_LAYOUT = collectionLayout(
     entryPage(b, {
       // An event's entry date is its day, so its neighbours are the events just before and after it in time.
       neighbours: { newer: 'Later event', older: 'Earlier event', byTime: true },
+      next: { eyebrow: 'Every week', heading: 'Come on a Sunday too', lead: 'The weekly gathering runs from 10:30 to 11:45 am, with tea and coffee afterwards.', label: 'See the gatherings', link: pageLink('gatherings') },
       back: { label: 'All events', link: EVENTS },
       eyebrow: { $entry: 'categories' },
       // A past event says so in words beside its title; its date stays in the facts as it was.
@@ -106,6 +114,7 @@ export const GROUP_LAYOUT = collectionLayout(
   (b) =>
     entryPage(b, {
       neighbours: { newer: 'Another group', older: 'Another group' },
+      next: { eyebrow: 'Find your own', heading: 'See every group', lead: 'Each one says who it is for, when it meets and whether to ask first.', label: 'All groups', link: GROUPS },
       back: { label: 'All groups', link: GROUPS },
       eyebrow: { $entry: 'categories' },
       factsName: 'Group details',
@@ -134,6 +143,7 @@ export const GATHERING_LAYOUT = collectionLayout(
   (b) =>
     entryPage(b, {
       neighbours: { newer: 'Another gathering', older: 'Another gathering' },
+      next: { eyebrow: 'Coming alone?', heading: 'Someone can meet you at the door', lead: 'Tell us which gathering you are coming to, and a welcomer will look out for you.', label: 'Tell us you are coming', link: pageLink('contact') },
       back: { label: 'All gatherings', link: pageLink('gatherings') },
       eyebrow: 'Regular gathering',
       // What decides a visit beside the title; what to expect, access and who to ask under their own heading below.
@@ -217,7 +227,7 @@ export const EVENTS_LAYOUT = collectionLayout(
     return [
       agendaIntro(b, 'Everything coming up, soonest first, at local time where each event is held. Most events need no booking: each one says how to take part.'),
       emptyNote(b, 'none', { collectionId: 'events', where: UPCOMING }, 'Nothing is planned just now. New dates are added here as soon as they are set; ask us if you would like to hear about them.'),
-      agendaList(b, { name: 'Events', ...upcoming }),
+      agendaList(b, { name: 'Events', railWidth: '13rem', picture: true, ...upcoming }),
       recent,
       b.place(
         'cta.banner',
@@ -254,7 +264,8 @@ export const GROUPS_LAYOUT = collectionLayout(
     emptyNote(b, 'none', { collectionId: 'groups' }, 'No groups are listed just now. Ask us about starting one, or about the weekly gathering.'),
     agendaList(b, {
       name: 'Groups',
-      railWidth: '15rem',
+      railWidth: '13rem',
+      picture: true,
       rail: [
         b.text('meets', 'p', { $item: 'field.meets' }, { name: 'When it meets', when: { $item: 'field.meets' }, styles: { base: { fontWeight: 650, color: tok('color.text') }, ...phoneOrder(ROW.date, true) } }),
         b.text('where', 'p', { $item: 'field.place' }, { name: 'Where', when: { $item: 'field.place' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') }, ...phoneOrder(ROW.place, true) } })
@@ -263,7 +274,8 @@ export const GROUPS_LAYOUT = collectionLayout(
         b.text('category', 'p', { $item: 'categories' }, { name: 'Category', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') }, ...phoneOrder(ROW.label, true) } }),
         linkedTitle(b, 'title'),
         b.text('audience', 'p', { $item: 'field.audience' }, { name: 'Who it is for', when: { $item: 'field.audience' }, styles: { base: { textStyle: tok('text.small'), fontWeight: 650, color: tok('color.text') }, ...phoneOrder(ROW.people, true) } }),
-        b.text('summary', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: tok('container.reading') }, ...phoneOrder(ROW.summary, true) } })
+        b.text('summary', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: tok('container.reading') }, ...phoneOrder(ROW.summary, true) } }),
+        b.text('joining', 'p', { $item: 'field.howToJoin' }, { name: 'How to join', when: { $item: 'field.howToJoin' }, styles: { base: { textStyle: tok('text.small'), fontWeight: 650, color: tok('color.text'), maxWidth: tok('container.reading') }, ...phoneOrder(ROW.closing, true) } })
       ]
     }),
     b.place(

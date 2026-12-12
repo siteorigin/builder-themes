@@ -650,5 +650,67 @@
 				}
 			]
 		}
+	},
+	"pictures": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Dig, cook or mend",
+			"headingLevel": "h1",
+			"lead": "Pick a day and turn up.",
+			"items": [
+				{
+					"id": "a",
+					"audience": "",
+					"title": "Dig",
+					"day": "Saturday",
+					"schedule": "10:00 to 13:00",
+					"description": "Sow, weed and pick in the garden.",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "A person planting a raised bed"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "b",
+					"audience": "",
+					"title": "Cook",
+					"day": "Wednesday",
+					"schedule": "12:00 to 14:00",
+					"description": "Make lunch and serve it.",
+					"image": {
+						"assetId": "@media:charity-hero",
+						"alt": "Four people sorting vegetables"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "c",
+					"audience": "",
+					"title": "Mend",
+					"day": "Thursday",
+					"schedule": "18:00 to 20:30",
+					"description": "Fix what people bring in.",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "Hands repairing a toaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "pictures"
+		}
 	}
 }

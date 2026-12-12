@@ -17,7 +17,7 @@ import { tok } from '@catalogue/dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import { OPENING, OPENING_INK, entryNeighbours } from './dated';
+import { OPENING, entryNeighbours } from './dated';
 
 
 /** The reading column every part of an entry's page sits in. */

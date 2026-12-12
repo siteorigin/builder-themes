@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Programme board",
-	"description": "The opening of a page as one joined panel: a title cell with its actions, a photograph, a date cell with the next date or day set large, and up to four facts or routes (when, where, who for). Seven arrangements of the same cells, with or without a picture.",
+	"description": "The opening of a page as one joined panel: a title cell with its actions, a photograph, a date cell with the next date or day set large, and up to four facts or routes (when, where, who for). Eight arrangements of the same cells, with or without a picture.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -682,6 +682,9 @@
 				},
 				"aside": {
 					"label": "Picture to the page’s edge"
+				},
+				"arch": {
+					"label": "Arched picture"
 				}
 			}
 		},

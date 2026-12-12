@@ -6,7 +6,7 @@
 	 * booking, who for). A fact with a link is a route: the whole cell is the way in.
 	 *
 	 * Layout arranges the same cells: the details along the foot with the picture last or first; a tall picture beside the
-	 * title and its ruled details; a wide picture below or above the two; a picture across the whole opening; or a picture that runs to the page's edge beside open details. Size is Home's or an inner page's: smaller type, a shorter board. Tone sets the cells' grounds. With no
+	 * title and its ruled details; a wide picture below or above the two; a picture across the whole opening; a picture that runs to the page's edge beside open details; or a tall picture under an arch. Size is Home's or an inner page's: smaller type, a shorter board. Tone sets the cells' grounds. With no
 	 * picture the title takes the board's width over its details, and with no date and no facts it is a statement.
 	 *
 	 * A phone stacks the cells: the picture as a band on top (below the date in Wide picture below), then the title, the
@@ -1270,5 +1270,174 @@
 	}
 	.hero__fact-value:where(.hero__fact--long *) {
 		overflow-wrap: anywhere;
+	}
+
+	/*
+	 * Arched picture: one ground, and on it a tall picture under a round arch that stands on the opening's foot. The
+	 * title is open on the ground beside it; the date and its facts are one block in the highlight, laid over the
+	 * arch's foot. On a phone the arch heads the page, the block over its foot, then the title.
+	 */
+	.hero:where(.hero--layout-arch) {
+		--hero-title: transparent;
+		--hero-title-ink: currentColor;
+		--hero-title-muted: var(--so-color-on-opening-muted, var(--so-color-muted));
+		--hero-cell: var(--so-color-accent);
+		--hero-cell-ink: var(--so-color-text);
+		--hero-cell-muted: var(--so-color-text);
+		--hero-rule: color-mix(in srgb, var(--so-color-text) 24%, var(--so-color-accent));
+	}
+	.hero:where(.hero--layout-arch:is(.hero--tone-brand, .hero--tone-inverse)) {
+		--hero-title-muted: currentColor;
+	}
+	.hero:where(.hero--layout-arch.hero--tone-brand) {
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+	.hero__board:where(.hero--layout-arch *) {
+		overflow: visible;
+		border-radius: 0;
+	}
+	.hero__content:where(.hero--layout-arch *) {
+		padding: var(--so-space-lg) 0 0;
+	}
+	.hero__details:where(.hero--layout-arch *) {
+		position: relative;
+		z-index: 1;
+		overflow: hidden;
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
+	}
+	.hero__figure:where(.hero--layout-arch *) {
+		border-radius: 50vw 50vw 0 0;
+		object-position: 50% 62%;
+	}
+	@media (max-width: 767.98px) {
+		.hero:where(.hero--layout-arch.hero--pictured) {
+			padding-block-start: var(--so-space-md);
+		}
+		.hero__figure:where(.hero--layout-arch *) {
+			min-height: clamp(16rem, 80vw, 28rem);
+		}
+		.hero__details:where(.hero--layout-arch.hero--pictured *) {
+			display: flex;
+			order: 0;
+			margin-block-start: calc(-1 * var(--so-space-2xl));
+			margin-inline: var(--so-space-sm);
+		}
+		.hero__content:where(.hero--layout-arch.hero--pictured *) {
+			order: 1;
+		}
+		.hero__date:where(.hero--layout-arch *) {
+			padding: var(--so-space-md);
+		}
+		.hero__fact:where(.hero--layout-arch *) {
+			padding: var(--so-space-xs) var(--so-space-md);
+			border-block-start: 1px solid var(--hero-rule);
+		}
+	}
+	@media (min-width: 768px) {
+		.hero:where(.hero--layout-arch.hero--pictured) {
+			padding-block: var(--so-space-xl) 0;
+		}
+		.hero__board:where(.hero--layout-arch.hero--pictured *) {
+			grid-template-columns: calc(100% * var(--hero-split) / 12) minmax(0, 1fr);
+			grid-template-rows: minmax(0, 1fr) auto;
+			min-height: 38rem;
+		}
+		.hero__figure:where(.hero--layout-arch *) {
+			grid-area: 1 / 2 / span 2;
+		}
+		.hero__content:where(.hero--layout-arch.hero--pictured *) {
+			padding-block: 0 var(--so-space-lg);
+			padding-inline: 0 var(--so-space-xl);
+		}
+		.hero__details:where(.hero--layout-arch.hero--pictured *) {
+			grid-area: 2 / 1;
+			flex-flow: row wrap;
+			margin-block-end: var(--so-space-xl);
+			margin-inline-end: calc(-1 * var(--so-space-2xl));
+		}
+		.hero__date:where(.hero--layout-arch *) {
+			flex: 1 0 100%;
+			padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-md);
+		}
+		.hero__fact:where(.hero--layout-arch *) {
+			flex: 1 1 0;
+			padding: var(--so-space-md) var(--so-space-lg);
+			border-block-start: 1px solid var(--hero-rule);
+		}
+		.hero__fact:where(.hero--layout-arch .hero__date + *) {
+			border-inline-start-color: transparent;
+		}
+	}
+	@media (min-width: 1024px) {
+		.hero__board:where(.hero--layout-arch.hero--pictured *) {
+			min-height: 43.5rem;
+		}
+		.hero__day:where(.hero--layout-arch *) {
+			font-size: calc(1.6 * var(--so-text-date-size, var(--so-text-stat-size)));
+		}
+	}
+
+	/*
+	 * Date beside the title with no picture, from desktop: the date leads here too, the larger share from the start
+	 * edge, as large as its cell, with its details in twos under it and the title beside it.
+	 */
+	@media (min-width: 1024px) {
+		.hero__board:where(.hero--layout-stage.hero--type.hero--detailed:has(.hero__date) *) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		}
+		.hero__content:where(.hero--layout-stage.hero--type.hero--detailed:has(.hero__date) *) {
+			grid-area: 1 / 2;
+		}
+		.hero__details:where(.hero--layout-stage.hero--type:has(.hero__date) *) {
+			grid-area: 1 / 1;
+			flex-flow: row wrap;
+			overflow: hidden;
+			border-radius: var(--so-radius-board, var(--so-radius-lg));
+		}
+		.hero__date:where(.hero--layout-stage.hero--type *) {
+			flex: 1 0 100%;
+			padding: var(--so-space-xl);
+		}
+		.hero__day:where(.hero--layout-stage.hero--type *) {
+			font-size: calc(3.5 * var(--so-text-date-size, var(--so-text-stat-size)));
+			line-height: 0.86;
+		}
+		.hero__fact:where(.hero--layout-stage.hero--type:has(.hero__date) *) {
+			flex: 1 0 40%;
+			padding: var(--so-space-md) var(--so-space-xl);
+		}
+		.hero__fact:where(.hero--layout-stage.hero--type .hero__date ~ :nth-child(odd)) {
+			border-inline-start: 1px solid var(--hero-rule);
+		}
+		.hero__fact-value:where(.hero--layout-stage.hero--type *) {
+			font-size: var(--so-text-h3-size);
+		}
+	}
+	/* On a tablet the same date and its details, in twos, run across under the title. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.hero__board:where(.hero--layout-stage.hero--type.hero--detailed:has(.hero__date) *) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.hero__details:where(.hero--layout-stage.hero--type:has(.hero__date) *) {
+			flex-flow: row wrap;
+			overflow: hidden;
+			border-radius: var(--so-radius-board, var(--so-radius-lg));
+		}
+		.hero__date:where(.hero--layout-stage.hero--type *) {
+			flex: 1 0 100%;
+		}
+		.hero__day:where(.hero--layout-stage.hero--type *) {
+			font-size: calc(2.4 * var(--so-text-date-size, var(--so-text-stat-size)));
+			line-height: 0.9;
+		}
+		.hero__fact:where(.hero--layout-stage.hero--type:has(.hero__date) *) {
+			flex: 1 0 40%;
+			border-block-start: 1px solid var(--hero-rule);
+			padding: var(--so-space-md) var(--so-space-lg);
+		}
+		.hero__fact:where(.hero--layout-stage.hero--type .hero__date ~ :nth-child(odd)) {
+			border-inline-start: 1px solid var(--hero-rule);
+		}
 	}
 </style>

@@ -487,8 +487,6 @@
 			</div>
 		{/if}
 		<div class={['so-form__panel', 'so-surface', so_o?.panel]}>
-			<!-- Why the form cannot send yet, said first, so nobody fills it in before reading it. -->
-			{#if !ready}<div class="so-form__messages"><p class="so-form__status so-form__status--setup so-form__setup" role="status">{notice}</p></div>{/if}
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -584,6 +582,8 @@
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 				<!-- While a message sends the button keeps its focus and says so; it cannot send again until the reply. -->
 				<div class="so-form__actions">
+					<!-- Why the form cannot send yet: a quiet line beside the button it has switched off. -->
+					{#if !ready}<p class="so-form__status so-form__status--setup so-form__setup" role="status">{notice}</p>{/if}
 					<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
 						{status === 'sending' ? text().formSending : submitLabel || text().formSubmit}
 					</button>
@@ -1053,18 +1053,13 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-form-muted);
 	}
-	/* Cannot send yet: a ruled note above the first field, at reading size, so it is read before the form is filled in. */
+	/* Cannot send yet: small and quiet after the button, where a visitor looks to send. */
 	.so-form__status:where(.so-form__setup) {
-		margin: 0 0 var(--so-space-lg);
-		padding: var(--so-space-sm) var(--so-space-md);
-		border: 1px solid var(--so-color-border);
-		border-inline-start: 3px solid var(--so-color-brand);
-		border-radius: var(--so-radius-sm);
-		background: var(--so-color-surface-alt);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		color: var(--so-color-text);
+		order: 1;
+		flex: 1 1 14rem;
+		margin: 0;
+		padding: 0;
+		border: 0;
 	}
 	.so-form__status:where(.so-form__status--sent, .so-form__status--error) {
 		font-weight: var(--so-text-eyebrow-weight);
@@ -1176,26 +1171,6 @@
 			grid-template-columns: calc(100% * var(--form-split) / 12) minmax(0, 1fr);
 			column-gap: 0;
 			align-items: stretch;
-		}
-	}
-
-	/* Cannot send yet: the note is the panel's own head, edge to edge on the highlight, so it reads as the form's state
-	   and not as one more field. The other ways to reach you stand beside the form. */
-	.so-form__status:where(.so-form__setup) {
-		margin: calc(-1 * var(--so-space-md)) calc(-1 * var(--so-space-md)) var(--so-space-lg);
-		padding: var(--so-space-md);
-		border: 0;
-		border-radius: calc(var(--so-radius-md) - 1px) calc(var(--so-radius-md) - 1px) 0 0;
-		background: var(--so-color-accent);
-		color: var(--so-color-text);
-	}
-	.so-form__status:where(.so-form--layout-board .so-form__setup) {
-		border-radius: 0;
-	}
-	@media (min-width: 768px) {
-		.so-form__status:where(.so-form__setup) {
-			margin: calc(-1 * var(--so-space-xl)) calc(-1 * var(--so-space-xl)) var(--so-space-xl);
-			padding: var(--so-space-md) var(--so-space-xl);
 		}
 	}
 

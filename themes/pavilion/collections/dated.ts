@@ -29,15 +29,8 @@ export const TAP_TARGET = 'display: inline-flex; align-items: center; min-height
 /** Dates and times line up digit for digit (BRIEF.md). */
 const TABULAR = 'font-variant-numeric: tabular-nums';
 
-/**
- * The opening ground every page of the theme starts on, for an entry's or an index's own first section: its ground and
- * ink, and the ink links and buttons take on it. `PAPER_INK` gives them back the page's own inside a white panel.
- */
+/** The opening ground every page of the theme starts on, for an entry's or an index's own first section. */
 export const OPENING = { background: tok('color.opening'), color: tok('color.on-opening') } as const;
-export const OPENING_INK =
-  '--so-surface-ink: var(--so-color-board-link); --so-surface-ink-text: var(--so-color-opening); --so-surface-ink-secondary: currentColor; --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent)';
-export const PAPER_INK =
-  '--so-surface-ink: var(--so-color-brand); --so-surface-ink-text: var(--so-color-on-brand); --so-surface-ink-secondary: var(--so-color-brand); --so-surface-ink-secondary-edge: color-mix(in srgb, var(--so-color-text) 50%, transparent)';
 /** Labels and links on the opening ground. */
 export const OPENING_LINK = tok('color.board-link');
 
@@ -127,7 +120,7 @@ export function factsList(b: ContentBuilder, key: string, name: string, facts: F
           color: tok('color.text'),
           border: tok('border.default'),
           radius: tok('radius.md'),
-          customCss: `overflow: hidden; margin: 0; ${PAPER_INK}`
+          customCss: 'overflow: hidden; margin: 0'
         }
       }
     },
@@ -207,7 +200,7 @@ export function entryOpening(
   return b.el(
     'opening',
     'header',
-    { name: 'Opening', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), ...OPENING, customCss: OPENING_INK }, phone: { paddingBlock: tok('space.lg') } } },
+    { name: 'Opening', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), ...OPENING }, phone: { paddingBlock: tok('space.lg') } } },
     [
       b.el(
         'opening-grid',
@@ -325,7 +318,7 @@ export function entryListPanel(b: ContentBuilder, opts: { key: string; heading: 
 
 /** The way back to an index, on the opening ground over a placed opening that has no room of its own for it. */
 export function backBar(b: ContentBuilder, label: string, link: unknown): string {
-  return b.el('back-bar', 'div', { name: 'Back to the list', styles: { base: { paddingBlockStart: tok('space.md'), paddingInline: tok('container.gutter'), ...OPENING, customCss: OPENING_INK } } }, [
+  return b.el('back-bar', 'div', { name: 'Back to the list', styles: { base: { paddingBlockStart: tok('space.md'), paddingInline: tok('container.gutter'), ...OPENING } } }, [
     b.el('back-width', 'div', { name: 'Width', styles: { base: { ...CONTENT } } }, [
       b.link('back', link as never, label, 'plain', {
         name: 'Back to the list',
@@ -464,7 +457,7 @@ export function entryReturn(b: ContentBuilder, label: string, title: string, lin
  * order is the theme's card order with the date before it (`ROW`): date, label, title, people, place or length,
  * summary, then any closing line.
  */
-export function agendaList(b: ContentBuilder, opts: { name: string; rail: string[]; entry: string[]; railWidth?: string }): string {
+export function agendaList(b: ContentBuilder, opts: { name: string; rail: string[]; entry: string[]; railWidth?: string; picture?: boolean }): string {
   // Hidden with its padding while the archive lists nothing, so an empty index ends on its empty note, not a bare rule.
   return b.el('list', 'section', { name: `${opts.name} list`, collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.section'), paddingInline: tok('container.gutter') } } }, [
     agendaPanel(b, { ...opts, source: { $archive: true } })
@@ -477,32 +470,33 @@ export function agendaList(b: ContentBuilder, opts: { name: string; rail: string
  * keeps the panel's node IDs apart from the rest of the page's. `empty` is what a query's list says while it finds
  * none: a calm sentence in the muted lead at the reading width, as an index's empty note is, in place of the panel
  * (the panel's hairlines are its border colour showing between rows, so a message inside it would sit on a grey bar).
+ * With `picture`, a row ends on its entry's picture, the row's full height (across its top on a phone), so a category
+ * with one entry is still a full page; an entry with none gives its words the width.
  */
 export function agendaPanel(
   b: ContentBuilder,
-  opts: { name: string; rail: string[]; entry: string[]; railWidth?: string; source: unknown; empty?: string; prefix?: string }
+  opts: { name: string; rail: string[]; entry: string[]; railWidth?: string; source: unknown; empty?: string; prefix?: string; picture?: boolean }
 ): string {
   const p = opts.prefix ?? '';
-  const row = b.el(
-    `${p}row`,
-    'li',
-    {
-      name: 'Entry',
-      styles: {
-        base: {
-          paddingBlock: tok('space.lg'),
-          paddingInline: tok('space.lg'),
-          background: tok('color.surface'),
-          customCss: `display: grid; grid-template-columns: ${opts.railWidth ?? '18.5rem'} minmax(0, 1fr); column-gap: var(--so-space-xl); row-gap: var(--so-space-xs); align-items: start`
-        },
-        phone: { paddingBlock: tok('space.md'), paddingInline: tok('space.md'), customCss: 'display: flex; flex-flow: row wrap; column-gap: var(--so-space-md); row-gap: var(--so-space-xs)' }
-      }
+  const picture = opts.picture;
+  const rail = b.el(`${p}rail`, 'div', { name: 'When and where', styles: { base: { layout: 'stack', gap: tok('space.2xs'), customCss: TABULAR }, phone: { customCss: 'display: contents' } } }, opts.rail);
+  const what = b.el(`${p}entry`, 'div', { name: 'What', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'min-width: 0' }, phone: { customCss: 'display: contents' } } }, opts.entry);
+  const wordsStyle = {
+    base: {
+      paddingBlock: tok(picture ? 'space.xl' : 'space.lg'),
+      paddingInline: tok(picture ? 'space.xl' : 'space.lg'),
+      customCss: `${picture ? 'flex: 1 1 0; min-width: 0; align-content: center; ' : ''}display: grid; grid-template-columns: ${opts.railWidth ?? '18.5rem'} minmax(0, 1fr); column-gap: var(--so-space-xl); row-gap: var(--so-space-xs); align-items: start`
     },
-    [
-      b.el(`${p}rail`, 'div', { name: 'When and where', styles: { base: { layout: 'stack', gap: tok('space.2xs'), customCss: TABULAR }, phone: { customCss: 'display: contents' } } }, opts.rail),
-      b.el(`${p}entry`, 'div', { name: 'What', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'min-width: 0' }, phone: { customCss: 'display: contents' } } }, opts.entry)
-    ]
-  );
+    // Beside a picture a tablet has no room for two columns of words: the date and place stand over the entry.
+    ...(picture ? { tablet: { paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), customCss: 'display: flex; flex-direction: column; justify-content: center; row-gap: var(--so-space-sm)' } } : {}),
+    phone: { paddingBlock: tok('space.md'), paddingInline: tok('space.md'), customCss: 'display: flex; flex-flow: row wrap; column-gap: var(--so-space-md); row-gap: var(--so-space-xs)' }
+  };
+  const row = picture
+    ? b.el(`${p}row`, 'li', { name: 'Entry', styles: { base: { background: tok('color.surface'), customCss: 'display: flex; align-items: stretch' }, phone: { customCss: 'flex-direction: column' } } }, [
+        b.el(`${p}words`, 'div', { name: 'Words', styles: wordsStyle }, [rail, what]),
+        b.image(`${p}picture`, { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { objectFit: 'cover', customCss: 'flex: 0 0 32%; width: 32%; min-height: 17rem; height: auto' }, phone: { aspectRatio: '16/9', customCss: 'flex: none; order: -1; width: 100%; min-height: 0; height: auto' } } })
+      ])
+    : b.el(`${p}row`, 'li', { name: 'Entry', styles: { base: { background: tok('color.surface'), ...wordsStyle.base }, phone: wordsStyle.phone } }, [rail, what]);
   const loop = b.repeat(`${p}rows`, 'unused', [row], { name: `${opts.name} on this page` });
   const source = opts.source as Record<string, unknown>;
   (b.nodes[loop] as unknown as { list: unknown }).list = source;
@@ -545,7 +539,7 @@ export function agendaPanel(
  * of introduction and, optionally, routes, on the same ground. What follows brings its own room above it.
  */
 export function agendaIntro(b: ContentBuilder, text: string, routes: string[] = []): string {
-  return b.el('intro', 'div', { name: 'Introduction', styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter'), ...OPENING, customCss: OPENING_INK }, phone: { paddingBlockEnd: tok('space.lg') } } }, [
+  return b.el('intro', 'div', { name: 'Introduction', styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter'), ...OPENING }, phone: { paddingBlockEnd: tok('space.lg') } } }, [
     b.el('intro-width', 'div', { name: 'Introduction width', styles: { base: { ...CONTENT, layout: 'stack', gap: tok('space.md') } } }, [
       b.text('intro-lead', 'p', text, { name: 'Introduction', styles: { textStyle: tok('text.lead'), color: tok('color.on-opening-muted'), maxWidth: tok('container.reading') } }),
       ...routes

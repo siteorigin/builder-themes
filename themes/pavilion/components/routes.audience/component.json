@@ -2,7 +2,7 @@
 	"componentId": "routes.audience",
 	"contractVersion": 1,
 	"name": "Audience routes",
-	"description": "Two to four routes for different visitors (families, volunteers, supporters), set in one ruled panel: a label for who it is for, a title, one sentence and an arrow. Each route is a single link. The Week layout lists up to seven regular routes as a timetable, each row led by its day and time.",
+	"description": "Two to four routes for different visitors (families, volunteers, supporters), set in one ruled panel: a label for who it is for, a title, one sentence and an arrow. Each route is a single link. The Week layout lists up to seven regular routes as a timetable, each row led by its day and time. The Pictures layout gives each route a tall photograph over its title set large, the three joined edge to edge.",
 	"category": "content",
 	"tags": [
 		"routes",
@@ -113,6 +113,15 @@
 					"multiline": true,
 					"sampleDefault": true
 				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Shown by the Pictures layout, over the route's words."
+				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
@@ -176,7 +185,8 @@
 		"items.schedule",
 		"items.joining",
 		"items.description",
-		"items.linkLabel"
+		"items.linkLabel",
+		"items.image"
 	],
 	"outline": {
 		"root": {
@@ -438,6 +448,15 @@
 				"color"
 			],
 			"list": "items"
+		},
+		"routeImage": {
+			"nodeId": "routeImage",
+			"label": "Picture",
+			"styleControls": [
+				"objectFit",
+				"objectPosition"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -473,6 +492,9 @@
 				},
 				"week": {
 					"label": "Week"
+				},
+				"pictures": {
+					"label": "Pictures"
 				}
 			}
 		}

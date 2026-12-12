@@ -535,5 +535,79 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"opening-arch": {
+		"props": {
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"image": {
+				"assetId": "@media:community-faith-pair",
+				"alt": "Two neighbours laughing over a mug of tea"
+			},
+			"facts": [
+				{
+					"id": "a",
+					"label": "Where",
+					"value": "Cedar Hall"
+				},
+				{
+					"id": "b",
+					"label": "Booking",
+					"value": "Not needed"
+				}
+			],
+			"dateDay": "Sunday",
+			"dateLabel": "Every week",
+			"dateTime": "10:30 to 11:45 am"
+		},
+		"variants": {
+			"layout": "arch",
+			"tone": "brand"
+		}
+	},
+	"opening-arch-no-picture": {
+		"props": {
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"facts": [
+				{
+					"id": "a",
+					"label": "Where",
+					"value": "Cedar Hall"
+				},
+				{
+					"id": "b",
+					"label": "Booking",
+					"value": "Not needed"
+				}
+			],
+			"dateDay": "Sunday",
+			"dateLabel": "Every week",
+			"dateTime": "10:30 to 11:45 am"
+		},
+		"variants": {
+			"layout": "arch",
+			"tone": "brand"
+		}
 	}
 }

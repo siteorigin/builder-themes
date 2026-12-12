@@ -166,6 +166,8 @@ address, cite { font-style: normal; }
 /* Dark and brand sections set the colours drawn on them (--so-surface-ink and its pair); elsewhere the theme's own apply. */
 ${SURFACES}
 :focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; border-radius: 4px; }
+/* A text link a collection page sets straight on its ground (the opening's included) is ringed in its own ink, which reads on it. */
+:is(.so-link, .so-plain-link):where([class*='so-n-']):focus-visible { outline-color: currentColor; }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 22%, transparent); }
 
 /* Moved up by its own height, so it stays out of sight at any text size until it is focused. */

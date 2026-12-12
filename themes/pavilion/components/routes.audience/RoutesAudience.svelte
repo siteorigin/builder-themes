@@ -9,8 +9,13 @@
 	 * The Week layout is a timetable of regular routes (a weekly gathering, the groups that meet midweek): each row
 	 * leads with its day and time on a rail down the start edge, so the week reads down one column, then who it is for,
 	 * the title, the sentence and how to join. On a phone the day and time are the row's first line.
+	 *
+	 * The Pictures layout is for a few things to do: each route is a tall photograph over a foot of its own colour, with
+	 * the title as large as the page's heading, the routes joined edge to edge. On a phone each is a row, its picture
+	 * beside its words.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
@@ -44,6 +49,8 @@
 	const balanced = $derived(items?.length === 5 ? 'routes__list--five' : items?.length === 7 ? 'routes__list--seven' : false);
 	/** The Week layout reads the day and time first, on the rail; the others read them under the title. */
 	const week = $derived(variant_layout === 'week');
+	/** The picture belongs to the Pictures layout; the others are words alone. */
+	const pictures = $derived(variant_layout === 'pictures');
 	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
 	const shown = $derived(hasIntro || has(items) || !!so_editing);
 </script>
@@ -68,6 +75,9 @@
 				{#each items as item (item.id)}
 					<li class={['routes__item', has(item.link) && 'routes__item--linked', has(item.link) && has(item.linkLabel) && 'routes__item--labelled']}>
 						<SoLink card="div" link={item.link} class={['routes__route', so_o?.route, so_oi?.[item.id]?.route]}>
+							{#if pictures && item.image?.src}
+								<div class="routes__figure"><SoImage image={item.image} sizes="(min-width: 768px) 34vw, 40vw" fallbackAlt="" class={['routes__image', so_o?.routeImage, so_oi?.[item.id]?.routeImage]} /></div>
+							{/if}
 							<div class="routes__text">
 								{#if has(item.audience)}<p data-so-text={so_text?.('items.audience', item.id)} class={['routes__audience', so_o?.routeAudience, so_oi?.[item.id]?.routeAudience]}>{item.audience}</p>{/if}
 								<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['routes__title', so_o?.routeTitle, so_oi?.[item.id]?.routeTitle]}>{item.title}</svelte:element>
@@ -75,7 +85,7 @@
 									{#if has(item.day) || has(item.schedule)}
 										<!-- The day and its time. In the Week layout it is the rail the row is read by, shown first. -->
 										<span class={['routes__schedule', so_o?.routeWhen, so_oi?.[item.id]?.routeWhen]}>
-											{#if has(item.day)}<span data-so-text={so_text?.('items.day', item.id)} class="routes__day">{item.day}</span>{/if}{#if has(item.day) && has(item.schedule)}<span class={['routes__comma', week && 'so-visually-hidden']}>, </span>{/if}{#if has(item.schedule)}<span data-so-text={so_text?.('items.schedule', item.id)} class="routes__time">{item.schedule}</span>{/if}
+											{#if has(item.day)}<span data-so-text={so_text?.('items.day', item.id)} class="routes__day">{item.day}</span>{/if}{#if has(item.day) && has(item.schedule)}<span class={['routes__comma', (week || pictures) && 'so-visually-hidden']}>,{' '}</span>{/if}{#if has(item.schedule)}<span data-so-text={so_text?.('items.schedule', item.id)} class="routes__time">{item.schedule}</span>{/if}
 										</span>
 									{/if}
 									{#if has(item.joining)}<span data-so-text={so_text?.('items.joining', item.id)} class="routes__joining">{item.joining}</span>{/if}
@@ -765,5 +775,119 @@
 	.routes__description:where(.routes--tone-opening.routes--layout-rows *),
 	.routes__joining:where(.routes--tone-opening.routes--layout-rows *) {
 		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+
+	/*
+	 * The Pictures layout: the routes joined edge to edge in one outline, each a tall picture over a foot in its own
+	 * colour (the brand, the highlight, the dark ground, in turn), the title in the page heading's size. Whole rows of
+	 * two to four; on a phone each route is a row, the picture filling its start side.
+	 */
+	.routes__list:where(.routes--layout-pictures *) {
+		gap: 0;
+		border: 0;
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
+		background: none;
+	}
+	.routes__item:where(.routes--layout-pictures *) {
+		--routes-cell: var(--so-color-brand);
+		--routes-cell-ink: var(--so-color-on-brand);
+		background: var(--routes-cell);
+		color: var(--routes-cell-ink);
+	}
+	.routes__item:where(.routes--layout-pictures :nth-child(3n + 2)) {
+		--routes-cell: var(--so-color-accent);
+		--routes-cell-ink: var(--so-color-text);
+	}
+	.routes__item:where(.routes--layout-pictures :nth-child(3n + 3)) {
+		--routes-cell: var(--so-color-inverse);
+		--routes-cell-ink: var(--so-color-on-inverse);
+	}
+	:where(.routes--layout-pictures .routes__item) :global(.routes__route) {
+		display: grid;
+		grid-template-columns: 40% minmax(0, 1fr);
+		grid-template-rows: auto auto;
+		align-items: stretch;
+		column-gap: 0;
+		padding: 0;
+	}
+	.routes__figure {
+		position: relative;
+		grid-row: 1 / span 2;
+		min-height: 11rem;
+		overflow: hidden;
+	}
+	:where(.routes__figure) :global(.routes__image) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.routes__text:where(.routes--layout-pictures *) {
+		grid-column: -2;
+		align-self: end;
+		padding: var(--so-space-md) var(--so-space-md) 0;
+	}
+	.routes__go:where(.routes--layout-pictures *) {
+		grid-column: -2;
+		padding: var(--so-space-xs) var(--so-space-md) var(--so-space-md);
+		margin: 0;
+		color: inherit;
+	}
+	:where(.routes--layout-pictures) :is(.routes__audience, .routes__description, .routes__joining) {
+		color: inherit;
+	}
+	.routes__title:where(.routes--layout-pictures *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-h1-size);
+		line-height: 1;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.routes__facts:where(.routes--layout-pictures *) {
+		margin: 0;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	/* The day and its time on a line each. */
+	.routes__schedule:where(.routes--layout-pictures *) {
+		display: flex;
+		flex-direction: column;
+	}
+	@media (hover: hover) {
+		:where(.routes--layout-pictures .routes__item--linked:hover) :global(.routes__route) {
+			background-color: color-mix(in srgb, var(--routes-cell-ink) 8%, var(--routes-cell));
+		}
+	}
+	@media (min-width: 768px) {
+		.routes__list:where(.routes--layout-pictures *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.routes__list:where(.routes--layout-pictures .routes__list--count-3, .routes--layout-pictures .routes__list--threes) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.routes--layout-pictures .routes__item) :global(.routes__route) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto 1fr auto;
+		}
+		.routes__figure {
+			grid-row: 1;
+			height: clamp(17rem, 27vw, 22rem);
+		}
+		.routes__text:where(.routes--layout-pictures *) {
+			align-self: start;
+			padding: var(--so-space-lg) var(--so-space-lg) 0;
+		}
+		.routes__go:where(.routes--layout-pictures *) {
+			padding: var(--so-space-sm) var(--so-space-lg) var(--so-space-lg);
+		}
+	}
+	@media (min-width: 1200px) {
+		.routes__list:where(.routes--layout-pictures .routes__list--count-4:not(.routes__list--threes)) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.routes__title:where(.routes--layout-pictures *) {
+			font-size: var(--so-text-display-size);
+		}
 	}
 </style>

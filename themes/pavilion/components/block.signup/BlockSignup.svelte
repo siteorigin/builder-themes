@@ -800,8 +800,8 @@
 	}
 
 	/*
-	 * What happens next, always in words, in the live regions that stay in the page. "Not connected" is a quiet ruled
-	 * note, not an error: the owner has something to set up. Empty regions take no room.
+	 * What happens next, always in words, in the live regions that stay in the page. "Not connected" is a quiet
+	 * line, not an error: the owner has something to set up. Empty regions take no room.
 	 */
 	.so-form__messages {
 		display: flex;
@@ -819,10 +819,7 @@
 		display: none;
 	}
 	.so-form__status:where(.so-form__status--setup) {
-		padding: var(--so-space-sm) var(--so-space-md);
-		border: 1px solid var(--so-form-rule);
-		border-radius: var(--so-radius-sm);
-		background: var(--so-form-raised);
+		color: inherit;
 	}
 	.so-form__status:where(.so-form__status--sent) {
 		font-weight: var(--so-text-eyebrow-weight);

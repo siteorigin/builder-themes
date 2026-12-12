@@ -360,7 +360,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
               { label: 'Fees', value: 'Explained at your visit, with what is included' },
               { label: 'Opening hours', value: 'Monday to Friday, 8:00 to 18:00' },
               { label: 'Places', value: 'Ask when you first get in touch, and we will tell you what is free' },
-              { label: 'Registration', value: 'Certificates are on the wall by the door, for you to read at your visit' }
+              { label: 'Registration', value: 'Ask to see our registration details at your visit' }
             ],
             actionLabel: '',
             actionLink: NO_LINK
@@ -631,7 +631,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
         entries: [
           { title: 'Helen Marlow', publishedAt: demoDate(-60), draft: false, featuredImage: sampleRef('preschool-helen'), excerpt: '', values: { role: 'Setting manager', credentials: '', order: 1 } },
           { title: 'Amina Yusuf', publishedAt: demoDate(-59), draft: false, featuredImage: sampleRef('preschool-amina'), excerpt: '', values: { role: 'Room leader', credentials: '', order: 2 } },
-          { title: 'Tom Ashby', publishedAt: demoDate(-58), draft: false, featuredImage: sampleRef('preschool-tom'), excerpt: '', values: { role: 'Early years practitioner', credentials: '', order: 3 } }
+          { title: 'Joel Ferris', publishedAt: demoDate(-58), draft: false, featuredImage: sampleRef('preschool-tom'), excerpt: '', values: { role: 'Early years practitioner', credentials: '', order: 3 } }
         ]
       },
       {

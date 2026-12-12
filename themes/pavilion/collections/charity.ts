@@ -18,7 +18,7 @@ import { item, tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout, PackNode } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { CARD_ROW, OPENING, OPENING_INK, OPENING_LINK, STEP_ACROSS_ON_PHONE, TAP_TARGET, agendaIntro, linkedTitle, entryNeighbours, TURNING_CARD, backBar, entryBody, entryListPanel } from './dated';
+import { CARD_ROW, OPENING, OPENING_LINK, STEP_ACROSS_ON_PHONE, TAP_TARGET, agendaIntro, linkedTitle, entryNeighbours, TURNING_CARD, backBar, entryBody, entryListPanel } from './dated';
 
 
 /** The page width the index sits in, centred. */
@@ -34,7 +34,7 @@ function neighbours(b: ContentBuilder, labels: { newer: string; older: string })
 
 const NO_LINK = { type: 'none', target: '' } as const;
 
-/** What a session or a role comes down to, beside its text: one ruled row for each thing the entry lists. */
+/** What a session comes down to, beside its text: one ruled row for each thing the entry lists. */
 const doingPanel = (b: ContentBuilder, heading: string, field: string): string =>
   entryListPanel(b, {
     key: 'doing',
@@ -42,6 +42,13 @@ const doingPanel = (b: ContentBuilder, heading: string, field: string): string =
     field,
     row: [b.text('doing-text', 'p', { $item: 'text' }, { name: 'Text', styles: { fontWeight: 650 } })]
   });
+
+/** What a role asks, beside its text, in the panel a programme's activities have. */
+const tasksPanel = (b: ContentBuilder): string =>
+  b.el('doing', 'section', { name: 'What you would do', when: { $entry: 'field.tasks' } as never, styles: { base: { layout: 'stack', gap: tok('space.md'), customCss: 'grid-column: 2; grid-row: 1; min-width: 0' }, phone: { customCss: 'grid-column: 1; grid-row: auto' } } }, [
+    b.text('doing-heading', 'h2', 'What you would do', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
+    b.el('doing-panel', 'div', { name: 'Tasks', styles: { base: { paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), background: tok('color.surface'), color: tok('color.text'), border: tok('border.default'), radius: tok('radius.md') } } }, [b.rich('doing-text', { $entry: 'field.tasks' }, { name: 'Tasks' })])
+  ]);
 
 /**
  * Another collection's entries under an index or an entry: the programmes a role belongs to, the stories behind the
@@ -160,7 +167,7 @@ export const CHARITY_STORY_LAYOUT = collectionLayout(
     const band = b.el(
       'header',
       'header',
-      { name: 'Header band', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), ...OPENING, customCss: OPENING_INK } } },
+      { name: 'Header band', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), ...OPENING } } },
       [
         b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ gap: tok('space.md') }) } }, [
           b.link('back', collectionLink('stories'), 'All stories', 'plain', {
@@ -230,7 +237,7 @@ export const CHARITY_ROLE_LAYOUT = collectionLayout(
       },
       { variant: { layout: 'media-start', size: 'page' } }
     );
-    const about = entryBody(b, undefined, doingPanel(b, 'What you would do', 'field.tasks'));
+    const about = entryBody(b, undefined, tasksPanel(b));
     const practical = b.place(
       'info.panel',
       {
@@ -256,7 +263,7 @@ function lead(b: ContentBuilder, text: string): string {
 }
 
 /** One archive card: an optional picture, category, title and summary, the whole card one link to the entry. */
-function card(b: ContentBuilder, id: string, opts: { ratio: string; moreLabel: string; showDate?: boolean; level?: 'h2' | 'h3'; fact?: string }): string {
+function card(b: ContentBuilder, id: string, opts: { ratio: string; moreLabel: string; showDate?: boolean; facts?: string[] }): string {
   const parts: string[] = [];
   parts.push(
     b.image(`${id}-picture`, { $item: 'featuredImage' } as never, {
@@ -267,14 +274,16 @@ function card(b: ContentBuilder, id: string, opts: { ratio: string; moreLabel: s
   );
   const text = [
     b.text(`${id}-category`, 'p', item('categories'), { name: 'Category', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } } }),
-    b.text(`${id}-title`, opts.level ?? 'h2', item('title'), { name: 'Title', styles: { base: { textStyle: tok('text.h3') } } })
+    b.text(`${id}-title`, 'h2', item('title'), { name: 'Title', styles: { base: { textStyle: tok('text.h3') } } })
   ];
   if (opts.showDate) {
     text.push(b.text(`${id}-date`, 'p', item('publishedAt'), { name: 'Date', datetime: item('publishedAt'), when: { $item: 'publishedAt' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') } } }));
   }
   text.push(
     b.text(`${id}-excerpt`, 'p', item('excerpt'), { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted') } } }),
-    ...(opts.fact ? [b.text(`${id}-fact`, 'p', item(opts.fact), { name: 'Detail', when: { $item: opts.fact }, styles: { base: { textStyle: tok('text.small'), fontWeight: 650 } } })] : []),
+    ...(opts.facts ?? []).map((fact, at) =>
+      b.text(`${id}-fact-${at}`, 'p', item(fact), { name: 'Detail', when: { $item: fact }, styles: { base: { textStyle: tok('text.small'), fontWeight: 650, ...(at ? {} : { marginBlockStart: tok('space.sm') }) } } })
+    ),
     b.text(`${id}-more`, 'p', opts.moreLabel, { name: 'Cue', styles: { base: { textStyle: tok('text.small'), color: tok('color.brand'), fontWeight: 650, marginBlockStart: 'auto', paddingBlockStart: tok('space.sm') } } })
   );
   parts.push(b.el(`${id}-text`, 'div', { name: 'Card text', styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), customCss: TURNING_CARD.words } } }, text));
@@ -304,7 +313,7 @@ export const CHARITY_PROGRAMMES_INDEX_LAYOUT = collectionLayout(
   },
   (b) => {
     const intro = lead(b, 'Each programme is open, local and run by volunteers. Choose one to see when it runs, who it is for and how to take part.');
-    const list = entries(b, card(b, 'programme-card', { ratio: '4/3', moreLabel: 'View the programme' }), 3, 'Programmes');
+    const list = entries(b, card(b, 'programme-card', { ratio: '3/2', moreLabel: 'View the programme', facts: ['field.audience', 'field.location'] }), 3, 'Programmes');
     const close = b.place(
       'cta.banner',
       { eyebrow: '', heading: 'Want to help one of them run?', lead: 'Every programme depends on volunteers. See the roles and how volunteering starts.', primaryLabel: 'Get involved', primaryLink: pageLink('get-involved') },
@@ -325,7 +334,7 @@ export const CHARITY_STORIES_INDEX_LAYOUT = collectionLayout(
   },
   (b) => {
     const intro = lead(b, 'Short explanations of how our programmes run, written by the people who run them.');
-    const list = entries(b, card(b, 'story-card', { ratio: '3/2', moreLabel: 'Read the story', showDate: true }), 3, 'Stories');
+    const list = entries(b, card(b, 'story-card', { ratio: '16/9', moreLabel: 'Read the story', showDate: true }), 3, 'Stories');
     const close = b.place(
       'cta.banner',
       { eyebrow: '', heading: 'See it for yourself', lead: 'Every programme welcomes first-time visitors.', primaryLabel: 'View the programmes', primaryLink: collectionLink('programmes') },
@@ -339,16 +348,34 @@ export const CHARITY_ROLES_INDEX_LAYOUT = collectionLayout(
   {
     id: 'charity-roles-index',
     name: 'Volunteer roles index',
-    description: 'The volunteer roles index: a title band, a card for each role with its category, title and summary, and an Offer to volunteer action.',
+    description: 'The volunteer roles index: a title band, a section for each role with its time, title, summary, tasks and picture, and an Offer to volunteer action.',
     tags: ['charity', 'volunteer', 'role', 'index', 'nonprofit'],
     target: 'archive',
     kind: 'structured'
   },
   (b) => {
     const intro = lead(b, 'Each role says what it involves and how much time it asks. If none fits, tell us what you could offer.');
-    const list = entries(b, card(b, 'role-card', { ratio: '3/2', moreLabel: 'See the role', fact: 'field.commitment' }), 2, 'Roles');
-    const where = feed(b, 'where', 'Where you would help', 'programmes');
-    return [intro, list, where, offer(b)];
+    // A role is chosen by what it asks of you, so each has a section of its own: its time and its tasks beside its
+    // picture, read from the entry. A category with one role is a whole page about that role.
+    const wayIn = b.link('role-more', { $item: 'entryLink' } as never, 'See the role', 'plain', { name: 'Way in', styles: { textStyle: tok('text.body'), color: tok('color.brand'), fontWeight: 650, alignSelf: 'start', customCss: TAP_TARGET } });
+    const roleTitle = linkedTitle(b, 'role-title', 0);
+    (b.nodes[roleTitle] as unknown as { styles: { base: Record<string, unknown> } }).styles.base.textStyle = tok('text.h2');
+    const role = b.el('role', 'article', { name: 'Role', styles: { base: { background: tok('color.surface'), radius: tok('radius.lg'), border: tok('border.default'), overflow: 'hidden', customCss: 'display: flex; align-items: stretch' }, phone: { customCss: 'flex-direction: column' } } }, [
+      b.el('role-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.md'), justify: 'center', paddingBlock: tok('space.2xl'), paddingInline: tok('space.2xl'), customCss: 'flex: 1 1 0; min-width: 0' }, tablet: { paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') }, phone: { paddingBlock: tok('space.lg'), paddingInline: tok('space.md') } } }, [
+        b.text('role-time', 'p', { $item: 'field.commitment' }, { name: 'Time asked', when: { $item: 'field.commitment' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+        roleTitle,
+        b.text('role-summary', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
+        b.rich('role-tasks', { $item: 'field.tasks' } as never, { name: 'What the role involves', when: { $item: 'field.tasks' } } as never),
+        wayIn
+      ]),
+      b.image('role-picture', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { objectFit: 'cover', customCss: 'flex: 0 0 50%; width: 50%; min-height: 30rem; height: auto' }, phone: { aspectRatio: '3/2', customCss: 'flex: none; order: -1; width: 100%; min-height: 0; height: auto' } } })
+    ]);
+    const loop = 'role-loop';
+    b.nodes[loop] = { id: loop, kind: 'repeat', name: 'Roles on this page', list: { $archive: true }, children: [role] } as unknown as PackNode & never;
+    const list = b.el('roles', 'section', { name: 'Roles', collapseEmpty: true, styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('roles-width', 'div', { name: 'Width', collapseEmpty: true, styles: { base: { ...WIDTH, layout: 'stack', gap: tok('space.xl') }, phone: { gap: tok('space.lg') } } }, [loop])
+    ]);
+    return [intro, list, offer(b)];
   }
 );
 

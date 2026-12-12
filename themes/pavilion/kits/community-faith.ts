@@ -254,6 +254,7 @@ const groups: KitCollection = {
       draft: false,
       terms: { categories: ['older'] },
       excerpt: 'A weekly lunch with company, for older neighbours and anyone who would like a table to join.',
+      featuredImage: sampleRef('community-faith-hall'),
       values: {
         audience: 'Older neighbours, and anyone who would like company at lunchtime',
         meets: 'Thursdays, 12:00 pm to 1:30 pm',
@@ -372,7 +373,8 @@ const events: KitCollection = {
       draft: false,
       terms: { categories: ['welcome'] },
       excerpt: 'A short tour, tea and a chance to ask questions before the weekly gathering.',
-      // No picture and no registration link: the page is still complete.
+      featuredImage: sampleRef('community-faith-entrance'),
+      // No registration link: the page is still complete.
       values: {
         starts: demoDateTime(37, '09:45'),
         ends: demoDateTime(37, '10:30'),
@@ -389,6 +391,7 @@ const events: KitCollection = {
       draft: false,
       terms: { categories: ['social'] },
       excerpt: 'A shared lunch for neighbours in the hall, with soup, bread and a long table.',
+      featuredImage: sampleRef('community-faith-supper'),
       values: {
         starts: demoDateTime(-35, '12:30'),
         ends: demoDateTime(-35, '14:30'),
@@ -397,7 +400,10 @@ const events: KitCollection = {
         registration: 'No registration was needed.',
         past: true
       },
-      body: 'The next community lunch will be added to the events list when the date is set.'
+      body: paragraphs(
+        'Everyone sat at one long table. The soup came from the garden’s last squashes, and people brought bread, salads and more pudding than anyone could finish.',
+        'The next community lunch will be added to the events list when the date is set.'
+      )
     })
   ]
 };
@@ -499,7 +505,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: a weekly gathering, small groups and events. Everyone is welcome.' }, (b) => [
-        // The opening is Sunday: when, where and that nothing needs booking, over neighbours laying a shared table.
+        // The opening is Sunday: when, where and that nothing needs booking, laid over two neighbours talking at the shared table.
         // The header holds the one filled action (Plan your visit); the hero's link goes to what happens on arrival.
         b.place('hero.split', {
           eyebrow: 'Everyone welcome',
@@ -517,8 +523,8 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
             { label: 'Booking', value: 'Not needed' }
           ],
           note: '',
-          image: sampleImage('community-faith-supper')
-        }, { variant: { layout: 'bleed' }, overrides: { container: { base: { 'var:copyShare': 7 } } } }),
+          image: sampleImage('community-faith-pair')
+        }, { variant: { layout: 'arch', tone: 'brand' } }),
         // Newcomer information that the opening does not already give: arriving, access, children and who to ask.
         b.place(
           'info.panel',

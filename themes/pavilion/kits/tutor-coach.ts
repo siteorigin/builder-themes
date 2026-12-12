@@ -1,11 +1,11 @@
 /**
  * The Clear Path Learning kit: a small, independent tutor's website. It explains who the lessons are for (routes by
- * learner level, in the opening), how a first conversation and the lessons work, what the formats are, and how to ask. It makes no
+ * learner level), how a first conversation and the lessons work, what the formats are, and how to ask. It makes no
  * promise about grades or exam results, and states no qualifications: those are the tutor's to add.
  *
  * Route plan
- *   /                         Home            hero.split (the learner levels), content.media (tutor),
- *                                             content.steps-media (a lesson), info.panel, cta.banner
+ *   /                         Home            hero.marked, content.media (tutor), routes.audience (the
+ *                                             learner levels), content.steps-media (a lesson), info.panel, cta.banner
  *   /programmes/              Programmes      the `programmes` collection's index (collection archive, layout
  *                                             tutor-coach-programmes)
  *   /programmes/<slug>/       Programme       one entry of `programmes` (layout tutor-coach-programme)
@@ -102,31 +102,21 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
       kitPage(
         { key: 'home', title: 'Home', route: '/', description: 'Independent tutoring in maths, reading and writing, and study skills: one-to-one, small group and online.' },
         (b) => [
-          b.place(
-            'hero.split',
-            {
-              eyebrow: 'Independent tutor',
-              heading: 'Maths and English with Nadia Brennan',
-              lead: 'One-to-one and small-group lessons, online or in person.',
-              primaryLabel: 'Ask about lessons',
-              primaryLink: pageLink('contact'),
-              secondaryLabel: 'See the programmes',
-              secondaryLink: collectionLink('programmes'),
-              dateLabel: '',
-              dateDay: '',
-              dateTime: '',
-              // The levels are the opening: each row leads to the programmes written for it.
-              facts: [
-                { label: 'Primary school', value: 'Reading and writing', link: level('primary') },
-                { label: 'Secondary school', value: 'Maths and study skills', link: level('secondary') },
-                { label: 'Sixth form', value: 'Study routines', link: level('post-16') },
-                { label: 'Adults', value: 'Back to maths and English', link: level('adult') }
-              ],
-              note: '',
-              image: sampleImage('tutor-coach-lesson')
-            },
-            { variant: { layout: 'ledger' }, overrides: { container: { base: { 'var:copyShare': 7 } } } }
-          ),
+          // The opening is a page of marked work: what a learner wrote, and the word the tutor adds to it.
+          b.place('hero.marked', {
+            eyebrow: 'Maths and English with Nadia Brennan',
+            heading: 'I can’t do fractions',
+            addition: 'yet',
+            lead: 'One-to-one and small-group lessons for school learners and adults, online or in person.',
+            question: '1/2 + 1/4 =',
+            attempt: '2/6',
+            answer: '3/4',
+            remark: 'A half is two quarters. Now add one more.',
+            primaryLabel: 'Ask about lessons',
+            primaryLink: pageLink('contact'),
+            secondaryLabel: 'See the programmes',
+            secondaryLink: collectionLink('programmes')
+          }),
           b.place(
             'content.media',
             {
@@ -137,13 +127,28 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
                 'Lessons are patient and practical: one idea at a time, in the learner’s own words, with a task to take away.'
               ],
               points: [],
-              image: sampleImage('tutor-coach-tutor'),
+              image: sampleImage('tutor-coach-lead'),
               // A reading link, not a button: the page's filled buttons stay the enquiry.
               actionLabel: '',
               linkLabel: 'How Nadia teaches',
               link: pageLink('about')
             },
             { variant: { layout: 'media-end' } }
+          ),
+          b.place(
+            'routes.audience',
+            {
+              eyebrow: 'Who lessons are for',
+              heading: 'From first readers to adults going back',
+              lead: '',
+              items: [
+                { audience: 'Primary school', title: 'Reading and writing', description: 'A small group that reads aloud, talks about books and writes a little each week.', image: sampleImage('tutor-coach-shelf'), linkLabel: '', link: level('primary') },
+                { audience: 'Secondary school', title: 'Maths and study skills', description: 'Back to the last idea that was secure, then on from there, one step at a time.', image: sampleImage('tutor-coach-maths'), linkLabel: '', link: level('secondary') },
+                { audience: 'Sixth form and college', title: 'Study routines', description: 'Planning a week, taking notes and revising in a way that sticks.', image: sampleImage('tutor-coach-tablet'), linkLabel: '', link: level('post-16') },
+                { audience: 'Adults', title: 'Maths and English again', description: 'For a course, for work or for your own satisfaction, at the pace you choose.', image: sampleImage('tutor-coach-lesson'), linkLabel: '', link: level('adult') }
+              ]
+            },
+            { variant: { layout: 'panel', tone: 'muted' } }
           ),
           b.place('content.steps-media', {
             eyebrow: 'Inside a lesson',
@@ -166,8 +171,8 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
               { label: 'Fees', value: 'Explained in the introductory conversation, before anything is booked', link: NO_LINK },
               { label: 'First step', value: 'An introductory conversation, to decide whether lessons fit', link: NO_LINK }
             ],
-            actionLabel: 'Ask about lessons',
-            actionLink: pageLink('contact')
+            actionLabel: '',
+            actionLink: NO_LINK
           }, { variant: { tone: 'inverse', layout: 'beside' } }),
           b.place(
             'cta.banner',
@@ -259,8 +264,8 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             heading: 'What you can check first',
             lead: 'Families are right to ask, and every answer comes before the first lesson.',
             items: [
-              { label: 'Qualifications', value: 'Certificates to see before the first lesson', link: NO_LINK },
-              { label: 'Safeguarding', value: 'A current background check, shown to every family', link: NO_LINK },
+              { label: 'Qualifications', value: 'Ask about them before you arrange a lesson', link: NO_LINK },
+              { label: 'Safeguarding', value: 'Ask which checks are in place, and to see them', link: NO_LINK },
               { label: 'First lesson', value: 'A parent or carer is welcome to sit in', link: NO_LINK }
             ]
           },
@@ -353,7 +358,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             draft: false,
             terms: { categories: ['maths'], levels: ['secondary'] },
             excerpt: 'Secondary school learners, one-to-one. Rebuilding confidence with number and algebra, one step at a time.',
-            featuredImage: sampleRef('tutor-coach-desk'),
+            featuredImage: sampleRef('tutor-coach-maths'),
             body: 'For learners who feel they have lost the thread in maths. We go back to the last idea that was secure and rebuild from there, so that new topics have something to stand on. Lessons are planned around the learner’s own schoolwork where they are happy to bring it.',
             values: {
               format: 'one-to-one',

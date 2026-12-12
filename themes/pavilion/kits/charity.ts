@@ -148,7 +148,7 @@ const PROGRAMMES: KitCollection = {
       excerpt: 'A midweek meal cooked and eaten together in the hall. Tell us you are coming so we can plan the cooking.',
       featuredImage: sampleRef('charity-meal'),
       body: [
-        'The shared table is a weekly meal at one long table. A small team cooks in the morning, the hall is set up, and everyone eats together.',
+        'The shared table is a weekly meal at one long table. A small team cooks from 10:00, the hall is set up, and everyone eats together at 12:00.',
         '**What a session looks like**',
         'Doors open half an hour before the meal. People sit wherever there is a space, serve themselves from shared dishes and help clear up afterwards if they would like to.',
         '**Who comes**',
@@ -165,7 +165,7 @@ const PROGRAMMES: KitCollection = {
         practical: rows(
           ['Who it is for', 'Anyone who would like a meal and company'],
           ['Where', 'Millbrook Community Hall, 12 Cedar Lane'],
-          ['When', 'Wednesdays, 12:00 to 14:00'],
+          ['When', 'Wednesdays, 12:00 to 14:00. Cooking starts at 10:00.'],
           ['How to take part', 'Tell us you are coming so we can plan the cooking.'],
           ['Cost', NOT_SET],
           ['Food information', NOT_SET],
@@ -284,7 +284,7 @@ const STORIES: KitCollection = {
         '## Three questions',
         'Is it safe to open? Can the part that failed be reached and replaced? Would the mend last? If the answer to any of them is no, the volunteer says so and explains why.',
         '## When the answer is no',
-        'We would rather tell you plainly than send you home with something half-mended. Where we can, we say what the next step might be, such as a manufacturer’s repair service or a safe way to dispose of it.',
+        'We would rather tell you than send you home with something half-mended. Where we can, we say what the next step might be, such as a manufacturer’s repair service or a safe way to dispose of it.',
         '## Take part',
         'Come along with something to mend, or offer to help as a fixer. The repair workshop page has the details.'
       ].join('\n\n'),
@@ -307,7 +307,7 @@ const ROLES: KitCollection = {
     taxonomies: { categories: { label: 'Categories', terms: { outdoors: { label: 'Outdoors' }, workshop: { label: 'Workshop' } } } },
     fields: {
       commitment: { type: 'string', label: 'Time asked', default: '' },
-      tasks: { type: 'list', label: 'What the role involves', itemLabel: 'Task', titleField: 'text', fields: { text: { type: 'string', label: 'Task', default: '' } }, default: [] },
+      tasks: { type: 'richtext', label: 'What the role involves', default: [] },
       practical: {
         type: 'list',
         label: 'Practical information',
@@ -328,11 +328,11 @@ const ROLES: KitCollection = {
       publishedAt: demoDate(-30),
       draft: false,
       excerpt: 'Welcome people to Saturday garden days, hand out tools and keep the break table going. About one Saturday morning a month.',
-      featuredImage: sampleRef('charity-hero'),
+      featuredImage: sampleRef('charity-hands'),
       body: 'A host is the first person someone meets at a garden day. You do not need to know about gardening. You do need to be happy to say hello, explain how the day works and point people to a job.',
       values: {
         commitment: 'One Saturday morning a month, 09:30 to 13:30',
-        tasks: texts('Greet people and explain how the day works', 'Hand out the tools and put them away again', 'Keep the break table going', 'Pass on anything that needs the coordinator’s attention'),
+        tasks: ['- Greet people and explain how the day works', '- Hand out the tools and put them away again', '- Keep the break table going', '- Pass on anything that needs the coordinator’s attention'],
         practical: rows(
           ['Time asked', 'One Saturday morning a month, 09:30 to 13:30'],
           ['Where', 'The community garden behind Millbrook Community Hall'],
@@ -353,7 +353,7 @@ const ROLES: KitCollection = {
       body: 'Fixers look at what people bring, say honestly whether it can be mended and then mend it or guide the owner through doing it. You can be good at one kind of repair. You do not need to cover everything.',
       values: {
         commitment: 'One Thursday evening a month, 17:30 to 21:00',
-        tasks: texts('Look over what people bring and say what is likely to be mendable', 'Mend it, or guide the owner while they do it', 'Say plainly when something cannot be mended safely', 'Keep the tools and spare parts tidy'),
+        tasks: ['- Look over what people bring and say what is likely to be mendable', '- Mend it, or guide the owner while they do it', '- Say so when something cannot be mended safely', '- Keep the tools and spare parts tidy'],
         practical: rows(
           ['Time asked', 'One Thursday evening a month, 17:30 to 21:00'],
           ['Where', 'The workshop room, Millbrook Community Hall, 12 Cedar Lane'],
@@ -596,20 +596,20 @@ export const CHARITY_KIT: SiteKit = siteKit(
           'routes.audience',
           {
             eyebrow: 'Get involved',
-            heading: 'Take part in the way that suits you',
+            heading: 'Dig, cook or mend',
             headingLevel: 'h1',
-            lead: 'Give some time, come along or help pay for what we use. You do not have to choose just one.',
+            lead: 'Pick a day to see when it runs and how to join in. You can give a regular morning later, if you enjoy it.',
             items: [
-              { audience: 'Volunteer', title: 'Give some of your time', description: 'Host a garden day or fix things at the repair workshop. We start with a short conversation.', linkLabel: 'See the roles', link: collectionLink('roles') },
-              { audience: 'Visit', title: 'Come to a programme', description: 'Every programme welcomes first-time visitors. The programme pages say when and where.', linkLabel: 'View the programmes', link: collectionLink('programmes') },
-              { audience: 'Give', title: 'Help pay for the work', description: 'Donations buy tools, seeds, ingredients and repair parts.', linkLabel: 'How to give', link: pageLink('donate') }
+              { audience: '', title: 'Dig', day: 'Saturday', schedule: '10:00 to 13:00', description: 'Sow, weed and pick in the garden behind the hall. Tools and gloves are there.', image: sampleImage('charity-planting'), linkLabel: 'Garden days', link: entryLink(PROGRAMME.garden) },
+              { audience: '', title: 'Cook', day: 'Wednesday', schedule: '10:00 to 14:00', description: 'Cook what the garden sends over, then sit down to eat it at 12:00. Tell us you are coming.', image: sampleImage('charity-hero'), linkLabel: 'Shared table', link: entryLink(PROGRAMME.meal) },
+              { audience: '', title: 'Mend', day: 'Thursday', schedule: '18:00 to 20:30', description: 'Fix lamps, toasters and chairs beside the people who bring them in.', image: sampleImage('charity-repair'), linkLabel: 'Repair workshop', link: entryLink(PROGRAMME.repair) }
             ]
           },
-          { variant: { tone: 'opening', layout: 'panel' } }
+          { variant: { tone: 'opening', layout: 'pictures' } }
         ),
         b.place(
           'blog.posts',
-          { eyebrow: 'Volunteer roles', heading: 'Roles you could take on', lead: 'Each role says what it involves and how much time it asks.', collection: '@collection:roles', count: 4, columns: '2', showDate: false, showAuthor: false, showExcerpt: true, showCategories: true },
+          { eyebrow: 'Volunteer roles', heading: 'Give a regular morning or evening', lead: 'Two roles keep the programmes running. Each says what it involves and how much time it asks.', collection: '@collection:roles', count: 4, columns: '2', showDate: false, showAuthor: false, showExcerpt: true, showCategories: true },
           { variant: { tone: 'muted', layout: 'grid' } }
         ),
         b.place('content.steps', {

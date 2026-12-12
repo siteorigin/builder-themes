@@ -10,7 +10,7 @@
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import { ENTRY_COLUMNS, ENTRY_COLUMNS_PHONE, ENTRY_PICTURE, OPENING, OPENING_INK, OPENING_LINK, agendaIntro, entryNeighbours } from './dated';
+import { ENTRY_COLUMNS, ENTRY_COLUMNS_PHONE, ENTRY_PICTURE, OPENING, OPENING_LINK, agendaIntro, entryNeighbours, linkedTitle } from './dated';
 
 const TAP_TARGET = 'display: inline-flex; align-items: center; min-height: 44px';
 
@@ -55,7 +55,7 @@ export const PROGRAMME_LAYOUT = collectionLayout(
     const band = b.el(
       'header',
       'header',
-      { name: 'Header band', styles: { base: { paddingBlock: tok('space.section'), paddingInline: tok('container.gutter'), ...OPENING, customCss: OPENING_INK } } },
+      { name: 'Header band', styles: { base: { paddingBlock: tok('space.section'), paddingInline: tok('container.gutter'), ...OPENING } } },
       [
         // On a phone the column gives its parts to the grid, so the facts can sit between the summary and the action:
         // a parent reads who it is for and how it runs before being asked to enquire.
@@ -137,25 +137,33 @@ export const PROGRAMMES_LAYOUT = collectionLayout(
     const lead = agendaIntro(b, 'Each programme says who it is for, how it is taught and what a session looks like. If you are not sure which one fits, ask.');
 
     // One ruled directory, the kit's Home carried on: each row a picture, the programme, then how it is taught and the
-    // way in. On a phone the picture is a thumbnail beside the words, with the format and the way in under both.
+    // way in. Below a desktop the picture is a thumbnail beside the title, with what the lessons cover, the format and
+    // the way in across the row under both. The title and the way in are the links: the text between may hold its own.
+    const narrow = (gutter: 'space.md' | 'space.lg') => ({ paddingBlock: tok(gutter), paddingInline: tok(gutter), customCss: 'flex-wrap: wrap; align-items: flex-start; column-gap: var(--so-space-md); row-gap: var(--so-space-sm)' });
+    const thumbnail = { aspectRatio: '1/1', radius: tok('radius.sm'), customCss: 'flex: none; width: 5.5rem; min-height: 0; height: auto' };
+    const across = { paddingInline: '0', borderInlineStart: 'none', customCss: 'flex: 1 1 100%; flex-flow: row wrap; justify-content: space-between; align-items: center' };
+    const wayIn = b.link('row-more', { $item: 'entryLink' } as never, 'View the programme', 'plain', { name: 'Way in', styles: { textStyle: tok('text.small'), color: tok('color.brand'), fontWeight: 650, customCss: TAP_TARGET } });
     const row = b.el(
       'row',
       'article',
       {
         name: 'Programme',
-        link: { $item: 'entryLink' },
-        styles: { base: { background: tok('color.surface'), customCss: 'display: flex; align-items: stretch' }, phone: { paddingBlock: tok('space.md'), paddingInline: tok('space.md'), customCss: 'display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--so-space-md)' } }
+        styles: { base: { background: tok('color.surface'), customCss: 'display: flex; align-items: stretch' }, tablet: narrow('space.lg'), phone: narrow('space.md') }
       },
       [
-        b.image('row-image', { $item: 'cardImage' }, { name: 'Programme picture', when: { $item: 'cardImage' }, styles: { base: { objectFit: 'cover', customCss: 'flex: 0 0 26%; width: 26%; min-height: 13rem; height: auto' }, phone: { aspectRatio: '1/1', customCss: 'flex: none; width: 5.5rem; min-height: 0; height: auto' } } }),
-        b.el('row-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.xs'), justify: 'center', paddingBlock: tok('space.lg'), paddingInline: tok('space.xl'), customCss: 'flex: 1 1 0; min-width: 0' }, phone: { paddingBlock: '0', paddingInline: '0' } } }, [
-          b.text('row-category', 'p', { $item: 'categories' }, { name: 'Subject', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-          b.text('row-title', 'h2', { $item: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } }),
-          b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body'), color: tok('color.muted'), maxWidth: tok('container.reading') } })
+        b.image('row-image', { $item: 'cardImage' }, { name: 'Programme picture', when: { $item: 'cardImage' }, styles: { base: { objectFit: 'cover', customCss: 'flex: 0 0 32%; width: 32%; min-height: 19rem; height: auto' }, tablet: thumbnail, phone: thumbnail } }),
+        b.el('row-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.sm'), justify: 'center', paddingBlock: tok('space.lg'), paddingInline: tok('space.xl'), customCss: 'flex: 1 1 0; min-width: 0' }, tablet: { customCss: 'display: contents' }, phone: { customCss: 'display: contents' } } }, [
+          b.el('row-head', 'div', { name: 'Programme', styles: { base: { layout: 'stack', gap: tok('space.xs') }, tablet: { customCss: 'flex: 1 1 10rem; min-width: 0' }, phone: { customCss: 'flex: 1 1 10rem; min-width: 0' } } }, [
+            b.text('row-category', 'p', { $item: 'categories' }, { name: 'Subject', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+            linkedTitle(b, 'row-title', 0),
+            b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body'), color: tok('color.muted'), maxWidth: tok('container.reading') } })
+          ]),
+          // What the lessons cover, from the programme itself, so programmes compare without opening each one.
+          b.rich('row-objectives', { $item: 'field.objectives' } as never, { name: 'What we work on', when: { $item: 'field.objectives' }, styles: { base: { textStyle: tok('text.small'), maxWidth: tok('container.reading') }, tablet: { customCss: 'flex: 1 1 100%' }, phone: { customCss: 'flex: 1 1 100%' } } } as never)
         ]),
-        b.el('row-way', 'div', { name: 'Format and way in', styles: { base: { layout: 'stack', gap: tok('space.xs'), justify: 'center', paddingInline: tok('space.lg'), borderInlineStart: tok('border.default'), customCss: 'flex: 0 0 22%' }, phone: { paddingInline: '0', borderInlineStart: 'none', customCss: 'flex: 1 1 100%; flex-flow: row wrap; justify-content: space-between' } } }, [
+        b.el('row-way', 'div', { name: 'Format and way in', styles: { base: { layout: 'stack', gap: tok('space.xs'), justify: 'center', paddingInline: tok('space.lg'), borderInlineStart: tok('border.default'), customCss: 'flex: 0 0 18%' }, tablet: across, phone: across } }, [
           b.text('row-format', 'p', { $item: 'field.format' }, { name: 'Format', when: { $item: 'field.format' }, styles: { textStyle: tok('text.body'), color: tok('color.text'), fontWeight: 650 } }),
-          b.text('row-more', 'p', 'View the programme', { styles: { textStyle: tok('text.small'), color: tok('color.brand'), fontWeight: 650 } })
+          wayIn
         ])
       ]
     );

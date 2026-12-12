@@ -1579,6 +1579,8 @@
 		}
 		:where(.so-header:not(.so-header--folded) .so-header__inner) > :global(.so-header__cta:where(:focus-visible)) {
 			outline-offset: -5px;
+			/* Drawn on the action itself, so in its own ink. */
+			outline-color: currentColor;
 		}
 	}
 </style>
