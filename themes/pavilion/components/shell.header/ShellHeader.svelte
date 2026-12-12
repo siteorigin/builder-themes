@@ -617,16 +617,19 @@
 <style>
 	.so-header {
 		/* The header's own ground and hairline, read by the row, the menu and the submenu so one change reaches all. */
-		--so-header-bg: var(--so-color-surface);
-		--so-header-line: var(--so-color-border);
+		--so-header-bg: var(--so-color-header, var(--so-color-surface));
+		--so-header-ink: var(--so-color-on-header, var(--so-color-text));
+		--so-header-line: var(--so-color-header-rule, var(--so-color-border));
 		/* The "you are here" tab: the brand on a light header, the highlight on a dark one. */
-		--so-header-tab: var(--so-color-brand);
+		--so-header-tab: var(--so-color-header-mark, var(--so-color-brand));
+		--so-header-fill: var(--so-color-header-action, var(--so-color-brand));
+		--so-header-fill-ink: var(--so-color-on-header-action, var(--so-color-on-brand));
 		/* The submenu button: small beside a link under a mouse, a whole 44 px target under a finger. */
 		--so-header-sub-toggle: 32px;
 		/* The logo's height at its size. */
 		--so-header-mark: 36px;
-		/* Its own light ground: the theme's colours for what is drawn straight on it. */
-		--so-surface-ink: initial;
+		/* What is drawn straight on it (focus rings) takes its own ink. */
+		--so-surface-ink: var(--so-header-ink);
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
 		--so-surface-ink-secondary: initial;
@@ -636,7 +639,7 @@
 		border-block-end: 1px solid var(--so-header-line);
 		background: var(--so-header-bg);
 		/* Everything inside takes its colour from here, so one colour change reaches the whole header. */
-		color: var(--so-color-text);
+		color: var(--so-header-ink);
 	}
 	/* While fit() measures the bar, nothing in it transitions, so it reads the layout it set. */
 	.so-header:where(.so-header--measure),
@@ -657,14 +660,27 @@
 	}
 	.so-header:where(.so-header--surface-background) {
 		--so-header-bg: var(--so-color-background);
+		--so-header-ink: var(--so-color-text);
+		--so-header-line: var(--so-color-border);
+		--so-header-tab: var(--so-color-brand);
+		--so-header-fill: var(--so-color-brand);
+		--so-header-fill-ink: var(--so-color-on-brand);
 	}
 	.so-header:where(.so-header--surface-subtle) {
 		--so-header-bg: var(--so-color-surface-alt);
+		--so-header-ink: var(--so-color-text);
+		--so-header-line: var(--so-color-border);
+		--so-header-tab: var(--so-color-brand);
+		--so-header-fill: var(--so-color-brand);
+		--so-header-fill-ink: var(--so-color-on-brand);
 	}
 	/* Dark: what is drawn straight on it (focus rings, the action) takes its light ink, and hairlines are the ink at a
 	   low strength. */
 	.so-header:where(.so-header--surface-inverse) {
 		--so-header-bg: var(--so-color-inverse);
+		--so-header-ink: var(--so-color-on-inverse);
+		--so-header-fill: var(--so-color-on-inverse);
+		--so-header-fill-ink: var(--so-color-inverse);
 		--so-header-line: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
 		--so-header-tab: var(--so-color-accent);
 		--so-surface-ink: var(--so-color-on-inverse);
@@ -799,7 +815,7 @@
 		display: none;
 		padding-inline-start: var(--so-space-xs);
 		border-inline-start: 3px solid var(--so-header-tab);
-		color: var(--so-color-muted);
+		color: inherit;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-button-weight);
@@ -832,9 +848,9 @@
 		min-height: 44px;
 		overflow-wrap: break-word;
 		color: inherit;
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h3-weight);
+		font-family: var(--so-text-display-family);
+		font-size: calc(1.1 * var(--so-text-h3-size));
+		font-weight: var(--so-text-display-weight);
 		line-height: 1.2;
 		letter-spacing: var(--so-text-h3-tracking);
 		text-decoration: none;
@@ -877,7 +893,7 @@
 		width: 44px;
 		height: 44px;
 		border-radius: var(--so-radius-sm);
-		color: var(--so-color-muted);
+		color: inherit;
 	}
 	:where(.so-header--surface-inverse) .so-header__search {
 		color: inherit;
@@ -973,7 +989,7 @@
 		text-decoration-thickness: 2px;
 	}
 	:where(.so-header__item--current) > :global(.so-header__link) {
-		color: var(--so-color-brand);
+		color: var(--so-header-tab);
 	}
 	:where(.so-header--surface-inverse .so-header__item--current) > :global(.so-header__link) {
 		color: var(--so-color-on-inverse);
@@ -1041,7 +1057,7 @@
 		border: 0;
 		border-radius: var(--so-radius-sm);
 		background: transparent;
-		color: var(--so-color-muted);
+		color: inherit;
 		cursor: pointer;
 	}
 	:where(.so-header--surface-inverse) .so-header__sub-toggle {
@@ -1088,6 +1104,7 @@
 		padding: var(--so-space-xs);
 		border: 1px solid var(--so-color-border);
 		border-radius: var(--so-radius-md);
+		--so-header-tab: var(--so-color-brand);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 		box-shadow: var(--so-shadow-md);
@@ -1133,6 +1150,14 @@
 		flex: none;
 		align-self: center;
 	}
+	:where(.so-header__inner) > :global(.so-header__cta:where(.so-btn--secondary)) {
+		--so-btn-fg: var(--so-header-ink);
+	}
+	:where(.so-header__inner) > :global(.so-header__cta:where(.so-btn--primary)) {
+		--so-btn-bg: var(--so-header-fill);
+		--so-btn-fg: var(--so-header-fill-ink);
+		--so-btn-bg-hover: color-mix(in srgb, var(--so-header-fill) 86%, var(--so-header-ink));
+	}
 	/* On desktop, on the action's own page (or a page under it), its label is underlined: the "you are here" mark for
 	   a page no menu link leads to, in the button's own words, which a shape and not only a colour shows. */
 	@media (min-width: 1024px) {
@@ -1154,7 +1179,7 @@
 	   Submenu rows take a faint fill so the panel's rows read as rows. */
 	@media (hover: hover) {
 		:where(.so-header__item) > :global(.so-header__link:where([href]:hover)) {
-			color: var(--so-color-brand);
+			color: var(--so-header-tab);
 		}
 		:where(.so-header--surface-inverse .so-header__item) > :global(.so-header__link:where([href]:hover)) {
 			color: var(--so-color-accent);
@@ -1306,7 +1331,7 @@
 			padding-block: var(--so-space-xs);
 			padding-inline: 0;
 			border-radius: 0;
-			color: var(--so-color-muted);
+			color: inherit;
 			font-size: var(--so-text-body-size);
 			font-weight: var(--so-text-small-weight);
 		}
@@ -1445,7 +1470,7 @@
 		:where(.so-header--folded .so-header__sub) > :where(.so-header__item) > :global(.so-header__link) {
 			min-height: 44px;
 			border-radius: 0;
-			color: var(--so-color-muted);
+			color: inherit;
 			font-weight: var(--so-text-small-weight);
 		}
 		:where(.so-header--folded.so-header--surface-inverse .so-header__sub) > :where(.so-header__item) > :global(.so-header__link) {
@@ -1478,10 +1503,14 @@
 		/* A phone's bar is short: the name counts for a little less and the action's padding is tighter, so a short name,
 		   the menu button and an action of three short words ("Ask about lessons") share one row. */
 		.so-header__identity {
-			flex-basis: 7rem;
+			flex-basis: 5.5rem;
 		}
 		:where(.so-header__inner) > :global(.so-header__cta) {
 			padding-inline: var(--so-space-xs);
+			font-size: var(--so-text-small-size);
+		}
+		:where(.so-header:not(.so-header--inline)) .so-header__inner {
+			column-gap: var(--so-space-xs);
 		}
 		.so-header__toggle-label {
 			position: absolute;

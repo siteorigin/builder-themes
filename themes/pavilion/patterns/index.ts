@@ -37,7 +37,7 @@ export const PAVILION_PATTERNS: Pattern[] = [
     b.place('routes.audience', { heading: 'Find your way in', items: ROUTES })
   ]),
   pattern({ id: 'hero-with-visit-information', name: 'Opening with practical information', description: 'A split opening with a statement and one action, then where, when and how to get there in a ruled panel.', category: 'hero', tags: ['hero', 'visit', 'practical', 'where and when', 'opening'] }, (b) => [
-    b.place('hero.split', { eyebrow: '', note: '', heading: 'A welcoming place to begin', lead: 'Say who you are for, where you are and what happens on a first visit.', primaryLabel: 'Arrange a visit', primaryLink: pageLink('contact'), secondaryLabel: '' }),
+    b.place('hero.split', { eyebrow: '', note: '', dateDay: '', heading: 'A welcoming place to begin', lead: 'Say who you are for, where you are and what happens on a first visit.', primaryLabel: 'Arrange a visit', primaryLink: pageLink('contact'), secondaryLabel: '' }),
     b.place('info.panel', { heading: 'Plan your visit', lead: '', items: VISIT_ROWS.slice(0, 4) }, muted)
   ]),
 

@@ -495,6 +495,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
       'A church, faith or neighbourhood community that leads with its Sunday gathering and a week of groups and meals by day and time, with an events calendar, a first-visit guide, ways to help and a contact form. Neutral wording suits a secular or a faith group; the contact form needs connecting.',
     siteTypes: ['community'],
     tags: ['church', 'faith', 'congregation', 'community centre', 'neighbourhood', 'events calendar', 'small groups', 'volunteers'],
+    variation: 'gather',
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: a weekly gathering, small groups and events. Everyone is welcome.' }, (b) => [
@@ -507,15 +508,17 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
           primaryLabel: '',
           secondaryLabel: 'What happens on a first visit',
           secondaryLink: { type: 'anchor', target: 'first-visit' },
+          dateLabel: 'Every week',
+          dateDay: 'Sunday',
+          dateTime: '10:30 to 11:45 am',
           facts: [
-            { label: 'Every Sunday', value: '10:30 to 11:45 am' },
             // Non-breaking spaces keep the street number with its street.
             { label: 'Where', value: 'Cedar Hall, 12\u00a0Cedar\u00a0Lane' },
             { label: 'Booking', value: 'Not needed' }
           ],
           note: '',
-          image: sampleImage('community-faith-tea')
-        }),
+          image: sampleImage('community-faith-lunch')
+        }, { variant: { layout: 'bleed' }, overrides: { container: { base: { 'var:copyShare': 7 } } } }),
         // Newcomer information that the opening does not already give: arriving, access, children and who to ask.
         b.place(
           'info.panel',
@@ -823,11 +826,6 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
         ],
         ctaLabel: 'Plan your visit',
         ctaLink: pageLink('gatherings'),
-        // The hero carries Sunday's time and place; the notice carries the week's other regular meal, so they never repeat.
-        noticeTag: 'Wednesdays',
-        notice: 'Midweek shared meal, 6:30 pm at Cedar Hall. Nobody needs to bring anything.',
-        noticeLabel: 'About the meal',
-        noticeLink: entryLink(ID.meal)
       })
     ],
     footer: (b) => [

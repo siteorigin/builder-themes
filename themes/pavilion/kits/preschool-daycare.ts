@@ -83,11 +83,14 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
         const hero = b.place('hero.split', {
           eyebrow: 'Early learning and childcare',
           heading: 'A calm, playful place for your child to learn and grow',
-          lead: '{siteName} cares for young children in three age groups. See the rooms, the rhythm of the day and the people, then come and visit.',
+          lead: 'Three age groups, each with its own room. Come and see them.',
           primaryLabel: 'Arrange a visit',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See the age groups',
           secondaryLink: collectionLink('age-groups'),
+          dateLabel: '',
+          dateDay: '',
+          dateTime: '',
           facts: [
             { label: 'Ages', value: 'About 6 months to 5 years' },
             { label: 'Groups', value: 'Acorns, Saplings and Oaks' },
@@ -95,7 +98,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           ],
           note: '',
           image: sampleImage('preschool-playroom')
-        }, { variant: { layout: 'media-start' } });
+        }, { variant: { layout: 'wide' }, overrides: { container: { base: { 'var:copyShare': 8 } } } });
         const routes = b.place(
           'routes.audience',
           {
@@ -722,11 +725,8 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           { label: 'Contact', link: pageLink('contact') }
         ],
         ctaLabel: 'Arrange a visit',
+        ctaStyle: 'secondary',
         ctaLink: pageLink('contact'),
-        noticeTag: 'Visits',
-        notice: 'Come and see the rooms, by arrangement.',
-        noticeLabel: 'Arrange a visit',
-        noticeLink: pageLink('contact')
       })
     ],
     footer: (b) => [

@@ -474,4 +474,33 @@
 	.schedule__days:where(.schedule--layout-days .schedule__days--several) {
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
 	}
+
+	/*
+	 * A day's heading is a full header bar in the brand colour, its sessions ruled under it. Days side by side are one
+	 * joined board, cell against cell, with a single outline.
+	 */
+	.schedule__day {
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
+	}
+	.schedule__day-heading {
+		border-block-end: 0;
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+		font-size: calc(1.15 * var(--so-text-h3-size));
+	}
+	.schedule__title {
+		font-size: calc(1.1 * var(--so-text-body-size));
+	}
+	.schedule__days:where(.schedule--layout-days .schedule__days--several) {
+		gap: 1px;
+		overflow: hidden;
+		border: 1px solid var(--schedule-rule);
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
+		background: var(--schedule-rule);
+		align-items: stretch;
+	}
+	.schedule__day:where(.schedule--layout-days .schedule__days--several *) {
+		border: 0;
+		border-radius: 0;
+	}
 </style>

@@ -105,7 +105,7 @@
 		/* The panel's lines and cells: opaque on every tone, since the lines are the gaps between the cells. */
 		--routes-cell: var(--so-color-surface);
 		--routes-rule: var(--so-color-border);
-		--routes-cell-hover: var(--so-color-surface-alt);
+		--routes-cell-hover: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface));
 		--routes-label: var(--so-surface-ink, var(--so-color-brand));
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -114,8 +114,6 @@
 	}
 	.routes:where(.routes--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		/* A white panel on the soft ground, so its hover is the page's own. */
-		--routes-cell-hover: var(--so-color-background);
 	}
 	.routes:where(.routes--tone-inverse) {
 		background-color: var(--so-color-inverse);
@@ -633,6 +631,86 @@
 		:where(.routes--layout-week .routes__item--labelled) .routes__arrow {
 			margin-inline-start: var(--so-space-xs);
 			vertical-align: -0.05em;
+		}
+	}
+
+	/*
+	 * The Week layout is a joined board: the introduction fills its own cell in the brand colour and the days run beside
+	 * it, or under it on a narrow screen or when five or more would leave the cell mostly empty, inside one outline.
+	 */
+	:where(.routes--layout-week) .routes__inner:where(:has(> .routes__intro)) {
+		gap: 0;
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
+		overflow: hidden;
+	}
+	:where(.routes--layout-week) .routes__intro {
+		--routes-label: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
+		max-width: none;
+		padding: var(--so-space-board, var(--so-space-xl));
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+	:where(.routes--layout-week) .routes__lead {
+		color: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
+	}
+	:where(.routes--layout-week .routes__intro) + .routes__list {
+		border: 0;
+		border-radius: 0;
+	}
+	:where(.routes--layout-week) .routes__day {
+		font-size: var(--so-text-h3-size);
+	}
+	:where(.routes--layout-week .routes__item) :global(.routes__route) {
+		padding-inline: var(--so-space-board, var(--so-space-lg));
+	}
+	@media (min-width: 900px) {
+		:where(.routes--layout-week .routes__item) :global(.routes__route) {
+			align-content: center;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.routes--layout-week) .routes__inner:where(:has(> .routes__intro)):where(:not(:has(.routes__item:nth-child(5)))) {
+			display: grid;
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		}
+	}
+
+	/*
+	 * The Rows layout is open: rules across the band's own ground, no box, the introduction in a column beside them from
+	 * desktop.
+	 */
+	:where(.routes--layout-rows) .routes__list {
+		gap: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		overflow: visible;
+	}
+	:where(.routes--layout-rows) .routes__item {
+		border-block-start: 1px solid var(--routes-rule);
+		background: none;
+	}
+	:where(.routes--layout-rows) .routes__item:where(:last-child) {
+		border-block-end: 1px solid var(--routes-rule);
+	}
+	:where(.routes--layout-rows .routes__item) :global(.routes__route) {
+		padding-inline: 0;
+	}
+	@media (hover: hover) {
+		:where(.routes--layout-rows .routes__item--linked:hover) :global(.routes__route) {
+			background-color: transparent;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.routes--layout-rows) .routes__inner:where(:has(> .routes__intro)) {
+			display: grid;
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			column-gap: var(--so-space-2xl);
+			align-items: start;
+		}
+		:where(.routes--layout-rows .routes__item) :global(.routes__route) {
+			grid-template-columns: 8rem minmax(0, 1fr) fit-content(13rem);
+			column-gap: var(--so-space-lg);
 		}
 	}
 </style>

@@ -1,4 +1,4 @@
-/* Pavilion's tokens: civic neutrals, a deep blue action, one lime highlight, DM Sans over Inter. Within the theme contract (shared/core-contract.ts). */
+/* Pavilion's tokens: blue-green civic neutrals, marine blue, one lime date cue, Nunito Sans over Source Sans 3. Within the theme contract (shared/core-contract.ts). */
 import type { TokenDef } from '@shared/types';
 
 const display = { token: 'font.display' };
@@ -6,21 +6,44 @@ const body = { token: 'font.body' };
 
 export const PAVILION_TOKENS: TokenDef[] = [
   // Colors
-  { id: 'color.background', label: 'Background', group: 'color', value: '#f7f7f2' },
+  { id: 'color.background', label: 'Background', group: 'color', value: '#e6efec' },
   { id: 'color.surface', label: 'Cards and panels', group: 'color', value: '#ffffff' },
-  { id: 'color.surface-alt', label: 'Alternate background', group: 'color', value: '#ecf0e8' },
-  { id: 'color.text', label: 'Primary text', group: 'color', value: '#24394b' },
-  { id: 'color.muted', label: 'Muted text', group: 'color', value: '#4f6272' },
-  { id: 'color.brand', label: 'Brand', group: 'color', value: '#245e80' },
-  { id: 'color.brand-strong', label: 'Brand (strong)', group: 'color', value: '#1a4863' },
+  { id: 'color.surface-alt', label: 'Alternate background', group: 'color', value: '#f6f9f8' },
+  { id: 'color.text', label: 'Primary text', group: 'color', value: '#12303f' },
+  { id: 'color.muted', label: 'Muted text', group: 'color', value: '#45606d' },
+  { id: 'color.brand', label: 'Brand', group: 'color', value: '#175576' },
+  { id: 'color.brand-strong', label: 'Brand (strong)', group: 'color', value: '#0f3f5a' },
   { id: 'color.on-brand', label: 'Text on brand color', group: 'color', value: '#ffffff' },
-  { id: 'color.accent', label: 'Highlight', group: 'color', value: '#c5d975' },
-  { id: 'color.inverse', label: 'Dark sections', group: 'color', value: '#203746' },
-  { id: 'color.on-inverse', label: 'Text on dark sections', group: 'color', value: '#f7f7f2' },
-  { id: 'color.border', label: 'Border', group: 'color', value: '#d7dfdc' },
+  { id: 'color.accent', label: 'Highlight', group: 'color', value: '#d3ec6a' },
+  { id: 'color.inverse', label: 'Dark sections', group: 'color', value: '#0e2f40' },
+  { id: 'color.on-inverse', label: 'Text on dark sections', group: 'color', value: '#f1f7f4' },
+  { id: 'color.border', label: 'Border', group: 'color', value: '#c6d6d2' },
   { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: '#b34700' },
   { id: 'color.error', label: 'Errors', group: 'color', value: '#b3261e' },
   { id: 'color.error-on-inverse', label: 'Errors on dark sections', group: 'color', value: '#ff8a80' },
+  // The board: the joined panel a page opens on, and the week, the closing panel and the footer's facts after it. Its
+  // cells take these, so a style variation redraws the whole opening by naming other values.
+  { id: 'color.opening', label: 'Opening ground', group: 'color', value: '#e6efec', description: 'The ground the opening board sits on, at the top of every page.' },
+  { id: 'color.on-opening', label: 'Text on the opening ground', group: 'color', value: '#12303f' },
+  { id: 'color.on-opening-muted', label: 'Muted text on the opening ground', group: 'color', value: '#45606d' },
+  { id: 'color.board', label: 'Board title cell', group: 'color', value: '#ffffff' },
+  { id: 'color.on-board', label: 'Text on the title cell', group: 'color', value: '#12303f' },
+  { id: 'color.on-board-muted', label: 'Muted text on the title cell', group: 'color', value: '#45606d' },
+  { id: 'color.board-link', label: 'Links on the title cell', group: 'color', value: '#175576' },
+  { id: 'color.board-action', label: 'Button on the title cell', group: 'color', value: '#175576' },
+  { id: 'color.on-board-action', label: 'Button label on the title cell', group: 'color', value: '#ffffff' },
+  { id: 'color.board-action-hover', label: 'Button on the title cell, on hover', group: 'color', value: '#0f3f5a' },
+  { id: 'color.strip', label: 'Board details', group: 'color', value: '#175576', description: 'The cells that hold when, where and who for.' },
+  { id: 'color.on-strip', label: 'Text on board details', group: 'color', value: '#ffffff' },
+  { id: 'color.on-strip-muted', label: 'Labels on board details', group: 'color', value: '#cfe2ea' },
+  { id: 'color.strip-rule', label: 'Rules in board details', group: 'color', value: '#4a7c96' },
+  // The header, in its default surface: a look can stand it on the opening's own ground.
+  { id: 'color.header', label: 'Header ground', group: 'color', value: '#ffffff' },
+  { id: 'color.on-header', label: 'Text on the header', group: 'color', value: '#12303f' },
+  { id: 'color.header-mark', label: 'Current page mark on the header', group: 'color', value: '#175576' },
+  { id: 'color.header-action', label: 'Button on the header', group: 'color', value: '#175576' },
+  { id: 'color.on-header-action', label: 'Button label on the header', group: 'color', value: '#ffffff' },
+  { id: 'color.header-rule', label: 'Rule under the header', group: 'color', value: '#c6d6d2' },
   // The secondary (outlined) button: its text follows the text around it, and its edge is a softer shade of that text,
   // until a site gives them colours of their own. On dark and brand grounds it always follows the text there.
   {
@@ -39,14 +62,14 @@ export const PAVILION_TOKENS: TokenDef[] = [
   },
 
   // Font families
-  { id: 'font.body', label: 'Body font', group: 'font', value: "'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif" },
-  { id: 'font.display', label: 'Display font', group: 'font', value: "'DM Sans Variable', 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" },
+  { id: 'font.body', label: 'Body font', group: 'font', value: "'Source Sans 3 Variable', 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif" },
+  { id: 'font.display', label: 'Display font', group: 'font', value: "'Nunito Sans Variable', 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" },
 
   // Text styles
-  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.5rem, 1.35rem + 3.6vw, 4rem)', lineHeight: '1.08', weight: 680, tracking: '-0.025em' } },
-  { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.4rem + 3vw, 3.75rem)', lineHeight: '1.15', weight: 680, tracking: '-0.022em' } },
-  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.75rem, 1.2rem + 1.7vw, 2.5rem)', lineHeight: '1.16', weight: 680, tracking: '-0.018em' } },
-  { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)', lineHeight: '1.28', weight: 650, tracking: '-0.012em' } },
+  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.45rem + 3vw, 4rem)', lineHeight: '1.06', weight: 760, tracking: '-0.028em' } },
+  { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.125rem, 1.5rem + 2.5vw, 3.5rem)', lineHeight: '1.08', weight: 760, tracking: '-0.026em' } },
+  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.75rem, 1.25rem + 1.75vw, 2.75rem)', lineHeight: '1.12', weight: 760, tracking: '-0.022em' } },
+  { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem)', lineHeight: '1.25', weight: 720, tracking: '-0.012em' } },
   // A subheading inside text (posts, text blocks): a step above the text around it, so its size is in em, and its
   // font, leading, spacing and case are the surrounding text's until a site sets its own.
   {
@@ -55,16 +78,18 @@ export const PAVILION_TOKENS: TokenDef[] = [
     group: 'text',
     value: { family: 'inherit', size: '1.05em', lineHeight: 'inherit', weight: 600, tracking: 'inherit', transform: 'inherit' }
   },
-  { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem)', lineHeight: '1.55', weight: 400, tracking: '-0.01em' } },
-  { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1.125rem', lineHeight: '1.65', weight: 400, tracking: '-0.008em' } },
-  { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.9375rem', lineHeight: '1.5', weight: 400, tracking: '0em' } },
-  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: body, size: '0.9375rem', lineHeight: '1.35', weight: 650, tracking: '0em', transform: 'none' } },
-  { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2rem, 1.6rem + 1.4vw, 2.75rem)', lineHeight: '1.05', weight: 680, tracking: '-0.025em' } },
+  { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem)', lineHeight: '1.5', weight: 400, tracking: '0em' } },
+  { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1.125rem', lineHeight: '1.6', weight: 400, tracking: '0em' } },
+  { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '1rem', lineHeight: '1.45', weight: 400, tracking: '0em' } },
+  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: body, size: '1rem', lineHeight: '1.35', weight: 650, tracking: '0em', transform: 'none' } },
+  { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.7rem + 1.8vw, 3.25rem)', lineHeight: '1.02', weight: 780, tracking: '-0.03em' } },
+  // The day on the board: a date or a weekday, set large in the date cell.
+  { id: 'text.date', label: 'Board date', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.5rem + 2.2vw, 3.25rem)', lineHeight: '1', weight: 840, tracking: '-0.035em' } },
   {
     id: 'text.button',
     label: 'Button label',
     group: 'text',
-    value: { family: body, size: '1rem', lineHeight: '1.2', weight: 650, tracking: '-0.005em', transform: 'none' },
+    value: { family: body, size: '1.0625rem', lineHeight: '1.2', weight: 650, tracking: '0em', transform: 'none' },
     description: "The label of every button the theme draws. Its size sets the button's size too: the padding is in em."
   },
 
@@ -77,7 +102,9 @@ export const PAVILION_TOKENS: TokenDef[] = [
   { id: 'space.xl', label: 'XL', group: 'space', value: '32px' },
   { id: 'space.2xl', label: '2XL', group: 'space', value: '48px' },
   { id: 'space.3xl', label: '3XL', group: 'space', value: '72px' },
-  { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem)' },
+  { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(3rem, 1.75rem + 5vw, 5.75rem)' },
+
+  { id: 'space.board', label: 'Board cells', group: 'space', value: 'clamp(1.25rem, 0.75rem + 2vw, 2.5rem)', description: 'The room inside each cell of the board.' },
 
   // Containers
   { id: 'container.reading', label: 'Reading width', group: 'container', value: '720px' },
@@ -105,8 +132,9 @@ export const PAVILION_TOKENS: TokenDef[] = [
 
   // Radii
   { id: 'radius.sm', label: 'Small', group: 'radius', value: '6px' },
-  { id: 'radius.md', label: 'Medium', group: 'radius', value: '10px' },
-  { id: 'radius.lg', label: 'Large', group: 'radius', value: '14px' },
+  { id: 'radius.md', label: 'Medium', group: 'radius', value: '12px' },
+  { id: 'radius.lg', label: 'Large', group: 'radius', value: '16px' },
+  { id: 'radius.board', label: 'Board corners', group: 'radius', value: '14px' },
   { id: 'radius.pill', label: 'Pill', group: 'radius', value: '999px' },
   {
     id: 'radius.button',

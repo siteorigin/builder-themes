@@ -112,6 +112,7 @@ export const PAVILION_EXAMPLES: AiExample[] = [
       secondaryLabel: 'A typical day',
       secondaryLink: '/a-typical-day/',
       note: 'A visit takes about half an hour, and children are welcome to come too.',
+      dateDay: '',
       image: NO_IMAGE
     }
   },

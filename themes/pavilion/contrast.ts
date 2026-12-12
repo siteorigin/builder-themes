@@ -49,6 +49,21 @@ export const PAVILION_CONTRAST_PAIRS: ContrastPair[] = [
   // The highlight is a small cue (a date chip, a category tag): dark text on the lime, and the lime as a mark on dark.
   { id: 'highlight-text', use: 'Text on the highlight (date chips, tags)', fg: 'color.text', bg: 'color.accent', state: 'rest', group: 'highlight', fixable: false },
   { id: 'highlight-inverse-text', use: 'Dark-section text on the highlight', fg: 'color.inverse', bg: 'color.accent', state: 'rest', group: 'highlight', fixable: false },
+  // The opening ground (the home page's first section and a page's introduction), its board, the strip of detail cells and
+  // the header, which each look colours for itself.
+  { id: 'opening-text', use: 'Text on the opening ground', fg: 'color.on-opening', bg: 'color.opening', state: 'rest', group: 'opening' },
+  { id: 'opening-muted', use: 'Muted text on the opening ground', fg: 'color.on-opening-muted', bg: 'color.opening', state: 'rest', group: 'opening' },
+  { id: 'opening-link', use: 'Links on the opening ground', fg: 'color.board-link', bg: 'color.opening', state: 'rest', group: 'opening', fixable: false },
+  { id: 'board-text', use: 'Text in the title cell', fg: 'color.on-board', bg: 'color.board', state: 'rest', group: 'board' },
+  { id: 'board-muted', use: 'Muted text in the title cell', fg: 'color.on-board-muted', bg: 'color.board', state: 'rest', group: 'board' },
+  { id: 'board-link', use: 'Links in the title cell', fg: 'color.board-link', bg: 'color.board', state: 'rest', group: 'board', fixable: false },
+  { id: 'board-button', use: 'Button text in the title cell', fg: 'color.on-board-action', bg: 'color.board-action', state: 'rest', group: 'board-button' },
+  { id: 'board-button-hover', use: 'Button text in the title cell on hover', fg: 'color.on-board-action', bg: 'color.board-action-hover', state: 'hover', group: 'board-button' },
+  { id: 'strip-text', use: 'Text in the detail cells', fg: 'color.on-strip', bg: 'color.strip', state: 'rest', group: 'strip' },
+  { id: 'strip-muted', use: 'Labels in the detail cells', fg: 'color.on-strip-muted', bg: 'color.strip', state: 'rest', group: 'strip' },
+  { id: 'header-text', use: 'Text in the header', fg: 'color.on-header', bg: 'color.header', state: 'rest', group: 'header' },
+  { id: 'header-mark', use: 'The current page in the header', fg: 'color.header-mark', bg: 'color.header', state: 'rest', group: 'header', fixable: false },
+  { id: 'header-button', use: 'Button text in the header', fg: 'color.on-header-action', bg: 'color.header-action', state: 'rest', group: 'header-button' },
   { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },
   { id: 'callout-muted', use: 'Muted text in callout boxes', fg: 'color.muted', bg: calloutTint, state: 'rest', group: 'muted' },
   { id: 'callout-brand', use: 'Brand-colored icons and eyebrows in callout boxes', fg: 'color.brand', bg: calloutTint, state: 'rest', group: 'brand-text', fixable: false },

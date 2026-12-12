@@ -225,7 +225,8 @@
 			"image": {
 				"src": null,
 				"alt": ""
-			}
+			},
+			"dateDay": ""
 		}
 	},
 	"link-cleared": {
@@ -251,6 +252,288 @@
 				"type": "url",
 				"target": "https://example.com/help"
 			}
+		}
+	},
+	"opening-default": {
+		"props": {
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a crate of vegetables"
+			},
+			"facts": [
+				{
+					"id": "a",
+					"label": "Where",
+					"value": "The community hall, 12 Mill Lane"
+				},
+				{
+					"id": "b",
+					"label": "Booking",
+					"value": "Not needed"
+				}
+			]
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"opening-media-start": {
+		"props": {
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a crate of vegetables"
+			},
+			"facts": [
+				{
+					"id": "a",
+					"label": "Where",
+					"value": "The community hall, 12 Mill Lane"
+				},
+				{
+					"id": "b",
+					"label": "Booking",
+					"value": "Not needed"
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"opening-stage": {
+		"props": {
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a crate of vegetables"
+			},
+			"facts": [
+				{
+					"id": "a",
+					"label": "Where",
+					"value": "The community hall, 12 Mill Lane"
+				},
+				{
+					"id": "b",
+					"label": "Booking",
+					"value": "Not needed"
+				}
+			]
+		},
+		"variants": {
+			"layout": "stage"
+		}
+	},
+	"opening-wide": {
+		"props": {
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a crate of vegetables"
+			},
+			"facts": [
+				{
+					"id": "a",
+					"label": "Where",
+					"value": "The community hall, 12 Mill Lane"
+				},
+				{
+					"id": "b",
+					"label": "Booking",
+					"value": "Not needed"
+				}
+			]
+		},
+		"variants": {
+			"layout": "wide"
+		}
+	},
+	"opening-bleed": {
+		"props": {
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a crate of vegetables"
+			},
+			"facts": [
+				{
+					"id": "a",
+					"label": "Where",
+					"value": "The community hall, 12 Mill Lane"
+				},
+				{
+					"id": "b",
+					"label": "Booking",
+					"value": "Not needed"
+				}
+			]
+		},
+		"variants": {
+			"layout": "bleed"
+		}
+	},
+	"opening-ledger": {
+		"props": {
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a crate of vegetables"
+			},
+			"facts": [
+				{
+					"id": "a",
+					"label": "Primary school",
+					"value": "Reading, writing and number",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Secondary school",
+					"value": "Maths and study skills",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "c",
+					"label": "Adults",
+					"value": "Back to maths and English",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			],
+			"dateDay": ""
+		},
+		"variants": {
+			"layout": "ledger"
+		}
+	},
+	"opening-brand": {
+		"props": {
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a crate of vegetables"
+			},
+			"facts": [
+				{
+					"id": "a",
+					"label": "Where",
+					"value": "The community hall, 12 Mill Lane"
+				},
+				{
+					"id": "b",
+					"label": "Booking",
+					"value": "Not needed"
+				}
+			]
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"opening-inverse": {
+		"props": {
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a crate of vegetables"
+			},
+			"facts": [
+				{
+					"id": "a",
+					"label": "Where",
+					"value": "The community hall, 12 Mill Lane"
+				},
+				{
+					"id": "b",
+					"label": "Booking",
+					"value": "Not needed"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

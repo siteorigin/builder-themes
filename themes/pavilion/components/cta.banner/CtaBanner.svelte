@@ -284,4 +284,49 @@
 			border-inline-start: 0;
 		}
 	}
+
+	/*
+	 * The panel is a joined board when it has both copy and a button: the copy in its own cell, the actions in the cell
+	 * beside it (under it on a phone), on the page's surface.
+	 */
+	.cta__panel:where(.cta--layout-default *):where(:has(> .cta__copy + .cta__actions)):where(:not(.cta__panel--link-only)) {
+		gap: 0;
+		align-items: stretch;
+		padding: 0;
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
+		overflow: hidden;
+	}
+	:where(.cta--layout-default .cta__panel:not(.cta__panel--link-only)) > .cta__copy:where(:has(+ .cta__actions)) {
+		justify-content: center;
+		max-width: none;
+		padding: var(--so-space-board, var(--so-space-xl));
+	}
+	:where(.cta--layout-default .cta__panel:not(.cta__panel--link-only) .cta__copy) + .cta__actions {
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: none;
+		padding: var(--so-space-lg) var(--so-space-board, var(--so-space-xl));
+		border: 0 solid var(--so-color-border);
+		border-block-start-width: 1px;
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	@media (min-width: 1024px) {
+		.cta__panel:where(.cta--layout-default *):where(:has(> .cta__copy + .cta__actions)):where(:not(.cta__panel--link-only)) {
+			grid-template-columns: minmax(0, 9fr) minmax(0, 3fr);
+		}
+		:where(.cta--layout-default .cta__panel:not(.cta__panel--link-only) .cta__copy) + .cta__actions {
+			border-block-start-width: 0;
+			border-inline-start-width: 1px;
+			align-items: center;
+		}
+		:where(.cta--layout-default .cta__panel:not(.cta__panel--link-only)) > .cta__copy:where(:has(+ .cta__actions)) {
+			min-height: 17rem;
+		}
+	}
 </style>

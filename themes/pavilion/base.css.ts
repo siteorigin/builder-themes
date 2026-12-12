@@ -47,6 +47,8 @@ const SURFACES = `:where(
  * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
  * never taken for a neighbour on the same ground.
  */
+// An opening (.hero, .intro) stands on the opening ground, which a look may colour apart from the page, so the section
+// after it always keeps its own top padding.
 const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
@@ -57,7 +59,7 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
  */
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
-  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+  .map((tone) => `${SECTION_ROOT}:not(.hero, .intro)${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
 
 /**

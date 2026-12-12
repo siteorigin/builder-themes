@@ -22,5 +22,6 @@ export const COMMUNITY_FAITH_MEDIA: PackMediaSource[] = [
   photo('community-faith-entrance', 'entrance.jpg', 'Hall entrance', 'The open double doors of a brick community hall with a step-free ramp and a bench beside the entrance'),
   photo('community-faith-families', 'families.jpg', 'Family room', 'A soft play mat with wooden blocks and picture books, small stools and a tea corner in a bright room'),
   photo('community-faith-portrait-1', 'portrait-1.jpg', 'Portrait 1', 'A smiling woman with short dark hair in a knitted sweater'),
-  photo('community-faith-portrait-2', 'portrait-2.jpg', 'Portrait 2', 'A smiling man with glasses and a grey beard in a checked shirt')
+  photo('community-faith-portrait-2', 'portrait-2.jpg', 'Portrait 2', 'A smiling man with glasses and a grey beard in a checked shirt'),
+  photo('community-faith-lunch', 'lunch.jpg', 'Laying the lunch table', 'Five neighbours of different ages spreading a cloth and setting plates and glasses on a long table')
 ];

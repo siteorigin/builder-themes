@@ -105,7 +105,6 @@
 	.media {
 		align-content: center;
 		--media-rule: var(--so-color-border);
-		--media-frame: var(--so-color-surface);
 		--media-label: var(--so-surface-ink, var(--so-color-brand));
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -119,7 +118,6 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		--media-rule: color-mix(in srgb, var(--so-color-on-inverse) 20%, var(--so-color-inverse));
-		--media-frame: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
 		--media-label: var(--so-color-accent);
 	}
 
@@ -135,18 +133,15 @@
 	}
 	.media__frame {
 		margin: 0;
-		padding: var(--so-space-xs);
-		background: var(--media-frame);
-		border: 1px solid var(--media-rule);
-		border-radius: var(--so-radius-lg);
+		overflow: hidden;
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
 		min-width: 0;
 	}
-	/* The picture's own corners sit a frame's padding inside the frame's: nested radii share a centre. */
+	/* The picture fills its frame to the edge, as in the theme's boards. */
 	:where(.media__frame) :global(.media__image) {
 		width: 100%;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		border-radius: calc(var(--so-radius-lg) - var(--so-space-xs));
 	}
 	:where(.media__frame) :global(.media__image:where(.so-img--placeholder)) {
 		min-height: 0;

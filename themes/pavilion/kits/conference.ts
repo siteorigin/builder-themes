@@ -175,29 +175,30 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
       'A two-day conference or forum that leads with both days at a glance, with a programme of sessions in two tracks, speaker pages, venue and access details, a registration page and a contact form. Setup incomplete: add the ticketing link, connect the form and replace the sample venue.',
     siteTypes: ['community', 'business'],
     tags: ['conference', 'forum', 'summit', 'event schedule', 'agenda', 'speakers', 'venue', 'registration'],
+    variation: 'civic',
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: two days of sessions on running shared places, in Alder Bridge.' }, (b) => [
-        // The forum's opening is type-first (the date range is joined across its dash, so it never breaks after it): no picture, the statement across the page and the three facts a visitor
-        // decides on (when, where, the time zone) as the event's card, straight after the heading on a phone. Booking is
-        // the provider's: the action leads to the registration details, and the note says where tickets are sold and
-        // where to look, true before and after the owner adds the provider's link. The hall's picture is the venue's.
+        // The forum's opening is led by its date, large on its own cell (joined across its dash, so it never breaks after it),
+        // with the place under it and the hall in session across the foot. Its action goes to the two days below; booking
+        // is the provider's, so the quieter link leads to the registration details.
         b.place('hero.split', {
           eyebrow: 'A two-day forum',
           heading: 'Two days on running places people share',
           lead: 'Talks and workshops for people who run halls, local groups and community services.',
-          primaryLabel: 'Registration details',
-          primaryLink: pageLink('register'),
-          secondaryLabel: 'See both days',
-          secondaryLink: { type: 'anchor', target: 'both-days' },
+          primaryLabel: 'See both days',
+          primaryLink: { type: 'anchor', target: 'both-days' },
+          secondaryLabel: 'Registration details',
+          secondaryLink: pageLink('register'),
+          dateLabel: 'Thursday and Friday',
+          dateDay: SHORT_RANGE.split(' ')[0].replace('–', '\u2060–\u2060'),
+          dateTime: SHORT_RANGE.split(' ').slice(1).join(' '),
           facts: [
-            { label: 'When', value: `Thursday and Friday, ${SHORT_RANGE.replace('–', '\u2060–\u2060')}` },
-            { label: 'Where', value: 'The Quay Hall, Alder Bridge' },
-            { label: 'Time zone', value: ZONE }
+            { label: 'Where', value: 'The Quay Hall, Alder Bridge' }
           ],
-          note: 'Tickets are sold through an external ticketing provider. The Register page has the latest on when booking opens.',
-          image: { assetId: null, alt: '' }
-        }),
+          note: '',
+          image: sampleImage('conference-session')
+        }, { variant: { layout: 'stage' }, overrides: { container: { base: { 'var:copyShare': 7 } } } }),
         // The agenda leads the page: both days side by side, every session time first, from the sessions collection. The
         // hero's second action jumps here (a phone reaches it a screen and more down); the full programme is below it.
         connectSessions(b, b.place('content.schedule', {
@@ -231,7 +232,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
               }
             ]
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'muted', layout: 'rows' } }
         ),
         connectSpeakers(b, b.place('team.grid', { eyebrow: 'Speakers', heading: 'Who is speaking', lead: 'Practitioners from community venues, local groups and public services. Each name opens their page.' })),
         b.place(
@@ -641,10 +642,6 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         ],
         ctaLabel: 'Register',
         ctaLink: pageLink('register'),
-        noticeTag: SHORT_RANGE,
-        notice: 'Two days at the Quay Hall, Alder Bridge.',
-        noticeLabel: 'View the programme',
-        noticeLink: collectionLink('sessions')
       })
     ],
     footer: (b) => [

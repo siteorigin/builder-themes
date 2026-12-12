@@ -497,4 +497,77 @@
 			grid-column: auto;
 		}
 	}
+
+	/*
+	 * The footer leads with who and where: the name set large at the start and the contact facts joined beside it in one
+	 * panel, a cell each; the page links follow in their own row.
+	 */
+	.footer:where(.footer--layout-default) {
+		padding-block-end: var(--so-space-xl);
+	}
+	:where(.footer--layout-default) .footer__name {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		overflow-wrap: anywhere;
+	}
+	:where(.footer--layout-default) .footer__tagline {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	@media (min-width: 768px) {
+		:where(.footer--layout-default) .footer__contact--facts {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1px;
+			overflow: hidden;
+			border: 0;
+			border-radius: var(--so-radius-board, var(--so-radius-lg));
+		}
+		.footer__contact--facts:where(.footer--layout-default *):where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.footer--layout-default .footer__contact--facts) > .footer__contact-row {
+			display: block;
+			padding: var(--so-space-lg);
+			border: 0;
+			background: color-mix(in srgb, currentColor 11%, transparent);
+		}
+		:where(.footer--layout-default .footer__contact--facts:not(:has(> :nth-child(3):last-child))) > .footer__contact-row:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+		:where(.footer--layout-default .footer__contact--facts) .footer__term {
+			padding: 0;
+		}
+		:where(.footer--layout-default .footer__contact--facts) :global(.footer__link) {
+			font-size: var(--so-text-lead-size);
+			overflow-wrap: anywhere;
+		}
+	}
+	@media (min-width: 1024px) {
+		.footer:where(.footer--layout-default) {
+			padding-block: var(--so-space-3xl) var(--so-space-lg);
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few)) .footer__lead:where(:has(> .footer__contact-panel)) {
+			display: grid;
+			grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-grid-gutter);
+			grid-column: 1 / span 8;
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__lead) > .footer__contact-panel {
+			grid-area: 1 / 2 / span 2;
+			margin-block-start: 0;
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__contact--facts) :global(.footer__link) {
+			font-size: var(--so-text-body-size);
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__lead:has(> .footer__contact-panel)) + .footer__nav {
+			grid-column: 9 / -1;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			padding-inline-start: var(--so-space-lg);
+		}
+	}
 </style>

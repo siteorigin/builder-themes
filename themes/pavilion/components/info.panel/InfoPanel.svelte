@@ -197,8 +197,8 @@
 		text-decoration-color: currentColor;
 		/* Tabular figures widen the hyphens and dots of an email address or a web address; a link keeps the face's own. */
 		font-variant-numeric: normal;
-		padding-block: 0.4em;
-		margin-block: -0.4em;
+		padding-block: 0.45em;
+		margin-block: -0.45em;
 	}
 
 	@media (min-width: 640px) {
@@ -252,5 +252,46 @@
 	}
 	:where(.info--intro-only) .info__lead {
 		max-width: none;
+	}
+
+	/*
+	 * Beside is one joined board: the title cell, with the action at its foot, and the ruled facts in the cell next to
+	 * it, all inside one outline. On a phone the title cell sits on top.
+	 */
+	:where(.info--layout-beside:not(.info--bare, .info--intro-only)) .info__inner {
+		gap: 0;
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
+		background: var(--info-cell);
+		overflow: hidden;
+	}
+	:where(.info--layout-beside:not(.info--bare, .info--intro-only)) .info__intro {
+		max-width: none;
+		padding: var(--so-space-board, var(--so-space-xl));
+	}
+	:where(.info--layout-beside:not(.info--bare, .info--intro-only)) .info__actions {
+		order: 1;
+		padding: var(--so-space-lg) var(--so-space-board, var(--so-space-xl)) var(--so-space-board, var(--so-space-xl));
+	}
+	:where(.info--layout-beside:not(.info--bare, .info--intro-only)) .info__list {
+		align-content: stretch;
+		border-width: 0;
+		border-block-start-width: 1px;
+		border-radius: 0;
+	}
+	:where(.info--layout-beside:not(.info--bare, .info--intro-only)) .info__row {
+		align-content: center;
+		padding-inline: var(--so-space-board, var(--so-space-xl));
+	}
+	@media (min-width: 1024px) {
+		:where(.info--layout-beside:not(.info--bare, .info--intro-only)) .info__inner {
+			align-items: stretch;
+		}
+		:where(.info--layout-beside:not(.info--bare, .info--intro-only)) .info__actions {
+			align-self: end;
+		}
+		:where(.info--layout-beside:not(.info--bare, .info--intro-only)) .info__list {
+			border-block-start-width: 0;
+			border-inline-start-width: 1px;
+		}
 	}
 </style>

@@ -117,7 +117,7 @@ export const PAVILION_LAYOUTS: PageLayout[] = [
     b.place('cta.banner', closing({ eyebrow: '', heading: 'Take the next step', lead: 'Ask a question, arrange a visit or tell us how you would like to help.', primaryLabel: 'Get in touch' }), band)
   ]),
   pageLayout({ id: 'home-welcome', name: 'Home: welcome', description: 'A split opening with a statement and one action, the practical information beside it, how to take part in steps, and the questions people ask.', category: 'home', tags: ['home', 'welcome', 'school', 'nursery', 'club', 'visit'] }, (b) => [
-    b.place('hero.split', { eyebrow: '', note: '', heading: 'A welcoming place to begin', lead: 'Say who you are for, where you are and what happens on a first visit.', primaryLabel: 'Arrange a visit', primaryLink: pageLink('contact'), secondaryLabel: 'Questions', secondaryLink: pageLink('faq') }),
+    b.place('hero.split', { eyebrow: '', note: '', dateDay: '', heading: 'A welcoming place to begin', lead: 'Say who you are for, where you are and what happens on a first visit.', primaryLabel: 'Arrange a visit', primaryLink: pageLink('contact'), secondaryLabel: 'Questions', secondaryLink: pageLink('faq') }),
     b.place('info.panel', {
       heading: 'Plan your visit',
       lead: 'Everything you need to know before you come.',

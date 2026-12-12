@@ -95,6 +95,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
       'An independent tutor or coach that leads with lesson programmes by subject and learner level, with a four-step approach, an about page, FAQs and a lesson enquiry form. Setup incomplete: connect the form, add fees and replace the sample name and address.',
     siteTypes: ['business', 'personal'],
     tags: ['tutor', 'tutoring', 'private lessons', 'maths tutor', 'reading', 'study skills', 'coach', 'online lessons'],
+    variation: 'quiet',
     siteDescription: '{siteName} is an independent tutor offering one-to-one, small-group and online lessons in maths, reading and writing, and study skills.',
     pages: [
       kitPage(
@@ -103,22 +104,27 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
           b.place(
             'hero.split',
             {
-              eyebrow: 'Independent tutoring',
+              eyebrow: 'Independent tutor · Nadia Brennan',
               heading: 'Lessons that start from where the learner is',
-              lead: 'Maths, reading and writing, and study skills. Tell us about the learner and we will say honestly whether lessons are likely to help.',
+              lead: 'Maths, reading and writing, and study skills, with one tutor.',
               primaryLabel: 'Ask about lessons',
               primaryLink: pageLink('contact'),
               secondaryLabel: 'See the programmes',
               secondaryLink: collectionLink('programmes'),
+              dateLabel: '',
+              dateDay: '',
+              dateTime: '',
+              // The levels are the opening: each row leads to the programmes written for it.
               facts: [
-                { label: 'Formats', value: 'One-to-one, small group or online' },
-                { label: 'Levels', value: 'Primary school to adult' },
-                { label: 'First step', value: 'An introductory conversation' }
+                { label: 'Primary school', value: 'Reading, writing and number', link: level('primary') },
+                { label: 'Secondary school', value: 'Maths and study skills', link: level('secondary') },
+                { label: 'Sixth form', value: 'Study routines', link: level('post-16') },
+                { label: 'Adults', value: 'Back to maths and English', link: level('adult') }
               ],
               note: '',
-              image: sampleImage('tutor-coach-desk')
+              image: sampleImage('tutor-coach-lesson')
             },
-            {}
+            { variant: { layout: 'ledger' }, overrides: { container: { base: { 'var:copyShare': 7 } } } }
           ),
           b.place(
             'routes.audience',
@@ -460,11 +466,8 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
           { label: 'Contact', link: pageLink('contact'), sub: false }
         ],
         ctaLabel: 'Ask about lessons',
+        ctaStyle: 'secondary',
         ctaLink: pageLink('contact'),
-        noticeTag: 'Lessons',
-        notice: 'After school and at weekends, online or in person.',
-        noticeLabel: '',
-        noticeLink: NO_LINK
       })
     ],
     footer: (b) => [

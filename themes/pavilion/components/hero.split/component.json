@@ -1,16 +1,19 @@
 {
 	"componentId": "hero.split",
 	"contractVersion": 1,
-	"name": "Split hero",
-	"description": "An opening for a page: a restrained statement with two or three key facts in a ruled strip, a primary action with a quiet route after it and one practical line, beside one picture at 3:2. With no picture it becomes a type-first statement across the page.",
+	"name": "Programme board",
+	"description": "The opening of a page as one joined panel: a title cell with its actions, a photograph, a date cell with the next date or day set large, and up to four facts or routes (when, where, who for). Six arrangements of the same cells, with or without a picture.",
 	"category": "hero",
 	"tags": [
 		"hero",
 		"banner",
 		"image",
-		"media",
 		"split",
 		"intro",
+		"programme",
+		"event",
+		"date",
+		"schedule",
 		"photo"
 	],
 	"icon": "panel-right",
@@ -87,19 +90,43 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"dateLabel": {
+			"type": "string",
+			"label": "Date label",
+			"default": "Next open day",
+			"description": "What the date is: the next garden day, every Sunday, the event's dates.",
+			"group": "Date",
+			"sampleDefault": true
+		},
+		"dateDay": {
+			"type": "string",
+			"label": "Date or day",
+			"default": "Saturday",
+			"description": "Set large in the highlight: a weekday (Saturday) or a date (18 March). Leave it empty for no date cell.",
+			"group": "Date",
+			"sampleDefault": true
+		},
+		"dateTime": {
+			"type": "string",
+			"label": "Time",
+			"default": "10:00 to 13:00",
+			"description": "The time, or the rest of the date.",
+			"group": "Date",
+			"sampleDefault": true
+		},
 		"facts": {
 			"type": "list",
-			"label": "Key facts",
-			"itemLabel": "Fact",
+			"label": "Details",
+			"itemLabel": "Detail",
 			"titleField": "label",
-			"max": 3,
-			"description": "Two or three facts a visitor decides on (when, where, who it is for), in a ruled strip above the actions. A fact with no value is left out.",
+			"max": 4,
+			"description": "Up to four cells beside the date: where, booking, who it is for. A detail with a link is a route, the whole cell its link. One with no value is left out.",
 			"group": "Text",
 			"fields": {
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "When"
+					"default": "Where"
 				},
 				"value": {
 					"type": "string",
@@ -107,6 +134,15 @@
 					"default": "",
 					"multiline": true,
 					"description": "A new line starts a new line in the cell. A fact with no value is left out."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Makes the cell a way in, with an arrow."
 				}
 			},
 			"default": []
@@ -144,11 +180,10 @@
 		"note": {
 			"type": "string",
 			"label": "Practical line",
-			"default": "Open Tuesday to Saturday, 9:00 to 16:00. No appointment needed.",
+			"default": "",
 			"multiline": true,
-			"description": "One line of practical detail under the actions: when it is open, where, or what the first step costs. Leave it empty to hide it.",
-			"group": "Text",
-			"sampleDefault": true
+			"description": "One line of practical detail under the actions. Leave it empty to hide it.",
+			"group": "Text"
 		},
 		"image": {
 			"type": "image",
@@ -164,6 +199,9 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"dateLabel",
+		"dateDay",
+		"dateTime",
 		"facts.label",
 		"facts.value",
 		"note",
@@ -218,46 +256,6 @@
 								},
 								{
 									"kind": "element",
-									"id": "facts",
-									"tag": "dl",
-									"children": [
-										{
-											"kind": "repeat",
-											"id": "md-facts",
-											"list": "facts",
-											"children": [
-												{
-													"kind": "element",
-													"id": "fact",
-													"tag": "div",
-													"when": {
-														"$item": "value"
-													},
-													"children": [
-														{
-															"kind": "text",
-															"id": "factLabel",
-															"tag": "dt",
-															"text": {
-																"$item": "label"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "factValue",
-															"tag": "dd",
-															"text": {
-																"$item": "value"
-															}
-														}
-													]
-												}
-											]
-										}
-									]
-								},
-								{
-									"kind": "element",
 									"id": "actions",
 									"tag": "div",
 									"children": [
@@ -300,6 +298,97 @@
 									}
 								}
 							]
+						},
+						{
+							"kind": "element",
+							"id": "facts",
+							"tag": "dl",
+							"children": [
+								{
+									"kind": "element",
+									"id": "date",
+									"tag": "div",
+									"when": {
+										"$prop": "dateDay"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "dateLabel",
+											"tag": "dt",
+											"text": {
+												"$prop": "dateLabel"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-date",
+											"tag": "dd",
+											"children": [
+												{
+													"kind": "text",
+													"id": "dateDay",
+													"tag": "span",
+													"text": {
+														"$prop": "dateDay"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "dateTime",
+													"tag": "span",
+													"text": {
+														"$prop": "dateTime"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "repeat",
+									"id": "md-facts",
+									"list": "facts",
+									"children": [
+										{
+											"kind": "element",
+											"id": "fact",
+											"tag": "div",
+											"when": {
+												"$item": "value"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "factLabel",
+													"tag": "dt",
+													"text": {
+														"$item": "label"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "factValue",
+													"tag": "dd",
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-fact-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "value"
+															},
+															"appearance": "plain"
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
 						}
 					]
 				}
@@ -319,22 +408,24 @@
 		},
 		"container": {
 			"nodeId": "container",
-			"label": "Container",
+			"label": "Board",
 			"styleControls": [
 				"maxWidth",
-				"rowGap",
-				"align"
+				"minHeight",
+				"radius",
+				"border",
+				"shadow"
 			],
 			"variables": {
 				"copyShare": {
 					"css": "--hero-split",
 					"kind": "number",
-					"label": "Copy width",
-					"description": "How many of twelve columns the copy takes beside the picture, from tablet up; the picture takes the rest.",
+					"label": "Title width",
+					"description": "How many of twelve columns the title takes beside the picture, from tablet up; the picture takes the rest.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
-					"default": 7,
+					"default": 6,
 					"presets": [
 						{
 							"value": 5,
@@ -346,7 +437,7 @@
 						},
 						{
 							"value": 7,
-							"label": "Wide copy"
+							"label": "Wide title"
 						}
 					]
 				}
@@ -354,10 +445,14 @@
 		},
 		"content": {
 			"nodeId": "content",
-			"label": "Copy",
+			"label": "Title cell",
 			"styleControls": [
 				"gap",
-				"align"
+				"align",
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -389,15 +484,49 @@
 		},
 		"facts": {
 			"nodeId": "facts",
-			"label": "Key facts",
+			"label": "Details",
 			"styleControls": [
-				"maxWidth",
-				"border"
+				"background",
+				"color"
+			]
+		},
+		"date": {
+			"nodeId": "date",
+			"label": "Date cell",
+			"styleControls": [
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"dateLabel": {
+			"nodeId": "dateLabel",
+			"label": "Date label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"dateDay": {
+			"nodeId": "dateDay",
+			"label": "Date",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"dateTime": {
+			"nodeId": "dateTime",
+			"label": "Time",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"fact": {
 			"nodeId": "fact",
-			"label": "Fact",
+			"label": "Detail",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
@@ -406,7 +535,7 @@
 		},
 		"factLabel": {
 			"nodeId": "factLabel",
-			"label": "Fact label",
+			"label": "Detail label",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -415,7 +544,7 @@
 		},
 		"factValue": {
 			"nodeId": "factValue",
-			"label": "Fact value",
+			"label": "Detail value",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -479,9 +608,9 @@
 		},
 		"figure": {
 			"nodeId": "figure",
-			"label": "Picture frame",
+			"label": "Picture cell",
 			"styleControls": [
-				"aspectRatio"
+				"minHeight"
 			]
 		},
 		"media": {
@@ -490,16 +619,14 @@
 			"styleControls": [
 				"objectFit",
 				"objectPosition",
-				"parallax",
-				"radius",
-				"shadow"
+				"parallax"
 			]
 		}
 	},
 	"handles": [
 		{
 			"kind": "split",
-			"label": "Copy and picture",
+			"label": "Title and picture",
 			"part": "container",
 			"variable": "copyShare",
 			"between": [
@@ -507,7 +634,7 @@
 				"figure"
 			],
 			"of": 12,
-			"sizing": "tracks"
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {
@@ -522,6 +649,9 @@
 				"muted": {
 					"label": "Soft background"
 				},
+				"brand": {
+					"label": "Title on the brand color"
+				},
 				"inverse": {
 					"label": "Dark"
 				}
@@ -533,10 +663,22 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Picture last on wide screens"
+					"label": "Picture last, details below"
 				},
 				"media-start": {
-					"label": "Picture first on wide screens"
+					"label": "Picture first, details below"
+				},
+				"stage": {
+					"label": "Wide picture below"
+				},
+				"wide": {
+					"label": "Wide picture above"
+				},
+				"bleed": {
+					"label": "Full-width picture"
+				},
+				"ledger": {
+					"label": "Ruled list, tall picture"
 				}
 			}
 		}

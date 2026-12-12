@@ -384,13 +384,15 @@ export const CHARITY_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: 'Community charity',
           heading: 'Practical help, shared between neighbours',
-          lead: '{siteName} runs a garden, a weekly meal and a repair workshop from the community hall. Come along to one, or give a few hours to help it run.',
+          lead: 'A garden, a weekly meal and a repair workshop, run from the community hall. Come along, or lend a hand.',
           primaryLabel: 'See the programmes',
           primaryLink: collectionLink('programmes'),
           secondaryLabel: 'Get involved',
           secondaryLink: pageLink('get-involved'),
+          dateLabel: 'Next garden day',
+          dateDay: 'Saturday',
+          dateTime: '10:00 to 13:00',
           facts: [
-            { label: 'Next garden day', value: 'Saturday, 10:00 to 13:00' },
             { label: 'Where', value: 'Millbrook Community Hall' },
             { label: 'Booking', value: 'Not needed: drop in' }
           ],
@@ -401,49 +403,46 @@ export const CHARITY_KIT: SiteKit = siteKit(
           'routes.audience',
           {
             eyebrow: 'Programmes',
-            heading: 'Three places to start',
-            lead: 'Each programme runs every week at Millbrook Community Hall, 12 Cedar Lane. Pick the one that sounds like you.',
+            heading: 'This week at the hall',
+            lead: 'Three programmes, every week. Pick the one that sounds like you.',
             items: [
-              {
-                audience: 'For people who like being outside',
-                title: 'Community garden days',
-                schedule: 'Saturdays, 10:00 to 13:00',
-                joining: 'Drop in, no booking',
-                description: 'Plant, weed and compost in the shared garden behind the hall. Tools are provided.',
-                linkLabel: 'View the programme',
-                link: entryLink(PROGRAMME.garden)
-              },
               {
                 audience: 'For anyone who wants a meal',
                 title: 'Shared table',
-                schedule: 'Wednesdays, 12:00 to 14:00',
+                day: 'Wednesdays',
+                schedule: '12:00 to 14:00',
                 joining: 'Email or call to say you are coming',
                 description: 'A midweek meal at one long table in the hall. Telling us first means there is enough to go round.',
-                linkLabel: 'View the programme',
                 link: entryLink(PROGRAMME.meal)
               },
               {
                 audience: 'For people with something to mend',
                 title: 'Repair workshop',
-                schedule: 'Thursdays, 18:00 to 20:30',
+                day: 'Thursdays',
+                schedule: '18:00 to 20:30',
                 joining: 'Drop in with your item',
                 description: 'Mend a broken household item in the workshop room, beside a volunteer who can show you how.',
-                linkLabel: 'View the programme',
                 link: entryLink(PROGRAMME.repair)
+              },
+              {
+                audience: 'For people who like being outside',
+                title: 'Community garden days',
+                day: 'Saturdays',
+                schedule: '10:00 to 13:00',
+                joining: 'Drop in, no booking',
+                description: 'Plant, weed and compost in the shared garden behind the hall. Tools are provided.',
+                link: entryLink(PROGRAMME.garden)
               }
             ]
           },
-          { variant: { tone: 'muted', layout: 'panel' } }
+          { variant: { tone: 'muted', layout: 'week' } }
         ),
         b.place(
           'blog.featured',
           { eyebrow: 'From the programmes', heading: 'How the work gets done', collection: '@collection:stories', entry: STORY.crates, moreLabel: 'Read the story' },
           {
-            variant: { layout: 'compact' },
-            overrides: {
-              card: { base: { 'var:pictureShare': 4 } },
-              cardImage: { tablet: { aspectRatio: '4/3' }, desktop: { aspectRatio: '4/3' } }
-            }
+            variant: { layout: 'image-left', tone: 'inverse' },
+            overrides: { card: { base: { 'var:pictureShare': 7 } } }
           }
         ),
         b.place(
@@ -471,7 +470,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
               }
             ]
           },
-          { variant: { tone: 'muted', layout: 'rows' } }
+          { variant: { layout: 'rows' } }
         ),
         b.place(
           'info.panel',
@@ -488,7 +487,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
             actionLabel: '',
             actionLink: NO_LINK
           },
-          { variant: { layout: 'beside' } }
+          { variant: { tone: 'muted', layout: 'beside' } }
         ),
         b.place(
           'cta.banner',
@@ -501,7 +500,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
             secondaryLabel: '',
             secondaryLink: NO_LINK
           },
-          { variant: { layout: 'band' } }
+          { variant: { layout: 'default', tone: 'inverse' } }
         )
       ]),
       kitPage({ key: 'mission', title: 'Mission', route: '/mission/', description: 'What {siteName} is for, how it works and who is behind it.' }, (b) => [
@@ -785,9 +784,9 @@ export const CHARITY_KIT: SiteKit = siteKit(
         ],
         ctaLabel: 'Get involved',
         ctaLink: pageLink('get-involved'),
-        // The hero carries the garden day; the notice names the rest of the week, so the two never repeat each other.
-        noticeTag: 'Midweek',
-        notice: 'Shared table, Wednesdays at 12:00. Repair workshop, Thursdays at 18:00.',
+        // The hero carries the garden day; the notice names the next meal, so the two never repeat each other.
+        noticeTag: 'Wednesday',
+        notice: 'Shared table at 12:00.',
         noticeLabel: 'All times',
         noticeLink: collectionLink('programmes')
       })
