@@ -62,6 +62,13 @@ const PLACES = [
 /** A phone number or an address in a line of its own, as tall as a thumb. */
 const DIRECT_LINK = { base: { customCss: 'display: inline-flex; align-items: center; min-height: 44px' } };
 
+/** The words on the page's own measure, beside pictures that run to the window's edges. */
+const ACROSS: ResponsiveStyles['base'] = { width: 'fill', maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', paddingInline: tok('container.gutter') };
+
+/** Both pictures of the corner cut alike, so the table, the chair and the lamp stand in the same place in each. */
+const SAME_SPOT: ResponsiveStyles['base'] = { width: 'fill', aspectRatio: '6/5', objectFit: 'cover', objectPosition: '50% 72%', radius: '0px' };
+const SAME_SPOT_NARROW: ResponsiveStyles['base'] = { aspectRatio: '4/7', objectPosition: '34% 50%' };
+
 const lit = (b: ContentBuilder, id: string) => {
   (b.nodes[id] as InstanceNode).itemOverrides = {
     card: hourStyles(([ground, ink]) => ({ base: { background: ground, color: tok(ink) } })),
@@ -84,20 +91,23 @@ export const STUDIO_KIT: SiteKit = siteKit(
     pages: [
       // The work opens the site: one project across the whole page, then the wall of others, before a word about method.
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        b.place('hero.screenshot', {
-          eyebrow: '',
-          heading: 'Every room has its hour',
-          lead: 'We design houses around the time of day you will use them. This one, at Ashford, was drawn for winter suppers.',
-          primaryLabel: 'Tour the house',
-          primaryLink: pageLink('work'),
-          secondaryLabel: '',
-          image: sampleImage('dining-dusk'),
-          caption: 'The dining room at Ashford, after dark. One low lamp, and the green walls left in shadow.'
-        }, {
-          variant: { frame: 'plain' },
-          // Wide enough to show the lamp, the table and the chairs whole on the first screen.
-          overrides: { root: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl') } }, container: { base: { rowGap: tok('space.lg') } }, media: { base: { aspectRatio: '5/2', objectPosition: '50% 62%' }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '4/3' } } }
-        }),
+        // One corner of one room twice, from the same spot: breakfast and after dark, meeting in the middle of the window.
+        b.el('opening', 'section', { name: 'Opening', styles: { base: { layout: 'stack', gap: tok('space.lg'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl') }, phone: { paddingBlockStart: tok('space.md') } } }, [
+          b.el('opening-title', 'div', { name: 'Title', styles: { base: ACROSS } }, [
+            b.text('title', 'h1', 'Every room has its hour', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } } })
+          ]),
+          b.el('two-hours', 'div', { name: 'One corner, two hours', styles: { base: { layout: 'grid', gridTemplate: 'repeat(2, minmax(0, 1fr))', gap: '0px' }, phone: { gridTemplate: 'repeat(2, minmax(0, 1fr))' } } }, [
+            b.image('at-breakfast', sampleImage('corner-morning'), { name: 'At breakfast', styles: { base: SAME_SPOT, phone: SAME_SPOT_NARROW } }),
+            b.image('after-dark', sampleImage('corner-night'), { name: 'After dark', styles: { base: SAME_SPOT, phone: SAME_SPOT_NARROW } })
+          ]),
+          b.el('opening-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: 'repeat(2, minmax(0, 1fr))', columnGap: tok('space.2xl'), rowGap: tok('space.lg') }, phone: { layout: 'stack' } } }, [
+            b.text('opening-caption', 'p', 'The same corner at Ashford, at breakfast and after supper. The table has not moved. The toast has become a glass of wine.', { name: 'Caption', styles: { base: { textStyle: tok('text.body'), color: tok('color.muted'), maxWidth: '30em' } } }),
+            b.el('opening-way-on', 'div', { name: 'Way on', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.md') } } }, [
+              b.text('opening-lead', 'p', 'We design houses around the time of day you will use them.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '30em' } } }),
+              b.link('tour', pageLink('work'), 'Tour the house', 'primary', { name: 'Button' })
+            ])
+          ])
+        ]),
         b.place('media.gallery', {
           eyebrow: '',
           heading: 'Other houses, other hours',
@@ -148,7 +158,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
             { image: sampleImage('door'), side: 'start', eyebrow: 'Dusk', title: 'The hall light goes on first', text: 'It is on a timer, ten minutes before the family gets home. You see the step before you see the door.', linkLabel: '', link: { type: 'none', target: '' } }
           ]
         }, { variant: { tone: 'muted' } }),
-        // The day ends in the room that opened the site.
+        // The day ends in the dining room, after dark.
         b.place('hero.screenshot', {
           eyebrow: '',
           heading: 'After dark, one lamp',

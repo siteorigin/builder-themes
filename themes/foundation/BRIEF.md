@@ -56,11 +56,12 @@ Three sites that no one should take for the same one.
 
 Each kit carries its opening through its own pages:
 
-- **Business, try it small first:** the Home shows a room in card and then at full size, and its prices as a large ruled
+- **Business, try it small first:** the Home opens on the card model as wide as the window, standing in the kitchen it
+  became, then shows that kitchen finished, and its prices as a large ruled
   list. About is the table: where it began, what it taught them, and the three at work round the model. Contact turns
   the opening to sand with the shopfront, the hours and the phone number first, then what to bring and the first questions.
-- **Studio, a dark stage and the hour:** Home runs by the hour. Work is one house through a day, opening on a picture as
-  wide as the page and ending in the evening room the Home opened on. Process opens on cloth and timber compared by hand, then its stages are
+- **Studio, a dark stage and the hour:** Home opens on one corner twice, at breakfast and after dark, edge to edge. Work is
+  one house through a day, opening on a picture as wide as the page and ending in the dining room at night. Process opens on cloth and timber compared by hand, then its stages are
   a ledger named by the hour.
   About is a statement on full mint, then the practice at its table. Contact is the site's question with the phone and
   email under it and the lit door, beside the form.
@@ -75,9 +76,9 @@ looks and are no kit's default.
 
 ## Pictures
 
-Original photographs in the public domain (`media/NOTICE.md`). Each kit leads with one nobody else leads with: the green
-kitchen, the table under its lamp, the cobalt chair. The inner pages have their own: the workroom and shopfront for
-Business, with the card model and the team round it, the midday bench, the practice at work and the open door for Studio, the desk and letters for Journal. Business and Studio share no
+Original photographs in the public domain (`media/NOTICE.md`). Each kit leads with one nobody else leads with: the card
+model, the breakfast corner at two hours, the cobalt chair. The inner pages have their own: the shopfront for
+Business, the finished green kitchen and the team round the model, the midday bench, the round table, the window seat at four hours and the breakfast corner by day and by night for Studio, the desk for Journal. Business and Studio share no
 picture, and a picture does not repeat within a page.
 
 ## Rules

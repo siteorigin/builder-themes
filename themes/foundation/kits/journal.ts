@@ -3,7 +3,7 @@
  * with four sample posts on Foundation's article layout, and About and Contact round it off.
  */
 import type { SiteKit } from '@catalogue/content';
-import { row, SHEET } from '../collections/notebook';
+import { row, SHEET, SLIM } from '../collections/notebook';
 import { OPEN_FORM } from '../layouts/parts';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
@@ -26,11 +26,31 @@ const WRITERS = [
 /** What a reader can put right. */
 const NOTES = ['Start with the chair, not the sofa', 'Three questions to ask before you plan a kitchen', 'Choosing a white that stays white', 'A reading corner in a square meter', 'Something else'];
 
-/** The form with no boxes: each answer is written on the paper's own lines. */
+/** From the sheet's edge to where the writing starts: the margin's quarter of the sheet and the room after its line. The
+ * second is the same length measured from the form, which is that much narrower than the sheet. */
+const MARGIN = 'calc(25% + 2px + var(--so-space-xl))';
+const BACK_TO_THE_EDGE = 'calc(-1 * ((100% + 2px + var(--so-space-xl) + var(--so-space-2xl)) / 3 + 2px + var(--so-space-xl)))';
+
+/** The form with no boxes: each question is written in the margin and answered beside it on the paper's own lines. On a
+ * narrow sheet the question comes first and its lines under it. */
 const WRITTEN_ON = {
   root: OPEN_FORM.root,
   inner: OPEN_FORM.inner,
-  label: { base: { textStyle: tok('text.h3'), color: tok('color.brand'), customCss: 'font-style: italic; font-weight: 400; font-size: 1.1875rem; line-height: 1.5' } },
+  body: {
+    base: { width: 'fill', customCss: `max-width: none; padding-inline-start: ${MARGIN}; padding-inline-end: var(--so-space-2xl)` },
+    tablet: { customCss: 'max-width: none; padding-inline: 0' },
+    phone: { customCss: 'max-width: none; padding-inline: 0' }
+  },
+  fieldRow: {
+    base: { marginBlockEnd: tok('space.lg'), customCss: `margin-inline-start: ${BACK_TO_THE_EDGE}; grid-template-columns: calc((100% + var(--so-space-2xl)) / 4 + 2px) minmax(0, 1fr); column-gap: var(--so-space-xl)` },
+    tablet: { customCss: 'margin-inline-start: 0; grid-template-columns: minmax(0, 1fr)' },
+    phone: { customCss: 'margin-inline-start: 0; grid-template-columns: minmax(0, 1fr)' }
+  },
+  label: {
+    base: { textStyle: tok('text.h3'), color: tok('color.brand'), customCss: 'align-self: start; padding-block-start: 0.375rem; padding-inline: var(--so-space-lg); font-style: italic; font-weight: 400; font-size: 1.3125rem; line-height: 1.35; text-wrap: balance' },
+    tablet: { customCss: 'padding-block-start: 0; padding-inline: 0; font-style: italic; font-weight: 400; font-size: 1.1875rem; line-height: 1.5' },
+    phone: { customCss: 'padding-block-start: 0; padding-inline: 0; font-style: italic; font-weight: 400; font-size: 1.1875rem; line-height: 1.5' }
+  },
   field: {
     base: {
       textStyle: tok('text.lead'),
@@ -139,9 +159,14 @@ export const JOURNAL_KIT: SiteKit = siteKit(
               ]),
               b.link('printed-in', collectionLink('journal'), 'From “Choosing a white that stays white”', 'link', { name: 'Where it was printed', styles: { base: { textStyle: tok('text.small'), customCss: 'display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start' } } })
             ], { start: 'space.md', end: 'space.lg' }, true),
-            row(b, 'yours', 'Your correction', [
-              b.text('now-yours', 'h2', 'Now mark up one of ours.', { name: 'Invitation', styles: { base: BY_HAND } })
-            ], [
+            b.el('yours', 'div', {
+              name: 'Your correction',
+              styles: {
+                base: { layout: 'stack', gap: tok('space.lg'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), customCss: 'background-image: linear-gradient(color-mix(in srgb, var(--so-color-brand) 38%, transparent), color-mix(in srgb, var(--so-color-brand) 38%, transparent)); background-size: 2px 100%; background-position: 25% 0; background-repeat: no-repeat' },
+                tablet: { ...SLIM, marginInlineStart: tok('space.md'), paddingInlineEnd: tok('space.lg'), customCss: 'background-size: 0px 100%' },
+                phone: { ...SLIM, marginInlineStart: tok('space.sm'), paddingInlineEnd: tok('space.md'), customCss: 'background-size: 0px 100%' }
+              }
+            }, [
               b.place('block.signup', {
                 eyebrow: '',
                 heading: '',
@@ -156,11 +181,11 @@ export const JOURNAL_KIT: SiteKit = siteKit(
                 endpoint: '',
                 accessKey: ''
               }, { overrides: WRITTEN_ON }),
-              b.el('anything-else', 'div', { name: 'Anything else', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.xs') } } }, [
+              b.el('anything-else', 'div', { name: 'Anything else', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.xs'), paddingInlineStart: MARGIN }, tablet: { paddingInlineStart: '0px' }, phone: { paddingInlineStart: '0px' } } }, [
                 b.text('anything-text', 'p', 'Nothing wrong, only something to say?', { name: 'Anything else' }),
                 b.link('anything-address', { type: 'email', target: 'hello@example.com' }, 'hello@example.com', 'link', { name: 'Address', styles: { base: { customCss: 'display: inline-flex; align-items: center; min-height: 44px' } } })
               ])
-            ], { start: 'space.lg', end: 'space.2xl' })
+            ])
           ])
         ])
       ])

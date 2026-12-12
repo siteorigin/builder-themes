@@ -81,13 +81,11 @@ describe("Foundation's content", () => {
       ['cobalt-chair', 'Cobalt chair', 'A round cobalt blue armchair with an open book on its arm, in late sun', 'CC0-1.0'],
       ['dining-dusk', 'Dining room at dusk', 'A long dark oak table under one wide glowing lamp, in a deep green room at dusk', 'CC0-1.0'],
       ['staircase', 'Staircase', 'A curved plaster staircase with pale oak treads beside an arched window', 'CC0-1.0'],
-      ['workroom', 'Workroom', 'A pale oak table and a green chair in a studio workroom, with folded cloth on the shelves behind', 'CC0-1.0'],
       ['shopfront', 'Shopfront', 'A dark green painted shopfront with an olive tree by its step, in low morning sun', 'CC0-1.0'],
       ['practice', 'Practice', 'Two designers leaning over a floor plan and green cloth under a low lamp', 'CC0-1.0'],
       ['door', 'Open door', 'A dark green front door standing ajar at dusk, warm light on the steps', 'CC0-1.0'],
       ['desk', 'Writing desk', 'An open notebook and a blue pen on a white desk by a window', 'CC0-1.0'],
-      ['letters', 'Letters', 'Opened envelopes and a navy pencil on pale blue linen', 'CC0-1.0'],
-      ['model', 'Card model', 'A hand setting a tiny stool into a card model of a kitchen with a green island', 'CC0-1.0'],
+      ['model', 'Card model', 'A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size', 'CC0-1.0'],
       ['midday', 'Garden room at noon', 'A low plaster bench under an arched window, with a sharp patch of sun on the floor', 'CC0-1.0'],
       ['team', 'Three at the table', 'Three designers at a messy oak table, working on a card model of a kitchen', 'CC0-1.0'],
       ['hours', 'One room, four hours', 'One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp', 'CC0-1.0'],
@@ -104,6 +102,8 @@ describe("Foundation's content", () => {
       ['on-the-table', 'On the table', 'Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table', 'CC0-1.0'],
       ['round-table', 'Round table', 'A round walnut table from above, laid with a floor plan, green cloth and brass, and a black diary with house keys', 'CC0-1.0'],
       ['four-lights', 'Window seat, four hours', 'One green window seat in four strips: at dawn, at midday, in late sun and after dark under a lamp', 'CC0-1.0'],
+      ['corner-morning', 'Corner at breakfast', 'A round table and a green chair by a window in early sun, with half a slice of toast left on a plate', 'CC0-1.0'],
+      ['corner-night', 'Corner after dark', 'The same table and chair at night, under one lit globe lamp, with a glass of wine', 'CC0-1.0'],
       ['table-long', 'Table along the wall', 'A card model of a kitchen from above, its table lengthways and in the way of the door', 'CC0-1.0'],
       ['table-turned', 'Table turned', 'The same card model from above, its table turned and the way in clear', 'CC0-1.0'],
       ['person-1', 'Portrait 1', 'Portrait of Hannah Wells', 'CC0-1.0'],
@@ -203,25 +203,24 @@ describe('the Business kit', () => {
     expect(contact.seo.description).toBe('Contact Harbor Studio.');
     const sections = (pageId: string) => instances(s, pageId).filter((n) => s.pages[pageId].rootIds.includes(n.id));
     const ids = (pageId: string) => sections(pageId).map((n) => n.definitionId.replace(/^foundation\./, ''));
-    expect(ids(home.id)).toEqual(['hero.split', 'hero.split', 'media.gallery', 'pricing.menu', 'cta.banner']);
+    expect(ids(home.id)).toEqual(['hero.split', 'hero.screenshot', 'media.gallery', 'pricing.menu', 'cta.banner']);
     expect(ids(about.id)).toEqual(['hero.screenshot', 'team.grid', 'media.gallery', 'content.text', 'cta.banner']);
     expect(ids(contact.id)).toEqual(['hero.screenshot', 'contact.details', 'hero.screenshot', 'features.grid', 'faq.list']);
 
-    const [hero, model, gallery, prices, cta] = sections(home.id);
+    const [hero, finished, gallery, prices, cta] = sections(home.id);
+    // The card model leads, and the kitchen it became is the first thing shown at full size.
+    expect(hero.variants).toEqual({ layout: 'media-start', tone: 'inverse' });
     expect(hero.props).toMatchObject({
       eyebrow: '',
       heading: 'Try the room before we build it',
-      lead: 'We design homes in Millbrook, and make every one in card first.',
       primaryLabel: 'Start a project',
       primaryLink: { type: 'page', target: contact.id },
       secondaryLabel: ''
     });
-    expect((hero.props.image as ImageValue).assetId).toBe(picture('green-kitchen'));
-    // The same room as the card model it began as.
-    expect(model.variants).toEqual({ layout: 'media-start', tone: 'inverse' });
-    expect(model.props).toMatchObject({ heading: 'First, in card', headingLevel: 'h2' });
-    expect((model.props.image as ImageValue).assetId).toBe(picture('model'));
-    expect(gallery.anchor).toBe('work');
+    expect((hero.props.image as ImageValue).assetId).toBe(picture('model'));
+    expect(finished.anchor).toBe('work');
+    expect(finished.props).toMatchObject({ heading: 'Then, at full size', headingLevel: 'h2' });
+    expect((finished.props.image as ImageValue).assetId).toBe(picture('green-kitchen'));
     expect((gallery.props.images as Array<{ image: ImageValue; caption: string }>).map((i) => [i.image.assetId, i.caption])).toEqual([
       [picture('hero'), 'Millbrook living room. The seating gathers by the window, so the daylight leads and the screen stays out of sight.'],
       [picture('reading'), 'Old Mill reading room. A deep chair and a low lamp make a corner of the fitted shelves.']
@@ -275,7 +274,9 @@ describe('the Studio kit', () => {
     const work = { type: 'page', target: pageAt(s, '/work/').id };
     const on = (state: ProjectState, pageId: string, id: string) => instances(state, pageId).find((n) => n.definitionId.endsWith(id))!;
     const home = pageAt(s, '/').id;
-    expect(on(s, home, 'hero.screenshot').props).toMatchObject({ primaryLabel: 'Tour the house', primaryLink: work, secondaryLabel: '' });
+    // Home opens on one corner twice, by day and after dark, with its one button to the Work page.
+    const opening = Object.values(s.pages[home].nodes);
+    expect(opening.flatMap((n) => (n.kind === 'link' ? [n.link] : []))).toContainEqual(work);
     expect(on(s, home, 'cta.banner').props).toMatchObject({ primaryLabel: 'Start a project', primaryLink: contact, secondaryLabel: '' });
 
     // The theme's own studio Home, added to this site.

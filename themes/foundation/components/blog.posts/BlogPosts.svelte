@@ -688,10 +688,25 @@
 		margin-inline: max(var(--sheet-margin), calc(var(--so-space-lg) - var(--so-space-mat, 100vw))) max(0px, calc(var(--so-space-lg) - var(--so-space-mat, 100vw)));
 	}
 	@media (max-width: 479.98px) {
+		/* A narrow sheet opens on its title and its picture; the category, the date and the writer come after them. */
+		:where(.posts--notebook .posts__card--lead) .posts__category,
+		:where(.posts--notebook .posts__card--lead) .posts__meta {
+			order: 0;
+		}
+		:where(.posts--notebook .posts__card--lead:has(.posts__media)) .posts__category,
+		:where(.posts--notebook .posts__card--lead:has(.posts__media):not(:has(.posts__category))) .posts__meta {
+			margin-block-start: var(--so-space-lg);
+		}
 		:where(.posts--notebook .posts__card--lead) .posts__meta {
 			column-gap: var(--so-space-sm);
+			margin-block-end: 0;
+			padding-block-end: 0;
+			border-block-end: 0;
 			font-size: var(--so-text-body-size);
 			line-height: 1.3;
+		}
+		:where(.posts--notebook .posts__card--lead) .posts__text {
+			margin-block-start: var(--so-space-xs);
 		}
 	}
 	/* On its own it keeps to a page's width. */

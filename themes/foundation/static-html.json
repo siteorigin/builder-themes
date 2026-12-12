@@ -111,8 +111,8 @@
 	},
 	"blog.posts": {
 		"check": "static",
-		"shipped": "eeaca86ae3851b43ea5641bebbda3fcea2de7ff1d5c7517711858bea45eabbb5",
-		"unmarked": "d8dc9fd0e383200f0c76ee8dc0269111619f8c5fdff42af50c42451a7c3e482e"
+		"shipped": "f8fee497265edc5a20b8887c7cbb94019cebc548b87138e5cc4974a90e64f05d",
+		"unmarked": "2558a8368e828f58b0cb88bdf23014a2455e7cb32dda9c8917bfedf0626a5815"
 	},
 	"layout.section": {
 		"check": "static",

@@ -14,7 +14,7 @@ import { collectionLayout } from '@catalogue/content-dsl';
 /** The margin's line: the look's own ink, thinned, so there is one on every ground. */
 const RULE = '2px solid color-mix(in srgb, var(--so-color-brand) 38%, transparent)';
 /** The narrow margin left on a phone and a tablet, where the notes in it move into the text. */
-const SLIM = { paddingInlineStart: tok('space.md'), borderInlineStart: RULE };
+export const SLIM = { paddingInlineStart: tok('space.md'), borderInlineStart: RULE };
 const FINGERTIP = 'display: inline-flex; align-items: center; min-height: 44px; min-width: 44px';
 
 /** One row of the sheet: what stands in the margin, and what is written beside it, parted by the line. On a narrow sheet

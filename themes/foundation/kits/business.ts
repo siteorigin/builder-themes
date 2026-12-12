@@ -10,15 +10,23 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} is an independent interior design studio creating calm, practical homes and small workplaces.';
 
-/** How far the model rises into the opening, where both have their pictures, and the line of the page's own ground that parts the two pictures. */
-const LIFT = 'clamp(14rem, 27vw, 27rem)';
-const KEYLINE = `10px solid var(--so-color-background)`;
-
-/** On a phone and a tablet the model keeps to the start of the page and climbs into the picture above it. */
-const STACKED_MODEL = { aspectRatio: '4/3', width: '82%', alignSelf: 'start', marginBlockStart: 'calc(-1 * var(--hero-room) - var(--hero-after-picture, 0) * clamp(4.5rem, 18vw, 9rem))', marginInlineStart: 'calc(-1 * var(--hero-bleed))', marginInlineEnd: '0px' };
-
-/** On a phone the model climbs higher, so the room and the model of it are both whole on the first screen. */
-const PHONE_MODEL = { ...STACKED_MODEL, width: '78%', marginBlockStart: 'calc(-1 * var(--hero-room) - var(--hero-after-picture, 0) * 24vw)' };
+/** The picture from edge to edge of the window, close under the header, and the words across the band below it. */
+const MODEL_FIRST = {
+  root: { base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.2xl') }, phone: { paddingBlockEnd: tok('space.xl') } },
+  container: { base: { layout: 'stack', gap: '0px', customCss: 'flex-direction: column-reverse' } },
+  figure: {
+    base: { aspectRatio: '16/7', width: 'calc(100% + 2 * var(--hero-bleed))', minHeight: '0px', marginInlineStart: 'calc(-1 * var(--hero-bleed))', marginInlineEnd: 'calc(-1 * var(--hero-bleed))' },
+    tablet: { aspectRatio: '16/9' },
+    phone: { aspectRatio: '1/1' }
+  },
+  media: { base: { objectPosition: '50% 55%' }, tablet: { objectPosition: '50% 80%' }, phone: { objectPosition: '25% 50%' } },
+  content: {
+    base: { width: 'fill', paddingBlockStart: tok('space.xl'), paddingBlockEnd: '0px', paddingInline: '0px', customCss: 'display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--so-space-2xl); row-gap: var(--so-space-lg); align-items: start' },
+    tablet: { customCss: 'display: flex' },
+    phone: { paddingBlockStart: tok('space.lg'), customCss: 'display: flex' }
+  },
+  heading: { base: { textStyle: tok('text.display'), maxWidth: 'none' } }
+};
 
 /** The price list set large, as a shop window would letter it: the name and the price in the display face. */
 const PRICE_LEDGER = {
@@ -85,57 +93,34 @@ export const BUSINESS_KIT: SiteKit = siteKit(
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        // One room seen twice: finished, over two thirds of the page, and as the card model it began as, which the next
-        // section lifts into the opening across the line between the words and the picture.
+        // The model as wide as the window, standing on the worktop of the kitchen it became, and the words on the band under it.
         b.place('hero.split', {
           eyebrow: '',
           heading: 'Try the room before we build it',
-          lead: 'We design homes in Millbrook, and make every one in card first.',
+          lead: 'We design homes in Millbrook. A week in, yours stands on your own table in card. Move the stools. Cut a wider window. Nothing has been ordered yet, so it costs a sheet of card.',
           primaryLabel: 'Start a project',
           primaryLink: pageLink('contact'),
           secondaryLabel: '',
-          image: sampleImage('green-kitchen')
-        }, {
-          overrides: {
-            root: { phone: { paddingBlockStart: tok('space.md') } },
-            container: { base: { 'var:copyShare': 4 }, phone: { rowGap: tok('space.md') } },
-            figure: { phone: { aspectRatio: '4/3' } },
-            content: { base: { align: 'start', alignSelf: 'start', paddingBlockStart: tok('space.xl'), paddingBlockEnd: `calc(var(--hero-room) - var(--hero-pictured, 0) * var(--hero-before-picture, 0) * (var(--hero-room) - ${LIFT} - 1.25rem))` }, tablet: { paddingBlockStart: '0px', paddingBlockEnd: '0px' }, phone: { paddingBlockStart: '0px', paddingBlockEnd: '0px' } },
-            heading: { base: { textStyle: tok('text.h1') } },
-            actions: { base: { marginBlockStart: tok('space.xs') } },
-            media: { base: { objectPosition: '88% 50%' }, tablet: { objectPosition: '50% 50%' }, phone: { objectPosition: '50% 50%' } }
-          }
-        }),
-        b.place('hero.split', {
-          eyebrow: '',
-          heading: 'First, in card',
-          headingLevel: 'h2',
-          lead: 'A week in, your room stands on your own table at one twentieth of its size. Move the stools. Cut a wider window. Nothing has been ordered yet, so it costs a sheet of card.',
           image: sampleImage('model')
-        }, {
-          variant: { layout: 'media-start', tone: 'inverse' },
-          overrides: {
-            // The model keeps its own shape, lifted into the finished room above, and its words cross the band under it.
-            root: { base: { paddingBlockEnd: tok('space.3xl') }, tablet: { paddingBlockEnd: tok('space.2xl') }, phone: { paddingBlockEnd: tok('space.xl') } },
-            container: { base: { layout: 'stack', customCss: 'flex-direction: column-reverse' } },
-            content: {
-              base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: '0px', paddingInline: '0px', customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-2xl); align-items: baseline' },
-              tablet: { paddingBlock: '0px', customCss: 'display: flex' },
-              phone: { paddingBlock: '0px', customCss: 'display: flex' }
-            },
-            heading: { base: { textStyle: tok('text.h2') } },
-            figure: { base: { width: 'calc(43% + var(--hero-bleed))', aspectRatio: '3/2', minHeight: '0px', alignSelf: 'start', marginBlockStart: `calc(-1 * var(--hero-after-picture, 0) * ${LIFT})`, marginInlineStart: 'calc(-1 * var(--hero-bleed))', marginInlineEnd: '0px', borderBlockStart: KEYLINE, borderInlineEnd: KEYLINE }, tablet: STACKED_MODEL, phone: PHONE_MODEL }
-          }
-        }),
-        b.place('media.gallery', {
+        }, { variant: { layout: 'media-start', tone: 'inverse' }, overrides: MODEL_FIRST }),
+        // The same kitchen, finished: the first thing seen at full size, then two other rooms under it.
+        b.place('hero.screenshot', {
           eyebrow: '',
           heading: 'Then, at full size',
+          headingLevel: 'h2',
+          lead: '',
+          image: sampleImage('green-kitchen'),
+          caption: 'The same kitchen, with bread on the counter.'
+        }, { variant: { frame: 'plain' }, anchor: 'work', overrides: { heading: { base: { textStyle: tok('text.h1') } }, root: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.lg') }, phone: { paddingBlockStart: tok('space.2xl') } }, container: { base: { rowGap: tok('space.lg') } }, media: { base: { aspectRatio: '2/1', objectPosition: '50% 60%' }, phone: { aspectRatio: '4/3' } } } }),
+        b.place('media.gallery', {
+          eyebrow: '',
+          heading: '',
           lead: '',
           images: [
             { image: sampleImage('hero'), caption: 'Millbrook living room. The seating gathers by the window, so the daylight leads and the screen stays out of sight.', action: 'image' },
             { image: sampleImage('reading'), caption: 'Old Mill reading room. A deep chair and a low lamp make a corner of the fitted shelves.', action: 'image' }
           ]
-        }, { anchor: 'work' }),
+        }, { overrides: { root: { base: { paddingBlockStart: '0px' } } } }),
         // What can be bought, in the order a project takes it, each with its price.
         b.place('pricing.menu', {
           eyebrow: '',
