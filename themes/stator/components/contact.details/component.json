@@ -286,7 +286,7 @@
 					"css": "--contact-split",
 					"kind": "number",
 					"label": "Introduction width",
-					"description": "How many twelfths of the available width the introduction takes beside the contact details.",
+					"description": "How many twelfths of the available width the introduction takes beside the contact details. Not used by Large addresses.",
 					"min": 3,
 					"max": 7,
 					"step": 1,

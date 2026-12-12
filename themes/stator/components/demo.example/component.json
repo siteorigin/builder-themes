@@ -176,7 +176,7 @@
 		},
 		"checkLabel": {
 			"type": "string",
-			"label": "Label",
+			"label": "Panel label",
 			"default": "To check",
 			"group": "To check"
 		},

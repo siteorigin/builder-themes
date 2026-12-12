@@ -438,7 +438,7 @@
 					"css": "--form-split",
 					"kind": "number",
 					"label": "Introduction width",
-					"description": "How many twelfths of the available width the introduction takes beside the form.",
+					"description": "How many twelfths of the available width the introduction takes beside the form. Not used by Centred, one column.",
 					"min": 4,
 					"max": 7,
 					"step": 1,

@@ -473,7 +473,7 @@
 					"css": "--tabs-list-split",
 					"kind": "number",
 					"label": "Tab list width",
-					"description": "How many twelfths of the available width the tab list takes beside the panel.",
+					"description": "How many twelfths of the available width the tab list takes beside the panel. Only with the tabs beside the picture.",
 					"min": 3,
 					"max": 6,
 					"step": 1,

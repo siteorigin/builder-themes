@@ -279,7 +279,7 @@
 					"css": "--tour-split",
 					"kind": "number",
 					"label": "Steps width",
-					"description": "How many of twelve columns the steps take beside the picture, from tablet up; the picture takes the rest.",
+					"description": "How many of twelve columns the steps take beside the picture, from tablet up; the picture takes the rest. Not used when the picture is on the stage.",
 					"min": 4,
 					"max": 8,
 					"step": 1,

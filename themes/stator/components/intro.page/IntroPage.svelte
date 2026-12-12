@@ -218,8 +218,14 @@
 	/* Marked: the title runs large across the page with the highlighter drawn behind each of its lines, as a
 	   highlighter would leave it. The title is inline, so the mark follows the words and not their box. */
 	.intro:where(.intro--layout-marked) {
+		--intro-mark: var(--so-color-highlight, var(--so-color-surface-alt));
 		border-block-end: 0;
 		padding-block: var(--so-space-3xl) var(--so-space-xl);
+	}
+	/* The highlighter's colour is made for the page's own ink. On a dark ground or the stage the mark is a tint of the
+	   words' colour instead, so it always shows and the title always reads on it. */
+	.intro:where(.intro--layout-marked.intro--tone-inverse, .intro--layout-marked.intro--tone-stage) {
+		--intro-mark: color-mix(in srgb, currentColor 20%, transparent);
 	}
 	.intro__content:where(.intro--layout-marked *) {
 		display: block;
@@ -233,15 +239,12 @@
 		display: inline;
 		padding-inline: 0.06em;
 		margin-inline-start: -0.06em;
-		background-image: linear-gradient(transparent 46%, var(--so-color-highlight, var(--so-color-surface-alt)) 46% 88%, transparent 88%);
+		background-image: linear-gradient(transparent 46%, var(--intro-mark) 46% 88%, transparent 88%);
 		-webkit-box-decoration-break: clone;
 		box-decoration-break: clone;
 		font-size: var(--so-text-display-size);
 		line-height: 1.12;
 		letter-spacing: var(--so-text-display-tracking);
-	}
-	.intro__heading:where(.intro--layout-marked.intro--tone-stage *) {
-		background-image: none;
 	}
 	.intro__lead:where(.intro--layout-marked *) {
 		margin-block-start: var(--so-space-lg);

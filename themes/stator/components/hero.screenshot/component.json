@@ -2,7 +2,7 @@
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
 	"name": "Screenshot hero",
-	"description": "An opening for a product page: a heading, supporting copy and up to two actions, then the product itself in an interface frame on a quiet stage, with a numbered caption. A slim titled window frame or a plain picture, with the copy split or centred.",
+	"description": "An opening for a product page: a heading, supporting copy and up to two actions, then the product itself in an interface frame on a quiet stage, with a caption under it. A slim titled window frame or a plain picture, with the copy split or centred.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -496,7 +496,7 @@
 					"label": "Split introduction"
 				},
 				"centered": {
-					"label": "Centered introduction"
+					"label": "Centred introduction"
 				}
 			}
 		},

@@ -291,7 +291,7 @@
 					"css": "--faq-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the questions, from desktop up; the questions take the rest.",
+					"description": "How many of twelve columns the heading takes beside the questions, from desktop up; the questions take the rest. Not used by Open cards.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
