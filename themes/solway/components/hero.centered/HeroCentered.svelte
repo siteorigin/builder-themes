@@ -3,7 +3,7 @@
 	 * Centred hero, Solway's calm introduction for a short page (a single-purpose page, a notice that the practice has
 	 * moved, an enquiry page): an eyebrow, a heading, a lead, up to two actions and a short practical note beneath them,
 	 * with no picture. It is not the site's usual opening, which is the split hero with its practical strip; it keeps the
-	 * same type and the same quiet ground, in one narrow column. The note is a plain line of practical words (when the
+	 * same type and the same opening ground, in one narrow column. The note is a plain line of practical words (when the
 	 * phone is answered, what the first call costs).
 	 */
 	import { has } from '../runtime/util.js';
@@ -20,7 +20,7 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		note = 'The phone is answered Monday to Friday, 8.30am to 5pm.',
-		variant_tone = 'default',
+		variant_tone = 'opening',
 		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
@@ -80,6 +80,10 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	.hero:where(.hero--tone-opening) {
+		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
 	.hero:where(.hero--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}
@@ -123,6 +127,9 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
+	:where(.hero--tone-opening) .hero__eyebrow {
+		color: var(--so-color-opening-label, var(--so-color-brand));
+	}
 	:where(.hero--tone-inverse) .hero__eyebrow {
 		color: var(--so-color-accent);
 	}
@@ -147,6 +154,9 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
+	}
+	:where(.hero--tone-opening) .hero__lead {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
 	}
 	:where(.hero--tone-inverse) .hero__lead,
 	:where(.hero--tone-brand) .hero__lead {
@@ -186,6 +196,9 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-color-muted);
+	}
+	:where(.hero--tone-opening) .hero__note {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
 	}
 	:where(.hero--tone-inverse) .hero__note,
 	:where(.hero--tone-brand) .hero__note {

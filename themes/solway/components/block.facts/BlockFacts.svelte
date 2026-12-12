@@ -223,10 +223,11 @@
 		}
 	}
 
-	/* The Grid layout: from tablet the facts sit two across with no rules between them, each its own cell. */
+	/* The Grid layout: the facts sit two across with no rules between them, each its own cell, wherever the panel gives
+	   each the room; three stand side by side in a wide one. */
 	@media (min-width: 768px) {
 		:where(.facts--layout-grid) .facts__list {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(14rem, 50% - var(--so-space-lg))), 1fr));
 			gap: var(--so-space-lg);
 		}
 		:where(.facts--layout-grid) .facts__row {
@@ -234,8 +235,11 @@
 			border-block-start: 0;
 		}
 		/* An odd last fact takes the whole row rather than leaving half of it empty. */
-		:where(.facts--layout-grid) .facts__row:where(:last-child:nth-child(odd)) {
+		:where(.facts--layout-grid) .facts__row:where(:last-child:nth-child(odd):not(:nth-child(3))) {
 			grid-column: 1 / -1;
+		}
+		.facts__list:where(.facts--layout-grid .facts__list:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 		}
 	}
 </style>

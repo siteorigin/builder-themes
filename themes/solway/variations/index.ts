@@ -57,9 +57,9 @@ const VARIATIONS: StyleVariation[] = [
       'color.on-inverse': '#eef6f9',
       'color.accent': '#b5d9e6',
       'color.border': '#cbdde4',
-      'color.opening': '#cfe6ef',
+      'color.opening': '#b3d8e8',
       'color.on-opening': '#0f3442',
-      'color.on-opening-muted': '#2f505e',
+      'color.on-opening-muted': '#274855',
       'color.opening-label': '#14546c',
       'font.display': SOURCE_SERIF.stack,
       'text.display': text('text.display', { weight: 560, tracking: '-0.02em', lineHeight: '1.08' }),
@@ -106,7 +106,7 @@ const VARIATIONS: StyleVariation[] = [
       'radius.button': '12px',
       'space.card-inset': 'clamp(1.375rem, 0.75rem + 2vw, 2.25rem)',
       'border.card': '1px solid rgb(128 58 43 / 0.16)',
-      'shadow.card': '0 1px 2px rgb(67 35 27 / 0.08), 0 14px 28px -14px rgb(67 35 27 / 0.24), 0 36px 64px -30px rgb(67 35 27 / 0.4)',
+      'shadow.card': '0 1px 2px rgb(67 35 27 / 0.08), 0 12px 24px -14px rgb(67 35 27 / 0.18), 0 26px 48px -28px rgb(67 35 27 / 0.26)',
       ...shadows('67 35 27')
     }
   }),
@@ -176,7 +176,7 @@ const VARIATIONS: StyleVariation[] = [
       'radius.lg': '28px',
       'radius.button': '16px',
       'border.card': '1px solid rgb(107 58 107 / 0.1)',
-      'shadow.card': '0 1px 2px rgb(56 32 60 / 0.05), 0 16px 32px -16px rgb(56 32 60 / 0.18), 0 40px 72px -32px rgb(56 32 60 / 0.3)',
+      'shadow.card': '0 1px 2px rgb(56 32 60 / 0.05), 0 12px 26px -16px rgb(56 32 60 / 0.14), 0 28px 52px -30px rgb(56 32 60 / 0.2)',
       ...shadows('56 32 60')
     }
   }),

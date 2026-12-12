@@ -30,32 +30,30 @@ The structural moves, by family (each a way of arranging familiar structures, no
 
 | Family | Move |
 | --- | --- |
-| `hero` | The **visit card**: the heading names the service and who it is for, beside a 4:5 portrait or a picture of the space; beneath the lead, the practical facts (place, session length, format, as line icons and words) and the appointment actions sit in one white card, the closing appointment panel's material, which crosses one column onto the picture's lower edge (on a phone, onto its top edge). With no picture it hangs from the foot of a tinted panel. The first screen answers "where, how long, how" in the same object as the action, and the silhouette holds in greyscale and without photographs. A quieter strip option sets the facts as a ruled line above the actions. |
-| `intro` | The home page's opening at a quieter scale: a modest page title with one orienting sentence directly under it, in a soft rounded panel inset from the page's edges (the hero's no-picture panel), never a full-bleed band. A practical page gathers two to four of its own at-a-glance facts (cost, length, how to pay) and its next step into a small visit card beside the title that hangs from the panel's foot; one fact alone is a note under the sentence; with no facts the next step is a text link. A title alone keeps a compact panel. Facts are never the ones the closing panel repeats. Breadcrumb-free, quiet. |
-| `features` | The **service guide**: each service a small visit card, in the hero card's language: name, what it is and who it suits, then a tinted foot with how long and in what format (the accent icon tiles) and one line holding the person you would usually see (a small square portrait and a name) and the way in, whose target covers the panel. The feet in a row share one line; a lone last panel runs the full width with its foot beside its words. Kits choose different arrangements (physio: two across, naming the practitioner; counselling: the heading pinned beside four panels; dental and yoga: a hairline list compared by length and format; trainer and salon: pictured panels three across). Never three icon cards; the alternating variant pairs a service with a human photograph. |
+| `hero` | The **visit card**: one sheet of paper holding the practical facts (place, length, fee or format) and the first step, which always crosses an edge of the picture and the foot of a large coloured ground. Six layouts arrange the three differently: picture last (the portrait hangs from the header), picture first (off the page's edge), upright card (a split ground, the picture framed by the opening colour), panorama (centred words, the picture from edge to edge), headline (words across the full width) and plate (the words on the card itself). With no picture the card hangs from the foot of the ground. On a phone the words come first, then the picture with the card across its foot, except where the picture leads. A quieter strip option sets the facts as a ruled line. |
+| `intro` | The Home's opening at a quieter scale: a full-width band of the opening colour with a page title and one orienting sentence. A practical page gathers two to four at-a-glance facts and its next step into a small visit card that hangs from the band's foot; with no facts the next step is a text link. No breadcrumb. |
+| `features` | The **service guide**: each service says what it is, who it suits, how long it takes and its format, with plain line icons and no tinted tiles. Arrangements differ by kit: a list read across (title, words, practical details), two across naming the practitioner, a heading pinned beside its panels, pictured panels three across. The alternating variant gives each way to meet a photograph with its details on a visit card crossing it. |
 | `content` | `steps`: the **first-visit steps**, set out like an itinerary: numbered stages on a hairline timeline, each with a short "when" ("Before you come", "On the day") and a "Good to know" note in a small tinted cell; where there is room the notes stand in their own column beside the stages, so reading down it is the list of what to prepare, and across the page's width the whens take a column of times before the line (an Across layout sets three or four short stages side by side, notes on one line at the foot); `media`: text beside a framed 3:2 picture; `schedule`: the **timetable**, a seven-day grid at desktop that becomes a day-by-day list on a phone. |
-| `team` | The **practitioner** as a visit card, in the hero card's and the service guide's language: a 4:5 portrait to the card's edges, name and role, a short bio and supplied credentials, then a tinted foot with what the person sees people for, the days they are in and a named link ("About Helen") whose target covers the card. In a row the names, the tinted feet and the links start on one line; a narrow placement, or a team where only some have portraits, opens each card with a small square portrait beside the name; a person without a portrait starts with the name, never an empty frame. A link needs the person's name, so it always says whose it is. The profile variant sets the portrait beside the name, the same details as one framed panel, then the full biography, for a solo practice. Kits fill focus and days only from what each person's own page states. |
+| `team` | The **practitioner**: a 4:5 portrait, name and role, a short biography, then what they see people for, their days and a named link. A person without a portrait starts with the name, never an empty frame. One person alone (the profile) repeats the opening's arrangement: a large portrait with the visit card crossing onto it. Teams vary by practice: cards (dental), a compact roster read across (physiotherapy), or open portraits hung at different heights (yoga, salon). |
 | `block.facts` | The **practical facts panel**: location, session format, duration, contact, each a line icon with a text label; absent fields omit cleanly. |
 | `pricing` | The **fees / service menu**: dotted-leader rows with unit and qualifier kept beside the price (never separated on a phone); class passes as plain panels, not a SaaS plan table. |
 | `faq` | A heading rail beside a hairline list, native disclosure. |
-| `cta` | The **appointment panel**: one soft-shadow panel (the theme's only resting shadow) holding the action, the practical facts and the real alternative (call, email) beside it. |
+| `cta` | The **closing invitation**: a panel of the opening colour with the visit card hanging below its foot, holding the facts, the one action and the real alternative (call, email). Centred, the card lies across the foot; the start layout keeps the details on the panel. |
 | `contact` | Methods as a hairline list with line icons; a one-column enquiry form with labels above, honest pending/error/success, never a pretend booking. |
 | `media` | A quiet gallery on one ratio with descriptive captions. |
-| `shell` | Calm opaque header, concise links, one appointment action; the footer carries practice details, hours and owner-completed policy links. |
+| `shell` | A calm opaque header with a readable telephone route and one action. Its links sit beside the name, in the middle, beside the action or on a row of their own, and its ground is the page's or the opening's. The footer is a dark practice directory: hours, place, contact, pages. |
 
 ## Materials
 
-- **Faces:** Lora (headings, figures, 500 weight, modest sizes: display 36–58px, h1 34–48, h2 28–38, h3 22–26) and
-  Inter (body 18px/1.65, 600 for labels and buttons). *Source Sans 3 was the spec's body face; it is not bundled, so
-  the spec's own stated fallback, Inter, is used.* Eyebrows are sentence case in the brand colour (no tracked capitals:
-  those belong to Foundation).
-- **Colour (Sage Practice, default):** canvas `#f5f7f1`, text `#233c36`, brand `#286354`, muted `#4f6159` (the spec's
-  `#56675f` darkened a step so it holds 4.5:1 on the tinted sections), surface `#ffffff`, gentle tint `#e8eee4`, border
-  `#ccd8cf`, warm detail `#e2b7a8` (accent; a surface only ever with the page's dark text), inverse `#1b3a32`.
-  Focus `#2b55c9`, error `#a8231b`. Every pair is in `contrast.ts`.
-- **Shape:** panels and principal frames 14–18px, small controls 8px, **buttons 10px (softly squared, never pills)**.
-  Borders and tints separate; the only resting shadow is on the appointment panel.
-- **Layout:** 1160px content, 680px reading, 40px gutters (20px phone), sections 96px desktop / 48px phone.
+- **Faces:** Lora 500 for headings and figures, Source Sans 3 for reading (18px/1.65) and labels. Looks change the
+  display face or weight: Source Serif 4, light Lora, heavy Source Sans. Eyebrows are sentence case in the label colour.
+- **Colour:** the opening ground (`color.opening`, with its own text, supporting text and label colours) is the theme's
+  large area of colour: the first screen, inner-page bands, step markers and the closing panel. The rest of the page
+  rests on a light ground and its soft tint. In Sage Practice: sage `#d1e0c9`, ivory, deep green. Every pair is in
+  `contrast.ts`.
+- **Shape:** 14 to 20px panels and pictures, 10px buttons, never pills. The visit card is the one raised object: paper,
+  a fine edge and a soft layered shadow (`color.card`, `border.card`, `shadow.card`, `space.card-inset`).
+- **Layout:** 1160px content, sections 96 to 112px on a desktop.
 - **Motion:** quiet. A short (about 200ms) lift-in, off in reduced motion; no autoplay, no animated portraits.
 - **Imagery:** natural window light, ordinary people of varied ages and bodies in believable rooms, a gently desaturated
   sage/warm-neutral grade; 4:5 portraits, 3:2 spaces and sessions, 1:1 small team entries. No stock-photo smiles, no
@@ -102,7 +100,7 @@ Input to decisions; the spec and the one-way overlap contract win where they con
 
 | Recommendation | Class | What it became |
 |---|---|---|
-| Clinical competence plus human warmth (3.1) | Adopt | Clear Clinic variation puts practical facts first on very clear surfaces; Warm Studio carries warmer accents and livelier photography; same booking and service hierarchy in both. No pale text, no medical symbols, no cross/lozenge marks |
+| Clinical competence plus human warmth (3.1) | Adopt | Clear Clinic puts practical facts first on very clear surfaces; Warm Studio and Charcoal Room carry livelier photography; the same booking and service hierarchy in each. No pale text, no medical symbols, no cross/lozenge marks |
 | One authored human detail, e.g. illustration (3.2) | Experiment, deferred | Not built: no illustration assets can be produced and kept replaceable inside this pass. Recorded so a reviewer can try one restrained illustration in a non-clinical kit later; every kit is complete without it |
 | Organise by the visitor's service journey (3.3) | Adopt | Homes follow what is offered, then who, then how to start; detail pages carry scope, format, practitioner, practical arrangements, owner-supplied fees and one next step. Solo practices get no mega-menu (header stays 4-5 links) |
 | Make the first visit less ambiguous (3.4) | Adopt | `content.steps` first-visit pattern in every kit, with facts beside it; all details are the fictional business's own, no advice copied |
@@ -118,10 +116,23 @@ Overlap check (trend brief section 6), applied in review captures: first screen 
 
 | Against | Solway's move | Rejected if |
 | --- | --- | --- |
-| Foundation | Lora at modest size with Inter 18px body; cool sage canvas with sentence-case eyebrows; squared 10px buttons not pills; a human-service hero whose facts and action share one visit card across the picture's edge; explicit first-visit and appointment information | the default home is Foundation's warm-green serif business site with portraits swapped in |
+| Foundation | Lora with an 18px Source Sans 3 body; a large sage ground with sentence-case eyebrows; squared 10px buttons not pills; a human-service hero whose facts and action share one visit card across the picture's edge; explicit first-visit and appointment information | the default home is Foundation's warm-green serif business site with portraits swapped in |
 | Bramwell (Ledger) | Practitioner introductions and personal guidance lead; softer geometry; slow conversational rhythm | it relies on executive team grids, abstract expertise statements and rigid advisory tables |
 | Mullion (Gallery) | Service explained beside photography; portraits subordinate to understandable care information | above the fold is mainly a photographic portfolio with caption-sized labels |
 | Rondo (Studio) | Moderate headings, predictable rhythm, quiet interaction, including for trainers and salons | fitness or beauty kits adopt giant type, sticker graphics or stepped agency layouts |
+
+## Looks
+
+Six style variations, each a complete site of its own and each the look of one kit.
+
+| Look | Opening | Headings | Edges |
+| --- | --- | --- | --- |
+| Sage Practice | pale sage | Lora 500 | 20px, soft card |
+| Morning Light | full marigold | firm Source Serif 4 | 14px, cream card |
+| Clear Clinic | white with a clear blue surround | Source Serif 4 | 8px, finely edged card |
+| First Light | lilac | large light Lora | 28px, floating card |
+| Charcoal Room | charcoal, coral closing panel | heavy Source Sans 3 | 4px, square card |
+| Warm Studio | burnt sienna | light Lora | 24px, apricot-white card |
 
 ## Kits and routes
 
@@ -129,14 +140,14 @@ Each sitemap item is either a static kit page or a collection route, never both.
 (`draft: false`), reference collections are declared before their consumers. IDs 33–38 in the planning CSV map to the
 kit ids below.
 
-| CSV | Kit id | Business | Default variation | Static pages | Collections (route) |
+| CSV | Kit id | Business | Look and opening | Static pages | Collections (route) |
 | --- | --- | --- | --- | --- | --- |
-| 33 | `solway-therapist` | Willow Counselling | Sage Practice | Home `/`, Approach `/approach/`, About `/about/`, Fees and practical information `/fees/`, Contact `/contact/` | Areas of support `/support/` (4, archive + detail) |
-| 34 | `solway-physiotherapist` | Move Well Practice | Clear Clinic | Home `/`, First appointment `/first-appointment/`, Fees `/fees/`, Location and booking `/location/` | Practitioners `/team/` (3), Services `/services/` (5, references practitioners) |
-| 35 | `solway-dental` | Parkside Dental | Clear Clinic | Home `/`, New patients `/new-patients/`, Location and booking `/location/` | Treatments `/treatments/` (6), Team `/team/` (3) |
-| 36 | `solway-yoga-pilates` | Open Form Studio | Warm Studio | Home `/`, Timetable `/timetable/`, Pricing `/pricing/`, Book `/book/` | Classes `/classes/` (5), Instructors `/instructors/` (3); data-only Sessions (8, feeds both timetables) and Passes (3) |
-| 37 | `solway-personal-trainer` | Steady Strength | Warm Studio | Home `/`, Coaching `/coaching/`, About `/about/`, Client stories `/client-stories/`, FAQs `/faqs/`, Contact `/contact/` | Programmes `/programmes/` (4) |
-| 38 | `solway-salon` | Kindred Salon | Warm Studio | Home `/`, Services and prices `/services/`, Gallery `/gallery/`, Location and hours `/location/`, Book `/book/` | Stylists `/team/` (3) |
+| 33 | `solway-therapist` | Willow Counselling | Sage Practice; picture last | Home `/`, Approach `/approach/`, About `/about/`, Fees and practical information `/fees/`, Contact `/contact/` | Areas of support `/support/` (4, archive + detail) |
+| 34 | `solway-physiotherapist` | Move Well Practice | Morning Light; picture first, links by the action | Home `/`, First appointment `/first-appointment/`, Fees `/fees/`, Location and booking `/location/` | Practitioners `/team/` (3), Services `/services/` (5, references practitioners) |
+| 35 | `solway-dental` | Parkside Dental | Clear Clinic; upright card, links on their own row | Home `/`, New patients `/new-patients/`, Location and booking `/location/` | Treatments `/treatments/` (6), Team `/team/` (3) |
+| 36 | `solway-yoga-pilates` | Open Form Studio | First Light; panorama, links in the middle | Home `/`, Timetable `/timetable/`, Pricing `/pricing/`, Book `/book/` | Classes `/classes/` (5), Instructors `/instructors/` (3); data-only Sessions (8, feeds both timetables) and Passes (3) |
+| 37 | `solway-personal-trainer` | Steady Strength | Charcoal Room; headline | Home `/`, Coaching `/coaching/`, About `/about/`, Client stories `/client-stories/`, FAQs `/faqs/`, Contact `/contact/` | Programmes `/programmes/` (4) |
+| 38 | `solway-salon` | Kindred Salon | Warm Studio; plate, links by the action | Home `/`, Services and prices `/services/`, Gallery `/gallery/`, Location and hours `/location/`, Book `/book/` | Stylists `/team/` (3) |
 
 Where a kit needs a data source the theme's components can render (a timetable's sessions, a service menu's prices),
 the kit's own report records how it is held. Each home follows the order in the spec; the first three sections must
@@ -155,8 +166,8 @@ Original, fictional, AI-generated pictures declared CC0-1.0, registered in `medi
 - Components (62): redesigned in three lanes (frame; guidance and people; practical information and media). Additive
   contract changes are in each `component.json`; `features.grid` and `content.steps` gained `showIcons` (default off)
   because the Builder refuses an empty icon in placed list items.
-- Media: 46 original fictional CC0 pictures (portraits 4:5, places 3:2, salon gallery 1:1), checked one by one.
-- Content: 18 page layouts, 13 patterns, 3 variations, 5 collection layouts, assistant guidance and 22 executable examples.
+- Media: 49 original fictional CC0 pictures (portraits 4:5, places 3:2, salon gallery 1:1), checked one by one.
+- Content: 18 page layouts, 13 patterns, 6 variations, 5 collection layouts, assistant guidance and 22 executable examples.
 - Kits: all six built with explicit route plans (table above), shared figures held once per kit so pages agree.
 - Trends package classified above; the one experiment (a restrained original illustration for a non-clinical kit) is deferred.
 - Checks: typecheck, `build` with thumbnails (360 drawn), portability / content / style-controls / sample-defaults / themes /

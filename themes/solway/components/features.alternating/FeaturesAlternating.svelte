@@ -195,6 +195,7 @@
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
+		object-position: 50% 25%;
 		border-radius: var(--so-radius-lg);
 	}
 	:where(.alternating--shape-portrait) :global(.alternating__picture) {
@@ -257,6 +258,7 @@
 			--alternating-span: round(max(1, min(var(--alternating-columns) - 2, var(--alternating-columns) * var(--alternating-split) / 12)), 1);
 			display: grid;
 			grid-template-columns: repeat(var(--alternating-columns), minmax(0, 1fr));
+			grid-template-rows: 1fr auto;
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-lg);
 		}

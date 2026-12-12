@@ -316,6 +316,7 @@
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
+		object-position: 50% 25%;
 		border-radius: calc(var(--so-radius-lg) - var(--so-space-xs) - 1px);
 	}
 	/* A step with no picture keeps the frame, quietly: the same 3:2, in the theme's tint. */

@@ -206,6 +206,7 @@
 		min-height: 0;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
+		object-position: 50% 25%;
 		border-start-start-radius: calc(var(--so-radius-lg) - 1px);
 		border-start-end-radius: calc(var(--so-radius-lg) - 1px);
 	}
@@ -269,6 +270,7 @@
 		width: 5.5rem;
 		aspect-ratio: 1;
 		object-fit: cover;
+		object-position: 50% 25%;
 		border-radius: var(--so-radius-md);
 	}
 	/* A fingertip tall, the arrow still on the label's line. */

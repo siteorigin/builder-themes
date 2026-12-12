@@ -252,6 +252,7 @@
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
+		object-position: 50% 25%;
 		border-radius: var(--so-radius-lg);
 	}
 	@media (min-width: 768px) {

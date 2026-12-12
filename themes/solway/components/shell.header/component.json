@@ -210,6 +210,30 @@
 				}
 			]
 		},
+		"arrangement": {
+			"type": "enum",
+			"label": "Links on a wide screen",
+			"default": "start",
+			"options": [
+				{
+					"value": "start",
+					"label": "Beside the name"
+				},
+				{
+					"value": "center",
+					"label": "In the middle"
+				},
+				{
+					"value": "end",
+					"label": "Beside the action"
+				},
+				{
+					"value": "below",
+					"label": "On their own row"
+				}
+			],
+			"description": "Where the navigation sits from a small laptop up. A phone and a tablet always fold it into the menu."
+		},
 		"sticky": {
 			"type": "boolean",
 			"label": "Stick to top while scrolling",

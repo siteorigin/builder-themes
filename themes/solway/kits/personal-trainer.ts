@@ -142,7 +142,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             'content.steps',
             {
               eyebrow: 'How training works',
-              heading: 'From first message to first session, nothing you have not agreed to',
+              heading: 'From your first message to your first session',
               lead: 'Most people are a little nervous before they start. This is what happens, in order, so there are no surprises.',
               steps: [
                 {
@@ -257,7 +257,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                 { text: 'A review every four to six weeks' },
                 { text: 'Changes to the plan whenever life changes' }
               ],
-              image: sampleImage('trainer-space'),
+              image: sampleImage('trainer-strength'),
               actionLabel: '',
               actionLink: NO_LINK,
               linkLabel: 'How coaching goes in practice',
@@ -318,7 +318,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             altNote: 'Prefer to talk?',
             altLabel: `Call ${PHONE}`,
             altLink: PHONE_LINK
-          })
+          }, { variant: { tone: 'brand' } })
         ]
       ),
       kitPage(
@@ -570,7 +570,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             altNote: 'Prefer to talk?',
             altLabel: `Call ${PHONE}`,
             altLink: PHONE_LINK
-          })
+          }, { variant: { tone: 'brand' } })
         ]
       ),
       kitPage(
@@ -658,7 +658,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             altNote: 'Prefer to talk?',
             altLabel: `Call ${PHONE}`,
             altLink: PHONE_LINK
-          })
+          }, { variant: { tone: 'brand' } })
         ]
       ),
       kitPage(
@@ -762,7 +762,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             altNote: 'Prefer to talk?',
             altLabel: `Call ${PHONE}`,
             altLink: PHONE_LINK
-          })
+          }, { variant: { tone: 'brand' } })
         ]
       ),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Answers to the questions people ask before they start training.' }, (b) => [
@@ -845,7 +845,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           altNote: 'Prefer to talk?',
           altLabel: `Call ${PHONE}`,
           altLink: PHONE_LINK
-        })
+        }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask about a consultation, or call or email {siteName}.' }, (b) => [
         b.place('intro.page', {

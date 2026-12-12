@@ -196,6 +196,7 @@
 		min-height: 100%;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
+		object-position: 50% 25%;
 	}
 	@media (max-width: 1023.98px) {
 		.media__card {

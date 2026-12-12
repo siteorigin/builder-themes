@@ -56,6 +56,7 @@
 		// A reminder for the author (Project health reads it); the header shows the notice until it is cleared.
 		noticeEndDate: _noticeEndDate = '',
 		surface = 'background',
+		arrangement = 'start',
 		sticky = true,
 		so_text,
 		so_o = undefined,
@@ -529,7 +530,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', phoneIcon && 'so-header--phone-icon', phoneWords && 'so-header--phone-words', ctaLong && 'so-header--cta-long', ctaShort && 'so-header--cta-short', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, `so-header--links-${arrangement}`, sticky && 'so-header--sticky', compact && 'so-header--compact', phoneIcon && 'so-header--phone-icon', phoneWords && 'so-header--phone-words', ctaLong && 'so-header--cta-long', ctaShort && 'so-header--cta-short', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<p class={['so-header__notice', so_o?.notice]}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
@@ -1096,6 +1097,30 @@
 		}
 		.so-header__item:where(.so-header:not(.so-header--compact) .so-header__list > .so-header__item + .so-header__item) {
 			border-block-start: 0;
+		}
+		/* Where the links sit: after the brand, in the middle of the room between it and the controls, beside the controls,
+		   or on a ruled row of their own beneath. */
+		.so-header__list:where(.so-header--links-center:not(.so-header--compact) *) {
+			justify-content: center;
+		}
+		.so-header__list:where(.so-header--links-end:not(.so-header--compact) *) {
+			justify-content: flex-end;
+		}
+		.so-header__inner:where(.so-header--links-below:not(.so-header--compact) > *) {
+			flex-wrap: wrap;
+		}
+		.so-header__brand:where(.so-header--links-below:not(.so-header--compact) *) {
+			min-height: var(--header-bar);
+			margin-inline-end: auto;
+		}
+		.so-header__nav:where(.so-header--links-below:not(.so-header--compact) *) {
+			order: 9;
+			flex: 1 0 100%;
+			border-block-start: 1px solid var(--header-line);
+		}
+		.so-header__list:where(.so-header--links-below:not(.so-header--compact) *) {
+			column-gap: var(--so-space-md);
+			margin-inline-start: -0.6em;
 		}
 		.so-header__group:where(.so-header:not(.so-header--compact) *) {
 			flex-wrap: nowrap;

@@ -49,8 +49,8 @@
 	const hasAlt = $derived(has(altLabel) && has(altLink));
 	const hasDetails = $derived(shownFacts.length > 0 || hasAlt);
 	const hasMain = $derived(hasCopy || hasActions);
-	// The visit card gathers the details and the action beside the words; the other layouts keep them on the panel.
-	const carded = $derived(variant_layout === 'default' && hasMain && hasDetails);
+	// The visit card gathers the details and the action beside the words, or beneath them when they are centred; the start layout keeps them on the panel.
+	const carded = $derived(variant_layout !== 'start' && hasMain && hasDetails);
 	// The alternative's icon says what it does: a call, a message, or just onwards.
 	const altIcon = $derived(String(altLink?.href ?? '').startsWith('tel:') ? 'phone' : String(altLink?.href ?? '').startsWith('mailto:') ? 'mail' : 'arrow-right');
 	/** An email address: a mailto: link, or one word with an @ in it. */
@@ -481,19 +481,43 @@
 	.cta__alt:where(.cta--carded .cta__alt) {
 		color: var(--so-color-muted);
 	}
+	/* Centred, the card lies across the panel's foot, its facts, action and alternative in one row. */
 	@media (min-width: 1024px) {
-		.cta__panel:where(.cta--carded .cta__panel) {
+		.cta__panel:where(.cta--layout-centered.cta--carded .cta__panel) {
+			--cta-hang: var(--so-space-xl);
+			gap: var(--so-space-2xl);
+			padding-block: var(--so-space-3xl) var(--so-space-xl);
+		}
+		.cta__details:where(.cta--layout-centered.cta--carded .cta__details) {
+			flex-flow: row wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--so-space-md) var(--so-space-xl);
+			margin-block-end: calc(-1 * var(--cta-hang) - var(--so-space-xl));
+		}
+		.cta__fact:where(.cta--layout-centered.cta--carded .cta__fact),
+		.cta__alt:where(.cta--layout-centered.cta--carded .cta__alt) {
+			padding-block: 0;
+		}
+		.cta__actions:where(.cta--layout-centered.cta--carded .cta__actions) {
+			width: auto;
+		}
+		:where(.cta--layout-centered.cta--carded .cta__details) :global(.cta__action) {
+			width: fit-content;
+		}
+
+		.cta__panel:where(.cta--layout-default.cta--carded .cta__panel) {
 			--cta-hang: var(--so-space-3xl);
 			align-items: end;
 		}
-		.cta__main:where(.cta--carded .cta__main) {
+		.cta__main:where(.cta--layout-default.cta--carded .cta__main) {
 			align-self: center;
 		}
-		.cta__details:where(.cta--carded .cta__details) {
+		.cta__details:where(.cta--layout-default.cta--carded .cta__details) {
 			grid-column: span round(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * 5 / 12)), 1) / -1;
 			margin-block-end: calc(-1 * var(--cta-hang) - var(--so-space-2xl));
 		}
-		.cta__main:where(.cta--carded .cta__main) {
+		.cta__main:where(.cta--layout-default.cta--carded .cta__main) {
 			grid-column: 1 / span round(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * 6 / 12)), 1);
 		}
 	}

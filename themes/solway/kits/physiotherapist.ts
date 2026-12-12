@@ -480,19 +480,19 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         return [
         b.place('hero.split', {
           eyebrow: 'Physiotherapy in Brookfield',
-          heading: 'Physiotherapy for adults with pain, injury or limited movement',
-          lead: '{siteName} is a small independent clinic. You see the same physiotherapist each time, in unhurried appointments, and leave with a plan you understand.',
+          heading: 'Physiotherapy for pain and injury',
+          lead: 'For adults with pain, an injury or limited movement. You see the same physiotherapist each time, in unhurried appointments, and leave with a plan you understand.',
           primaryLabel: REQUEST,
           primaryLink: REQUEST_LINK,
-          secondaryLabel: 'What a first appointment involves',
+          secondaryLabel: 'What to expect',
           secondaryLink: pageLink('first-appointment'),
           facts: [
             { icon: 'map-pin', label: 'Mill Lane, Brookfield' },
-            { icon: 'clock', label: '45-minute first appointment' },
-            { icon: 'accessibility', label: 'Step-free, ground floor' }
+            { icon: 'clock', label: '45-minute first visit' },
+            { icon: 'accessibility', label: 'Step-free access' }
           ],
           image: sampleImage('physio-conversation')
-        }, { variant: { frame: 'space', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
+        }, { variant: { frame: 'space', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
         b.place('features.grid', {
           eyebrow: 'Services',
           heading: 'Find the kind of help you need',
@@ -526,12 +526,13 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
             linkLabel: `About ${p.name.split(' ')[0]}`,
             link: entryLink(p.id)
           }))
-        }),
+        }, { variant: { layout: 'roster' } }),
         b.place('content.steps', {
           eyebrow: 'Your first appointment',
           heading: 'What to expect at your first appointment',
           lead: 'It can help to know what happens before you come. This is how it goes, step by step.',
           steps: HOME_STEPS,
+          noteLabel: '',
           actionLabel: 'Read the full guide',
           actionLink: pageLink('first-appointment')
         }, { variant: { tone: 'muted', layout: 'row' } }),
@@ -727,6 +728,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         surface: 'opening',
+        arrangement: 'end',
         siteName: '{siteName}',
         links: [
           { label: 'Services', link: collectionLink('services'), sub: false },

@@ -277,6 +277,7 @@
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
+		object-position: 50% 25%;
 		border-start-start-radius: calc(var(--so-radius-md) - 1px);
 		border-start-end-radius: calc(var(--so-radius-md) - 1px);
 	}

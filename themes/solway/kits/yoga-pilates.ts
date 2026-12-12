@@ -209,7 +209,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             {
               eyebrow: 'Yoga and Pilates at Linton Yard',
               heading: 'Small yoga and Pilates classes where beginners are welcome',
-              lead: '{siteName} is a neighbourhood studio. Our classes are small, the teachers explain as they go, and every class says plainly who it suits.',
+              lead: 'Teachers explain as they go, and every class says plainly who it suits.',
               primaryLabel: 'Enquire about your first class',
               primaryLink: pageLink('book'),
               secondaryLabel: 'See the timetable',
@@ -219,7 +219,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
                 { icon: 'clock', label: '50 to 60 minute classes' },
                 { icon: 'users-round', label: 'Mats provided' }
               ],
-              image: sampleImage('studio-hero')
+              image: sampleImage('studio-mat')
             },
             { variant: { frame: 'space', layout: 'panorama' } }
           );
@@ -237,7 +237,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
                 { text: 'Every class on the timetable is marked Beginner, All levels or Some experience' },
                 { text: 'Mats, blocks, bolsters and the reformer equipment are provided' }
               ],
-              image: sampleImage('studio-mat'),
+              image: sampleImage('studio-hero'),
               actionLabel: 'What a first class is like',
               actionLink: { type: 'anchor', target: 'first-class' },
               linkLabel: ''
@@ -298,38 +298,11 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
               focusLabel: 'Teaches',
               daysLabel: 'On the timetable',
               people: teacherRows()
-            }),
+            }, { variant: { layout: 'open' } }),
             'people',
             {
               query: { collectionId: INSTRUCTORS, sort: [{ field: 'entryOrder' }] },
               fields: { name: 'title', role: 'field.role', bio: 'excerpt', focus: 'field.specialisms', days: 'field.days', linkLabel: 'field.linkText', portrait: 'featuredImage', link: 'entryLink' }
-            }
-          );
-          const passes = connect(
-            b,
-            b.place(
-              'pricing.plans',
-              {
-                eyebrow: 'Passes',
-                heading: 'Pay in the way that suits you',
-                lead: 'One class to try, ten to use when you can, or a monthly membership. Single-class fees are on the Pricing page.',
-                plans: passRows(PASS_LIST)
-              },
-              { variant: { tone: 'muted' } }
-            ),
-            'plans',
-            {
-              query: { collectionId: PASSES, sort: [{ field: 'entryOrder' }] },
-              fields: {
-                name: 'title',
-                price: 'field.price',
-                period: 'field.period',
-                priceNote: 'field.priceNote',
-                description: 'excerpt',
-                features: 'field.features',
-                actionLabel: 'field.actionLabel',
-                actionLink: 'field.actionLink'
-              }
             }
           );
           const steps = b.place(
@@ -338,7 +311,8 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
               eyebrow: 'Your first class',
               heading: 'What happens when you come for the first time',
               lead: 'Knowing what to expect makes it easier to walk in. This is how a first class goes.',
-              steps: FIRST_CLASS_STEPS
+              steps: FIRST_CLASS_STEPS,
+              noteLabel: ''
             },
             { variant: { layout: 'row' }, anchor: 'first-class' }
           );
@@ -361,15 +335,15 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             secondaryLink: pageLink('timetable'),
             facts: [
               { icon: 'map-pin', label: 'Linton Yard, 8 Orchard Row' },
-              { icon: 'clock', label: 'Open Monday to Saturday' }
+              { icon: 'pound-sterling', label: `First beginner class ${PASS_LIST[0].price}` }
             ],
             altNote: 'Prefer to talk?',
             altLabel: `Call ${PHONE_TEXT}`,
             altLink: PHONE_LINK
-          });
+          }, { variant: { layout: 'centered' } });
           // The beginner timetable straight after the welcome for newcomers: what a beginner can come to, and when, before the
           // full guide to every class.
-          return [hero, newHere, beginnerTimes, classGuide, teachers, passes, steps, facts, closing];
+          return [hero, newHere, beginnerTimes, classGuide, teachers, steps, facts, closing];
         }
       ),
 
@@ -473,7 +447,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           altNote: 'Prefer to talk?',
           altLabel: `Call ${PHONE_TEXT}`,
           altLink: PHONE_LINK
-        })
+        }, { variant: { layout: 'centered' } })
       ]),
 
       kitPage({ key: 'pricing', title: 'Pricing', route: '/pricing/', description: 'Passes, memberships and single-class fees at {siteName}.' }, (b) => [
@@ -555,7 +529,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           altNote: 'Prefer to talk?',
           altLabel: `Call ${PHONE_TEXT}`,
           altLink: PHONE_LINK
-        })
+        }, { variant: { layout: 'centered' } })
       ]),
 
       kitPage({ key: 'book', title: 'Enquire', route: '/book/', description: 'Enquire about a class at {siteName}, or call or visit.' }, (b) => [
@@ -807,6 +781,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         surface: 'opening',
+        arrangement: 'center',
         siteName: '{siteName}',
         links: [
           { label: 'Classes', link: collectionLink(CLASSES), sub: false },

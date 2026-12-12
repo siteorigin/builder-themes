@@ -79,7 +79,7 @@ export const SALON_KIT: SiteKit = siteKit(
               {
                 id: 'cat-1',
                 icon: 'scissors',
-                image: sampleImage('salon-work-1'),
+                image: sampleImage('salon-work-3'),
                 title: CATEGORY_CUTTING,
                 description: 'Cuts for every length and texture, from a tidy-up to a whole new shape, and short crops, tapers and children’s cuts.',
                 suits: 'A fresh shape, a tidy-up or a change you have been thinking about.',
@@ -160,7 +160,7 @@ export const SALON_KIT: SiteKit = siteKit(
               link: { type: 'entry', target: 'en_stylistniaokafor' }
             }
           ]
-        }),
+        }, { variant: { layout: 'open' } }),
         b.place(
           'pricing.menu',
           {
@@ -607,6 +607,7 @@ export const SALON_KIT: SiteKit = siteKit(
   {
     header: (b) => [
       b.place('shell.header', {
+        arrangement: 'end',
         siteName: '{siteName}',
         links: [
           { label: 'Services and prices', link: pageLink('services'), sub: false },

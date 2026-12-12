@@ -455,7 +455,6 @@ export const THERAPIST_KIT: SiteKit = siteKit(
         // enquiry to find it, and on a phone each number is one tap. That this practice is not an emergency service is
         // said in the FAQ; here the numbers alone, kept compact so the form is still near the top.
         b.place('layout.section', {}, {
-          variant: { spacing: 'compact', width: 'reading' },
           slots: {
             content: [
               b.place('block.facts', {
@@ -465,7 +464,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
                   { icon: 'phone', label: 'Urgent help, any time', value: 'NHS 111', link: { type: 'tel', target: '111' } },
                   { icon: 'phone', label: 'Samaritans, free, any time', value: '116 123', link: { type: 'tel', target: '116123' } }
                 ]
-              })
+              }, { variant: { layout: 'grid' } })
             ]
           }
         }),

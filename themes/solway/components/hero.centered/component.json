@@ -337,10 +337,13 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "opening",
 			"options": {
+				"opening": {
+					"label": "Opening ground"
+				},
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"

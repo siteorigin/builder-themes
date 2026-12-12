@@ -190,6 +190,12 @@
 			gap: var(--so-space-xs);
 		}
 	}
+	/* Four on a tablet are two by two, so no picture is left alone on a row. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.gallery__grid:where(.gallery--layout-default .gallery__grid:has(> :nth-child(4):last-child)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
 	@media (min-width: 1024px) {
 		.gallery__grid {
 			grid-template-columns: repeat(4, minmax(0, 1fr));

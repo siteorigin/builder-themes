@@ -390,7 +390,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
           'hero.split',
           {
             eyebrow: 'Independent dental practice',
-            heading: 'Check-ups and dental care for adults and children in Linden Green',
+            heading: 'Dental care for adults and children in Linden Green',
             lead: 'New patients start with a check-up at {siteName}, a small practice beside Parkside Gardens. Send a request and the team will get back to you to agree a time.',
             primaryLabel: REQUEST,
             primaryLink: pageLink('location'),
@@ -398,7 +398,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
             secondaryLink: pageLink('new-patients'),
             facts: rows('fact', [
               { icon: 'map-pin', label: '2 Parkside Terrace' },
-              { icon: 'clock', label: 'About 40 minutes for a first visit' },
+              { icon: 'clock', label: '40-minute first visit, 20 for children' },
               { icon: 'accessibility', label: 'Step-free entrance' }
             ]),
             image: sampleImage('dental-welcome')
@@ -463,7 +463,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
                 when: 'On the day',
                 title: 'Your first visit',
                 description: 'You meet your dentist, talk through your teeth and your general health, and have your examination. It is a little longer than a regular check-up.',
-                note: 'Allow about 40 minutes, and arrive five minutes early.'
+                note: 'Allow about 40 minutes, or 20 for a child, and arrive five minutes early.'
               },
               {
                 icon: 'clipboard-list',
@@ -595,7 +595,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
           heading: 'New to {siteName}?',
           lead: 'A short guide to your first visit: how to ask, what happens, what to bring and what appointments cost.',
           facts: [
-            { icon: 'clock', label: 'About 40 minutes for a first visit' },
+            { icon: 'clock', label: '40-minute first visit, 20 for children' },
             { icon: 'pound-sterling', label: `${FEE.newPatient} new patient examination` }
           ],
           actionLabel: REQUEST,
@@ -624,7 +624,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
               when: 'On the day',
               title: 'Your first visit',
               description: 'Your dentist asks about your teeth, your general health and anything you would like help with, then examines your teeth, gums and mouth.',
-              note: 'Allow about 40 minutes. Arrive five minutes early to say hello.'
+              note: 'Allow about 40 minutes, or 20 for a child. Arrive five minutes early to say hello.'
             },
             {
               icon: 'clipboard-list',
@@ -779,10 +779,9 @@ export const DENTAL_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted' }, anchor: 'contact' }
         ),
-        section(
-          b,
-          'default',
-          b.place(
+        b.place('layout.split', {}, {
+          variant: { divider: 'none' },
+          slots: { primary: [b.place(
             'block.facts',
             {
               heading: 'Getting here',
@@ -794,16 +793,15 @@ export const DENTAL_KIT: SiteKit = siteKit(
               ])
             },
             { variant: { layout: 'grid', tone: 'muted' } }
-          ),
-          b.place('block.callout', {
+          )], secondary: [b.place('block.callout', {
             icon: 'info',
             eyebrow: '',
             heading: 'Between appointments',
             text: `If you have a problem between appointments, call the practice during opening hours on ${PHONE} and tell the team it is urgent. Outside opening hours, listen to the answerphone message for what to do. For anything that feels like a medical emergency, contact your local emergency services.`,
             actionLabel: '',
             actionLink: NO_LINK
-          })
-        )
+          })] }
+        })
       ])
     ],
     collections: [TEAM, TREATMENTS]
@@ -811,6 +809,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
   {
     header: (b) => [
       b.place('shell.header', {
+        arrangement: 'below',
         siteName: '{siteName}',
         links: rows('nav', [
           { label: 'Treatments', link: collectionLink('treatments'), sub: false },

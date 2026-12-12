@@ -6,8 +6,8 @@
 	 * the same card, so a page opens and closes on the same object.
 	 *
 	 * The layout says how the three meet from desktop up. Picture last: the picture hangs from the header beside the
-	 * words and the card crosses onto its foot. Picture first: the mirror of it. Upright card: the card stands on end
-	 * over the picture's side. Panorama: centred words, then the picture from edge to edge with the card across its foot.
+	 * words and the card crosses onto its foot. Picture first: the mirror of it. Upright card: the words
+	 * on the page's own ground, the picture framed by the opening colour, the card on end over its side. Panorama: centred words, then the picture from edge to edge with the card across its foot.
 	 * Headline: the words run the full width, with the card and the picture beneath. Card over picture: the words move
 	 * into the card, which stands over the side of a wide picture. A landscape picture beside the words runs off the page's edge.
 	 * On a phone and a tablet each is one column, the card overlapping the picture's foot (where the picture leads, the
@@ -288,6 +288,7 @@
 	/* A fact that wraps does so evenly rather than leaving one word on a line of its own. */
 	.hero__fact-label {
 		min-width: 0;
+		overflow-wrap: break-word;
 		text-wrap: balance;
 	}
 	.hero__fact:where(.hero--carded .hero__fact + .hero__fact) {
@@ -422,11 +423,19 @@
 	:where(.hero--frame-space) :global(.hero__media) {
 		object-position: 50% 40%;
 	}
+	/* The panorama crosses the faces of a seated group. */
+	:where(.hero--layout-panorama) :global(.hero__media) {
+		object-position: 50% 17%;
+	}
 	/* The headline's picture is the widest strip: it keeps the heads and gives up the floor. */
 	:where(.hero--layout-headline) :global(.hero__media) {
 		object-position: 50% 4%;
 	}
 	@media (max-width: 1023.98px) {
+		/* A headline's lead stands apart from it in the column, so it gives back most of the column's gap. */
+		:where(.hero--layout-headline .hero__container) > .hero__lead {
+			margin-block-start: calc(var(--so-space-md) - var(--so-space-xl));
+		}
 		.hero:where(.hero--carded:not(.hero--bare)) {
 			--hero-tail: var(--so-space-3xl);
 		}
@@ -536,7 +545,8 @@
 		/* A landscape picture beside the words runs off the page's edge. */
 		.hero__figure:where(.hero--frame-space .hero__figure) {
 			width: calc(100% + var(--hero-edge));
-			aspect-ratio: 5 / 4;
+			aspect-ratio: 4 / 3;
+			min-height: max(33rem, 100% - var(--hero-step));
 			margin-inline-end: calc(-1 * var(--hero-edge));
 			border-end-end-radius: 0;
 		}
@@ -562,10 +572,30 @@
 			border-end-end-radius: var(--so-radius-lg);
 		}
 
-		/* Upright: the card stands on end over the picture's side, the last three columns of twelve, its foot below it. */
+		/* Upright: a split ground. The words stand on the page's own, the picture is framed by a surround of the opening
+		   colour that runs to the page's edge, and the card stands on end over its side, the last three columns of twelve. */
+		.hero:where(.hero--layout-upright.hero--carded:not(.hero--bare)) {
+			--hero-ground: var(--so-color-background);
+			color: var(--so-color-text);
+		}
+		:where(.hero--layout-upright.hero--carded:not(.hero--bare) .hero__container)::before {
+			content: '';
+			grid-row: 1 / -1;
+			grid-column: var(--hero-line) / -1;
+			margin-inline-end: calc(-1 * var(--hero-edge));
+			margin-block-end: calc(var(--hero-tail) - var(--so-space-lg));
+			background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		}
+		.hero__eyebrow:where(.hero--layout-upright.hero--carded:not(.hero--bare) .hero__eyebrow) {
+			color: var(--so-color-brand);
+		}
+		.hero__lead:where(.hero--layout-upright.hero--carded:not(.hero--bare) .hero__lead) {
+			color: var(--so-color-muted);
+		}
 		.hero__content:where(.hero--layout-upright.hero--carded:not(.hero--bare) .hero__content) {
 			grid-row: 1 / -1;
 			align-self: center;
+			padding-inline-end: var(--so-space-lg);
 		}
 		.hero__card:where(.hero--layout-upright.hero--carded:not(.hero--bare) .hero__card) {
 			grid-row: 1 / -1;
@@ -574,15 +604,18 @@
 			margin: 0;
 		}
 		.hero__figure:where(.hero--layout-upright.hero--carded .hero__figure) {
+			position: relative;
 			grid-column: var(--hero-line) / -2;
-			width: 100%;
-			margin: 0 0 var(--hero-step);
-			border-radius: 0 0 var(--so-radius-lg) var(--so-radius-lg);
+			width: auto;
+			min-height: 0;
+			margin-block: var(--so-space-xl) var(--hero-step);
+			margin-inline: var(--so-space-xl) 0;
+			border-radius: var(--so-radius-lg);
 		}
 
 		/* Panorama: centred words, the picture from edge to edge beneath them, the card across its foot. */
 		.hero:where(.hero--layout-panorama:not(.hero--bare)) {
-			--hero-tail: 18rem;
+			--hero-tail: 16rem;
 		}
 		:where(.hero--layout-panorama:not(.hero--bare)) .hero__container {
 			grid-template-rows: auto auto auto;
@@ -590,15 +623,18 @@
 		.hero__content:where(.hero--layout-panorama:not(.hero--bare) .hero__content) {
 			grid-column: 1 / -1;
 			align-items: center;
-			padding-block: var(--so-space-xl);
+			padding-block: var(--so-space-lg);
 			text-align: center;
+		}
+		.hero__lead:where(.hero--layout-panorama:not(.hero--bare) .hero__lead) {
+			max-width: none;
 		}
 		.hero__figure:where(.hero--layout-panorama .hero__figure) {
 			grid-row: 2 / -1;
 			grid-column: 1 / -1;
 			aspect-ratio: auto;
 			width: calc(100% + 2 * var(--hero-edge));
-			height: clamp(21rem, 30cqw, 36rem);
+			height: clamp(23rem, 33cqw, 40rem);
 			min-height: 0;
 			margin-inline: calc(-1 * var(--hero-edge));
 			margin-block-end: var(--hero-step);
@@ -638,11 +674,11 @@
 		.hero__figure:where(.hero--layout-headline .hero__figure) {
 			grid-row: 2 / -1;
 			grid-column: span round(max(1, var(--hero-columns) * 8 / 12), 1) / -1;
-			width: calc(100% + var(--hero-edge));
+			width: calc(100% + var(--hero-edge) - var(--so-space-xl));
 			aspect-ratio: auto;
 			height: 0;
 			min-height: max(clamp(25rem, 34cqw, 38rem), 100% - var(--hero-step));
-			margin-inline: 0 calc(-1 * var(--hero-edge));
+			margin-inline: var(--so-space-xl) calc(-1 * var(--hero-edge));
 			margin-block-end: var(--hero-step);
 			border-radius: var(--so-radius-lg) 0 0 var(--so-radius-lg);
 		}
