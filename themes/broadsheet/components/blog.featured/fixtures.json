@@ -155,5 +155,66 @@
 				}
 			}
 		}
+	},
+	"cover": {
+		"props": {
+			"eyebrow": "Issue 14, Winter 2026",
+			"heading": "Crossings",
+			"headingLevel": "h2",
+			"titleLevel": "h3",
+			"lead": "A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten: essays on the places where a city meets itself.",
+			"collection": "essays",
+			"category": "lead",
+			"tag": "issue-14",
+			"coverImage": {
+				"assetId": "@media:crossings-bridge",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "cover"
+		}
+	},
+	"cover-long": {
+		"props": {
+			"eyebrow": "Issue 14, the winter issue, published 4 December and on sale until the end of February",
+			"heading": "Inside this issue, and what we left out of it for the spring",
+			"lead": "Six essays on the crossings that hold a city together, from the night crew on the Orchard Street bridge to the last ferry on the estuary and the librarians who keep a branch open until midnight. Two of them run past 9,000 words. We also print a correction to Issue 13, three letters about bus fares and a reading list for the long evenings."
+		},
+		"variants": {
+			"layout": "cover"
+		}
+	},
+	"cover-sized": {
+		"props": {
+			"eyebrow": "Issue 14, Winter 2026",
+			"heading": "Crossings",
+			"headingLevel": "h2",
+			"titleLevel": "h3",
+			"lead": "A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten: essays on the places where a city meets itself.",
+			"collection": "essays",
+			"category": "lead",
+			"tag": "issue-14",
+			"coverImage": {
+				"assetId": "@media:crossings-bridge",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "cover"
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "30rem"
+				}
+			},
+			"coverImage": {
+				"base": {
+					"aspectRatio": "12/1",
+					"marginBlockStart": "6rem"
+				}
+			}
+		}
 	}
 }

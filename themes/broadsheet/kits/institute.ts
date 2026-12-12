@@ -66,6 +66,75 @@ const RIDERS = [
   ['Something else', '9%', '12%', '12%', '10%']
 ];
 
+/** The People page's opening: one researcher's name as large as the page, with the question they last answered and what
+ *  they found, all read from their newest report on the buses. */
+function researcherSection(b: ContentBuilder): string {
+  const card = b.el('researcher', 'div', { name: 'Researcher', styles: { base: { layout: 'stack', gap: tok('space.xl') } } }, [
+    b.text('researcher-name', 'p', { $item: 'author' }, { name: 'Name', when: { $item: 'author' }, styles: { base: { textStyle: tok('text.display'), color: tok('color.brand'), customCss: 'font-size: calc(var(--so-text-display-size) * 2.4); line-height: 0.9; margin-inline-start: -0.04em; text-wrap: balance' }, tablet: { customCss: 'font-size: calc(var(--so-text-display-size) * 2); line-height: 0.9; text-wrap: balance' }, phone: { customCss: 'font-size: calc(var(--so-text-display-size) * 1.7); line-height: 0.9; text-wrap: balance' } } }),
+    b.el('researcher-work', 'div', { name: 'Question and finding', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 7fr) minmax(0, 5fr)', columnGap: tok('space.2xl'), align: 'end' }, phone: { layout: 'stack', align: 'start', gap: tok('space.lg') } } }, [
+      b.el('researcher-question', 'div', { name: 'Question', styles: { base: { textStyle: tok('text.h1'), customCss: 'font-style: italic; font-weight: 400; text-wrap: balance' } } }, [
+        b.link('researcher-link', { $item: 'entryLink' }, { $item: 'field.question' }, 'plain', { name: 'Link', styles: { customCss: 'display: inline-block' } })
+      ]),
+      b.el('researcher-finding', 'div', { name: 'Finding', when: { $item: 'field.figure' }, styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+        b.el('researcher-sum', 'p', { name: 'Figure', styles: { base: { layout: 'row', align: 'baseline', columnGap: tok('space.xs'), textStyle: tok('text.h3') } } }, [
+          b.text('researcher-figure', 'span', { $item: 'field.figure' }, { name: 'Figure' }),
+          b.text('researcher-unit', 'span', { $item: 'field.figureUnit' }, { name: 'Unit', when: { $item: 'field.figureUnit' } })
+        ]),
+        b.text('researcher-meaning', 'p', { $item: 'field.figureMeaning' }, { name: 'What the figure is', when: { $item: 'field.figureMeaning' }, styles: { base: { textStyle: tok('text.lead'), maxWidth: '24rem', customCss: 'text-wrap: pretty' } } })
+      ])
+    ])
+  ]);
+  (b.nodes as Record<string, GraphNode>)['researcher-loop'] = {
+    id: 'researcher-loop',
+    kind: 'repeat',
+    name: 'Newest report on the buses',
+    list: { $query: { collectionId: REPORTS, where: [{ field: 'terms.tags', op: 'contains', value: 'buses' }, { field: 'field.question', op: 'exists' }], sort: [{ field: 'publishedAt', direction: 'desc' }], limit: 1 }, empty: 'No report has been published yet.' },
+    children: [card]
+  } as GraphNode;
+  return b.el('researcher-section', 'section', { name: 'A researcher', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.2xl') } } }, [
+    b.el('researcher-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { gap: tok('space.xl') } } }, [
+      b.text('people-title', 'h1', 'Five people, and what each one knows', { name: 'Page title', styles: { textStyle: tok('text.h3') } }),
+      'researcher-loop'
+    ])
+  ]);
+}
+
+/** Where Home's figure comes from: one passage that follows it back to the people who counted and checked it. */
+function traceSection(b: ContentBuilder): string {
+  return b.el('trace', 'section', { name: 'Where the figure comes from', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.section'), background: tok('color.surface-alt') } } }, [
+    b.el('trace-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.text('trace-heading', 'h2', 'Where $1,860 comes from', { name: 'Heading', styles: { base: { textStyle: tok('text.h1'), color: tok('color.brand'), customCss: 'text-wrap: balance' } } }),
+      b.el('trace-story', 'div', { name: 'Passage', styles: { base: { layout: 'stack', gap: tok('space.lg'), maxWidth: '56rem' } } }, [
+        ['counted', 'It is the middle price of every one-bedroom we found within half a mile of the terminal, on three rental sites, in the first week of January.'],
+        ['checked', 'Lena Ortiz and Sam Adeyemi counted it. Ruth Kimani checked it before anyone else read it.'],
+        ['paid', 'Nobody who builds, lets or runs anything near the port paid for it.']
+      ].map(([id, words]) => b.text(`trace-${id}`, 'p', words, { name: 'Sentence', styles: { base: { textStyle: tok('text.h2'), customCss: 'font-weight: 400; line-height: 1.25; text-wrap: pretty' }, phone: { textStyle: tok('text.h3'), customCss: 'font-weight: 400; line-height: 1.35; text-wrap: pretty' } } }))),
+      b.link('trace-link', pageLink('data'), 'Check it against the table', 'text', { name: 'Link', icon: 'arrow-right', iconPosition: 'end' })
+    ])
+  ]);
+}
+
+/** What each of the Institute's subjects pays it: a bill on which every line comes to nothing. */
+function billSection(b: ContentBuilder): string {
+  const payers = [['developers', 'Developers'], ['landlords', 'Landlords'], ['port', 'The port authority'], ['transport', 'The transport companies']];
+  const line = { base: { textStyle: tok('text.h1'), customCss: 'font-weight: 400' }, phone: { textStyle: tok('text.h3'), customCss: 'font-weight: 400' } };
+  return b.el('bill', 'section', { name: 'Who pays for the work', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.section'), background: tok('color.surface-alt') } } }, [
+    b.el('bill-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.text('bill-heading', 'h2', 'What the people we study pay us', { name: 'Heading', styles: { base: { textStyle: tok('text.h3') } } }),
+      b.el('bill-lines', 'ul', { name: 'Bill', styles: { base: { layout: 'stack', gap: tok('space.md'), padding: '0', customCss: 'list-style-type: none; margin: 0' } } },
+        payers.map(([id, name]) => b.el(`bill-${id}`, 'li', { name, styles: { base: { layout: 'row', justify: 'space-between', align: 'baseline', gap: tok('space.lg') } } }, [
+          b.text(`bill-${id}-name`, 'span', name, { name: 'Who', styles: line }),
+          b.text(`bill-${id}-sum`, 'span', '$0', { name: 'Amount', styles: { base: { textStyle: tok('text.display'), color: tok('color.brand'), customCss: 'font-variant-numeric: lining-nums; line-height: 1' }, phone: { textStyle: tok('text.h1'), customCss: 'font-variant-numeric: lining-nums; line-height: 1' } } })
+        ]))
+      ),
+      b.el('bill-terms', 'div', { name: 'Who decides', styles: { base: { layout: 'stack', gap: tok('space.md'), maxWidth: tok('container.reading') } } }, [
+        b.text('bill-staff', 'p', 'So the staff choose what we study, at one meeting each January. Five volunteers on the board check the money and the plan four times a year, and do not see a report before it is published.', { name: 'Text', styles: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty' } }),
+        b.text('bill-ask', 'p', 'Ask who paid for any report, and the director will tell you.', { name: 'Text', styles: { textStyle: tok('text.lead'), customCss: 'font-style: italic' } })
+      ])
+    ])
+  ]);
+}
+
 export const INSTITUTE_KIT: SiteKit = siteKit(
   {
     id: 'institute',
@@ -85,8 +154,8 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             note: '',
             primaryLabel: 'Read the reports',
             primaryLink: collectionLink('reports'),
-            secondaryLabel: 'See the data',
-            secondaryLink: pageLink('data')
+            secondaryLabel: '',
+            secondaryLink: NO_LINK
           },
           { variant: { layout: 'banner' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.xl') } } } }
         ),
@@ -100,17 +169,8 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'lead' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl') } } } }),
         // The index the hero promises: the newest reports with their datelines, none set larger than the heading.
         b.place('blog.posts', { collection: REPORTS, heading: 'Recently published', lead: '', count: 4, showExcerpt: false }, { variant: { layout: 'standard' } }),
-        // How the work is done: a section of another kind, on the soft ground. Each item's number is its one mark
-        // (REVIEW.md D16).
-        b.place('features.grid', {
-          heading: 'Every figure can be checked',
-          lead: '',
-          items: [
-            { title: 'The data comes with it', description: 'Tables from our reports are on the Data page, each with a note on where its figures came from and when they were collected.', linkLabel: 'See the data', link: pageLink('data') },
-            { title: 'Read before it is published', description: 'A second member of staff checks each report’s method and figures before it goes out. How each table was counted is on the Data page.', linkLabel: 'How we count', link: { ...pageLink('data'), anchor: 'method' } },
-            { title: 'Funded in the open', description: 'We take no money from the industries we study. Ask who paid for any report and we will tell you.', linkLabel: 'Ask us', link: pageLink('contact') }
-          ]
-        }, { variant: { tone: 'muted' } }),
+        // How the work is done, told by the page's own figure: what it is, who counted it, who checked it and who did not pay.
+        traceSection(b),
         // A section of its own: it opens with one line, its heading at the level of the page's other sections, centred
         // on the page's axis (REVIEW.md D11).
         // The masthead's action comes here (SIGNUP).
@@ -130,10 +190,12 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'people', title: 'People', route: '/people/', description: 'The people who research and write for {siteName}.' }, (b) => [
         // The page is its names: the title across the page, then a ruled row for each person.
+        // One of the five first, by the question they last answered; then everyone.
+        researcherSection(b),
         b.place('team.grid', {
-          eyebrow: 'People',
-          heading: 'Five people, and what each one knows',
-          headingLevel: 'h1',
+          eyebrow: '',
+          heading: 'Everyone on the staff',
+          headingLevel: 'h2',
           lead: 'Every report has a lead author, and a second reader on the staff who checks the method and the figures.',
           people: [
             { portrait: { assetId: null, alt: '' }, name: 'Lena Ortiz', role: 'Director', bio: 'Leads the housing work and edits every report before its second reader sees it.', link: NO_LINK },
@@ -143,18 +205,8 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             { portrait: { assetId: null, alt: '' }, name: 'Mira Chen', role: 'Editor', bio: 'Turns drafts into reports people finish reading, and looks after the email list.', link: NO_LINK }
           ]
         }, { variant: { layout: 'directory' } }),
-        // Who decides and who pays, as figures: the Institute's own way of saying anything.
-        b.place('stats.row', {
-          heading: 'The staff choose what we study',
-          lead: '',
-          items: [
-            { value: '$0', unit: '', label: 'From developers, landlords, the port authority or the transport companies we study', context: 'Ask who paid for any report, and the director will tell you.', link: NO_LINK },
-            { value: '2', unit: 'readers', label: 'On every report: its lead author, and a second who checks the method and the figures', context: '', link: NO_LINK },
-            { value: '1', unit: 'meeting', label: 'Each January, when the staff settle the year’s subjects', context: '', link: NO_LINK },
-            { value: '5', unit: 'volunteers', label: 'On the board, who check the money and the plan four times a year', context: 'They do not see a report before it is published.', link: NO_LINK }
-          ],
-          note: ''
-        }, { variant: { tone: 'muted', layout: 'index' } })
+        // Who pays and who decides: the Institute's independence as a bill.
+        billSection(b)
       ]),
       kitPage({ key: 'data', title: 'Data', route: '/data/', description: 'The tables behind the reports of {siteName}, with their sources.' }, (b) => [
         b.place('intro.page', {

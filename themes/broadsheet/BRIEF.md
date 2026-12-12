@@ -250,7 +250,8 @@ poster size and its bar figure. Inside, a page opens on its own business instead
 
 The Review's search page has the issue's index by subject under the field, and the Newsletter's lists its letters by their
 weather; the Review's Essays are a contents page by page number, the Newsletter's Archive an
-exhibition of its sun prints, and the Institute's Reports a list of what they found, each figure over the report it comes from. Each site's footer closes on
+exhibition of its sun prints, and the Institute's Reports a list of what they found, each figure over the report it comes from. The Review's Home is the
+current issue's cover opened out: its red, its bridge and the lead essay as the cover line. Each site's footer closes on
 a sentence of its own: the Review's four months, the Newsletter's "Until Friday," and signature, the Institute's "Free to reuse with credit." Until a sign-up form is connected, it offers an email address that works.
 
 - `review` (base): The Lantern Review, a fictional quarterly of long essays about cities. Pages: home (the current issue's

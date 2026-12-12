@@ -987,9 +987,33 @@
 		.so-header__list {
 			display: grid;
 		}
+		/* Open, the menu is the publication's contents page: each section a headline in the nameplate's face, in its own
+		 * case, with the errands under them in the small voice. The page the visitor is on is marked by colour alone. */
 		:where(.so-header__nav) :global(.so-header__link) {
 			flex: 1;
 			min-height: 48px;
+			padding-block: var(--so-space-2xs);
+			font-family: var(--so-text-h2-family);
+			font-size: var(--so-text-h2-size);
+			font-weight: var(--so-text-h2-weight);
+			line-height: var(--so-text-h2-line-height);
+			letter-spacing: var(--so-text-h2-tracking);
+			text-transform: none;
+			overflow-wrap: anywhere;
+		}
+		/* A section's own pages are a size down, in the plain weight. */
+		:where(.so-header__nav .so-header__sub) :global(.so-header__link) {
+			font-size: var(--so-text-h3-size);
+			font-weight: var(--so-text-body-weight);
+		}
+		.so-header__list {
+			--so-plain-link-line: none;
+		}
+		:where(.so-header__list) :global(a.so-header__link:where([aria-current='page'], .so-header__item--current > *)) {
+			text-decoration: none;
+		}
+		.so-header__more:where(.so-header__list + *) {
+			margin-block-start: var(--so-space-md);
 		}
 		.so-header__sub {
 			flex-basis: 100%;
@@ -1071,6 +1095,11 @@
 		}
 		.so-header__menu {
 			justify-self: start;
+		}
+		/* The open menu takes the row's width and never sets it, so a long link wraps rather than widening the ears. */
+		.so-header__nav {
+			inline-size: 0;
+			min-inline-size: calc(100% + 2 * var(--so-space-xs));
 		}
 		/* Room for a long label on two lines. */
 		.so-header__end {

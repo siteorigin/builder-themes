@@ -127,19 +127,20 @@ export const REVIEW_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is a quarterly of long essays about cities: the people who run them, mend them and keep them open late.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        // The lead story: the issue line, the newest lead essay set large under its department, its headline the page's
-        // h1, and the issue's title and cover line as the editor's note beside it, a level below.
+        // The front page is the current issue's cover opened out across the first screen: its red, its bridge drawn on to
+        // the page's edges, and the newest lead essay as its cover line, the page's h1.
         b.place('blog.featured', {
           eyebrow: 'Issue 14, Winter 2026',
           heading: 'Crossings',
           headingLevel: 'h2',
           titleLevel: 'h1',
-          lead: 'Every city argues about its crossings. For this issue we sent our writers to stand on them: nine bridges walked in a single night, a swing bridge and the keeper who opens it, the reading rooms that stay lit until ten. We begin below the bridges, on the riverbank at low water, with the people who mend it every autumn and expect to mend it again.',
+          lead: '',
+          coverImage: sampleImage('crossings-bridge'),
           showCategory: false,
           collection: ESSAYS,
           category: 'lead',
           tag: CURRENT_ISSUE
-        }, { variant: { initial: 'tall' } }),
+        }, { variant: { layout: 'cover' } }),
         // The issue's contents by department, newest first, on the same ground. Each section opens with one line, the
         // department's name, so its entries do not repeat it.
         b.place('blog.posts', { collection: ESSAYS, category: 'essays', tag: CURRENT_ISSUE, showCategories: false, heading: 'Essays', lead: '', count: 2, columns: '2' }, { variant: { layout: 'grid' } }),

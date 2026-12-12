@@ -91,6 +91,19 @@ function slopeSection(b: ContentBuilder): string {
   ]);
 }
 
+/** The invitation to sponsors, exactly as long as the paragraph they buy: eighty words, on the dark ground their paragraph has in the letter. */
+function eightyWords(b: ContentBuilder): string {
+  return b.el('eighty', 'section', { name: 'An invitation in eighty words', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } } }, [
+    b.el('eighty-column', 'div', { name: 'Paragraph', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', paddingInline: tok('space.3xl'), paddingBlock: tok('space.3xl'), background: tok('color.inverse'), color: tok('color.on-inverse') }, phone: { paddingInline: tok('space.lg'), paddingBlock: tok('space.xl') } } }, [
+      b.text('eighty-heading', 'h2', 'Eighty words', { name: 'Heading', styles: { base: { textStyle: tok('text.lead'), color: tok('color.accent'), customCss: 'font-style: italic' } } }),
+      b.text('eighty-words', 'p', 'This paragraph is as long as yours can be. Write it yourself and I will mark it as yours. There is one sponsor in a letter, never more, and a letter goes out every Friday morning, fifty-two a year. I need four weeks to book a date. Tell me which Fridays you have in mind, or which month, and a line about what you do. I reply within a week. That makes eighty words, so choose yours like good seeds.', { name: 'Invitation', styles: { base: { textStyle: tok('text.h1'), maxWidth: '62rem', customCss: 'font-weight: 400; line-height: 1.22; text-wrap: pretty' }, tablet: { textStyle: tok('text.h2'), customCss: 'font-weight: 400; line-height: 1.3; text-wrap: pretty' }, phone: { textStyle: tok('text.h3'), customCss: 'font-weight: 400; line-height: 1.4; text-wrap: pretty' } } }),
+      b.el('eighty-address', 'div', { name: 'Address', styles: { base: { textStyle: tok('text.h3'), color: tok('color.accent') } } }, [
+        b.link('eighty-link', { type: 'email', target: 'sponsor@example.com' }, 'sponsor@example.com', 'plain', { name: 'Email', styles: { customCss: 'display: inline-block; padding-block: 0.5rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em' } })
+      ])
+    ])
+  ]);
+}
+
 export const NEWSLETTER_KIT: SiteKit = siteKit(
   {
     id: 'newsletter',
@@ -216,24 +229,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           ],
           note: 'I take sponsors whose work has to do with gardens, weather or the outdoors, and turn down the rest. A sponsor’s products are never reviewed in the letter.'
         }, { variant: { layout: 'sheet' } }),
-        b.place('stats.row', {
-          eyebrow: '',
-          heading: 'The arrangement in figures',
-          lead: '',
-          items: [
-            { value: '1', unit: 'sponsor', label: 'In a letter, never more', context: '' },
-            { value: '80', unit: 'words', label: 'For the sponsor’s paragraph, written by you and marked as yours', context: '' },
-            { value: '52', unit: 'letters', label: 'A year, one every Friday morning', context: '' },
-            { value: '4', unit: 'weeks', label: 'The notice I need to book a date', context: '' }
-          ],
-          note: ''
-        }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', {
-          heading: 'Ask about a Friday',
-          lead: 'Write with the Fridays or the month you have in mind and a line about what you do. I reply within a week.',
-          primaryLabel: 'Email about a date',
-          primaryLink: { type: 'email', target: 'sponsor@example.com' }
-        }, { variant: { layout: 'default' } })
+        eightyWords(b)
       ]),
       kitPage({ key: 'faq', title: 'Questions', route: '/questions/', description: 'Questions readers ask about {siteName}.' }, (b) => [
         // Two people writing to each other: each question comes from the start side in a reader's italic, and the reply

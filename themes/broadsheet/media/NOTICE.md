@@ -1,6 +1,7 @@
 # Sample pictures
 
-These pictures are original, fictional sample images drawn for Broadsheet: typographic covers of a made-up quarterly, a
+These pictures are original, fictional sample images drawn for Broadsheet: typographic covers of a made-up quarterly, the
+bridge from one of them, a
 gift card and a tote, set in the theme's own faces, and five sun prints (cyanotype photograms) of plants, leaves and
 tools from a made-up garden. They show no real publication, person or place.
 

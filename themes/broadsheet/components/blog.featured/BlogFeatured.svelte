@@ -7,6 +7,10 @@
 	 * headline; a story without a picture is all type. With no note the story takes the measure; with no story yet the
 	 * note does.
 	 *
+	 * Cover sets the story as the issue's own cover opened out: the whole section in the brand color, the issue line and
+	 * its title across the top, the headline as large as the page allows, and a drawing running edge to edge along the
+	 * foot (the story's picture, where no drawing is given).
+	 *
 	 * The Builder fills `items` with one entry, the newest of the collection, category and tag chosen or the one `entry`
 	 * pins; the component only draws it. Its one link is the headline, a heading at the level the author gives it (a
 	 * front page's lead is its h1, the note a level below), which stretches over the story wherever a finger can tap.
@@ -22,6 +26,7 @@
 		heading = 'Editor’s note',
 		headingLevel = 'h2',
 		titleLevel = 'h2',
+		coverImage = undefined,
 		lead = 'One piece we chose for new readers, to give a fair sense of what we publish and a good place to start.',
 		collection = '',
 		category = '',
@@ -46,19 +51,24 @@
 	const noteLevel = $derived(entries.length === 0 && titleLevel === 'h1' ? 'h1' : headingLevel);
 	// A wide first letter, or one behind an opening quotation mark, is set less deep, so it leaves the note its lines.
 	const wideInitial = $derived(/^\s*(?:\p{P}|[WMÆŒЖШЩЮ])/iu.test(String(lead ?? '')));
-	const pictured = $derived(entries.some((item) => has(item.image)));
+	const cover = $derived(variant_layout === 'cover');
+	const pictured = $derived(!cover && entries.some((item) => has(item.image)));
+	/** Cover's drawing: the one chosen for it, else the story's own picture. */
+	const plate = $derived(cover ? (has(coverImage) ? coverImage : entries.find((item) => has(item.image))?.image) : undefined);
 </script>
 
 <section
 	class={[
 		'featured',
 		'so-section',
-		`featured--tone-${variant_tone}`,
+		// A cover with no tone of its own stands on the brand color, the ground the next section and the links go by.
+		`featured--tone-${variant_layout === 'cover' && variant_tone === 'default' ? 'brand' : variant_tone}`,
 		`featured--layout-${variant_layout}`,
 		`featured--initial-${variant_initial}`,
 		hasNote && entries.length > 0 && 'featured--noted',
 		wideInitial && 'featured--wide-letter',
-		hasNote && entries.length > 0 && !pictured && 'featured--type',
+		hasNote && entries.length > 0 && !pictured && !cover && 'featured--type',
+		cover && has(plate) && 'featured--plated',
 		has(eyebrow) && 'featured--issued',
 		so_o?.root,
 		className
@@ -70,8 +80,8 @@
 	<div class={['featured__inner', so_o?.spread]}>
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured__issue">{eyebrow}</p>{/if}
 		{#each entries as item (item.id)}
-			<article class={['featured__card', has(item.image) && 'featured__card--pictured', so_o?.card]}>
-				{#if has(item.image)}
+			<article class={['featured__card', pictured && has(item.image) && 'featured__card--pictured', so_o?.card]}>
+				{#if pictured && has(item.image)}
 					<div class={['featured__media', so_o?.pictureColumn]}>
 						<SoImage
 							image={item.image}
@@ -107,6 +117,9 @@
 			</div>
 		{/if}
 	</div>
+	{#if cover && has(plate)}
+		<SoImage image={plate} sizes="100vw" class={['featured__plate', so_o?.coverImage]} />
+	{/if}
 </section>
 
 <style>
@@ -448,6 +461,106 @@
 		}
 	}
 
+
+	/* Cover: the section is the cover's ground, with the dark ground's light kickers; a tone of its own keeps its ground. */
+	.featured:where(.featured--layout-cover) {
+		padding-block: var(--so-space-lg) var(--so-space-section);
+		padding-inline: 0;
+	}
+	.featured:where(.featured--tone-brand) {
+		background-color: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+	.featured:where(.featured--plated) {
+		padding-block-end: 0;
+	}
+	/* The strap across the top: the issue line at the start, the issue's title at the end. */
+	.featured__inner:where(.featured--layout-cover *) {
+		--featured-cover-scale: 1;
+		grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
+		grid-template-areas: 'issue head' 'story story' 'note note';
+		column-gap: var(--so-space-lg);
+	}
+	.featured__note:where(.featured--layout-cover *) {
+		display: contents;
+	}
+	.featured__issue:where(.featured--layout-cover *),
+	.featured__heading:where(.featured--layout-cover *) {
+		margin-block-end: var(--so-space-lg);
+		color: inherit;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	.featured__heading:where(.featured--layout-cover *) {
+		grid-area: head;
+		text-align: end;
+	}
+	.featured__lead:where(.featured--layout-cover *) {
+		grid-area: note;
+		max-width: var(--so-container-reading);
+	}
+	/* The cover line: as large as a cover sets it, three or four lines at every width. Until a story is published the
+	   issue's title is the cover line. */
+	.featured__title:where(.featured--layout-cover *),
+	.featured__heading:where(.featured--layout-cover:not(.featured--noted) *) {
+		max-width: none;
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * var(--featured-cover-scale));
+		line-height: 0.98;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
+	}
+	.featured__heading:where(.featured--layout-cover:not(.featured--noted) *) {
+		grid-area: story;
+		text-align: start;
+	}
+	.featured__category:where(.featured--layout-cover *),
+	.featured__date:where(.featured--layout-cover *) {
+		color: inherit;
+	}
+	.featured__text:where(.featured--layout-cover *) {
+		max-width: 44rem;
+		text-wrap: balance;
+	}
+	.featured__body:where(.featured--layout-cover *) {
+		align-items: stretch;
+	}
+	:where(.featured) > :global(.featured__plate) {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		min-block-size: 8.5rem;
+		margin-block-start: var(--so-space-xl);
+		object-fit: cover;
+	}
+	@container featured (min-width: 680px) {
+		.featured__inner:where(.featured--layout-cover *) {
+			--featured-cover-scale: 1.15;
+		}
+		/* The standfirst and the byline share the cover's last line, one at each side. */
+		.featured__body:where(.featured--layout-cover *) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			column-gap: var(--so-space-2xl);
+			align-items: end;
+		}
+		.featured__category:where(.featured--layout-cover *),
+		.featured__title:where(.featured--layout-cover *) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@container featured (min-width: 1100px) {
+		.featured__inner:where(.featured--layout-cover *) {
+			--featured-cover-scale: 1.47;
+		}
+	}
 
 	/* The headline is a fingertip tall however short it is, and the whole story follows it, where a finger is likely. */
 	:where(.featured__title) :global(.featured__title-link) {

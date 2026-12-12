@@ -288,11 +288,11 @@ describe("Broadsheet's content", () => {
     expect(pack(THEME).switchFamily).toBe('broadsheet');
     expect(BROADSHEET_PACK.siteKits!.map((k) => k.id)).toEqual(['review', 'newsletter', 'institute']);
     // The only pictures it ships are the sample shop's drawn products (REVIEW.md D59), the current issue's cover on
-    // the Review kit's Home (D60), and the Newsletter's sun prints, and nothing else names them but the components' review cases
+    // the Review kit's Home (D60) with its bridge drawn out across the opening, and the Newsletter's sun prints, and nothing else names them but the components' review cases
     const review = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'review')!;
     const shop = (review.shopSamples!.products ?? []).flatMap((p) => (p.images ?? []).map((i) => ('assetId' in i ? i.assetId : '')));
     const home = JSON.stringify(review.pages.find((p) => p.key === 'home')).match(/@media:[\w-]+/g) ?? [];
-    expect(home).toEqual(['@media:issue-14-cover']);
+    expect(home).toEqual(['@media:crossings-bridge', '@media:issue-14-cover']);
     // Its Letters page wears that cover as a stamp, and Subscribe stands it on a shelf with the two before it.
     const covers = (key: string) => JSON.stringify(review.pages.find((p) => p.key === key)).match(/@media:[\w-]+/g) ?? [];
     expect(covers('letters')).toEqual(['@media:issue-14-cover']);

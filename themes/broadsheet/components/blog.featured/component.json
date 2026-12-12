@@ -107,6 +107,15 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"coverImage": {
+			"type": "image",
+			"label": "Cover drawing",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "In Cover, the picture that runs edge to edge along the foot. Empty: the story’s own picture. A drawing with a clear background stands on the cover’s color."
+		},
 		"collection": {
 			"type": "string",
 			"label": "Collection",
@@ -487,6 +496,7 @@
 			"label": "Title",
 			"styleControls": [
 				"textStyle",
+				"fontSize",
 				"color",
 				"maxWidth"
 			]
@@ -506,6 +516,14 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"coverImage": {
+			"nodeId": "coverImage",
+			"label": "Cover drawing",
+			"styleControls": [
+				"aspectRatio",
+				"marginBlockStart"
 			]
 		}
 	},
@@ -562,6 +580,9 @@
 				},
 				"standard": {
 					"label": "Standard"
+				},
+				"cover": {
+					"label": "Cover"
 				}
 			}
 		},
