@@ -316,9 +316,9 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           fields: [
             { label: 'In', name: 'report', type: 'text', required: true, placeholder: 'a report or a table' },
             { label: 'you say', name: 'quote', type: 'text', required: true, placeholder: 'the words or the figure' },
-            { label: 'My name is', name: 'name', type: 'text', required: true, placeholder: '' },
-            { label: 'Answer me at', name: 'email', type: 'email', required: true, placeholder: '' },
-            { label: 'What it should say, and how I know:', name: 'message', type: 'textarea', required: true, placeholder: '' }
+            { label: 'My name is', name: 'name', type: 'text', required: true, placeholder: 'your name' },
+            { label: 'Answer me at', name: 'email', type: 'email', required: true, placeholder: 'your email' },
+            { label: 'What it should say, and how I know:', name: 'message', type: 'textarea', required: true, placeholder: 'the right figure, and where you found it' }
           ],
           submitLabel: 'Send the correction'
         }, { variant: { layout: 'sentence' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } }, form: { base: { 'var:sentenceScale': 120 }, phone: { 'var:sentenceScale': 100 } } } }),

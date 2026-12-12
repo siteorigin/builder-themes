@@ -1492,7 +1492,7 @@
 		padding-inline: 0.15em;
 		border: 0;
 		border-block-end: 2px solid currentColor;
-		background-color: transparent;
+		background-color: color-mix(in srgb, currentColor 11%, transparent);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--form-sentence-size);
 		line-height: 1.3;
@@ -1524,8 +1524,15 @@
 		margin-block-start: var(--so-space-lg);
 	}
 	.so-form__control:where(.so-form__field--long > *) {
-		height: calc(3lh + 2 * var(--so-space-xs) + 2px);
+		height: calc(2lh + 2 * var(--so-space-xs) + 2px);
 		min-height: calc(2lh + 2 * var(--so-space-xs) + 2px);
+	}
+	/* Two lines to start on; where the browser can, more come as they are written. */
+	@supports (field-sizing: content) {
+		.so-form__control:where(.so-form__field--long > *) {
+			field-sizing: content;
+			height: auto;
+		}
 	}
 	.so-form__control:where(.so-form__field--blank > [aria-invalid='true'], .so-form__field--long > [aria-invalid='true']) {
 		border-color: var(--so-form-error);

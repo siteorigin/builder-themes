@@ -535,13 +535,22 @@
 		display: block;
 		inline-size: 100%;
 		block-size: auto;
-		min-block-size: 8.5rem;
+		/* Tall enough on a phone for its bays to be drawn large, whole from top to bottom; the sides run off. */
+		min-block-size: 15rem;
 		margin-block-start: var(--so-space-xl);
 		object-fit: cover;
 	}
 	@container featured (min-width: 680px) {
 		.featured__inner:where(.featured--layout-cover *) {
 			--featured-cover-scale: 1.15;
+		}
+		/* With artwork the picture is the cover and the headline its line: two lines for most, so the artwork stands whole
+		 * in the first screen. */
+		.featured__inner:where(.featured--plated *) {
+			--featured-cover-scale: 0.9;
+		}
+		.featured__text:where(.featured--plated *) {
+			max-width: 52rem;
 		}
 		/* The standfirst and the byline share the cover's last line, one at each side. */
 		.featured__body:where(.featured--layout-cover *) {
@@ -559,6 +568,9 @@
 	@container featured (min-width: 1100px) {
 		.featured__inner:where(.featured--layout-cover *) {
 			--featured-cover-scale: 1.47;
+		}
+		.featured__inner:where(.featured--plated *) {
+			--featured-cover-scale: 1;
 		}
 	}
 

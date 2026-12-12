@@ -1010,12 +1010,13 @@
 			order: -3;
 		}
 		.so-form__figure:where(.so-form--align-spread *) {
-			order: -2;
-			margin-block: var(--so-space-xs) var(--so-space-md);
+			order: 0;
+			margin-block: var(--so-space-lg) 0;
 			margin-inline: calc(-1 * var(--so-container-gutter));
 		}
 		.so-form__body:where(.so-form--align-spread.so-form--pictured *) {
 			order: -1;
+			margin-block-start: var(--so-space-md);
 		}
 		.so-form__lead:where(.so-form--align-spread.so-form--pictured *) {
 			margin-block-start: var(--so-space-xl);
@@ -1802,5 +1803,29 @@
 		.so-form__inner:where(.so-form--tone-muted *, .so-form--tone-inverse *) {
 			padding: var(--so-space-2xl);
 		}
+	}
+
+	/* A sign-up that opens a page with its picture: the field is as tall as the line it asks for is large and, on a dark
+	 * or brand section, the color of the section's own lettering, so it is the first thing after the title that asks to
+	 * be touched. Its words, hint, edge and focus ring take the section's ground. A gap keeps it apart from a button of
+	 * the same color. */
+	.so-form__row:where(.so-form--align-spread.so-form--pictured *) {
+		column-gap: var(--so-space-xs);
+	}
+	.so-form__control:where(.so-form--align-spread.so-form--pictured .so-form__row > *) {
+		--so-form-field: var(--so-surface-ink, var(--so-color-background));
+		--so-form-ink: var(--so-surface-ink-text, var(--so-color-text));
+		--so-form-muted: color-mix(in srgb, var(--so-form-ink) 76%, var(--so-form-field));
+		--so-form-error: var(--so-surface-ink-text, var(--so-color-error));
+		min-height: 64px;
+		font-size: var(--so-text-lead-size);
+	}
+	.so-form__control:where(.so-form--align-spread.so-form--pictured .so-form__row > :focus-visible) {
+		outline-color: var(--so-surface-ink-text, var(--so-color-focus));
+	}
+	/* Wrong: its edge stands inside the fill, where the section's ground cannot swallow it. */
+	.so-form__control:where(.so-form--align-spread.so-form--pictured .so-form__row > [aria-invalid='true']) {
+		border-color: var(--so-form-field);
+		box-shadow: inset 0 0 0 3px var(--so-form-field), inset 0 0 0 5px var(--so-form-error);
 	}
 </style>
