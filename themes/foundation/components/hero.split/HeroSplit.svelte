@@ -91,10 +91,12 @@
 <style>
 	.hero {
 		/* The spread is tall, so the page shows as an even margin round it rather than a section's whole interval. */
-		padding-block: clamp(2rem, 0.9rem + 4.7vw, 5.25rem);
+		padding-block: var(--so-space-hero, clamp(2rem, 1rem + 3.9vw, 4.25rem));
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
+		/* The surround runs past the section's edges and is cut off there. */
+		overflow: clip;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -198,8 +200,9 @@
 		border-color: color-mix(in srgb, currentColor 62%, transparent);
 	}
 
-	/* The Image container part is the coloured surround: its width, height and aspect ratio are the frame's, and the
-	   picture fills what the surround leaves. */
+	/* The Image container part stands on the coloured surround, which is part of the page rather than a card on it: from
+	   the picture's side of the section out to its edges, so the hero is two grounds meeting on a line. The surround
+	   takes no width from the picture on a phone, where it is the lower ground of the two. */
 	.hero__figure {
 		display: grid;
 		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
@@ -207,13 +210,20 @@
 		max-width: 100%;
 		aspect-ratio: 8 / 7;
 		object-fit: cover;
-		padding: var(--so-space-mat, var(--so-space-lg));
-		border: var(--so-border-mat, 0 solid transparent);
-		border-radius: var(--so-radius-frame, var(--so-radius-lg));
-		background: var(--so-color-mat, var(--so-color-surface-alt));
-		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
+		position: relative;
+		isolation: isolate;
+		padding-block-start: var(--so-space-xl);
 	}
-	:where(.hero--tone-muted) .hero__figure {
+	.hero__figure::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset-block: 0 -100vh;
+		inset-inline: -100vw;
+		border: var(--so-border-mat, 0 solid transparent);
+		background: var(--so-color-mat, var(--so-color-surface-alt));
+	}
+	:where(.hero--tone-muted) .hero__figure::before {
 		background: var(--so-color-mat-strong, var(--so-color-brand));
 	}
 
@@ -292,7 +302,19 @@
 			grid-column: 1 / var(--hero-line);
 		}
 		.hero__figure {
-			aspect-ratio: 6 / 5;
+			aspect-ratio: var(--so-ratio-hero, 8 / 7);
+			padding-block-start: 0;
+			padding-inline-start: var(--so-space-2xl);
+		}
+		.hero__figure::before {
+			inset-block: -100vh;
+			inset-inline: 0 -100vw;
+		}
+		:where(.hero--layout-media-start) .hero__figure {
+			padding-inline: 0 var(--so-space-2xl);
+		}
+		:where(.hero--layout-media-start) .hero__figure::before {
+			inset-inline: -100vw 0;
 		}
 		/* The surround is heavy: the words stand a step further off it than a grid gutter. */
 		.hero__content {
@@ -306,6 +328,10 @@
 			grid-column: 1 / -1;
 			justify-self: center;
 			width: min(100%, var(--so-container-reading));
+			padding-inline: 0;
+		}
+		.hero__figure:where(:only-child)::before {
+			inset-inline: -100vw;
 		}
 		.hero__lead {
 			margin-block-start: var(--so-space-sm);

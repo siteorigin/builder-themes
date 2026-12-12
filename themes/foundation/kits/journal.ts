@@ -3,6 +3,8 @@
  * with four sample posts on Foundation's article layout, and About and Contact round it off.
  */
 import type { SiteKit } from '@catalogue/content';
+import { cardAndIndex, indexHeading, letterForm, OPEN_FACTS } from '../layouts/parts';
+import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 
 const JOURNAL = '@collection:journal';
@@ -43,50 +45,48 @@ export const JOURNAL_KIT: SiteKit = siteKit(
       ]),
       // A publication's About: what it is for and who writes it, with no pictures of rooms to sell.
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who writes {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'A notebook kept in public', lead: 'Short, practical notes from the people who design the rooms.' }),
-        b.place('content.text', {
-          eyebrow: 'Why we write',
-          heading: 'So the next room starts further on',
-          body: [
+        // The front page again, with a letter in place of the lead story and the writers as its index.
+        cardAndIndex(b, [
+          b.text('letter-title', 'h1', 'A notebook kept in public', { styles: { base: { textStyle: tok('text.display') }, tablet: { textStyle: tok('text.h2') } } }),
+          b.rich('letter', [
             'Every project leaves something worth keeping: a measurement that mattered, a paint that behaved badly, a question we should have asked sooner. We used to leave these in a drawer. Now we write them up.',
             'Each note covers **one decision in one room**. If we change our minds later, we say so in the note itself and keep the date of the change.'
-          ]
-        }),
-        b.place('content.text', {
+          ], { styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em' } } })
+        ], [
+          indexHeading(b, 'writers', 'Who holds the pen'),
+          b.place('block.facts', {
+            heading: '',
+            items: [
+              { label: 'Hannah Wells', value: 'Kitchens, small rooms and the questions worth asking before anything is drawn.' },
+              { label: 'Sofia Alvarez', value: 'Color, paint and cloth, each tested on a real wall first.' },
+              { label: 'Marcus Lee', value: 'Checks every measurement, price and date before a note goes out.' }
+            ]
+          }, { variant: { layout: 'stacked' }, overrides: OPEN_FACTS })
+        ]),
+        b.place('hero.screenshot', {
           eyebrow: '',
-          heading: 'Who holds the pen',
-          body: [
-            '**Hannah Wells** writes about kitchens, small rooms and the questions worth asking before anything is drawn.',
-            '**Sofia Alvarez** writes about color, paint and cloth, and tests each one on a real wall first.',
-            '**Marcus Lee** checks every measurement, price and date before a note goes out.'
-          ]
-        }, { variant: { tone: 'muted' } }),
+          heading: 'Where a note gets written',
+          headingLevel: 'h2',
+          lead: 'By the north window, the morning after a site visit, while the measurements are still in the notebook.',
+          image: sampleImage('desk'),
+          caption: 'The pen is for drafts. Dates and corrections go in blue.'
+        }, { variant: { frame: 'plain' }, overrides: { root: { base: { paddingBlock: tok('space.2xl') } }, heading: { base: { textStyle: tok('text.h2') } }, container: { base: { rowGap: tok('space.xl') } } } }),
         b.place('blog.posts', { collection: JOURNAL, eyebrow: '', heading: 'Start with one of these', lead: '', count: 3 })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Write to {siteName}.' }, (b) => [
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Write to the editors',
-          headingLevel: 'h1',
-          lead: 'Spotted a mistake, or have a room you would like us to write about? We read every letter.',
-          items: [
-            { icon: 'mail', label: 'Letters and questions', value: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } },
-            { icon: 'pencil', label: 'Corrections', value: 'corrections@example.com', link: { type: 'email', target: 'corrections@example.com' } }
-          ],
-          actionLabel: ''
-        }),
-        b.place('contact.form', {
-          eyebrow: '',
-          heading: 'Send a note',
-          lead: 'If it is about something we published, tell us which note. Corrections are made in the note itself, with the date.',
-          fields: [
-            { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-            { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-            { label: 'Your note', name: 'message', type: 'textarea', required: true, placeholder: '' }
-          ],
-          endpoint: '',
-          accessKey: ''
-        }, { variant: { tone: 'muted' } })
+        // A letter to write, on the card, and the two addresses beside it.
+        cardAndIndex(b, [
+          letterForm(b, { heading: 'Write to the editors', lead: 'Spotted a mistake, or have a room you would like us to write about? We read every letter, and corrections are made in the note itself, with the date beside them.' })
+        ], [
+          b.image('letters', sampleImage('letters'), { styles: { base: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.picture') } } }),
+          b.place('block.facts', {
+            heading: 'Or by email',
+            items: [
+              { label: 'Letters and questions', value: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } },
+              { label: 'Corrections', value: 'corrections@example.com', link: { type: 'email', target: 'corrections@example.com' } }
+            ]
+          }, { variant: { layout: 'stacked' }, overrides: OPEN_FACTS })
+        ])
       ])
     ],
     collections: [
@@ -110,6 +110,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
           }
         },
         entryLayout: 'article',
+        archiveLayout: 'index',
         inMenu: true,
         entries: [
           {
@@ -190,6 +191,12 @@ export const JOURNAL_KIT: SiteKit = siteKit(
   },
   {
     header: (b) => [b.place('shell.header', { siteName: '{siteName}', surface: 'inverse' })],
-    footer: (b) => [b.place('shell.footer', { siteName: '{siteName}', tagline: 'Notes on making calm, practical homes.', copyright: '© {year} {siteName}.' })]
+    footer: (b) => [b.place('shell.footer', {
+      linksHeading: 'Read',
+      contactHeading: 'Write to us',
+      contact: [
+        { label: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } },
+        { label: 'corrections@example.com', link: { type: 'email', target: 'corrections@example.com' } }
+      ], siteName: '{siteName}', tagline: 'Notes on making calm, practical homes.', copyright: '© {year} {siteName}.' })]
   }
 );

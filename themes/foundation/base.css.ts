@@ -45,9 +45,9 @@ const SURFACES = `:where(
 /**
  * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
  * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
- * never taken for a neighbour on the same ground.
+ * never taken for a neighbour on the same ground. Nor is a Hero with image, whose surround ends on a line of its own.
  */
-const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
+const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta, :has(> .hero__inner > .hero__figure))`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
@@ -172,6 +172,7 @@ ${SURFACES}
 /* Inline links take the surrounding text colour, so they stay readable on every section tone. */
 .so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
+.so-rich h2 { font-size: calc(var(--so-text-h3-size) * 1.2); line-height: 1.2; }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-rich h4 { font-family: var(--so-text-h4-family); font-size: var(--so-text-h4-size); line-height: var(--so-text-h4-line-height); font-weight: var(--so-text-h4-weight); letter-spacing: var(--so-text-h4-tracking); text-transform: var(--so-text-h4-transform); }
 .so-rich blockquote { padding-inline-start: 1em; border-inline-start: 3px solid color-mix(in srgb, currentColor 28%, transparent); }
@@ -431,8 +432,8 @@ ${ALL_PANELS()}
 /* Rich text's rhythm (from PageSugar's rich-text display, with the Text section): a heading inside the text takes
    more space above than below, so it belongs to what follows it rather than to what came before. Kept apart from the
    shared rules above, which it only adjusts. */
-.so-rich > * + :is(h2, h3, h4) { margin-top: 2em; }
-.so-rich > :is(h2, h3, h4) + * { margin-top: 0.75em; }
+.so-rich > * + :is(h2, h3, h4) { margin-top: 1.6em; }
+.so-rich > :is(h2, h3, h4) + * { margin-top: 0.6em; }
 /* Japanese prose, like its headings, breaks between phrases where the browser can find them. */
 :lang(ja) .so-rich :is(p, li, blockquote) { word-break: auto-phrase; }
 

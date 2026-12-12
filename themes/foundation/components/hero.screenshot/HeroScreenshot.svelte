@@ -320,7 +320,10 @@
 		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-muted);
 	}
-	/* Under a plain picture the caption is a note about the work, not a credit. */
+	/* A plain picture's caption names the work, so it stands over the picture, where the first screen shows it. */
+	.hero__figure:where(.hero--frame-plain *) {
+		flex-direction: column-reverse;
+	}
 	:where(.hero--frame-plain) .hero__caption {
 		max-width: 76ch;
 		font-size: var(--so-text-body-size);

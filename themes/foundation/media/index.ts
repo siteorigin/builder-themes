@@ -22,6 +22,12 @@ export const FOUNDATION_MEDIA: PackMediaSource[] = [
   photo('cobalt-chair', 'cobalt-chair.jpg', 'Cobalt chair', 'A round cobalt blue armchair with an open book on its arm, in late sun'),
   photo('dining-dusk', 'dining-dusk.jpg', 'Dining room at dusk', 'A long dark oak table under one wide glowing lamp, in a deep green room at dusk'),
   photo('staircase', 'staircase.jpg', 'Staircase', 'A curved plaster staircase with pale oak treads beside an arched window'),
+  photo('workroom', 'workroom.jpg', 'Workroom', 'A pale oak table and a green chair in a studio workroom, with folded cloth on the shelves behind'),
+  photo('shopfront', 'shopfront.jpg', 'Shopfront', 'A dark green painted shopfront with an olive tree by its step, in low morning sun'),
+  photo('practice', 'practice.jpg', 'Practice', 'Two designers leaning over a floor plan and green cloth under a low lamp'),
+  photo('door', 'door.jpg', 'Open door', 'A dark green front door standing ajar at dusk, warm light on the steps'),
+  photo('desk', 'desk.jpg', 'Writing desk', 'An open notebook and a blue pen on a white desk by a window'),
+  photo('letters', 'letters.jpg', 'Letters', 'Opened envelopes and a navy pencil on pale blue linen'),
   photo('person-1', 'person-1.jpg', 'Portrait 1', 'Portrait of Hannah Wells'),
   photo('person-2', 'person-2.jpg', 'Portrait 2', 'Portrait of Marcus Lee'),
   photo('person-3', 'person-3.jpg', 'Portrait 3', 'Portrait of Sofia Alvarez')

@@ -2,6 +2,7 @@
  * The Business kit: Home, About and Contact for a small interior design studio, with the shared header and footer. It
  * began as the Builder's original Business starter, page for page. The header and footer menus list the kit's pages.
  */
+import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 
@@ -73,20 +74,20 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'start' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Meet the team behind {siteName}.' }, (b) => [
-        b.place('content.media', {
+        // The Home's spread the other way round: the room the work is done in, then who does it.
+        b.place('hero.split', {
           eyebrow: 'About the studio',
-          heading: 'From one kitchen table to a small studio',
-          headingLevel: 'h1',
+          heading: 'It began at one kitchen table',
+          lead: 'Today we are three, in a bright workroom on Harbor Lane, still drawing every plan ourselves.',
+          image: sampleImage('workroom')
+        }, { variant: { layout: 'media-start' }, overrides: { figure: { base: { aspectRatio: '5/4' } } } }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Three, on purpose',
           body: [
-            'We started as a two-person practice working on family homes, to make good design straightforward and personal. Today we are three, still in the same small studio on Harbor Lane.',
-            'One designer leads each project from the first visit to the final handover, so you always know who to call.'
-          ],
-          // The story's own section: the approach's checklist is on Home already.
-          points: [],
-          image: sampleImage('staircase'),
-          actionLabel: '',
-          actionLink: NO_LINK,
-          linkLabel: ''
+            'We started as a two-person practice working on family homes, to make good design straightforward and personal. We have never wanted to be a bigger one.',
+            '**One designer leads each project** from the first visit to the final handover, so you always know who to call.'
+          ]
         }),
         b.place(
           'team.grid',
@@ -102,9 +103,29 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         b.place('cta.banner', { heading: 'Have a project in mind?', primaryLabel: 'Contact the studio', primaryLink: pageLink('contact'), secondaryLabel: '' })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
-        // The details open the page themselves: one greeting, then how to reach the studio.
-        b.place('contact.details', { heading: 'Let’s talk about your rooms', headingLevel: 'h1', eyebrow: '', lead: 'Whether you are planning a single room or a whole building, write or call. We reply within two working days.' }),
-        b.place('faq.list', {}, { variant: { tone: 'muted' } })
+        // Where to come, with the place itself in the frame, then every other way to reach it.
+        b.place('hero.split', {
+          eyebrow: 'Visit or call',
+          heading: 'Look for the green door',
+          lead: '12 Harbor Lane, Millbrook. Open Monday to Friday, 9am to 5pm. Bring your floor plan, or call first and we will have the samples out.',
+          primaryLabel: 'Call +1 555 0134',
+          primaryLink: { type: 'tel', target: '+15550134' },
+          secondaryLabel: 'Email us',
+          secondaryLink: { type: 'email', target: 'hello@example.com' },
+          image: sampleImage('shopfront')
+        }, { variant: { tone: 'muted' }, overrides: { root: { base: { paddingBlock: tok('space.2xl') }, phone: { paddingBlock: tok('space.xl') } }, figure: { base: { aspectRatio: '4/3' } } } }),
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: 'Before you come',
+          lead: 'None of it needs to be tidy. If you have nothing yet, come anyway.',
+          items: [
+            { icon: 'ruler', label: 'A floor plan', value: 'A pencil sketch with rough measurements will do', link: NO_LINK },
+            { icon: 'camera', label: 'Photographs', value: 'One from each corner of the room', link: NO_LINK },
+            { icon: 'heart', label: 'What stays', value: 'A list of the pieces you want to keep', link: NO_LINK }
+          ],
+          actionLabel: ''
+        }, { overrides: { root: { base: { paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } } } }),
+        b.place('faq.list', { heading: 'Asked at the first visit' }, { variant: { tone: 'muted' } })
       ])
     ]
   },

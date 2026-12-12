@@ -86,6 +86,7 @@
 		align-content: center;
 	}
 	.gallery:where(.gallery--tone-muted) {
+		--gallery-mat: var(--so-color-mat-soft, var(--so-color-mat, var(--so-color-surface-alt)));
 		background: var(--so-color-surface-alt);
 	}
 	.gallery:where(.gallery--tone-inverse) {
@@ -161,7 +162,7 @@
 		padding: var(--so-space-mat, var(--so-space-lg));
 		border: var(--so-border-mat, 0 solid transparent);
 		border-radius: var(--so-radius-frame, var(--so-radius-lg));
-		background: var(--so-color-mat, var(--so-color-surface-alt));
+		background: var(--gallery-mat, var(--so-color-mat, var(--so-color-surface-alt)));
 		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
 	}
 	/* The full-size badge keeps to the picture's corner, not the surround's. */

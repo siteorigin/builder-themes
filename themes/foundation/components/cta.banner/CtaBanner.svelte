@@ -114,6 +114,8 @@
 		--so-surface-ink-hover: initial;
 		--so-surface-ink-secondary: initial;
 		--so-surface-ink-secondary-edge: initial;
+		/* The quiet invitation is edged with a line rather than the surround. */
+		border: 1px solid color-mix(in srgb, var(--so-color-brand) 42%, transparent);
 		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}

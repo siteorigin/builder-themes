@@ -47,6 +47,13 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
     description: 'The colored surround of featured pictures, featured posts and the closing invitation.'
   },
   {
+    id: 'color.mat-soft',
+    label: 'Picture surround on a soft section',
+    group: 'color',
+    value: '#dfc59d',
+    description: 'The surround of a featured picture where the section behind it takes the soft surface color.'
+  },
+  {
     id: 'color.mat-strong',
     label: 'Picture surround on soft sections',
     group: 'color',
@@ -100,6 +107,20 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
     group: 'space',
     value: 'clamp(0.875rem, 0.4rem + 2vw, 2rem)',
     description: 'How much of the surround shows on each side of a featured picture.'
+  },
+  {
+    id: 'space.hero',
+    label: 'Opening height',
+    group: 'space',
+    value: 'clamp(2rem, 1rem + 3.9vw, 4.25rem)',
+    description: 'The room above and below the words and picture a page opens with.'
+  },
+  {
+    id: 'ratio.hero',
+    label: 'Opening picture shape',
+    group: 'container',
+    value: '8 / 7',
+    description: 'Width to height of the picture beside the words a page opens with, from desktop up.'
   },
 
   // Containers

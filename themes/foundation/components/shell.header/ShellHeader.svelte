@@ -541,7 +541,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} onfocusout={onFocusout} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', !live && 'so-header--plain', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', fits === null && !compact && 'so-header--unmeasured', !live && 'so-header--plain', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<div class="so-header__notice">
 			<div class="so-header__notice-inner">
@@ -1195,6 +1195,19 @@
 		}
 		.so-header__cta {
 			min-height: 44px;
+		}
+	}
+
+	/* On a tablet, where a long menu may not fit, the row keeps to one line until the script has measured it, rather than
+	   wrapping for a moment. Where no script runs it wraps, so every link stays in reach. */
+	@media (min-width: 768px) and (max-width: 1023.98px) and (scripting: enabled) {
+		:where(.so-header--unmeasured:not(.so-header--measure)) .so-header__nav {
+			min-width: 0;
+			overflow: clip;
+		}
+		:where(.so-header--unmeasured:not(.so-header--measure)) .so-header__list {
+			flex-wrap: nowrap;
+			white-space: nowrap;
 		}
 	}
 

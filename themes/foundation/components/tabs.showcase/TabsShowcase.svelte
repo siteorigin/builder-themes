@@ -111,6 +111,7 @@
 		color: var(--so-color-text);
 	}
 	.tabs:where(.tabs--tone-muted) {
+		--tabs-mat: var(--so-color-mat-soft, var(--so-color-mat, var(--so-color-surface-alt)));
 		background: var(--so-color-surface-alt);
 	}
 	.tabs:where(.tabs--tone-inverse) {
@@ -261,7 +262,7 @@
 		padding: var(--so-space-mat, var(--so-space-lg));
 		border: var(--so-border-mat, 0 solid transparent);
 		border-radius: var(--so-radius-frame, var(--so-radius-lg));
-		background: var(--so-color-mat, var(--so-color-surface-alt));
+		background: var(--tabs-mat, var(--so-color-mat, var(--so-color-surface-alt)));
 		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
 	}
 	:where(.tabs__frame) :global(.tabs__image) {
@@ -291,7 +292,7 @@
 		}
 		.tabs__content {
 			grid-column: 1 / var(--tabs-line);
-			padding-block-start: var(--so-space-xs);
+			align-self: center;
 		}
 		:where(.tabs__panel--text) > .tabs__content {
 			grid-column: 1 / -1;

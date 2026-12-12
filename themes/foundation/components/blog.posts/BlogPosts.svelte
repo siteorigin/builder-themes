@@ -298,6 +298,17 @@
 	.posts__card--index:where(:has(.posts__media)) {
 		grid-template-columns: minmax(0, 1fr) clamp(6rem, 20%, 7.5rem);
 	}
+	@media (max-width: 479.98px) {
+		.posts__card--index {
+			column-gap: var(--so-space-md);
+		}
+		.posts__card--index:where(:has(.posts__media)) {
+			grid-template-columns: minmax(0, 1fr) 5.25rem;
+		}
+		:where(.posts__card--index) .posts__meta {
+			column-gap: var(--so-space-sm);
+		}
+	}
 	:where(.posts__card--index) .posts__media {
 		grid-area: 1 / 2;
 	}
@@ -541,8 +552,12 @@
 			padding-block-start: var(--so-space-md);
 		}
 		:where(.posts--spread) .posts__card--lead {
-			padding: max(var(--so-space-mat, var(--so-space-lg)), var(--so-space-xl));
+			padding: var(--so-space-mat, var(--so-space-xl));
 			padding-block-end: var(--so-space-lg);
+		}
+		/* The words keep a reading margin of their own where the surround is narrow. */
+		:where(.posts--spread .posts__card--lead) .posts__body {
+			padding-inline: max(0px, calc(var(--so-space-lg) - var(--so-space-mat, var(--so-space-xl))));
 		}
 		:where(.posts--spread .posts__card--lead) :global(.posts__title) {
 			font-size: calc(var(--so-text-h1-size) * 1.1);

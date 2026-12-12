@@ -9,6 +9,8 @@ import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { defaultItems, teamWithPortraits } from '../defaults';
+import { cardAndIndex, indexHeading, letterForm, OPEN_FACTS } from './parts';
+import { tok } from '@catalogue/dsl';
 
 /** A page's own title over its introduction, with nothing else said yet. */
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
@@ -191,5 +193,41 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'blog', name: 'Blog', description: "An introduction, then the latest posts in a grid: the site's journal or news page.", category: 'blog', tags: ['blog', 'news', 'journal', 'posts', 'articles'] }, (b) => [
     intro(b),
     b.place('blog.posts', { heading: '', count: 6 })
+  ]),
+  pageLayout({ id: 'contact-visit', name: 'Contact: visit us', description: 'The place itself in the frame beside the phone number and email address, then the details and the questions people ask.', category: 'contact', tags: ['contact', 'visit', 'directions', 'phone', 'shop', 'studio'] }, (b) => [
+    b.place('hero.split', {
+      eyebrow: 'Visit or call',
+      heading: '{pageTitle}',
+      lead: 'Drop in during opening hours, or call first and we will have everything ready for you.',
+      primaryLabel: 'Call us',
+      primaryLink: { type: 'tel', target: '+15550134' },
+      secondaryLabel: 'Email us',
+      secondaryLink: { type: 'email', target: 'hello@example.com' },
+      image: sampleImage('shopfront')
+    }, muted),
+    b.place('contact.details', { eyebrow: '', heading: 'Before you come', lead: 'We reply to every message within two working days.', actionLabel: '' }),
+    b.place('faq.list', {}, muted)
+  ]),
+  pageLayout({ id: 'contact-letters', name: 'Contact: a letter', description: 'A short form on a wide card, with email addresses in a ruled list beside it. For a publication or a writer.', category: 'contact', tags: ['contact', 'form', 'publication', 'writer', 'blog'] }, (b) => [
+    cardAndIndex(b, [letterForm(b, { heading: '{pageTitle}', lead: 'Ask a question, point out a mistake or suggest something to write about.' })], [
+      indexHeading(b, 'addresses', 'Or by email'),
+      b.place('block.facts', { heading: '', items: [
+        { label: 'Letters and questions', value: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } },
+        { label: 'Corrections', value: 'corrections@example.com', link: { type: 'email', target: 'corrections@example.com' } }
+      ] }, { variant: { layout: 'stacked' }, overrides: OPEN_FACTS })
+    ])
+  ]),
+  pageLayout({ id: 'about-letter', name: 'About: a letter', description: 'The page title and a short letter on a wide card, with the people behind it in a ruled list beside it.', category: 'about', tags: ['about', 'publication', 'writer', 'story', 'letter'] }, (b) => [
+    cardAndIndex(b, [
+      b.text('letter-title', 'h1', '{pageTitle}', { styles: { base: { textStyle: tok('text.display') }, tablet: { textStyle: tok('text.h2') } } }),
+      b.rich('letter', ['We started this to share what our work teaches us: the decisions that went well, and the ones we would make differently next time.', 'Each piece covers **one thing at a time**, written by the person who did the work.'], { styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em' } } })
+    ], [
+      indexHeading(b, 'people', 'Who writes'),
+      b.place('block.facts', { heading: '', items: [
+        { label: 'Hannah Wells', value: 'Planning, and the questions worth asking first.' },
+        { label: 'Sofia Alvarez', value: 'Color, materials and cloth.' },
+        { label: 'Marcus Lee', value: 'Building, budgets and dates.' }
+      ] }, { variant: { layout: 'stacked' }, overrides: OPEN_FACTS })
+    ])
   ])
 ];

@@ -45,7 +45,7 @@
 					<li class="carousel__slide">
 						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
 							<figure class="carousel__figure">
-								<SoImage image={item.image} fallbackAlt="Slide" sizes={variant_layout === 'one-column' ? '(min-width: 1280px) 1200px, (min-width: 768px) 93vw, 77vw' : variant_layout === 'two-columns' ? '(min-width: 1280px) 588px, (min-width: 768px) 45vw, 77vw' : '(min-width: 1280px) 384px, (min-width: 1024px) 30vw, (min-width: 768px) 45vw, 77vw'} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
+								<SoImage image={item.image} fallbackAlt="Slide" sizes={variant_layout === 'one-column' ? '(min-width: 1280px) 1200px, (min-width: 768px) 93vw, 90vw' : variant_layout === 'two-columns' ? '(min-width: 1280px) 588px, (min-width: 768px) 45vw, 77vw' : '(min-width: 1280px) 384px, (min-width: 1024px) 30vw, (min-width: 768px) 45vw, 77vw'} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
 								{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 							</figure>
 						</SoLink>
@@ -148,6 +148,7 @@
 		border-radius: var(--so-radius-md);
 	}
 	.carousel__caption {
+		text-wrap: pretty;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -179,9 +180,12 @@
 			width: calc((100% - var(--so-space-lg)) / 2);
 		}
 	}
-	@media (min-width: 768px) {
-		:where(.carousel--layout-one-column) .carousel__slide {
-			width: 100%;
-		}
+	/* One at a time, a picture has the page's whole width at every size, and its caption is read with it. */
+	:where(.carousel--layout-one-column) .carousel__slide {
+		width: 100%;
+	}
+	:where(.carousel--layout-one-column) .carousel__caption {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
 	}
 </style>

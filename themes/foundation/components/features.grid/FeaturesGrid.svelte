@@ -177,6 +177,13 @@
 		padding-block-start: var(--so-space-lg);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 	}
+	/* In one column there is no neighbour to line up with, so each card is as tall as its words. */
+	@media (max-width: 767.98px) {
+		.features__card {
+			grid-row: auto;
+			grid-template-rows: none;
+		}
+	}
 	/* A wide picture is edge enough: no line over it. */
 	.features__card:where(:not(.features__card--icon):has(.features__mark--wide)) {
 		padding-block-start: 0;

@@ -2,6 +2,7 @@
  * The Studio kit: a portfolio site for a design practice, in the Night look. Home, Work, Process,
  * About and Contact, with the shared header and footer listing them.
  */
+import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import { REVIEWS } from '../layouts';
@@ -28,29 +29,30 @@ export const STUDIO_KIT: SiteKit = siteKit(
           primaryLink: pageLink('work'),
           secondaryLabel: '',
           image: sampleImage('dining-dusk'),
-          caption: 'Harbor Lane, after dark. One low lamp lights the table and leaves the green walls in shadow.'
+          caption: 'Dining room, Harbor Lane, after dark. One low lamp, and the green walls left in shadow.'
         }, { variant: { frame: 'plain' } }),
         b.place('media.gallery', {
           eyebrow: '',
           heading: 'Four more, by the hour',
           lead: '',
           images: [
-            { image: sampleImage('staircase'), caption: 'Seven in the morning. The stair at Ashford, plastered as one curve.', action: 'image' },
+            { image: sampleImage('bedroom'), caption: 'Seven in the morning. A bedroom that looks east.', action: 'image' },
             { image: sampleImage('kitchen'), caption: 'Noon. A worktop set where the daylight lands.', action: 'image' },
-            { image: sampleImage('reading'), caption: 'Three o’clock. A low chair at the warm end of the shelves.', action: 'image' },
+            { image: sampleImage('dining'), caption: 'Three o’clock. The long table, when the garden is in.', action: 'image' },
             { image: sampleImage('cobalt-chair'), caption: 'Six o’clock. One chair, placed by its shadow.', action: 'image' }
           ]
         }),
-        b.place('content.media', {
-          eyebrow: 'In the studio',
-          heading: 'Every room begins at this table',
-          body: ['Walnut, oak and forest wool for a house in Millbrook: the plan, the timber and the cloth, settled side by side before anything is ordered.'],
-          points: [],
-          image: sampleImage('samples'),
-          actionLabel: '',
-          linkLabel: 'How we work',
-          link: pageLink('process')
-        }, { variant: { layout: 'media-end', tone: 'muted' } }),
+        b.place('tabs.showcase', {
+          eyebrow: '',
+          heading: 'Three things settled before anything is drawn',
+          lead: '',
+          tabIcons: false,
+          tabs: [
+            { label: 'Light', heading: 'Where the day comes in', copy: 'We sit in the empty room at the hour you will use it, and mark where the light falls and where it leaves. The plan starts from those marks.', actionLabel: 'How we read a room', actionLink: pageLink('process'), image: sampleImage('workroom') },
+            { label: 'Touch', heading: 'What the hand finds first', copy: 'Walnut, oak and forest wool for a house in Millbrook, laid side by side on the table before anything is ordered.', actionLabel: 'How we test materials', actionLink: pageLink('process'), image: sampleImage('samples') },
+            { label: 'Dark', heading: 'What is left at night', copy: 'Every room has an evening. We choose one lamp for it and let the corners go.', actionLabel: 'How we finish one', actionLink: pageLink('process'), image: sampleImage('door') }
+          ]
+        }, { variant: { tone: 'muted' } }),
         b.place('cta.banner', {
           eyebrow: '',
           heading: 'Which hour is yours?',
@@ -61,69 +63,98 @@ export const STUDIO_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'start' } })
       ]),
       kitPage({ key: 'work', title: 'Work', route: '/work/', description: 'Selected projects by {siteName}.' }, (b) => [
-        // Two projects told in full, then four more rooms: no picture shows twice on the page.
-        b.place('features.alternating', {
+        // One house told through a day: the morning large, then two rooms in full.
+        b.place('media.carousel', {
           eyebrow: '',
-          heading: 'Selected work',
+          heading: 'Ashford, from first light',
           headingLevel: 'h1',
           lead: '',
-          items: [
-            { image: sampleImage('green-kitchen'), eyebrow: 'Kitchen, Millbrook', title: 'Morning sun, one green island', text: 'The family eats breakfast standing up, so the old table went and a long island took its place. Its fluted front faces the window, where the early light draws every groove.', linkLabel: '', link: { type: 'none', target: '' } },
-            { image: sampleImage('hero'), side: 'start', eyebrow: 'Living room, Ashford', title: 'Arranged around the window', text: 'The sofa faces the light rather than the wall, and linen curtains soften the sun without shutting it out. Oak and wool keep the room warm once it has gone.', linkLabel: '', link: { type: 'none', target: '' } }
+          slides: [
+            { image: sampleImage('staircase'), caption: 'Seven in the morning. The stair is plastered as one curve, so the light follows it up.' },
+            { image: sampleImage('green-kitchen'), caption: 'Nine. The green island is turned toward the sun, with room for breakfast at its end.' }
           ]
-        }),
-        b.place('media.gallery', {
+        }, { variant: { layout: 'one-column' }, overrides: { root: { base: { paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } }, container: { base: { gap: tok('space.xl') } }, heading: { base: { textStyle: tok('text.h1') } }, image: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '4/3' } } } }),
+        b.place('features.alternating', {
           eyebrow: '',
-          heading: 'Four more rooms',
+          heading: '',
           lead: '',
-          images: [
-            { image: sampleImage('dining-dusk'), caption: 'Harbor Lane, after dark. One lamp, hung low, does all the work.', action: 'image' },
-            { image: sampleImage('bedroom'), caption: 'Ashford, first light. Linen at the window and nothing on the walls.', action: 'image' },
-            { image: sampleImage('staircase'), caption: 'Ashford, mid-morning. Solid plaster carries the light round the turn.', action: 'image' },
-            { image: sampleImage('dining'), caption: 'Millbrook, Sunday lunch. The table stands where the garden comes in.', action: 'image' }
+          items: [
+            { image: sampleImage('hero'), eyebrow: 'Midday', title: 'Arranged around the window', text: 'The sofa faces the light rather than the wall, and linen curtains soften the sun without shutting it out. Oak and wool keep the room warm once it has gone.', linkLabel: '', link: { type: 'none', target: '' } },
+            { image: sampleImage('reading'), side: 'start', eyebrow: 'Late afternoon', title: 'A chair at the warm end', text: 'The shelves stop short of the window to leave room for one deep chair. The lamp beside it takes over when the sun leaves.', linkLabel: '', link: { type: 'none', target: '' } }
           ]
         }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Have a room with an hour of its own?', lead: 'Tell us where it is and when you use it. We reply within two working days.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Show us your room', lead: 'Tell us where it is and when you use it. We reply within two working days.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start' } })
       ]),
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How {siteName} takes a project from the first conversation to handover.' }, (b) => [
-        b.place('content.steps', { eyebrow: '', headingLevel: 'h1', actionLabel: 'Book a home visit', actionLink: pageLink('contact') }),
-        b.place('content.steps-media', { eyebrow: '', heading: 'What you will review at each stage', lead: 'Three stages, each ending with something to hold, mark up or walk through.', steps: REVIEWS }, { variant: { tone: 'muted' } }),
-        b.place('faq.list', { eyebrow: '' }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Start with two hours at your table', lead: 'The first visit is a fixed $350, with written notes to keep.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' } })
+        b.place('content.steps', {
+          eyebrow: '',
+          headingLevel: 'h1',
+          heading: 'We begin with the clock',
+          lead: 'Each stage has a fixed fee, agreed before it starts. The first call is free.',
+          steps: [
+            { icon: 'clock', title: 'Choose the hour', description: 'On a fifteen-minute call you tell us which room matters most, and when you are usually in it. That hour becomes the brief.' },
+            { icon: 'sun', title: 'Read the room', description: 'We visit at that time of day, measure everything, and mark on the floor where the light lands and where it gives out.' },
+            { icon: 'palette', title: 'Test it in your light', description: 'Plans come with timber, cloth and paint to leave in the room for a week. You live with them, and we redraw whatever is wrong.' },
+            { icon: 'lamp', title: 'Return after dark', description: 'Once the trades have gone we come back in the evening, set every lamp with you and list anything still to put right.' }
+          ], actionLabel: 'Book a home visit', actionLink: pageLink('contact') }, { variant: { layout: 'split' } }),
+        b.place('content.steps-media', { eyebrow: '', heading: 'Things to hold along the way', lead: 'Three stages end with something to mark up, handle or walk through.', steps: REVIEWS }, { variant: { tone: 'muted' } }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Start with two hours at your table', lead: 'The first visit is a fixed $350, and the notes are yours to keep.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' } })
       ]),
       // The About layout, telling the studio's own story: who does what on a project.
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The people behind {siteName}.' }, (b) => [
-        b.place('content.media', {
+        // A statement on the lit ground, then the practice at its table.
+        b.place('hero.centered', {
           eyebrow: '',
-          heading: 'Who takes your project from sketch to site',
-          headingLevel: 'h1',
-          body: ['One designer leads each project from the first visit to the last delivery. You will never have to explain your house twice.'],
-          points: [{ text: 'The same designer from first visit to handover' }, { text: 'A short update every Friday while the work is on' }, { text: 'Every supplier and price agreed in writing' }],
-          image: sampleImage('studio'),
-          actionLabel: '',
-          linkLabel: ''
-        }, { variant: { layout: 'media-end' } }),
+          heading: 'Three people. One house at a time.',
+          lead: 'The designer who walks your rooms on the first day is the one who hands them back on the last.',
+          note: ''
+        }, { variant: { tone: 'brand', layout: 'start' }, overrides: { root: { base: { paddingBlock: '96px' }, phone: { paddingBlock: '56px' } } } }),
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: 'We draw in the evening',
+          headingLevel: 'h2',
+          lead: 'It is when most of our rooms are used, and when a plan shows what it has forgotten.',
+          image: sampleImage('practice'),
+          caption: 'The long table at Harbor Lane, with the cloth for a house in Millbrook.'
+        }, { variant: { frame: 'plain' }, overrides: { heading: { base: { textStyle: tok('text.h2') } }, container: { base: { rowGap: tok('space.xl') } } } }),
         b.place('content.text', {
           eyebrow: '',
-          heading: 'Three people, three parts of the work',
+          heading: 'Who does what',
           body: [
             '**Hannah Wells, lead designer.** Walks the house with you, draws the plans and answers for the whole.',
             '**Marcus Lee, project manager.** Runs the build: the dates, the trades and the Friday note.',
             '**Sofia Alvarez, interior designer.** Chooses and orders every material, lamp and piece of furniture.'
           ]
         }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Meet the designer who would lead your project', lead: 'Tell us about the room and when you use it. We reply within two working days.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Meet your designer', lead: 'Tell us about the room and when you use it. We reply within two working days.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' } })
       ]),
       // The Contact layout, opening on the visit every other page's button offers.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Start a project with {siteName}.' }, (b) => [
-        b.place('contact.details', {
+        // The question the whole site asks, as a form; then what happens once it is answered.
+        b.place('contact.form', {
           eyebrow: '',
-          heading: 'Arrange a consultation',
+          heading: 'Which hour is yours?',
           headingLevel: 'h1',
-          lead: 'The first visit is two hours in your home for a fixed $350. Email or call, and we reply within two working days to find a date.',
-          actionLabel: 'Email about a visit'
+          lead: 'Tell us about the room and when you use it most. Or call the studio on +1 555 0134, or write to hello@example.com.',
+          fields: [
+            { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+            { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+            { label: 'When do you use the room most?', name: 'hour', type: 'choice', options: ['First light', 'Midday', 'Late afternoon', 'After dark'], required: false, placeholder: '' },
+            { label: 'About the room', name: 'message', type: 'textarea', required: true, placeholder: '' }
+          ],
+          endpoint: '',
+          accessKey: ''
         }),
-        b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, { variant: { tone: 'muted' } })
+        b.place('content.media', {
+          eyebrow: '',
+          heading: 'Then we come to you',
+          body: ['The first visit is two hours in your home, for a fixed $350. We come at the hour you named.'],
+          points: [{ text: 'We measure and photograph every room' }, { text: 'The notes are yours, whoever you hire' }, { text: 'A drawing date is in your diary before we leave' }],
+          image: sampleImage('door'),
+          actionLabel: '',
+          linkLabel: 'How we work',
+          link: pageLink('process')
+        }, { variant: { tone: 'muted' } })
       ])
     ]
   },
