@@ -201,6 +201,8 @@
 	:where(.contact__method) :global(.contact__value) {
 		grid-column: 2;
 		display: block;
+		/* A phone or an email always reads left to right; on a right-to-left page it still starts beside its label. */
+		justify-self: start;
 		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
 		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
 		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));

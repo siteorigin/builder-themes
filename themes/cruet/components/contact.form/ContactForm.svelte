@@ -1204,6 +1204,9 @@
 		padding-inline-end: 1.75rem;
 		background-position: calc(100% - 0.6rem) 50%, calc(100% - 0.25rem) 50%;
 	}
+	:where(.so-form--layout-brief) select.so-form__control:where(:dir(rtl)) {
+		background-position: 0.25rem 50%, 0.6rem 50%;
+	}
 	:where(.so-form--layout-brief) textarea.so-form__control {
 		min-block-size: 6rem;
 	}

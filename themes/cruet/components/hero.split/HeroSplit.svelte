@@ -896,7 +896,8 @@
 			mask-image: linear-gradient(to right, transparent 17%, currentColor 36%);
 		}
 		:where(.hero--layout-tablecloth .hero__figure) :global(.hero__media:where(:dir(rtl))) {
-			mask-image: linear-gradient(to left, transparent 17%, currentColor 36%);
+			/* The picture is not mirrored, so its busy side is the one by the words: it starts to show beyond them. */
+			mask-image: linear-gradient(to left, transparent 27%, currentColor 46%);
 		}
 	}
 
