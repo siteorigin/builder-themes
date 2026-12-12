@@ -2,7 +2,7 @@
 import { tok } from '@catalogue/dsl';
 import type { CollectionLayout } from '@catalogue/content';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
-import { ROW_LINK, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowTitle } from './parts';
+import { WIDTH, ROW_LINK, archiveClose, archiveLead, archiveList, entryNav, enquiryRow } from './parts';
 
 export const FREELANCE_DESIGNER_CASE_LAYOUT = collectionLayout(
   {
@@ -134,45 +134,42 @@ export const FREELANCE_DESIGNER_CASE_LAYOUT = collectionLayout(
 );
 
 /**
- * The selected-work index, led by type: each project's title at display size over its disciplines and excerpt, a small
- * square cover at the end of its row, the whole row one link to the project; on a phone the cover follows the words.
+ * The selected-work index: each project as its whole series, the artworks flat and touching from edge to edge, so what
+ * changes between them is the first thing seen, then its title and that change in one line. The whole project is one link. A
+ * project with no series shows its cover.
  */
 export const FREELANCE_DESIGNER_WORK_LAYOUT = collectionLayout(
   {
     id: 'freelance-designer-work',
     name: 'Selected work index',
-    description: 'The index of projects: a stepped lead, then a large print for each project: its cover standing on a solid field of colour, its title, disciplines and excerpt beside it; the whole row is one link to the project.',
+    description: 'The index of projects: a lead, then each project as its whole series, the artworks side by side from edge to edge over its title and what changes between them; the whole project is one link. A project with no series shows its cover.',
     tags: ['work', 'index', 'portfolio', 'projects', 'designer'],
     target: 'archive',
     kind: 'structured'
   },
   (b) => {
-    const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.md'), flexGrow: 1, minWidth: '0', paddingBlockStart: tok('space.md') } } }, [
-      b.text('row-disciplines', 'p', { $item: 'categories' }, { name: 'Disciplines', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-      rowTitle(b, 'row-title', 'h2', 'text.h1'),
-      b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: tok('container.reading') } }),
-      rowCue(b, 'row-link', 'View the project')
+    const artwork = (id: string, field: string, name: string) =>
+      b.el(`row-${id}`, 'div', { name, when: { $item: `field.${field}` }, styles: { base: { minWidth: '0', customCss: 'flex: 1 1 0' } } }, [
+        b.image(`row-${id}-image`, { $item: `field.${field}` }, { name, styles: { width: 'fill', aspectRatio: '2 / 3', objectFit: 'cover' } })
+      ]);
+    const row = b.el('row', 'article', { name: 'Project', ...ROW_LINK, styles: { base: { layout: 'stack', minWidth: '0' } } }, [
+      b.el('row-series', 'div', { name: 'The series', when: { $item: 'field.seriesOne' }, styles: { base: { layout: 'row', gap: '0' } } }, [artwork('series-one', 'seriesOne', 'First artwork'), artwork('series-two', 'seriesTwo', 'Second artwork'), artwork('series-three', 'seriesThree', 'Third artwork')]),
+      b.el('row-single', 'div', { name: 'Cover, without a series', unless: { $item: 'field.seriesOne' } }, [
+        b.image('row-image', { $item: 'cardImage' }, { name: 'Cover', when: { $item: 'cardImage' }, styles: { base: { width: 'fill', aspectRatio: '2 / 1', objectFit: 'cover' }, phone: { aspectRatio: '1 / 1' } } })
+      ]),
+      b.el('row-words', 'div', { name: 'Text', styles: { base: { paddingBlockStart: tok('space.lg'), paddingInline: tok('container.gutter') }, phone: { paddingBlockStart: tok('space.sm') } } }, [
+        b.el('row-words-frame', 'div', { name: 'Text (content)', styles: { base: { ...WIDTH, layout: 'grid', gridTemplate: '1fr 1fr 1fr', columnGap: tok('space.xl'), rowGap: tok('space.2xs') }, phone: { gridTemplate: '1fr' } } }, [
+          b.el('row-title-area', 'div', { name: 'Title', styles: { base: { columnSpan: '2', minWidth: '0' }, phone: { columnSpan: '1' } } }, [
+            b.text('row-title', 'h2', { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h1'), minWidth: '0', overflowWrap: 'break-word', customCss: 'text-underline-offset: 0.12em; text-decoration-thickness: 0.04em' }, phone: { textStyle: tok('text.h2') }, 'base:groupHover': { textDecorationLine: 'underline' } } })
+          ]),
+          b.text('row-changes', 'p', { $item: 'field.changes' }, { name: 'What changes', when: { $item: 'field.changes' }, styles: { base: { textStyle: tok('text.lead'), color: tok('color.brand'), alignSelf: 'end' } } }),
+          b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt, when nothing changes', when: { $item: 'excerpt' }, unless: { $item: 'field.changes' }, styles: { base: { alignSelf: 'end' } } })
+        ])
+      ])
     ]);
-    const picture = b.el('row-picture', 'div', { name: 'Cover', when: { $item: 'cardImage' }, styles: { base: { width: '58%', flexShrink: 0, paddingBlockStart: tok('space.2xl'), paddingInlineStart: tok('space.2xl'), background: tok('color.field') }, tablet: { paddingBlockStart: tok('space.xl'), paddingInlineStart: tok('space.xl') }, phone: { width: 'fill', paddingBlockStart: tok('space.lg'), paddingInlineStart: tok('space.lg') } } }, [
-      b.image('row-image', { $item: 'cardImage' }, { name: 'Cover', styles: { width: 'fill', aspectRatio: '3 / 2', objectFit: 'cover' } })
-    ]);
-    const row = b.el(
-      'row',
-      'article',
-      {
-        name: 'Project',
-        ...ROW_LINK,
-        styles: {
-          base: { layout: 'row', align: 'stretch', gap: tok('space.xl'), paddingBlockEnd: tok('space.2xl') },
-          tablet: { align: 'start' },
-          phone: { layout: 'stack', gap: tok('space.md') }
-        }
-      },
-      [words, picture]
-    );
     return [
-      archiveLead(b, 'Each project told the way it happened, for a fictional client.', { filters: true, flush: true }),
-      archiveList(b, 'Projects on this page', row),
+      archiveLead(b, 'Each one is a family: look for what changes, and what never does.', { filters: true, flush: true, note: 'Fictional commissions, drawn as examples.' }),
+      archiveList(b, 'Projects on this page', row, { base: { layout: 'stack', gap: tok('space.3xl') }, phone: { gap: tok('space.2xl') } }, true),
       archiveClose(b, 'Your book, tin or screen could be the fourth.', 'Write to me', pageLink('contact'), 'letter')
     ];
   }

@@ -351,6 +351,9 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
                 image: { type: 'image', label: 'Artwork', default: { assetId: null, alt: '' } }
               }
             },
+            seriesOne: { type: 'image', label: 'Index: first artwork', default: { assetId: null, alt: '' }, description: 'Three tall artworks the index sets side by side, usually from the variants. Left empty, the index shows the cover.' },
+            seriesTwo: { type: 'image', label: 'Index: second artwork', default: { assetId: null, alt: '' } },
+            seriesThree: { type: 'image', label: 'Index: third artwork', default: { assetId: null, alt: '' } },
             changes: { type: 'string', label: 'What changes', default: '', multiline: true },
             stays: { type: 'string', label: 'What stays', default: '', multiline: true },
             client: { type: 'string', label: 'Client (fictional demo)', default: '' },
@@ -386,6 +389,9 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
                 { label: 'Field notes', image: sampleImage('ar-saltmarsh-notes') },
                 { label: 'The memoir', image: sampleImage('ar-saltmarsh-memoir') }
               ],
+              seriesOne: sampleImage('ar-saltmarsh-essays'),
+              seriesTwo: sampleImage('ar-saltmarsh-notes'),
+              seriesThree: sampleImage('ar-saltmarsh-memoir'),
               changes: 'Change one letter and the colour behind it.',
               stays: 'Keep the cobalt, the lime and the trim size.',
               client: 'Saltmarsh Press (fictional demo client)',
@@ -423,6 +429,9 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
                 { label: 'Cream tin', image: sampleImage('ar-tern-cream') },
                 { label: 'Red tin', image: sampleImage('ar-tern-red') }
               ],
+              seriesOne: sampleImage('ar-tern-blue'),
+              seriesTwo: sampleImage('ar-tern-cream'),
+              seriesThree: sampleImage('ar-tern-red'),
               changes: 'Change an ink and a word.',
               stays: 'Keep the bird, the name and the slant.',
               client: 'Tern & Co. (fictional demo client)',
@@ -460,6 +469,9 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
                 { label: 'Station Yard', image: sampleImage('ar-commonground-station') },
                 { label: 'Chapel Field', image: sampleImage('ar-commonground-chapel') }
               ],
+              seriesOne: sampleImage('ar-commonground-mill'),
+              seriesTwo: sampleImage('ar-commonground-station'),
+              seriesThree: sampleImage('ar-commonground-chapel'),
               changes: 'Change the garden’s name and colour.',
               stays: 'Keep the rota first and everything else one tap away.',
               client: 'Common Ground (fictional demo client)',

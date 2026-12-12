@@ -11,7 +11,7 @@
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { OPENING_RULE, ROW_LINK, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowFact, rowTitle } from './parts';
+import { OPENING_RULE, ROW_LINK, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowTitle } from './parts';
 
 /** A rule across the page, the heavy one (2px ink) that opens a list of facts or rows. */
 const HEAVY_RULE = OPENING_RULE;
@@ -332,39 +332,51 @@ export const WORK_INDEX_LAYOUT = collectionLayout(
   }
 );
 
-/** One service of the index: its name, a tall picture of the stage, its words at the foot. */
-function serviceSpread(b: ContentBuilder): string {
-  const place = (start: number, span: number, extra: Record<string, unknown> = {}) => ({ base: { columnStart: String(start), columnSpan: String(span), minWidth: '0', ...extra }, phone: { columnStart: '1', columnSpan: '1' } });
-  return b.el('row', 'article', { name: 'Service', ...ROW_LINK, styles: { base: { layout: 'grid', columns: 12, columnGap: tok('space.lg'), rowGap: tok('space.md'), paddingBlock: tok('space.xl'), borderBlockEnd: tok('border.default') }, phone: { columns: 1 } } }, [
-    b.el('row-heading', 'div', { name: 'Title', styles: place(1, 5) }, [rowTitle(b, 'row-title', 'h2', 'text.h1')]),
-    b.el('row-picture', 'div', { name: 'Picture', when: { $item: 'featuredImage' }, styles: place(6, 3) }, [
-      b.image('row-image', { $item: 'featuredImage' }, { name: 'Picture', styles: { base: { width: 'fill', aspectRatio: '3 / 4', objectFit: 'cover' }, phone: { aspectRatio: '3 / 2' } } })
+/**
+ * One service as something it made: its name and summary, then its example (the line, the picture, or both), and at the
+ * foot the bakery's own rule obeyed: a quarter circle in a bottom corner. Without an example it shows its cover.
+ */
+function serviceSheet(b: ContentBuilder): string {
+  return b.el('row', 'article', { name: 'Service', ...ROW_LINK, styles: { base: { layout: 'stack', minWidth: '0', background: tok('color.surface') } } }, [
+    b.el('row-words', 'div', { name: 'Service', styles: { base: { layout: 'stack', gap: tok('space.sm'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') }, phone: { paddingInline: tok('space.md') } } }, [
+      rowTitle(b, 'row-title', 'h2', 'text.h3'),
+      b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted') } } })
     ]),
-    b.el('row-words', 'div', { name: 'Text', styles: place(9, 4, { layout: 'stack', gap: tok('space.md'), alignSelf: 'end' }) }, [
-      b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.lead') } }),
-      b.el('row-facts', 'dl', { name: 'Facts', collapseEmpty: true, styles: { base: { customCss: 'margin-block: 0' } } }, [rowFact(b, 'row-fact-timescale', 'Timescale', 'field.timescale')]),
-      rowCue(b, 'row-link', 'What the service covers')
+    b.el('row-sample-picture', 'div', { name: 'Example: picture', when: { $item: 'field.sampleImage' }, styles: { base: { minHeight: '20rem', customCss: 'flex: 1 1 auto' }, phone: { minHeight: '0' } } }, [
+      b.image('row-sample-image', { $item: 'field.sampleImage' }, { name: 'Example: picture', styles: { base: { width: 'fill', height: '100%', objectFit: 'cover' }, phone: { height: 'auto', aspectRatio: '4 / 3' } } })
+    ]),
+    b.el('row-cover', 'div', { name: 'Cover, without an example', unless: { $item: 'field.sampleHeading' }, styles: { base: { customCss: 'flex: 1 1 auto' } } }, [
+      b.el('row-cover-picture', 'div', { name: 'Cover', unless: { $item: 'field.sampleImage' }, when: { $item: 'featuredImage' } }, [
+        b.image('row-cover-image', { $item: 'featuredImage' }, { name: 'Cover', styles: { width: 'fill', aspectRatio: '1 / 1', objectFit: 'cover' } })
+      ])
+    ]),
+    b.el('row-sample', 'div', { name: 'Example: words', when: { $item: 'field.sampleHeading' }, styles: { base: { marginBlockStart: 'auto', containerType: 'inline-size', paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') }, phone: { paddingInline: tok('space.md') } } }, [
+      b.text('row-sample-line', 'p', { $item: 'field.sampleHeading' }, { name: 'Example: line', styles: { base: { textStyle: tok('text.h1'), fontSize: 'min(var(--so-text-h1-size), 12.4cqi)', overflowWrap: 'break-word' } } })
+    ]),
+    b.el('row-foot', 'div', { name: 'Foot', styles: { base: { layout: 'row', justify: 'space-between', align: 'end', gap: tok('space.md') } } }, [
+      b.el('row-quarter', 'span', { name: 'Quarter circle', styles: { base: { width: '8rem', height: '8rem', flexShrink: 0, background: tok('color.field'), customCss: 'border-radius: 0 100% 0 0; transition: scale 280ms cubic-bezier(0.2, 0, 0, 1); transform-origin: 0 100%' }, phone: { width: '6rem', height: '6rem' }, 'base:groupHover': { scale: '1.15' } } }, []),
+      b.el('row-cue', 'div', { name: 'Cue', styles: { base: { paddingBlockEnd: tok('space.lg'), paddingInlineEnd: tok('space.lg'), customCss: 'white-space: nowrap' }, phone: { paddingInlineEnd: tok('space.md') } } }, [rowCue(b, 'row-link', 'See the service')])
     ])
   ]);
 }
 
 /**
- * The services index: a stepped lead, then three-part spreads. Each service's name stands at its largest
- * over a tall picture of that stage, in the middle of the spread, with its summary, timescale and a cue level with the
- * picture's foot; the whole spread is one link to the service. On a phone the three stack.
+ * The services index: a lead, then three joined sheets of unequal width, each with what that service made for the same
+ * example client and the quarter circle its guidelines ask for; the whole sheet is one link to the service. On a phone
+ * the sheets stack.
  */
 export const SERVICES_INDEX_LAYOUT = collectionLayout(
   {
     id: 'branding-agency-services',
     name: 'Services index (Form & Signal)',
-    description: 'The index of services: a stepped lead, then a spread for each service: its name at display size, a tall picture of that stage in the middle and its summary and timescale at the foot; the whole spread is one link to the service.',
+    description: 'The index of services: a stepped lead, then joined sheets of unequal width, one for each service: its name and summary, what it made for an example client and a quarter circle in the bottom corner; the whole sheet is one link to the service.',
     tags: ['services', 'index', 'branding', 'agency'],
     target: 'archive',
     kind: 'editorial'
   },
   (b) => [
-    archiveLead(b, 'The services are stages of the same process. Start with whichever stage you are at.'),
-    archiveList(b, 'Services on this page', serviceSpread(b)),
+    archiveLead(b, 'One bakery, Kettle & Fold, and what each service gives it.', { note: 'The bakery is fictional. The services are stages of one process; start at yours.' }),
+    archiveList(b, 'Services on this page', serviceSheet(b), { base: { layout: 'grid', gridTemplate: '4fr 5fr 4fr', gap: '0', customCss: 'border: 0' }, tablet: { gridTemplate: '1fr 1fr' }, phone: { gridTemplate: '1fr' } }),
     archiveClose(b, 'Not sure which comes first?', 'Start a project', pageLink('start'), 'field')
   ]
 );

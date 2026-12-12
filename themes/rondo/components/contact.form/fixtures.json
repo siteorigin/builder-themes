@@ -949,5 +949,209 @@
 		"variants": {
 			"layout": "marks"
 		}
+	},
+	"invitation": {
+		"props": {
+			"eyebrow": "Start a project",
+			"heading": "Tell us what you need",
+			"lead": "A few lines is plenty. A designer reads every message and replies within two working days.",
+			"endpoint": "https://formspree.io/f/example",
+			"fields": [
+				{
+					"label": "Full name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"label": "What is the project?",
+					"name": "project",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "c1",
+							"label": "An identity: name, mark, type and colour",
+							"value": "identity"
+						},
+						{
+							"id": "c2",
+							"label": "A website, with or without a new identity",
+							"value": "website"
+						},
+						{
+							"id": "c3",
+							"label": "Not sure yet",
+							"value": "unsure"
+						}
+					]
+				},
+				{
+					"label": "What would you like help with?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "I am happy to be called back on the number above",
+					"name": "callback",
+					"type": "checkbox",
+					"required": false,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "Send the brief"
+		},
+		"variants": {
+			"layout": "invitation"
+		}
+	},
+	"invitation-inverse": {
+		"props": {
+			"eyebrow": "Start a project",
+			"heading": "Send us the short version",
+			"lead": "Two paragraphs and a deadline are enough to start a conversation.",
+			"endpoint": "https://formspree.io/f/example",
+			"fields": [
+				{
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "Roughly when",
+					"name": "when",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "s1",
+							"label": "This quarter",
+							"value": "soon"
+						},
+						{
+							"id": "s2",
+							"label": "Later this year",
+							"value": "later"
+						}
+					]
+				},
+				{
+					"label": "What you do, and what is not working",
+					"name": "message",
+					"type": "textarea",
+					"required": false,
+					"placeholder": "We run a small cycle workshop and our website still has the old logo."
+				},
+				{
+					"label": "Send me a copy of this message",
+					"name": "copy",
+					"type": "checkbox",
+					"required": false,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "Send the brief"
+		},
+		"variants": {
+			"layout": "invitation",
+			"tone": "inverse"
+		}
+	},
+	"invitation-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "تواصل معنا",
+			"heading": "أرسل لنا رسالة",
+			"lead": "أخبرنا قليلًا عمّا تحتاجه وسنرد عليك خلال يومي عمل.",
+			"endpoint": "https://formspree.io/f/example",
+			"fields": [
+				{
+					"label": "الاسم",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "البريد الإلكتروني",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"label": "الهاتف",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"label": "كيف تفضّل أن نتواصل معك؟",
+					"name": "contact-method",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "r1",
+							"label": "بالبريد الإلكتروني",
+							"value": "email"
+						},
+						{
+							"id": "r2",
+							"label": "بمكالمة هاتفية في المساء",
+							"value": "phone"
+						}
+					]
+				},
+				{
+					"label": "الرسالة",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "أوافق على أن يحتفظ الاستوديو ببياناتي للرد على رسالتي فقط",
+					"name": "consent",
+					"type": "checkbox",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "إرسال الرسالة"
+		},
+		"variants": {
+			"layout": "invitation"
+		}
 	}
 }

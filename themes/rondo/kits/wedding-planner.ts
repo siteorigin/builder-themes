@@ -390,14 +390,13 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           heading: 'A practice of one, with good company',
           body: [
             'Elodie trained in event production and moved to weddings because she liked the problem: a day that feels unhurried to the people in it, and takes several hundred decisions to make so.',
-            'She takes a limited number of celebrations a year, for up to a hundred and twenty guests, and brings in assistants she has worked with for years. She is based in Aldermere and works along the Saltings coast, further by agreement.',
-            'This is a demonstration profile. The practice, the planner and her history are fictional.'
+            'She takes a limited number of celebrations a year, for up to a hundred and twenty guests, and brings in assistants she has worked with for years. She is based in Aldermere and works along the Saltings coast, further by agreement.'
           ]
         }),
         b.place('media.gallery', {
           eyebrow: '',
           heading: 'Things she has laid, tied and carried',
-          lead: 'Details from the example celebrations on this site.',
+          lead: 'Details from the celebrations on this site. They are examples, and so is Elodie.',
           images: [
             { image: sampleImage('gd-orchard-detail'), caption: 'Apricots and roses for the orchard supper' },
             { image: sampleImage('gd-coast-portrait'), caption: 'A bouquet tied that morning' },
@@ -470,7 +469,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           successMessage: 'Thank you. We have your enquiry and will reply within three working days.',
           errorMessage: 'We could not confirm that your enquiry arrived. Please try again, or email us.',
           privacyNotice: toRichText('We use what you send only to reply to your enquiry.')
-        })
+        }, { variant: { layout: 'invitation' } })
       ])
     ],
     collections: [
