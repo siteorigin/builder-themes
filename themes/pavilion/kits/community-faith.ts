@@ -146,7 +146,7 @@ const gatherings: KitCollection = {
         venue: `${ADDRESS}, main hall`,
         audience: 'All ages are welcome. Children can stay throughout.',
         expect:
-          'A welcome at the door, a shared time together led by a volunteer, then tea and coffee. The first time, you can sit at the back and simply watch.',
+          'A welcome at the door, a few songs and a short talk led by a volunteer, then tea and coffee. You can sit at the back and simply listen.',
         access: 'Step-free entrance from the car park, an accessible toilet and a quiet seat on request.',
         contact: `If you would like someone to meet you at the door, email ${EMAIL} or call ${PHONE}.`
       },
@@ -537,12 +537,12 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: a weekly gathering, small groups and events. Everyone is welcome.' }, (b) => [
-        // The opening is Sunday: when, where and that nothing needs booking, laid over two neighbours talking at the shared table.
+        // The opening is Sunday: when, where and that nothing needs booking, laid over everyone singing round the piano.
         // The header holds the one filled action (Plan your visit); the hero's link goes to what happens on arrival.
         b.place('hero.split', {
           eyebrow: 'Everyone welcome',
           heading: 'Come and meet your neighbours',
-          lead: 'Come on your own or bring someone along. Nobody expects you to know anyone.',
+          lead: 'Songs, a short talk, then tea. Come on your own or bring someone along. Nobody expects you to know anyone.',
           primaryLabel: '',
           secondaryLabel: 'What happens on a first visit',
           secondaryLink: { type: 'anchor', target: 'first-visit' },
@@ -555,7 +555,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
             { label: 'Booking', value: 'Not needed' }
           ],
           note: '',
-          image: sampleImage('community-faith-pair')
+          image: sampleImage('community-faith-singing')
         }, { variant: { layout: 'arch', tone: 'brand' } }),
         // Newcomer information that the opening does not already give: arriving, access, children and who to ask.
         b.place(
@@ -566,7 +566,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
             lead: 'Come a few minutes early if you can. Nothing is asked of you, and you can leave whenever you like.',
             items: [
               { label: 'At the door', value: 'A welcomer says hello and shows you where to sit and where the tea is.', link: NO_LINK },
-              { label: 'The gathering', value: 'A shared time together, led by a volunteer. The first time, you can sit at the back and simply watch.', link: NO_LINK },
+              { label: 'The gathering', value: 'A few songs and a short talk, led by a volunteer. You can sit at the back and simply listen.', link: NO_LINK },
               { label: 'Afterwards', value: 'Tea, coffee and time to talk. Stay as long as you like.', link: NO_LINK },
               { label: 'Getting in', value: 'Step-free entrance from the car park, an accessible toilet and a quiet seat on request.', link: NO_LINK },
               { label: 'Children', value: 'Welcome throughout, staying with a parent or carer.', link: NO_LINK },
@@ -585,7 +585,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
             heading: 'A week at Cedar Hall',
             lead: '',
             items: [
-              { day: 'Sundays', schedule: '10:30 to 11:45 am', audience: 'For everyone', title: 'Weekly gathering', description: 'A shared time together, then tea and coffee.', joining: 'Just come along', linkLabel: '', link: entryLink(ID.weekly) },
+              { day: 'Sundays', schedule: '10:30 to 11:45 am', audience: 'For everyone', title: 'Weekly gathering', description: 'A few songs and a short talk, then tea and coffee.', joining: 'Just come along', linkLabel: '', link: entryLink(ID.weekly) },
               { day: 'First and third Mondays', schedule: '7:30 to 9:00 pm', audience: 'For adults', title: 'Conversation circle', description: 'Talking things through, around a theme the group chooses.', joining: 'Just come along', linkLabel: '', link: entryLink(ID.circle) },
               { day: 'Tuesdays', schedule: '10:00 to 11:30 am, in term time', audience: 'For families', title: 'Families together', description: 'Tea and toys for parents, carers and young children.', joining: 'Just come along', linkLabel: '', link: entryLink(ID.families) },
               { day: 'Wednesdays', schedule: '6:30 to 8:00 pm', audience: 'For everyone', title: 'Midweek shared meal', description: 'A simple meal at long tables. Nobody needs to bring anything.', joining: 'Just come along', linkLabel: '', link: entryLink(ID.meal) },
@@ -691,7 +691,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
               headingLevel: 'h1',
               lead: 'One in the morning, one in the evening. Nobody needs to book.',
               items: [
-                { when: 'Every Sunday, 10:30 am to 11:45 am', title: 'Weekly gathering', description: 'A shared time together led by a volunteer, then tea and coffee.', image: sampleImage('community-faith-tea'), link: entryLink(ID.weekly) },
+                { when: 'Every Sunday, 10:30 am to 11:45 am', title: 'Weekly gathering', description: 'A few songs and a short talk, led by a volunteer, then tea and coffee.', image: sampleImage('community-faith-tea'), link: entryLink(ID.weekly) },
                 { when: 'Every Wednesday, 6:30 pm to 8:00 pm', title: 'Midweek shared meal', description: 'A meal served at long tables, with plenty of time to talk.', image: sampleImage('community-faith-lunch'), link: entryLink(ID.meal) }
               ]
             }

@@ -571,6 +571,12 @@
 				},
 				"board": {
 					"label": "One joined board"
+				},
+				"exercise": {
+					"label": "Page of an exercise book"
+				},
+				"pass": {
+					"label": "Pass on a lanyard"
 				}
 			}
 		}

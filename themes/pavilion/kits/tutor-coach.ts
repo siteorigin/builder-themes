@@ -13,7 +13,7 @@
  *   /about/                   About           hero.split (portrait at the page edge), content.text, info.panel, content.text,
  *                                             cta.banner
  *   /faqs/                    FAQs            faq.list (opening, with the question pencil)
- *   /contact/                 Contact         contact.form (opening, with the contacts; not connected)
+ *   /contact/                 Contact         contact.form (a page of the exercise book, with the contacts; not connected)
  *
  * Collections: `programmes` (4, entry and index pages), `instructors` (1, data only: the tutor's profile), `faqs` (6,
  * data only: the questions the Home and FAQs pages show). The process steps (4) are the content.steps placements'
@@ -310,7 +310,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
         b.place(
           'contact.form',
           {
-            eyebrow: 'Contact',
+            eyebrow: '',
             heading: 'Ask about lessons',
             headingLevel: 'h1',
             lead: 'Tell us who the learner is and what you would like lessons to help with.',
@@ -327,7 +327,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             nextStep: 'Your message goes to Nadia, who replies by email.',
             privacyNotice: []
           },
-          { variant: { tone: 'opening' } }
+          { variant: { tone: 'opening', layout: 'exercise' } }
         )
       ])
     ],

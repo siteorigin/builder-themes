@@ -14,6 +14,7 @@ const photo = (id: string, file: string, name: string, alt: string): PackMediaSo
 });
 
 export const COMMUNITY_FAITH_MEDIA: PackMediaSource[] = [
+  photo('community-faith-singing', 'singing.jpg', 'Singing together', 'Neighbours of different ages standing round an upright piano in a sunlit hall, singing from song sheets'),
   photo('community-faith-tea', 'tea.jpg', 'Tea after the gathering', 'Neighbours of different ages talking over mugs of tea in a bright hall, with an urn and a plate of biscuits on a table behind them'),
   photo('community-faith-hall','hall.jpg', 'Community hall', 'A plain community hall with long tables laid with cups and flowers, stacking chairs and tall windows'),
   photo('community-faith-table', 'table.jpg', 'Shared meal', 'A long wooden table set with bowls of soup, bread and jugs of water, with neighbours seated at the far end'),

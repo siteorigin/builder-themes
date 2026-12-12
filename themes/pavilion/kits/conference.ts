@@ -12,7 +12,7 @@
  *   /speakers/<slug>/          a speaker (conference-speaker)
  *   /venue/                    Venue (kit page): opens on the door time and the hall; practical facts, arriving, rooms
  *   /register/                 Register (kit page): opens on the two days as blank passes; the steps once the registration provider is connected, what to know
- *   /contact/                  Contact (kit page): opens on the contact details; a form that says it is not connected
+ *   /contact/                  Contact (kit page): the contact details beside a form on a pass; it says it is not connected
  * Collections own /programme/ and /speakers/, so no kit page claims either.
  *
  * Dates are all counted from the demo anchor (dates.ts). The programme lists every session of both days, so a site
@@ -427,29 +427,22 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         b.place('faq.list', { eyebrow: 'Questions', heading: 'About registering', lead: '', items: [{ ...FAQ[0], answer: registerAnswer(true) }, FAQ[1], FAQ[4]] }, { variant: { tone: 'default' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the organisers of {siteName}.' }, (b) => [
-        b.place('contact.details', {
-          eyebrow: 'Contact',
-          heading: 'Write to the organisers',
-          headingLevel: 'h1',
-          lead: 'Questions about sessions, access, group bookings or when registration opens. Email is the quickest way.',
-          items: [
-            { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
-            { icon: 'phone', label: 'Telephone', value: PHONE, link: { type: 'tel', target: '+15550142' } },
-            { icon: 'map-pin', label: 'Venue', value: ADDRESS, link: pageLink('venue') }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }, { variant: { tone: 'opening' } }),
         b.place(
           'contact.form',
           {
             eyebrow: '',
-            heading: 'Send a message',
-            lead: 'Questions about the programme, the venue or registration. For anything urgent, use the email address or telephone number above.',
+            heading: 'Write to the organisers',
+            headingLevel: 'h1',
+            lead: 'Questions about sessions, access, group bookings or when registration opens. Email is the quickest way.',
+            contacts: [
+              { label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
+              { label: 'Telephone', value: PHONE, link: { type: 'tel', target: '+15550142' } },
+              { label: 'Venue', value: ADDRESS, link: pageLink('venue') }
+            ],
             endpoint: '',
             accessKey: ''
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'opening', layout: 'pass' } }
         )
       ])
     ],

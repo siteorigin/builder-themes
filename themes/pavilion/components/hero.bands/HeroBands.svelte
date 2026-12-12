@@ -258,6 +258,44 @@
 		}
 	}
 
+	/* On a phone each band keeps its picture beside its words, so three of them share the first screen. Long names take the width. */
+	@media (max-width: 767.98px) {
+		.bands__head {
+			padding-block: var(--so-space-md);
+		}
+		.bands__intro {
+			gap: var(--so-space-sm);
+		}
+		:where(.bands__list:not(.bands__list--long) .bands__item) :global(.bands__band:where(:has(.bands__frame))) {
+			grid-template-columns: calc(58% + 8% * var(--bands-joint) * var(--bands-step) / 100) minmax(0, 1fr);
+			min-height: 7.75rem;
+		}
+		.bands__name:where(.bands__list:not(.bands__list--long) *) {
+			font-size: min(9.2cqi, var(--so-text-display-size));
+		}
+		.bands__words:where(.bands__list:not(.bands__list--long) *) {
+			padding-inline-end: var(--so-space-xs);
+		}
+		.bands__when:where(.bands__list:not(.bands__list--long) *) {
+			font-size: var(--so-text-body-size);
+		}
+		.bands__day:where(.bands__list:not(.bands__list--long) *) {
+			flex-basis: 100%;
+		}
+	}
+	/* On a short phone the bands close up, so the last of three is still in view. */
+	@media (max-width: 767.98px) and (max-height: 700px) {
+		:where(.bands__list:not(.bands__list--long) .bands__item) :global(.bands__band:where(:has(.bands__frame))) {
+			min-height: 0;
+		}
+		.bands__words:where(.bands__list:not(.bands__list--long) *) {
+			gap: 0;
+			padding-block: var(--so-space-xs);
+		}
+		.bands__frame:where(.bands__list:not(.bands__list--long) *) {
+			min-height: 0;
+		}
+	}
 	@media (min-width: 768px) {
 		.bands__intro {
 			flex-direction: row;
