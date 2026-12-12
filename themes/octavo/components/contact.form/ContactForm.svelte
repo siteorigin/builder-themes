@@ -3,7 +3,8 @@
 	 * Contact form, Octavo's way. A conventional primitive, made clear: plain labelled fields (the label above, 8 px
 	 * from a square field with a strong edge), a visible focus and error state on each, 44 px targets, and the send
 	 * button after them. On a wide section the heading and its line sit in a rail beside the form, which stays one
-	 * readable column; short answers pair up two to a row, long ones and choices take the whole width.
+	 * readable column; short answers pair up two to a row, long ones and choices take the whole width. Letter sets the
+	 * form as a sheet of writing paper: the heading is the salutation and every field a ruled line to write on.
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -449,7 +450,8 @@
 	{/if}
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, variant_layout === 'split' && `so-form--ink-${variant_ink} so-form--spacing-none`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<!-- A letter is a light sheet whatever lies under it, so its tone names the desk, not the colours the form is drawn in. -->
+<section class={['so-form', 'so-section', variant_layout === 'letter' ? `so-form--desk-${variant_tone}` : `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, variant_layout === 'split' && `so-form--ink-${variant_ink} so-form--spacing-none`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', (has(eyebrow) || has(heading) || has(lead)) && 'so-form__inner--rail', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 		<div class={['so-form__intro', so_o?.intro]}>
@@ -953,7 +955,7 @@
 	 * kicker under the rail's rule.
 	 */
 	@container (min-width: 56rem) {
-		.so-form__inner:where(.so-form__inner--rail) {
+		.so-form__inner:where(.so-form__inner--rail:not(.so-form--layout-letter *)) {
 			--form-columns: max(2, var(--so-grid-columns));
 			--form-rail: round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-split) / 12)), 1);
 			display: grid;
@@ -1040,6 +1042,21 @@
 	:where(.so-form--layout-split) .so-form__main {
 		padding-block: var(--so-space-xl) var(--so-space-section);
 	}
+	/* The form has half the page to itself, so its fields are filled, with a firm edge and labels at the reading size. */
+	.so-form:where(.so-form--layout-split) {
+		--so-form-edge: color-mix(in srgb, currentColor 82%, transparent);
+	}
+	:where(.so-form--layout-split) .so-form__label {
+		font-size: var(--so-text-body-size);
+	}
+	.so-form__control:where(.so-form--layout-split .so-form__control) {
+		min-height: 56px;
+		border-style: solid;
+		background-color: var(--so-form-field);
+	}
+	.so-form__control:where(.so-form--layout-split textarea) {
+		min-height: 11em;
+	}
 	@container (min-width: 56rem) {
 		.so-form__inner:where(.so-form--layout-split .so-form__inner--rail) {
 			--form-columns: max(2, var(--so-grid-columns));
@@ -1059,5 +1076,79 @@
 			padding-block: var(--so-space-2xl);
 			padding-inline-start: var(--so-space-xl);
 		}
+	}
+
+	/*
+	 * Letter: a sheet of writing paper on the section's ground, a second sheet askew under it. The heading is the
+	 * salutation, and the fields have no boxes: each is a line to write on, and the long answer a ruled page.
+	 */
+	.so-form:where(.so-form--desk-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	.so-form:where(.so-form--desk-inverse) {
+		background-color: var(--so-color-inverse);
+	}
+	.so-form__inner:where(.so-form--layout-letter .so-form__inner) {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		gap: var(--so-space-lg);
+		max-width: 54rem;
+		padding: clamp(var(--so-space-lg), 7cqi, 5rem) clamp(var(--so-space-md), 8cqi, 6rem);
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	.so-form__inner:where(.so-form--layout-letter .so-form__inner)::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-color: var(--so-color-cover, var(--so-color-accent));
+		transform: rotate(-1.6deg);
+	}
+	.so-form__inner:where(.so-form--layout-letter .so-form__inner)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-color: inherit;
+	}
+	:where(.so-form--layout-letter) .so-form__intro {
+		max-width: none;
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.so-form--layout-letter) .so-form__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.35), 15cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+		text-wrap: balance;
+	}
+	.so-form__main:where(.so-form--layout-letter .so-form__main) {
+		gap: var(--so-space-md);
+		padding-block-start: 0;
+	}
+	:where(.so-form--layout-letter) :is(.so-form__form, .so-form__messages) {
+		max-width: none;
+	}
+	.so-form__control:where(.so-form--layout-letter .so-form__control) {
+		--form-line: round(calc(var(--so-text-lead-size) * 1.9), 1px);
+		padding-inline: 0;
+		border-width: 0 0 1px;
+		border-radius: 0;
+		background-color: transparent;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-lead-size);
+	}
+	.so-form__control:where(.so-form--layout-letter textarea) {
+		min-height: calc(var(--form-line) * 7);
+		padding-block: 0;
+		border: 0;
+		background-image: repeating-linear-gradient(transparent 0 calc(var(--form-line) - 1px), var(--so-form-edge) calc(var(--form-line) - 1px) var(--form-line));
+		background-attachment: local;
+		line-height: var(--form-line);
 	}
 </style>

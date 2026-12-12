@@ -418,8 +418,9 @@
 			line-height: 0.96;
 		}
 		.edition__sheet:where(.edition__promise:has(:global(.edition__promise-image)) + .edition__sheet) {
-			margin-block-start: var(--so-space-xl);
-			padding: var(--so-space-md) var(--so-space-md) var(--so-space-xl);
+			margin-block-start: var(--so-space-lg);
+			padding: var(--so-space-md);
+			row-gap: var(--so-space-sm);
 			min-block-size: 0;
 		}
 	}

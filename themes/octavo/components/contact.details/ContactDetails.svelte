@@ -326,6 +326,28 @@
 	.contact:where(.contact--pictured) {
 		position: relative;
 	}
+	/* Beside whoever answers, the welcome is what is read first, and the addresses are small print under it. */
+	:where(.contact--pictured) .contact__lead {
+		font-size: calc((var(--so-text-lead-size) + var(--so-text-h2-size)) / 2);
+		text-wrap: pretty;
+	}
+	.contact__list:where(.contact--pictured .contact__list) {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+		gap: var(--so-space-md) var(--so-space-lg);
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid currentColor;
+	}
+	:where(.contact--pictured) .contact__label {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(.contact--pictured .contact__method) :global(.contact__value) {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: normal;
+	}
 	/* The picture runs to the section's edges: over the words on a phone, and down its whole start side from a tablet up. */
 	:where(.contact--pictured) :global(.contact__image) {
 		display: block;
@@ -385,9 +407,6 @@
 		}
 		:where(.contact--pictured.contact--page) .contact__heading {
 			font-size: min(calc(var(--so-text-display-size) * 1.9), 9.4cqi);
-		}
-		:where(.contact--pictured .contact__method) :global(.contact__value) {
-			font-size: min(var(--so-text-h2-size), 3.5cqi);
 		}
 	}
 </style>

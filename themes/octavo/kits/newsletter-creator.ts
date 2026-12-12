@@ -60,10 +60,10 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           issue: 'No. 6',
           date: 'December 4, 2026',
           heading: 'How to read a lease in ten minutes',
-          lead: 'Six clauses carry most of what matters. Find them first.',
+          lead: 'Six clauses matter. Find them first.',
           // One passage of the edition, set as it arrives; the whole of it is in the archive.
           body: [
-            { type: 'p', spans: [{ text: 'How much, and when. How the rent can change. What counts as wear. Who fixes what. How much notice. What happens to the deposit.' }] }
+            { type: 'p', spans: [{ text: 'How much, and when. How the rent can change. What counts as wear. And three more.' }] }
           ],
           actionLabel: 'Browse every edition',
           actionLink: collectionLink('editions')
@@ -110,12 +110,12 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           // The letters kept, standing across the seam between the promise and the answers.
           image: sampleImage('letters', 'A bundle of letters tied with red string, with a folding ruler and a torch'),
           items: [
-            { id: 'q1', question: 'How often does it arrive?', answer: 'Once a week, on Friday morning.' },
-            { id: 'q2', question: 'What does it cost?', answer: 'Nothing. It is free, and there is no paid edition.' },
-            { id: 'q3', question: 'Can I read before I subscribe?', answer: 'Yes. Every edition is in the archive, from the first one on, with nothing held back.' },
-            { id: 'q4', question: 'How do I leave?', answer: 'Every edition ends with a link to unsubscribe. You can also reply and ask.' }
+            { id: 'q1', question: 'How often does it arrive?', answer: ['Once a week.', 'On Friday morning.'] },
+            { id: 'q2', question: 'What does it cost?', answer: ['Nothing.', 'It is free, and there is no paid edition.'] },
+            { id: 'q3', question: 'What can I read before I subscribe?', answer: ['All of it.', 'Every edition is in the archive, from the first one on.'] },
+            { id: 'q4', question: 'How do I leave?', answer: ['One link.', 'It is at the foot of every edition. You can also reply and ask.'] }
           ]
-        }, { variant: { layout: 'open' } })
+        }, { variant: { layout: 'answers' } })
       ])
     ],
     collections: NEWSLETTER_COLLECTIONS

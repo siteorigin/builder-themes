@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Contact form",
-	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page. In the Cover ink layout the heading stands large on one half of the page, printed on a cover ink, and the form fills the other.",
+	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page. In the Cover ink layout the heading stands large on one half of the page, printed on a cover ink, and the form fills the other. In the letter layout the form is a sheet of writing paper: the heading is its greeting and each field a ruled line.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -499,6 +499,9 @@
 				},
 				"split": {
 					"label": "Cover ink beside the form"
+				},
+				"letter": {
+					"label": "A letter to write on"
 				}
 			}
 		},

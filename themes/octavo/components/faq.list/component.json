@@ -2,7 +2,7 @@
   "componentId": "faq.list",
   "contractVersion": 1,
   "name": "FAQ",
-  "description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications. With its answers shown, the questions stand in two columns under a large heading, for a handful of short answers, with an illustration beside them if you add one.",
+  "description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications. With its answers shown, the questions stand in two columns under a large heading, for a handful of short answers, with an illustration beside them if you add one. Answers large turns that round: each question is a small line, and the first words of its answer are the headline.",
   "category": "conversion",
   "tags": [
     "faq",
@@ -447,7 +447,10 @@
         },
         "open": {
           "label": "Answers shown"
-        }
+        },
+				"answers": {
+					"label": "Answers large"
+				}
       }
     }
   }

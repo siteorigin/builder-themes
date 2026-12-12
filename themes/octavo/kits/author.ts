@@ -129,7 +129,20 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           ]
         }, { variant: { layout: 'statement' } }),
         // Not connected to any form service until its owner connects one; the addresses above work meanwhile.
-        b.place('contact.form', { eyebrow: '', heading: 'Or leave a note here', lead: 'For a reading, say where it is and when.', endpoint: '', accessKey: '' }, { variant: { tone: 'inverse' } })
+        // The form is the letter itself: a greeting, a page to fill and a signature.
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'Dear Mara,',
+          lead: 'Begin your letter here. For a reading, say where it is and when.',
+          fields: [
+            { id: 'letter', label: 'Your letter', name: 'message', type: 'textarea', required: true, placeholder: '' },
+            { id: 'name', label: 'Signed', name: 'name', type: 'text', required: true, placeholder: '' },
+            { id: 'email', label: 'Your email, for her reply', name: 'email', type: 'email', required: true, placeholder: '' }
+          ],
+          submitLabel: 'Send the letter',
+          endpoint: '',
+          accessKey: ''
+        }, { variant: { tone: 'inverse', layout: 'letter' } })
       ])
     ],
     collections: AUTHOR_COLLECTIONS

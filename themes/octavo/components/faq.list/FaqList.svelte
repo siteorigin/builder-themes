@@ -5,6 +5,9 @@
 	 * plus at the end that turns to a cross when it opens, the answer below in serif at the reading width. The heading
 	 * hangs in a start rail beside the list from desktop up.
 	 *
+	 * With the answers shown there is nothing to open: the questions are headlines over their answers, or the answers are
+	 * the headlines and the questions the small line above each.
+	 *
 	 * Each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
 	 * without any script. Whether the rows are offered to search engines as questions and answers (`structuredData`) is
 	 * the placement's choice, which the Builder reads from it: the markup is the same either way.
@@ -36,13 +39,15 @@
 	// With the answers shown, each question is a heading one level under the section's.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 
+	// Both layouts that keep every answer in view, with nothing to open.
+	const shown = $derived(variant_layout === 'open' || variant_layout === 'answers');
 	// Only questions with their answers shown leave room for an illustration.
-	const pictured = $derived(variant_layout === 'open' && has(image));
+	const pictured = $derived(shown && has(image));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
 <section
-	class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, pictured && 'faq--pictured', so_o?.root, className]}
+	class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${shown ? 'open' : variant_layout}`, variant_layout === 'answers' && 'faq--answers', pictured && 'faq--pictured', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['faq__inner', so_o?.container]}>
@@ -58,7 +63,7 @@
 		{#if has(items)}
 			<div class={['faq__list', so_o?.list]}>
 				{#each items as item (item.id)}
-					{#if variant_layout === 'open'}
+					{#if shown}
 						<div class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
 							<svelte:element this={itemHeading} data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</svelte:element>
 							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
@@ -281,6 +286,50 @@
 			inline-size: calc(100% + var(--so-space-lg));
 			max-inline-size: none;
 			margin-inline: 0 calc(-1 * var(--so-space-lg));
+		}
+	}
+
+	/*
+	 * Answers large: the question is a small line and its answer is what is seen from across the room. An answer's first
+	 * paragraph is set at the display size when more follows it, and at a heading's when it is the whole answer.
+	 */
+	:where(.faq--answers) .faq__heading {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.faq__item:where(.faq--answers .faq__item) {
+		row-gap: var(--so-space-2xs);
+	}
+	:where(.faq--answers) .faq__question {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: normal;
+	}
+	:where(.faq--answers) .faq__answer {
+		max-inline-size: none;
+	}
+	:where(.faq--answers .faq__answer) :global(:where(.so-rich) > p:where(:first-child)) {
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	:where(.faq--answers .faq__answer) :global(:where(.so-rich) > p:where(:first-child:not(:last-child))) {
+		font-size: min(calc(var(--so-text-display-size) * 1.45), 14.5cqi);
+		/* What follows sits close under it, not a paragraph's space away. */
+		margin-block-end: calc(var(--so-space-2xs) - 1.05 * var(--so-text-body-size));
+	}
+	/* Beside an illustration the answers have a little over half the width, so a few words still make one line. */
+	@container (min-width: 40rem) {
+		:where(.faq--answers.faq--pictured .faq__answer) :global(:where(.so-rich) > p:where(:first-child:not(:last-child))) {
+			font-size: min(calc(var(--so-text-display-size) * 1.45), 7.6cqi);
 		}
 	}
 </style>
