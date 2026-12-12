@@ -16,7 +16,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
 import { contactForm, inSection } from './shared';
-import { CONFIG, DRY_RUN, GRAPH, STATUS, TIDY, configText, dryRunText, graphText, keepColumns, session, staleText, statusText, tidyText } from './branchkit-samples';
+import { CONFIG, DRY_RUN, GRAPH, REPOSITORY, STATUS, TIDY, configText, dryRunText, graphText, keepColumns, session, staleText, statusText, tidyText } from './branchkit-samples';
 import { tok } from '@catalogue/dsl';
 import { paragraphs } from '../rich';
 
@@ -38,6 +38,13 @@ const COMMANDS = [
 const LATEST = { version: 'v0.3.0', date: '10 March 2026' };
 const REQUIRES = { git: '2.30 or newer', systems: 'macOS, Linux and Windows' };
 
+/** A release's changes, one line each, for its Added, Changed and Fixed lists. */
+const changes = (...lines: string[]) => lines.map((text) => ({ text: keepFlags(text) }));
+/** A flag stays whole when its line breaks. */
+const keepFlags = (text: string) => text.replace(/--[a-z-]+/g, (flag) => flag.replace(/-/g, '-\u2060'));
+/** The text under a later release's changes. */
+const UPDATE = 'To update, run the install command again with the package manager you used.';
+
 /** What `branchkit --help` says of each command. */
 const HELP = [
   ['status', 'Every branch: ahead, behind, safe to delete or not'],
@@ -46,16 +53,121 @@ const HELP = [
   ['config', 'The settings in effect, and where they came from']
 ];
 
-/** One step of Getting started: its number in mono, a heading, one sentence, then the commands. Each step is the same
- * unit, so the page reads as one sequence. Each command the visitor chooses between, or runs in turn, is a block of its
- * own with its own Copy. */
-function gettingStartedStep(b: ContentBuilder, n: number, title: string, text: string, ...code: string[]): string {
-  return b.el(`step-${n}`, 'li', { name: `Step ${n}`, styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
-    b.text(`step-${n}-label`, 'p', `Step ${n} of 3`, { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
-    b.text(`step-${n}-heading`, 'h2', title, { name: 'Heading', styles: { textStyle: tok('text.h2') } }),
-    b.text(`step-${n}-text`, 'p', text, { name: 'Text', styles: { textStyle: tok('text.body'), color: tok('color.muted'), marginBlockEnd: tok('space.xs') } }),
-    ...code
+/** From the window's edge to where the page's own words start. */
+const FROM_EDGE = 'max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2)';
+/** How much of the Changelog's width the versions take. */
+const VERSIONS = { base: '44%', phone: '40%' };
+
+/**
+ * The Changelog: the versions, large, down one unbroken strip of the stage, and what each brought beside them. The rows
+ * are the Releases collection, newest first, each one link to its notes, so a release appears here by itself.
+ */
+function versionColumn(b: ContentBuilder): string {
+  const query = { collectionId: 'releases', sort: [{ field: 'publishedAt', direction: 'desc' }] };
+  const row = { base: { layout: 'grid', gridTemplate: `${VERSIONS.base} minmax(0, 1fr)` }, phone: { gridTemplate: `${VERSIONS.phone} minmax(0, 1fr)` } };
+  const start = (block: string, extra: Record<string, unknown> = {}) => ({
+    base: { paddingInlineStart: FROM_EDGE, paddingInlineEnd: tok('space.lg'), paddingBlock: tok(block), background: tok('color.stage'), color: tok('color.on-stage'), ...extra },
+    phone: { paddingInlineStart: tok('container.gutter'), paddingInlineEnd: tok('space.xs'), paddingBlock: tok('space.md') }
+  });
+  const end = (block: string) => ({
+    base: { layout: 'stack', gap: tok('space.sm'), paddingInlineStart: tok('space.2xl'), paddingInlineEnd: FROM_EDGE, paddingBlock: tok(block) },
+    phone: { gap: tok('space.xs'), paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('container.gutter'), paddingBlock: tok('space.md') }
+  });
+  const subject = { base: { textStyle: tok('text.h1'), maxWidth: '16em', customCss: 'overflow-wrap: break-word; text-wrap: balance' }, phone: { textStyle: tok('text.h4') } };
+  const release = b.el('release-row', 'li', { name: 'Release' }, [
+    b.el('release-link', 'div', { name: 'Link', link: { $item: 'entryLink' } as never, styles: { ...row, 'base:hover': { background: tok('color.surface-alt') } } as never }, [
+      b.el('release-version-cell', 'div', { name: 'Version column', styles: start('space.lg') }, [
+        b.el('release-version-box', 'div', { name: 'Version', styles: { base: { containerType: 'inline-size' } } }, [
+          b.text('release-version', 'p', { $item: 'field.version' }, { name: 'Version', when: { $item: 'field.version' }, styles: { textStyle: tok('text.display'), fontFamily: tok('font.mono'), customCss: 'font-size: calc(100cqi / 4.9); line-height: 1; white-space: nowrap' } })
+        ])
+      ]),
+      b.el('release-words', 'div', { name: 'What it brought', styles: end('space.lg') }, [
+        b.text('release-subject', 'h2', { $item: 'field.subject' }, { name: 'Subject', when: { $item: 'field.subject' }, styles: subject }),
+        b.text('release-title', 'h2', { $item: 'title' }, { name: 'Title, with no subject', unless: { $item: 'field.subject' }, styles: subject }),
+        b.text('release-date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: { textStyle: tok('text.small'), fontFamily: tok('font.mono'), color: tok('color.muted') } }),
+        b.text('release-excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: '32rem' }, phone: { textStyle: tok('text.small') } } })
+      ])
+    ])
   ]);
+  const nodes = b.nodes as Record<string, unknown>;
+  nodes['release-rows'] = { id: 'release-rows', kind: 'repeat', name: 'Releases', list: { $query: query }, children: [release] };
+  nodes['release-none'] = { id: 'release-none', kind: 'repeat', name: 'When there are none', list: { $query: { ...query, limit: 1 }, empty: 'Nothing is released yet. The notes for each version will appear here, newest first.' }, children: [] };
+  return b.el('changelog', 'section', { name: 'Changelog' }, [
+    b.el('changelog-top', 'div', { name: 'Title row', styles: row }, [
+      b.el('changelog-title-cell', 'div', { name: 'Version column', styles: start('space.lg', { paddingBlockStart: tok('space.2xl') }) }, [
+        b.text('changelog-title', 'h1', 'Changelog', { name: 'Title', styles: { base: { textStyle: tok('text.h2') }, phone: { textStyle: tok('text.body'), fontFamily: tok('font.mono'), customCss: 'font-weight: 700' } } })
+      ]),
+      b.el('changelog-none', 'div', { name: 'When there are none', collapseEmpty: true, styles: { base: { ...end('space.2xl').base, textStyle: tok('text.lead') }, phone: end('space.md').phone } }, ['release-none'])
+    ]),
+    b.el('changelog-list', 'ol', { name: 'Releases', collapseEmpty: true, styles: { base: { layout: 'stack', customCss: 'list-style: none; margin: 0; padding: 0' } } }, ['release-rows'])
+  ]);
+}
+
+const COMMUNITY_URL = (path: string) => ({ type: 'url' as const, target: `https://example.com/branchkit/${path}` });
+
+/** What people come to the project with, and the maintainers' answer to each: the answer is the link. */
+const ANSWERS = [
+  ['A question?', 'Ask in public', COMMUNITY_URL('discussions')],
+  ['A bug?', 'Show the output', COMMUNITY_URL('issues')],
+  ['A fix?', 'Just send it', COMMUNITY_URL('contributing')],
+  ['A new command?', 'Ask first', COMMUNITY_URL('discussions')]
+] as const;
+
+/** Community: four questions and four short answers across the page, each answer marked as the tool marks a branch. */
+function fourAnswers(b: ContentBuilder): string {
+  return b.el('answers', 'section', { name: 'Where to go', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.section') }, phone: { paddingBlockStart: tok('space.lg') } } }, [
+    b.el('answers-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', containerType: 'inline-size' } } }, [
+      b.text('answers-title', 'h1', 'Community', { name: 'Title', styles: { textStyle: tok('text.h2') } }),
+      b.el('answers-list', 'dl', { name: 'Answers', styles: { base: { layout: 'stack', gap: tok('space.sm') }, phone: { gap: tok('space.lg') } } }, ANSWERS.map(([question, answer, link], i) =>
+        b.el(`answer-${i + 1}`, 'div', { name: question, styles: { base: { layout: 'grid', gridTemplate: '48% minmax(0, 1fr)', align: 'baseline' }, phone: { layout: 'stack', gap: tok('space.2xs') } } }, [
+          b.text(`answer-${i + 1}-question`, 'dt', question, { name: 'Question', styles: { base: { textStyle: tok('text.display'), fontFamily: tok('font.mono'), customCss: 'font-size: 5.4cqi; line-height: 1.3' }, phone: { customCss: 'font-size: 9.6cqi; line-height: 1.25' } } }),
+          b.el(`answer-${i + 1}-cell`, 'dd', { name: 'Answer', styles: { base: { customCss: 'margin: 0' } } }, [
+            b.link(`answer-${i + 1}-link`, link, answer, 'plain', { name: 'Answer link', styles: {
+              base: { display: 'inline-block', textStyle: tok('text.display'), fontFamily: tok('font.mono'), background: tok('color.stage'), color: tok('color.on-stage'), paddingInline: '0.2em', customCss: 'font-size: 5.4cqi; line-height: 1.3; margin-inline-start: -0.2em' },
+              phone: { customCss: 'font-size: 9.6cqi; line-height: 1.3; margin-inline-start: 0' },
+              'base:hover': { background: tok('color.text'), color: tok('color.background') }
+            } as never })
+          ])
+        ])
+      ))
+    ])
+  ]);
+}
+
+/** What a useful report holds, with the two commands it starts from, and how people are treated here. */
+function beforeYouPost(b: ContentBuilder): string {
+  const half = { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0' } };
+  const prose = { textStyle: tok('text.lead'), maxWidth: '30rem' };
+  return b.el('before', 'section', { name: 'Before you post', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } } }, [
+    b.el('before-row', 'div', { name: 'Columns', styles: { base: { layout: 'grid', gridTemplate: '48% minmax(0, 1fr)', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { layout: 'stack', gap: tok('space.2xl') } } }, [
+      b.el('before-kind', 'div', { name: 'How we talk', styles: { base: { ...half.base, paddingInlineEnd: tok('space.2xl') }, phone: { paddingInlineEnd: '0' } } }, [
+        b.text('before-kind-heading', 'h2', 'Be kind', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
+        b.text('before-kind-text', 'p', 'Assume good intent, stay on the subject and be patient with people who are new to git.', { name: 'Text', styles: prose }),
+        b.link('before-kind-link', COMMUNITY_URL('code-of-conduct'), 'Read the code of conduct', 'text', { name: 'Code of conduct', styles: { customCss: 'align-self: start; padding-block: 0.6em' } })
+      ]),
+      b.el('before-bug', 'div', { name: 'What to send with a bug', styles: half }, [
+        b.text('before-bug-heading', 'h2', 'With a bug, send', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
+        b.text('before-bug-text', 'p', 'What you ran, what you expected, what happened, and what these two print.', { name: 'Text', styles: prose }),
+        b.place('code.block', { title: 'Versions', language: 'bash', code: ['branchkit --version', 'git --version'].join('\n'), output: '', showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '' })
+      ])
+    ])
+  ]);
+}
+
+/** Each prompt owns just one command. The transcript keeps its columns even where the command wraps. */
+function prompt(b: ContentBuilder, code: string, lines: string[] = [], copyLabel = 'Copy'): string {
+  return b.place('code.block', { title: '', language: '', code, output: lines.join('\n'), copyLabel }, { name: code, variant: { layout: 'prompt' } });
+}
+
+/** The hairline passes behind the $ signs, half a gutter from the edge. Comments share the command inset. */
+function comment(b: ContentBuilder, id: string, text: string): string {
+  return b.text(id, 'p', `# ${text}`, {
+    name: 'Comment',
+    styles: {
+      base: { textStyle: tok('text.body'), fontFamily: tok('font.mono'), color: tok('color.muted'), paddingInlineStart: tok('space.3xl'), customCss: 'text-wrap: balance' },
+      phone: { paddingInlineStart: tok('space.xl'), textStyle: tok('text.small'), fontFamily: tok('font.mono') }
+    }
+  });
 }
 
 export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
@@ -145,34 +257,51 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Try it on a repository', lead: 'Install it and run status. Nothing changes until you tidy.', primaryLabel: 'Get started', primaryLink: pageLink('getting-started'), secondaryLabel: '' }, { ...stage, overrides: { root: { base: { paddingBlockStart: tok('space.2xs') } } } })
       ]),
       kitPage({ key: 'getting-started', title: 'Getting started', route: '/getting-started/', description: 'Install {siteName} and run your first command.' }, (b) => [
-        // What you need stays in view at the start while the steps go by beside it.
-        b.place('layout.split', {}, {
-          variant: { sticky: 'pin-primary' },
-          overrides: { container: { base: { 'var:primaryShare': 5 } } },
-          slots: {
-            primary: [
-              b.text('start-eyebrow', 'p', 'Getting started', { name: 'Eyebrow', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
-              b.text('start-title', 'h1', 'From install to your first tidy', { name: 'Title', styles: { textStyle: tok('text.h1') } }),
-              b.text('start-lead', 'p', 'Three steps. You need git and a repository. The commands and output on this page are examples.', { name: 'Lead', styles: { textStyle: tok('text.lead'), color: tok('color.muted'), marginBlockEnd: tok('space.lg') } }),
-              b.place('block.facts', { heading: 'Requirements', headingLevel: 'h2', items: [
-                { label: 'git', value: REQUIRES.git, link: NO_LINK },
-                { label: 'Systems', value: REQUIRES.systems, link: NO_LINK },
-                { label: 'Installed size', value: 'One file, no dependencies', link: NO_LINK }
-              ] }, { variant: { layout: 'stacked' } })
-            ],
-            secondary: [
-                b.el('steps', 'ol', { name: 'Steps', styles: { base: { layout: 'stack', gap: tok('space.3xl') } } }, [
-                  gettingStartedStep(b, 1, 'Install it', 'Pick your package manager. Each installs the same command, branchkit.', ...COMMANDS.map((c) => b.place('code.block', { title: c.label, language: '', code: c.command, showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: true, caption: '' }))),
-                  gettingStartedStep(b, 2, 'See your branches', 'Run status in any repository. Each row is a branch, with how far it is ahead of and behind main, and its state. A branch 0 ahead is merged.',
-                    b.place('code.block', { title: 'Terminal', language: 'bash', code: ['cd my-app', STATUS.command].join('\n'), output: statusText(false).join('\n'), showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: 'A sample. fix/login-typo and chore/bump-deps are merged; release/2.4 is merged but protected.' })),
-                  gettingStartedStep(b, 3, 'Preview, then tidy', 'A dry run names what tidy would delete and changes nothing. Read it, then tidy for real. Protected branches are never touched.',
-                    b.place('code.block', { title: 'Preview', language: 'bash', code: DRY_RUN.command, output: dryRunText().join('\n'), showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '' }),
-                    b.place('code.block', { title: 'Then tidy', language: 'bash', code: TIDY.command, output: tidyText().join('\n'), showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '' }))
-                ])
-            ]
-          }
-        }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Next: the guides', lead: 'Protect branches, read the status table and run it in CI.', primaryLabel: 'Documentation', primaryLink: pageLink('docs'), secondaryLabel: '' }, stage)
+        b.place('hero.install', {
+          eyebrow: '',
+          heading: 'Your first tidy',
+          lead: `Requires git ${REQUIRES.git} on ${REQUIRES.systems}. One file, no dependencies.`,
+          note: 'Commands and output are examples.',
+          commands: COMMANDS
+        }, { variant: { layout: 'prompt' }, overrides: { root: { base: { paddingBlockEnd: 0 } } } }),
+        b.el('session', 'section', { name: 'Terminal session', ariaLabel: 'Branchkit terminal session', styles: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } }, [
+          b.el('history', 'div', {
+            name: 'Command history',
+            styles: {
+              base: {
+                layout: 'stack', maxWidth: tok('container.content'), marginInline: 'auto', gap: tok('space.sm'), paddingBlockStart: tok('space.xl'),
+                customCss: '--codeblock-prompt-ground: var(--so-color-background); background-image: linear-gradient(var(--so-color-border), var(--so-color-border)); background-size: 1px 100%; background-position: var(--so-space-lg) 0; background-repeat: no-repeat'
+              },
+              phone: { customCss: 'background-position: var(--so-space-sm) 0' }
+            }
+          }, [
+            comment(b, 'open', 'Open your repository.'),
+            prompt(b, `cd ${REPOSITORY}`),
+            prompt(b, STATUS.command, statusText(false)),
+            b.el('preview', 'div', { name: 'Preview', styles: { layout: 'stack', gap: tok('space.sm'), marginBlockStart: tok('space.xl') } }, [
+              comment(b, 'check', 'Zero ahead means merged. Preview only. Nothing gets deleted.'),
+              prompt(b, DRY_RUN.command, dryRunText(), 'Copy preview')
+            ]),
+            b.el('delete', 'div', { name: 'Delete merged branches', styles: { layout: 'stack', gap: tok('space.sm'), marginBlockStart: tok('space.2xl') } }, [
+              comment(b, 'confirm', 'Check the preview first. This deletes merged branches unless they’re protected.'),
+              prompt(b, TIDY.command, tidyText(), 'Copy tidy')
+            ])
+          ]),
+          b.el('return', 'div', {
+            name: 'Next prompt',
+            styles: {
+              base: { layout: 'row', columnGap: tok('space.lg'), align: 'center', maxWidth: tok('container.content'), marginInline: 'auto', paddingBlockStart: tok('space.lg') },
+              phone: { columnGap: tok('space.xs') }
+            }
+          }, [
+            b.text('prompt', 'p', '$', { name: 'Prompt', styles: { base: { textStyle: tok('text.h2'), fontFamily: tok('font.mono'), color: tok('color.brand'), textAlign: 'center', minWidth: tok('space.2xl') }, phone: { minWidth: tok('space.lg') } } }),
+            b.el('cursor', 'div', { name: 'Cursor', styles: {
+              base: { minWidth: tok('space.md'), minHeight: tok('space.xl'), background: tok('color.brand') },
+              phone: { minWidth: tok('space.sm'), minHeight: tok('space.lg') }
+            } }, []),
+            b.link('guides', pageLink('docs'), 'Read the guides', 'text', { name: 'Guides', styles: { textStyle: tok('text.lead'), fontFamily: tok('font.mono') } })
+          ])
+        ])
       ]),
       kitPage({ key: 'docs', title: 'Documentation', route: '/docs/', description: 'Guides for {siteName}.' }, (b) => [
         // The tool's own help, large on the stage: what a developer types first is the page's title and its index.
@@ -191,22 +320,11 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
         b.place('blog.posts', { collection: GUIDES, heading: 'Guides', eyebrow: '', emptyText: 'The guides are still being written. The commands above are enough to start with.', count: 12, showDate: false, showAuthor: false, showCategories: false, readMoreLabel: 'Read the guide' }, { variant: { layout: 'text' } })
       ]),
       kitPage({ key: 'changelog', title: 'Changelog', route: '/changelog/', description: 'Release notes for {siteName}.' }, (b) => [
-        b.place('blog.featured', { collection: RELEASES, eyebrow: '', heading: 'Changelog', headingLevel: 'h1', lead: 'The latest release. Earlier ones follow, newest first.', emptyText: 'Nothing is released yet. The notes for each version will appear here, newest first.' }, onStage),
-        b.place('blog.posts', { collection: RELEASES, heading: 'Earlier releases', count: 20, skipNewest: true, showAuthor: false, readMoreLabel: 'Read the notes' }, { variant: { layout: 'text' } })
+        versionColumn(b)
       ]),
       kitPage({ key: 'community', title: 'Community', route: '/community/', description: 'Where to ask questions and contribute to {siteName}.' }, (b) => [
-        b.place('content.pages', {
-          eyebrow: 'Community',
-          heading: 'Ask, report, contribute',
-          headingLevel: 'h1',
-          lead: 'Where to go depends on what you need.',
-          items: [
-            { pageLink: { type: 'url', target: 'https://example.com/branchkit/discussions' }, title: 'Ask a question', description: 'How-to questions and ideas go in Discussions, answered in public so the next person finds them too.', image: { assetId: null, alt: '' }, group: '' },
-            { pageLink: { type: 'url', target: 'https://example.com/branchkit/issues' }, title: 'Report a bug', description: 'Say what you ran, what you expected and what happened, with the output of branchkit -\u2060-\u2060version and git -\u2060-\u2060version.', image: { assetId: null, alt: '' }, group: '' },
-            { pageLink: { type: 'url', target: 'https://example.com/branchkit/contributing' }, title: 'Contribute', description: 'How to set up the project, run its tests and send a change. Send a fix without asking; ask about a new command.', image: { assetId: null, alt: '' }, group: '' }
-          ]
-        }, { variant: { layout: 'rows' } }),
-        inSection(b, [b.place('block.callout', { icon: 'users', heading: 'Be kind', headingLevel: 'h2', text: 'Assume good intent, stay on the subject and be patient with people who are new to git. The code of conduct applies everywhere the project talks.', actionLabel: 'Read the code of conduct', actionLink: { type: 'url', target: 'https://example.com/branchkit/code-of-conduct' } }, muted)], 'default')
+        fourAnswers(b),
+        beforeYouPost(b)
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the makers of {siteName}.' }, (b) => [
         b.place('contact.details', { eyebrow: 'Contact', heading: 'Write to the maintainers', headingLevel: 'h1', items: [
@@ -242,14 +360,21 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
           route: '/release/',
           kind: 'editorial',
           pages: { detail: true, archive: false },
-          fields: { version: { type: 'string', label: 'Version', default: '' }, kind: { type: 'string', label: 'Kind of change', default: '' } },
+          fields: {
+            version: { type: 'string', label: 'Version', default: '' },
+            subject: { type: 'string', label: 'Subject (the title without the version)', default: '' },
+            kind: { type: 'string', label: 'Kind of change', default: '' },
+            added: { type: 'list', label: 'Added', itemLabel: 'Change', titleField: 'text', fields: { text: { type: 'string', label: 'Change', required: true } } },
+            changed: { type: 'list', label: 'Changed', itemLabel: 'Change', titleField: 'text', fields: { text: { type: 'string', label: 'Change', required: true } } },
+            fixed: { type: 'list', label: 'Fixed', itemLabel: 'Change', titleField: 'text', fields: { text: { type: 'string', label: 'Change', required: true } } }
+          },
           taxonomies: {}
         },
-        entryLayout: 'release',
+        entryLayout: 'patch',
         entries: [
-          { title: 'v0.3.0: A branch graph and a dry run for tidy', publishedAt: '2026-03-10', draft: false, excerpt: 'A new graph command, and tidy can now preview what it would delete.', values: { version: 'v0.3.0', kind: 'Features' }, body: ['## Added', '- `branchkit graph` draws commits and branches in the terminal.', '- `branchkit tidy --dry-run` lists what would be deleted and changes nothing.', '- `branchkit status --stale <days>` marks branches with no recent commit, and `--exit-code` fails a pipeline when there are any.', '## Fixed', '- Branch names with a slash are matched correctly by `protect` patterns.'].join('\n') },
-          { title: 'v0.2.0: Protected branches', publishedAt: '2026-02-17', draft: false, excerpt: 'Name branches that tidy must never delete.', values: { version: 'v0.2.0', kind: 'Features' }, body: ['## Added', '- `protect` in `.branchkit.toml` names branches, with patterns, that are never deleted.', '- `branchkit config` prints the settings in effect and the file they came from.', '## Changed', '- `status` sorts branches by the date of their last commit.'].join('\n') },
-          { title: 'v0.1.0: First release', publishedAt: '2026-02-01', draft: false, excerpt: 'The status and tidy commands.', values: { version: 'v0.1.0', kind: 'First release' }, body: ['## What is in it', '- `branchkit status` lists branches with how far each is ahead and behind.', '- `branchkit tidy` deletes branches that are merged.'].join('\n') }
+          { title: 'v0.3.0: A branch graph and a dry run for tidy', publishedAt: '2026-03-10', draft: false, excerpt: 'A new graph command, and tidy can now preview what it would delete.', values: { version: 'v0.3.0', subject: 'A branch graph and a dry run for tidy', kind: 'Features', added: changes('branchkit graph draws commits and branches in the terminal.', 'branchkit tidy --dry-run lists what would be deleted and changes nothing.', 'branchkit status --stale <days> marks branches with no recent commit, and --exit-code fails a pipeline when there are any.'), fixed: changes('Branch names with a slash are matched correctly by protect patterns.') }, body: UPDATE },
+          { title: 'v0.2.0: Protected branches', publishedAt: '2026-02-17', draft: false, excerpt: 'Name branches that tidy must never delete.', values: { version: 'v0.2.0', subject: 'Protected branches', kind: 'Features', added: changes('protect in .branchkit.toml names branches, with patterns, that are never deleted.', 'branchkit config prints the settings in effect and the file they came from.'), changed: changes('status sorts branches by the date of their last commit.') }, body: UPDATE },
+          { title: 'v0.1.0: First release', publishedAt: '2026-02-01', draft: false, excerpt: 'The status and tidy commands.', values: { version: 'v0.1.0', subject: 'First release', kind: 'First release', added: changes('branchkit status lists branches with how far each is ahead and behind.', 'branchkit tidy deletes branches that are merged.') }, body: 'You need git ' + REQUIRES.git + ', on ' + REQUIRES.systems + '.' }
         ]
       }
     ]

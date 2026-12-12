@@ -9,6 +9,8 @@
 	 * Full-width stage puts the copy in a row and the output under it, large, on a dark stage the width of the page:
 	 * what the tool prints is the picture.
 	 *
+	 * Prompt puts the install command itself in display type, with the package choices above it.
+	 *
 	 * The command is always real, selectable text. The Copy button exists only where the browser can copy (the
 	 * Clipboard API, or the textarea fallback), appears after the page's script has run, and says "Copied" only when
 	 * the copy actually happened: when it did not, the command is selected for the visitor to copy by hand instead, and
@@ -244,12 +246,14 @@
 										data-tab-label={several ? tabLabel(c, i) : undefined}
 										data-install-panel
 									>
+										{#if variant_layout === 'prompt'}<span class="install__prompt" aria-hidden="true">$</span>{/if}
 										<!-- dir="ltr": a command is written left to right on a right-to-left page too. -->
-										<code dir="ltr" data-install-command data-so-text={so_text?.('commands.command', c.id)} class={['install__command', so_o?.command, so_oi?.[c.id]?.command]}>{c.command}</code>
+										<code dir="ltr" data-install-command data-so-text={so_text?.('commands.command', c.id)} class={['install__command', so_o?.command, so_oi?.[c.id]?.command]}>{#if variant_layout === 'prompt' && !so_editing}{#each c.command.split(/(?<=\s)(?=-)|(?<=\s-[^\s]*)(?=\s)/) as piece}{#if /^--?[a-zA-Z][^\s]{0,22}$/.test(piece)}<span class="install__option">{piece}</span>{:else}{piece}{/if}{/each}{:else}{c.command}{/if}</code>
 										{#if canCopy}
-											<button type="button" class={['install__copy', copiedId === c.id && 'install__copy--done', so_o?.copy]} onclick={(e) => copy(e, c)}>
+											{@const buttonText = copiedId === c.id && has(copiedLabel) ? copiedLabel : has(copyLabel) ? copyLabel : 'Copy'}
+											<button type="button" class={['install__copy', copiedId === c.id && 'install__copy--done', so_o?.copy]} onclick={(e) => copy(e, c)} aria-label={variant_layout === 'prompt' ? `${buttonText}: ${c.command}` : undefined}>
 												{#if copiedId === c.id}<SoIcon name="check" class="install__copy-icon" />{/if}
-												<span>{copiedId === c.id && has(copiedLabel) ? copiedLabel : has(copyLabel) ? copyLabel : 'Copy'}</span>
+												<span>{buttonText}</span>
 											</button>
 										{/if}
 									</div>
@@ -373,6 +377,7 @@
 	}
 
 	.install__eyebrow {
+		display: block;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -386,6 +391,7 @@
 	}
 
 	.install__heading {
+		display: block;
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		line-height: var(--so-text-display-line-height);
@@ -396,6 +402,7 @@
 	}
 
 	.install__lead {
+		display: block;
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -428,6 +435,7 @@
 
 	/* A terminal bar: always the inverse ground. Its own ink variables keep the tab bars and focus rings light. */
 	.install__terminal {
+		display: block;
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-secondary: currentColor;
@@ -487,6 +495,7 @@
 	/* Wraps rather than scrolls: a long command stays readable on a phone, and selecting it is unaffected. */
 	/* Grows from a modest basis, so a command that wraps keeps Copy beside it rather than pushing it to a row of its own. */
 	.install__command {
+		display: block;
 		flex: 1 1 12rem;
 		min-width: 0;
 		padding-block: var(--so-space-xs);
@@ -579,6 +588,7 @@
 	}
 
 	.install__note {
+		display: block;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-color-muted);
@@ -889,6 +899,152 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 		:where(.install--layout-stage.install--has-figure .install__actions) :global(.install__action) {
 			flex: 1 1 auto;
 			width: auto;
+		}
+	}
+
+	/* The first prompt. Give the command the width of the page, with the same start edge as
+	   the prompts in Code block. On a narrow page it breaks at the space before the package. */
+	.install:where(.install--layout-prompt) {
+		--install-gutter: var(--so-space-2xl);
+		--install-gap: var(--so-space-lg);
+		--install-indent: calc(var(--install-gutter) + var(--install-gap));
+		padding-block-start: var(--so-space-2xl);
+	}
+	:where(.install--layout-prompt) .install__content,
+	:where(.install--layout-prompt) .install__try {
+		max-width: none;
+		gap: var(--so-space-xs);
+	}
+	:where(.install--layout-prompt) .install__intro,
+	:where(.install--layout-prompt) .install__note {
+		margin-inline-start: var(--install-indent);
+	}
+	:where(.install--layout-prompt) .install__heading {
+		font-size: var(--so-text-h1-size);
+	}
+	:where(.install--layout-prompt) .install__lead {
+		margin: 0;
+		max-width: 30em;
+		font-size: var(--so-text-body-size);
+	}
+	@media (min-width: 1024px) {
+		:where(.install--layout-prompt:not(.install--has-figure)) .install__intro {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+		}
+		:where(.install--layout-prompt) .install__eyebrow {
+			flex-basis: 100%;
+		}
+	}
+	:where(.install--layout-prompt) .install__terminal {
+		--so-surface-ink: inherit;
+		--so-surface-ink-text: inherit;
+		--so-surface-ink-secondary: inherit;
+		--so-surface-ink-secondary-edge: inherit;
+		--install-ink: var(--so-surface-ink, var(--so-color-brand));
+		position: relative;
+		container-type: inline-size;
+		background: none;
+		color: inherit;
+		border: 0;
+		border-radius: 0;
+		overflow: visible;
+	}
+	:where(.install--layout-prompt) .install__tabs {
+		padding: 0;
+		margin-inline-start: calc(var(--install-indent) - var(--so-space-xs));
+		border: 0;
+		background: none;
+	}
+	:where(.install--layout-prompt .install__tabs) :global(.install__tab) {
+		color: var(--so-surface-ink, var(--so-color-muted));
+	}
+	:where(.install--layout-prompt) .install__panel {
+		display: grid;
+		grid-template-columns: var(--install-gutter) minmax(0, 1fr) fit-content(40%);
+		column-gap: var(--install-gap);
+		align-items: start;
+		padding: var(--so-space-xs) 0 0;
+	}
+	:where(.install--layout-prompt) .install__panel:where(:focus-visible),
+	:where(.install--layout-prompt) .install__copy:where(:focus-visible) {
+		outline-color: var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 3px;
+	}
+	/* A line never ends between an option's dash and its letter. */
+	.install__option {
+		white-space: nowrap;
+	}
+	.install__prompt,
+	:where(.install--layout-prompt) .install__command {
+		padding: 0;
+		color: var(--install-ink);
+		font-family: var(--so-font-mono, ui-monospace, monospace);
+		/* Reserve Copy in its wider confirmation state, then fit 32 tracked columns. */
+		font-size: clamp(var(--so-text-lead-size), (100cqi - var(--install-indent) - var(--install-gap) - var(--so-text-small-size) * 7) / 17.75, var(--so-text-display-size));
+		line-height: 1.22;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.install__prompt {
+		text-align: center;
+		user-select: none;
+	}
+	:where(.install--layout-prompt) .install__copy {
+		position: static;
+		align-self: center;
+		min-width: 11.5ch;
+		max-width: 100%;
+		overflow-wrap: anywhere;
+		padding-inline: var(--so-space-xs);
+		color: inherit;
+		border: 1px solid color-mix(in srgb, currentColor 52%, transparent);
+	}
+	@media (hover: hover) {
+		:where(.install--layout-prompt) .install__copy:where(:hover) {
+			color: var(--install-ink);
+			background: transparent;
+		}
+	}
+	:where(.install--layout-prompt) .install__copy:where(:active, .install__copy--done) {
+		color: var(--so-surface-ink-text, var(--so-color-on-brand));
+		background: var(--install-ink);
+		border-color: transparent;
+	}
+	:where(.install--layout-prompt) .install__status {
+		margin-inline-start: var(--install-indent);
+		padding-inline: 0;
+		border: 0;
+		color: inherit;
+	}
+	@media (max-width: 767.98px) {
+		.install:where(.install--layout-prompt) {
+			--install-gutter: var(--so-space-lg);
+			--install-gap: var(--so-space-xs);
+			padding-block-start: var(--so-space-xl);
+		}
+	}
+	/* Leave both lines to the command on phones. Each tab panel keeps its own Copy
+	   in the space reserved beside the choices. No tabs means no reserved space. */
+	@container (max-width: 600px) {
+		:where(.install--layout-prompt .install__terminal--tabs) .install__tabs {
+			padding-inline-end: calc(var(--so-text-small-size) * 7.5);
+		}
+		:where(.install--layout-prompt .install__terminal--tabs) .install__copy {
+			position: absolute;
+			inset-block-start: 0;
+			inset-inline-end: 0;
+			max-width: 11.5ch;
+		}
+		:where(.install--layout-prompt .install__terminal--tabs) .install__command {
+			grid-column: 2 / -1;
+			text-wrap: balance;
+		}
+		:where(.install--layout-prompt .install__terminal--tabs) .install__prompt,
+		:where(.install--layout-prompt .install__terminal--tabs) .install__command {
+			font-size: clamp(var(--so-text-body-size), (100cqi - var(--install-indent)) / 9.5, var(--so-text-h1-size));
 		}
 	}
 </style>

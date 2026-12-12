@@ -2,7 +2,7 @@
 	"componentId": "code.block",
 	"contractVersion": 1,
 	"name": "Code block",
-	"description": "A code sample on a dark code surface: a slim header with the file name or label and the language, an optional Copy button, and the code in readable mono type. Plain text with no syntax highlighting. Long lines scroll inside the block (or wrap, if chosen) and never widen the page. The Copy button shows only where the browser can copy.",
+	"description": "A code sample on a dark code surface: a slim header with the file name or label and the language, an optional Copy button, and the code in readable mono type. The framed layout shows plain text. Long lines scroll inside the block (or wrap, if chosen) and never widen the page. The Copy button shows only where the browser can copy. The open prompt layout puts a large command directly on the page with the output below and highlights a trailing long option.",
 	"category": "content",
 	"tags": [
 		"code",
@@ -57,7 +57,7 @@
 			"label": "Show Copy button",
 			"default": true,
 			"group": "Code",
-			"description": "Adds a Copy button to the header, where the browser can copy."
+			"description": "Shows Copy where the browser can copy. For a prompt without a title or language it sits beside the command."
 		},
 		"copyLabel": {
 			"type": "string",
@@ -84,7 +84,7 @@
 			"label": "Wrap long lines",
 			"default": false,
 			"group": "Code",
-			"description": "Wraps long lines instead of scrolling them sideways. Leave it off for code where line breaks matter."
+			"description": "Wraps long lines instead of scrolling them sideways. Leave it off for code where line breaks matter. In the open prompt layout the command always wraps and this setting applies to its output."
 		},
 		"caption": {
 			"type": "string",
@@ -140,6 +140,17 @@
 							"tag": "div",
 							"text": {
 								"$prop": "code"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "output",
+							"tag": "div",
+							"text": {
+								"$prop": "output"
+							},
+							"when": {
+								"$prop": "output"
 							}
 						}
 					]
@@ -248,9 +259,31 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"output": {
+			"nodeId": "output",
+			"label": "Output",
+			"styleControls": [
+				"fontSize",
+				"color"
+			]
 		}
 	},
-	"variantAxes": {},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Framed sample"
+				},
+				"prompt": {
+					"label": "Open terminal prompt"
+				}
+			}
+		}
+	},
 	"paint": {
 		"tag": "figure",
 		"classes": [
@@ -265,7 +298,7 @@
 				],
 				"part": "frame",
 				"rules": {
-					"base": {
+					"layout-default": {
 						"background": {
 							"token": "color.inverse"
 						},
@@ -289,7 +322,7 @@
 								],
 								"part": "title",
 								"rules": {
-									"base": {
+									"layout-default": {
 										"color": {
 											"token": "color.on-inverse"
 										}

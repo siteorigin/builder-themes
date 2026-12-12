@@ -1,9 +1,9 @@
 <script>
 	/**
 	 * Code block: a code sample on a dark code surface with a slim header (the file name or label at the start, the
-	 * language and a Copy button at the end) and an optional caption under it. The code is plain text: no syntax
-	 * highlighting, no line numbers. What the code prints can follow it under a rule; Copy takes the code alone. Long lines scroll sideways inside the block (which stays focusable, so the
-	 * keyboard can scroll it) or, when Wrap lines is on, wrap; the page itself never widens.
+	 * language and a Copy button at the end) and an optional caption under it. In the open prompt layout, a command
+	 * wraps beside its prompt and a trailing long option stands out. Copy takes the code alone. Long lines of
+	 * output scroll inside a keyboard-focusable region or wrap when Wrap lines is on.
 	 *
 	 * The Copy button exists only where the browser can copy (the Clipboard API, or the textarea fallback) and shows
 	 * after the page's script has run. It says "Copied" only when the copy happened; when it did not, the code is
@@ -25,7 +25,9 @@
 		output = '',
 		caption = '',
 		wrap = false,
+		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -92,38 +94,58 @@
 	}
 
 	const offerCopy = $derived(showCopy && canCopy && has(source));
-	const regionLabel = $derived(has(title) ? title : has(language) ? language : 'Code');
+	const prompt = $derived(variant_layout === 'prompt');
+	// Reverse video on a trailing long option keeps a preview flag conspicuous even on a wrapped
+	// command. Leave a single text node for inline editing. Neither path adds a character to Copy.
+	const flag = $derived(prompt && !so_editing ? source.match(/ (--[a-zA-Z][\w-]*)$/)?.[1] : undefined);
+	/** The command with its short options set apart, so a line never ends between a dash and its letter. */
+	const pieces = $derived((flag ? source.slice(0, -flag.length) : source).split(/(?<=\s)(?=-)|(?<=\s-[^\s]*)(?=\s)/));
+	const option = (piece) => /^--?[a-zA-Z][^\s]{0,22}$/.test(piece);
+	const buttonText = $derived(copied && has(copiedLabel) ? copiedLabel : has(copyLabel) ? copyLabel : 'Copy');
+	const regionLabel = $derived(has(title) ? title : has(language) ? language : prompt ? source : 'Code');
 </script>
 
-<figure class={['codeblock', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#snippet result()}
+	<pre data-so-text={so_text?.('output')} class={['codeblock__pre', 'codeblock__output', wrap && 'codeblock__pre--wrap', so_o?.output]}>{output}</pre>
+{/snippet}
+
+<figure class={['codeblock', `codeblock--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(source)}
 	<div class={['codeblock__frame', so_o?.frame]}>
 		{#if has(title) || has(language) || offerCopy}
-			<div class={['codeblock__bar', so_o?.bar]}>
+			<div class={['codeblock__bar', !has(title) && !has(language) && 'codeblock__bar--alone', so_o?.bar]}>
 				{#if has(title)}<p data-so-text={so_text?.('title')} class={['codeblock__title', so_o?.title]}>{title}</p>{/if}
 				<div class={['codeblock__meta', so_o?.meta]}>
 					{#if has(language)}<span data-so-text={so_text?.('language')} class={['codeblock__language', so_o?.language]}>{language}</span>{/if}
 					{#if offerCopy}
-						<button type="button" class={['codeblock__copy', copied && 'codeblock__copy--done', so_o?.copy]} onclick={copy} aria-label={has(title) ? `${copied && has(copiedLabel) ? copiedLabel : has(copyLabel) ? copyLabel : 'Copy'}: ${title}` : undefined}>
+						<button type="button" class={['codeblock__copy', copied && 'codeblock__copy--done', so_o?.copy]} onclick={copy} aria-label={prompt ? `${buttonText}: ${source}` : has(title) ? `${buttonText}: ${title}` : undefined}>
 							{#if copied}<SoIcon name="check" class="codeblock__copy-icon" />{/if}
-							<span>{copied && has(copiedLabel) ? copiedLabel : has(copyLabel) ? copyLabel : 'Copy'}</span>
+							<span>{buttonText}</span>
 						</button>
 					{/if}
 				</div>
 			</div>
 		{/if}
-		<!-- A code sample reads left to right whatever the page's direction. A scrolling sample is focusable and named,
-		     so the keyboard can scroll it; a wrapping one has nothing to scroll. -->
+		<!-- Prompt and Copy stay outside the selectable command. Prompt commands wrap, with a separate
+		     keyboard scroll area for columnar output. The framed sample scrolls as one piece. -->
+		{#if prompt}<span class="codeblock__prompt" aria-hidden="true">$</span>{/if}
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex (The scrolling region needs keyboard access.) -->
 		<div
 			class={['codeblock__scroll', so_o?.scroll]}
 			dir="ltr"
-			role={wrap ? undefined : 'region'}
-			aria-label={wrap ? undefined : regionLabel}
-			tabindex={wrap ? undefined : 0}
+			role={wrap || prompt ? undefined : 'region'}
+			aria-label={wrap || prompt ? undefined : regionLabel}
+			tabindex={wrap || prompt ? undefined : 0}
 		>
-			<pre class={['codeblock__pre', wrap && 'codeblock__pre--wrap']}><code bind:this={codeEl} data-so-text={so_text?.('code')} class={['codeblock__code', so_o?.code]}>{source}</code></pre>
-			{#if has(output)}<pre data-so-text={so_text?.('output')} class={['codeblock__pre', 'codeblock__output', wrap && 'codeblock__pre--wrap', so_o?.output]}>{output}</pre>{/if}
+			<pre class={['codeblock__pre', (wrap || prompt) && 'codeblock__pre--wrap']}><code bind:this={codeEl} data-so-text={so_text?.('code')} class={['codeblock__code', so_o?.code]}>{#if prompt && !so_editing}{#each pieces as piece}{#if option(piece)}<span class="codeblock__option">{piece}</span>{:else}{piece}{/if}{/each}{#if flag}<span class="codeblock__flag">{flag}</span>{/if}{:else}{source}{/if}</code></pre>
+			{#if !prompt && has(output)}{@render result()}{/if}
 		</div>
+		{#if prompt && has(output)}
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex (The scrolling output needs keyboard access.) -->
+			<div class="codeblock__result" dir="ltr" role={wrap ? undefined : 'region'} aria-label={wrap ? undefined : regionLabel} tabindex={wrap ? undefined : 0}>
+				{@render result()}
+			</div>
+		{/if}
 		<!-- The status line: hidden while it only confirms a copy (the button says so), shown when a copy was refused. -->
 		<span class={[failed && has(copyFailedLabel) ? 'codeblock__status' : 'so-visually-hidden']} role="status" aria-live="polite">{copied && has(copiedLabel) ? copiedLabel : failed && has(copyFailedLabel) ? copyFailedLabel : ''}</span>
 	</div>
@@ -143,6 +165,7 @@
 
 	/* Always the inverse ground, on every section's tone, with its own ink for focus rings and links. */
 	.codeblock__frame {
+		display: block;
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-secondary: currentColor;
@@ -170,6 +193,7 @@
 		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
 	}
 	.codeblock__title {
+		display: block;
 		min-width: 0;
 		font-family: var(--so-font-mono, ui-monospace, monospace);
 		font-size: var(--so-text-small-size);
@@ -184,6 +208,7 @@
 		margin-inline-start: auto;
 	}
 	.codeblock__language {
+		display: inline;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -230,6 +255,7 @@
 
 	/* The block's own scroll container: long lines scroll here and never widen the page. The focus ring sits inside. */
 	.codeblock__scroll {
+		display: block;
 		overflow-x: auto;
 		overscroll-behavior-x: contain;
 	}
@@ -237,6 +263,7 @@
 		outline-offset: -3px;
 	}
 	.codeblock__pre {
+		display: block;
 		margin: 0;
 		padding-block: var(--so-space-md);
 		padding-inline: var(--so-space-md);
@@ -255,6 +282,7 @@
 		overflow-wrap: anywhere;
 	}
 	.codeblock__code {
+		display: inline;
 		font: inherit;
 		letter-spacing: inherit;
 	}
@@ -270,6 +298,7 @@
 	}
 
 	.codeblock__caption {
+		display: block;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		/* A shade of the text around it, so it reads on a light page and inside a dark section alike. */
@@ -301,5 +330,150 @@
 	.codeblock__output {
 		border-block-start: 1px solid var(--codeblock-edge);
 		color: var(--codeblock-quiet);
+	}
+
+	/* An open prompt, set directly on the page. The gutter is shared with the install prompt.
+	   Its ink follows the surrounding ground, including a section with its own tone. */
+	.codeblock:where(.codeblock--layout-prompt) {
+		container-type: inline-size;
+		--prompt-width: var(--so-space-2xl);
+		--prompt-gap: var(--so-space-lg);
+	}
+	:where(.codeblock--layout-prompt) .codeblock__frame {
+		--so-surface-ink: inherit;
+		--so-surface-ink-text: inherit;
+		--so-surface-ink-secondary: inherit;
+		--so-surface-ink-secondary-edge: inherit;
+		--prompt-ink: var(--so-surface-ink, var(--so-color-brand));
+		--prompt-size: var(--so-text-h2-size);
+		display: grid;
+		grid-template-columns: var(--prompt-width) minmax(0, 1fr) fit-content(40%);
+		align-items: start;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		color: inherit;
+		overflow: visible;
+	}
+	:where(.codeblock--layout-prompt) .codeblock__bar {
+		grid-column: 2 / -1;
+		grid-row: 1;
+		padding: 0;
+		padding-inline-start: var(--prompt-gap);
+		border: 0;
+		background: none;
+	}
+	:where(.codeblock--layout-prompt) .codeblock__bar:where(.codeblock__bar--alone) {
+		grid-column: 3;
+		grid-row: 2;
+		padding-inline-start: var(--so-space-xs);
+	}
+	:where(.codeblock--layout-prompt) .codeblock__meta {
+		min-width: 0;
+		flex-wrap: wrap;
+	}
+	:where(.codeblock--layout-prompt) .codeblock__title,
+	:where(.codeblock--layout-prompt) .codeblock__language {
+		color: inherit;
+	}
+	:where(.codeblock--layout-prompt) .codeblock__copy {
+		min-width: min(11.5ch, 32cqi);
+		max-width: 100%;
+		padding-inline: var(--so-space-xs);
+		border-color: color-mix(in srgb, currentColor 52%, transparent);
+		color: inherit;
+		overflow-wrap: anywhere;
+	}
+	@media (hover: hover) {
+		:where(.codeblock--layout-prompt) .codeblock__copy:where(:hover) {
+			color: var(--prompt-ink);
+			background: transparent;
+		}
+	}
+	:where(.codeblock--layout-prompt) .codeblock__copy:where(:active, .codeblock__copy--done) {
+		color: var(--so-surface-ink-text, var(--so-color-on-brand));
+		background: var(--prompt-ink);
+		border-color: transparent;
+	}
+	.codeblock__prompt,
+	:where(.codeblock--layout-prompt) .codeblock__scroll {
+		grid-row: 2;
+		font-family: var(--so-font-mono, ui-monospace, monospace);
+		font-size: var(--prompt-size);
+		line-height: 1.25;
+		padding-block: max(0px, (44px - 1lh) / 2);
+		font-weight: var(--so-text-h2-weight);
+		color: var(--prompt-ink);
+	}
+	.codeblock__prompt {
+		grid-column: 1;
+		text-align: center;
+		user-select: none;
+		/* A page that runs a line down the gutter names the ground here, so the line passes behind the sign. */
+		background: var(--codeblock-prompt-ground, transparent);
+	}
+	:where(.codeblock--layout-prompt) .codeblock__scroll {
+		grid-column: 2;
+		margin-inline-start: var(--prompt-gap);
+		overflow: visible;
+	}
+	:where(.codeblock--layout-prompt .codeblock__scroll) .codeblock__pre {
+		padding: 0;
+		font: inherit;
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+		font-variant-ligatures: none;
+	}
+	.codeblock__option {
+		white-space: nowrap;
+	}
+	.codeblock__flag {
+		display: inline-block;
+		max-width: 100%;
+		color: var(--so-surface-ink-text, var(--so-color-on-brand));
+		background: var(--prompt-ink);
+		box-shadow: 0.12em 0 0 var(--prompt-ink), -0.12em 0 0 var(--prompt-ink);
+	}
+	:where(.codeblock--layout-prompt) .codeblock__status,
+	.codeblock__result {
+		grid-column: 2 / -1;
+		margin-inline-start: var(--prompt-gap);
+		padding: 0;
+		border: 0;
+		color: inherit;
+	}
+	:where(.codeblock--layout-prompt) .codeblock__status {
+		grid-row: 4;
+	}
+	.codeblock__result {
+		grid-row: 3;
+		margin-block-start: var(--so-space-md);
+		min-width: 0;
+		container-type: inline-size;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+	}
+	/* A 38-column transcript at 0.6em per character. Below that measure keep the type legible
+	   and scroll the output alone. */
+	:where(.codeblock__result) .codeblock__output {
+		padding: 0;
+		border: 0;
+		color: inherit;
+		font-size: clamp(calc(var(--so-text-small-size) * 0.93), 100cqi / 23, calc(var(--so-text-lead-size) * 1.05));
+		line-height: 1.4;
+		font-variant-numeric: tabular-nums;
+		font-variant-ligatures: none;
+	}
+	@media (max-width: 767.98px) {
+		.codeblock:where(.codeblock--layout-prompt) {
+			--prompt-width: var(--so-space-lg);
+			--prompt-gap: var(--so-space-xs);
+		}
+	}
+	@container (max-width: 479.98px) {
+		:where(.codeblock--layout-prompt) .codeblock__frame {
+			/* Keep a 16-character command beside Copy, including its confirmation icon. */
+			--prompt-size: clamp(var(--so-text-button-size), (100cqi - var(--prompt-width) - var(--prompt-gap) - var(--so-text-small-size) * 7.6) / 8.8, var(--so-text-h2-size));
+		}
 	}
 </style>

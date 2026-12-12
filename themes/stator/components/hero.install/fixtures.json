@@ -189,5 +189,15 @@
 		"variants": {
 			"layout": "stage"
 		}
+	},
+	"prompt": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Your first project",
+			"note": "Commands and output are examples."
+		},
+		"variants": {
+			"layout": "prompt"
+		}
 	}
 }

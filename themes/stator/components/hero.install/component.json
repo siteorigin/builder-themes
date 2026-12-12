@@ -2,7 +2,7 @@
 	"componentId": "hero.install",
 	"contractVersion": 1,
 	"name": "Install hero",
-	"description": "An opening for a developer tool: a heading and supporting copy, then the install command in one mono bar with a Copy button, and up to two actions. Several commands (a package manager or an operating system each) become tabs over the one bar. Beside the copy (below it when centred) an interface frame shows what the tool prints as real, selectable terminal text, or else a picture of the product. The command is always real, selectable text; the Copy button shows only where the browser can copy.",
+	"description": "An opening for a developer tool: a heading and supporting copy, then the install command in one mono bar with a Copy button, and up to two actions. Several commands (a package manager or an operating system each) become tabs over the one bar. Beside the copy (below it when centred) an interface frame shows what the tool prints as real, selectable terminal text, or else a picture of the product. The command is always real, selectable text; the Copy button shows only where the browser can copy. The open prompt layout leads with a full-width install command.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -703,6 +703,9 @@
 				},
 				"stage": {
 					"label": "Copy above, output on the full-width stage"
+				},
+				"prompt": {
+					"label": "Open terminal prompt"
 				}
 			}
 		}

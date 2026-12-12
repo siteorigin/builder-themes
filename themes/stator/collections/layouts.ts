@@ -9,6 +9,7 @@
  *   shows only fields its collection has, since the Builder reports any other as a problem;
  * - `guide`: the text beside the command it is about (`command`) and what that prints (`output`), on the stage;
  * - `release`: a release note, with the kind of change in mono over a title that names the version, then the date and version;
+ * - `patch`: a release note read like a diff, its changes in three list fields (`added`, `changed`, `fixed`);
  * - `example`: a hand-written example, labelled as static and with where it comes from before its text, undated;
  * - `list`: the collection's own address, every entry in one ruled, dated list.
  *
@@ -34,11 +35,11 @@ function moreCell(b: ContentBuilder, id: 'prev' | 'next', label: string): string
 }
 
 /** The previous and next entries every entry page ends with: two cells on one hairline, the next one at the end. */
-function more(b: ContentBuilder, inColumn = false): string {
+function more(b: ContentBuilder, inColumn = false, [before, after] = ['Previous', 'Next']): string {
   return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.xl'), ...(inColumn ? {} : { paddingInline: tok('container.gutter') }) } } }, [
     b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: column({ layout: 'grid', gridTemplate: '1fr 1fr', gridTemplateAreas: '"prev next"', columnGap: tok('space.lg'), borderBlockStart: tok('border.default') }), phone: { gridTemplate: '1fr', gridTemplateAreas: '"prev" "next"' } } }, [
-      moreCell(b, 'prev', 'Previous'),
-      moreCell(b, 'next', 'Next')
+      moreCell(b, 'prev', before),
+      moreCell(b, 'next', after)
     ])
   ]);
 }
@@ -197,6 +198,61 @@ export const RELEASE_LAYOUT = collectionLayout(
   ]
 );
 
+/** A release as a diff (for a tool its readers run from a terminal): the release before it as the line taken out, this
+ * one as the line put in, then every change behind its own sign in one gutter. What was added lies on the stage across
+ * the page, as added lines do in a diff; what changed and was fixed follows on the page's own ground. The lists are the
+ * collection's fields, so each line is a row of its own; the entry's text, if it has any, comes after them. */
+export const PATCH_LAYOUT = collectionLayout(
+  { id: 'patch', name: 'Release as a diff', description: 'A release note read like a diff: the release before it as the line taken out and this one, large, as the line put in; then each thing added (the Added field) behind a plus, on the stage across the page, and each thing changed or fixed (Changed, Fixed) behind a tilde, with the entry’s text and links to the newer and older releases after them.', tags: ['release', 'changelog', 'version', 'diff', 'developer'], target: 'entry' },
+  (b) => {
+    // Every sign stands in one column down the page, and every line starts from the one beside it.
+    const line = (id: string, tag: 'div' | 'li', sign: string, words: string, size: 'text.display' | 'text.h2' | 'text.h3', styles: Record<string, unknown> = {}) =>
+      b.el(id, tag, { name: 'Line', styles: { base: { layout: 'grid', gridTemplate: '5rem minmax(0, 1fr)', align: 'baseline', ...styles }, phone: { gridTemplate: '1.75rem minmax(0, 1fr)' } } }, [
+        b.text(`${id}-sign`, 'span', sign, { name: 'Sign', styles: { base: { textStyle: tok(size), fontFamily: tok('font.mono') }, phone: { textStyle: tok(size === 'text.display' ? 'text.h1' : 'text.lead'), fontFamily: tok('font.mono'), customCss: 'font-weight: 700' } } }),
+        words
+      ]);
+    const wide = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
+    const changes = (field: 'added' | 'changed' | 'fixed', heading: string, sign: string) => {
+      const list = { $entry: `field.${field}` };
+      const added = field === 'added';
+      const size = added ? 'text.h2' : 'text.h3';
+      const row = line(`${field}-line`, 'li', sign, b.text(`${field}-text`, 'p', { $item: 'text' }, { name: 'Change', styles: { base: { textStyle: tok(size), fontFamily: tok('font.mono'), maxWidth: added ? '32em' : '44em', customCss: 'font-weight: 400; overflow-wrap: anywhere; text-wrap: pretty' }, phone: { textStyle: tok('text.lead'), fontFamily: tok('font.mono'), customCss: 'font-weight: 400; overflow-wrap: anywhere' } } }), size);
+      (b.nodes as Record<string, GraphNode>)[`${field}-rows`] = { id: `${field}-rows`, kind: 'repeat', name: heading, list, children: [row] } as unknown as GraphNode;
+      return b.el(field, 'section', { name: heading, when: list, styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: added ? tok('space.2xl') : tok('space.xl'), ...(added ? { background: tok('color.stage'), color: tok('color.on-stage') } : {}) } } }, [
+        b.el(`${field}-column`, 'div', { name: 'Column', styles: { base: { ...wide, gap: tok('space.lg') } } }, [
+          b.text(`${field}-heading`, 'h2', heading, { name: 'Heading', styles: { base: { textStyle: tok('text.h4'), paddingInlineStart: '5rem' }, phone: { paddingInlineStart: '1.75rem' } } }),
+          b.el(`${field}-list`, 'ul', { name: 'Changes', styles: { base: { layout: 'stack', gap: tok('space.lg'), customCss: 'list-style: none; margin: 0; padding: 0' }, phone: { gap: tok('space.md') } } }, [`${field}-rows`])
+        ])
+      ]);
+    };
+    const older = { $entry: 'nextEntry' };
+    return [b.el('patch', 'article', { name: 'Release note' }, [
+      b.el('header', 'header', { name: 'Opening', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.2xl') } } }, [
+        b.el('header-column', 'div', { name: 'Column', styles: { base: { ...wide, gap: tok('space.md') } } }, [
+          b.el('older', 'div', { name: 'The release before', when: older, link: older, styles: { color: tok('color.muted'), minHeight: '44px' } }, [
+            line('older-line', 'div', '\u2212', b.text('older-title', 'p', { $entry: 'nextEntry.title' }, { name: 'Its title', styles: { base: { textStyle: tok('text.h3'), fontFamily: tok('font.mono'), customCss: 'font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px' }, phone: { textStyle: tok('text.body'), fontFamily: tok('font.mono'), customCss: 'text-decoration: line-through; text-decoration-thickness: 1px' } } }), 'text.h3')
+          ]),
+          line('title-line', 'div', '+', b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.display'), maxWidth: '20em', customCss: 'overflow-wrap: anywhere; text-wrap: balance' }, phone: { textStyle: tok('text.h1'), customCss: 'overflow-wrap: anywhere' } } }), 'text.display', { color: tok('color.text') }),
+          b.text('date', 'p', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' }, styles: { base: { textStyle: tok('text.small'), fontFamily: tok('font.mono'), color: tok('color.muted'), paddingInlineStart: '5rem' }, phone: { paddingInlineStart: '1.75rem' } } })
+        ])
+      ]),
+      changes('added', 'Added', '+'),
+      changes('changed', 'Changed', '~'),
+      changes('fixed', 'Fixed', '~'),
+      b.el('content', 'div', { name: 'Content', when: { $entry: 'body' }, styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.xl') } } }, [
+        b.el('column', 'div', { name: 'Column', styles: { base: wide } }, [
+          b.el('text-column', 'div', { name: 'Reading column', styles: { base: { maxWidth: tok('container.reading'), marginInlineStart: '5rem' }, phone: { marginInlineStart: '1.75rem' } } }, [body(b)])
+        ])
+      ]),
+      b.el('after', 'div', { name: 'After the notes', styles: { base: { paddingInline: tok('container.gutter') } } }, [
+        b.el('after-column', 'div', { name: 'Column', styles: { base: wide } }, [
+          b.el('after-text', 'div', { name: 'Beside the signs', styles: { base: { maxWidth: tok('container.reading'), marginInlineStart: '5rem' }, phone: { marginInlineStart: '0' } } }, [more(b, true, ['Newer', 'Older'])])
+        ])
+      ])
+    ])];
+  }
+);
+
 export const EXAMPLE_LAYOUT = collectionLayout(
   { id: 'example', name: 'Static example', description: 'A hand-written example: the title and lead large on the stage with the picture beside them, a visible note that it is a static example and where it comes from, then the example text in one reading column.', tags: ['example', 'sample', 'demo', 'output', 'walkthrough'], target: 'entry' },
   (b) => [
@@ -239,4 +295,4 @@ export const LIST_LAYOUT = collectionLayout(
   }
 );
 
-export const STATOR_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, DETAIL_LAYOUT, FEATURE_LAYOUT, GUIDE_LAYOUT, RELEASE_LAYOUT, EXAMPLE_LAYOUT, LIST_LAYOUT];
+export const STATOR_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, DETAIL_LAYOUT, FEATURE_LAYOUT, GUIDE_LAYOUT, RELEASE_LAYOUT, PATCH_LAYOUT, EXAMPLE_LAYOUT, LIST_LAYOUT];

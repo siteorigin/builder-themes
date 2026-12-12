@@ -73,5 +73,28 @@
 			"code": "example-cli list --assigned-to me",
 			"output": "Review the launch checklist   due friday\nWrite the release notes       due monday"
 		}
+	},
+	"prompt": {
+		"props": {
+			"title": "",
+			"language": "",
+			"code": "example-cli list --open",
+			"output": "task                     state\nReview launch checklist  open\nPublish notes            waiting"
+		},
+		"variants": {
+			"layout": "prompt"
+		}
+	},
+	"prompt-long": {
+		"props": {
+			"title": "",
+			"language": "",
+			"code": "example-cli inspect --project=long-project-name-long-project-name-long-project-name-long-project-name-long-project-name-long-project-name-long-project-name-long-project-name-release",
+			"output": "project   long-project-name-long-project-name-long-project-name-long-project-name-long-project-name-long-project-name-long-project-name-long-project-name-release",
+			"copyLabel": "Copy command"
+		},
+		"variants": {
+			"layout": "prompt"
+		}
 	}
 }
