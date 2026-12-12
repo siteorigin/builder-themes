@@ -1,6 +1,6 @@
 /**
- * Mara Linden: a fictional author's site. Home leads with the featured book and who wrote it, then the other books, an
- * excerpt, the biography, appearances and recent writing, and closes on a newsletter and contact. A book with no buy
+ * Mara Linden: a fictional author's site. Home leads with the featured book, an excerpt and the other books, then a
+ * piece from the journal as a picture, the next reading's date across the page, and the newsletter. A book with no buy
  * link shows no Buy button. The route plan is:
  *   /                    Home (page)
  *   /books/              Books (collection index);  /books/<slug>/  Book detail (entry)
@@ -32,7 +32,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
   {
     id: 'author',
     name: 'Mara Linden',
-    description: 'For a novelist or nonfiction author: Home leads with the new book, an excerpt and the backlist, then a biography, readings and the journal. Includes a books catalogue with a page for each book, an events list, a journal blog, About, Contact and a newsletter signup.',
+    description: 'For a novelist or nonfiction author: Home leads with the new book, an excerpt and the backlist, then a piece from the journal drawn across the page, the next reading and a newsletter signup. Includes a books catalogue with a page for each book, an events list, a journal blog, an About page and Contact.',
     siteTypes: ['personal', 'publication'],
     tags: ['author', 'writer', 'novelist', 'books', 'book launch', 'readings', 'events', 'literary'],
     // The author's own look: salmon paper, burgundy ink and open columns.
@@ -72,32 +72,30 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           ]
         }, { anchor: 'excerpt', variant: { tone: 'muted', layout: 'passage' } }),
         b.place('blog.posts', { collection: '@collection:books', heading: 'Also by Mara Linden', eyebrow: '', columns: '2', count: 3, skip: 1, hideWhenEmpty: true, showExcerpt: true, showDate: true, showAuthor: false }, { variant: { layout: 'grid', thumbnail: 'portrait' } }),
-        b.place('content.media', {
-          eyebrow: 'The author',
-          heading: 'About Mara',
-          image: sampleImage('portrait-mara', 'Portrait of Mara Linden'),
+        // A whole piece from the journal (author-data.ts), drawn: one coast made of the three places it names.
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'The harbour is invented',
+          headingLevel: 'h2',
+          lead: 'It borrows from three places I have loved: a breakwater, a slipway and a bench with a view of the bar. None of them is the harbour. All of them are in it.',
+          image: sampleImage('three-places', 'A coast made of three places: the end of a breakwater, a slipway with a red boat and a bench above the water'),
           caption: '',
-          credit: '',
-          body: ['Mara Linden writes novels and essays about out-of-the-way places and the people who keep them going. She lives near the sea and writes in the mornings, before the post arrives.'],
-          points: [],
-          linkLabel: 'More about Mara',
-          link: pageLink('about')
-        }, { variant: { layout: 'media-end' } }),
+          primaryLabel: '',
+          secondaryLabel: 'Read the journal',
+          secondaryLink: collectionLink('journal')
+        }, { variant: { layout: 'scene', tone: 'cover-3' }, overrides: { content: { base: { 'var:skyShare': 31 } }, figure: { base: { 'var:pictureFocus': 100 } } } }),
+        // The next date alone, as the Events collection has it; the action leads to the rest.
         b.place('content.schedule', {
-          eyebrow: 'Readings and talks',
-          heading: 'Appearances',
-          lead: 'Readings, talks and festivals, newest first.',
+          eyebrow: '',
+          heading: 'Come and hear the first chapters',
+          lead: '',
           items: [
-            // The Events collection's two entries, in its words (author-data.ts). A kit cannot link to one entry, so
-            // the section's action leads to the Events list, where each has its page.
-            { id: 'e1', day: '', date: '2027-02-18', time: '', title: 'An evening of readings', details: 'A reading from The Salt Ledger, then questions from the room.', place: 'The Reading Room', status: 'upcoming', linkLabel: '', link: { type: 'none', target: '' } },
-            { id: 'e2', day: '', date: '2026-06-02', time: '', title: 'A morning talk on writing small', details: 'A short talk on cutting a long draft down to a short book, and what goes first.', place: 'Harbour Library', status: 'past', linkLabel: '', link: { type: 'none', target: '' } }
+            { id: 'e1', day: '', date: '2027-02-18', time: '', title: 'An evening of readings', details: 'A reading from The Salt Ledger, then questions from the room.', place: 'The Reading Room', status: 'none', linkLabel: '', link: { type: 'none', target: '' } }
           ],
           actionLabel: 'All appearances',
           actionLink: collectionLink('events')
-        }),
-        b.place('blog.posts', { collection: '@collection:journal', heading: 'From the journal', eyebrow: '', count: 3, hideWhenEmpty: true }, { variant: { layout: 'rows', tone: 'muted' } }),
-        signupSection(b, { eyebrow: 'News', heading: 'New books and readings', lead: 'Occasional news of a new book or a reading: a few emails a year.', ...signup }, 'cover-2')
+        }, { variant: { layout: 'poster' }, overrides: { date: { base: { 'var:dateScale': 120 } } } }),
+        signupSection(b, { eyebrow: '', heading: 'A few emails a year', lead: 'News of a new book or a reading, and nothing in between.', ...signup }, 'cover-2', undefined, 'poster')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}.' }, (b) => [
         // The page is the back of a records office form, the paper her first book was written on.
@@ -108,12 +106,12 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           printed: [
             { id: 'f1', text: 'Notice of a missing record' },
             { id: 'f2', text: 'Name of vessel' },
+            { id: 'f8', text: 'Reason for delay' },
+            { id: 'f9', text: 'Received by' },
             { id: 'f3', text: 'Port' },
             { id: 'f4', text: 'Date last seen' },
             { id: 'f5', text: 'Shelf' },
-            { id: 'f6', text: 'Received by' },
-            { id: 'f8', text: 'Reason for delay' },
-            { id: 'f9', text: 'Remarks' },
+            { id: 'f6', text: 'Number of pages' },
             { id: 'f10', text: 'Do not write on the reverse' }
           ],
           image: sampleImage('portrait-mara', 'Portrait of Mara Linden'),

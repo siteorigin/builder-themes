@@ -135,7 +135,7 @@
 			"max": 14,
 			"titleField": "text",
 			"group": "Text",
-			"description": "Used by the Back of a printed form layout: what shows through the paper, reversed. The first line is the form’s title, the last its instruction at the foot, and each between them is the name of a box."
+			"description": "Used by the Back of a printed form layout: what shows through the paper, reversed. The first line is the form’s title and the last its instruction at the foot. Between them are the names of its boxes: the heading’s, the text’s, the picture’s, then any left empty."
 		},
 		"image": {
 			"type": "image",
@@ -368,36 +368,10 @@
 	"parts": {
 		"print": {
 			"nodeId": "print",
-			"label": "Print showing through",
+			"label": "Empty boxes",
 			"styleControls": [
 				"color"
-			],
-			"variables": {
-				"printStrength": {
-					"css": "--media-print",
-					"kind": "number",
-					"label": "Print strength",
-					"description": "In the Back of a printed form layout, how strongly the other side shows through the paper, as a percentage of the text’s colour.",
-					"min": 4,
-					"max": 30,
-					"step": 2,
-					"default": 14,
-					"presets": [
-						{
-							"value": 8,
-							"label": "Faint"
-						},
-						{
-							"value": 14,
-							"label": "Standard"
-						},
-						{
-							"value": 22,
-							"label": "Strong"
-						}
-					]
-				}
-			}
+			]
 		},
 		"root": {
 			"nodeId": "root",
@@ -494,6 +468,30 @@
 						{
 							"value": 9,
 							"label": "Largest"
+						}
+					]
+				},
+				"printStrength": {
+					"css": "--media-print",
+					"kind": "number",
+					"label": "Print strength",
+					"description": "In the Back of a printed form layout, how strongly the other side shows through the paper, as a percentage of the text’s colour.",
+					"min": 4,
+					"max": 30,
+					"step": 2,
+					"default": 14,
+					"presets": [
+						{
+							"value": 8,
+							"label": "Faint"
+						},
+						{
+							"value": 14,
+							"label": "Standard"
+						},
+						{
+							"value": 22,
+							"label": "Strong"
 						}
 					]
 				}

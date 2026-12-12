@@ -308,7 +308,29 @@
 				"align",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"variables": {
+				"skyShare": {
+					"css": "--hero-sky",
+					"kind": "number",
+					"label": "Words’ width in the sky",
+					"description": "In the layout with the picture across the page, how much of its width the lead takes beside the scene from desktop up, as a percentage: as wide as the picture’s sky is clear.",
+					"min": 16,
+					"max": 45,
+					"step": 1,
+					"default": 21,
+					"presets": [
+						{
+							"value": 21,
+							"label": "Narrow"
+						},
+						{
+							"value": 32,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",

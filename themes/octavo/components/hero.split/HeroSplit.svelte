@@ -55,6 +55,7 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		!hasPicture && 'hero--bare',
+		variant_layout === 'scene' && String(heading ?? '').length <= 14 && 'hero--brief',
 		so_o?.root,
 		className
 	]}
@@ -164,6 +165,7 @@
 		border-block-start: 1px solid currentColor;
 	}
 	.hero__content {
+		--hero-sky: 21;
 		display: grid;
 		justify-items: start;
 		align-content: start;
@@ -384,7 +386,8 @@
 			font-size: min(calc(var(--so-text-display-size) * 1.9), 9cqi);
 		}
 		.hero__lead:where(.hero--layout-scene .hero__lead) {
-			max-width: 21cqi;
+			/* Counted from the page's edge, where the sky starts, to wherever the words do. */
+			max-width: max(15rem, calc(var(--hero-sky) * 1cqi + var(--so-container-gutter) - max(var(--so-container-gutter), (100cqi - var(--so-container-content)) / 2)));
 			margin-block-start: var(--so-space-lg);
 		}
 		.hero__figure:where(.hero--layout-scene .hero__figure) {
@@ -401,26 +404,27 @@
 			font-size: var(--so-text-lead-size);
 		}
 	}
-	/* On a very wide page the words start further in than the sky is clear, so they stand beside the heading, over the roof. */
+	/* On a very wide page the words start further in than the sky is clear, so beside a heading of a word or two they stand over the
+	   scene instead. */
 	@container (min-width: 96rem) {
-		.hero__content:where(.hero--layout-scene .hero__content) {
+		.hero__content:where(.hero--brief .hero__content) {
 			grid-template-columns: auto minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 		}
-		.hero__heading:where(.hero--layout-scene .hero__heading) {
+		.hero__heading:where(.hero--brief .hero__heading) {
 			grid-column: 1;
 			grid-row: 1 / span 3;
 		}
-		.hero__eyebrow:where(.hero--layout-scene .hero__eyebrow),
-		.hero__lead:where(.hero--layout-scene .hero__lead),
-		.hero__actions:where(.hero--layout-scene .hero__actions) {
+		.hero__eyebrow:where(.hero--brief .hero__eyebrow),
+		.hero__lead:where(.hero--brief .hero__lead),
+		.hero__actions:where(.hero--brief .hero__actions) {
 			grid-column: 2;
 		}
-		.hero__lead:where(.hero--layout-scene .hero__lead) {
+		.hero__lead:where(.hero--brief .hero__lead) {
 			max-width: 34em;
 			margin-block-start: var(--so-space-xs);
 		}
-		.hero__actions:where(.hero--layout-scene .hero__actions) {
+		.hero__actions:where(.hero--brief .hero__actions) {
 			margin-block-start: var(--so-space-sm);
 		}
 	}

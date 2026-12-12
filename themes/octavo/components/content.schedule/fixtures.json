@@ -385,5 +385,37 @@
 				}
 			}
 		}
+	},
+	"poster": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One date to keep",
+			"lead": "",
+			"items": [
+				{
+					"id": "p1",
+					"day": "",
+					"date": "2027-09-30",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "All appearances",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/events"
+			}
+		},
+		"variants": {
+			"layout": "poster"
+		}
 	}
 }

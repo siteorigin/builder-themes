@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "A dated, ruled list: each row has a date block (month, day and year) or a time at its start, a title with its place and time, a status in words (Upcoming, Past, Sold out) and an optional link. Use it for an author's appearances, a publication's calendar or the programme of an event, with an optional action after the list.",
+	"description": "A dated, ruled list: each row has a date block (month, day and year) or a time at its start, a title with its place and time, a status in words (Upcoming, Past, Sold out) and an optional link. Use it for an author's appearances, a publication's calendar or the programme of an event, with an optional action after the list. In the poster layout a date is set as wide as the page with what happens that day under it: for the one date a page wants remembered.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -445,7 +445,33 @@
 			"label": "Date blocks",
 			"styleControls": [
 				"color"
-			]
+			],
+			"variables": {
+				"dateScale": {
+					"css": "--schedule-date",
+					"kind": "number",
+					"label": "Date size",
+					"description": "In the layout with the date across the page, how much of the page’s width the date takes, as a percentage. Narrow letters can go past 100 and still fit.",
+					"min": 40,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Medium"
+						},
+						{
+							"value": 80,
+							"label": "Large"
+						},
+						{
+							"value": 100,
+							"label": "Whole page"
+						}
+					]
+				}
+			}
 		},
 		"item": {
 			"nodeId": "item",
@@ -542,6 +568,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rows",
+			"options": {
+				"rows": {
+					"label": "A list of dates"
+				},
+				"poster": {
+					"label": "The date across the page"
 				}
 			}
 		}
