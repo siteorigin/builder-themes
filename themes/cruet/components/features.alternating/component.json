@@ -305,7 +305,33 @@
 				"paddingBlock",
 				"background",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"domeHeight": {
+					"css": "--overnight-dome",
+					"kind": "number",
+					"label": "Height of the dome",
+					"description": "How high the second row's dome rises out of the dark in the Overnight layout, in hundredths of its own height.",
+					"min": 60,
+					"max": 140,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 70,
+							"label": "Low"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 130,
+							"label": "High"
+						}
+					]
+				}
+			}
 		},
 		"container": {
 			"nodeId": "container",
@@ -465,6 +491,19 @@
 				},
 				"wide": {
 					"label": "Wide (3:2)"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Alternating rows"
+				},
+				"overnight": {
+					"label": "Overnight (evening, night, then the day)"
 				}
 			}
 		}

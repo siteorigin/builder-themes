@@ -320,5 +320,110 @@
 				}
 			}
 		}
+	},
+	"overnight-long": {
+		"props": {
+			"eyebrow": "How the bread is made",
+			"heading": "A sourdough loaf takes two whole days and one very quiet night",
+			"lead": "Nothing here is hurried.",
+			"items": [
+				{
+					"id": "a",
+					"eyebrow": "",
+					"title": "In the afternoon we weigh the flour and mix the dough",
+					"text": "Once the counter is quiet. Then we leave it alone.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"eyebrow": "",
+					"title": "Overnight, in the cold room at the back, it slowly rises",
+					"text": "The pastry is folded by hand, and that takes two days as well.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"eyebrow": "",
+					"title": "From six the oven fills",
+					"text": "Croissants first.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"eyebrow": "",
+					"title": "Then the door opens",
+					"text": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "overnight"
+		}
+	},
+	"overnight-one-row": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"eyebrow": "",
+					"title": "In the afternoon we mix the dough",
+					"text": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "overnight",
+			"tone": "muted"
+		}
 	}
 }

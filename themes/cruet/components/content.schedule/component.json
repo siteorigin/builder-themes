@@ -578,6 +578,9 @@
 				},
 				"poster": {
 					"label": "Poster"
+				},
+				"story": {
+					"label": "Told as a story"
 				}
 			}
 		}

@@ -259,34 +259,27 @@ export const CATERER_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Planning an event?', lead: 'Tell us the date and the numbers.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { layout: 'ruled' } })
       ]),
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How {siteName} takes an event from the first message to the clear-down.' }, (b) => [
+        // One plate across the join of two photographs, finished in the kitchen and laid in the garden; then the job told in four sentences.
         intro(b, {
-          eyebrow: '{pageTitle}',
-          heading: 'One person, from first call to last plate',
-          lead: 'Whoever answers your first message writes the menu, and is there to see it served. We prepare in our Harbour Quarter kitchen and finish the food where you are.',
-          image: sampleImage('prep-kitchen', 'Starters being plated on a stainless steel counter')
-        }, { tone: 'page', layout: 'split-start' }),
-        // The job as a running order: when, what happens, what you get from it.
+          eyebrow: '',
+          heading: 'One plate, two places',
+          lead: 'We prepare in our Harbour Quarter kitchen and finish the food where you are. Whoever answers your first message writes the menu, and is there to see it served.',
+          image: sampleImage('one-plate', 'One plate seen in two places: its left half being finished with herbs in the kitchen, its right half laid with a napkin on a garden table')
+        }, { tone: 'page', layout: 'picture' }),
         b.place('content.schedule', {
           eyebrow: '',
-          heading: 'The running order',
+          heading: '',
           lead: '',
-          items: RUNNING_ORDER,
+          items: [
+            { day: 'First', time: '', title: 'you write to us', details: 'with the date, the number of guests, where it is and what you have in mind. Say if anyone has allergies.', place: '' },
+            { day: 'In two working days', time: '', title: 'we reply', details: 'with a menu, the service, the staff and the price, and a deposit policy you can read first.', place: '' },
+            { day: 'Before the event', time: '', title: 'we talk', details: 'to confirm the numbers, dietary needs and timings, and offer a tasting for larger events.', place: '' },
+            { day: 'On the day', time: '', title: 'we come early,', details: 'dress the table and walk it with you before anyone sits down. We serve on time, and leave the room as we found it.', place: '' }
+          ],
           emptyText: '',
           actionLabel: 'Request a quote',
           actionLink: pageLink('quote')
-        }, { overrides: { title: { base: { textStyle: { token: 'text.h3' } } } } }),
-        b.place('content.media', {
-          eyebrow: '',
-          heading: 'Laid before the first guest arrives',
-          note: '',
-          body: ['We come early, dress the table and walk it with you before anyone sits down. If the room or the weather changes the plan, the person you have been writing to is there to change it.'],
-          points: [],
-          image: sampleImage('table-setting', 'Hands setting a plate and a folded napkin at the head of a long linen-covered table in a garden'),
-          actionLabel: '',
-          actionLink: { type: 'none', target: '' },
-          linkLabel: '',
-          link: { type: 'none', target: '' }
-        }, { variant: { layout: 'media-end', tone: 'inverse' } }),
+        }, { variant: { layout: 'story' } }),
         b.place('faq.list', { eyebrow: '', heading: 'Questions about the process', lead: 'Anything else, ask in the brief or email us: the same person answers.', items: faqs(['What do you need from me first?', 'The date, a guest number, the place and the kind of event. The more we know, the closer the first quote.'], ['When do I pay?', 'A deposit confirms the date, and the rest is due before the event. The details are in your quote.'], ['Can I change the numbers?', 'Yes, up to a deadline that is written in your quote.']) })
       ]),
       kitPage({ key: 'quote', title: 'Request a quote', route: '/quote/', description: 'Tell {siteName} about your event.', inMenu: false }, (b) => [

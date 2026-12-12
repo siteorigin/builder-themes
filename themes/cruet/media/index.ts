@@ -36,6 +36,7 @@ export const CRUET_MEDIA: PackMediaSource[] = [
   photo('oven-loaves', 'Loaves at the oven', 'Dark-crusted sourdough loaves and golden buns in front of a lit oven'),
   photo('croissant-tray', 'Croissants on a tray', 'Butter croissants on a dark baking tray, one broken open to show its layers'),
   // Caterer
+  photo('one-plate', 'One plate, two places', 'One plate seen in two places: its left half being finished with herbs in the kitchen, its right half laid with a napkin on a garden table'),
   photo('buffet', 'Buffet table', 'A long buffet of roasted vegetables, grain salads and flatbreads on wooden platters'),
   photo('canapes', 'Passed canapés', 'A slate tray of small tartlets and skewers being passed at an event'),
   photo('garden-table', 'Garden table', 'A long banquet table laid under trees with bread, vegetables and wildflowers'),

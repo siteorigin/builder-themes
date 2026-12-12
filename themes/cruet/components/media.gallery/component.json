@@ -373,7 +373,33 @@
 				"gridAutoRows",
 				"gridAutoColumns",
 				"gap"
-			]
+			],
+			"variables": {
+				"barWidth": {
+					"css": "--gallery-bar",
+					"kind": "number",
+					"label": "Window bar width",
+					"description": "How thick the bars between the panes are in the Window layout, in hundredths of their own width.",
+					"min": 50,
+					"max": 250,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Fine"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 200,
+							"label": "Heavy"
+						}
+					]
+				}
+			}
 		},
 		"leadCell": {
 			"nodeId": "leadCell",
@@ -451,6 +477,9 @@
 				},
 				"lead": {
 					"label": "Large first picture"
+				},
+				"window": {
+					"label": "Window (pictures as its panes)"
 				}
 			}
 		}

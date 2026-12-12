@@ -5,7 +5,8 @@
 	 * ("Your event", "About you"): the first field of a group is headed by a small label over a dotted hairline. An error
 	 * is words under its field and a doubled edge on it, never colour alone. The send button is the one primary action.
 	 * The other layouts ask in the way of one kind of business, with the same fields and behaviour: a reservation slip
-	 * whose questions are the cells of one ruled ticket, an order pad with each answer on a dotted line, an event brief
+	 * whose questions are the cells of one ruled ticket, a long table with a chair for each guest and the questions laid
+	 * on it as places, an order pad with each answer on a dotted line, an event brief
 	 * with its groups as headings in the rail and answers written on rules, and a poster with big edges and answers to
 	 * tick as tiles.
 	 *
@@ -112,13 +113,21 @@
 	 * as three. A brief opens on one question alone, the first, as its title line. Each field's share of the row, and
 	 * whether it opens the row.
 	 */
+	/** The long table: a chair for each guest the first question with a number allows, half of them along each side. */
+	const seatField = $derived(variant_layout === 'table' ? (fields ?? []).findIndex((field) => field?.type === 'number' && Number(field.maxNumber) >= 2 && Number(field.maxNumber) <= 24) : -1);
+	const seats = $derived(seatField < 0 ? 0 : Math.floor(Number(fields[seatField].maxNumber)));
+	// How many the visitor has said are coming. Until they say, every chair is there.
+	let guests = $state(0);
+	const counted = (event) => {
+		if (seats && event.target?.name === names[seatField]) guests = Math.floor(Number(event.target.value)) || 0;
+	};
 	const SHORT_TYPES = ['text', 'email', 'tel', 'number', 'date', 'time', 'select'];
 	const firstShown = $derived((fields ?? []).findIndex((field) => !isHidden(field)));
 	const shares = $derived.by(() => {
 		const out = (fields ?? []).map(() => '');
 		let run = [];
 		const close = () => {
-			const size = run.length % 3 === 0 && ['reservation', 'poster'].includes(variant_layout) ? 3 : 2;
+			const size = run.length % 3 === 0 && ['reservation', 'table', 'poster'].includes(variant_layout) ? 3 : 2;
 			run.forEach((at, n) => {
 				if (n < run.length - (run.length % size)) out[at] = (size === 3 ? 'third' : 'half') + (n % size === 0 ? ' opens' : '');
 			});
@@ -536,7 +545,17 @@
 			data-keep-draft
 			ondraftsendstate={(event) => (status = event.detail === 'sending' ? 'sending' : 'idle')}
 			onsubmit={submit}
+			oninput={counted}
 		>
+			{#if seats}
+				{#each [0, 1] as side (side)}
+					<div class={['so-form__chairs', `so-form__chairs--${side ? 'far' : 'near'}`]} aria-hidden="true">
+						{#each { length: side ? Math.floor(seats / 2) : Math.ceil(seats / 2) }, n}
+							<span class={['so-form__chair', guests > 0 && n * 2 + side >= guests && 'so-form__chair--free']}></span>
+						{/each}
+					</div>
+				{/each}
+			{/if}
 			{#if provider === 'netlify'}<input type="hidden" name="form-name" value={netlifyName} />{/if}
 			{#if provider === 'web3forms'}<input type="hidden" name="access_key" value={key} />{/if}
 			{#if nativeRedirect}<input type="hidden" name="redirect" value={nativeRedirect} />{/if}
@@ -714,6 +733,7 @@
 		text-wrap: balance;
 	}
 	.so-form__form {
+		--form-chair: 100;
 		container-type: inline-size;
 		display: grid;
 		grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1052,32 +1072,32 @@
 	 * The reservation slip: the words centred over one ruled ticket, each question a cell of it with its label inside,
 	 * so the day, the time and the party read across in one line as they are said on the phone.
 	 */
-	:where(.so-form--layout-reservation) .so-form__inner {
+	:where(.so-form--layout-reservation, .so-form--layout-table) .so-form__inner {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: none;
 		max-inline-size: calc(62rem + 2 * var(--so-container-gutter));
 	}
-	:where(.so-form--layout-reservation) :is(.so-form__intro, .so-form__form, .so-form__messages) {
+	:where(.so-form--layout-reservation, .so-form--layout-table) :is(.so-form__intro, .so-form__form, .so-form__messages) {
 		grid-column: 1 / -1;
 		grid-row: auto;
 	}
-	:where(.so-form--layout-reservation) .so-form__intro {
+	:where(.so-form--layout-reservation, .so-form--layout-table) .so-form__intro {
 		justify-items: center;
 		text-align: center;
 	}
-	:where(.so-form--layout-reservation) .so-form__form {
+	:where(.so-form--layout-reservation, .so-form--layout-table) .so-form__form {
 		gap: 1px;
 		margin-block-start: var(--so-space-xl);
 		padding-block-start: 0;
 		border-block-start: 0;
 	}
-	:where(.so-form--layout-reservation) .so-form__group {
+	:where(.so-form--layout-reservation, .so-form--layout-table) .so-form__group {
 		margin: 0;
 		padding-block: var(--so-space-lg) var(--so-space-sm);
 		border-block-start: 0;
 		text-align: center;
 	}
-	:where(.so-form--layout-reservation) .so-form__field {
+	:where(.so-form--layout-reservation, .so-form--layout-table) .so-form__field {
 		gap: 0;
 		align-content: start;
 		align-self: stretch;
@@ -1085,13 +1105,13 @@
 		box-shadow: 0 0 0 1px var(--form-edge);
 		background-color: var(--form-field);
 	}
-	:where(.so-form--layout-reservation .so-form__field) > .so-form__label {
+	:where(:is(.so-form--layout-reservation, .so-form--layout-table) .so-form__field) > .so-form__label {
 		padding: var(--so-space-sm) var(--so-space-md) 0;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--form-quiet);
 	}
-	:where(.so-form--layout-reservation) .so-form__control {
+	:where(.so-form--layout-reservation, .so-form--layout-table) .so-form__control {
 		min-block-size: 52px;
 		padding-block: var(--so-space-2xs) var(--so-space-sm);
 		border-color: transparent;
@@ -1101,26 +1121,138 @@
 		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
 		outline-offset: -4px;
 	}
-	:where(.so-form--layout-reservation) textarea.so-form__control {
+	:where(.so-form--layout-reservation, .so-form--layout-table) textarea.so-form__control {
 		min-block-size: 5rem;
 		font: inherit;
 	}
-	:where(.so-form--layout-reservation .so-form__field) > :is(.so-form__hint, .so-form__error) {
+	:where(:is(.so-form--layout-reservation, .so-form--layout-table) .so-form__field) > :is(.so-form__hint, .so-form__error) {
 		padding: 0 var(--so-space-md) var(--so-space-sm);
 	}
-	:where(.so-form--layout-reservation) .so-form__choices {
+	:where(.so-form--layout-reservation, .so-form--layout-table) .so-form__choices {
 		padding-inline: var(--so-space-md);
 	}
-	:where(.so-form--layout-reservation) .so-form__actions {
+	:where(.so-form--layout-reservation, .so-form--layout-table) .so-form__actions {
 		justify-items: center;
 		margin-block-start: var(--so-space-lg);
 	}
-	:where(.so-form--layout-reservation) .so-form__messages {
+	:where(.so-form--layout-reservation, .so-form--layout-table) .so-form__messages {
 		justify-items: center;
 		text-align: center;
 	}
-	.so-form__control:where(.so-form--layout-reservation *):where([aria-invalid='true']) {
+	.so-form__control:where(:is(.so-form--layout-reservation, .so-form--layout-table) *):where([aria-invalid='true']) {
 		border-color: var(--form-error);
+	}
+
+	/*
+	 * The long table: the form is the tabletop, dark wood, its questions laid on it like places, and a chair for every
+	 * guest it seats along its two sides: down the sides of a phone, above and below on a wide screen. As the number of
+	 * guests is written the chairs nobody needs are drawn empty.
+	 */
+	:where(.so-form--layout-table) .so-form__form {
+		--chair: calc(1.35rem * var(--form-chair) / 100);
+		position: relative;
+		gap: var(--so-space-xs);
+		margin: var(--so-space-xl) calc(var(--chair) * 0.75) 0;
+		padding: var(--so-space-sm) var(--so-space-sm) var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		--so-surface-ink: var(--so-color-accent);
+		--so-surface-ink-text: var(--so-color-on-accent, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
+	}
+	:where(.so-form--layout-table) .so-form__group {
+		padding-block: var(--so-space-md) var(--so-space-2xs);
+		color: var(--so-color-accent);
+	}
+	:where(.so-form--layout-table) .so-form__field {
+		border-radius: var(--so-radius-sm);
+		box-shadow: none;
+		color: var(--form-ink);
+	}
+	:where(.so-form--layout-table) .so-form__actions {
+		margin-block-start: var(--so-space-md);
+	}
+	.so-form__send:where(.so-form--layout-table *):where(:disabled) {
+		border-color: color-mix(in srgb, currentColor 45%, transparent);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+	}
+	:where(.so-form--layout-table .so-form__form) > :global(.so-form__privacy) {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 85%, var(--so-color-inverse));
+		text-align: center;
+	}
+	:where(.so-form--layout-table) textarea.so-form__control {
+		block-size: 5rem;
+	}
+	.so-form__chairs {
+		position: absolute;
+		/* Measured from the tabletop itself, not from a column of its grid. */
+		grid-column: auto;
+		inset-block: var(--so-space-2xl);
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		inline-size: var(--chair);
+		pointer-events: none;
+	}
+	.so-form__chairs--near {
+		inset-inline-end: calc(100% + 3px);
+	}
+	.so-form__chairs--far {
+		inset-inline-start: calc(100% + 3px);
+	}
+	/* A chair seen from above: the seat against the table, its back rounded away from it. */
+	.so-form__chair {
+		box-sizing: border-box;
+		inline-size: var(--chair);
+		block-size: calc(var(--chair) * 2.1);
+		border: 2px solid var(--form-label);
+		border-start-start-radius: 50% 35%;
+		border-end-start-radius: 50% 35%;
+		background-color: var(--form-label);
+		transition: background-color 0.25s;
+	}
+	.so-form__chair:where(.so-form__chairs--far *) {
+		border-radius: 0;
+		border-start-end-radius: 50% 35%;
+		border-end-end-radius: 50% 35%;
+	}
+	.so-form__chair--free {
+		background-color: transparent;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.so-form__chair {
+			transition: none;
+		}
+	}
+	@media (min-width: 768px) {
+		:where(.so-form--layout-table) .so-form__form {
+			--chair: calc(2.4rem * var(--form-chair) / 100);
+			margin: calc(var(--so-space-xl) + var(--chair)) 0 calc(var(--chair) + var(--so-space-sm));
+			padding: var(--so-space-md) var(--so-space-md) var(--so-space-lg);
+		}
+		.so-form__chairs {
+			inset-block: auto;
+			inset-inline: var(--so-space-2xl);
+			flex-direction: row;
+			justify-content: space-around;
+			inline-size: auto;
+		}
+		.so-form__chairs--near {
+			inset-block-end: calc(100% + 4px);
+		}
+		.so-form__chairs--far {
+			inset-block-start: calc(100% + 4px);
+		}
+		.so-form__chair {
+			inline-size: calc(var(--chair) * 2);
+			block-size: var(--chair);
+			border-radius: 35% 35% 0 0 / 60% 60% 0 0;
+		}
+		.so-form__chair:where(.so-form__chairs--far *) {
+			border-radius: 0 0 35% 35% / 0 0 60% 60%;
+		}
 	}
 
 	/*

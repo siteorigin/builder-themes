@@ -722,5 +722,56 @@
 				}
 			}
 		}
+	},
+	"window-long-captions": {
+		"props": {
+			"eyebrow": "The room",
+			"heading": "One window, at two very different times of the day",
+			"images": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:cafe-interior",
+						"alt": "A small café with window seating and a long counter"
+					},
+					"caption": "By day: a long weekend lunch beside the window, from noon until three",
+					"action": "none"
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "After dark",
+					"action": "none"
+				}
+			]
+		},
+		"variants": {
+			"layout": "window"
+		}
+	},
+	"window-one-pane": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One pane",
+			"lead": "",
+			"images": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:cafe-interior",
+						"alt": "A small café with window seating and a long counter"
+					},
+					"caption": "By day: a long weekend lunch beside the window, from noon until three",
+					"action": "none"
+				}
+			]
+		},
+		"variants": {
+			"layout": "window",
+			"tone": "muted"
+		}
 	}
 }

@@ -4,6 +4,10 @@
 	 * on a paper mat on the other, a dotted rule between rows. The picture comes first in the source so a phone shows
 	 * it above its copy; each row's side puts it at the start or the end from tablet up. A row without a picture has no
 	 * empty frame on the site: its numeral and title stand beside its text instead, as a ruled step.
+	 *
+	 * The `overnight` layout tells the rows as an evening, a night and the day after. The heading and the first row's
+	 * picture stand on the opening's ground; its words are read in the dark; the second row is a dome of dough coming up
+	 * out of that dark; and from there down the page is light, each later row a wide picture with its words under it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -17,6 +21,7 @@
 		items,
 		variant_tone = 'default',
 		variant_shape = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_editing,
@@ -33,6 +38,7 @@
 		const level = Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2);
 		return `h${has(heading) ? Math.min(level + 1, 6) : level}`;
 	});
+	const overnight = $derived(variant_layout === 'overnight');
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -40,6 +46,41 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+{#if overnight}
+<section
+	class={['alternating', 'overnight', 'so-section', `overnight--tone-${variant_tone}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	{#if hasIntro}
+		<div class={['overnight__opening', so_o?.intro]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="alternating__eyebrow">{eyebrow}</p>{/if}
+			{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['overnight__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['overnight__lead', so_o?.lead]}>{lead}</p>{/if}
+		</div>
+	{/if}
+	{#if has(items)}
+		<ul class={['alternating__rows', 'overnight__rows', so_o?.rows]}>
+			{#each items as item, i (item.id)}
+				<li class={['alternating__row', 'overnight__row', i === 0 ? 'overnight__row--evening' : i === 1 ? 'overnight__row--night' : 'overnight__row--day', so_o?.row, so_oi?.[item.id]?.row]}>
+					{#if has(item.image) || so_editing}
+						<div class={['alternating__photo', so_o?.rowFrame, so_oi?.[item.id]?.rowFrame]}>
+							<SoImage image={item.image} eager={i === 0} sizes="100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+						</div>
+					{/if}
+					<div class={['overnight__words', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
+						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
+						{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
+						{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
+						{#if has(item.linkLabel)}
+							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
+						{/if}
+					</div>
+				</li>
+			{/each}
+		</ul>
+	{/if}
+</section>
+{:else}
 <section
 	class={['alternating', 'so-section', `alternating--tone-${variant_tone}`, `alternating--shape-${variant_shape}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -89,6 +130,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.alternating--tone-default) {
@@ -104,6 +146,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.alternating {
+		--overnight-dome: 100;
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
@@ -322,6 +365,175 @@
 			grid-column: 2;
 			grid-row: 4;
 			justify-self: start;
+		}
+	}
+
+	/*
+	 * Overnight: the opening's ground, the dark, and the dough coming up out of it. The dome is in the page's own ground,
+	 * so the morning it rises into is the rest of the page.
+	 */
+	.overnight {
+		--overnight-day: var(--so-color-background);
+		padding-block: 0 var(--so-space-section);
+		background-color: var(--overnight-day);
+		color: var(--so-color-text);
+		text-align: center;
+	}
+	:where(.overnight--tone-muted) {
+		--overnight-day: var(--so-color-surface-alt);
+	}
+	.overnight__opening {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: clamp(var(--so-space-lg), 4vw, var(--so-space-2xl)) var(--so-container-gutter);
+		background-color: var(--so-color-opening, var(--so-color-background));
+		color: var(--so-color-on-opening, var(--so-color-text));
+		container-type: inline-size;
+	}
+	.overnight__heading {
+		max-inline-size: 11em;
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 1.25);
+		line-height: 0.98;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+		overflow-wrap: break-word;
+	}
+	.overnight__lead {
+		max-inline-size: 30em;
+		margin-block-start: var(--so-space-md);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		text-wrap: balance;
+	}
+	.overnight__row {
+		flex-flow: column nowrap;
+		align-items: stretch;
+		gap: 0;
+		padding-block: 0;
+		border: 0;
+	}
+	.overnight__words {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		inline-size: 100%;
+		max-inline-size: calc(34rem + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	:where(.overnight__words) .alternating__title {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-wrap: balance;
+	}
+	:where(.overnight__words) .alternating__text {
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		color: inherit;
+		text-wrap: balance;
+	}
+	:where(.overnight__words) .alternating__row-eyebrow {
+		order: -1;
+		color: inherit;
+	}
+	:where(.overnight__words) > :global(.alternating__link) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 2.75rem;
+		margin-block-start: var(--so-space-sm);
+	}
+	:where(.alternating__photo) :global(.alternating__picture) {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		object-fit: cover;
+	}
+	:where(.overnight__row--evening .alternating__photo) :global(.alternating__picture) {
+		aspect-ratio: 16 / 10;
+		object-position: 50% 62%;
+	}
+	/* The dark: the evening's words, then nothing but a thin moon while the dough is left alone. */
+	.overnight__row--evening {
+		padding-block-end: var(--so-space-3xl);
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	.overnight__row--evening::after {
+		content: '';
+		align-self: center;
+		inline-size: 2.5rem;
+		block-size: 2.5rem;
+		margin-block-start: var(--so-space-2xl);
+		border-radius: 50%;
+		box-shadow: 0.7rem 0.3rem 0 0 var(--so-color-accent);
+		translate: -0.35rem;
+		rotate: -20deg;
+	}
+	:where(.overnight__row--evening) .overnight__words {
+		padding-block-start: var(--so-space-2xl);
+	}
+	/* The dough: a dome in the page's ground, standing on it. */
+	.overnight__row--night {
+		background-color: var(--so-color-inverse);
+	}
+	.overnight__row--night::before {
+		content: '';
+		display: block;
+		flex: none;
+		inline-size: min(100%, 74rem);
+		block-size: calc(clamp(7rem, 21vw, 18rem) * var(--overnight-dome) / 100);
+		margin-inline: auto;
+		margin-block-end: -1px;
+		border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+		background-color: var(--overnight-day);
+	}
+	:where(.overnight__row--night) .overnight__words {
+		position: relative;
+		max-inline-size: none;
+		margin-block-start: calc(clamp(3rem, 12vw, 11rem) * -1 * var(--overnight-dome) / 100);
+		padding-block-end: var(--so-space-2xl);
+		background: linear-gradient(var(--overnight-day), var(--overnight-day)) no-repeat 0 100% / 100% calc(100% - clamp(3rem, 12vw, 11rem) * var(--overnight-dome) / 100);
+	}
+	:where(.overnight__row--night) :is(.alternating__text, .alternating__title) {
+		max-inline-size: 34rem;
+	}
+	/* A pixel under the dough, so no seam of the dark shows between them. */
+	.overnight__row--day {
+		margin-block-start: -1px;
+		background-color: var(--overnight-day);
+	}
+	.overnight__row--day:where(.overnight__row--day + *) {
+		padding-block-start: var(--so-space-2xl);
+	}
+	:where(.overnight__row--day, .overnight__row--night) .alternating__photo {
+		inline-size: 100%;
+		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		margin-block-end: var(--so-space-lg);
+		padding-inline: var(--so-container-gutter);
+	}
+	:where(.overnight__row--night) .alternating__photo {
+		order: 1;
+		padding-block-end: var(--so-space-lg);
+		background-color: var(--overnight-day);
+	}
+	:where(:is(.overnight__row--day, .overnight__row--night) .alternating__photo) :global(.alternating__picture) {
+		aspect-ratio: 4 / 3;
+		border-radius: var(--so-radius-sm);
+	}
+	@media (min-width: 768px) {
+		:where(.overnight__row--evening .alternating__photo) :global(.alternating__picture) {
+			aspect-ratio: auto;
+			block-size: clamp(20rem, 34vw, 34rem);
+		}
+		:where(:is(.overnight__row--day, .overnight__row--night) .alternating__photo) :global(.alternating__picture) {
+			aspect-ratio: 2 / 1;
 		}
 	}
 </style>

@@ -550,7 +550,33 @@
 				"columnGap",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"variables": {
+				"chairSize": {
+					"css": "--form-chair",
+					"kind": "number",
+					"label": "Chair size",
+					"description": "How large the chairs along the Long table layout are, in hundredths of their own size.",
+					"min": 60,
+					"max": 140,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 130,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"label": {
 			"nodeId": "label",
@@ -652,6 +678,9 @@
 				},
 				"poster": {
 					"label": "Poster"
+				},
+				"table": {
+					"label": "Long table (a chair for each guest)"
 				}
 			}
 		}

@@ -4,6 +4,9 @@
 	 * with its caption set beneath it in the mat's lower margin. Three columns, then two, then one. No hover zoom: a
 	 * picture that does something (opens, links) only darkens its mat's edge.
 	 *
+	 * The window sets the pictures as panes of one window, two to a row between dark bars, each caption on the bar under
+	 * its pane and a sill along the foot: one view at two times of day.
+	 *
 	 * What a click on a picture does is the runtime Action's: open it full size in the page's image viewer (one viewer
 	 * for the whole gallery, stepping from picture to picture, which loads the full-size file only then, so the list
 	 * shows a smaller copy), follow its link, or nothing. With the Settle in entrance each picture is marked for the
@@ -165,6 +168,7 @@
 
 	/* One ratio, three columns on a desktop, two on a tablet (three for a set of three) and one on a phone. */
 	.gallery__grid {
+		--gallery-bar: 100;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl) var(--so-space-lg);
@@ -332,6 +336,94 @@
 			aspect-ratio: auto;
 			block-size: 0;
 			min-block-size: 100%;
+		}
+	}
+
+	/*
+	 * The window: the pictures are its panes, the same size, between bars in the dark ground, with a sill in the brand's
+	 * colour standing out past it. The words are centred over it.
+	 */
+	:where(.gallery--layout-window) .gallery__inner {
+		gap: var(--so-space-xl);
+	}
+	:where(.gallery--layout-window) .gallery__intro {
+		align-items: center;
+		text-align: center;
+	}
+	:where(.gallery--layout-window) .gallery__heading {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		max-inline-size: 15em;
+		text-wrap: balance;
+	}
+	:where(.gallery--layout-window:not(.gallery--text)) .gallery__grid {
+		--window-bar: calc(clamp(0.5rem, 1.1vw, 0.9rem) * var(--gallery-bar) / 100);
+		position: relative;
+		inline-size: 100%;
+		max-inline-size: 66rem;
+		margin-inline: auto;
+		margin-block-end: clamp(1rem, 2.2vw, 1.75rem);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--window-bar);
+		padding: var(--window-bar);
+		background-color: var(--so-color-inverse);
+	}
+	:where(.gallery--layout-window:not(.gallery--text)) .gallery__grid:where(:has(> :only-child)) {
+		grid-template-columns: minmax(0, 1fr);
+		max-inline-size: 36rem;
+	}
+	:where(.gallery--layout-window:not(.gallery--text)) .gallery__grid::after {
+		content: '';
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline: calc(var(--so-container-gutter) * -0.5);
+		block-size: clamp(1rem, 2.2vw, 1.75rem);
+		background-color: var(--so-color-brand);
+	}
+	:where(.gallery--layout-window:not(.gallery--text)) .gallery__figure {
+		--mat-paper: transparent;
+		position: relative;
+		grid-template-rows: auto 1fr;
+		gap: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+	}
+	:where(.gallery--layout-window:not(.gallery--text) .gallery__figure) :global(.gallery__image) {
+		aspect-ratio: 4 / 7;
+	}
+	/* The bar across each pane, at a third of its height: the pane's own light stands over it. */
+	:where(.gallery--layout-window:not(.gallery--text)) .gallery__figure::before {
+		content: '';
+		position: absolute;
+		z-index: 1;
+		inset-inline: 0;
+		inset-block-start: 24%;
+		block-size: calc(var(--window-bar) * 0.75);
+		background-color: var(--so-color-inverse);
+		pointer-events: none;
+	}
+	:where(.gallery--layout-window:not(.gallery--text)) .gallery__caption {
+		padding: var(--so-space-xs) var(--so-space-2xs) 0;
+		color: var(--so-color-on-inverse);
+		text-align: center;
+		text-wrap: balance;
+	}
+	:where(.gallery--layout-window:not(.gallery--text)) .gallery__card {
+		min-block-size: 100%;
+		border-radius: 0;
+		color: var(--so-color-text);
+	}
+	@media (min-width: 768px) {
+		:where(.gallery--layout-window:not(.gallery--text) .gallery__figure) :global(.gallery__image) {
+			aspect-ratio: 5 / 6;
+		}
+		:where(.gallery--layout-window:not(.gallery--text)) .gallery__caption {
+			font-size: var(--so-text-lead-size);
+			line-height: var(--so-text-lead-line-height);
 		}
 	}
 

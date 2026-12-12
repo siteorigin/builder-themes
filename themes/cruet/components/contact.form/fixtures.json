@@ -1219,5 +1219,77 @@
 		"variants": {
 			"layout": "order"
 		}
+	},
+	"table-twelve": {
+		"props": {
+			"heading": "Your own table, our kitchen, and an evening with nobody else in the room",
+			"fields": [
+				{
+					"id": "a",
+					"label": "Date you have in mind",
+					"name": "",
+					"type": "date",
+					"required": false,
+					"placeholder": "",
+					"group": "Your table",
+					"hint": "Two weeks is comfortable. Ask if yours is sooner."
+				},
+				{
+					"id": "b",
+					"label": "Number of guests",
+					"name": "",
+					"type": "number",
+					"required": false,
+					"placeholder": "",
+					"minNumber": "2",
+					"maxNumber": "12"
+				},
+				{
+					"id": "c",
+					"label": "Anything else",
+					"name": "",
+					"type": "textarea",
+					"required": false,
+					"placeholder": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "table",
+			"tone": "muted"
+		}
+	},
+	"table-no-count": {
+		"props": {
+			"fields": [
+				{
+					"id": "a",
+					"label": "Your name",
+					"name": "",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "b",
+					"label": "Email",
+					"name": "",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "c",
+					"label": "What you have in mind",
+					"name": "",
+					"type": "textarea",
+					"required": false,
+					"placeholder": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "table"
+		}
 	}
 }

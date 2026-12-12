@@ -1220,5 +1220,33 @@
 				}
 			}
 		}
+	},
+	"story-no-days": {
+		"props": {
+			"eyebrow": "The job",
+			"heading": "From first call to last plate",
+			"items": [
+				{
+					"id": "a",
+					"day": "",
+					"time": "",
+					"title": "You write to us",
+					"details": "with the date, the number of guests and what you have in mind.",
+					"place": ""
+				},
+				{
+					"id": "b",
+					"day": "On the day",
+					"time": "from 9:00",
+					"title": "we set up,",
+					"details": "lay the tables and open the bar.",
+					"place": "Harbour Quarter"
+				}
+			]
+		},
+		"variants": {
+			"layout": "story",
+			"tone": "inverse"
+		}
 	}
 }

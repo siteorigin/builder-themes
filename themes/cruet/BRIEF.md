@@ -94,7 +94,7 @@ owner has not supplied.
   heading stacked against a tall dish with the dish's name and price under it, and its `serving` layout runs a tall
   picture to the window's edge with the links as large menu lines beside the words. Its `banquet` layout lays one table across the
   whole opening, seen from above, dishes coming in from every edge and the words on the bare cloth in the middle. Its `tablecloth` layout sets the words on
-  the bare part of one wide picture that fades into the page's ground (Gather Catering's lunch on linen). `hero.screenshot` is a wide picture under
+  the bare part of one wide picture that fades into the page's ground. `hero.screenshot` is a wide picture under
   a centred masthead, or above its words with the `picture-first` layout; `hero.centered` is the name and the day's offer
   between rules. The first two take `facts`, which draw the service strip and move the actions into it. Without a
   picture a hero keeps no empty side.
@@ -110,10 +110,12 @@ owner has not supplied.
   beside them); story sections, which without one become a spread (heading and text at the start, the note, points and
   actions beside them across a dotted vertical) or one reading column; `content.media`'s `rail` layout sets a short
   passage without a picture with its heading in a rail and the text and link beside it; numbered process steps joined
-  by a dotted line.
+  by a dotted line. `features.alternating`'s `overnight` layout tells a loaf by its light: the evening in the dark under a thin
+  moon, the dough a pale dome coming up out of it, and the day's pictures on the light ground it rises into.
 - **gallery**: pictures on paper mats with italic captions; with no pictures at all the section is left off the
   site (its heading stays when it is the page's title), and in a pictured set, an entry without a picture is a paper panel with its caption over a
   printer's ornament. An entry without a picture opens nothing; a gallery with nothing in it draws nothing.
+  Its `window` layout sets two pictures as the panes of one window over a sill: Juniper's room by day and after dark.
 - **collections**: a type of event shows its picture in the shape of what reaches the guest's hands (a platter, a lunch box, a
   beaded tray, a rimmed plate), chosen by the entry's own field; the index lays the four on one cloth. A bakery's notes are
   painted on one pavement board, each with its news written out, so nothing has to be opened to be read.
@@ -132,11 +134,12 @@ owner has not supplied.
   rule, then one line of the timetable per day (day, time, stop, street), with an optional tall picture beside it and
   the note and actions in the strip; on a phone each day keeps its time on its line, the stop and street under them. Its
   `poster` layout is the week as a street poster: giant days and hours, the street at a second level. All follow the
-  component's own width.
+  component's own width. Its `story` layout tells the stages as large running sentences, each opening in italic.
 - **faq**: question list on dotted hairlines in a heading rail, under one ink hairline (the double rule is for key
   heads only).
 - **contact**: a plain list of ways to reach us (address, phone, hours) and a grouped form that asks in each business's way: a ruled
-  reservation slip, a bakery's order pad, an event brief in parts or a poster with answers to tick as tiles. The line that
+  reservation slip, a bakery's order pad, an event brief in parts or a poster with answers to tick as tiles. A private room's enquiry is its long table, a chair for each
+  guest, those nobody needs drawn empty once the number is written. The line that
   says a form is not connected yet is small print by its button. `media.map` is the address on a nameplate in the service
   colour until a visitor asks for the map.
 - **cta**: an invitation with one action: a panel with a keyline (Juniper Table, Morning Crumb), no panel under the
@@ -232,8 +235,8 @@ one-way overlap contract still win where they conflict.
 - `intro.page`: `facts` (label, value, link) and an `image`; eight layouts and a `page` tone.
 - `content.media`: a `rail` layout. `cta.banner`: `ruled` and `band` layouts.
 - `content.schedule`: per-stop `actionLabel` and `actionLink`; `emptyText` with its own `emptyActionLabel` and
-  `emptyActionLink`; layouts `default`, `masthead` (the week as a page's opening) and `poster`, and a `brand` tone.
-- `contact.form`: a per-field `group` heading; layouts `reservation`, `order`, `brief` and `poster`.
+  `emptyActionLink`; layouts `default`, `masthead` (the week as a page's opening), `poster` and `story`, and a `brand` tone.
+- `contact.form`: a per-field `group` heading; layouts `reservation`, `order`, `brief`, `poster` and `table`.
 - `shell.footer`: layouts `centered`, `letter` and `poster`, and a `brand` tone.
 - `content.media`: a `note` property. `content.steps`: no icon. `logos.strip`: no ticker.
 - `hero.screenshot`: layouts `centered` and `split`. `layout.section`: a `menu` width.

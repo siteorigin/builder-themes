@@ -147,23 +147,19 @@ export const CAFE_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Order a loaf or a cake', lead: 'Two days of notice for loaves and boxes, a week for a celebration cake.', primaryLabel: 'Order ahead', primaryLink: pageLink('orders'), secondaryLabel: 'Read the seasonal notes', secondaryLink: collectionLink('notes') }, muted)
       ]),
       kitPage({ key: 'our-story', title: 'Our story', route: '/our-story/', description: 'How {siteName} bakes and why.' }, (b) => [
-        intro(b, {
-          heading: 'Slow dough, short list',
-          lead: 'A bakery that wanted to be the one on the corner: a long room, a big oven and a counter at the front.',
-          image: sampleImage('oven-loaves', 'Dark-crusted sourdough loaves and golden buns in front of a lit oven')
-        }, { layout: 'centered' }),
-        // The bakery's day, told by the clock, a picture to each part of it.
+        // A loaf told by the light: mixed in the afternoon, left alone in the dark, and out of the oven by morning.
         b.place('features.alternating', {
           eyebrow: '',
           heading: 'A loaf takes two days',
+          headingLevel: 'h1',
           lead: '',
           items: [
-            { eyebrow: 'The afternoon before', title: 'The dough is mixed and left alone', text: 'We mix the sourdough once the counter is quiet and let it rise overnight. The pastry is folded by hand, and that takes two days.', image: sampleImage('dough-hands', 'Hands shaping dough on a floured wooden bench'), side: 'start', linkLabel: '', link: { type: 'none', target: '' } },
-            { eyebrow: 'From 6 am', title: 'The oven fills', text: 'Croissants first, then the buns at weekends, then the loaves, so the cabinet is full when the door opens.', image: sampleImage('croissant-tray', 'Butter croissants on a dark baking tray, one broken open'), side: 'end', linkLabel: '', link: { type: 'none', target: '' } },
-            { eyebrow: 'Until we close', title: 'Coffee, and a little lunch', text: 'Eight seats, a long counter and coffee from a small roaster nearby. When the bread is gone, it is gone until morning.', image: sampleImage('cafe-interior', 'A small café with window seating and a long counter'), side: 'start', linkLabel: 'See the menu', link: pageLink('menu') }
+            { eyebrow: '', title: 'In the afternoon we mix the dough', text: 'Once the counter is quiet. Then we leave it alone.', image: sampleImage('dough-hands', 'Hands shaping dough on a floured wooden bench'), side: 'start', linkLabel: '', link: { type: 'none', target: '' } },
+            { eyebrow: '', title: 'Overnight it rises', text: 'The pastry is folded by hand, and that takes two days as well.', image: { assetId: null, alt: '' }, side: 'start', linkLabel: '', link: { type: 'none', target: '' } },
+            { eyebrow: '', title: 'From six the oven fills', text: 'Croissants first, then the buns at weekends, then the loaves, so the cabinet is full when the door opens.', image: sampleImage('oven-loaves', 'Dark-crusted sourdough loaves and golden buns in front of a lit oven'), side: 'start', linkLabel: '', link: { type: 'none', target: '' } },
+            { eyebrow: '', title: 'When the bread is gone, it is gone until morning', text: 'Until then there is coffee from a small roaster nearby, a little lunch, eight seats and a long counter. Open Tuesday to Sunday: from 7\u00a0am on weekdays, 8\u00a0am at the weekend.', image: sampleImage('cafe-interior', 'A small café with window seating and a long counter'), side: 'start', linkLabel: 'Hours and directions', link: pageLink('visit') }
           ]
-        }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Come by for breakfast', lead: 'Open Tuesday to Sunday: from 7 am on weekdays, 8 am at the weekend.', primaryLabel: 'Hours and directions', primaryLink: pageLink('visit'), secondaryLabel: '' }, { variant: { layout: 'centered' } })
+        }, { variant: { layout: 'overnight' } })
       ]),
       kitPage({ key: 'visit', title: 'Location and hours', route: '/visit/', description: 'Where {siteName} is and when it is open.' }, (b) => [
         intro(b, {

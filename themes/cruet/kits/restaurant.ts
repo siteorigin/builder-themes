@@ -173,28 +173,22 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Hungry already?', lead: 'Ask for a table and we will find you one.', primaryLabel: 'Request a table', primaryLink: pageLink('reservations'), secondaryLabel: 'Find us', secondaryLink: pageLink('visit') }, dark)
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The kitchen and the room behind {siteName}.' }, (b) => [
-        intro(b, {
-          eyebrow: 'About the restaurant',
-          heading: 'A short menu and a long table',
+        // One window on the lane, seen twice: the room in the afternoon, and the same corner after dark.
+        b.place('media.gallery', {
+          eyebrow: '',
+          heading: 'A window on Juniper Lane',
+          headingLevel: 'h1',
           lead: 'We opened to cook the kind of dinner we wanted to eat on a Tuesday: a good plate, a glass of something and no hurry.',
-          image: sampleImage('table-evening', 'A table for two laid with linen, bread and a candle beside a dark window')
-        }, { layout: 'split-start' }),
-        // The kitchen in words alone, then the room in pictures.
+          images: [
+            { image: sampleImage('dining-room', 'Wooden tables set with linen napkins beside a tall window in the afternoon'), caption: 'By day: weekend lunch, from noon', action: 'none' },
+            { image: sampleImage('table-evening', 'A table for two laid with linen, bread and a candle beside a dark window'), caption: 'After dark: dinner, from five', action: 'none' }
+          ]
+        }, { variant: { layout: 'window' } }),
         b.place('content.text', {
-          eyebrow: 'The kitchen',
+          eyebrow: '',
           heading: 'Cooking for the people down the road',
           body: ['The kitchen buys from nearby growers and a fishmonger we can call by first name, and the pasta is rolled here each morning. When something is not good that week, it comes off the menu, and whatever is good goes on.', 'The pass is open to the room, so you can see the work from most tables. There are no set sittings: come for a plate at the window, or stay for four courses.']
         }),
-        b.place('media.gallery', {
-          eyebrow: 'The room',
-          heading: 'A look around',
-          lead: 'Tables and plates, as they are on an ordinary day.',
-          images: [
-            { image: sampleImage('dining-room', 'Wooden tables set with linen napkins beside a tall window'), caption: 'Wooden tables by the window', action: 'image' },
-            { image: sampleImage('dish-squash', 'Roasted squash with browned butter, toasted seeds and sage'), caption: 'Roasted squash, brown butter and sage', action: 'image' },
-            { image: sampleImage('dish-tart', 'A plum and almond tart with a slice cut out beside a bowl of cream'), caption: 'Plum and almond tart', action: 'image' }
-          ]
-        }, { variant: { tone: 'muted', layout: 'lead' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Come and see for yourself', lead: 'Ask for a table online, or ring us during opening hours.', primaryLabel: 'Request a table', primaryLink: pageLink('reservations'), secondaryLabel: `Call ${PHONE.phone}`, secondaryLink: PHONE.phoneLink })
       ]),
       kitPage({ key: 'private-dining', title: 'Private dining', route: '/private-dining/', description: 'The private room at {siteName} for seated dinners and lunches.' }, (b) => [
@@ -204,27 +198,16 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           lead: 'One long table for up to twelve, with a door of its own from the side street.',
           image: sampleImage('private-room', 'A long wooden table laid for ten in a small private room')
         }, { layout: 'step' }),
-        // What a host needs to know before asking, beside the form.
-        inSection(b, b.place('block.facts', {
-          headingLevel: 'h2',
-          heading: 'Your own table, our kitchen',
-          items: [
-            { label: 'Seats', value: 'Up to 12 at one table' },
-            { label: 'Service', value: 'A set menu of three or four courses, served to the table' },
-            { label: 'Menu', value: 'Written with you, around anyone with an allergy, and agreed before the day' },
-            { label: 'Notice', value: 'Two weeks is comfortable; ask if your date is sooner' },
-            { label: 'Price', value: 'Quoted per guest after your enquiry; nothing is charged by this form' }
-          ]
-        })),
+        // The room's one table: twelve chairs along it, and each question laid at a place with what a host needs to know.
         b.place('contact.form', {
-          eyebrow: 'Ask about the room',
-          heading: 'Tell us about your evening',
-          lead: 'This is an enquiry. We reply within two working days to talk it through; nothing is held until we have confirmed it. Or ring +1 555 0142 during opening hours.',
+          eyebrow: '',
+          heading: 'Your own table, our kitchen',
+          lead: 'Ask here, or ring +1 555 0142 during opening hours. We reply within two working days with a price for each guest; nothing is held or charged until we have confirmed it with you.',
           fields: [
-            field('Date you have in mind', 'date', 'date', { required: true, minDate: 'today', group: 'Your table' }),
-            field('Number of guests', 'guests', 'number', { required: true, minNumber: '2', maxNumber: '12' }),
-            field('Meal', 'meal', 'select', { options: choices('Lunch', 'Dinner', 'Not sure yet'), placeholder: 'Choose a meal' }),
-            field('Allergies or dietary needs', 'dietary', 'textarea'),
+            field('Date you have in mind', 'date', 'date', { required: true, minDate: 'today', group: 'Your table', hint: 'Two weeks is comfortable. Ask if yours is sooner.' }),
+            field('Number of guests', 'guests', 'number', { required: true, minNumber: '2', maxNumber: '12', hint: 'Up to twelve at the one table.' }),
+            field('Meal', 'meal', 'select', { options: choices('Lunch', 'Dinner', 'Not sure yet'), placeholder: 'Choose a meal', hint: 'A set menu of three or four courses.' }),
+            field('Allergies or dietary needs', 'dietary', 'textarea', { hint: 'We write the menu with you, around anyone with an allergy, and agree it before the day.' }),
             field('Your name', 'name', 'text', { required: true, group: 'About you' }),
             field('Email', 'email', 'email', { required: true }),
             field('Phone', 'phone', 'tel'),
@@ -233,7 +216,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send enquiry'
-        }, { variant: { tone: 'muted', layout: 'reservation' } })
+        }, { variant: { tone: 'muted', layout: 'table' } })
       ]),
       kitPage({ key: 'visit', title: 'Location and hours', route: '/visit/', description: 'Where {siteName} is, when it is open and how to get there.' }, (b) => [
         // The week itself is the opening: the title, and every day's hours ruled off beside it on the service red.

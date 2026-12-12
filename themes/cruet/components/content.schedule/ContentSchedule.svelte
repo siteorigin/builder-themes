@@ -14,6 +14,9 @@
 	 * `poster` is the week as a street poster: the heading as large as its words allow, then each day and its time in
 	 * display type with the place beside them a size down, the stop's name and note under the place.
 	 *
+	 * `story` is the order told rather than listed: each group one large paragraph that opens on its day, time and title in the
+	 * brand's italic and runs on into what happens, so a job with four stages reads as four sentences.
+	 *
 	 * With a picture the masthead sets the week beside it, the picture running from the header down to a service strip
 	 * that takes the supporting text and the actions.
 	 *
@@ -139,11 +142,11 @@
 						{#each day.items as item (item.id)}
 							<li class={['schedule__item', so_o?.item]}>
 								<!-- A time reads in its own direction, so "10:30–11:15" never runs backwards in right-to-left text. -->
-								{#if has(words(item.time))}<p class={['schedule__time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>{/if}
+								{#if has(words(item.time))}<!-- A space of its own, so a story's words do not run together. -->{' '}<p class={['schedule__time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>{/if}
 								{#if has(words(item.title)) || has(words(item.details))}
-									<div class="schedule__what">
+									{' '}<div class="schedule__what">
 										{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
-										{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class="schedule__details">{item.details}</p>{/if}
+										{#if has(words(item.details))}{' '}<p data-so-text={so_text?.('items.details', item.id)} class="schedule__details">{item.details}</p>{/if}
 									</div>
 								{/if}
 								{#if has(words(item.place)) || has(item.actionLabel)}
@@ -1129,5 +1132,40 @@
 		:where(.schedule--layout-poster) .schedule__item {
 			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		}
+	}
+
+	/* The order told: no rows and no rules, the day and time opening each paragraph in italic. */
+	:where(.schedule--layout-story) .schedule__intro {
+		margin-block-end: var(--so-space-xl);
+	}
+	:where(.schedule--layout-story) .schedule__body {
+		max-inline-size: 56rem;
+		gap: var(--so-space-xl);
+	}
+	:where(.schedule--layout-story) .schedule__day {
+		display: block;
+		padding: 0;
+		border: 0;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: calc(var(--so-text-h2-line-height) * 1.08);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: pretty;
+	}
+	:where(.schedule--layout-story) :is(.schedule__day-heading, .schedule__items, .schedule__item, .schedule__time, .schedule__what, .schedule__title, .schedule__details, .schedule__where, .schedule__place) {
+		display: inline;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		letter-spacing: inherit;
+		text-transform: none;
+		color: inherit;
+	}
+	:where(.schedule--layout-story) :is(.schedule__day-heading, .schedule__time, .schedule__title) {
+		font-style: italic;
+		color: var(--schedule-label);
 	}
 </style>
