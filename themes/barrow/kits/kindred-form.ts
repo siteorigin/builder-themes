@@ -16,6 +16,8 @@
  * The cart is a storefront page that needs a connected store, so the kit leaves it out.
  */
 import type { SiteKit } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
+import type { LinkValue } from '@shared/types';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import {
@@ -52,18 +54,29 @@ const TEXTURE = sampleImage('kindred-texture', 'A cream swatch and a clear gel s
 const STUDY = sampleImage('kindred-study', 'Kaolin clay, shea butter, a glass dish of squalane, glycerin gel and oat flakes in a row on pale blue plaster');
 const STORY = sampleImage('kindred-story', 'A bright workroom bench with glass jars, wooden spoons and drying herbs');
 
-/** What every listing and Search end on: the three things to read before choosing. */
-const HELP = (b: ContentBuilder) =>
-  b.place('features.grid', {
-    eyebrow: '',
-    heading: 'Not sure where to start?',
-    lead: '',
-    items: [
-      { icon: 'sun', image: { assetId: null, alt: '' }, title: 'The routine', description: 'A cleanser and a moisturiser, morning and evening, and when to add a serum.', linkLabel: 'See the routine', link: pageLink('routine') },
-      { icon: 'list', image: { assetId: null, alt: '' }, title: 'The ingredients', description: 'What the common ones are called on a label, and the job each one does.', linkLabel: 'Read the guide', link: pageLink('ingredients') },
-      { icon: 'mail', image: { assetId: null, alt: '' }, title: 'Ask us', description: 'A question about a size, an ingredient or an order.', linkLabel: 'Write to us', link: pageLink('contact') }
-    ]
-  }, { variant: { layout: 'routes' } });
+type Step = 'cleanse' | 'tone' | 'serum' | 'moisturise';
+/**
+ * What every listing ends on: the routine as one line of four words. The steps the page sells stand out as plain words,
+ * the others lead to their own products. With none of them, all four lead on.
+ */
+const routineLine = (caption: string, here: Step[] = []) => (b: ContentBuilder): string => {
+  const steps: Array<[Step, string, LinkValue]> = [
+    ['cleanse', 'Cleanse', productRoute('gel-cleanser')],
+    ['tone', 'Tone', productRoute('balancing-toner')],
+    ['serum', 'Serum', productRoute('daily-serum')],
+    ['moisturise', 'Moisturise', productRoute('daily-moisturiser')]
+  ];
+  return b.el('routine-line', 'section', { name: 'The routine in a line', styles: { base: { background: tok('color.campaign'), paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
+    b.el('routine-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', align: 'start' } } }, [
+      b.text('routine-caption', 'h2', caption, { name: 'Caption', styles: { textStyle: tok('text.h3') } }),
+      b.el('routine-steps', 'div', { name: 'Steps', styles: { base: { layout: 'row', wrap: true, columnGap: '0.32em', rowGap: '0px', textStyle: tok('text.display'), customCss: 'font-size: clamp(2.75rem, 6.5vw, 6.375rem)' } } },
+        steps.map(([id, label, link]) => here.includes(id)
+          ? b.text(`step-${id}`, 'p', label, { name: label, styles: { textStyle: tok('text.display'), customCss: 'font-size: inherit' } })
+          : b.link(`step-${id}`, link as never, label, 'plain', { name: label, styles: { textStyle: tok('text.display'), color: here.length ? tok('color.muted') : tok('color.text'), customCss: 'font-size: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em' } }))),
+      b.link('routine-link', pageLink('routine') as never, 'See the routine', 'text', { name: 'Routine link', icon: 'arrow-right', iconPosition: 'end' })
+    ])
+  ]);
+};
 
 /** Its product pages: how wide the gallery stands, and how the other categories are offered. */
 const LOOK: ProductLook = { layout: 'label', browse: { tone: 'muted' } };
@@ -144,10 +157,10 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         b.place('blog.posts', { collection: GUIDES, eyebrow: '', heading: 'Notes on using it well', lead: '', count: 3, showDate: false, showAuthor: false }, { variant: { layout: 'text' } }),
         signupBand(b, { heading: 'New products, by email', lead: 'A short email when something new is made.' })
       ]),
-      kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every product at {siteName}.' }, (b) => halfListing(b, { title: 'All products', lead: 'Start with a cleanser and a moisturiser. Add the rest when you want it.', all: true, after: HELP })),
-      collectionKitPage('cleanse-and-tone', 'Cleanse and tone', 'Cleansers, toners and masks from {siteName}.', (b) => halfListing(b, { title: 'Cleanse and tone', lead: 'A gel cleanser and a water-based toner for every day, and a clay mask for once a week.', image: HERO, position: '100% 20%', after: HELP })),
-      collectionKitPage('treat-and-moisturise', 'Treat and moisturise', 'Serums and moisturisers from {siteName}.', (b) => halfListing(b, { title: 'Treat and moisturise', lead: 'A daily serum and a daily cream, after cleansing, morning and evening.', image: DROP, position: '50% 50%', after: HELP })),
-      collectionKitPage('body-and-lips', 'Body and lips', 'Body care from {siteName}.', (b) => halfListing(b, { title: 'Body and lips', lead: 'A body oil, a hand balm and a lip balm.', image: TEXTURE, position: '30% 50%', after: HELP })),
+      kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every product at {siteName}.' }, (b) => halfListing(b, { title: 'All products', lead: 'Start with a cleanser and a moisturiser. Add the rest when you want it.', all: true, after: routineLine('Where to start') })),
+      collectionKitPage('cleanse-and-tone', 'Cleanse and tone', 'Cleansers, toners and masks from {siteName}.', (b) => halfListing(b, { title: 'Cleanse and tone', lead: 'A gel cleanser and a water-based toner for every day, and a clay mask for once a week.', image: sampleImage('kindred-lather', 'Two wet cupped hands holding a loose lather of gel cleanser against a pale blue wall'), position: '48% 55%', after: routineLine('Where these come in the routine', ['cleanse', 'tone']) })),
+      collectionKitPage('treat-and-moisturise', 'Treat and moisturise', 'Serums and moisturisers from {siteName}.', (b) => halfListing(b, { title: 'Treat and moisturise', lead: 'A daily serum and a daily cream, after cleansing, morning and evening.', image: sampleImage('kindred-fingertips', 'A freckled hand with a clear drop of serum on each of three fingertips'), position: '45% 12%', after: routineLine('Where these come in the routine', ['serum', 'moisturise']) })),
+      collectionKitPage('body-and-lips', 'Body and lips', 'Body care from {siteName}.', (b) => halfListing(b, { title: 'Body and lips', lead: 'A body oil, a hand balm and a lip balm.', image: sampleImage('kindred-palm', 'Golden body oil poured in a thin stream into an open palm'), position: '48% 60%', after: routineLine('And for your face') })),
       kitPage({ key: 'product-daily-serum', title: 'Daily serum', route: '/products/daily-serum/', description: 'The daily serum from {siteName}.', inMenu: false }, (b) =>
         productBody(b, {
           product: KINDRED_FORM_SHOP.products.find((p) => p.handle === 'daily-serum')!,

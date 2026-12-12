@@ -55,7 +55,7 @@ export interface FooterSpec {
 }
 
 /** The footer: help with an order first, then the shop and the company in columns, one contact line, the policies, no social icons. */
-export function shopFooter(b: ContentBuilder, spec: FooterSpec, tone: 'default' | 'light' | 'campaign' = 'default', overrides?: NonNullable<Parameters<ContentBuilder['place']>[2]>['overrides']): string[] {
+export function shopFooter(b: ContentBuilder, spec: FooterSpec, tone: 'default' | 'light' | 'campaign' = 'default', topPicture?: ReturnType<typeof sampleImage>): string[] {
   const column = (items: Nav[], n: '1' | '2' | '3') => items.map((i) => ({ ...i, column: n }));
   return [
     b.place('shell.footer', {
@@ -70,8 +70,9 @@ export function shopFooter(b: ContentBuilder, spec: FooterSpec, tone: 'default' 
       contactHeading: '',
       contact: [],
       copyright: '© {year} {siteName}.',
-      legal: []
-    }, { variant: { tone }, ...(overrides ? { overrides } : {}) })
+      legal: [],
+      ...(topPicture ? { topPicture } : {})
+    }, { variant: { tone } })
   ];
 }
 

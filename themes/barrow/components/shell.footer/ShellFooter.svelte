@@ -5,6 +5,7 @@
 	 * copyright and legal links. "One row" sets the name beside a single row of every link instead. Dark by default.
 	 * With "Show logo" the site's logo stands beside the name, or in its place with "Show site name" off. A Signup form in
 	 * the Newsletter sign-up slot stands across the footer above the small print, on every page that shows the footer.
+	 * A long, low picture can run along its top edge, on the campaign ground.
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
@@ -28,11 +29,13 @@
 		copyright = `© ${new Date().getFullYear()} Site name. All rights reserved.`,
 		legal = [],
 		social = [],
+		topPicture = { assetId: null, alt: '' },
 		slot_newsletter = undefined,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
+		so_px = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
@@ -63,24 +66,27 @@
 	// or else read by screen readers alone, so the brand is announced once. With no name it says what its own text says.
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
-	// How many letters share the width, when the name is drawn across the footer. A very short one still leaves room.
-	const letters = $derived(Math.max(4, [...siteName.trim()].length));
 	const nameHidden = $derived(logoShown && named && !showSiteName);
 	/** How many groups of links stand beside the brand: the columns, and the contact details. */
 	const groups = $derived(columns.length + (has(contact) ? 1 : 0));
 </script>
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, columns.length > 1 && ['footer--columns', `footer--groups-${groups}`], so_o?.root, className]} id={so_id} data-search-ignore>
+	{#if has(topPicture)}
+		<div class={['footer__strip', so_o?.strip]}>
+			<SoImage image={topPicture} sizes="100vw" frame={so_px?.topPicture} class={['footer__strip-picture', so_o?.topPicture]} />
+		</div>
+	{/if}
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__top', so_o?.columns]}>
 			<div class={['footer__brand', so_o?.identity]}>
 				{#if logoShown}
 					<div class={['footer__lockup', nameHidden && 'footer__lockup--alone']}>
 						<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
-						<p data-so-text={so_text?.('siteName')} style:--footer-letters={letters} class={['footer__name', nameHidden && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+						<p data-so-text={so_text?.('siteName')} class={['footer__name', nameHidden && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
 					</div>
 				{:else}
-					<p data-so-text={so_text?.('siteName')} style:--footer-letters={letters} class={['footer__name', so_o?.brand]}>{siteName}</p>
+					<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
 				{/if}
 				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 				{#if has(social)}
@@ -171,6 +177,21 @@
 		padding-block-start: var(--so-space-3xl);
 	}
 
+	/* The picture along the top: the footer starts with it, edge to edge, whole at every width, with a little of the
+	   campaign ground above and below it. A cut-out stands straight on that ground. */
+	.footer__strip {
+		margin-block-end: var(--so-space-section);
+		margin-inline: calc(-1 * var(--so-container-gutter));
+		padding-block: clamp(0.5rem, 1.4vw, 1.5rem);
+		background: var(--so-color-campaign, var(--so-color-surface-alt));
+	}
+	:where(.footer__strip) :global(.footer__strip-picture) {
+		display: block;
+		width: 100%;
+		height: auto;
+		object-fit: cover;
+	}
+
 	.footer__inner {
 		display: flex;
 		flex-direction: column;
@@ -206,18 +227,15 @@
 		padding-block-start: 0;
 		border-block-start: none;
 	}
-	/* --footer-name-width is the owner's to set: how much of the footer the name fills. Its size then comes from that
-	   width shared between its letters (--footer-letters), and never falls below its usual one. */
 	.footer__name {
-		--footer-name-width: 0;
 		font-family: var(--so-text-display-family);
-		/* design-lint-allow literal-font-size: the display size at least, and above it the size that fills the width asked for */
-		font-size: max(var(--so-text-display-size), calc(min(100vw - 2 * var(--so-container-gutter), var(--so-container-content)) * var(--footer-name-width) / 100 / (var(--footer-letters, 12) * 0.54)));
+		font-size: var(--so-text-display-size);
 		line-height: var(--so-text-display-line-height);
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
 		overflow-wrap: anywhere;
+		text-wrap: balance;
 	}
 	:where(.footer--layout-minimal) .footer__name {
 		font-size: var(--so-text-h2-size);
@@ -583,6 +601,19 @@
 			flex-direction: row;
 			flex-wrap: wrap;
 			column-gap: var(--so-space-lg);
+		}
+	}
+
+	/* With a picture along its top the footer starts at the picture, and its words keep their distance from that. */
+	.footer:where(:has(> .footer__strip)) {
+		padding-block-start: 0;
+	}
+	.footer__strip:where(.footer--layout-minimal > *) {
+		margin-block-end: var(--so-space-3xl);
+	}
+	@media (max-width: 767.98px) {
+		.footer__strip {
+			margin-block-end: var(--so-space-xl);
 		}
 	}
 </style>

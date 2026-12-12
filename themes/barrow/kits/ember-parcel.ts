@@ -418,6 +418,6 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         ],
         about: [{ label: 'About', link: pageLink('about') }, { label: 'Producers', link: collectionLink('producers') }],
         contactEmail: 'hello@emberparcel.example'
-      }, 'default', { brand: { base: { 'var:nameWidth': 100 } } })
+      }, 'default', sampleImage('ember-roast-line', 'Fourteen coffee beans in a row, each roasted a little further than the one before, from raw green to very dark brown'))
   }
 );

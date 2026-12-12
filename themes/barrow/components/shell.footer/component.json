@@ -236,6 +236,15 @@
 			"max": 12,
 			"titleField": "label",
 			"description": "Your profiles, as one-colour icons under the tagline."
+		},
+		"topPicture": {
+			"type": "image",
+			"label": "Picture along the top",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A long, low picture from edge to edge over the footer, such as a row of what you make. A cut-out with a clear background stands on the campaign colour."
 		}
 	},
 	"copyFields": [
@@ -256,6 +265,22 @@
 				"background",
 				"color",
 				"minHeight"
+			]
+		},
+		"strip": {
+			"nodeId": "strip",
+			"label": "Band along the top",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"topPicture": {
+			"nodeId": "topPicture",
+			"label": "Picture along the top",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition"
 			]
 		},
 		"container": {
@@ -294,33 +319,7 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			],
-			"variables": {
-				"nameWidth": {
-					"css": "--footer-name-width",
-					"kind": "number",
-					"label": "Name across the footer",
-					"description": "How much of the footer’s width the site name is drawn to fill, as a percentage. At 0 it keeps its usual size. A long name never goes below that size.",
-					"min": 0,
-					"max": 100,
-					"step": 5,
-					"default": 0,
-					"presets": [
-						{
-							"value": 0,
-							"label": "Usual size"
-						},
-						{
-							"value": 50,
-							"label": "Half"
-						},
-						{
-							"value": 100,
-							"label": "Edge to edge"
-						}
-					]
-				}
-			}
+			]
 		},
 		"tagline": {
 			"nodeId": "tagline",

@@ -3,8 +3,8 @@
  * Each repeats over the entries of the page being shown; the collection's title stands over them on the campaign
  * ground, as base.css.ts sets it.
  *
- * - Stories: one entry to a row with a large picture and its copy beside it. For a few long pieces, such as the
- *   people a shop buys from.
+ * - Stories: each entry a picture the width of the page, its title at display size under it with the excerpt beside.
+ *   For a few long pieces, such as the people a shop buys from.
  * - Titles: a ruled list, the title at heading size with its line of copy beside it and a small picture at the end. For
  *   practical notes a shopper looks up.
  * - Windows: tall pictures side by side to the page's edges, each title over its own on the campaign ground. For guides
@@ -63,22 +63,42 @@ const section = (b: ContentBuilder, gap: string, row: string) => [
   ])
 ];
 
+/** On a screen wider than the site, copy that runs to the page's edge still starts where the title over it does. */
+const COLUMN_START = 'padding-inline-start: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
+/**
+ * The entries to the page's edges, nothing between them, and the way on under them at the page's gutter. They start
+ * where the title's ground ends, over the space the page keeps under a title.
+ */
+const bleed = (b: ContentBuilder, rows: string, ground?: ReturnType<typeof tok>) => [
+  b.el('entries', 'section', { name: 'Entries', styles: { base: { layout: 'stack', gap: '0px', paddingBlockEnd: tok('space.section'), customCss: 'margin-block-start: calc(-1px - var(--so-space-3xl))', ...(ground ? { background: ground } : {}) } } }, [
+    rows,
+    b.el('foot-column', 'div', { name: 'Under the entries', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.2xl'), ...(ground ? { customCss: COLUMN_START } : {}) } } }, [foot(b)])
+  ])
+];
+
 export const STORIES_LAYOUT = collectionLayout(
   {
     id: 'stories',
     name: 'Stories',
-    description: 'One entry to a row: a large picture with the title and excerpt beside it. For a few longer pieces, such as producers or makers.',
+    description: 'Each entry a picture the width of the page, its title at display size under it with the excerpt beside. For a few longer pieces, such as producers or makers.',
     tags: ['archive', 'index', 'stories', 'producers', 'makers'],
     target: 'archive',
     kind: 'editorial'
   },
   (b) =>
-    section(
+    bleed(
       b,
-      tok('space.2xl') as unknown as string,
-      b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 7fr) minmax(0, 5fr)', columnGap: tok('space.2xl'), rowGap: tok('space.lg'), align: 'center' }, tablet: { gridTemplate: 'minmax(0, 1fr) minmax(0, 1fr)', columnGap: tok('space.xl') }, phone: { layout: 'stack', gap: tok('space.md') } } }, [
-        b.image('picture', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.sm') } }),
-        b.el('words', 'div', { name: 'Copy', styles: { base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0' } } }, [title(b, 'text.h1', 'text.h2'), excerpt(b, 'text.lead')])
+      b.el('rows', 'div', { name: 'Rows', collapseEmpty: true, styles: { base: { layout: 'stack', gap: '0px' } } }, [
+        loop(
+          b,
+          b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'stack', gap: '0px' } } }, [
+            b.image('picture', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { width: 'fill', aspectRatio: '5/2', objectFit: 'cover', customCss: 'max-height: 46rem' }, phone: { aspectRatio: '4/3' } } }),
+            b.el('words', 'div', { name: 'Copy', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 7fr) minmax(0, 5fr)', gap: tok('space.xl'), align: 'end', width: 'fill', maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl') }, phone: { layout: 'stack', gap: tok('space.sm'), align: 'start', paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.xl') } } }, [
+              title(b, 'text.display'),
+              excerpt(b, 'text.lead')
+            ])
+          ])
+        )
       ])
     )
 );
@@ -103,19 +123,6 @@ export const TITLES_LAYOUT = collectionLayout(
       ])
     )
 );
-
-/** On a screen wider than the site, copy that runs to the page's edge still starts where the title over it does. */
-const COLUMN_START = 'padding-inline-start: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
-/**
- * The entries to the page's edges, nothing between them, and the way on under them at the page's gutter. They start
- * where the title's ground ends, over the space the page keeps under a title.
- */
-const bleed = (b: ContentBuilder, rows: string, ground?: ReturnType<typeof tok>) => [
-  b.el('entries', 'section', { name: 'Entries', styles: { base: { layout: 'stack', gap: '0px', paddingBlockEnd: tok('space.section'), customCss: 'margin-block-start: calc(-1px - var(--so-space-3xl))', ...(ground ? { background: ground } : {}) } } }, [
-    rows,
-    b.el('foot-column', 'div', { name: 'Under the entries', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.2xl'), ...(ground ? { customCss: COLUMN_START } : {}) } } }, [foot(b)])
-  ])
-];
 
 export const WINDOWS_LAYOUT = collectionLayout(
   {

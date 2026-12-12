@@ -50,21 +50,13 @@ const LAYERS = sampleImage('alder-layers', 'A rust lambswool scarf wrapped over 
 const FABRIC = sampleImage('alder-fabric', 'Close view of olive herringbone cotton twill beside oat merino knit');
 
 /** The sample catalogue the shop sections show until a store is connected (editor only, never exported). */
-/** What every listing and Search end on: the answers a clothes shop is asked for, each a route to its page. */
-const help = (first: { title: string; description: string; linkLabel: string; link: LinkValue }) => (b: ContentBuilder) =>
-  b.place('features.grid', {
-    eyebrow: '',
-    heading: 'Help with choosing',
-    lead: '',
-    items: [
-      { icon: 'ruler', image: { assetId: null, alt: '' }, ...first },
-      { icon: 'droplet', image: { assetId: null, alt: '' }, title: 'Look after it', description: 'How to wash cotton, linen, wool and leather.', linkLabel: 'Washing by fibre', link: pageLink('size-and-care') },
-      { icon: 'truck', image: { assetId: null, alt: '' }, title: 'Delivery and returns', description: 'How an order travels, and how to send back something that does not fit.', linkLabel: 'How it works', link: pageLink('delivery-and-returns') }
-    ]
-  }, { variant: { layout: 'routes' } });
-const HELP = help({ title: 'Find your size', description: 'Chest, length and sleeve for every size, and how to measure something you already own.', linkLabel: 'Size chart', link: pageLink('size-and-care') });
-/** Accessories have one size to choose, the belt's. */
-const BELT_HELP = help({ title: 'Choosing a belt', description: 'Measure one you wear, from the buckle to the hole you use.', linkLabel: 'The leather belt', link: productRoute('leather-belt') });
+/** What each listing ends on: the one thing worth knowing about what it sells, shown, and where the rest of it is. */
+const worthKnowing = (what: { heading: string; lead: string; image: ReturnType<typeof sampleImage>; linkLabel: string; link: LinkValue }) => (b: ContentBuilder) =>
+  b.place('intro.page', { eyebrow: '', heading: what.heading, headingLevel: 'h2', lead: what.lead, image: what.image }, {
+    variant: { layout: 'cover', size: 'tall' },
+    overrides: { heading: { base: { textStyle: { token: 'text.display' }, maxWidth: '8em' } }, lead: { base: { maxWidth: '19rem' }, phone: { maxWidth: 'none' } }, media: { base: { objectPosition: '100% 50%' }, phone: { objectPosition: '78% 50%' } } },
+    slots: { under: [b.link('worth-knowing-link', what.link as never, what.linkLabel, 'text', { name: what.linkLabel, icon: 'arrow-right', iconPosition: 'end', styles: { color: 'inherit' } })] }
+  });
 
 /** Its product pages: how wide the gallery stands, and how the other categories are offered. */
 const LOOK: ProductLook = { layout: 'order', browse: { layout: 'board' } };
@@ -138,10 +130,10 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'routes' } }),
         signupBand(b, { heading: 'New arrivals, by email', lead: 'A short note when something new is in the shop. No more than that.' })
       ]),
-      kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every category at {siteName}.' }, (b) => coverListing(b, { title: 'All clothes', lead: 'Workwear, knitwear and the things that go with them.', all: true, after: HELP })),
-      collectionKitPage('workwear', 'Workwear', 'Workwear from {siteName}.', (b) => coverListing(b, { title: 'Workwear', lead: 'Shirts, trousers and tees in cotton and linen, cut with room to move.', image: HERO, position: '70% 14%', after: HELP })),
-      collectionKitPage('knitwear', 'Knitwear', 'Knitwear from {siteName}.', (b) => coverListing(b, { title: 'Knitwear', lead: 'Merino and lambswool, knitted to layer.', image: FABRIC, position: '50% 60%', after: HELP })),
-      collectionKitPage('accessories', 'Accessories', 'Accessories from {siteName}.', (b) => coverListing(b, { title: 'Accessories', lead: 'A tote, a belt, a scarf and a hat: the small things that finish an outfit.', image: LAYERS, position: '50% 30%', after: BELT_HELP })),
+      kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every category at {siteName}.' }, (b) => coverListing(b, { title: 'All clothes', lead: 'Workwear, knitwear and the things that go with them.', all: true })),
+      collectionKitPage('workwear', 'Workwear', 'Workwear from {siteName}.', (b) => coverListing(b, { title: 'Workwear', lead: 'Shirts, trousers and tees in cotton and linen, cut with room to move.', image: HERO, position: '70% 14%', after: worthKnowing({ heading: 'Softer every wash', lead: 'Wash twill cool, with similar colours. Hang it up, or dry it flat.', image: sampleImage('alder-line', 'The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it'), linkLabel: 'How to wash it', link: pageLink('size-and-care') }) })),
+      collectionKitPage('knitwear', 'Knitwear', 'Knitwear from {siteName}.', (b) => coverListing(b, { title: 'Knitwear', lead: 'Merino and lambswool, knitted to layer.', image: FABRIC, position: '50% 60%', after: worthKnowing({ heading: 'Dry it flat', lead: 'Wash it cool, reshape it wet and keep it away from heat.', image: sampleImage('alder-flat', 'Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel'), linkLabel: 'Washing wool', link: pageLink('size-and-care') }) })),
+      collectionKitPage('accessories', 'Accessories', 'Accessories from {siteName}.', (b) => coverListing(b, { title: 'Accessories', lead: 'A tote, a belt, a scarf and a hat: the small things that finish an outfit.', image: LAYERS, position: '50% 30%', after: worthKnowing({ heading: 'Measure to the hole you use', lead: 'Take a belt you wear, and measure from the buckle to that hole.', image: sampleImage('alder-belt-hole', 'The end of a tan leather belt with five holes, the third stretched by use, beside a cloth tape'), linkLabel: 'The leather belt', link: productRoute('leather-belt') }) })),
       kitPage({ key: 'product-field-overshirt', title: 'Field overshirt', route: '/products/field-overshirt/', description: 'The field overshirt from {siteName}.', inMenu: false }, (b) =>
         productBody(b, {
           product: ALDER_THREAD_SHOP.products.find((p) => p.handle === 'field-overshirt')!,

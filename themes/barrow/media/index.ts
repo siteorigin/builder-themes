@@ -112,4 +112,11 @@ export const BARROW_MEDIA: PackMediaSource[] = [
   photo("kindred-formula-serum", "kindred-formula-serum.jpg", "Serum", "Seven round drops of clear serum in a line on pale blue glass"),
   photo("kindred-formula-cream", "kindred-formula-cream.jpg", "Moisturiser", "One broad stroke of white cream, folded over at its end, on pale blue glass"),
   photo("kindred-formula-clay", "kindred-formula-clay.jpg", "Clay mask", "A wide smear of terracotta clay mask, wet at one end and cracked dry at the other, on pale blue glass"),
+  photo("alder-line", "alder-line.jpg", "Overshirt on the line", "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"),
+  photo("alder-flat", "alder-flat.jpg", "Sweater drying flat", "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"),
+  photo("alder-belt-hole", "alder-belt-hole.jpg", "The hole you use", "The end of a tan leather belt with five holes, the third stretched by use, beside a cloth tape"),
+  photo("kindred-lather", "kindred-lather.jpg", "Cleanser in cupped hands", "Two wet cupped hands holding a loose lather of gel cleanser against a pale blue wall"),
+  photo("kindred-fingertips", "kindred-fingertips.jpg", "Serum on three fingertips", "A freckled hand with a clear drop of serum on each of three fingertips"),
+  photo("kindred-palm", "kindred-palm.jpg", "Body oil in a palm", "Golden body oil poured in a thin stream into an open palm"),
+  photo("ember-roast-line", "ember-roast-line.png", "Green to dark", "Fourteen coffee beans in a row, each roasted a little further than the one before, from raw green to very dark brown"),
 ];

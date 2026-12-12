@@ -689,7 +689,7 @@
 			}
 		}
 	},
-	"name-across": {
+	"picture-along-the-top": {
 		"props": {
 			"linksHeading": "Pages",
 			"links2Heading": "More pages",
@@ -849,17 +849,14 @@
 						"target": "https://www.linkedin.com/"
 					}
 				}
-			]
-		},
-		"overrides": {
-			"brand": {
-				"base": {
-					"var:nameWidth": 100
-				}
+			],
+			"topPicture": {
+				"assetId": "@media:ember-roast-line",
+				"alt": "A sample picture"
 			}
 		}
 	},
-	"name-across-long": {
+	"picture-along-the-top-long": {
 		"props": {
 			"siteName": "A much longer site name that runs over two lines on a phone",
 			"tagline": "A longer passage that runs to three or four sentences, to show how the footer holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
@@ -911,13 +908,93 @@
 						"target": "https://example.com/policy"
 					}
 				}
-			]
+			],
+			"topPicture": {
+				"assetId": "@media:ember-roast-line",
+				"alt": "A sample picture"
+			}
 		},
 		"overrides": {
-			"brand": {
+			"strip": {
 				"base": {
-					"var:nameWidth": 100
+					"paddingBlock": {
+						"token": "space.lg"
+					}
 				}
+			},
+			"topPicture": {
+				"base": {
+					"aspectRatio": "4/1"
+				}
+			}
+		}
+	},
+	"picture-along-the-top-one-row": {
+		"variants": {
+			"layout": "minimal"
+		},
+		"props": {
+			"linksHeading": "Pages",
+			"links2Heading": "More pages",
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l3",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "2"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			],
+			"topPicture": {
+				"assetId": "@media:ember-roast-line",
+				"alt": "A sample picture"
 			}
 		}
 	}
