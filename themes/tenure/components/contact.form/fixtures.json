@@ -693,5 +693,97 @@
 		"variants": {
 			"layout": "letter"
 		}
+	},
+	"inventory": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "What cover do you have now?",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Life cover",
+					"type": "checkboxes",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "Through work"
+						},
+						{
+							"id": "choice-2",
+							"label": "My own"
+						},
+						{
+							"id": "choice-3",
+							"label": "Not sure"
+						}
+					],
+					"required": false
+				},
+				{
+					"id": "item-2",
+					"label": "Income protection",
+					"type": "checkboxes",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "Through work"
+						},
+						{
+							"id": "choice-2",
+							"label": "My own"
+						},
+						{
+							"id": "choice-3",
+							"label": "Not sure"
+						}
+					],
+					"required": true
+				},
+				{
+					"id": "item-3",
+					"label": "Berufsunfähigkeitsversicherung und Pflegeversicherung",
+					"type": "checkboxes",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "Through work"
+						},
+						{
+							"id": "choice-2",
+							"label": "My own"
+						}
+					],
+					"required": false
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "inventory",
+			"tone": "muted"
+		}
 	}
 }

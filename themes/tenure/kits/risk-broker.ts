@@ -481,24 +481,24 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             ]
           }, { variant: { tone: 'inverse', layout: 'statement' } }),
           b.place('contact.form', {
-            eyebrow: 'A review of your cover',
+            eyebrow: '',
             heading: 'What cover do you have now?',
-            contacts: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 9am to 5.30pm' }).map(({ icon: _icon, ...item }) => item),
-            lead: 'A line or two is enough. Your broker will reply within one working day to arrange a time.',
+            contacts: contactItems({ phone: PHONE, email: EMAIL }).map(({ icon: _icon, ...item }) => item),
+            lead: `Tick what you recognise and leave the rest. Your broker replies within one working day to go through it, by telephone or at ${OFFICE}.`,
             endpoint: '',
             accessKey: '',
             fields: [
-              adviserQuestion(['Kwame Mensah', 'Joanna Wright', 'Luis Ortega']),
+              ...['Life cover', 'Income protection', 'Critical illness cover', 'Cover for a business'].map((label) => ({ label, name: label.toLowerCase().replace(/ /g, '_'), type: 'checkboxes', required: false, options: ['Through work', 'My own', 'I am not sure'] })),
               { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
               { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
               { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '' },
-              { label: 'What is it about?', name: 'topic', type: 'select', required: false, placeholder: '', options: ['Life cover', 'Income protection', 'Critical illness cover', 'Business protection', 'A claim', 'Something else'] },
-              { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Please leave out medical details and policy numbers; we will ask for them securely. Sending this does not put any cover in place.' }
+              adviserQuestion(['Kwame Mensah', 'Joanna Wright', 'Luis Ortega']),
+              { label: 'What has changed since you took it out?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'A new home, a child, a business. Please leave out medical details and policy numbers; we will ask for them securely. Sending this does not put any cover in place.' }
             ],
-            submitLabel: 'Send',
+            submitLabel: 'Ask for a review',
             nextSteps: 'A broker replies within one working day to arrange a time to go through your cover, by telephone or at our office.',
             privacyNotice: PRIVACY_LINE
-          }, { anchor: 'enquiry', name: 'Enquiry form' })
+          }, { variant: { layout: 'inventory' }, anchor: 'enquiry', name: 'Enquiry form' })
         ];
       })
     ],

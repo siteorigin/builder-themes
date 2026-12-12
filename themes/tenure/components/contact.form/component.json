@@ -600,6 +600,9 @@
 				},
 				"letter": {
 					"label": "A letter to fill in"
+				},
+				"inventory": {
+					"label": "Answers as a table"
 				}
 			}
 		}

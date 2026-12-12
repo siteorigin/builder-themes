@@ -148,6 +148,8 @@ p { text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
+/* A linked heading's underline stays fine at any size: the face's own thickness grows into a bar at display sizes. */
+:where(h1, h2, h3, h4) > a:where(:not([class])) { text-decoration-thickness: max(1px, 0.035em); text-underline-offset: 0.14em; }
 /* A phone number or email address keeps its own order inside right-to-left text: what the link says decides which
    way it runs, so "+1 555 0134" reads left to right while an Arabic "Call us" still reads right to left. */
 a:is([href^='tel:' i], [href^='mailto:' i]) { unicode-bidi: plaintext; }

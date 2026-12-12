@@ -611,7 +611,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         key: 'services',
         settings: servicesSettings('What {siteName} does: wills, lasting powers of attorney, trusts and estate administration.'),
         entryLayout: 'tenure-service-statement',
-        archiveLayout: 'tenure-service-index',
+        archiveLayout: 'tenure-service-questions',
         inMenu: true,
         entries: [
           {

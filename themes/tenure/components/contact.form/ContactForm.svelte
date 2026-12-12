@@ -1181,12 +1181,12 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 	}
-	.so-form__lead:where(.so-form--layout-question .so-form__lead, .so-form--layout-letter .so-form__lead) {
+	.so-form__lead:where(.so-form--layout-question .so-form__lead, .so-form--layout-letter .so-form__lead, .so-form--layout-inventory .so-form__lead) {
 		margin-block-start: var(--so-space-2xs);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 	}
-	:is(.so-form__form, .so-form__messages):where(.so-form--layout-question *, .so-form--layout-letter *) {
+	:is(.so-form__form, .so-form__messages):where(.so-form--layout-question *, .so-form--layout-letter *, .so-form--layout-inventory *) {
 		max-width: none;
 	}
 	.so-form__form:where(.so-form--layout-question .so-form__form) {
@@ -1296,14 +1296,69 @@
 		line-height: 1.15;
 		letter-spacing: var(--so-text-display-tracking);
 	}
+	/* An inventory: each set of choices is a row of one table, its name in the serif and its answers beside it. */
+	.so-form__form:where(.so-form--layout-inventory .so-form__form) {
+		margin-block-start: var(--so-space-lg);
+		row-gap: 0;
+	}
+	.so-form__choices:where(.so-form--layout-inventory .so-form__choices) {
+		display: grid;
+		grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+		align-items: center;
+		gap: 0 var(--so-space-xs);
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--form-edge);
+	}
+	/* Floated, a fieldset's legend is laid out with the rest of it. */
+	.so-form__label:where(.so-form--layout-inventory .so-form__choices > .so-form__label) {
+		float: inline-start;
+		margin: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: calc(var(--so-text-h3-size) * 1.16);
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1.2;
+	}
+	:is(.so-form__label, .so-form__hint, .so-form__error):where(.so-form--layout-inventory .so-form__choices > *) {
+		grid-column: 1 / -1;
+	}
+	.so-form__field:where(.so-form--layout-inventory .so-form__field:not(.so-form__choices)),
+	.so-form__actions:where(.so-form--layout-inventory .so-form__actions) {
+		margin-block-start: var(--so-space-lg);
+	}
 	@media (max-width: 767.98px) {
-		.so-form:where(.so-form--layout-question, .so-form--layout-letter) {
+		.so-form:where(.so-form--layout-question, .so-form--layout-letter, .so-form--layout-inventory) {
 			padding-block-start: var(--so-space-xl);
 		}
 	}
 	@media (max-width: 1023.98px) {
-		.so-form__messages:where(.so-form--layout-question .so-form__messages--setup, .so-form--layout-letter .so-form__messages--setup) {
+		.so-form__messages:where(.so-form--layout-question .so-form__messages--setup, .so-form--layout-letter .so-form__messages--setup, .so-form--layout-inventory .so-form__messages--setup) {
 			margin-block: var(--so-space-sm) 0;
+		}
+	}
+	@media (min-width: 768px) {
+		.so-form__form:where(.so-form--layout-inventory .so-form__form) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		.so-form__form:where(.so-form--layout-inventory .so-form__form) > :where(:not(.so-form__field), :has(textarea), .so-form__choices) {
+			grid-column: 1 / -1;
+		}
+		/* The names keep one column, so the answers of every row stand under each other. */
+		.so-form__choices:where(.so-form--layout-inventory .so-form__choices) {
+			grid-template-columns: minmax(0, 3fr) repeat(3, minmax(0, 2fr));
+			/* The name spans every row there may be: a gap between rows would add up beneath one line of answers. */
+			row-gap: 0;
+		}
+		.so-form__label:where(.so-form--layout-inventory .so-form__choices > .so-form__label) {
+			grid-column: 1;
+			grid-row: 1 / span 12;
+			align-self: center;
+		}
+		.so-form__option:where(.so-form--layout-inventory .so-form__option:nth-of-type(3n + 1)) {
+			grid-column-start: 2;
+		}
+		:is(.so-form__hint, .so-form__error):where(.so-form--layout-inventory .so-form__choices > *) {
+			grid-column: 2 / -1;
 		}
 	}
 	@media (min-width: 768px) {
@@ -1327,15 +1382,15 @@
 		}
 	}
 	@media (min-width: 1024px) {
-		.so-form__inner:where(.so-form--layout-question .so-form__inner, .so-form--layout-letter .so-form__inner) {
+		.so-form__inner:where(.so-form--layout-question .so-form__inner, .so-form--layout-letter .so-form__inner, .so-form--layout-inventory .so-form__inner) {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			grid-template-rows: none;
 		}
-		.so-form__intro:where(.so-form--layout-question .so-form__intro, .so-form--layout-letter .so-form__intro) {
+		.so-form__intro:where(.so-form--layout-question .so-form__intro, .so-form--layout-letter .so-form__intro, .so-form--layout-inventory .so-form__intro) {
 			grid-column: 1;
 			grid-row: 1;
 		}
-		.so-form__messages:where(.so-form--layout-question .so-form__messages--setup, .so-form--layout-letter .so-form__messages--setup) {
+		.so-form__messages:where(.so-form--layout-question .so-form__messages--setup, .so-form--layout-letter .so-form__messages--setup, .so-form--layout-inventory .so-form__messages--setup) {
 			grid-column: 2;
 			grid-row: 1;
 			display: grid;
@@ -1343,9 +1398,13 @@
 			margin: 0;
 			text-align: end;
 		}
-		:is(.so-form__form, .so-form__foot):where(.so-form--layout-question *, .so-form--layout-letter *) {
+		:is(.so-form__form, .so-form__foot):where(.so-form--layout-question *, .so-form--layout-letter *, .so-form--layout-inventory *) {
 			grid-column: 1 / -1;
 			grid-row: auto;
+		}
+		.so-form__form:where(.so-form--layout-inventory .so-form__form) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			margin-block-start: var(--so-space-xl);
 		}
 		.so-form__form:where(.so-form--layout-question .so-form__form) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));

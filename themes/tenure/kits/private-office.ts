@@ -607,9 +607,9 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
       },
       {
         key: 'services',
-        settings: servicesSettings('What {siteName} does: wealth planning, investment management, and family and succession.'),
+        settings: servicesSettings('What {siteName} does: wealth planning, investment management, and family and succession.', { keeps: { type: 'string', label: 'What it looks after, for the list', multiline: true, description: 'A few things, one to a line. The list of services sets them large over its name.' } }),
         entryLayout: 'tenure-service-sheet',
-        archiveLayout: 'tenure-service-sheet-index',
+        archiveLayout: 'tenure-service-keeping',
         inMenu: true,
         entries: [
           {
@@ -626,6 +626,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               adviserPortrait: sampleRef('p-fiona-calder'),
               inviteLabel: 'Write to Fiona',
               inviteLink: { type: 'email', target: 'fiona@calderprivate.example' },
+              keeps: 'The company.\nThe house.\nThe flat in Lisbon.',
               holdings: looksAfter('The company', 'The house', 'The flat'),
               facts: [row('Begins with', 'Two introductory meetings'), row('You receive', 'A written plan, renewed each spring'), row('Fee', 'A fixed fee for setting up, then part of the ongoing service')]
             },
@@ -654,6 +655,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               inviteLabel: 'Write to Hugo',
               inviteLink: { type: 'email', target: 'hugo@calderprivate.example' },
               adviserLink: personLink('hugo-ferreira'),
+              keeps: 'Two pensions.\nShares nobody has looked at since 1998.',
               holdings: looksAfter('Two pensions', 'Shares'),
               facts: [row('Held with', 'An independent custodian, in your name'), row('Reports', 'Every quarter'), row('Fee', 'A yearly percentage, shown as an amount')]
             },
@@ -683,6 +685,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               inviteLabel: 'Write to Inès',
               inviteLink: { type: 'email', target: 'ines@calderprivate.example' },
               adviserLink: personLink('ines-moreau'),
+              keeps: 'A trust your father set up.\nSchool fees for three.',
               holdings: looksAfter('A trust', 'School fees'),
               facts: [row('Covers', 'Gifts, trusts, family meetings, wills alongside your solicitor'), row('Works with', 'Your solicitor and accountant'), row('Fee', 'Part of the ongoing service')]
             },

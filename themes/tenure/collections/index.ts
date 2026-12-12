@@ -355,6 +355,97 @@ export const TENURE_SERVICE_INDEX = collectionLayout(
   ]
 );
 
+/** Each practice's own question at the end of its services. */
+const SERVICES_CLOSE: Record<Ask, [heading: string, lead: string]> = {
+  planner: ['Where would you like to start?', 'Most clients bring one question. Tell us yours and we will suggest a sensible place to begin.'],
+  office: ['Would one principal suit your family?', 'Tell us a little about your affairs and we will say honestly whether we are the right office.'],
+  broker: ['Have policies already?', 'Tell us what you have and we will read it with you before suggesting anything new.'],
+  estate: ['Planning ahead, or settling an estate?', 'Tell us which, and we will suggest who to speak to and what to bring.']
+};
+
+/** The parts of a service a list of them shows under what leads it: its name, its sentence and who does it. */
+const serviceWords = (b: ContentBuilder) => ({
+  title: () => linkedText(b, 'entry-title', 'h2', { $item: 'title' }, { $item: 'entryLink' }, { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'min-height: 44px; display: flex; align-items: center' } }),
+  excerpt: b.text('entry-excerpt', 'p', { $item: 'excerpt' }, { name: 'In a sentence', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: '34em' } }),
+  people: b.text('entry-people', 'p', { $item: 'field.advisedBy' }, { name: 'Who does this work', when: { $item: 'field.advisedBy' }, styles: { textStyle: tok('text.small') } })
+});
+/** Every service, in the order the practice gives them. */
+const everyService = (b: ContentBuilder, row: string) => {
+  const loop = b.repeat('entries', 'items', [row], { name: 'Services' });
+  Object.assign(b.nodes[loop], { list: { $query: { collectionId: '$current', sort: [{ field: 'publishedAt', direction: 'asc' }] } } });
+  return loop;
+};
+
+export const TENURE_SERVICE_QUESTIONS = collectionLayout(
+  { id: 'tenure-service-questions', name: 'Services by their questions', description: 'Each service led by the question it settles, as a person would ask it, very large; its name, a sentence and who does the work beneath; then a way to begin.', tags: ['services', 'questions', 'index'], target: 'archive', kind: 'structured' },
+  (b) => {
+    const words = serviceWords(b);
+    const entry = b.el('entry', 'li', { name: 'Service', styles: { base: { layout: 'stack', gap: tok('space.sm'), paddingBlock: tok('space.xl'), borderBlockStart: tok('border.default') } } }, [
+      b.text('entry-question', 'p', { $item: 'field.question' }, { name: 'The question', when: { $item: 'field.question' }, styles: {
+        base: { textStyle: tok('text.display'), color: tok('color.brand'), customCss: 'font-size: calc(var(--so-text-display-size) * 1.5); line-height: 1.08; text-wrap: balance' },
+        phone: { customCss: 'font-size: calc(var(--so-text-display-size) * 1.2); line-height: 1.08; text-wrap: balance' }
+      } }),
+      b.el('entry-words', 'div', { name: 'Name and sentence', styles: { base: { layout: 'grid', columns: 2, customCss: 'column-gap: var(--so-grid-gutter); align-items: baseline; grid-template-columns: 1fr 2fr' }, phone: { layout: 'stack', gap: '0px' } } }, [
+        words.title(),
+        b.el('entry-text', 'div', { name: 'Sentence and people', styles: { layout: 'stack', gap: tok('space.2xs') } }, [words.excerpt, words.people])
+      ])
+    ]);
+    return [
+      b.place('layout.section', {}, { name: 'Services', variant: { spacing: 'compact' }, slots: { content: [
+        b.el('list', 'ul', { name: 'Services', styles: { layout: 'stack', gap: '0px', customCss: 'list-style-type: none; padding: 0; margin: 0' } }, [everyService(b, entry)])
+      ] } }),
+      conversation(b, ...SERVICES_CLOSE.estate, 'estate')
+    ];
+  }
+);
+
+export const TENURE_SERVICE_MEETING = collectionLayout(
+  { id: 'tenure-service-meeting', name: 'Services, and where they meet', description: 'The services one under another, each name very large with a sentence and who does the work, and between each and the next the kind of decision that belongs to both; then a way to begin.', tags: ['services', 'index'], target: 'archive', kind: 'structured' },
+  (b) => {
+    const words = serviceWords(b);
+    const entry = b.el('entry', 'li', { name: 'Service', styles: { base: { layout: 'stack', gap: '0px' } } }, [
+      b.el('entry-row', 'div', { name: 'Name and sentence', styles: { base: { layout: 'grid', columns: 2, customCss: 'column-gap: var(--so-grid-gutter); align-items: end; grid-template-columns: 7fr 5fr' }, phone: { layout: 'stack', gap: tok('space.xs'), customCss: 'align-items: stretch' } } }, [
+        linkedText(b, 'entry-name', 'h2', { $item: 'title' }, { $item: 'entryLink' }, { name: 'Title', styles: {
+          base: { textStyle: tok('text.display'), color: tok('color.brand'), customCss: 'font-size: calc(var(--so-text-display-size) * 1.36); line-height: 1.06; text-wrap: balance' },
+          phone: { customCss: 'font-size: calc(var(--so-text-display-size) * 1.1); line-height: 1.06; text-wrap: balance' }
+        } }),
+        b.el('entry-text', 'div', { name: 'Sentence and people', styles: { layout: 'stack', gap: tok('space.2xs') } }, [words.excerpt, words.people])
+      ]),
+      // What belongs to this service and the next, on a line that runs from the one to the other.
+      b.el('entry-join', 'div', { name: 'Where it meets the next', when: { $item: 'field.meets' }, styles: {
+        base: { marginBlockStart: tok('space.xl'), marginBlockEnd: tok('space.lg'), customCss: 'margin-inline-start: 25%; padding-block: var(--so-space-lg); padding-inline-start: var(--so-space-lg); border-style: solid; border-width: 0 0 0 2px; border-color: var(--so-color-brand)' },
+        phone: { marginBlockStart: tok('space.md'), marginBlockEnd: tok('space.md'), customCss: 'margin-inline-start: var(--so-space-md); padding-block: var(--so-space-md); padding-inline-start: var(--so-space-md); border-style: solid; border-width: 0 0 0 2px; border-color: var(--so-color-brand)' }
+      } }, [b.text('entry-meets', 'p', { $item: 'field.meets' }, { name: 'Where they meet', styles: { textStyle: tok('text.h2'), maxWidth: '22em', customCss: 'font-style: italic; text-wrap: balance' } })])
+    ]);
+    return [
+      b.place('layout.section', {}, { name: 'Services', variant: { spacing: 'compact' }, slots: { content: [
+        b.el('list', 'ul', { name: 'Services', styles: { layout: 'stack', gap: '0px', customCss: 'list-style-type: none; padding: 0; margin: 0' } }, [everyService(b, entry)])
+      ] } }),
+      conversation(b, ...SERVICES_CLOSE.planner, 'planner')
+    ];
+  }
+);
+
+export const TENURE_SERVICE_KEEPING = collectionLayout(
+  { id: 'tenure-service-keeping', name: 'Services by what they look after', description: 'The services side by side, each the list of things it looks after in the bright tone over its name, a sentence and who does the work; then a way to ask for an introduction. For a site in a dark style.', tags: ['services', 'private office', 'index'], target: 'archive', kind: 'structured' },
+  (b) => {
+    const words = serviceWords(b);
+    const entry = b.el('entry', 'li', { name: 'Service', styles: { base: { layout: 'stack', justify: 'space-between', gap: tok('space.2xl') }, phone: { gap: tok('space.md') } } }, [
+      b.text('entry-keeps', 'p', { $item: 'field.keeps' }, { name: 'What it looks after', when: { $item: 'field.keeps' }, styles: { textStyle: tok('text.display'), color: tok('color.brand'), customCss: 'font-size: calc(var(--so-text-display-size) * 0.86); line-height: 1.16; white-space: pre-line; text-wrap: balance' } }),
+      b.el('entry-words', 'div', { name: 'Name and sentence', styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlockStart: tok('space.sm'), borderBlockStart: tok('border.default') } } }, [words.title(), words.excerpt, words.people])
+    ]);
+    return [
+      b.place('layout.section', {}, { name: 'Services', variant: { spacing: 'compact' }, slots: { content: [
+        b.el('list', 'ul', { name: 'Services', styles: {
+          base: { layout: 'grid', columns: 3, customCss: 'list-style-type: none; padding: 0; margin: 0; column-gap: var(--so-space-2xl); row-gap: var(--so-space-3xl)' },
+          phone: { layout: 'stack', gap: tok('space.2xl') }
+        } }, [everyService(b, entry)])
+      ] } }),
+      conversation(b, ...SERVICES_CLOSE.office, 'office')
+    ];
+  }
+);
+
 /**
  * Cover, drawn as the year it would pay in. The list shows the same year for every cover, so what differs between them
  * is the drawing; each cover's page opens on an example year of its own.
@@ -398,14 +489,6 @@ export const TENURE_COVER_INDEX = collectionLayout(
     conversation(b, 'Have policies already?', 'Tell us what you have and we will read it with you before suggesting anything new.', 'broker')
   ]
 );
-
-/** Each practice's own question at the end of its services. */
-const SERVICES_CLOSE: Record<Ask, [heading: string, lead: string]> = {
-  planner: ['Where would you like to start?', 'Most clients bring one question. Tell us yours and we will suggest a sensible place to begin.'],
-  office: ['Would one principal suit your family?', 'Tell us a little about your affairs and we will say honestly whether we are the right office.'],
-  broker: ['Have policies already?', 'Tell us what you have and we will read it with you before suggesting anything new.'],
-  estate: ['Planning ahead, or settling an estate?', 'Tell us which, and we will suggest who to speak to and what to bring.']
-};
 
 const serviceIndex = (about: { id: string; name: string; description: string }, variant: Record<string, string>, ask: Ask = 'planner', fields: Record<string, string> = SERVICE_LIST_FIELDS) =>
   collectionLayout({ ...about, tags: ['services', 'index'], target: 'archive', kind: 'structured' }, (b) => [
@@ -587,7 +670,7 @@ const insightsIndex = (about: { id: string; name: string; description: string },
     // What each article turns on, set large over its title. Dated: a sentence as people say it, then the words that
     // change it. Plain: the two choices it weighs, with a quiet "or" between them.
     const large = (by: number, extra = '') => `font-size: calc(var(--so-text-display-size) * ${by}); line-height: 1.1; text-wrap: balance${extra}`;
-    const words = (id: string, field: string, name: string, color: string) => b.text(id, 'span', { $item: `field.${field}` }, { name, when: { $item: `field.${field}` }, styles: { color: tok(color), customCss: 'font: inherit' } });
+    const words = (id: string, field: string, name: string, color: string) => b.text(id, 'span', { $item: `field.${field}` }, { name, when: { $item: `field.${field}` }, styles: { color: tok(color) } });
     const turn = () => dated
       ? b.el('entry-turn', 'p', { name: 'What is said, and what was left out', when: { $item: 'field.said' }, styles: { textStyle: tok('text.display'), customCss: large(0.86) } }, [
           words('entry-said', 'said', 'What is said', 'color.muted'),
@@ -595,7 +678,7 @@ const insightsIndex = (about: { id: string; name: string; description: string },
         ])
       : b.el('entry-turn', 'p', { name: 'The two choices', when: { $item: 'field.one' }, styles: { base: { textStyle: tok('text.display'), customCss: large(1.75, '; display: flex; flex-wrap: wrap; column-gap: 0.24em') }, phone: { customCss: large(1.25, '; display: flex; flex-wrap: wrap; column-gap: 0.24em') } } }, [
           words('entry-one', 'one', 'The first choice', 'color.brand'),
-          b.text('entry-or', 'span', 'or', { name: 'Or', when: { $item: 'field.other' }, styles: { color: tok('color.muted'), customCss: 'font: inherit; font-style: italic' } }),
+          b.text('entry-or', 'span', 'or', { name: 'Or', when: { $item: 'field.other' }, styles: { color: tok('color.muted'), customCss: 'font-style: italic' } }),
           words('entry-other', 'other', 'The other choice', 'color.brand')
         ]);
     const turned = () => b.el('entry', 'article', { name: 'Article', styles: { base: { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.xl'), borderBlockStart: tok('border.default') } } }, [
@@ -643,6 +726,9 @@ export const TENURE_COLLECTION_LAYOUTS: CollectionLayout[] = [
   TENURE_SERVICE_LEDGER,
   TENURE_SERVICE_SHEET_INDEX,
   TENURE_SERVICE_PICTURES,
+  TENURE_SERVICE_QUESTIONS,
+  TENURE_SERVICE_MEETING,
+  TENURE_SERVICE_KEEPING,
   TENURE_COVER_ENTRY,
   TENURE_COVER_INDEX,
   TENURE_INSIGHT_ENTRY,

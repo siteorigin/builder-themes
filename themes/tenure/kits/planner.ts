@@ -430,9 +430,9 @@ export const PLANNER_KIT: SiteKit = siteKit(
       },
       {
         key: 'services',
-        settings: servicesSettings('How {siteName} helps: planning for retirement, for families, and for business owners.'),
+        settings: servicesSettings('How {siteName} helps: planning for retirement, for families, and for business owners.', { meets: { type: 'string', label: 'Where it meets the next service', description: 'A decision that belongs to this service and the one after it. The list of services sets it between their names. Leave it empty on the last.' } }),
         entryLayout: 'tenure-service-photo',
-        archiveLayout: 'tenure-service-ledger',
+        archiveLayout: 'tenure-service-meeting',
         inMenu: true,
         entries: [
           {
@@ -444,6 +444,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
             featuredImage: sampleRef('garden-bench'),
             values: {
               suitedTo: 'People within fifteen years of retiring',
+              meets: 'Helping a child with a deposit could mean working another year.',
               advisedBy: 'Eleanor Harrow and Owen Price',
               invitation: 'Talk to Eleanor about retiring',
               invitationText: 'Eleanor plans the years either side of stopping work. Owen prepares the figures with her.',
@@ -469,6 +470,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
             featuredImage: sampleRef('family-porch'),
             values: {
               suitedTo: 'Parents and couples at any stage',
+              meets: 'Both children will inherit, and only the eldest works in the firm.',
               advisedBy: 'Mira Desai and Grace Adeyemi',
               invitation: 'Talk to Mira about your family',
               invitationText: 'Mira looks after families with children at home and parents to help. Grace arranges the protection.',
