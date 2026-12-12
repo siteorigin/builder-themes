@@ -1,0 +1,215 @@
+/** The catalogue as a gallery. Only the home pages of the kits go into the HTML, and only covers load on arrival. */
+import type { CatalogueIndex, CatalogueOffers, CatalogueRelease, CatalogueTheme } from '../../builder/src/catalogue/catalogue-index';
+import type { SiteType } from '../../builder/src/catalogue/content';
+import { comparePackVersions } from '../../builder/src/catalogue/pack';
+import { addoMarkup } from '../../builder/src/shared/app-icon';
+import ratings from '../ratings.json';
+import { galleryScript } from './gallery';
+import { styles } from './styles';
+
+const escape = (s: unknown) =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+// A higher internal rating leads. The stable sort keeps catalogue order on ties, with any new, unrated themes last.
+const scores = new Map(Object.entries(ratings));
+const score = (theme: CatalogueTheme) => scores.get(theme.id) ?? -1;
+
+const siteTypes: Record<SiteType, string> = {
+  business: 'Business',
+  portfolio: 'Portfolio',
+  publication: 'Blog & magazine',
+  hospitality: 'Hospitality',
+  shop: 'Online store',
+  community: 'Community',
+  personal: 'Personal',
+  product: 'Product',
+  other: 'Other'
+};
+
+const icon = (path: string) =>
+  `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+const arrow = icon('M5 19 19 5M5 5h14v14');
+const download = icon('M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5');
+const cross = icon('M5 5l14 14M5 19 19 5');
+const magnifier = icon('M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6');
+const desktop = icon('M4 4h16q1 0 1 1v10q0 1-1 1H4q-1 0-1-1V5q0-1 1-1ZM12 16v4m-4 0h8');
+const phone = icon('M8 2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2V4q0-2 2-2Zm3 17h2');
+const filters = icon('M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm6 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z');
+
+function devices(group: string): string {
+  return `<div class="devices" role="group" aria-label="Preview size">
+    <label title="Desktop">${desktop}<input type="radio" name="${group}" value="desktop" aria-label="Desktop" checked></label>
+    <label title="Mobile">${phone}<input type="radio" name="${group}" value="phone" aria-label="Mobile"></label>
+  </div>`;
+}
+
+/** Use the kit's own style first. A picture in a different style always names that variation. */
+function previews(offers: CatalogueOffers) {
+  const { covers, renders = [], siteKits, defaultKit, styleVariations = [] } = offers;
+  const kits = siteKits.toSorted((a, b) => Number(b.id === defaultKit) - Number(a.id === defaultKit));
+  const home = new Map(kits.map((k) => [k.id, k.home]));
+  const pictures = new Map<string, string>();
+  // A full-page render wins over a cover of the same page in the preview, never in the grid.
+  for (const p of [...covers, ...renders]) {
+    if (p.page === home.get(p.kit)) pictures.set(`${p.kit}/${p.variation ?? ''}/${p.viewport}`, p.url);
+  }
+  const grid = covers.filter((c) => !c.variation && c.page === home.get(c.kit));
+  return kits.map((k) => {
+    const own = styleVariations.find((v) => v.id === k.variation);
+    const choices = [own, ...styleVariations.filter((v) => v !== own)];
+    const styles = choices.flatMap((v) => {
+      const key = `${k.id}/${v === own ? '' : v?.id}/`;
+      const desktop = pictures.get(key + 'desktop');
+      const phone = pictures.get(key + 'phone');
+      return desktop || phone ? [{ name: v?.name ?? 'Default', desktop, phone }] : [];
+    });
+    const types = k.siteTypes ?? [];
+    return {
+      name: k.name, types, styles,
+      keywords: [k.name, ...(k.tags ?? []), ...types, ...types.map((t) => siteTypes[t])].join(' '),
+      desktop: grid.find((c) => c.kit === k.id && c.viewport === 'desktop')?.url,
+      phone: grid.find((c) => c.kit === k.id && c.viewport === 'phone')?.url
+    };
+  });
+}
+
+function themeCard(theme: CatalogueTheme, release: CatalogueRelease, position: number): string {
+  const { offers, version, archive } = release;
+  const { siteKits, covers, styleVariations = [] } = offers;
+  const kits = previews(offers);
+  const first = kits.find((k) => k.desktop);
+  const cover = covers.find((c) => c.url === first?.desktop) ?? covers.find((c) => !c.variation && c.viewport === 'desktop');
+  const search = [theme.name, theme.description, ...theme.tags, ...styleVariations.map((v) => v.name), ...(offers.fonts ?? [])].join(' ');
+  const name = escape(theme.name);
+  const count = (n: number, label: string) => `${n} ${label}${n === 1 ? '' : 's'}`;
+  const size = `${(archive.size / 1_000_000).toFixed(1)} MB`;
+  const preview = cover ? `<a class="cover" href="${escape(first?.styles[0]?.desktop ?? cover.url)}" aria-label="Preview ${name}">
+    <img src="${escape(cover.url)}" width="${escape(cover.width)}" height="${escape(cover.height)}" alt="${escape(cover.alt)}"
+      ${position < 3 ? '' : 'loading="lazy"'}>
+    <span>Preview theme ${arrow}</span>
+  </a>` : `<div class="cover">${name}</div>`;
+  return `<li class="theme" data-search="${escape(search)}" data-kits="${escape(JSON.stringify(kits))}">
+  ${preview}
+  <div class="caption">
+    <div>
+      <h2>${name}</h2>
+      <p>${count(siteKits.length, 'site kit')}${styleVariations.length ? ` · ${count(styleVariations.length, 'variation')}` : ''}</p>
+    </div>
+    <a class="download" href="${escape(archive.url)}" download="${escape(`${theme.id}-${version}.sopack`)}"
+       aria-label="Download ${name} ${escape(version)}, ${size}" title="Download ${name} · ${size}">Download ${download}</a>
+  </div>
+  <details>
+    <summary>Theme details</summary>
+    <div class="info">
+      <p>${escape(theme.description)}</p>
+      <dl>
+        <div><dt>Site kits</dt><dd>${siteKits.map((k) => escape(k.name)).join(', ') || 'None'}</dd></div>
+        <div><dt>Version</dt><dd>${escape(version)}</dd></div>
+        <div><dt>Licence</dt><dd>${escape(theme.license)}</dd></div>
+        <div><dt>File</dt><dd>.sopack · ${size}</dd></div>
+      </dl>
+    </div>
+  </details>
+</li>`;
+}
+
+function catalogue(index: CatalogueIndex) {
+  const revoked = new Set(index.revoked.map((r) => r.digest));
+  return index.themes.flatMap((theme) => {
+    const [release] = theme.releases.filter((r) => r.status === 'listed' && !revoked.has(r.digest))
+      .sort((a, b) => comparePackVersions(b.version, a.version));
+    return release ? [{ theme, release }] : [];
+  }).sort((a, b) => score(b.theme) - score(a.theme));
+}
+
+function gallery(themes: ReturnType<typeof catalogue>): string {
+  const available = new Set(themes.flatMap(({ release }) => release.offers.siteKits.flatMap((k) => k.siteTypes)));
+  const choices = Object.entries(siteTypes).filter(([id]) => available.has(id as SiteType)).map(([id, label]) =>
+    `<label><input type="checkbox" value="${id}">${escape(label)}</label>`
+  ).join('\n');
+  return `<section class="catalogue" aria-label="Browse themes">
+    <div class="tools">
+      <h2 aria-live="polite"><span id="heading">All themes</span> <span id="count">(${themes.length})</span></h2>
+      ${choices ? `<button id="toggle" aria-expanded="false" aria-controls="types">${filters}<span>Filters</span></button>` : ''}
+      ${devices('gallery')}
+    </div>
+    <aside id="types">
+      ${choices ? `<fieldset><legend>Site type</legend>${choices}</fieldset>` : ''}
+      <button type="button" class="reset" hidden>Clear filters</button>
+    </aside>
+    <ul class="themes${themes.length <= 2 ? ' pair' : ''}">${themes.map(({ theme, release }, i) => themeCard(theme, release, i)).join('\n')}</ul>
+    <div id="empty" hidden>
+      <h2>No matching themes</h2>
+      <p>Try another search or clear your filters.</p>
+      <button class="reset button">Show all themes</button>
+    </div>
+  </section>
+  <dialog aria-labelledby="preview-title">
+    <div class="preview-bar">
+      <h2 id="preview-title"></h2>
+      ${devices('preview')}
+      <div id="action"></div>
+      <button type="button" id="close" aria-label="Close preview" autofocus>${cross}</button>
+    </div>
+    <div class="preview-body">
+      <div class="options">
+        <label>Site kit<select id="kit"></select></label>
+        <label>Style<select id="style"></select></label>
+        <details id="details"><summary>Theme details</summary></details>
+      </div>
+      <div class="stage" tabindex="0" role="region" aria-label="Website preview">
+        <img id="picture" alt="">
+        <p role="status"></p>
+      </div>
+    </div>
+  </dialog>`;
+}
+
+const brand = `<svg viewBox="60 185 710 445" aria-hidden="true">${addoMarkup(40)}</svg>`;
+
+export function renderPage(index: CatalogueIndex | null): string {
+  const themes = index ? catalogue(index) : [];
+  const message = index ? 'No themes are available yet.' : 'The theme list could not be read just now. Please try again in a moment.';
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free website themes · SiteOrigin Builder</title>
+<meta name="description" content="Browse free website themes for SiteOrigin Builder. Preview site kits on desktop and mobile and download a theme for your next project.">
+<style>${styles}</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="/">${brand}<span>SiteOrigin <span>Builder</span></span></a>
+  <nav aria-label="Builder">
+    <a href="#install">How to install</a>
+    <a class="button" href="https://github.com/siteorigin/builder#try-it">Get Builder ${arrow}</a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Find your website theme</h1>
+    <p>Explore free, customizable themes for SiteOrigin Builder.</p>
+    ${themes.length ? `<search>
+      ${magnifier}
+      <input type="search" aria-label="Search themes" placeholder="Search themes or site types" autocomplete="off">
+      <kbd>/</kbd><button id="clear" aria-label="Clear search" hidden>${cross}</button>
+    </search>` : ''}
+  </div>
+  ${themes.length ? gallery(themes) : `<p class="notice">${message}</p>`}
+  <section id="install" tabindex="-1">
+    <h2>How to install a theme</h2>
+    <p>Start a new project in SiteOrigin Builder and choose a theme. Builder installs it for you.</p>
+    <p>To install a download, open <strong>Settings → Themes</strong> in Builder. Select <strong>Choose file…</strong> and open the <strong>.sopack</strong> file.</p>
+  </section>
+</main>
+<footer class="wrap">
+  <span>SiteOrigin Builder${index ? ` · Catalogue updated ${escape(index.issuedAt.slice(0, 10))}` : ''}</span>
+  <nav aria-label="Catalogue"><a href="/themes.json">Catalogue JSON</a><a href="/index.json">Signed index</a><a href="https://github.com/siteorigin/builder-themes">GitHub ${arrow}</a></nav>
+</footer>
+${themes.length ? `<script>${galleryScript}</script>` : ''}
+</body>
+</html>
+`;
+}

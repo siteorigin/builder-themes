@@ -74,7 +74,9 @@ themes/
   foundation-alt/       the development fixture: Foundation's components with other tokens
 shared/                 build-time helpers shared between themes (never Svelte components)
 scaffold/components/    the plain templates a new theme starts from: Foundation's contracts, rendered plainly
-catalogue/featured.json   the designs the theme catalogue leads with, in order
+catalogue/featured.json   the designs the Builder leads with, in order
+catalogue/ratings.json    internal priorities for the theme gallery on the web
+catalogue/site/           the Cloudflare Worker that serves the gallery and the readable catalogue
 catalogue/debuts.json     when themes and kits first appeared, for releases the index no longer lists
 catalogue/revoked.json    withdrawn releases
 scripts/                build, capture, showcase, foundations, new-theme, new-component, builder (try and check in the Builder)
@@ -308,7 +310,7 @@ named by its manifest digest), and are never dropped; the sequence always rises.
 full-length captures it lacks (re-indexed), and keeps everything else as first published. Each theme and kit carries
 when it first appeared (`firstPublishedAt`, `kitDebuts`): kept from the published index, else from
 `catalogue/debuts.json` (reviewed dates of releases the index no longer lists), else the earliest release offering it.
-`catalogue/featured.json` is the order the gallery leads with; a publish applies it and stops on a design no listed
+`catalogue/featured.json` is the order the Builder’s gallery leads with; a publish applies it and stops on a design no listed
 release offers, and a renewal applies it too (leaving such a design out), so a change to it reaches the catalogue at
 the next renewal or a dispatch of the workflow with no run, with no theme release. scripts/catalogue-upload.sh then
 writes each new archive (`releases/<id>/<version>/<sha256>.sopack`), cover (`covers/<sha256>.webp`) and render
@@ -317,9 +319,15 @@ cached for a year, and the index last, only over the index it was built from (If
 sweep (scripts/catalogue-sweep.sh, `npm run catalogue:sweep`) deletes the archives, covers and renders the index no
 longer names, 14 days after the release that replaced them (counted from the index's newest `publishedAt`, which the
 weekly renewal never moves), so the bucket holds each theme's current release and nothing else. A weekly scheduled run, in the `theme-catalogue-renewal`
-environment (the catalogue key, never the release key), re-signs the index alone with a fresh 30-day expiry. The page a person sees at
-the catalogue's address is `catalogue/site/` (a Worker routed to `/` alone, so the bucket serves everything else),
-which lists the themes the index offers; it is deployed by hand with `npx wrangler deploy` from that folder.
+environment (the catalogue key, never the release key), re-signs the index alone with a fresh 30-day expiry.
+
+The Cloudflare Worker in `catalogue/site/` serves the gallery at `/` and the decoded signed payload at `/themes.json`.
+The bucket serves everything else. The gallery shows each theme's newest listed, unrevoked release. Add an entry to
+`catalogue/ratings.json` when moving a theme to `PUBLISHED_THEMES`. Each theme ID has one internal score from 0 to 10.
+Higher scores come first, using the full decimal value. Ties keep catalogue order and themes without scores appear
+last. Visitors see the order only. The scores are compiled into the Worker, so changing them takes a Worker deploy
+(`npx wrangler deploy` from `catalogue/site/`) and needs no theme release. Builder support is tracked in
+[siteorigin/builder#5566](https://github.com/siteorigin/builder/issues/5566).
 
 `/release` (`.claude/skills/release/`) runs a release from `develop`'s head: it checks the commit, the `theme-release`
 environment, the key ID the pinned Builder trusts and the versions against the live catalogue, runs the full checks,

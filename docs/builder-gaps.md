@@ -19,6 +19,10 @@ What is limited is **editing parity** with the managed components the theme used
 
 Theme-level needs, open on their own:
 
+- [siteorigin/builder#5566](https://github.com/siteorigin/builder/issues/5566) tracks using the web gallery’s theme
+  ratings in the Builder. Its strict catalogue schema must accept a per-theme `rating` before the publisher can put
+  `catalogue/ratings.json` values into the signed index on publication and renewal.
+
 - [#1006](https://github.com/siteorigin/builder/issues/1006): the built-in fonts ship no italic faces, so italics are
   synthesised. Don't set an italic in a component's CSS until it lands.
 
