@@ -2,7 +2,7 @@
 	/**
 	 * The timetable: an eyebrow, a heading and supporting copy, then sessions grouped under their day, each with a time,
 	 * a title, details, a place, level and format as plain words, and an optional link. Three layouts read the same markup,
-	 * which is always day by day, each day a heading over a list of sessions in the author's order:
+	 * day by day, each day a heading over a list of sessions in the author's order, and a fourth turns it round:
 	 *   week: from desktop each day is a column of session cards (as many columns as there are days, up to seven); with
 	 *         room for two (a tablet) the days run two across in rows, and on a phone they stack as a day-by-day list.
 	 *         Never a table, so nothing scrolls sideways.
@@ -10,6 +10,9 @@
 	 *   board: a departures board. Each session is a line across the page, led by its starting time in the largest type,
 	 *          the class beside it, then who and where, then its level and link; the days head their lines. On a phone
 	 *          the time keeps its size and its place at the start, the rest stacked beside it.
+	 *   classes: the same sessions read the other way, by class. Each title is named once and large, and its times hang
+	 *          beside it, each under its own weekday, so someone who knows what they want sees every day they could come.
+	 *          The level the owner marks leads. On a phone the times stack under the class.
 	 * It shows only what the owner wrote: no live capacity, and a note under the timetable says where to book.
 	 *
 	 * Each run of items that name the same day is listed under it, in the author's order; items that name none run under
@@ -97,6 +100,20 @@
 	/** A session at the level the owner singles out (Beginner, say) sits on a tint and has its level in a filled label. */
 	const marked = (item) => has(words(markedLevel)) && words(item.level).toLowerCase() === words(markedLevel).toLowerCase();
 	const links = (item) => has(words(item.linkLabel)) && has(item.link);
+	/** The days that hold a session, in the order they first come: the columns the classes layout hangs its times in. */
+	const weekdays = $derived([...new Set(days.filter((day) => day.items.length).map((day) => day.key))]);
+	/** The sessions gathered under their class, in the order the classes first come, the marked level's before the rest. */
+	const classes = $derived.by(() => {
+		const groups = new Map();
+		for (const day of days) {
+			for (const item of day.items) {
+				const key = words(item.title).toLowerCase();
+				if (!groups.has(key)) groups.set(key, { id: item.id, first: item, sessions: [] });
+				groups.get(key).sessions.push({ item, day: day.label, column: weekdays.indexOf(day.key) });
+			}
+		}
+		return [...groups.values()].sort((a, b) => Number(marked(b.first)) - Number(marked(a.first)));
+	});
 	const tags = (item) => [words(item.level), words(item.format)].filter(Boolean);
 </script>
 
@@ -117,7 +134,38 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['schedule__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if days.length}
+		{#if variant_layout === 'classes' && classes.length}
+			<div class={['schedule__days', so_o?.days]} style:--schedule-days={Math.max(weekdays.length, 1)}>
+				{#each classes as group (group.id)}
+					<div class="schedule__class">
+						<div class="schedule__class-name">
+							{#if has(words(group.first.title))}
+								<svelte:element this={dayHeading} data-so-text={so_text?.('items.title', group.id)} class={['schedule__class-title', so_o?.title]}>{group.first.title}</svelte:element>
+							{/if}
+							{#if tags(group.first).length}
+								<ul class="schedule__tags">
+									{#if has(words(group.first.level))}<li data-so-text={so_text?.('items.level', group.id)} class={['schedule__tag', marked(group.first) && 'schedule__tag--marked', so_o?.tag]}>{words(group.first.level)}</li>{/if}
+									{#if has(words(group.first.format))}<li data-so-text={so_text?.('items.format', group.id)} class={['schedule__tag', so_o?.tag]}>{words(group.first.format)}</li>{/if}
+								</ul>
+							{/if}
+							{#if links(group.first)}
+								<SoLink link={group.first.link} appearance="text" class={['schedule__link', so_o?.link]}><span data-so-text={so_text?.('items.linkLabel', group.id)}>{group.first.linkLabel}</span>{#if has(words(group.first.title))}<span class="so-visually-hidden">: {group.first.title}</span>{/if}</SoLink>
+							{/if}
+						</div>
+						<ol class="schedule__slots" role="list">
+							{#each group.sessions as { item, day, column } (item.id)}
+								<li class={['schedule__slot', marked(item) && 'schedule__slot--marked', so_o?.slot]} style:--schedule-column={column + 1}>
+									{#if has(day)}<p data-so-text={so_text?.('items.day', item.id)} class={['schedule__slot-day', so_o?.day]}>{day}</p>{/if}
+									{#if has(words(item.time))}<p class={['schedule__slot-time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{#each pieces(words(item.time)) as part, i (i)}{#if part.datetime}<time datetime={part.datetime}>{part.text}</time>{:else}{part.text}{/if}{/each}</bdi></p>{/if}
+									{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class={['schedule__slot-details', so_o?.details]}>{item.details}</p>{/if}
+									{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class={['schedule__slot-details', so_o?.details]}>{item.place}</p>{/if}
+								</li>
+							{/each}
+						</ol>
+					</div>
+				{/each}
+			</div>
+		{:else if days.length}
 			<div class={['schedule__days', so_o?.days]} style:--schedule-days={columns}>
 				{#each days as day (day.id)}
 					<div class="schedule__day">
@@ -238,6 +286,7 @@
 
 	/* The days: stacked, one under another, each a heading over its sessions. */
 	.schedule__days {
+		--schedule-class-split: 3;
 		display: grid;
 		gap: var(--so-space-xl);
 	}
@@ -467,6 +516,88 @@
 		grid-column: 1 / -1;
 	}
 
+	/* By class: the name is the largest thing on the page, its times the week laid out beside it. */
+	.schedule__intro:where(.schedule--layout-classes *) {
+		max-width: 46rem;
+	}
+	.schedule__heading:where(h1.schedule__heading) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-wrap: balance;
+	}
+	.schedule__days:where(.schedule--layout-classes *) {
+		row-gap: var(--so-space-2xl);
+	}
+	.schedule__class {
+		display: grid;
+		gap: var(--so-space-md);
+		min-width: 0;
+	}
+	.schedule__class-name {
+		display: grid;
+		gap: var(--so-space-2xs);
+		justify-items: start;
+		min-width: 0;
+	}
+	.schedule__class-title {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+		text-wrap: balance;
+	}
+	.schedule__slots {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+		gap: var(--so-space-sm);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.schedule__slot {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		padding: var(--so-space-sm);
+		border-radius: var(--so-radius-sm);
+		background: var(--schedule-slot, var(--so-color-card, var(--so-color-surface)));
+		/* The day and the time are fitted to the slot, so "Wednesday" stays whole in a narrow column. */
+		container-type: inline-size;
+		overflow-wrap: normal;
+	}
+	.schedule__slot--marked:where(.schedule__slot) {
+		--schedule-slot: var(--so-color-brand);
+		--schedule-quiet: var(--so-color-on-brand);
+		color: var(--so-color-on-brand);
+	}
+	.schedule__slot:where(.schedule--tone-inverse *) {
+		--schedule-slot: color-mix(in srgb, var(--so-color-on-inverse) 10%, transparent);
+	}
+	.schedule__slot--marked:where(.schedule--tone-inverse *) {
+		--schedule-slot: var(--so-color-on-inverse);
+		--schedule-quiet: var(--so-color-inverse);
+		color: var(--so-color-inverse);
+	}
+	.schedule__slot-day {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+	}
+	.schedule__slot-time {
+		font-weight: var(--so-text-button-weight);
+	}
+	.schedule__slot-details {
+		color: var(--schedule-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+
 	/* The week with room for two (a tablet, or a wide placement below desktop): the days two across, in rows, so Monday
 	   and Tuesday sit side by side and the week reads on as text does, and a later day is a short scroll away. From
 	   desktop the week's seven columns below take over. */
@@ -535,6 +666,28 @@
 		:where(.schedule--layout-board) :global(.schedule__link) {
 			grid-column: 3;
 			grid-row: 1 / 3;
+		}
+
+		/* By class: the name in the first columns, then a column for each day of the week that has a class. */
+		.schedule__class {
+			grid-template-columns: calc((100% - var(--so-space-xl)) * var(--schedule-class-split) / 12) minmax(0, 1fr);
+			column-gap: var(--so-space-xl);
+			align-items: start;
+		}
+		.schedule__slots {
+			grid-template-columns: repeat(var(--schedule-days), minmax(0, 1fr));
+			grid-auto-flow: row dense;
+			column-gap: var(--so-space-2xs);
+		}
+		.schedule__slot {
+			grid-column: var(--schedule-column);
+			padding: var(--so-space-sm) var(--so-space-xs);
+		}
+		.schedule__slot-day {
+			font-size: min(var(--so-text-h3-size), 19cqi);
+		}
+		.schedule__slot-time {
+			font-size: clamp(var(--so-text-small-size), 14cqi, var(--so-text-body-size));
 		}
 
 		/* The week: one column for each day, its sessions under the day's name. */

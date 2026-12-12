@@ -436,6 +436,29 @@
 		object-position: 50% 4%;
 	}
 	@media (max-width: 1023.98px) {
+		/* A headline without the card puts its actions straight after the lead, then the picture, its edge leaning as it
+		   does on a wide screen, then the facts. The order is the eye's alone: the facts hold nothing to reach by key. */
+		.hero__card:where(.hero--layout-headline:not(.hero--bare, .hero--carded) .hero__card) {
+			display: contents;
+		}
+		:where(.hero--layout-headline:not(.hero--bare, .hero--carded)) .hero__figure {
+			order: 1;
+			width: calc(100% + var(--hero-edge));
+			margin-inline: 0 calc(-1 * var(--hero-edge));
+			aspect-ratio: 1 / 1;
+			clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+		}
+		.hero__figure:where(.hero--layout-headline:not(.hero--carded) .hero__figure:dir(rtl)) {
+			clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%);
+		}
+		/* The leaning edge takes the start side, so the crop keeps to the other. */
+		:where(.hero--layout-headline:not(.hero--carded)) :global(.hero__media) {
+			object-position: 76% 50%;
+		}
+		:where(.hero--layout-headline:not(.hero--bare, .hero--carded)) .hero__facts {
+			order: 2;
+			padding-block-end: var(--so-space-md);
+		}
 		/* A headline's lead stands apart from it in the column, so it gives back most of the column's gap. */
 		:where(.hero--layout-headline .hero__container) > .hero__lead {
 			margin-block-start: calc(var(--so-space-md) - var(--so-space-xl));

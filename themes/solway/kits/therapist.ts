@@ -49,20 +49,16 @@ export const THERAPIST_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'One-to-one counselling for adults in Redland, Bristol, in person or online. Start with a short introductory call.' }, (b) => [
         // 1. A person and a place, and the practical answers, on the first screen.
         b.place('hero.split', {
-          eyebrow: 'Counselling in Redland, Bristol',
-          heading: 'Counselling for adults, with time to think things through',
-          lead: `I’m ${PRACTITIONER}. We talk one to one, at your pace, and you can start with a short introductory call, which is free.`,
-          primaryLabel: 'Request an introductory call',
+          eyebrow: '',
+          heading: 'Counselling with time to think',
+          lead: `I’m ${PRACTITIONER}. I see adults one to one, in Redland or online. Sessions are ${SESSION_LENGTH}, ${FEE_ONLINE} online or ${FEE_IN_PERSON} in person.`,
+          primaryLabel: 'Request a free first call',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'How I work',
-          secondaryLink: pageLink('approach'),
-          facts: [
-            { icon: 'map-pin', label: 'Redland or online' },
-            { icon: 'clock', label: `${SESSION_LENGTH} a session` },
-            { icon: 'banknote', label: `${FEE_ONLINE} to ${FEE_IN_PERSON}` }
-          ],
-          image: sampleImage('therapist-practitioner')
-        }),
+          secondaryLabel: '',
+          secondaryLink: { type: 'none', target: '' },
+          facts: [],
+          image: sampleImage('therapist-listening')
+        }, { variant: { layout: 'upright', frame: 'space' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
         // 2. The practitioner and the way of working, in her own words, beside the room.
         b.place(
           'content.media',

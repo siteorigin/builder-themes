@@ -425,7 +425,33 @@
 			"styleControls": [
 				"rowGap",
 				"columnGap"
-			]
+			],
+			"variables": {
+				"classShare": {
+					"css": "--schedule-class-split",
+					"kind": "number",
+					"label": "Class name width",
+					"description": "How many of twelve columns the class names take beside their times in the Classes layout, from desktop up.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Original"
+						},
+						{
+							"value": 4,
+							"label": "Wider names"
+						},
+						{
+							"value": 5,
+							"label": "Widest names"
+						}
+					]
+				}
+			}
 		},
 		"day": {
 			"nodeId": "day",
@@ -452,6 +478,18 @@
 				"background",
 				"rowGap",
 				"columnGap"
+			]
+		},
+		"slot": {
+			"nodeId": "slot",
+			"label": "Session times (Classes)",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"radius",
+				"background",
+				"rowGap",
+				"minHeight"
 			]
 		},
 		"time": {
@@ -560,6 +598,9 @@
 				},
 				"board": {
 					"label": "Board: a wide line for each session, its time in large type"
+				},
+				"classes": {
+					"label": "Classes: each class named once, its times beside it by weekday"
 				}
 			}
 		}

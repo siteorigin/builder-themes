@@ -500,7 +500,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
             { icon: 'clock', label: '45-minute first visit' },
             { icon: 'accessibility', label: 'Step-free access' }
           ],
-          image: sampleImage('physio-movement')
+          image: sampleImage('physio-shoulder')
         }, { variant: { frame: 'space', layout: 'curve', facts: 'plain' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
         // The services by where it hurts, down the body: each place opens the service that treats it.
         b.place('features.places', {
@@ -584,7 +584,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           ],
           actionLabel: REQUEST,
           actionLink: REQUEST_LINK,
-          image: sampleImage('physio-hero')
+          image: sampleImage('physio-plan')
         }, { variant: { layout: 'media-start', facts: 'plain' } }),
         b.place('content.visit', {
           heading: 'Our part, and yours',

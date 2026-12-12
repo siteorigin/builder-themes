@@ -499,13 +499,31 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'book', title: 'Enquire', route: '/book/', description: 'Enquire about a class at {siteName}, or call or visit.' }, (b) => [
+        // Booking a class is knowing which one and which day, so the week is turned round: each class, and when it runs.
+        connect(
+          b,
+          b.place('content.schedule', {
+            eyebrow: '',
+            heading: 'Which class, and which day?',
+            headingLevel: 'h1',
+            lead: `Pick one, then ring ${PHONE_TEXT} or ask below. We keep you a place and write back to say so. New to it? Start with one marked Beginner.`,
+            items: sessionRows(),
+            markedLevel: 'Beginner',
+            note: '',
+            actionLabel: 'Ask for a place',
+            actionStyle: 'primary',
+            actionLink: { ...pageLink('book'), anchor: 'ask' }
+          }, { variant: { layout: 'classes', tone: 'muted' } }),
+          'items',
+          { query: { collectionId: SESSIONS, sort: sessionSort }, fields: sessionFields }
+        ),
         b.place('contact.form', {
           offlinePhone: PHONE_TEXT,
           offlineEmail: EMAIL_TEXT,
           eyebrow: '',
-          heading: 'Enquire about classes',
-          headingLevel: 'h1',
-          lead: 'A few details and we will get back to you by email or phone with a class and a time. New to it? Say so, and we will start you gently.',
+          heading: 'Ask for a place',
+          headingLevel: 'h2',
+          lead: 'Tell us the class and the day, or ask us to suggest one. We reply by email or phone.',
           fields: [
             { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
@@ -539,7 +557,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           successMessage: 'Thank you. We have your enquiry and will be in touch about your first class.',
           errorMessage: 'Your enquiry was not sent. Please try again, or call or email us.',
           note: 'Please do not include medical details here. Tell the teacher in person, or ask us when we reply.'
-        }, { variant: { tone: 'opening', layout: 'centered' } }),
+        }, { variant: { layout: 'default' }, anchor: 'ask' }),
         b.place(
           'contact.details',
           {

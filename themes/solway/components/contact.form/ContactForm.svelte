@@ -4,7 +4,9 @@
 	 * fields with their labels above, a quiet note (such as "please do not send medical details"), the privacy line
 	 * directly above the send button, and the form's own messages under it. From desktop the introduction hangs in a
 	 * rail beside the form. Two more layouts set the form on the visit card: beside its introduction, or one centred
-	 * column under it, the card hanging from the foot of the ground, so a page can open on its own enquiry. Until it is connected, a notice above the fields says so in a visitor's words, with the
+	 * column under it, the card hanging from the foot of the ground, so a page can open on its own enquiry. Questions
+	 * sets what it asks as the page's large type on the ground itself, and keeps the questions there when it cannot send.
+	 * Until it is connected, a notice above the fields says so in a visitor's words, with the
 	 * practice's phone and email where the form is given them. On the published site a form that cannot send (not
 	 * connected, or set up so it cannot be answered) shows only that notice, with the reason, under its introduction:
 	 * no fields to fill in for nothing. In the editor's Edit the fields stay, with the send button drawn as unavailable.
@@ -127,6 +129,9 @@
 	// A form that cannot send shows visitors only its notice and the ways to ask instead, so nobody writes out a message
 	// that cannot go; in the editor's Edit the owner still sees its fields as they are.
 	const fallback = $derived(!ready && !so_editing);
+	// What the form asks about, apart from who is asking: the Questions layout sets these large, sent or not.
+	const asks = (field) => has(field.label) && !['name', 'email', 'tel', 'hidden', 'file', 'checkbox'].includes(field.type) && field.name !== 'name';
+	const asked = $derived((fields ?? []).filter(asks));
 	// What the notice says: the setting's words (else the site's own) while the form is not connected, else why its
 	// setup keeps it from sending.
 	const offlineText = $derived(!connected ? (has(offlineMessage) ? offlineMessage : text().formNotConnected) : ambiguous ? text().formDuplicateNames : text().formNoChoices);
@@ -473,9 +478,25 @@
 	{/if}
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#snippet offline()}
+	{#if !connected || fallback}
+		<!-- Said before the fields, so nobody writes out a message first; on the published site, in their place. The ways
+		     that do work come first and large, then why. -->
+		<div class={['so-form__offline', so_o?.offline]} id={uid + '-offline'}>
+			{#if phoneLink || emailLink}
+				<ul class="so-form__ways">
+					{#if phoneLink}<li class="so-form__way"><SoIcon name="phone" class="so-form__way-icon" /><SoLink link={phoneLink} appearance="link" class="so-form__way-link"><bdi>{phone}</bdi></SoLink></li>{/if}
+					{#if emailLink}<li class="so-form__way"><SoIcon name="mail" class="so-form__way-icon" /><SoLink link={emailLink} appearance="link" class="so-form__way-link"><!-- It may break after its @ and nowhere else. --><span>{#each String(email).split(/(?<=@)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}</span></SoLink></li>{/if}
+				</ul>
+			{/if}
+			<p data-so-text={connected ? undefined : so_text?.('offlineMessage')} class="so-form__offline-text">{offlineText}</p>
+		</div>
+	{/if}
+{/snippet}
+
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, variant_layout === 'questions' ? 'so-form--layout-default so-form--layout-questions' : `so-form--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', 'so-container', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
+		{#if has(eyebrow) || has(heading) || has(lead) || variant_layout === 'questions'}
 			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
@@ -489,21 +510,24 @@
 					{/if}
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if variant_layout === 'questions'}{@render offline()}{/if}
 			</div>
 		{/if}
-		<div class={['so-form__body', variant_layout !== 'default' && 'so-surface', so_o?.body, variant_layout === 'centered' && so_o?.centeredForm]}>
-		{#if !connected || fallback}
-			<!-- Said before the fields, so nobody writes out a message first; on the published site, in their place. The ways
-			     that do work come first and large, then why. -->
-			<div class={['so-form__offline', so_o?.offline]} id={uid + '-offline'}>
-				{#if phoneLink || emailLink}
-					<ul class="so-form__ways">
-						{#if phoneLink}<li class="so-form__way"><SoIcon name="phone" class="so-form__way-icon" /><SoLink link={phoneLink} appearance="link" class="so-form__way-link"><bdi>{phone}</bdi></SoLink></li>{/if}
-						{#if emailLink}<li class="so-form__way"><SoIcon name="mail" class="so-form__way-icon" /><SoLink link={emailLink} appearance="link" class="so-form__way-link"><!-- It may break after its @ and nowhere else. --><span>{#each String(email).split(/(?<=@)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}</span></SoLink></li>{/if}
-					</ul>
-				{/if}
-				<p data-so-text={connected ? undefined : so_text?.('offlineMessage')} class="so-form__offline-text">{offlineText}</p>
-			</div>
+		<div class={['so-form__body', !['default', 'questions'].includes(variant_layout) && 'so-surface', so_o?.body, variant_layout === 'centered' && so_o?.centeredForm]}>
+		{#if variant_layout !== 'questions'}{@render offline()}{/if}
+		{#if fallback && variant_layout === 'questions' && asked.length}
+			<!-- What the form would ask, so the visitor has the answers ready when they call or write. -->
+			<ol class="so-form__asks" role="list">
+				{#each asked as field (field.id)}
+					<li class="so-form__ask">
+						<p class={['so-form__label', 'so-form__label--ask', so_o?.label]}>{field.label}</p>
+						{#if ['choice', 'checkboxes', 'select'].includes(field.type)}
+							<ul class="so-form__answers">{#each choicesOf(field) as choice (choice.key)}<li>{choice.label}</li>{/each}</ul>
+						{/if}
+						{#if hintOf(field)}<p class="so-form__hint">{hintOf(field)}</p>{/if}
+					</li>
+				{/each}
+			</ol>
 		{/if}
 		{#if !fallback}
 		<form
@@ -532,7 +556,7 @@
 					     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 					     group is required: a required checkbox would have to be ticked itself. -->
 					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
-						<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
+						<legend class={['so-form__label', asks(field) && 'so-form__label--ask', so_o?.label]}>{field.label}{@render required(field)}</legend>
 						{#each choicesOf(field) as choice, j (choice.key)}
 							<label class="so-form__option">
 								<input
@@ -580,7 +604,7 @@
 					</div>
 				{:else}
 					<div class="so-form__field">
-						<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
+						<label class={['so-form__label', asks(field) && 'so-form__label--ask', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
 						{@render control(field, i)}
 						{@render hint(field, i)}
 						{@render fieldError(i)}
@@ -979,6 +1003,51 @@
 		min-height: 2.75rem;
 		font-weight: var(--so-text-button-weight);
 		overflow-wrap: anywhere;
+	}
+
+	/* Questions: what is asked is as large as a section's heading, its choices beneath it in a run. */
+	.so-form__asks {
+		display: grid;
+		gap: var(--so-space-2xl);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.so-form__ask {
+		display: grid;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.so-form__label--ask:where(.so-form--layout-questions *) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.so-form__hint:where(.so-form--layout-questions .so-form__label--ask ~ .so-form__hint) {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	.so-form__answers {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-2xs) var(--so-space-lg);
+		margin: 0;
+		padding: 0;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		list-style: none;
+	}
+	.so-form__form:where(.so-form--layout-questions *) {
+		gap: var(--so-space-xl);
+	}
+	.so-form__offline:where(.so-form--layout-questions *) {
+		margin-block-start: var(--so-space-md);
+		padding: 0;
+		border: 0;
+		background-color: transparent;
 	}
 
 	/* What the form says of itself: only a message that has words gets a frame. */

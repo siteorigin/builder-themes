@@ -621,6 +621,9 @@
 				},
 				"centered": {
 					"label": "Centred, on the visit card"
+				},
+				"questions": {
+					"label": "Large questions, kept when the form is off"
 				}
 			}
 		}

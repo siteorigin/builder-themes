@@ -419,19 +419,17 @@ export const SALON_KIT: SiteKit = siteKit(
         b.place('contact.form', {
           offlinePhone: SALON_PHONE,
           offlineEmail: SALON_EMAIL,
-          eyebrow: 'Appointments',
-          heading: 'Ask for an appointment',
+          eyebrow: '',
+          heading: 'Tell us about your hair',
           headingLevel: 'h1',
-          lead: 'Tell us what you would like and which days suit you. Nothing is booked until we reply to confirm a time.',
+          lead: 'These are the things we ask first, so we can find you the right person and enough time. Nothing is booked until we reply.',
           fields: [
-            { id: 'f-1', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
-            { id: 'f-2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
-            { id: 'f-3', label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional. Add it if you would rather we called.' },
+            { id: 'f-7', label: 'What is your hair like now?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Its length, and any colour in the last year. A picture link is welcome.' },
             {
               id: 'f-4',
-              label: 'What would you like?',
+              label: 'What would you like done?',
               name: 'service',
-              type: 'select',
+              type: 'choice',
               required: false,
               options: [
                 { id: 'c-1', label: 'A cut', value: 'cut' },
@@ -445,23 +443,25 @@ export const SALON_KIT: SiteKit = siteKit(
               id: 'f-5',
               label: 'Who would you like to see?',
               name: 'stylist',
-              type: 'select',
+              type: 'choice',
               required: false,
               options: [
-                { id: 's-1', label: 'No preference', value: 'no-preference' },
                 { id: 's-2', label: 'Marisol', value: 'marisol' },
                 { id: 's-3', label: 'Tom', value: 'tom' },
-                { id: 's-4', label: 'Nia', value: 'nia' }
+                { id: 's-4', label: 'Nia', value: 'nia' },
+                { id: 's-1', label: 'Whoever is free', value: 'no-preference' }
               ]
             },
-            { id: 'f-6', label: 'Days and times that suit you', name: 'when', type: 'text', required: false, placeholder: '', hint: 'For example: Saturday mornings, or any Thursday evening.' },
-            { id: 'f-7', label: 'Anything we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Your hair’s length and any colour in the last year help us plan. A picture link is welcome.' }
+            { id: 'f-6', label: 'When could you come in?', name: 'when', type: 'text', required: false, placeholder: '', hint: 'Saturday mornings, say, or any Thursday evening.' },
+            { id: 'f-1', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
+            { id: 'f-2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
+            { id: 'f-3', label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional. Add it if you would rather we called.' }
           ],
           submitLabel: 'Send request',
           successMessage: 'Thank you. Your request has been sent. Nothing is booked yet: we will reply to confirm a time.',
           errorMessage: `Your request did not send. Please call ${SALON_PHONE} or email ${SALON_EMAIL} instead.`,
           note: 'This is a request, not a booking, and we will reply to confirm a time. Please do not send card details here.'
-        }, { variant: { tone: 'opening', layout: 'card' }, anchor: 'request' }),
+        }, { variant: { tone: 'opening', layout: 'questions' }, anchor: 'request' }),
         b.place(
           'contact.details',
           {
