@@ -97,7 +97,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         excerpt: 'Why the notes from dull days are the ones worth keeping.',
         featuredImage: sampleRef('episode-art-diary'),
         values: { length: '35 minutes', number: 'Episode 3' },
-        body: md('## In this episode', 'Ada comes back to talk about the pages nobody plans to keep: the weather, the bus, what was for lunch. Read years later, they are the ones that bring a day back.', '## Notes', '- One line a day is enough.', '- Why she never goes back to fill in a gap.', '- The week she wrote only about the rain.')
+        body: md('## In this episode', 'Ada talks about the pages nobody plans to keep: the weather, the bus, what was for lunch. Read years later, they are the ones that bring a day back.', '## Notes', '- One line a day is enough.', '- Why she never goes back to fill in a gap.', '- The week she wrote only about the rain.')
       },
       {
         title: '2. Index cards, still',

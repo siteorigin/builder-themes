@@ -135,7 +135,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         authors: [{ credit: 'Mara Linden' }],
         excerpt: 'What a book about slow figures taught me about a slow draft.',
         body: md(
-          'The book I have just finished is about a family that copies out numbers by hand. I did not expect it to change how I draft.',
+          'My latest book is about a family that copies out numbers by hand. I did not expect it to change how I draft.',
           'I used to write fast and revise slowly. The tide tables taught me the reverse: the figures are checked twice before they are copied once.'
         )
       },

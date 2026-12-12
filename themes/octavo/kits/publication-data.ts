@@ -48,7 +48,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
           '- Who they talked to: whoever else was waiting, which on a quiet road is usually a neighbour.',
           '## What a lamp is for',
           'The lamp was an accident of the electrical supply. It also made the shelter the one place on the road where you could read a page at five in the afternoon in November, and people did.',
-          'A bench is the same argument at a smaller scale: it asks nothing of you, which is why it is rare. [More from Streets](/articles/category/streets/) follows the same road from other stops.',
+          'A bench is the same argument at a smaller scale: it asks nothing of you, which is why it is rare. [More from Streets](/articles/category/streets/) looks at benches, markets and window frames.',
           'This is not an argument for more furniture. It is an argument for noticing which small additions carry the most weight, and for asking the people who stand there before taking them away.'
         )
       },
@@ -172,7 +172,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         publishedAt: '2026-08-28',
         draft: false,
         authors: [{ credit: 'Nell Okafor' }],
-        excerpt: 'An hour in a market square at six in the morning, when the crates are stacked and the awnings are not yet up.',
+        excerpt: 'An hour in a market square at six in the morning, when the crates are stacked and the first awning is up.',
         featuredImage: sampleRef('market-morning'),
         body: md(
           'At six the square belongs to the pigeons and the people who set up. They move in a pattern that looks accidental and is not: crates first, then poles, then the striped cloth that makes the place look like itself.',
@@ -187,10 +187,10 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         authors: [{ credit: 'Nell Okafor' }],
         excerpt: 'A paint chart went door to door for a summer. What each house argued for.',
         body: md(
-          'It started with one green frame. Within a fortnight the house next door had asked what the colour was called, and by the autumn the whole terrace was talking about a shared chart.',
+          'It started with one green frame. Within a fortnight the house next door had asked what the colour was called, and by the summer the whole terrace was talking about a shared chart.',
           'The disagreement, when it came, was not about taste. It was about who gets to decide what a street looks like, and whether a window belongs to the house or to the road.',
           '## A chart on the corner shop wall',
-          'The compromise was a pinned chart with six approved colours and a rule that nobody had to use one. Nine households did.'
+          'The compromise was a pinned chart with four approved colours and a rule that nobody had to use one. Nine households did.'
         )
       },
       {
@@ -201,7 +201,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         authors: [{ credit: 'Tomas Reyes' }],
         excerpt: 'What it costs to keep a spare room waiting, and what it gives back.',
         body: md(
-          'Most houses have a room that is kept for an occasion. It is dusted, it is warm in December and it is entered, on average, a few times a year.',
+          'Most houses have a room that is kept for an occasion. It is dusted, it is warm in December and it is used, on average, once a year.',
           'I used to think this was wasteful. After visiting a dozen of them I changed my mind: a room kept for an occasion changes how a household talks about its own life.'
         )
       }

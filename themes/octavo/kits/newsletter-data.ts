@@ -32,7 +32,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
         excerpt: 'Six clauses to find first, three questions to ask about each, and the one you should never sign unread.',
-        values: { issue: 'No. 31' },
+        values: { issue: 'No. 6' },
         body: md(
           'A lease is long because it has to be, not because every line matters equally. Most of what you need is in six places.',
           '## The six clauses to find first',
@@ -54,7 +54,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
         excerpt: 'Three buckets, one line for surprises and a rule for what to cut first.',
-        values: { issue: 'No. 30' },
+        values: { issue: 'No. 5' },
         body: md(
           'Most budgets fail in the first bad month, because they were built for an average month that never arrives.',
           'This one has three buckets: fixed, flexible and surprise. Fixed is what you cannot skip. Flexible is what you can. Surprise is a line with a number in it, even if the number is small.',
@@ -68,7 +68,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
         excerpt: 'Five things that have earned their drawer space, and one I would not.',
-        values: { issue: 'No. 29' },
+        values: { issue: 'No. 4' },
         body: md(
           'This is not a recommendation list. It is what is still in use after a year of moving house twice.',
           '- A folding ruler that stays folded.',
@@ -86,7 +86,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
         excerpt: 'Subscriptions, warranties, memberships. One question about the date, and one about the exit.',
-        values: { issue: 'No. 28' },
+        values: { issue: 'No. 3' },
         body: md(
           'Anything that renews quietly is designed to be forgotten. The defence is boring and works: ask when it renews and ask how you stop it.',
           'If the answer to the second question is a phone call during office hours, treat that as part of the price.'
@@ -99,7 +99,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
         excerpt: 'A label should say what it is, when you made it and what to do next.',
-        values: { issue: 'No. 27' },
+        values: { issue: 'No. 2' },
         body: md(
           'Future you is a reasonable person who has forgotten everything. Write to them.',
           'A good label has three parts: what it is, when it was made and what to do with it. Everything else is decoration.'
@@ -112,7 +112,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
         excerpt: 'A seven-day experiment, five cancellations and one mistake worth reporting.',
-        values: { issue: 'No. 26' },
+        values: { issue: 'No. 1' },
         body: md(
           'For one week I let nothing renew without asking myself whether I would buy it again today.',
           'Five things went. One came straight back, because I had cancelled the wrong one. That, honestly, is part of the report.'

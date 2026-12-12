@@ -77,7 +77,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
           heading: 'How an episode goes',
           lead: '',
           steps: [
-            { id: 's1', title: 'A guest brings it in', description: 'A notebook, a drawer, a folder, a shoebox of cards. It has to be one they still use.', icon: 'notebook-pen' },
+            { id: 's1', title: 'A guest brings it in', description: 'A notebook, a drawer, a folder, a shoebox of cards. It can be one they use every day or one they have not opened in years.', icon: 'notebook-pen' },
             { id: 's2', title: 'We open it together', description: 'Page by page, with the first question always the same: what did you write first?', icon: 'messages-square' },
             { id: 's3', title: 'The notes go up', description: 'Every episode gets its own page here, with show notes and, for some, a transcript.', icon: 'file-text' }
           ]
@@ -94,7 +94,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
           lead: 'The show is not in a listening app yet.',
           items: [
             { id: 'l1', pageLink: collectionLink('guests'), title: 'By guest', description: 'Who has been on, and what they keep their notes in.', group: '' },
-            { id: 'l3', pageLink: termLink('episodes', 'categories', 'archives'), title: 'From the archives', description: 'The episodes that open a drawer nobody has looked in for years.', group: '' },
+            { id: 'l3', pageLink: termLink('episodes', 'categories', 'archives'), title: 'From the archives', description: 'The episode that opens a drawer nobody has looked in for years.', group: '' },
             // Shown once the site publishes its feed: the Builder leaves out a link to a feed the site does not have.
             { id: 'l2', pageLink: feed, title: 'Episode pages by RSS', description: 'A feed of the show’s episode pages, for a feed reader. It does not carry audio.', group: '' }
           ]
