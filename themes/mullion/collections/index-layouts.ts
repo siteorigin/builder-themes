@@ -388,7 +388,8 @@ export const ARTICLE_INDEX_LAYOUT = collectionLayout(
             phone: { customCss: 'margin-block-start: 0px' }
           }
         },
-        [list]
+        // One element further in than an index of works, which the base stylesheet hangs by how many there are.
+        [b.el('rows', 'div', { name: 'Rows', styles: { base: { width: 'fill' } } }, [list])]
       )
     ];
   }

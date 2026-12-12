@@ -446,6 +446,9 @@
 				"sticky-split": {
 					"label": "Heading pinned beside cards",
 					"fullListingOnly": true
+				},
+				"line": {
+					"label": "Along a line"
 				}
 			}
 		}

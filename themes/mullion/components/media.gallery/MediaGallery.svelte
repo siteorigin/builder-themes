@@ -53,13 +53,14 @@
 	// A sequence's rows: each picture's place (a plate across the row, or one of a pair) and, in a pair, its share of
 	// the row. A pair shares one height, so each picture's share is its ratio over the pair's, and neither is cropped.
 	// Two pictures pair only while each keeps at least 28% of the row (a portrait beside a panorama would shrink to a
-	// sliver): otherwise the first becomes a plate and the second tries the next.
+	// sliver) and neither is a panorama (wider than 11:5), which takes its whole row: otherwise the first becomes a plate
+	// and the second tries the next.
 	const rows = $derived.by(() => {
 		const list = shown;
 		const out = new Map();
 		const own = (item) => ratio(item?.image) ?? 3 / 2;
 		const shareOf = (a, b) => own(a) / (own(a) + own(b));
-		const pairs = (a, b) => !!b && shareOf(a, b) >= 0.28 && shareOf(a, b) <= 0.72;
+		const pairs = (a, b) => !!b && own(a) <= 2.2 && own(b) <= 2.2 && shareOf(a, b) >= 0.28 && shareOf(a, b) <= 0.72;
 		let i = 0;
 		// A landscape opener is a plate; an upright one pairs with the picture after it, and so does any opener of a
 		// set of two (a room and its detail), so the second is never left alone in a row of its own.
@@ -170,6 +171,8 @@
 
 	/* In a column of Mullion's split the split owns the band, and sets --nested-band to 0 so this section adds none. */
 	.gallery {
+		/* Pictures hung many to a page wear a narrower mount than the one a page opens on. */
+		--mount-share: 0.35;
 		padding-block: var(--nested-band, var(--so-space-section));
 		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
@@ -431,13 +434,11 @@
 		:where(.gallery--layout-sequence) .gallery__item:where(.gallery__item--pair) {
 			flex: var(--gallery-share, 0.5) 1 calc(80% * var(--gallery-share, 0.5));
 		}
-		/* A pair of upright pictures is held to the screen's height, as an upright plate is: each picture is no wider
-		   than its ratio makes it at that height, so both stop at the same height, while the pair still fills its row
-		   (nothing from the next row can come up beside it). The two close up to the gutter between them, as facing
-		   pages do, their captions at their own edges. */
+		/* A pair fills its row from edge to edge, on the title's own axis, held only where two very narrow pictures would
+		   stand more than 64rem tall: both then stop at that height and close up to the gutter between them. */
 		:where(.gallery--layout-sequence .gallery__item--pair) .gallery__figure,
 		:where(.gallery--layout-sequence .gallery__item--pair) > :global(.so-action--image) {
-			width: min(100%, calc(min(80vh, 52rem) * var(--gallery-own, 10)));
+			width: min(100%, calc(64rem * var(--gallery-own, 10)));
 		}
 		:where(.gallery--layout-sequence .gallery__item--pair) > :global(.so-action--image) {
 			display: block;

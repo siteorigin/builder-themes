@@ -37,15 +37,15 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: '',
           secondaryLink: NO_LINK,
-          image: sampleImage('ar-moor-1', 'A long dark brick house at dusk, someone reading beside a table in its one large lit room'),
+          image: sampleImage('ar-moor-1', 'A long house of near-black brick under a tall square chimney on a snowy moor, one person walking past'),
           frameTitle: '',
           captionTitle: 'Moor House',
           captionLink: NO_LINK,
-          caption: 'Unbuilt study in dark brick, 2026'
+          caption: 'Unbuilt study in black brick, 2026'
         }, {
           variant: { width: 'full' },
-          // A phone crops the panorama to the lit room, so it still fills the opening there.
-          overrides: { content: { base: { 'var:headingShare': 8 } }, frame: { phone: { aspectRatio: '5/4' } }, media: { base: { objectPosition: '72% 60%' } } }
+          // Tall enough to hold the chimney against the sky; a phone crops to the chimney, the door and the person passing.
+          overrides: { content: { base: { 'var:headingShare': 8 } }, frame: { base: { aspectRatio: '11/5' }, phone: { aspectRatio: '1/1' } }, media: { base: { objectPosition: '30% 100%' }, phone: { objectPosition: '32% 100%' } } }
         }),
         b.place('blog.posts', {
           eyebrow: '',
@@ -138,7 +138,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           secondaryLabel: '',
           secondaryLink: NO_LINK,
           note: ''
-        }, { variant: { layout: 'start' }, overrides: { root: { base: { paddingBlockEnd: '0px' } } } }),
+        }, { variant: { layout: 'start' }, overrides: { root: { base: { paddingBlockEnd: tok('space.xl') } } } }),
         b.place('features.grid', {
           eyebrow: '',
           heading: '',
@@ -151,7 +151,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             { id: 's-3', icon: 'hammer', image: { assetId: null, alt: '' }, title: 'Technical design and site', description: 'Drawings a builder can price and build from, and visits during construction to see them followed.', linkLabel: '', link: NO_LINK },
             { id: 's-4', icon: 'file-text', image: { assetId: null, alt: '' }, title: 'Advice by the hour', description: 'A second opinion on a plan, a builder’s quote or a planning decision, without commissioning a full design.', linkLabel: '', link: NO_LINK }
           ]
-        }, { variant: { layout: 'two-columns' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } }, cardIcon: { base: { hidden: true } }, cardTitle: { base: { textStyle: tok('text.h2') } } } }),
+        }, { variant: { layout: 'line' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl') } }, cardIcon: { base: { hidden: true } } } }),
         b.place('hero.screenshot', {
           eyebrow: '',
           heading: '',
@@ -163,7 +163,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           captionTitle: 'Meadow House',
           captionLink: NO_LINK,
           caption: 'Unbuilt study, 2026'
-        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlock: '0px' } } } }),
+        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.2xl') } } } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions',
@@ -174,7 +174,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             { id: 'q-3', question: 'Can you work outside your own area?', answer: answer('Within reason. Site visits are part of the work, so the first conversation covers travel.') }
           ],
           structuredData: false
-        })
+        }, { variant: { layout: 'columns' } })
       ]),
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'The four stages of a Fieldline project.' }, (b) => [
         // Each stage beside the thing it leaves on the table: the pegs, the model, the plan, the joint.
@@ -218,7 +218,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             { id: 'f-phone', label: 'Telephone, if you prefer a call', name: 'phone', type: 'tel', required: false, placeholder: '' }
           ],
           submitLabel: 'Send enquiry'
-        }, { variant: { layout: 'columns' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } }),
+        }, { variant: { layout: 'columns' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl') } } } }),
         b.place('hero.screenshot', {
           eyebrow: '',
           heading: '',
@@ -265,10 +265,10 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
               place: 'Open moorland',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'New house'], ['Site', 'Open moorland'], ['Materials', 'Dark brick, oak windows, lime plaster'], ['Role', 'Architect, concept design: Fieldline']]),
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'New house'], ['Site', 'Open moorland'], ['Materials', 'Black brick, steel windows, lime plaster'], ['Role', 'Architect, concept design: Fieldline']]),
               pictures: shots([
-                ['ar-moor-1', 'The long room from the grass, after sunset.'],
-                ['ar-model', 'An early study model, testing one roof over a line of rooms.']
+                ['ar-moor-1', 'The house from the track, first snow.'],
+                ['ar-moor-2', 'The door, cut into the wall at the foot of the chimney.']
               ])
             },
             body: ['A study for a house that has to stand up to weather and still look at it. The plan is a single line of rooms, so every one of them faces the moor.', 'It is a concept: the site and the household are invented, and the house has not been built.'].join('\n\n')
@@ -306,8 +306,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
               facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'Extension'], ['Materials', 'Brick, lime plaster, steel-framed glazing'], ['Area', 'About 28 square metres'], ['Role', 'Architect, concept design: Fieldline']]),
               pictures: shots([
                 ['ar-court-1', 'The extension from the garden.'],
-                ['ar-court-2', 'Inside the courtyard room.'],
-                ['ar-plan', 'Concept drawing: an illustrative ground floor plan, not a measured survey.']
+                ['ar-court-2', 'Inside the courtyard room.']
               ])
             },
             body: 'A study for a family who needed a kitchen and a place to eat without losing the garden. A glazed room and a tree make a courtyard at the back of the house, and the plan hangs on it.'
@@ -443,7 +442,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             publishedAt: '2026-07-14',
             draft: false,
             authors: [{ credit: 'Ines Calder' }],
-            excerpt: 'How the Orchard Pavilion study began with a table for forty and a roof to keep it dry.',
+            excerpt: 'How the Orchard Pavilion study began with one table for forty under one roof.',
             featuredImage: sampleRef('ar-orchard-1'),
             body: [
               'A table is the smallest building a community needs. The Orchard Pavilion study began as one: a table long enough for forty people at a harvest supper, and the question of what it would take to keep the rain off it.',

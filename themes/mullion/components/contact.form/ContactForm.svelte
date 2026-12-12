@@ -497,9 +497,6 @@
 			</p>
 		{/if}
 		<div class={['so-form__body', so_o?.body]}>
-			<!-- Why the form cannot send yet, before the first field rather than after the last, so nobody fills it in first.
-			     The form names it as its description. -->
-			{#if !ready && notice}<p class="so-form__setup" id={uid + '-setup'}>{notice}</p>{/if}
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -597,6 +594,9 @@
 					<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
 						{status === 'sending' ? text().formSending : submitLabel || text().formSubmit}
 					</button>
+					<!-- Why the form cannot send yet, beside the button it explains. The form names it as its description too, so
+					     a screen reader hears it before the first field. -->
+					{#if !ready && notice}<p class="so-form__setup" id={uid + '-setup'}>{notice}</p>{/if}
 				</div>
 			</form>
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
@@ -1076,11 +1076,11 @@
 		display: flex;
 		flex-direction: column;
 	}
-	/* Not connected yet: one quiet line over a hairline at the top of the form, where it is read before any typing. */
+	/* Not connected yet: one quiet line beside the button, or under it where there is no room. */
 	.so-form__setup {
-		margin-block-end: var(--so-space-lg);
-		padding-block-end: var(--so-space-md);
-		border-block-end: 1px solid var(--so-form-rule);
+		flex: 1 1 14rem;
+		max-width: 24em;
+		margin: 0;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
@@ -1195,14 +1195,14 @@
 		:where(.so-form--layout-columns) .so-form__inner {
 			--form-span: 3;
 			grid-template-rows: auto;
-			row-gap: var(--so-space-2xl);
+			row-gap: var(--so-space-xl);
 		}
 		:where(.so-form--layout-columns) .so-form__intro {
 			display: contents;
 		}
 		:where(.so-form--layout-columns) .so-form__eyebrow {
 			grid-column: 1 / -1;
-			margin-block-end: calc(var(--so-space-xs) - var(--so-space-2xl));
+			margin-block-end: calc(var(--so-space-xs) - var(--so-space-xl));
 		}
 		:where(.so-form--layout-columns) .so-form__heading {
 			grid-column: 1 / -4;
@@ -1232,7 +1232,7 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			align-items: start;
 			column-gap: var(--so-space-2xl);
-			row-gap: var(--so-space-xl);
+			row-gap: var(--so-space-lg);
 		}
 		:where(.so-form--layout-columns .so-form__form) > :where(*) {
 			grid-column: 1 / -1;

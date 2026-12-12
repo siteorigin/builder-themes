@@ -170,5 +170,26 @@
 			"lead": "",
 			"caption": ""
 		}
+	},
+	"cut-into-the-picture": {
+		"variants": {
+			"layout": "cover"
+		},
+		"props": {
+			"eyebrow": "Portrait photography",
+			"heading": "Just after the pose",
+			"lead": "",
+			"primaryLabel": "Enquire about a session",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:ph-swim",
+				"alt": "Three older swimmers floating with their heads together in dark water, all laughing"
+			},
+			"captionTitle": "Cold Water",
+			"caption": "The harbour swimmers, 2025"
+		}
 	}
 }

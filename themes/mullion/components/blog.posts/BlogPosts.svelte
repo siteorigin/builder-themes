@@ -283,6 +283,8 @@
 	}
 
 	.posts {
+		/* Pictures hung many to a page wear a narrower mount than the one a page opens on. */
+		--mount-share: 0.35;
 		padding-block: var(--nested-band, var(--so-space-section));
 		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
@@ -403,6 +405,7 @@
 		flex: 0 0 100%;
 		max-width: 34em;
 		margin-block-start: var(--so-space-xs);
+		text-wrap: pretty;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-body-line-height);
 		color: var(--posts-quiet, var(--so-color-muted));
@@ -554,7 +557,8 @@
 			grid-row: 1;
 			align-self: end;
 			justify-self: start;
-			width: auto;
+			/* The width is the row's share, never the size of the file the browser chose, so a row fills its measure. */
+			width: 100%;
 			height: auto;
 			max-width: 100%;
 			max-height: 100%;
@@ -929,10 +933,11 @@
 			padding-block-start: 0;
 			border-block-start: 0;
 		}
-		:where(.posts--layout-featured .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-sequence .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__title) {
-			font-family: var(--so-text-body-family);
-			font-size: var(--so-text-body-size);
-			line-height: var(--so-text-body-line-height);
+		:where(.posts--layout-featured .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-sequence .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-masonry .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__title) {
+			font-family: var(--so-text-h2-family);
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+			letter-spacing: var(--so-text-h2-tracking);
 		}
 		/* An entry with no picture in a Masonry row of pictures keeps its caption on the captions' line, hung from a
 		   hairline with the title's arrow, so it reads as an entry to open rather than a gap where a picture failed. */

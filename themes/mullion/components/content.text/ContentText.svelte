@@ -56,7 +56,8 @@
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
 		--text-quiet: var(--so-color-muted);
-		background: var(--so-color-background);
+		/* Words are read on the look's reading sheet, where it has one (the page's own ground otherwise). */
+		background: var(--nested-ground, var(--so-color-sheet, var(--so-color-background)));
 		color: var(--so-color-text);
 	}
 	.text:where(.text--tone-muted) {

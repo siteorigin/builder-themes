@@ -5,6 +5,7 @@
  * exhibition, collector or award is claimed.
  */
 import type { SiteKit } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { NO_LINK, type NavLink, shellFor, PICTURES, choices, facts, shots, statusValue } from './common';
 
@@ -139,25 +140,22 @@ export const ARTIST_KIT: SiteKit = siteKit(
           ],
           actionLabel: '',
           actionLink: NO_LINK
-        }, { variant: { layout: 'default' } }),
-        // A callout is a block: it sits in a section, so it keeps the page's margins.
-        b.place('layout.section', {}, {
-          name: 'Two enquiries',
-          variant: { width: 'reading' },
-          slots: {
-            content: [
-              b.place('block.callout', {
-                icon: 'info',
-                eyebrow: 'Commissions and available work',
-                heading: 'Two different enquiries',
-                headingLevel: 'h2',
-                text: 'A commission is a new piece made for you, quoted before it begins. A work marked Available is finished and can be bought as it is. Both start with a message.',
-                actionLabel: 'Browse the work',
-                actionLink: collectionLink('work')
-              })
-            ]
-          }
-        }),
+        }, { variant: { layout: 'default' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } }),
+        // What a commission is and what the finished work is, said once, before the questions.
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'New, or already made',
+          body: [
+            {
+              type: 'p',
+              spans: [
+                { text: 'A commission is a new piece made for you, quoted before it begins. A work marked Available is finished and can be bought as it is. Both start with a message, and everything finished is ' },
+                { text: 'on the Work page', link: collectionLink('work') },
+                { text: '.' }
+              ]
+            }
+          ]
+        }, { overrides: { root: { base: { paddingBlockStart: '0px' } } } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions',
@@ -169,7 +167,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
             { id: 'q-4', question: 'What if I do not like the sketch?', answer: answer('Then we stop there and you pay nothing. The sketch is part of the quote, not a commitment.') }
           ],
           structuredData: true
-        }, { variant: { tone: 'muted' } })
+        }, { variant: { tone: 'muted', layout: 'labels' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About Rowan Vale and the studio.' }, (b) => [
         b.place('hero.split', {
@@ -247,13 +245,13 @@ export const ARTIST_KIT: SiteKit = siteKit(
             terms: { categories: ['tide-lines'] },
             publishedAt: '2026-10-10',
             draft: false,
-            excerpt: 'Two birds on the shallows, in bands of sand and water.',
+            excerpt: 'Three birds in the shallows, in bands of sand and water.',
             featuredImage: sampleRef('ac-tide-1'),
             values: {
               year: '2026',
               availability: AVAILABLE,
               facts: tombstone('Gouache and linocut on paper', '42 × 40 cm', '2026', 'Available'),
-              pictures: shots([['ac-tide-1', 'Wading Birds, Low Tide, 2026.'], ['ac-detail', 'Detail of the layered surface.']])
+              pictures: shots([['ac-tide-1', 'Wading Birds, Low Tide, 2026.']])
             },
             body: 'The first of the Tide Lines series: a stretch of shore drawn as flat bands, with the birds the only things that move.'
           },

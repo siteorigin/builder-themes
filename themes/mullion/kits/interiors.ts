@@ -85,7 +85,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           showAuthor: false,
           linkLabel: 'Services',
           link: pageLink('services')
-        }, { variant: { layout: 'text' } })
+        }, { variant: { layout: 'text' }, overrides: { cardTitle: { base: { textStyle: tok('text.h1') }, phone: { textStyle: tok('text.h2') } } } })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Full interior design, single-room design and consultations.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Three ways of working, from a single conversation to a whole home.' }),
@@ -143,8 +143,10 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           image: sampleImage('in-person', 'The designer in a bright room'),
           captionTitle: 'In the studio',
           captionLink: NO_LINK,
-          caption: 'With the next set of samples'
-        }, { variant: { layout: 'default' } }),
+          caption: 'With the next set of samples',
+          detail: sampleImage('in-boards', 'Tall painted sample boards in cobalt, oxblood, apricot and bone leaning against a white wall'),
+          detailCaption: 'This season’s boards'
+        }, { variant: { layout: 'default' }, overrides: { detailMedia: { base: { objectPosition: '12% 50%' } } } }),
         b.place('content.text', {
           eyebrow: '',
           heading: 'Few things, chosen hard',

@@ -20,7 +20,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
   {
     id: 'mullion-photographer',
     name: 'Photographer',
-    description: 'For a portrait and commercial photographer: opens on a photograph running to the edge of the window, then recent work hung by the shape of each picture, with a page for each project, priced services with an FAQ, an about page and an enquiry form.',
+    description: 'For a portrait and commercial photographer: opens on one photograph filling the window, its title cut into the corner, then recent work hung by the shape of each picture, with a page for each project, priced services with an FAQ, an about page and an enquiry form.',
     siteTypes: ['portfolio', 'business'],
     tags: ['photographer', 'photography', 'portrait photography', 'family photos', 'commercial photography', 'landscape photography', 'portfolio', 'pricing'],
     siteDescription: DESCRIPTION,
@@ -29,16 +29,20 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: 'Portrait and commercial photography',
           heading: 'Just after the pose',
-          lead: 'Sessions in natural light, slow enough that everyone forgets the camera. Based on the north coast.',
+          lead: '',
           primaryLabel: 'Enquire about a session',
           primaryLink: pageLink('contact'),
           secondaryLabel: '',
           secondaryLink: NO_LINK,
-          image: sampleImage('ph-shore-1', 'Two friends in indigo work jackets talking beside a grey sea'),
-          captionTitle: 'Off Season',
+          image: sampleImage('ph-swim', 'Three older swimmers in red, white and yellow caps floating with their heads together in dark water, all laughing'),
+          captionTitle: 'Cold Water',
           captionLink: NO_LINK,
-          caption: 'Two friends on the harbour wall, 2026'
-        }, { variant: { layout: 'media-start', width: 'full' } }),
+          caption: 'The harbour swimmers, from the wall, 2025'
+        }, {
+          variant: { layout: 'cover' },
+          // A phone keeps two of the three faces whole, rather than the middle of the group.
+          overrides: { figure: { phone: { objectPosition: '24% 50%' } } }
+        }),
         b.place('blog.posts', {
           eyebrow: '',
           heading: 'Recent work',
@@ -94,6 +98,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           plans: [
             {
               id: 'service-portrait',
+              image: sampleImage('ph-shore-2', 'One of two friends in an indigo jacket leaning against a weathered sea wall, looking out of the picture'),
               name: 'Portrait session',
               pricePrefix: 'From',
               price: '£320',
@@ -107,6 +112,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             },
             {
               id: 'service-commercial',
+              image: sampleImage('ph-ceramics-2', 'A tall stoneware vase holding a dry branch against a warm grey wall'),
               name: 'Commercial day',
               pricePrefix: 'From',
               price: '£780',
@@ -120,6 +126,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             },
             {
               id: 'service-places',
+              image: sampleImage('ph-estuary-1', 'A wide estuary at low tide at dawn, wet mud reflecting a pale sky'),
               name: 'Places and landscape',
               pricePrefix: '',
               price: 'By commission',
@@ -132,7 +139,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               actionLink: pageLink('contact')
             }
           ]
-        }),
+        }, { variant: { layout: 'pictures' } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions',
@@ -145,8 +152,10 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             { id: 'q-5', question: 'Do you retouch?', answer: answer('Colour and tone are refined to match across the set, and distractions such as stray cables are removed. People are never reshaped.') },
             { id: 'q-6', question: 'What if the weather is poor?', answer: answer('Most sessions work in any light. If a particular day matters, a backup date is agreed at booking at no cost.') }
           ],
-          structuredData: true
-        }, { variant: { tone: 'muted' } })
+          structuredData: true,
+          image: sampleImage('ph-roofs-2', 'A narrow alley between tall brick houses with a washing line, low light on the upper walls'),
+          caption: 'Rooftops, October, 2025'
+        }, { variant: { tone: 'muted', layout: 'picture' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About Mira Field and how a session works.' }, (b) => [
         b.place('hero.split', {
@@ -355,6 +364,22 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             body: ['Made on foot, usually alone, usually within an hour either side of low water. The series has no deadline; new pictures are added each season.', 'Prints are made to order on a matte cotton paper.'].join('\n\n')
           },
           {
+            title: 'Cold Water',
+            terms: { categories: ['portrait'] },
+            publishedAt: '2025-11-22',
+            draft: false,
+            excerpt: 'Three friends who swim off the harbour steps every morning, whatever the month.',
+            featuredImage: sampleRef('ph-swim'),
+            values: {
+              place: 'Harbour steps, north coast',
+              year: '2025',
+              status: statusValue('Complete'),
+              facts: facts([['Place', 'Harbour steps, north coast'], ['Type', 'Portrait, outdoors'], ['Year', '2025'], ['Credits', 'Photography and editing: Mira Field']]),
+              pictures: shots([['ph-swim', 'From the harbour wall, a few seconds after the joke.']])
+            },
+            body: 'An illustrative study made from the top of the wall, looking straight down. They had been in for ten minutes and nobody remembers who started it.'
+          },
+          {
             title: 'Rooftops, October',
             terms: { categories: ['landscape'] },
             publishedAt: '2025-10-14',
@@ -367,7 +392,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               status: statusValue('Complete'),
               facts: facts([['Place', 'An old town, inland'], ['Type', 'Personal project, place'], ['Year', '2025'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
-                ['ph-roofs-1', 'Chimneys and slate, early autumn haze.'],
+                ['ph-roofs-1', 'Chimneys and clay tiles, early autumn haze.'],
                 ['ph-roofs-2', 'An alley between brick houses.']
               ])
             },

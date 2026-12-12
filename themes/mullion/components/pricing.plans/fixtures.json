@@ -607,5 +607,81 @@
 				}
 			]
 		}
+	},
+	"under-pictures": {
+		"variants": {
+			"layout": "pictures"
+		},
+		"props": {
+			"eyebrow": "Packages",
+			"heading": "Clear packages, fixed fees",
+			"lead": "Every fee is agreed in writing before work begins, and nothing is added without your say-so.",
+			"plans": [
+				{
+					"name": "Consultation",
+					"price": "$350",
+					"period": "one visit",
+					"description": "Two hours in your home to explore ideas and priorities.",
+					"badge": "",
+					"features": [
+						"Two-hour site visit",
+						"Written summary",
+						"Budget guidance"
+					],
+					"actionLabel": "Book a visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					},
+					"image": {
+						"assetId": "@media:ph-shore-2",
+						"alt": "One of two friends in an indigo jacket leaning against a weathered sea wall"
+					}
+				},
+				{
+					"name": "Design",
+					"price": "$4,800",
+					"period": "fixed fee",
+					"description": "A complete design package, ready for builders to quote.",
+					"badge": "Recommended",
+					"features": [
+						"Concept and detailed design",
+						"Materials and finishes",
+						"Drawings for tender",
+						"Three review meetings"
+					],
+					"actionLabel": "Start a project",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/start"
+					},
+					"image": {
+						"assetId": "@media:ph-ceramics-2",
+						"alt": "A tall stoneware vase holding a dry branch"
+					}
+				},
+				{
+					"name": "Full service",
+					"price": "By quote",
+					"period": "fixed after a visit",
+					"description": "Design plus coordination through to handover.",
+					"badge": "",
+					"features": [
+						"Everything in Design",
+						"Contractor coordination",
+						"Weekly site reports"
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "A wide estuary at low tide at dawn"
+					}
+				}
+			]
+		}
 	}
 }

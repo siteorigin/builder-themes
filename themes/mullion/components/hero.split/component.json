@@ -567,6 +567,9 @@
 				},
 				"wall": {
 					"label": "Centred on the wall"
+				},
+				"cover": {
+					"label": "Cut into the picture"
 				}
 			}
 		},

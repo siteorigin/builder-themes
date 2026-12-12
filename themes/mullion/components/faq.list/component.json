@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "A short heading in a rail beside a ruled list of expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications.",
+	"description": "Questions and answers, or any list of headed text, in four arrangements: rows that open beside a heading, the same rows beside an upright picture, open answers in columns, or open answers on cards like wall labels. Also a syllabus, an itinerary or specifications.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -179,6 +179,21 @@
 			"label": "Include in FAQ structured data",
 			"default": true,
 			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Shown in the Beside a picture layout: an upright picture that stands next to the questions."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Picture caption",
+			"default": "",
+			"description": "Shown under the picture."
 		}
 	},
 	"copyFields": [
@@ -186,7 +201,9 @@
 		"heading",
 		"lead",
 		"items.question",
-		"items.answer"
+		"items.answer",
+		"image",
+		"caption"
 	],
 	"outline": {
 		"root": {
@@ -199,6 +216,21 @@
 					"id": "container",
 					"tag": "div",
 					"children": [
+						{
+							"kind": "element",
+							"id": "picture",
+							"tag": "figure",
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "figcaption",
+									"text": {
+										"$prop": "caption"
+									}
+								}
+							]
+						},
 						{
 							"kind": "element",
 							"id": "intro",
@@ -356,7 +388,7 @@
 			"nodeId": "list",
 			"label": "List",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"item": {
@@ -397,6 +429,23 @@
 				"maxWidth"
 			],
 			"list": "items"
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture block",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectFit",
+				"objectPosition",
+				"radius"
+			]
 		}
 	},
 	"handles": [
@@ -427,6 +476,25 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Rows that open"
+				},
+				"picture": {
+					"label": "Rows beside a picture"
+				},
+				"columns": {
+					"label": "Open answers in columns"
+				},
+				"labels": {
+					"label": "Open answers on cards"
 				}
 			}
 		}

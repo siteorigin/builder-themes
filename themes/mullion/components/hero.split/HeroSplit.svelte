@@ -15,6 +15,9 @@
 	 * Centred on the wall hangs one work in the middle of the page at its own proportions, the title to its left and its
 	 * label to its right, as a gallery hangs a single print; with a mat it wears a narrow one, like a framed sheet.
 	 *
+	 * Cut into the picture, one photograph takes the whole window under the header, and the words stand in a small piece
+	 * of the page cut out of its bottom corner: the title and the action there, the caption and the statement under it.
+	 *
 	 * On a phone the picture opens the page edge to edge, its caption under it, and the copy follows. With no picture
 	 * chosen yet the frame holds its place as a quiet plate while the page is being edited, where the owner drops one
 	 * in; everywhere else (the editor's Preview, the published site) the plate and its caption are left out and the
@@ -61,9 +64,10 @@
 	const own = $derived(Number(image?.width) > 0 && Number(image?.height) > 0 ? Number(image.width) / Number(image.height) : undefined);
 	const matted = $derived(variant_mat === 'mat');
 	const wall = $derived(variant_layout === 'wall');
-	const paired = $derived(!wall && has(image) && has(detail));
-	const upright = $derived(!wall && !matted && !paired && own !== undefined && own < 1);
-	const panorama = $derived(!wall && !matted && !paired && own !== undefined && own > 1.8);
+	const cover = $derived(variant_layout === 'cover');
+	const paired = $derived(!wall && !cover && has(image) && has(detail));
+	const upright = $derived(!wall && !cover && !matted && !paired && own !== undefined && own < 1);
+	const panorama = $derived(!wall && !cover && !matted && !paired && own !== undefined && own > 1.8);
 
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
@@ -111,7 +115,7 @@
 		<figure class={['hero__plate', upright && 'hero__plate--upright', panorama && 'hero__plate--panorama', paired && 'hero__plate--pair', so_o?.plate]} style:--hero-own={wall || upright || panorama ? own : undefined}>
 			<div class={['hero__figure', so_o?.figure]}>
 				<!-- Nine of twelve columns from desktop up at the default split. On phones it runs edge to edge. -->
-				<SoImage {image} eager={so_eager} sizes={paired ? '(min-width: 1024px) 560px, 100vw' : '(min-width: 1320px) 983px, (min-width: 1024px) 75vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes={cover ? '100vw' : paired ? '(min-width: 1024px) 560px, 100vw' : '(min-width: 1320px) 983px, (min-width: 1024px) 75vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 			</div>
 			{#if has(captionTitle) || has(caption)}
 				<figcaption class={['hero__caption', so_o?.label]}>
@@ -548,12 +552,91 @@
 		:where(.hero__container:not(:has(.hero__content))) .hero__plate {
 			grid-column: 1 / -1;
 		}
-		/* Words alone: the statement stands clear of the title, as it does beside a picture. */
+		/* Words alone: the title carries the page, at half as large again as a title beside a picture. */
+		.hero__heading:where(.hero__container:not(:has(.hero__plate)) *) {
+			max-width: 12em;
+			font-size: calc(var(--so-text-display-size) * 1.5);
+			line-height: 1;
+			letter-spacing: var(--so-text-display-tracking);
+		}
+		/* The statement stands clear of the title, as it does beside a picture. */
 		.hero__lead:where(.hero__container:not(:has(.hero__plate)) .hero__heading + *) {
 			margin-block-start: var(--so-space-sm);
 		}
 		:where(.hero__container:not(:has(.hero__plate))) .hero__content {
 			grid-column: 1 / -1;
+		}
+	}
+
+	/* Cut into the picture: the photograph runs the window's width and nearly its height; the words take a corner out
+	   of it, on the page's own ground, flush with the picture's foot and the window's edge. */
+	:where(.hero--layout-cover) .hero__figure {
+		--so-space-mount: 0px;
+		border-radius: 0;
+	}
+	@media (min-width: 768px) {
+		.hero:where(.hero--layout-cover:has(.hero__plate)) {
+			padding-block-start: 0;
+			container-type: inline-size;
+		}
+		.hero__container:where(.hero--layout-cover:has(.hero__plate) *) {
+			--hero-edge: calc(-1 * (var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2)));
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+			grid-template-rows: minmax(0, 1fr) auto auto;
+			gap: 0;
+		}
+		.hero__plate:where(.hero--layout-cover *) {
+			display: contents;
+		}
+		.hero__figure:where(.hero--layout-cover *) {
+			grid-column: 1 / -1;
+			grid-row: 1 / 3;
+			width: auto;
+			height: clamp(30rem, calc(100svh - 8.5rem), 56rem);
+			margin-inline: var(--hero-edge);
+			aspect-ratio: auto;
+			object-position: 50% 40%;
+		}
+		.hero__content:where(.hero--layout-cover:has(.hero__plate) *) {
+			display: flex;
+			position: relative;
+			grid-column: 2;
+			grid-row: 2;
+			align-self: end;
+			width: auto;
+			margin-inline-end: var(--hero-edge);
+			gap: var(--so-space-md);
+			padding-block: var(--so-space-lg) 0;
+			padding-inline: var(--so-space-lg) var(--so-container-gutter);
+			background: var(--so-color-background);
+		}
+		.hero__heading:where(.hero--layout-cover:has(.hero__plate) *) {
+			font-size: var(--so-text-display-size);
+			line-height: var(--so-text-display-line-height);
+			letter-spacing: var(--so-text-display-tracking);
+		}
+		.hero__content:where(.hero--layout-cover.hero--tone-muted:has(.hero__plate) *) {
+			background: var(--so-color-surface-alt);
+		}
+		.hero__content:where(.hero--layout-cover.hero--tone-inverse:has(.hero__plate) *) {
+			background: var(--so-color-inverse);
+		}
+		.hero__content:where(.hero--layout-cover:has(.hero__plate) *) > *,
+		.hero__lead:where(.hero--layout-cover:has(.hero__plate) *),
+		.hero__actions:where(.hero--layout-cover:has(.hero__plate) *) {
+			margin-block-start: 0;
+			padding-block-start: 0;
+		}
+		.hero__caption:where(.hero--layout-cover *) {
+			grid-column: 1;
+			grid-row: 3;
+		}
+	}
+	@media (max-width: 767.98px) {
+		.hero__figure:where(.hero--layout-cover *) {
+			aspect-ratio: 4 / 5;
+			max-height: 64svh;
 		}
 	}
 </style>

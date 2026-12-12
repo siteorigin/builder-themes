@@ -30,6 +30,7 @@ const VARIATIONS: StyleVariation[] = [
     tags: ['warm', 'neutral', 'paper', 'gallery'],
     tokens: {
       'color.background': '#e1dbcd',
+      'color.sheet': '#e1dbcd',
       'color.surface': '#eee9de',
       'color.surface-alt': '#d5cdbb',
       'color.text': '#2c2720',
@@ -64,6 +65,7 @@ const VARIATIONS: StyleVariation[] = [
     tags: ['white', 'minimal', 'black and white', 'architecture'],
     tokens: {
       'color.background': '#ffffff',
+      'color.sheet': '#ffffff',
       'color.surface': '#ffffff',
       'color.surface-alt': '#f1f2f2',
       'color.text': '#17191a',
@@ -98,6 +100,7 @@ const VARIATIONS: StyleVariation[] = [
     tags: ['dark', 'umber', 'warm', 'interiors'],
     tokens: {
       'color.background': '#492d26',
+      'color.sheet': '#492d26',
       'color.surface': '#573930',
       'color.surface-alt': '#3c241e',
       'color.text': '#fbf0e6',
@@ -126,6 +129,7 @@ const VARIATIONS: StyleVariation[] = [
     tags: ['yellow', 'ochre', 'colourful', 'artist', 'illustration'],
     tokens: {
       'color.background': '#dba63f',
+      'color.sheet': '#f5e3b8',
       'color.surface': '#f8ecd0',
       'color.surface-alt': '#efcf8c',
       'color.text': '#1a2338',
@@ -142,7 +146,8 @@ const VARIATIONS: StyleVariation[] = [
       'color.button-secondary-edge': '#57461f',
       'color.error': '#680b0b',
       ...headings({ weight: 600, tracking: '-0.03em' }),
-      'space.mat': '40px'
+      'space.mat': '40px',
+      'space.sheet': 'clamp(3rem, 2rem + 3.5vw, 5rem)'
     }
   })
 ];

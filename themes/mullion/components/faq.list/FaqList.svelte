@@ -4,9 +4,14 @@
 	 * formatted text (questions and answers, a syllabus, an itinerary). Each row is a native disclosure (`details` and
 	 * `summary`), so it opens with the keyboard and reads correctly without any script. A hairline-drawn plus at the row's
 	 * end becomes a minus while it is open.
+	 *
+	 * Three more arrangements. Beside a picture, an upright plate stands at the start and the heading and its rows beside
+	 * it. Open columns and Wall labels show every answer, so nothing has to be opened: columns set short answers side by
+	 * side under one rule, as notes are set on a drawing; labels set each on a card, two to a row, as beside a work.
 	 */
 	import { has } from '../runtime/util.js';
-		import SoRichText from '../runtime/RichText.svelte';
+	import SoImage from '../runtime/Image.svelte';
+	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
 		eyebrow = '',
@@ -15,8 +20,12 @@
 		lead = 'If your question is not here, write and I will reply within two working days.',
 		items,
 		structuredData = true,
+		image = { src: null, alt: '' },
+		caption = '',
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -25,11 +34,21 @@
 		class: className = ''
 	} = $props();
 
+	const open = $derived(variant_layout === 'columns' || variant_layout === 'labels');
+	const hasPicture = $derived(variant_layout === 'picture' && (has(image) || so_editing === true));
+	/** An answer shown open has a heading of its own, one level below the section's (Heading 6 at most). */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (hasIntro ? 1 : 0), 6)}`);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['faq__inner', so_o?.container]}>
+<section class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['faq__inner', hasPicture && 'faq__inner--picture', so_o?.container]}>
+		{#if hasPicture}
+			<figure class={['faq__picture', so_o?.picture]}>
+				<SoImage {image} sizes="(min-width: 1024px) 480px, 100vw" class={['faq__image', so_o?.image]} />
+				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class="faq__caption">{caption}</figcaption>{/if}
+			</figure>
+		{/if}
 		{#if hasIntro}
 			<div class={['faq__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
@@ -42,6 +61,14 @@
 		{#if has(items)}
 			<div class={['faq__list', so_o?.list]}>
 				{#each items as item (item.id)}
+					{#if open}
+					<div class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+						<svelte:element this={itemHeading} data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</svelte:element>
+						<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+						</div>
+					</div>
+					{:else}
 					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
 						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
 							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
@@ -51,6 +78,7 @@
 							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
 						</div>
 					</details>
+					{/if}
 				{/each}
 			</div>
 		{/if}
@@ -64,7 +92,8 @@
 		--faq-muted: var(--so-color-muted);
 		padding-block: var(--nested-band, var(--so-space-section));
 		padding-inline: var(--nested-band, var(--so-container-gutter));
-		background: var(--so-color-background);
+		/* Words are read on the look's reading sheet, where it has one (the page's own ground otherwise). */
+		background: var(--nested-ground, var(--so-color-sheet, var(--so-color-background)));
 		color: var(--so-color-text);
 		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
 		align-content: center;
@@ -220,6 +249,103 @@
 		.faq__list {
 			flex: calc(12 - var(--faq-split)) 1 0;
 			min-width: 0;
+		}
+	}
+
+	/* The picture: an upright plate, its caption under it. On a phone and a tablet it follows the heading's width. */
+	.faq__picture {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		min-width: 0;
+	}
+	:where(.faq__picture) :global(.faq__image) {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
+	}
+	.faq__caption {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--faq-muted);
+	}
+
+	/* Every answer open: no toggle, the question a title and its answer under it. */
+	:where(.faq--layout-columns, .faq--layout-labels) .faq__answer {
+		margin-block: var(--so-space-sm) 0;
+	}
+	:where(.faq--layout-columns, .faq--layout-labels) .faq__question {
+		text-wrap: balance;
+	}
+	.faq__list:where(.faq--layout-columns *, .faq--layout-labels *) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg) var(--so-grid-gutter);
+		border-block-start: 0;
+	}
+	.faq__item:where(.faq--layout-columns *) {
+		padding-block-start: var(--so-space-md);
+		border-block: 1px solid currentColor;
+		border-block-end: 0;
+	}
+	.faq__item:where(.faq--layout-labels *) {
+		padding: var(--so-space-lg);
+		border: 0;
+		background: var(--so-color-surface);
+	}
+	.faq__item:where(.faq--layout-labels.faq--tone-inverse *) {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
+	}
+	@media (min-width: 768px) {
+		.faq__list:where(.faq--layout-columns *) {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+		}
+		.faq__list:where(.faq--layout-labels *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 1024px) {
+		.faq__inner:where(.faq--layout-columns *) {
+			flex-direction: column;
+			gap: var(--so-space-xl);
+		}
+		.faq__intro:where(.faq--layout-columns *),
+		.faq__list:where(.faq--layout-columns *) {
+			flex: none;
+			width: 100%;
+		}
+		/* Labels hang unevenly, as labels do beside works of different heights: the second of each pair a step lower. */
+		.faq__list:where(.faq--layout-labels *) {
+			align-items: start;
+		}
+		.faq__item:where(.faq--layout-labels *):where(:nth-child(even)) {
+			margin-block-start: var(--so-space-2xl);
+		}
+		.faq__item:where(.faq--layout-labels *):where(:nth-child(odd):nth-child(n + 3)) {
+			margin-block-start: calc(-1 * var(--so-space-2xl));
+		}
+		/* Beside a picture: the plate on five columns, the heading and its rows on the other seven, the plate held in
+		   view while a longer list passes it. */
+		.faq__inner:where(.faq__inner--picture) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-space-2xl);
+			row-gap: var(--so-space-lg);
+		}
+		.faq__picture {
+			grid-row: 1 / span 2;
+			position: sticky;
+			inset-block-start: var(--so-space-lg);
+		}
+		:where(.faq__picture) :global(.faq__image) {
+			aspect-ratio: 4 / 5;
+		}
+		.faq__intro:where(.faq__inner--picture *),
+		.faq__list:where(.faq__inner--picture *) {
+			grid-column: 2;
 		}
 	}
 </style>

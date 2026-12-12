@@ -78,7 +78,8 @@
 		--steps-quiet: var(--so-color-muted);
 		--steps-line: var(--so-color-border);
 		--steps-rule: var(--so-color-text);
-		background: var(--so-color-background);
+		/* Words are read on the look's reading sheet, where it has one (the page's own ground otherwise). */
+		background: var(--nested-ground, var(--so-color-sheet, var(--so-color-background)));
 		color: var(--so-color-text);
 	}
 	.steps:where(.steps--tone-muted) {

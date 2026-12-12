@@ -4,8 +4,12 @@
 	 * includes beside it, and the price (with the words before and after it) and its action on the end edge. The plan
 	 * with a badge is the recommended one: a small square mark before the badge's words and the filled button, with no
 	 * lift, panel or shadow, so the rows stay equal. Below tablet width a row stacks in the same order.
+	 *
+	 * Under pictures, each plan hangs under an upright photograph of that kind of work, side by side, its price on the
+	 * line after its name.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
@@ -16,6 +20,7 @@
 		lead = 'Every fee is agreed in writing before the day, and covers the shoot, the editing and a private online gallery.',
 		plans = [],
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -35,7 +40,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<section class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, `pricing--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['pricing__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['pricing__intro', so_o?.intro]}>
@@ -51,6 +56,7 @@
 				{#each plans as plan (plan.id)}
 					{@const featured = has(plan.badge)}
 					<li class={['pricing__plan', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+						{#if variant_layout === 'pictures' && has(plan.image)}<SoImage image={plan.image} sizes="(min-width: 768px) 33vw, 100vw" class={['pricing__image', so_o?.image, so_oi?.[plan.id]?.image]} />{/if}
 						<div class="pricing__head">
 							<div class="pricing__title-row">
 								<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
@@ -86,7 +92,8 @@
 		--pricing-muted: var(--so-color-muted);
 		padding-block: var(--nested-band, var(--so-space-section));
 		padding-inline: var(--nested-band, var(--so-container-gutter));
-		background: var(--so-color-background);
+		/* Words are read on the look's reading sheet, where it has one (the page's own ground otherwise). */
+		background: var(--nested-ground, var(--so-color-sheet, var(--so-color-background)));
 		color: var(--so-color-text);
 		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
 		align-content: center;
@@ -327,6 +334,69 @@
 		}
 		.pricing__actions {
 			grid-column: 10 / -1;
+		}
+	}
+
+	/* Under pictures: the plans side by side, each a photograph, then its words on shared lines, so the names, the prices
+	   and the actions line up across the row however long one plan's words are. */
+	:where(.pricing--layout-pictures .pricing__plan) :global(.pricing__image) {
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		object-position: 50% 20%;
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
+	}
+	.pricing__plan:where(.pricing--layout-pictures *):where(:has(:global(.pricing__image))) {
+		padding-block-start: 0;
+		border-block: 0;
+	}
+	@media (max-width: 767.98px) {
+		:where(.pricing--layout-pictures .pricing__plan) :global(.pricing__image) {
+			aspect-ratio: 1;
+		}
+	}
+	@media (min-width: 768px) {
+		.pricing__grid:where(.pricing--layout-pictures *) {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+			column-gap: var(--so-space-lg);
+			row-gap: var(--so-space-2xl);
+		}
+		.pricing__plan:where(.pricing--layout-pictures *) {
+			grid-row: span 5;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: subgrid;
+			row-gap: var(--so-space-md);
+			padding-block-end: 0;
+			border-block-end: 0;
+		}
+		:where(.pricing--layout-pictures .pricing__plan) :global(.pricing__image) {
+			grid-row: 1;
+		}
+		.pricing__head:where(.pricing--layout-pictures *) {
+			grid-column: 1;
+			grid-row: 3;
+		}
+		.pricing__price-row:where(.pricing--layout-pictures *) {
+			grid-column: 1;
+			grid-row: 2;
+			justify-content: flex-start;
+			text-align: start;
+		}
+		:where(.pricing--layout-pictures .pricing__plan) :global(.pricing__features) {
+			grid-column: 1;
+			grid-row: 4;
+		}
+		.pricing__actions:where(.pricing--layout-pictures *) {
+			grid-column: 1;
+			grid-row: 5;
+			align-items: start;
+		}
+		:where(.pricing--layout-pictures .pricing__actions) :global(.pricing__action:where(.so-btn--text)) {
+			text-align: start;
+		}
+		.pricing__price:where(.pricing--layout-pictures *) {
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
 		}
 	}
 </style>

@@ -286,23 +286,54 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    ones on a line, a plate at the start, one across the page, and one at the end. A tablet keeps the sides and the
    pair, its labels under the pictures. */
 @media (min-width: 768px) and (max-width: 1023.98px) {
-  .so-archive + section > section:has(> .so-card-link > img) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
-  .so-archive + section > section:has(> .so-card-link > img) > .so-card-link { grid-column: 1 / -1; }
-  .so-archive + section > section:has(> .so-card-link > img) > .so-card-link:nth-of-type(7n + 2) { grid-column: 3 / -1; }
-  .so-archive + section > section:has(> .so-card-link > img) > .so-card-link:nth-of-type(7n + 3):not(:last-of-type) { grid-column: span 7; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
-  .so-archive + section > section:has(> .so-card-link > img) > .so-card-link:nth-of-type(7n + 4) { grid-column: span 5; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
-  .so-archive + section > section:has(> .so-card-link > img) > .so-card-link:is(:nth-of-type(7n + 3):not(:last-of-type), :nth-of-type(7n + 4)) > div { align-self: start; }
-  .so-archive + section > section:has(> .so-card-link > img) > .so-card-link:nth-of-type(7n + 5) { grid-column: 1 / span 10; }
+  .so-archive + section > section:has(> .so-card-link .so-img) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link { grid-column: 1 / -1; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 2) { grid-column: 3 / -1; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 3):not(:last-of-type) { grid-column: span 7; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 4) { grid-column: span 5; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:is(:nth-of-type(7n + 3):not(:last-of-type), :nth-of-type(7n + 4)) > div { align-self: start; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 5) { grid-column: 1 / span 10; }
 }
 @media (min-width: 1024px) {
-  .so-archive + section > section:has(> .so-card-link > img) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
-  .so-archive + section > section:has(> .so-card-link > img) > .so-card-link { grid-column: 1 / -1; }
-  .so-archive + section > section:has(> .so-card-link > img) > .so-card-link:nth-of-type(7n + 2), .so-archive + section > section:has(> .so-card-link > img) > .so-card-link:nth-of-type(7n) { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
-  .so-archive + section > section:has(> .so-card-link > img) > .so-card-link:nth-of-type(7n + 2) > img, .so-archive + section > section:has(> .so-card-link > img) > .so-card-link:nth-of-type(7n) > img { order: 1; }
-  .so-archive + section > section:has(> .so-card-link > img) > .so-card-link:nth-of-type(7n + 3):not(:last-of-type), .so-archive + section > section:has(> .so-card-link > img) > .so-card-link:nth-of-type(7n + 4) { grid-column: span 7; grid-row: span 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 0; }
-  .so-archive + section > section:has(> .so-card-link > img) > .so-card-link:nth-of-type(7n + 4) { grid-column: span 5; }
-  .so-archive + section > section:has(> .so-card-link > img) > .so-card-link:is(:nth-of-type(7n + 3):not(:last-of-type), :nth-of-type(7n + 4)) > div { align-self: start; }
-  .so-archive + section > section:has(> .so-card-link > img) > .so-card-link:nth-of-type(7n + 6) { grid-template-columns: minmax(0, 1fr); }
+  .so-archive + section > section:has(> .so-card-link .so-img) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link { grid-column: 1 / -1; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 2), .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n) { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 2) .so-img, .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n) .so-img { order: 1; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 3):not(:last-of-type), .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 4) { grid-column: span 7; grid-row: span 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 0; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 4) { grid-column: span 5; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:is(:nth-of-type(7n + 3):not(:last-of-type), :nth-of-type(7n + 4)) > div { align-self: start; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 6) { grid-template-columns: minmax(0, 1fr); }
+}
+/* An index wears the narrower mount too. */
+.so-archive + section { --mount-share: 0.35; }
+/* A category with three works or fewer hangs them across the page instead of filling one narrow column: one large with
+   its label beside its foot, two side by side, three in a row. */
+@media (min-width: 768px) {
+  .so-archive + section > div:has(> .so-card-link:nth-last-of-type(-n + 3):first-of-type .so-img) { display: grid; align-items: start; column-gap: var(--so-grid-gutter); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .so-archive + section > div > .so-card-link:nth-last-of-type(-n + 3):first-of-type, .so-archive + section > div > .so-card-link:nth-last-of-type(-n + 3):first-of-type ~ .so-card-link { width: 100%; max-width: 100%; }
+  .so-archive + section > div > .so-card-link:nth-last-of-type(-n + 3):first-of-type .so-img, .so-archive + section > div > .so-card-link:nth-last-of-type(-n + 3):first-of-type ~ .so-card-link .so-img { width: 100%; height: auto; max-width: 100%; }
+  .so-archive + section > div:has(> .so-card-link:only-of-type:first-of-type .so-img) { grid-template-columns: minmax(0, 1fr); }
+  .so-archive + section > div > .so-card-link:only-of-type:has(.so-img) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); column-gap: var(--so-grid-gutter); align-items: end; }
+  .so-archive + section > div > .so-card-link:only-of-type .so-img { width: 100%; max-height: 44rem; }
+}
+@media (min-width: 1024px) {
+  .so-archive + section > div:has(> .so-card-link:nth-last-of-type(3):first-of-type .so-img) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Four in a list of three columns would leave the third empty, so four hang in two. */
+@media (min-width: 1024px) { .so-archive + section > div:has(> .so-card-link:nth-last-of-type(4):first-of-type .so-img) { columns: 2; } }
+/* With no pictures an index is a list of titles: each on its own rule at a heading's size, its label at the line's end. */
+.so-archive + section > :is(div, section):has(> .so-card-link):not(:has(.so-img)) { display: block; columns: auto; border-block-end: 1px solid var(--so-color-border); }
+.so-archive + section > :is(div, section):not(:has(.so-img)) > .so-card-link { display: block; width: 100%; max-width: none; margin-block-end: 0; padding-block: 0; border-block-start: 1px solid var(--so-color-border); }
+.so-archive + section > :is(div, section):not(:has(.so-img)) > .so-card-link > div { display: grid; width: 100%; margin: 0; padding-block: var(--so-space-lg); row-gap: var(--so-space-xs); }
+.so-archive + section > :is(div, section):not(:has(.so-img)) > .so-card-link h2 { font-size: var(--so-text-h1-size); line-height: var(--so-text-h1-line-height); letter-spacing: var(--so-text-h1-tracking); font-weight: var(--so-text-h1-weight); }
+@media (min-width: 768px) {
+  .so-archive + section > :is(div, section):not(:has(.so-img)) > .so-card-link > div { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: var(--so-grid-gutter); align-items: baseline; }
+}
+/* The journal opens on its latest essay: a larger picture and title than the rows after it. */
+@media (min-width: 1024px) {
+  .so-archive + section > div > div > .so-card-link:first-of-type:has(.so-img) > div:nth-of-type(2) { grid-column: 3 / span 4; }
+  .so-archive + section > div > div > .so-card-link:first-of-type .so-img { grid-column: 7 / -1; }
+  .so-archive + section > div > div > .so-card-link:first-of-type:has(.so-img) h2 { font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
 }
 /* On a phone the index's heading band is drawn tighter (48px around it, 24 between the heading and the filters), so the
    first work comes up into the first screen. Only the band's own spacing reads these two; its filters use smaller steps. */
@@ -397,7 +428,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* A look may hang its pictures on a mount: an even margin of board round each photograph, a share of its own width up to a board's
    usual margin, so a panorama is not sunk in one. A
    logo and a work already on a mat set --so-space-mount to 0 and have none. */
-.so-img:not(.so-img--placeholder) { box-sizing: border-box; padding: min(var(--so-space-mount), 2.75rem); background: var(--so-color-mount); }
+.so-img:not(.so-img--placeholder) { box-sizing: border-box; padding: min(var(--so-space-mount) * var(--mount-share, 1), 2.75rem); background: var(--so-color-mount); }
 .so-img--placeholder {
   display: grid; place-items: center; width: 100%; min-height: 160px; aspect-ratio: 4 / 3;
   /* A quiet frame with its own ground and ink: muted on the soft ground (a checked pair), or on a dark or brand section
@@ -528,7 +559,11 @@ ${ALL_PANELS()}
    than two. A jump to the second stops a little further below the sticky header, since its heading now sits at its
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
-${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+/* Where a look sets words on a reading sheet of another colour (--so-color-sheet), the sheet's edge shows between the two,
+   so a sheet, and the section after one, keeps the look's room at its top (--so-space-sheet, none in most looks). */
+:is(.text, .steps, .faq, .pricing, .features).so-section, :is(.text, .steps, .faq, .pricing, .features) + .so-section { --sheet-room: var(--so-space-sheet); }
+:is(.text, .steps, .faq, .pricing, .features) + :is(.text, .steps, .faq, .pricing, .features).so-section { --sheet-room: 0px; }
+${SAME_TONE} { padding-block-start: var(--sheet-room, 0px); scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 `;
 
 /** Mullion base stylesheet: reset, document defaults and shared primitive styles. */

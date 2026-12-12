@@ -732,5 +732,27 @@
 				}
 			}
 		}
+	},
+	"beside-a-picture": {
+		"variants": {
+			"layout": "picture",
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ph-coffee-2",
+				"alt": "Hands making a pour-over coffee, steam rising from a ceramic dripper"
+			},
+			"caption": "Open Early, 2026"
+		}
+	},
+	"cards-dark": {
+		"variants": {
+			"layout": "labels",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Questions about a commission"
+		}
 	}
 }

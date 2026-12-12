@@ -32,6 +32,13 @@ export const MULLION_TOKENS: TokenDef[] = [
     value: '#00000000',
     description: 'The board a picture is mounted on, where a look gives its pictures a mount margin.'
   },
+  {
+    id: 'color.sheet',
+    label: 'Reading sheet',
+    group: 'color',
+    value: '#f3f1ec',
+    description: 'The ground sections of words stand on (text, steps, prices, questions). The same as the background until a look with a strong wall gives them a paler one.'
+  },
   { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: '#2558c2' },
   { id: 'color.error', label: 'Errors', group: 'color', value: '#ad3237' },
   { id: 'color.error-on-inverse', label: 'Errors on dark sections', group: 'color', value: '#ff8a80' },
@@ -112,6 +119,13 @@ export const MULLION_TOKENS: TokenDef[] = [
     group: 'space',
     value: '0%',
     description: 'The margin of board round every picture, as a share of its width. At 0% pictures hang bare.'
+  },
+  {
+    id: 'space.sheet',
+    label: 'Inside a reading sheet',
+    group: 'space',
+    value: '0px',
+    description: 'The space kept at the top of a section of words, and of the section after it, where their grounds differ.'
   },
   {
     id: 'space.mat',

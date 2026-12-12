@@ -37,13 +37,14 @@ Each kit hangs its work differently, in a look of its own, and keeps that hang o
 
 | Kit | Look | Ground and ink | The hang | Type |
 | --- | --- | --- | --- | --- |
-| Photographer | the theme's own values | warm grey paper `#f3f1ec`, charcoal green | a photograph running out to the window's left edge, straight under the header, words in the right-hand rail | Plus Jakarta Sans 500, display size |
+| Photographer | the theme's own values | warm grey paper `#f3f1ec`, charcoal green | one photograph filling the window under the header, the title on a corner of the page cut out of it | Plus Jakarta Sans 500, display size |
 | Architect | `bright` | pure white `#ffffff`, near-black | one line of large type over a panorama from edge to edge; its index a sequence of plates, left, right, paired and full width | Manrope 550, tight |
 | Interior designer | `clay` | deep umber `#492d26`, ivory, apricot action | a room and a closer view of it, two unequal uprights standing on one line | Plus Jakarta Sans 450 |
 | Artist | `ochre` | painted wall `#dba63f`, midnight ink | one print in a cream mat, centred on the wall, its label to the right on the line the print ends on | Plus Jakarta Sans 600 |
 
 `paper` (mounting-board grey `#e1dbcd`, umber ink, light 400 headings) is a fifth look, for anyone: every picture is set in
-a pale window mount (`space.mount`, `color.mount`), an even margin of board round the photograph.
+a pale window mount (`space.mount`, `color.mount`), an even margin of board round the photograph, full on the picture a page opens on and a third of that where
+pictures hang many to a page. Ochre keeps its wall for pictures: sections of words stand on a paler sheet (`color.sheet`).
 
 No two pages of a site open alike, and no two Contact pages are one page. The photographer's is a choice of session
 beside the studio where it happens; the architect's a site brief in two columns under one large line, over the empty
@@ -73,7 +74,7 @@ the wall with a detail of a print beside it.
   under it. The footer is signed like a print: name and discipline in the rail, a one-line prompt and its text link on
   the picture's axis, then the links and the email, under a single rule.
 - `hero`: `hero.split` is the opening described above, with axes for the side, the wall, the mat and an edge-to-edge
-  plate, and an optional second picture. `hero.screenshot` opens on one wide picture, on the page or edge to edge.
+  plate, a picture that fills the window with the title cut into its corner, and an optional second picture. `hero.screenshot` opens on one wide picture, on the page or edge to edge.
   `hero.centered` is type alone, set large, its statement beginning on the picture's axis.
 - `intro`: a page title at the start and its line at the end of one row, over a hairline; used where a page has no
   picture of its own (an index, a contact page, a project's title).
@@ -87,15 +88,18 @@ the wall with a detail of a print beside it.
   picture; a sheet on the wall), each with one line for a visitor who would rather write directly.
 - Proof is hung like work: a featured quote at a title's size across nine columns with its speaker as the label in the
   other three, figures large under firm rules, names in the ink.
-- `pricing`, `faq`, `data`, `stats`, `testimonials`, `cta`, `team`, `shop`, `block`: rows on hairlines, square
+- `pricing.plans` lists services as ruled rows or hangs each under an upright picture. `features.grid` sets stages along one
+  measured line, ticked like a drawing's dimension. `faq.list` opens row by row, beside a picture or alone, or shows every
+  answer at once, in columns or on cards hung unevenly like wall labels.
+- `data`, `stats`, `testimonials`, `cta`, `team`, `shop`, `block`: rows on hairlines, square
   corners, no card chrome. Proof appears only where an owner supplies it.
 - **Collections:** a project opens with its title and one line close above its first picture; the notes and the facts
   come after the pictures. An artwork keeps its note, medium, size and availability beside it as a wall label. Indexes
-  hang the way their work does: photographs large in two columns, buildings in a sequence of plates (at the start, at the end, two unequal ones on a line, one across the page), rooms in three
+  hang the way their work does, and a category of three works or fewer hangs them across the page: photographs large in two columns, buildings in a sequence of plates (at the start, at the end, two unequal ones on a line, one across the page), rooms in three
   columns, artworks on a line at one height.
 
 Without pictures the theme is set type on hairlines: an opening keeps its full margins and its title, a work index
-becomes a ruled list across the measure, steps take the whole width, and a gallery with nothing in it is not shown.
+becomes a ruled list of titles at a heading's size, an opening's title half as large again, steps take the whole width, and a gallery with nothing in it is not shown.
 
 ## Its own components
 
