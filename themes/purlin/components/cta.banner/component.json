@@ -306,10 +306,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Centred"
+					"label": "Buttons beside the text"
 				},
 				"start": {
-					"label": "Start-aligned"
+					"label": "Buttons under the text"
 				}
 			}
 		}

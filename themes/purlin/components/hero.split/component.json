@@ -120,6 +120,7 @@
 		"image": {
 			"type": "image",
 			"label": "Image",
+			"description": "In Services in pictures this shows on phones and tablets only; on wide screens each service’s own picture is used.",
 			"default": {
 				"assetId": null,
 				"alt": ""
@@ -385,7 +386,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest.",
+					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest. Not used by Centred, photo under or by Services in pictures.",
 					"min": 4,
 					"max": 8,
 					"step": 1,

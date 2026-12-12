@@ -19,8 +19,8 @@ export const PURLIN_LAYOUTS: PageLayout[] = [
     b.place('cta.banner', { primaryLabel: 'Ask for a quote', primaryLink: pageLink('contact') })
   ]),
 
-  pageLayout({ id: 'about', name: 'About', description: 'Who is behind the business, how it works and where it works, with the people and a way to get in touch.', category: 'about', tags: ['about', 'team', 'company', 'who we are', 'local'] }, (b) => [
-    b.place('intro.page', { eyebrow: 'About', heading: '{pageTitle}', lead: 'Who you will deal with, how we work and the area we cover.' }),
+  pageLayout({ id: 'about', name: 'About', description: 'Who is behind the business and how it works, with the people and a way to get in touch.', category: 'about', tags: ['about', 'team', 'company', 'who we are', 'local'] }, (b) => [
+    b.place('intro.page', { eyebrow: 'About', heading: '{pageTitle}', lead: 'Who you will deal with and how we work.' }),
     b.place('content.media', { eyebrow: 'How we work', heading: 'The people who quote it do it', body: ['We are a small local team. One of us comes to see the job, prices it and stays with it until it is finished.'], points: [{ text: 'You have one person to call.' }, { text: 'We explain the job and the cost before we start.' }, { text: 'We tidy up when we are done.' }] }),
     b.place('team.grid', { eyebrow: 'The people', heading: 'Who you will meet', lead: '', people: [
       { name: 'Jo Marsh', role: 'Owner', bio: 'Visits the job, prices it and answers the phone.' },

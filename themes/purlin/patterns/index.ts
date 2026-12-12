@@ -6,7 +6,7 @@ import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern } from '@catalogue/content-dsl';
 
 export const PURLIN_PATTERNS: Pattern[] = [
-  pattern({ id: 'service-hero', name: 'Service hero with facts', description: 'The service and the area in the heading, a call and a quote action, and a strip of the practical facts under it.', category: 'hero', tags: ['hero', 'service', 'trade', 'phone', 'quote', 'area'] }, (b) => [
+  pattern({ id: 'service-hero', name: 'Service hero with facts', description: 'The service and the area in the heading, a quote button and a link to the services, and a strip of the practical facts under it.', category: 'hero', tags: ['hero', 'service', 'trade', 'phone', 'quote', 'area'] }, (b) => [
     b.place('hero.split', { primaryLabel: 'Request a quote', primaryLink: pageLink('contact'), secondaryLabel: 'See our services', secondaryLink: pageLink('services') }),
     b.place('block.facts', {}, { variant: { tone: 'muted' } })
   ]),

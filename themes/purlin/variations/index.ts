@@ -152,7 +152,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'site-board',
     name: 'Site Board',
-    description: 'Concrete-grey grounds with near-black ink and site-orange bands and buttons, under very large condensed capitals with square corners, sans-serif: builders, roofers and joiners.',
+    description: 'Concrete-grey grounds with near-black ink and buttons and a site-orange services strip, under very large condensed capitals with square corners, sans-serif: builders, roofers and joiners.',
     tags: ['concrete', 'orange', 'capitals', 'construction'],
     tokens: {
       'container.display-lettering': '72%',

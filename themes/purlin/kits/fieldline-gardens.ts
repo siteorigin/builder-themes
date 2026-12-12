@@ -52,7 +52,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
   {
     id: 'fieldline-gardens',
     name: 'Fieldline Gardens',
-    description: 'A landscaper’s or gardener’s website: it leads with a design-or-maintenance route choice, then garden design and maintenance pages, a portfolio of example projects, a seasonal notes blog, service areas and a site visit request form.',
+    description: 'A landscaper’s or gardener’s website: it opens with the services and an example garden, then a design-or-maintenance choice, garden design and maintenance pages, a portfolio of example projects, a seasonal notes blog, service areas and a site visit request form.',
     variation: 'hedgerow',
     siteTypes: ['business'],
     tags: ['landscaper', 'landscaping', 'garden design', 'gardener', 'lawn care', 'patios', 'garden maintenance', 'portfolio', 'blog'],

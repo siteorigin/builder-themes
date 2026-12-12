@@ -76,6 +76,7 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
+					"description": "Not shown in the Phone sign layout.",
 					"default": "mail"
 				},
 				"label": {

@@ -44,7 +44,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
   {
     id: 'clear-day-cleaning',
     name: 'Clear Day Cleaning',
-    description: 'A residential and commercial cleaning service’s website: it leads with a home-or-workplace route choice, then checklists of what each clean covers, a table of service options, service areas and a quote request form.',
+    description: 'A residential and commercial cleaning service’s website: it leads with a home-or-workplace route choice, then checklists of what each clean covers, a page of service options, service areas and a quote request form.',
     siteTypes: ['business'],
     tags: ['cleaning service', 'house cleaning', 'office cleaning', 'commercial cleaning', 'deep clean', 'move-out cleaning', 'domestic cleaner', 'checklist', 'quote form'],
     siteDescription: '{siteName} cleans homes and small workplaces in Brightwater, Old Mill, Cranmore and Seaview.',
