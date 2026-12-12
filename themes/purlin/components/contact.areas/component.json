@@ -172,6 +172,23 @@
 					"default": "",
 					"multiline": true
 				},
+				"direction": {
+					"type": "enum",
+					"label": "Direction from the base",
+					"default": "auto",
+					"options": [
+						{ "value": "auto", "label": "Next free place" },
+						{ "value": "north", "label": "North" },
+						{ "value": "north-east", "label": "North-east" },
+						{ "value": "east", "label": "East" },
+						{ "value": "south-east", "label": "South-east" },
+						{ "value": "south", "label": "South" },
+						{ "value": "south-west", "label": "South-west" },
+						{ "value": "west", "label": "West" },
+						{ "value": "north-west", "label": "North-west" }
+					],
+					"description": "Which way the place lies from your base. The Wiring map layout draws it there; the other layouts do not show it."
+				},
 				"link": {
 					"type": "link",
 					"label": "Link",
@@ -687,6 +704,9 @@
 				},
 				"strip": {
 					"label": "Compact strip"
+				},
+				"map": {
+					"label": "Wiring map"
 				}
 			}
 		}

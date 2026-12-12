@@ -7,7 +7,7 @@ const LICENSE = 'CC0-1.0';
 
 const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.jpg`, import.meta.url)), name, alt, license: LICENSE });
 
-/** A picture cut out of its ground, so it stands on whatever colour the site's style gives the sign. */
+/** A PNG: a drawing, or a picture cut out of its ground so it stands on whatever colour the site's style gives the sign. */
 const cutout = (id: string, name: string, alt: string): PackMediaSource => ({ ...photo(id, name, alt), src: fileURLToPath(new URL(`./${id}.png`, import.meta.url)) });
 
 export const PURLIN_MEDIA: PackMediaSource[] = [
@@ -34,6 +34,12 @@ export const PURLIN_MEDIA: PackMediaSource[] = [
   photo('northwind-duct', 'Ductwork', 'Clean silver ventilation ducting running across an unfinished loft ceiling, insulation rolls beside'),
   photo('northwind-living', 'Warm room', 'A warm living room with a radiator beneath a window, timber floor, winter light outside'),
   photo('northwind-visit', 'Home survey', 'A heating technician and a homeowner reading a floor plan at a kitchen table, a wall-mounted air conditioning unit behind them'),
+  photo('oakline-stages', 'From drawing to house', 'One house from left to right: an ink drawing, a timber frame with scaffolding, boarded walls, then finished brick with a glazed extension'),
+  cutout('oakline-plan-extension', 'Extension drawing', 'A section drawing of a two-storey house, the extension at its side filled in orange'),
+  cutout('oakline-plan-loft', 'Loft drawing', 'A section drawing of a two-storey house, the loft filled in orange'),
+  cutout('oakline-plan-kitchen', 'Kitchen drawing', 'A section drawing of a two-storey house, the kitchen filled in orange'),
+  cutout('oakline-plan-bathroom', 'Bathroom drawing', 'A section drawing of a two-storey house, the bathroom filled in orange'),
+  cutout('oakline-plan-house', 'Whole house drawing', 'A section drawing of a two-storey house, every room filled in orange'),
   photo('oakline-hero', 'Oakline hero', 'A half-finished timber frame house extension at golden hour with scaffolding, tidy site, blue sky'),
   photo('oakline-kitchen-before', 'Kitchen before', 'A dated kitchen before renovation, old cabinets and worn lino, flat daylight, view of the same corner'),
   photo('oakline-kitchen-after', 'Kitchen after', 'A renovated kitchen in the same layout, oak cabinets, pale worktop, new tiled floor, flat daylight, same corner viewpoint as an old before photo'),

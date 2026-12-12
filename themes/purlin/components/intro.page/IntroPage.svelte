@@ -38,7 +38,7 @@
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
 	// These layouts run the photograph across the page; the others stand it beside the title from desktop up.
-	const sizes = $derived(['stacked', 'photo-first', 'plate', 'centered'].includes(variant_layout) ? '100vw' : variant_layout === 'whole' ? '(min-width: 1024px) 64vw, 100vw' : '(min-width: 1024px) 45vw, 100vw');
+	const sizes = $derived(['stacked', 'across', 'photo-first', 'plate', 'centered'].includes(variant_layout) ? '100vw' : variant_layout === 'whole' ? '(min-width: 1024px) 64vw, 100vw' : '(min-width: 1024px) 45vw, 100vw');
 	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
@@ -47,7 +47,7 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--layout-${variant_layout}`, `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--layout-${variant_layout}`, variant_layout === 'across' && 'intro--layout-stacked', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', has(image) && 'intro__inner--pictured', has(choices) && 'intro__inner--choices', so_o?.container]}>
 		{#if hasContent}
 			<div class={['intro__content', so_o?.content]}>
@@ -324,6 +324,16 @@
 		:where(.intro--layout-whole .intro__inner--pictured) .intro__content { grid-row: 1; grid-column: 1 / 5; padding-inline-end: 0; }
 		.intro__figure:where(.intro--layout-whole *) { grid-row: 1; grid-column: 5 / -1; align-self: center; margin-block: var(--so-space-sm); margin-inline: 0 calc(-0.6 * var(--so-container-gutter)); }
 		:where(.intro--layout-whole) .intro__choices { grid-row: auto; }
+	}
+	/* The wide picture whole: the stacked title over a picture that keeps its own shape from edge to edge. */
+	@media (min-width: 600px) {
+		.intro__figure:where(.intro--layout-across *) { aspect-ratio: auto; background: none; }
+		:where(.intro--layout-across .intro__figure) :global(:is(picture, img, .so-img--placeholder)) { position: static; display: block; height: auto; }
+		:where(.intro--layout-across .intro__figure) :global(.so-img--placeholder) { aspect-ratio: 3 / 1; }
+	}
+	@media (min-width: 1024px) {
+		.intro__inner--pictured:where(.intro--layout-across *) { grid-template-rows: auto auto auto; }
+		.intro__content:where(.intro--layout-across *) { padding-block-end: var(--so-space-md); }
 	}
 	/* Centred at every width, so a phone carries the same sign. */
 	@media (max-width: 1023.98px) {

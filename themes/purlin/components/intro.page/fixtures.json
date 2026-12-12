@@ -461,5 +461,58 @@
 		"variants": {
 			"layout": "whole"
 		}
+	},
+	"across": {
+		"description": "A wide picture shown whole under the title, its stages named",
+		"props": {
+			"eyebrow": "What we build",
+			"heading": "From drawing to front door",
+			"lead": "Each job is planned around the house.",
+			"image": {
+				"assetId": "@media:oakline-stages",
+				"alt": "One house from drawing to finished brick"
+			},
+			"choices": [
+				{
+					"id": "item-1",
+					"label": "Drawn",
+					"note": "Planned around your house",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Framed",
+					"note": "Footings, walls and roof timbers",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Closed in",
+					"note": "Roof and windows",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Finished",
+					"note": "Inside and out",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "across"
+		}
 	}
 }

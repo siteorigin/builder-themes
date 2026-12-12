@@ -112,30 +112,32 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Extensions, loft conversions, kitchens, bathrooms and refurbishments built by {siteName}.' }, (b) => [
+        // One house from its drawing to its front door, the stages named under it.
         b.place('intro.page', {
-          eyebrow: 'Services',
-          heading: 'What we build and renovate',
+          eyebrow: 'What we build and renovate',
+          heading: 'From drawing to front door',
           lead: 'Five kinds of work, each planned around the house you have.',
-          image: sampleImage('oakline-kitchen-after'),
+          image: sampleImage('oakline-stages'),
           choices: [
-            { label: 'Extensions', note: 'The shell, the roof and the finish', link: { type: 'none', target: '' } },
-            { label: 'Lofts', note: 'Stairs, insulation and a rooflight', link: { type: 'none', target: '' } },
-            { label: 'Kitchens and bathrooms', note: 'Stripped out, rebuilt and fitted', link: { type: 'none', target: '' } },
-            { label: 'Refurbishment', note: 'One room or the whole house', link: { type: 'none', target: '' } }
+            { label: 'Drawn', note: 'Planned around your house', link: NO_LINK },
+            { label: 'Framed', note: 'Footings, walls and roof timbers', link: NO_LINK },
+            { label: 'Closed in', note: 'Roof, windows and weatherproofing', link: NO_LINK },
+            { label: 'Finished', note: 'Inside and out', link: NO_LINK }
           ]
-        }, { variant: { layout: 'stacked' } }),
-        b.place('features.alternating', {
+        }, { variant: { layout: 'across' }, overrides: { image: { phone: { objectPosition: '20% 50%' } } } }),
+        // The same section through the house five times, the part each kind of work changes filled in.
+        b.place('features.bento', {
           eyebrow: '',
           heading: 'Five kinds of building work',
           lead: '',
+          featured: { title: 'House extensions', description: 'A kitchen that opens to the garden, a bigger living room or a ground-floor bedroom. We build the shell, the roof and the finish.', image: sampleImage('oakline-plan-extension'), linkLabel: '', link: NO_LINK },
           items: [
-            { eyebrow: 'Extensions', title: 'House extensions', text: 'A kitchen that opens to the garden, a bigger living room or a ground-floor bedroom. We build the shell, the roof and the finish.', image: sampleImage('oakline-hero'), side: 'end', linkLabel: '', link: NO_LINK },
-            { eyebrow: 'Lofts', title: 'Loft conversions', text: 'A roof space turned into a bedroom or office, with new stairs, insulation and a rooflight.', image: sampleImage('oakline-loft-after'), side: 'start', linkLabel: '', link: NO_LINK },
-            { eyebrow: 'Kitchens', title: 'Kitchen renovation', text: 'We take the old kitchen out, rebuild the room and fit the new one, arranging the trades as we go.', image: sampleImage('oakline-kitchen-after'), side: 'end', linkLabel: '', link: NO_LINK },
-            { eyebrow: 'Bathrooms', title: 'Bathroom renovation', text: 'Strip out, plaster, plumb and tile. One team, one schedule, one person to ask.', image: sampleImage('oakline-bath'), side: 'start', linkLabel: '', link: NO_LINK },
-            { eyebrow: 'Refurbishment', title: 'General refurbishment', text: 'Floors, walls, windows, doors and repairs, for a room or a whole house.', image: sampleImage('oakline-site'), side: 'end', linkLabel: '', link: NO_LINK }
+            { title: 'Loft conversions', description: 'A roof space turned into a bedroom or office, with new stairs, insulation and a rooflight.', image: sampleImage('oakline-plan-loft'), linkLabel: '', link: NO_LINK },
+            { title: 'Kitchen renovation', description: 'We take the old kitchen out, rebuild the room and fit the new one, arranging the trades as we go.', image: sampleImage('oakline-plan-kitchen'), linkLabel: '', link: NO_LINK },
+            { title: 'Bathroom renovation', description: 'Strip out, plaster, plumb and tile. One team, one schedule, one person to ask.', image: sampleImage('oakline-plan-bathroom'), linkLabel: '', link: NO_LINK },
+            { title: 'General refurbishment', description: 'Floors, walls, windows, doors and repairs, for a room or a whole house.', image: sampleImage('oakline-plan-house'), linkLabel: '', link: NO_LINK }
           ]
-        }, { variant: { shape: 'wide' } }),
+        }),
         b.place('content.media', {
           eyebrow: 'Is it a fit?',
           heading: 'Jobs we are right for',

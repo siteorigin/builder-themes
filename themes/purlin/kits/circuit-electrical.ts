@@ -180,24 +180,29 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'areas', title: 'Service areas', route: '/service-areas/', description: 'The areas {siteName} works in: Fernhill, Ashgrove, Riverside and Marlow.' }, (b) =>
         [
-        b.place('intro.page', {
+        // The places as the trade would draw them: a supply in the middle and a line out to each, in its own direction.
+        b.place('contact.areas', {
+          headingLevel: 'h1',
           eyebrow: 'Service areas',
           heading: 'Where we work',
-          lead: 'Four areas around Fernhill, with a job from each.',
+          lead: 'Four areas wired to one base in Fernhill. Pick a place to see an example job.',
+          facts: [
+            { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: TEL },
+            { id: 'fact-2', icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK }
+          ],
           actionLabel: 'Request a quote',
-          actionLink: pageLink('contact')
-        }, { variant: { tone: 'muted' } }),
-        b.place('features.alternating', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          items: [
-            { eyebrow: 'Our base', title: 'Fernhill', text: 'The town centre, the market square and the streets around it. Here: LED panels and cable tray for an office.', image: sampleImage('circuit-office'), side: 'end', linkLabel: 'See the job', link: entryLink('en_ceoffice') },
-            { eyebrow: '', title: 'Ashgrove', text: 'The older villas and the tree-lined roads to the north. Here: an old fuse board replaced.', image: sampleImage('circuit-panel'), side: 'start', linkLabel: 'See the job', link: entryLink('en_ceunit') },
-            { eyebrow: '', title: 'Riverside', text: 'The flats and workshops along the river. Here: sockets and lighting for a kitchen.', image: sampleImage('circuit-kitchen'), side: 'end', linkLabel: 'See the job', link: entryLink('en_cekitchen') },
-            { eyebrow: '', title: 'Marlow', text: 'The newer estates and the business park. Here: lights along a garden path.', image: sampleImage('circuit-garden'), side: 'start', linkLabel: 'See the job', link: entryLink('en_cegarden') }
-          ]
-        }, { variant: { shape: 'wide' }, overrides: { row: { phone: { layout: 'row', align: 'start', justify: 'space-between', gap: tok('space.md') } }, rowImage: { phone: { width: '6rem', minWidth: '6rem', aspectRatio: '1 / 1', order: 1 } }, rowTitle: { base: { textStyle: tok('text.h2'), color: tok('color.accent') } } } }),
+          actionLink: pageLink('contact'),
+          areas: [
+            { id: 'area-1', base: true, direction: 'auto', name: 'Fernhill', note: 'The town centre and the market square. Here: LED panels for an office.', link: entryLink('en_ceoffice') },
+            { id: 'area-2', base: false, direction: 'north', name: 'Ashgrove', note: 'The older villas and tree-lined roads. Here: an old fuse board replaced.', link: entryLink('en_ceunit') },
+            { id: 'area-3', base: false, direction: 'south-west', name: 'Riverside', note: 'The flats and workshops. Here: sockets and lighting for a kitchen.', link: entryLink('en_cekitchen') },
+            { id: 'area-4', base: false, direction: 'east', name: 'Marlow', note: 'The newer estates and the business park. Here: lights along a garden path.', link: entryLink('en_cegarden') }
+          ],
+          edgeHeading: '',
+          edgeText: '',
+          edgeLinkLabel: '',
+          edgeLink: NO_LINK
+        }, { variant: { tone: 'brand', layout: 'map' } }),
         b.place('cta.banner', {
           eyebrow: 'Between areas?',
           heading: 'Give us the suburb',

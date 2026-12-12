@@ -392,5 +392,176 @@
 				}
 			]
 		}
+	},
+	"map": {
+		"description": "The places on a wiring map round the base",
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Service areas",
+			"heading": "Where we work",
+			"lead": "Four areas around Fernhill.",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Fernhill",
+					"note": "The town centre and the streets around it.",
+					"direction": "auto",
+					"base": true,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-2",
+					"name": "Ashgrove",
+					"note": "The older villas to the north.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-3",
+					"name": "Riverside",
+					"note": "The flats along the river.",
+					"direction": "south-west",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-4",
+					"name": "Marlow",
+					"note": "The newer estates.",
+					"direction": "east",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "map",
+			"tone": "brand"
+		}
+	},
+	"map-full": {
+		"description": "Every direction taken, with long names",
+		"props": {
+			"eyebrow": "Where we work",
+			"heading": "Nine areas",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Northfield",
+					"note": "Our home town.",
+					"direction": "auto",
+					"base": true,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-2",
+					"name": "Elm Park",
+					"note": "Houses and flats.",
+					"direction": "auto",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-3",
+					"name": "Lakeside",
+					"note": "Older homes round the lake.",
+					"direction": "auto",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-4",
+					"name": "Hartley",
+					"note": "The village and its farms.",
+					"direction": "auto",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-5",
+					"name": "Upper Stonebridge",
+					"note": "A longer name on the map.",
+					"direction": "auto",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-6",
+					"name": "Kingsford",
+					"note": "Past the bypass.",
+					"direction": "north-east",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-7",
+					"name": "Westmere",
+					"note": "Terraces and shops.",
+					"direction": "auto",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-8",
+					"name": "Corbin Heath",
+					"note": "Detached homes.",
+					"direction": "auto",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-9",
+					"name": "Southfield",
+					"note": "The new estate.",
+					"direction": "auto",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "map",
+			"tone": "muted"
+		}
 	}
 }

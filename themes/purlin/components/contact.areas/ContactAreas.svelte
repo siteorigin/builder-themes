@@ -7,7 +7,8 @@
 	 *
 	 * Layout `board` (the Service areas page): the introduction with the facts and action under it at the start edge,
 	 * the index beside them, one area to a row. Layout `strip` (a home page): the same parts closed up, the areas side
-	 * by side. On a phone everything stacks in reading order: the places first, then the ways to get in touch.
+	 * by side. Layout `map`: a wiring map, the base in the middle and a line out to each place in its compass direction.
+	 * On a phone everything stacks in reading order: the places first, then the ways to get in touch.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -40,8 +41,26 @@
 
 	/** Each area's name sits one level under the section's heading. */
 	const nameLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
+	/** The wiring map's eight directions, in the order a place without one takes the next free direction. */
+	const BEARINGS = { north: 0, east: 90, south: 180, west: 270, 'north-east': 45, 'south-east': 135, 'south-west': 225, 'north-west': 315 };
 	/** Only areas with a name and facts with a value show: a row cleared in the editor leaves no empty row or nameless link. */
 	const places = $derived((areas ?? []).filter((area) => has(area.name)));
+	/** Where each place stands on the wiring map, by its ID: the base in the middle, the rest in their own direction. Null when the places do not fit one. */
+	const mapped = $derived.by(() => {
+		if (variant_layout !== 'map' || places.length < 2 || places.length > 9) return null;
+		const base = places.find((area) => area.base) ?? places[0];
+		const rest = places.filter((area) => area !== base);
+		const spots = new Map([[base.id, 'base']]);
+		const free = new Set(Object.keys(BEARINGS));
+		for (const area of rest) if (free.delete(area.direction)) spots.set(area.id, area.direction);
+		for (const area of rest) {
+			if (spots.has(area.id)) continue;
+			const [next] = free;
+			free.delete(next);
+			spots.set(area.id, next);
+		}
+		return spots;
+	});
 	const details = $derived((facts ?? []).filter((fact) => has(fact.value)));
 	/** The first phone number among the facts is set large. */
 	const phone = $derived(details.find((fact) => /^tel:/i.test(fact.link?.href ?? ''))?.id);
@@ -50,7 +69,7 @@
 </script>
 
 <section
-	class={['areas', 'so-section', `areas--tone-${variant_tone}`, `areas--layout-${variant_layout}`, headingLevel === 'h1' && 'areas--page', so_o?.root, className]}
+	class={['areas', 'so-section', `areas--tone-${variant_tone}`, `areas--layout-${variant_layout}`, mapped && 'areas--mapped', headingLevel === 'h1' && 'areas--page', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['areas__inner', so_o?.container]}>
@@ -70,7 +89,8 @@
 					<ul role="list" class={['areas__list', so_o?.list]}>
 						{#each areas ?? [] as area (area.id)}
 							{#if places.includes(area)}
-								<li class={['areas__area', area.base && has(baseLabel) && 'areas__area--base', so_o?.area, so_oi?.[area.id]?.area]}>
+								<li class={['areas__area', area.base && has(baseLabel) && 'areas__area--base', mapped && `areas__area--at-${mapped.get(area.id)}`, so_o?.area, so_oi?.[area.id]?.area]} style:--areas-bearing={mapped ? `${BEARINGS[mapped.get(area.id)] ?? 0}deg` : undefined}>
+									{#if mapped}<span class="areas__terminal" aria-hidden="true"></span>{/if}
 									{#if area.link?.href}
 										<svelte:element this={nameLevel} class="areas__name">
 											<SoLink data-so-text={so_text?.('areas.name', area.id)} link={area.link} appearance="plain" class="areas__name-link">{area.name}<span class="areas__go" aria-hidden="true"></span></SoLink>
@@ -302,7 +322,7 @@
 		text-wrap: balance;
 	}
 	/* Where the board opens its page, the places take the second heading's size: the page is about them. */
-	:where(.areas--page.areas--layout-board) .areas__name {
+	:where(.areas--page:is(.areas--layout-board, .areas--layout-map)) .areas__name {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -378,6 +398,74 @@
 		.areas__index:where(.areas__index--bare) { grid-column: 1 / span 4; grid-row: 2; }
 		/* A bare link sits under the introduction, so the contact group moves down a row rather than share its place. */
 		:where(.areas__index--bare) + .areas__contact { grid-row: 3; }
+	}
+
+	/*
+	 * The wiring map: the base is the supply, and one line runs from it to every place in its compass direction, each
+	 * ending in a terminal. Wide, the places stand round the base on a board of fine points with north at the top. Narrow,
+	 * the line runs down the list and each terminal's arrow points the way.
+	 */
+	.areas__list:where(.areas--mapped *) { --areas-wire: 0.375rem; --areas-terminal: 2rem; }
+	.areas__area:where(.areas--mapped *) { border: 0; padding-block: 0 var(--so-space-lg); padding-inline-start: calc(var(--areas-terminal) + var(--so-space-md)); grid-template-columns: minmax(0, 1fr); row-gap: var(--so-space-2xs); }
+	.areas__note:where(.areas--mapped *) { grid-row: auto; grid-column: 1; }
+	.areas__area:where(.areas--mapped *)::before { content: ''; position: absolute; inset-block: 1rem auto; inset-inline-start: calc((var(--areas-terminal) - var(--areas-wire)) / 2); width: var(--areas-wire); height: 100%; background: var(--areas-ink); }
+	.areas__go:where(.areas--mapped *)::after { font-size: 0.62em; margin-inline-start: 0.35em; }
+	.areas__area:where(.areas--mapped .areas__list > :last-child)::before { display: none; }
+	.areas__terminal { position: absolute; z-index: 1; inset-block-start: 0; inset-inline-start: 0; display: grid; place-items: center; width: var(--areas-terminal); height: var(--areas-terminal); border: var(--areas-wire) solid var(--areas-ink); border-radius: var(--so-radius-full, 999px); background: var(--areas-ground); }
+	.areas__terminal::after { content: ''; width: 0.75rem; height: 0.75rem; background: var(--areas-ink); clip-path: polygon(50% 0, 100% 100%, 50% 76%, 0 100%); rotate: var(--areas-bearing); }
+	:where(.areas__area--at-base) .areas__terminal { background: var(--areas-ink); box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--areas-ink) 26%, transparent); }
+	:where(.areas__area--at-base) .areas__terminal::after { display: none; }
+	:where(.areas) { --areas-ground: var(--so-color-background); }
+	:where(.areas--tone-muted) { --areas-ground: var(--so-color-surface-alt); }
+	:where(.areas--tone-inverse) { --areas-ground: var(--so-color-inverse); }
+	:where(.areas--tone-brand) { --areas-ground: var(--so-color-sign, var(--so-color-brand)); }
+	:where(.areas--tone-accent) { --areas-ground: var(--so-color-accent); }
+	@container areas (min-width: 60rem) {
+		.areas__inner:where(.areas--mapped *) { position: relative; }
+		/* The board of points the map is drawn on, fading out before the words. */
+		.areas__inner:where(.areas--mapped *)::before {
+			content: '';
+			position: absolute;
+			inset-block: calc(-1 * var(--so-space-section));
+			inset-inline: 33% calc((100cqi - 100%) / -2);
+			background: radial-gradient(circle, color-mix(in srgb, currentColor 24%, transparent) 1px, transparent 1.6px) 0 0 / 1.75rem 1.75rem;
+			mask: linear-gradient(to right, transparent, currentColor 22%);
+			pointer-events: none;
+		}
+		.areas__index:where(.areas--mapped *) { position: relative; grid-column: 5 / -1; }
+		/* North is up and east is right in every language, so the map itself does not turn round with the page. */
+		.areas__list:where(.areas--mapped *) { --areas-wire: 0.5rem; --areas-terminal: 2.5rem; direction: ltr; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(10rem, 1fr)); }
+		.areas__area:where(.areas--mapped *) { padding-block: calc(var(--areas-terminal) + var(--so-space-sm)) var(--so-space-sm); padding-inline: calc(var(--areas-terminal) / 2 + var(--so-space-md)) var(--so-space-sm); }
+		.areas__area--at-base { grid-area: 2 / 2; }
+		.areas__area--at-north { grid-area: 1 / 2; }
+		.areas__area--at-south { grid-area: 3 / 2; }
+		.areas__area--at-east { grid-area: 2 / 3; }
+		.areas__area--at-west { grid-area: 2 / 1; }
+		.areas__area--at-north-east { grid-area: 1 / 3; }
+		.areas__area--at-north-west { grid-area: 1 / 1; }
+		.areas__area--at-south-east { grid-area: 3 / 3; }
+		.areas__area--at-south-west { grid-area: 3 / 1; }
+		/* Each line is one box as large as a place's own cell, drawn on the sides that lead back to the base. */
+		.areas__area:where(.areas--mapped .areas__list > *)::before {
+			display: block;
+			inset-block: calc((var(--areas-terminal) - var(--areas-wire)) / 2) auto;
+			width: calc(100% + var(--areas-wire));
+			height: calc(100% + var(--areas-wire));
+			border: 0 solid var(--areas-ink);
+			background: none;
+		}
+		.areas__area:where(.areas--mapped .areas__area--at-base)::before { display: none; }
+		.areas__area:where(.areas--mapped .areas__area--at-north)::before { border-inline-start-width: var(--areas-wire); }
+		.areas__area:where(.areas--mapped .areas__area--at-south)::before { translate: 0 calc(-100% + var(--areas-wire)); border-inline-start-width: var(--areas-wire); }
+		.areas__area:where(.areas--mapped .areas__area--at-east)::before { translate: calc(-100% + var(--areas-wire)) 0; border-block-start-width: var(--areas-wire); }
+		.areas__area:where(.areas--mapped .areas__area--at-west)::before { border-block-start-width: var(--areas-wire); }
+		.areas__area:where(.areas--mapped .areas__area--at-north-east)::before { translate: calc(-100% + var(--areas-wire)) 0; border-inline-end-width: var(--areas-wire); border-block-end-width: var(--areas-wire); border-end-end-radius: 2.5rem; }
+		.areas__area:where(.areas--mapped .areas__area--at-north-west)::before { border-block-start-width: var(--areas-wire); border-inline-end-width: var(--areas-wire); border-start-end-radius: 2.5rem; }
+		.areas__area:where(.areas--mapped .areas__area--at-south-east)::before { translate: calc(-100% + var(--areas-wire)) calc(-100% + var(--areas-wire)); border-inline-start-width: var(--areas-wire); border-block-end-width: var(--areas-wire); border-end-start-radius: 2.5rem; }
+		.areas__area:where(.areas--mapped .areas__area--at-south-west)::before { translate: 0 calc(-100% + var(--areas-wire)); border-inline-start-width: var(--areas-wire); border-block-start-width: var(--areas-wire); border-start-start-radius: 2.5rem; }
+		/* A name and its arrow keep to one line in a place's own width. */
+		.areas__name:where(.areas--mapped *) { font-size: clamp(var(--so-text-h3-size), 4.6cqi, var(--so-text-h2-size)); }
+		.areas__terminal::after { width: 0.9rem; height: 0.9rem; }
 	}
 
 	/* A strip: the areas side by side, names at a third heading's size, the edge as one line under them. */

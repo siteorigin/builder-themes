@@ -205,6 +205,11 @@
 		:where(.bento__grid:not(:has(:global(.bento__featured-image)))) .bento__card:where(:last-child:nth-child(3n + 3)) { grid-column: 1 / -1; }
 		:where(.bento__grid:not(:has(:global(.bento__featured-image)))) .bento__card:where(:last-child:nth-child(3n + 4)) { grid-column: span 2; }
 		:where(.bento__featured) :global(.bento__featured-image) { aspect-ratio: auto; }
+		/* The picture takes whatever height the copy leaves, so no empty ground stands between them. */
+		.bento__body:where(.bento__featured:has(:global(.bento__featured-image)) > *) { flex: none; }
+		/* A closing card two places wide sets its picture beside its copy, no taller than the card next to it. */
+		.bento__card:where(.bento__grid:has(:global(.bento__featured-image)) > :last-child:nth-child(3n + 5)) { flex-direction: row; }
+		:where(.bento__grid:has(:global(.bento__featured-image)) > .bento__card:last-child:nth-child(3n + 5)) :global(.bento__card-image) { width: 60%; height: 100%; aspect-ratio: auto; border-block-start: 0; border-inline-start: 1px solid var(--bento-rule, var(--so-color-border)); }
 	}
 	@media (forced-colors: active) { .bento__eyebrow::before { background: Highlight; } .bento__featured { border-color: CanvasText; } }
 </style>

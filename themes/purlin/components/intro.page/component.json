@@ -365,6 +365,9 @@
 				},
 				"whole": {
 					"label": "Whole picture at the end"
+				},
+				"across": {
+					"label": "Whole picture across, under"
 				}
 			}
 		},
