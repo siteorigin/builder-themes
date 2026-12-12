@@ -187,7 +187,6 @@
 		flex-direction: column;
 		gap: var(--so-space-sm);
 		min-width: 0;
-		max-width: 46rem;
 	}
 	:where(.featured-post__card) :global(.featured-post__image) {
 		width: 100%;
@@ -203,6 +202,7 @@
 	}
 
 	.featured-post__headline {
+		max-width: 46rem;
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		line-height: var(--so-text-display-line-height);

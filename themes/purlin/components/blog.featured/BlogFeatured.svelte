@@ -129,7 +129,7 @@
 	:where(.featured-post__card) :global(.featured-post__image) { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--so-radius-sm); }
 	:where(.featured-post--layout-standard) :global(.featured-post__image) { aspect-ratio: 16 / 9; }
 	:where(.featured-post__card) :global(.so-img--placeholder) { min-height: 0; align-content: center; border-radius: var(--so-radius-sm); }
-	.featured-post__body { display: grid; align-content: center; gap: var(--so-space-sm); min-width: 0; max-width: 44rem; }
+	.featured-post__body { display: grid; align-content: center; gap: var(--so-space-sm); min-width: 0; grid-template-columns: minmax(0, 44rem); }
 	.featured-post__category {
 		display: flex;
 		align-items: center;

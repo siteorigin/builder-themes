@@ -146,7 +146,7 @@
 		gap: var(--so-space-sm);
 		align-content: start;
 		min-width: 0;
-		max-width: 36rem;
+		grid-template-columns: minmax(0, 36rem);
 	}
 	.featured-post__category {
 		color: var(--so-surface-ink, var(--so-color-brand));
