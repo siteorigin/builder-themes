@@ -478,6 +478,11 @@ ${ALL_PANELS()}
    gives the two one colour the section stands closer, so the page reaches its content sooner. */
 ${AFTER_INTRO},
 ${OPENED} { padding-block-start: var(--so-space-after-intro, var(--so-space-section)); }
+/* An index page's own heading, which the Builder draws above the index's layout, stands on the opening ground as every
+   other page's title does. A listing the Builder draws itself keeps the page's ground. */
+section.so-archive:has(> .so-archive__inner > .so-archive__header:only-child) { background: var(--so-color-opening, var(--so-color-background)); color: var(--so-color-on-opening, var(--so-color-text)); padding-block-end: var(--so-space-md); }
+section.so-archive:has(> .so-archive__inner > .so-archive__header:only-child) .so-archive__eyebrow:is(p) { color: var(--so-color-on-opening-muted, inherit); }
+section.so-archive:has(> .so-archive__inner > .so-archive__header:only-child) .so-archive__eyebrow a { color: var(--so-color-board-link, inherit); }
 ${SAME_TONE} { padding-block-start: var(--so-space-join, 0rem); scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 `;
 

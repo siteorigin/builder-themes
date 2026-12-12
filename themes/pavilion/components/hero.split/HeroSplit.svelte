@@ -1026,7 +1026,7 @@
 	/*
 	 * Ledger with a picture: the details are the opening. The title runs across the opening ground; under it the routes
 	 * are one solid column from the page's edge, set large, and the picture has the rest of the width to the other edge.
-	 * On a phone the list follows the title and the picture closes it, whole enough to show what is going on in it.
+	 * On a phone the picture stands between the title and the list, joined to the list's top edge.
 	 */
 	.hero__fact-value:where(.hero--layout-ledger.hero--pictured *) {
 		font-size: calc(1.15 * var(--so-text-h3-size));
@@ -1034,13 +1034,19 @@
 	}
 	@media (max-width: 767.98px) {
 		.hero__figure:where(.hero--layout-ledger.hero--pictured *) {
-			order: 3;
-			min-height: 88vw;
-			border-radius: 0 0 var(--so-radius-board, var(--so-radius-lg)) var(--so-radius-board, var(--so-radius-lg));
-			object-position: 50% 60%;
+			order: 1;
+			min-height: clamp(14rem, 68vw, 20rem);
+			border-radius: var(--so-radius-board, var(--so-radius-lg)) var(--so-radius-board, var(--so-radius-lg)) 0 0;
+			object-position: 50% 32%;
 		}
 		.hero__details:where(.hero--layout-ledger.hero--pictured *) {
-			border-radius: var(--so-radius-board, var(--so-radius-lg)) var(--so-radius-board, var(--so-radius-lg)) 0 0;
+			order: 2;
+			border-radius: 0 0 var(--so-radius-board, var(--so-radius-lg)) var(--so-radius-board, var(--so-radius-lg));
+		}
+		/* The panorama's lower edge is what the panel covers on a wide screen: on a phone the band keeps to the people. */
+		.hero__figure:where(.hero--layout-bleed.hero--pictured *) {
+			min-height: clamp(9rem, 42vw, 14rem);
+			object-position: 50% 8%;
 		}
 	}
 	@media (min-width: 1024px) {

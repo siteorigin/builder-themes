@@ -385,12 +385,12 @@ export const CHARITY_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: community garden days, a shared table and a repair workshop, run by neighbours.' }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Community charity',
-          heading: 'Practical help between neighbours',
-          lead: 'Join a garden day, share a meal or mend something at the hall.',
+          heading: 'Grow food, share meals, fix things',
+          lead: 'Join your neighbours in the garden, the kitchen or the workshop at Millbrook Hall.',
           primaryLabel: 'See the programmes',
           primaryLink: collectionLink('programmes'),
-          secondaryLabel: 'Get involved',
-          secondaryLink: pageLink('get-involved'),
+          secondaryLabel: 'This week’s times',
+          secondaryLink: { type: 'anchor', target: 'weekly-programme' },
           dateLabel: 'Next garden day',
           dateDay: 'Saturday',
           dateTime: '10:00 to 13:00',
@@ -437,7 +437,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
               }
             ]
           },
-          { variant: { tone: 'muted', layout: 'week' } }
+          { anchor: 'weekly-programme', variant: { tone: 'muted', layout: 'week' } }
         ),
         b.place(
           'blog.featured',
@@ -796,7 +796,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
         noticeTag: 'Wednesday',
         notice: 'Shared table at 12:00.',
         noticeLabel: 'All times',
-        noticeLink: collectionLink('programmes')
+        noticeLink: { ...pageLink('home'), anchor: 'weekly-programme' }
       })
     ],
     footer: (b) => [

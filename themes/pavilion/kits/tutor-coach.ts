@@ -212,7 +212,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
               { eyebrow: 'Beyond the lesson', title: 'Reading and practice at home', text: 'Reading lists and short practice tasks are chosen with the learner, so that what happens between lessons is something they can do.', image: sampleImage('tutor-coach-shelf'), side: 'start', linkLabel: '', link: NO_LINK }
             ]
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'inverse' } }
         ),
         b.place(
           'cta.banner',
@@ -398,7 +398,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             draft: false,
             terms: { categories: ['maths', 'english'], levels: ['adult'] },
             excerpt: 'Adult learners, one-to-one. Patient lessons for returning to study or refreshing everyday maths and English.',
-            featuredImage: sampleRef('tutor-coach-table'),
+            featuredImage: sampleRef('tutor-coach-lesson'),
             body: 'For adults returning to study, preparing for a course or wanting to feel steadier with numbers and writing. Goals are the learner’s own, and so is the pace. There is no assumption about what you should already know.',
             values: {
               format: 'one-to-one',

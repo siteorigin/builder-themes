@@ -144,6 +144,23 @@ const TOMAS = 'en_cgftomas';
 const PRIYA = 'en_cgfpriya';
 const ELENA = 'en_cgfelena';
 
+const entryLink = (id: string) => ({ type: 'entry', target: id });
+
+/** Who each speaker is, as a session's page introduces them. */
+const WHO: Record<string, { name: string; role: string; organisation: string; portrait: string }> = {
+  [IMANI]: { name: 'Imani Adeyemi', role: 'Hall manager', organisation: 'Harbour Lane Community Trust', portrait: 'conference-speaker-imani' },
+  [TOMAS]: { name: 'Tomas Brandt', role: 'Neighbourhood coordinator', organisation: 'Alder Bridge Neighbours’ Forum', portrait: 'conference-speaker-tomas' },
+  [PRIYA]: { name: 'Priya Raman', role: 'Access and inclusion lead', organisation: 'Willow Row Community Centre', portrait: 'conference-speaker-priya' },
+  [ELENA]: { name: 'Elena Voss', role: 'Facilities and partnerships manager', organisation: 'Eastside Commons Cooperative', portrait: 'conference-speaker-elena' }
+};
+const introduce = (id: string) => {
+  const { portrait, ...who } = WHO[id]!;
+  return { ...who, portrait: sampleImage(portrait), link: entryLink(id) };
+};
+
+/** One of a speaker's sessions, as their page lists it. */
+const talk = (day: number, time: string, title: string, room: string) => ({ when: `${longDay(day)}, ${time} CET`, title, room });
+
 /** A sample entry with a fixed ID, which the kit's entry type leaves out but the Builder's entry.create takes. */
 const entry = (entryId: string, fields: Record<string, unknown>): KitCollection['entries'][number] => ({ entryId, ...fields }) as unknown as KitCollection['entries'][number];
 
@@ -163,7 +180,7 @@ const session = (fields: {
   draft: false,
   terms: { categories: [fields.track] },
   excerpt: fields.excerpt,
-  values: { start: demoDateTime(fields.day, fields.time), duration: fields.duration, room: fields.room, speakers: fields.speakers },
+  values: { start: demoDateTime(fields.day, fields.time), duration: fields.duration, room: fields.room, speakers: fields.speakers, introductions: fields.speakers.map(introduce) },
   body: fields.body.join('\n\n')
 });
 
@@ -183,7 +200,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         // with the place under it and the hall in session across the foot. Its action goes to the two days below; booking
         // is the provider's, so the quieter link leads to the registration details.
         b.place('hero.split', {
-          eyebrow: 'A two-day forum',
+          eyebrow: 'The Quay Hall, Alder Bridge',
           heading: 'Two days on running places people share',
           lead: 'Talks and workshops for people who run halls, local groups and community services.',
           primaryLabel: 'See both days',
@@ -451,7 +468,19 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           description: 'The people speaking at the forum.',
           fields: {
             role: { type: 'string', label: 'Role' },
-            organisation: { type: 'string', label: 'Organisation' }
+            organisation: { type: 'string', label: 'Organisation' },
+            talks: {
+              type: 'list',
+              label: 'Their sessions',
+              itemLabel: 'Session',
+              titleField: 'title',
+              fields: {
+                when: { type: 'string', label: 'When', default: '' },
+                title: { type: 'string', label: 'Session', default: '' },
+                room: { type: 'string', label: 'Room', default: '' }
+              },
+              default: []
+            }
           },
           archiveSort: { field: 'title', direction: 'asc' },
           termArchives: false,
@@ -469,7 +498,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Manages a volunteer-run community hall and writes about keeping it open to everyone.',
             featuredImage: sampleRef('conference-speaker-imani'),
-            values: { role: 'Hall manager', organisation: 'Harbour Lane Community Trust' },
+            values: { role: 'Hall manager', organisation: 'Harbour Lane Community Trust', talks: [talk(DAY1, '09:30', 'Opening keynote: building places people share', 'Main hall')] },
             body: [
               'Imani manages a volunteer-run community hall and has spent years working out how a shared building stays open, useful and affordable.',
               'She opens the forum with a talk on what makes a place feel like it belongs to the people who use it.'
@@ -481,7 +510,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Coordinates a neighbourhood forum and the volunteers who keep it going.',
             featuredImage: sampleRef('conference-speaker-tomas'),
-            values: { role: 'Neighbourhood coordinator', organisation: 'Alder Bridge Neighbours’ Forum' },
+            values: { role: 'Neighbourhood coordinator', organisation: 'Alder Bridge Neighbours’ Forum', talks: [talk(DAY1, '11:15', 'Running a neighbourhood forum people come back to', 'Lecture room'), talk(DAY2, '11:30', 'Volunteers, staff and the work in between', 'Main hall')] },
             body: [
               'Tomas coordinates a neighbourhood forum that meets every month, and the small team of volunteers behind it.',
               'He leads two sessions: one on running a forum people return to, and one on how volunteers and paid staff share the work.'
@@ -493,7 +522,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Leads access and inclusion at a busy community centre.',
             featuredImage: sampleRef('conference-speaker-priya'),
-            values: { role: 'Access and inclusion lead', organisation: 'Willow Row Community Centre' },
+            values: { role: 'Access and inclusion lead', organisation: 'Willow Row Community Centre', talks: [talk(DAY1, '11:15', 'Running a neighbourhood forum people come back to', 'Lecture room'), talk(DAY2, '09:45', 'Keeping a community venue accessible and affordable', 'Lecture room')] },
             body: [
               'Priya leads access and inclusion at a community centre that hosts classes, meetings and events every day of the week.',
               'She speaks in two sessions: a conversation with Tomas on running a forum, and her own on keeping a venue accessible and affordable.'
@@ -505,7 +534,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Manages shared rooms and the partnerships that fund them.',
             featuredImage: sampleRef('conference-speaker-elena'),
-            values: { role: 'Facilities and partnerships manager', organisation: 'Eastside Commons Cooperative' },
+            values: { role: 'Facilities and partnerships manager', organisation: 'Eastside Commons Cooperative', talks: [talk(DAY1, '14:00', 'Designing a public room that works for everyone', 'Main hall'), talk(DAY2, '14:15', 'Local partnerships for shared spaces', 'Lecture room')] },
             body: [
               'Elena manages a cooperative’s shared rooms and the local partnerships that help pay for them.',
               'She leads a session on designing a public room that works for everyone, and another on building partnerships around shared spaces.'
@@ -534,7 +563,21 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             start: { type: 'date', time: true, label: 'Starts', description: `Date and start time in ${ZONE}.` },
             duration: { type: 'string', label: 'Length', description: 'For example 60 minutes.' },
             room: { type: 'string', label: 'Room' },
-            speakers: { type: 'reference', collection: 'speakers', multiple: true, label: 'Speakers' }
+            speakers: { type: 'reference', collection: 'speakers', multiple: true, label: 'Speakers' },
+            introductions: {
+              type: 'list',
+              label: 'Speakers, as the session introduces them',
+              itemLabel: 'Speaker',
+              titleField: 'name',
+              fields: {
+                name: { type: 'string', label: 'Name', default: '' },
+                role: { type: 'string', label: 'Role', default: '' },
+                organisation: { type: 'string', label: 'Organisation', default: '' },
+                portrait: { type: 'image', label: 'Portrait', default: { assetId: null, alt: '' } },
+                link: { type: 'link', label: 'Speaker page', default: NO_LINK }
+              },
+              default: []
+            }
           },
           // Time order, every session of both days: a programme republished on day two still shows day one.
           archiveSort: { field: 'field.start', direction: 'asc' },

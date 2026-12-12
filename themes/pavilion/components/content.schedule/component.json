@@ -95,9 +95,8 @@
 					"type": "string",
 					"label": "Time or time range",
 					"default": "9:30",
-					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening. When the day and the time are both one date and time written out (a list connected to dated entries, \"March 18, 2027 at 9:30 AM\" in each), the date is the day's heading and the row shows the time of day.",
-					"sampleDefault": true,
-					"required": true
+					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening. When the day and the time are both one date and time written out (a list connected to dated entries, \"March 18, 2027 at 9:30 AM\" in each), the date is the day's heading and the row shows the time of day. Leave it empty to show none.",
+					"sampleDefault": true
 				},
 				"length": {
 					"type": "string",

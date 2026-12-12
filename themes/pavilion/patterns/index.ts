@@ -7,7 +7,7 @@
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
-import { APPLY_STEPS, JOIN_STEPS, NO_LINK, START_STEPS, VOLUNTEER_STEPS, faq } from '../layouts/samples';
+import { APPLY_STEPS, JOIN_STEPS, NO_LINK, PEOPLE, START_STEPS, VOLUNTEER_STEPS, faq, planWords } from '../layouts/samples';
 
 const muted = { variant: { tone: 'muted' } };
 /** How a page ends above the dark footer: the closing call to action as a light band, edge to edge. */
@@ -23,21 +23,21 @@ const ROUTES = [
 ];
 
 const VISIT_ROWS = [
-  { label: 'Where', value: 'Address\nA line on how to find the door' },
-  { label: 'When', value: 'Opening days and hours' },
-  { label: 'Getting here', value: 'Nearest bus stop or station, and where to park' },
-  { label: 'Access', value: 'Step-free entrance, accessible toilets, quiet spaces' },
-  { label: 'Cost', value: 'What it costs, or that it is free' }
+  { label: 'Where', value: '12 Cedar Lane\nThe door is on the garden side' },
+  { label: 'When', value: 'Monday to Saturday, 9:30 to 17:00' },
+  { label: 'Getting here', value: 'The bus stops at the gate. Parking is behind the hall' },
+  { label: 'Access', value: 'Step-free entrance, accessible toilets and a quiet room' },
+  { label: 'Cost', value: 'Free. Tea and materials are included' }
 ];
 
 export const PAVILION_PATTERNS: Pattern[] = [
   // Openings.
   pattern({ id: 'hero-with-routes', name: 'Opening with routes', description: 'A type-led opening with two buttons, then routes for each kind of visitor.', category: 'hero', tags: ['hero', 'routes', 'audiences', 'opening', 'home'] }, (b) => [
-    b.place('hero.centered', { eyebrow: '', heading: 'Help and company for the people next door', lead: 'Say in a sentence who you are, who you help and where. Then point people to the one thing to do next.', primaryLabel: 'Get involved', primaryLink: pageLink('get-involved'), secondaryLabel: 'About us', secondaryLink: pageLink('about'), note: '' }, { variant: { layout: 'start' } }),
+    b.place('hero.centered', { eyebrow: '', heading: 'Help and company for the people next door', lead: 'Weekly sessions, a shared lunch and a garden on Cedar Lane, open to everyone nearby.', primaryLabel: 'Get involved', primaryLink: pageLink('get-involved'), secondaryLabel: 'About us', secondaryLink: pageLink('about'), note: '' }, { variant: { layout: 'start' } }),
     b.place('routes.audience', { heading: 'Find your way in', items: ROUTES })
   ]),
   pattern({ id: 'hero-with-visit-information', name: 'Opening with practical information', description: 'A split opening with a statement and one action, then where, when and how to get there in a ruled panel.', category: 'hero', tags: ['hero', 'visit', 'practical', 'where and when', 'opening'] }, (b) => [
-    b.place('hero.split', { eyebrow: '', note: '', dateDay: '', heading: 'A welcoming place to begin', lead: 'Say who you are for, where you are and what happens on a first visit.', primaryLabel: 'Arrange a visit', primaryLink: pageLink('contact'), secondaryLabel: '' }),
+    b.place('hero.split', { eyebrow: '', note: '', dateDay: '', heading: 'A welcoming place to begin', lead: 'Come and look around. Someone will meet you at the door, show you the rooms and answer your questions.', primaryLabel: 'Arrange a visit', primaryLink: pageLink('contact'), secondaryLabel: '' }),
     b.place('info.panel', { heading: 'Plan your visit', lead: '', items: VISIT_ROWS.slice(0, 4) }, muted)
   ]),
 
@@ -57,9 +57,9 @@ export const PAVILION_PATTERNS: Pattern[] = [
       lead: '',
       heading: 'Questions newcomers ask',
       items: faq(
-        ['Do I need to book?', 'Say whether people can simply turn up.'],
-        ['Is there parking or step-free access?', 'Say what there is, and where the nearest alternative is.'],
-        ['Can children come?', 'Say whether children are welcome, and what is planned for them.']
+        ['Do I need to book?', 'No. Turn up at any open session and we will find you a seat.'],
+        ['Is there parking or step-free access?', 'Both. The entrance is level and there are two accessible bays behind the hall.'],
+        ['Can children come?', 'Yes, with an adult. There is a low table with books, paper and pencils.']
       )
     }, muted)
   ]),
@@ -70,19 +70,19 @@ export const PAVILION_PATTERNS: Pattern[] = [
       heading: 'What we run',
       lead: '',
       items: [
-        { icon: 'users', title: 'A first programme', description: 'Who it is for, what happens in a session and how long it runs.', linkLabel: '', link: NO_LINK },
-        { icon: 'book-open', title: 'A second programme', description: 'Who it is for, what happens in a session and how long it runs.', linkLabel: '', link: NO_LINK },
-        { icon: 'leaf', title: 'A third programme', description: 'Who it is for, what happens in a session and how long it runs.', linkLabel: '', link: NO_LINK }
+        { icon: 'users', title: 'Coffee and company', description: 'A relaxed morning for anyone who would like to meet people. Two hours, drop in.', linkLabel: '', link: NO_LINK },
+        { icon: 'book-open', title: 'Reading together', description: 'Adults and children choose a book and read side by side. One hour after school.', linkLabel: '', link: NO_LINK },
+        { icon: 'leaf', title: 'In the garden', description: 'Sowing, weeding and picking in the raised beds. A morning each week, tools provided.', linkLabel: '', link: NO_LINK }
       ]
     }),
     b.place('info.panel', {
       heading: 'When and where',
       lead: '',
       items: [
-        { label: 'Days', value: 'Which days each programme runs' },
-        { label: 'Times', value: 'Start and finish times' },
-        { label: 'Where', value: 'The address or the room' },
-        { label: 'Cost', value: 'What it costs, or that it is free' }
+        { label: 'Days', value: 'Tuesdays, Thursdays and Saturdays in term time' },
+        { label: 'Times', value: '10:00 to 12:00, and 15:30 to 16:30 for reading' },
+        { label: 'Where', value: 'Main hall and garden, 12 Cedar Lane' },
+        { label: 'Cost', value: 'Free. Tea and materials are included' }
       ]
     }, muted)
   ]),
@@ -93,7 +93,7 @@ export const PAVILION_PATTERNS: Pattern[] = [
       lead: 'Everyone is welcome at the open sessions.',
       items: [
         { day: 'Monday', time: '10:00', title: 'Open morning', details: 'Drop in; no need to book.', place: 'Main hall' },
-        { day: 'Wednesday', time: '18:30', title: 'Evening group', details: 'A named group that meets every week.', place: 'Meeting room' },
+        { day: 'Wednesday', time: '18:30', title: 'Evening group', details: 'Conversation and a hot drink after work.', place: 'Meeting room' },
         { day: 'Saturday', time: '11:00', title: 'Family session', details: 'For children with the adults who look after them.', place: 'Main hall' }
       ]
     }),
@@ -107,16 +107,16 @@ export const PAVILION_PATTERNS: Pattern[] = [
       items: [
         { day: 'First day', time: '09:00', title: 'Registration and coffee', details: '', place: 'Main entrance' },
         { day: 'First day', time: '10:00', title: 'Opening session', details: 'A short welcome and the plan for the day.', place: 'Main hall' },
-        { day: 'Second day', time: '09:30', title: 'A workshop', details: 'What you will do, and what to bring.', place: 'Room 2' }
+        { day: 'Second day', time: '09:30', title: 'Workshop: planning a busy week', details: 'Work through a real calendar in groups of four.', place: 'Room 2' }
       ]
     }),
     b.place('info.panel', {
       heading: 'Venue and registration',
       lead: '',
       items: [
-        { label: 'Venue', value: 'Name and address of the venue' },
-        { label: 'Dates', value: 'The first and last day' },
-        { label: 'Registration', value: 'How to register, and by when' }
+        { label: 'Venue', value: 'The Quay Hall, 12 Cedar Lane' },
+        { label: 'Dates', value: 'Two days, from 9:00 on the first morning' },
+        { label: 'Registration', value: 'Online, until a week before the first day' }
       ],
       actionLabel: 'Register',
       actionLink: pageLink('register')
@@ -131,27 +131,27 @@ export const PAVILION_PATTERNS: Pattern[] = [
       lead: '',
       heading: 'Questions parents ask',
       items: faq(
-        ['When can my child start?', 'Say when places are offered and how a start date is agreed.'],
-        ['What should my child bring?', 'List the few things to bring, and what is provided.'],
-        ['Can we visit first?', 'Yes: say how to arrange it and how long it takes.']
+        ['When can my child start?', 'As soon as there is a place in the right room. We agree the date together when you visit.'],
+        ['What should my child bring?', 'A change of clothes, a coat for the garden and a favourite toy. We provide the rest.'],
+        ['Can we visit first?', 'Please do. Visits take about half an hour, on any weekday morning.']
       )
     }, muted)
   ]),
   pattern({ id: 'team-and-story', name: 'Story and people', description: 'A passage about who you are and how you work, then the people.', category: 'social-proof', tags: ['team', 'people', 'about', 'who we are'] }, (b) => [
     b.place('content.text', {
       eyebrow: 'Who we are',
-      heading: 'What we do, in plain words',
-      body: ['Say in two or three sentences who you are, who you work with and what you do. Name the place, so a new visitor knows whether you are near them.']
+      heading: 'A hall, a garden and a full calendar',
+      body: ['We are a neighbourhood group based at the hall on Cedar Lane. We run weekly sessions, a shared lunch and a garden, and anyone who lives or works nearby can take part.']
     }),
-    b.place('team.grid', { heading: 'The people behind it', lead: '' }, muted)
+    b.place('team.grid', { heading: 'The people behind it', lead: '', people: PEOPLE }, muted)
   ]),
   pattern({ id: 'facts-and-callout', name: 'Facts beside a note', description: 'Two columns: the key facts on one side, a callout with a button on the other.', category: 'layout', tags: ['split', 'facts', 'callout', 'columns', 'note'] }, (b) => {
     const facts = b.place('block.facts', {
       heading: 'Key facts',
       items: [
-        { label: 'Where', value: 'Address', link: NO_LINK },
-        { label: 'When', value: 'Days and hours', link: NO_LINK },
-        { label: 'Cost', value: 'What it costs, or that it is free', link: NO_LINK }
+        { label: 'Where', value: '12 Cedar Lane', link: NO_LINK },
+        { label: 'When', value: 'Monday to Saturday, 9:30 to 17:00', link: NO_LINK },
+        { label: 'Cost', value: 'Free. Tea and materials are included', link: NO_LINK }
       ]
     });
     const callout = b.place('block.callout', { heading: 'Questions first?', text: 'Ask us anything before you come. We reply within a few days.', actionLabel: 'Get in touch', actionLink: pageLink('contact') });
@@ -172,9 +172,9 @@ export const PAVILION_PATTERNS: Pattern[] = [
       lead: '',
       heading: 'Common questions',
       items: faq(
-        ['Who is this for?', 'Say who is welcome, and whether anyone needs to book or bring anything first.'],
-        ['Where do I go?', 'Give the address and a line on how to find the entrance.'],
-        ['How do I ask something else?', 'Say who to contact and how quickly they reply.']
+        ['Who is this for?', 'Anyone who lives or works nearby. Most sessions are drop-in, so there is no need to book.'],
+        ['Where do I go?', '12 Cedar Lane. The entrance is on the garden side, under the green canopy.'],
+        ['How do I ask something else?', 'Write to hello@example.com or call the office. We reply within two working days.']
       )
     }),
     b.place('cta.banner', closing({ heading: 'Still have a question?', lead: 'Write to us and a person will reply.' }), band)
@@ -189,19 +189,19 @@ export const PAVILION_PATTERNS: Pattern[] = [
   ]),
   pattern({ id: 'newsletter-signup', name: 'Newsletter sign-up', description: 'A sign-up form in a section of its own, at reading width. Not connected to any service until you connect it.', category: 'layout', tags: ['newsletter', 'signup', 'email', 'subscribe', 'mailing list'] }, (b) => {
     // Not connected to any form service until the author connects it.
-    const signup = b.place('block.signup', { endpoint: '', accessKey: '', lead: 'Say what people receive, how often, and that they can leave at any time.' });
+    const signup = b.place('block.signup', { endpoint: '', accessKey: '', lead: 'Dates, programmes and stories, once a month. Leave whenever you like.' });
     return [b.place('layout.section', {}, { variant: { tone: 'muted', width: 'reading' }, slots: { content: [signup] } })];
   }),
 
   pattern({ id: 'fees-and-questions', name: 'Fees and questions', description: 'The options side by side with what each costs, then the questions people ask about fees.', category: 'conversion', tags: ['fees', 'pricing', 'membership', 'tickets', 'faq'] }, (b) => [
     // The plans' buttons start as an email to an example address: they go to Contact.
-    b.place('pricing.plans', { plans: defaultItems('pricing.plans', 'plans', () => ({ actionLink: pageLink('contact') })) }),
+    b.place('pricing.plans', { lead: 'Ask for a fee and we will explain what it covers.', plans: defaultItems('pricing.plans', 'plans', (_plan, i) => ({ ...planWords(i), actionLink: pageLink('contact') })) }),
     b.place('faq.list', {
       lead: '',
       heading: 'Questions about fees',
       items: faq(
-        ['Is there help with the cost?', 'Say whether fees can be reduced or waived, and who to ask. Keep it short and kind.'],
-        ['How do I pay?', 'Say how and when payment is taken, and what happens if a date is missed.']
+        ['Is there help with the cost?', 'Yes. Tell us what you can manage and we will agree a fee that works. You do not need to explain why.'],
+        ['How do I pay?', 'By card or bank transfer at the start of each month. If a payment is missed we write to you before doing anything else.']
       )
     }, muted)
   ]),

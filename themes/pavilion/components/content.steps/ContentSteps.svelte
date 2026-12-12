@@ -445,5 +445,12 @@
 		.steps__text:where(.steps--layout-default .steps__list--row *) {
 			color: inherit;
 		}
+		/* On the dark ground the climb is in lighter tones of that ground, so the light words stay readable. */
+		.steps__step:where(.steps--tone-inverse.steps--layout-default .steps__list--row > :nth-child(2):not(:last-child)) {
+			background: color-mix(in srgb, var(--so-color-on-inverse) 11%, var(--so-color-inverse));
+		}
+		.steps__step:where(.steps--tone-inverse.steps--layout-default .steps__list--row > :nth-child(3):not(:last-child)) {
+			background: color-mix(in srgb, var(--so-color-on-inverse) 16%, var(--so-color-inverse));
+		}
 	}
 </style>

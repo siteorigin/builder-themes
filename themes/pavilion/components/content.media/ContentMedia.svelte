@@ -3,7 +3,7 @@
 	 * Content with a framed picture: a picture in a thin white frame beside an eyebrow, a heading, rich text, a ruled
 	 * list of check-marked points and up to two actions (the picture on the other side with Image last). The two share
 	 * the site's twelve columns; a phone stacks them in reading order. Without a picture the frame is left out and the
-	 * copy takes the whole width as a typographic section, never an empty box.
+	 * heading stands beside the copy as a typographic section, never an empty box or an empty half.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -40,6 +40,8 @@
 	const hasLink = $derived(has(linkLabel) && has(link));
 	const hasActions = $derived(hasAction || hasLink);
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(body) || has(points) || hasActions);
+	/** Without a picture the heading takes its side, so the copy never leaves half the row empty. */
+	const beside = $derived(!pictured && has(heading) && (has(body) || has(points)));
 	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
 	const shown = $derived(hasCopy || pictured || !!so_editing);
 </script>
@@ -58,6 +60,7 @@
 		`media--tone-${variant_tone}`,
 		`media--layout-${variant_layout}`,
 		pictured ? 'media--pictured' : 'media--type',
+		beside && 'media--beside',
 		pictured && !hasCopy && 'media--picture-only',
 		so_o?.root,
 		className
@@ -278,6 +281,34 @@
 		}
 		:where(.media--layout-media-end:not(.media--type)) .media__content {
 			padding-inline: 0 var(--so-space-xl);
+		}
+	}
+	/* No picture: the heading at the start, the words, points and actions beside it, all from one line. */
+	@media (min-width: 768px) {
+		.media__content:where(.media--beside *) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-rows: auto auto auto 1fr;
+			align-items: start;
+			column-gap: var(--so-space-2xl);
+			row-gap: var(--so-space-md);
+		}
+		.media__content:where(.media--beside *) > :global(*) {
+			grid-column: 2;
+		}
+		.media__eyebrow:where(.media--beside *) {
+			grid-column: 1;
+			grid-row: 1;
+		}
+		.media__heading:where(.media--beside *) {
+			grid-column: 1;
+			grid-row: 1 / span 4;
+		}
+		.media__heading:where(.media--beside .media__eyebrow + *) {
+			grid-row: 2 / span 3;
+		}
+		:where(.media--beside .media__content) > :global(.media__body) {
+			grid-row: 1 / span 2;
 		}
 	}
 </style>

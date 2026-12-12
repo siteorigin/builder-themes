@@ -57,7 +57,7 @@ const ROUTE_FALLBACK = [
 ];
 const TEAM_FIELDS = { name: 'title', role: 'field.role', bio: 'field.credentials', portrait: 'featuredImage' };
 const DAY_FIELDS = { day: 'field.dayPart', time: 'field.timeLabel', title: 'title', details: 'excerpt', place: 'field.place' };
-const FAQ_FIELDS = { question: 'title', answer: 'body' };
+const FAQ_FIELDS = { question: 'title', answer: 'field.answer' };
 
 const practical = (range: string, room: string, settling: string) => [
   { label: 'Age range', value: range },
@@ -484,6 +484,34 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
               fields: { text: { type: 'string', label: 'Highlight', default: '' } },
               default: []
             },
+            opening: {
+              type: 'enum',
+              label: 'Opening',
+              default: 'start',
+              description: 'How the group’s page opens on its room.',
+              options: [
+                { value: 'start', label: 'Picture beside the name' },
+                { value: 'wide', label: 'Picture across the page' },
+                { value: 'edge', label: 'Picture to the page’s edge' }
+              ]
+            },
+            storyHeading: { type: 'string', label: 'Heading of the morning or steps', default: '' },
+            moments: {
+              type: 'list',
+              label: 'A morning',
+              itemLabel: 'Moment',
+              titleField: 'title',
+              fields: { time: { type: 'string', label: 'Time', default: '', required: true }, title: { type: 'string', label: 'What happens', default: '', required: true }, details: { type: 'string', label: 'Details', default: '', multiline: true } },
+              default: []
+            },
+            steps: {
+              type: 'list',
+              label: 'Step by step',
+              itemLabel: 'Step',
+              titleField: 'title',
+              fields: { title: { type: 'string', label: 'Step', default: '' }, description: { type: 'string', label: 'Description', default: '', multiline: true } },
+              default: []
+            },
             practical: {
               type: 'list',
               label: 'Practical information',
@@ -516,6 +544,14 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
               roomName: 'The Acorn room',
               routeLabel: 'See the Acorns group',
               order: 1,
+              opening: 'start',
+              storyHeading: 'The first two weeks',
+              steps: [
+                { title: 'You stay, they look round', description: 'An hour on the rug together, with you beside them the whole time.' },
+                { title: 'You pop out for a cup of tea', description: 'Ten minutes in the entrance hall while their key adult reads to them.' },
+                { title: 'They stay for lunch and a sleep', description: 'We follow the routine you have at home, down to the blanket.' },
+                { title: 'A whole day', description: 'You hear how it went from their key adult at the door.' }
+              ],
               highlights: [{ text: 'Time on the floor to move and explore' }, { text: 'Songs, rhymes and picture books every day' }, { text: 'Sleep and feeding routines agreed with you' }],
               practical: practical('About 6 to 18 months', 'The Acorn room', 'Short visits first, built up at your child’s pace.')
             }
@@ -536,6 +572,14 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
               roomName: 'The Sapling room',
               routeLabel: 'See the Saplings group',
               order: 2,
+              opening: 'wide',
+              storyHeading: 'A Saplings morning',
+              moments: [
+                { time: '9:00', title: 'Paint, dough or the train', details: 'Three things set out. Children choose, and change their minds.' },
+                { time: '10:00', title: 'Boots on', details: 'Out to the mud kitchen, the sandpit and the water butt.' },
+                { time: '11:15', title: 'Hands washed, songs', details: 'The same five songs every week, until everyone knows them.' },
+                { time: '11:45', title: 'Lunch together', details: 'Low tables, small jugs and plenty of wiping up.' }
+              ],
               highlights: [{ text: 'Water, sand and mud play in the garden' }, { text: 'Painting and making at a low table' }, { text: 'Short stories and songs through the day' }],
               practical: practical('About 18 months to 3 years', 'The Sapling room', 'Short visits first, then half days, then full days if you want them.')
             }
@@ -556,6 +600,14 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
               roomName: 'The Oak room',
               routeLabel: 'See the Oaks group',
               order: 3,
+              opening: 'edge',
+              storyHeading: 'A project, from a question to the wall',
+              steps: [
+                { title: 'Somebody asks', description: 'Why is the oak dropping its leaves? We write the question down where everyone can see it.' },
+                { title: 'We go and look', description: 'Out to the garden with paper, pencils and a bag for collecting.' },
+                { title: 'We make something of it', description: 'Leaf prints, a counting chart, a story told aloud and written up.' },
+                { title: 'It goes on the wall', description: 'Children show their families round at home time and explain it themselves.' }
+              ],
               highlights: [{ text: 'Longer projects that run over several days' }, { text: 'Early mark-making, drawing and writing names' }, { text: 'Small jobs and choices through the day' }],
               practical: practical('About 3 to 5 years', 'The Oak room', 'Visits first, and a talk with the school if your child is moving on soon.')
             }
@@ -658,51 +710,48 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           singularName: 'Question',
           kind: 'structured',
           pages: { detail: false, archive: false },
-          description: 'Questions parents ask, with plain answers.',
-          fields: { position: { type: 'number', label: 'Position', default: 0, description: 'The order the questions are listed in, smallest first.' } }
+          description: 'Questions parents ask, with their answers.',
+          fields: {
+            answer: { type: 'richtext', label: 'Answer', default: ['Phone or email us, and we will talk it through.'], required: true, description: 'What the question opens to.' },
+            position: { type: 'number', label: 'Position', default: 0, description: 'The order the questions are listed in, smallest first.' }
+          }
         },
         entries: [
           {
             title: 'How do I arrange a visit?',
             publishedAt: demoDate(-30),
             draft: false,
-            body: 'Phone or email us, or send a request from the Contact page. Tell us the age group you are interested in and when you could come, and we will reply to arrange a time.',
-            values: { position: 1 }
+            values: { position: 1, answer: ['Phone or email us, or send a request from the Contact page. Tell us the age group you are interested in and when you could come, and we will reply to arrange a time.'] }
           },
           {
             title: 'Which age group is right for my child?',
             publishedAt: demoDate(-29),
             draft: false,
-            body: 'Groups are based on age, and the ranges can overlap. Tell us your child’s age when you arrange a visit, and we will talk through which group is the best fit.',
-            values: { position: 2 }
+            values: { position: 2, answer: ['Groups are based on age, and the ranges can overlap. Tell us your child’s age when you arrange a visit, and we will talk through which group is the best fit.'] }
           },
           {
             title: 'What are the fees and opening hours?',
             publishedAt: demoDate(-28),
             draft: false,
-            body: 'We explain fees and opening hours in full at a visit, with what is included. Phone or email if you would like them before you come.',
-            values: { position: 3 }
+            values: { position: 3, answer: ['We explain fees and opening hours in full at a visit, with what is included. Phone or email if you would like them before you come.'] }
           },
           {
             title: 'Are there places available?',
             publishedAt: demoDate(-27),
             draft: false,
-            body: 'Places change through the year, so we do not list them here. Ask us about places for your child’s age group when you get in touch.',
-            values: { position: 4 }
+            values: { position: 4, answer: ['Places change through the year, so we do not list them here. Ask us about places for your child’s age group when you get in touch.'] }
           },
           {
             title: 'Where can I see registration and inspection details?',
             publishedAt: demoDate(-26),
             draft: false,
-            body: 'We show you our registration and inspection details at a visit, or send them on request.',
-            values: { position: 5 }
+            values: { position: 5, answer: ['We show you our registration and inspection details at a visit, or send them on request.'] }
           },
           {
             title: 'What if my child has allergies or other needs?',
             publishedAt: demoDate(-25),
             draft: false,
-            body: 'Tell us at your visit. This site and its form do not collect health information, so we talk about allergies and other needs in person and agree how they are met.',
-            values: { position: 6 }
+            values: { position: 6, answer: ['Tell us at your visit. This site and its form do not collect health information, so we talk about allergies and other needs in person and agree how they are met.'] }
           }
         ]
       }

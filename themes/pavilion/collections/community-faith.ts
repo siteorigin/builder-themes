@@ -31,8 +31,7 @@ function entryPage(
     b.el('article', 'article', { name: 'Article' }, [
       entryOpening(b, { ...opening, actions: actions(b) }),
       entryBody(b, details),
-      // At the reading width, under the reading column above them.
-      entryNeighbours(b, neighbours, neighbours.byTime, 'reading')
+      entryNeighbours(b, neighbours, neighbours.byTime)
     ])
   ];
 }
@@ -165,9 +164,11 @@ const UPCOMING = [
 
 /** An event row's parts, for the upcoming list and the past one (`p` keeps their node IDs apart). */
 function eventRow(b: ContentBuilder, p: string, level: 'h2' | 'h3') {
+  // One that is over keeps its linked title and steps back in the rest, so it never reads as a date to come to.
+  const over = p !== '';
   return {
     rail: [
-      b.text(`${p}when`, 'p', { $item: 'field.starts' }, { name: 'Starts', datetime: { $item: 'field.starts' }, when: { $item: 'field.starts' }, styles: { base: { fontWeight: 650, color: tok('color.text') }, ...phoneOrder(ROW.date, true) } }),
+      b.text(`${p}when`, 'p', { $item: 'field.starts' }, { name: 'Starts', datetime: { $item: 'field.starts' }, when: { $item: 'field.starts' }, styles: { base: over ? { textStyle: tok('text.small'), color: tok('color.muted') } : { fontWeight: 650, color: tok('color.text') }, ...phoneOrder(ROW.date, true) } }),
       b.text(`${p}where`, 'p', { $item: 'field.place' }, { name: 'Where', when: { $item: 'field.place' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') }, ...phoneOrder(ROW.place, true) } })
     ],
     entry: [
@@ -175,7 +176,7 @@ function eventRow(b: ContentBuilder, p: string, level: 'h2' | 'h3') {
       linkedTitle(b, `${p}title`, ROW.title, level),
       b.text(`${p}summary`, 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: tok('container.reading') }, ...phoneOrder(ROW.summary, true) } }),
       // Each event's own answer to whether to book, as on Home.
-      b.text(`${p}taking-part`, 'p', { $item: 'field.registration' }, { name: 'Taking part', when: { $item: 'field.registration' }, styles: { base: { textStyle: tok('text.small'), fontWeight: 650, color: tok('color.text'), maxWidth: tok('container.reading') }, ...phoneOrder(ROW.closing, true) } })
+      b.text(`${p}taking-part`, 'p', { $item: 'field.registration' }, { name: 'Taking part', when: { $item: 'field.registration' }, styles: { base: { textStyle: tok('text.small'), ...(over ? { color: tok('color.muted') } : { fontWeight: 650, color: tok('color.text') }), maxWidth: tok('container.reading') }, ...phoneOrder(ROW.closing, true) } })
     ]
   };
 }
@@ -200,7 +201,7 @@ export const EVENTS_LAYOUT = collectionLayout(
     const past = eventRow(b, 'past-', 'h3');
     // Past by its date, so an event nobody has marked over still reaches this list once its day has gone.
     const PAST = { collectionId: 'events', where: [{ field: 'field.starts', op: 'lt', value: 'today' }] };
-    const recentInner = b.el('past', 'section', { name: 'Past events', styles: { base: { paddingBlockEnd: tok('space.section'), paddingInline: tok('container.gutter') } } }, [
+    const recent = b.el('past', 'section', { name: 'Past events', styles: { base: { paddingBlockEnd: tok('space.section'), paddingInline: tok('container.gutter') } } }, [
       b.el('past-width', 'div', { name: 'Past events width', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', layout: 'stack', gap: tok('space.md') } } }, [
         // Every kind: a category's archive draws this layout too, and a list cannot ask which category it is on.
         b.text('past-heading', 'h2', 'Recent events of every kind', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
@@ -208,18 +209,29 @@ export const EVENTS_LAYOUT = collectionLayout(
           prefix: 'past-',
           name: 'Recent events',
           source: { $query: { ...PAST, sort: [{ field: 'field.starts', direction: 'desc' }], limit: 3 } },
+          empty: 'None yet. An event is listed here once its day has gone.',
           ...past
         })
       ])
     ]);
-    // The section is drawn once while there is any past event, and not at all while there is none.
-    const recent = 'past-once';
-    (b.nodes as Record<string, unknown>)[recent] = { id: recent, kind: 'repeat', name: 'While there are past events', list: { $query: { ...PAST, limit: 1 } }, children: [recentInner] };
     return [
       agendaIntro(b, 'Everything coming up, soonest first, at local time where each event is held. Most events need no booking: each one says how to take part.'),
       emptyNote(b, 'none', { collectionId: 'events', where: UPCOMING }, 'Nothing is planned just now. New dates are added here as soon as they are set; ask us if you would like to hear about them.'),
       agendaList(b, { name: 'Events', ...upcoming }),
-      recent
+      recent,
+      b.place(
+        'cta.banner',
+        {
+          eyebrow: 'Never been before?',
+          heading: 'Sunday is the easiest place to start',
+          lead: 'Come at 10:30, sit where you like and stay for tea. Nobody will ask you to do anything.',
+          primaryLabel: 'See the gatherings',
+          primaryLink: pageLink('gatherings'),
+          secondaryLabel: '',
+          secondaryLink: { type: 'none', target: '' }
+        },
+        { variant: { layout: 'band' } }
+      )
     ];
   }
 );

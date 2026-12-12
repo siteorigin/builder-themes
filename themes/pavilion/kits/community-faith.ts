@@ -572,10 +572,9 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
             eyebrow: 'Take part',
             heading: 'Lend a hand at Cedar Hall',
             lead: 'Setting out chairs, making the tea, tending the garden or welcoming newcomers: tell us what you would like to try.',
-            // The header owns the filled action; this one is the band's quieter second action.
-            primaryLabel: '',
-            secondaryLabel: 'See ways to help',
-            secondaryLink: pageLink('get-involved')
+            primaryLabel: 'See ways to help',
+            primaryLink: pageLink('get-involved'),
+            secondaryLabel: ''
           },
           { variant: { layout: 'band' } }
         )
