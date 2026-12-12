@@ -26,7 +26,7 @@
 		features,
 		includedLabel = 'Included',
 		excludedLabel = 'Not included',
-		note = 'Rates are illustrative and leave out local taxes. Replace them with your own.',
+		note = 'Rates are illustrative and leave out local taxes.',
 		variant_tone = 'default',
 		variant_highlight = 'none',
 		so_text,

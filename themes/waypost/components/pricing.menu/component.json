@@ -164,7 +164,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the list",
-			"default": "Prices are illustrative and may change. Replace them with your own.",
+			"default": "Prices are illustrative and may change.",
 			"multiline": true,
 			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
 			"sampleDefault": true

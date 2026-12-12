@@ -17,7 +17,7 @@
 		headingLevel = 'h2',
 		lead = 'Illustrative prices for things guests add to a stay at Alder House.',
 		items,
-		note = 'Prices are illustrative and may change. Replace them with your own.',
+		note = 'Prices are illustrative and may change.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,

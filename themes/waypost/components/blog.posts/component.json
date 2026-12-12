@@ -560,6 +560,9 @@
 				"latest": {
 					"label": "Latest pictured, earlier as rows"
 				},
+				"log": {
+					"label": "Log: newest large, earlier as dated rows"
+				},
 				"text": {
 					"label": "Text only"
 				}

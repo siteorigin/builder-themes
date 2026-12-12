@@ -282,6 +282,16 @@
 	:where(.notice--status-closed) .notice__text {
 		color: var(--notice-muted);
 	}
+	/* With no figure to lead it, a closed status is the line's news, so it is read at the page's size. */
+	:where(.notice--emphasis-decision.notice--status-closed) .notice__label {
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: normal;
+		text-transform: none;
+		color: var(--so-color-text);
+	}
 	:where(.notice--emphasis-decision) .notice__text {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);

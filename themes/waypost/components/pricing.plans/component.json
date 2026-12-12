@@ -65,7 +65,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Illustrative rates for a stay at Alder House. Replace them with your own rooms, tours or packages.",
+			"default": "Illustrative rates for a stay at Alder House.",
 			"multiline": true,
 			"sampleDefault": true
 		},

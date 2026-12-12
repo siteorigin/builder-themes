@@ -475,7 +475,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "Rates are illustrative and leave out local taxes. Replace them with your own.",
+			"default": "Rates are illustrative and leave out local taxes.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",

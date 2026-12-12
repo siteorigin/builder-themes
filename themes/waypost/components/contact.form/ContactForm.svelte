@@ -1769,13 +1769,19 @@
 			grid-column: 1 / -1;
 		}
 		.so-form__intro:where(.so-form--layout-direct *) {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-space-2xl);
+			align-items: end;
 			padding-block: var(--so-space-2xl) var(--so-space-xl);
 		}
-		.so-form__heading:where(.so-form--layout-direct *) {
-			max-width: 18em;
+		:is(.so-form__eyebrow, .so-form__heading):where(.so-form--layout-direct .so-form__intro > *) {
+			grid-column: 1;
 		}
 		.so-form__lead:where(.so-form--layout-direct *) {
-			max-width: 44em;
+			grid-column: 2;
+			max-width: 26em;
+			margin: 0;
 		}
 		.so-form__route-list:where(.so-form--layout-direct *) {
 			grid-auto-flow: column;

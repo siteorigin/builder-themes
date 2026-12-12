@@ -138,6 +138,7 @@
 		font-variant-numeric: lining-nums tabular-nums;
 		overflow-wrap: break-word;
 		hyphens: auto;
+		hyphenate-limit-chars: 11 4 4;
 		text-wrap: balance;
 	}
 

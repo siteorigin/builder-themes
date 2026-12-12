@@ -12,7 +12,7 @@
 		eyebrow = '',
 		heading = 'In their own words',
 		headingLevel = 'h2',
-		lead = 'Sample quotes: replace them with your guests’ own words, used with their permission.',
+		lead = 'Sample quotes, not from real guests.',
 		items,
 		variant_tone = 'muted',
 		so_text,

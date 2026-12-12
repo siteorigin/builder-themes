@@ -158,11 +158,11 @@ const PROPERTIES = [
       kicker: 'Village, terraced house',
       excerpt: 'A bright three-bedroom terrace on a sloping street, with a small yard behind.',
       image: 'hh-p5-1',
-      card: ['3', '1', '110 m²', ''],
+      card: ['3', '1', '110 m²', 'Freehold'],
       price: '',
       priceNote: '',
       status: 'Sold',
-      facts: [['Type', 'Terraced house'], ['Bedrooms', '3'], ['Bathrooms', '1'], ['Floor area', '110 m²']],
+      facts: [['Type', 'Terraced house'], ['Bedrooms', '3'], ['Bathrooms', '1'], ['Floor area', '110 m²'], ['Tenure', 'Freehold']],
       gallery: ['hh-p5-1', 'hh-p5-2', 'hh-p5-3'],
       extra: { action: 'Ask about similar homes', closeLead: 'This home has sold. Tell us what you are looking for and an agent will send details of homes like it as they come to market.' },
       body: ['A three-bedroom terrace with a bright kitchen and a small yard. It has sold, and stays listed so buyers can see the kind of home the street offers.']
@@ -189,7 +189,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
             eyebrow: 'Independent estate agents',
             heading: 'Homes by the harbour and hill',
             headingLevel: 'h1',
-            lead: 'We sell a few homes at a time, and know the street each one stands on.',
+            lead: 'We sell a few homes at a time, on streets we know.',
             image: sampleImage('hh-hero'),
             primaryLabel: 'See all six properties',
             primaryLink: pageLink('properties'),
@@ -208,7 +208,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
         ),
         // The areas stand as large as the homes: where a house is matters as much as what it is.
         b.place('listing.cards', {
-          eyebrow: 'The areas', heading: 'Know the street before you view it', headingLevel: 'h2', lead: 'Every property page says which of the three it is in.', columns: '3', cardCue: '',
+          eyebrow: 'The areas', heading: 'Know the street before you view it', headingLevel: 'h2', lead: 'Each property page says which area it is in.', columns: '3', cardCue: '',
           factLabel1: '', factLabel2: '', factLabel3: '', factLabel4: '',
           items: [
             { id: 'ar1', image: sampleImage('hh-area-harbour'), title: 'Harbour', summary: 'Quayside cottages and modern apartments within a short walk of the boats.', link: NONE },
@@ -324,9 +324,9 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
       kitPage({ key: 'book', title: 'Contact', route: '/contact/', description: 'Request a viewing or talk to {siteName} about selling.' }, (b) => [
         b.place('contact.form', {
           eyebrow: 'Contact',
-          heading: 'Request a viewing, or talk about selling',
+          heading: 'View a home, or talk about selling',
           headingLevel: 'h1',
-          lead: 'Ask to view a home, hear about homes like one that has sold, or talk about selling. An agent replies by phone or email, usually the same working day. A request is not an offer.',
+          lead: 'Ask to see a home, or hear about others like it. A request is not an offer.',
           routesHeading: '',
           routes: [
             { id: 'r1', icon: 'phone', label: 'Phone', value: '+44 1632 960482', link: { type: 'tel', target: '+441632960482' } },

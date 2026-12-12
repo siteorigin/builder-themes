@@ -71,6 +71,8 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
 - `intro`: `intro.page`, a large title with the lead in a side rail, on a band of the scheme's introduction colour, so an
   inner page opens in the site's character too; `key` sets the lead on a column of the key colour and `sheet` puts the
   lead in a ruled line over a title of Home's size. A page about a place opens on `hero.panorama` instead.
+- `log`: `blog.posts` with the `log` layout, the newest update large beside its picture and the earlier ones as rows read down
+  their dates; the `progress-log` archive layout opens a development's progress page with it.
 - `facts`: `facts.band`, a ruled `<dl>` of three to five label-over-value facts, joined to the title surface above it.
 - `listing`: `listing.cards`, built to compare: a picture (or, for a home, its whole plan) with its status in words and a
   square mark, title and summary, then up to four labelled facts in fixed columns (a missing value keeps its place),

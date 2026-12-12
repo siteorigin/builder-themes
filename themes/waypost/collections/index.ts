@@ -5,7 +5,7 @@
  *
  *   stay      the panorama with its title panel and the facts lifted onto it, the decision line, the room's pictures,
  *             then its particulars (what is in it, where it is) and the description
- *   rental    the cottage beside its title, the facts, the decision line, the practical sheet a group plans by (who
+ *   rental    the cottage beside its title and facts on one joined panel, the decision line, the practical sheet a group plans by (who
  *             sleeps where, what is provided, arriving), the house room by room, then the description
  *   tour      the panorama with its panel joined under it, the trip summary, the decision line, the day on its time
  *             rail, then what is included, what is not, what to bring and who it suits side by side
@@ -26,10 +26,11 @@
  */
 import type { CollectionLayout } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
-import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
+import { collectionLayout, collectionLink, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
 
 const e = (field: string, fields?: Record<string, string>) => ({ $entry: field, ...(fields ? { fields } : {}) });
 const FACTS = e('field.facts', { label: 'label', value: 'value' });
+const STATUS = e('field.status');
 const PICTURES = e('field.gallery', { image: 'image', caption: 'caption' });
 const PLANS = e('field.plans', { image: 'image', label: 'caption', caption: 'description' });
 const PARTICULARS = e('field.particulars', { group: 'group', title: 'label', description: 'detail' });
@@ -92,16 +93,12 @@ const about = (b: ContentBuilder, heading: string, tone: 'default' | 'muted' = '
   only(b, b.place('content.text', { eyebrow: '', heading, headingLevel: 'h2', body: e('body') }, { variant: { tone } }), 'body');
 
 /** A panorama opening: the picture with the entry's name, kind and summary on its title panel. */
-const panorama = (b: ContentBuilder, layout: 'panel-overlap' | 'panel-below' | 'panel-beside', caption = '', factList: unknown = []) =>
+const panorama = (b: ContentBuilder, layout: 'panel-overlap' | 'panel-below' | 'panel-beside', caption: string | Bound = '', factList: unknown = []) =>
   b.place(
     'hero.panorama',
     { eyebrow: e('field.kicker'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), image: e('featuredImage'), primaryLabel: '', secondaryLabel: '', caption, note: '', factsLabel: 'At a glance', facts: factList },
     { variant: { layout } }
   );
-
-/** A split opening: the entry's name and summary hung from a rule beside its picture, which runs to the page edge. */
-const split = (b: ContentBuilder) =>
-  b.place('hero.split', { eyebrow: e('field.kicker'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), image: e('featuredImage'), primaryLabel: '', secondaryLabel: '' });
 
 /** One neighbouring entry as a whole-row link: a small "Previous" or "Next" over the entry's name in the display face. */
 function neighbour(b: ContentBuilder, id: 'prev' | 'next', label: string): string {
@@ -141,9 +138,9 @@ function neighbour(b: ContentBuilder, id: 'prev' | 'next', label: string): strin
  * rooms, tours or homes moves on without going back to the list: the previous at the start, the next at the end, each
  * a small label over the entry's name and as wide as its name needs (two long names take a line each). Each shows only
  * while there is an entry that way. `tone` is the ground of the section before it, so the row reads as that section's
- * foot rather than a band of its own.
+ * foot rather than a band of its own. `all` adds a way back to the collection's own page between the two.
  */
-function entryNav(b: ContentBuilder, tone: 'default' | 'muted' = 'default'): string {
+function entryNav(b: ContentBuilder, tone: 'default' | 'muted' = 'default', all?: { label: string; collection: string }): string {
   return b.el(
     'more',
     'nav',
@@ -181,7 +178,11 @@ function entryNav(b: ContentBuilder, tone: 'default' | 'muted' = 'default'): str
             }
           }
         },
-        [neighbour(b, 'prev', 'Previous'), neighbour(b, 'next', 'Next')]
+        [
+          neighbour(b, 'prev', 'Previous'),
+          ...(all ? [b.link('more-all', collectionLink(all.collection), all.label, 'text', { name: 'All entries', styles: { base: { alignSelf: 'center' } } })] : []),
+          neighbour(b, 'next', 'Next')
+        ]
       )
     ]
   );
@@ -238,7 +239,7 @@ export const STAY_LAYOUT = layout(
 export const RENTAL_LAYOUT = layout(
   'rental',
   'Holiday home',
-  'One whole place to stay: its name beside a picture, the facts, the quote and the enquiry together, who sleeps where, what is provided and how arriving works, the house room by room, the description, then an enquiry about dates that the owner answers.',
+  'One whole place to stay: its name and the facts on a panel beside its picture, the quote and the enquiry together, who sleeps where, what is provided and how arriving works, the house room by room, the description, then an enquiry about dates that the owner answers.',
   ['cottage', 'holiday home', 'rental', 'villa', 'self-catering'],
   (b) => {
     const c: Cues = {
@@ -249,8 +250,7 @@ export const RENTAL_LAYOUT = layout(
       next: [['You send', 'Your dates and who is coming'], ['The owner replies', 'With what is free and the price'], ['Then', 'Nothing is reserved until you agree']]
     };
     return [
-      split(b),
-      facts(b, 'ruled'),
+      panorama(b, 'panel-beside', '', FACTS),
       decision(b, c),
       particulars(b, 'Planning your stay', 'default'),
       pictures(b, 'Room by room'),
@@ -306,7 +306,7 @@ export const PROPERTY_LAYOUT = layout(
       next: [['You send', 'The property and what you would like'], ['We reply', 'By phone or email, within a working day'], ['Then', 'Nothing is agreed until you decide']]
     };
     return [
-      panorama(b, 'panel-beside', '', FACTS),
+      panorama(b, 'panel-beside', STATUS, FACTS),
       decision(b, c),
       pictures(b, 'Inside and out'),
       particulars(b, 'Key features', 'two-columns', 'default'),
@@ -355,13 +355,17 @@ export const UNIT_LAYOUT = layout(
 export const UPDATE_LAYOUT = layout(
   'update',
   'Dated progress update',
-  'A dated update: its title and date under a breadcrumb back to the log, the text beside the photograph of the month, any further pictures, the previous and next updates, then an enquiry.',
+  'A dated update: its date, title and summary on a panel beside the photograph of the month the account, any further pictures, the previous and next updates and the whole log, then an enquiry.',
   ['progress', 'update', 'news', 'construction'],
   (b) => [
-    b.place('intro.page', { eyebrow: e('publishedAt'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), showBreadcrumbs: true }, { variant: { layout: 'sheet' } }),
-    b.place('content.media', { eyebrow: '', heading: '', headingLevel: 'h2', body: e('body'), points: [], image: e('featuredImage'), caption: '', actionLabel: '', linkLabel: '' }),
+    b.place(
+      'hero.panorama',
+      { eyebrow: e('publishedAt'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), image: e('featuredImage'), primaryLabel: '', secondaryLabel: '', caption: '', note: '' },
+      { variant: { layout: 'panel-beside' } }
+    ),
+    about(b, 'On site'),
     only(b, b.place('media.gallery', { eyebrow: '', heading: 'More photographs', lead: '', images: PICTURES }, { variant: { tone: 'muted' } }), 'field.gallery'),
-    entryNav(b),
+    entryNav(b, 'default', { label: 'All updates', collection: 'progress' }),
     closing(b, {
       action: 'Enquire about a home',
       note: 'An enquiry is not a reservation.',
@@ -371,6 +375,30 @@ export const UPDATE_LAYOUT = layout(
     }, 'default')
   ],
   'editorial'
+);
+
+/** The log an update belongs to: the newest beside its picture, the earlier ones as dated rows, then an enquiry. */
+export const PROGRESS_LAYOUT = collectionLayout(
+  {
+    id: 'progress-log',
+    name: 'Progress log',
+    description: 'A record kept over time: the newest update large beside its photograph, the earlier ones as dated rows with a small picture, then an enquiry.',
+    tags: ['progress', 'updates', 'log', 'construction'],
+    target: 'archive',
+    kind: 'editorial'
+  },
+  (b) => {
+    const log = b.place(
+      'blog.posts',
+      { eyebrow: '', heading: '', headingLevel: 'h2', lead: '', collection: '@collection:progress', count: 12, columns: '3', imageShape: '3/2', showExcerpt: true, showDate: true, showAuthor: false, showCategories: false, showReadMore: false },
+      // The page's own heading ends with a section's room, so the log starts close under it.
+      { variant: { layout: 'log' }, overrides: { root: { base: { paddingBlockStart: tok('space.md') } } } }
+    );
+    return [
+      log,
+      b.place('booking.panel', { eyebrow: '', heading: 'Ask about the homes', lead: 'Ask for the current prices and plans, or a visit to the sales suite.', primaryLabel: 'Enquire about a home', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' }, { variant: { layout: 'line' } })
+    ];
+  }
 );
 
 /**
@@ -398,4 +426,4 @@ export const ARTICLE_LAYOUT = layout(
   'editorial'
 );
 
-export const WAYPOST_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, STAY_LAYOUT, RENTAL_LAYOUT, TOUR_LAYOUT, PROPERTY_LAYOUT, UNIT_LAYOUT, UPDATE_LAYOUT];
+export const WAYPOST_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, STAY_LAYOUT, RENTAL_LAYOUT, TOUR_LAYOUT, PROPERTY_LAYOUT, UNIT_LAYOUT, UPDATE_LAYOUT, PROGRESS_LAYOUT];

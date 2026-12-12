@@ -223,7 +223,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           headingLevel: 'h1',
           lead: 'A local guide leads every day out.',
           image: sampleImage('ot-hero'),
-          primaryLabel: 'See all five tours',
+          primaryLabel: 'Compare prices and routes',
           primaryLink: pageLink('tours'),
           // The header's own action asks about dates on every page, so the opening does not repeat it.
           secondaryLabel: '',
@@ -244,14 +244,17 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           ]
         // The path is the rail: the five days out run down it beside the picture and the title.
         }, { variant: { layout: 'index', shape: 'wide' } }),
-        listFrom(b, b.place('listing.cards', { eyebrow: 'The tours', heading: 'Three to start with', headingLevel: 'h2', lead: 'On foot, by bike and on the water, for half a day or a whole one, with a local guide. Prices are illustrative.', columns: '3', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits', actionLabel: 'See all five tours', actionLink: pageLink('tours') }), 'tours', { limit: 3 }),
-        b.place('content.media', {
+        b.place('team.grid', {
           eyebrow: 'Who leads the day',
           heading: 'Two local guides, ten guests at most',
-          body: ['Maren leads the coast and the water; Idris leads the hills, the marsh and the ride. Both know these routes well, and keep the group small enough to talk to everyone.'],
-          points: [],
-          image: sampleImage('ot-meeting'), actionLabel: '', actionLink: NONE, linkLabel: 'About the guides', link: pageLink('about')
-        }, { variant: { layout: 'media-end' } }),
+          headingLevel: 'h2',
+          lead: 'Both know these routes well, and keep the group small enough to talk to everyone.',
+          people: [
+            { id: 'p1', portrait: sampleImage('ot-guide-1'), name: 'Maren Holt', role: 'Coast and water', bio: 'Maren leads the headland walk and the estuary paddle.', link: pageLink('about') },
+            { id: 'p2', portrait: sampleImage('ot-guide-2'), name: 'Idris Vane', role: 'Hills and cycling', bio: 'Idris leads the ridge, the marsh walk and the cycle ride.', link: pageLink('about') }
+          ]
+        }),
+        listFrom(b, b.place('listing.cards', { eyebrow: 'The tours', heading: 'Three to start with', headingLevel: 'h2', lead: 'A cliff walk, a sea kayak and a day on the ridge, each with a local guide. Prices are illustrative.', columns: '3', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits', actionLabel: '', actionLink: NONE }), 'tours', { limit: 3 }),
         b.place('trip.itinerary', {
           eyebrow: 'A day out, step by step', heading: 'The Headland Walk', headingLevel: 'h2',
           lead: 'About six hours and 11 km on uneven ground, for ages ten and over, from the harbour car park and back.',

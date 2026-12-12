@@ -91,7 +91,7 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'panel-beside' } }),
         b.place('content.media', {
           eyebrow: 'The cottage',
-          heading: 'Low ceilings, big windows and the sea in all of them',
+          heading: 'Low ceilings and a window seat above the bay',
           body: ['The cottage is old and the rooms are small, which is much of its charm. Every window frames the garden, the headland or the water.', 'The living room has a wood stove and a window seat. The kitchen is compact and well equipped, and the terrace is sheltered from the wind.'],
           points: [{ text: 'Sleeps five in three bedrooms' }, { text: 'Wood stove, logs provided' }, { text: 'Two dogs welcome' }],
           image: sampleImage('sw-living'), actionLabel: 'See every room', actionLink: pageLink('accommodation'), linkLabel: '', link: NONE
@@ -134,7 +134,7 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
         // Beside the picture, as on Home, with who sleeps where as the facts.
         b.place('hero.panorama', {
           eyebrow: 'Accommodation', heading: 'Three bedrooms, one bathroom', headingLevel: 'h1', lead: 'Here is every room and every bed, so you can see who sleeps where.',
-          image: sampleImage('sw-dining'), primaryLabel: '', secondaryLabel: '', note: '',
+          image: sampleImage('sw-bedroom-main'), primaryLabel: '', secondaryLabel: '', note: '',
           factsLabel: 'Beds',
           facts: [
             { id: 'a1', label: 'Main', value: '1 double' },
@@ -143,23 +143,18 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
             { id: 'a4', label: 'In all', value: 'Sleeps 5' }
           ]
         }, { variant: { layout: 'panel-beside' } }),
-        // Every room as a picture large enough to judge it by: who sleeps where is the next section.
+        // Every room as a picture large enough to judge it by: who sleeps where is in the opening.
         b.place('listing.cards', {
           eyebrow: '', heading: 'Room by room', headingLevel: 'h2', lead: '', columns: '2', cardCue: '', factLabel1: '', factLabel2: '', factLabel3: '', factLabel4: '',
           items: [
-            { id: 's1', image: sampleImage('sw-living'), title: 'Living room', summary: 'Wood stove, a linen sofa and a window seat looking at the sea.', link: NONE },
-            { id: 's2', image: sampleImage('sw-kitchen'), title: 'Kitchen', summary: 'Oven, hob, dishwasher, fridge-freezer and a farmhouse sink, beside a round table that seats six.', link: NONE },
-            { id: 's3', image: sampleImage('sw-bathroom'), title: 'Bathroom', summary: 'One bathroom, shared, with a roll-top bath.', link: NONE },
-            { id: 's4', image: sampleImage('sw-bedroom-main'), title: 'Main bedroom', summary: 'A double bed under a sloping beamed ceiling.', link: NONE },
             { id: 's5', image: sampleImage('sw-bedroom-twin'), title: 'Twin bedroom', summary: 'Two single beds with a shared bedside table.', link: NONE },
-            { id: 's6', image: sampleImage('sw-bedroom-attic'), title: 'Attic bedroom', summary: 'A single bed under the eaves, with a glazed door out to the garden path. The ceiling slopes low on one side.', link: NONE }
+            { id: 's6', image: sampleImage('sw-bedroom-attic'), title: 'Attic bedroom', summary: 'A single bed under the eaves, with a glazed door out to the garden path. The ceiling slopes low on one side.', link: NONE },
+            { id: 's1', image: sampleImage('sw-living'), title: 'Living room', summary: 'Wood stove, a linen sofa and a window seat looking at the sea.', link: NONE },
+            { id: 's2', image: sampleImage('sw-kitchen'), title: 'Kitchen', summary: 'Oven, hob, dishwasher, fridge-freezer and a farmhouse sink.', link: NONE },
+            { id: 's3', image: sampleImage('sw-bathroom'), title: 'Bathroom', summary: 'One bathroom, shared, with a roll-top bath.', link: NONE },
+            { id: 's4', image: sampleImage('sw-dining'), title: 'Dining table', summary: 'A round table that seats six, beside the kitchen.', link: NONE }
           ]
         }),
-        b.place('data.table', {
-          eyebrow: '', heading: 'Sleeping arrangements', headingLevel: 'h2', lead: '', caption: 'Beds in each room',
-          table: table(['Room', 'Beds', '>Sleeps'], [['Main bedroom', '1 double', '2'], ['Twin bedroom', '2 singles', '2'], ['Attic bedroom', '1 single', '1'], ['Total', '', '5']]),
-          rowHeaders: true
-        }, { variant: { tone: 'muted' } }),
         b.place('booking.panel', { eyebrow: '', heading: 'Tell the owner your dates', lead: 'Write with the dates you have in mind. The owner replies with what is free and the price.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: 'See every photograph', secondaryLink: pageLink('gallery'), details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' })
       ]),
       kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Pictures of {siteName}, inside and out.' }, (b) => [

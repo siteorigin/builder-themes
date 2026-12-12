@@ -13,7 +13,7 @@
 		eyebrow = '',
 		heading = 'Rates at a glance',
 		headingLevel = 'h2',
-		lead = 'Illustrative rates for a stay at Alder House. Replace them with your own rooms, tours or packages.',
+		lead = 'Illustrative rates for a stay at Alder House.',
 		plans,
 		variant_tone = 'default',
 		so_text,

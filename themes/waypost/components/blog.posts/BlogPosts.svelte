@@ -5,7 +5,8 @@
 	 * set where the picture sits (end, start, either side in turn) or turn the rows into a grid of pictures over ruled
 	 * text, a masonry of pictures in their own shapes, or a lead entry above the rest; Latest beside earlier pictures only
 	 * the newest entry and lists the earlier ones beside it (under it on a phone) as dated rows, the shape of a record
-	 * kept over time, such as a building's progress; Text only shows no pictures.
+	 * kept over time, such as a building's progress; Log sets the newest large beside its picture and the earlier ones
+	 * as rows of date, words and a small picture; Text only shows no pictures.
 	 * The whole entry is one link, through its title.
 	 *
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
@@ -483,6 +484,59 @@
 		}
 		:where(.posts--layout-featured .posts__item:first-child) .posts__card {
 			align-items: start;
+		}
+	}
+
+	/* Log: the newest entry stands large beside its picture; the earlier ones are rows of date, words and small picture. */
+	:where(.posts--layout-log) .posts__item:where(:first-child) {
+		border-block-end: 1px solid var(--posts-strong);
+	}
+	:where(.posts--layout-log .posts__item:first-child) .posts__card {
+		padding-block-start: 0;
+	}
+	:where(.posts--layout-log) .posts__list {
+		border-block-start: 0;
+	}
+	@media (max-width: 767.98px) {
+		:where(.posts--layout-log .posts__item:not(:first-child)) .posts__card:where(.posts__card--pictured) {
+			grid-template-columns: minmax(0, 1fr) 6.5rem;
+			align-items: start;
+		}
+		:where(.posts--layout-log .posts__item:not(:first-child) .posts__card) :global(.posts__image) {
+			order: 1;
+		}
+	}
+	@media (min-width: 768px) {
+		:where(.posts--layout-log .posts__item:not(:first-child)) .posts__card:where(.posts__card--pictured) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+		}
+		:where(.posts--layout-log .posts__item:not(:first-child) .posts__card) :global(.posts__image) {
+			order: 1;
+		}
+		:where(.posts--layout-log .posts__item:first-child) .posts__card:where(.posts__card--pictured) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		}
+	}
+	@media (min-width: 1024px) {
+		/* The date keeps a column of its own, so the log is read down its dates. */
+		:where(.posts--layout-log .posts__item:not(:first-child)) .posts__body:where(:has(.posts__meta)) {
+			display: grid;
+			grid-template-columns: 10rem minmax(0, 1fr);
+			align-content: start;
+			align-items: baseline;
+			column-gap: var(--so-space-xl);
+		}
+		:where(.posts--layout-log .posts__item:not(:first-child)) .posts__body:where(:has(.posts__meta)) > :where(:not(.posts__meta)) {
+			grid-column: 2;
+		}
+		:where(.posts--layout-log .posts__item:first-child) .posts__body {
+			align-self: end;
+		}
+		:where(.posts--layout-log .posts__item:first-child .posts__body) :global(.posts__title:where(:nth-child(n))) {
+			font-family: var(--so-text-h2-family);
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+			letter-spacing: var(--so-text-h2-tracking);
 		}
 	}
 </style>

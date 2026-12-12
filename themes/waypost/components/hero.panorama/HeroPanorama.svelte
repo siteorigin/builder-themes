@@ -682,6 +682,15 @@
 	:where(.hero--layout-homes:not(.hero--has-routes) .hero__media) :global(.hero__image) {
 		object-position: 50% 12%;
 	}
+	/* On a phone a person's name stands under the portrait, never across it. */
+	@media (max-width: 767.98px) {
+		.hero__caption:where(.hero--layout-homes:not(.hero--has-routes) *) {
+			position: static;
+			max-width: none;
+			padding-block: var(--so-space-xs);
+			padding-inline: var(--hero-edge);
+		}
+	}
 	/* Below a desktop the picture and the homes come straight after the title, and the copy and the actions follow them. */
 	@media (max-width: 1023.98px) {
 		.hero:where(.hero--layout-homes) {
@@ -969,6 +978,10 @@
 			max-height: none;
 			aspect-ratio: auto;
 		}
+		/* The panel steps over the picture's end, so what the picture says of itself stands at its start. */
+		.hero__caption:where(.hero--layout-panel-beside *) {
+			inset-inline: 0 auto;
+		}
 		.hero__body:where(.hero--layout-panel-beside *) {
 			grid-column: 2;
 			grid-row: 1;
@@ -1076,6 +1089,10 @@
 			grid-template-columns: minmax(0, 1fr);
 			grid-auto-rows: 1fr;
 		}
+		/* The title shares its row with the copy, so it is sized to keep two words to a line in every look. */
+		:where(.hero--layout-index.hero--has-routes) .hero__heading:where(:not(.hero__heading--long)) {
+			font-size: min(var(--hero-display), 5.1cqi);
+		}
 		:where(.hero--layout-index.hero--has-routes) .hero__route-label {
 			font-size: calc(var(--so-text-h3-size) * 1.2);
 		}
@@ -1121,6 +1138,13 @@
 		.hero__inner:where(.hero--layout-homes:not(.hero--has-routes) *) {
 			grid-template-rows: minmax(28rem, auto);
 		}
+		/* With homes under it, the street takes the larger half, so one picture leads the four. */
+		.hero__inner:where(.hero--layout-homes.hero--has-routes *) {
+			grid-template-columns: minmax(0, 23fr) minmax(0, 25fr);
+		}
+		:where(.hero--layout-homes.hero--has-routes) .hero__heading:where(:nth-child(n)) {
+			font-size: min(var(--hero-display), 4.9cqi);
+		}
 		:where(.hero--layout-homes) .hero__routes {
 			grid-column: 1 / -1;
 			grid-row: 2;
@@ -1138,13 +1162,13 @@
 			align-content: end;
 		}
 		:where(.hero--layout-homes .hero__route-media) :global(.hero__route-image) {
-			aspect-ratio: 8 / 5;
+			aspect-ratio: 16 / 9;
 		}
 
 		/* Sheet: a drawing sheet. The particulars are a ruled ledger down the start of the picture, and the title is the
 		   block across the sheet's foot. */
 		.hero__inner:where(.hero--layout-sheet *) {
-			grid-template-columns: minmax(28.5rem, 1fr) minmax(0, 2fr);
+			grid-template-columns: minmax(calc(var(--hero-edge) + 26rem), 1fr) minmax(0, 2fr);
 			grid-template-rows: minmax(29rem, auto) auto auto;
 		}
 		.hero__body:where(.hero--layout-sheet *) {

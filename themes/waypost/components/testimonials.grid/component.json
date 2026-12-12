@@ -62,7 +62,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Sample quotes: replace them with your guests’ own words, used with their permission.",
+			"default": "Sample quotes, not from real guests.",
 			"multiline": true,
 			"sampleDefault": true
 		},

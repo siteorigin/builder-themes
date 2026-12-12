@@ -335,17 +335,18 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           route: '/progress/',
           kind: 'editorial',
           fields: { gallery: pictureList('Pictures'), ...contactFields('+44 1632 960518', 'sales@stonewater.example') },
-          archivePreset: { layout: 'image-left', show: { author: false, categories: false, readMore: true } }
+          archivePreset: { layout: 'featured', show: { author: false, categories: false, readMore: false } }
         },
         entryLayout: 'update',
+        archiveLayout: 'progress-log',
         inMenu: false,
         entries: [
           update('Groundworks have started', '2026-06-12', 'Excavation is complete and the platform for the building has been levelled.', 'sr-progress-1', [
             'The site has been cleared and excavated, and the platform for the building has been levelled. The next step is the foundations.',
             'Dates in this log are illustrative.'
           ]),
-          update('The frame is rising', '2026-09-04', 'The concrete frame is up to the second floor.', 'sr-progress-2', [
-            'The concrete frame has reached the second floor. The crane will stay until the top floor is cast.',
+          update('The frame is rising', '2026-09-04', 'The concrete frame is going up, floor by floor.', 'sr-progress-2', [
+            'Each floor is cast, left to cure and then carries the next. The crane stays until the top floor is done.', 'The stairs and lift shafts follow the frame. After them come the windows, so the rooms can dry out before the plastering starts.',
             'Dates in this log are illustrative.'
           ]),
           update('Cladding begins on the lower floors', '2026-11-20', 'Limestone cladding is going on to the lower floors, behind scaffolding.', 'sr-progress-3', [

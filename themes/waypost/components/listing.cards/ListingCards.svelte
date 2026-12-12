@@ -1002,6 +1002,16 @@
 			grid-template-rows: 1fr auto;
 			column-gap: var(--so-space-2xl);
 		}
+		/* A drawing is tall, so the words and the particulars keep together at its middle rather than part to its ends. */
+		:where(.listing--layout-rows) :where(.listing__item--plan) :global(.listing__card:where(:nth-child(n))) {
+			grid-template-areas: 'media . .' 'media body foot' 'media facts facts' 'media end end';
+			grid-template-rows: 1fr auto auto 1fr;
+			row-gap: 0;
+		}
+		.listing__facts:where(.listing--layout-rows .listing__item--plan *):where(:nth-child(n)) {
+			align-self: start;
+			margin-block-start: var(--so-space-lg);
+		}
 		/* A row is compared on its particulars, so from a desktop up they are read at the page's size. */
 		.listing__fact-value:where(.listing--layout-rows *) {
 			font-size: var(--so-text-body-size);

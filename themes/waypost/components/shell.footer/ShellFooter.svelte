@@ -329,7 +329,7 @@
 			padding-block: max(var(--so-space-section) * 0.9, 4.5rem) var(--so-space-xl);
 		}
 		.footer__columns:where(:has(.footer__links)) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 			grid-template-rows: auto 1fr;
 			column-gap: var(--so-space-2xl);
 			align-items: start;
@@ -337,7 +337,7 @@
 		.footer__links {
 			grid-column: 2;
 			grid-row: 1 / span 2;
-			column-gap: var(--so-space-2xl);
+			column-gap: var(--so-space-lg);
 			padding-block-start: var(--so-space-sm);
 			border-block-start: 0;
 		}
@@ -349,6 +349,14 @@
 		}
 		.footer__tagline {
 			max-width: 24em;
+		}
+	}
+	@media (min-width: 1280px) {
+		.footer__columns:where(:has(.footer__links)) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+		.footer__links {
+			column-gap: var(--so-space-2xl);
 		}
 	}
 </style>

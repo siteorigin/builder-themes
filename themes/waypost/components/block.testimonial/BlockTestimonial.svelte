@@ -18,7 +18,7 @@
 		initials = 'CN',
 		sourceLabel = '',
 		sourceLink = null,
-		disclosure = 'A sample quote: replace it with a client’s own words, used with their permission.',
+		disclosure = 'A sample quote, not a client’s own words.',
 		variant_size = 'default',
 		variant_tone = 'default',
 		so_text,
