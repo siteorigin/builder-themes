@@ -1,8 +1,8 @@
 /** Northline Advisory's service pages, case studies and indexes. */
 import type { CollectionLayout } from '@catalogue/content';
-import { collectionLink, pageLink } from '@catalogue/content-dsl';
+import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import { eq, tok } from '@catalogue/dsl';
-import { archiveLayout, column, each, entryLayout, FIELD_GROUND, OTHERS, type B } from './entry';
+import { closingBand, column, each, entryLayout, FIELD_GROUND, OTHERS, QUIET, type B } from './entry';
 
 const CASE_ROWS = { title: 'title', tag: 'field.sector', description: 'excerpt', link: 'entryLink' };
 const field = (key: string) => ({ $entry: `field.${key}` });
@@ -212,22 +212,33 @@ export const CONSULTANT_SERVICE_ENTRY = entryLayout({
   }
 });
 
-export const CONSULTANT_SERVICE_ARCHIVE = archiveLayout({
+/** The services by three things everybody has seen, standing side by side from one edge of the page to the other. */
+export const CONSULTANT_SERVICE_ARCHIVE = collectionLayout({
   id: 'consultant-service-archive',
   name: 'Services index',
-  description: 'The lead in the rail beside the services, each a large ruled row that opens its page, then an enquiry invitation.',
+  description: 'The services as tall pictures standing side by side across the page, each over its name, the question it answers and what the work is, then an enquiry invitation.',
   tags: ['service', 'index', 'consulting'],
-  lead: 'Each service is a defined piece of work with a written scope. Most clients start with one.',
-  form: 'rows',
-  leadAs: 'rail',
-  cue: 'See the service',
-  close: {
-    heading: 'Not sure which one fits?',
-    lead: 'Most engagements begin with a conversation about the problem, not a choice from a list.',
-    primaryLabel: 'Discuss your needs',
-    primaryLink: pageLink('contact'),
-    note: 'We reply by email.'
-  }
+  target: 'archive',
+  kind: 'structured'
+}, (b) => {
+  const service = b.el('service', 'div', { name: 'Service', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', minWidth: '0', color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+    b.image('service-picture', { $item: 'cardImage' } as never, { name: 'Picture', when: { $item: 'cardImage' } as never, styles: { base: { width: 'fill', aspectRatio: '3/4', objectFit: 'cover' }, phone: { aspectRatio: '1/1' } } }),
+    b.el('service-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+      b.text('service-title', 'h2', { $item: 'title' } as never, { name: 'Service', styles: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } }),
+      b.text('service-question', 'p', { $item: 'field.question' } as never, { name: 'Question', when: { $item: 'field.question' } as never, styles: { textStyle: tok('text.lead'), fontWeight: '600', customCss: 'text-wrap: balance' } }),
+      b.text('service-summary', 'p', { $item: 'excerpt' } as never, { name: 'What the work is', when: { $item: 'excerpt' } as never, styles: { textStyle: tok('text.body'), maxWidth: '30em', customCss: `text-wrap: pretty; ${QUIET}` } })
+    ])
+  ]);
+  return [
+    b.el('index', 'section', { name: 'Services', styles: { base: { customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); align-items: start' } } }, [each(b, 'each', 'Services', { $archive: true }, service)]),
+    closingBand(b, {
+      heading: 'Not sure which one fits?',
+      lead: 'Most engagements begin with a conversation about the problem, not a choice from a list.',
+      primaryLabel: 'Discuss your needs',
+      primaryLink: pageLink('contact'),
+      note: 'We reply by email.'
+    }, false, true)
+  ];
 });
 
 export const CONSULTANT_CASE_ENTRY = entryLayout({
@@ -252,26 +263,41 @@ export const CONSULTANT_CASE_ENTRY = entryLayout({
   }
 });
 
-export const CONSULTANT_CASE_ARCHIVE = archiveLayout({
+/** The case studies by the thing that was on somebody's desk: each picture from edge to edge, its story under it. */
+export const CONSULTANT_CASE_ARCHIVE = collectionLayout({
   id: 'consultant-case-archive',
   name: 'Case studies index',
-  description: 'A lead, then each case study as a large picture beside its sector, title and summary, with an enquiry invitation beneath.',
+  description: 'Each case study as one picture from edge to edge with its title and summary under it, then an enquiry invitation.',
   tags: ['case study', 'index', 'consulting'],
-  form: 'spreads',
-  lead: 'Examples of the work, each told as it happened: the situation, what we did and what it changed.',
-  tag: 'field.sector',
-  cue: 'Read the case study',
-  query: {
-    direction: 'desc',
-    empty: 'No case studies are published yet. The services pages describe the work we take on, and a first conversation is the quickest way to see whether it fits.'
-  },
-  close: {
-    heading: 'Have a similar problem?',
-    lead: 'Every engagement starts with listening. Tell us about yours.',
-    primaryLabel: 'Discuss your needs',
-    primaryLink: pageLink('contact'),
-    note: 'We reply by email.'
-  }
+  target: 'archive',
+  kind: 'structured'
+}, (b) => {
+  const story = b.el('case', 'div', { name: 'Case study', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+    b.image('case-picture', { $item: 'cardImage' } as never, { name: 'Picture', when: { $item: 'cardImage' } as never, styles: { base: { width: 'fill', aspectRatio: '4/3', objectFit: 'cover' }, tablet: { aspectRatio: '2/1' }, desktop: { aspectRatio: '2/1', maxHeight: '46rem' } } }),
+    b.el('case-words', 'div', { name: 'Words', styles: { base: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.3xl') } } }, [
+      b.el('case-column', 'div', { name: 'Words', styles: { base: column({ gap: tok('space.sm') }), desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+        b.text('case-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: { base: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '7' } } }),
+        b.text('case-summary', 'p', { $item: 'excerpt' } as never, { name: 'Summary', when: { $item: 'excerpt' } as never, styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '5' } } })
+      ])
+    ])
+  ]);
+  (b.nodes as Record<string, unknown>)['each'] = {
+    id: 'each',
+    kind: 'repeat',
+    name: 'Case studies',
+    list: { $query: { collectionId: '$current', sort: [{ field: 'publishedAt', direction: 'desc' }] }, empty: 'No case studies are published yet. The services pages describe the work we take on, and a first conversation is the quickest way to see whether it fits.' },
+    children: [story]
+  };
+  return [
+    b.el('index', 'section', { name: 'Case studies', styles: { base: { layout: 'stack' } } }, ['each']),
+    closingBand(b, {
+      heading: 'What is on your desk?',
+      lead: 'Every engagement starts with listening. Tell us about yours.',
+      primaryLabel: 'Discuss your needs',
+      primaryLink: pageLink('contact'),
+      note: 'We reply by email.'
+    }, false, true)
+  ];
 });
 
 export const CONSULTANT_COLLECTION_LAYOUTS: CollectionLayout[] = [

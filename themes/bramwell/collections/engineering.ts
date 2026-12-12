@@ -15,7 +15,7 @@
  */
 import { tok } from '@catalogue/dsl';
 import { pageLink } from '@catalogue/content-dsl';
-import { archiveLayout, closingBand, column, each, entryLayout, FIELD_GROUND, inFieldInk, INTRO_GROUND, OTHERS, QUIET, wayBack, type B } from './entry';
+import { closingBand, column, each, entryLayout, FIELD_GROUND, inFieldInk, INTRO_GROUND, OTHERS, QUIET, wayBack, type B } from './entry';
 import { collectionLayout, type ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
 
@@ -295,6 +295,31 @@ function paper(b: B): string {
   ]);
 }
 
+/** The capabilities as one column of metal down the page's edge, each picture meeting the next, with its name beside it. */
+function capabilitiesArchive(): CollectionLayout {
+  return collectionLayout({
+    id: 'engineering-capability-archive',
+    name: 'Capabilities index',
+    description: 'One unbroken column of pictures from the edge of the page, each capability\'s name, a short description and its processes beside its own, then the quotation band.',
+    tags: ['capabilities', 'index', 'manufacturing'],
+    target: 'archive',
+    kind: 'structured'
+  }, (b) => {
+    const row = b.el('row', 'div', { name: 'Capability', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', color: 'inherit', textDecorationLine: 'none' }, desktop: { customCss: 'display: grid; grid-template-columns: 62% minmax(0, 1fr); align-items: center' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+      b.image('row-picture', { $item: 'cardImage' } as never, { name: 'Picture', when: { $item: 'cardImage' } as never, styles: { base: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover' }, desktop: { aspectRatio: '16/9' } } }),
+      b.el('row-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0', paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.xl') }, desktop: { customCss: 'grid-column: 2', paddingBlock: tok('space.lg') } } }, [
+        b.text('row-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } }),
+        b.text('row-summary', 'p', { $item: 'excerpt' } as never, { name: 'Summary', when: { $item: 'excerpt' } as never, styles: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } }),
+        b.text('row-processes', 'p', { $item: 'field.processes' } as never, { name: 'Processes', when: { $item: 'field.processes' } as never, styles: { textStyle: tok('text.body'), maxWidth: '28em', customCss: `text-wrap: pretty; ${QUIET}` } })
+      ])
+    ]);
+    return [
+      b.el('index', 'section', { name: 'Capabilities', styles: { base: { ...DARK_GROUND, layout: 'stack' } } }, [each(b, 'each', 'Capabilities', { $archive: true }, row)]),
+      closingBand(b, QUOTE_CLOSE, false, true)
+    ];
+  });
+}
+
 export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
   // Capabilities.
   entryLayout({
@@ -309,17 +334,7 @@ export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
     rail: { heading: 'At a glance' },
     close: { heading: 'Have a drawing or a part to quote?', lead: 'Send the quantity, the material and when you need it. We reply by email.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote') }
   }),
-  archiveLayout({
-    id: 'engineering-capability-archive',
-    name: 'Capabilities index',
-    description: 'A lead, then each capability as a large picture beside its name, a short description and the processes it covers, then the quotation band.',
-    tags: ['capabilities', 'index', 'manufacturing'],
-    lead: 'Four capabilities that run in one building, so a part can move from the saw to the inspection bench without leaving the site. Each page lists the processes, materials and the kind of work it suits.',
-    form: 'spreads',
-    facts: [{ label: 'Processes', field: 'field.processes' }],
-    cue: 'See the capability',
-    close: QUOTE_CLOSE
-  }),
+  capabilitiesArchive(),
 
   // Projects.
   entryLayout({

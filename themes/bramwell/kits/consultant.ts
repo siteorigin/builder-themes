@@ -386,6 +386,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-09-01',
             excerpt: 'A structured look at how decisions, work and responsibilities move through your business, ending in a clear list of what to change first.',
+            featuredImage: sampleRef('service-stamp'),
             values: {
               question: 'Why does every job wait for me?',
               example: 'A 12-person print shop today',
@@ -429,6 +430,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-09-02',
             excerpt: 'A one-to-three-year plan built from your own numbers, customers and capacity, with the choices and trade-offs written down.',
+            featuredImage: sampleRef('service-plant'),
             values: {
               question: 'What can I hand over before we grow?',
               example: 'A print shop planning a second press',
@@ -468,6 +470,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-09-03',
             excerpt: 'Redesigning one process that matters, such as quoting, onboarding or handover, with the people who run it, and helping the team adopt the change.',
+            featuredImage: sampleRef('service-knot'),
             values: {
               question: 'Where does a quote get stuck?',
               example: 'A print shop quoting for 500 menus by noon',
@@ -524,7 +527,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-10-12',
             excerpt: 'A regional installation firm was losing days between enquiry and quote. We rebuilt the process around the way its estimators actually worked.',
-            featuredImage: sampleRef('workshop-table'),
+            featuredImage: sampleRef('case-notebook'),
             values: {
               sector: 'Construction and trades',
               facts: [
@@ -560,7 +563,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-09-22',
             excerpt: 'As a design agency grew past its founders, decisions stalled. We helped the leadership team write down who decides what, and how they review.',
-            featuredImage: sampleRef('meeting-room'),
+            featuredImage: sampleRef('case-keys'),
             values: {
               sector: 'Creative and design agencies',
               facts: [
@@ -589,7 +592,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-08-18',
             excerpt: 'A family-owned distributor had three possible directions and capacity for one. We helped the owners compare them and choose.',
-            featuredImage: sampleRef('strategy-desk'),
+            featuredImage: sampleRef('case-switches'),
             values: {
               sector: 'Wholesale and distribution',
               facts: [

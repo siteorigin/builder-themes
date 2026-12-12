@@ -8,7 +8,7 @@
 import type { CollectionLayout } from '@catalogue/content';
 import { collectionLayout, collectionLink, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
-import { archiveLayout, closingBand, column, each, entryLayout, OTHERS, wayBack, type EntryClose } from './entry';
+import { closingBand, column, each, entryLayout, OTHERS, wayBack, type EntryClose } from './entry';
 
 type B = ContentBuilder;
 
@@ -242,22 +242,50 @@ export const IT_SERVICE_ENTRY = entryLayout({
   close: { heading: 'What needs to work?', lead: 'Tell us what you need to do and when. We will reply by email with any questions and suggest a time to talk.', primaryLabel: 'Discuss your business needs', primaryLink: pageLink('contact') }
 });
 
-export const IT_SERVICE_ARCHIVE = archiveLayout({
+/** The rails of the rack: a hole for every bolt, all the way down. */
+const RAIL = 'background-image: radial-gradient(circle, var(--so-color-inverse) 0 0.28rem, transparent 0.32rem); background-size: 100% 1.5rem';
+/** A panel's two bolts on each side. */
+const BOLTS = ['0.4rem 0.4rem', 'calc(100% - 0.4rem) 0.4rem', '0.4rem calc(100% - 0.4rem)', 'calc(100% - 0.4rem) calc(100% - 0.4rem)'];
+const bolts = `background-image: ${BOLTS.map(() => 'radial-gradient(circle, currentColor 0 0.22rem, transparent 0.26rem)').join(', ')}; background-size: 0.75rem 0.75rem; background-repeat: no-repeat; background-position: ${BOLTS.join(', ')}`;
+/** Where the cable runs, measured from a panel's far edge. */
+const CABLE = 'clamp(3.25rem, 8vw, 8rem)';
+
+/** One unit of the rack: a service, the day it is needed, and the socket the cable passes through. */
+function unit(b: B): string {
+  return b.el('unit', 'div', { name: 'Service', link: { $item: 'entryLink' } as never, styles: { base: { background: tok('color.surface'), color: tok('color.text'), textDecorationLine: 'none', customCss: `display: grid; grid-template-columns: minmax(0, 1fr) ${CABLE}; ${bolts}` }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+    b.el('unit-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', justify: 'center', gap: tok('space.2xs'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'center', paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') } } }, [
+      b.text('unit-title', 'h2', { $item: 'title' } as never, { name: 'Service', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '7', textStyle: tok('text.h1') } } }),
+      b.text('unit-event', 'p', { $item: 'field.event' } as never, { name: 'The day it is needed', when: { $item: 'field.event' } as never, styles: { base: { textStyle: tok('text.lead'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '5' } } })
+    ]),
+    // The cable drops out of the unit above, through this one's socket, and on.
+    b.el('unit-cable', 'span', { name: 'Cable', styles: { base: { customCss: 'display: grid; justify-items: center; grid-template-rows: 1fr auto 1fr; margin-block: -2px' } } }, [
+      b.el('unit-in', 'span', { name: 'Cable in', styles: { base: { background: tok('color.accent'), customCss: 'width: clamp(0.5rem, 1.1vw, 1rem)' } } }, []),
+      b.el('unit-socket', 'span', { name: 'Socket', styles: { base: { background: tok('color.accent'), customCss: 'width: clamp(1.25rem, 3vw, 2.75rem); height: clamp(1.25rem, 3vw, 2.75rem); border-width: clamp(4px, 0.6vw, 9px); border-style: solid; border-color: var(--so-color-inverse)' } } }, []),
+      b.el('unit-out', 'span', { name: 'Cable out', styles: { base: { background: tok('color.accent'), customCss: 'width: clamp(0.5rem, 1.1vw, 1rem)' } } }, [])
+    ])
+  ]);
+}
+
+export const IT_SERVICE_ARCHIVE = collectionLayout({
   id: 'it-services-service-archive',
-  cue: 'See the service',
   name: 'Services',
-  description: 'A sentence on how the services fit together and a table of them: the name, how each is delivered and what it covers.',
+  description: 'The services as units bolted into one rack, each with the day it is needed, and a single cable running through them all.',
   tags: ['service', 'it', 'index'],
-  lead: 'Some are recurring, some are projects, and most businesses use more than one. Each page says what the service covers and where it stops.',
-  form: 'table',
-  titleLabel: 'Service',
-  summary: false,
-  facts: [
-    { label: 'How it is delivered', field: 'field.delivery' },
-    { label: 'What it covers', field: 'field.covers' }
-  ],
-  close: enquiry('Not sure which one you need?')
-});
+  target: 'archive',
+  kind: 'structured'
+}, (b) => [
+  b.el('index', 'section', { name: 'Services', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.xl') } } }, [
+    b.el('index-column', 'div', { name: 'Services', styles: { base: column({ gap: tok('space.lg') }) } }, [
+      b.text('lead', 'p', 'Some run all year and some are done once. Most businesses need more than one, and they all depend on each other.', { name: 'Lead', styles: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' } }),
+      b.el('rack', 'div', { name: 'Rack', styles: { base: { background: tok('color.border'), customCss: 'display: grid; grid-template-columns: clamp(0.875rem, 2.6vw, 2.5rem) minmax(0, 1fr) clamp(0.875rem, 2.6vw, 2.5rem)' } } }, [
+        b.el('rail-start', 'span', { name: 'Rail', styles: { base: { customCss: RAIL } } }, []),
+        b.el('units', 'div', { name: 'Units', styles: { base: { background: tok('color.inverse'), customCss: 'display: grid; gap: 4px; grid-auto-rows: 1fr; padding-block: 4px' } } }, [each(b, 'each', 'Services', { $archive: true }, unit(b))]),
+        b.el('rail-end', 'span', { name: 'Rail', styles: { base: { customCss: RAIL } } }, [])
+      ])
+    ])
+  ]),
+  closingBand(b, { ...enquiry('Not sure which one you need?'), eyebrow: '' }, false, true)
+]);
 
 /** A folder: its tab in the accent, the folder itself on the dark ground under it. */
 const TAB = { background: tok('color.accent'), color: tok('color.inverse'), paddingBlock: tok('space.xs'), paddingInline: tok('space.lg'), customCss: 'width: fit-content; max-width: 100%; border-start-start-radius: 0.5rem; border-start-end-radius: 0.5rem' };

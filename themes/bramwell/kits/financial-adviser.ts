@@ -25,7 +25,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
-import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
+import { collectionLink, kitPage, pageLink, sampleImage, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
 import { connect, known } from './law-firm';
 
 const NO_LINK = { type: 'none', target: '' };
@@ -43,6 +43,35 @@ const SITUATIONS = [
   { label: 'Running your own business', value: 'Your income comes through a company or partnership, and your own finances need a plan separate from it.' },
   { label: 'Starting from a mess', value: 'Savings, pensions and policies have piled up over the years and nobody has looked at them together.' }
 ];
+
+/** The five meetings by what is on the table at each: the same table, seen from the visitor's chair. */
+function theSameTable(b: ContentBuilder): string[] {
+  const meeting = (id: string, picture: string, title: string, text: string, crop: string) =>
+    b.el(id, 'li', { name: title, styles: { base: { layout: 'stack', minWidth: '0' } } }, [
+      b.image(`${id}-table`, sampleImage(picture), { name: 'The table', styles: { base: { width: 'fill', aspectRatio: '4/3', objectFit: 'cover', objectPosition: crop }, desktop: { aspectRatio: '3/2' } } }),
+      b.el(`${id}-words`, 'div', { name: 'What happens', styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.2xl') } } }, [
+        b.text(`${id}-title`, 'h2', title, { name: 'Meeting', styles: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } }),
+        b.text(`${id}-text`, 'p', text, { name: 'What happens', styles: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' } })
+      ])
+    ]);
+  return [
+    b.el('table', 'section', { name: 'The first meeting', styles: { base: { background: tok('color.field'), color: tok('color.on-field') } } }, [
+      b.image('table-picture', sampleImage('table-1'), { name: 'The table', styles: { base: { width: 'fill', aspectRatio: '4/3', objectFit: 'cover', objectPosition: '50% 70%' }, tablet: { aspectRatio: '2/1' }, desktop: { aspectRatio: '2/1', maxHeight: '52rem' } } }),
+      b.el('table-words', 'div', { name: 'Introduction', styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+        b.el('table-column', 'div', { name: 'Introduction', styles: { base: { layout: 'stack', gap: tok('space.md'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } }, [
+          b.text('table-title', 'h1', 'Come with nothing but questions', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '7' } } }),
+          b.text('table-text', 'p', 'We ask what you want and what is worrying you. You ask us anything. No paperwork, no balances, and no need to come back.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '5' } } })
+        ])
+      ])
+    ]),
+    b.el('meetings', 'ol', { name: 'The meetings after it', styles: { base: { background: tok('color.surface'), color: tok('color.text'), customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style-type: none; padding-inline-start: 0' }, tablet: { customCss: 'grid-template-columns: minmax(0, 1fr)' }, phone: { customCss: 'grid-template-columns: minmax(0, 1fr)' } } }, [
+      meeting('facts', 'table-2', 'Then one page, to correct', 'We gather the figures and the documents, and write down what we understood. You cross out what we got wrong.', '50% 70%'),
+      meeting('plan', 'table-3', 'Then a plan, to take home', 'The options, what each would mean for you, which we would choose and why. Read it somewhere else. Decide later.', '50% 70%'),
+      meeting('forms', 'table-4', 'Then our side fills up', 'Once you have decided, the applications, the transfers and the providers are ours to deal with. We tell you what happens next.', '50% 70%'),
+      meeting('years', 'table-5', 'Then, years later, the same plan', 'We meet when you choose, and whenever something important changes, and alter the plan to fit.', '50% 70%')
+    ])
+  ];
+}
 
 export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
   {
@@ -189,41 +218,9 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
         return [speech, replies, limits, b.place('cta.banner', { eyebrow: '', heading: 'Say it however it comes out', lead: 'Two lines will do. The introduction is a conversation, not a form to fill.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand', layout: 'line' } })];
       }),
       kitPage({ key: 'our-process', title: 'Our process', route: '/our-process/', description: 'How an engagement with {siteName} works, from the first conversation to regular reviews.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Our process', heading: 'Five stages, at your pace', lead: 'A planning engagement is a sequence of conversations. Each has one purpose, so you always know what the next is for.', showBreadcrumbs: true }, { variant: { tone: 'field' } }),
-        b.place(
-          'content.steps',
-          {
-            eyebrow: '',
-            heading: '',
-            lead: '',
-            steps: [
-              { title: 'First conversation', description: 'An introduction by phone, video or in person. We ask about your situation and what you want, and you ask us anything. There is no commitment to go further.', outcome: 'Your decision on whether to go further' },
-              { title: 'Understanding your position', description: 'We gather the facts together: the figures, the documents and what matters most to you.', outcome: 'A written summary you can correct' },
-              { title: 'Second meeting: the plan', description: 'We go through the options and what each choice would mean for you. You take the plan away to think about.', outcome: 'A written plan: the options, our recommendation and why' },
-              { title: 'Putting it in place', description: 'Applications, transfers and the providers: we deal with them and keep you informed of what happens next.', outcome: 'The plan in place, once you have decided' },
-              { title: 'Reviews', description: 'We meet again at intervals you choose and whenever something important changes, and adjust the plan.', outcome: 'A plan that changes when your life does' }
-            ]
-          }, { variant: { layout: 'stages' } }),
-        b.place(
-          'content.media',
-          {
-            eyebrow: 'The first meeting',
-            heading: 'What to bring, and what to leave at home',
-            body: ['You do not need a folder of paperwork for the first conversation. Come with your questions and a rough picture of where things stand.'],
-            points: [
-              { text: 'A sense of what you want the next five or ten years to look like' },
-              { text: 'A list of the kinds of account, pension or policy you hold, without balances' },
-              { text: 'Anything coming up that you are worried about or waiting on' },
-              { text: 'Your questions about how we work' }
-            ],
-            image: sampleImage('consultation-room'),
-            actionLabel: 'Arrange an introduction',
-            actionLink: pageLink('contact')
-          },
-          { variant: { tone: 'muted', layout: 'media-end' } }
-        ),
+        ...theSameTable(b),
         b.place('faq.list', {
-          eyebrow: 'Questions',
+          eyebrow: '',
           heading: 'About the process',
           lead: 'Short answers to what people ask before they arrange an introduction.',
           items: [
@@ -233,7 +230,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             { question: 'What do you need from me, and what do you not?', answer: ['We need the facts of your situation and your goals. We do not need account numbers, passwords or identity documents to arrange an introduction, and please do not send them through the contact form.'] }
           ]
         }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Start with an introduction', lead: 'The first stage is a conversation about your situation. You decide afterwards whether to go further.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'The kettle is on', lead: 'The first meeting is a conversation about your situation. You decide afterwards whether to go further.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: how we work and the people you will meet.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'A practice that explains itself', lead: 'We work with a limited number of people at a time, so that each plan gets the attention it needs.', image: sampleImage('consultation-room') }, { variant: { tone: 'muted', layout: 'panorama' } }),
