@@ -7,8 +7,9 @@
 	 * or alternating, a grid, a masonry of the pictures' own shapes, a first entry set wide, and a contents list of
 	 * text alone with the date in a rail.
 	 *
-	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
-	 * nothing when there are none. The Read more cue follows the title's link too, but is left out of the Tab order and
+	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them. With
+	 * none, the whole section is left out of the page, its heading too, unless that heading is the page's title; the
+	 * editor still shows it. The Read more cue follows the title's link too, but is left out of the Tab order and
 	 * hidden from screen readers, which hear the title's link once.
 	 */
 	import { has, isDate } from '../runtime/util.js';
@@ -35,6 +36,7 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'grid',
+		so_editing = false,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -50,54 +52,56 @@
 	const authored = (item) => showAuthor && has(item.byline);
 </script>
 
-<section
-	class={[
-		'posts',
-		'so-section',
-		`posts--tone-${variant_tone}`,
-		`posts--layout-${variant_layout}`,
-		`posts--columns-${columns}`,
-		`posts--shape-${String(imageShape).replace('/', '-')}`,
-		so_o?.root,
-		className
-	]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['posts__inner', so_o?.container]}>
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
-		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
-		{#if entries.length > 0}
-			<ul class={['posts__list', so_o?.list]}>
-				{#each entries as item (item.id)}
-					<li class="posts__item">
-						<article class={['posts__card', picture(item) && 'posts__card--pictured', so_o?.card]}>
-							{#if picture(item)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
-							<div class={['posts__body', so_o?.cardBody]}>
-								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
-								{#if dated(item) || authored(item)}
-									<p class={['posts__meta', so_o?.cardMeta]}>
-										{#if dated(item)}
-											{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
-										{/if}
-										{#if authored(item)}<span>{item.byline}</span>{/if}
-									</p>
-								{/if}
-								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-								{#if showReadMore && has(readMoreLabel)}
-									<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</SoLink>
-								{/if}
-							</div>
-						</article>
-					</li>
-				{/each}
-			</ul>
-		{/if}
-	</div>
-</section>
+{#if entries.length > 0 || so_editing || headingLevel === 'h1'}
+	<section
+		class={[
+			'posts',
+			'so-section',
+			`posts--tone-${variant_tone}`,
+			`posts--layout-${variant_layout}`,
+			`posts--columns-${columns}`,
+			`posts--shape-${String(imageShape).replace('/', '-')}`,
+			so_o?.root,
+			className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['posts__inner', so_o?.container]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
+			{#if entries.length > 0}
+				<ul class={['posts__list', so_o?.list]}>
+					{#each entries as item (item.id)}
+						<li class="posts__item">
+							<article class={['posts__card', picture(item) && 'posts__card--pictured', so_o?.card]}>
+								{#if picture(item)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
+								<div class={['posts__body', so_o?.cardBody]}>
+									{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+									<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
+									{#if dated(item) || authored(item)}
+										<p class={['posts__meta', so_o?.cardMeta]}>
+											{#if dated(item)}
+												{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
+											{/if}
+											{#if authored(item)}<span>{item.byline}</span>{/if}
+										</p>
+									{/if}
+									{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+									{#if showReadMore && has(readMoreLabel)}
+										<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</SoLink>
+									{/if}
+								</div>
+							</article>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	/* Each tone paints its ground from the core tokens, at no specificity. */
