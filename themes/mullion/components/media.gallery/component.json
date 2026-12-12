@@ -348,6 +348,50 @@
 							"label": "Wide picture"
 						}
 					]
+				},
+				"sheetColumns": {
+					"css": "--gallery-sheet-across",
+					"kind": "number",
+					"label": "Pictures across",
+					"description": "How many pictures stand in a row of a contact sheet from tablet up.",
+					"min": 3,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Larger"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 7,
+							"label": "Smaller"
+						}
+					]
+				},
+				"phoneSheetColumns": {
+					"css": "--gallery-sheet-across-phone",
+					"kind": "number",
+					"label": "Pictures across on a phone",
+					"description": "How many pictures stand in a row of a contact sheet on a phone.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Larger"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						}
+					]
 				}
 			}
 		},
@@ -433,6 +477,9 @@
 				},
 				"story": {
 					"label": "Story, each caption before its picture"
+				},
+				"contact": {
+					"label": "Contact sheet, edge to edge"
 				}
 			}
 		},

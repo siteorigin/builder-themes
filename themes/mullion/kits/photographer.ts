@@ -16,6 +16,30 @@ const answer = (text: string) => [{ type: 'p', spans: [{ text }] }];
 const NAV: NavLink[] = [['Work', collectionLink('work')], ['Services', pageLink('services')], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
 const SHELL = shellFor({ nav: NAV, action: 'Enquire about a session', actionLink: pageLink('contact'), tagline: 'Portrait and commercial photography, north coast', prompt: 'Tell Mira who or what to photograph, and when.', email: 'hello@mirafield.example' });
 
+/** One portrait session in the order it was taken, twenty pictures, as the Services page lays them out. */
+const SHEET = [
+  'Two friends, small and far off, walking away along a harbour wall',
+  'A woman in an indigo jacket holding wind-blown hair out of her face',
+  'One of the friends from behind, hood up, looking out to sea',
+  'Both friends laughing, one of them bent double',
+  'Two pairs of worn boots on wet stone',
+  'A man in a knitted hat looking straight at the camera',
+  'The two friends sitting on the wall with a wide gap between them',
+  'Hands around a steel flask, its steam blown sideways',
+  'The woman with her eyes shut against the wind',
+  'A scarf left on the empty harbour wall',
+  'One friend straightening the other’s collar',
+  'Both leaning into the wind with their arms out',
+  'The back of an indigo jacket, the sea beyond it',
+  'The man pointing at something out of the picture',
+  'Two faces side by side, close, looking at the camera',
+  'A gull passing, one friend ducking out of its way',
+  'Hands deep in the pockets of an indigo jacket',
+  'The two friends from behind, arm in arm, facing the sea',
+  'The woman laughing with her head thrown back',
+  'The two friends on the beach, seen from high on the wall'
+];
+
 export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
   {
     id: 'mullion-photographer',
@@ -79,17 +103,14 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Portrait sessions, commercial days and photographs for places, with the questions people ask.' }, (b) => [
-        b.place('hero.split', {
+        // What a session leaves you with, all of it: the twenty pictures it is priced on, then the words and the prices.
+        b.place('media.gallery', {
           eyebrow: '',
-          heading: 'Services',
-          lead: 'Three ways of working: two with a starting price, and longer projects quoted after a first conversation.',
-          image: sampleImage('ph-chapter-2', 'Two friends in their sixties laughing together on a sofa at home'),
-          captionTitle: 'Chapter Two',
-          captionLink: NO_LINK,
-          caption: 'A portrait session at home, 2026'
-        }, { variant: { width: 'full' },
-          // A low plate, so the prices begin on the first screen.
-          overrides: { figure: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '5/4' } } } }),
+          heading: 'Twenty pictures, two hours',
+          headingLevel: 'h1',
+          lead: 'A portrait session, as you would receive it. There are three ways of working: two with a starting price, and longer projects quoted after a first conversation.',
+          images: SHEET.map((alt, i) => ({ id: `s-${i + 1}`, image: sampleImage(`ph-sheet-${String(i + 1).padStart(2, '0')}`, alt), caption: '', action: 'image' }))
+        }, { variant: { layout: 'contact' }, overrides: { root: { base: { paddingBlockEnd: tok('space.xl') } } } }),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: '',

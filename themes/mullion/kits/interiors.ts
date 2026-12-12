@@ -98,7 +98,20 @@ export const INTERIORS_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'text' }, overrides: { cardTitle: { base: { textStyle: tok('text.h1') }, phone: { textStyle: tok('text.h2') } } } })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Full interior design, single-room design and consultations.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Three ways of working, from a single conversation to a whole home.' }),
+        // Three rooms seen from one place: the whole of it, one of them, or a conversation at the door.
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('in-enfilade', 'A view from a cobalt blue room through an oxblood kitchen to a pale room with one ochre chair'),
+          frameTitle: '',
+          captionTitle: '',
+          captionLink: NO_LINK,
+          caption: ''
+        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlock: '0px' } }, frame: { base: { aspectRatio: '9/4' }, phone: { aspectRatio: '1/1' } } } }),
+        b.place('intro.page', { eyebrow: '', heading: 'One room, or all of them', lead: 'Three ways of working, from a single conversation to a whole home.' }),
         b.place('blog.posts', {
           eyebrow: '',
           heading: '',
@@ -115,7 +128,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           showAuthor: false,
           showReadMore: true,
           readMoreLabel: 'What it includes'
-        }, { variant: { layout: 'alternating' } })
+        }, { variant: { layout: 'grid' } })
       ]),
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How a Stillform project runs, step by step.' }, (b) => [
         b.place('hero.split', {

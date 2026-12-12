@@ -128,17 +128,29 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'What Fieldline Architecture can do for a house, an extension or a village hall.' }, (b) => [
-        // Words first: the page opens on the offer itself, and the room it leads to hangs below.
+        // One question the practice settled, drawn: the roof reaches as far as it must to keep the rain off the benches.
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('ar-section', 'An ink cross-section of the Orchard Pavilion in hard rain, the rain stopping at its eaves and two people dry at the table under it'),
+          frameTitle: '',
+          captionTitle: 'Orchard Pavilion',
+          captionLink: NO_LINK,
+          caption: 'Section through the table, unbuilt study, 2026'
+        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlock: '0px' } }, frame: { phone: { aspectRatio: '6/5' } } } }),
         b.place('hero.centered', {
           eyebrow: '',
-          heading: 'From first sketch to final visit',
-          lead: 'Work can be taken in stages or as a whole.',
+          heading: 'How far should the roof go?',
+          lead: 'Far enough to keep the rain off the benches. We settle questions like that one from first sketch to final visit, and the work can be taken in stages or as a whole.',
           primaryLabel: '',
           primaryLink: NO_LINK,
           secondaryLabel: '',
           secondaryLink: NO_LINK,
           note: ''
-        }, { variant: { layout: 'start' }, overrides: { root: { base: { paddingBlockEnd: tok('space.xl') } } } }),
+        }, { variant: { layout: 'start' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.xl') } } } }),
         b.place('features.grid', {
           eyebrow: '',
           heading: '',

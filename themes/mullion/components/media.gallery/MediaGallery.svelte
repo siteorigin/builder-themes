@@ -103,6 +103,8 @@
 	// What the picture needs to know about the width it is drawn at, by layout.
 	const sizesOf = (image, index) => {
 		if (story) return index ? (tall(image) ? '(min-width: 1320px) 728px, (min-width: 768px) 57vw, 100vw' : '(min-width: 1320px) 1256px, 100vw') : cropped(image, 2, '100vw');
+		// A sheet's frames are a fifth of the window, a quarter on a phone; an owner may set them larger.
+		if (variant_layout === 'contact') return '(min-width: 768px) 25vw, 34vw';
 		if (variant_layout === 'sequence' || variant_fit === 'contain') return sizes;
 		// Staggered, every other picture is smaller and may be cut to an upright slot.
 		if (variant_layout === 'staggered' && index % 2) return cropped(image, 4 / 5, '(min-width: 768px) 50vw, 72vw');
@@ -256,6 +258,8 @@
 	/* The pictures: a list, one column on a phone. */
 	.gallery__grid {
 		--gallery-picture-split: 7;
+		--gallery-sheet-across: 5;
+		--gallery-sheet-across-phone: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-grid-gutter);
@@ -483,6 +487,54 @@
 		:where(.gallery--layout-sequence .gallery__item--opens) .gallery__figure,
 		:where(.gallery--layout-sequence .gallery__item--opens) > :global(.so-action--image) {
 			margin-inline-start: auto;
+		}
+	}
+
+	/* A contact sheet: every picture small, close and uncropped by any rhythm, from one edge of the window to the other,
+	   with the words under it. The set is what is looked at, so it comes first. */
+	.gallery:where(.gallery--layout-contact) {
+		padding-block-start: 0;
+		padding-inline: 0;
+	}
+	.gallery__inner:where(.gallery--layout-contact *) {
+		flex-direction: column-reverse;
+		gap: var(--so-space-lg);
+		max-width: none;
+	}
+	.gallery__intro:where(.gallery--layout-contact *) {
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-block-start: 0;
+		padding-inline: var(--so-container-gutter);
+		border-block-start: 0;
+	}
+	.gallery__heading:where(.gallery--layout-contact *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.gallery__grid:where(.gallery--layout-contact *) {
+		grid-template-columns: repeat(var(--gallery-sheet-across-phone), minmax(0, 1fr));
+		gap: 2px;
+	}
+	/* The frames are too small to carry a badge each: it would lie over the faces. */
+	:where(.gallery--layout-contact .gallery__item) > :global(.so-action--image)::after {
+		content: none;
+	}
+	:where(.gallery--layout-contact .gallery__figure) :global(.gallery__image) {
+		border-radius: 0;
+	}
+	@media (min-width: 768px) {
+		.gallery__grid:where(.gallery--layout-contact *) {
+			grid-template-columns: repeat(var(--gallery-sheet-across), minmax(0, 1fr));
+			gap: 4px;
+		}
+		/* A shade shallower than the frames themselves, so twenty leave room for the title in a laptop's first screen. */
+		.gallery__item:where(.gallery--layout-contact *) {
+			--gallery-ratio: 8 / 5;
 		}
 	}
 
