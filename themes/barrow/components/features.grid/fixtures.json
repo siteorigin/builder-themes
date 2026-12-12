@@ -264,5 +264,10 @@
 		"variants": {
 			"layout": "routes"
 		}
+	},
+	"pictures": {
+		"variant": {
+			"cards": "pictures"
+		}
 	}
 }

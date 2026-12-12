@@ -7,12 +7,14 @@
 	 * products a last row would strand.
 	 * As a Shelf it is Barrow's shop window: one continuous row of products, edge to edge with barely a gap, right under
 	 * a campaign or in its Products area; it scrolls sideways below desktop. On the picture, the one or two products a campaign shows.
+	 * As a Wall it is the same edge-to-edge surface in rows, for a whole catalogue: it pages and filters as a grid does.
 	 * With filters, Barrow's listing is a toolbar over the whole width, then a line that says how many products match;
 	 * when the filters match nothing, that line says so and holds the way back, Clear all, in the same place.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 	import ShopCard from '../runtime/ShopCard.svelte';
+	import SoImage from '../runtime/Image.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { productGrid, shopOn } from '../runtime/shop.svelte.js';
 	import { tick } from 'svelte';
@@ -28,6 +30,8 @@
 		collection = null,
 		products = [],
 		pageSize = 12,
+		picture = null,
+		pictureProduct = '',
 		fullRows = false,
 		sort = 'featured',
 		moreLabel = '',
@@ -54,7 +58,7 @@
 	const grid = productGrid(() => ({ source, collection, products, pageSize, sort, address: so_id }));
 	// A preview: one page, no Show more, whole rows, and only while the heading's link leads on to the rest; with no
 	// link, or with filters (a catalogue), it pages as usual, so the products are never out of reach.
-	const shelf = $derived(variant_layout === 'shelf' || variant_layout === 'tag');
+	const shelf = $derived(variant_layout === 'shelf' || variant_layout === 'tag' || variant_layout === 'bays');
 	// A shelf is a window on the shop, never a catalogue, so it always shows its one page and no Show more.
 	const preview = $derived(shelf || (fullRows && !slot_filters && has(linkLabel) && has(link)));
 	// The listing with filters: how many match, said and announced once the list has settled; with more to show, the
@@ -84,6 +88,8 @@
 	const complete = $derived(!preview && grid.status === 'ready' && !grid.hasMore && count > 1);
 	const alone = (i, across) => complete && i === count - 1 && count % across === 1 && !(whole === 4 && across === 3);
 	const summary = $derived(!settled ? '' : count === 0 ? (narrowed ? emptyMessage || text().browseNone : '') : count === 1 && !grid.hasMore ? text().browseOne : fill(text().browseMany, { count: grid.hasMore ? `${count}+` : count }));
+	// The campaign picture belongs to one product: it shows in that product's wide bay and nowhere else.
+	const staged = (product, i) => variant_layout === 'bays' && i % 3 === 0 && has(picture) && product.handle === pictureProduct.trim();
 	let body;
 	/** Clear all through the filters' own button, which also forgets a price range it refused. */
 	async function clearFilters() {
@@ -100,7 +106,7 @@
 <!-- With no store connected and no samples to show (a published site before its store is connected), the section
      draws nothing: no heading, control or note over an empty space. -->
 {#if shopOn}
-<section class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-shop-bays={variant_layout === 'bays' ? '' : undefined} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['product-grid__inner', so_o?.container]}>
 		{#if has(heading) || has(lead) || has(linkLabel)}
 			<div class={['product-grid__head', has(linkLabel) && 'product-grid__head--linked']}>
@@ -126,7 +132,7 @@
 				{#if grid.products.length}
 					<ul class={['product-grid__grid', preview && !shelf && 'product-grid__grid--full-rows', few && 'product-grid__grid--few', !preview && whole === 2 && 'product-grid__grid--pair', !preview && whole === 4 && 'product-grid__grid--four', so_o?.grid]} aria-busy={grid.status === 'loading'}>
 						{#each grid.products as product, i (product.id)}
-							<li class={['product-grid__item', alone(i, 2) && 'product-grid__item--alone-2', alone(i, 3) && 'product-grid__item--alone-3', alone(i, 4) && 'product-grid__item--alone-4']}><ShopCard {product} heading={cardLevel} sample={grid.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} /></li>
+							<li class={['product-grid__item', alone(i, 2) && 'product-grid__item--alone-2', alone(i, 3) && 'product-grid__item--alone-3', alone(i, 4) && 'product-grid__item--alone-4']}><ShopCard {product} heading={cardLevel} sample={grid.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} />{#if staged(product, i)}<div class="product-grid__staged"><SoImage image={picture} sizes="(min-width: 768px) 50vw, 100vw" class={['product-grid__picture', so_o?.picture]} /></div>{/if}</li>
 						{/each}
 					</ul>
 				{/if}
@@ -283,21 +289,31 @@
 	   a hair of the ground, and every name starts a page gutter in from its picture's edge, so the first lines up with
 	   the headline and the shop's name. */
 	.product-grid:where(.product-grid--layout-shelf) {
+		/* Its tiles fill the height an opening gives it. */
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		padding: 0;
-		align-content: start;
+		align-content: stretch;
 		/* On the page it keeps a section's room under it; inside an opening, which sets this, it ends with it. */
 		padding-block-end: var(--shelf-end, var(--so-space-section));
+		/* A site whose campaigns stand in from the edges lines its shelves up with them. */
+		padding-inline: var(--shelf-inset, var(--so-space-campaign-inset, 0px));
 	}
 	.product-grid__inner:where(.product-grid--layout-shelf *) {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
 		max-width: none;
 	}
 	.product-grid__head:where(.product-grid--layout-shelf *) {
-		padding: var(--so-space-xl) var(--so-container-gutter) 0;
+		padding: var(--so-space-xl) var(--so-container-gutter) var(--so-space-lg);
 	}
 	.product-grid__grid:where(.product-grid--layout-shelf *) {
+		flex: 1 0 auto;
 		grid-template-columns: none;
 		grid-auto-flow: column;
-		grid-auto-columns: minmax(clamp(9.5rem, 42vw, 13rem), 1fr);
+		/* Two whole products on a phone, and the edge of the next one's picture, never of its price. */
+		grid-auto-columns: minmax(min((100% - var(--so-space-md) - 2 * var(--so-space-shelf-gap, 2px)) / 2, 13rem), 1fr);
 		gap: var(--so-space-shelf-gap, 2px);
 		overflow-x: auto;
 		overscroll-behavior-x: contain;
@@ -338,6 +354,80 @@
 		}
 	}
 
+	/* The shelf's tiles fill whatever height it is given: each wrapper hands its own on. */
+	.product-grid__body:where(.product-grid--layout-shelf *),
+	.product-grid__main:where(.product-grid--layout-shelf *) {
+		display: grid;
+		flex: 1 0 auto;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: stretch;
+	}
+
+	/* Tall bays: every third product takes half the width, and all stand at one height, as tall as the first screen allows,
+	   with their names and prices on one line under them. A campaign picture lies over its own product's, and its link
+	   works through it. */
+	.product-grid:where(.product-grid--layout-bays) {
+		padding: 0 var(--shelf-inset, var(--so-space-campaign-inset, 0px)) var(--shelf-end, var(--so-space-section));
+	}
+	.product-grid__inner:where(.product-grid--layout-bays *) {
+		gap: 0;
+		max-width: none;
+	}
+	.product-grid__head:where(.product-grid--layout-bays *) {
+		padding: var(--so-space-xl) var(--so-container-gutter) var(--so-space-lg);
+	}
+	.product-grid__grid:where(.product-grid--layout-bays *) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0 var(--so-space-shelf-gap, 2px);
+	}
+	.product-grid__item:where(.product-grid--layout-bays *) {
+		display: grid;
+		position: relative;
+		--shelf-picture: auto;
+		--shelf-picture-height: 72vw;
+	}
+	.product-grid__item:where(.product-grid--layout-bays *):where(:nth-child(3n + 1)) {
+		grid-column: 1 / -1;
+		--shelf-picture-height: 78vw;
+	}
+	.product-grid__staged {
+		position: absolute;
+		inset: 0 0 auto;
+		height: var(--shelf-picture-height);
+		pointer-events: none;
+	}
+	:where(.product-grid__staged) :global(.product-grid__picture) {
+		width: 100%;
+		height: 100%;
+		aspect-ratio: auto;
+		object-fit: cover;
+	}
+	.product-grid__staged:where(.product-grid__item:has(:global(.shop-card__link:focus-visible)) *) {
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: -4px;
+	}
+	:where(.product-grid--layout-bays .product-grid__item) > :global(.shop-card) {
+		--shop-card-inset: var(--so-container-gutter);
+	}
+	@media (min-width: 768px) {
+		.product-grid__grid:where(.product-grid--layout-bays *) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.product-grid__item:where(.product-grid--layout-bays *) {
+			--shelf-picture-height: var(--so-space-bay-height, clamp(18rem, 36vw, 42rem));
+		}
+		.product-grid__item:where(.product-grid--layout-bays *):where(:nth-child(3n + 1)) {
+			grid-column: span 2;
+			--shelf-picture-height: var(--so-space-bay-height, clamp(18rem, 36vw, 42rem));
+		}
+		.product-grid__item:where(.product-grid--layout-bays *):where(:last-child:nth-child(3n + 2)) {
+			grid-column: span 2;
+		}
+		.product-grid__item:where(.product-grid--layout-bays *):where(:only-child) {
+			grid-column: 1 / -1;
+		}
+	}
+
 	/* On the picture: the one or two products a campaign shows, each with its own picture, name and price, standing
 	   straight on the panel's ground. On a phone each is a line of its own, the price at its far end, so the shop's own grid keeps the large pictures; from tablet up each has a width of its own. */
 	.product-grid:where(.product-grid--layout-tag) {
@@ -371,7 +461,7 @@
 	   first, its name and price take the rest (the shop skin draws the card), rather than one card beside empty ones.
 	   A single product does at every width; the last of a list where the columns at that width leave it alone. The
 	   shop skin in base.css.ts repeats these conditions for the card itself. */
-	.product-grid__item:where(:only-child:not(.product-grid--layout-shelf *, .product-grid--layout-tag *)) {
+	.product-grid__item:where(:only-child:not(.product-grid--layout-shelf *, .product-grid--layout-tag *, .product-grid--layout-wall *, .product-grid--layout-bays *)) {
 		grid-column: 1 / -1;
 		display: grid;
 		grid-template-columns: subgrid;
@@ -458,17 +548,57 @@
 
 	/* Two products in all stand as a pair across the width, and four as two rows of two on a tablet. */
 	@media (min-width: 768px) {
-		.product-grid__grid:where(.product-grid__grid--pair:not(.product-grid--layout-shelf *, .product-grid--layout-tag *)) {
+		.product-grid__grid:where(.product-grid__grid--pair:not(.product-grid--layout-shelf *, .product-grid--layout-tag *, .product-grid--layout-wall *, .product-grid--layout-bays *)) {
 			--product-picture: 1 / 1;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 	@media (min-width: 768px) and (max-width: 1099.98px) {
-		.product-grid__grid:where(.product-grid__grid--four:not(.product-grid--layout-shelf *, .product-grid--layout-tag *)) {
+		.product-grid__grid:where(.product-grid__grid--four:not(.product-grid--layout-shelf *, .product-grid--layout-tag *, .product-grid--layout-wall *, .product-grid--layout-bays *)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 	:global(:where(html:not([data-so-editing]))) :where(.product-grid__body--small) :is(.product-grid__filters, .product-grid__summary) {
 		display: none;
+	}
+
+	/* The wall: products edge to edge in rows, each picture meeting the next, the names starting a page gutter in. */
+	.product-grid:where(.product-grid--layout-wall) {
+		padding: 0 var(--shelf-inset, var(--so-space-campaign-inset, 0px)) var(--so-space-lg);
+	}
+	.product-grid:where(.product-grid--layout-wall:not(:has(.product-grid__head))) {
+		padding-block-start: 0;
+	}
+	.product-grid__inner:where(.product-grid--layout-wall *) {
+		max-width: none;
+	}
+	.product-grid__head:where(.product-grid--layout-wall *),
+	.product-grid__filters:where(.product-grid--layout-wall *),
+	.product-grid__summary:where(.product-grid--layout-wall *) {
+		padding-inline: var(--so-container-gutter);
+	}
+	.product-grid__filters:where(.product-grid--layout-wall *) {
+		padding-block-start: var(--so-space-md);
+	}
+	.product-grid__grid:where(.product-grid--layout-wall *) {
+		gap: var(--so-space-shelf-gap, 2px);
+		row-gap: var(--so-space-sm);
+	}
+	:where(.product-grid--layout-wall .product-grid__item) > :global(.shop-card) {
+		--shop-card-inset: var(--so-space-md);
+	}
+	@media (min-width: 768px) {
+		.product-grid__grid:where(.product-grid--layout-wall *) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.product-grid__grid:where(.product-grid--layout-wall *):where(:has(> .product-grid__item:nth-child(4):last-child)) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.product-grid__grid:where(.product-grid--layout-wall *):where(:has(> .product-grid__item:nth-child(2):last-child)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.product-grid--layout-wall .product-grid__item) > :global(.shop-card) {
+			--shop-card-inset: var(--so-container-gutter);
+		}
 	}
 </style>

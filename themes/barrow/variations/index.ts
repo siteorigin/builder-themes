@@ -8,6 +8,7 @@
 import type { StyleVariation } from '@catalogue/content';
 import { styleVariation } from '@catalogue/content-dsl';
 import { builtinFontStack } from '@catalogue/builtin-fonts';
+import { ARCHIVO } from '../fonts';
 import { BARROW_TOKENS } from '../tokens';
 
 const DM_SANS = builtinFontStack('DM Sans');
@@ -53,14 +54,17 @@ const VARIATIONS: StyleVariation[] = [
       'radius.lg': '12px',
       'radius.button': '8px',
       'radius.picture': '6px',
+      'space.section': 'clamp(4rem, 2.75rem + 4.6vw, 7.5rem)',
       'space.shelf-gap': '12px',
-      'space.product-gap': '28px'
+      'space.bay-height': 'clamp(18rem, 38vw, 44rem)',
+      'space.opening': '1.75rem',
+      'space.product-gap': '36px'
     }
   }),
   styleVariation({
     id: 'fresh-goods',
     name: 'Fresh goods',
-    description: 'Light: pale mineral blue campaigns on a white canvas with deep petrol actions, in Manrope with light, open headings and pill-shaped buttons. For skin care, wellbeing and beauty.',
+    description: 'Light: pale mineral blue campaigns on a white canvas with deep petrol actions, in Manrope with light, open headings, soft-cornered pictures and pill-shaped buttons. For skin care, wellbeing and beauty.',
     tags: ['fresh', 'blue', 'light', 'beauty', 'calm'],
     tokens: {
       'color.background': '#ffffff',
@@ -79,8 +83,10 @@ const VARIATIONS: StyleVariation[] = [
       ...text('text.h2', { weight: 450, tracking: '-0.035em' }),
       ...text('text.button', { weight: 600 }),
       'radius.button': '999px',
-      'radius.picture': '2px',
+      'radius.picture': '14px',
       'space.shelf-gap': '0px',
+      'space.bay-height': 'clamp(18rem, 35vw, 41rem)',
+      'space.opening': '2.25rem',
       'space.product-gap': '24px'
     }
   }),
@@ -115,6 +121,10 @@ const VARIATIONS: StyleVariation[] = [
       'radius.md': '0px',
       'radius.lg': '0px',
       'radius.button': '0px',
+      'border.default': '2px solid var(--so-color-text)',
+      'space.section': 'clamp(3rem, 2.25rem + 2.8vw, 5rem)',
+      'space.bay-height': 'clamp(18rem, 33vw, 39rem)',
+      'space.opening': '1.25rem',
       'space.shelf-gap': '2px',
       'space.product-gap': '12px'
     }
@@ -122,7 +132,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'cool-goods',
     name: 'Cool goods',
-    description: 'Dark: a midnight denim shop with icy-blue square actions and pale product pictures, in Manrope with heavy, tight headings and products set close. For denim, audio, tools and equipment.',
+    description: 'Dark: a midnight denim shop whose campaigns stand in from the edges and whose products are solid tiles with icy-blue prices, in Archivo with capital headings, square corners and heavy rules. For denim, audio, tools and equipment.',
     tags: ['cool', 'dark', 'navy', 'blue', 'technical'],
     tokens: {
       'color.background': '#142944',
@@ -140,10 +150,24 @@ const VARIATIONS: StyleVariation[] = [
       'color.picture-mat': '#e6eef5',
       'color.focus': '#9ad7ff',
       'color.error': '#ffb0b4',
-      'space.shelf-gap': '12px',
-      ...text('text.display', { weight: 750, tracking: '-0.055em' }),
-      ...text('text.h1', { weight: 750, tracking: '-0.05em' }),
-      ...text('text.h2', { weight: 750, tracking: '-0.04em' }),
+      'color.product-card': '#1f3d61',
+      'color.price': '#b2e5ff',
+      'font.display': ARCHIVO.stack,
+      'font.body': ARCHIVO.stack,
+      ...text('text.display', { weight: 800, size: 'clamp(2.125rem, 1.35rem + 3.2vw, 4rem)', lineHeight: '0.94', tracking: '-0.03em', transform: 'uppercase' }),
+      ...text('text.h1', { weight: 800, lineHeight: '0.98', tracking: '-0.025em', transform: 'uppercase' }),
+      ...text('text.h2', { weight: 800, lineHeight: '1', tracking: '-0.02em', transform: 'uppercase' }),
+      ...text('text.h3', { weight: 700 }),
+      ...text('text.button', { weight: 700 }),
+      ...text('text.price', { weight: 700 }),
+      'space.section': 'clamp(2.75rem, 2rem + 2.6vw, 4.5rem)',
+      'space.bay-height': 'clamp(17rem, 31vw, 37rem)',
+      'space.opening': '1rem',
+      'space.shelf-gap': '8px',
+      'space.product-inset': '14px',
+      'container.headline': '16ch',
+      'space.campaign-inset': 'clamp(0px, 2vw - 0.85rem, 0.75rem)',
+      'border.default': '2px solid var(--so-color-border)',
       'radius.sm': '0px',
       'radius.md': '0px',
       'radius.lg': '0px',

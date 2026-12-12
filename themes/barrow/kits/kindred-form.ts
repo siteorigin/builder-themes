@@ -21,9 +21,10 @@ import {
   NO_LINK,
   SHOP_LINK,
   collectionKitPage,
+  halfListing,
+  messageForm,
+  email,
   collectionRoute,
-  contactPage,
-  deliveryPage,
   muted,
   para,
   productBody,
@@ -32,17 +33,24 @@ import {
   searchKitPage,
   signupBand,
   shelf,
-  campaign,
-  shopPage,
   shopFooter,
   shopHeader,
   table
 } from './shared';
+import type { ProductLook } from './shared';
 
 const img = (id: string, alt: string) => ({ assetId: sampleRef(id), alt });
 const GUIDES = '@collection:guides';
 
 const KEEP = 'Keep it closed and away from direct sunlight. Patch test a new product on a small area first.';
+
+const HERO = sampleImage('kindred-hero', 'An amber serum bottle, a cream jar and a pale green pump bottle of cleanser on a wet glass shelf against a pale blue wall');
+const DROP = sampleImage('kindred-drop', 'A drop of serum falling from a glass dropper onto the back of a hand, against a pale blue wall');
+const TEXTURE = sampleImage('kindred-texture', 'A cream swatch and a clear gel swatch on a clay tile');
+const STORY = sampleImage('kindred-story', 'A bright workroom bench with glass jars, wooden spoons and drying herbs');
+
+/** Its product pages: how wide the gallery stands, and how the other categories are offered. */
+const LOOK: ProductLook = { gallery: 5, browse: { tone: 'muted' } };
 
 export const KINDRED_FORM_SHOP = {
   collections: [
@@ -58,7 +66,7 @@ export const KINDRED_FORM_SHOP = {
     { handle: 'clay-mask', title: 'Clay mask', vendor: 'Kindred Form', price: '28.00', description: 'A clay mask for once a week. Leave on for ten minutes and rinse.', images: [img('kindred-mask', 'A short terracotta-toned jar of clay mask')], options: [{ name: 'Size', values: ['75 ml'] }] },
     { handle: 'body-oil', title: 'Body oil', vendor: 'Kindred Form', price: '32.00', description: 'A light body oil in an amber glass bottle with a pump.', images: [img('kindred-oil', 'A body oil in an amber glass bottle with a pump')], options: [{ name: 'Size', values: ['100 ml'] }] },
     { handle: 'hand-balm', title: 'Hand balm', vendor: 'Kindred Form', price: '18.00', description: 'A rich balm in a pocket-size aluminium tin.', images: [img('kindred-balm', 'A squat aluminium tin of hand balm')], options: [{ name: 'Size', values: ['50 ml'] }] },
-    { handle: 'lip-balm', title: 'Lip balm', vendor: 'Kindred Form', price: '9.00', description: 'A plain lip balm in a flat tube.', available: false, images: [img('kindred-lip', 'A lip balm tube lying flat')] }
+    { handle: 'lip-balm', title: 'Lip balm', vendor: 'Kindred Form', price: '9.00', description: 'An unscented lip balm in a flat tube.', available: false, images: [img('kindred-lip', 'A lip balm tube lying flat')] }
   ]
 };
 
@@ -77,7 +85,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         // The containers close up, and the three-step routine itself on a counter under the copy.
         b.place('hero.split', {
           eyebrow: '',
-          heading: 'Skin care in three plain steps',
+          heading: 'Skin care you can read',
           lead: 'A cleanser, serum and moisturiser, with full ingredient lists.',
           primaryLabel: 'Shop skin care',
           primaryLink: SHOP_LINK,
@@ -85,28 +93,45 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           secondaryLink: NO_LINK,
           image: sampleImage('kindred-hero', 'An amber serum bottle, a cream jar and a pale green pump bottle of cleanser on a wet glass shelf against a pale blue wall')
         }, { variant: { tone: 'muted', layout: 'media-start', height: 'screen' }, overrides: { container: { base: { 'var:copyShare': 6 } }, figure: { phone: { aspectRatio: '5/4' } }, media: { base: { objectPosition: '50% 70%' }, phone: { objectPosition: '50% 12%' } } }, slots: { products: [shelf(b, 3, 3, { tone: 'plain' })] } }),
-        // The routine is the way through the shop: each step leads to what it uses, and the serum's page shows the full
-        // ingredient list and both sizes beside the price.
-        b.place('content.steps', {
+        // What is in each product, one ingredient to a line and each line a route to the product that has it, beside the
+        // cream and the gel themselves. The routine has a page of its own.
+        b.place('hero.split', {
           eyebrow: '',
-          heading: 'Morning and evening',
-          lead: 'Cleanse, add the serum if you use one, then moisturise.',
-          steps: [
-            { icon: 'droplet', title: 'Cleanse', description: 'Massage a small amount of gel cleanser onto damp skin and rinse with water.', linkLabel: 'Cleanse and tone', link: collectionRoute('cleanse-and-tone') },
-            { icon: 'sparkle', title: 'Treat (optional)', description: 'Press a few drops of the daily serum into clean skin. In 15 ml or 30 ml.', linkLabel: 'See the daily serum', link: productRoute('daily-serum') },
-            { icon: 'sun', title: 'Moisturise', description: 'Finish with a layer of the unscented daily cream, morning and night.', linkLabel: 'Treat and moisturise', link: collectionRoute('treat-and-moisturise') }
-          ],
-          actionLabel: 'The full routine guide',
-          actionLink: pageLink('routine')
+          heading: 'What is in the bottle',
+          headingLevel: 'h2',
+          lead: '',
+          primaryLabel: '',
+          primaryLink: NO_LINK,
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          image: TEXTURE
+        }, {
+          variant: { tone: 'default', layout: 'default', height: 'story' },
+          overrides: { container: { base: { 'var:copyShare': 5 } } },
+          slots: {
+            products: [
+              b.place('block.facts', {
+                heading: '',
+                items: [
+                  { label: 'Glycerin', value: 'Gel cleanser', link: productRoute('gel-cleanser') },
+                  { label: 'Niacinamide', value: 'Daily serum', link: productRoute('daily-serum') },
+                  { label: 'Shea butter', value: 'Daily moisturiser', link: productRoute('daily-moisturiser') },
+                  { label: 'Kaolin clay', value: 'Clay mask', link: productRoute('clay-mask') },
+                  { label: 'Squalane', value: 'Body oil', link: productRoute('body-oil') },
+                  { label: 'All of them', value: 'Read the ingredient guide', link: pageLink('ingredients') }
+                ]
+              }, { overrides: { root: { base: { paddingInline: '0px', paddingBlock: '0px', border: 'none', background: 'transparent' } } } })
+            ]
+          }
         }),
         b.place('shop.product-grid', { heading: 'Everything we make', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, source: 'manual', pageSize: 8, showBadge: true }, { variant: { tone: 'muted' } }),
-        b.place('blog.posts', { collection: GUIDES, eyebrow: 'Guides', heading: 'Notes on using it well', lead: 'Reading a label, building a routine and trying something new.', count: 3, showDate: false, showAuthor: false }, { variant: { layout: 'grid' } }),
+        b.place('blog.posts', { collection: GUIDES, eyebrow: '', heading: 'Notes on using it well', lead: '', count: 3, showDate: false, showAuthor: false }, { variant: { layout: 'text' } }),
         signupBand(b, { heading: 'New products, by email', lead: 'A short email when something new is made.' })
       ]),
-      kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every product at {siteName}.' }, (b) => shopPage(b, { lead: 'Skin care, body care and lips.' })),
-      collectionKitPage('cleanse-and-tone', 'Cleanse and tone', 'A gel cleanser and a water-based toner for every day, and a clay mask for once a week.', 'Cleansers, toners and masks from {siteName}.'),
-      collectionKitPage('treat-and-moisturise', 'Treat and moisturise', 'A daily serum and a daily cream, after cleansing, morning and evening.', 'Serums and moisturisers from {siteName}.'),
-      collectionKitPage('body-and-lips', 'Body and lips', 'A body oil, a hand balm and a lip balm.', 'Body care from {siteName}.'),
+      kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every product at {siteName}.' }, (b) => halfListing(b, { title: 'All eight products', lead: 'Start with a cleanser and a moisturiser. Add the rest when you want it.', all: true })),
+      collectionKitPage('cleanse-and-tone', 'Cleanse and tone', 'Cleansers, toners and masks from {siteName}.', (b) => halfListing(b, { title: 'Cleanse and tone', lead: 'A gel cleanser and a water-based toner for every day, and a clay mask for once a week.', image: HERO, position: '100% 20%' })),
+      collectionKitPage('treat-and-moisturise', 'Treat and moisturise', 'Serums and moisturisers from {siteName}.', (b) => halfListing(b, { title: 'Treat and moisturise', lead: 'A daily serum and a daily cream, after cleansing, morning and evening.', image: DROP, position: '50% 50%' })),
+      collectionKitPage('body-and-lips', 'Body and lips', 'Body care from {siteName}.', (b) => halfListing(b, { title: 'Body and lips', lead: 'A body oil, a hand balm and a lip balm.', image: TEXTURE, position: '30% 50%' })),
       kitPage({ key: 'product-daily-serum', title: 'Daily serum', route: '/products/daily-serum/', description: 'The daily serum from {siteName}.', inMenu: false }, (b) =>
         productBody(b, {
           category: { title: 'Treat and moisturise', handle: 'treat-and-moisturise' },
@@ -120,15 +145,16 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           ],
           care: 'Keep the cap on and store it away from direct sunlight. Patch test a new product on a small area first.',
           careTitle: 'Storage and use',
-          moreHeading: 'Keep browsing'
+          moreHeading: 'Keep browsing',
+          look: LOOK
         })
       ),
       kitPage({ key: 'routine', title: 'Routine', route: '/routine/', description: 'A simple skin care routine from {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Guide', heading: 'A simple routine', lead: 'Cleanse and moisturise, morning and evening, with a serum between them if you want one. A toner after cleansing is optional too, and the clay mask once a week.' }, campaign),
+        b.place('intro.page', { eyebrow: '', heading: 'Two minutes, morning and evening', lead: 'Cleanse and moisturise. Put a serum between them if you want one.', image: DROP }, { variant: { layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 6 } }, root: { base: { minHeight: '40rem' }, phone: { minHeight: 'auto' } } } }),
         b.place('content.steps', {
           eyebrow: '',
           heading: 'In order',
-          lead: '',
+          lead: 'A toner after cleansing is optional too, and the clay mask once a week.',
           steps: [
             { icon: 'droplet', title: 'Cleanse', description: 'Gel cleanser on damp skin. Massage, then rinse with water. If you use toner, a little now, with clean hands or a cotton pad.' },
             { icon: 'sparkles', title: 'Treat', description: 'Optional: a few drops of serum, pressed in.' },
@@ -136,8 +162,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'Shop the routine',
           actionLink: collectionRoute('treat-and-moisturise')
-          // On the page's own ground, so the tinted title band above it ends where the steps begin.
-        }),
+        }, { variant: { layout: 'split' } }),
         // The three products the steps name, to buy where they are read about.
         shelf(b, 3, 3),
         b.place('data.table', {
@@ -159,45 +184,73 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'ingredients', title: 'Ingredients', route: '/ingredients/', description: 'How to read an ingredient list, and the lists at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Transparency', heading: 'Ingredients', lead: 'Every product page lists all of its ingredients, in the order the label does: the most first, the least last.', image: sampleImage('kindred-texture', 'A cream swatch and a clear gel swatch on a clay tile') }, campaign),
+        b.place('intro.page', { eyebrow: '', heading: 'What is in it, and why', lead: 'Every product page lists all of its ingredients, in the order the label does: the most first, the least last.' }, { variant: { layout: 'rail', tone: 'campaign' }, slots: { beside: [b.place('data.table', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          caption: 'Common ingredients and their job in the formula',
+          table: table(['Ingredient', 'INCI name', 'Function'], [['Water', 'Aqua', 'Solvent'], ['Glycerine', 'Glycerin', 'Humectant'], ['Vitamin B3', 'Niacinamide', 'Skin conditioning'], ['Hyaluronic acid salt', 'Sodium Hyaluronate', 'Humectant'], ['Pro-vitamin B5', 'Panthenol', 'Skin conditioning'], ['Phenoxyethanol', 'Phenoxyethanol', 'Preservative']]),
+          rowHeaders: true
+        })] } }),
         // The product lists in the sample catalogue are sample text: a merchant replaces each with the exact list printed on
         // the real product's label.
-        b.place('content.text', {
+        b.place('content.media', {
           eyebrow: '',
           heading: 'How to read a list',
-          body: ['Ingredients appear in descending order of amount, down to one per cent. Below that, they can appear in any order.', 'Names are in INCI, the international naming system, so Aqua is water and Glycerin is glycerine.', 'If a list here ever differs from the label on the product you receive, go by the label, and tell us so we can correct the page.']
-        }),
-        b.place('data.table', {
-          eyebrow: '',
-          heading: 'What common ingredients do',
-          lead: 'Their job in the formula, in the terms used on labels.',
-          caption: 'Ingredient, INCI name and function in the formula',
-          table: table(['Ingredient', 'INCI name', 'Function'], [['Water', 'Aqua', 'Solvent'], ['Glycerine', 'Glycerin', 'Humectant'], ['Vitamin B3', 'Niacinamide', 'Skin conditioning'], ['Hyaluronic acid salt', 'Sodium Hyaluronate', 'Humectant'], ['Pro-vitamin B5', 'Panthenol', 'Skin conditioning'], ['Phenoxyethanol', 'Phenoxyethanol', 'Preservative']]),
-          rowHeaders: false
-        }, muted)
+          body: ['Ingredients appear in descending order of amount, down to one per cent. Below that, they can appear in any order.', 'Names are in INCI, the international naming system, so Aqua is water and Glycerin is glycerine.'],
+          points: [{ text: 'The first five make up most of a product' }, { text: 'If a list here differs from the label, go by the label' }, { text: 'Patch test anything new for a day' }],
+          image: TEXTURE,
+          actionLabel: '',
+          linkLabel: ''
+        }, { variant: { layout: 'default' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The label behind {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About', heading: 'A small label that says what is in it', lead: '{siteName} makes a few skin and body care products and describes them plainly.', image: sampleImage('kindred-story', 'A bright workroom bench with glass jars, wooden spoons and drying herbs') }, campaign),
-        b.place('content.media', {
-          eyebrow: 'How we work',
-          heading: 'Few products, used well',
-          body: ['We would rather make a few products we use ourselves than a long range. Each one is made in small batches and tested for how it feels before it is sold.', 'We write the label first, then the web page, and the two always match.'],
-          points: [{ text: 'Small batches, short range' }, { text: 'Full ingredient lists everywhere' }, { text: 'Glass and aluminium packaging' }],
-          image: sampleImage('kindred-texture', 'A cream swatch and a clear gel swatch on a clay tile'),
-          actionLabel: 'See the shop',
-          actionLink: SHOP_LINK,
-          linkLabel: ''
-        }, { variant: { layout: 'media-end' } })
-      ]),
-      kitPage({ key: 'delivery-and-returns', title: 'Delivery and returns', route: '/delivery-and-returns/', description: 'How delivery and returns work at {siteName}.' }, (b) =>
-        deliveryPage(b, {
-          intro: 'How orders arrive, and what to do if something is not right.',
+        // Said first, and plainly; the workroom stands under it.
+        b.place('hero.centered', { eyebrow: '', heading: 'We write the label first, then make what it says', lead: '{siteName} makes a few skin and body care products and says what is in each.', primaryLabel: '', primaryLink: NO_LINK, secondaryLabel: '', secondaryLink: NO_LINK, note: '' }, { variant: { tone: 'default' } }),
+        b.place('features.alternating', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
           items: [
-            { question: 'Can I return a product I have opened?', answer: 'Our returns policy, shown at checkout, says whether opened skin care can come back. If something does not suit you, email us and we will help.' },
-            { question: 'What if something arrives damaged?', answer: 'Email us a photograph and your order number and we will reply with what to do next.' }
+            { eyebrow: '', title: 'Few products, used well', text: 'We would rather make a few products we use ourselves than a long range. Each one is made in small batches and tested for how it feels before it is sold.', image: STORY, side: 'start', linkLabel: 'See all eight', link: SHOP_LINK },
+            { eyebrow: '', title: 'Every ingredient, every time', text: 'The full list is on the product page and on the pack, and the two always match. The packs are glass and aluminium.', image: TEXTURE, side: 'end', linkLabel: 'Ingredients', link: pageLink('ingredients') }
           ]
-        })
-      ),
+        }, { variant: { tone: 'muted', shape: 'square' } })
+      ]),
+      kitPage({ key: 'delivery-and-returns', title: 'Delivery and returns', route: '/delivery-and-returns/', description: 'How delivery and returns work at {siteName}.' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: 'Delivery and returns', lead: 'Find what you have, and do this first. Delivery options and prices are shown at checkout, before you pay.' }, {
+          variant: { layout: 'rail', tone: 'default' },
+          slots: {
+            under: [b.place('contact.details', { eyebrow: '', heading: '', lead: '', items: [{ icon: 'mail', label: 'Write to us about an order', value: 'hello@kindredform.example', link: email('hello@kindredform.example') }], actionLabel: '', actionLink: NO_LINK }, { variant: { layout: 'rows' } })],
+            beside: [
+              b.place('data.table', {
+                eyebrow: '',
+                heading: '',
+                lead: '',
+                caption: 'What to do with an order that is not right',
+                table: table(['What you have', 'What to do'], [
+                  ['A sealed product you do not want', 'Keep it sealed and email us your order number. The returns policy, shown at checkout, gives the window.'],
+                  ['Something damaged or leaking', 'Photograph it in its parcel before you move it, and email us the picture. We will reply with what to do.'],
+                  ['An opened product that does not suit you', 'Stop using it and write to us. The returns policy says whether opened skin care can come back.'],
+                  ['A reaction on your skin', 'Rinse it off. We can send the full ingredient list; if it does not settle, see a pharmacist or a doctor.']
+                ]),
+                rowHeaders: true
+              })
+            ]
+          }
+        }),
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'New to a product? Patch test it first',
+          headingLevel: 'h2',
+          lead: 'A little on the inside of your forearm, left for a day, tells you more than any returns policy.',
+          primaryLabel: 'How to patch test',
+          primaryLink: collectionLink('guides'),
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          image: DROP
+        }, { variant: { tone: 'muted', layout: 'default', height: 'story' }, overrides: { container: { base: { 'var:copyShare': 4 } } } })
+      ]),
       ...sampleProductPages(KINDRED_FORM_SHOP, ['daily-serum'], {
         'gel-cleanser': {
           note: 'Rinses clean and suits morning and evening.',
@@ -269,11 +322,17 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           care: KEEP,
           careTitle: 'Storage and use'
         }
-      }),
-      searchKitPage('Search {siteName}.'),
-      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) =>
-        contactPage(b, { lead: 'Questions about an ingredient, a size or an order? Write to us and we will reply by email.', email: 'hello@kindredform.example', extra: [{ icon: 'clock', label: 'Replies', value: 'By email, on working days' }] })
-      )
+      }, LOOK),
+      searchKitPage('Search {siteName}.', { heading: 'Find a product', lead: 'Search by name, such as serum or balm.', search: { tone: 'campaign', arrangement: 'centred' }, browse: { tone: 'default' } }),
+      // Skin care is asked about by ingredient: the picture and the address in halves, then a form that names the product.
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: 'Ask us what is in it', lead: 'An ingredient, a size, a routine or an order: a person reads every message.', image: STORY }, {
+          variant: { layout: 'media-start' },
+          overrides: { container: { base: { 'var:copyShare': 6 } } },
+          slots: { under: [b.place('contact.details', { eyebrow: '', heading: '', lead: '', items: [{ icon: 'mail', label: 'Email', value: 'hello@kindredform.example', link: email('hello@kindredform.example') }, { icon: 'clock', label: 'Replies', value: 'On working days', link: NO_LINK }], actionLabel: '', actionLink: NO_LINK }, { variant: { layout: 'rows' } })] }
+        }),
+        messageForm(b, { direct: 'hello@kindredform.example', heading: 'Write to us', lead: 'For a concern about your skin, speak to a pharmacist or a doctor first.', topic: { label: 'Which product?', options: ['Cleanser or toner', 'Serum', 'Moisturiser', 'Body, hands or lips', 'Not sure yet'] }, message: 'Your question' })
+      ])
     ],
     collections: [
       {
@@ -339,6 +398,6 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         ],
         about: [{ label: 'About', link: pageLink('about') }, { label: 'Guides', link: collectionLink('guides') }],
         contactEmail: 'hello@kindredform.example'
-      })
+      }, 'light')
   }
 );

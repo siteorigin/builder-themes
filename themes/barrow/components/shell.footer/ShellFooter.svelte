@@ -148,7 +148,7 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	.footer:where(.footer--tone-light) {
+	.footer:where(.footer--tone-light, .footer--tone-campaign) {
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
@@ -156,6 +156,12 @@
 		--so-surface-ink-secondary-edge: initial;
 		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+	}
+	.footer:where(.footer--tone-light, .footer--tone-campaign) {
+		--footer-quiet: 86%;
+	}
+	.footer:where(.footer--tone-campaign) {
+		background: var(--so-color-campaign, var(--so-color-surface-alt));
 	}
 	.footer:where(.footer--layout-minimal) {
 		padding-block-start: var(--so-space-3xl);
@@ -244,7 +250,7 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		color: color-mix(in srgb, currentColor var(--footer-quiet, 72%), transparent);
 	}
 
 	/* Icon buttons a full touch target wide, pulled out so their icons line up with the text. */
@@ -263,7 +269,7 @@
 		width: 44px;
 		height: 44px;
 		border-radius: var(--so-radius-sm);
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		color: color-mix(in srgb, currentColor var(--footer-quiet, 72%), transparent);
 	}
 	:where(.footer__social-item) :global(.footer__social-link:where(:active)) {
 		background: color-mix(in srgb, currentColor 14%, transparent);
@@ -317,8 +323,8 @@
 		gap: var(--so-space-xs) var(--so-space-xl);
 	}
 	:where(.footer__top, .footer__bottom) :global(.footer__link) {
-		--so-btn-fg: color-mix(in srgb, currentColor 72%, transparent);
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		--so-btn-fg: color-mix(in srgb, currentColor var(--footer-quiet, 72%), transparent);
+		color: color-mix(in srgb, currentColor var(--footer-quiet, 72%), transparent);
 	}
 
 	/* The sign-up, the Signup form in the Newsletter sign-up slot: a card of its own across the footer, between the links
@@ -360,7 +366,7 @@
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
 		font-variant-numeric: tabular-nums;
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		color: color-mix(in srgb, currentColor var(--footer-quiet, 72%), transparent);
 	}
 	.footer__legal {
 		display: flex;

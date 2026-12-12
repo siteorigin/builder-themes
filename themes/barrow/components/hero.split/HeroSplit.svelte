@@ -100,6 +100,8 @@
 		align-content: center;
 		background: var(--hero-ground);
 		color: var(--so-color-text);
+		/* A site whose campaigns stand in from the screen's edges: the band is cut to a panel on the page's ground. */
+		clip-path: inset(var(--so-space-campaign-inset, 0px) var(--so-space-campaign-inset, 0px) 0);
 	}
 	.hero:where(.hero--tone-muted) {
 		--hero-ground: var(--so-color-campaign, var(--so-color-surface-alt));
@@ -145,7 +147,7 @@
 		color: var(--so-color-accent);
 	}
 	.hero__heading {
-		max-width: 13ch;
+		max-width: var(--so-container-headline, 13ch);
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		line-height: var(--so-text-display-line-height);
@@ -217,7 +219,12 @@
 	/* The Products slot: what is placed there sits flush under the copy, on the panel's own ground. */
 	.hero__products {
 		--shelf-end: 0px;
+		--shelf-inset: 0px;
 		min-width: 0;
+	}
+	/* Facts in the products' place, such as what is in each, start on the copy's own edges. */
+	.hero__products:where(:has(> :global(.facts))) {
+		padding: 0 var(--so-container-gutter) var(--so-space-xl);
 	}
 	/* The wall opens with the copy: then the picture, then the products it belongs to. */
 	.hero__content:where(.hero--layout-wall *) {
@@ -230,6 +237,44 @@
 	.hero__products:where(.hero--layout-wall *) {
 		order: 1;
 		margin-block-start: calc(-1 * var(--so-space-md));
+	}
+
+	/* Over tall bays: the title runs across the band, and under it the products stand in their bays. The opening's own
+	   picture is what shows in their place while the shop has none to show. */
+	.hero__content:where(.hero--layout-bays *) {
+		padding-block: var(--so-space-xl) var(--so-space-sm);
+	}
+	.hero__heading:where(.hero--layout-bays *) {
+		max-width: none;
+	}
+	.hero__figure:where(.hero--layout-bays *) {
+		order: 0;
+		aspect-ratio: 5 / 4;
+	}
+	.hero__products:where(.hero--layout-bays *) {
+		order: 1;
+	}
+	.hero__figure:where(.hero--layout-bays .hero__inner:has(:global([data-shop-bays] li)) *) {
+		display: none;
+	}
+
+	@media (min-width: 768px) {
+		.hero__content:where(.hero--layout-bays *) {
+			flex-flow: row wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--so-space-sm) var(--so-space-xl);
+			/* A band cut in from the screen's top edge keeps its room over the title. */
+			padding-block: calc(var(--so-space-opening, var(--so-space-lg)) + var(--so-space-campaign-inset, 0px)) var(--so-space-opening, var(--so-space-lg));
+			padding-inline: var(--hero-edge);
+		}
+		:where(.hero__content:where(.hero--layout-bays *)) > :where(.hero__eyebrow, .hero__heading) {
+			flex: 0 0 100%;
+		}
+		.hero__actions:where(.hero--layout-bays *) {
+			width: auto;
+			margin: 0;
+		}
 	}
 
 	@media (min-width: 768px) {
@@ -298,7 +343,7 @@
 			pointer-events: none;
 		}
 		.hero__figure:where(.hero--layout-stage.hero--height-default:has(.hero__content) *)::after {
-			background: linear-gradient(var(--hero-fade), var(--hero-ground) 0%, color-mix(in srgb, var(--hero-ground) 70%, transparent) 18%, transparent 40%);
+			background: linear-gradient(var(--hero-fade), var(--hero-ground) 0%, color-mix(in srgb, var(--hero-ground) 80%, transparent) 20%, color-mix(in srgb, var(--hero-ground) 74%, transparent) 25%, transparent 44%);
 		}
 		.hero__figure:where(.hero--layout-stage:has(.hero__content) *):where(:dir(rtl))::after {
 			--hero-fade: to left;
@@ -322,7 +367,7 @@
 			font-size: calc(var(--so-text-h1-size) * 0.9);
 		}
 		.hero__figure:where(.hero--layout-stage.hero--height-default:has(.hero__content) *)::after {
-			background: linear-gradient(var(--hero-fade), var(--hero-ground) 0%, color-mix(in srgb, var(--hero-ground) 80%, transparent) 26%, transparent 54%);
+			background: linear-gradient(var(--hero-fade), var(--hero-ground) 0%, color-mix(in srgb, var(--hero-ground) 82%, transparent) 30%, color-mix(in srgb, var(--hero-ground) 74%, transparent) 36%, transparent 58%);
 		}
 	}
 
@@ -423,6 +468,29 @@
 			grid-column: 1 / -1;
 			margin-block: 0 var(--so-space-2xl);
 		}
+		.hero__inner:where(.hero--layout-bays *) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto auto;
+			align-items: start;
+			min-height: 0;
+		}
+		.hero__content:where(.hero--layout-bays *) {
+			grid-column: 1;
+			/* A band cut in from the screen's top edge keeps its room over the title. */
+			padding-block: calc(var(--so-space-opening, var(--so-space-lg)) + var(--so-space-campaign-inset, 0px)) var(--so-space-opening, var(--so-space-lg));
+			padding-inline: var(--hero-edge);
+		}
+		.hero__figure:where(.hero--layout-bays *) {
+			grid-row: 2;
+			grid-column: 1;
+			aspect-ratio: 21 / 9;
+			height: auto;
+		}
+		.hero__products:where(.hero--layout-bays *) {
+			grid-row: 3;
+			grid-column: 1;
+		}
+
 		/* On stage: the copy and the picture in the same cell. */
 		.hero__inner:where(.hero--layout-stage *):where(:not(:has(.hero__products > :global(*)))) {
 			grid-template-rows: minmax(0, 1fr);

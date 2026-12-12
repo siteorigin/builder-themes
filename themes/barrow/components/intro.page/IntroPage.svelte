@@ -3,7 +3,10 @@
 	 * Page introduction: the title of an inner page with an eyebrow and a line of copy, set against the start edge on a
 	 * soft band, shorter than a hero, with an optional breadcrumb above it that leads back up to Home.
 	 * On the campaign panel it continues the opening's ground on every page after Home; with a picture, the picture fills
-	 * the band's far side to the screen's edge, and stands under the copy on a phone.
+	 * the band's far side, or its near side, to the screen's edge, and stands under the copy on a phone.
+	 * Other layouts open a page another way: the title on the picture, over a panorama, or across the page at the size of
+	 * a shop sign; or in a column of its own that stays in view beside what the page is for (a product grid, a table, a
+	 * form, questions). What belongs to the title, such as the shop's categories, goes under it in a slot of its own.
 	 * The Listing size heads a category page: a smaller title and a shorter band, so the products start sooner and the
 	 * category links under it read as part of the same heading.
 	 */
@@ -21,7 +24,10 @@
 		image = { assetId: null, alt: '' },
 		variant_tone = 'campaign',
 		variant_size = 'page',
+		variant_layout = 'default',
 		showBreadcrumbs = false,
+		slot_under = undefined,
+		slot_beside = undefined,
 		so_text,
 		so_px = undefined,
 		so_eager = false,
@@ -43,7 +49,7 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--size-${variant_size}`, has(image) && 'intro--pictured', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--size-${variant_size}`, `intro--layout-${variant_layout}`, has(image) && 'intro--pictured', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', so_o?.container]}>
 		<div class={['intro__content', so_o?.content]}>
 			{#if steps.length}
@@ -68,12 +74,14 @@
 				<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+			{#if slot_under}<div class="intro__under">{@render slot_under()}</div>{/if}
 		</div>
 		{#if has(image)}
 			<figure class={['intro__figure', so_o?.figure]}>
 				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 58vw, 100vw" frame={so_px?.media} class={['intro__media', so_o?.media]} />
 			</figure>
 		{/if}
+		{#if slot_beside}<div class="intro__beside">{@render slot_beside()}</div>{/if}
 	</div>
 </section>
 
@@ -99,6 +107,10 @@
 	}
 
 	.intro__inner {
+		--intro-split: 5;
+		/* The copy's share of twelve, in whole columns of the site's grid. */
+		--intro-columns: max(2, var(--so-grid-columns));
+		--intro-span: round(max(1, min(var(--intro-columns) - 1, var(--intro-columns) * var(--intro-split) / 12)), 1);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -268,25 +280,235 @@
 		}
 	}
 	@media (min-width: 1024px) {
-		.intro:where(.intro--pictured) {
+		.intro:where(.intro--pictured:is(.intro--layout-default, .intro--layout-media-start)) {
+			/* The halves fill whatever height the band is given. */
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			align-content: stretch;
 			padding-block: 0;
 		}
-		.intro__inner:where(.intro--pictured *) {
+		.intro__inner:where(.intro--pictured:is(.intro--layout-default, .intro--layout-media-start) *) {
 			display: grid;
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: minmax(0, calc(100% * var(--intro-span) / var(--intro-columns))) minmax(0, 1fr);
 			align-items: center;
 			min-height: clamp(24rem, 34vw, 34rem);
 		}
-		.intro__content:where(.intro--pictured *) {
+		.intro__content:where(.intro--pictured:is(.intro--layout-default, .intro--layout-media-start) *) {
 			padding-block: var(--so-space-2xl);
 			padding-inline-end: var(--so-space-2xl);
 		}
-		.intro__figure {
+		.intro__figure:where(.intro--layout-default *, .intro--layout-media-start *) {
 			align-self: stretch;
 			margin-block: 0;
 			margin-inline: 0 calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
 			aspect-ratio: auto;
 			contain: size;
+		}
+	}
+
+	/* Picture first: stacked, it opens the band. */
+	@media (max-width: 1023.98px) {
+		.intro:where(.intro--pictured.intro--layout-media-start) {
+			padding-block: 0 clamp(1.75rem, 1.35rem + 2.4vw, 3rem);
+		}
+		.intro__inner:where(.intro--pictured.intro--layout-media-start *) {
+			display: flex;
+			flex-direction: column;
+		}
+		.intro__figure:where(.intro--layout-media-start *) {
+			order: -1;
+			margin-block: 0 var(--so-space-lg);
+		}
+	}
+	/* Picture first: from desktop the halves change places, the picture from the screen's near edge. */
+	@media (min-width: 1024px) {
+		.intro__inner:where(.intro--pictured.intro--layout-media-start *) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc(100% * var(--intro-span) / var(--intro-columns)));
+		}
+		.intro__content:where(.intro--pictured.intro--layout-media-start *) {
+			order: 1;
+			padding-inline: var(--so-container-gutter) 0;
+		}
+		.intro__figure:where(.intro--layout-media-start *) {
+			margin-inline: calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2)) 0;
+		}
+	}
+
+	/* The title on its picture: the picture fills the band, shaded from the copy's side in the dark sections' colour, so
+	   the words read on any picture; without one the band is dark. */
+	.intro:where(.intro--pictured, .intro--layout-wide:where(.intro--tone-campaign, .intro--tone-inverse)) {
+		/* A site whose campaigns stand in from the screen's edges: the band is cut to a panel on the page's ground. */
+		clip-path: inset(var(--so-space-campaign-inset, 0px) var(--so-space-campaign-inset, 0px) 0);
+	}
+	.intro:where(.intro--layout-cover) {
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		align-content: end;
+		min-height: clamp(19rem, 34vw, 30rem);
+		padding-block: var(--so-space-2xl) clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	/* With no picture there is nothing to leave room for: the dark band is the title's own height. */
+	.intro:where(.intro--layout-cover:not(.intro--pictured)) {
+		min-height: clamp(0rem, 21vw, 18rem);
+		padding-block-start: var(--so-space-xl);
+	}
+	.intro__figure:where(.intro--layout-cover *) {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		margin: 0;
+		aspect-ratio: auto;
+	}
+	.intro__figure:where(.intro--layout-cover *)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(to top, color-mix(in srgb, var(--so-color-inverse) 78%, transparent), transparent 62%),
+			linear-gradient(to right, color-mix(in srgb, var(--so-color-inverse) 82%, transparent), color-mix(in srgb, var(--so-color-inverse) 46%, transparent) 46%, transparent 78%);
+	}
+	.intro__figure:where(.intro--layout-cover *):where(:dir(rtl))::after {
+		background:
+			linear-gradient(to top, color-mix(in srgb, var(--so-color-inverse) 78%, transparent), transparent 62%),
+			linear-gradient(to left, color-mix(in srgb, var(--so-color-inverse) 82%, transparent), color-mix(in srgb, var(--so-color-inverse) 46%, transparent) 46%, transparent 78%);
+	}
+	/* Whatever the picture, the words keep a ground of their own: the dark sections' colour under them, fading out above
+	   and, on a wide screen, past their end. Over white it still leaves the text well past 4.5:1. */
+	.intro__content:where(.intro--layout-cover *) {
+		position: relative;
+	}
+	.intro__content:where(.intro--layout-cover.intro--pictured *)::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset: -4rem calc(-1 * var(--so-container-gutter)) -3rem;
+		background: linear-gradient(to top, color-mix(in srgb, var(--so-color-inverse) 84%, transparent), color-mix(in srgb, var(--so-color-inverse) 72%, transparent) calc(100% - 4.5rem), transparent);
+	}
+	@media (min-width: 1024px) {
+		.intro__content:where(.intro--layout-cover.intro--pictured *)::before {
+			mask-image: linear-gradient(to right, black 62%, transparent);
+		}
+		.intro__content:where(.intro--layout-cover.intro--pictured *):where(:dir(rtl))::before {
+			mask-image: linear-gradient(to left, black 62%, transparent);
+		}
+	}
+	:where(.intro--layout-cover) :is(.intro__eyebrow, .intro__lead, .intro__crumb-link, .intro__crumb-sep) {
+		color: var(--so-color-on-inverse);
+		opacity: 1;
+	}
+
+	/* Across the page: the title at the size of a shop's sign, its line of copy and its links sharing the row under it. */
+	:where(.intro--layout-wide) .intro__content {
+		max-width: none;
+	}
+	:where(.intro--layout-wide) .intro__heading {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
+		text-wrap: balance;
+	}
+	@media (min-width: 1024px) {
+		.intro__content:where(.intro--layout-wide *) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: end;
+			column-gap: var(--so-space-2xl);
+		}
+		:where(.intro--layout-wide) .intro__content > :where(:not(.intro__lead, .intro__under)) {
+			grid-column: 1 / -1;
+		}
+		:where(.intro--layout-wide) .intro__heading {
+			font-size: calc(var(--so-text-display-size) * var(--intro-sign, 1.7));
+			line-height: 0.96;
+		}
+	}
+
+	/* A panorama under the title: the title and its line of copy at the two ends of one row, the picture edge to edge. */
+	@media (min-width: 1024px) {
+		.intro__content:where(.intro--layout-panorama *) {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			align-items: end;
+			column-gap: var(--so-space-2xl);
+			max-width: none;
+		}
+		:where(.intro--layout-panorama) .intro__content > :where(:not(.intro__lead)) {
+			grid-column: 1;
+		}
+		.intro__lead:where(.intro--layout-panorama .intro__content > *) {
+			grid-column: 2;
+			margin-block: 0 0.3em;
+		}
+	}
+	@media (min-width: 1024px) {
+		.intro__figure:where(.intro--layout-panorama *, .intro--layout-wide *) {
+			margin-inline: calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
+			aspect-ratio: 21 / 8;
+		}
+	}
+
+	/* The title in a column of its own, in view while what the page is for runs past it. What is put there keeps its own
+	   ground when it has one; a plain section gives up its padding, since it stands in this one. */
+	.intro__under {
+		margin-block-start: var(--so-space-sm);
+	}
+	.intro__beside {
+		min-width: 0;
+		margin-block-start: var(--so-space-xl);
+	}
+	.intro__beside :global(> section:where([class*='--tone-default'], [class*='--tone-plain'])),
+	.intro__under :global(> section) {
+		padding: 0;
+		background: none;
+		color: inherit;
+	}
+	.intro__beside {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-2xl);
+	}
+	/* A table here pins its row headings on this band's ground, not its own. */
+	.intro__beside:where(.intro--tone-campaign *) :global(> section) {
+		--so-table-pin-fill: var(--so-color-campaign, var(--so-color-surface-alt));
+	}
+	.intro__beside:where(.intro--tone-campaign *) {
+		--so-color-muted: color-mix(in srgb, var(--so-color-text) 86%, var(--so-color-campaign, var(--so-color-surface-alt)));
+		--so-color-border: color-mix(in srgb, var(--so-color-text) 24%, transparent);
+	}
+	@media (min-width: 1024px) {
+		.intro__inner:where(.intro--layout-rail *) {
+			display: grid;
+			grid-template-columns: minmax(0, calc((100% + var(--so-space-2xl)) * var(--intro-span) / var(--intro-columns) - var(--so-space-2xl))) minmax(0, 1fr);
+			align-items: start;
+			column-gap: var(--so-space-2xl);
+		}
+		.intro__content:where(.intro--layout-rail *) {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-xl));
+		}
+		.intro__beside:where(.intro--layout-rail *) {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			margin-block-start: 0;
+		}
+		.intro__figure:where(.intro--layout-rail *) {
+			margin: var(--so-space-xl) 0 0;
+			aspect-ratio: 4 / 5;
+		}
+	}
+	@media print {
+		.intro__content:where(.intro--layout-rail *) {
+			position: static;
 		}
 	}
 </style>

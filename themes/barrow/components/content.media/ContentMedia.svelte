@@ -202,13 +202,13 @@
 	/* The picture sits flat on the page: no frame, no shadow, small corners. */
 	.media__frame {
 		min-width: 0;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 		background: var(--so-color-surface-alt);
 	}
 	:where(.media__frame) :global(.media__image) {
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 
 	/* From tablet the copy and the picture sit on the site's grid, a grid gutter between its columns, each across all of

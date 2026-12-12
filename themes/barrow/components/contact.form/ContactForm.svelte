@@ -46,6 +46,7 @@
 	import { has, isDate } from '../runtime/util.js';
 	import { visitorText } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
@@ -61,6 +62,8 @@
 		formName = 'contact',
 		fields,
 		submitLabel = '',
+		directLabel = '',
+		directLink = null,
 		successMessage = '',
 		errorMessage = '',
 		privacyNotice = [],
@@ -626,7 +629,10 @@
 				</div>
 				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
-				<div class="so-form__actions">{@render send()}</div>
+				<div class="so-form__actions">
+					{@render send()}
+					{#if has(directLabel)}<SoLink data-so-text={so_text?.('directLabel')} link={directLink} appearance={ready ? 'text' : 'primary'} class="so-form__direct">{directLabel}</SoLink>{/if}
+				</div>
 			</form>
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced. Empty, they take no room. -->
 			<div class="so-form__messages">
@@ -1145,8 +1151,15 @@
 		align-items: center;
 		justify-items: center;
 	}
+	/* The direct way to write leads while the form cannot send. */
+	:where(.so-form__actions) :global(.so-form__direct:where(.so-btn--primary)) {
+		order: -1;
+	}
 	/* A phone's send button spans the form, under the thumb. */
 	@media (max-width: 767.98px) {
+		:where(.so-form__actions) :global(.so-form__direct:where(.so-btn--primary)) {
+			width: 100%;
+		}
 		:where(.so-form__actions) .so-form__send {
 			width: 100%;
 		}

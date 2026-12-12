@@ -338,6 +338,9 @@
 				},
 				"light": {
 					"label": "Light"
+				},
+				"campaign": {
+					"label": "Campaign panel"
 				}
 			}
 		},

@@ -5,7 +5,8 @@
 	 * As a Store board, the categories are the shop's own signs: each name at headline size across the page, what is in
 	 * it beside it and its picture at the line's end.
 	 * As Category links, it is the row of categories under a collection's title: each name a link, the collection the
-	 * page shows marked as the current page, so a shopper moves to the next category without the menu.
+	 * page shows marked as the current page, so a shopper moves to the next category without the menu. As a Category list,
+	 * the same links stand one to a ruled line, for a narrow column.
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
@@ -60,7 +61,7 @@
 			</div>
 		{/if}
 		<ShopNote status={list.status} empty={!collections_.length} sampled={list.unreached} retry={list.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-		{#if collections_.length && variant_layout === 'links'}
+		{#if collections_.length && (variant_layout === 'links' || variant_layout === 'list')}
 			<nav aria-labelledby={has(heading) ? `${uid}-heading` : undefined} aria-label={has(heading) ? undefined : has(navLabel) ? navLabel : 'Shop categories'}>
 				<ul role="list" class={['collection-grid__links', so_o?.grid]}>
 					{#each collections_ as item (item.id)}
@@ -106,6 +107,12 @@
 	}
 	.collection-grid:where(.collection-grid--tone-campaign) {
 		background: var(--so-color-campaign, var(--so-color-surface-alt));
+	}
+	/* None of its own: it stands on what it is placed in, such as a page's title. */
+	.collection-grid:where(.collection-grid--tone-plain) {
+		padding: 0;
+		background: none;
+		color: inherit;
 	}
 	.collection-grid:where(.collection-grid--tone-inverse) {
 		background: var(--so-color-inverse);
@@ -446,6 +453,18 @@
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
 	}
+	/* On a narrow phone a long name in capitals still fits its line. */
+	@media (max-width: 479.98px) {
+		.collection-grid__card:where(.collection-grid--layout-board *) {
+			gap: var(--so-space-md);
+		}
+		.collection-grid__image:where(.collection-grid--layout-board *) {
+			width: 64px;
+		}
+		.collection-grid__title:where(.collection-grid--layout-board *) {
+			font-size: calc(var(--so-text-h1-size) * 0.84);
+		}
+	}
 	.collection-grid__arrow:where(.collection-grid--layout-board *) {
 		display: none;
 	}
@@ -535,5 +554,27 @@
 	}
 	:where(.collection-grid--tone-inverse) .collection-grid__link {
 		color: var(--so-color-on-inverse);
+	}
+	:where(.collection-grid--tone-plain) .collection-grid__link {
+		color: color-mix(in srgb, currentColor 88%, transparent);
+	}
+	:where(.collection-grid--tone-plain) .collection-grid__link:where([aria-current='page']) {
+		color: inherit;
+	}
+
+	/* Category list: one to a line, each a whole row, the current one in full ink with its mark at the line's start. */
+	.collection-grid__links:where(.collection-grid--layout-list *) {
+		flex-direction: column;
+		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	}
+	.collection-grid__link-item:where(.collection-grid--layout-list *) {
+		border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	}
+	.collection-grid__link:where(.collection-grid--layout-list *) {
+		flex: 1;
+		min-height: 48px;
+	}
+	.collection-grid:where(.collection-grid--tone-plain) {
+		padding: 0;
 	}
 </style>

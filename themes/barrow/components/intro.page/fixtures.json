@@ -15,5 +15,93 @@
 		"variants": {
 			"size": "listing"
 		}
+	},
+	"media-start": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-story",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"cover": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-story",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "cover"
+		}
+	},
+	"panorama": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-story",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "panorama"
+		}
+	},
+	"rail": {
+		"props": {},
+		"variants": {
+			"layout": "rail"
+		},
+		"slots": {
+			"under": [
+				{
+					"component": "shop.collection-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "list",
+						"tone": "plain"
+					}
+				}
+			],
+			"beside": [
+				{
+					"component": "shop.product-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "two-columns",
+						"tone": "plain"
+					}
+				}
+			]
+		}
+	},
+	"wide": {
+		"props": {},
+		"variants": {
+			"layout": "wide"
+		},
+		"slots": {
+			"under": [
+				{
+					"component": "shop.collection-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "links",
+						"tone": "plain"
+					}
+				}
+			]
+		}
 	}
 }

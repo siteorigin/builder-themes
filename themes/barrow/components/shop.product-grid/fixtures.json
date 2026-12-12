@@ -40,5 +40,15 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"bays": {
+		"props": {
+			"heading": "",
+			"source": "manual",
+			"pageSize": 3
+		},
+		"variants": {
+			"layout": "bays"
+		}
 	}
 }

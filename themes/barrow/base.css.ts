@@ -57,7 +57,7 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
  */
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 const SAME_TONE = ['default', 'muted', 'campaign', 'inverse', 'brand']
-  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}, [class*='hero--layout-']) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}, [class*='hero--layout-'], [class*='intro--pictured']) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
 
 /**
@@ -482,7 +482,8 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
  */
 const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 .shop-card.shop-card.shop-card { position: relative; gap: var(--so-space-xs); }
-.shop-card__body.shop-card__body.shop-card__body { flex: 1 1 auto; gap: var(--so-space-2xs); }
+.shop-card__body.shop-card__body.shop-card__body { flex: 1 1 auto; gap: var(--so-space-2xs); padding-inline: var(--so-space-product-inset, 0px); padding-block-end: var(--so-space-product-inset, 0px); }
+.shop-card.shop-card.shop-card { background: var(--so-color-product-card, transparent); }
 /* In a row of cards the prices share a line: a card fills its grid cell and its title takes the room a longer
    neighbour's needs, so a name that wraps never pushes its price below the others. */
 .shop-card.shop-card.shop-card:where(li > .shop-card) { height: 100%; }
@@ -511,8 +512,8 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
    and the card follows them (column-gap normal takes the grid's gap), its picture one column wide and its name and
    price across the rest, so it reads as found rather than as the start of an empty grid. Without a picture the card
    spans the row as a ruled row. */
-.shop-card.shop-card.shop-card:where(:is(li.product-grid__item:not(.product-grid--layout-shelf *, .product-grid--layout-tag *), .shop-search__grid > li):only-child > *) { grid-column: 1 / -1; }
-.shop-card.shop-card.shop-card:where(:is(li.product-grid__item:not(.product-grid--layout-shelf *, .product-grid--layout-tag *), .shop-search__grid > li):only-child > *):has(img.shop-card__image) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: normal; align-items: center; }
+.shop-card.shop-card.shop-card:where(:is(li.product-grid__item:not(.product-grid--layout-shelf *, .product-grid--layout-tag *, .product-grid--layout-wall *, .product-grid--layout-bays *), .shop-search__grid > li):only-child > *) { grid-column: 1 / -1; }
+.shop-card.shop-card.shop-card:where(:is(li.product-grid__item:not(.product-grid--layout-shelf *, .product-grid--layout-tag *, .product-grid--layout-wall *, .product-grid--layout-bays *), .shop-search__grid > li):only-child > *):has(img.shop-card__image) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: normal; align-items: center; }
 @media (max-width: 767.98px) {
   .shop-card.shop-card.shop-card:where(.product-grid__item--alone-2 > *) { grid-column: 1 / -1; }
   .shop-card.shop-card.shop-card:where(.product-grid__item--alone-2 > *):has(img.shop-card__image) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: normal; align-items: center; }
@@ -529,18 +530,18 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 .shop-card__vendor.shop-card__vendor.shop-card__vendor { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-size: var(--so-text-small-size); }
 .shop-card__status.shop-card__status.shop-card__status { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-size: var(--so-text-small-size); }
 /* A card's price a step above its name, in the theme's price style. */
-.shop-card .shop-price { font-family: var(--so-text-price-family, inherit); font-size: var(--so-text-price-size, var(--so-text-body-size)); line-height: var(--so-text-price-line-height, 1.3); font-weight: var(--so-text-price-weight, 600); letter-spacing: var(--so-text-price-tracking, normal); }
+.shop-card .shop-price { color: var(--so-color-price, inherit); font-family: var(--so-text-price-family, inherit); font-size: var(--so-text-price-size, var(--so-text-body-size)); line-height: var(--so-text-price-line-height, 1.3); font-weight: var(--so-text-price-weight, 600); letter-spacing: var(--so-text-price-tracking, normal); }
 /* Prices line up figure under figure wherever they are drawn: in a grid, on a product page, in the cart. */
 .shop-price.shop-price.shop-price { font-variant-numeric: tabular-nums; }
-.shop-card .shop-price__now { font-weight: 600; }
+.shop-price__now.shop-price__now.shop-price__now { font-weight: var(--so-text-price-weight, 600); }
 .shop-price__was.shop-price__was.shop-price__was { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
 /* On a dark or brand ground the secondary ink is the ground's own, so the former price steps down from the current one. */
 :where(${ends('--tone-inverse')}, ${ends('--tone-brand')}) .shop-price__was.shop-price__was.shop-price__was { color: color-mix(in srgb, currentColor 70%, transparent); }
 /* On a shelf the cards touch: the words are inset from each picture's edge, and the picture keeps square corners. */
-.shop-card.shop-card.shop-card:where(.product-grid--layout-shelf *) { gap: 0; }
-.shop-card__body.shop-card__body.shop-card__body:where(.product-grid--layout-shelf *) { gap: 1px; padding-block: var(--so-space-sm); padding-inline: var(--shop-card-inset, var(--so-space-md)) var(--so-space-xs); }
-.shop-card__image.shop-card__image.shop-card__image:where(.product-grid--layout-shelf *) { border-radius: 0; aspect-ratio: var(--shelf-picture, 4 / 5); }
-.shop-card:has(.shop-card__link:focus-visible):where(.product-grid--layout-shelf *) .shop-card__image { outline-offset: -4px; }
+.shop-card.shop-card.shop-card:where(.product-grid--layout-shelf *, .product-grid--layout-wall *, .product-grid--layout-bays *) { gap: 0; }
+.shop-card__body.shop-card__body.shop-card__body:where(.product-grid--layout-shelf *, .product-grid--layout-wall *, .product-grid--layout-bays *) { gap: 1px; padding-block: var(--so-space-sm); padding-inline: var(--shop-card-inset, var(--so-space-md)) var(--so-space-xs); }
+.shop-card__image.shop-card__image.shop-card__image:where(.product-grid--layout-shelf *, .product-grid--layout-wall *, .product-grid--layout-bays *) { border-radius: 0; aspect-ratio: var(--shelf-picture, 4 / 5); height: var(--shelf-picture-height, auto); }
+.shop-card:has(.shop-card__link:focus-visible):where(.product-grid--layout-shelf *, .product-grid--layout-wall *, .product-grid--layout-bays *) .shop-card__image { outline-offset: -4px; }
 /* Three side by side on a phone are narrow: their names take the small text size. */
 @media (max-width: 767.98px) { .shop-card__link.shop-card__link.shop-card__link:where(.product-grid--layout-shelf ul:has(> li:nth-child(3):last-child) *) { font-size: var(--so-text-small-size); letter-spacing: -0.02em; } }
 /* On the picture: the words straight on the panel, in its own ink. */

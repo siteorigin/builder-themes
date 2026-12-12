@@ -2,7 +2,7 @@
 	"componentId": "shop.product-grid",
 	"contractVersion": 1,
 	"name": "Product grid",
-	"description": "Products from your Shopify store as cards: a collection, or ones you choose. Visitors can show more, and sort and filter a collection with the Collection filters block. On a collection’s own page it shows that collection. A link beside the heading can lead to the rest of the shop, and as a preview it shows one page in whole rows. As a Shelf it runs one continuous row of products edge to edge, for right under an opening or inside one; On the picture, one or two products priced inside an opening that shows them.",
+	"description": "Products from your Shopify store as cards: a collection, or ones you choose. Visitors can show more, and sort and filter a collection with the Collection filters block. On a collection’s own page it shows that collection. A link beside the heading can lead to the rest of the shop, and as a preview it shows one page in whole rows. As a Shelf it runs one continuous row of products edge to edge, for right under an opening or inside one; On the picture, one or two products priced inside an opening that shows them. As a Wall the whole catalogue runs edge to edge in rows.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -121,6 +121,23 @@
 			"min": 1,
 			"max": 48,
 			"group": "Products"
+		},
+		"picture": {
+			"type": "image",
+			"label": "Campaign picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Campaign picture",
+			"description": "In Tall bays: a picture of one product in its setting, shown in its wide bay instead of the store's own."
+		},
+		"pictureProduct": {
+			"type": "string",
+			"label": "Product it shows",
+			"default": "",
+			"group": "Campaign picture",
+			"description": "The last part of that product's address, such as oak-stool. The picture shows only while that product stands in a wide bay, so it is never sold under another's name."
 		},
 		"fullRows": {
 			"type": "boolean",
@@ -328,6 +345,13 @@
 				"background"
 			]
 		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Campaign picture",
+			"styleControls": [
+				"objectPosition"
+			]
+		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
 			"label": "Product title",
@@ -453,6 +477,12 @@
 				},
 				"tag": {
 					"label": "On the picture"
+				},
+				"wall": {
+					"label": "Wall"
+				},
+				"bays": {
+					"label": "Tall bays"
 				}
 			}
 		}

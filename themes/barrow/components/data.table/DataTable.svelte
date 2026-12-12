@@ -167,6 +167,10 @@
 	}
 	/* Five columns or more is a comparison read across the page, not a reference sheet: it takes the section's content
 	   width before it scrolls, and its heading keeps its own reading measure. */
+	/* A word is never cut to fit its column: the columns share the width by their longest words. */
+	.so-table__region :global(:is(th, td)) {
+		overflow-wrap: break-word;
+	}
 	.so-table__inner:where(:has(:global(.so-table__column-head:nth-child(5)))) {
 		grid-template-columns: minmax(0, 1fr);
 	}

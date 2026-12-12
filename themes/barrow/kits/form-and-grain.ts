@@ -22,26 +22,31 @@ import {
   NO_LINK,
   SHOP_LINK,
   collectionKitPage,
-  collectionRoute,
-  contactPage,
-  deliveryPage,
-  muted,
+  railListing,
+  messageForm,
+  email,
   para,
+  DELIVERY_COST,
+  collectionRoute,
+  muted,
   productBody,
   sampleProductPages,
   productRoute,
   searchKitPage,
   signupBand,
-  priceTag,
-  campaign,
-  shopPage,
+  bays,
   shopFooter,
   shopHeader,
   table
 } from './shared';
+import type { ProductLook } from './shared';
 
 const img = (id: string, alt: string) => ({ assetId: sampleRef(id), alt });
 const GUIDES = '@collection:guides';
+const ROOM = sampleImage('form-room', 'The wide, low oak coffee table with a stoneware vase on it, and the oak floor lamp beside it');
+
+/** Its product pages: how wide the gallery stands, and how the other categories are offered. */
+const LOOK: ProductLook = { gallery: 7, browse: { tone: 'muted' } };
 
 export const FORM_AND_GRAIN_SHOP = {
   collections: [
@@ -51,17 +56,19 @@ export const FORM_AND_GRAIN_SHOP = {
   ],
   products: [
     { handle: 'oak-stool', title: 'Oak stool', vendor: 'Form & Grain', price: '180.00', description: 'A round stool with turned legs, for a hallway, a bathroom or a spare seat at the table.', images: [img('form-stool', 'A round oak stool with turned legs')], options: [{ name: 'Finish', values: ['Natural oak', 'Smoked oak'] }] },
+    { handle: 'tall-shelving', title: 'Tall shelving unit', vendor: 'Form & Grain', price: '520.00', description: 'A narrow, tall oak shelving unit for books and ceramics. It takes up very little floor.', images: [img('form-shelf', 'A tall narrow oak shelving unit holding a few ceramics')] },
+    { handle: 'floor-lamp', title: 'Floor lamp', vendor: 'Form & Grain', price: '260.00', description: 'A slim oak stem with a linen shade that gives a soft, even light.', images: [img('form-lamp', 'A tall slim oak and linen floor lamp')], options: [{ name: 'Shade', values: ['Oat linen', 'Chalk linen'] }] },
     { handle: 'stoneware-vase', title: 'Stoneware vase', vendor: 'Form & Grain', price: '72.00', description: 'A tall, hand-thrown vase with a matt speckled glaze. Watertight, but made for stems and branches.', images: [img('form-vase', 'A tall matt stoneware vase with a speckled pale glaze')] },
     { handle: 'oak-coffee-table', title: 'Oak coffee table', vendor: 'Form & Grain', price: '640.00', description: 'A low, wide coffee table in solid oak with deep square legs and a hand-finished top.\n\nSolid oak, oiled by hand. Expect the grain and small knots to vary from table to table.', images: [img('form-table', 'A wide low oak coffee table, seen at an angle'), img('form-material', 'Oak grain beside a stoneware glaze and linen weave')], options: [{ name: 'Finish', values: ['Natural oak', 'Smoked oak'] }] },
-    { handle: 'floor-lamp', title: 'Floor lamp', vendor: 'Form & Grain', price: '260.00', description: 'A slim oak stem with a linen shade that gives a soft, even light.', images: [img('form-lamp', 'A tall slim oak and linen floor lamp')], options: [{ name: 'Shade', values: ['Oat linen', 'Chalk linen'] }] },
-    { handle: 'linen-cushion', title: 'Linen cushion', vendor: 'Form & Grain', price: '48.00', description: 'A square washed-linen cushion cover with a feather insert.', images: [img('form-cushion', 'A square linen cushion in sage green')], options: [{ name: 'Colour', values: ['Sage', 'Chalk', 'Clay'] }] },
+    { handle: 'linen-cushion', title: 'Linen cushion', vendor: 'Form & Grain', price: '48.00', description: 'Washed linen over a feather insert, with a hidden zip so the cover comes off to wash.', images: [img('form-cushion', 'A square linen cushion in sage green')], options: [{ name: 'Colour', values: ['Sage', 'Chalk', 'Clay'] }] },
     { handle: 'round-mirror', title: 'Round mirror', vendor: 'Form & Grain', price: '190.00', description: 'A round mirror in a slim oak frame, made to lean or to hang.', images: [img('form-mirror', 'A round mirror with a slim oak frame leaning on a wall')], options: [{ name: 'Diameter', values: ['60 cm', '80 cm'] }] },
     { handle: 'serving-bowl', title: 'Serving bowl', vendor: 'Form & Grain', price: '58.00', description: 'A wide, shallow stoneware bowl for salads, fruit or a table centre.', images: [img('form-bowl', 'A wide shallow stoneware serving bowl')] },
     { handle: 'wool-throw', title: 'Wool throw', vendor: 'Form & Grain', price: '110.00', description: 'A heavy woven wool throw for the sofa or the foot of a bed.', images: [img('form-throw', 'An oat wool throw folded in a stack')], options: [{ name: 'Colour', values: ['Oat', 'Stone', 'Moss'] }] },
-    { handle: 'oak-tray', title: 'Oak tray', vendor: 'Form & Grain', price: '64.00', description: 'A rectangular oak tray with a brass handle detail, for breakfast or for tidying a table.', images: [img('form-tray', 'A rectangular oak serving tray with a brass handle detail')] },
-    { handle: 'tall-shelving', title: 'Tall shelving unit', vendor: 'Form & Grain', price: '520.00', description: 'A narrow, tall oak shelving unit for books and ceramics. It takes up very little floor.', available: false, images: [img('form-shelf', 'A tall narrow oak shelving unit holding a few ceramics')] }
+    { handle: 'oak-tray', title: 'Oak tray', vendor: 'Form & Grain', price: '64.00', description: 'A rectangular oak tray with a brass handle detail, for breakfast or for tidying a table.', available: false, images: [img('form-tray', 'A rectangular oak serving tray with a brass handle detail')] }
   ]
 };
+
+const STOOL_ROOM = sampleImage('form-hero', 'A turned oak stool with a tall speckled stoneware vase on it, in front of a burnt-orange panel on a pale wall');
 
 export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
   {
@@ -75,18 +82,18 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
     shopSamples: FORM_AND_GRAIN_SHOP,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Furniture, ceramics and textiles for the home, from {siteName}.' }, (b) => [
-        // One piece, in a composed room, filling the first screen, with its own price on a tag.
+        // The title across the page, then three pieces in bays as tall as the screen allows, each with its name and price. The wide
+        // bay shows the stool in a room.
         b.place('hero.split', {
           eyebrow: '',
-          heading: 'One good stool changes a room',
-          lead: 'Solid oak with turned legs, for a hallway, a bathroom or a spare seat at the table.',
+          heading: 'Furniture with good posture',
+          lead: 'Solid oak shelving, lamps and stools, drawn to stand in a room with space around them.',
           primaryLabel: 'Shop furniture',
           primaryLink: collectionRoute('furniture'),
           secondaryLabel: '',
           secondaryLink: NO_LINK,
-          image: sampleImage('form-hero', 'A turned oak stool with a tall speckled stoneware vase on it, in front of a burnt-orange panel on a pale wall')
-        }, { variant: { tone: 'muted', layout: 'stage', height: 'screen' }, overrides: { figure: { phone: { aspectRatio: '5/4' } }, media: { base: { objectPosition: '50% 100%' }, phone: { objectPosition: '86% 50%' } } }, slots: { products: [priceTag(b, 2)] } }),
-        b.place('shop.product-grid', { heading: 'Pieces for every room', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, source: 'manual', pageSize: 6, showBadge: true }, { variant: { layout: 'three-columns' } }),
+          image: STOOL_ROOM
+        }, { variant: { tone: 'muted', layout: 'bays' }, slots: { products: [bays(b, { image: STOOL_ROOM, product: 'oak-stool', position: '92% 50%' })] } }),
         // A reference to plan a room with: the sizes and materials a homeware shop is asked about, each row a route to
         // the piece or category it describes, first on a phone, with the materials photograph beside it.
         b.place('layout.split', {}, {
@@ -121,13 +128,15 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
             ]
           }
         }),
-        b.place('blog.posts', { collection: GUIDES, eyebrow: 'Guides', heading: 'Choosing well', lead: 'Short guides to sizing, finishes and care.', count: 3, showDate: false, showAuthor: false }, { variant: { layout: 'grid' } }),
+        // The way into the rest of the shop: the rooms the pieces stand in, then every category.
+        b.place('content.media', { eyebrow: '', heading: 'Start from the table', body: ['Its height sets the sofa, the lamp and what goes on the shelf. See three rooms put together from the same ten pieces.'], points: [], image: ROOM, actionLabel: 'See the rooms', actionLink: pageLink('rooms'), linkLabel: '' }, { variant: { layout: 'media-end' } }),
+        b.place('shop.product-grid', { heading: 'From the workshop', lead: '', linkLabel: 'All ten pieces', link: SHOP_LINK, source: 'manual', pageSize: 8, showBadge: true }, { variant: { layout: 'default', tone: 'muted' } }),
         signupBand(b, { heading: 'Notes from the workshop', lead: 'A short email when something new is made. Nothing else.' })
       ]),
-      kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every category at {siteName}.' }, (b) => shopPage(b, { lead: 'Furniture, decor and textiles.' })),
-      collectionKitPage('furniture', 'Furniture', 'Tables, stools, shelving and lamps in solid oak, with the dimensions on every page.', 'Furniture from {siteName}.'),
-      collectionKitPage('decor', 'Decor', 'Stoneware, mirrors and trays: the pieces that finish a shelf or a table.', 'Decor from {siteName}.'),
-      collectionKitPage('textiles', 'Textiles', 'Wool and linen for sofas and beds, in colours that sit quietly with oak.', 'Textiles from {siteName}.'),
+      kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every category at {siteName}.' }, (b) => railListing(b, { title: 'Everything', lead: 'Furniture, ceramics and textiles. Dimensions are on every page.', all: true })),
+      collectionKitPage('furniture', 'Furniture', 'Furniture from {siteName}.', (b) => railListing(b, { title: 'Furniture', lead: 'Tables, stools, shelving and lamps in solid oak, with the dimensions on every page.' })),
+      collectionKitPage('decor', 'Decor', 'Decor from {siteName}.', (b) => railListing(b, { title: 'Decor', lead: 'Stoneware, mirrors and trays: the pieces that finish a shelf or a table.' })),
+      collectionKitPage('textiles', 'Textiles', 'Textiles from {siteName}.', (b) => railListing(b, { title: 'Textiles', lead: 'Wool and linen for sofas and beds, in colours that sit quietly with oak.' })),
       kitPage({ key: 'product-oak-coffee-table', title: 'Oak coffee table', route: '/products/oak-coffee-table/', description: 'The oak coffee table from {siteName}.', inMenu: false }, (b) =>
         productBody(b, {
           category: { title: 'Furniture', handle: 'furniture' },
@@ -140,7 +149,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
             { label: 'Care', value: 'Looking after oiled oak', link: pageLink('materials-and-care') }
           ],
           care: 'Wipe with a damp cloth and dry it. Re-oil once a year to keep the grain protected; see Materials and care.',
-          moreHeading: 'Keep browsing'
+          moreHeading: 'Keep browsing',
+          look: LOOK
         })
       ),
       kitPage({ key: 'product-tall-shelving', title: 'Tall shelving unit', route: '/products/tall-shelving/', description: 'The tall shelving unit from {siteName}.', inMenu: false }, (b) =>
@@ -154,66 +164,86 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
             { label: 'Fixing', value: 'Comes with a wall fixing for safety' }
           ],
           care: 'Dust with a dry cloth. Keep heavier books on the lower shelves.',
-          moreHeading: 'Keep browsing'
+          moreHeading: 'Keep browsing',
+          look: LOOK
         })
       ),
       kitPage({ key: 'rooms', title: 'Rooms', route: '/rooms/', description: 'The pieces from {siteName} in use.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Inspiration', heading: 'Rooms', lead: 'How the pieces sit together, and what to start with in each room.' }, campaign),
+        b.place('intro.page', { eyebrow: '', heading: 'A room starts low', lead: 'Choose the table first. The lamp, the throw and everything on the shelf follow from it.', image: ROOM }, { variant: { layout: 'panorama' }, overrides: { media: { base: { objectPosition: '50% 62%' } } } }),
         b.place('features.alternating', {
           eyebrow: '',
           heading: '',
           lead: '',
           items: [
-            { eyebrow: 'Living room', title: 'Start with a low table', text: 'A coffee table sets the proportions of the room. Choose it first, then add a lamp for the evenings and a throw for the sofa.', image: sampleImage('form-room', 'The wide, low oak coffee table with a stoneware vase on it, and the oak floor lamp beside it'), side: 'end', linkLabel: 'See the coffee table', link: productRoute('oak-coffee-table') },
-            { eyebrow: 'Hallway and bedroom', title: 'Small pieces that earn their place', text: 'A stool, a vase and a round mirror give a hall or a bedroom somewhere to put things down and a place to look up.', image: sampleImage('form-hero', 'A turned oak stool with a tall speckled stoneware vase on it'), side: 'start', linkLabel: 'See the oak stool', link: productRoute('oak-stool') }
+            { eyebrow: 'Bedroom', title: 'Something to sit on, something to fold', text: 'A bench or a stool at the foot of the bed, a heavy throw on it and one cushion in a colour. That is the whole room.', image: sampleImage('form-bedroom', 'An oat wool throw and a sage linen cushion on a low oak bench at the foot of a bed'), side: 'end', linkLabel: 'See the textiles', link: collectionRoute('textiles') },
+            { eyebrow: 'Hallway', title: 'Small pieces that earn their place', text: 'A stool, a vase and a round mirror give a hall somewhere to put things down and a place to look up.', image: sampleImage('form-hero', 'A turned oak stool with a tall speckled stoneware vase on it'), side: 'start', linkLabel: 'See the oak stool', link: productRoute('oak-stool') }
           ]
         }),
-        b.place('cta.banner', { eyebrow: 'Dimensions', heading: 'Plan it with the sizes in front of you', lead: 'Every product lists its dimensions. Measure the space, then choose.', primaryLabel: 'Shop furniture', primaryLink: collectionRoute('furniture'), secondaryLabel: '' }, muted)
+        b.place('shop.product-grid', { heading: 'The pieces in these rooms', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, source: 'manual', pageSize: 6, showBadge: true }, { variant: { layout: 'three-columns', tone: 'muted' } })
       ]),
+      // Three materials, each with its picture, then one sheet of how to look after them.
       kitPage({ key: 'materials-and-care', title: 'Materials and care', route: '/materials-and-care/', description: 'Materials and care at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Help', heading: 'Materials and care', lead: 'What each piece is made from, and how to keep it looking right.', image: sampleImage('form-material', 'Oak grain, a speckled stoneware tile and a linen weave swatch arranged together on a pale surface') }, campaign),
-        b.place('data.table', {
+        b.place('intro.page', { eyebrow: '', heading: 'Oak, stoneware, linen and wool', lead: 'What each piece is made from, and how to keep it looking right.' }, { variant: { layout: 'rail', tone: 'campaign' }, slots: { beside: [b.place('data.table', {
           eyebrow: '',
-          heading: 'What we use',
+          heading: '',
           lead: '',
           caption: 'Materials, finishes and their care',
           table: table(['Material', 'Finish', 'Care'], [['Solid oak', 'Natural or smoked, hand-oiled', 'Wipe damp, dry; re-oil once a year'], ['Stoneware', 'Matt speckled glaze', 'Hand wash, or dishwasher for tableware'], ['Linen', 'Stone-washed', 'Machine wash cool; dry flat or tumble low'], ['Wool', 'Heavy woven', 'Spot clean; dry clean when needed']]),
           rowHeaders: true
-        }),
-        b.place('content.media', {
-          eyebrow: 'Oak',
-          heading: 'Looking after oiled oak',
-          body: ['Oiled oak darkens gently with light and shows marks, which is part of its character. Wipe up spills at once and use a coaster for hot or wet things.', 'Once a year, rub a thin coat of hard-wax oil along the grain with a soft cloth, leave it for twenty minutes, then wipe off the excess.'],
-          points: [{ text: 'Use a coaster under hot cups' }, { text: 'Wipe up spills, then dry' }, { text: 'Re-oil along the grain once a year' }],
-          image: sampleImage('form-story', 'A woodworking bench with oak boards, a hand plane and shavings'),
-          actionLabel: 'Shop oak furniture',
-          actionLink: collectionRoute('furniture'),
-          linkLabel: ''
-        }, { variant: { tone: 'muted', layout: 'media-end' } })
-      ]),
-      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The workshop behind {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About', heading: 'A small workshop for the home', lead: '{siteName} designs furniture and decor in a few honest materials, and makes them to last.', image: sampleImage('form-story', 'A woodworking bench with oak boards, a hand plane and shavings') }, campaign),
-        b.place('content.media', {
-          eyebrow: 'The workshop',
-          heading: 'Fewer things, made properly',
-          body: ['We design for the way rooms are used: how high a table should be, how deep a shelf needs to be, where the light falls.', 'Each piece is drawn, built and finished by a small team, and we keep the range short enough that we can stand behind all of it.'],
-          points: [{ text: 'Designed for real rooms' }, { text: 'Built in solid timber and stoneware' }, { text: 'Repairable and refinishable' }],
-          image: sampleImage('form-material', 'Oak grain, a speckled stoneware tile and a linen weave swatch arranged together on a pale surface'),
-          actionLabel: 'See the pieces',
-          actionLink: SHOP_LINK,
-          linkLabel: ''
-        }, { variant: { layout: 'media-end' } })
-      ]),
-      kitPage({ key: 'delivery-and-returns', title: 'Delivery and returns', route: '/delivery-and-returns/', description: 'How delivery and returns work at {siteName}.' }, (b) =>
-        deliveryPage(b, {
-          intro: 'How large and small orders arrive, and how to send something back.',
+        })] } }),
+        b.place('features.alternating', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
           items: [
-            { question: 'How do larger pieces arrive?', answer: 'Larger pieces have their own delivery options, including any room-of-choice or assembly service we offer, shown at checkout with their cost once you enter your address.' },
-            { question: 'Can I return furniture?', answer: 'Yes: email us with your order number. Our returns policy, shown at checkout, gives the window and any conditions for furniture.' },
-            { question: 'What if something arrives damaged?', answer: 'Photograph the packaging and the damage and email us, and we will reply with what to do next.' }
+            { eyebrow: 'Oak', title: 'Re-oil along the grain, once a year', text: 'Oiled oak darkens gently with light and shows marks, which is part of its character. Wipe up spills at once. Once a year, rub in a thin coat of hard-wax oil, leave it for twenty minutes and wipe off what is left.', image: sampleImage('form-story', 'A woodworking bench with oak boards, a hand plane and shavings'), side: 'start', linkLabel: 'Shop oak furniture', link: collectionRoute('furniture') },
+            { eyebrow: 'Stoneware and linen', title: 'Made to be used and washed', text: 'A matt glaze shows its speckle better with age, and linen softens every time. Wash both gently, and stand stoneware on a mat on oiled wood.', image: sampleImage('form-material', 'Oak grain, a speckled stoneware tile and a linen weave swatch arranged together on a pale surface'), side: 'end', linkLabel: 'Shop decor', link: collectionRoute('decor') }
           ]
         })
-      ),
+      ]),
+      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The workshop behind {siteName}.' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: 'Fewer things, made properly', lead: '{siteName} is a workshop. We design furniture and decor in a few honest materials, and make them to last.', image: sampleImage('form-story', 'A woodworking bench with oak boards, a hand plane and shavings') }, { variant: { layout: 'wide', tone: 'default' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Drawn for the way rooms are used',
+          body: ['How high a table should be, how deep a shelf needs to be, where the light falls: every piece starts with those three questions.', 'Each one is drawn, built and finished by the same few people, and we keep the range short enough that we can stand behind all of it.']
+        }),
+        // The workshop's argument in one object: the piece it is known for, with its price.
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'Start with the stool',
+          headingLevel: 'h2',
+          lead: 'Turned legs, a solid seat, and a height that suits a table or a hallway.',
+          primaryLabel: 'See the oak stool',
+          primaryLink: productRoute('oak-stool'),
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          image: sampleImage('form-hero', 'A turned oak stool with a tall speckled stoneware vase on it, in front of a burnt-orange panel on a pale wall')
+        }, { variant: { tone: 'muted', layout: 'media-start', height: 'story' }, overrides: { media: { base: { objectPosition: '80% 50%' } }, container: { base: { 'var:copyShare': 4 } } } })
+      ]),
+      // Two kinds of parcel, so the page answers for each.
+      kitPage({ key: 'delivery-and-returns', title: 'Delivery and returns', route: '/delivery-and-returns/', description: 'How delivery and returns work at {siteName}.' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: 'Delivery and returns', lead: 'A bowl comes by parcel. A table needs two people and a clear hallway.' }, { variant: { layout: 'panorama' }, overrides: { root: { base: { paddingBlock: { token: 'space.3xl' } }, phone: { paddingBlock: { token: 'space.2xl' } } } } }),
+        b.place('features.grid', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          items: [
+            { icon: 'package', image: sampleImage('form-bowl', 'A wide shallow stoneware serving bowl'), title: 'Small pieces', description: 'Ceramics, trays, textiles and cushions travel by parcel. Choose an option at checkout and the store emails you the tracking link.', linkLabel: 'Shop decor', link: collectionRoute('decor') },
+            { icon: 'truck', image: sampleImage('form-table', 'A wide, low oak coffee table'), title: 'Furniture', description: 'Tables, shelving and lamps have their own delivery options, shown at checkout for your address. Measure the door and the stairs before you order.', linkLabel: 'Shop furniture', link: collectionRoute('furniture') }
+          ]
+        }, { variant: { layout: 'two-columns', cards: 'pictures' } }),
+        b.place('faq.list', {
+          eyebrow: '',
+          heading: 'Good to know',
+          lead: '',
+          items: [
+            DELIVERY_COST,
+            { question: 'Can I return furniture?', answer: para('Yes: email us with your order number. Our returns policy, shown at checkout, gives the window and any conditions for furniture.') },
+            { question: 'What if something arrives damaged?', answer: para('Photograph the packaging and the damage and email us, and we will reply with what to do next.') }
+          ]
+        }, muted)
+      ]),
       ...sampleProductPages(FORM_AND_GRAIN_SHOP, ['oak-coffee-table', 'tall-shelving'], {
         'oak-stool': {
           note: '35 cm across and 46 cm high, the height of a dining chair’s seat.',
@@ -287,11 +317,29 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           ],
           care: 'Wipe with a damp cloth and dry at once. Never soak it.'
         }
-      }),
-      searchKitPage('Search {siteName}.'),
-      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) =>
-        contactPage(b, { lead: 'Questions about sizes, finishes or an order? Write to us and we will reply by email.', email: 'hello@formandgrain.example', extra: [{ icon: 'map-pin', label: 'Workshop', value: 'Visits by appointment' }] })
-      )
+      }, LOOK),
+      searchKitPage('Search {siteName}.', { heading: 'Find a piece', lead: 'Search by its name, such as lamp or stool.', search: { arrangement: 'rail' }, browse: { tone: 'campaign' } }),
+      // Furniture is asked about before it is bought: the form asks about the room, beside the workshop's own lines.
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: 'Ask the workshop', lead: 'Tell us the piece and the space it has to fit, and we will say whether it will.' }, {
+          variant: { layout: 'rail', tone: 'campaign' },
+          overrides: { container: { base: { 'var:copyShare': 5 } } },
+          slots: {
+            under: [b.place('contact.details', { eyebrow: '', heading: '', lead: '', items: [{ icon: 'map-pin', label: 'See a piece', value: 'Book a workshop visit', link: email('hello@formandgrain.example') }, { icon: 'ruler', label: 'Check it fits', value: 'Sizes of every piece', link: SHOP_LINK }, { icon: 'truck', label: 'Get it home', value: 'Delivery for furniture', link: pageLink('delivery-and-returns') }], actionLabel: '', actionLink: NO_LINK }, { variant: { layout: 'rows' } })],
+            beside: [messageForm(b, { direct: 'hello@formandgrain.example', heading: '', lead: '', topic: { label: 'What is it about?', options: ['A piece and its size', 'A finish or a material', 'An order', 'A visit'] }, message: 'The piece, the space, and your question' })]
+          }
+        }),
+        b.place('content.media', {
+          eyebrow: '',
+          heading: 'Three things to measure first',
+          body: ['The space itself, the gap you want around the piece, and the narrowest door on the way in.'],
+          points: [{ text: 'A coffee table wants about 40 cm to the sofa' }, { text: 'A shelf needs a wall that takes a fixing' }, { text: 'A lamp needs a socket within reach' }],
+          image: ROOM,
+          actionLabel: '',
+          linkLabel: 'How to choose a coffee table',
+          link: collectionLink('guides')
+        }, { variant: { layout: 'default' } })
+      ])
     ],
     collections: [
       {
@@ -357,6 +405,6 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         ],
         about: [{ label: 'About', link: pageLink('about') }, { label: 'Guides', link: collectionLink('guides') }],
         contactEmail: 'hello@formandgrain.example'
-      })
+      }, 'campaign')
   }
 );

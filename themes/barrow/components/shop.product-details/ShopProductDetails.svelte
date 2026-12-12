@@ -405,6 +405,9 @@
 	}
 	/* Placed before the options, the help leads into them: closer to the first option group than to the price. */
 	.product-details__help--before {
+		color: inherit;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
 		margin-block-end: calc(var(--so-space-xs) - var(--so-space-md));
 	}
 	/* The delivery line belongs to the purchase above it, so it sits closer to it than the next block. */

@@ -288,9 +288,10 @@
 	"slots": {
 		"products": {
 			"label": "Products",
-			"description": "Products in the opening itself: a Product grid as a Shelf under the copy or as the wall, or one or two On the picture.",
+			"description": "Products in the opening itself: a Product grid as a Shelf under the copy, as the wall, in Tall bays, or one or two On the picture. Or Key facts about them.",
 			"componentIds": [
-				"shop.product-grid"
+				"shop.product-grid",
+				"block.facts"
 			]
 		}
 	},
@@ -341,6 +342,9 @@
 				},
 				"wall": {
 					"label": "Product wall"
+				},
+				"bays": {
+					"label": "Title over tall bays"
 				}
 			}
 		},

@@ -304,6 +304,21 @@
 			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
 			"group": "Messages"
 		},
+		"directLabel": {
+			"type": "string",
+			"label": "Direct contact label",
+			"default": "",
+			"description": "Another way to reach you, beside the send button: your email address or telephone. Until the form is connected to a form service it is the button visitors are offered first.",
+			"group": "Messages"
+		},
+		"directLink": {
+			"type": "link",
+			"label": "Direct contact link",
+			"default": {
+				"kind": "none"
+			},
+			"group": "Messages"
+		},
 		"successMessage": {
 			"type": "string",
 			"label": "Sent message",

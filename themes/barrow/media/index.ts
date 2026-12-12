@@ -2,7 +2,7 @@
  * Barrow's sample pictures: original, fictional, AI-generated photographs in the public domain (NOTICE.md), shown by its
  * site kits, layouts and patterns through `sampleImage('<id>')` and a kit's shop samples through `@media:<id>`. Four
  * fictional shops, four sets: Alder Thread (clothing), Form & Grain (homeware), Kindred Form (skin and body care) and
- * Ember Parcel Coffee (coffee). Products are 4:5 on a plain ground with unlabelled packaging; the rest are 3:2.
+ * Ember Parcel Coffee (coffee). Products are 4:5 on a plain ground, their packaging without words; the rest are 3:2 or square.
  * The build makes each into `media/<id>.webp`.
  */
 import { fileURLToPath } from 'node:url';
@@ -15,6 +15,9 @@ const photo = (id: string, file: string, name: string, alt: string): PackMediaSo
 
 export const BARROW_MEDIA: PackMediaSource[] = [
   photo("alder-hero", "alder-hero.jpg", "Overshirt on figure", "An olive cotton-twill field overshirt worn open over an oat merino crew neck, against a charcoal wall"),
+  photo("alder-worn", "alder-worn.jpg", "Overshirt worn", "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"),
+  photo("alder-layers", "alder-layers.jpg", "Scarf and merino on figure", "A rust lambswool scarf wrapped over an oat merino crew neck, one hand at its fringe, against a charcoal wall"),
+  photo("alder-parcel", "alder-parcel.jpg", "Packed overshirt", "A folded olive overshirt on white tissue in an open kraft box on a dark table"),
   photo("alder-story", "alder-story.jpg", "Alder studio table", "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"),
   photo("alder-fabric", "alder-fabric.jpg", "Alder fabrics", "Close view of olive herringbone cotton twill beside oat merino knit"),
   photo("alder-overshirt", "alder-overshirt.jpg", "Field overshirt", "An olive cotton-twill field overshirt with four flap pockets, laid flat"),
@@ -28,6 +31,7 @@ export const BARROW_MEDIA: PackMediaSource[] = [
   photo("alder-shirt", "alder-shirt.jpg", "Linen shirt", "A pale blue-grey linen button-up shirt, laid flat on a neutral ground"),
   photo("form-hero", "form-hero.jpg", "Oak stool and vase", "A turned oak stool with a tall speckled stoneware vase on it, in front of a burnt-orange panel on a pale wall"),
   photo("form-room", "form-room.jpg", "Living room corner", "A living room corner with the wide, low oak coffee table, a linen sofa, a stoneware vase and the oak floor lamp with a linen shade"),
+  photo("form-bedroom", "form-bedroom.jpg", "Bench with throw and cushion", "An oat wool throw and a sage linen cushion on a low oak bench at the foot of a bed, in late light"),
   photo("form-story", "form-story.jpg", "Workbench", "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"),
   photo("form-material", "form-material.jpg", "Materials", "Oak grain, a speckled stoneware tile and a linen weave swatch arranged together on a pale surface"),
   photo("form-lamp", "form-lamp.jpg", "Oak floor lamp", "A tall slim oak floor lamp with a natural linen shade on a neutral backdrop"),
@@ -41,6 +45,7 @@ export const BARROW_MEDIA: PackMediaSource[] = [
   photo("form-mirror", "form-mirror.jpg", "Round oak mirror", "A round mirror with a slim oak frame leaning against a white wall"),
   photo("form-tray", "form-tray.jpg", "Oak tray", "A rectangular oak serving tray with two brass bar handles on a grey stone surface"),
   photo("kindred-hero", "kindred-hero.jpg", "Three containers on glass", "An amber serum bottle, a cream jar and a pale green pump bottle of cleanser on a wet glass shelf against a pale blue wall"),
+  photo("kindred-drop", "kindred-drop.jpg", "A drop of serum", "A drop of serum falling from a glass dropper onto the back of a hand, against a pale blue wall"),
   photo("kindred-story", "kindred-story.jpg", "Workroom bench", "A bench by a window with glass jars of dried herbs, a steel scale and wooden spoons"),
   photo("kindred-texture", "kindred-texture.jpg", "Cream and gel swatches", "A cream swatch and a clear gel swatch smeared side by side on a clay tile"),
   photo("kindred-cleanser", "kindred-cleanser.jpg", "Gel cleanser", "A pale green frosted glass pump bottle with a blank label on a warm backdrop"),
@@ -53,14 +58,16 @@ export const BARROW_MEDIA: PackMediaSource[] = [
   photo("kindred-lip", "kindred-lip.jpg", "Lip balm", "A plain matte cream lip balm tube lying on its side"),
   photo("ember-hero", "ember-hero.jpg", "Pour-over in the dark", "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"),
   photo("ember-pull", "ember-pull.jpg", "Espresso pour", "Two streams of espresso falling from a steel spout into a speckled stoneware cup in the dark"),
+  photo("ember-parcel", "ember-parcel.jpg", "Coffee packed to post", "Three coffee bags with printed labels standing in an open kraft box on an orange table"),
+  photo("ember-cupping", "ember-cupping.jpg", "Tasting table", "Five cups of dark coffee in a row on a dark table, seen from above, with a spoon and roasted beans"),
   photo("ember-story", "ember-story.jpg", "Roastery bench", "Jute sacks of green coffee, a steel scoop and a small roaster on a wooden bench"),
   photo("ember-farm", "ember-farm.jpg", "Coffee terraces", "Terraced coffee plants on misty green hills around a small farm building"),
-  photo("ember-ridge", "ember-ridge.jpg", "Kraft coffee bag", "An upright kraft paper coffee bag with a blank label and spilled roasted beans"),
-  photo("ember-lantern", "ember-lantern.jpg", "Terracotta coffee bag", "An upright matte terracotta coffee bag with a blank label on an oat backdrop"),
-  photo("ember-harbour", "ember-harbour.jpg", "Sage coffee bag", "An upright sage-green coffee bag with a blank label on an oat backdrop"),
-  photo("ember-night", "ember-night.jpg", "Charcoal coffee bag", "An upright matte charcoal coffee bag with no printing on an oat backdrop"),
-  photo("ember-espresso", "ember-espresso.jpg", "Cream espresso bag", "An upright cream coffee bag with a thin caramel band and a blank label"),
-  photo("ember-filter", "ember-filter.jpg", "Oat coffee bag", "An upright oat-coloured coffee bag with a blank label on an oat backdrop"),
+  photo("ember-ridge", "ember-ridge.jpg", "Kraft coffee bag", "A kraft coffee bag with a mountain and sun on its label, roasted beans at its foot"),
+  photo("ember-lantern", "ember-lantern.jpg", "Terracotta coffee bag", "A terracotta coffee bag with a rising sun on its label"),
+  photo("ember-harbour", "ember-harbour.jpg", "Sage coffee bag", "A sage-green coffee bag with waves on its label"),
+  photo("ember-night", "ember-night.jpg", "Charcoal coffee bag", "A charcoal coffee bag with a crescent moon on its label"),
+  photo("ember-espresso", "ember-espresso.jpg", "Cream espresso bag", "A cream coffee bag with a cup seen from above on its label"),
+  photo("ember-filter", "ember-filter.jpg", "Oat coffee bag", "An oat-coloured coffee bag with a filter cone on its orange label"),
   photo("ember-dripper", "ember-dripper.jpg", "Ceramic dripper", "A white ceramic pour-over dripper resting on a clear glass server"),
   photo("ember-mug", "ember-mug.jpg", "Stoneware mug", "A speckled stoneware mug with a matte sand-coloured glaze"),
   photo("ember-grinder", "ember-grinder.jpg", "Hand grinder", "A compact hand coffee grinder in brushed steel and walnut wood"),

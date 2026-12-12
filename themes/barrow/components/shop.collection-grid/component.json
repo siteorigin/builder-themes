@@ -258,6 +258,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"plain": {
+					"label": "No background"
 				}
 			}
 		},
@@ -274,6 +277,9 @@
 				},
 				"links": {
 					"label": "Category links"
+				},
+				"list": {
+					"label": "Category list"
 				}
 			}
 		}

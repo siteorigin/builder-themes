@@ -2,6 +2,8 @@
 	/**
 	 * Contact details: the ways to reach the business (email, phone, address, hours), each a small card with its icon,
 	 * beside a heading and one action from desktop up. A method with a link is one generous target, its value the link.
+	 * As Ruled lines each is a label and its value under a hairline; as a Sign the first is set the size of a shop front,
+	 * the rest in a row under it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -16,6 +18,7 @@
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
+		variant_layout = 'cards',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -40,7 +43,7 @@
      ends in the middle of ".example". The breaks add nothing to the text a visitor copies. -->
 {#snippet value(copy)}{@const parts = emailParts(copy)}{#if parts}{#each parts as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{copy}{/if}{/snippet}
 
-<section class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['contact__inner', so_o?.container]}>
 		{#if hasIntro || has(actionLabel)}
 			<div class={['contact__content', so_o?.content]}>
@@ -83,6 +86,9 @@
 	}
 	.contact:where(.contact--tone-muted) {
 		background: var(--so-color-surface-alt);
+	}
+	.contact:where(.contact--tone-campaign) {
+		background: var(--so-color-campaign, var(--so-color-surface-alt));
 	}
 	.contact:where(.contact--tone-inverse) {
 		background: var(--so-color-inverse);
@@ -233,6 +239,76 @@
 		.contact__method {
 			gap: var(--so-space-xs);
 			padding: var(--so-space-sm);
+		}
+	}
+
+	:where(.contact--tone-campaign) .contact__lead {
+		color: color-mix(in srgb, currentColor 86%, transparent);
+	}
+
+	/* Ruled lines and the Sign draw no boxes: the words stand on the section's ground, in its ink. */
+	.contact__method:where(.contact--layout-rows *, .contact--layout-sign *) {
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		color: inherit;
+	}
+	.contact__icon:where(.contact--layout-rows *, .contact--layout-sign *) {
+		display: none;
+	}
+	.contact__text:where(.contact--layout-rows *, .contact--layout-sign *) {
+		width: 100%;
+	}
+	.contact__label:where(.contact--layout-rows *, .contact--layout-sign *) {
+		color: color-mix(in srgb, currentColor 86%, transparent);
+	}
+	:where(.contact--layout-rows, .contact--layout-sign) :where(.contact__text) :global(.contact__value) {
+		--so-btn-fg: currentColor;
+		color: inherit;
+	}
+	.contact__list:where(.contact--layout-rows *) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+	}
+	.contact__method:where(.contact--layout-rows *) {
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+	}
+	.contact__text:where(.contact--layout-rows *) {
+		gap: var(--so-space-2xs);
+	}
+	.contact__list:where(.contact--layout-sign *) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg) var(--so-space-2xl);
+	}
+	:where(.contact--layout-sign .contact__method:first-child) :where(.contact__text) :global(.contact__value) {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-body-size) * 1.35);
+		line-height: 1.08;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	@media (min-width: 768px) {
+		:where(.contact--layout-sign .contact__method:first-child) :where(.contact__text) :global(.contact__value) {
+			font-size: var(--so-text-display-size);
+			line-height: 1.02;
+		}
+		.contact__list:where(.contact--layout-sign *) {
+			grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+		}
+		.contact__method:where(.contact--layout-sign *):where(:first-child) {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.contact--layout-sign .contact__method:first-child) :where(.contact__text) :global(.contact__value) {
+			font-size: calc(var(--so-text-display-size) * 1.16);
+		}
+		/* Its heading stands over it, not beside. */
+		.contact__inner:where(.contact--layout-sign *):where(:has(> .contact__content + .contact__list)) {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 </style>

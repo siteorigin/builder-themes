@@ -510,6 +510,19 @@
 					"fullListingOnly": true
 				}
 			}
+		},
+		"cards": {
+			"label": "Cards",
+			"prop": "variant_cards",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "In one panel"
+				},
+				"pictures": {
+					"label": "Pictures, no panel"
+				}
+			}
 		}
 	},
 	"paint": {

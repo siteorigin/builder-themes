@@ -211,7 +211,7 @@
 		min-width: 0;
 		overflow: clip;
 		border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
-		border-radius: var(--so-radius-lg);
+		border-radius: var(--so-radius-picture, var(--so-radius-lg));
 		background: color-mix(in srgb, currentColor 4%, transparent);
 	}
 	:where(.alternating__frame) :global(.alternating__picture) {

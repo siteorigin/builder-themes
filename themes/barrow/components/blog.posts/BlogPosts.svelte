@@ -210,6 +210,22 @@
 		border-block-start: 1px solid var(--posts-rule);
 	}
 
+	/* Text only, from desktop up: the heading in a column of its own beside the ruled list. */
+	@media (min-width: 1024px) {
+		.posts__inner:where(.posts--layout-text *):where(:has(.posts__heading)) {
+			display: grid;
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			align-items: start;
+			column-gap: var(--so-space-2xl);
+		}
+		.posts__inner:where(.posts--layout-text *):where(:has(.posts__heading)) > :where(:not(:first-child)) {
+			grid-column: 2;
+		}
+		.posts__list:where(.posts--layout-text .posts__inner:has(.posts__heading) *) {
+			max-width: none;
+		}
+	}
+
 	.posts__card {
 		position: relative;
 		display: flex;
@@ -231,7 +247,7 @@
 		height: auto;
 		aspect-ratio: 3/2;
 		object-fit: cover;
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-picture, var(--so-radius-md));
 	}
 	:where(.posts--shape-16-9 .posts__card) :global(.posts__image) {
 		aspect-ratio: 16/9;
@@ -271,7 +287,7 @@
 		height: 100%;
 		padding: var(--so-space-md);
 		border: 1px solid var(--posts-rule);
-		border-radius: var(--so-radius-lg);
+		border-radius: var(--so-radius-picture, var(--so-radius-lg));
 	}
 	/* Featured first: the newest entry large across every column, its picture beside its text where there is room. */
 	.posts__item--lead {
@@ -284,7 +300,7 @@
 		gap: var(--so-space-md);
 	}
 	:where(.posts__card--lead) :global(.posts__image) {
-		border-radius: var(--so-radius-lg);
+		border-radius: var(--so-radius-picture, var(--so-radius-lg));
 	}
 
 	.posts__category {
@@ -437,7 +453,7 @@
 			width: 5.5rem;
 		}
 		:where(.posts--layout-grid .posts__card) :global(.posts__image) {
-			border-radius: var(--so-radius-sm);
+			border-radius: var(--so-radius-picture, var(--so-radius-sm));
 		}
 		/* The compact list's thumbnails are square unless the author chose a shape. */
 		:where(.posts--layout-grid.posts--shape-auto .posts__card) :global(.posts__image) {

@@ -12,24 +12,27 @@ prices and the way to buy them organise every page; the story comes after.
   goods.
 - **Mood:** direct, confident, current. The photography is large and the interface around it is flat and quiet.
 - **The signature:** a campaign photograph joined, edge to edge, to a shelf of priced merchandise in the first screen. The
-  picture shows something the shelf sells. Every other page opens on the same campaign ground as Home.
+  picture shows something the shelf sells. Each shop then opens its other pages its own way (Kits, below).
 - **Type:** Manrope throughout (650 for headings, close tracking), tabular figures for prices. Warm goods is set in DM
-  Sans. The other looks keep Manrope and change its weight: 400, 750 and 800.
-- **Shape:** flat. Pictures 0 to 4 px at the corners (6 px in Warm goods), no resting shadows, product pictures 4:5 on one
-  tonal family of grounds. Nothing on a shelf is boxed: each picture meets the next.
+  Sans and Cool goods in Archivo capitals. The other looks keep Manrope and change its weight: 400 and 800.
+- **Shape:** flat. Pictures 0 to 4 px at the corners (6 px in Warm goods, 14 px in Fresh goods), no resting shadows, product pictures 4:5 on one
+  tonal family of grounds. On a shelf each picture meets the next; only Cool goods sets its products on tiles.
 - **Shell:** a 64 px header with the categories beside, after or around the shop's name and a search box that looks like
   one. The footer leads with the name set large, then help with orders, the shop and the company.
 
 ## The move in each family
 
-- **Openings** (`hero.split`): beside the picture, on it (Stage) or around a wall of products (Wall), at a band's, a whole
+- **Openings** (`hero.split`): beside the picture, on it (Stage), around a wall of products (Wall) or over the first of
+  three tall bays (Bays), at a band's, a whole
   screen's or a story's height, with an area for products that sits flush in the composition. One headline, one action.
-- **Products** (`shop.product-grid`): columns, a Shelf that runs edge to edge, or a pair On the picture. Two products in
+- **Products** (`shop.product-grid`): columns, a Shelf that runs edge to edge, a Wall of close rows, Tall bays, or a pair On the picture. Two products in
   all stand as a pair across the width; a collection of four or fewer drops filters nobody needs.
-- **Categories** (`shop.collection-grid`): tabs, a ruled index, or a store board of large names.
-- **Page titles** (`intro.page`): the campaign panel, with a picture to the screen's edge on the pages that have one to show.
-- **Product page:** gallery beside a buying column; the fact that decides an option right under the options; facts, then
+- **Categories** (`shop.collection-grid`): tabs, a ruled index, a list, plain links, or a store board of large names.
+- **Page titles** (`intro.page`): beside a picture (after or before the copy), on it, over a panorama, across the page, or
+  in a column with the page's content beside it. Categories sit under the title.
+- **Product page:** gallery beside a buying column; the fact that decides an option right over the options; facts, then
   delivery, returns and care as rows that open. A product that cannot be bought says so once and leads back to its category.
+- **Contact:** an answer before a form, and while no form service is connected the email address is the form's first button.
 - **Reference** (`data.table`, `block.facts`): sizes, materials, ratios and ingredients as plain sheets that fit a phone.
 
 ## Keep clear of
@@ -45,7 +48,7 @@ Those belong to other themes. If a Barrow page has no product, price or way to b
 | Warm goods | sand `#E9D2B9`, brown `#55301D` | DM Sans 550, 8 px controls, wider gutters |
 | Fresh goods | mineral blue `#BCDBE4`, deep petrol | weight 400, pill actions |
 | Bright goods | roast orange `#F4692B`, espresso | weight 800, square |
-| Cool goods | midnight navy `#142944`, ice blue `#B2E5FF` | dark, weight 750, square, 12 px gaps |
+| Cool goods | midnight navy `#142944`, ice blue `#B2E5FF` | dark, Archivo 800 capitals, campaigns set in from the edge, products on solid tiles with icy prices, 2 px rules |
 
 ## Kits
 
@@ -54,9 +57,18 @@ Each is a different shop front in a colour scheme of its own, so that side by si
 | Kit | Look | First screen | Pages |
 |---|---|---|---|
 | Alder Thread (clothing) | Neutral | An overshirt worn, on a charcoal stage, over six garments across the whole width | Home, Shop, 3 collections, 9 products, About, Size and care, Delivery and returns, Search, Contact |
-| Form & Grain (furniture) | Warm goods | One oak stool fills the screen; it and the vase on it stand priced at the foot | Home, Shop, 3 collections, 10 products, Rooms, Materials and care, About, Delivery and returns, Search, Contact; Guides |
+| Form & Grain (furniture) | Warm goods | The title across the page over three tall bays: the stool in its room, the shelving and the lamp, each priced | Home, Shop, 3 collections, 10 products, Rooms, Materials and care, About, Delivery and returns, Search, Contact; Guides |
 | Kindred Form (skin care) | Fresh goods | A close-up of three containers fills the near half; the copy stands over the same three, priced, in the far half | Home, Shop, 3 collections, 8 products, Routine, Ingredients, About, Delivery and returns, Search, Contact; Guides |
 | Ember Parcel (coffee) | Bright goods | Orange over a dark brewing picture, beside a wall of six bags | Home, Shop, 3 collections, 9 products, Brewing, About, Delivery and returns, Search, Contact; Brew guides and Producers |
+
+Past Home each shop keeps a system of its own:
+
+| Kit | Category pages | Product page | Help |
+|---|---|---|---|
+| Alder Thread | the title on a dark photograph, then a close grid | fit first; categories as the store board | three common answers, then the form; the chart beside its title |
+| Form & Grain | title and categories in a column beside two large products | dimensions first; a 7-column gallery | workshop visits, sizes and delivery beside the form |
+| Kindred Form | picture and title in halves | the step in the routine first; a 5-column gallery | what to do with a sealed, damaged or opened product |
+| Ember Parcel | a large title on orange over an edge-to-edge wall | tasting notes and origin first | the email address as the page's sign |
 
 Every product page carries its own facts. Every figure in a kit is a sample for the owner to replace, and no kit claims a
 rating, a review, a delivery time or a certification.
@@ -89,5 +101,5 @@ Ask Google research (generic queries only) and the supplied trends package (`.tm
 ## State
 
 - 62 components, five looks, four kits, the page layouts and patterns, and the assistant's examples.
-- 50 original, fictional CC0 pictures, declared in `media/index.ts`.
-- Cool goods is nobody's default yet; its shelf and controls have the least of their own structure.
+- 57 original, fictional CC0 pictures, declared in `media/index.ts`.
+- Cool goods is no kit's default; all four kits have been drawn in it.

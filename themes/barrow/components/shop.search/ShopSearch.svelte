@@ -32,6 +32,7 @@
 		retryLabel = '',
 		variant_tone = 'default',
 		variant_layout = 'results',
+		variant_arrangement = 'stacked',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -75,7 +76,7 @@
 </script>
 
 {#if shopOn || has(unavailableMessage)}
-<section class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, `shop-search--arranged-${variant_arrangement}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['shop-search__inner', so_o?.container]}>
 		{#if has(heading) || has(shopOn ? lead : unavailableMessage)}
 			<div class="shop-search__intro">
@@ -136,6 +137,10 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	.shop-search:where(.shop-search--tone-campaign) {
+		background: var(--so-color-campaign, var(--so-color-surface-alt));
+		--so-color-muted: color-mix(in srgb, var(--so-color-text) 86%, var(--so-color-campaign, var(--so-color-surface-alt)));
+	}
 	.shop-search__inner {
 		display: flex;
 		flex-direction: column;
@@ -170,6 +175,47 @@
 	:where(.shop-search--tone-inverse) .shop-search__lead {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
+	}
+	/* In the middle: the title, the box and its count on the page's centre line; what is found keeps the whole width. */
+	:where(.shop-search--arranged-centred) .shop-search__intro {
+		align-self: center;
+		align-items: center;
+		text-align: center;
+	}
+	.shop-search__form:where(.shop-search--arranged-centred *) {
+		align-self: center;
+		width: 100%;
+	}
+	.shop-search__outcome:where(.shop-search--arranged-centred *) {
+		align-items: center;
+		text-align: center;
+	}
+	/* Large title, wide box: the shop's sign, and a box eight columns long. */
+	:where(.shop-search--arranged-wide) .shop-search__intro {
+		max-width: none;
+	}
+	:where(.shop-search--arranged-wide) .shop-search__heading {
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.shop-search__form:where(.shop-search--arranged-wide *) {
+		max-width: 56rem;
+	}
+	/* Beside: the title in four columns, the box in the rest; what is found runs under both. */
+	@media (min-width: 1024px) {
+		.shop-search__inner:where(.shop-search--arranged-rail *) {
+			display: grid;
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			align-items: end;
+			column-gap: var(--so-space-2xl);
+		}
+		.shop-search__found:where(.shop-search--arranged-rail *) {
+			grid-column: 1 / -1;
+		}
+		.shop-search__form:where(.shop-search--arranged-rail *) {
+			max-width: none;
+		}
 	}
 	/* One result lies across the row on the grid's own columns, its picture a card's width and its name and price
 	   beside it, as in the product grid. */

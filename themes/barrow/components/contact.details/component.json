@@ -443,8 +443,27 @@
 				"muted": {
 					"label": "Soft background"
 				},
+				"campaign": {
+					"label": "Campaign panel"
+				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "cards",
+			"options": {
+				"cards": {
+					"label": "Cards"
+				},
+				"rows": {
+					"label": "Ruled lines"
+				},
+				"sign": {
+					"label": "First one large"
 				}
 			}
 		}

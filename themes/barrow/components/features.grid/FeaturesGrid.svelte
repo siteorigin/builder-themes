@@ -19,6 +19,7 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_cards = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -45,6 +46,7 @@
 	/** One treatment for the whole grid: pictures across their cards when at least half of those shown are wide, else marks. */
 	const pictured = $derived.by(() => {
 		const shown = items.filter((item) => has(item.image));
+		if (variant_cards === 'pictures') return shown.length > 0;
 		return shown.filter((item) => wide(item.image)).length * 2 >= shown.length;
 	});
 </script>
@@ -52,7 +54,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
+	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--cards-${variant_cards}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['features__inner', so_o?.container]}>
@@ -68,7 +70,7 @@
 		{#if has(items)}
 			<ul class={['features__grid', so_o?.grid]}>
 				{#each items as item (item.id)}
-					<li class={['features__card', variant_layout !== 'routes' && 'so-surface', has(item.linkLabel) && 'features__card--linked', so_o?.card, so_oi?.[item.id]?.card]}>
+					<li class={['features__card', variant_layout !== 'routes' && variant_cards !== 'pictures' && 'so-surface', has(item.linkLabel) && 'features__card--linked', so_o?.card, so_oi?.[item.id]?.card]}>
 						<div class="features__mark">
 							{#if has(item.image)}
 								{#if pictured}
@@ -455,6 +457,28 @@
 	}
 
 	/* Printed, the pinned heading takes its place above the cards. */
+	/* Pictures, no panel: each card is its picture, with its words on the section's own ground. */
+	.features__grid:where(.features--cards-pictures:not(.features--layout-routes) *) {
+		gap: var(--so-space-xl) var(--so-space-product-gap, var(--so-space-lg));
+		overflow: visible;
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+	.features__card:where(.features--cards-pictures:not(.features--layout-routes) *) {
+		row-gap: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		color: inherit;
+	}
+	:where(.features--cards-pictures:not(.features--layout-routes) .features__mark) :global(.features__image--wide) {
+		border-radius: var(--so-radius-picture, 0px);
+	}
+	:where(.features--tone-inverse.features--cards-pictures) .features__text {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
 	@media print {
 		:where(.features--layout-sticky-split) .features__inner {
 			grid-template-columns: minmax(0, 1fr);

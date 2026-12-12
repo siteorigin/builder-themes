@@ -40,6 +40,20 @@ export const BARROW_TOKENS: TokenDef[] = [
     value: '#eceeeb',
     description: 'What shows behind a product’s picture until it loads, or where the picture is see-through.'
   },
+  {
+    id: 'color.product-card',
+    label: 'Product card',
+    group: 'color',
+    value: 'transparent',
+    description: 'The ground under a product’s name and price. Give it a colour, and Product card inset a size, and each product stands as a tile.'
+  },
+  {
+    id: 'color.price',
+    label: 'Prices in product lists',
+    group: 'color',
+    value: 'currentColor',
+    description: 'Follows the text around it until it is given a color.'
+  },
   { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: '#255bd0' },
   { id: 'color.error', label: 'Errors', group: 'color', value: '#b52c37' },
   { id: 'color.error-on-inverse', label: 'Errors on dark sections', group: 'color', value: '#ff9ea4' },
@@ -121,6 +135,13 @@ export const BARROW_TOKENS: TokenDef[] = [
   // Containers
   { id: 'container.reading', label: 'Reading width', group: 'container', value: '720px' },
   { id: 'container.content', label: 'Content width', group: 'container', value: '1440px' },
+  {
+    id: 'container.headline',
+    label: 'Opening headline width',
+    group: 'container',
+    value: '13ch',
+    description: 'How long a line of an opening’s headline runs before it turns.'
+  },
   { id: 'container.gutter', label: 'Page gutter', group: 'container', value: 'clamp(1rem, 0.5rem + 2.2vw, 2rem)' },
 
   // The site grid: the columns and the space between them that sections lay out on and the Builder's column grid
@@ -174,6 +195,34 @@ export const BARROW_TOKENS: TokenDef[] = [
     group: 'space',
     value: '20px',
     description: 'The space between products in a grid, from tablet up.'
+  },
+  {
+    id: 'space.product-inset',
+    label: 'Product card inset',
+    group: 'space',
+    value: '0px',
+    description: 'The room beside and under a product’s name and price, for product cards with a ground of their own.'
+  },
+  {
+    id: 'space.bay-height',
+    label: 'Tall bay height',
+    group: 'space',
+    value: 'clamp(18rem, 36vw, 42rem)',
+    description: 'How tall the pictures stand in Tall bays, from tablet up.'
+  },
+  {
+    id: 'space.opening',
+    label: 'Opening title padding',
+    group: 'space',
+    value: '1.5rem',
+    description: 'The room over and under a title that runs across an opening, from tablet up.'
+  },
+  {
+    id: 'space.campaign-inset',
+    label: 'Campaign inset',
+    group: 'space',
+    value: '0px',
+    description: 'How far campaign pictures and panels stand in from the screen’s edges. At 0 they run edge to edge.'
   },
   {
     id: 'space.button-secondary-edge',

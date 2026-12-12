@@ -349,6 +349,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"campaign": {
+					"label": "Campaign panel"
 				}
 			}
 		},
@@ -362,6 +365,25 @@
 				},
 				"suggestions": {
 					"label": "Suggestions as you type"
+				}
+			}
+		},
+		"arrangement": {
+			"label": "Arrangement",
+			"prop": "variant_arrangement",
+			"default": "stacked",
+			"options": {
+				"stacked": {
+					"label": "Title over the box"
+				},
+				"rail": {
+					"label": "Title beside the box"
+				},
+				"centred": {
+					"label": "In the middle"
+				},
+				"wide": {
+					"label": "Large title, wide box"
 				}
 			}
 		}
