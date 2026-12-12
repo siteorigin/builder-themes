@@ -1,0 +1,158 @@
+{
+	"cottage": {
+		"props": {
+			"heading": "Bring beach towels",
+			"lead": "And boots, if you mean to walk: the coast path starts at the gate. The rest is here.",
+			"image": {
+				"assetId": "@media:sw-bring",
+				"alt": "Two rolled beach towels, walking boots and a book"
+			},
+			"shelf": {
+				"assetId": "@media:sw-shelf",
+				"alt": "A kettle, a cafetière, a toaster, six plates, six mugs, pans, a hairdryer, towels, bed linen and a basket of logs on a shelf"
+			}
+		}
+	},
+	"no-shelf": {
+		"props": {
+			"heading": "Bring beach towels",
+			"lead": "And boots, if you mean to walk: the coast path starts at the gate. The rest is here.",
+			"image": {
+				"assetId": "@media:sw-bring",
+				"alt": "Two rolled beach towels, walking boots and a book"
+			},
+			"shelf": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"no-picture": {
+		"props": {
+			"heading": "Bring beach towels",
+			"lead": "And boots, if you mean to walk: the coast path starts at the gate. The rest is here.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"shelf": {
+				"assetId": "@media:sw-shelf",
+				"alt": "A kettle, a cafetière, a toaster, six plates, six mugs, pans, a hairdryer, towels, bed linen and a basket of logs on a shelf"
+			}
+		}
+	},
+	"words-only": {
+		"props": {
+			"heading": "Bring beach towels",
+			"lead": "And boots, if you mean to walk: the coast path starts at the gate. The rest is here.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"shelf": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"long-words": {
+		"props": {
+			"heading": "Bring beach towels, waterproofs and something warm for the evenings",
+			"lead": "Wellingtons and a torch are worth the room in the car from October until Easter, when the lane is dark and usually wet. Everything on the shelf is already in the cottage.",
+			"image": {
+				"assetId": "@media:sw-bring",
+				"alt": "Two rolled beach towels, walking boots and a book"
+			},
+			"shelf": {
+				"assetId": "@media:sw-shelf",
+				"alt": "A kettle, a cafetière, a toaster, six plates, six mugs, pans, a hairdryer, towels, bed linen and a basket of logs on a shelf"
+			}
+		}
+	},
+	"copy-width-min": {
+		"props": {
+			"heading": "Bring beach towels",
+			"lead": "And boots, if you mean to walk: the coast path starts at the gate. The rest is here.",
+			"image": {
+				"assetId": "@media:sw-bring",
+				"alt": "Two rolled beach towels, walking boots and a book"
+			},
+			"shelf": {
+				"assetId": "@media:sw-shelf",
+				"alt": "A kettle, a cafetière, a toaster, six plates, six mugs, pans, a hairdryer, towels, bed linen and a basket of logs on a shelf"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"copy-width-max": {
+		"props": {
+			"heading": "Bring beach towels",
+			"lead": "And boots, if you mean to walk: the coast path starts at the gate. The rest is here.",
+			"image": {
+				"assetId": "@media:sw-bring",
+				"alt": "Two rolled beach towels, walking boots and a book"
+			},
+			"shelf": {
+				"assetId": "@media:sw-shelf",
+				"alt": "A kettle, a cafetière, a toaster, six plates, six mugs, pans, a hairdryer, towels, bed linen and a basket of logs on a shelf"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"all-handles": {
+		"props": {
+			"heading": "Bring beach towels",
+			"lead": "And boots, if you mean to walk: the coast path starts at the gate. The rest is here.",
+			"image": {
+				"assetId": "@media:sw-bring",
+				"alt": "Two rolled beach towels, walking boots and a book"
+			},
+			"shelf": {
+				"assetId": "@media:sw-shelf",
+				"alt": "A kettle, a cafetière, a toaster, six plates, six mugs, pans, a hairdryer, towels, bed linen and a basket of logs on a shelf"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "6rem",
+					"rowGap": "6rem",
+					"minHeight": "50rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "60rem",
+					"var:copyShare": 7
+				}
+			},
+			"words": {
+				"base": {
+					"rowGap": "3rem"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			}
+		}
+	}
+}

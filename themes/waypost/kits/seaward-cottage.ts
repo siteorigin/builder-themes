@@ -159,18 +159,23 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
         b.place('booking.panel', { eyebrow: '', heading: 'Tell the owner your dates', lead: 'Write with the dates you have in mind, who is coming and any dogs. The owner replies with what is free and the price.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: 'See every room', secondaryLink: pageLink('accommodation'), details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' })
       ]),
       kitPage({ key: 'amenities', title: 'Amenities', route: '/amenities/', description: 'What {siteName} has, grouped by room and by need.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Amenities', heading: 'What the cottage has', headingLevel: 'h1', lead: 'Grouped so you can find what matters to you. If something you need is not listed, ask.', showBreadcrumbs: false }),
+        // The one thing people forget, as large as it deserves, over a shelf of what they need not pack.
+        b.place('stay.shelf', {
+          heading: 'Bring beach towels', headingLevel: 'h1',
+          lead: 'And boots, if you mean to walk: the coast path starts at the gate. The rest is here.',
+          image: sampleImage('sw-bring'), shelf: sampleImage('sw-shelf')
+        }),
         b.place('features.grid', {
-          eyebrow: '', heading: '', headingLevel: 'h2', lead: '',
+          eyebrow: '', heading: '', headingLevel: 'h2', lead: '', showIcons: false,
           items: [
             { id: 'm1', icon: 'chef-hat', image: { assetId: null, alt: '' }, group: 'Kitchen and dining', title: 'Oven and hob', description: '', linkLabel: '', link: NONE },
             { id: 'm2', icon: 'sparkles', image: { assetId: null, alt: '' }, group: 'Kitchen and dining', title: 'Dishwasher', description: '', linkLabel: '', link: NONE },
             { id: 'm3', icon: 'snowflake', image: { assetId: null, alt: '' }, group: 'Kitchen and dining', title: 'Fridge-freezer', description: '', linkLabel: '', link: NONE },
             { id: 'm4', icon: 'coffee', image: { assetId: null, alt: '' }, group: 'Kitchen and dining', title: 'Kettle, toaster and cafetière', description: '', linkLabel: '', link: NONE },
-            { id: 'm5', icon: 'utensils', image: { assetId: null, alt: '' }, group: 'Kitchen and dining', title: 'Pots, pans and crockery for six', description: '', linkLabel: '', link: NONE },
+            { id: 'm5', icon: 'utensils', image: { assetId: null, alt: '' }, group: 'Kitchen and dining', title: 'Pots and pans, and crockery for six', description: '', linkLabel: '', link: NONE },
             { id: 'm6', icon: 'flame', image: { assetId: null, alt: '' }, group: 'Comfort', title: 'Wood stove', description: 'Logs are provided.', linkLabel: '', link: NONE },
             { id: 'm7', icon: 'thermometer', image: { assetId: null, alt: '' }, group: 'Comfort', title: 'Central heating', description: '', linkLabel: '', link: NONE },
-            { id: 'm8', icon: 'bed', image: { assetId: null, alt: '' }, group: 'Comfort', title: 'Bed linen and towels', description: 'Please bring beach towels.', linkLabel: '', link: NONE },
+            { id: 'm8', icon: 'bed', image: { assetId: null, alt: '' }, group: 'Comfort', title: 'Bed linen and bath towels', description: '', linkLabel: '', link: NONE },
             { id: 'm9', icon: 'wifi', image: { assetId: null, alt: '' }, group: 'Comfort', title: 'Wi-Fi', description: '', linkLabel: '', link: NONE },
             { id: 'm10', icon: 'wind', image: { assetId: null, alt: '' }, group: 'Comfort', title: 'Hairdryer', description: '', linkLabel: '', link: NONE },
             { id: 'm11', icon: 'sun', image: { assetId: null, alt: '' }, group: 'Outdoors', title: 'Sheltered terrace', description: 'A table and chairs facing the sea.', linkLabel: '', link: NONE },

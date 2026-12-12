@@ -43,6 +43,8 @@ export const WAYPOST_MEDIA: PackMediaSource[] = [
   picture('sw-bed-double', 'sw-bed-double.png', 'Double bed, drawn', 'A double bed with a timber headboard, white linen and a sea-green throw'),
   picture('sw-bed-twin', 'sw-bed-twin.png', 'Twin beds, drawn', 'Two single beds with blue striped covers, and a pine bedside cupboard with a lamp between them'),
   picture('sw-bed-single', 'sw-bed-single.png', 'Single bed, drawn', 'A single bed with a low timber headboard and a patchwork quilt'),
+  picture('sw-shelf', 'sw-shelf.png', 'The cottage shelf, drawn', 'A long timber shelf with a kettle, a cafetière, a toaster, six plates, six mugs, two pans, a hairdryer, folded towels, striped bed linen and a basket of logs'),
+  picture('sw-bring', 'sw-bring.png', 'What to bring, drawn', 'Two rolled beach towels, a pair of muddy walking boots and a book'),
   picture('sw-bathroom', 'sw-bathroom.jpg', 'Bathroom', 'A bathroom with a roll-top bath, white tiles and a small window'),
   picture('sw-terrace', 'sw-terrace.jpg', 'Terrace', 'A sheltered stone terrace with a table and chairs facing the sea'),
   picture('sw-garden', 'sw-garden.jpg', 'Garden', 'A small cottage garden with a path through long grass and wildflowers'),

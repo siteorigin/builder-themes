@@ -43,7 +43,8 @@
 		"items.fact3",
 		"items.fact4",
 		"items.price",
-		"items.priceNote"
+		"items.priceNote",
+		"items.line"
 	],
 	"outline": {
 		"root": {
@@ -147,6 +148,17 @@
 												"$item": "link"
 											},
 											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "line",
+											"tag": "p",
+											"text": {
+												"$item": "line"
+											},
+											"when": {
+												"$item": "line"
+											}
 										},
 										{
 											"kind": "text",
@@ -495,6 +507,22 @@
 			],
 			"description": "Plan shows each entry's plan whole on a white sheet in place of its picture, for homes chosen by their layout."
 		},
+		"firstEntry": {
+			"type": "enum",
+			"label": "First entry",
+			"default": "same",
+			"options": [
+				{
+					"value": "same",
+					"label": "Like the others"
+				},
+				{
+					"value": "wide",
+					"label": "Opens the list, as wide as it is"
+				}
+			],
+			"description": "Opens the list on its first entry: a picture as wide as the list, then that entry’s line set large beside its price. Needs a picture."
+		},
 		"items": {
 			"type": "list",
 			"label": "Entries",
@@ -516,6 +544,22 @@
 						"alt": ""
 					},
 					"description": "Optional. A floorplan, shown whole in place of the picture when the list leads with plans."
+				},
+				"wide": {
+					"type": "image",
+					"label": "Wide picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Optional. Used when this entry opens the list, such as the best room. Without one the entry’s own picture is used."
+				},
+				"line": {
+					"type": "string",
+					"label": "Opening line",
+					"default": "",
+					"multiline": true,
+					"description": "Optional. One sentence, set large when this entry opens the list."
 				},
 				"title": {
 					"type": "string",
@@ -958,6 +1002,60 @@
 					]
 				}
 			}
+		},
+		"scene": {
+			"nodeId": "scene",
+			"label": "Opening picture frame",
+			"styleControls": []
+		},
+		"view": {
+			"nodeId": "view",
+			"label": "Opening picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition"
+			],
+			"list": "items"
+		},
+		"tell": {
+			"nodeId": "tell",
+			"label": "Opening words",
+			"styleControls": [],
+			"variables": {
+				"lineShare": {
+					"css": "--listing-line-split",
+					"kind": "number",
+					"label": "Line width",
+					"description": "How many of twelve columns the opening line takes beside the price, from tablet up.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide line"
+						}
+					]
+				}
+			}
+		},
+		"line": {
+			"nodeId": "line",
+			"label": "Opening line",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"terms": {
+			"nodeId": "terms",
+			"label": "Opening particulars",
+			"styleControls": []
 		}
 	},
 	"variantAxes": {
@@ -1086,6 +1184,18 @@
 			],
 			"of": 12,
 			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Line and price",
+			"part": "tell",
+			"variable": "lineShare",
+			"between": [
+				"line",
+				"terms"
+			],
+			"of": 12,
+			"sizing": "tracks"
 		}
 	]
 }

@@ -16,6 +16,7 @@
 		heading = 'What is here, and what is not',
 		headingLevel = 'h2',
 		lead = 'A plain list of what you can expect, kept by the owners and changed when the house changes.',
+		showIcons = true,
 		items,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -74,10 +75,10 @@
 						<ul class={['features__list', groups.length === 1 && variant_layout !== 'sticky-split' && so_o?.list]}>
 							{#each items as item (item.id)}
 								{#if groupOf(item) === name}
-									<li class={['features__card', has(item.image) || has(item.icon) ? 'features__card--marked' : '', so_o?.card]}>
+									<li class={['features__card', has(item.image) || (showIcons && has(item.icon)) ? 'features__card--marked' : '', so_o?.card]}>
 										{#if has(item.image)}
 											<SoImage image={item.image} sizes="120px" class={['features__image', so_o?.cardImage]} />
-										{:else if has(item.icon)}
+										{:else if showIcons && has(item.icon)}
 											<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 										{/if}
 										<div class={['features__body', so_o?.cardBody]}>

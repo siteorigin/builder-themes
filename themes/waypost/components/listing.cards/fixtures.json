@@ -3310,5 +3310,1087 @@
 				}
 			}
 		}
+	},
+	"first-entry-wide": {
+		"props": {
+			"eyebrow": "Harbour & Hill Property",
+			"heading": "Homes on the hill and by the quay",
+			"lead": "",
+			"cardCue": "See the details",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:hh-p2-1",
+						"alt": ""
+					},
+					"title": "Hillside Villa",
+					"kicker": "Detached house, Upper Hill",
+					"summary": "A detached stone villa with a gravel drive and a mature garden.",
+					"fact1": "4",
+					"fact2": "2",
+					"fact3": "C",
+					"price": "Guide price £1,150,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/0"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold",
+					"wide": {
+						"assetId": "@media:hh-p6-2",
+						"alt": ""
+					},
+					"line": "The kitchen opens onto the orchard."
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": ""
+					},
+					"title": "Quay Cottage",
+					"kicker": "Terraced cottage, Harbour",
+					"summary": "A stone harbour cottage with a blue front door and low beams.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "D",
+					"price": "£385,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold STC",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/1"
+					},
+					"statusKind": "auto",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:hh-p4-1",
+						"alt": ""
+					},
+					"title": "Mill House",
+					"kicker": "Converted mill, Stream Lane",
+					"summary": "A converted stone mill with arched windows beside a stream.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "D",
+					"price": "£610,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/2"
+					},
+					"statusKind": "closed",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:hh-p3-1",
+						"alt": ""
+					},
+					"title": "Harbour Apartment",
+					"kicker": "Apartment, Harbour",
+					"summary": "An open-plan apartment with a balcony over the harbour roofs.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "B",
+					"price": "£340,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/3"
+					},
+					"statusKind": "open",
+					"fact4": "Leasehold"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:hh-p5-1",
+						"alt": ""
+					},
+					"title": "Chapel Row",
+					"kicker": "Terraced house, Village",
+					"summary": "A terraced house on a sloping street with a small back yard.",
+					"fact1": "3",
+					"fact2": "1",
+					"fact3": "E",
+					"price": "£295,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/4"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:hh-p6-1",
+						"alt": ""
+					},
+					"title": "Orchard Barn",
+					"kicker": "New-build house, Village edge",
+					"summary": "A single-storey house with a green roof and a view to the orchard.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "A",
+					"price": "£520,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/5"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold"
+				}
+			],
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Bathrooms",
+			"factLabel3": "Energy rating",
+			"factLabel4": "Tenure",
+			"firstEntry": "wide"
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"first-entry-wide-grid": {
+		"props": {
+			"eyebrow": "Harbour & Hill Property",
+			"heading": "Homes on the hill and by the quay",
+			"lead": "",
+			"cardCue": "See the details",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:hh-p2-1",
+						"alt": ""
+					},
+					"title": "Hillside Villa",
+					"kicker": "Detached house, Upper Hill",
+					"summary": "A detached stone villa with a gravel drive and a mature garden.",
+					"fact1": "4",
+					"fact2": "2",
+					"fact3": "C",
+					"price": "£725,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/0"
+					},
+					"statusKind": "open",
+					"wide": {
+						"assetId": "@media:hh-p6-2",
+						"alt": ""
+					},
+					"line": "The kitchen opens onto the orchard."
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": ""
+					},
+					"title": "Quay Cottage",
+					"kicker": "Terraced cottage, Harbour",
+					"summary": "A stone harbour cottage with a blue front door and low beams.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "D",
+					"price": "£385,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Under offer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/1"
+					},
+					"statusKind": "pending"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:hh-p4-1",
+						"alt": ""
+					},
+					"title": "Mill House",
+					"kicker": "Converted mill, Stream Lane",
+					"summary": "A converted stone mill with arched windows beside a stream.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "D",
+					"price": "£610,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/2"
+					},
+					"statusKind": "closed"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:hh-p3-1",
+						"alt": ""
+					},
+					"title": "Harbour Apartment",
+					"kicker": "Apartment, Harbour",
+					"summary": "An open-plan apartment with a balcony over the harbour roofs.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "B",
+					"price": "£340,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/3"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:hh-p5-1",
+						"alt": ""
+					},
+					"title": "Chapel Row",
+					"kicker": "Terraced house, Village",
+					"summary": "A terraced house on a sloping street with a small back yard.",
+					"fact1": "3",
+					"fact2": "1",
+					"fact3": "E",
+					"price": "£295,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/4"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:hh-p6-1",
+						"alt": ""
+					},
+					"title": "Orchard Barn",
+					"kicker": "New-build house, Village edge",
+					"summary": "A single-storey house with a green roof and a view to the orchard.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "A",
+					"price": "£520,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/5"
+					},
+					"statusKind": "open"
+				}
+			],
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Bathrooms",
+			"factLabel3": "Energy rating",
+			"firstEntry": "wide"
+		}
+	},
+	"first-entry-wide-column": {
+		"props": {
+			"eyebrow": "Harbour & Hill Property",
+			"heading": "Homes on the hill and by the quay",
+			"lead": "",
+			"cardCue": "See the details",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:hh-p2-1",
+						"alt": ""
+					},
+					"title": "Hillside Villa",
+					"kicker": "Detached house, Upper Hill",
+					"summary": "A detached stone villa with a gravel drive and a mature garden.",
+					"fact1": "4",
+					"fact2": "2",
+					"fact3": "C",
+					"price": "£725,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/0"
+					},
+					"statusKind": "open",
+					"wide": {
+						"assetId": "@media:hh-p6-2",
+						"alt": ""
+					},
+					"line": "The kitchen opens onto the orchard."
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": ""
+					},
+					"title": "Quay Cottage",
+					"kicker": "Terraced cottage, Harbour",
+					"summary": "A stone harbour cottage with a blue front door and low beams.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "D",
+					"price": "£385,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Under offer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/1"
+					},
+					"statusKind": "pending"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:hh-p4-1",
+						"alt": ""
+					},
+					"title": "Mill House",
+					"kicker": "Converted mill, Stream Lane",
+					"summary": "A converted stone mill with arched windows beside a stream.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "D",
+					"price": "£610,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/2"
+					},
+					"statusKind": "closed"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:hh-p3-1",
+						"alt": ""
+					},
+					"title": "Harbour Apartment",
+					"kicker": "Apartment, Harbour",
+					"summary": "An open-plan apartment with a balcony over the harbour roofs.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "B",
+					"price": "£340,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/3"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:hh-p5-1",
+						"alt": ""
+					},
+					"title": "Chapel Row",
+					"kicker": "Terraced house, Village",
+					"summary": "A terraced house on a sloping street with a small back yard.",
+					"fact1": "3",
+					"fact2": "1",
+					"fact3": "E",
+					"price": "£295,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/4"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:hh-p6-1",
+						"alt": ""
+					},
+					"title": "Orchard Barn",
+					"kicker": "New-build house, Village edge",
+					"summary": "A single-storey house with a green roof and a view to the orchard.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "A",
+					"price": "£520,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/5"
+					},
+					"statusKind": "open"
+				}
+			],
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Bathrooms",
+			"factLabel3": "Energy rating",
+			"firstEntry": "wide"
+		},
+		"variants": {
+			"layout": "column"
+		}
+	},
+	"first-entry-own-picture": {
+		"props": {
+			"eyebrow": "Harbour & Hill Property",
+			"heading": "Homes on the hill and by the quay",
+			"lead": "",
+			"cardCue": "See the details",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:hh-p2-1",
+						"alt": ""
+					},
+					"title": "Hillside Villa",
+					"kicker": "Detached house, Upper Hill",
+					"summary": "A detached stone villa with a gravel drive and a mature garden.",
+					"fact1": "4",
+					"fact2": "2",
+					"fact3": "C",
+					"price": "Guide price £1,150,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/0"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold",
+					"wide": {
+						"assetId": null,
+						"alt": ""
+					},
+					"line": ""
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": ""
+					},
+					"title": "Quay Cottage",
+					"kicker": "Terraced cottage, Harbour",
+					"summary": "A stone harbour cottage with a blue front door and low beams.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "D",
+					"price": "£385,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold STC",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/1"
+					},
+					"statusKind": "auto",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:hh-p4-1",
+						"alt": ""
+					},
+					"title": "Mill House",
+					"kicker": "Converted mill, Stream Lane",
+					"summary": "A converted stone mill with arched windows beside a stream.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "D",
+					"price": "£610,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/2"
+					},
+					"statusKind": "closed",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:hh-p3-1",
+						"alt": ""
+					},
+					"title": "Harbour Apartment",
+					"kicker": "Apartment, Harbour",
+					"summary": "An open-plan apartment with a balcony over the harbour roofs.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "B",
+					"price": "£340,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/3"
+					},
+					"statusKind": "open",
+					"fact4": "Leasehold"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:hh-p5-1",
+						"alt": ""
+					},
+					"title": "Chapel Row",
+					"kicker": "Terraced house, Village",
+					"summary": "A terraced house on a sloping street with a small back yard.",
+					"fact1": "3",
+					"fact2": "1",
+					"fact3": "E",
+					"price": "£295,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/4"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:hh-p6-1",
+						"alt": ""
+					},
+					"title": "Orchard Barn",
+					"kicker": "New-build house, Village edge",
+					"summary": "A single-storey house with a green roof and a view to the orchard.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "A",
+					"price": "£520,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/5"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold"
+				}
+			],
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Bathrooms",
+			"factLabel3": "Energy rating",
+			"factLabel4": "Tenure",
+			"firstEntry": "wide"
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"first-entry-long-line": {
+		"props": {
+			"eyebrow": "Harbour & Hill Property",
+			"heading": "Homes on the hill and by the quay",
+			"lead": "",
+			"cardCue": "See the details",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:hh-p2-1",
+						"alt": ""
+					},
+					"title": "The Old Harbourmaster’s House and Adjoining Boathouse",
+					"kicker": "Detached house, Upper Hill",
+					"summary": "A detached stone villa with a gravel drive and a mature garden.",
+					"fact1": "4",
+					"fact2": "2",
+					"fact3": "C",
+					"price": "Guide price £1,150,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/0"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold",
+					"wide": {
+						"assetId": "@media:hh-p6-2",
+						"alt": ""
+					},
+					"line": "The kitchen opens onto the orchard, which is why the table has never once been used at that end of the room in winter."
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": ""
+					},
+					"title": "Quay Cottage",
+					"kicker": "Terraced cottage, Harbour",
+					"summary": "A stone harbour cottage with a blue front door and low beams.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "D",
+					"price": "£385,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold STC",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/1"
+					},
+					"statusKind": "auto",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:hh-p4-1",
+						"alt": ""
+					},
+					"title": "Mill House",
+					"kicker": "Converted mill, Stream Lane",
+					"summary": "A converted stone mill with arched windows beside a stream.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "D",
+					"price": "£610,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/2"
+					},
+					"statusKind": "closed",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:hh-p3-1",
+						"alt": ""
+					},
+					"title": "Harbour Apartment",
+					"kicker": "Apartment, Harbour",
+					"summary": "An open-plan apartment with a balcony over the harbour roofs.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "B",
+					"price": "£340,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/3"
+					},
+					"statusKind": "open",
+					"fact4": "Leasehold"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:hh-p5-1",
+						"alt": ""
+					},
+					"title": "Chapel Row",
+					"kicker": "Terraced house, Village",
+					"summary": "A terraced house on a sloping street with a small back yard.",
+					"fact1": "3",
+					"fact2": "1",
+					"fact3": "E",
+					"price": "£295,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/4"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:hh-p6-1",
+						"alt": ""
+					},
+					"title": "Orchard Barn",
+					"kicker": "New-build house, Village edge",
+					"summary": "A single-storey house with a green roof and a view to the orchard.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "A",
+					"price": "£520,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/5"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold"
+				}
+			],
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Bathrooms",
+			"factLabel3": "Energy rating",
+			"factLabel4": "Tenure",
+			"firstEntry": "wide"
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"lineShare-min": {
+		"props": {
+			"eyebrow": "Harbour & Hill Property",
+			"heading": "Homes on the hill and by the quay",
+			"lead": "",
+			"cardCue": "See the details",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:hh-p2-1",
+						"alt": ""
+					},
+					"title": "Hillside Villa",
+					"kicker": "Detached house, Upper Hill",
+					"summary": "A detached stone villa with a gravel drive and a mature garden.",
+					"fact1": "4",
+					"fact2": "2",
+					"fact3": "C",
+					"price": "Guide price £1,150,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/0"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold",
+					"wide": {
+						"assetId": "@media:hh-p6-2",
+						"alt": ""
+					},
+					"line": "The kitchen opens onto the orchard."
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": ""
+					},
+					"title": "Quay Cottage",
+					"kicker": "Terraced cottage, Harbour",
+					"summary": "A stone harbour cottage with a blue front door and low beams.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "D",
+					"price": "£385,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold STC",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/1"
+					},
+					"statusKind": "auto",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:hh-p4-1",
+						"alt": ""
+					},
+					"title": "Mill House",
+					"kicker": "Converted mill, Stream Lane",
+					"summary": "A converted stone mill with arched windows beside a stream.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "D",
+					"price": "£610,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/2"
+					},
+					"statusKind": "closed",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:hh-p3-1",
+						"alt": ""
+					},
+					"title": "Harbour Apartment",
+					"kicker": "Apartment, Harbour",
+					"summary": "An open-plan apartment with a balcony over the harbour roofs.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "B",
+					"price": "£340,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/3"
+					},
+					"statusKind": "open",
+					"fact4": "Leasehold"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:hh-p5-1",
+						"alt": ""
+					},
+					"title": "Chapel Row",
+					"kicker": "Terraced house, Village",
+					"summary": "A terraced house on a sloping street with a small back yard.",
+					"fact1": "3",
+					"fact2": "1",
+					"fact3": "E",
+					"price": "£295,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/4"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:hh-p6-1",
+						"alt": ""
+					},
+					"title": "Orchard Barn",
+					"kicker": "New-build house, Village edge",
+					"summary": "A single-storey house with a green roof and a view to the orchard.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "A",
+					"price": "£520,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/5"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold"
+				}
+			],
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Bathrooms",
+			"factLabel3": "Energy rating",
+			"factLabel4": "Tenure",
+			"firstEntry": "wide"
+		},
+		"variants": {
+			"layout": "rows"
+		},
+		"overrides": {
+			"tell": {
+				"base": {
+					"var:lineShare": 6
+				}
+			}
+		}
+	},
+	"lineShare-max": {
+		"props": {
+			"eyebrow": "Harbour & Hill Property",
+			"heading": "Homes on the hill and by the quay",
+			"lead": "",
+			"cardCue": "See the details",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:hh-p2-1",
+						"alt": ""
+					},
+					"title": "Hillside Villa",
+					"kicker": "Detached house, Upper Hill",
+					"summary": "A detached stone villa with a gravel drive and a mature garden.",
+					"fact1": "4",
+					"fact2": "2",
+					"fact3": "C",
+					"price": "Guide price £1,150,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/0"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold",
+					"wide": {
+						"assetId": "@media:hh-p6-2",
+						"alt": ""
+					},
+					"line": "The kitchen opens onto the orchard."
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": ""
+					},
+					"title": "Quay Cottage",
+					"kicker": "Terraced cottage, Harbour",
+					"summary": "A stone harbour cottage with a blue front door and low beams.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "D",
+					"price": "£385,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold STC",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/1"
+					},
+					"statusKind": "auto",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:hh-p4-1",
+						"alt": ""
+					},
+					"title": "Mill House",
+					"kicker": "Converted mill, Stream Lane",
+					"summary": "A converted stone mill with arched windows beside a stream.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "D",
+					"price": "£610,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/2"
+					},
+					"statusKind": "closed",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:hh-p3-1",
+						"alt": ""
+					},
+					"title": "Harbour Apartment",
+					"kicker": "Apartment, Harbour",
+					"summary": "An open-plan apartment with a balcony over the harbour roofs.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "B",
+					"price": "£340,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/3"
+					},
+					"statusKind": "open",
+					"fact4": "Leasehold"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:hh-p5-1",
+						"alt": ""
+					},
+					"title": "Chapel Row",
+					"kicker": "Terraced house, Village",
+					"summary": "A terraced house on a sloping street with a small back yard.",
+					"fact1": "3",
+					"fact2": "1",
+					"fact3": "E",
+					"price": "£295,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/4"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:hh-p6-1",
+						"alt": ""
+					},
+					"title": "Orchard Barn",
+					"kicker": "New-build house, Village edge",
+					"summary": "A single-storey house with a green roof and a view to the orchard.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "A",
+					"price": "£520,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/5"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold"
+				}
+			],
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Bathrooms",
+			"factLabel3": "Energy rating",
+			"factLabel4": "Tenure",
+			"firstEntry": "wide"
+		},
+		"variants": {
+			"layout": "rows"
+		},
+		"overrides": {
+			"tell": {
+				"base": {
+					"var:lineShare": 9
+				}
+			}
+		}
 	}
 }

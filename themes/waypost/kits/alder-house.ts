@@ -135,24 +135,18 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         b.place('hero.panorama', {
-          eyebrow: 'A country-house hotel',
+          eyebrow: '',
           heading: 'A quiet house beside the river',
           headingLevel: 'h1',
-          lead: 'A walled garden, a wood stove and breakfast at a long oak table. Stay a night, or the week.',
+          lead: 'A country-house hotel with fourteen rooms, a walled garden, and breakfast at a long oak table.',
           image: sampleImage('alder-hero'),
           // The header's own action asks for dates on every screen, so the opening leads to what there is to choose.
           primaryLabel: 'See the rooms',
           primaryLink: pageLink('rooms'),
           secondaryLabel: 'Find the house',
           secondaryLink: pageLink('location'),
-          note: 'Dates are by request, and we reply within a day.',
-          factsLabel: 'At a glance',
-          facts: [
-            { id: 'a1', label: 'Rooms', value: '14' },
-            { id: 'a2', label: 'Check-in', value: 'From 3pm' },
-            { id: 'a3', label: 'Check-out', value: 'By 11am' },
-            { id: 'a4', label: 'Breakfast', value: 'Included' }
-          ]
+          note: '',
+          facts: []
         // The whole front, from its chimneys to the door and the lawn, with nothing stepped over it.
         }, { variant: { layout: 'panel-flush' } }),
         listFrom(

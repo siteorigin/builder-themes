@@ -73,6 +73,12 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": true,
+			"description": "Off, each entry is its words alone."
+		},
 		"items": {
 			"type": "list",
 			"label": "Amenities",

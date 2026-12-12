@@ -38,6 +38,7 @@
 		factLabel3 = 'Size',
 		factLabel4 = '',
 		leadWith = 'picture',
+		firstEntry = 'same',
 		items,
 		variant_layout = 'grid',
 		variant_tone = 'default',
@@ -100,6 +101,11 @@
 		const last = Array.from(new Intl.Segmenter().segment(words.slice(at + 1)), (part) => part.segment);
 		return last.length > 14 ? [head + last.slice(0, -3).join(''), last.slice(-3).join('')] : [head, last.join('')];
 	});
+	/**
+	 * The first entry can open the list on its own terms: a picture as wide as the list, then one sentence about it as the
+	 * largest words, with its name, price and status beside them. Until it has a picture it stands with the others.
+	 */
+	const opens = (item) => firstEntry === 'wide' && entries[0] === item && (has(item.wide) || has(item.image));
 	/** A home's index can lead with its plan, shown whole on a drawing sheet; an entry with no plan keeps its picture. */
 	const showsPlan = (item) => leadWith === 'plan' && has(item.plan);
 	/**
@@ -171,6 +177,35 @@
 							{@const linked = has(item.link)}
 							{@const showCue = linked && has(cardCue)}
 							{@const labelled = !plan && has(item.image) && has(imageLabel)}
+							{#if opens(item)}
+								<li class={['listing__opening', kind === 'closed' && 'listing__opening--closed', so_o?.item, so_oi?.[item.id]?.item]}>
+									<SoLink link={item.link} card="div" class="listing__spread" aria-labelledby={linked ? (showCue ? `${ref}-title ${ref}-cue` : `${ref}-title`) : undefined}>
+										<div class={['listing__scene', so_o?.scene]}>
+											<SoImage image={has(item.wide) ? item.wide : item.image} sizes="(min-width: 1344px) 1280px, 100vw" class={['listing__view', so_o?.view, so_oi?.[item.id]?.view]} />
+										</div>
+										<div class={['listing__tell', so_o?.tell]}>
+											{#if has(item.line)}<p data-so-text={so_text?.('items.line', item.id)} class={['listing__line', so_o?.line]}>{item.line}</p>{/if}
+											<div class={['listing__terms', so_o?.terms]}>
+												<svelte:element this={itemHeading} id={`${ref}-title`} data-so-text={so_text?.('items.title', item.id)} class={['listing__name', so_o?.title, so_oi?.[item.id]?.title]}>{item.title}</svelte:element>
+												{#if has(item.kicker)}<p data-so-text={so_text?.('items.kicker', item.id)} class="listing__where">{item.kicker}</p>{/if}
+												{#if facts.length > 0}
+													<dl class="listing__sums">
+														{#each facts as fact (fact.field)}
+															<div class="listing__sum"><dt>{fact.label}</dt><dd data-so-text={so_text?.(`items.${fact.field}`, item.id)}>{fact.value}</dd></div>
+														{/each}
+													</dl>
+												{/if}
+												{#if has(item.price)}
+													<p data-so-text={so_text?.('items.price', item.id)} class={['listing__price', so_o?.price, so_oi?.[item.id]?.price]}>{item.price}</p>
+													{#if has(item.priceNote)}<p data-so-text={so_text?.('items.priceNote', item.id)} class={['listing__price-note', so_o?.priceNote]}>{item.priceNote}</p>{/if}
+												{/if}
+												{#if kind}<p data-so-text={so_text?.('items.status', item.id)} class={['listing__standing', `listing__standing--${kind}`]}>{item.status}</p>{/if}
+												{#if showCue}<span id={`${ref}-cue`} class={['listing__cue', so_o?.cue]}><span class="listing__cue-text">{cueWords[0]}<span class="listing__cue-end">{cueWords[1]}<SoIcon name="arrow-right" class="listing__cue-icon" /></span></span></span>{/if}
+											</div>
+										</div>
+									</SoLink>
+								</li>
+							{:else}
 							<li class={['listing__item', kind === 'closed' && 'listing__item--closed', plan && 'listing__item--plan', so_o?.item, so_oi?.[item.id]?.item]}>
 								<SoLink link={item.link} card="div" class="listing__card" aria-labelledby={linked ? (showCue ? `${ref}-title ${ref}-cue` : `${ref}-title`) : undefined}>
 									<div class={[
@@ -228,6 +263,7 @@
 									</div>
 								</SoLink>
 							</li>
+							{/if}
 						{/if}
 					{/each}
 				</ul>
@@ -1255,6 +1291,130 @@
 			align-items: flex-end;
 			align-content: flex-end;
 			padding-block: var(--so-space-md) var(--so-space-lg);
+		}
+	}
+
+	/* The first entry on its own terms: the picture as wide as the list, then its sentence and its particulars. */
+	.listing__opening {
+		grid-column: 1 / -1;
+		min-inline-size: 0;
+		padding-block-end: var(--so-space-2xl);
+	}
+	:where(.listing__opening) :global(.listing__spread) {
+		display: block;
+	}
+	.listing__opening:where(.listing--layout-column *) {
+		padding-inline: var(--listing-edge);
+		padding-block-start: var(--so-space-lg);
+	}
+	:where(.listing__scene) :global(.listing__view) {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: 5 / 4;
+		object-fit: cover;
+	}
+	:where(.listing__opening--closed) :global(.listing__view) {
+		filter: grayscale(0.85);
+		opacity: 0.72;
+	}
+	.listing__tell {
+		--listing-line-split: 8;
+		--listing-line-gap: var(--so-space-2xl);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-md) var(--listing-line-gap);
+		padding-block-start: var(--so-space-md);
+	}
+	.listing__line {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 0.86);
+		font-weight: var(--so-text-display-weight);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+		overflow-wrap: break-word;
+	}
+	.listing__terms {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+	.listing__name {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	:is(.listing__where, .listing__sums, .listing__standing) {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.listing__where {
+		color: var(--listing-muted);
+	}
+	.listing__sums {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-2xs) var(--so-space-md);
+		margin-block: var(--so-space-sm);
+	}
+	.listing__sum {
+		display: flex;
+		gap: 0.35em;
+	}
+	.listing__sum > dt {
+		color: var(--listing-muted);
+	}
+	.listing__sum > dd {
+		margin: 0;
+		font-weight: var(--so-text-button-weight);
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	.listing__standing {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-weight: var(--so-text-button-weight);
+	}
+	.listing__standing::before {
+		content: '';
+		flex: none;
+		inline-size: 0.6em;
+		block-size: 0.6em;
+		border: 1px solid currentColor;
+		background: currentColor;
+	}
+	.listing__standing:where(.listing__standing--pending)::before {
+		background: linear-gradient(135deg, currentColor 50%, transparent 50%);
+	}
+	.listing__standing:where(.listing__standing--closed)::before {
+		background: transparent;
+	}
+	.listing__standing:where(.listing__standing--stage)::before {
+		display: none;
+	}
+	.listing__cue:where(.listing__terms *) {
+		align-self: flex-start;
+		margin-inline-start: 0;
+	}
+	@media (hover: hover) {
+		:where(:global(a.listing__spread:hover)) :is(.listing__name, .listing__cue) {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+			text-decoration-thickness: 1px;
+		}
+	}
+	@media (min-width: 768px) {
+		:where(.listing__scene) :global(.listing__view) {
+			aspect-ratio: 7 / 3;
+		}
+		.listing__tell:where(:has(> .listing__line)) {
+			grid-template-columns: minmax(0, calc((100% - var(--listing-line-gap)) * var(--listing-line-split) / 12)) minmax(0, 1fr);
 		}
 	}
 </style>
