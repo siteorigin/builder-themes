@@ -26,10 +26,120 @@
  * Spelling is US-neutral.
  */
 import type { SiteKit } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
+import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { connect } from './law-firm';
 
 const PROJECTS = '@collection:projects';
+
+const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
+
+/** A queue drawn as four bands across the page: last in, the one that stops people working rises to the top. */
+function theQueue(b: ContentBuilder): string[] {
+  const URGENT = 'The warehouse cannot print labels';
+  const ROUTINE = ['A second screen', 'A new starter’s email', 'A software quote'];
+  /** The bands run from the window's edge; their words start where the page's do. */
+  const EDGE = 'padding-inline-start: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
+  const tint = (i: number) => (i % 2 ? tok('color.surface-alt') : tok('color.surface'));
+  const request = (id: string, words: string, row: number, side: 'came' | 'taken', urgent: boolean, i: number) =>
+    b.el(id, 'li', { name: words, styles: { base: { background: urgent ? tok('color.accent') : tint(i), color: urgent ? tok('color.inverse') : tok('color.text'), layout: 'stack', justify: 'center', paddingInline: tok('space.sm'), minWidth: '0', customCss: `grid-row: ${row}; grid-column: 1` }, desktop: side === 'came' ? { customCss: `grid-row: ${row}; grid-column: 1; ${EDGE}` } : { paddingInline: tok('space.lg') } } }, [
+      b.text(`${id}-words`, 'p', words, { name: 'Request', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }, phone: { textStyle: tok('text.body'), fontWeight: '600', customCss: 'line-height: 1.25' } } })
+    ]);
+  const rows = { base: { layout: 'stack', minWidth: '0', customCss: 'display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 0; list-style-type: none; padding: 0; margin: 0' } };
+  // Each band on its way across: the four shapes lie in one cell, the urgent one over the rest, each a hair over its neighbours so no seam shows.
+  const crossing = (id: string, shape: string, background: ReturnType<typeof tok>) =>
+    b.el(id, 'div', { name: 'Band', styles: { base: { background, customCss: `grid-row: 1; grid-column: 1; margin-inline: -1px; clip-path: polygon(${shape})` } } }, []);
+  const head = (id: string, words: string, side: 'came' | 'taken') =>
+    b.text(id, 'h2', words, { name: 'Heading', styles: { base: { textStyle: tok('text.h3'), paddingInline: tok('space.sm'), customCss: `grid-column: ${side === 'came' ? 1 : 3}; text-wrap: balance` }, desktop: side === 'came' ? { customCss: `grid-column: 1; text-wrap: balance; ${EDGE}` } : { paddingInline: tok('space.lg') } } });
+  const COLUMNS = 'display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 14fr) minmax(0, 43fr)';
+  const answer = (id: string, title: string, words: string) =>
+    b.el(id, 'article', { name: title, styles: { base: { layout: 'stack', gap: tok('space.xs') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+      b.text(`${id}-title`, 'h3', title, { name: 'Request', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '5' } } }),
+      b.text(`${id}-text`, 'p', words, { name: 'What happens', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '7', customCss: 'padding-block-start: 0.35em; text-wrap: pretty' } } })
+    ]);
+  return [
+    b.el('queue', 'section', { name: 'The queue', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), layout: 'stack', gap: tok('space.xl'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.xl') }, desktop: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl') } } }, [
+      b.el('queue-words', 'div', { name: 'Introduction', styles: { base: { paddingInline: tok('container.gutter') } } }, [
+        b.el('queue-column', 'div', { name: 'Introduction', styles: { base: { ...COLUMN, gap: tok('space.sm') } } }, [
+          b.text('queue-title', 'h1', 'When work stops, the queue changes', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), maxWidth: '15em', customCss: 'text-wrap: balance' } } }),
+          b.text('queue-lead', 'p', 'An example. Three requests are waiting when the warehouse calls, and nothing can leave the building without a label.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' } } })
+        ])
+      ]),
+      b.el('queue-drawing', 'div', { name: 'The queue', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
+        b.el('queue-heads', 'div', { name: 'Headings', styles: { base: { align: 'end', customCss: COLUMNS } } }, [head('queue-came', 'As they came in', 'came'), head('queue-taken', 'As we take them', 'taken')]),
+        b.el('queue-bands', 'div', { name: 'Requests', styles: { base: { customCss: `${COLUMNS}; height: clamp(22rem, 46vw, 34rem)` } } }, [
+          b.el('came', 'ol', { name: 'As they came in', styles: rows }, [...ROUTINE.map((words, i) => request(`came-${i + 1}`, words, i + 1, 'came', false, i)), request('came-4', URGENT, 4, 'came', true, 3)]),
+          b.el('queue-crossing', 'div', { name: 'Bands', styles: { base: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr)' } } }, [
+            crossing('cross-1', '0 0, 100% 25%, 100% 51%, 0 26%', tint(0)),
+            crossing('cross-2', '0 25%, 100% 50%, 100% 76%, 0 51%', tint(1)),
+            crossing('cross-3', '0 50%, 100% 75%, 100% 100%, 0 75%', tint(2)),
+            crossing('cross-4', '0 75%, 100% 0, 100% 25%, 0 100%', tok('color.accent'))
+          ]),
+          b.el('taken', 'ol', { name: 'As we take them', styles: rows }, [request('taken-1', URGENT, 1, 'taken', true, 0), ...ROUTINE.map((words, i) => request(`taken-${i + 2}`, words, i + 2, 'taken', false, i))])
+        ])
+      ])
+    ]),
+    b.el('answers', 'section', { name: 'What happens to each', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.3xl') } } }, [
+      b.el('answers-column', 'div', { name: 'What happens to each', styles: { base: { ...COLUMN, gap: tok('space.xl') } } }, [
+        b.text('answers-title', 'h2', 'And nobody is forgotten', { name: 'Heading', styles: { textStyle: tok('text.h1') } }),
+        answer('answer-labels', URGENT, 'Somebody starts on it, and the warehouse is told who. The person who answers already has your record open: the printer, the network it sits on and what we last changed. Nobody has to explain the building from the beginning.'),
+        answer('answer-screen', ROUTINE[0], 'You see the cost first. Anything that spends money or changes how your systems work is agreed with you before it is done.'),
+        answer('answer-email', ROUTINE[1], 'Set up from your record, with the access that job needs and no more, then written down for the day they leave.'),
+        answer('answer-quote', ROUTINE[2], 'Answered in words, not product names. If something you already pay for does the same job, we say so.')
+      ])
+    ])
+  ];
+}
+
+/** Three things a working day waits on, each as large as the page: a clause with two people in it, a name on a waiting-room screen, a dispatch label. */
+function whatCannotStop(b: ContentBuilder): string[] {
+  const words = (id: string, title: string, text: string[], more: Record<string, unknown> = {}) =>
+    b.el(`${id}-words`, 'div', { name: title, styles: { base: { layout: 'stack', gap: tok('space.sm'), maxWidth: '40rem' }, ...more } }, [
+      b.text(`${id}-title`, 'h2', title, { name: 'Kind of business', styles: { textStyle: tok('text.h2') } }),
+      ...text.map((line, i) => b.text(`${id}-text-${i + 1}`, 'p', line, { name: 'What we do', styles: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty' } }))
+    ]);
+  const band = (id: string, name: string, styles: Record<string, unknown>, children: string[]) =>
+    b.el(id, 'section', { name, styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), ...styles }, desktop: { paddingBlock: tok('space.3xl') } } }, [b.el(`${id}-column`, 'div', { name, styles: { base: { ...COLUMN, gap: tok('space.xl') } } }, children)]);
+  const typing = (id: string, who: string, background: ReturnType<typeof tok>, color: ReturnType<typeof tok>) =>
+    b.el(id, 'span', { name: 'Somebody typing', styles: { base: { background, color, customCss: 'display: inline-block; vertical-align: 0.42em; margin-inline: 0.12em 0.3em; padding: 0.18em 0.5em; font-size: 0.36em; line-height: 1.2; letter-spacing: 0' } } }, [b.text(`${id}-name`, 'span', who, { name: 'Name' })]);
+  const line = (id: string, text: string) => b.text(id, 'span', text, { name: 'Words' });
+  return [
+    b.el('stop', 'section', { name: 'Introduction', styles: { base: { background: tok('color.intro'), color: tok('color.on-intro'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('stop-column', 'div', { name: 'Introduction', styles: { base: { ...COLUMN, gap: tok('space.sm') } } }, [
+        b.text('stop-title', 'h1', 'What can’t stop where you work?', { name: 'Heading', styles: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } }),
+        b.text('stop-lead', 'p', 'One example from each of the three kinds of business we know well.', { name: 'Lead', styles: { textStyle: tok('text.lead') } })
+      ])
+    ]),
+    band('clause', 'Professional services', { background: tok('color.surface'), color: tok('color.text') }, [
+      b.el('clause-paper', 'p', { name: 'A clause, with two people in it', styles: { base: { textStyle: tok('text.display'), fontWeight: '400', customCss: 'line-height: 1.12; text-wrap: pretty' }, phone: { textStyle: tok('text.h1'), fontWeight: '400', customCss: 'line-height: 1.2' } } }, [
+        line('clause-1', 'The tenant shall keep the garden in good order'),
+        typing('clause-asha', 'Asha, at the office', tok('color.brand'), tok('color.on-brand')),
+        line('clause-2', 'and shall not cut down the pear tree'),
+        typing('clause-tom', 'Tom, at home', tok('color.accent'), tok('color.inverse')),
+        line('clause-3', 'without asking first.')
+      ]),
+      words('clause-about', 'Professional services', ['Two people in one document, one of them at a kitchen table. We look after who can open what, keep both of them in it, and test the backup that would bring it back.'], { desktop: { maxWidth: '40rem', customCss: 'margin-inline-start: auto' } })
+    ]),
+    band('screen', 'Healthcare practices', { background: tok('color.inverse'), color: tok('color.on-inverse') }, [
+      b.el('screen-call', 'p', { name: 'The waiting-room screen', styles: { base: { layout: 'stack', fontWeight: '600', customCss: 'font-size: clamp(3.5rem, 15.5vw, 14rem); line-height: 0.94; letter-spacing: -0.045em' } } }, [
+        b.text('screen-name', 'span', 'Mrs Lund', { name: 'Who is called', styles: { customCss: 'display: block' } }),
+        b.text('screen-room', 'span', 'Room 3', { name: 'Where to', styles: { color: tok('color.accent'), customCss: 'display: block' } })
+      ]),
+      words('screen-about', 'Healthcare practices', ['Before that can appear in the waiting room, the front desk, the patient’s record and room 3 all have to agree. We look after the network, the devices and the phones around the clinical system, which stays with its own supplier.'])
+    ]),
+    band('label', 'Manufacturing and distribution', { background: tok('color.background'), color: tok('color.text'), overflow: 'hidden' }, [
+      words('label-about', 'Manufacturing and distribution', ['Until this prints, the lorry waits. We look after the printers, the scanners and the wireless between the racks, and make our changes around your shifts.']),
+      b.el('label-paper', 'div', { name: 'A dispatch label', styles: { base: { background: tok('color.surface'), color: tok('color.text'), layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.md'), paddingInline: tok('space.md'), customCss: 'border-radius: 0.75rem; box-shadow: 0 0 0 1px var(--so-color-border)' }, desktop: { paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') } } }, [
+        b.el('label-head', 'div', { name: 'Where it is going', styles: { base: { customCss: 'display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1.5rem' } } }, [
+          b.text('label-bay', 'p', 'Bay 4', { name: 'Bay', styles: { fontWeight: '700', customCss: 'font-size: clamp(3rem, 11vw, 9.5rem); line-height: 0.95; letter-spacing: -0.04em' } }),
+          b.text('label-pallet', 'p', 'Pallet 2 of 3', { name: 'Pallet', styles: { textStyle: tok('text.h2') } })
+        ]),
+        b.el('label-bars', 'div', { name: 'Barcode', styles: { base: { customCss: 'height: clamp(7rem, 17vw, 15rem); background-image: repeating-linear-gradient(90deg, var(--so-color-text) 0 0.5rem, transparent 0.5rem 0.75rem, var(--so-color-text) 0.75rem 0.875rem, transparent 0.875rem 1.375rem, var(--so-color-text) 1.375rem 2.125rem, transparent 2.125rem 2.375rem), repeating-linear-gradient(90deg, var(--so-color-text) 0 0.125rem, transparent 0.125rem 1.75rem, var(--so-color-text) 1.75rem 2rem, transparent 2rem 3.5rem)' } } }, [])
+      ])
+    ])
+  ];
+}
 
 const EMAIL = 'hello@northpoint.example';
 const PHONE = '+1 555 010 0100';
@@ -155,43 +265,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'industries', title: 'Industries', route: '/industries/', description: 'The sectors {siteName} supports: professional services, healthcare practices, and light manufacturing and distribution.' }, (b) => [
-        // The three sectors are the opening: a place each, and the thing in it that cannot stop.
-        b.place('hero.split', {
-          eyebrow: '',
-          heading: 'Three kinds of business we know well',
-          lead: 'Each has something that cannot stop. We start there, and say which we have worked with so you can judge the fit.',
-          primaryLabel: '',
-          secondaryLabel: '',
-          factsHeading: '',
-          facts: [
-            { label: 'Professional services', value: 'Offices with staff in, out and at home', image: sampleImage('open-office') },
-            { label: 'Healthcare practices', value: 'Surgeries, clinics and dental practices', image: sampleImage('clinic-desk') },
-            { label: 'Manufacturing and distribution', value: 'Workshops, warehouses and packing floors', image: sampleImage('packing-floor') }
-          ]
-        }, { variant: { tone: 'default', panel: 'portraits', layout: 'foot', size: 'compact' } }),
-        b.place(
-          'data.table',
-          {
-            eyebrow: '',
-            heading: 'What cannot stop, and what we do about it',
-            lead: 'The same services, put to different uses.',
-            caption: '',
-            rowHeaders: true,
-            table: {
-              columns: [
-                { id: 'col_kind', label: 'Business' },
-                { id: 'col_stop', label: 'What cannot stop' },
-                { id: 'col_do', label: 'Where we concentrate' }
-              ],
-              rows: [
-                { id: 'row_prof', cells: { col_kind: [{ text: 'Professional services' }], col_stop: [{ text: 'Confidential files, shared access and staff who work between the office and home' }], col_do: [{ text: 'Who can see what, secure sharing and backups that have been tested' }] } },
-                { id: 'row_health', cells: { col_kind: [{ text: 'Healthcare practices' }], col_stop: [{ text: 'The record system, the reception desk and the rooms that all need a connection' }], col_do: [{ text: 'The network, devices and phones around the clinical systems, which stay with their own suppliers' }] } },
-                { id: 'row_floor', cells: { col_kind: [{ text: 'Light manufacturing and distribution' }], col_stop: [{ text: 'Label printers, scanners and the one older system everyone relies on' }], col_do: [{ text: 'A network that reaches the warehouse, and changes made around the shift pattern' }] } }
-              ]
-            }
-          },
-          { variant: { tone: 'default' } }
-        ),
+        ...whatCannotStop(b),
         b.place(
           'cta.banner',
           {
@@ -208,35 +282,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'support', title: 'Support approach', route: '/support/', description: 'How {siteName} handles support: what to expect, how requests are handled and answers to six common questions.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: '',
-          heading: 'How support works, and what you can expect from it',
-          lead: 'Who answers, what gets looked at first and what is on record. Response times, where you need them, go in your service agreement.',
-          image: sampleImage('support-desk')
-        }, { variant: { tone: 'muted', layout: 'split' } }),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'A team that already knows your setup',
-          body: [
-            'When a member of your staff contacts us, the person who answers has your record in front of them: your devices, your accounts, your network and what we last changed. Nobody has to explain the office from the beginning.',
-            'We keep the record up to date as things change, and we tell you when something in it is ageing, so a problem is usually dealt with before it is noticed.'
-          ]
-        }),
-        b.place(
-          'features.grid',
-          {
-            eyebrow: 'What to expect',
-            heading: 'Four commitments about how we treat you',
-            lead: 'None of these is a number. They are how the team is expected to behave.',
-            items: [
-              { icon: 'life-buoy', title: 'Urgent problems first', tag: 'Priority', description: 'When something is stopping people working, it is looked at before anything routine, and you are told who is on it.', linkLabel: '', link: NO_LINK },
-              { icon: 'message-square', title: 'No list of codes', tag: 'Communication', description: 'We say what happened and what we did in words your staff can follow.', linkLabel: '', link: NO_LINK },
-              { icon: 'check', title: 'Changes agreed first', tag: 'Control', description: 'Anything that changes how your systems work is explained and agreed before it is done.', linkLabel: '', link: NO_LINK },
-              { icon: 'file-text', title: 'A written record', tag: 'Transparency', description: 'What was asked and what was done is recorded, and reviewed with you regularly.', linkLabel: '', link: NO_LINK }
-            ]
-          },
-          { variant: { layout: 'two-columns', tone: 'muted' } }
-        ),
+        ...theQueue(b),
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'Six questions we are asked',
