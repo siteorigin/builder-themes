@@ -317,7 +317,7 @@
 		"overrides": {
 			"container": {
 				"base": {
-					"var:labelShare": 2
+					"var:headingShare": 2
 				}
 			}
 		}
@@ -427,7 +427,7 @@
 		"overrides": {
 			"container": {
 				"base": {
-					"var:labelShare": 5
+					"var:headingShare": 5
 				}
 			}
 		}

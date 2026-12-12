@@ -494,6 +494,8 @@ h1, h2, h3, h4, h5, h6 { font-optical-sizing: auto; }
 /* A collection's index (its markup and layout are the Builder's) opens as every page does: the title at the display
    size on the opening ground, out to the window's edges. Classes are doubled to outweigh the index's own scoped ones. */
 .so-archive.so-archive:not(.so-archive ~ .so-archive):has(> .so-archive__inner > .so-archive__header) { padding-block-start: 0; }
+/* An index with a layout of its own starts straight under the title: the layout sets the room between them. */
+.so-archive.so-archive:has(> .so-archive__inner > .so-archive__header:only-child) { padding-block-end: 0; }
 .so-archive__header.so-archive__header.so-archive__header {
   padding-block: clamp(var(--so-space-xl), 5vw, var(--so-space-3xl)) clamp(var(--so-space-lg), 4vw, var(--so-space-2xl));
   background: var(--so-color-opening, var(--so-color-background)); color: var(--so-color-on-opening, var(--so-color-text));

@@ -102,6 +102,7 @@ owner has not supplied.
 - **intro**: a page title in eight layouts: ruled (eyebrow, title, double rule), a centred title page, beside a picture
   at either side, a wide picture over a title band or with the title stepped into it, a poster with its facts in the
   strip, and a counter board with the facts ruled off at the end. Facts are set in menu type.
+  Its `hatch` layout frames the picture as a truck's opening: the lifted door over it, the counter along its foot.
 - **features / content**: dishes and products as open columns on dotted verticals, no cards (in a pictured set, an
   entry without a picture keeps its place with a paper panel and an olive diamond); alternating rows with 4:3
   pictures on mats, which without a picture become ruled steps (the numeral and title at the start, the text
@@ -112,6 +113,9 @@ owner has not supplied.
 - **gallery**: pictures on paper mats with italic captions; with no pictures at all the section is left off the
   site (its heading stays when it is the page's title), and in a pictured set, an entry without a picture is a paper panel with its caption over a
   printer's ornament. An entry without a picture opens nothing; a gallery with nothing in it draws nothing.
+- **collections**: a type of event shows its picture in the shape of what reaches the guest's hands (a platter, a lunch box, a
+  beaded tray, a rimmed plate), chosen by the entry's own field; the index lays the four on one cloth. A bakery's notes are
+  painted on one pavement board, each with its news written out, so nothing has to be opened to be read.
 - **pricing**: `pricing.menu` is the menu: anchored category chips, category headings with a rule, item name, badges and
   price on one reading line, description beneath, two columns on wide screens; plans become set menus and packages.
   Its `spread` layout sets several set menus side by side on one sheet, parted by upright rules. Each kit's own menu

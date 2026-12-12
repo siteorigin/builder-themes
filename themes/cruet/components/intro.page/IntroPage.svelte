@@ -10,6 +10,8 @@
 	 *   and facts at the end.
 	 * - Stepped picture: the same picture, the title's ground stepping up into its lower corner like a card tucked in.
 	 * - Poster: the title as large as its words allow, the facts in the theme's service band under it.
+	 * - Open hatch: the title as large as its words allow, and under it the picture as what is seen through a truck's
+	 *   hatch: the lifted door over it, a frame round it, the counter along its foot. The words follow below.
 	 * - Board: the title at the start, the facts ruled off one under another at the end, as a counter board lists them.
 	 *
 	 * Without a picture or facts each layout closes up around what it has. A title is set by its own width, never so
@@ -789,6 +791,74 @@
 		}
 		:where(.intro--layout-poster.intro--picture-beside) .intro__strip {
 			margin-block-start: 0;
+		}
+	}
+
+	/* Open hatch: the ground is the truck's own side. The title over the opening, the picture inside it, the words below. */
+	.intro:where(.intro--layout-hatch) {
+		padding-block: var(--so-space-lg) var(--so-space-2xl);
+	}
+	:where(.intro--layout-hatch) .intro__inner {
+		display: flex;
+		flex-direction: column;
+	}
+	:where(.intro--layout-hatch) .intro__content {
+		display: contents;
+	}
+	:where(.intro--layout-hatch) .intro__heading {
+		font-size: min(var(--so-text-display-size) * 2.1, 100cqi / (var(--intro-word) * 0.6), max(var(--so-text-display-size), 100cqi / (var(--intro-half) * 0.56)));
+		line-height: 0.9;
+	}
+	:where(.intro--layout-hatch) .intro__heading::after {
+		display: none;
+	}
+	:where(.intro--layout-hatch) .intro__figure {
+		--hatch-lip: clamp(0.75rem, 2.6vw, 2rem);
+		position: relative;
+		order: 1;
+		aspect-ratio: auto;
+		margin-block-start: var(--so-space-lg);
+		padding: 0 var(--hatch-lip);
+		border: 0;
+		border-radius: 0;
+		overflow: visible;
+	}
+	/* The door, lifted: its near edge wider than the hinge it hangs from. */
+	:where(.intro--layout-hatch) .intro__figure::before {
+		content: '';
+		display: block;
+		block-size: clamp(1.75rem, 5.5vw, 4rem);
+		margin-inline: calc(var(--hatch-lip) * -1);
+		background-color: var(--so-color-service, var(--so-color-accent));
+		clip-path: polygon(0 0, 100% 0, calc(100% - var(--hatch-lip)) 100%, var(--hatch-lip) 100%);
+	}
+	:where(.intro--layout-hatch) :global(.intro__image) {
+		aspect-ratio: 5 / 6;
+		block-size: auto;
+		border: clamp(5px, 0.8vw, 10px) solid var(--so-color-inverse);
+		border-block-end: 0;
+	}
+	/* The counter, standing out past the opening on both sides, with the shade under its edge. */
+	:where(.intro--layout-hatch) .intro__figure::after {
+		content: '';
+		display: block;
+		block-size: clamp(1.5rem, 3.4vw, 2.5rem);
+		margin-inline: calc(var(--hatch-lip) * -1);
+		border-block-end: clamp(6px, 1vw, 12px) solid var(--so-color-inverse);
+		background-color: var(--so-color-service, var(--so-color-accent));
+	}
+	:where(.intro--layout-hatch) :is(.intro__lead, .intro__contents, .intro__facts) {
+		order: 2;
+	}
+	:where(.intro--layout-hatch) .intro__lead {
+		margin-block-start: var(--so-space-xl);
+		color: var(--intro-ink);
+		font-size: calc(var(--so-text-lead-size) * 1.2);
+	}
+	@media (min-width: 768px) {
+		:where(.intro--layout-hatch) :global(.intro__image) {
+			aspect-ratio: 2 / 1;
+			object-position: 50% 63%;
 		}
 	}
 

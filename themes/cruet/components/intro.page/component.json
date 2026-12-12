@@ -508,6 +508,9 @@
 				},
 				"board": {
 					"label": "Board (facts beside title)"
+				},
+				"hatch": {
+					"label": "Open hatch (picture framed under the title)"
 				}
 			}
 		}

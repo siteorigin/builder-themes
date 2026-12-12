@@ -162,10 +162,10 @@
 				"rowGap"
 			],
 			"variables": {
-				"labelShare": {
+				"headingShare": {
 					"css": "--logos-split",
 					"kind": "number",
-					"label": "Label width",
+					"label": "Heading width",
 					"description": "How many of twelve columns the label takes beside the names, from tablet up; the names take the rest.",
 					"min": 2,
 					"max": 5,
@@ -240,7 +240,7 @@
 			"kind": "split",
 			"label": "Label and names",
 			"part": "container",
-			"variable": "labelShare",
+			"variable": "headingShare",
 			"between": [
 				"labelColumn",
 				"row"

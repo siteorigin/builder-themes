@@ -94,18 +94,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           linkLabel: 'Ask about an event',
           link: pageLink('event-catering')
         }, { variant: { layout: 'default', tone: 'muted' } }),
-        // 4. The truck, in pictures: the flat-top, the hand-off and the truck itself. Each caption reads on its own.
-        b.place('media.gallery', {
-          eyebrow: 'The truck',
-          heading: 'A look at the hatch',
-          lead: 'What you see while you wait.',
-          images: [
-            { image: sampleImage('truck-grill', 'Charred vegetables and flatbreads cooking on a flat-top grill'), caption: 'Charred on the flat-top, to order', action: 'image' },
-            { image: sampleImage('street-dish', 'A charred flatbread wrap with pickled onions and crisp potatoes in a paper tray'), caption: 'A flatbread and crisp potatoes, to eat outside', action: 'image' },
-            { image: sampleImage('truck-window', 'A wrapped flatbread being passed across the counter of the truck'), caption: 'Handed over while it is hot', action: 'image' }
-          ]
-        }, { variant: { layout: 'lead' } }),
-        // 5. Contact: the page's one filled action, the header's being outlined as on the other kits.
+        // 4. Contact: the page's one filled action, the header's being outlined as on the other kits.
         b.place('cta.banner', { eyebrow: 'Say hello', heading: 'Questions before you come?', lead: 'Message us the morning of; we answer as soon as the truck is parked.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'band' } })
       ]),
       kitPage({ key: 'menu', title: 'Menu', route: '/menu/', description: 'The menu from the {siteName} truck, with prices.' }, (b) => [
@@ -203,22 +192,15 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           heading: 'Hot flat-top. Short menu.',
           lead: 'The flatbreads are made every morning, the sauces in the truck kitchen and the vegetables charred to order.',
           image: sampleImage('truck-cook', 'A cook turning charred flatbreads with tongs on a smoking flat-top inside the truck')
-        }, { tone: 'inverse', layout: 'poster' }),
-        b.place('media.gallery', {
-          eyebrow: '',
-          heading: 'Around the truck',
-          lead: '',
-          images: [
-            { image: sampleImage('hatch-flatbread', 'A charred flatbread filled with chicken, herbs and pickled onion held out from the truck’s hatch'), caption: 'Chicken, herbs and pickled onion', action: 'image' },
-            { image: sampleImage('truck-market', 'The truck lit by string lights at an evening market'), caption: 'Pier Market, at dusk', action: 'image' }
-          ]
-        }, { variant: { tone: 'muted', layout: 'lead' } }),
+        }, { layout: 'hatch' }),
         b.place('content.text', {
-          eyebrow: 'Why a truck',
+          eyebrow: '',
           heading: 'We go where people eat',
-          body: ['We built the menu around one idea: a hot flat-top and a few good ingredients. Everything is cooked to order, from a kitchen you can see into.', 'We park where there are people who want lunch and tell you where, on this site.']
-        }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Come and find us', lead: 'Five stops a week, each with its street and its hours.', primaryLabel: 'See the week’s stops', primaryLink: pageLink('find-us'), secondaryLabel: '' }, { variant: { layout: 'band' } })
+          body: [
+            { type: 'p', spans: [{ text: 'We built the menu around one idea: a hot flat-top and a few good ingredients. Everything is cooked to order, from a kitchen you can see into.' }] },
+            { type: 'p', spans: [{ text: 'We park where there are people who want lunch. ' }, { text: 'See the week’s stops', link: pageLink('find-us') }, { text: '.' }] }
+          ]
+        })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         // A truck has no address to visit: the phone first, then the email, then where it is this week.

@@ -10,6 +10,7 @@
  * own page), so no kit page uses that address. */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { PIECE_FIELD } from '../collections/serving-piece';
 import { choices, dark, faqs, field, inSection, intro, muted } from './shared';
 
 /** The sample menus are set as printed set menus: one centred column, no prices. */
@@ -19,7 +20,8 @@ const EVENTS = '@collection:event-types';
 const FIELDS = {
   guests: { type: 'string', label: 'Usual size', default: '' },
   service: { type: 'string', label: 'How it is served', default: '' },
-  notice: { type: 'string', label: 'Notice we need', default: '' }
+  notice: { type: 'string', label: 'Notice we need', default: '' },
+  piece: PIECE_FIELD
 };
 
 /**
@@ -38,6 +40,7 @@ export const EVENT_TYPES = [
     notice: 'Ideally three months',
     publishedAt: '2026-10-04',
     featuredImage: 'wedding-service',
+    piece: 'platter',
     body: ['We cook in our own kitchen and serve at your venue. A wedding menu is built around the season and your guests, usually a few dishes to share at each table, with something sweet to finish.', 'Tell us about the venue, the numbers and anyone who cannot eat certain foods, and we will write a menu and a quote.'].join('\n\n')
   },
   {
@@ -49,6 +52,7 @@ export const EVENT_TYPES = [
     notice: 'Two weeks, or one for repeat orders',
     publishedAt: '2026-10-03',
     featuredImage: 'lunch-boxes',
+    piece: 'box',
     body: ['For team days and board lunches we deliver boxes or platters at the time you give us, labelled for dietary needs, with napkins and serving ware.', 'Recurring orders get a standing menu you can adjust week by week.'].join('\n\n')
   },
   {
@@ -60,6 +64,7 @@ export const EVENT_TYPES = [
     notice: 'Six weeks',
     publishedAt: '2026-10-02',
     featuredImage: 'tray-service',
+    piece: 'tray',
     body: 'Cocktail parties are planned around how long people will stand and how much they will eat. We cook the canapés fresh and pass them with staff, with a grazing table for anyone who wants to linger.'
   },
   {
@@ -70,7 +75,8 @@ export const EVENT_TYPES = [
     service: 'Plated, in courses',
     notice: 'Four weeks',
     publishedAt: '2026-10-01',
-    featuredImage: 'private-room',
+    featuredImage: 'private-dinner',
+    piece: 'plate',
     body: 'For a birthday or an anniversary, a chef and a server come to your kitchen, cook the courses and clear up. We ask about your kitchen first, since we cook in it.'
   }
 ];
@@ -326,10 +332,10 @@ export const CATERER_KIT: SiteKit = siteKit(
           hasBody: true,
           pages: { detail: true, archive: true },
           fields: FIELDS,
-          // A ruled list, each type's picture beside its name, summary and facts.
           archivePreset: { layout: 'image-left' }
         },
         entryLayout: 'event-type',
+        archiveLayout: 'event-types',
         inMenu: true,
         entries: EVENT_TYPES.map((e) => ({
           title: e.title,
@@ -338,7 +344,7 @@ export const CATERER_KIT: SiteKit = siteKit(
           draft: false,
           excerpt: e.summary,
           featuredImage: sampleRef(e.featuredImage),
-          values: { guests: e.guests, service: e.service, notice: e.notice },
+          values: { guests: e.guests, service: e.service, notice: e.notice, piece: e.piece },
           body: e.body
         }))
       }

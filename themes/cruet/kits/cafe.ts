@@ -243,11 +243,11 @@ export const CAFE_KIT: SiteKit = siteKit(
           singularName: 'Note',
           route: '/notes/',
           kind: 'editorial',
-          // Two short notices read best as a ruled list with their pictures beside them, not a lead card over a grid.
           archivePreset: { layout: 'image-left', show: { author: false } },
           taxonomies: { categories: { label: 'Categories', terms: { seasonal: { label: 'Seasonal' }, bakery: { label: 'In the bakery' } } } }
         },
-        entryLayout: 'article',
+        entryLayout: 'notice',
+        archiveLayout: 'notices',
         entries: [
           {
             title: 'Cardamom buns are back for the cold months',
@@ -263,9 +263,9 @@ export const CAFE_KIT: SiteKit = siteKit(
             terms: { categories: ['bakery'] },
             publishedAt: '2026-09-14',
             draft: false,
-            excerpt: 'Sundays now run from 8 am to 2 pm, so the ovens can rest in the afternoon.',
+            excerpt: 'Sundays now run from 8\u00a0am to 2\u00a0pm, so the ovens can rest in the afternoon.',
             featuredImage: sampleRef('cafe-interior'),
-            body: 'We are open 8 am to 2 pm on Sundays. The hours on this site always show the current times.'
+            body: 'Every other day keeps its hours. The times on this site are always the current ones.'
           }
         ]
       }

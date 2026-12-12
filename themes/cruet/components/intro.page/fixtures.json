@@ -1042,5 +1042,135 @@
 				}
 			}
 		}
+	},
+	"hatch-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Hot flat-top. Short menu.",
+			"lead": "Cooked to order.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:truck-cook",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "hatch"
+		}
+	},
+	"hatch-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Wholegrain sourdough, marmalades and Wednesday’s farmers’ market",
+			"lead": "Cooked to order.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:truck-cook",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "hatch",
+			"tone": "inverse"
+		}
+	},
+	"hatch-no-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Hot flat-top. Short menu.",
+			"lead": "Cooked to order.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "hatch"
+		}
 	}
 }
