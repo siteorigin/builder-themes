@@ -263,7 +263,9 @@
 			"label": "Intro",
 			"styleControls": [
 				"maxWidth",
-				"rowGap"
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"heading": {
@@ -290,7 +292,33 @@
 			"list": "frames",
 			"styleControls": [
 				"minHeight"
-			]
+			],
+			"variables": {
+				"pictureWidthAdjust": {
+					"css": "--sequence-picture-adjust",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How much wider or narrower each picture is beside its words, in hundredths of the row. Each row keeps its own cut.",
+					"min": -10,
+					"max": 10,
+					"step": 1,
+					"default": 0,
+					"presets": [
+						{
+							"value": -8,
+							"label": "Wider words"
+						},
+						{
+							"value": 0,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wider picture"
+						}
+					]
+				}
+			}
 		},
 		"words": {
 			"nodeId": "words",
@@ -300,7 +328,8 @@
 				"background",
 				"color",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
 			]
 		},
 		"time": {
@@ -324,7 +353,8 @@
 			"label": "Text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"image": {

@@ -153,6 +153,7 @@
 
 	/* The methods: a heavy rule opens the list and a hairline closes each row, on the section's own ground. */
 	.contact__list {
+		--contact-label-split: 2;
 		display: flex;
 		flex-direction: column;
 		border-block-start: var(--so-space-rule, 2px) solid currentColor;
@@ -271,7 +272,7 @@
 			grid-column: 1 / -1;
 		}
 		.contact__method {
-			grid-template-columns: 2.5rem minmax(7rem, 2fr) minmax(0, 9fr);
+			grid-template-columns: 2.5rem minmax(7rem, calc((100% - 2.5rem - 2 * var(--so-grid-gutter)) * var(--contact-label-split) / 11)) minmax(0, 1fr);
 			grid-template-areas: 'icon label value';
 			column-gap: var(--so-grid-gutter);
 			padding-block: var(--so-space-xl);

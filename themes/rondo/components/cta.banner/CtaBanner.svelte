@@ -48,7 +48,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['cta__inner', so_o?.container]}>
-		<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
+		<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel, layout === 'picture' && so_o?.field]}>
 			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
 			{#if hasCopy}
 				<div class={['cta__copy', so_o?.content]}>
@@ -95,11 +95,13 @@
 	}
 
 	.cta__inner {
+		--cta-panel-split: 6;
 		width: 100%;
 	}
 
 	/* The panel carries the tone, and the colours drawn on its ground (focus rings, the text link's ink). */
 	.cta__panel {
+		--cta-step-scale: 100;
 		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-brand));
 		--so-surface-ink-text: var(--so-color-field, var(--so-color-brand));
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-field, var(--so-color-on-brand)) 88%, var(--so-color-field, var(--so-color-brand)));
@@ -116,7 +118,7 @@
 		gap: var(--so-space-xl);
 		/* The field runs off both edges of the page; what stands on it keeps the page's own column. Its first step is cut
 		   from its top corner, the opening's stair again. */
-		--cta-step: var(--so-space-2xl);
+		--cta-step: calc(var(--so-space-2xl) * var(--cta-step-scale) / 100);
 		padding-block: calc(var(--cta-step) + var(--so-space-2xl)) var(--so-space-3xl);
 		padding-inline: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
 		border-radius: 0;
@@ -155,6 +157,7 @@
 	}
 
 	.cta__copy {
+		--cta-heading-split: 7;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -233,7 +236,7 @@
 	   in a row under it. */
 	@media (min-width: 768px) {
 		.cta__panel {
-			--cta-step: var(--so-space-3xl);
+			--cta-step: calc(var(--so-space-3xl) * var(--cta-step-scale) / 100);
 		}
 		.cta__actions {
 			flex-direction: row;
@@ -258,7 +261,7 @@
 			grid-template-columns: minmax(0, 1fr) fit-content(50%);
 			grid-template-rows: auto auto auto;
 			align-content: center;
-			--cta-step: calc(var(--so-space-3xl) + var(--so-space-xl));
+			--cta-step: calc((var(--so-space-3xl) + var(--so-space-xl)) * var(--cta-step-scale) / 100);
 			padding-block: calc(var(--cta-step) + var(--so-space-2xl)) var(--so-space-section);
 			gap: var(--so-space-xs) var(--so-space-3xl);
 		}
@@ -414,13 +417,14 @@
 		flex-direction: column-reverse;
 	}
 	.cta__figure {
+		min-height: 0;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 	}
 	:where(.cta__figure) :global(.cta__media) {
 		width: 100%;
 		height: 100%;
-		min-height: 0;
+		min-height: inherit;
 		aspect-ratio: inherit;
 		object-fit: inherit;
 		object-position: inherit;
@@ -451,10 +455,10 @@
 		}
 		.cta__inner:where(.cta--layout-picture *) {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-columns: calc(100% * var(--cta-panel-split) / 12) minmax(0, 1fr);
 		}
 		.cta__panel:where(.cta--layout-picture *) {
-			margin-block-start: calc(var(--so-space-step, var(--so-space-2xl)) * 1.5);
+			margin-block-start: calc(var(--so-space-step, var(--so-space-2xl)) * 1.5 * var(--cta-step-scale) / 100);
 			padding-inline: max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2) var(--so-space-2xl);
 		}
 		.cta__figure {
@@ -520,7 +524,7 @@
 		}
 		.cta__copy:where(.cta--layout-letter *) {
 			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--cta-heading-split) / 12) minmax(0, 1fr);
 			grid-template-rows: none;
 			column-gap: var(--so-space-2xl);
 			align-items: end;
@@ -550,7 +554,7 @@
 		.cta__panel:where(.cta--layout-still *) {
 			z-index: 1;
 			grid-area: 2 / 1 / 3 / 2;
-			margin-block-start: calc(-1 * var(--so-space-2xl));
+			margin-block-start: calc(-1 * var(--so-space-2xl) * var(--cta-step-scale) / 100);
 			padding-inline: max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2) var(--so-space-2xl);
 			padding-block: var(--so-space-2xl);
 		}

@@ -259,5 +259,43 @@
     "variants": {
       "layout": "still"
     }
+  },
+  "split-least": {
+    "props": {
+      "heading": "Planning something like this?",
+      "image": {
+        "assetId": "@media:gd-courtyard",
+        "alt": "A long dinner table laid in a stone courtyard"
+      }
+    },
+    "variants": {
+      "layout": "picture"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:panelShare": 5
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "heading": "Planning something like this?",
+      "image": {
+        "assetId": "@media:gd-courtyard",
+        "alt": "A long dinner table laid in a stone courtyard"
+      }
+    },
+    "variants": {
+      "layout": "picture"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:panelShare": 8
+        }
+      }
+    }
   }
 }

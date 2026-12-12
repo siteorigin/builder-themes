@@ -45,7 +45,7 @@
 				{#each slides as item (item.id)}
 					<li class="carousel__slide">
 						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
-							<figure class="carousel__figure">
+							<figure class={['carousel__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
 								<SoImage image={item.image} fallbackAlt="Slide" sizes={variant_layout === 'one-column' ? '(min-width: 1280px) 1200px, (min-width: 768px) 93vw, 77vw' : variant_layout === 'two-columns' ? '(min-width: 1280px) 588px, (min-width: 768px) 45vw, 77vw' : '(min-width: 1280px) 384px, (min-width: 1024px) 30vw, (min-width: 768px) 45vw, 77vw'} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
 								{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 							</figure>

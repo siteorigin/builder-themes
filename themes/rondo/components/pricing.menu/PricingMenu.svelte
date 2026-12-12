@@ -68,7 +68,7 @@
 			</div>
 		{/if}
 		{#if has(groups)}
-			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single']}>
+			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single', variant_layout === 'default' && so_o?.groups]}>
 				{#each groups as group (group.key)}
 					<div class="menu__group">
 						{#if has(group.label)}
@@ -173,6 +173,7 @@
 
 	/* Each category opens on a heavy rule, its name over its items on a phone. */
 	.menu__groups {
+		--menu-category-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -296,7 +297,7 @@
 		/* Each category in a rail at the start, its items beside it: a price is never a page's width from its name. */
 		:where(.menu--layout-default) .menu__group {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--menu-category-split) / 12) minmax(0, 1fr);
 			gap: var(--so-space-2xl);
 		}
 		:where(.menu--layout-default) .menu__items {

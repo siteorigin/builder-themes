@@ -32,6 +32,8 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	/** One article with a picture: the only case with a single line between the two to drag. */
+	const lone = $derived(entries.length === 1 && has(entries[0].image));
 </script>
 
 <!-- With no entry to feature (on the page of a collection's only entry, the feed leaves that entry out) and no words of
@@ -40,7 +42,7 @@
 <section class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['featured-post__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="featured-post__intro">
+			<div class={['featured-post__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured-post__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -51,9 +53,9 @@
 		{#each entries as item (item.id)}
 			<article class={['featured-post__card', so_o?.card]}>
 				{#if has(item.image)}
-					<SoImage image={item.image} sizes={variant_layout === 'image-left' ? '(min-width: 1280px) 584px, (min-width: 768px) 45vw, 100vw' : '(min-width: 1280px) 1200px, 100vw'} class={['featured-post__image', so_o?.cardImage]} />
+					<SoImage image={item.image} sizes={variant_layout === 'image-left' ? '(min-width: 1280px) 584px, (min-width: 768px) 45vw, 100vw' : '(min-width: 1280px) 1200px, 100vw'} class={['featured-post__image', so_o?.cardImage, lone && so_o?.picture]} />
 				{/if}
-				<div class={['featured-post__body', so_o?.cardBody]}>
+				<div class={['featured-post__body', so_o?.cardBody, lone && so_o?.words]}>
 					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
 					<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>
 					{#if has(item.dateLabel) || has(item.byline)}

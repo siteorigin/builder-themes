@@ -199,6 +199,14 @@
 				"hidden"
 			]
 		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Notice",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
 		"container": {
 			"nodeId": "container",
 			"label": "Header row",
@@ -206,6 +214,14 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
 			]
 		},
 		"brand": {
@@ -234,7 +250,8 @@
 				"color",
 				"background",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"linkCurrent": {
@@ -243,7 +260,9 @@
 			"styleControls": [
 				"fontWeight",
 				"color",
-				"background"
+				"background",
+				"paddingBlock",
+				"minHeight"
 			]
 		},
 		"action": {

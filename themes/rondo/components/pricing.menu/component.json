@@ -224,6 +224,39 @@
 				"maxWidth"
 			]
 		},
+		"groups": {
+			"nodeId": "groups",
+			"label": "Categories",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"categoryShare": {
+					"css": "--menu-category-split",
+					"kind": "number",
+					"label": "Category width",
+					"description": "How many of twelve columns a category’s name takes beside its items, from tablet up; the items take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide items"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
 		"category": {
 			"nodeId": "category",
 			"label": "Category headings",

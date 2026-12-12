@@ -118,7 +118,7 @@
 >
 	<div class={['posts__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="posts__intro">
+			<div class={['posts__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -141,12 +141,13 @@
 								image && beside && 'posts__card--side',
 								image && layout === 'alternating' && index % 2 === 1 && 'posts__card--flip',
 								meta && 'posts__card--meta',
+								image && first && so_o?.leadCard,
 								so_o?.card
 							]}
 						>
 							{#if pictured}
 								<!-- A tile reads its labels, its title and its premise before its picture, in that order here too. -->
-								<div class={['posts__body', so_o?.cardBody]}>
+								<div class={['posts__body', image && first && so_o?.leadCopy, so_o?.cardBody]}>
 									<div class="posts__head">
 										<span class="posts__index" aria-hidden="true">{ordinal(index)}</span>
 										{#if meta}<div class="posts__labels">{@render labels(item)}</div>{/if}
@@ -156,7 +157,7 @@
 									{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
 								</div>
 								{#if image}
-									<div class="posts__media">
+									<div class={['posts__media', image && first && so_o?.leadPicture]}>
 										<SoImage image={item.image} sizes={sizes(first)} class={['posts__image', so_o?.cardImage]} />
 									</div>
 								{/if}
@@ -261,6 +262,7 @@
 	 * columns (below), Featured first's large entry carrying the opening rule itself; Text only is the numbered index.
 	 */
 	.posts__list {
+		--posts-picture-adjust: 0;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -279,6 +281,7 @@
 	}
 
 	.posts__card {
+		--posts-lead-share: 7;
 		position: relative;
 		display: flex;
 		flex-direction: column;
@@ -609,8 +612,13 @@
 			grid-column: 3;
 			line-height: 44px;
 		}
+		/* The body lays its words on the row's own three columns, beside the number and the arrow, so its padding and the
+		   space between them are there to set. */
 		:where(.posts--layout-text) .posts__body {
-			display: contents;
+			grid-row: 1;
+			display: grid;
+			grid-template-columns: subgrid;
+			align-items: start;
 		}
 		:where(.posts--layout-text) .posts__title-heading {
 			grid-column: 2;
@@ -767,7 +775,7 @@
 		/* The picture beside the text, on the reading side unless the layout says otherwise. */
 		.posts__card--side {
 			display: grid;
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-columns: calc((100% - var(--so-space-xl)) * (40 + var(--posts-picture-adjust)) / 100) minmax(0, 1fr);
 			align-items: start;
 			gap: var(--so-space-xl);
 		}
@@ -781,7 +789,7 @@
 		.posts__card--flip,
 		:where(.posts--layout-image-right) .posts__card--side:where(:dir(ltr)),
 		:where(.posts--layout-image-left) .posts__card--side:where(:dir(rtl)) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-space-xl)) * (40 + var(--posts-picture-adjust)) / 100);
 		}
 		:where(.posts__card--flip) .posts__media,
 		:where(.posts--layout-image-right .posts__card--side:dir(ltr)) .posts__media,
@@ -804,11 +812,11 @@
 			border-block-start: 0;
 		}
 		.posts__card--side:where(.posts--layout-alternating *) {
-			grid-template-columns: var(--posts-spread, minmax(0, 1fr) minmax(0, 1fr));
+			grid-template-columns: var(--posts-spread, calc((100% - var(--so-space-xl)) * (50 + var(--posts-picture-adjust)) / 100) minmax(0, 1fr));
 			column-gap: var(--so-space-xl);
 		}
 		.posts__card--flip:where(.posts--layout-alternating *) {
-			grid-template-columns: var(--posts-spread-flip, minmax(0, 1fr) minmax(0, 1fr));
+			grid-template-columns: var(--posts-spread-flip, minmax(0, 1fr) calc((100% - var(--so-space-xl)) * (50 + var(--posts-picture-adjust)) / 100));
 		}
 		.posts__body:where(.posts--layout-alternating .posts__card--side *) {
 			align-self: end;
@@ -864,7 +872,7 @@
 		}
 		.posts__card:where(.posts--layout-prints .posts__item:nth-child(3n + 1):not(.posts__item--bare) > *) {
 			display: grid;
-			grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-space-xl)) * (75 + var(--posts-picture-adjust)) / 100);
 			align-items: end;
 			gap: var(--so-space-xl);
 		}
@@ -893,7 +901,7 @@
 		/* Featured first: the picture takes seven columns of twelve and the words start level with its top, one step in. */
 		.posts__card--split {
 			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--posts-lead-share) / 12) minmax(0, 1fr);
 			align-items: start;
 			gap: var(--so-grid-gutter);
 		}
@@ -1257,8 +1265,8 @@
 	/* The full spread, once the words keep a comfortable line on their third. */
 	@container posts (min-width: 900px) {
 		.posts__card--side:where(.posts--layout-alternating *) {
-			--posts-spread: minmax(0, 8fr) minmax(0, 4fr);
-			--posts-spread-flip: minmax(0, 4fr) minmax(0, 8fr);
+			--posts-spread: calc((100% - var(--so-space-2xl)) * (200 / 3 + var(--posts-picture-adjust)) / 100) minmax(0, 1fr);
+			--posts-spread-flip: minmax(0, 1fr) calc((100% - var(--so-space-2xl)) * (200 / 3 + var(--posts-picture-adjust)) / 100);
 			column-gap: var(--so-space-2xl);
 		}
 	}

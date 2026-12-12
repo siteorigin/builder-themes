@@ -393,5 +393,105 @@
         }
       ]
     }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "Your first project with us",
+      "lead": "What happens from the day you book to the day you are handed the files.",
+      "steps": [
+        {
+          "icon": "calendar",
+          "title": "Book a first call",
+          "description": "Online or by phone. No brief needed."
+        },
+        {
+          "icon": "mail",
+          "title": "Fill in a short form",
+          "description": "We email it the day before so your workshop starts with you, not paperwork."
+        },
+        {
+          "icon": "compass",
+          "title": "Workshop",
+          "description": "Half a day to find the point of view and agree a plan with you."
+        },
+        {
+          "icon": "pen-tool",
+          "title": "Design rounds",
+          "description": "Usually three, each with something to look at and mark up between them."
+        },
+        {
+          "icon": "circle-check",
+          "title": "Handover",
+          "description": "A written summary for you and, if you want one, for your developer."
+        }
+      ],
+      "actionLabel": "Book a first call",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      }
+    },
+    "variants": {
+      "layout": "split",
+      "tone": "muted"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 5
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "Your first project with us",
+      "lead": "What happens from the day you book to the day you are handed the files.",
+      "steps": [
+        {
+          "icon": "calendar",
+          "title": "Book a first call",
+          "description": "Online or by phone. No brief needed."
+        },
+        {
+          "icon": "mail",
+          "title": "Fill in a short form",
+          "description": "We email it the day before so your workshop starts with you, not paperwork."
+        },
+        {
+          "icon": "compass",
+          "title": "Workshop",
+          "description": "Half a day to find the point of view and agree a plan with you."
+        },
+        {
+          "icon": "pen-tool",
+          "title": "Design rounds",
+          "description": "Usually three, each with something to look at and mark up between them."
+        },
+        {
+          "icon": "circle-check",
+          "title": "Handover",
+          "description": "A written summary for you and, if you want one, for your developer."
+        }
+      ],
+      "actionLabel": "Book a first call",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      }
+    },
+    "variants": {
+      "layout": "split",
+      "tone": "muted"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 8
+        }
+      }
+    }
   }
 }

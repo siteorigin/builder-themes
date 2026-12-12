@@ -338,6 +338,34 @@
 							"label": "Narrowest copy"
 						}
 					]
+				},
+				"pictureRise": {
+					"css": "--hero-picture-rise",
+					"kind": "number",
+					"label": "Picture overlap",
+					"description": "How far the heading rises into a full-width picture, in hundredths of its own rise.",
+					"min": 0,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "None"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 150,
+							"label": "Deep"
+						}
+					]
 				}
 			}
 		},
@@ -345,7 +373,9 @@
 			"nodeId": "title",
 			"label": "Heading group",
 			"styleControls": [
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"inset": {
@@ -356,7 +386,9 @@
 			"nodeId": "copy",
 			"label": "Copy and buttons",
 			"styleControls": [
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -448,7 +480,9 @@
 				"radius",
 				"shadow",
 				"border",
-				"background"
+				"background",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"media": {

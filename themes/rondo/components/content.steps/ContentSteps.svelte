@@ -51,7 +51,7 @@
 >
 	<div class={['steps__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class={['steps__intro', so_o?.intro]}>
+			<div class={['steps__intro', so_o?.intro, variant_layout === 'split' && so_o?.rail]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -60,9 +60,9 @@
 			</div>
 		{/if}
 		{#if has(steps)}
-			<ol class="steps__list">
+			<ol class={['steps__list', so_o?.list]}>
 				{#each steps as step (step.id)}
-					<li class="steps__step">
+					<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
 						<div class="steps__track">
 							{#if has(step.image) && variant_layout !== 'split'}
 								<SoImage image={step.image} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" fallbackAlt="" class={['steps__picture', so_o?.stepImage, so_oi?.[step.id]?.stepImage]} />
@@ -104,6 +104,7 @@
 	}
 
 	.steps__inner {
+		--steps-split: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -156,7 +157,8 @@
 
 	/* The stair: each step is a tread (a rule over its content), joined to the one before by a riser. */
 	.steps__list {
-		--steps-rise: var(--so-space-xl);
+		--steps-rise-scale: 100;
+		--steps-rise: calc(var(--so-space-xl) * var(--steps-rise-scale) / 100);
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
@@ -292,7 +294,7 @@
 
 		/* Up to five treads in one flight; six steps or more run three to a flight. */
 		:where(.steps--layout-default) .steps__list {
-			--steps-rise: var(--so-space-2xl);
+			--steps-rise: calc(var(--so-space-2xl) * var(--steps-rise-scale) / 100);
 			grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
 			grid-auto-flow: column;
 		}
@@ -328,7 +330,7 @@
 		   openings share, the button under the last. */
 		:where(.steps--layout-split) .steps__inner {
 			--steps-rail-tracks: max(2, var(--so-grid-columns));
-			--steps-rail-line: calc(round(down, var(--steps-rail-tracks) / 2, 1) + 1);
+			--steps-rail-line: calc(round(max(1, min(var(--steps-rail-tracks) - 1, var(--steps-rail-tracks) * var(--steps-split) / 12)), 1) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--steps-rail-tracks), minmax(0, 1fr));
 			align-items: start;

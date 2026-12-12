@@ -16,6 +16,7 @@
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
+		so_oi,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -36,7 +37,7 @@
 		<ul class={['download__list', so_o?.list]}>
 			{#each files as item (item.id)}
 				<li class="download__item">
-					<SoLink link={item.file} card="div" class="download__row">
+					<SoLink link={item.file} card="div" class={['download__row', so_o?.fileRow, so_oi?.[item.id]?.fileRow]}>
 						<div class={['download__tile', so_o?.tile]}>
 							{#if has(item.format)}
 								<span data-so-text={so_text?.('files.format', item.id)} class="download__format">{item.format}</span>
@@ -51,7 +52,7 @@
 						<div class="download__text">
 							<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title]}>{item.title}</p>
 							{#if has(item.size)}<p data-so-text={so_text?.('files.size', item.id)} class="download__size">{item.size}</p>{/if}
-							{#if has(item.description)}<p data-so-text={so_text?.('files.description', item.id)} class="download__description">{@render prose(item.description)}</p>{/if}
+							{#if has(item.description)}<p data-so-text={so_text?.('files.description', item.id)} class={['download__description', so_o?.description, so_oi?.[item.id]?.description]}>{@render prose(item.description)}</p>{/if}
 						</div>
 						{#if has(item.file)}
 							<div class="download__glyph-line"><SoIcon name="arrow-right" class="download__glyph" /></div>

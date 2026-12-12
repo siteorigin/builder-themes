@@ -274,6 +274,7 @@
 	/* A picture is a small plate at the row's end from tablet up; a phone keeps the row to its words. */
 	:where(.page-list__card) :global(.page-list__image) {
 		display: none;
+		max-width: 100%;
 		grid-area: img;
 		width: 8rem;
 		aspect-ratio: 4 / 3;

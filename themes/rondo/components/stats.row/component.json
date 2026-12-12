@@ -397,6 +397,14 @@
 			],
 			"list": "items"
 		},
+		"context": {
+			"nodeId": "context",
+			"label": "Context",
+			"styleControls": [
+				"maxWidth"
+			],
+			"list": "items"
+		},
 		"note": {
 			"nodeId": "note",
 			"label": "Note",

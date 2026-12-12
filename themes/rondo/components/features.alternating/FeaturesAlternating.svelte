@@ -79,7 +79,7 @@
 					</div>
 					<!-- With no picture set the published row is its words under a rule: no empty frame. -->
 					{#if pictured}
-					<figure class="alternating__frame">
+					<figure class={['alternating__frame', so_o?.rowFrame, so_oi?.[item.id]?.rowFrame]}>
 						<SoImage
 							image={item.image}
 							sizes={sizes(index)}
@@ -188,6 +188,7 @@
 
 	/* The Rows part. Its split is how many of twelve columns each row's copy takes beside its picture from desktop up. */
 	.alternating__rows {
+		--alternating-plate-split: 4;
 		--alternating-split: 5;
 		display: flex;
 		flex-direction: column;
@@ -444,7 +445,7 @@
 	}
 	@media (min-width: 1024px) {
 		.alternating__row:where(.alternating--shape-plates .alternating__row) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 6fr);
+			grid-template-columns: calc((100% - 2 * var(--so-space-xl)) / 6) calc((100% - 2 * var(--so-space-xl)) * var(--alternating-plate-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 			align-items: stretch;
 		}

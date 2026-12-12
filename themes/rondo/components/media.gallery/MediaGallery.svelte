@@ -163,6 +163,7 @@
 	   second one stepped down. One column on phones (the even ones set in from the edge), two on tablets, and from
 	   desktop the twelve columns of the site's grid in a repeating run of four: wide, tall, tall, wide. */
 	.gallery__grid {
+		--gallery-split: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl) var(--so-grid-gutter);
@@ -247,7 +248,7 @@
 	@media (min-width: 1024px) {
 		.gallery__grid {
 			--gallery-columns: max(2, var(--so-grid-columns));
-			--gallery-wide: round(var(--gallery-columns) * 7 / 12, 1);
+			--gallery-wide: round(var(--gallery-columns) * var(--gallery-split) / 12, 1);
 			--gallery-narrow: calc(var(--gallery-columns) - var(--gallery-wide));
 			grid-template-columns: repeat(var(--gallery-columns), minmax(0, 1fr));
 		}

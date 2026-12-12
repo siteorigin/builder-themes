@@ -408,7 +408,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap",
+				"minHeight"
 			],
 			"list": "items"
 		},
@@ -437,7 +439,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap",
+				"minHeight"
 			],
 			"list": "items"
 		},

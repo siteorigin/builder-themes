@@ -254,7 +254,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"container": {
@@ -269,6 +270,40 @@
 			"label": "Columns",
 			"styleControls": [
 				"rowGap"
+			],
+			"variables": {
+				"brandShare": {
+					"css": "--footer-brand-split",
+					"kind": "number",
+					"label": "Brand width",
+					"description": "How wide the brand’s column is beside the columns of links, each of which counts ten, from desktop up.",
+					"min": 10,
+					"max": 24,
+					"step": 1,
+					"default": 16,
+					"presets": [
+						{
+							"value": 12,
+							"label": "Narrow brand"
+						},
+						{
+							"value": 16,
+							"label": "Original"
+						},
+						{
+							"value": 22,
+							"label": "Wide brand"
+						}
+					]
+				}
+			}
+		},
+		"brandColumn": {
+			"nodeId": "brandColumn",
+			"label": "Brand column",
+			"styleControls": [
+				"paddingBlock",
+				"rowGap"
 			]
 		},
 		"logo": {
@@ -276,6 +311,13 @@
 			"label": "Logo",
 			"styleControls": [
 				"height",
+				"maxWidth"
+			]
+		},
+		"tagline": {
+			"nodeId": "tagline",
+			"label": "Tagline",
+			"styleControls": [
 				"maxWidth"
 			]
 		},
@@ -292,7 +334,8 @@
 			"label": "Copyright",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"link": {
@@ -321,7 +364,9 @@
 		"newsletter": {
 			"label": "Newsletter sign-up",
 			"description": "One Signup form, above the footer's small print.",
-			"componentIds": ["block.signup"],
+			"componentIds": [
+				"block.signup"
+			],
 			"max": 1
 		}
 	},

@@ -163,6 +163,8 @@
 	const direct = $derived(has(directHeading) || routes.length > 0);
 	const picture = $derived(variant_layout === 'brief' && has(image));
 	const rail = $derived(intro || direct || picture);
+	/** The layouts whose introduction and form stand side by side on the share the owner sets between them. */
+	const besideForm = $derived(variant_layout === 'default' || variant_layout === 'panel');
 	const linked = (item) => typeof item?.link?.href === 'string' && item.link.href.trim() !== '';
 	const fallback = $derived(routes.find((item) => linked(item) && has(item.value)));
 	// The direct route's heading: one level under the form's own, or the same level while the form cannot send (when
@@ -566,14 +568,14 @@
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${rail ? variant_layout : 'default'}`, !ready && 'so-form--off', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', rail && 'so-form__inner--split', picture && longOpening && 'so-form__inner--overlap', so_o?.container]}>
 		{#if rail}
-			<div class={['so-form__rail', setup && direct && 'so-form__rail--setup', so_o?.rail]}>
+			<div class={['so-form__rail', setup && direct && 'so-form__rail--setup', so_o?.rail, besideForm && so_o?.introSide, variant_layout === 'form-first' && so_o?.introEnd]}>
 			{#if picture}
-				<figure class="so-form__figure">
+				<figure class={['so-form__figure', so_o?.picture]}>
 					<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 50vw, 100vw" class={['so-form__media', so_o?.media]} />
 				</figure>
 			{/if}
 			{#if intro}
-			<div class="so-form__intro">
+			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
@@ -620,7 +622,7 @@
 			{/if}
 			</div>
 		{/if}
-		<div class={['so-form__body', so_o?.body]}>
+		<div class={['so-form__body', so_o?.body, besideForm && so_o?.formSide, variant_layout === 'form-first' && so_o?.formStart]}>
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -726,8 +728,8 @@
 				</div>
 				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
-				<div class="so-form__stub">
-					<div class="so-form__actions">{@render instead()}{@render send()}{#if has(actionNote) && !(setup && direct)}<p data-so-text={so_text?.('actionNote')} class={['so-form__note', so_o?.note]}>{actionNote}</p>{/if}</div>
+				<div class={['so-form__stub', variant_layout === 'ticket' && so_o?.stub]}>
+					<div class={['so-form__actions', so_o?.actions]}>{@render instead()}{@render send()}{#if has(actionNote) && !(setup && direct)}<p data-so-text={so_text?.('actionNote')} class={['so-form__note', so_o?.note]}>{actionNote}</p>{/if}</div>
 					{#if setup}{@render setupNotice()}{/if}
 				</div>
 			</form>
@@ -785,6 +787,10 @@
 	}
 
 	.so-form__inner {
+		--brief-overlap: 100;
+		--brief-split: 6;
+		--form-direct-split: 4;
+		--form-first-split: 5;
 		--form-split: 6;
 		display: grid;
 		gap: var(--so-space-2xl);
@@ -1048,6 +1054,8 @@
 	}
 	/* One column: every field takes the whole width, whatever its neighbour. */
 	.so-form__form {
+		--sheet-label-split: 4;
+		--ticket-stub-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		border-block-start: var(--so-space-rule, 2px) solid currentColor;
@@ -1720,7 +1728,7 @@
 		.so-form__field:where(.so-form--layout-sheet *) {
 			grid-row: auto;
 			grid-column: 1 / -1;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--sheet-label-split) / 12) minmax(0, 1fr);
 			grid-template-rows: auto;
 			column-gap: var(--so-grid-gutter);
 			row-gap: 0;
@@ -1747,7 +1755,7 @@
 			position: relative;
 			inset: auto;
 			grid-row: 1;
-			grid-column: calc(var(--form-columns) - round(var(--form-columns) * 5 / 12, 1) + 1) / -1;
+			grid-column: calc(var(--form-columns) - round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-first-split) / 12)), 1) + 1) / -1;
 			align-self: stretch;
 			padding-block: var(--so-space-3xl);
 			padding-inline: var(--so-space-2xl) 0;
@@ -1758,7 +1766,7 @@
 		}
 		.so-form__body:where(.so-form--layout-form-first *) {
 			grid-row: 1;
-			grid-column: 1 / calc(var(--form-columns) - round(var(--form-columns) * 5 / 12, 1) + 1);
+			grid-column: 1 / calc(var(--form-columns) - round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-first-split) / 12)), 1) + 1);
 			margin-block-start: var(--so-space-3xl);
 			padding-inline-end: var(--so-space-2xl);
 		}
@@ -1824,7 +1832,7 @@
 		}
 		.so-form__route:where(.so-form--layout-direct-first *),
 		.so-form__direct-note:where(.so-form--layout-direct-first *) {
-			grid-column: 1 / calc(round(down, var(--form-columns) / 3, 1) + 1);
+			grid-column: 1 / calc(max(1, round(down, var(--form-columns) * var(--form-direct-split) / 12, 1)) + 1);
 			align-self: start;
 		}
 		.so-form__route:where(.so-form--layout-direct-first *):where(:first-child) {
@@ -1851,7 +1859,7 @@
 		}
 		.so-form__body:where(.so-form--layout-direct-first *) {
 			grid-row: 4 / -1;
-			grid-column: calc(round(down, var(--form-columns) / 3, 1) + 1) / -1;
+			grid-column: calc(max(1, round(down, var(--form-columns) * var(--form-direct-split) / 12, 1)) + 1) / -1;
 			margin-block-start: 0;
 			z-index: 1;
 		}
@@ -2027,7 +2035,7 @@
 	}
 	@media (min-width: 1024px) {
 		.so-form__form:where(.so-form--layout-ticket *) {
-			grid-template-columns: repeat(2, minmax(0, 4fr)) minmax(0, 4fr);
+			grid-template-columns: repeat(2, minmax(0, 1fr)) calc((100% - 2px) * var(--ticket-stub-split) / 12);
 		}
 		.so-form__field:where(.so-form--layout-ticket *):where(:not(.so-form__field--paired)) {
 			grid-column: 1 / 3;
@@ -2202,14 +2210,14 @@
 	}
 	@media (min-width: 768px) {
 		.so-form__inner:where(.so-form--layout-brief *) {
-			grid-template-columns: var(--brief-edge) repeat(6, minmax(0, 1fr)) var(--brief-edge);
+			grid-template-columns: var(--brief-edge) repeat(12, minmax(0, 1fr)) var(--brief-edge);
 			--brief-drop: 0px;
 		}
 		.so-form__inner--overlap {
-			--brief-drop: min(11vw, 9rem);
+			--brief-drop: calc(min(11vw, 9rem) * var(--brief-overlap) / 100);
 		}
 		.so-form__figure {
-			grid-column: 5 / -1;
+			grid-column: calc(var(--brief-split) + 2) / -1;
 			grid-row: 1;
 			align-self: stretch;
 			height: auto;
@@ -2218,7 +2226,7 @@
 			margin-block-end: calc(-1 * var(--brief-drop));
 		}
 		.so-form__intro:where(.so-form--layout-brief *) {
-			grid-column: 2 / 5;
+			grid-column: 2 / calc(var(--brief-split) + 2);
 			grid-row: 1;
 			padding-block: var(--so-space-2xl);
 			padding-inline: 0 var(--so-space-lg);
@@ -2227,7 +2235,7 @@
 			grid-column: 2 / -2;
 		}
 		.so-form__body:where(.so-form--layout-brief *) {
-			grid-column: 2 / 6;
+			grid-column: 2 / 10;
 			grid-row: 2;
 			max-width: none;
 			margin-block-start: 0;
@@ -2248,7 +2256,7 @@
 			margin-block-end: var(--so-space-2xl);
 		}
 		.so-form__direct:where(.so-form--layout-brief *) {
-			grid-column: 6 / -2;
+			grid-column: 10 / -2;
 			grid-row: 2;
 			padding-inline-start: var(--so-space-md);
 			margin-block-start: calc(var(--brief-drop) + var(--so-space-xl));

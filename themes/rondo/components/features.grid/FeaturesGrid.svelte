@@ -80,7 +80,7 @@
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
 						<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>
 						{#if has(item.linkLabel)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
+							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['features__link', so_o?.cardAction, so_oi?.[item.id]?.cardAction]}>{item.linkLabel}</SoLink>
 						{/if}
 					</li>
 				{/each}
@@ -163,6 +163,7 @@
 	/* A ruled list: a heavy ink rule opens it, a hairline closes each row, and each row is a numbered statement with its
 	   description beside it. The numbers are the list's own and count whatever the owner adds or removes. */
 	.features__grid {
+		--features-stair: 100;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		counter-reset: features;
@@ -590,15 +591,15 @@
 			padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-xl);
 		}
 		.features__card:where(.features--layout-stair *):where(:nth-child(even)) {
-			translate: 0 var(--so-space-xl);
+			translate: 0 calc(var(--so-space-xl) * var(--features-stair) / 100);
 		}
 		.features__grid:where(.features--layout-stair *) {
-			padding-block-end: var(--so-space-xl);
+			padding-block-end: calc(var(--so-space-xl) * var(--features-stair) / 100);
 		}
 	}
 	@media (min-width: 1024px) {
 		.features__grid:where(.features--layout-stair *) {
-			--features-fall: var(--so-space-2xl);
+			--features-fall: calc(var(--so-space-2xl) * var(--features-stair) / 100);
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 			grid-auto-rows: minmax(22rem, auto);
 			padding-block-end: calc(var(--features-fall) * 3);

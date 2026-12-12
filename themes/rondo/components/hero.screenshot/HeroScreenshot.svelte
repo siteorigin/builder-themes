@@ -166,6 +166,7 @@
 	   place until a maximum width narrows it. Its split is how many of twelve columns the copy steps in under the
 	   title from desktop up: the owner drags it, and the copy takes the rest. */
 	.hero__intro {
+		--hero-picture-rise: 100;
 		--hero-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -496,7 +497,7 @@
 	.hero__intro:where(.hero--frame-full:not(.hero--bare) *) {
 		position: relative;
 		z-index: 1;
-		margin-block-start: -3.5rem;
+		margin-block-start: calc(-3.5rem * var(--hero-picture-rise) / 100);
 	}
 	.hero__title:where(.hero--frame-full:not(.hero--bare) *) {
 		--hero-title-ground: var(--so-color-opening, var(--so-color-background));
@@ -533,12 +534,12 @@
 	}
 	@media (min-width: 1024px) {
 		.hero__intro:where(.hero--frame-full:not(.hero--bare) *) {
-			--hero-rise: var(--so-space-rise, 9rem);
+			--hero-rise: calc(var(--so-space-rise, 9rem) * var(--hero-picture-rise) / 100);
 			margin-block-start: calc(-1 * var(--hero-rise));
 		}
+		/* A third of the page's width, and no taller than 40rem on the widest screens. */
 		:where(.hero--frame-full .hero__frame) :global(.hero__media) {
-			aspect-ratio: auto;
-			height: min(34vw, 40rem);
+			aspect-ratio: 100 / 34;
 		}
 		/* The heading keeps its share of the columns and the copy stands beside it. */
 		.hero__title:where(.hero--frame-full.hero--layout-default:not(.hero--bare) *) {
@@ -577,6 +578,12 @@
 		}
 		.hero__copy:where(.hero--frame-full.hero--bare.hero--layout-default *):where(:not(:first-child)):where(:dir(rtl)) {
 			border-image-outset: 0 0 0 100vmax;
+		}
+	}
+	@media (min-width: 1883px) {
+		:where(.hero--frame-full .hero__frame) :global(.hero__media) {
+			aspect-ratio: auto;
+			height: 40rem;
 		}
 	}
 </style>

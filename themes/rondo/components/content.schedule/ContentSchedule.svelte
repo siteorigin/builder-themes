@@ -67,7 +67,7 @@
 			</div>
 		{/if}
 		{#if has(days) || has(actionLabel)}
-			<div class="schedule__body">
+			<div class={['schedule__body', so_o?.days]}>
 				{#each days as day (day.id)}
 					<div class="schedule__day">
 						{#if has(day.label)}
@@ -81,7 +81,7 @@
 									{#if has(words(item.time))}<p class={['schedule__time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>{/if}
 									<div class="schedule__text">
 										{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
-										{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class="schedule__details">{item.details}</p>{/if}
+										{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.details]}>{item.details}</p>{/if}
 										{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class="schedule__place">{item.place}</p>{/if}
 									</div>
 								</li>
@@ -192,6 +192,7 @@
 
 	/* A ruled timetable: each day opens on a heavy rule, each item is a hairline row of a time and its title. */
 	.schedule__body {
+		--schedule-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -295,7 +296,7 @@
 	@media screen and (min-width: 1024px) {
 		.schedule__day {
 			--schedule-columns: max(2, var(--so-grid-columns));
-			--schedule-line: calc(max(1, round(var(--schedule-columns) / 3, 1)) + 1);
+			--schedule-line: calc(round(max(1, min(var(--schedule-columns) - 1, var(--schedule-columns) * var(--schedule-split) / 12)), 1) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--schedule-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);

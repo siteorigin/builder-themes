@@ -104,13 +104,13 @@
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__top', so_o?.columns]}>
 			{#if hasBrand}
-				<div class="footer__brand">
+				<div class={['footer__brand', so_o?.brandColumn]}>
 					{#if logoShown}
 						<div class="footer__lockup">
 							<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
 						</div>
 					{/if}
-					{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+					{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 					{#if has(social)}
 						<ul class="footer__social">
 							{#each social as item (item.id)}
@@ -172,6 +172,8 @@
 <style>
 	/* Dark by default: what is drawn straight on it (focus rings, links) takes its light ink. */
 	.footer {
+		/* A minimum height taller than the footer centres it in its ground; with none set, this does nothing. */
+		align-content: center;
 		--so-surface-ink: var(--so-color-on-footer, var(--so-color-on-inverse));
 		--so-surface-ink-text: var(--so-color-footer, var(--so-color-inverse));
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-footer, var(--so-color-on-inverse)) 88%, var(--so-color-footer, var(--so-color-inverse)));
@@ -207,6 +209,7 @@
 
 	/* Every group hangs from a heavy 2px rule in the text's colour; the brand takes the first row on a phone and a tablet. */
 	.footer__top {
+		--footer-brand-split: 16;
 		--footer-groups: 2;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -550,7 +553,7 @@
 	/* From desktop the brand is a wider first column and every group a column of its own, all on one row of rules. */
 	@media (min-width: 1024px) {
 		.footer__top {
-			grid-template-columns: minmax(0, 1.6fr) repeat(var(--footer-groups), minmax(0, 1fr));
+			grid-template-columns: calc((100% - var(--footer-groups) * var(--so-grid-gutter)) * var(--footer-brand-split) / (var(--footer-brand-split) + 10 * var(--footer-groups))) repeat(var(--footer-groups), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		:where(.footer--brandless) .footer__top {

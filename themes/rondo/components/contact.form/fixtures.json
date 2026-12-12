@@ -520,5 +520,167 @@
 		"variants": {
 			"layout": "ticket"
 		}
+	},
+	"form-first-least": {
+		"props": {
+			"eyebrow": "Start a project",
+			"heading": "Tell us what you need",
+			"lead": "A few lines is plenty. A designer reads every message and replies within two working days.",
+			"endpoint": "https://formspree.io/f/example",
+			"fields": [
+				{
+					"label": "Full name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"label": "What is the project?",
+					"name": "project",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "c1",
+							"label": "An identity: name, mark, type and colour",
+							"value": "identity"
+						},
+						{
+							"id": "c2",
+							"label": "A website, with or without a new identity",
+							"value": "website"
+						},
+						{
+							"id": "c3",
+							"label": "Not sure yet",
+							"value": "unsure"
+						}
+					]
+				},
+				{
+					"label": "What would you like help with?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "I am happy to be called back on the number above",
+					"name": "callback",
+					"type": "checkbox",
+					"required": false,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "Send the brief"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "form-first"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:formFirstIntroShare": 4
+				}
+			}
+		}
+	},
+	"form-first-most": {
+		"props": {
+			"eyebrow": "Start a project",
+			"heading": "Tell us what you need",
+			"lead": "A few lines is plenty. A designer reads every message and replies within two working days.",
+			"endpoint": "https://formspree.io/f/example",
+			"fields": [
+				{
+					"label": "Full name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"label": "What is the project?",
+					"name": "project",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "c1",
+							"label": "An identity: name, mark, type and colour",
+							"value": "identity"
+						},
+						{
+							"id": "c2",
+							"label": "A website, with or without a new identity",
+							"value": "website"
+						},
+						{
+							"id": "c3",
+							"label": "Not sure yet",
+							"value": "unsure"
+						}
+					]
+				},
+				{
+					"label": "What would you like help with?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "I am happy to be called back on the number above",
+					"name": "callback",
+					"type": "checkbox",
+					"required": false,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "Send the brief"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "form-first"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:formFirstIntroShare": 7
+				}
+			}
+		}
 	}
 }

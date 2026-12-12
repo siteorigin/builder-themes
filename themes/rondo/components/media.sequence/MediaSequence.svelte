@@ -80,6 +80,8 @@
 <style>
 	.sequence {
 		padding-block: 0;
+		/* A minimum height taller than the frames centres them in the band; with none set, this does nothing. */
+		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -136,6 +138,7 @@
 	}
 	/* One cut: the picture's share of the width, the rest the words'. The next cut changes sides. */
 	.sequence__frame {
+		--sequence-picture-adjust: 0;
 		--sequence-share: 60%;
 		position: relative;
 		display: flex;
@@ -153,7 +156,7 @@
 
 	:where(.sequence__frame) :global(.sequence__image) {
 		flex: none;
-		width: var(--sequence-share);
+		width: calc(var(--sequence-share) + 1% * var(--sequence-picture-adjust));
 		height: auto;
 		min-height: 0;
 		aspect-ratio: 4 / 5;

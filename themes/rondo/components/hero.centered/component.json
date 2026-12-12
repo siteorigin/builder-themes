@@ -255,7 +255,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"copyInset": {
+					"css": "--hero-inset",
+					"kind": "number",
+					"label": "Copy inset",
+					"description": "Which of twelve columns the supporting text and buttons begin at, or end at in the Start layout, from tablet up.",
+					"min": 3,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide copy"
+						},
+						{
+							"value": 6,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Narrow copy"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -273,6 +299,15 @@
 				"color",
 				"maxWidth",
 				"textAlign"
+			]
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Text and buttons",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
 			]
 		},
 		"lead": {

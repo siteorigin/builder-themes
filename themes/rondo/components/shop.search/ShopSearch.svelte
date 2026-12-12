@@ -68,7 +68,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<form class="shop-search__form" role="search" onsubmit={submit}>
+		<form class={['shop-search__form', so_o?.form]} role="search" onsubmit={submit}>
 			<label class="so-visually-hidden" for="{uid}-q">{label || text().searchLabel}</label>
 			<input class={['shop-search__field', so_o?.field]} id="{uid}-q" type="search" autocomplete="off" {placeholder} bind:this={input} bind:value={search.typed} onkeydown={keydown} aria-controls="{uid}-found" />
 		</form>

@@ -54,7 +54,7 @@
 
 <section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${layout}`, pictured && 'intro--pictured', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', so_o?.container]}>
-		<div class={['intro__content', so_o?.content]}>
+		<div class={['intro__content', so_o?.content, layout === 'default' && pictured && so_o?.copy, layout === 'side' && so_o?.sideCopy]}>
 			{#if steps.length}
 				<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
 				<nav class="intro__breadcrumb" aria-labelledby={nameId}>
@@ -79,7 +79,7 @@
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 		</div>
 		{#if pictured}
-			<figure class={['intro__figure', so_o?.figure]}>
+			<figure class={['intro__figure', so_o?.figure, layout === 'default' && so_o?.picture, layout === 'side' && so_o?.sidePicture]}>
 				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['intro__media', so_o?.media]} />
 			</figure>
 		{/if}
@@ -129,6 +129,8 @@
 
 	/* The Container part: the introduction's group, closed on the page's own ground by a heavy rule as wide as it. */
 	.intro__inner {
+		--intro-side-split: 7;
+		--intro-copy-split: 6;
 		position: relative;
 		width: 100%;
 		max-width: var(--so-container-content);
@@ -140,6 +142,8 @@
 	}
 
 	.intro__content {
+		--intro-cover-rise: 100;
+		--intro-heading-split: 7;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -243,6 +247,7 @@
 
 	/* The picture. On a phone and a tablet it runs off both edges of the page, after the copy. */
 	.intro__figure {
+		min-height: 0;
 		position: relative;
 		width: calc(100% + 2 * var(--so-container-gutter));
 		margin-block-start: var(--so-space-xl);
@@ -253,7 +258,7 @@
 	:where(.intro__figure) :global(.intro__media) {
 		width: 100%;
 		height: 100%;
-		min-height: 0;
+		min-height: inherit;
 		aspect-ratio: inherit;
 		object-fit: inherit;
 		object-position: inherit;
@@ -372,7 +377,8 @@
 		.intro__inner {
 			--intro-off: max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2);
 			--intro-tracks: max(2, var(--so-grid-columns));
-			--intro-half: calc(round(down, var(--intro-tracks) / 2, 1) + 1);
+			--intro-half: calc(round(max(1, min(var(--intro-tracks) - 1, var(--intro-tracks) * var(--intro-copy-split) / 12)), 1) + 1);
+			--intro-side: calc(round(max(1, min(var(--intro-tracks) - 1, var(--intro-tracks) * var(--intro-side-split) / 12)), 1) + 1);
 		}
 		:where(.intro--pictured:not(.intro--layout-split)) .intro__inner {
 			display: grid;
@@ -395,7 +401,9 @@
 			display: flex;
 			grid-row: 1;
 			grid-column: 1 / var(--intro-half);
-			padding-block: var(--so-space-3xl) calc(var(--intro-hang) + var(--so-space-2xl));
+			padding-block: var(--so-space-3xl) var(--so-space-2xl);
+			/* Keeps the words above the band's foot whatever the padding. */
+			margin-block-end: var(--intro-hang);
 			padding-inline-end: var(--so-space-xl);
 		}
 		:where(.intro--layout-default.intro--pictured) .intro__lead {
@@ -425,7 +433,7 @@
 		:where(.intro--layout-side) .intro__content {
 			display: flex;
 			grid-row: 1;
-			grid-column: 1 / calc(round(down, var(--intro-tracks) * 7 / 12, 1) + 1);
+			grid-column: 1 / var(--intro-side);
 			padding-block: var(--so-space-2xl) calc(var(--intro-hang) + var(--so-space-xl));
 			padding-inline-end: var(--so-space-xl);
 		}
@@ -439,13 +447,13 @@
 		}
 		:where(.intro--layout-side) .intro__figure {
 			grid-row: 1;
-			grid-column: calc(round(down, var(--intro-tracks) * 7 / 12, 1) + 1) / -1;
+			grid-column: var(--intro-side) / -1;
 			width: calc(100% + var(--intro-off));
 			min-height: 38rem;
 			margin: 0;
 			aspect-ratio: auto;
 		}
-		:where(:is(.intro--layout-default.intro--pictured, .intro--layout-side, .intro--layout-above) .intro__figure) :global(.intro__media) {
+		:where(:is(.intro--layout-default.intro--pictured, .intro--layout-side, .intro--layout-cover, .intro--layout-above) .intro__figure) :global(.intro__media) {
 			position: absolute;
 			inset: 0;
 		}
@@ -457,10 +465,10 @@
 			width: calc(100% + 2 * var(--intro-off));
 			margin: 0 calc(-1 * var(--intro-off));
 			aspect-ratio: auto;
-			height: clamp(22rem, 36vw, 34rem);
+			min-height: clamp(22rem, 36vw, 34rem);
 		}
 		:where(.intro--layout-cover) .intro__content {
-			--intro-rise: calc(var(--so-text-h1-size) * 1.2 + var(--so-space-lg));
+			--intro-rise: calc((var(--so-text-h1-size) * 1.2 + var(--so-space-lg)) * var(--intro-cover-rise) / 100);
 			grid-row: 2;
 			grid-column: 1 / -1;
 			z-index: 1;
@@ -497,7 +505,7 @@
 			grid-row: 1;
 			grid-column: calc(round(down, var(--intro-tracks) / 4, 1) + 1) / -1;
 			width: calc(100% + var(--intro-off));
-			height: clamp(20rem, 32vw, 28rem);
+			min-height: clamp(20rem, 32vw, 28rem);
 			margin: 0 0 var(--so-space-2xl);
 			aspect-ratio: auto;
 		}
@@ -523,10 +531,10 @@
 			aspect-ratio: 21 / 9;
 		}
 		:where(.intro--layout-split) .intro__heading {
-			grid-column: 1 / calc(round(down, var(--intro-tracks) * 7 / 12, 1) + 1);
+			grid-column: 1 / calc(round(down, var(--intro-tracks) * var(--intro-heading-split) / 12, 1) + 1);
 		}
 		:where(.intro--layout-split) .intro__lead {
-			grid-column: calc(round(down, var(--intro-tracks) * 2 / 3, 1) + 1) / -1;
+			grid-column: calc(round(down, var(--intro-tracks) * (var(--intro-heading-split) + 1) / 12, 1) + 1) / -1;
 			align-self: end;
 			margin-block: 0 0.35em;
 		}

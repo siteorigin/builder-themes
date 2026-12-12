@@ -112,12 +112,13 @@
 	/* The hero's four colours, chosen by its tone: its ground and ink, and the stepped field and the ink on it. A theme
 	   may give its openings colours of their own (color.opening and the rest); without them they are the page's. */
 	.hero {
+		--hero-step-scale: 100;
 		--hero-ground: var(--so-color-opening, var(--so-color-background));
 		--hero-ink: var(--so-color-on-opening, var(--so-color-text));
 		--hero-field: var(--so-color-opening-field, var(--so-color-field, var(--so-color-brand)));
 		--hero-field-ink: var(--so-color-on-opening-field, var(--so-color-on-field, var(--so-color-on-brand)));
 		/* One step of the field, and the edge it bleeds over: everything else in the section keeps to the page's grid. */
-		--hero-step: var(--so-space-xl);
+		--hero-step: calc(var(--so-space-xl) * var(--hero-step-scale) / 100);
 		--hero-bleed-start: 0 0 0 100vmax;
 		--hero-bleed-end: 0 100vmax 0 0;
 		padding-block: var(--so-space-2xl) var(--so-space-section);
@@ -292,6 +293,7 @@
 
 	/* The Image container part: the picture, standing on the field's low step. */
 	.hero__figure {
+		min-height: 0;
 		position: relative;
 		z-index: 1;
 		width: 100%;
@@ -302,7 +304,7 @@
 	:where(.hero__figure) :global(.hero__media) {
 		width: 100%;
 		height: 100%;
-		min-height: 0;
+		min-height: inherit;
 		aspect-ratio: inherit;
 		object-fit: inherit;
 		object-position: inherit;
@@ -454,7 +456,7 @@
 	}
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		.hero {
-			--hero-step: 16.667%;
+			--hero-step: calc(16.667% * var(--hero-step-scale) / 100);
 		}
 	}
 
@@ -463,7 +465,7 @@
 	   down at the foot. */
 	@media (min-width: 1024px) {
 		.hero {
-			--hero-step: var(--so-space-step, var(--so-space-2xl));
+			--hero-step: calc(var(--so-space-step, var(--so-space-2xl)) * var(--hero-step-scale) / 100);
 			padding-block-start: var(--so-space-2xl);
 		}
 		.hero:where(:has(.hero__figure)) {

@@ -131,5 +131,93 @@
       "layout": "block",
       "tone": "brand"
     }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "Two people who argue with the brief first",
+      "lead": "Who we are, how a project runs and what we need from you, in plain words.",
+      "image": {
+        "assetId": "@media:fs-process",
+        "alt": "Sketches, colour chips and tracing paper layered on a desk"
+      }
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "brand"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 5
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "Two people who argue with the brief first",
+      "lead": "Who we are, how a project runs and what we need from you, in plain words.",
+      "image": {
+        "assetId": "@media:fs-process",
+        "alt": "Sketches, colour chips and tracing paper layered on a desk"
+      }
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "brand"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 8
+        }
+      }
+    }
+  },
+  "side-least": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "One designer, close to the work",
+      "lead": "Who we are, how a project runs and what we need from you, in plain words.",
+      "image": {
+        "assetId": "@media:ar-desk",
+        "alt": "A desk with printed proofs, a ruler and pencils"
+      }
+    },
+    "variants": {
+      "layout": "side",
+      "tone": "default"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:sideCopyShare": 5
+        }
+      }
+    }
+  },
+  "side-most": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "One designer, close to the work",
+      "lead": "Who we are, how a project runs and what we need from you, in plain words.",
+      "image": {
+        "assetId": "@media:ar-desk",
+        "alt": "A desk with printed proofs, a ruler and pencils"
+      }
+    },
+    "variants": {
+      "layout": "side",
+      "tone": "default"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:sideCopyShare": 8
+        }
+      }
+    }
   }
 }

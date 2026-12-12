@@ -294,6 +294,39 @@
 				"maxWidth"
 			]
 		},
+		"days": {
+			"nodeId": "days",
+			"label": "Days",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--schedule-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns each day’s name takes beside its times, from desktop up; the times take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide times"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
 		"day": {
 			"nodeId": "day",
 			"label": "Day headings",
@@ -306,7 +339,8 @@
 			"nodeId": "item",
 			"label": "Items",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"columnGap"
 			]
 		},
 		"time": {
@@ -323,6 +357,13 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Details",
+			"styleControls": [
+				"maxWidth"
 			]
 		},
 		"action": {

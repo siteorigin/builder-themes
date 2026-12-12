@@ -274,7 +274,33 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--steps-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the steps in the Split layout, from desktop up; the steps take the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide steps"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -283,6 +309,11 @@
 				"maxWidth",
 				"rowGap"
 			]
+		},
+		"rail": {
+			"nodeId": "rail",
+			"label": "Heading column",
+			"styleControls": []
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -301,6 +332,50 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Steps",
+			"styleControls": [],
+			"variables": {
+				"stepRise": {
+					"css": "--steps-rise-scale",
+					"kind": "number",
+					"label": "Step height",
+					"description": "How far each step drops below the one before it, in hundredths of the stair’s own drop, in the stair layout from tablet up.",
+					"min": 0,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flat"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 150,
+							"label": "Deep"
+						}
+					]
+				}
+			}
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "steps"
 		},
 		"marker": {
 			"nodeId": "marker",
@@ -336,7 +411,8 @@
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "steps"
 		},
@@ -360,6 +436,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and steps",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"rail",
+				"list"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

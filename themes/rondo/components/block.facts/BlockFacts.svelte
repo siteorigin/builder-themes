@@ -30,7 +30,7 @@
 		<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(items)}
-		<dl class="facts__list">
+		<dl class={['facts__list', variant_layout === 'grid' && so_o?.list]}>
 			{#each items as item (item.id)}
 				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
 					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
@@ -51,6 +51,7 @@
 
 <style>
 	.facts {
+		--facts-label-split: 6;
 		display: flex;
 		flex-direction: column;
 		flex-grow: 1;
@@ -111,7 +112,7 @@
 	@container (min-width: 480px) {
 		:where(.facts--layout-default) .facts__row {
 			display: grid;
-			grid-template-columns: 10rem minmax(0, 1fr);
+			grid-template-columns: calc(10rem * var(--facts-label-split) / 6) minmax(0, 1fr);
 			align-items: baseline;
 			gap: 0 var(--so-space-lg);
 		}
@@ -139,7 +140,7 @@
 	}
 	/* The heading stands over the names, on their line. */
 	.facts__heading:where(.facts--layout-credits *) {
-		margin-inline-start: calc(40% + var(--so-space-lg) * 0.6);
+		margin-inline-start: calc((100% - var(--so-space-lg)) * var(--facts-label-split) / 15 + var(--so-space-lg));
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
 	}
@@ -149,7 +150,7 @@
 	}
 	:where(.facts--layout-credits) .facts__row {
 		display: grid;
-		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		grid-template-columns: calc((100% - var(--so-space-lg)) * var(--facts-label-split) / 15) minmax(0, 1fr);
 		align-items: baseline;
 		gap: 0 var(--so-space-lg);
 		padding-block: 0;
@@ -157,10 +158,10 @@
 	}
 	@container (min-width: 720px) {
 		:where(.facts--layout-credits) .facts__row {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-columns: calc((100% - var(--so-space-lg)) * var(--facts-label-split) / 12) minmax(0, 1fr);
 		}
 		.facts__heading:where(.facts--layout-credits *) {
-			margin-inline-start: calc(50% + var(--so-space-lg) / 2);
+			margin-inline-start: calc((100% - var(--so-space-lg)) * var(--facts-label-split) / 12 + var(--so-space-lg));
 		}
 	}
 

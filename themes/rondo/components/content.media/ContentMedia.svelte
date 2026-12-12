@@ -65,7 +65,7 @@
 		{#if has(points)}
 			<ul class={['media__points', so_o?.points]}>
 				{#each points as point (point.id)}
-					<li class="media__point">
+					<li class={['media__point', so_o?.point, so_oi?.[point.id]?.point]}>
 						<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
 						<span data-so-text={so_text?.('points.text', point.id)} class="media__point-text">{point.text}</span>
 					</li>

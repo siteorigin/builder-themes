@@ -58,7 +58,7 @@
 				{/if}
 				{#if has(lead) || hasActions || has(note)}
 					<!-- The ask, on a step of its own. -->
-					<div class="hero__ask">
+					<div class={['hero__ask', so_o?.panel]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if hasActions}
 							<div class={['hero__actions', so_o?.actions]}>
@@ -127,6 +127,7 @@
 
 	/* The Copy part: one column of stacked lines on a phone, the site's twelve columns from tablet up. */
 	.hero__content {
+		--hero-inset: 6;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -264,7 +265,7 @@
 			/* The copy's lines from the site's own grid: the half-way column on a tablet, one further from desktop (the
 			   sixth and seventh of twelve). */
 			--hero-tracks: max(2, var(--so-grid-columns));
-			--hero-half: round(down, var(--hero-tracks) / 2, 1);
+			--hero-half: max(1, round(down, var(--hero-tracks) * var(--hero-inset) / 12, 1));
 			display: grid;
 			grid-template-columns: repeat(var(--hero-tracks), minmax(0, 1fr));
 			align-items: start;

@@ -231,7 +231,37 @@
 				"background",
 				"color",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"fieldStep": {
+					"css": "--hero-step-scale",
+					"kind": "number",
+					"label": "Step height",
+					"description": "How far the colour field steps past the picture, in hundredths of its own step.",
+					"min": 0,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flat"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 150,
+							"label": "Deep"
+						}
+					]
+				}
+			}
 		},
 		"container": {
 			"nodeId": "container",
@@ -276,7 +306,9 @@
 			"label": "Copy",
 			"styleControls": [
 				"gap",
-				"align"
+				"align",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -356,7 +388,8 @@
 			"nodeId": "figure",
 			"label": "Image container",
 			"styleControls": [
-				"aspectRatio"
+				"aspectRatio",
+				"minHeight"
 			]
 		},
 		"media": {
