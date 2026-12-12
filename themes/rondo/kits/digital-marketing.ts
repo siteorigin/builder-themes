@@ -11,7 +11,7 @@
  *   /about/                 static page   About
  *   /contact/               static page   Contact (enquiry form with the direct route beside it, five questions)
  * Menus (header and footer links are filled by the Builder, pages first, then the collections marked inMenu):
- *   Home, About, Contact, Services, Case studies, Industries. The header's action is "Request a discovery call".
+ *   Home, About, Contact, Services, Case studies, Industries. The header's action is "Book a call".
  *
  * Home order (spec ID 21): outcome proposition, service disciplines, example engagement, contextual evidence (cases,
  * then the measured panel in words, not numbers), industries, working process, team, discovery call.
@@ -44,57 +44,18 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is a small digital marketing agency: search and content, paid media, email and lifecycle, and the reporting that ties them together.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: search, paid media, email and measurement, planned together and reported plainly.' }, (b) => [
-        // 1. The proposition in type alone, at the largest size in the theme, with the ask on a block of the accent.
-        b.place('hero.centered', {
+        // 1. The proposition on the flood, the ask on a cobalt block, and a campaign of the agency's own running off the page.
+        b.place('hero.split', {
           eyebrow: 'Digital marketing agency',
-          heading: 'Marketing your finance director can follow',
+          heading: 'Marketing your finance team can follow',
           lead: '{siteName} plans and runs search, paid media and email, and reports on all three in plain words.',
           primaryLabel: 'Request a discovery call',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See the services',
           secondaryLink: collectionLink('services'),
-          note: ''
-        }, { variant: { tone: 'brand' } }),
-        // 2. Service disciplines: the ruled, numbered index, read from the collection.
-        b.place(
-          'blog.posts',
-          {
-            eyebrow: 'Services',
-            heading: 'Four disciplines, planned together',
-            lead: 'Most clients begin with one and add another when the first is steady. Each has its own page: who it suits, what it covers and what happens next.',
-            collection: '@collection:services',
-            count: 4,
-            showExcerpt: true,
-            showDate: false,
-            showAuthor: false,
-            showCategories: false
-          },
-          { variant: { layout: 'text' } }
-        ),
-        // 3. An example engagement, told as work rather than outcome.
-        b.place(
-          'content.media',
-          {
-            eyebrow: 'How a campaign is made',
-            heading: 'One idea, from the street to the letterbox',
-            body: [
-              'A campaign starts at a table, not in an ad account. We map every way a customer finds the business, write down where each one stands today, and only then choose the one idea worth repeating everywhere.',
-              'The rule is **three things to fix, in order**, and the rest left alone until those are steady. Each case study below says what was chosen first, and why.'
-            ],
-            points: [
-              { text: 'A one-page baseline, written before anything changes' },
-              { text: 'Three fixes, chosen in order, with the reason for each' },
-              { text: 'A first month someone in the business can run without us' }
-            ],
-            image: sampleImage('gm-campaign'),
-            actionLabel: 'Read the case studies',
-            actionLink: collectionLink('cases'),
-            linkLabel: ''
-          },
-          // The page's first picture, at the start of its row, after the hero's type.
-          { variant: { layout: 'default' } }
-        ),
-        // 4. Contextual evidence: the cases, then the panel of how evidence is kept.
+          image: sampleImage('gm-campaign')
+        }, { variant: { tone: 'brand' }, overrides: { container: { base: { 'var:copyShare': 6 } }, media: { base: { objectPosition: '50% 85%' } } } }),
+        // 2. Contextual evidence: the cases, then the panel of how evidence is kept.
         b.place(
           'blog.posts',
           {
@@ -128,9 +89,25 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           },
           // Its values are words (principles, not figures), so they are set at section-heading size rather than the stat
           // scale the component keeps for real numbers, and the process below keeps the page's large numerals.
-          { variant: { layout: 'three-columns', tone: 'muted', opening: 'inset' }, overrides: { ...SECONDARY_SECTION, value: { base: { textStyle: tok('text.h2') } } } }
+          { variant: { layout: 'three-columns', tone: 'inverse', opening: 'inset' }, overrides: { ...SECONDARY_SECTION, value: { base: { textStyle: tok('text.h2') } } } }
         ),
-        // 5. Industries.
+        // 3. Service disciplines: the ruled, numbered index, read from the collection.
+        b.place(
+          'blog.posts',
+          {
+            eyebrow: 'Services',
+            heading: 'Four disciplines, planned together',
+            lead: 'Most clients begin with one and add another when the first is steady. Each has its own page: who it suits, what it covers and what happens next.',
+            collection: '@collection:services',
+            count: 4,
+            showExcerpt: true,
+            showDate: false,
+            showAuthor: false,
+            showCategories: false
+          },
+          { variant: { layout: 'text' } }
+        ),
+        // 4. Industries, as titles alone.
         b.place(
           'blog.posts',
           {
@@ -139,14 +116,14 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             lead: 'We work with owner-run businesses whose marketing grew by accident. These are the three kinds we see most, and the first thing we usually look at in each.',
             collection: '@collection:sectors',
             count: 3,
-            showExcerpt: true,
+            showExcerpt: false,
             showDate: false,
             showAuthor: false,
             showCategories: false
           },
           { variant: { layout: 'text', opening: 'split' }, overrides: SECONDARY_SECTION }
         ),
-        // 6. Working process.
+        // 5. Working process.
         b.place(
           'content.steps',
           {
@@ -166,7 +143,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           // The steps in a row, so the home does not run the industries' ruled list straight into another.
           { variant: { tone: 'muted' }, overrides: SECONDARY_SECTION }
         ),
-        // 7. Team.
+        // 6. Team.
         b.place('team.grid', {
           eyebrow: 'The team',
           heading: 'Three people you will actually talk to',
@@ -177,7 +154,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             { portrait: sampleImage('gm-person-3'), name: 'Sasha Brenner', role: 'Analyst', bio: 'Sets up tracking and writes the monthly note. Distrusts any chart that cannot be read aloud.', link: NO_LINK }
           ]
         }, { overrides: SECONDARY_SECTION }),
-        // 8. The discovery call, on the soft panel: the opening is this page's one violet field.
+        // 7. The discovery call.
         b.place('cta.banner', {
           eyebrow: 'Discovery call',
           heading: 'Thirty minutes on what is and is not working',
@@ -625,7 +602,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
-        ctaLabel: 'Request a discovery call',
+        ctaLabel: 'Book a call',
         ctaLink: pageLink('contact')
       })
     ],

@@ -381,6 +381,17 @@
 		.pricing__grid:where(:has(> :only-child)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+		/* The recommended plan's field stands a step above its neighbours and a step below them; what is on it stays in
+		   line with theirs. */
+		.pricing__grid:where(:has(> .pricing__plan--featured)) {
+			margin-block: var(--so-space-lg);
+		}
+		.pricing__plan:where(.pricing__plan--featured) {
+			border-image: linear-gradient(var(--so-color-inverse) 0 0) fill 0 / 0 / var(--so-space-xl) 0;
+		}
+		:where(.pricing--tone-inverse) .pricing__plan:where(.pricing__plan--featured) {
+			border-image-source: linear-gradient(var(--so-color-brand) 0 0);
+		}
 		.pricing__plan {
 			grid-row: span 4;
 			grid-template-rows: subgrid;

@@ -203,6 +203,8 @@
 		aspect-ratio: 4 / 5;
 		margin-block-end: var(--so-space-sm);
 		object-fit: cover;
+		/* Any tighter crop keeps the upper part of the portrait, where the face is. */
+		object-position: 50% 20%;
 		border-radius: 0;
 	}
 	:where(.team__member) :global(.team__portrait:where(:not(.so-img--placeholder))) {
@@ -322,10 +324,6 @@
 			aspect-ratio: 1;
 			margin-block-end: 0;
 		}
-		/* A portrait is taller than the square, so the crop keeps the upper part, where the face is. */
-		:where(.team__member) :global(.team__portrait) {
-			object-position: 50% 20%;
-		}
 		.team__monogram {
 			padding: var(--so-space-sm);
 			font-size: var(--so-text-h2-size);
@@ -355,6 +353,29 @@
 		}
 		.team__member:where(:nth-child(even)) {
 			margin-block-start: var(--so-space-xl);
+		}
+		/* An odd last person takes the whole row: the portrait on its half, their words at its foot beside it. */
+		.team__member:where(:last-child:nth-child(odd):not(:first-child)) {
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: subgrid;
+			grid-template-rows: 1fr auto auto;
+			/* The grid's own gutter. */
+			column-gap: normal;
+		}
+		:where(.team__member:last-child:nth-child(odd):not(:first-child)) :global(.team__portrait),
+		.team__monogram:where(.team__member:last-child:nth-child(odd):not(:first-child) *) {
+			grid-column: 1;
+			grid-row: 1 / -1;
+			margin-block-end: 0;
+		}
+		.team__name:where(.team__member:last-child:nth-child(odd):not(:first-child) *),
+		.team__role:where(.team__member:last-child:nth-child(odd):not(:first-child) *),
+		.team__bio:where(.team__member:last-child:nth-child(odd):not(:first-child) *) {
+			grid-column: 2;
+		}
+		.team__name:where(.team__member:last-child:nth-child(odd):not(:first-child) *) {
+			align-self: end;
 		}
 	}
 	@media (min-width: 1024px) {

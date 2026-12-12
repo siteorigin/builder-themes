@@ -237,6 +237,19 @@
 	:where(.hero__actions) :global(.hero__secondary) {
 		width: 100%;
 	}
+	/* On a phone the second action is a line of text under the first, so the opening has one button. */
+	@media (max-width: 767.98px) {
+		:where(.hero__actions) :global(.hero__secondary:where(.so-btn--secondary)) {
+			align-self: start;
+			width: fit-content;
+			min-height: 44px;
+			padding: 0;
+			border-color: transparent;
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.3em;
+		}
+	}
 
 	/* The note is a mono footnote under the buttons. */
 	.hero__note {

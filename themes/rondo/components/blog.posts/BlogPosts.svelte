@@ -798,7 +798,7 @@
 		:where(.posts--layout-image-left .posts__card--side:dir(rtl)) .posts__body {
 			grid-area: 1 / 1;
 		}
-		/* Alternating is the theme's wide project spreads: the picture two thirds of the page and the words on the third
+		/* Alternating is the theme's wide project spreads: the picture two thirds of a wide page (half of a narrower one) and the words
 		   beside it, a step lower each time the side changes, with a short bar of the field's colour stepping off the
 		   picture's foot toward the next one. No rule between them; the space and the change of side part them. */
 		.posts__list:where(.posts--layout-alternating *) {
@@ -809,11 +809,11 @@
 			border-block-start: 0;
 		}
 		.posts__card--side:where(.posts--layout-alternating *) {
-			grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-			column-gap: var(--so-space-2xl);
+			grid-template-columns: var(--posts-spread, minmax(0, 1fr) minmax(0, 1fr));
+			column-gap: var(--so-space-xl);
 		}
 		.posts__card--flip:where(.posts--layout-alternating *) {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns: var(--posts-spread-flip, minmax(0, 1fr) minmax(0, 1fr));
 		}
 		.posts__body:where(.posts--layout-alternating .posts__card--side *) {
 			align-self: end;
@@ -964,6 +964,10 @@
 		}
 		:where(.posts--layout-text .posts__card:not(.posts__card--meta)) :is(.posts__text, .posts__more) {
 			grid-column: 2;
+		}
+		/* A title with nothing beside it runs the whole row, in a closer list. */
+		:where(.posts--layout-text .posts__card:not(.posts__card--meta)) .posts__title-heading:where(:only-child) {
+			grid-column: 1 / -1;
 		}
 		/* The excerpt's first line sits level with the title's, as features.grid's description does. */
 		:where(.posts--layout-text .posts__card:not(.posts__card--meta)) .posts__text {
@@ -1196,6 +1200,15 @@
 		}
 		.posts__heading:where(.posts--opening-split .posts__intro:has(> .posts__heading + .posts__lead) > *) {
 			grid-column: 1 / var(--posts-half);
+		}
+	}
+
+	/* The full spread, once the words keep a comfortable line on their third. */
+	@container posts (min-width: 900px) {
+		.posts__card--side:where(.posts--layout-alternating *) {
+			--posts-spread: minmax(0, 8fr) minmax(0, 4fr);
+			--posts-spread-flip: minmax(0, 4fr) minmax(0, 8fr);
+			column-gap: var(--so-space-2xl);
 		}
 	}
 </style>

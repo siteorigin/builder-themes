@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Site header: an opaque paper bar under a hairline of ink, with the brand as a display-type wordmark, the site's
-	 * links in Inter 600 (a small square under the current page, violet on paper and lime on ink; a link can hold a submenu) and one square violet
-	 * action, an optional notice above and an optional link to the site's search page. On a phone, or wherever the
+	 * Site header: an opaque bar in the look's own header colour, flush against the opening below it, with the brand as
+	 * a display-type wordmark, the site's links in DM Sans 600 (a small square under the current page; a link can hold a
+	 * submenu) and one square action, an optional notice above and an optional link to the site's search page. On a phone, or wherever the
 	 * row cannot hold everything on one line, it folds into a full-screen paper menu of large numbered links with the
 	 * action kept at its foot. Sticky by default.
 	 */
@@ -901,6 +901,16 @@
 	.so-header__name {
 		flex-shrink: 1000;
 	}
+	/* On the one-row header a name may wrap between its words, never inside one. */
+	@media (min-width: 768px) {
+		.so-header__brand {
+			min-width: min-content;
+			max-width: 50%;
+		}
+		.so-header__name {
+			overflow-wrap: break-word;
+		}
+	}
 	:where(.so-header__brand--lockup) > .so-header__name {
 		padding-block: max(0px, calc((var(--so-header-mark) - 1.2em) / 2));
 	}
@@ -1036,7 +1046,7 @@
 			gap: 0;
 		}
 	}
-	/* Each link is Inter at 600, muted at rest and the header's ink under the pointer (with an underline there, where the
+	/* Each link is DM Sans at 600, muted at rest and the header's ink under the pointer (with an underline there, where the
 	   click lands). The current page, or the section holding it, is set in the ink and carries a small solid square of
 	   the mark colour under its first letter: a mark, never a control, so it has no edge of its own. */
 	.so-header__link {
@@ -1048,7 +1058,7 @@
 		padding-inline: var(--so-header-link-x);
 		border-radius: 0;
 		color: color-mix(in srgb, currentColor 72%, transparent);
-		/* Set as the theme's button labels are: Inter at 600. */
+		/* Set as the theme's button labels are: DM Sans at 600. */
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);
 		font-weight: var(--so-text-button-weight);

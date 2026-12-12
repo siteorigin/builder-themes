@@ -70,6 +70,7 @@ export const RONDO_TOKENS: TokenDef[] = [
 
   // Text styles. Display type is big, tight and plain: Space Grotesk at 500, tracked in as it grows.
   { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.9rem, 0.9rem + 7.3vw, 7rem)', lineHeight: '0.98', weight: 500, tracking: '-0.045em' } },
+  { id: 'text.poster', label: 'Display beside a step', group: 'text', value: { family: display, size: 'clamp(2.9rem, 0.9rem + 7.3vw, 7rem)', lineHeight: '0.98', weight: 500, tracking: '-0.045em' } },
   { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.6rem, 1.1rem + 5.4vw, 5.5rem)', lineHeight: '1', weight: 500, tracking: '-0.04em' } },
   { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(2rem, 1.15rem + 3vw, 3.5rem)', lineHeight: '1.04', weight: 500, tracking: '-0.035em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem)', lineHeight: '1.15', weight: 500, tracking: '-0.025em' } },
@@ -105,6 +106,7 @@ export const RONDO_TOKENS: TokenDef[] = [
   { id: 'space.2xl', label: '2XL', group: 'space', value: '48px' },
   { id: 'space.3xl', label: '3XL', group: 'space', value: '72px' },
   { id: 'space.step', label: 'Step', group: 'space', value: '48px', description: 'How far one step of the stair drops: the opening’s picture below its field, and the field below the picture.' },
+  { id: 'space.rise', label: 'Rise', group: 'space', value: '9rem', description: 'How far the page climbs into an edge-to-edge opening picture, carrying the heading.' },
   { id: 'space.rule', label: 'Heavy rule', group: 'space', value: '2px', description: 'The weight of the strong rules that open lists, tables and footers.' },
   { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(3.5rem, 1.5rem + 6.2vw, 8rem)' },
 

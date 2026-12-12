@@ -193,6 +193,11 @@
 	:where(.gallery__item:nth-child(4n + 2), .gallery__item:nth-child(4n + 3)) :global(.gallery__image) {
 		aspect-ratio: 4 / 5;
 	}
+	@media (min-width: 1024px) {
+		:where(.gallery__item:last-child:nth-child(odd):not(:first-child)) :global(.gallery__image) {
+			aspect-ratio: 2 / 1;
+		}
+	}
 	/* As shot: every picture keeps its own shape, whole, for work whose framing is the point (a film's stills, a
 	   poster); the run of wide and narrow columns and the stepped second picture still give it the gallery's rhythm. */
 	:where(.gallery--shape-natural .gallery__figure) :global(.gallery__image) {
@@ -260,6 +265,10 @@
 		}
 		.gallery__item:where(:nth-child(4n + 4)) {
 			grid-column: calc(var(--gallery-narrow) + 1) / -1;
+		}
+		/* An odd last picture has no partner, so it closes the run as a wide one. */
+		.gallery__item:where(:last-child:nth-child(odd):not(:first-child)) {
+			grid-column: 1 / -1;
 		}
 	}
 	/* The opening (BRIEF.md, stepping). From a tablet the eyebrow, heading and standfirst sit on the site's columns and

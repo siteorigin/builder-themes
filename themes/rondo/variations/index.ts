@@ -18,7 +18,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'signal',
     name: 'Signal',
-    description: 'Saturated: a violet header and opening with white type and lime buttons over pale lilac paper, a deeper step and heavier, tighter Space Grotesk sans-serif headings, for agencies that want to be noticed.',
+    description: 'Saturated: a violet header and opening with white type and lime buttons over pale lilac paper, a deep step and tall, open Space Grotesk sans-serif headings, for agencies that want to be noticed.',
     tags: ['violet', 'lime', 'saturated', 'agency', 'loud'],
     tokens: {
       'color.background': '#efebfb',
@@ -48,13 +48,16 @@ const VARIATIONS: StyleVariation[] = [
       'color.header-action': '#e2fb73',
       'color.on-header-action': '#1b0b4b',
       'space.step': '60px',
+      'space.rise': '12rem',
       'space.section': 'clamp(3rem, 1.6rem + 4.4vw, 6.25rem)',
-      'space.rule': '4px',
-      'text.display': { family: display, size: 'clamp(3rem, 0.9rem + 8.6vw, 8.25rem)', lineHeight: '0.9', weight: 600, tracking: '-0.055em' },
-      'text.h1': { family: display, size: 'clamp(2.7rem, 1.1rem + 5.8vw, 5.75rem)', lineHeight: '0.94', weight: 600, tracking: '-0.05em' },
-      'text.h2': { family: display, size: 'clamp(2.1rem, 1.15rem + 3.2vw, 3.75rem)', lineHeight: '0.98', weight: 600, tracking: '-0.045em' },
-      'text.subhead': { family: display, size: 'clamp(1.65rem, 1.2rem + 1.65vw, 2.6rem)', lineHeight: '1.06', weight: 600, tracking: '-0.035em' },
-      'text.h3': { family: display, size: 'clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem)', lineHeight: '1.15', weight: 600, tracking: '-0.025em' }
+      'space.rule': '2px',
+      'text.display': { family: display, size: 'clamp(2.9rem, 1rem + 7.4vw, 7.1rem)', lineHeight: '0.95', weight: 550, tracking: '-0.05em' },
+      // Beside the climbing field the statement keeps to nine columns.
+      'text.poster': { family: display, size: 'clamp(2.9rem, 1rem + 6.8vw, 6.5rem)', lineHeight: '0.95', weight: 550, tracking: '-0.05em' },
+      'text.h1': { family: display, size: 'clamp(2.6rem, 1.1rem + 5.1vw, 5.25rem)', lineHeight: '0.98', weight: 550, tracking: '-0.05em' },
+      'text.h2': { family: display, size: 'clamp(2rem, 1.15rem + 2.8vw, 3.4rem)', lineHeight: '1.02', weight: 550, tracking: '-0.045em' },
+      'text.subhead': { family: display, size: 'clamp(1.65rem, 1.2rem + 1.65vw, 2.6rem)', lineHeight: '1.06', weight: 550, tracking: '-0.035em' },
+      'text.h3': { family: display, size: 'clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem)', lineHeight: '1.15', weight: 550, tracking: '-0.025em' }
     }
   }),
   styleVariation({
@@ -97,9 +100,12 @@ const VARIATIONS: StyleVariation[] = [
       'color.error': '#a81c1c',
       'color.error-on-inverse': '#ffd0c9',
       'space.step': '32px',
+      'space.rise': '10rem',
       'space.section': 'clamp(3.25rem, 1.6rem + 4.8vw, 6.75rem)',
       'space.rule': '4px',
       'text.display': { family: display, size: 'clamp(3rem, 0.9rem + 8.6vw, 8.25rem)', lineHeight: '0.9', weight: 700, tracking: '-0.06em' },
+      // Beside the climbing field the statement keeps to nine columns.
+      'text.poster': { family: display, size: 'clamp(3rem, 1rem + 7.2vw, 6.9rem)', lineHeight: '0.9', weight: 700, tracking: '-0.06em' },
       'text.h1': { family: display, size: 'clamp(2.7rem, 1.1rem + 5.8vw, 5.75rem)', lineHeight: '0.94', weight: 700, tracking: '-0.05em' },
       'text.h2': { family: display, size: 'clamp(2.1rem, 1.15rem + 3.2vw, 3.75rem)', lineHeight: '0.98', weight: 700, tracking: '-0.045em' },
       'text.subhead': { family: display, size: 'clamp(1.65rem, 1.2rem + 1.65vw, 2.6rem)', lineHeight: '1.06', weight: 700, tracking: '-0.035em' },
@@ -187,7 +193,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.on-header': '#141414',
       'color.header-action': '#141414',
       'color.on-header-action': '#ffffff',
-      'color.accent': '#c9d5ff',
+      'color.accent': '#ffb59e',
       'color.inverse': '#141414',
       'color.on-inverse': '#ffffff',
       'color.focus': '#141414',
@@ -259,4 +265,8 @@ const RESET = Object.fromEntries(
   [...new Set(VARIATIONS.flatMap((v) => Object.keys(v.tokens)))].map((id) => [id, RONDO_TOKENS.find((t) => t.id === id)!.value])
 );
 
-export const RONDO_VARIATIONS: StyleVariation[] = VARIATIONS.map((v) => ({ ...v, tokens: { ...RESET, ...v.tokens } }));
+export const RONDO_VARIATIONS: StyleVariation[] = VARIATIONS.map((v) => ({
+  ...v,
+  // A look with no smaller poster size of its own sets that heading as its display.
+  tokens: { ...RESET, ...(v.tokens['text.display'] ? { 'text.poster': v.tokens['text.display'] } : {}), ...v.tokens }
+}));

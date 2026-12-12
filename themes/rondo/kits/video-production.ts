@@ -4,14 +4,14 @@
  *
  * Route plan
  *   /                     Home (static)      positioning + reel poster, selected projects, capabilities, process, team, brief action
- *   /reel/                Reel (static)      the reel's poster, the films it draws from, captions and transcripts
+ *   /reel/                Film stills (static) frames from the films, what their pages hold, captions and transcripts
  *   /projects/            Projects (collection archive, in the menu)
  *   /projects/<slug>/     a film's page (collection entry layout `video-production-project`)
  *   /services/            Services (static)  three services, delivery formats (16:9 and 9:16), what moves the cost, questions
  *   /team/                Team (static)      the three roles, how a project is crewed
  *   /contact/             Contact (static)   production brief (no uploads), the email and reply time beside it
  *
- * Header: Projects, Reel, Services, Team, and the action "Send a production brief" (Contact). The header and footer
+ * Header: Projects, Film stills, Services, Team, and the action "Send a production brief" (Contact). The header and footer
  * give their links explicitly so the archive sits first (the Builder otherwise lists pages, then collections).
  *
  * The site reads in full with video blocked: nothing here depends on a player. The reel is a poster with an honest
@@ -27,6 +27,7 @@ const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.subhead') } } }
 const SECONDARY_SECTION = { ...SECONDARY_HEAD, lead: { base: { textStyle: tok('text.body') } } };
 
 const PROJECTS = '@collection:projects';
+const NO_LINK = { type: 'none', target: '' } as const;
 const EMAIL = { type: 'email', target: 'hello@example.com' } as const;
 
 /** A table in the form the project stores it: columns by ID, each row's cells under them. */
@@ -70,7 +71,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
     id: 'video-production',
     name: 'Frame Current',
     description:
-      'For a film or video production company: it leads with the reel poster and selected films, with project pages carrying credits and stills, services with delivery formats, the production process, a team page and a production brief form.',
+      'For a film or video production company: it leads with a film still and selected films, with project pages carrying credits and stills, services with delivery formats, the production process, a team page and a production brief form.',
     variation: 'mono',
     siteTypes: ['business', 'portfolio'],
     tags: ['video production', 'film production', 'production company', 'videographer', 'documentary', 'brand film', 'showreel', 'commercials'],
@@ -89,7 +90,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               lead: 'Commercial, documentary and brand films, planned with you and cut for every screen.',
               primaryLabel: 'Send a production brief',
               primaryLink: pageLink('contact'),
-              secondaryLabel: 'About the reel',
+              secondaryLabel: 'See the stills',
               secondaryLink: pageLink('reel'),
               image: sampleImage('fc-cabin'),
               frameTitle: '',
@@ -178,12 +179,10 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
                   description: 'Masters and cut-downs in the shapes you asked for, with captions, a poster frame and delivery notes. You provide final sign-off and where the files should go.'
                 }
               ],
-              actionLabel: 'Read the questions we are asked most',
+              actionLabel: 'Production questions',
               actionLink: pageLink('services')
             },
-            // The split layout: the heading holds its column while the five gates run beside it, so this home's process
-            // is not the same stair as the other kits'.
-            { variant: { tone: 'default', layout: 'split' }, overrides: SECONDARY_SECTION }
+            { variant: { tone: 'default' }, overrides: SECONDARY_SECTION }
           ),
           b.place('team.grid', {
             eyebrow: 'Credits and team',
@@ -203,18 +202,30 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
         ]
       ),
       kitPage(
-        { key: 'reel', title: 'Reel', route: '/reel/', description: 'The {siteName} reel: where it will play, the four films it draws on, and how captions and transcripts work.' },
+        { key: 'reel', title: 'Film stills', route: '/reel/', description: 'Frames from four films by {siteName}, what each page about them holds, and how captions and transcripts work.' },
         (b) => [
           b.place('intro.page', {
-            eyebrow: 'Reel',
-            heading: 'The reel',
-            lead: 'A reel is the quickest way to judge a crew. This demo has none published yet, so the four films it would draw on are written up below: what each was for, our role and the credits.',
+            eyebrow: 'Film stills',
+            heading: 'Four films, in stills',
+            lead: 'An empty deck, a shelf of bowls, a harbour wall and flour in the light. Each film has a page with the synopsis, our role and the credits.',
             showBreadcrumbs: false
           }, { variant: { tone: 'default' } }),
+          // The films first, as frames: nothing here pretends to play.
+          b.place('media.gallery', {
+            eyebrow: '',
+            heading: '',
+            lead: '',
+            images: [
+              { image: sampleImage('fc-ferry-still'), caption: 'The Last Ferry', action: 'image', link: NO_LINK },
+              { image: sampleImage('fc-kiln-still'), caption: 'Kiln Season', action: 'image', link: NO_LINK },
+              { image: sampleImage('fc-tidewater-still'), caption: 'Tidewater Co-op', action: 'image', link: NO_LINK },
+              { image: sampleImage('fc-nightshift-still'), caption: 'Night Shift', action: 'image', link: NO_LINK }
+            ]
+          }),
           b.place('content.media', {
-            eyebrow: 'Demonstration reel',
+            eyebrow: 'On location',
             heading: 'Judge the crew from the films',
-            points: [{ text: 'The synopsis: what each film was for' }, { text: 'Our role, stage by stage' }, { text: 'The credits, and a Watch action wherever the film can play' }],
+            points: [{ text: 'The synopsis: what each film was for' }, { text: 'Our role, stage by stage' }, { text: 'The credits: everyone who worked on it' }],
             body: [
               'Each of the four films has a write-up on Projects that you can read even when the video is unavailable.'
             ],
@@ -239,13 +250,12 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             heading: 'Every film is readable without sound or picture',
             body: [
               'Every film we deliver ships with captions, and films with speech come with a transcript. On a project page the transcript is a link beside the film, shown when the film has one.',
-              'A film that cannot play, because of a blocked player, a slow connection or a locked-down office network, still has a page: the synopsis and the credits, with the poster and stills where there are any. That page is the film’s fallback, not an afterthought.',
               'If you need a film in another form, say so in your brief: an audio description, a shorter cut, a version without music.'
             ]
           }),
           b.place('cta.banner', {
             eyebrow: 'Production brief',
-            heading: 'Want to see the work in motion?',
+            heading: 'Have a film in mind?',
             lead: 'Send a brief and we will show you the relevant films, with the crew who made them, on a call.',
             primaryLabel: 'Send a production brief',
             primaryLink: pageLink('contact')
@@ -638,7 +648,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
         siteName: '{siteName}',
         links: [
           { label: 'Projects', link: collectionLink('projects') },
-          { label: 'Reel', link: pageLink('reel') },
+          { label: 'Film stills', link: pageLink('reel') },
           { label: 'Services', link: pageLink('services') },
           { label: 'Team', link: pageLink('team') }
         ],
@@ -653,7 +663,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
         linksHeading: 'Explore',
         links: [
           { label: 'Projects', link: collectionLink('projects'), column: '1' },
-          { label: 'Reel', link: pageLink('reel'), column: '1' },
+          { label: 'Film stills', link: pageLink('reel'), column: '1' },
           { label: 'Services', link: pageLink('services'), column: '1' },
           { label: 'Team', link: pageLink('team'), column: '1' }
         ],

@@ -248,6 +248,10 @@
 		:where(.steps--layout-default) .steps__step:where(:nth-child(even)) {
 			margin-block-start: var(--so-space-lg);
 		}
+		/* An odd last step closes the run across both columns. */
+		:where(.steps--layout-default) .steps__step:where(:last-child:nth-child(odd):not(:first-child)) {
+			grid-column: 1 / -1;
+		}
 	}
 
 	@media (min-width: 1024px) {

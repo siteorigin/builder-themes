@@ -359,7 +359,7 @@
 	.tour__stage {
 		display: none;
 	}
-	/* The stage's picture steps off a solid field, like a print laid on a board. */
+	/* The stage's picture stands on a low step of the field colour, past its outer edge and under half its foot. */
 	.tour__figure {
 		position: relative;
 		isolation: isolate;
@@ -367,16 +367,13 @@
 	.tour__figure::before {
 		content: '';
 		position: absolute;
-		inset-block: var(--so-space-md) calc(var(--so-space-md) * -1);
-		inset-inline: var(--so-space-md) calc(var(--so-space-md) * -1);
+		inset-block: 50% calc(var(--so-space-lg) * -1);
+		inset-inline: 50% calc(var(--so-space-md) * -1);
 		z-index: -1;
-		background: var(--so-color-brand);
-	}
-	:where(.tour--tone-inverse) .tour__figure::before {
-		background: var(--so-color-accent);
+		background: var(--so-color-field, var(--so-color-brand));
 	}
 	:where(.tour--layout-media-first) .tour__figure::before {
-		inset-inline: calc(var(--so-space-md) * -1) var(--so-space-md);
+		inset-inline: calc(var(--so-space-md) * -1) 50%;
 	}
 	.tour__figure:where(:has(.so-img--placeholder))::before {
 		display: none;

@@ -35,6 +35,21 @@ const NO_LINK = { type: 'none', target: '' } as const;
 /** One paragraph of rich text. */
 const para = (text: string) => [{ type: 'p', spans: [{ text }] }];
 
+const cell = (text: string) => [{ text }];
+/** The three services compared: what each hands over, and what its fee depends on. */
+const SERVICE_TABLE = {
+  columns: [
+    { id: 'col_service', label: 'Service' },
+    { id: 'col_receive', label: 'You receive' },
+    { id: 'col_fee', label: 'The fee depends on' }
+  ],
+  rows: [
+    ['Identity and packaging', 'Mark, colour and type system, print artwork and a short usage guide', 'How many items are packed or printed, and whether a name is needed'],
+    ['Editorial and books', 'Cover, interior template, typesetting and print-ready files', 'Page count, number of titles and how much is illustrated'],
+    ['Product and interface', 'User flows, wireframes, screen designs and handoff notes', 'Number of user journeys, and how much research comes first']
+  ].map(([service, receive, fee], i) => ({ id: `row_${i + 1}`, cells: { col_service: cell(service), col_receive: cell(receive), col_fee: cell(fee) } }))
+};
+
 export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
   {
     id: 'freelance-designer',
@@ -69,14 +84,15 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           lead: 'A book series, a tea brand and a community garden app. Each one starts with the problem it was meant to solve.',
           collection: PROJECTS,
           count: 3,
+          columns: '2',
           imageShape: '3/2',
           showExcerpt: true,
           showDate: false,
           showAuthor: false,
           showCategories: true,
           showReadMore: true,
-          readMoreLabel: 'Read the project'
-        }, { variant: { layout: 'alternating' } }),
+          readMoreLabel: 'View project'
+        }, { variant: { layout: 'grid' } }),
         b.place('features.grid', {
           eyebrow: 'What I do',
           heading: 'Three kinds of work, one designer throughout',
@@ -120,7 +136,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'Read about the services',
           actionLink: pageLink('services')
-        }, { variant: { layout: 'split' }, overrides: SECONDARY_SECTION }),
+        }, { variant: { tone: 'inverse' }, overrides: SECONDARY_SECTION }),
         b.place('content.media', {
           eyebrow: 'About',
           heading: 'One designer, close to the work',
@@ -195,38 +211,14 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             }
           ]
         }, { variant: { opening: 'inset' } }),
-        // What each one suits, delivers and what moves its fee, as three ruled lists that stay readable on a phone.
-        b.place('layout.section', {}, {
-          variant: { tone: 'muted' },
-          slots: {
-            content: [
-              b.place('block.facts', {
-                heading: 'Identity, packaging and brand systems',
-                items: [
-                  { label: 'Suits', value: 'Food and drink brands, community projects, new small businesses', link: NO_LINK },
-                  { label: 'You receive', value: 'Mark and wordmark in every format needed; colour and type system; packaging or stationery artwork; a short usage guide', link: NO_LINK },
-                  { label: 'Fee depends on', value: 'How many products or items are packed or printed, whether a name is needed, how many applications are in scope', link: NO_LINK }
-                ]
-              }),
-              b.place('block.facts', {
-                heading: 'Editorial and book design',
-                items: [
-                  { label: 'Suits', value: 'Small publishers, authors publishing their own books, journals and zines', link: NO_LINK },
-                  { label: 'You receive', value: 'Cover design; interior template and typesetting; a series system; print-ready PDFs and ebook-ready files', link: NO_LINK },
-                  { label: 'Fee depends on', value: 'Page count, number of titles, amount of image or table setting, whether illustration is commissioned', link: NO_LINK }
-                ]
-              }),
-              b.place('block.facts', {
-                heading: 'Product and interface design',
-                items: [
-                  { label: 'Suits', value: 'Community groups, small organisations, early-stage products', link: NO_LINK },
-                  { label: 'You receive', value: 'Research notes; user flows; wireframes; screen designs and components in a design file; handoff notes for your developer', link: NO_LINK },
-                  { label: 'Fee depends on', value: 'Number of user journeys, amount of research, whether it is for web, mobile or both', link: NO_LINK }
-                ]
-              })
-            ]
-          }
-        }),
+        // What each delivers and what moves its fee, side by side.
+        b.place('data.table', {
+          eyebrow: 'Scope and fee',
+          heading: 'What you receive, and what moves the price',
+          lead: '',
+          caption: '',
+          table: SERVICE_TABLE
+        }, { variant: { tone: 'muted' } }),
         b.place('faq.list', {
           eyebrow: 'Before you write',
           heading: 'Questions people ask first',
@@ -264,9 +256,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           heading: 'The designer behind {siteName}',
           body: [
             'I grew up above a newsagent, which probably explains why I like things that are printed, folded and handed across a counter.',
-            'I studied graphic design, then spent my first years in-house at a regional publisher, laying out guidebooks, tide tables and a monthly newsletter nobody admitted to proofreading. After that I joined a small branding studio, where I learned how to run a project from first call to final files, and how much of the job is listening.',
-            'I went independent because I wanted to stay close to the work. Now I take on a few projects at a time, mostly for small publishers, food and drink brands and community projects, and I design them myself instead of passing them down a chain. When a project needs an illustrator, a developer or a printer, I bring in people I have worked with before and tell you who they are.',
-            'Away from the screen I walk, read slowly and collect printers’ offcuts, which end up pinned above my desk. Falo português e trabalho com clientes nas duas línguas: I am happy to work in English or Portuguese.'
+            'I trained in-house at a regional publisher, then in a small branding studio, and went independent to stay close to the work.'
           ],
           points: [],
           image: sampleImage('ar-portrait'),
@@ -275,6 +265,15 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           linkLabel: '',
           link: NO_LINK
         }, { variant: { layout: 'default' }, overrides: { container: { base: { 'var:pictureShare': 7 } }, media: { base: { objectPosition: '50% 15%' } } } }),
+        b.place('content.text', {
+          eyebrow: 'How I work',
+          heading: 'A few projects at a time',
+          body: [
+            'The publisher taught me guidebooks, tide tables and proofreading. The studio taught me how to run a project from first call to final files, and how much of the job is listening.',
+            'I design everything myself instead of passing it down a chain. When a project needs an illustrator, a developer or a printer, I bring in people I have worked with before and tell you who they are.',
+            'Away from the screen I walk, read slowly and collect printers’ offcuts, which end up pinned above my desk. I am happy to work in English or Portuguese.'
+          ]
+        }, { overrides: SECONDARY_HEAD }),
         // Plain profile facts, set as a ruled list beside one honest sentence about fit.
         b.place('layout.split', {}, {
           variant: { tone: 'muted' },
@@ -306,7 +305,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
         }),
         b.place('content.text', {
           eyebrow: 'Working style',
-          heading: 'One designer, no hand-offs you cannot see',
+          heading: 'One designer, start to finish',
           body: [
             '**You talk to the person doing the work.** There is no account manager between us. I write the brief back to you, so we agree what we are solving before anything is drawn.',
             '**You see things early.** Rough sketches come before polished ones, so changing direction costs minutes, not weeks.',

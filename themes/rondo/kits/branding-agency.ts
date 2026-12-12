@@ -200,7 +200,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               'We keep the studio small on purpose. The people in the first meeting are the people making the work, and nothing you tell us is passed through anyone else.'
             ],
             points: [{ text: 'The same two people from first call to final files' }, { text: 'Sketches and options shown at every stage, with the reasoning' }, { text: 'Files organised for whoever inherits them' }],
-            image: sampleImage('ar-desk'),
+            image: sampleImage('fs-orchard-cover'),
             actionLabel: '',
             linkLabel: ''
           },

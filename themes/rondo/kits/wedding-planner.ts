@@ -243,6 +243,20 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
             }
           ]
         }, { variant: { tone: 'muted' } }),
+        // The year as a couple lives it, on the plum.
+        b.place('content.schedule', {
+          eyebrow: 'The planning calendar',
+          heading: 'From the first call to the morning after',
+          lead: 'A shorter lead time compresses it; it does not remove any of it.',
+          items: [
+            { day: 'Before the day', time: '12 months', title: 'Date, place and a fee in writing', details: '', place: '' },
+            { day: 'Before the day', time: '6 months', title: 'Tables, paper and flowers agreed', details: '', place: '' },
+            { day: 'Before the day', time: '1 month', title: 'Every supplier confirmed', details: '', place: '' },
+            { day: 'The day', time: 'All of it', title: 'Elodie on site, from set-up to the last chair', details: '', place: '' }
+          ],
+          actionLabel: 'The full process',
+          actionLink: pageLink('process')
+        }, { variant: { tone: 'inverse' }, overrides: SECONDARY_SECTION }),
         b.place('content.media', {
           eyebrow: 'Your planner',
           heading: 'Elodie Marsh plans the day, and is there for it.',
@@ -261,19 +275,6 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           linkLabel: '',
           link: { type: 'none', target: '' }
         }, { variant: { layout: 'default' }, overrides: { ...SECONDARY_HEAD, body: { base: { textStyle: tok('text.body') } }, media: { base: { objectPosition: '50% 15%' } } } }),
-        b.place('content.steps', {
-          eyebrow: 'The process',
-          heading: 'What happens at each stage',
-          lead: 'The same four stages for a supper for ten and a wedding for a hundred, in a different order of fuss.',
-          steps: [
-            { icon: 'phone', title: 'First call', description: 'Thirty minutes about the date, the place and the guests. Not sure of any of them? Come anyway.' },
-            { icon: 'file-text', title: 'Proposal and fee', description: 'Within a week you have a written scope, a fee and a payment schedule. Nothing is booked until you say yes.' },
-            { icon: 'pen-tool', title: 'Plan and design', description: 'Monthly calls, supplier shortlists, a budget you can read, and a design direction for tables, paper and flowers.' },
-            { icon: 'calendar-check', title: 'The final month and the day', description: 'Every supplier confirmed in writing, a run sheet for each, and Elodie on site from set-up onwards.' }
-          ],
-          actionLabel: 'The full process',
-          actionLink: pageLink('process')
-        }, { variant: { tone: 'inverse' }, overrides: SECONDARY_SECTION }),
         b.place('faq.list', {
           eyebrow: 'Practical questions',
           heading: 'What couples ask before they write',
@@ -298,6 +299,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send my date',
+          actionNote: 'We reply within three working days.',
           successMessage: 'Thank you. We have your details and will reply within three working days.',
           errorMessage: `That did not send. Please try again, or email ${EMAIL}.`
         }, { variant: { tone: 'muted' }, overrides: SECONDARY_SECTION })
@@ -323,7 +325,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
             'The fee pays for our planning, design and presence. It does not include what we book for you: the venue, catering, flowers, hire, music, paper and transport. You pay those suppliers directly, on the terms in their own quotes, and we compare the quotes with you.',
             'We take nothing from suppliers, so no recommendation of ours is paid for. If we have worked with a supplier before, we say so.'
           ]
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { tone: 'inverse' } }),
         b.place('data.table', {
           eyebrow: 'What moves the price',
           heading: 'Five things that change the fee',
@@ -378,7 +380,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           ],
           actionLabel: '',
           actionLink: { type: 'none', target: '' }
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { tone: 'inverse' } }),
         b.place('content.text', {
           eyebrow: 'From you',
           heading: 'What we ask of you',

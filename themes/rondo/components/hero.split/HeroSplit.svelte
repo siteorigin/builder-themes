@@ -5,7 +5,8 @@
 	 * The default layout puts the picture at the end and media-start at the start. Cover turns the poster over: the
 	 * copy's field and the picture fill the top and the statement runs beneath them. Column stands the picture the
 	 * hero's whole height at the page's end edge, the statement and the copy's field beside it.
-	 * The brand tone floods the hero with the field's colour, and the step behind the picture becomes the page's ground.
+	 * The brand tone floods the hero with the field's colour: the copy stands on a block of the dark ground, and the
+	 * picture runs off the page beside it and drops one step out of the flood.
 	 * With no picture the copy's field steps in from the half-way column and runs off the page. The editor still shows
 	 * the empty picture slot in Edit so it can be chosen.
 	 */
@@ -142,11 +143,12 @@
 		--hero-ground: var(--so-color-inverse);
 		--hero-ink: var(--so-color-on-inverse);
 	}
-	/* Flooded: the field is the ground, and the step behind the picture is cut out of it in the page's own colour. */
+	/* Flooded: the field is the ground, and the copy stands on a block of the dark ground. */
 	.hero:where(.hero--tone-brand) {
 		--hero-ground: var(--so-color-field, var(--so-color-brand));
 		--hero-ink: var(--so-color-on-field, var(--so-color-on-brand));
-		--hero-field: var(--so-color-background);
+		--hero-field: var(--so-color-inverse);
+		--hero-field-ink: var(--so-color-on-inverse);
 	}
 
 	/* The Container part: the statement over the copy and the picture. Its split is how many of twelve columns the copy
@@ -247,13 +249,15 @@
 		background: var(--hero-field);
 		border-image: linear-gradient(var(--hero-field) 0 0) fill 0 / 0 / var(--hero-bleed, 0 100vmax);
 			}
-	/* Flooded, the copy is already on the colour. */
 	.hero__copy:where(.hero--tone-brand *) {
-		padding-block-start: 0;
-		margin-block-start: var(--so-space-lg);
-	}
-	.hero__copy:where(.hero--tone-brand *)::before {
-		display: none;
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-action: initial;
+		--so-surface-action-text: initial;
+		--so-surface-action-hover: initial;
 	}
 
 	.hero__lead {
@@ -276,6 +280,24 @@
 	:where(.hero__actions) :global(.hero__primary),
 	:where(.hero__actions) :global(.hero__secondary) {
 		width: 100%;
+	}
+
+	/* On a phone the second action is a line of text under the first, so the opening has one button. */
+	@media (max-width: 767.98px) {
+		:where(.hero__actions) :global(.hero__secondary:where(.so-btn--secondary)) {
+			align-self: start;
+			width: fit-content;
+			min-height: 44px;
+			padding: 0;
+			border-color: transparent;
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.3em;
+		}
+		.hero__copy {
+			padding-block-start: var(--so-space-lg);
+			gap: var(--so-space-md);
+		}
 	}
 
 	/* The Image container part: the picture, standing on the field's low step. */
@@ -313,17 +335,27 @@
 		.hero__figure:where(:only-child) {
 			margin-block-start: 0;
 		}
-		.hero__figure:where(.hero--tone-brand *)::before {
-			content: '';
-			position: absolute;
-			inset-block: 50% calc(var(--so-space-section) * -1);
-			inset-inline: 0;
-			z-index: -1;
-			background: var(--hero-field);
-			border-image: linear-gradient(var(--hero-field) 0 0) fill 0 / 0 / var(--hero-bleed, 0 100vmax);
-					}
-		.hero__copy:where(.hero--tone-brand:not(.hero--bare) *) {
-			padding-block-end: calc(var(--so-space-xl) + 6rem);
+		/* Flooded: the picture follows the statement, inset at the start and off the page at the end, and the copy's block
+		   closes the opening. */
+		.hero:where(.hero--tone-brand:not(.hero--bare, .hero--layout-cover, .hero--layout-column)) {
+			padding-block-end: 0;
+		}
+		.hero__content:where(.hero--tone-brand:not(.hero--bare, .hero--layout-cover, .hero--layout-column) *) {
+			display: contents;
+		}
+		.hero__figure:where(.hero--tone-brand:not(.hero--layout-cover, .hero--layout-column) *) {
+			order: 1;
+			width: calc(100% + var(--so-container-gutter));
+			max-width: none;
+			aspect-ratio: 3 / 2;
+			margin-block-start: var(--so-space-xl);
+			margin-inline-end: calc(-1 * var(--so-container-gutter));
+			padding-inline-start: 0;
+		}
+		.hero__copy:where(.hero--tone-brand:not(.hero--bare, .hero--layout-cover, .hero--layout-column) *) {
+			order: 2;
+			margin-block-start: 0;
+			padding-block: var(--so-space-xl) var(--so-space-2xl);
 		}
 		/* Cover leads with its picture, then the statement, then the field. */
 		.hero__figure:where(.hero--layout-cover *) {
@@ -335,6 +367,9 @@
 		}
 		.hero:where(.hero--layout-cover:not(.hero--bare)) {
 			padding-block-start: 0;
+		}
+		:where(.hero--layout-cover .hero__figure) :global(.hero__media) {
+			aspect-ratio: 3 / 2;
 		}
 		/* Column: the picture runs edge to edge between the statement and the copy, whose field rises into its foot. */
 		.hero__content:where(.hero--layout-column:not(.hero--bare) *) {
@@ -369,6 +404,27 @@
 		:where(.hero__actions) :global(.hero__primary),
 		:where(.hero__actions) :global(.hero__secondary) {
 			width: fit-content;
+		}
+	}
+	@media (max-width: 767.98px) {
+		.hero:where(.hero--tone-default:not(.hero--bare, .hero--layout-cover, .hero--layout-column, .hero--tone-brand)) {
+			padding-block-end: var(--so-space-section);
+			background: var(--so-color-background) linear-gradient(var(--hero-ground) 0 0) 0 0 / 100% calc(100% - var(--so-space-section)) no-repeat;
+		}
+		/* The work comes before the explanation: the picture under the statement, standing into the field. */
+		.hero__content:where(.hero--tone-default:not(.hero--bare, .hero--layout-cover, .hero--layout-column, .hero--tone-brand) *) {
+			display: contents;
+		}
+		.hero__figure:where(.hero--tone-default:not(.hero--bare, .hero--layout-cover, .hero--layout-column, .hero--tone-brand) *) {
+			order: 1;
+			z-index: 1;
+			margin-block-start: var(--so-space-lg);
+			aspect-ratio: 3 / 2;
+		}
+		.hero__copy:where(.hero--tone-default:not(.hero--bare, .hero--layout-cover, .hero--layout-column, .hero--tone-brand) *) {
+			order: 2;
+			margin-block-start: -5rem;
+			padding-block: calc(5rem + var(--so-space-lg)) var(--so-space-xl);
 		}
 	}
 	@media (min-width: 768px) and (max-width: 1023.98px) {
@@ -425,8 +481,10 @@
 		.hero__copy {
 			grid-row: 3;
 			grid-column: 1 / var(--hero-line);
-			justify-content: center;
-			margin-block-start: var(--so-space-xl);
+			/* Down to one step above the picture's foot. */
+			align-self: stretch;
+			justify-content: start;
+			margin-block: var(--so-space-xl) var(--hero-step);
 			padding-block: var(--so-space-2xl);
 			padding-inline-end: var(--so-space-xl);
 		}
@@ -443,10 +501,31 @@
 			inset-inline: calc(var(--so-grid-gutter) * -1) 0;
 			--hero-bleed: var(--hero-bleed-end);
 		}
-		.hero__copy:where(.hero--tone-brand *) {
-			margin-block-start: var(--so-space-xl);
-			padding-block: var(--so-space-sm) var(--so-space-2xl);
-			justify-content: start;
+
+		/* With the picture first, the field makes one more step: a narrow riser climbs its far end into the space beside the
+		   statement, which keeps to nine of the twelve columns. */
+		.hero__heading:where(:not(.hero__heading--long)):where(.hero--layout-media-start:not(.hero--bare, .hero--layout-cover, .hero--layout-column, .hero--tone-brand) *) {
+			grid-column: 1 / calc(round(var(--hero-columns) * 3 / 4, 1) + 1);
+			/* Short of the riser in the looks with the largest type. */
+			font-size: var(--so-text-poster-size, var(--so-text-display-size));
+		}
+		.hero__copy:where(.hero--layout-media-start:not(.hero--bare, .hero--layout-cover, .hero--layout-column, .hero--tone-brand) *) {
+			margin-block-start: var(--so-space-lg);
+		}
+		.hero__copy:where(.hero--layout-media-start:not(.hero--bare, .hero--layout-cover, .hero--layout-column, .hero--tone-brand) *)::after {
+			content: '';
+			position: absolute;
+			inset-block-end: calc(100% - 1px);
+			inset-inline-end: 0;
+			z-index: -1;
+			/* Three of the twelve columns, up past the statement's last line. */
+			width: calc((min(100vw - 2 * var(--so-container-gutter), var(--so-container-content)) - 11 * var(--so-grid-gutter)) / 4 + 2 * var(--so-grid-gutter));
+			height: calc(var(--so-space-lg) + var(--so-text-poster-size, var(--so-text-display-size)) * 0.95);
+			background: var(--hero-field);
+			border-image: linear-gradient(var(--hero-field) 0 0) fill 0 / 0 / var(--hero-bleed-end);
+		}
+		.hero__figure:where(.hero--layout-media-start:not(.hero--bare, .hero--layout-cover, .hero--layout-column, .hero--tone-brand) *) {
+			margin-block-start: calc(var(--so-space-lg) + var(--hero-step));
 		}
 
 		/* The low step, and the picture on it. */
@@ -509,6 +588,8 @@
 		.hero__heading:where(.hero--layout-cover:not(.hero--bare) *) {
 			grid-row: 3;
 			grid-column: 1 / -1;
+			/* A poster's two lines, never one thin one in a look with smaller type. */
+			max-width: 10em;
 		}
 
 		/* Column: the picture stands at the page's end edge for the hero's whole height and a step beyond it; the statement
@@ -544,6 +625,34 @@
 			max-width: none;
 		}
 		.hero__figure:where(.hero--layout-column *)::before {
+			display: none;
+		}
+
+		/* Flooded: the picture hangs beside the copy's block, off the page's edge and one step below the flood. */
+		.hero:where(.hero--tone-brand:not(.hero--bare, .hero--layout-cover, .hero--layout-column)) {
+			padding-block-end: var(--so-space-lg);
+			background: linear-gradient(var(--hero-ground) 0 0) 0 0 / 100% calc(100% - var(--so-space-lg) - var(--hero-step)) no-repeat var(--so-color-background);
+		}
+		.hero__copy:where(.hero--tone-brand:not(.hero--bare, .hero--layout-cover, .hero--layout-column) *) {
+			margin-block-start: calc(var(--so-space-xl) + var(--hero-step));
+		}
+		.hero__figure:where(.hero--tone-brand:not(.hero--layout-cover, .hero--layout-column) *) {
+			align-self: stretch;
+			margin-block-start: var(--so-space-xl);
+			aspect-ratio: auto;
+			min-height: 22rem;
+		}
+		:where(.hero--tone-brand:not(.hero--layout-cover, .hero--layout-column) .hero__figure) :global(.hero__media) {
+			position: absolute;
+			inset-block: 0;
+			inset-inline: 0 auto;
+			width: calc(100% + max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
+			max-width: none;
+		}
+		:where(.hero--tone-brand.hero--layout-media-start .hero__figure) :global(.hero__media) {
+			inset-inline: auto 0;
+		}
+		.hero__figure:where(.hero--tone-brand *)::before {
 			display: none;
 		}
 

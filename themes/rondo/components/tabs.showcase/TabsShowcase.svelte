@@ -320,7 +320,7 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The picture on a solid field it steps off, like a print laid on a coloured board. */
+	/* The picture on a low step of the field colour, past its outer edge and under half its foot. */
 	.tabs__frame {
 		position: relative;
 		min-width: 0;
@@ -329,13 +329,10 @@
 	.tabs__frame::before {
 		content: '';
 		position: absolute;
-		inset-block: var(--so-space-md) calc(var(--so-space-md) * -1);
-		inset-inline: var(--so-space-md) calc(var(--so-space-md) * -1);
+		inset-block: 50% calc(var(--so-space-lg) * -1);
+		inset-inline: 50% calc(var(--so-space-md) * -1);
 		z-index: -1;
-		background: var(--so-color-brand);
-	}
-	:where(.tabs--tone-inverse) .tabs__frame::before {
-		background: var(--so-color-accent);
+		background: var(--so-color-field, var(--so-color-brand));
 	}
 	.tabs__frame:where(:has(.so-img--placeholder))::before {
 		display: none;

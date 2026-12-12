@@ -735,7 +735,7 @@
 		--so-form-edge: var(--so-color-text);
 		--so-form-edge-hover: var(--so-color-brand);
 		/* One step raised: a field that is read-only while its message sends. */
-		--so-form-raised: color-mix(in srgb, var(--so-color-text) 5%, var(--so-color-surface));
+		--so-form-raised: color-mix(in srgb, var(--so-color-surface) 55%, var(--so-color-background));
 		--so-form-tick: var(--so-color-brand);
 		--so-form-on-tick: var(--so-color-on-brand);
 		/* What is wrong: the words, their mark and the edges of what to put right. */
