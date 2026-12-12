@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "An event's running order: each item with its time and length, a label such as its track, a title that can link to the item's page, who leads it, its place and details, grouped under day headings in the order the author sets. Days can sit side by side, and the list can be connected to a collection of dated entries.",
+	"description": "An event's running order: each item with its time and length, a label such as its track, a title that can link to the item's page, who leads it, its place and details, grouped under day headings in the order the author sets. Days can sit side by side, or each item can have a picture and its time set large, as a picture book of the day, and the list can be connected to a collection of dated entries.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -143,6 +143,15 @@
 					"label": "Place",
 					"default": "",
 					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Shown in the Picture book layout only, beside the item. Without one its words take the whole width."
 				}
 			},
 			"default": [
@@ -409,6 +418,13 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"objectPosition"
+			]
 		}
 	},
 	"variantAxes": {
@@ -441,6 +457,9 @@
 				},
 				"days": {
 					"label": "Days side by side"
+				},
+				"book": {
+					"label": "Picture book, large times"
 				}
 			}
 		}

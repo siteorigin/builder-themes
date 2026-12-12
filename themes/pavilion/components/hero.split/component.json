@@ -654,6 +654,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"paper": {
+					"label": "Squared paper"
 				}
 			}
 		},

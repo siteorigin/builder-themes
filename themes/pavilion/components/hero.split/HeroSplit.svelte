@@ -6,7 +6,8 @@
 	 * booking, who for). A fact with a link is a route: the whole cell is the way in.
 	 *
 	 * Layout arranges the same cells: the details along the foot with the picture last or first; a tall picture beside the
-	 * title and its ruled details; a wide picture below or above the two; a picture across the whole opening; a picture that runs to the page's edge beside open details; or a tall picture under an arch. Size is Home's or an inner page's: smaller type, a shorter board. Tone sets the cells' grounds. With no
+	 * title and its ruled details; a wide picture below or above the two; a picture across the whole opening; a picture that runs to the page's edge beside open details; or a tall picture under an arch. Size is Home's or an inner page's: smaller type, a shorter board. Tone sets the cells' grounds; Squared paper rules the whole
+	 * opening as a page of an exercise book, with a margin, and runs the highlighter under the heading. With no
 	 * picture the title takes the board's width over its details, and with no date and no facts it is a statement.
 	 *
 	 * A phone stacks the cells: the picture as a band on top (below the date in Wide picture below), then the title, the
@@ -744,9 +745,9 @@
 	}
 
 	/*
-	 * On a phone the date comes straight after a short band of the picture, before the title, so the day and time are on
-	 * the first screen; the other facts follow the title. In Ledger a band of
-	 * the picture heads the list, as one surface with it.
+	 * On a phone the title comes straight after a short band of the picture, so the first words say what the site is for;
+	 * the date follows it and the other facts follow that. In Ledger a band of the picture heads the list, as one
+	 * surface with it.
 	 */
 	@media (max-width: 767.98px) {
 		:where(.hero--pictured) .hero__figure {
@@ -757,7 +758,7 @@
 		:where(.hero--pictured:not(.hero--layout-ledger, .hero--layout-stage)) .hero__details {
 			display: contents;
 		}
-		:where(.hero--pictured:not(.hero--layout-ledger, .hero--layout-stage)) .hero__content {
+		:where(.hero--pictured:not(.hero--layout-ledger, .hero--layout-stage)) :is(.hero__content, .hero__date) {
 			order: 1;
 		}
 		:where(.hero--pictured:not(.hero--layout-ledger, .hero--layout-stage)) .hero__fact {
@@ -1440,6 +1441,58 @@
 		}
 		.hero__fact:where(.hero--layout-stage.hero--type .hero__date ~ :nth-child(odd)) {
 			border-inline-start: 1px solid var(--hero-rule);
+		}
+	}
+
+	/*
+	 * Squared paper: the opening is a page of an exercise book, in the theme's marked work (hero.marked, content.worked).
+	 * The squares are set from its foot, so they run on into a worked problem placed under it.
+	 */
+	.hero:where(.hero--tone-paper) {
+		--hero-paper-line: color-mix(in srgb, var(--so-color-border) 62%, var(--so-color-surface));
+		--hero-title: var(--so-color-surface);
+		--hero-title-ink: var(--so-color-text);
+		--hero-title-muted: var(--so-color-text);
+		--hero-link: var(--so-color-brand);
+		--hero-action: var(--so-color-brand);
+		--hero-action-ink: var(--so-color-on-brand);
+		--hero-action-hover: var(--so-color-brand-strong);
+		--hero-cell: var(--so-color-surface);
+		--hero-cell-ink: var(--so-color-text);
+		--hero-cell-muted: var(--so-color-muted);
+		--hero-rule: var(--so-color-text);
+		position: relative;
+		isolation: isolate;
+		background-color: var(--so-color-surface);
+		background-image:
+			linear-gradient(var(--hero-paper-line) 1px, transparent 1px),
+			linear-gradient(90deg, var(--hero-paper-line) 1px, transparent 1px);
+		background-size: 2rem 2rem;
+		background-position: 50% 100%;
+		color: var(--so-color-text);
+	}
+	.hero:where(.hero--tone-paper)::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset-block: 0;
+		inset-inline-start: calc(max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2) - 0.625rem);
+		width: 2px;
+		background: var(--so-color-accent);
+	}
+	.hero__board:where(.hero--tone-paper.hero--layout-aside *) {
+		background: none;
+	}
+	.hero__heading:where(.hero--tone-paper *) {
+		text-decoration: underline;
+		text-decoration-color: var(--so-color-accent);
+		text-decoration-thickness: 0.24em;
+		text-decoration-skip-ink: none;
+		text-underline-offset: -0.04em;
+	}
+	@media (min-width: 1024px) {
+		.hero__heading:where(.hero--tone-paper.hero--size-page *) {
+			font-size: calc(1.5 * var(--so-text-h1-size));
 		}
 	}
 </style>

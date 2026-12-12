@@ -57,6 +57,8 @@ const ROUTE_FALLBACK = [
 ];
 const TEAM_FIELDS = { name: 'title', role: 'field.role', bio: 'field.credentials', portrait: 'featuredImage' };
 const DAY_FIELDS = { day: 'field.dayPart', time: 'field.timeLabel', title: 'title', details: 'excerpt', place: 'field.place' };
+/** The picture book of the day: each moment with its room's picture, and no headings between the parts of the day. */
+const BOOK_FIELDS = { time: 'field.timeLabel', title: 'title', details: 'excerpt', place: 'field.place', image: 'featuredImage' };
 const FAQ_FIELDS = { question: 'title', answer: 'field.answer' };
 
 const practical = (range: string, room: string, settling: string) => [
@@ -270,8 +272,8 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           headingLevel: 'h1',
           lead: 'A steady rhythm helps young children feel secure. Times move a little with each age group: younger children rest and eat on their own schedules.',
           items: []
-        }, { variant: { tone: 'opening' } });
-        connect(b, day, 'items', ORDERED('routine', 'position'), DAY_FIELDS);
+        }, { variant: { tone: 'opening', layout: 'book' } });
+        connect(b, day, 'items', ORDERED('routine', 'position'), BOOK_FIELDS);
         const facts = b.place(
           'info.panel',
           {
@@ -288,18 +290,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted', layout: 'stacked' } }
         );
-        const hello = b.place('content.media', {
-          eyebrow: 'Hellos and goodbyes',
-          heading: 'Starting and ending the day well',
-          body: [
-            'Arrival is unhurried. There are low pegs for coats and bags, and an adult to say hello and hear how the morning has been. Collection is the same: a few words about the day before you go.'
-          ],
-          points: [],
-          image: sampleImage('preschool-entrance'),
-          actionLabel: '',
-          linkLabel: ''
-        });
-        return [day, hello, facts];
+        return [day, facts];
       }),
 
       kitPage({ key: 'team', title: 'Team', route: '/team/', description: 'The team at {siteName}.' }, (b) => {
@@ -661,13 +652,15 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
         entries: [
           {
             title: 'Arrival and free play',
+            featuredImage: sampleRef('preschool-entrance'),
             publishedAt: demoDate(-50),
             draft: false,
-            excerpt: 'A friendly hello, a chat about the morning and time to choose what to play with.',
-            values: { position: 1, timeLabel: '8:00 to 9:00', dayPart: 'morning', place: 'Playroom' }
+            excerpt: 'A friendly hello, a low peg for each coat and time to choose what to play with.',
+            values: { position: 1, timeLabel: '8:00 to 9:00', dayPart: 'morning', place: 'Entrance hall, then playroom' }
           },
           {
             title: 'Stories, songs and talk',
+            featuredImage: sampleRef('preschool-reading'),
             publishedAt: demoDate(-49),
             draft: false,
             excerpt: 'The group gathers for a story and songs, then talks about the day ahead.',
@@ -675,6 +668,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           },
           {
             title: 'Outdoor play',
+            featuredImage: sampleRef('preschool-mud-kitchen'),
             publishedAt: demoDate(-48),
             draft: false,
             excerpt: 'Garden time for digging, climbing, water and mud, with coats and boots for all weathers.',
@@ -682,6 +676,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           },
           {
             title: 'Lunch',
+            featuredImage: sampleRef('preschool-lunch'),
             publishedAt: demoDate(-47),
             draft: false,
             excerpt: 'Eating together, with children helping to lay the table and clear up.',
@@ -689,17 +684,27 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           },
           {
             title: 'Rest and quiet time',
+            featuredImage: sampleRef('preschool-nap-room'),
             publishedAt: demoDate(-46),
             draft: false,
             excerpt: 'Sleep for those who need it, and quiet books and games for those who do not.',
             values: { position: 5, timeLabel: '12:30 to 14:30', dayPart: 'afternoon', place: 'Nap room' }
           },
           {
-            title: 'Making, then home time',
+            title: 'Painting and making',
+            featuredImage: sampleRef('preschool-art-table'),
             publishedAt: demoDate(-45),
             draft: false,
-            excerpt: 'Painting, clay and building, a snack and a few words with you at collection.',
-            values: { position: 6, timeLabel: '14:30 to 18:00', dayPart: 'afternoon', place: 'Art table' }
+            excerpt: 'Painting, clay and building, with a snack half way.',
+            values: { position: 6, timeLabel: '14:30 to 17:00', dayPart: 'afternoon', place: 'Art table' }
+          },
+          {
+            title: 'Home time',
+            featuredImage: sampleRef('preschool-home-time'),
+            publishedAt: demoDate(-44),
+            draft: false,
+            excerpt: 'Collection is as unhurried as arrival: a few words about the day, then coat, boots and the painting to carry home.',
+            values: { position: 7, timeLabel: '17:00 to 18:00', dayPart: 'afternoon', place: 'Entrance hall' }
           }
         ]
       },

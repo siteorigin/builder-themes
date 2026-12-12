@@ -189,7 +189,7 @@
 		position: relative;
 		z-index: -1;
 		max-width: 96%;
-		margin-inline-start: -0.2em;
+		margin-inline-start: -0.14em;
 		white-space: nowrap;
 		rotate: -4deg;
 		translate: 0 -0.12em;
@@ -212,7 +212,7 @@
 		display: inline-block;
 		width: 0.3em;
 		height: 0.45em;
-		margin-inline-end: -0.16em;
+		margin-inline-end: -0.05em;
 		vertical-align: -0.36em;
 		overflow: visible;
 		fill: none;
@@ -314,7 +314,7 @@
 		overflow: visible;
 		fill: none;
 		stroke: var(--marked-pen);
-		stroke-width: 5;
+		stroke-width: 3;
 		stroke-linecap: round;
 	}
 	.marked__strike path {
@@ -373,6 +373,9 @@
 		.marked__heading:where(.marked__heading--long) {
 			font-size: calc(1.6 * var(--so-text-display-size));
 			line-height: 1.02;
+		}
+		.marked__strike {
+			stroke-width: 5;
 		}
 		.marked__sum {
 			font-size: calc(1.45 * var(--so-text-display-size));

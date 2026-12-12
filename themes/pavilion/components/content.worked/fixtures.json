@@ -1,0 +1,72 @@
+{
+	"with-action": {
+		"props": {
+			"actionLabel": "Ask about lessons",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/ask"
+			}
+		}
+	},
+	"spelling": {
+		"props": {
+			"eyebrow": "Reading and writing",
+			"heading": "One sentence, put right",
+			"steps": [
+				{
+					"id": "a",
+					"working": "Their going home",
+					"title": "Read it aloud",
+					"description": "Who is going? The learner hears that a word is missing."
+				},
+				{
+					"id": "b",
+					"working": "They are going home",
+					"title": "Say it in full",
+					"description": "Two words, they and are."
+				},
+				{
+					"id": "c",
+					"working": "*They’re* going home",
+					"title": "Join them again",
+					"description": "The mark stands where the letter was."
+				}
+			],
+			"numbered": false
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"words-only": {
+		"props": {
+			"lead": "",
+			"steps": [
+				{
+					"id": "a",
+					"working": "",
+					"title": "A step with no working, whose title is long enough to take two lines",
+					"description": "The words then take the whole row."
+				},
+				{
+					"id": "b",
+					"working": "1/2 + 1/4 = 2/4 + 1/4 = *3/4*",
+					"title": "A long line",
+					"description": ""
+				},
+				{
+					"id": "c",
+					"working": "3 * 4 = *12*",
+					"title": "A star that is a times sign",
+					"description": ""
+				},
+				{
+					"id": "d",
+					"working": "[1] [2] [3] [4] [5] [6] *[7] [8]*",
+					"title": "A long bar",
+					"description": "It wraps at a box."
+				}
+			]
+		}
+	}
+}

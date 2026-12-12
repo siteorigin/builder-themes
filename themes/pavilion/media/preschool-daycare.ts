@@ -25,6 +25,8 @@ export const PRESCHOOL_DAYCARE_MEDIA: PackMediaSource[] = [
   picture('preschool-art-table', 'art-table.jpg', 'Art table', 'Illustration of a low art table with paint pots, brushes, an easel and paintings pegged on a line'),
   picture('preschool-nap-room', 'nap-room.jpg', 'Nap room', 'Illustration of a quiet nap room with a row of low wooden beds, soft curtains and a paper-leaf mobile'),
   picture('preschool-entrance', 'entrance.jpg', 'Entrance hall', 'Illustration of an entrance hall with low coat pegs, a bench, small boots and a green door'),
+  picture('preschool-lunch', 'lunch.jpg', 'Lunch table', 'Illustration of a low round table laid for lunch, with a bowl of tomato soup, bread, a water jug, small bowls and four small stools'),
+  picture('preschool-home-time', 'home-time.jpg', 'Home time', 'Illustration of the entrance hall in low evening light, with one small coat left on the pegs and the green door ajar'),
   picture('preschool-helen', 'helen.jpg', 'Portrait: setting manager', 'Painted portrait of a smiling woman with a short grey bob, round glasses and a mustard cardigan'),
   picture('preschool-amina', 'amina.jpg', 'Portrait: room leader', 'Painted portrait of a smiling woman in a teal headscarf and a cream jumper'),
   picture('preschool-tom', 'tom.jpg', 'Portrait: early years practitioner', 'Painted portrait of a smiling man with curly brown hair and a short beard in a rust overshirt'),

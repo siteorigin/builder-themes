@@ -40,6 +40,23 @@ const STEPS = [
   { icon: 'refresh-cw', title: 'Lessons, then a review', description: 'Each lesson ends with what to practise before the next. After a few weeks we review the plan together and change it if it is not working.' }
 ];
 
+/** One lesson as the working it leaves on the page: the Approach page's opening. */
+const WORKED = [
+  { working: '3/4 of 20', title: 'Start with what is secure', description: 'What does the 4 tell you? Four equal parts. The learner knows that already, so the lesson begins there.' },
+  { working: '[5] [5] [5] [5]', title: 'Draw it before working it out', description: 'Twenty, shared into four boxes. Now the question can be seen, not only read.' },
+  { working: '*[5] [5] [5]* [5]', title: 'Say it back', description: 'The learner shades three boxes and says why, in their own words. If the words run out, that is where the teaching starts.' },
+  { working: '5 + 5 + 5 = *15*', title: 'Write it down', description: 'Only now the sum. The answer comes out of the drawing, so there is no rule to forget.' },
+  { working: '2/3 of 18 = [ ]', title: 'Try one alone', description: 'The same idea, new numbers, no help. Then another at home.' }
+];
+
+/** Four marks on a learner's page, and what each says about the teaching: shown on About. */
+const MARKS = [
+  { working: '36 ÷ 4 = 8', title: 'A question, not a cross', description: '“What is 4 times 8?” The learner checks, and finds the slip before anyone names it.' },
+  { working: '36 ÷ 4 = *9*', title: 'The answer in your own hand', description: 'Nadia does not write it in for you. The line you put right yourself is the one you remember.' },
+  { working: '*because*', title: 'One word at a time', description: 'In English lessons one spelling or one sentence is chosen to work on. The rest of the page can wait.' },
+  { working: '*?*', title: 'Never rushed past a question', description: 'If it takes the whole lesson, it takes the whole lesson. Every session ends with one thing to try before the next.' }
+];
+
 /** The six questions of the `faqs` collection; the pages show them as a list of questions and answers. */
 const FAQS: Array<{ question: string; answer: string }> = [
   { question: 'Who are lessons for?', answer: 'Primary and secondary school learners, sixth-form and college students, and adults returning to maths or English. The programmes page says which level each programme is written for.' },
@@ -190,35 +207,28 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
         ]
       ),
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How lessons are planned and taught, and what we do not promise.' }, (b) => [
+        b.place('content.worked', {
+          eyebrow: 'Approach',
+          heading: 'One question, worked through together',
+          headingLevel: 'h1',
+          lead: 'This is how a lesson goes, in maths or in English: from what is already secure to something the learner can do alone.',
+          steps: WORKED.map((step, at) => ({ id: `worked-${at + 1}`, ...step })),
+          actionLabel: 'Ask about lessons',
+          actionLink: pageLink('contact')
+        }),
         b.place(
           'content.steps',
-          { eyebrow: 'Approach', heading: 'How lessons work', headingLevel: 'h1', lead: 'The same four steps for every learner, from the first message onwards.', steps: stepItems(), actionLabel: 'Ask about lessons', actionLink: pageLink('contact') },
-          { variant: { tone: 'opening', layout: 'split' } }
+          { eyebrow: 'Working together', heading: 'From the first message to a review', lead: 'The same four steps for every learner.', steps: stepItems() },
+          { variant: { tone: 'inverse' } }
         ),
         b.place('content.text', {
           eyebrow: 'Principles',
-          heading: 'What guides the lessons',
+          heading: 'What we promise, and what we do not',
           body: [
-            '**Start where the learner is.** The first lessons find out what is already secure and what is not, so time is spent on the right things.',
-            '**One idea at a time.** A new idea is explained, tried, explained back in the learner’s own words, then practised.',
             '**Practice that fits.** Each lesson ends with a short task for the days between, sized to be done.',
             '**Honest progress.** We review the plan together after a few weeks and change it if it is not working. We do not promise grades or exam results.'
           ]
         }),
-        b.place(
-          'features.alternating',
-          {
-            eyebrow: 'In practice',
-            lead: 'Three ways a session can go.',
-            heading: 'What a lesson can look like',
-            items: [
-              { eyebrow: 'Working it out', title: 'Sketch the problem first', text: 'On paper or on a shared screen, we draw the problem before we solve it, so the learner can see why each step follows.', image: sampleImage('tutor-coach-tablet'), side: 'start', linkLabel: '', link: NO_LINK },
-              { eyebrow: 'Small groups', title: 'Time for each learner', text: 'Small-group sessions bring together a few learners at a similar level, with time for each to talk through their thinking.', image: sampleImage('tutor-coach-table'), side: 'end', linkLabel: 'See the programmes', link: collectionLink('programmes') },
-              { eyebrow: 'Beyond the lesson', title: 'Reading and practice at home', text: 'Reading lists and short practice tasks are chosen with the learner, so that what happens between lessons is something they can do.', image: sampleImage('tutor-coach-shelf'), side: 'start', linkLabel: '', link: NO_LINK }
-            ]
-          },
-          { variant: { tone: 'inverse' } }
-        ),
         b.place(
           'cta.banner',
           { eyebrow: 'Next step', heading: 'Ask about lessons', lead: 'Tell us who the learner is and what you hope lessons will help with.', primaryLabel: 'Ask about lessons', primaryLink: pageLink('contact') },
@@ -247,15 +257,14 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             note: '',
             image: sampleImage('tutor-coach-tutor')
           },
-          { variant: { layout: 'aside', size: 'page' }, overrides: { container: { base: { 'var:copyShare': 7 } } } }
+          { variant: { tone: 'paper', layout: 'aside', size: 'page' }, overrides: { container: { base: { 'var:copyShare': 7 } } } }
         ),
-        b.place('content.text', {
+        b.place('content.worked', {
           eyebrow: 'How Nadia teaches',
-          heading: 'Unhurried, and never rushed past a question',
-          body: [
-            'Every learner starts with a conversation about what feels hard at the moment. The first lessons find out what is already secure, so time is spent on the right things.',
-            'Every session ends with one thing to try before the next.'
-          ]
+          heading: 'What Nadia writes on your work',
+          lead: 'Every learner starts with a conversation about what feels hard at the moment. After that, the page shows how she teaches.',
+          steps: MARKS.map((step, at) => ({ id: `mark-${at + 1}`, ...step })),
+          numbered: false
         }),
         b.place(
           'info.panel',

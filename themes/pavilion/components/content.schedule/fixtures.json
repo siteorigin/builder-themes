@@ -595,5 +595,77 @@
 				}
 			]
 		}
+	},
+	"picture-book": {
+		"props": {
+			"eyebrow": "Typical day",
+			"heading": "From arrival to home time",
+			"lead": "Times move a little with each age group.",
+			"items": [
+				{
+					"id": "a",
+					"day": "Morning",
+					"time": "8:00 to 9:00",
+					"title": "Arrival and free play",
+					"details": "A low peg for each coat and time to choose what to play with.",
+					"place": "Entrance hall",
+					"image": {
+						"assetId": "@media:preschool-entrance",
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"day": "Morning",
+					"time": "10:30 AM to 12:45 PM",
+					"length": "2 hours 15 minutes",
+					"label": "Everyone together",
+					"title": "Outdoor play, gardening and the long walk to the allotment and back",
+					"people": "Amina and Tom",
+					"details": "Garden time for digging, climbing, water and mud, with coats and boots for all weathers.",
+					"place": "The garden behind the main building",
+					"image": {
+						"assetId": "@media:preschool-mud-kitchen",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					}
+				},
+				{
+					"id": "c",
+					"day": "Midday",
+					"time": "11:45",
+					"title": "Lunch",
+					"details": "",
+					"place": "",
+					"image": {
+						"assetId": "@media:preschool-lunch",
+						"alt": ""
+					}
+				},
+				{
+					"id": "d",
+					"day": "Afternoon",
+					"time": "Late afternoon",
+					"title": "Stories",
+					"details": "An item with no picture and its time in words.",
+					"place": "Reading corner"
+				},
+				{
+					"id": "e",
+					"day": "Afternoon",
+					"time": "17:00",
+					"title": "Home time",
+					"details": "A few words about the day.",
+					"place": "Entrance hall"
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "book"
+		}
 	}
 }
