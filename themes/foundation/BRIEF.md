@@ -74,7 +74,12 @@ Each kit carries its opening through its own pages:
   addresses. The journal's index is ruled rows of date, words and picture, each row one link, and an article opens as the
   lead story does. Its footer gives the editors' addresses.
 
-The openings are page layouts too (Contact: visit us, Contact: a letter, About: a letter), for any site.
+The page layouts are drawn for any site, and stand on type and colour, since they arrive with no photographs. Home has a
+front page in columns, a visitor's own troubles to choose from, and an order sheet with a tear-off stub. Landing keeps
+its price and button beside the reader. Services runs its prices down the side, Pricing hangs its packages longer the
+more is in them, Team gives each person a band of colour, About turns on an ampersand or is a letter to the reader,
+Contact is one large sentence, an address at the size of a poster or a letter to write, and Portfolio's covers take
+their shapes from the rooms.
 
 `terracotta` (plaster pink and fired clay) and `mono` (white, ink, concrete, Inter, square black lines) are offered as further
 looks and are no kit's default.

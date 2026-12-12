@@ -283,3 +283,54 @@ export function portfolioPage(b: ContentBuilder): string[] {
     }))
   ];
 }
+
+const HOURS = [['Monday to Friday', 'Nine to five'], ['Saturday', 'By arrangement'], ['Sunday', 'Closed']];
+const WAYS = [['By car', 'There are two spaces in front, and free parking on Mill Street after ten.'], ['On foot', 'Ten minutes from the station. Turn left at the bridge and keep the river on your right.'], ['With a stroller or a wheelchair', 'The step at the front is high. Ring from the gate on the side and we will let you in there.']];
+
+/** Contact for somewhere people come to: the address at the size of a poster, when the door is open, and how to find it. */
+export function visitPage(b: ContentBuilder): string[] {
+  const plain = { color: tok('color.on-brand'), textDecorationLine: 'underline' } as const;
+  const list = (id: string, name: string, rows: string[][], gap: 'space.md' | 'space.xl', answer: StyleProps) => b.el(id, 'div', { name, styles: { base: { layout: 'stack', gap: tok(gap) } } }, rows.map(([what, text], n) =>
+    b.el(`${id}-${n + 1}`, 'div', { name: what, styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+      b.text(`${id}-${n + 1}-what`, 'h2', what, { name: 'Heading', styles: { base: { textStyle: tok('text.h3') } } }),
+      b.text(`${id}-${n + 1}-text`, 'p', text, { name: 'Text', styles: { base: { maxWidth: '30em', ...answer } } })
+    ])));
+  return [
+    b.el('address', 'section', { name: 'The address', styles: { base: { ...ground('color.brand', 'color.on-brand'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.3xl') } } }, [
+      b.el('address-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.lg') } } }, [
+        b.text('address-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.h3') } } }),
+        b.text('address-place', 'p', '12 Harbor Lane, Millbrook', { name: 'Address', styles: { base: { textStyle: tok('text.display'), customCss: 'font-size: clamp(3.25rem, 0.5rem + 13.5vw, 13rem); line-height: 0.95; letter-spacing: -0.04em' } } }),
+        b.el('address-reach', 'p', { name: 'Phone and email', styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.xl'), rowGap: tok('space.xs'), textStyle: tok('text.h2'), paddingBlockStart: tok('space.md') }, phone: { customCss: 'font-size: 1.375rem' } } }, [
+          b.link('address-phone', { type: 'tel', target: '+15550134' }, '+1 555 0134', 'link', { name: 'Phone', styles: { base: { ...plain, textStyle: tok('text.h2') }, phone: { customCss: 'font-size: 1.375rem' } } }),
+          b.link('address-email', { type: 'email', target: 'hello@example.com' }, 'hello@example.com', 'link', { name: 'Email', styles: { base: { ...plain, textStyle: tok('text.h2') }, phone: { customCss: 'font-size: 1.375rem' } } })
+        ])
+      ])
+    ]),
+    b.el('finding', 'section', { name: 'Hours and directions', styles: { base: { paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } } }, [
+      b.el('finding-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: 'minmax(0, 4fr) minmax(0, 8fr)', columnGap: tok('space.2xl'), rowGap: tok('space.2xl'), align: 'start' }, phone: { layout: 'stack', gap: tok('space.2xl') } } }, [
+        list('hours', 'Hours', HOURS, 'space.md', { textStyle: tok('text.lead') }),
+        list('ways', 'How to find it', WAYS, 'space.xl', { textStyle: tok('text.lead') })
+      ])
+    ])
+  ];
+}
+
+const LETTER = ['We started writing because clients kept asking the same good questions, and the answers got better each time we gave them.', 'So here they are, one thing at a time, each by whoever did the work. When something went wrong we say so. That is usually the useful part.', 'If you try any of it at home, write and tell us how it went.'];
+
+/** About as the letter it is: a greeting as large as the window allows, the letter at reading size and more, and the names of those who sign it. */
+export function letterPage(b: ContentBuilder): string[] {
+  return [
+    b.el('letter', 'section', { name: 'The letter', styles: { base: { ...ground('color.surface', 'color.text'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.section') }, phone: { paddingBlockEnd: tok('space.3xl') } } }, [
+      b.el('letter-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.2xl') }, phone: { gap: tok('space.xl') } } }, [
+        b.text('letter-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.h3') } } }),
+        b.text('letter-dear', 'p', 'Dear reader,', { name: 'Greeting', styles: { base: { textStyle: tok('text.display'), color: tok('color.brand'), customCss: 'font-size: clamp(3.25rem, 0.5rem + 14vw, 12rem); line-height: 0.95; letter-spacing: -0.04em' } } }),
+        // The letter keeps to the right, as a page under its greeting; on a phone it takes the width.
+        b.el('letter-page', 'div', { name: 'Letter', styles: { base: { layout: 'stack', gap: tok('space.lg'), maxWidth: '44rem', marginInlineStart: 'auto', width: 'fill' } } }, [
+          ...LETTER.map((text, i) => b.text(`letter-${i + 1}`, 'p', text, { name: 'Paragraph', styles: { base: { textStyle: tok('text.h3'), customCss: 'font-weight: 400; line-height: 1.5; text-wrap: pretty' } } })),
+          b.el('letter-signed', 'div', { name: 'Signed', styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlockStart: tok('space.lg') } } }, ['Hannah Wells', 'Sofia Alvarez', 'Marcus Lee'].map((name, i) =>
+            b.text(`signed-${i + 1}`, 'p', name, { name: 'Name', styles: { base: { textStyle: tok('text.h1'), color: tok('color.brand'), customCss: 'font-style: italic' } } })))
+        ])
+      ])
+    ])
+  ];
+}

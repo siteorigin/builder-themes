@@ -6,30 +6,15 @@
  * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name.
  */
 import type { PageLayout } from '@catalogue/content';
-import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
+import { pageLayout } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { defaultItems, teamWithPortraits } from '../defaults';
 import { cardAndIndex, indexHeading, letterForm, OPEN_FACTS } from './parts';
-import { aboutPage, contactPage, policyPage, portfolioPage, pricingPage, processPage, questionsPage, servicesPage, teamPage } from './pages';
+import { centeredHome, landingPage, productHome, studioHome } from './homes';
+import { aboutPage, contactPage, letterPage, policyPage, portfolioPage, pricingPage, processPage, questionsPage, servicesPage, teamPage, visitPage } from './pages';
 import { tok } from '@catalogue/dsl';
 
 /** A page's own title over its introduction, with nothing else said yet. */
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
-
-const muted = { variant: { tone: 'muted' } };
-
-const dark = { variant: { tone: 'inverse' } };
-
-/**
- * The sections' buttons. A component starts with none (a button needs a destination, which only the site knows), so
- * content gives each its label and its natural page ("Book a consultation": Contact, "See recent projects": Work,
- * "See our packages": Pricing); a site without that page gets no link and no label, so no button goes nowhere.
- */
-const ctaLinks = { primaryLink: pageLink('contact'), secondaryLabel: 'See our packages', secondaryLink: pageLink('pricing') };
-const heroLinks = { primaryLabel: 'Book a consultation', primaryLink: pageLink('contact'), secondaryLabel: 'See recent projects', secondaryLink: pageLink('work') };
-const mediaLinks = { actionLabel: 'Book a first visit', actionLink: pageLink('contact'), linkLabel: 'More about us', link: pageLink('about') };
-/** The plans' buttons, which start as an email to an example address, go to Contact. */
-const plans = (componentId: 'pricing.plans' | 'pricing.toggle') => ({ plans: defaultItems(componentId, 'plans', () => ({ actionLink: pageLink('contact') })) });
 
 /** A policy's full text. Topics are Heading 3 marks: a text section reads those, and a "## " line only an article does. */
 const POLICY = [
@@ -54,81 +39,21 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'faq', name: 'Questions', description: 'The questions at the size of headlines, each opening to its answer, and a line for the question that is missing.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => questionsPage(b)),
 
   // Home pages.
-  pageLayout({ id: 'home-studio', name: 'Home: studio', description: 'A hero that opens on the work in its frame, services, the approach beside a picture, what a client takes away and a call to action.', category: 'home', tags: ['home', 'studio', 'agency', 'business'] }, (b) => [
-    // The work on the table leads: the picture first, its frame in the brand colour on the surround's own ground.
-    b.place('hero.split', {
-      eyebrow: 'On the table this week',
-      heading: 'Every room begins at this table',
-      lead: 'Walnut, oak and forest wool for a house in Millbrook: the plan, the timber and the cloth, settled side by side before anything is ordered.',
-      primaryLabel: 'See the work',
-      primaryLink: pageLink('work'),
-      secondaryLabel: 'Book a consultation',
-      secondaryLink: pageLink('contact'),
-      image: sampleImage('samples')
-    }, { variant: { tone: 'muted', layout: 'media-start' } }),
-    b.place('features.grid'),
-    b.place('content.media', { image: sampleImage('green-kitchen'), ...mediaLinks }, { variant: { layout: 'media-end' } }),
-    // What the client is left holding, said plainly: a new site has no clients' words to quote yet.
-    b.place('content.text', {
-      eyebrow: 'What you get',
-      heading: 'What you will have in hand',
-      body: [
-        '**A written brief.** After the first visit: the rooms, what to keep, what to change and an honest budget range.',
-        '**Drawings a builder can price.** Plans, elevations and a schedule of finishes, yours to keep whoever builds it.',
-        '**A note every Friday.** While the work is on: what was done, what comes next and anything that needs your say.'
-      ]
-    }, muted),
-    b.place('cta.banner', ctaLinks, { variant: { layout: 'start' } })
-  ]),
-  pageLayout({ id: 'home-centered', name: 'Home: centred', description: 'A centred hero on the brand colour, the names you work with, highlights in a bento grid, the numbers, questions and a call to action.', category: 'home', tags: ['home', 'landing', 'centred', 'bold'] }, (b) => [
-    b.place('hero.centered', heroLinks, { variant: { tone: 'brand' } }),
-    b.place('logos.strip'),
-    b.place('features.bento'),
-    b.place('stats.row', {}, dark),
-    b.place('faq.list'),
-    b.place('cta.banner', ctaLinks, muted)
-  ]),
-  pageLayout({ id: 'home-product', name: 'Home: product', description: 'A hero with a screenshot, features in alternating rows, a tour in tabs, plans with a monthly and yearly switch and a call to action.', category: 'home', tags: ['home', 'product', 'software', 'app', 'saas'] }, (b) => [
-    b.place('hero.screenshot', { primaryLabel: 'Book a consultation', primaryLink: pageLink('contact') }),
-    b.place('features.alternating', { items: defaultItems('features.alternating', 'items', (_item, i) => (i === 0 ? { linkLabel: 'What the visit covers', link: pageLink('services') } : {})) }),
-    b.place('tabs.showcase', { tabs: defaultItems('tabs.showcase', 'tabs', (_tab, i) => (i === 0 ? { actionLabel: 'See recent projects', actionLink: pageLink('work') } : {})) }, muted),
-    b.place('pricing.toggle', plans('pricing.toggle')),
-    b.place('cta.banner', ctaLinks, dark)
-  ]),
+  pageLayout({ id: 'home-studio', name: 'Home: studio', description: 'What you do, right across the page, then your introduction, services and people in columns like a front page.', category: 'home', tags: ['home', 'studio', 'agency', 'business'] }, (b) => studioHome(b)),
+  pageLayout({ id: 'home-centered', name: 'Home: centred', description: 'The things a visitor might say about their own trouble, centered and very large, each one a way in, then how it starts.', category: 'home', tags: ['home', 'landing', 'centred', 'bold'] }, (b) => centeredHome(b)),
+  pageLayout({ id: 'home-product', name: 'Home: product', description: 'Something you sell as its own order sheet: what is in it on one side, the price and the button on a tear-off stub.', category: 'home', tags: ['home', 'product', 'software', 'app', 'saas'] }, (b) => productHome(b)),
 
   // Other kinds of page.
-  pageLayout({ id: 'landing', name: 'Landing page', description: 'A focused page for one offer: a centred hero, how it works, what people say, the plans, questions and one call to action. No shared menu.', category: 'landing', tags: ['landing', 'campaign', 'offer', 'launch'], showHeader: false }, (b) => [
-    // A page of its own, without the shared menu: its buttons go to its plans, and the plans to Contact.
-    b.place('hero.centered', { primaryLabel: 'See the plans', primaryLink: { type: 'anchor', target: 'plans' } }, { variant: { tone: 'brand' } }),
-    b.place('content.steps'),
-    b.place('testimonials.grid'),
-    b.place('pricing.plans', plans('pricing.plans'), { anchor: 'plans' }),
-    b.place('faq.list', {}, muted),
-    b.place('cta.banner', { primaryLabel: 'See the plans', primaryLink: { type: 'anchor', target: 'plans' }, secondaryLabel: '' }, dark)
-  ]),
+  pageLayout({ id: 'landing', name: 'Landing page', description: 'One offer and no menu: the case for it down the page, with the price and the button staying beside it all the way.', category: 'landing', tags: ['landing', 'campaign', 'offer', 'launch'], showHeader: false }, (b) => landingPage(b)),
   pageLayout({ id: 'process', name: 'How we work', description: 'Who does what: your part on one side and ours on the other, meeting in a band at the end of each stage.', category: 'services', tags: ['process', 'how it works', 'method', 'steps'] }, (b) => processPage(b)),
   pageLayout({ id: 'team', name: 'Team', description: 'A band of color for each person, with the name very large and what to ask them.', category: 'team', tags: ['team', 'people', 'staff', 'who we are'] }, (b) => teamPage(b)),
   pageLayout({ id: 'portfolio', name: 'Portfolio', description: 'A cover for each project, edge to edge, with a large shape taken from the room. Set a photograph as its background to take the place of the shape.', category: 'portfolio', tags: ['portfolio', 'work', 'projects', 'gallery', 'case studies'] }, (b) => portfolioPage(b)),
   pageLayout({ id: 'legal', name: 'Policy', description: 'A privacy policy or terms: the whole of it in a few large lines first, then the full text.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => policyPage(b, POLICY)),
   // One feed: a featured post above a grid of the latest would show the newest post twice.
-  pageLayout({ id: 'blog', name: 'Blog', description: "An introduction, then the latest posts in a grid: the site's journal or news page.", category: 'blog', tags: ['blog', 'news', 'journal', 'posts', 'articles'] }, (b) => [
-    intro(b),
-    b.place('blog.posts', { heading: '', count: 6 })
+  pageLayout({ id: 'blog', name: 'Blog', description: "The newest post large at the top, and the ones before it under it: the site's journal or news page.", category: 'blog', tags: ['blog', 'news', 'journal', 'posts', 'articles'] }, (b) => [
+    b.place('blog.posts', { heading: '{pageTitle}', headingLevel: 'h1', count: 7 }, { variant: { layout: 'featured' }, overrides: { heading: { base: { textStyle: tok('text.display') } } } })
   ]),
-  pageLayout({ id: 'contact-visit', name: 'Contact: visit us', description: 'The place itself in the frame beside the phone number and email address, then the details and the questions people ask.', category: 'contact', tags: ['contact', 'visit', 'directions', 'phone', 'shop', 'studio'] }, (b) => [
-    b.place('hero.split', {
-      eyebrow: 'Visit or call',
-      heading: '{pageTitle}',
-      lead: 'Drop in during opening hours, or call first and we will have everything ready for you.',
-      primaryLabel: 'Call us',
-      primaryLink: { type: 'tel', target: '+15550134' },
-      secondaryLabel: 'Email us',
-      secondaryLink: { type: 'email', target: 'hello@example.com' },
-      image: sampleImage('shopfront')
-    }, muted),
-    b.place('contact.details', { eyebrow: '', heading: 'Before you come', lead: 'We reply to every message within two working days.', actionLabel: '' }),
-    b.place('faq.list', {}, muted)
-  ]),
+  pageLayout({ id: 'contact-visit', name: 'Contact: visit us', description: 'For somewhere people come to: the address at the size of a poster, when the door is open, and how to find it.', category: 'contact', tags: ['contact', 'visit', 'directions', 'phone', 'shop', 'studio'] }, (b) => visitPage(b)),
   pageLayout({ id: 'contact-letters', name: 'Contact: a letter', description: 'A short form on a wide card, with email addresses in a ruled list beside it. For a publication or a writer.', category: 'contact', tags: ['contact', 'form', 'publication', 'writer', 'blog'] }, (b) => [
     cardAndIndex(b, [letterForm(b, { heading: '{pageTitle}', lead: 'Ask a question, point out a mistake or suggest something to write about.' })], [
       indexHeading(b, 'addresses', 'Or by email'),
@@ -138,17 +63,5 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
       ] }, { variant: { layout: 'stacked' }, overrides: OPEN_FACTS })
     ])
   ]),
-  pageLayout({ id: 'about-letter', name: 'About: a letter', description: 'The page title and a short letter on a wide card, with the people behind it in a ruled list beside it.', category: 'about', tags: ['about', 'publication', 'writer', 'story', 'letter'] }, (b) => [
-    cardAndIndex(b, [
-      b.text('letter-title', 'h1', '{pageTitle}', { styles: { base: { textStyle: tok('text.display') }, tablet: { textStyle: tok('text.h2') } } }),
-      b.rich('letter', ['We started this to share what our work teaches us: the decisions that went well, and the ones we would make differently next time.', 'Each piece covers **one thing at a time**, written by the person who did the work.'], { styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em' } } })
-    ], [
-      indexHeading(b, 'people', 'Who writes'),
-      b.place('block.facts', { heading: '', items: [
-        { label: 'Hannah Wells', value: 'Planning, and the questions worth asking first.' },
-        { label: 'Sofia Alvarez', value: 'Color, materials and cloth.' },
-        { label: 'Marcus Lee', value: 'Building, budgets and dates.' }
-      ] }, { variant: { layout: 'stacked' }, overrides: OPEN_FACTS })
-    ])
-  ])
+  pageLayout({ id: 'about-letter', name: 'About: a letter', description: 'A greeting right across the page, the letter in large type under it, and the names of the people who sign it.', category: 'about', tags: ['about', 'publication', 'writer', 'story', 'letter'] }, (b) => letterPage(b))
 ];

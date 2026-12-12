@@ -77,11 +77,9 @@ describe("Foundation's content", () => {
       ['reading', 'Reading nook', 'A reading corner with an armchair and shelves of books', 'CC0-1.0'],
       ['dining', 'Dining room', 'A dining table set beside a tall window', 'CC0-1.0'],
       ['green-kitchen', 'Green kitchen', 'A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall', 'CC0-1.0'],
-      ['samples', 'Samples', 'Hands laying green wool beside timber blocks and a floor plan on a walnut table', 'CC0-1.0'],
       ['cobalt-chair', 'Cobalt chair', 'A round cobalt blue armchair with an open book on its arm, in late sun', 'CC0-1.0'],
       ['dining-dusk', 'Dining room at dusk', 'A long dark oak table under one wide glowing lamp, in a deep green room at dusk', 'CC0-1.0'],
       ['staircase', 'Staircase', 'A curved plaster staircase with pale oak treads beside an arched window', 'CC0-1.0'],
-      ['shopfront', 'Shopfront', 'A dark green painted shopfront with an olive tree by its step, in low morning sun', 'CC0-1.0'],
       ['lamp-on', 'Lamp left on', 'A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor', 'CC0-1.0'],
       ['door', 'Open door', 'A dark green front door standing ajar at dusk, warm light on the steps', 'CC0-1.0'],
       ['desk', 'Writing desk', 'An open notebook and a blue pen on a white desk by a window', 'CC0-1.0'],
@@ -142,11 +140,11 @@ describe.each(FOUNDATIONS)("%s, on Foundation's content", (themeId) => {
     expect(instances(r.state, r.results[0].pageId as string)[0].props.heading).toBe('Our page');
   });
 
-  it('makes a layout’s links to pages the site does not have into no link, with no label', () => {
-    const r = applyOperations(createStarterState('blank', 'Harbor Studio', false, themeId), [{ type: 'page.create', title: 'Home again', route: '/home-again/', layoutId: 'home-studio' }]);
-    const hero = instances(r.state, r.results[0].pageId as string).find((n) => n.definitionId.endsWith('hero.split'))!;
-    expect(hero.props.primaryLink).toMatchObject({ type: 'none' });
-    expect(hero.props.primaryLabel).toBe('');
+  it.each(['home-studio', 'home-centered', 'home-product', 'landing'])('makes the links on %s to pages the site does not have into no link, with no label', (layoutId) => {
+    const r = applyOperations(createStarterState('blank', 'Harbor Studio', false, themeId), [{ type: 'page.create', title: 'Home again', route: '/home-again/', layoutId }]);
+    const links = Object.values(r.state.pages[r.results[0].pageId as string].nodes).filter((n) => n.kind === 'link');
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) expect(link).toMatchObject({ link: { type: 'none' }, label: '' });
     expect(leftovers(r.state)).toEqual([]);
   });
 
@@ -282,14 +280,11 @@ describe('the Studio kit', () => {
     // The theme's own studio Home, added to this site.
     const r = applyOperations(s, [{ type: 'page.create', title: 'Home again', route: '/home-again/', layoutId: 'home-studio' }]);
     const again = r.results[0].pageId as string;
-    expect(on(r.state, again, 'hero.split').props).toMatchObject({
-      primaryLabel: 'See the work',
-      primaryLink: work,
-      secondaryLabel: 'Book a consultation',
-      secondaryLink: contact
-    });
-    // No Pricing page: "See our packages" is not there at all.
-    expect(on(r.state, again, 'cta.banner').props).toMatchObject({ primaryLink: contact, secondaryLabel: '', secondaryLink: { type: 'none' } });
+    const links = Object.values(r.state.pages[again].nodes).filter((n) => n.kind === 'link');
+    expect(links).toContainEqual(expect.objectContaining({ label: 'See the work', link: work }));
+    expect(links).toContainEqual(expect.objectContaining({ label: 'Book a consultation', link: contact }));
+    // No Pricing page: the way to it is not there at all.
+    expect(links.find((n) => n.name === 'Pricing')).toMatchObject({ label: '', link: { type: 'none' } });
   });
 });
 
