@@ -101,28 +101,52 @@ each. A `note` doesn't stop it: pass it on to the user.
 ## 2. The full checks, on that commit
 
 A release is a stabilization point, so the whole suite runs, not a selection: what CI's `Check` runs, and what the
-Sopack workflow's test-key job runs, which catches a static-HTML baseline out of date or a release that does not build
-the same bytes twice before anything is signed. The test-key build covers only the themes the release will build
-(`--only`, from `scripts/published-themes.ts --unreleased`), as the run does; with nothing to build, there is no
-release to make: say so and stop.
+Sopack workflow's test-key build runs, which catches a static-HTML baseline out of date or a release that does not build
+the same bytes twice before anything is signed. First, what the release will build:
 
 ```bash
-npm run typecheck
-npm test
-npm run build:fast
 ids=$(npx tsx --tsconfig tsconfig.json scripts/published-themes.ts --unreleased | tail -n 1)   # e.g. ["octavo","cruet"]
-npm run sopack -- --only "$(jq -r 'join(",")' <<<"$ids")" --reproducible   # test key; needs Playwright's Chromium
 ```
 
-Through spotexec when `spotexec supported -q` prints `true` (the `spotexec` skill: `sx` each, in the background, with a
-log and an exit file; exit 125 is spotexec failing, so run that one again once, then locally). Otherwise here, one at
-a time, each in the background with a log in `.tmp/release/` and an exit file, waiting with a foreground until-loop
-(`end=$((SECONDS+300)); until [ -f "$L.exit" ] || [ $SECONDS -ge $end ]; do sleep 15; done`, repeated). If
-`$HOME/.claude/skills/work/scripts/heavy.sh` exists, run the type check through it.
+With `[]` there is nothing to release: every published theme's version is in the catalogue. Say so and stop; a theme
+that changed without a new version is the one case to point out (its version needs raising, through a pull request).
 
-Any failure stops the release. Report the failing tests or theme by name, with the lines that say why. A static-HTML
-baseline change in particular is a reviewed change: `npm run sopack` prints the rows, and accepting them is a pull
-request of its own, never part of a release.
+**The suite, the type check and the fast build**, through spotexec when `spotexec supported -q` prints `true` (the
+`spotexec` skill: each in the background with a log and an exit file; exit 125 is spotexec failing, so run that one
+again once, then locally), otherwise here, each in the background with a log in `.tmp/release/` and an exit file:
+
+```bash
+sx test-all                 # npm test
+sx verify                   # npm run typecheck and npm run build:fast
+```
+
+Keep `.tmp/release/` logs out of a shell glob: in zsh `rm -f dir/*` on an empty folder stops the whole command line.
+If `$HOME/.claude/skills/work/scripts/heavy.sh` exists, a local type check runs through it.
+
+**The test-key build** is the Sopack workflow's own run on the release commit, which builds every published theme
+twice, signed with the test key, one theme a job, all at once: never a local `npm run sopack`, which builds them one
+after another. Every push to `develop` starts one (`push` event); if the commit's run was cancelled or there is none,
+start one by hand (a dispatch without `production` runs the same test-key build):
+
+```bash
+commit=$(cat .tmp/release/commit)
+run=$(gh run list -R siteorigin/builder-themes --workflow sopack.yml --commit "$commit" --limit 10 \
+  --json databaseId,event,conclusion --jq '[.[] | select(.event == "push" and .conclusion != "cancelled")][0].databaseId // empty')
+# None (or it was cancelled): start one, and take the dispatch it made on the commit, as step 3 finds its run.
+[ -n "$run" ] || gh workflow run sopack.yml -R siteorigin/builder-themes --ref develop
+bash .claude/skills/release/scripts/wait-run.sh "$run"      # in the background, with an exit file; 3 means wait again
+```
+
+Only a `push` run, or the dispatch started here, is this check: a dispatch with `production` ticked on the same
+commit is a release run. The jobs that must pass are
+the ones named `Sopack (test key, <id>)` for each ID in `$ids`; a failure in another theme's job is reported too (it
+would fail that theme's next release), but stops this release only if it is in `$ids`.
+
+Any failure stops the release. Report the failing tests or theme by name, with the lines that say why
+(`gh run view <run> --log-failed`). A static-HTML baseline change in particular is a reviewed change: the job's log
+prints the rows, and accepting them is a pull request of its own, never part of a release. A thumbnail that differs
+between the two builds ("two builds of the same commit are not the same archive") is a real fault in the theme or the
+preview drawer, never retried until it passes.
 
 `/release --check` stops here, with the preflight and the checks' results.
 
