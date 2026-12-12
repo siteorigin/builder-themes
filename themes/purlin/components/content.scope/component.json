@@ -576,6 +576,9 @@
 				},
 				"warmth": {
 					"label": "Heat spreading from the picture"
+				},
+				"cupboard": {
+					"label": "On cupboard doors"
 				}
 			}
 		}

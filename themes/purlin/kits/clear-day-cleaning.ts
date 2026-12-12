@@ -118,44 +118,34 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'home-cleaning', title: 'Home cleaning', route: '/home-cleaning/', description: 'Regular, deep and move-out cleaning for houses and flats in Brightwater and nearby.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Home cleaning', heading: 'Cleaning for houses and flats', image: sampleImage('clearday-kitchen'), lead: 'Regular cleans, deep cleans and cleans for moving in or out.' }, { variant: { layout: 'framed' } }),
-        FACTS(b, [
-          { label: 'Homes', value: 'Houses and flats, lived in or empty' },
-          { label: 'How often', value: 'Weekly, fortnightly, monthly or once' },
-          { label: 'The quote', value: 'From the details you send us' }
-        ]),
-        b.place('features.grid', {
-          eyebrow: 'Services',
-          heading: 'Home cleaning services',
-          lead: 'We quote each home after you send the details.',
-          items: [
-            { icon: 'house', title: 'Regular home clean', description: 'The same clean on the same day each week, fortnight or month.', linkLabel: '', link: NO_LINK },
-            { icon: 'sparkles', title: 'Deep clean', description: 'A slower, fuller clean for a home that has not had one for a while.', linkLabel: '', link: NO_LINK },
-            { icon: 'key', title: 'Moving in or out', description: 'An empty home cleaned for the next person to arrive.', linkLabel: '', link: NO_LINK }
-          ]
-        }),
+        // The two lists on a fitted cupboard: the outside of things on the shut door, the inside on the open one's shelves.
+        b.place('content.scope', {
+          eyebrow: '',
+          heading: 'Cleaning for houses and flats',
+          headingLevel: 'h1',
+          lead: 'A regular clean keeps the outside of things clean. A deep clean opens the doors.',
+          includedHeading: 'Every regular clean',
+          included: ['Kitchen worktops, hob, sink and outside of appliances', 'Bathroom basin, bath or shower, toilet and mirror', 'Bedrooms dusted and floors vacuumed', 'Living areas dusted, floors vacuumed and mopped', 'Bins emptied and taken to the outside bin'].map((text, n) => ({ id: `in-${n + 1}`, text })),
+          excludedHeading: 'What a deep clean adds',
+          excluded: ['Inside the oven and microwave', 'Inside kitchen cupboards that you empty first', 'Limescale and grout in the bathroom', 'Skirting boards and door frames wiped', 'Window sills and tracks'].map((text, n) => ({ id: `out-${n + 1}`, text })),
+          note: 'This is the standard list. You can add to it or take things off it.'
+        }, { variant: { tone: 'muted', layout: 'cupboard' } }),
         b.place('content.media', {
-          eyebrow: 'Checklist',
-          heading: 'What a regular clean covers',
-          body: ['This is the standard list. You can add to it or take things off it.'],
-          points: points('Kitchen worktops, hob, sink and outside of appliances', 'Bathroom basin, bath or shower, toilet and mirror', 'Bedrooms dusted and floors vacuumed', 'Living areas dusted, floors vacuumed and mopped', 'Bins emptied and taken to the outside bin'),
+          eyebrow: '',
+          heading: 'Moving in or out',
+          body: ['We clean an empty home for the next person to arrive. Tell us when the keys change hands and what is staying behind.'],
+          points: [],
           image: sampleImage('clearday-bathroom'),
           actionLabel: '',
           actionLink: NO_LINK,
           linkLabel: '',
           link: NO_LINK
-        }, { variant: { tone: 'muted', layout: 'media-end' } }),
-        b.place('content.media', {
-          eyebrow: 'Checklist',
-          heading: 'What a deep clean adds',
-          body: ['A deep clean includes the regular list, plus the jobs that take longer.'],
-          points: points('Inside the oven and microwave', 'Inside kitchen cupboards that you empty first', 'Limescale and grout in the bathroom', 'Skirting boards and door frames wiped', 'Window sills and tracks'),
-          image: sampleImage('clearday-living'),
-          actionLabel: '',
-          actionLink: NO_LINK,
-          linkLabel: '',
-          link: NO_LINK
-        }),
+        }, { variant: { layout: 'media-end' } }),
+        FACTS(b, [
+          { label: 'Homes', value: 'Houses and flats, lived in or empty' },
+          { label: 'How often', value: 'Weekly, fortnightly, monthly or once' },
+          { label: 'The quote', value: 'From the details you send us' }
+        ]),
         b.place('cta.banner', {
           eyebrow: '',
           heading: 'Want your home cleaned?',

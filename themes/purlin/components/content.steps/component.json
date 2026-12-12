@@ -281,6 +281,16 @@
 							"label": "Equal"
 						}
 					]
+				},
+				"growthScale": {
+					"css": "--steps-growth",
+					"kind": "number",
+					"label": "Growth",
+					"description": "How large the leaves and blossom on the branches are, in percent. Only the fruit tree layout has them.",
+					"min": 75,
+					"max": 120,
+					"step": 5,
+					"default": 100
 				}
 			}
 		},
@@ -422,6 +432,9 @@
 				},
 				"list": {
 					"label": "Compact list"
+				},
+				"espalier": {
+					"label": "On a trained fruit tree"
 				}
 			}
 		}

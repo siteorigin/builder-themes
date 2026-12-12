@@ -416,6 +416,64 @@
 		:where(.scope--layout-warmth .scope__figure) :global(.scope__media) { aspect-ratio: 1; }
 	}
 
+	/*
+	 * The cupboard: two fitted units under one worktop. What is included is written on the door that is shut; what the
+	 * second list adds is on the shelves of the one that stands open, its door swung back beside it. The units share a
+	 * plinth and grow with their lists. Narrow, the open one stands under the shut one.
+	 */
+	:where(.scope--layout-cupboard) {
+		--cupboard-door: var(--so-color-accent);
+		--cupboard-ink: var(--so-color-on-accent, var(--so-color-inverse));
+		--cupboard-shade: color-mix(in srgb, var(--cupboard-door) 78%, black);
+		--cupboard-inside: color-mix(in srgb, var(--so-color-on-inverse) 94%, var(--so-color-inverse));
+		--cupboard-metal: var(--so-color-inverse);
+	}
+	.scope:where(.scope--layout-cupboard) { padding-block-start: var(--so-space-xl); }
+	:where(.scope--layout-cupboard) .scope__intro { max-width: none; }
+	:where(.scope--layout-cupboard) .scope__heading:where(h1) { font-size: var(--so-text-display-size); line-height: var(--so-text-display-line-height); }
+	:where(.scope--layout-cupboard) .scope__lists {
+		position: relative;
+		gap: 0;
+		padding-block: 1.25rem 1.5rem;
+		isolation: isolate;
+	}
+	/* The worktop over the units, and the plinth they stand on. */
+	:where(.scope--layout-cupboard) .scope__lists::before { content: ''; position: absolute; z-index: 1; inset-block: 0 auto; inset-inline: -0.75rem; height: 1.25rem; border-radius: 0.2rem; background: linear-gradient(color-mix(in srgb, var(--cupboard-metal) 62%, white) 2px, var(--cupboard-metal) 0); box-shadow: 0 0.3rem 0.5rem color-mix(in srgb, black 30%, transparent); }
+	:where(.scope--layout-cupboard) .scope__lists::after { content: ''; position: absolute; inset-block: auto 0; inset-inline: 1rem; height: 1.5rem; background: linear-gradient(color-mix(in srgb, var(--cupboard-metal) 70%, black), var(--cupboard-metal)); }
+	:where(.scope--layout-cupboard) .scope__group { position: relative; z-index: 0; align-content: start; max-width: none; padding: var(--so-space-xl) calc(var(--so-space-lg) + 0.75rem); }
+	:where(.scope--layout-cupboard) .scope__row { grid-template-columns: minmax(0, 1fr); border: 0; }
+	:where(.scope--layout-cupboard) .scope__list { border: 0; }
+	:where(.scope--layout-cupboard) .scope__mark { display: none; }
+	:where(.scope--layout-cupboard) .scope__text { font-size: var(--so-text-lead-size); line-height: 1.35; overflow-wrap: break-word; }
+	/* Shut: a framed door with its long handle down the side that opens. */
+	:where(.scope--layout-cupboard) .scope__group--in {
+		padding-inline-end: calc(var(--so-space-lg) + 2.25rem);
+		background: var(--cupboard-door);
+		color: var(--cupboard-ink);
+		box-shadow: inset 0 0 0 1px var(--cupboard-shade), inset 0 0 0 0.85rem var(--cupboard-door), inset 0 0 0 calc(0.85rem + 2px) var(--cupboard-shade);
+	}
+	:where(.scope--layout-cupboard .scope__group--in) .scope__text { font-weight: var(--so-text-h3-weight); }
+	:where(.scope--layout-cupboard) .scope__group--in::after { content: ''; position: absolute; inset-inline-end: 1.5rem; inset-block: 50% auto; translate: 0 -50%; width: 0.75rem; height: min(12rem, 45%); border-radius: 1rem; background: linear-gradient(90deg, color-mix(in srgb, var(--cupboard-metal) 62%, white), var(--cupboard-metal) 45%); box-shadow: 0.3rem 0.4rem 0.4rem color-mix(in srgb, black 26%, transparent); }
+	/* Open: the box's sides, its back wall and a shelf under every line; the door stands back at its far edge. */
+	:where(.scope--layout-cupboard) .scope__group--out {
+		padding-inline: calc(var(--so-space-lg) + 0.5rem) calc(var(--so-space-lg) + 3.25rem);
+		background: linear-gradient(color-mix(in srgb, var(--cupboard-inside) 74%, black), var(--cupboard-inside) 2.5rem);
+		color: var(--so-color-inverse);
+		box-shadow: inset 0 0 0 0.6rem color-mix(in srgb, var(--cupboard-inside) 82%, black);
+	}
+	:where(.scope--layout-cupboard .scope__group--out) .scope__text { color: inherit; }
+	:where(.scope--layout-cupboard .scope__group--out) .scope__list { gap: var(--so-space-xs); }
+	:where(.scope--layout-cupboard .scope__group--out) .scope__row { position: relative; padding-block: var(--so-space-sm) var(--so-space-md); }
+	:where(.scope--layout-cupboard .scope__group--out) .scope__row::after { content: ''; position: absolute; inset-block-end: 0; inset-inline: calc(-1 * (var(--so-space-lg) - 0.1rem)) -1rem; height: 0.6rem; background: linear-gradient(color-mix(in srgb, var(--cupboard-inside) 40%, white) 0.2rem, color-mix(in srgb, var(--cupboard-inside) 76%, black) 0); box-shadow: 0 0.5rem 0.5rem color-mix(in srgb, black 12%, transparent); }
+	:where(.scope--layout-cupboard) .scope__group--out::before { content: ''; position: absolute; z-index: 1; inset-block: -0.1rem -1rem; inset-inline-end: 0; width: 3rem; background: linear-gradient(90deg, color-mix(in srgb, var(--cupboard-door) 62%, black) 0.3rem, var(--cupboard-shade) 0.3rem, var(--cupboard-door)); clip-path: polygon(0 1.1rem, 100% 0, 100% 100%, 0 calc(100% - 1.1rem)); }
+	/* Its hinges. */
+	:where(.scope--layout-cupboard) .scope__group--out::after { content: ''; position: absolute; z-index: 2; inset-inline-end: 2.4rem; inset-block: 12%; width: 1.1rem; background: linear-gradient(var(--cupboard-metal), var(--cupboard-metal)) 0 0 / 100% 1.4rem no-repeat, linear-gradient(var(--cupboard-metal), var(--cupboard-metal)) 0 100% / 100% 1.4rem no-repeat; }
+	:where(.scope--layout-cupboard) .scope__note { border: 0; padding: 0; }
+	@container scope (min-width: 40rem) {
+		:where(.scope--layout-cupboard) .scope__lists { grid-template-columns: calc(100% * var(--scope-included-split) / 12) minmax(0, 1fr); column-gap: 0; padding-block-end: 2.25rem; }
+		:where(.scope--layout-cupboard) .scope__lists::after { height: 2.25rem; }
+	}
+
 	@media (forced-colors: active) {
 		.scope__eyebrow::before { background: Highlight; }
 		.scope__mark { border: 1px solid CanvasText; }

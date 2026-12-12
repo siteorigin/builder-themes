@@ -165,27 +165,19 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'maintenance', title: 'Maintenance', route: '/maintenance/', description: 'Regular lawn, hedge and border care, and seasonal clear-ups, in Meadowvale and nearby.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Maintenance', heading: 'A garden looked after all year', image: sampleImage('fieldline-lawn'), lead: 'We keep gardens in shape, on a rhythm that suits the garden and the season.' }, { variant: { tone: 'inverse', layout: 'media-start' } }),
+        // The year on a fruit tree trained along garden wires: its shape is somebody coming back.
         b.place('content.steps', {
-          eyebrow: 'The garden year',
-          heading: 'What we do in each season',
-          lead: 'A guide to the year. Your garden sets the detail.',
+          eyebrow: '',
+          heading: 'A garden looked after all year',
+          headingLevel: 'h1',
+          lead: 'Pick the jobs you need. We set the visits around them and the season.',
           steps: [
             { icon: 'sprout', title: 'Spring', description: 'Beds weeded and mulched, edges cut, the first mow.' },
-            { icon: 'sun', title: 'Summer', description: 'Regular mowing, deadheading, and a hedge cut once the birds have left.' },
+            { icon: 'sun', title: 'Summer', description: 'Regular mowing and edging, deadheading, and hedges cut once the birds have left.' },
             { icon: 'leaf', title: 'Autumn', description: 'Leaves cleared, the lawn fed, bulbs and shrubs planted.' },
-            { icon: 'snowflake', title: 'Winter', description: 'Shrubs and fruit pruned, paths and walls looked over.' }
+            { icon: 'snowflake', title: 'Winter', description: 'Shrubs and fruit pruned, clippings taken away, paths and walls looked over.' }
           ]
-        }, { variant: { tone: 'default' } }),        b.place('features.grid', {
-          eyebrow: 'What we do',
-          heading: 'Maintenance services',
-          lead: 'Pick the jobs you need. We set the visits around them.',
-          items: [
-            { icon: 'leaf', title: 'Lawn care', description: 'Mowing, edging and feeding through the growing season.', linkLabel: '', link: NO_LINK },
-            { icon: 'scissors', title: 'Hedges and pruning', description: 'Hedges cut and shrubs pruned at the right time, with the clippings taken away.', linkLabel: '', link: NO_LINK },
-            { icon: 'sprout', title: 'Borders and beds', description: 'Weeding, mulching and tidying so planting has room to grow.', linkLabel: '', link: NO_LINK }
-          ]
-        }),
+        }, { variant: { tone: 'default', layout: 'espalier' } }),
         b.place('pricing.plans', {
           eyebrow: 'Options',
           heading: 'Three ways to keep a garden',

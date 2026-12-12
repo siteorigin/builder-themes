@@ -183,5 +183,235 @@
 		"variants": {
 			"layout": "split"
 		}
+	},
+	"espalier": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A garden looked after all year",
+			"lead": "A guide to the year.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "leaf",
+					"title": "Spring",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s1",
+					"icon": "leaf",
+					"title": "Summer",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s2",
+					"icon": "leaf",
+					"title": "Autumn",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s3",
+					"icon": "leaf",
+					"title": "Winter",
+					"description": "Say what happens now and what the client gets from it."
+				}
+			]
+		},
+		"variants": {
+			"layout": "espalier"
+		}
+	},
+	"espalier-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A garden looked after all year",
+			"lead": "A guide to the year.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "leaf",
+					"title": "A much longer name for this part of the year",
+					"description": "Say what happens now and what the client gets from it.Say what happens now and what the client gets from it.Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s1",
+					"icon": "leaf",
+					"title": "A much longer name for this part of the year",
+					"description": "Say what happens now and what the client gets from it.Say what happens now and what the client gets from it.Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s2",
+					"icon": "leaf",
+					"title": "A much longer name for this part of the year",
+					"description": "Say what happens now and what the client gets from it.Say what happens now and what the client gets from it.Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s3",
+					"icon": "leaf",
+					"title": "A much longer name for this part of the year",
+					"description": "Say what happens now and what the client gets from it.Say what happens now and what the client gets from it.Say what happens now and what the client gets from it."
+				}
+			]
+		},
+		"variants": {
+			"layout": "espalier"
+		}
+	},
+	"espalier-five": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A garden looked after all year",
+			"lead": "A guide to the year.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "leaf",
+					"title": "Spring",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s1",
+					"icon": "leaf",
+					"title": "Summer",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s2",
+					"icon": "leaf",
+					"title": "Autumn",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s3",
+					"icon": "leaf",
+					"title": "Winter",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s4",
+					"icon": "leaf",
+					"title": "Next spring",
+					"description": "Say what happens now and what the client gets from it."
+				}
+			]
+		},
+		"variants": {
+			"layout": "espalier"
+		}
+	},
+	"espalier-three": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A garden looked after all year",
+			"lead": "A guide to the year.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "leaf",
+					"title": "Spring",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s1",
+					"icon": "leaf",
+					"title": "Summer",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s2",
+					"icon": "leaf",
+					"title": "Autumn",
+					"description": "Say what happens now and what the client gets from it."
+				}
+			]
+		},
+		"variants": {
+			"layout": "espalier"
+		}
+	},
+	"espalier-small": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A garden looked after all year",
+			"lead": "A guide to the year.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "leaf",
+					"title": "Spring",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s1",
+					"icon": "leaf",
+					"title": "Summer",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s2",
+					"icon": "leaf",
+					"title": "Autumn",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s3",
+					"icon": "leaf",
+					"title": "Winter",
+					"description": "Say what happens now and what the client gets from it."
+				}
+			]
+		},
+		"variants": {
+			"layout": "espalier"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:growthScale": 75
+				}
+			}
+		}
+	},
+	"espalier-large": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A garden looked after all year",
+			"lead": "A guide to the year.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "leaf",
+					"title": "Spring",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s1",
+					"icon": "leaf",
+					"title": "Summer",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s2",
+					"icon": "leaf",
+					"title": "Autumn",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s3",
+					"icon": "leaf",
+					"title": "Winter",
+					"description": "Say what happens now and what the client gets from it."
+				}
+			]
+		},
+		"variants": {
+			"layout": "espalier"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:growthScale": 120
+				}
+			}
+		}
 	}
 }
