@@ -195,6 +195,11 @@ describe('the check', () => {
     expect(styleControlProblems(subject('demo', css.replace('display: grid', 'display: block'), parts, split(['content', 'figure'], 'container', 'space')))).toEqual([
       'The split "Copy and picture" shares out the space, and container is never laid out as flex or grid.'
     ]);
+    const tracks = css.replace('display: grid;', 'display: grid; grid-template-columns: repeat(12, 1fr); --span: round(var(--demo-split), 1);');
+    expect(styleControlProblems(subject('demo', tracks, parts, split(['content', 'figure'], 'container', 'space')))).toEqual([
+      'The split "Copy and picture" rounds copyShare to grid columns: use tracks sizing.'
+    ]);
+    expect(styleControlProblems(subject('demo', tracks, parts, split(['content', 'figure'])))).toEqual([]);
     // The split owns the gap across it.
     for (const gap of ['gap', 'columnGap'])
       expect(styleControlProblems(subject('demo', css, { ...parts, container: { ...parts.container, styleControls: [gap] } }, split(['content', 'figure']))), gap).toEqual([

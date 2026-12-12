@@ -340,18 +340,21 @@
 		}
 		/* The pinned layout: the heading in a rail that stays in view beside a single column of rows. */
 		:where(.features--layout-sticky-split) .features__inner {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			--features-columns: max(2, var(--so-grid-columns));
+			--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);
+			grid-template-columns: repeat(var(--features-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		:where(.features--layout-sticky-split) .features__intro {
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-xl));
 			align-self: start;
-			grid-column: 1 / calc(var(--features-split) + 1);
+			grid-column: 1 / calc(var(--features-span) + 1);
+			max-width: none;
 			min-width: 0;
 		}
 		:where(.features--layout-sticky-split) .features__grid {
-			grid-column: calc(var(--features-split) + 1) / -1;
+			grid-column: calc(var(--features-span) + 1) / -1;
 			min-width: 0;
 		}
 	}

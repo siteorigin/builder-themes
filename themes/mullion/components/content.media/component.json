@@ -314,7 +314,7 @@
 					"css": "--media-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the picture takes beside the copy, from desktop up; the copy takes the rest.",
+					"description": "How many of twelve columns the picture takes beside the copy from tablet up. The copy takes the rest.",
 					"min": 5,
 					"max": 9,
 					"step": 1,

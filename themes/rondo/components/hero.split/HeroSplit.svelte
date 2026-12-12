@@ -65,7 +65,7 @@
 >
 	<div class={['hero__inner', so_o?.container]}>
 		{#if hasContent}
-			<div class={['hero__content', so_o?.content]}>
+			<div class="hero__content">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element
@@ -77,7 +77,7 @@
 				{/if}
 				{#if has(lead) || hasActions}
 					<!-- The standfirst and buttons, which step down beside the picture. -->
-					<div class="hero__copy">
+					<div class={['hero__copy', so_o?.content]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if hasActions}
 							<div class={['hero__actions', so_o?.actions]}>
@@ -406,16 +406,12 @@
 		.hero {
 			padding-block-start: var(--so-space-3xl);
 		}
-		/* From desktop it keeps its own narrower gap, which gives the copy beside the picture or the board its measure. */
+		/* The copy and the picture share the same gutter, so their edges meet the split on the site grid. */
 		.hero__content {
 			grid-row: 1 / -1;
 			grid-template-rows: subgrid;
-			column-gap: var(--so-space-sm);
-			row-gap: 0;
-		}
-		/* With no picture, the copy keeps the page's own gutter, so it starts on exactly the line the bare bar does. */
-		.hero__content:where(.hero--bare *) {
 			column-gap: normal;
+			row-gap: 0;
 		}
 		.hero__eyebrow {
 			grid-row: 1;

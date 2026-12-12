@@ -273,7 +273,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest.",
+					"description": "How many of twelve columns the copy takes beside the picture from tablet up. The picture takes the rest.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -402,6 +402,10 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"plate": {
+			"nodeId": "plate",
+			"label": "Picture and caption"
 		}
 	},
 	"handles": [
@@ -412,7 +416,7 @@
 			"variable": "copyShare",
 			"between": [
 				"content",
-				"figure"
+				"plate"
 			],
 			"of": 12,
 			"sizing": "tracks"

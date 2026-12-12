@@ -393,7 +393,7 @@
 			gap: var(--so-space-2xl);
 		}
 		.tour__steps {
-			flex: var(--tour-split) 1 0;
+			flex: 0 0 calc((100% - var(--so-space-2xl)) * var(--tour-split) / 12);
 			min-width: 0;
 		}
 		.tour__inline {
@@ -401,19 +401,19 @@
 		}
 		.tour__stage {
 			display: block;
-			flex: calc(12 - var(--tour-split)) 1 0;
+			flex: 1 1 0;
 			min-width: 0;
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
 			align-self: start;
 			margin-block-start: var(--so-space-2xl);
-			margin-inline-end: var(--so-space-md);
+			padding-inline-end: var(--so-space-md);
 		}
 		:where(.tour--layout-media-first) .tour__steps {
 			order: 2;
 		}
 		:where(.tour--layout-media-first) .tour__stage {
-			margin-inline: var(--so-space-md) 0;
+			padding-inline: var(--so-space-md) 0;
 		}
 	}
 

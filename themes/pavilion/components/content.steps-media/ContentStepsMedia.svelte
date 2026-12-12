@@ -187,11 +187,11 @@
 			gap: var(--so-space-xl);
 		}
 		.tour__steps:where(.tour__layout > *) {
-			flex: var(--tour-split) 1 0;
+			flex: 0 0 calc((100% - var(--so-space-xl)) * var(--tour-split) / 12);
 			min-width: 0;
 		}
 		.tour__stage:where(.tour__layout > *) {
-			flex: calc(12 - var(--tour-split)) 1 0;
+			flex: 1 1 0;
 			min-width: 0;
 		}
 	}

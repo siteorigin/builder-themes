@@ -172,12 +172,17 @@
 		:where(.faq__summary:hover) .faq__question { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 	}
 	@container (min-width: 60rem) {
-		/* On the site's twelve columns, as the other sections' two-part rows are: the heading takes its share, one column
-		   is left empty, and the questions take the rest. */
-		.faq__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
-		.faq__intro { grid-column: 1 / span var(--faq-split); grid-row: 1; }
-		.faq__list { grid-column: min(var(--faq-split) + 2, 12) / -1; grid-row: 1; }
-		.faq__list:where(:only-child) { grid-column: 1 / span 8; }
+		/* The heading takes its share of the site grid and the questions start across the gutter. */
+		.faq__inner {
+			--faq-columns: max(2, var(--so-grid-columns));
+			--faq-span: round(max(1, min(var(--faq-columns) - 1, var(--faq-columns) * var(--faq-split) / 12)), 1);
+			grid-template-columns: repeat(var(--faq-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.faq__intro { grid-column: 1 / span var(--faq-span); max-width: none; grid-row: 1; }
+		.faq__list { grid-column: calc(var(--faq-span) + 1) / -1; grid-row: 1; }
+		.faq__list:where(:only-child) { grid-column: 1 / span min(8, var(--faq-columns)); }
 	}
 	@media (forced-colors: active) { .faq__eyebrow::before { background: Highlight; } }
 </style>

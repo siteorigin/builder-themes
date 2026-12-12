@@ -106,8 +106,8 @@
 		align-content: center;
 	}
 	/*
-	 * The Container's split: how many of twelve columns the picture takes beside the text, from desktop up on twelve
-	 * tracks; stacked below, the picture then the text.
+	 * The Container's split: how many of twelve columns the picture takes beside the text, from tablet up
+	 * on the site grid. On phones the picture sits above the text.
 	 */
 	.media__inner {
 		--media-split: 8;
@@ -232,13 +232,13 @@
 		min-height: 2.75rem;
 	}
 
-	/* From a tablet up the picture and the text sit side by side, as the hero does. On a tablet the text keeps at least
-	   five of the twelve columns; from desktop the picture takes the Container's split. */
+	/* From tablet up both layouts give the picture its share of the site grid. */
 	@media (min-width: 768px) {
 		.media__inner {
-			--media-span: min(var(--media-split), 7);
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			--media-columns: max(2, var(--so-grid-columns));
+			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
+			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
@@ -248,23 +248,18 @@
 		}
 		:where(.media__inner > .media__content) {
 			grid-row: 1;
-			grid-column: span calc(12 - var(--media-span));
+			grid-column: span calc(var(--media-columns) - var(--media-span));
 		}
 		/* Image last: the text at the start, the picture at the end. */
 		:where(.media--layout-media-end .media__inner > .media__content) {
-			grid-column: 1 / span calc(12 - var(--media-span));
+			grid-column: 1 / span calc(var(--media-columns) - var(--media-span));
 		}
 		:where(.media--layout-media-end .media__inner > .media__frame) {
-			grid-column: calc(13 - var(--media-span)) / -1;
+			grid-column: calc(var(--media-columns) - var(--media-span) + 1) / -1;
 		}
 		/* Text with no picture keeps its measure from the start of the grid. */
 		:where(.media__inner:not(:has(> .media__frame)) > .media__content) {
 			grid-column: 1 / -1;
-		}
-	}
-	@media (min-width: 1024px) {
-		.media__inner {
-			--media-span: var(--media-split);
 		}
 	}
 </style>

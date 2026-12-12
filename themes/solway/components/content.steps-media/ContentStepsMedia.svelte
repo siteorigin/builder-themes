@@ -183,11 +183,11 @@
 			gap: var(--so-space-2xl);
 		}
 		:where(.tour__layout) > .tour__steps {
-			flex: var(--tour-split) 1 0;
+			flex: 0 0 calc((100% - var(--so-space-2xl)) * var(--tour-split) / 12);
 			min-width: 0;
 		}
 		:where(.tour__layout) > .tour__stage {
-			flex: calc(12 - var(--tour-split)) 1 0;
+			flex: 1 1 0;
 			min-width: 0;
 		}
 	}

@@ -251,52 +251,11 @@
 		margin-block-start: var(--so-space-lg);
 	}
 
-	/*
-	 * Between a phone and the grid (a tablet), a picture sits beside the words at a column's size instead of under them
-	 * with half the row empty: first or last as the layout says, the words taking the rest.
-	 */
-	@container (min-width: 40rem) and (max-width: 55.99rem) {
-		.media__inner:where(.media:not(.media--text-only) > .media__inner) {
-			display: grid;
-			grid-template-columns: minmax(12rem, 2fr) minmax(0, 3fr);
-			column-gap: var(--so-space-lg);
-			align-items: start;
-		}
-		.media__frame {
-			grid-row: 1;
-			grid-column: 1;
-			order: 0;
-			max-inline-size: none;
-		}
-		.media__content {
-			grid-row: 1;
-			grid-column: 2;
-		}
-		.media__inner:where(.media--layout-media-end:not(.media--text-only) > .media__inner) {
-			grid-template-columns: minmax(0, 3fr) minmax(12rem, 2fr);
-		}
-		:where(.media--layout-media-end) .media__frame {
-			grid-column: 2;
-		}
-		:where(.media--layout-media-end) .media__content {
-			grid-column: 1;
-		}
-	}
-
-	/*
-	 * The section grid every headed band shares, from a section 56 rem wide inside its gutters: the site's columns and
-	 * gutter, and the Container's split, how many of twelve columns the picture takes (scaled to the site's column count,
-	 * rounded to whole columns). With the picture last, or no picture, the kicker and heading sit in the rail (a quarter of
-	 * the columns) and the text starts on the seam the story lists, questions, schedules and forms start on, the picture
-	 * closing the row. With the picture first, the picture takes the start columns and the words follow it.
-	 */
-	@container (min-width: 56rem) {
+	/* Both sides take their share of the site grid as soon as there is room to split. */
+	@container (min-width: 40rem) {
 		.media__inner {
 			--media-columns: max(2, var(--so-grid-columns));
-			--media-span: round(max(1, min(var(--media-columns) - 2, var(--media-columns) * var(--media-split) / 12)), 1);
-			--media-rail: round(max(1, var(--media-columns) / 4), 1);
-			/* With the words in the rail and the well, the picture leaves the well at least a third of the columns. */
-			--media-end: max(1, min(var(--media-span), var(--media-columns) - var(--media-rail) - round(var(--media-columns) / 3, 1)));
+			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
 			display: grid;
 			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -312,19 +271,24 @@
 			grid-row: 1;
 			grid-column: calc(var(--media-span) + 1) / -1;
 		}
-		:where(.media--layout-media-end, .media--text-only) .media__content {
-			display: grid;
-			grid-template-columns: subgrid;
-			align-items: start;
-		}
 		:where(.media--layout-media-end) .media__content {
-			grid-column: 1 / calc(var(--media-columns) - var(--media-end) + 1);
+			grid-column: 1 / calc(var(--media-columns) - var(--media-span) + 1);
 		}
 		:where(.media--text-only) .media__content {
 			grid-column: 1 / -1;
 		}
 		:where(.media--layout-media-end) .media__frame {
-			grid-column: calc(var(--media-columns) - var(--media-end) + 1) / -1;
+			grid-column: calc(var(--media-columns) - var(--media-span) + 1) / -1;
+		}
+	}
+
+	/* On wider pages the title and text share the space beside the picture, on the publication’s heading rail. */
+	@container (min-width: 56rem) {
+		:where(.media--layout-media-end, .media--text-only) .media__content {
+			--media-rail: round(max(1, var(--media-columns) / 4), 1);
+			display: grid;
+			grid-template-columns: subgrid;
+			align-items: start;
 		}
 		:where(.media--layout-media-end, .media--text-only) .media__title {
 			grid-column: 1 / span var(--media-rail);

@@ -82,15 +82,17 @@
 
 	@media (min-width: 768px) {
 		.split__container {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			--split-columns: max(2, var(--so-grid-columns));
+			--split-span: round(max(1, min(var(--split-columns) - 1, var(--split-columns) * var(--split-share) / 12)), 1);
+			grid-template-columns: repeat(var(--split-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.split__primary:where(.split__container > *) {
-			grid-column: span var(--split-share);
+			grid-column: span var(--split-span);
 		}
 		.split__secondary:where(.split__container > *) {
-			grid-column: span calc(12 - var(--split-share));
+			grid-column: span calc(var(--split-columns) - var(--split-span));
 		}
 		.split__primary:where(.split--side-end .split__primary) {
 			order: 1;

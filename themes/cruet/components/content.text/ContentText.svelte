@@ -109,11 +109,11 @@
 			gap: var(--so-space-2xl);
 		}
 		:where(.text:not(.text--layout-stacked)) .text__inner > :where(.text__intro) {
-			flex: var(--text-split) 1 0;
+			flex: 0 0 calc((100% - var(--so-space-2xl)) * var(--text-split) / 12);
 			min-width: 0;
 		}
 		:where(.text:not(.text--layout-stacked)) .text__inner > :where(.text__content) {
-			flex: calc(12 - var(--text-split)) 1 0;
+			flex: 1 1 0;
 			min-width: 0;
 		}
 		/* The text's own column hangs from a dotted rule, like a column in a printed menu. */
