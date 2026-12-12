@@ -198,6 +198,13 @@
 				"background"
 			]
 		},
+		"thumbnails": {
+			"nodeId": "thumbnails",
+			"label": "Thumbnails",
+			"styleControls": [
+				"gap"
+			]
+		},
 		"thumbnail": {
 			"nodeId": "thumbnail",
 			"label": "Thumbnail",

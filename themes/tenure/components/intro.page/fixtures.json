@@ -10,7 +10,29 @@
 			"lead": ""
 		}
 	},
-	"sand": {
+	"compact": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Who pays the fees?",
+			"lead": "The amounts on this page are examples. We confirm the cost in writing before we start.",
+			"showBreadcrumbs": false
+		},
+		"variants": {
+			"layout": "compact"
+		}
+	},
+	"compact-long-words": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Testamentsvollstreckung",
+			"lead": "Nachlassverbindlichkeiten und Erbschaftsteuererklärung"
+		},
+		"variants": {
+			"layout": "compact",
+			"tone": "inverse"
+		}
+	},
+	"linen": {
 		"props": {
 			"eyebrow": "Fees",
 			"heading": "How we are paid",
@@ -28,6 +50,219 @@
 		},
 		"variants": {
 			"tone": "inverse"
+		}
+	},
+	"routes": {
+		"props": {
+			"heading": "Where would you like to begin?",
+			"routes": [
+				{
+					"id": "r1",
+					"label": "The first week",
+					"text": "What needs doing now",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "The months after",
+					"text": "How an estate is settled",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		}
+	},
+	"picture-photo": {
+		"props": {
+			"image": {
+				"assetId": "@media:two-chairs",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "photo",
+			"tone": "inverse"
+		}
+	},
+	"picture-photo-end": {
+		"props": {
+			"image": {
+				"assetId": "@media:kitchen-table",
+				"alt": ""
+			},
+			"routes": [
+				{
+					"id": "r1",
+					"label": "The first week",
+					"text": "What needs doing now",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "The months after",
+					"text": "How an estate is settled",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "photo-end",
+			"tone": "muted"
+		}
+	},
+	"picture-band": {
+		"props": {
+			"image": {
+				"assetId": "@media:quarterly-letter",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "band",
+			"tone": "inverse"
+		}
+	},
+	"picture-split": {
+		"props": {
+			"image": {
+				"assetId": "@media:records-room",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "default"
+		}
+	},
+	"picture-split-start": {
+		"props": {
+			"image": {
+				"assetId": "@media:family-porch",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "split-start",
+			"tone": "muted"
+		}
+	},
+	"picture-panorama": {
+		"props": {
+			"image": {
+				"assetId": "@media:valley-oak",
+				"alt": ""
+			},
+			"routes": [
+				{
+					"id": "r1",
+					"label": "The first week",
+					"text": "What needs doing now",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "The months after",
+					"text": "How an estate is settled",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "panorama",
+			"tone": "default"
+		}
+	},
+	"split-wide-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:records-room",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "default"
+		},
+		"overrides": {
+			"splitRow": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"split-wide-copy": {
+		"props": {
+			"image": {
+				"assetId": "@media:records-room",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "default"
+		},
+		"overrides": {
+			"splitRow": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"split-start-wide-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:family-porch",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "split-start",
+			"tone": "muted"
+		},
+		"overrides": {
+			"splitRow": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"split-start-wide-copy": {
+		"props": {
+			"image": {
+				"assetId": "@media:family-porch",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "split-start",
+			"tone": "muted"
+		},
+		"overrides": {
+			"splitRow": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
 		}
 	}
 }

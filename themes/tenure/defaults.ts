@@ -35,8 +35,8 @@ export function table(columns: Column[], rows: Row[]) {
 
 /**
  * A worked example of the fees in pricing.plans' own defaults, for one client from the first meeting to the second year:
- * each stage's fee, then what they pay in all, so the arithmetic can be followed. Every amount is a bracketed
- * placeholder until the firm writes its own; the example never contradicts the schedule (a free first conversation
+ * each stage's fee, then what they pay in all, so the arithmetic can be followed. Every amount is an
+ * example until the firm writes its own; the example never contradicts the schedule (a free first conversation
  * stays free here).
  */
 export const feeTable = () =>
@@ -44,11 +44,11 @@ export const feeTable = () =>
     [{ label: 'Stage' }, { label: 'When it is paid' }, { label: 'Fee', align: 'end' }],
     [
       ['First conversation', 'Before anything is agreed', 'No charge'],
-      ['Financial plan', 'Once, when the plan is delivered', '[amount]'],
-      ['Ongoing advice', 'Each year: [percentage] of [amount] we look after, at least [amount]', '[amount]'],
+      ['Financial plan', 'Once, when the plan is delivered', '£1,800'],
+      ['Ongoing advice', 'Each year, while you want it', '£1,200'],
       { group: 'In all' },
-      ['The first year', 'The plan and a year of advice', '[amount]'],
-      ['Each year after', 'Ongoing advice alone', '[amount]']
+      ['The first year', 'The plan and a year of advice', '£3,000'],
+      ['Each year after', 'Ongoing advice alone', '£1,200']
     ]
   );
 

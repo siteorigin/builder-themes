@@ -31,8 +31,8 @@ export const TENURE_EXAMPLES: AiExample[] = [
   {
     id: 'hero-split-architect',
     componentId: 'hero.split',
-    keywords: ['hero', 'architect', 'architecture', 'studio', 'practice', 'photograph', 'sand'],
-    description: 'Opening for a small architecture practice: a photograph of a finished room with a sand plaque at the end',
+    keywords: ['hero', 'architect', 'architecture', 'studio', 'practice', 'photograph', 'linen'],
+    description: 'Opening for a small architecture practice: a photograph of a finished room with a linen plaque at the end',
     variants: { tone: 'muted', layout: 'plaque-end' },
     props: {
       eyebrow: 'Architects',
@@ -106,7 +106,7 @@ export const TENURE_EXAMPLES: AiExample[] = [
     variants: { tone: 'muted' },
     props: {
       label: 'Investment risk',
-      text: 'The value of investments can fall as well as rise, and you may get back less than you invest. [Replace with the wording your regulator requires.]',
+      text: 'The value of investments can fall as well as rise, and you may get back less than you invest.',
       linkLabel: '',
       link: ''
     }
@@ -115,13 +115,13 @@ export const TENURE_EXAMPLES: AiExample[] = [
     id: 'block-registration-insurer',
     componentId: 'block.registration',
     keywords: ['registration', 'regulated', 'authorised', 'licence', 'register', 'number', 'broker', 'verify'],
-    description: 'An insurance broker’s registration, with a link to check it, every detail a placeholder',
+    description: 'An insurance broker’s registration, with a link to check it, every detail an example to replace',
     props: {
       label: 'Regulatory information',
-      statement: '[Firm legal name] is authorised and regulated by [regulator] for insurance distribution.',
+      statement: 'Example: the firm’s legal name, and the regulator that authorises it to arrange insurance.',
       details: [
-        { label: 'Register', value: '[Name of the public register]' },
-        { label: 'Firm reference number', value: '[number]' }
+        { label: 'Register', value: 'Example: your regulator’s public register' },
+        { label: 'Firm reference number', value: 'Example: 000000' }
       ],
       links: [{ label: 'Check the public register', link: '' }]
     }

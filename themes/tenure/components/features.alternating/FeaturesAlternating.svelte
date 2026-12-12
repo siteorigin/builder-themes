@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Numbered rows, each hung from an ink rule: a serif numeral and the row's eyebrow on the rule, the title, a few
-	 * sentences and a link on one side, and the picture on the other, mounted in a sand mat inside a hairline with its
+	 * sentences and a link on one side, and the picture on the other, mounted in a linen mat inside a hairline with its
 	 * corners square, the way a print is framed. Rows alternate their picture's side as each one asks; on phones the
 	 * picture follows the words. The shape option sets every picture's proportions.
 	 */
@@ -57,7 +57,7 @@
 					{@const pictureFirst = item.side === 'start'}
 					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
 						{#if pictureFirst}
-							<div class="alternating__mount"><SoImage image={item.image} sizes="(min-width: 768px) 55vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} /></div>
+							<div class={['alternating__mount', so_o?.mount]}><SoImage image={item.image} sizes="(min-width: 768px) 55vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} /></div>
 						{/if}
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
 							<p class="alternating__row-eyebrow">
@@ -71,7 +71,7 @@
 							{/if}
 						</div>
 						{#if !pictureFirst}
-							<div class="alternating__mount"><SoImage image={item.image} sizes="(min-width: 768px) 55vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} /></div>
+							<div class={['alternating__mount', so_o?.mount]}><SoImage image={item.image} sizes="(min-width: 768px) 55vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} /></div>
 						{/if}
 					</li>
 				{/each}
@@ -211,7 +211,7 @@
 		margin-block-start: var(--so-space-lg);
 	}
 
-	/* The mount: a sand mat inside a hairline, the picture square-cornered within it. */
+	/* The mount: a linen mat inside a hairline, the picture square-cornered within it. */
 	.alternating__mount {
 		min-width: 0;
 		padding: var(--so-space-md);

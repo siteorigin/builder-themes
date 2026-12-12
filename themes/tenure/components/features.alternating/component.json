@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Alternating features",
-	"description": "Numbered rows hung from ink rules: a serif numeral, a title, a few sentences and a link on one side, and a picture mounted in a sand mat on the other, alternating sides row to row.",
+	"description": "Numbered rows hung from ink rules: a serif numeral, a title, a few sentences and a link on one side, and a picture mounted in a linen mat on the other, alternating sides row to row.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -394,7 +394,8 @@
 			"nodeId": "row",
 			"label": "Row",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"paddingBlock"
 			],
 			"list": "items"
 		},
@@ -405,6 +406,14 @@
 				"maxWidth"
 			],
 			"list": "items"
+		},
+		"mount": {
+			"nodeId": "mount",
+			"label": "Picture mount",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
 		},
 		"rowTitle": {
 			"nodeId": "rowTitle",
@@ -446,7 +455,7 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"

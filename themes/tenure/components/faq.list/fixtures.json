@@ -305,7 +305,7 @@
 			"items": []
 		}
 	},
-	"sand": {
+	"linen": {
 		"props": {},
 		"variants": {
 			"tone": "muted"
@@ -316,6 +316,12 @@
 					"var:headingShare": 5
 				}
 			}
+		}
+	},
+	"open": {
+		"props": {},
+		"variants": {
+			"layout": "open"
 		}
 	}
 }

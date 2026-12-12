@@ -17,7 +17,7 @@
 		headingLevel = 'h2',
 		lead = 'Sample quotes: replace them with your clients’ own words, used with their permission.',
 		items,
-		disclosure = 'Client views are their own and are not a guide to the advice you will receive. [Replace with your required wording.]',
+		disclosure = 'Client views are their own and are not a guide to the advice you will receive.',
 		variant_tone = 'muted',
 		so_text,
 		so_oi,
@@ -43,7 +43,7 @@
 			</div>
 		{/if}
 		{#if has(items) || has(disclosure)}
-			<div class="testimonials__set">
+			<div class={['testimonials__set', so_o?.set]}>
 				{#if has(items)}
 					<ul class={['testimonials__grid', anyFeatured && 'testimonials__grid--featured', so_o?.grid]}>
 						{#each items as item (item.id)}
@@ -55,7 +55,7 @@
 									item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
 								]}
 							>
-								<figure class="testimonials__figure">
+								<figure class={['testimonials__figure', so_o?.figure]}>
 									<blockquote class="testimonials__blockquote">
 										<p
 											data-so-text={so_text?.('items.quote', item.id)}
@@ -67,7 +67,7 @@
 										>{item.quote}</p>
 									</blockquote>
 									{#if has(item.name) || has(item.role) || has(item.source) || has(item.portrait)}
-										<figcaption class="testimonials__by">
+										<figcaption class={['testimonials__by', so_o?.attribution]}>
 											{#if has(item.portrait)}<SoImage image={item.portrait} sizes="48px" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
 											<span class="testimonials__who">
 												{#if has(item.name)}<span data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</span>{/if}
@@ -216,7 +216,7 @@
 	:where(.testimonials__by) :global(.testimonials__portrait) {
 		flex: none;
 		width: 3rem;
-		height: 3rem;
+		height: auto;
 		object-fit: cover;
 		object-position: 50% 20%;
 		border-radius: var(--so-radius-pill);

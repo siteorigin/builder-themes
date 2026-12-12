@@ -135,6 +135,15 @@
 					},
 					"description": "Where the names lead: the adviser's profile, or the people page filtered to this area. Left empty, they go where the section's Advised by link goes, or stay plain names without one."
 				},
+				"portrait": {
+					"type": "image",
+					"label": "Adviser’s portrait",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "A small portrait beside the adviser’s name, in the ledger layout. Leave it empty for the name alone."
+				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
@@ -164,6 +173,10 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
 					}
 				},
 				{
@@ -180,6 +193,10 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
 					}
 				},
 				{
@@ -196,6 +213,10 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
 					}
 				},
 				{
@@ -212,6 +233,10 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
 					}
 				},
 				{
@@ -228,6 +253,10 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
 					}
 				},
 				{
@@ -244,6 +273,10 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
 					}
 				}
 			],
@@ -443,7 +476,7 @@
 					"css": "--features-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the pinned heading takes beside the cards in the sticky-split layout, from tablet up; the cards take the rest.",
+					"description": "How many of twelve columns the pinned heading takes beside the rows in the Heading pinned beside the rows layout, from tablet up; the rows take the rest.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
@@ -523,7 +556,8 @@
 			"label": "Service title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
 		},
@@ -552,6 +586,14 @@
 				"background",
 				"width",
 				"height"
+			]
+		},
+		"adviserPortrait": {
+			"nodeId": "adviserPortrait",
+			"label": "Adviser portrait",
+			"styleControls": [
+				"aspectRatio",
+				"width"
 			]
 		}
 	},
@@ -583,6 +625,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
 		},
@@ -601,8 +646,11 @@
 					"label": "Four columns"
 				},
 				"sticky-split": {
-					"label": "Heading pinned beside cards",
+					"label": "Heading pinned beside the rows",
 					"fullListingOnly": true
+				},
+				"ledger": {
+					"label": "Ledger, one to a row"
 				}
 			}
 		}

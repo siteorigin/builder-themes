@@ -1,0 +1,90 @@
+{
+	"long-words": {
+		"props": {
+			"heading": "Nachlassverbindlichkeiten",
+			"items": [
+				{
+					"id": "a",
+					"title": "Testamentsvollstreckungszeugnis",
+					"description": "Erbschaftsteuererklärung und Kontoauszüge, soweit vorhanden."
+				},
+				{
+					"id": "b",
+					"title": "An item whose name is a whole sentence about where the original will might be kept",
+					"description": ""
+				}
+			],
+			"note": "Ask us for anything that cannot be found."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"printLabel": ""
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"narrow-names": {
+		"props": {
+			"heading": "Nachlassverbindlichkeiten",
+			"items": [
+				{
+					"id": "a",
+					"title": "Testamentsvollstreckungszeugnis",
+					"description": "Erbschaftsteuererklärung und Kontoauszüge, soweit vorhanden."
+				},
+				{
+					"id": "b",
+					"title": "An item whose name is a whole sentence about where the original will might be kept",
+					"description": ""
+				}
+			],
+			"note": "Ask us for anything that cannot be found."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:titleShare": 6
+				}
+			}
+		}
+	},
+	"wide-names": {
+		"props": {
+			"heading": "Nachlassverbindlichkeiten",
+			"items": [
+				{
+					"id": "a",
+					"title": "Testamentsvollstreckungszeugnis",
+					"description": "Erbschaftsteuererklärung und Kontoauszüge, soweit vorhanden."
+				},
+				{
+					"id": "b",
+					"title": "An item whose name is a whole sentence about where the original will might be kept",
+					"description": ""
+				}
+			],
+			"note": "Ask us for anything that cannot be found."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:titleShare": 10
+				}
+			}
+		}
+	}
+}

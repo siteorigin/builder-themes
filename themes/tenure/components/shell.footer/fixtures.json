@@ -402,5 +402,129 @@
 			"legal": [],
 			"social": []
 		}
+	},
+	"narrow-brand": {
+		"props": {
+			"siteName": "A much longer site name that runs over two lines on a phone",
+			"tagline": "A longer passage that runs to three or four sentences, to show how the footer holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"linksHeading": "A longer column heading that wraps",
+			"contactHeading": "A longer heading for the contact details",
+			"links": [
+				{
+					"id": "l1",
+					"label": "A longer link label that runs past the width of a narrow column",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/one"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Another long link label, to show how two of them stack",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/two"
+					}
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "a-much-longer-address@an-example-domain.example.com",
+					"link": {
+						"type": "email",
+						"target": "a-much-longer-address@an-example-domain.example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "Building name, a longer street address, District, Town, Postcode",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"copyright": "© {year} A much longer site name that runs over two lines on a phone. All rights reserved.",
+			"legal": [
+				{
+					"id": "p1",
+					"label": "A longer policy link label",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"lead": {
+				"base": {
+					"var:brandShare": 4
+				}
+			}
+		}
+	},
+	"wide-brand": {
+		"props": {
+			"siteName": "A much longer site name that runs over two lines on a phone",
+			"tagline": "A longer passage that runs to three or four sentences, to show how the footer holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"linksHeading": "A longer column heading that wraps",
+			"contactHeading": "A longer heading for the contact details",
+			"links": [
+				{
+					"id": "l1",
+					"label": "A longer link label that runs past the width of a narrow column",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/one"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Another long link label, to show how two of them stack",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/two"
+					}
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "a-much-longer-address@an-example-domain.example.com",
+					"link": {
+						"type": "email",
+						"target": "a-much-longer-address@an-example-domain.example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "Building name, a longer street address, District, Town, Postcode",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"copyright": "© {year} A much longer site name that runs over two lines on a phone. All rights reserved.",
+			"legal": [
+				{
+					"id": "p1",
+					"label": "A longer policy link label",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"lead": {
+				"base": {
+					"var:brandShare": 7
+				}
+			}
+		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "An inner page's opening: on paper, close under the header, with the trail from Home, an eyebrow, the page's title large in the serif and a line on what the page covers.",
+	"description": "An inner page's opening, with the trail from Home, an eyebrow, the page's title and a line on what it covers: type on paper, on a deep plaque or as a large statement, or led by a photograph with the words on a panel, beside it or above it. It can also open on a short list of routes.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -87,13 +87,55 @@
 			"label": "Show breadcrumb",
 			"default": true,
 			"description": "Links back up to Home above the eyebrow (Home / Services / Retirement planning), from the pages this one sits under. Nothing shows on Home."
+		},
+		"image": {
+			"type": "image",
+			"label": "Photograph",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "Shown by the picture layouts (on a photograph, across its foot, beside it, above it). A place or a moment that belongs to this page."
+		},
+		"routes": {
+			"type": "list",
+			"label": "Routes",
+			"itemLabel": "Route",
+			"description": "A short ruled list of where to go from here: the parts of a long page, or the two or three things a visitor came to do. Leave empty for none.",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Plan ahead"
+				},
+				"text": {
+					"type": "string",
+					"label": "Detail",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 5,
+			"group": "Actions"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
-		"actionLabel"
+		"actionLabel",
+		"image",
+		"routes.label",
+		"routes.text"
 	],
 	"outline": {
 		"root": {
@@ -159,6 +201,66 @@
 									"when": {
 										"$prop": "actionLabel"
 									}
+								},
+								{
+									"kind": "element",
+									"id": "routes",
+									"tag": "ul",
+									"when": {
+										"$prop": "routes"
+									},
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-routes",
+											"list": "routes",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-route",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-route-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "label"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-route-label",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-route-text",
+															"tag": "p",
+															"text": {
+																"$item": "text"
+															},
+															"when": {
+																"$item": "text"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
 								}
 							]
 						}
@@ -177,6 +279,47 @@
 				"minHeight"
 			]
 		},
+		"splitRow": {
+			"nodeId": "splitRow",
+			"label": "Words and picture",
+			"styleControls": [],
+			"variables": {
+				"copyShare": {
+					"css": "--intro-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the words take beside the picture in the two split layouts, from desktop up; the picture takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
+		},
+		"splitCopy": {
+			"nodeId": "splitCopy",
+			"label": "Words side",
+			"styleControls": []
+		},
+		"splitPicture": {
+			"nodeId": "splitPicture",
+			"label": "Picture side",
+			"styleControls": []
+		},
 		"container": {
 			"nodeId": "container",
 			"label": "Container",
@@ -189,7 +332,17 @@
 			"label": "Copy",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Words",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -222,10 +375,77 @@
 			"nodeId": "action",
 			"label": "Action",
 			"styleControls": [
-				"margin"
+				"margin",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Photograph frame",
+			"styleControls": [],
+			"variables": {
+				"photoInset": {
+					"css": "--intro-photo-inset",
+					"kind": "number",
+					"label": "Picture start (%)",
+					"description": "Where the picture begins in the Band layout, from desktop up, as a percentage of the page’s width from the side the words are on.",
+					"min": 24,
+					"max": 44,
+					"step": 2,
+					"default": 34,
+					"presets": [
+						{
+							"value": 26,
+							"label": "More picture"
+						},
+						{
+							"value": 42,
+							"label": "Less picture"
+						}
+					]
+				}
+			}
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Photograph",
+			"styleControls": [
+				"objectPosition",
+				"parallax"
+			]
+		},
+		"routes": {
+			"nodeId": "routes",
+			"label": "Routes",
+			"styleControls": [
+				"color",
+				"rowGap"
+			]
+		},
+		"route": {
+			"nodeId": "route",
+			"label": "Route",
+			"styleControls": [
+				"paddingBlock"
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "splitRow",
+			"variable": "copyShare",
+			"between": [
+				"splitCopy",
+				"splitPicture"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -236,10 +456,50 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact, title beside supporting text"
+				},
+				"plaque": {
+					"label": "Deep plaque (sets its own colours)"
+				},
+				"statement": {
+					"label": "Large statement"
+				},
+				"photo": {
+					"label": "Panel on a photograph"
+				},
+				"photo-end": {
+					"label": "Panel at the end of a photograph"
+				},
+				"band": {
+					"label": "Words on solid colour, the photograph fading into it"
+				},
+				"split": {
+					"label": "Photograph beside the words"
+				},
+				"split-start": {
+					"label": "Photograph first, words beside it"
+				},
+				"panorama": {
+					"label": "Large statement over a photograph"
 				}
 			}
 		}

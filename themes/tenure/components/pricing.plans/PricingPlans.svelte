@@ -5,7 +5,8 @@
 	 * between rows. From desktop the row reads across in three columns (the service, the fee, what it includes); on
 	 * phones it stacks. The plan with a badge is the recommended one: its badge stands over its name, its fee takes the
 	 * link colour and its action is the primary button. A note under the last hairline says what the fees do not include
-	 * (third-party charges, tax), beside the fees it qualifies.
+	 * (third-party charges, tax), beside the fees it qualifies. Across, the stages stand side by side instead, each led by
+	 * its fee set large, for a few stages that follow one another.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -20,6 +21,7 @@
 		noteLabel = '',
 		note = '',
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -41,7 +43,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]}
+	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, `pricing--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -64,7 +66,7 @@
 						<div class="pricing__service">
 							<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
 							{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
-							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
+							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class={['pricing__description', so_o?.description]}>{@render prose(plan.description)}</p>{/if}
 						</div>
 						<p class="pricing__price-row">
 							{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
@@ -72,7 +74,7 @@
 							{#if has(plan.priceNote)}<span data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</span>{/if}
 						</p>
 						{#if has(plan.features) || has(plan.actionLabel)}
-							<div class="pricing__detail">
+							<div class={['pricing__detail', so_o?.detail]}>
 								{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
 								{#if has(plan.actionLabel)}
 									<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
@@ -109,7 +111,24 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as across the theme. */
+	/* The paper hairline all but vanishes on linen: here it is mixed from the ink, as across the theme. */
+	/* The light sheet: the plaque's two colours exchanged, so a page in a dark look has a bright leaf to read from. The
+	   section's own colours are set again here, and everything drawn in it follows. */
+	:where(.pricing--tone-sheet) {
+		--so-color-background: var(--so-color-on-inverse);
+		--so-color-surface: var(--so-color-on-inverse);
+		--so-color-surface-alt: color-mix(in srgb, var(--so-color-inverse) 8%, var(--so-color-on-inverse));
+		--so-color-text: var(--so-color-inverse);
+		--so-color-muted: color-mix(in srgb, var(--so-color-inverse) 80%, var(--so-color-on-inverse));
+		--so-color-brand: var(--so-color-inverse);
+		--so-color-brand-strong: color-mix(in srgb, var(--so-color-inverse) 86%, var(--so-color-on-inverse));
+		--so-color-on-brand: var(--so-color-on-inverse);
+		--so-color-border: color-mix(in srgb, var(--so-color-inverse) 26%, var(--so-color-on-inverse));
+		--so-color-focus: var(--so-color-inverse);
+		--so-color-error: var(--so-color-inverse);
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
 	:where(.pricing--tone-muted) {
 		--pricing-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
@@ -333,6 +352,37 @@
 		.pricing__detail {
 			grid-column: auto;
 		}
+	}
 
+	/* Across: one column to a stage from tablet up, the fee first and large, every part on one line with its neighbours'. */
+	.pricing__price-row:where(.pricing--layout-across .pricing__price-row) {
+		order: -1;
+	}
+	.pricing__price:where(.pricing--layout-across .pricing__price) {
+		font-size: calc(var(--so-text-h2-size) * 1.1);
+		line-height: 1.1;
+	}
+	.pricing__fee:where(.pricing--layout-across .pricing__fee) {
+		flex-basis: 100%;
+	}
+	@media (min-width: 768px) {
+		.pricing__plans:where(.pricing--layout-across .pricing__plans) {
+			grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+			column-gap: var(--so-space-xl);
+		}
+		.pricing__plan:where(.pricing--layout-across .pricing__plan) {
+			grid-row: span 3;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: subgrid;
+			row-gap: var(--so-space-lg);
+			border-block-start: 0;
+		}
+		.pricing__detail:where(.pricing--layout-across .pricing__detail) {
+			grid-column: auto;
+		}
+		/* A word before one fee keeps the fees beside it on its line. */
+		.pricing__price-row:where(.pricing--layout-across .pricing__plans:has(.pricing__prefix) .pricing__price-row:not(:has(.pricing__prefix))) {
+			padding-block-start: calc(var(--so-text-small-size) * var(--so-text-small-line-height));
+		}
 	}
 </style>

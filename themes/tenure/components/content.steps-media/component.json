@@ -314,7 +314,9 @@
 			"styleControls": [
 				"background",
 				"border",
-				"radius"
+				"radius",
+				"paddingBlock",
+				"paddingInline"
 			],
 			"list": "steps"
 		},
@@ -331,14 +333,18 @@
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "steps"
 		},
 		"stage": {
 			"nodeId": "stage",
 			"label": "Mount",
-			"styleControls": []
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
 		},
 		"picture": {
 			"nodeId": "picture",
@@ -374,7 +380,7 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"

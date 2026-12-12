@@ -86,7 +86,8 @@
 						</svelte:element>
 						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
 						{#if has(item.advisers)}
-							<p class="features__advisers">
+							<p class={['features__advisers', variant_layout === 'ledger' && has(item.portrait) && 'features__advisers--portrait']}>
+								{#if variant_layout === 'ledger' && has(item.portrait)}<SoImage image={item.portrait} sizes="72px" class={['features__portrait', so_o?.adviserPortrait]} />{/if}
 								{#if has(advisedByLabel)}<span data-so-text={so_text?.('advisedByLabel')} class="features__advisers-label">{advisedByLabel}</span>{/if}
 								{#if advisersTo(item)}
 									<SoLink data-so-text={so_text?.('items.advisers', item.id)} link={advisersTo(item)} appearance="plain" class="features__advisers-names features__advisers-link">{item.advisers}</SoLink>
@@ -125,7 +126,24 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as the figures strip's is. */
+	/* The paper hairline all but vanishes on linen: here it is mixed from the ink, as the figures strip's is. */
+	/* The light sheet: the plaque's two colours exchanged, so a page in a dark look has a bright leaf to read from. The
+	   section's own colours are set again here, and everything drawn in it follows. */
+	:where(.features--tone-sheet) {
+		--so-color-background: var(--so-color-on-inverse);
+		--so-color-surface: var(--so-color-on-inverse);
+		--so-color-surface-alt: color-mix(in srgb, var(--so-color-inverse) 8%, var(--so-color-on-inverse));
+		--so-color-text: var(--so-color-inverse);
+		--so-color-muted: color-mix(in srgb, var(--so-color-inverse) 80%, var(--so-color-on-inverse));
+		--so-color-brand: var(--so-color-inverse);
+		--so-color-brand-strong: color-mix(in srgb, var(--so-color-inverse) 86%, var(--so-color-on-inverse));
+		--so-color-on-brand: var(--so-color-on-inverse);
+		--so-color-border: color-mix(in srgb, var(--so-color-inverse) 26%, var(--so-color-on-inverse));
+		--so-color-focus: var(--so-color-inverse);
+		--so-color-error: var(--so-color-inverse);
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
 	:where(.features--tone-muted) {
 		--features-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
@@ -150,7 +168,7 @@
 	}
 
 	.features__intro {
-		max-width: 44rem;
+		max-width: 48rem;
 	}
 	.features__eyebrow {
 		color: var(--features-mark);
@@ -423,6 +441,110 @@
 		:where(.features:not(.features--layout-sticky-split)) .features__grid:where(.features__grid--one) {
 			grid-template-columns: minmax(0, 1fr);
 			max-width: 32rem;
+		}
+	}
+
+	/* Wide screens: the heading leads from the start edge and the paragraph answers it from the end, level with its first line. */
+	@media (min-width: 1024px) {
+		.features__intro:where(:has(.features__heading):has(.features__lead):not(.features--layout-sticky-split .features__intro)) {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+			max-width: none;
+		}
+		.features__eyebrow:where(.features__intro:has(.features__heading):has(.features__lead):not(.features--layout-sticky-split .features__intro) .features__eyebrow) {
+			grid-column: 1 / -1;
+		}
+		.features__lead:where(.features__intro:has(.features__heading):not(.features--layout-sticky-split .features__intro) .features__lead) {
+			margin-block-start: 0.5em;
+		}
+	}
+	/* The ledger: one service to a row the width of the page, its title at a reading distance, then the sentence, then
+	   who advises on it, each in a column of its own. */
+	@media (min-width: 768px) {
+		.features__grid:where(.features--layout-ledger .features__grid) {
+			grid-template-columns: minmax(0, 1fr);
+			max-width: none;
+		}
+		.features__card:where(.features--layout-ledger .features__card) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: baseline;
+		}
+		.features__title:where(.features--layout-ledger .features__title) {
+			font-size: calc(var(--so-text-h2-size) * 0.72);
+			line-height: var(--so-text-h2-line-height);
+		}
+		.features__text:where(.features--layout-ledger .features__text) {
+			margin-block-start: 0;
+		}
+		.features__advisers:where(.features--layout-ledger .features__advisers) {
+			grid-column: 2;
+		}
+		:where(.features--layout-ledger .features__card) :global(.features__image) {
+			grid-column: 1 / -1;
+		}
+		:where(.features--layout-ledger .features__card) :global(.features__link) {
+			grid-column: 2;
+			justify-self: start;
+		}
+	}
+	@media (min-width: 1024px) {
+		.features__card:where(.features--layout-ledger .features__card:has(.features__advisers)) {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+		}
+		.features__advisers:where(.features--layout-ledger .features__advisers) {
+			grid-column: 3;
+			flex-direction: column;
+			margin-block-start: 0;
+		}
+	}
+	/* The person is a reason to choose the service, so a ledger sets the name in the display face. */
+	:where(.features--layout-ledger .features__advisers) :global(.features__advisers-names) {
+		font-family: var(--so-font-display);
+		font-size: calc(var(--so-text-h3-size) * 0.8);
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1.25;
+	}
+	/* With a portrait the adviser stands in the row as a person: a small plate beside the label and the name. */
+	.features__advisers:where(.features__advisers--portrait) {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-rows: 1fr auto auto 1fr;
+		column-gap: var(--so-space-md);
+		row-gap: 0;
+	}
+	:where(.features__advisers--portrait) :global(.features__portrait) {
+		grid-row: 1 / -1;
+		width: 3.25rem;
+		height: auto;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		object-position: 50% 20%;
+	}
+	.features__advisers-label:where(.features__advisers--portrait .features__advisers-label) {
+		grid-column: 2;
+		grid-row: 2;
+	}
+	:where(.features__advisers--portrait) :global(.features__advisers-names) {
+		grid-column: 2;
+		grid-row: 3;
+	}
+	@media (min-width: 1024px) {
+		.features__advisers:where(.features--layout-ledger .features__advisers--portrait) {
+			display: grid;
+			grid-template-columns: auto minmax(0, 1fr);
+			align-self: center;
+		}
+		:where(.features--layout-ledger .features__advisers--portrait) :global(.features__portrait) {
+			width: 4.5rem;
+		}
+		.features__card:where(.features--layout-ledger .features__card:has(.features__advisers--portrait)) {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);
+			align-items: center;
+			padding-block: var(--so-space-lg);
 		}
 	}
 </style>

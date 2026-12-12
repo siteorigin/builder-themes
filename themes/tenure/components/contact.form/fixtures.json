@@ -384,7 +384,7 @@
 			]
 		}
 	},
-	"sand-with-notice": {
+	"linen-with-notice": {
 		"props": {
 			"eyebrow": "Contact",
 			"privacyNotice": [
@@ -425,6 +425,84 @@
 		}
 	},
 	"wide-intro": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			}
+		}
+	},
+	"panel-narrow": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"image": {
+				"assetId": "@media:records-room",
+				"alt": ""
+			},
+			"contacts": [
+				{
+					"id": "phone",
+					"label": "Telephone",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "email",
+					"label": "Email",
+					"value": "office@harrowlane.example",
+					"link": {
+						"type": "email",
+						"target": "office@harrowlane.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "plaque"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 4
+				}
+			}
+		}
+	},
+	"panel-end-wide": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"image": {
+				"assetId": "@media:records-room",
+				"alt": ""
+			},
+			"contacts": [
+				{
+					"id": "phone",
+					"label": "Telephone",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "email",
+					"label": "Email",
+					"value": "office@harrowlane.example",
+					"link": {
+						"type": "email",
+						"target": "office@harrowlane.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "plaque-end"
+		},
 		"overrides": {
 			"container": {
 				"base": {

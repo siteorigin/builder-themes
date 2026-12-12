@@ -2,7 +2,7 @@
 	/**
 	 * Figure: a description list whose term says what is counted and whose description is the figure with its unit,
 	 * shown figure first: a serif figure on a hairline, the label under it, then a small footnote on where the figure
-	 * comes from. On paper it is set apart by the rule alone; sand and deep give it a ground of its own. A block: it
+	 * comes from. On paper it is set apart by the rule alone; linen and deep give it a ground of its own. A block: it
 	 * goes inside a column, a grid cell or a component's slot.
 	 */
 	import { has } from '../runtime/util.js';

@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Gallery: pictures mounted like prints, each on a sand mat (paper on the sand ground) with 2px corners and its
+	 * Gallery: pictures mounted like prints, each on a linen mat (paper on the linen ground) with 2px corners and its
 	 * caption in small Inter inside the mat, under the picture, in an even grid of three (two on tablets, one on
 	 * phones). A picture that opens full size or follows a link deepens its mat under the pointer.
 	 *

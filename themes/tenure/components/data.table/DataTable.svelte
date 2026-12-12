@@ -15,6 +15,13 @@
 	 * column is aligned to the end (an amount), its value stands at the end of the title's line, as on a printed bill. Only one of the
 	 * two is shown at a time, so a screen reader meets the table once.
 	 *
+	 * A charge made in parts can be drawn as steps: each part a band across the page, as long as its amount is beside the
+	 * largest, with its rate very large; the totals follow under them.
+	 *
+	 * A comparison of two (a name and two columns) can be drawn as two facing sheets, a pale one and a taller deep one,
+	 * the same point answered on each, the first answer in display type since it is the one that decides. The sheets
+	 * stay side by side on a phone, with each point's name over its pair.
+	 *
 	 * A short table (a worked example of a fee, a few rows and an amount) can keep to the reading width, so each amount
 	 * sits a glance from its row's name rather than across the page. A group heading ("In all") stands over the rows
 	 * after it on an ink rule, like the column headings, so a bill's totals read apart from its lines. With no caption,
@@ -49,6 +56,10 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const asRows = $derived(variant_narrow === 'rows');
+	/** A word or two, which the facing sheets can set very large. */
+	const isShort = (cell) => Array.isArray(cell) && cell.map((part) => part?.text ?? '').join('').trim().length <= 10;
+	/** Two facing sheets: only for a comparison of two, so a table of any other shape stays a table. */
+	const facing = $derived(variant_measure === 'facing' && columns.length === 3 && rowList.length > 0 && !rowList.some((row) => row?.groupColumnId));
 	/** The table's name for a screen reader: its caption, else the section's heading (then not shown twice). */
 	const captionFromHeading = $derived(!has(caption) && has(heading));
 
@@ -64,6 +75,16 @@
 	/** The level column's place, counted from one; levels are drawn in the first eight columns. */
 	const levelAt = $derived(has(levelColumn) && steps.length ? columns.findIndex((column) => fold(column?.label) === fold(levelColumn)) + 1 : 0);
 	const words = (cell) => (Array.isArray(cell) ? cell.map((span) => (typeof span?.text === 'string' ? span.text : '')).join('') : typeof cell === 'string' || typeof cell === 'number' ? String(cell) : '');
+	/** The steps: only where the last column holds amounts. */
+	const stepped = $derived(variant_measure === 'steps' && amountColumn !== null && rowList.length > 0);
+	/** An amount's number, whichever of "," and "." its thousands are parted by; 0 for one written in words. */
+	const numberOf = (cell) => {
+		const found = words(cell).match(/\d[\d.,\s]*/)?.[0].replace(/\s/g, '').replace(/[.,]$/, '') ?? '';
+		return Number(found.replace(/[.,](?=\d{3}(\D|$))/g, '').replace(',', '.')) || 0;
+	};
+	/** A part's length beside the longest part; every part is full length when any amount is written in words. */
+	const parts = $derived(stepped ? segments.slice(0, totalsFrom >= 0 ? -1 : undefined).flatMap((run) => run.rows.map(({ row }) => numberOf(row.cells?.[amountColumn.id]))) : []);
+	const shareOf = (row) => (parts.every((amount) => amount > 0) ? numberOf(row.cells?.[amountColumn.id]) / Math.max(...parts) : 1);
 	/** A cell's spans, for the phone's rows: a plain string or number reads as its words. */
 	const spansOf = (cell) => (Array.isArray(cell) ? cell : typeof cell === 'string' || typeof cell === 'number' ? [{ text: String(cell) }] : []);
 	const labelOf = (column) => (typeof column?.label === 'string' ? column.label : words(column?.label));
@@ -145,7 +166,7 @@
 		'so-section',
 		`data-table--tone-${variant_tone}`,
 		`data-table--narrow-${asRows && columns.length && rowList.length ? 'rows' : 'scroll'}`,
-		`data-table--measure-${variant_measure}`,
+		`data-table--measure-${(variant_measure === 'facing' && !facing) || (variant_measure === 'steps' && !stepped) ? 'full' : variant_measure}`,
 		captionFromHeading && 'data-table--caption-from-heading',
 		totalsFrom >= 0 && 'data-table--totals',
 		levelAt > 0 && levelAt <= 8 && `data-table--level-${levelAt}`,
@@ -167,7 +188,7 @@
 			</div>
 		{/if}
 		<div class="data-table__body">
-			<div class="data-table__table">
+			{#if !facing && !stepped}<div class="data-table__table">
 				<SoTable
 					table={shown}
 					caption={captionFromHeading ? heading.trim() : caption}
@@ -178,8 +199,54 @@
 					rowHeadClass={so_o?.rowHead}
 					cellClass={so_o?.cell}
 				/>
-			</div>
-			{#if asRows && columns.length && rowList.length}
+			</div>{/if}
+			{#if facing}
+				<div class="data-table__facing">
+					{#if has(caption)}<p class="data-table__rows-caption">{caption}</p>{/if}
+					<!-- The sheets' titles: each value's own term says the same to a screen reader, so they are drawn only. -->
+					<div class="data-table__sides" aria-hidden="true">
+						<p class="data-table__side">{labelOf(columns[1])}</p>
+						<p class="data-table__side data-table__side--deep">{labelOf(columns[2])}</p>
+					</div>
+					<ul class="data-table__matches" role="list">
+						{#each rowList as row (row.id)}
+							<li class="data-table__match">
+								<p class="data-table__match-name">{@render spans(row.cells?.[columns[0].id])}</p>
+								<dl class="data-table__match-pair">
+									{#each columns.slice(1) as column, c (column.id)}
+										<div class={['data-table__answer', c === 1 && 'data-table__answer--deep', c === 1 && isShort(row.cells?.[column.id]) && 'data-table__answer--short']}>
+											<dt class="so-visually-hidden">{labelOf(column)}</dt>
+											<dd class="data-table__answer-words">{@render spans(row.cells?.[column.id])}</dd>
+										</div>
+									{/each}
+								</dl>
+							</li>
+						{/each}
+					</ul>
+				</div>
+			{:else if stepped}
+				<div class="data-table__bands">
+					{#if has(caption)}<p class="data-table__rows-caption">{caption}</p>{/if}
+					{#each segments as segment, s (segment.key)}
+						{#if segment.rows.length}
+							{@const sums = totalsFrom >= 0 && s === segments.length - 1}
+							{#if segment.head !== null}<p class={sums ? 'so-visually-hidden' : 'data-table__band-head'}>{segment.head}</p>{/if}
+							<ul class={sums ? 'data-table__sums' : 'data-table__steps'} role="list" aria-label={segment.head ?? undefined}>
+								{#each segment.rows as { row } (row.id)}
+									<li class={sums ? 'data-table__sum' : 'data-table__step'} style:--step-share={sums ? undefined : shareOf(row)}>
+										<p class="data-table__step-title">{@render spans(row.cells?.[columns[0].id])}</p>
+										{#each pairColumns as column (column.id)}
+											{@const cell = row.cells?.[column.id]}
+											{#if words(cell).trim()}<p class={['data-table__step-detail', !sums && words(cell).trim().length < 8 && 'data-table__step-detail--figure']}><span class="so-visually-hidden">{labelOf(column)}: </span>{@render spans(cell)}</p>{/if}
+										{/each}
+										<p class="data-table__step-amount"><span class="so-visually-hidden">{labelOf(amountColumn)}: </span>{@render spans(row.cells?.[amountColumn.id])}</p>
+									</li>
+								{/each}
+							</ul>
+						{/if}
+					{/each}
+				</div>
+			{:else if asRows && columns.length && rowList.length}
 				<div class="data-table__rows">
 					{#if has(caption)}<p class="data-table__rows-caption">{caption}</p>{/if}
 					<ul class="data-table__entries" role="list">
@@ -223,7 +290,24 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as across the theme. */
+	/* The paper hairline all but vanishes on linen: here it is mixed from the ink, as across the theme. */
+	/* The light sheet: the plaque's two colours exchanged, so a page in a dark look has a bright leaf to read from. The
+	   section's own colours are set again here, and everything drawn in it follows. */
+	:where(.data-table--tone-sheet) {
+		--so-color-background: var(--so-color-on-inverse);
+		--so-color-surface: var(--so-color-on-inverse);
+		--so-color-surface-alt: color-mix(in srgb, var(--so-color-inverse) 8%, var(--so-color-on-inverse));
+		--so-color-text: var(--so-color-inverse);
+		--so-color-muted: color-mix(in srgb, var(--so-color-inverse) 80%, var(--so-color-on-inverse));
+		--so-color-brand: var(--so-color-inverse);
+		--so-color-brand-strong: color-mix(in srgb, var(--so-color-inverse) 86%, var(--so-color-on-inverse));
+		--so-color-on-brand: var(--so-color-on-inverse);
+		--so-color-border: color-mix(in srgb, var(--so-color-inverse) 26%, var(--so-color-on-inverse));
+		--so-color-focus: var(--so-color-inverse);
+		--so-color-error: var(--so-color-inverse);
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
 	:where(.data-table--tone-muted) {
 		--data-table-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
@@ -376,6 +460,20 @@
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 
+	/* From tablets up the column of names keeps room for a short name on one line, and a long one on two. */
+	@media (min-width: 768px) {
+		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
+		:where(.data-table__body) :global(.so-table__scroll th.so-table__row-head) {
+			min-inline-size: 11.5rem;
+		}
+	}
+	@media (min-width: 1024px) {
+		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
+		:where(.data-table--measure-full .data-table__body) :global(.so-table__scroll th.so-table__row-head) {
+			min-inline-size: 20rem;
+		}
+	}
+
 	/*
 	 * The level column: the word marked by its step, set back to plain type, with that many filled bars before it (one
 	 * class per column the level can be in, since a selector cannot count from a value).
@@ -439,6 +537,24 @@
 	/* The reading width: a short table keeps each amount a glance from its row's name. */
 	:where(.data-table--measure-reading) .data-table__body {
 		max-width: var(--so-container-reading);
+	}
+	/* Wide screens: what the example shows at the start, the bill itself beside it, so the pair fills the page. */
+	@media (min-width: 1024px) {
+		.data-table__inner:where(.data-table--measure-reading .data-table__inner:has(.data-table__intro)) {
+			display: grid;
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			column-gap: calc(2 * var(--so-grid-gutter));
+			align-items: start;
+		}
+		:where(.data-table--measure-reading .data-table__intro) + .data-table__body {
+			max-width: none;
+		}
+		/* The bill's lines have room to keep their names to a line or two. */
+		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
+		:where(.data-table--measure-reading .data-table__intro + .data-table__body) :global(.so-table__scroll th.so-table__row-head) {
+			min-width: clamp(10.5rem, 28vw - 7.4rem, 15rem);
+			font-size: calc(var(--so-text-h3-size) * 0.8);
+		}
 	}
 
 	/* The table's own box, so the whole of it (the runtime's scrolling region included) can step aside on phones. */
@@ -522,6 +638,7 @@
 	}
 	.data-table__value {
 		margin: 0;
+		text-wrap: pretty;
 	}
 	/* The level, as in the table: the word after that many filled bars. */
 	.data-table__level {
@@ -549,5 +666,289 @@
 			var(--data-table-bar-3) 72% 100%
 		);
 		vertical-align: -0.05em;
+	}
+
+	/* Facing: a pale sheet and a taller deep one, side by side at every width, each point answered on both. */
+	:where(.data-table--measure-facing) {
+		--facing-pale: var(--so-color-surface-alt);
+		--facing-pale-ink: var(--so-color-text);
+		--facing-deep: var(--so-color-brand);
+		--facing-deep-ink: var(--so-color-on-brand);
+		--facing-step: var(--so-space-lg);
+	}
+	:where(.data-table--measure-facing.data-table--tone-muted) {
+		--facing-pale: var(--so-color-background);
+	}
+	:where(.data-table--measure-facing.data-table--tone-inverse) {
+		--facing-pale: color-mix(in srgb, var(--so-color-on-inverse) 12%, var(--so-color-inverse));
+		--facing-pale-ink: var(--so-color-on-inverse);
+		--facing-deep: var(--so-color-on-inverse);
+		--facing-deep-ink: var(--so-color-inverse);
+	}
+	.data-table__facing {
+		display: grid;
+		gap: var(--so-space-md);
+	}
+	.data-table__sides,
+	.data-table__match-pair {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		margin: 0;
+	}
+	.data-table__side {
+		margin-block-start: var(--facing-step);
+		padding: var(--so-space-md);
+		background-color: var(--facing-pale);
+		color: var(--facing-pale-ink);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.data-table__side:where(.data-table__side--deep) {
+		margin-block-start: 0;
+		padding-block-start: calc(var(--so-space-md) + var(--facing-step));
+		background-color: var(--facing-deep);
+		color: var(--facing-deep-ink);
+	}
+	.data-table__match-name {
+		padding-block: var(--so-space-md) var(--so-space-xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.data-table__answer {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: center;
+		min-width: 0;
+		padding: var(--so-space-md);
+		background-color: var(--facing-pale);
+		color: var(--facing-pale-ink);
+	}
+	.data-table__answer:where(.data-table__answer--deep) {
+		background-color: var(--facing-deep);
+		color: var(--facing-deep-ink);
+	}
+	.data-table__answer-words {
+		margin: 0;
+		text-wrap: balance;
+		hyphens: auto;
+		overflow-wrap: anywhere;
+	}
+	/* The answer that decides, in display type. */
+	.data-table__answer-words:where(.data-table__match:first-child .data-table__answer-words) {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-h2-size) * var(--facing-answer, 0.9));
+		font-weight: var(--so-text-display-weight);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	/* A word or two can be very large; a longer answer keeps the pale sheet's size. */
+	.data-table__answer--short {
+		--facing-answer: 1.5;
+	}
+	/* Two sizes of type on one line: each box ends at its letters' foot, so they share a baseline. */
+	.data-table__answer:where(.data-table__match:first-child .data-table__answer) {
+		align-items: end;
+	}
+	:where(.data-table__match:first-child .data-table__answer) > .data-table__answer-words {
+		text-box: trim-end cap alphabetic;
+		padding-block-end: var(--so-space-xs);
+	}
+	@media (min-width: 768px) {
+		.data-table__answer--short {
+			--facing-answer: 1.9;
+		}
+		:where(.data-table--measure-facing) {
+			--facing-step: var(--so-space-2xl);
+			--facing-columns: minmax(0, 4fr) minmax(0, 5fr);
+		}
+		.data-table__facing {
+			gap: 0;
+		}
+		.data-table__sides {
+			grid-template-columns: var(--facing-columns);
+			margin-inline-start: 25%;
+		}
+		.data-table__side {
+			padding: var(--so-space-lg) var(--so-space-xl);
+			font-size: calc(var(--so-text-h3-size) * 1.15);
+		}
+		.data-table__side:where(.data-table__side--deep) {
+			padding-block-start: calc(var(--so-space-lg) + var(--facing-step));
+		}
+		/* From tablets up the rows meet, so the answers make two whole sheets and the names stand beside them. */
+		.data-table__match {
+			display: grid;
+			grid-template-columns: 25% minmax(0, 1fr);
+		}
+		.data-table__match-name {
+			display: grid;
+			align-content: center;
+			padding-block: var(--so-space-md);
+			padding-inline-end: var(--so-space-md);
+			border-block-start: 1px solid var(--data-table-rule);
+			font-size: var(--so-text-body-size);
+		}
+		.data-table__match-pair {
+			grid-template-columns: var(--facing-columns);
+		}
+		.data-table__answer {
+			padding: var(--so-space-md) var(--so-space-xl);
+			background-image: linear-gradient(color-mix(in srgb, currentColor 24%, transparent) 0 100%);
+			background-position: 50% 0;
+			background-size: calc(100% - 2 * var(--so-space-xl)) 1px;
+			background-repeat: no-repeat;
+			font-size: calc(var(--so-text-body-size) * 1.1);
+		}
+		.data-table__answer-words:where(.data-table__match:first-child .data-table__answer-words) {
+			padding-block: var(--so-space-lg);
+			font-size: calc(var(--so-text-display-size) * var(--facing-answer, 0.9));
+		}
+		:where(.data-table__match:last-child) > .data-table__match-name,
+		.data-table__answer:where(.data-table__match:last-child .data-table__answer) {
+			padding-block-end: var(--so-space-xl);
+		}
+		.data-table__answer:where(.data-table__match:last-child .data-table__answer--deep) {
+			margin-block-end: calc(-1 * var(--facing-step));
+			padding-block-end: calc(var(--so-space-xl) + var(--facing-step));
+		}
+		.data-table__facing:where(:not(:only-child)) {
+			margin-block-end: var(--facing-step);
+		}
+	}
+	/* Printed without grounds, and in forced colours, each sheet keeps an edge. */
+	@media (forced-colors: active) {
+		.data-table__side,
+		.data-table__answer {
+			border: 1px solid;
+		}
+	}
+
+	/* Steps: each part a band from the page's starting edge, as long as its amount is beside the largest, so a charge that
+	   falls is seen to fall. The totals follow on the section's own ground. */
+	.data-table:where(.data-table--measure-steps) {
+		--step-ground: var(--so-color-inverse);
+		--step-ink: var(--so-color-on-inverse);
+		--step-mark: var(--so-color-accent);
+		overflow-x: clip;
+	}
+	.data-table:where(.data-table--measure-steps.data-table--tone-inverse) {
+		--step-ground: var(--so-color-on-inverse);
+		--step-ink: var(--so-color-inverse);
+		--step-mark: var(--so-color-inverse);
+	}
+	.data-table__bands {
+		display: grid;
+		gap: var(--so-space-lg);
+	}
+	.data-table__band-head {
+		color: var(--data-table-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.data-table__steps,
+	.data-table__sums {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.data-table__steps {
+		gap: 1px;
+		margin-inline: calc(50% - 50vw);
+	}
+	.data-table__step {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: baseline;
+		gap: 0 var(--so-space-md);
+		width: calc(100% * var(--step-share, 1));
+		min-width: min(13rem, 100%);
+		padding-block: var(--so-space-md);
+		padding-inline: var(--so-container-gutter) var(--so-space-md);
+		background-color: var(--step-ground);
+		color: var(--step-ink);
+	}
+	.data-table__step-title {
+		grid-column: 1 / -1;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	.data-table__step-detail {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-wrap: pretty;
+	}
+	.data-table__step-detail--figure {
+		color: var(--step-mark);
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		font-weight: var(--so-text-display-weight);
+		line-height: 1.1;
+		letter-spacing: var(--so-text-display-tracking);
+		font-variant-numeric: lining-nums;
+	}
+	.data-table__step-amount {
+		grid-column: 2;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		text-align: end;
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	.data-table__sums {
+		gap: var(--so-space-lg);
+	}
+	.data-table__sum {
+		display: grid;
+		align-content: start;
+		gap: var(--so-space-2xs);
+	}
+	.data-table__step-amount:where(.data-table__sum .data-table__step-amount) {
+		grid-column: auto;
+		grid-row: 1;
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		text-align: start;
+	}
+	.data-table__step-title:where(.data-table__sum .data-table__step-title) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+	}
+	@media (min-width: 768px) {
+		.data-table__bands {
+			gap: var(--so-space-xl);
+		}
+		.data-table__step {
+			padding-block: var(--so-space-lg);
+			padding-inline: max(var(--so-container-gutter), calc(50vw - var(--so-container-content) / 2)) var(--so-space-lg);
+		}
+		.data-table__step-detail--figure {
+			font-size: calc(var(--so-text-display-size) * 1.5);
+			line-height: 1;
+		}
+		.data-table__step-amount {
+			font-size: var(--so-text-h2-size);
+		}
+		.data-table__sums {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		.data-table__step-detail:where(.data-table__sum .data-table__step-detail) {
+			max-width: 34em;
+		}
+	}
+	@media (forced-colors: active) {
+		.data-table__step {
+			border: 1px solid;
+		}
 	}
 </style>

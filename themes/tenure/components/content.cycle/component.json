@@ -2,7 +2,7 @@
 	"componentId": "content.cycle",
 	"contractVersion": 1,
 	"name": "Cycle",
-	"description": "Stages that come round again, such as plan, put in place and review: the steps' ledger (a numeral, the title, when it happens, a sentence) closed by a line that says the sequence returns to the start. Use it only for a sequence that repeats; one that ends is the steps.",
+	"description": "Stages that come round again, such as plan, put in place and review: a ruled row for each, led by when it happens in the display face, then its name and a sentence, closed by the words that say the sequence returns.",
 	"category": "content",
 	"tags": [
 		"process",
@@ -83,7 +83,7 @@
 					"type": "string",
 					"label": "When",
 					"default": "",
-					"description": "A short note of when it happens, such as First meeting or Every year. It is drawn under the title; leave it empty when the stage has no set time."
+					"description": "A short note of when it happens, such as First meeting or Every year. It leads the row, before the title; leave it empty when the stage has no set time."
 				},
 				"description": {
 					"type": "string",
@@ -116,14 +116,14 @@
 			"min": 2,
 			"max": 6,
 			"titleField": "title",
-			"description": "Two to six stages, in order. On wide screens they stand side by side (three across for six), so keep each one short.",
+			"description": "Two to six stages, in order. Each is a ruled row of its own.",
 			"sampleDefault": true
 		},
 		"returnLabel": {
 			"type": "string",
 			"label": "Return words",
 			"default": "Then we meet again at the next review",
-			"description": "The words at the foot of the ledger that say the sequence returns to its first stage, drawn with a flat arrow pointing back. Leave empty for a sequence that ends, which is the same ledger with no return.",
+			"description": "The words under the last stage that say the sequence returns to its first. Leave empty for a sequence that ends.",
 			"group": "Text"
 		},
 		"note": {
@@ -211,15 +211,15 @@
 			"nodeId": "stage",
 			"label": "Stage",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
-		"marker": {
-			"nodeId": "marker",
-			"label": "Stage number",
+		"words": {
+			"nodeId": "words",
+			"label": "Stage words",
 			"styleControls": [
-				"color",
-				"fontFamily"
+				"rowGap"
 			]
 		},
 		"stageTiming": {
@@ -243,7 +243,8 @@
 			"label": "Stage description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"returnLabel": {
@@ -251,7 +252,8 @@
 			"label": "Return words",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock"
 			]
 		},
 		"action": {
@@ -283,10 +285,13 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
 		}

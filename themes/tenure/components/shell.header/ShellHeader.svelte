@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Tenure's header: a regulatory bar on the deep ground (the firm's legal and registration wording at the start, its
-	 * phone and email at the end), then an optional notice, then a quiet paper row: the wordmark in the serif leading
+	 * Tenure's header: an information row (where the firm is and when it opens, or the wording its regulator asks for, at
+	 * the start; its phone and email at the end), then an optional notice, then the main row: the practice's name large in the serif, leading
 	 * home, four or five links, an optional quiet client-login link and one outlined action. On phones the bar folds
 	 * into the menu, under its links, so the wording is never lost; the bar and the notice scroll away while the row
 	 * stays at the top.
@@ -43,7 +43,7 @@
 		noticeEndDate: _noticeEndDate = '',
 		surface = 'background',
 		sticky = true,
-		regulatory = '[Firm legal name] is authorised and regulated by [regulator]. Registration number [number].',
+		regulatory = '14 Kestrel Row, Ambridge. Monday to Friday, 9am to 5.30pm',
 		phone = '',
 		email = '',
 		callLabel = 'Call',
@@ -375,7 +375,7 @@
 		</div>
 	{/if}
 	{#if noticeText}
-		<p class="so-header__notice">
+		<p class={['so-header__notice', so_o?.notice]}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
 			{#if noticeLinked}
 				<SoLink data-so-text={so_text?.('noticeLabel')} link={noticeLink} data-siteorigin-event={noticeLink.event} onclick={chose} class="so-header__notice-link">{noticeLabel}</SoLink>
@@ -385,12 +385,12 @@
 	<div class={['so-header__inner', so_o?.container]}>
 		<!-- Without a visible name or a logo's own words, the link is still named for screen readers. -->
 		<a
-			class={['so-header__brand', `so-header__brand--${logoSize}`]}
+			class={['so-header__brand', `so-header__brand--${logoSize}`, name.length > 18 && 'so-header__brand--long']}
 			href={resolve(home())}
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
-			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
+			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
 			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
 		</a>
 		{#if searchRoute}
@@ -411,7 +411,7 @@
 			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
 				<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
 				{#if groups.length}
-					<ul class="so-header__list">
+					<ul class={['so-header__list', so_o?.navList]}>
 						{#each groups as { item, children } (item.id)}
 							{#if children.length}
 								<!-- A link with others under it keeps going to its own page; the button beside it shows and hides them. -->
@@ -504,13 +504,13 @@
 		color: var(--hdr-ink);
 		border-block-end: 1px solid var(--so-color-border);
 	}
-	:where(.so-header--surface-surface) {
+	.so-header:where(.so-header--surface-surface) {
 		--hdr-ground: var(--so-color-surface);
 	}
-	:where(.so-header--surface-subtle) {
+	.so-header:where(.so-header--surface-subtle) {
 		--hdr-ground: var(--so-color-surface-alt);
 	}
-	:where(.so-header--surface-inverse) {
+	.so-header:where(.so-header--surface-inverse) {
 		--hdr-ground: var(--so-color-inverse);
 		--hdr-ink: var(--so-color-on-inverse);
 		--hdr-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
@@ -532,16 +532,12 @@
 		inset-block-start: 0;
 	}
 
-	/* The regulatory bar: the deep ground, small, one line, desktop only (phones carry it in the menu's fold). */
+	/* The information row: the header's own ground and a hairline, small, one line, desktop only (phones carry it in the
+	   menu's fold), so the plaque under it is the first deep thing on the page. */
 	.hdr__bar {
 		display: none;
-		/* What is drawn on the deep bar takes its text colour, as on any dark section: focus rings, and a secondary button's
-		   ink and edge. */
-		--so-surface-ink: var(--so-color-on-inverse);
-		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+		color: var(--hdr-ink);
 		font-family: var(--so-font-body);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -553,17 +549,16 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	/* A long regulatory line that wraps keeps air above and below it. */
+	/* A long line that wraps keeps air above and below it. */
 	.hdr__bar-inner {
-		padding-block: var(--so-space-2xs);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--so-space-xl);
-		min-height: 2.75rem;
+		min-height: 2.5rem;
 	}
 	.hdr__regulatory {
-		color: var(--so-color-on-inverse);
+		color: var(--hdr-quiet);
 	}
 	.hdr__reach {
 		display: flex;
@@ -574,8 +569,8 @@
 	.hdr__reach-link {
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.75rem;
-		color: var(--so-color-on-inverse);
+		min-height: 2.5rem;
+		color: inherit;
 		font-weight: var(--so-text-button-weight);
 	}
 	@media (hover: hover) {
@@ -591,7 +586,7 @@
 	}
 
 	.so-header__notice {
-		/* On sand whatever the bar's ground, so a deep header's light focus ring does not reach it. */
+		/* On linen whatever the bar's ground, so a deep header's light focus ring does not reach it. */
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
@@ -630,27 +625,42 @@
 		display: flex;
 		align-items: center;
 		gap: var(--so-space-md);
-		min-height: 4.5rem;
+		min-height: 4.6875rem;
 		padding-block: var(--so-space-xs);
 	}
 	.so-header__brand {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--so-space-sm);
-		min-width: 0;
+		/* The name gives way long before the links do, and neither is ever broken inside a word. */
+		flex-shrink: 1000000;
+		min-width: min-content;
 		min-height: 2.75rem;
 		margin-inline-end: auto;
+		overflow-wrap: normal;
 		color: inherit;
 		text-decoration: none;
 	}
 	/* A long firm name wraps to a balanced second line; it is the name that gives way, never the actions beside it. */
 	.so-header__name {
 		font-family: var(--so-font-display);
-		font-size: var(--so-text-h3-size);
+		font-size: calc(var(--so-text-h3-size) * 1.2);
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1;
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
+	}
+	/* A long name is set a step smaller, so it holds two lines on a phone and one or two beside the links. */
+	.so-header__name:where(.so-header__brand--long .so-header__name) {
+		font-size: var(--so-text-h4-size, var(--so-text-lead-size));
 		font-weight: var(--so-text-h3-weight);
 		line-height: 1.1;
-		text-wrap: balance;
-			}
+	}
+	@media (min-width: 768px) {
+		.so-header__name:where(.so-header__brand--long .so-header__name) {
+			font-size: calc(var(--so-text-h3-size) * 1.05);
+		}
+	}
 	:where(.so-header__brand) :global(.so-header__logo) {
 		width: auto;
 		height: 2.25rem;
@@ -678,6 +688,13 @@
 		display: flex;
 		align-items: center;
 		gap: var(--so-space-lg);
+		overflow-wrap: normal;
+	}
+	@media (max-width: 1023.98px) {
+		/* In the menu a word longer than the phone still folds. */
+		.so-header__nav {
+			overflow-wrap: break-word;
+		}
 	}
 	.so-header__list {
 		display: flex;
@@ -858,6 +875,24 @@
 		:global(.hdr__login) {
 			padding-inline-start: var(--so-space-lg);
 			border-inline-start: 1px solid var(--so-color-border);
+		}
+	}
+
+	/* A small laptop: the row draws in, so a long name and five links still stand on it without wrapping a link. */
+	@media (min-width: 1024px) and (max-width: 1199.98px) {
+		.so-header__nav {
+			gap: var(--so-space-md);
+		}
+		.so-header__list {
+			gap: 0;
+		}
+		.so-header__name:where(.so-header__brand--long .so-header__name) {
+			font-size: var(--so-text-h4-size, var(--so-text-lead-size));
+		}
+		:where(.so-header__nav) :global(.so-header__cta) {
+			padding-inline: var(--so-space-md);
+	/* The name folds to two lines before the action ever breaks. */
+			white-space: nowrap;
 		}
 	}
 

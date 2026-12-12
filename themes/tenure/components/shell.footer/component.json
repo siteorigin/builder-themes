@@ -54,7 +54,7 @@
 		"disclosure": {
 			"type": "string",
 			"label": "Regulatory disclosure",
-			"default": "[Firm legal name] is authorised and regulated by [regulator]. The value of investments can fall as well as rise, and you may get back less than you invest. [Replace with the wording your regulator requires.]",
+			"default": "Example notice. Your firm’s legal name, its regulator and its registration number go here, in the wording the regulator asks for. The value of investments can fall as well as rise, and you may get back less than you invest.",
 			"multiline": true,
 			"description": "The statement your regulator requires on every page, shown large at the top of the footer. Replace every bracketed part with your own wording; leave empty to hide it."
 		},
@@ -191,7 +191,7 @@
 		"registration": {
 			"type": "string",
 			"label": "Registration line",
-			"default": "Registered in [country], company number [number]. Registered office: [address].",
+			"default": "Example: where the company is registered, its number and its registered office.",
 			"multiline": true,
 			"description": "The company registration details shown under the copyright. Replace every bracketed part; leave empty to hide it."
 		},
@@ -270,7 +270,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"container": {
@@ -280,11 +281,59 @@
 				"maxWidth"
 			]
 		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Brand and disclosure",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"brandShare": {
+					"css": "--footer-brand-share",
+					"kind": "number",
+					"label": "Brand width",
+					"description": "How many of twelve columns the brand takes beside the disclosure, on wide screens; the disclosure takes the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide disclosure"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"brandColumn": {
+			"nodeId": "brandColumn",
+			"label": "Brand side",
+			"styleControls": []
+		},
+		"disclosure": {
+			"nodeId": "disclosure",
+			"label": "Disclosure side",
+			"styleControls": []
+		},
 		"columns": {
 			"nodeId": "columns",
 			"label": "Columns",
 			"styleControls": [
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"linkRow": {
+			"nodeId": "linkRow",
+			"label": "Links in one row",
+			"styleControls": [
+				"columnGap"
 			]
 		},
 		"logo": {
@@ -303,12 +352,34 @@
 				"color"
 			]
 		},
+		"tagline": {
+			"nodeId": "tagline",
+			"label": "Tagline",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"copyright": {
 			"nodeId": "copyright",
 			"label": "Copyright",
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"smallPrint": {
+			"nodeId": "smallPrint",
+			"label": "Small print",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"legal": {
+			"nodeId": "legal",
+			"label": "Legal links",
+			"styleControls": [
+				"columnGap"
 			]
 		},
 		"link": {
@@ -333,6 +404,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Brand and disclosure",
+			"part": "lead",
+			"variable": "brandShare",
+			"between": [
+				"brandColumn",
+				"disclosure"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"slots": {
 		"newsletter": {
 			"label": "Newsletter sign-up",

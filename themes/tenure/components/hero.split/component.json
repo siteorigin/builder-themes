@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Plaque hero",
-	"description": "The opening plaque: a photograph of a place full-bleed, with a solid panel standing on it that carries the eyebrow, heading, supporting text and actions. Up to two more photographs can crossfade slowly behind it, with a pause button. On phones the photograph is a band above the panel; with none, the panel stands alone.",
+	"description": "The opening plaque: a photograph of a place with a solid panel standing on its foot that carries the eyebrow, heading, supporting text, an optional list of routes and the actions. The panel can stand at the start or the end, run the photograph's whole height as a column, or hold everything under a heading set across the page. Up to two more photographs can crossfade slowly behind it, with a pause button. With no photograph, the words stand alone on the panel's ground.",
 	"category": "hero",
 	"tags": [
 		"banner",
@@ -28,7 +28,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Advice for the decades ahead, from people you will know by name",
+			"default": "Advice for your family, now and in the years ahead",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -85,10 +85,39 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "We help families and business owners plan for retirement, protect what they have built and pass it on, with a planner who stays with them from the first conversation onwards.",
+			"default": "We plan for retirement, protect what you have built and help you pass it on, one step at a time.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"routes": {
+			"type": "list",
+			"label": "Routes",
+			"itemLabel": "Route",
+			"description": "A short list of places to go, inside the panel: the situations a visitor recognises, or the two or three things they came to do. Leave empty for none.",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Plan ahead"
+				},
+				"text": {
+					"type": "string",
+					"label": "Detail",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 5,
+			"group": "Actions"
 		},
 		"primaryLabel": {
 			"type": "string",
@@ -270,6 +299,51 @@
 				"minHeight"
 			]
 		},
+		"statement": {
+			"nodeId": "statement",
+			"label": "Heading above the picture",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"stage": {
+			"nodeId": "stage",
+			"label": "Picture and panel",
+			"styleControls": [
+				"minHeight"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--hero-doors",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the picture takes beside the routes in the layout with the routes as panels, from desktop up; the routes take the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide routes"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
+		},
+		"doorsColumn": {
+			"nodeId": "doorsColumn",
+			"label": "Routes side",
+			"styleControls": []
+		},
 		"container": {
 			"nodeId": "container",
 			"label": "Container",
@@ -282,7 +356,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Panel width",
-					"description": "How many of twelve columns the panel takes on wide screens.",
+					"description": "How many of twelve columns the panel takes on wide screens. Low and wide and Routes as large panels always run the full width.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -308,12 +382,13 @@
 			"nodeId": "content",
 			"label": "Panel",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"align",
 				"background",
 				"color",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"eyebrow": {
@@ -401,8 +476,39 @@
 				"objectPosition",
 				"parallax"
 			]
+		},
+		"routes": {
+			"nodeId": "routes",
+			"label": "Routes",
+			"styleControls": [
+				"color",
+				"rowGap"
+			]
+		},
+		"route": {
+			"nodeId": "route",
+			"label": "Route",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and routes",
+			"part": "stage",
+			"variable": "pictureShare",
+			"between": [
+				"figure",
+				"doorsColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Plaque",
@@ -413,10 +519,10 @@
 					"label": "Deep"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"default": {
-					"label": "Paper"
+					"label": "Ivory"
 				}
 			}
 		},
@@ -430,6 +536,28 @@
 				},
 				"plaque-end": {
 					"label": "Plaque at the end"
+				}
+			}
+		},
+		"stance": {
+			"label": "Stance",
+			"prop": "variant_stance",
+			"default": "standing",
+			"options": {
+				"standing": {
+					"label": "Standing on the photograph"
+				},
+				"column": {
+					"label": "Full-height column"
+				},
+				"band": {
+					"label": "Low and wide, along the foot"
+				},
+				"statement": {
+					"label": "Heading above the photograph"
+				},
+				"doors": {
+					"label": "Routes as large panels, on the deep colour (needs routes)"
 				}
 			}
 		}

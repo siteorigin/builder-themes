@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Video: the heading group, then one video at the container's width, its corners 2px and a hairline under it. On
-	 * a sand ground it sits as it is; nothing frames it but the line.
+	 * a linen ground it sits as it is; nothing frames it but the line.
 	 *
 	 * The player shows a YouTube or Vimeo video's Play button, naming the video and its host over the poster, and loads
 	 * the host's player only when a visitor presses it; a video file plays in the browser's own player, with controls or

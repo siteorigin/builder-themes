@@ -197,7 +197,29 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"slideGapScale": {
+					"css": "--carousel-gap-scale",
+					"kind": "number",
+					"label": "Space between slides (%)",
+					"description": "The space between slides, as a percentage of the site grid’s gutter.",
+					"min": 50,
+					"max": 175,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Tighter"
+						},
+						{
+							"value": 125,
+							"label": "Wider"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -241,6 +263,13 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture and caption",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"image": {

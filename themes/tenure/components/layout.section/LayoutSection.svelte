@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Section: an empty band with one content area for an author's own headings, text, pictures and components, on
-	 * paper, sand, the deep ground or claret, with the section's usual air (or less, more or none), the content or
+	 * paper, linen, the deep ground or the brand colour, with the section's usual air (or less, more or none), the content or
 	 * reading width or the full width, and a height that leaves the content at the top, middle or bottom.
 	 */
 	let {
@@ -53,6 +53,23 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* The light sheet: the plaque's two colours exchanged, so a page in a dark look has a bright leaf to read from. The
+	   section's own colours are set again here, and everything drawn in it follows. */
+	:where(.section--tone-sheet) {
+		--so-color-background: var(--so-color-on-inverse);
+		--so-color-surface: var(--so-color-on-inverse);
+		--so-color-surface-alt: color-mix(in srgb, var(--so-color-inverse) 8%, var(--so-color-on-inverse));
+		--so-color-text: var(--so-color-inverse);
+		--so-color-muted: color-mix(in srgb, var(--so-color-inverse) 80%, var(--so-color-on-inverse));
+		--so-color-brand: var(--so-color-inverse);
+		--so-color-brand-strong: color-mix(in srgb, var(--so-color-inverse) 86%, var(--so-color-on-inverse));
+		--so-color-on-brand: var(--so-color-on-inverse);
+		--so-color-border: color-mix(in srgb, var(--so-color-inverse) 26%, var(--so-color-on-inverse));
+		--so-color-focus: var(--so-color-inverse);
+		--so-color-error: var(--so-color-inverse);
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
 	:where(.section--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
@@ -67,13 +84,13 @@
 	}
 
 	/* Spacing: the section's air, two thirds of it, half again, or none. */
-	:where(.section--spacing-compact) {
+	.section:where(.section--spacing-compact) {
 		padding-block: calc(var(--so-space-section) * 0.6);
 	}
-	:where(.section--spacing-spacious) {
+	.section:where(.section--spacing-spacious) {
 		padding-block: calc(var(--so-space-section) * 1.5);
 	}
-	:where(.section--spacing-none) {
+	.section:where(.section--spacing-none) {
 		padding-block: 0;
 	}
 
@@ -87,10 +104,10 @@
 	:where(.section--height-screen) {
 		min-height: 100svh;
 	}
-	:where(.section--position-center) {
+	.section:where(.section--position-center) {
 		align-content: center;
 	}
-	:where(.section--position-end) {
+	.section:where(.section--position-end) {
 		align-content: end;
 	}
 
@@ -110,7 +127,7 @@
 	:where(.section--width-full) .section__container {
 		max-width: none;
 	}
-	:where(.section--width-full) {
+	.section:where(.section--width-full) {
 		padding-inline: 0;
 	}
 </style>

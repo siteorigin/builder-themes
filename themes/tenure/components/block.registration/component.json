@@ -23,7 +23,7 @@
 		"statement": {
 			"type": "string",
 			"label": "Statement",
-			"default": "[Firm legal name] is authorised and regulated by [regulator].",
+			"default": "Example: your firm’s legal name, who authorises and regulates it, and for what.",
 			"multiline": true,
 			"sampleDefault": true,
 			"description": "Who regulates the firm or adviser, as the regulator requires it to be described."
@@ -41,19 +41,19 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "[number]"
+					"default": "Example: 000000"
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
 					"label": "Register",
-					"value": "[Name of the public register]"
+					"value": "Example: your regulator’s public register"
 				},
 				{
 					"id": "item-2",
 					"label": "Registration number",
-					"value": "[number]"
+					"value": "Example: 000000"
 				}
 			],
 			"max": 6,
@@ -118,7 +118,8 @@
 			"label": "Statement",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"details": {
@@ -126,12 +127,26 @@
 			"label": "Details",
 			"styleControls": []
 		},
+		"detailRow": {
+			"nodeId": "detailRow",
+			"label": "Detail row",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
 		"value": {
 			"nodeId": "value",
 			"label": "Values",
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"links": {
+			"nodeId": "links",
+			"label": "Links",
+			"styleControls": [
+				"columnGap"
 			]
 		},
 		"link": {
@@ -153,7 +168,7 @@
 					"label": "Under a rule"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"

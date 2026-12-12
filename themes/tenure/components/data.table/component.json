@@ -252,7 +252,7 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"intro": {
@@ -325,10 +325,13 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
 		},
@@ -355,6 +358,12 @@
 				},
 				"reading": {
 					"label": "The reading width, for a short table"
+				},
+				"facing": {
+					"label": "Two facing sheets, for a comparison of two"
+				},
+				"steps": {
+					"label": "Steps: each part a band as long as its amount"
 				}
 			}
 		}

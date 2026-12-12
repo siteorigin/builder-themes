@@ -6,7 +6,7 @@
 	 * right and Alternating put a small picture in each row; Standard is a single reading column with a picture above
 	 * each entry; Grid and Masonry set the entries in columns with no boxes, the picture carrying each one.
 	 *
-	 * Every row is one link (the title's, stretched over it), so hover lands anywhere on it and turns the title claret.
+	 * Every row is one link (the title's, stretched over it), so hover lands anywhere on it and turns the title the brand colour.
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
 	 * nothing when there are none. The Read more cue follows the title's link too, but is left out of the Tab order and
 	 * hidden from screen readers, which hear the title's link once.
@@ -80,7 +80,7 @@
 		{#if entries.length > 0}
 			<ul class={['posts__list', so_o?.list]}>
 				{#each entries as item, index (item.id)}
-					<li class={['posts__item', ruled(index) && 'posts__item--row']}>
+					<li class={['posts__item', ruled(index) && 'posts__item--row', so_o?.entryRow]}>
 						<article class={['posts__card', pictured(item, index) ? 'posts__card--pictured' : 'posts__card--bare', so_o?.card]}>
 							{#if pictured(item, index)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
 							<div class={['posts__body', ruled(index) && aside(item) && 'posts__body--aside', so_o?.cardBody]}>
@@ -202,6 +202,8 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 	.posts__list {
+		--posts-picture-share: 4;
+		--posts-featured-share: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		margin: 0;
@@ -256,18 +258,29 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
-		/* A faint rule at rest, as the people's names have, so the title reads as the way in before any hover. */
-		text-decoration: underline;
+		text-decoration: none;
 		text-decoration-thickness: 1px;
-		text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
 		text-underline-offset: 0.18em;
+	}
+	/* The title closes on an arrow at rest, as a person's name and a service do, so it reads as the way in before any
+	   hover; joined to the last word, it never wraps alone. */
+	:where(.posts__body) :global(.posts__title::after) {
+		content: '\00a0\2192';
+		display: inline-block;
+		color: var(--posts-mark);
+		font-family: var(--so-font-body);
+		font-size: 0.8em;
+		text-decoration: none;
+	}
+	:where(.posts__body:dir(rtl)) :global(.posts__title::after) {
+		content: '\00a0\2190';
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		:where(.posts__body) :global(.posts__title) {
 			transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
-	:where(.posts__body) :global(.posts__title)::after {
+	:where(.posts__body) :global(.posts__title::before) {
 		content: '';
 		position: absolute;
 		inset: 0;
@@ -275,7 +288,7 @@
 	@media (hover: hover) {
 		:where(.posts__card:hover) :global(.posts__title) {
 			color: var(--posts-hover);
-			text-decoration-color: currentColor;
+			text-decoration-line: underline;
 		}
 	}
 	.posts__meta {
@@ -401,12 +414,12 @@
 		/* A picture beside the words: a third of the row, at the start, the end, or by turns. */
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card:where(.posts__card--pictured) {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--posts-picture-share) / 12) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		:where(.posts--layout-image-right, .posts--layout-alternating .posts__item:nth-child(even)) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-grid-gutter)) * var(--posts-picture-share) / 12);
 		}
 		:where(.posts--layout-image-right, .posts--layout-alternating .posts__item:nth-child(even)) .posts__body {
 			grid-row: 1;
@@ -416,7 +429,7 @@
 		/* The newest, large: its picture and a serif headline beside it. */
 		:where(.posts--layout-featured .posts__item:first-child) .posts__card:where(.posts__card--pictured) {
 			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--posts-featured-share) / 12) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}

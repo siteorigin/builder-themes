@@ -12,7 +12,7 @@
 	 * the name, decorative beside it; with Show site name off the name is still there for screen readers.
 	 *
 	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore). Its Dark
-	 * tone (the default) is the theme's deep ground and sets the colours links and buttons take on it; Light is sand.
+	 * tone (the default) is the theme's deep ground and sets the colours links and buttons take on it; Light is linen.
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
@@ -26,8 +26,8 @@
 		logo = null,
 		showSiteName = true,
 		tagline = 'Independent financial planning for families and business owners.',
-		disclosure = '[Firm legal name] is authorised and regulated by [regulator]. The value of investments can fall as well as rise, and you may get back less than you invest. [Replace with the wording your regulator requires.]',
-		registration = 'Registered in [country], company number [number]. Registered office: [address].',
+		disclosure = 'Example notice. Your firm’s legal name, its regulator and its registration number go here, in the wording the regulator asks for. The value of investments can fall as well as rise, and you may get back less than you invest.',
+		registration = 'Example: where the company is registered, its number and its registered office.',
 		linksHeading = 'Explore',
 		links2Heading = '',
 		links3Heading = '',
@@ -76,13 +76,13 @@
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
-		<div class="footer__lead">
-			<div class="footer__brand">
+		<div class={['footer__lead', so_o?.lead]}>
+			<div class={['footer__brand', so_o?.brandColumn]}>
 				{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
 				<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
-				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 			</div>
-			{#if has(disclosure)}<p data-so-text={so_text?.('disclosure')} class="footer__disclosure">{disclosure}</p>{/if}
+			{#if has(disclosure)}<div class={['footer__statement', so_o?.disclosure]}><p data-so-text={so_text?.('disclosure')} class="footer__disclosure">{disclosure}</p></div>{/if}
 		</div>
 		{#if columns.length || (has(contact) && !oneRow) || has(social)}
 			<div class={['footer__columns', so_o?.columns]}>
@@ -94,7 +94,7 @@
 							{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
 							{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
 						{/if}
-						<ul class="footer__list">
+						<ul class={['footer__list', oneRow && so_o?.linkRow]}>
 							{#each column.items as item (item.id)}
 								<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 							{/each}
@@ -130,12 +130,12 @@
 		{/if}
 		{@render slot_newsletter?.()}
 		<div class="footer__base">
-			<div class="footer__small">
+			<div class={['footer__small', so_o?.smallPrint]}>
 				<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 				{#if has(registration)}<p data-so-text={so_text?.('registration')} class="footer__registration">{registration}</p>{/if}
 			</div>
 			{#if has(legal)}
-				<ul class="footer__legal">
+				<ul class={['footer__legal', so_o?.legal]}>
 					{#each legal as item (item.id)}
 						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 					{/each}
@@ -146,11 +146,12 @@
 </footer>
 
 <style>
-	/* Dark is the theme's deep ground; Light is sand. Each sets the colours its links and rules take. */
+	/* Dark is the theme's deep ground; Light is linen. Each sets the colours its links and rules take. */
 	.footer {
+		align-content: center;
 		--footer-quiet: color-mix(in srgb, currentColor 76%, transparent);
 		--footer-rule: color-mix(in srgb, currentColor 20%, transparent);
-		padding-block: var(--so-space-3xl) var(--so-space-xl);
+		padding-block: var(--so-space-2xl) var(--so-space-xl);
 		font-family: var(--so-font-body);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -178,13 +179,14 @@
 
 	/* The wordmark and, beside it, the disclosure as a standfirst. */
 	.footer__lead {
+		--footer-brand-share: 5;
 		display: grid;
 		gap: var(--so-space-lg);
-		padding-block-end: var(--so-space-2xl);
+		padding-block-end: var(--so-space-xl);
 	}
 	/* Stacked, the disclosure still opens the footer, as it does beside the wordmark on a wide screen. */
 	@media (max-width: 899.98px) {
-		.footer__disclosure {
+		.footer__statement {
 			order: -1;
 		}
 	}
@@ -202,21 +204,21 @@
 	}
 	.footer__name {
 		font-family: var(--so-font-display);
-		font-size: calc(var(--so-text-h3-size) * 1.15);
-		font-weight: var(--so-text-h3-weight);
-		line-height: 1.1;
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: 1;
+		letter-spacing: var(--so-text-h2-tracking);
 	}
 	.footer__tagline {
 		max-width: 22em;
 		color: var(--footer-quiet);
 	}
 	.footer__disclosure {
-		/* A reading measure in the serif (about seventy characters), however long the regulator's wording. */
-		max-width: 32em;
-		font-family: var(--so-font-display);
-		font-size: var(--so-text-lead-size);
-		font-weight: var(--so-text-lead-weight);
-		line-height: 1.45;
+		/* A reading measure, however long the regulator's wording: plain text, so the practice's name leads. */
+		max-width: 65ch;
+		font-family: var(--so-font-body);
+		font-size: var(--so-text-body-size);
+		line-height: 1.55;
 	}
 
 	/* The columns share each line, wrapping when they no longer fit. The contact column starts as wide as its longest
@@ -235,6 +237,25 @@
 	}
 	.footer__column:where(.footer__column--contact) {
 		flex-basis: auto;
+	}
+	/* Phones: two groups of links side by side, and the contact details across both. */
+	@media (max-width: 599.98px) {
+		.footer {
+			padding-block: var(--so-space-xl) var(--so-space-lg);
+		}
+		.footer__lead {
+			gap: var(--so-space-md);
+			padding-block-end: var(--so-space-lg);
+		}
+		.footer__columns {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--so-space-lg) var(--so-space-md);
+			padding-block: var(--so-space-md);
+		}
+		.footer__column:where(.footer__column--contact) {
+			grid-column: 1 / -1;
+		}
 	}
 	.footer__heading {
 		margin-block-end: var(--so-space-sm);
@@ -328,7 +349,9 @@
 
 	/* One row: the brand and links share a line above the small print. */
 	:where(.footer--layout-minimal) .footer__columns {
-		display: block;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
 	}
 	:where(.footer--layout-minimal) .footer__list {
 		display: flex;
@@ -338,7 +361,7 @@
 
 	@media (min-width: 900px) {
 		.footer__lead {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--footer-brand-share) / 12) minmax(0, 1fr);
 			gap: var(--so-grid-gutter);
 		}
 		.footer__column {

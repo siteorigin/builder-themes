@@ -8,16 +8,18 @@
  * - People: `role`, `focus` (what they work on), `motto` (a line in their own words), `areas` (comma-separated areas
  *   of focus, the directory's filter), `details` (label, value and link rows: the office's phone and their email),
  *   `invite` and `inviteLink` (the profile's button, naming them, and where it goes), `workLabel` and `workLink` (a
- *   link to the page about their work), `qualifications`, `registration` (their regulatory status, as bracketed
- *   placeholders until the owner replaces them, or that they work under the firm's) and `registerLink` (their entry
+ *   link to the page about their work), `qualifications`, `registration` (their regulatory status, an example
+ *   until the owner gives it, or that they work under the firm's) and `registerLink` (their entry
  *   on the public register).
- * - Services: `suitedTo`, `advisedBy` and `facts` (label and value rows).
+ * - Services: `suitedTo`, `advisedBy`, `adviserPortrait` (a picture of the person named first) and `facts` (label and
+ *   value rows); their featured image opens the pages of the layouts that show one.
  * - Insights: the editorial collection's own fields (categories, author, date, reading time).
  */
 import { tok } from '@catalogue/dsl';
 import type { CollectionLayout } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
+import type { StyleProps } from '@shared/types';
+import { collectionLayout, collectionLink, pageLink, sampleImage } from '@catalogue/content-dsl';
 
 type Extra = { when?: unknown; listSources?: unknown };
 
@@ -37,17 +39,42 @@ const fromCollection = (prop: string, fields: Record<string, string>, opts: { ex
 });
 
 /** A service as a list reads it; its "Advised by" names go to the People page (the list's `advisersLink`). */
-const SERVICE_LIST_FIELDS = { title: 'title', description: 'excerpt', advisers: 'field.advisedBy', link: 'entryLink' };
+const SERVICE_LIST_FIELDS = { title: 'title', description: 'excerpt', advisers: 'field.advisedBy', advisersLink: 'field.adviserLink', portrait: 'field.adviserPortrait', link: 'entryLink' };
+/** The same, with each service's own picture over its title. */
+const SERVICE_PICTURE_FIELDS = { title: 'title', description: 'excerpt', advisers: 'field.advisedBy', advisersLink: 'field.adviserLink', image: 'featuredImage', link: 'entryLink' };
 const TO_PEOPLE = { advisersLink: collectionLink('people') };
 
 const PEOPLE_FIELDS = { name: 'title', role: 'field.role', focus: 'field.focus', areas: 'field.areas', portrait: 'featuredImage', link: 'entryLink' };
 
-/** The way every page of these ends: a conversation, never a sale, on sand before the footer. */
-const conversation = (b: ContentBuilder, heading: string, lead: string) =>
+/**
+ * How each kind of practice asks: the words on the button, and what a visitor would want to know first, as a ledger
+ * beside them. Every kit's collection pages end in its own practice's words.
+ */
+const ASKS = {
+  planner: { action: 'Arrange a first conversation', facts: [['Your time', 'One hour'], ['What it costs', 'No charge']] },
+  office: { action: 'Request an introduction', facts: [['Who replies', 'A principal'], ['Where we meet', 'At the office, or at home']] },
+  broker: { action: 'Review my cover', facts: [['What to bring', 'The policies you have'], ['If you need to claim', 'Ring the office']] },
+  estate: { action: 'Book a consultation', facts: [['Where we meet', 'Here, by phone, or at home'], ['The first call', 'No charge']] }
+} as const;
+type Ask = keyof typeof ASKS;
+
+/** How a practice closes: on the plaque that stands on the footer, or, a private office, in a letter on its own paper. */
+const PLAQUE = { tone: 'inverse', layout: 'compact' };
+const LETTER = { tone: 'sheet', layout: 'letter' };
+const CLOSES: Record<Ask, Record<string, string>> = { planner: PLAQUE, office: LETTER, broker: PLAQUE, estate: PLAQUE };
+
+/** What a visitor would want to know first, as rows. */
+const askFacts = (ask: Ask) => ASKS[ask].facts.map(([label, value]) => ({ label, value, link: { type: 'none', target: '' } }));
+
+/** The way every page of these ends: the practice's own next step, never a sale. */
+const conversation = (b: ContentBuilder, heading: string, lead: string, ask: Ask = 'planner', close: Record<string, string> = CLOSES[ask]) =>
   b.place(
     'cta.banner',
-    { eyebrow: '', heading, lead, primaryLabel: 'Arrange a conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null, contacts: [] },
-    { variant: { tone: 'muted' }, name: 'Next step' }
+    {
+      eyebrow: '', heading, lead, primaryLabel: ASKS[ask].action, primaryLink: { ...pageLink('contact'), anchor: 'enquiry' }, secondaryLabel: '', secondaryLink: null,
+      contacts: askFacts(ask)
+    },
+    { variant: close, name: 'Next step' }
   );
 
 /** Text whose words link somewhere: a heading to its entry, names to the people they belong to. */
@@ -94,7 +121,7 @@ export const TENURE_PERSON_ENTRY = collectionLayout(
       },
       { name: 'Profile' }
     ),
-    // The colleagues close the page on sand, before the footer: who else the visitor would meet.
+    // The colleagues close the page on linen, before the footer: who else the visitor would meet.
     put(
       b,
       'team.grid',
@@ -105,64 +132,161 @@ export const TENURE_PERSON_ENTRY = collectionLayout(
   ]
 );
 
-export const TENURE_PEOPLE_DIRECTORY = collectionLayout(
+/**
+ * A person's page opened the way their practice would introduce them. The facts are the same collection fields
+ * everywhere; what comes first is not.
+ */
+const personIntroduction = (about: { id: string; name: string; description: string }, layout: string, o: { peopleLabel: string; contactSave?: string }) => collectionLayout(
+  { ...about, tags: ['person', 'adviser', 'profile', 'team', 'biography'], target: 'entry', kind: 'structured' },
+  (b) => [
+    put(
+      b,
+      'team.introduction',
+      {
+        showBreadcrumbs: true,
+        portrait: { $entry: 'featuredImage' },
+        eyebrow: { $entry: 'field.role' },
+        heading: { $entry: 'title' },
+        lead: { $entry: 'field.focus' },
+        quote: { $entry: 'field.motto' },
+        contacts: { $entry: 'field.details', fields: { label: 'label', value: 'value', link: 'link' } },
+        primaryLabel: { $entry: 'field.invite' },
+        primaryLink: { $entry: 'field.inviteLink' },
+        saveLabel: o.contactSave ?? '',
+        secondaryLabel: { $entry: 'field.workLabel' },
+        secondaryLink: { $entry: 'field.workLink' },
+        body: { $entry: 'body' },
+        qualifications: { $entry: 'field.qualifications' },
+        registration: { $entry: 'field.registration' },
+        firmLabel: 'The firm’s registration and complaints',
+        firmLink: pageLink('disclosures'),
+        peopleLabel: o.peopleLabel
+      },
+      { variant: { layout }, name: 'Introduction' },
+      { listSources: fromCollection('people', { name: 'title', role: 'field.role', link: 'entryLink' }) }
+    )
+  ]
+);
+
+export const TENURE_PERSON_NAMES = personIntroduction(
+  { id: 'tenure-person-names', name: 'Adviser, portrait between the names', description: 'One adviser introduced: their portrait between their given and family names, how to reach them on a deep band, then their story, their professional standing and the others at the firm.' },
+  'names',
+  { peopleLabel: 'Also at the firm' }
+);
+export const TENURE_PERSON_OFFICE = personIntroduction(
+  { id: 'tenure-person-office', name: 'Adviser, inside the office', description: 'One person’s work on a light sheet, with everyone in the office listed beside it and the open person marked.' },
+  'office',
+  { peopleLabel: 'People at the office' }
+);
+export const TENURE_PERSON_NUMBER = personIntroduction(
+  { id: 'tenure-person-number', name: 'Adviser, a number to keep', description: 'The telephone number to ring, very large, with the person to ask for and a button that saves them to a phone; then what they look after and their professional standing.' },
+  'number',
+  { peopleLabel: 'You can also speak to', contactSave: 'Save to your contacts' }
+);
+export const TENURE_PERSON_STORY = personIntroduction(
+  { id: 'tenure-person-story', name: 'Adviser, a pen portrait', description: 'The person’s name across the page and their story under it, the portrait set into the prose, with how to reach them on a deep panel beside it.' },
+  'story',
+  { peopleLabel: 'Also at the practice' }
+);
+
+const peopleDirectory = (about: { id: string; name: string; description: string }, layout: string, close: [heading: string, lead: string, ask: Ask]) => collectionLayout(
   {
-    id: 'tenure-people-directory',
-    name: 'Adviser directory',
-    description: 'Everyone at the firm with their portrait, role and areas of focus, filtered by area, then a way to arrange a first conversation.',
+    ...about,
     tags: ['people', 'team', 'directory', 'advisers', 'index'],
     target: 'archive',
     kind: 'structured'
   },
   (b) => [
-    put(b, 'team.directory', { eyebrow: '', heading: '', lead: '' }, { name: 'Directory' }, { listSources: fromCollection('people', PEOPLE_FIELDS) }),
-    conversation(b, 'Not sure who to speak to?', 'Tell us a little about what is on your mind and we will introduce you to the person best placed to help.')
+    put(b, 'team.directory', { eyebrow: '', heading: '', lead: '' }, { variant: { layout }, name: 'Directory' }, { listSources: fromCollection('people', PEOPLE_FIELDS) }),
+    conversation(b, ...close)
   ]
 );
 
-export const TENURE_SERVICE_ENTRY = collectionLayout(
-  {
-    id: 'tenure-service-entry',
-    name: 'Service',
-    description: 'One service: what it is and who it suits, the full description beside a ledger of facts and who advises on it, the other services, and a way to begin.',
-    tags: ['service', 'advice', 'detail'],
-    target: 'entry',
-    kind: 'structured'
-  },
+export const TENURE_PEOPLE_DIRECTORY = peopleDirectory(
+  { id: 'tenure-people-directory', name: 'Adviser directory', description: 'Everyone at the firm in one picture, with their roles; choosing an area picks out who advises on it. Then a way to arrange a first conversation.' },
+  'together',
+  ['Not sure who to speak to?', 'Tell us a little about what is on your mind and we will introduce you to the person best placed to help.', 'planner']
+);
+export const TENURE_PEOPLE_PRACTICE = peopleDirectory(
+  { id: 'tenure-people-practice', name: 'Directory, with a consultation', description: 'Each area of the practice’s work, large, beside the people who do it, then a way to book a consultation.' },
+  'areas',
+  ['Whoever you call will find the right person', 'Tell us whether you are planning ahead or settling an estate, and we will book you in with one of the three.', 'estate']
+);
+
+/**
+ * One service's page, in the arrangement a practice opens its other pages in: how it opens (in type, or led by the
+ * service's own picture), the ground its description is read on, which side the facts stand, and how the other
+ * services are listed.
+ */
+const serviceEntry = (
+  about: { id: string; name: string; description: string },
+  o: { opening?: Record<string, string>; picture?: boolean; ground?: Record<string, string>; others?: Record<string, string>; factsFirst?: boolean; facts?: Record<string, string>; ask?: Ask; letter?: boolean } = {}
+) => collectionLayout(
+  { ...about, tags: ['service', 'advice', 'detail'], target: 'entry', kind: 'structured' },
   (b) => {
     const body = b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' } });
     const facts = put(
       b,
       'block.facts',
       { heading: 'At a glance', headingLevel: 'h2', items: { $entry: 'field.facts', fields: { label: 'label', value: 'value' } } },
-      { name: 'At a glance' },
+      { variant: o.facts ?? {}, name: 'At a glance' },
       { when: { $entry: 'field.facts' } }
     );
+    // Who does this work, first: their portrait beside their name, under the opening. The page closes with them too.
     const advisedBy = b.el(
       'advised-by',
       'div',
-      { name: 'Advised by', when: { $entry: 'field.advisedBy' }, styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlockStart: tok('space.sm'), borderBlockStart: tok('border.default') } } },
+      { name: 'Advised by', when: { $entry: 'field.advisedBy' }, styles: { base: { layout: 'row', align: 'center', gap: tok('space.md') } } },
       [
-        b.text('advised-by-label', 'p', 'Advised by', { name: 'Label', styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
-        // The names go to the people they belong to (the directory: the content DSL cannot link one entry to another).
-        linkedText(b, 'advised-by-names', 'p', { $entry: 'field.advisedBy' }, collectionLink('people'), { name: 'Names', styles: { textStyle: tok('text.h3') } })
+        b.image('advised-by-portrait', { $entry: 'field.adviserPortrait' }, { name: 'Portrait', when: { $entry: 'field.adviserPortrait' }, styles: { width: '72px', aspectRatio: '4/5', objectFit: 'cover', radius: tok('radius.sm'), customCss: 'flex: none; object-position: 50% 20%' } }),
+        b.el('advised-by-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.2xs'), customCss: 'min-width: 0' } } }, [
+          b.text('advised-by-label', 'p', 'Who does this work', { name: 'Label', styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
+          // The names go to whoever the entry says: one adviser's own page.
+          linkedText(b, 'advised-by-names', 'p', { $entry: 'field.advisedBy' }, { $entry: 'field.adviserLink' }, { name: 'Names', styles: { textStyle: tok('text.h3') } })
+        ])
       ]
     );
-    const side = b.el('side', 'div', { name: 'Facts', styles: { base: { layout: 'stack', gap: tok('space.lg') } } }, [facts, advisedBy]);
+    const side = b.el('side', 'div', { name: 'Adviser and facts', styles: { base: { layout: 'stack', gap: tok('space.xl') } } }, [advisedBy, facts]);
     return [
-      put(b, 'intro.page', { eyebrow: { $entry: 'field.suitedTo' }, heading: { $entry: 'title' }, lead: { $entry: 'excerpt' }, showBreadcrumbs: true }, { name: 'Title' }),
-      b.place('layout.split', {}, { slots: { primary: [body], secondary: [side] }, name: 'Description and facts' }),
-      // On paper, so the conversation that closes the page stands alone on sand before the footer.
+      put(b, 'intro.page', { eyebrow: { $entry: 'field.suitedTo' }, heading: { $entry: 'title' }, lead: { $entry: 'excerpt' }, showBreadcrumbs: true, ...(o.picture ? { image: { $entry: 'featuredImage' } } : {}) }, { variant: o.opening ?? {}, name: 'Title' }),
+      // After an opening on the same paper, a phone keeps the opening's own air above the adviser rather than two sections'.
+      b.place('layout.split', {}, { variant: o.ground ?? {}, slots: o.factsFirst ? { primary: [side], secondary: [body] } : { primary: [body], secondary: [side] }, name: 'Description and facts', ...(o.opening?.layout === 'split' ? { overrides: { root: { phone: { paddingBlockStart: '0px' } } } } : {}) }),
+      // On paper, so the conversation that closes the page stands alone on linen before the footer.
       put(
         b,
         'features.grid',
         { eyebrow: 'Also', heading: 'Other ways we help', lead: '', ...TO_PEOPLE },
-        { name: 'Other services' },
+        { variant: o.others ?? {}, name: 'Other services' },
         { listSources: fromCollection('items', SERVICE_LIST_FIELDS, { excludeCurrent: true, direction: 'asc' }) }
       ),
-      conversation(b, 'Talk it through first', 'We will explain what is involved, what it costs and who would advise you before anything is agreed.')
+      // The page ends with the person who does this work, and an invitation in their name.
+      put(
+        b,
+        'cta.banner',
+        { eyebrow: 'Who you would speak to', heading: { $entry: 'field.invitation' }, lead: { $entry: 'field.invitationText' }, portrait: { $entry: 'field.adviserPortrait' }, primaryLabel: { $entry: 'field.inviteLabel' }, primaryLink: { $entry: 'field.inviteLink' }, secondaryLabel: ASKS[o.ask ?? 'planner'].action, secondaryLink: { ...pageLink('contact'), anchor: 'enquiry' }, contacts: o.letter ? askFacts(o.ask ?? 'planner') : [] },
+        // After services on the same linen, the panel keeps one section's air above it rather than two.
+        { variant: o.letter ? LETTER : { tone: 'inverse' }, name: 'Next step', ...(o.others?.tone === 'muted' && !o.letter ? { overrides: { root: { base: { paddingBlockStart: '0px' } } } } : {}) }
+      )
     ];
   }
+);
+
+export const TENURE_SERVICE_ENTRY = serviceEntry({ id: 'tenure-service-entry', name: 'Service', description: 'One service: what it is and who it suits, the full description beside a ledger of facts and who advises on it, the other services, and a way to begin.' });
+export const TENURE_SERVICE_PHOTO = serviceEntry(
+  { id: 'tenure-service-photo', name: 'Service, on its photograph', description: 'One service opening on the deep plaque, standing on the service’s own picture; then its description beside the facts, and the other services with a portrait of who advises on each.' },
+  { picture: true, opening: { tone: 'inverse', layout: 'photo' }, others: { tone: 'muted', layout: 'ledger' } }
+);
+export const TENURE_SERVICE_SHEET = serviceEntry(
+  { id: 'tenure-service-sheet', name: 'Service, on a light sheet', description: 'One service: a large title on the page’s ground, then its description and facts on the light sheet, the other services two across, and a letter from the person who does this work. For a site in a dark style.' },
+  { opening: { layout: 'statement' }, ground: { tone: 'sheet' }, others: { layout: 'two-columns' }, ask: 'office', letter: true }
+);
+export const TENURE_SERVICE_SPLIT = serviceEntry(
+  { id: 'tenure-service-split', name: 'Service, beside its photograph', description: 'One service opening beside its own picture; the facts first, then the description, then the other services.' },
+  { picture: true, opening: { layout: 'split' }, facts: { tone: 'muted' }, others: { tone: 'muted' }, factsFirst: true, ask: 'broker' }
+);
+export const TENURE_SERVICE_STATEMENT = serviceEntry(
+  { id: 'tenure-service-statement', name: 'Service, as a statement', description: 'One service opening as a large statement on tinted paper; its description beside the facts; then the other services with a portrait of who advises on each.' },
+  { opening: { tone: 'muted', layout: 'statement' }, others: { layout: 'ledger' }, ask: 'estate' }
 );
 
 export const TENURE_SERVICE_INDEX = collectionLayout(
@@ -176,98 +300,194 @@ export const TENURE_SERVICE_INDEX = collectionLayout(
   },
   (b) => [
     put(b, 'features.grid', { eyebrow: '', heading: '', lead: '', ...TO_PEOPLE }, { name: 'Services' }, { listSources: fromCollection('items', SERVICE_LIST_FIELDS, { direction: 'asc' }) }),
-    conversation(b, 'Not sure which you need?', 'Most clients start with one question. Tell us yours and we will suggest a sensible place to begin.')
+    conversation(b, 'Planning ahead, or settling an estate?', 'Tell us which, and we will suggest who to speak to and what to bring.', 'estate')
   ]
 );
 
-export const TENURE_INSIGHT_ENTRY = collectionLayout(
+/** Each practice's own question at the end of its services. */
+const SERVICES_CLOSE: Record<Ask, [heading: string, lead: string]> = {
+  planner: ['Where would you like to start?', 'Most clients bring one question. Tell us yours and we will suggest a sensible place to begin.'],
+  office: ['Would one principal suit your family?', 'Tell us a little about your affairs and we will say honestly whether we are the right office.'],
+  broker: ['Have policies already?', 'Tell us what you have and we will read it with you before suggesting anything new.'],
+  estate: ['Planning ahead, or settling an estate?', 'Tell us which, and we will suggest who to speak to and what to bring.']
+};
+
+const serviceIndex = (about: { id: string; name: string; description: string }, variant: Record<string, string>, ask: Ask = 'planner', fields: Record<string, string> = SERVICE_LIST_FIELDS) =>
+  collectionLayout({ ...about, tags: ['services', 'index'], target: 'archive', kind: 'structured' }, (b) => [
+    put(b, 'features.grid', { eyebrow: '', heading: '', lead: '', ...TO_PEOPLE }, { variant, name: 'Services' }, { listSources: fromCollection('items', fields, { direction: 'asc' }) }),
+    conversation(b, ...SERVICES_CLOSE[ask], ask)
+  ]);
+
+export const TENURE_SERVICE_LEDGER = serviceIndex({ id: 'tenure-service-ledger', name: 'Services ledger', description: 'The services one to a row the width of the page, each with a portrait of who advises on it, then a way to begin.' }, { tone: 'muted', layout: 'ledger' });
+export const TENURE_SERVICE_SHEET_INDEX = serviceIndex({ id: 'tenure-service-sheet-index', name: 'Services on a light sheet', description: 'The services as a ledger on the light sheet, for a site in a dark style, then a way to begin.' }, { tone: 'sheet', layout: 'ledger' }, 'office');
+export const TENURE_SERVICE_PICTURES = serviceIndex({ id: 'tenure-service-pictures', name: 'Services with pictures', description: 'The services three across, each under its own picture, then a way to begin.' }, { layout: 'default' }, 'broker', SERVICE_PICTURE_FIELDS);
+
+const peoplePrincipals = (about: { id: string; name: string; description: string }, variant: Record<string, string>, close: [heading: string, lead: string, ask: Ask], picture?: string) => collectionLayout(
   {
-    id: 'tenure-insight-entry',
-    name: 'Insight',
-    description: 'An article: a way back to every article and its topic, a serif title, the standfirst and a line of date, author and reading time under a hairline; the text in one reading column; a general-information notice that offers a conversation; the previous and next articles; then a conversation on sand.',
+    ...about,
+    tags: ['people', 'team', 'principals', 'index'],
+    target: 'archive',
+    kind: 'structured'
+  },
+  (b) => [
+    // Everyone in one photograph, at work, the width of the page; their names follow in the order they stand.
+    ...(picture ? [b.place('layout.section', {}, { variant: { spacing: 'none', width: 'full' }, name: 'Everyone together', slots: { content: [b.image('everyone', sampleImage(picture), { name: 'Photograph', styles: { base: { width: '100%', aspectRatio: '21/10', objectFit: 'cover', objectPosition: '50% 38%' }, phone: { aspectRatio: '5/4', objectPosition: '46% 38%' } } })] } })] : []),
+    put(b, 'team.grid', { eyebrow: '', heading: '', lead: '' }, { variant, name: 'People' }, { listSources: fromCollection('people', { name: 'title', role: 'field.role', principal: 'field.principal', motto: 'field.motto', bio: 'field.focus', portrait: 'featuredImage', link: 'entryLink' }) }),
+    conversation(b, ...close)
+  ]
+);
+
+export const TENURE_PEOPLE_PRINCIPALS = peoplePrincipals(
+  { id: 'tenure-people-principals', name: 'Principals', description: 'A small practice’s people: each principal beside the line they work by, set very large, and any colleagues under them; then a way to arrange a first conversation.' },
+  { layout: 'voices' },
+  ['A principal will call you', 'Tell us what has changed for your family, and the principal who knows that change best will ring to introduce themselves.', 'office']
+);
+export const TENURE_PEOPLE_BROKERS = peoplePrincipals(
+  { id: 'tenure-people-brokers', name: 'Principals, with a review', description: 'Everyone in one photograph, their names large beneath it with what each of them does; then a way to have existing cover reviewed.' },
+  { layout: 'names' },
+  ['Ask a broker to review your cover', 'Tell us which policies you have, and your broker will arrange a time to go through them with you.', 'broker'],
+  'brokers-at-work'
+);
+
+/**
+ * An article, on the page's own paper with its picture the width of the page, or as a letter: the whole of it on the
+ * light sheet, who wrote it and when at its head, and no picture.
+ */
+const insightEntry = (about: { id: string; name: string; description: string }, close: [heading: string, lead: string, ask: Ask], letter = false) => collectionLayout(
+  {
+    ...about,
     tags: ['article', 'insight', 'blog', 'guide', 'news'],
     target: 'entry',
     kind: 'editorial'
   },
   (b) => {
     const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', ...extra });
-    const head = b.el('header', 'header', { name: 'Header', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter') }, phone: { paddingBlock: tok('space.2xl') } } }, [
-      b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ gap: tok('space.md') }) } }, [
-        // The way back: every article, then the article's topics, each linked to its archive.
-        b.el('trail', 'nav', { name: 'Way back', ariaLabel: 'Insights', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.md'), textStyle: tok('text.eyebrow') } } }, [
-          b.link('all', collectionLink('insights'), 'All insights', 'link', { name: 'All insights', styles: { customCss: 'display: inline-flex; align-items: center; min-height: 44px' } }),
-          b.rich('category', { $entry: 'categories.links' }, { name: 'Topic', when: { $entry: 'categories' }, styles: { color: tok('color.brand') } })
-        ]),
-        b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
-        b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Standfirst', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
-        b.el('meta', 'p', { name: 'Date, author and reading time', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), paddingBlockStart: tok('space.md'), borderBlockStart: tok('border.default'), textStyle: tok('text.small'), color: tok('color.muted') } } }, [
-          b.text('date', 'span', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' } }),
-          b.text('author', 'span', { $entry: 'author' }, { name: 'Author', when: { $entry: 'author' } }),
-          b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })
-        ])
-      ])
+    const target = 'display: inline-flex; align-items: center; min-height: 44px';
+    // The way back: every article, then the article's topics, each linked to its archive.
+    const trail = b.el('trail', 'nav', { name: 'Way back', ariaLabel: 'Insights', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.md'), textStyle: tok('text.eyebrow') } } }, [
+      b.link('all', collectionLink('insights'), 'All insights', 'link', { name: 'All insights', styles: { customCss: target } }),
+      b.rich('category', { $entry: 'categories.links' }, { name: 'Topic', when: { $entry: 'categories' }, styles: { color: tok('color.brand'), customCss: target } })
     ]);
+    const title = b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } });
+    const excerpt = b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Standfirst', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } });
+    const date = b.text('date', 'span', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' } });
+    const author = b.text('author', 'span', { $entry: 'author' }, { name: 'Author', when: { $entry: 'author' }, styles: letter ? { textStyle: tok('text.h3'), color: tok('color.text') } : {} });
+    const time = b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } });
+    const meta = b.el('meta', 'p', { name: 'Date, author and reading time', collapseEmpty: true, styles: { base: {
+      layout: 'row', wrap: true, columnGap: tok('space.md'), textStyle: tok('text.small'), color: tok('color.muted'),
+      // At a letter's head the writer's name stands at the start and the date at the end, over a rule.
+      ...(letter ? { align: 'baseline', width: 'fill', paddingBlockEnd: tok('space.md'), borderBlockEnd: tok('border.default') } : { paddingBlockStart: tok('space.md'), borderBlockStart: tok('border.default') })
+    } } }, letter ? [author, date, time] : [date, author, time]);
+    const body = b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } });
     const notice = put(b, 'block.disclosure', {
       label: 'General information',
       text: 'This article is general information, not personal advice. It does not take account of your circumstances, and the rules it describes can change.',
       linkLabel: 'Speak to an adviser before acting on it',
       link: pageLink('contact')
     }, { name: 'Notice' });
+    const links = b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: column({ layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg'), paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') }) } }, [
+      b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous article', when: { $entry: 'prevEntry' }, styles: { customCss: target } }),
+      b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next article', when: { $entry: 'nextEntry' }, styles: { customCss: target } })
+    ]);
+    const more = (styles: StyleProps) => b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: styles } }, [links]);
+
+    if (letter) {
+      const sheet = b.el('letter', 'article', { name: 'Letter', styles: { base: column({ gap: tok('space.xl') }) } }, [
+        trail,
+        meta,
+        b.el('opening', 'header', { name: 'Title and standfirst', styles: { base: { layout: 'stack', gap: tok('space.md') } } }, [title, excerpt]),
+        body,
+        notice,
+        more({ width: 'fill' })
+      ]);
+      return [b.place('layout.section', {}, { variant: { tone: 'sheet' }, slots: { content: [sheet] }, name: 'Letter' }), conversation(b, ...close)];
+    }
+
+    const head = b.el('header', 'header', { name: 'Header', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter') }, phone: { paddingBlock: tok('space.2xl') } } }, [
+      b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ gap: tok('space.md') }) } }, [trail, title, excerpt, meta])
+    ]);
+    // The picture takes the width of the page, over the reading column.
+    const picture = b.el('picture', 'div', { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [
+      b.image('image', { $entry: 'featuredImage' }, { name: 'Photograph', styles: { width: 'fill', aspectRatio: '21/9', objectFit: 'cover', customCss: 'display: block; max-width: var(--so-container-content); margin-inline: auto; min-height: 14rem' } })
+    ]);
     const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, [
-        b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.sm') } }),
-        b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
-        notice
-      ])
+      b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, [body, notice])
     ]);
-    const nav = b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: column({ layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg'), paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') }) } }, [
-        b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous article', when: { $entry: 'prevEntry' }, styles: { customCss: 'display: inline-flex; align-items: center; min-height: 44px' } }),
-        b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next article', when: { $entry: 'nextEntry' }, styles: { customCss: 'display: inline-flex; align-items: center; min-height: 44px' } })
-      ])
-    ]);
-    return [head, content, nav, conversation(b, 'Is this your situation?', 'Tell us a little about it and we will talk it through with you, and say what advice would cost, before anything is agreed.')];
+    return [head, picture, content, more({ paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }), conversation(b, ...close)];
   }
 );
 
-export const TENURE_INSIGHTS_INDEX = collectionLayout(
-  {
-    id: 'tenure-insights-index',
-    name: 'Insights index',
-    description: 'The articles of the page as a ruled list (each topic linked to its own archive, a serif title, the standfirst, the date and author), then a way to arrange a first conversation. A topic’s archive lists only that topic’s articles.',
-    tags: ['articles', 'insights', 'blog', 'index'],
-    target: 'archive',
-    kind: 'editorial'
-  },
+export const TENURE_INSIGHT_ENTRY = insightEntry(
+  { id: 'tenure-insight-entry', name: 'Insight', description: 'An article: a way back to every article and its topic, a serif title, the standfirst and a line of date, author and reading time under a hairline; its picture the width of the page; the text in one reading column; a general-information notice that offers a conversation; the previous and next articles; then a way to begin.' },
+  ['Is this your situation?', 'Tell us a little about it and we will talk it through with you, and say what advice would cost, before anything is agreed.', 'planner']
+);
+export const TENURE_INSIGHT_LETTER = insightEntry(
+  { id: 'tenure-insight-letter', name: 'Letter from the office', description: 'The article as a letter: the whole of it on the light sheet, who wrote it and when at its head, with no picture; then a request for an introduction to a principal.' },
+  ['If this is your family', 'Write to the office and a principal will talk it over with you, with no charge for the introductory meetings.', 'office'],
+  true
+);
+
+const insightsIndex = (about: { id: string; name: string; description: string }, dated = false, ask: Ask = 'planner') => collectionLayout(
+  { ...about, tags: ['articles', 'insights', 'blog', 'index'], target: 'archive', kind: 'editorial' },
   (b) => {
     // A loop over the archive page's own entries ({ $archive: true }), so a topic's archive lists that topic alone and
     // later pages follow the collection's page size; a component's connected list would read the whole collection.
     const muted = { textStyle: tok('text.small'), color: tok('color.muted') };
-    const entry = b.el('entry', 'article', { name: 'Article', styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') } } }, [
-      b.rich('entry-topic', { $item: 'categories.links' }, { name: 'Topic', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-      linkedText(b, 'entry-title', 'h2', { $item: 'title' }, { $item: 'entryLink' }, { name: 'Title', styles: { textStyle: tok('text.h3') } }),
-      b.text('entry-excerpt', 'p', { $item: 'excerpt' }, { name: 'Standfirst', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: '40em' } }),
-      b.el('entry-meta', 'p', { name: 'Date and author', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), ...muted } } }, [
-        b.text('entry-date', 'span', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' } }),
-        b.text('entry-author', 'span', { $item: 'author' }, { name: 'Author', when: { $item: 'author' } })
-      ])
+    const topic = b.rich('entry-topic', { $item: 'categories.links' }, { name: 'Topic', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand'), customCss: 'min-height: 44px; display: inline-flex; align-items: center' } });
+    const title = linkedText(b, 'entry-title', 'h2', { $item: 'title' }, { $item: 'entryLink' }, { name: 'Title', styles: { textStyle: tok(dated ? 'text.h2' : 'text.h3'), ...(dated ? {} : { customCss: 'font-size: calc(var(--so-text-h3-size) * 1.22); line-height: 1.15' }) } });
+    const excerpt = b.text('entry-excerpt', 'p', { $item: 'excerpt' }, { name: 'Standfirst', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: '40em' } });
+    const meta = b.el('entry-meta', 'p', { name: 'Date and author', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), ...muted } } }, [
+      b.text('entry-date', 'span', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' } }),
+      b.text('entry-author', 'span', { $item: 'author' }, { name: 'Author', when: { $item: 'author' } })
     ]);
+    const row = { paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') };
+    // Dated: the topic and the date stand in a margin of their own, and the title is set larger beside them.
+    const entry = dated
+      ? b.el('entry', 'article', { name: 'Article', styles: { base: { layout: 'row', gap: tok('space.xl'), align: 'start', ...row }, phone: { layout: 'stack', gap: tok('space.sm') } } }, [
+          b.el('entry-margin', 'div', { name: 'Topic and date', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'flex: 0 0 25%' }, phone: { customCss: 'flex: none' } } }, [topic, meta]),
+          b.el('entry-words', 'div', { name: 'Title and standfirst', styles: { base: { layout: 'stack', gap: tok('space.sm'), customCss: 'flex: 1; min-width: 0' } } }, [title, excerpt])
+        ])
+      : // Plain: the article's picture, if it has one, then the words; the date and author close the row at its end.
+        b.el('entry', 'article', { name: 'Article', styles: { base: { layout: 'row', justify: 'space-between', gap: tok('space.xl'), align: 'end', ...row }, phone: { layout: 'stack', align: 'start', gap: tok('space.sm') } } }, [
+          b.image('entry-picture', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { width: '34%', aspectRatio: '3/2', objectFit: 'cover', customCss: 'flex: none' }, phone: { width: 'fill' } } }),
+          b.el('entry-words', 'div', { name: 'Topic, title and standfirst', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'flex: 1 1 0; min-width: 0' }, phone: { customCss: 'flex: none' } } }, [topic, title, excerpt]),
+          b.el('entry-margin', 'div', { name: 'Date and author', styles: { base: { customCss: 'flex: 0 0 18%' }, phone: { customCss: 'flex: none' } } }, [meta])
+        ]);
     const loop = b.repeat('entries', 'items', [entry], { name: 'Articles on this page' });
     Object.assign(b.nodes[loop], { list: { $archive: true } });
     const list = b.el('list', 'div', { name: 'Articles list', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [loop]);
     const section = b.el('articles', 'section', { name: 'Articles', styles: { base: { paddingBlockEnd: tok('space.3xl'), paddingInline: tok('container.gutter') }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [list]);
     return [
       section,
-      conversation(b, 'Questions of your own?', 'If something here touches on your situation, tell us and we will talk it through with you before anything is agreed.')
+      conversation(b, 'Questions of your own?', 'If something here touches on your situation, tell us and we will talk it through with you.', ask)
     ];
   }
 );
 
+export const TENURE_INSIGHTS_INDEX = insightsIndex({ id: 'tenure-insights-index', name: 'Insights index', description: 'The articles of the page as a ruled list (each topic linked to its own archive, a serif title, the standfirst, the date and author), then a way to arrange a first conversation. A topic’s archive lists only that topic’s articles.' });
+export const TENURE_INSIGHTS_DATED = insightsIndex({ id: 'tenure-insights-dated', name: 'Insights by date', description: 'The articles one to a row, the topic and date in a margin beside a large title and its standfirst, then a way to ask for an introduction.' }, true, 'office');
+
 export const TENURE_COLLECTION_LAYOUTS: CollectionLayout[] = [
   TENURE_PERSON_ENTRY,
+  TENURE_PERSON_NAMES,
+  TENURE_PERSON_OFFICE,
+  TENURE_PERSON_NUMBER,
+  TENURE_PERSON_STORY,
   TENURE_PEOPLE_DIRECTORY,
+  TENURE_PEOPLE_PRACTICE,
+  TENURE_PEOPLE_PRINCIPALS,
+  TENURE_PEOPLE_BROKERS,
   TENURE_SERVICE_ENTRY,
+  TENURE_SERVICE_PHOTO,
+  TENURE_SERVICE_SHEET,
+  TENURE_SERVICE_SPLIT,
+  TENURE_SERVICE_STATEMENT,
   TENURE_SERVICE_INDEX,
+  TENURE_SERVICE_LEDGER,
+  TENURE_SERVICE_SHEET_INDEX,
+  TENURE_SERVICE_PICTURES,
   TENURE_INSIGHT_ENTRY,
-  TENURE_INSIGHTS_INDEX
+  TENURE_INSIGHT_LETTER,
+  TENURE_INSIGHTS_INDEX,
+  TENURE_INSIGHTS_DATED
 ];

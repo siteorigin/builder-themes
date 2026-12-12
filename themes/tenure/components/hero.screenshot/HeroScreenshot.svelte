@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * A heading on paper over a framed picture: the heading at the start with the supporting text and actions beside
-	 * it, then a picture of a document or a place set in a sand mat inside a hairline, the way a print is mounted, and a
+	 * it, then a picture of a document or a place set in a linen mat inside a hairline, the way a print is mounted, and a
 	 * caption under it. The labelled frame names the picture on the mat above it, like a mount's label; the plain frame
 	 * leaves it out.
 	 */
@@ -10,18 +10,18 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Your plan, on paper',
-		heading = 'A written plan you can read in an evening, and keep',
+		eyebrow = 'Your home',
+		heading = 'Planning for the home you want to keep',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'Every client receives the plan in plain English: where you are, what we recommend and why, what it costs, and what we would leave alone.',
+		lead = 'Where you live is the first thing most plans protect. We look at what it costs to stay, what might change, and what to do if it does.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
-		frameTitle = 'Sample plan, section 2: Retirement income',
-		caption = 'A sample page. The names and figures in it are illustrations, not a client’s.',
+		frameTitle = 'Retirement planning',
+		caption = '',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
@@ -197,7 +197,7 @@
 		justify-content: center;
 	}
 
-	/* The mount: a sand mat inside a hairline, the picture square-cornered within it, the label above. */
+	/* The mount: a linen mat inside a hairline, the picture square-cornered within it, the label above. */
 	.hero__figure {
 		margin: 0;
 		min-width: 0;

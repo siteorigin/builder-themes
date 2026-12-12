@@ -408,7 +408,29 @@
 				"columns",
 				"gridAutoFlow",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"featuredShare": {
+					"css": "--bento-featured-share",
+					"kind": "number",
+					"label": "Featured width",
+					"description": "How many of twelve columns the featured item takes beside the others, from desktop up; they take the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide feature"
+						}
+					]
+				}
+			}
 		},
 		"featured": {
 			"nodeId": "featured",
@@ -423,7 +445,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			]
 		},
 		"featuredBody": {
@@ -431,7 +454,8 @@
 			"label": "Featured text",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
 			]
 		},
 		"featuredImage": {
@@ -442,7 +466,22 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"aspectRatio"
+			]
+		},
+		"featuredTitle": {
+			"nodeId": "featuredTitle",
+			"label": "Featured title",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"featuredText": {
+			"nodeId": "featuredText",
+			"label": "Featured text",
+			"styleControls": [
+				"maxWidth"
 			]
 		},
 		"card": {
@@ -459,7 +498,10 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"paddingBlock",
+				"paddingInline",
+				"columnGap"
 			],
 			"list": "items"
 		},
@@ -468,7 +510,8 @@
 			"label": "Row text",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -490,7 +533,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"width"
 			],
 			"list": "items"
 		}
@@ -505,7 +549,7 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"

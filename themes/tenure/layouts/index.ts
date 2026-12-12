@@ -5,9 +5,9 @@
  * or no link when there is none.
  *
  * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name.
- * The rest are Tenure's own recipes. Every page alternates paper and sand, ends on sand before the deep footer, and
+ * The rest are Tenure's own recipes. Every page alternates paper and linen, ends on the deep plaque that stands on the footer, and
  * works without pictures; nothing here states a figure, a client, a credential or a regulator's number, and every
- * regulated fact is a bracketed placeholder for the owner.
+ * regulated fact is worded as an example for the owner to replace.
  */
 import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
@@ -19,12 +19,12 @@ const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.plac
 
 const muted = { variant: { tone: 'muted' } };
 
-/** The quiet ending every page has: a conversation on sand, never a sale. */
+/** The quiet ending every page has: a conversation on the deep plaque, never a sale. */
 const conversation = (b: ContentBuilder, props: Record<string, unknown> = {}) =>
-  b.place('cta.banner', { primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null, contacts: [], ...props }, muted);
+  b.place('cta.banner', { primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null, contacts: [], ...props }, { variant: { tone: 'inverse' } });
 
-/** A document a firm gives its clients, listed until the owner adds the file: its size a placeholder, no link. */
-export const clientDocument = (title: string, description: string) => ({ title, format: 'PDF', size: '[size]', description, file: null });
+/** A document a firm gives its clients, listed until the owner adds the file: no size or link yet. */
+export const clientDocument = (title: string, description: string) => ({ title, format: '', size: '', description, file: null });
 
 /**
  * The Disclosures page: registration, how to complain and the notice the firm's work needs, then the documents clients
@@ -40,13 +40,13 @@ export function disclosures(
       slots: {
         primary: [b.place('block.registration', { links: [{ label: 'Check the public register', link: { type: 'none', target: '' } }] })],
         secondary: [
-          b.place('block.disclosure', { label: 'How to complain', text: 'If you are unhappy with our service, tell us first and we will respond in writing within [number] days. If you are still unhappy you can refer your complaint to [the independent complaints service]. [Replace with your complaints procedure.]' }),
+          b.place('block.disclosure', { label: 'How to complain', text: 'If you are unhappy with our service, tell us first and we will respond in writing within five working days. If you are still unhappy you can take your complaint to the independent complaints service for our profession.' }),
           b.place('block.disclosure', o.notice ? { label: o.notice.label, text: o.notice.text } : {})
         ]
       },
       name: 'Registration, complaints and notices'
     }),
-    // The block sits flush in the sand section, which gives it its ground and its edges.
+    // The block sits flush in the linen section, which gives it its ground and its edges.
     b.place('layout.section', {}, {
       variant: { tone: 'muted' },
       slots: {
@@ -73,7 +73,7 @@ export const TENURE_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'services', name: 'Services', description: 'An introduction, the services as a ruled list with who advises on each, and how the work runs.', category: 'services', tags: ['services', 'what we do', 'advice', 'planning'] }, (b) => [
     intro(b),
     b.place('features.grid', { eyebrow: '' }),
-    b.place('content.steps', {}, muted),
+    b.place('content.steps', {}, { variant: { tone: 'muted', layout: 'first' } }),
     conversation(b)
   ]),
   pageLayout({ id: 'about', name: 'About', description: 'An introduction, the firm’s story beside a picture, the people, and a way to begin.', category: 'about', tags: ['about', 'story', 'team', 'who we are', 'firm'] }, (b) => [
@@ -89,26 +89,21 @@ export const TENURE_LAYOUTS: PageLayout[] = [
     b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', lead: 'A sentence or two is plenty. Sending it does not make you a client, and we cannot advise until we have agreed terms, so please leave out account numbers and other confidential details.' }, muted)
   ]),
   pageLayout({ id: 'pricing', name: 'Fees', description: 'An introduction, how the firm is paid as a ruled schedule, worked examples in a table, and the questions people ask about fees.', category: 'pricing', tags: ['pricing', 'fees', 'charges', 'how we are paid'] }, (b) => [
-    intro(b, { lead: 'By you, and by no one else. [Say how you are paid: every fee agreed in writing before we begin, and whether anyone else pays you for what you recommend.]' }),
-    b.place('pricing.plans', { eyebrow: '', heading: 'What each stage costs', lead: '', noteLabel: 'Not included in our fees', note: 'Charges paid to others, such as platform and fund charges, are not ours. We show them as amounts before you agree to anything. [Say whether VAT is added to your fees.]' }),
-    b.place('data.table', { eyebrow: 'A worked example', heading: 'What one client might pay', lead: 'From a first conversation to the second year, with the amounts in brackets for the firm to replace with its own.', caption: 'One client’s fees, stage by stage', table: feeTable(), levelColumn: '', totals: true, note: 'Charges paid to others are on top of these, and shown before you agree to anything.' }, { variant: { tone: 'muted', narrow: 'rows', measure: 'reading' } }),
+    intro(b, { lead: 'By you, and by no one else. Every fee is agreed in writing before we begin. The amounts on this page are examples.' }),
+    b.place('pricing.plans', { eyebrow: '', heading: 'What each stage costs', lead: '', noteLabel: 'Not included in our fees', note: 'Charges paid to others, such as platform and fund charges, are not ours. We show them as amounts before you agree to anything.' }),
+    b.place('data.table', { eyebrow: 'A worked example', heading: 'What one client might pay', lead: 'From a first conversation to the second year, in example amounts.', caption: 'One client’s fees, stage by stage', table: feeTable(), levelColumn: '', totals: true, note: 'Charges paid to others are on top of these, and shown before you agree to anything.' }, { variant: { tone: 'muted', narrow: 'rows', measure: 'reading' } }),
     b.place('faq.list', {
       eyebrow: '',
       heading: 'Questions about fees',
       items: [
-        { question: 'What if I stop?', answer: '[Say what happens: for example, ongoing advice stops at the end of the month you tell us, and you pay nothing after it.]' },
-        { question: 'Does anyone else pay you?', answer: '[Say whether you take commission or any payment from product providers. If you take none, say so plainly.]' },
-        { question: 'Is [VAT] added?', answer: '[Say whether your fees include VAT, or have VAT added at [rate].]' }
+        { question: 'What if I stop?', answer: 'Example: ongoing advice stops at the end of the month you tell us, and you pay nothing after it.' },
+        { question: 'Does anyone else pay you?', answer: 'Example: no. We are paid only by you, so nothing we recommend changes what we earn.' },
+        { question: 'Is tax added to these fees?', answer: 'Example: where tax is due on our fee, it is already in the amount we quote you.' }
       ]
     }),
     conversation(b, {
       heading: 'Ask us for a quote',
-      lead: '[Say what happens next: for example, after a first conversation we send the fee in writing within [number] working days, and nothing is charged until you agree it.]',
-      contacts: [
-        { label: 'Telephone', value: '[telephone]', link: { type: 'none', target: '' } },
-        { label: 'Email', value: '[email]', link: { type: 'none', target: '' } },
-        { label: 'Office hours', value: '[days and hours]', link: { type: 'none', target: '' } }
-      ]
+      lead: 'After a first conversation we send the fee in writing within a week. Nothing is charged until you agree it.'
     })
   ]),
   pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' }), conversation(b)]),
@@ -135,7 +130,7 @@ export const TENURE_LAYOUTS: PageLayout[] = [
   // The way the firm works.
   pageLayout(
     { id: 'tenure-approach', name: 'How we work', description: 'An introduction, the first meetings as numbered steps, the yearly review that follows, the questions people ask and a way to begin.', category: 'services', tags: ['approach', 'process', 'how we work', 'steps', 'review'] },
-    (b) => [intro(b), b.place('content.steps', {}), b.place('content.cycle', {}, muted), b.place('faq.list', {}), conversation(b)]
+    (b) => [intro(b), b.place('content.steps', {}, { variant: { layout: 'first' } }), b.place('content.cycle', {}, muted), b.place('faq.list', {}), conversation(b)]
   ),
 
   // One service in depth, with the notice its figures need.
@@ -168,7 +163,7 @@ export const TENURE_LAYOUTS: PageLayout[] = [
     conversation(b)
   ]),
 
-  // The regulatory page every firm needs, with every regulated fact a placeholder.
+  // The regulatory page every firm needs, with every regulated fact an example.
   pageLayout(
     { id: 'tenure-disclosures', name: 'Disclosures', description: 'The firm’s registration, the notices its regulator requires, the documents clients are given and how to complain.', category: 'other', tags: ['disclosures', 'regulatory', 'legal', 'complaints', 'documents'] },
     (b) => disclosures(b)
@@ -192,7 +187,7 @@ export const TENURE_LAYOUTS: PageLayout[] = [
             { icon: 'circle-check', title: 'Keep things safe', timing: '', description: 'Lock the home, keep post and papers together, and tell close family. Nothing else is urgent.' }
           ]
         },
-        { variant: { numbering: 'plain' } }
+        { variant: { layout: 'first', numbering: 'plain' } }
       ),
       b.place(
         'content.steps',
@@ -207,7 +202,7 @@ export const TENURE_LAYOUTS: PageLayout[] = [
             { icon: 'circle-check', title: 'Passing it on', timing: 'When the debts and tax are settled', description: 'Distributing the estate as the will directs, with accounts showing every sum in and out.' }
           ]
         },
-        { variant: { tone: 'muted' } }
+        { variant: { tone: 'muted', layout: 'split' } }
       ),
       b.place('faq.list', { heading: 'Questions families ask' }),
       conversation(b, { heading: 'Talk to someone', lead: 'Call or write when you are ready. The first conversation carries no charge and nothing is decided in it.' })

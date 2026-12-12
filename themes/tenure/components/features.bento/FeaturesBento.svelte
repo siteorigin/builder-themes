@@ -64,8 +64,8 @@
 				<SoImage image={featured?.image} eager={so_eager} sizes="(min-width: 1024px) 680px, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
 				{#if has(featured?.title) || has(featured?.description) || has(featured?.linkLabel)}
 					<div class={['bento__body', so_o?.featuredBody]}>
-						{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__title">{featured.title}</svelte:element>{/if}
-						{#if has(featured?.description)}<p class="bento__text">{@render prose(featured.description)}</p>{/if}
+						{#if has(featured?.title)}<svelte:element this={itemHeading} class={['bento__title', so_o?.featuredTitle]}>{featured.title}</svelte:element>{/if}
+						{#if has(featured?.description)}<p class={['bento__text', so_o?.featuredText]}>{@render prose(featured.description)}</p>{/if}
 						{#if has(featured?.linkLabel)}
 							<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
 						{/if}
@@ -157,6 +157,7 @@
 	}
 
 	.bento__grid {
+		--bento-featured-share: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
@@ -238,18 +239,18 @@
 			column-gap: var(--so-grid-gutter);
 		}
 		.bento__featured {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span var(--bento-featured-share);
 			grid-row: 1 / -1;
 			padding-block-end: 0;
 		}
 		.bento__card {
-			grid-column: 8 / -1;
+			grid-column: calc(var(--bento-featured-share) + 1) / -1;
 		}
 		:where(.bento--layout-featured-end) .bento__featured {
-			grid-column: 6 / -1;
+			grid-column: calc(13 - var(--bento-featured-share)) / -1;
 		}
 		:where(.bento--layout-featured-end) .bento__card {
-			grid-column: 1 / span 5;
+			grid-column: 1 / span calc(12 - var(--bento-featured-share));
 		}
 	}
 </style>

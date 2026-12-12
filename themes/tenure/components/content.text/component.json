@@ -182,7 +182,9 @@
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
-			"styleControls": []
+			"styleControls": [
+				"paddingBlock"
+			]
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -199,7 +201,49 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"variables": {
+				"statementMeasure": {
+					"css": "--text-lead-measure",
+					"kind": "number",
+					"label": "Statement width",
+					"description": "How wide the opening paragraph runs in the Statement layout, in multiples of its own type size.",
+					"min": 12,
+					"max": 32,
+					"step": 1,
+					"default": 24,
+					"presets": [
+						{
+							"value": 16,
+							"label": "Narrow"
+						},
+						{
+							"value": 28,
+							"label": "Wide"
+						}
+					]
+				},
+				"followingMeasure": {
+					"css": "--text-rest-measure",
+					"kind": "number",
+					"label": "Following text width",
+					"description": "How wide the paragraphs after the statement run, in multiples of their own type size.",
+					"min": 26,
+					"max": 48,
+					"step": 1,
+					"default": 38,
+					"presets": [
+						{
+							"value": 32,
+							"label": "Narrow"
+						},
+						{
+							"value": 44,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"body": {
 			"nodeId": "body",
@@ -235,10 +279,13 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
 		},
@@ -252,6 +299,9 @@
 				},
 				"stacked": {
 					"label": "Heading above text"
+				},
+				"statement": {
+					"label": "A statement: the first paragraph very large"
 				}
 			}
 		}

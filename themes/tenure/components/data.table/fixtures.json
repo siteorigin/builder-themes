@@ -595,7 +595,7 @@
 			}
 		}
 	},
-	"sand-levels-words": {
+	"linen-levels-words": {
 		"props": {
 			"eyebrow": "Cover",
 			"heading": "How much each kind of cover pays out",
@@ -1122,6 +1122,217 @@
 			"tone": "muted",
 			"narrow": "rows",
 			"measure": "reading"
+		}
+	},
+	"facing-sheets": {
+		"props": {
+			"caption": "",
+			"levelColumn": "",
+			"rowHeaders": true,
+			"note": "",
+			"table": {
+				"columns": [
+					{
+						"id": "col_a",
+						"label": "Compared"
+					},
+					{
+						"id": "col_b",
+						"label": "The first way"
+					},
+					{
+						"id": "col_c",
+						"label": "The second way"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_a": [
+								{
+									"text": "The point that decides"
+								}
+							],
+							"col_b": [
+								{
+									"text": "A short answer"
+								}
+							],
+							"col_c": [
+								{
+									"text": "Yes"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_a": [
+								{
+									"text": "A longer point that runs over two lines beside the sheets"
+								}
+							],
+							"col_b": [
+								{
+									"text": "An answer that needs a whole sentence to say what happens"
+								}
+							],
+							"col_c": [
+								{
+									"text": "Another answer of much the same length, with a little more to it"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_a": [
+								{
+									"text": "A last point"
+								}
+							],
+							"col_b": [
+								{
+									"text": "Rarely"
+								}
+							],
+							"col_c": [
+								{
+									"text": "At least once a year"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"measure": "facing"
+		}
+	},
+	"steps-long-words": {
+		"props": {
+			"caption": "",
+			"levelColumn": "",
+			"rowHeaders": true,
+			"totals": true,
+			"note": "",
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Part"
+					},
+					{
+						"id": "b",
+						"label": "How it is worked out"
+					},
+					{
+						"id": "c",
+						"label": "Amount",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "The first part"
+								}
+							],
+							"b": [
+								{
+									"text": "at 1%"
+								}
+							],
+							"c": [
+								{
+									"text": "$10,000"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "A part with a much longer name that runs over two lines"
+								}
+							],
+							"b": [
+								{
+									"text": "A sentence that says how this part of the bill is reached"
+								}
+							],
+							"c": [
+								{
+									"text": "$7,500"
+								}
+							]
+						}
+					},
+					{
+						"id": "g",
+						"groupColumnId": "a",
+						"cells": {
+							"a": [
+								{
+									"text": "In all"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"a": [
+								{
+									"text": "Each year"
+								}
+							],
+							"b": [
+								{
+									"text": "The parts together"
+								}
+							],
+							"c": [
+								{
+									"text": "$17,500"
+								}
+							]
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"a": [
+								{
+									"text": "The first year"
+								}
+							],
+							"b": [
+								{
+									"text": "With setting up"
+								}
+							],
+							"c": [
+								{
+									"text": "$23,500"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"measure": "steps"
 		}
 	}
 }

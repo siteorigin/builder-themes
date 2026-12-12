@@ -1,10 +1,10 @@
 /**
  * What Tenure's four kits share: connecting a list to a collection, the collections' settings (people, services,
- * insights), the header with its regulatory bar and the footer with its disclosure, and the placeholders every
+ * insights), the header with its information row and the footer with its disclosure, and the placeholders every
  * regulated fact starts as. Each kit gives its own firm's words.
  *
  * Every firm is fictional, every phone number and address is a reserved example, and every regulated fact (licence
- * wording, registration and reference numbers, the regulator's name) is a bracketed placeholder the owner replaces.
+ * wording, registration and reference numbers, the regulator's name) is left for the owner, in words that say so.
  */
 import type { KitCollection, PackNode } from '@catalogue/content';
 
@@ -14,11 +14,16 @@ import { collectionLink, pageLink } from '@catalogue/content-dsl';
 
 export const NO_LINK = { type: 'none', target: '' };
 
-/** The regulated facts every kit starts with, for the owner to replace. */
-export const REGULATORY = {
-  bar: '[Firm legal name] is authorised and regulated by [regulator]. Registration number [number].',
-  registration: 'Registered in [country], company number [number]. Registered office: [address].'
-};
+/**
+ * What every kit says where a regulated fact belongs: an example, named as one, that says what goes there. Never a
+ * made-up regulator, number or licence, and never a half-filled sentence that reads as a live firm's own.
+ */
+export const EXAMPLE_NOTICE = 'Example notice. Your firm’s legal name, its regulator and its registration number go here, in the wording the regulator asks for.';
+export const REGISTRATION = 'Example: where the company is registered, its number and its registered office.';
+
+/** A person's entry, by the slug of their profile, and a link to it: a name that is a link leads to that person. */
+export const personId = (slug: string) => `en_${slug.replace(/[^a-z0-9]/g, '')}`;
+export const personLink = (slug: string) => ({ type: 'entry', target: personId(slug) });
 
 /** Connects one of a placement's lists to a collection: the entries it finds, each read into the item's fields. */
 export function connect(b: ContentBuilder, id: string, prop: string, collectionId: string, fields: Record<string, string>, direction: 'asc' | 'desc' = 'desc'): string {
@@ -26,6 +31,17 @@ export function connect(b: ContentBuilder, id: string, prop: string, collectionI
   node.listSources = { ...(node.listSources ?? {}), [prop]: { query: { collectionId, sort: [{ field: 'publishedAt', direction }] }, fields } };
   return id;
 }
+
+/** A firm's entry on its regulator's register: an example, said to be one, with a number no register issues. */
+export const registrationBlock = (b: ContentBuilder, statement: string) =>
+  b.place('block.registration', {
+    statement,
+    details: [{ label: 'Register', value: 'Example: your regulator’s public register' }, { label: 'Registration number', value: 'Example: 000000' }],
+    links: []
+  });
+
+/** What an adviser's own registration says until the owner gives it. */
+export const exampleRegistration = (name: string, as: string) => `Example: ${name} is registered with the firm’s regulator ${as}, with an individual reference number.`;
 
 /** A label and value row for a ledger (block.facts, a collection's `details` or `facts` field). */
 export const row = (label: string, value: string) => ({ label, value });
@@ -53,14 +69,14 @@ export const adviserQuestion = (names: string[]) => ({
   options: [...names, 'Whoever is free first']
 });
 
-/** The line under the contact form, its privacy notice linked to the Disclosures page that lists it. */
+/** The line under the contact form: what becomes of the details, and the page that says what the privacy notice covers. */
 export const PRIVACY_LINE = [
   {
     type: 'p',
     spans: [
-      { text: 'We use your details only to reply to you. Our ' },
-      { text: 'privacy notice', link: pageLink('disclosures') },
-      { text: ' says more.' }
+      { text: 'We use your details only to reply to you. Ask us for our privacy notice, or see what it covers under ' },
+      { text: 'Disclosures', link: pageLink('disclosures') },
+      { text: '.' }
     ]
   }
 ];
@@ -101,7 +117,7 @@ export function peopleSettings(description: string): CollectionSettings {
         }
       },
       invite: { type: 'string', label: 'Next step', description: 'The button on their profile, in words that name them, such as Arrange a conversation with Eleanor.' },
-      inviteLink: { type: 'link', label: 'Next step link', default: NO_LINK, description: 'Where the button goes: the Contact page, whose form asks who to speak to, or their own booking page if they have one.' },
+      inviteLink: { type: 'link', label: 'Next step link', default: NO_LINK, description: 'Where the button goes: their own email address, or their booking page if they have one.' },
       workLabel: { type: 'string', label: 'Their work', description: 'The words of a link beside the button to the page about what they do, such as Retirement planning.' },
       workLink: { type: 'link', label: 'Their work link', default: NO_LINK, description: 'Where those words go.' },
       qualifications: { type: 'string', label: 'Qualifications', description: 'Their professional qualifications, in a line.' },
@@ -123,6 +139,12 @@ export function servicesSettings(description: string): CollectionSettings {
     fields: {
       suitedTo: { type: 'string', label: 'Who it suits' },
       advisedBy: { type: 'string', label: 'Advised by' },
+      adviserPortrait: { type: 'image', label: 'Adviser’s portrait', description: 'A small portrait of the person named first, beside their name in the list of services.' },
+      adviserLink: { type: 'link', label: 'Adviser link', default: NO_LINK, description: 'The adviser’s own page, when one person does this work. Left empty, the names go to everyone’s page in a list.' },
+      invitation: { type: 'string', label: 'Invitation', description: 'The heading that closes the page, naming who the visitor would speak to, such as Talk to Samuel about your business.' },
+      inviteLabel: { type: 'string', label: 'Invitation button', description: 'Words that name the person, such as Write to Samuel.' },
+      inviteLink: { type: 'link', label: 'Invitation link', default: NO_LINK, description: 'That person’s own email address, or their booking page.' },
+      invitationText: { type: 'string', label: 'Invitation text', description: 'A sentence about that person and this work.' },
       facts: { ...LIST, label: 'At a glance', itemLabel: 'Fact' }
     },
     cardFields: ['suitedTo']
@@ -145,15 +167,15 @@ export function insightsSettings(description: string, topics: Record<string, str
 export const PEOPLE_DIRECTORY_FIELDS = { name: 'title', role: 'field.role', focus: 'field.focus', areas: 'field.areas', portrait: 'featuredImage', link: 'entryLink' };
 export const PEOPLE_GRID_FIELDS = { name: 'title', role: 'field.role', principal: 'field.principal', motto: 'field.motto', bio: 'field.focus', portrait: 'featuredImage', link: 'entryLink' };
 /** The fields a service list reads from a Services collection. */
-export const SERVICE_FIELDS = { title: 'title', description: 'excerpt', advisers: 'field.advisedBy', link: 'entryLink' };
+export const SERVICE_FIELDS = { title: 'title', description: 'excerpt', advisers: 'field.advisedBy', advisersLink: 'field.adviserLink', portrait: 'field.adviserPortrait', link: 'entryLink' };
 
 type Link = { label: string; link: unknown; sub?: boolean };
 
 /**
- * The header: the regulatory bar, the wordmark, four or five links and one action. No kit sets the quiet client login:
+ * The header: the information row (the office and its hours), the practice's name, four or five links and one action. No kit sets the quiet client login:
  * a starter cannot know the portal's address, so the owner gives its words and address together in the header.
  */
-export function header(b: ContentBuilder, o: { links: Link[]; ctaLabel: string; ctaLink?: unknown; phone: string; email: string }) {
+export function header(b: ContentBuilder, o: { links: Link[]; ctaLabel: string; ctaLink?: unknown; phone: string; email: string; info: string; surface?: 'background' | 'inverse' }) {
   return [
     b.place('shell.header', {
       siteName: '{siteName}',
@@ -161,7 +183,8 @@ export function header(b: ContentBuilder, o: { links: Link[]; ctaLabel: string; 
       ctaLabel: o.ctaLabel,
       ctaLink: o.ctaLink ?? pageLink('contact'),
       ctaStyle: 'secondary',
-      regulatory: REGULATORY.bar,
+      regulatory: o.info,
+      surface: o.surface ?? 'background',
       phone: o.phone,
       email: o.email
     })
@@ -188,7 +211,7 @@ export function footer(
         { label: o.office, link: NO_LINK }
       ],
       copyright: '© {year} {siteName}.',
-      registration: REGULATORY.registration,
+      registration: REGISTRATION,
       legal: o.legal
     })
   ];

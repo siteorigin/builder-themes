@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "The people a client would sit with: principals first, each with a 4:5 portrait, a role, what they work on and a line in their own words, and colleagues as a ruled roster with small round faces under a label. Principals stand large from 1024px when every one has a portrait; otherwise, and on phones and tablets, each is a ruled entry with a small portrait or initials plate beside the name.",
+	"description": "The people a client would sit with: principals first, each with a portrait, a role, what they work on and a line in their own words, and colleagues as a ruled roster with small square portraits under a label. Principals are large portraits with a nameplate at the foot, at every width, when every one has a picture; otherwise each is a ruled entry with a small portrait or initials plate beside the name.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -559,7 +559,49 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns"
-			]
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--team-voice-share",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns each portrait takes beside the person’s words in the In their words layout, from tablet up; the words take the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"principalPictureShare": {
+					"css": "--team-principal-share",
+					"kind": "number",
+					"label": "Single portrait width",
+					"description": "How many of twelve columns the portrait takes when there is one principal, from tablet up; the words take the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"roster": {
 			"nodeId": "roster",
@@ -604,6 +646,15 @@
 			],
 			"list": "people"
 		},
+		"nameplate": {
+			"nodeId": "nameplate",
+			"label": "Name and role",
+			"styleControls": [
+				"width",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
 		"name": {
 			"nodeId": "name",
 			"label": "Name",
@@ -612,6 +663,13 @@
 				"color"
 			],
 			"list": "people"
+		},
+		"rosterText": {
+			"nodeId": "rosterText",
+			"label": "Roster words",
+			"styleControls": [
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -641,6 +699,12 @@
 				},
 				"roster": {
 					"label": "Roster only"
+				},
+				"voices": {
+					"label": "In their words"
+				},
+				"names": {
+					"label": "Names, under a group photograph"
 				}
 			}
 		}
