@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Feature: a heavy ink rule over an icon on a square lime tile (or a square-cornered picture), a display-type title
-	 * with an optional mono badge, a short description, and a link pinned to the foot so the links in a row line up. No
+	 * with an optional badge, a short description, and a link pinned to the foot so the links in a row line up. No
 	 * card on paper; the muted and dark tones are solid fields.
 	 */
 	import { has } from '../runtime/util.js';

@@ -597,6 +597,28 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Details beside the form"
+				},
+				"form-first": {
+					"label": "Form first, details on a color field"
+				},
+				"direct-first": {
+					"label": "Email first, set large"
+				},
+				"sheet": {
+					"label": "Ruled sheet"
+				},
+				"panel": {
+					"label": "Form on a panel"
+				}
+			}
 		}
 	}
 }

@@ -60,7 +60,7 @@ export const RONDO_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-button', use: 'Button text in dark sections', fg: 'color.inverse', bg: 'color.on-inverse', state: 'rest', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-button-hover', use: 'Button text in dark sections on hover', fg: 'color.inverse', bg: { mix: ['color.on-inverse', 88, 'color.inverse'] }, state: 'hover', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
-  // The lime (or apricot, or pale blue) mark: ink on the accent, as drawn on index markers, check tiles and small fields.
+  // The lime (or coral) mark: ink on the accent, as drawn on index markers, check tiles and small fields.
   { id: 'accent-field', use: 'Ink on accent marks and fields', fg: 'color.inverse', bg: 'color.accent', state: 'rest', group: 'accent-field' },
   { id: 'accent-field-text', use: 'Text on accent marks and fields', fg: 'color.text', bg: 'color.accent', state: 'rest', group: 'accent-field' },
   { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },

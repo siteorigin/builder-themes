@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Key facts: label and value pairs (hours, fees, what to bring) as a description list under a heavy ink rule, with
-	 * no card on paper. Each pair is a hairline row with a mono label, beside its value once the block is wide enough;
+	 * no card on paper. Each pair is a hairline row with a label, beside its value once the block is wide enough;
 	 * stacked puts every label above its value, and grid sets the pairs out in columns. A value can link somewhere,
 	 * such as an email or a map. The muted and dark tones are solid fields.
 	 */

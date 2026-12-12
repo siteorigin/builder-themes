@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Downloads: documents to take away as ruled rows under a heavy ink rule, each with a square lime tile (its format in
-	 * the marker face, or ruled lines when none is given), its name, size and a line about it. A row with a file is one
+	 * the label face, or ruled lines when none is given), its name, size and a line about it. A row with a file is one
 	 * link that downloads it, marked with a downward arrow; from a wide block the rows run in two columns. The muted and
 	 * dark tones are solid fields.
 	 */

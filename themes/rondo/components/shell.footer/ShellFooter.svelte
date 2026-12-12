@@ -3,7 +3,7 @@
 	 * Footer: the tagline and social links, then up to four titled columns of page links (each link in the column its
 	 * `column` names) and one of contact details, every group hung from a heavy 2px rule, then the site's name set huge
 	 * across the foot (fitted to the footer's width from the name's own width: one line for a short name, two at most for
-	 * a long one) over a small mono row for the copyright and legal links. "One row" sets the tagline beside a single row
+	 * a long one) over a small row for the copyright and legal links. "One row" sets the tagline beside a single row
 	 * of every link instead. Dark by default.
 	 * With "Show logo" the site's logo stands in the first column, with the name still set across the foot (hidden, but
 	 * read by screen readers, with "Show site name" off). A Signup form in the Newsletter sign-up slot stands across the
@@ -313,7 +313,7 @@
 		padding-block-start: 0;
 		border-block-start: none;
 	}
-	/* A group's title is a mono marker with the theme's square. */
+	/* A group's title is a small label. */
 	.footer__heading {
 		display: flex;
 		align-items: start;
@@ -324,17 +324,6 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-	}
-	.footer__heading::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.footer--tone-default) .footer__heading::before {
-		background: var(--so-color-accent);
 	}
 	/* One row has no room for the contact column or the links' heading (the links keep it as their name). */
 	:where(.footer--layout-minimal) .footer__contact,
@@ -423,7 +412,7 @@
 		margin-block-start: var(--so-space-xl);
 	}
 
-	/* The small print: a mono row under a hairline. */
+	/* The small print: a small row under a hairline. */
 	.footer__bottom {
 		display: flex;
 		align-items: start;

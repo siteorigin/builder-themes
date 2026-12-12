@@ -1,11 +1,11 @@
 /**
- * The parts Rondo's collection layouts share, so every kit's index and entry pages open and close the same way:
+ * The parts Rondo's collection layouts share, drawn differently by each kit (the close takes a shape):
  *
  * - an index opens with a lead stepped to the right half (the Builder sets the collection's name as the page's h1
  *   above it), or at the start edge under the Builder's filters when the collection shows them, then a list opened by
  *   the 2px ink rule;
- * - an entry closes with an enquiry row (a sentence and one primary link to the kit's enquiry page), then the previous
- *   and next entries under the ink rule, the next one the large closing move: a mono label over its title at h2 size
+ * - an entry closes with an enquiry (a sentence and one link to the kit's enquiry page), then the previous
+ *   and next entries under the ink rule, the next one the large closing move: a label over its title at h2 size
  *   with an arrow, the whole block one link, and the previous one a small text link (the large move itself on the last
  *   entry), then a link back to the whole index. Each entry link vanishes at the ends.
  */
@@ -19,7 +19,7 @@ export const TAP_TARGET = 'display: inline-flex; align-items: center; justify-co
 /** The page's content width, centred inside the section's gutter. */
 export const WIDTH = { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } as const;
 
-/** A mono label over a value, for a fact of an index row; the whole fact goes when its field is empty. */
+/** A label over a value, for a fact of an index row; the whole fact goes when its field is empty. */
 export function rowFact(b: ContentBuilder, id: string, label: string, field: string): string {
   return b.el(id, 'div', { name: label, when: { $item: field }, styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
     b.text(`${id}-label`, 'dt', label, { name: `${label} label`, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
@@ -62,14 +62,14 @@ export const rowTitle = (b: ContentBuilder, id: string, tag: 'h2' | 'h3', textSt
  * The cue at the foot of a row: words and an arrow in the brand colour, saying where the row goes. It is not a link of
  * its own (the row is), and it underlines while the pointer is anywhere over the row.
  */
-export const rowCue = (b: ContentBuilder, id: string, label: string) =>
+export const rowCue = (b: ContentBuilder, id: string, label: string, color: string | { token: string } = tok('color.brand')) =>
   b.el(
     id,
     'div',
     {
       name: label,
       styles: {
-        base: { layout: 'row', align: 'center', gap: tok('space.xs'), color: tok('color.brand'), customCss: 'text-underline-offset: 0.2em' },
+        base: { layout: 'row', align: 'center', gap: tok('space.xs'), color, customCss: 'text-underline-offset: 0.2em' },
         'base:groupHover': { textDecorationLine: 'underline' }
       }
     },
@@ -105,70 +105,71 @@ export function archiveLead(b: ContentBuilder, lead: string, opts: { note?: stri
 
 /**
  * The index's list: the loop over the page's entries (it renders no element of its own, so a wrapper holds the rows
- * to the page's width), opened by the 2px ink rule. `listStyles` lays the rows out (a stack by default).
+ * to the page's width), opened by the 2px ink rule. `listStyles` lays the rows out (a stack by default); with `bleed` the
+ * list runs off both edges of the page instead, with no rule: its blocks are their own edge.
  */
-export function archiveList(b: ContentBuilder, name: string, row: string, listStyles: Record<string, unknown> = { base: { layout: 'stack' } }): string {
+export function archiveList(b: ContentBuilder, name: string, row: string, listStyles: Record<string, unknown> = { base: { layout: 'stack' } }, bleed = false): string {
   (b.nodes as Record<string, unknown>)['rows'] = { id: 'rows', kind: 'repeat', name, list: { $archive: true }, children: [row] };
   const base = (listStyles.base ?? {}) as Record<string, unknown>;
-  const list = b.el('rows-list', 'div', { name: `${name}: list`, styles: { ...listStyles, base: { ...base, ...WIDTH, ...OPENING_RULE } } }, ['rows']);
-  return b.el('rows-section', 'section', { name, styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [list]);
+  const list = b.el('rows-list', 'div', { name: `${name}: list`, styles: { ...listStyles, base: { ...base, ...(bleed ? { width: 'fill' } : { ...WIDTH, ...OPENING_RULE }) } } }, ['rows']);
+  return b.el('rows-section', 'section', { name, styles: { base: { paddingBlockEnd: tok('space.2xl'), ...(bleed ? {} : { paddingInline: tok('container.gutter') }) } } }, [list]);
 }
 
 /**
- * The close every index ends on: the kit's enquiry as the page's one solid field, after the list. It is also what an
- * index shows when its collection has no published entries (the Builder's archive loop has no empty message), so an
- * owner who clears the samples still publishes a page that leads somewhere rather than a heading over the footer.
+ * How a kit closes its index and entry pages: `field` is the solid field across the whole page, `corner` the field in the
+ * page's end half, running off its edge, and `line` a heavy rule with large words on the page's own ground.
  */
-export function archiveClose(b: ContentBuilder, text: string, label: string, link: LinkValue): string {
-  return b.el('close', 'div', { name: 'Close', styles: { base: { paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.3xl'), paddingInline: tok('container.gutter') }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [
-    b.el('close-panel', 'div', { name: 'Enquire panel', styles: { base: { layout: 'row', wrap: true, align: 'end', justify: 'space-between', gap: tok('space.xl'), paddingBlock: tok('space.3xl'), paddingInline: tok('space.2xl'), background: tok('color.field'), color: tok('color.on-field'), ...WIDTH }, phone: { paddingBlock: tok('space.2xl'), paddingInline: tok('space.lg') } } }, [
-      b.text('close-text', 'p', text, { name: 'Enquire text', styles: { textStyle: tok('text.h2'), maxWidth: '16ch' } }),
-      b.link('close-link', link, label, 'light', { name: label, icon: 'arrow-right', iconPosition: 'end' })
-    ])
+export type CloseShape = 'field' | 'corner' | 'line';
+
+/**
+ * The enquiry an index or an entry ends on: a sentence and one action to the kit's enquiry page, in the kit's shape. It is
+ * also what an index shows when its collection has no published entries (the Builder's archive loop has no empty
+ * message), so an owner who clears the samples still publishes a page that leads somewhere.
+ */
+function close(b: ContentBuilder, id: string, text: string, label: string, link: LinkValue, shape: CloseShape): string {
+  const words = b.text(`${id}-text`, 'p', text, { name: 'Enquire text', styles: { textStyle: tok('text.h1'), maxWidth: '14ch', customCss: 'text-wrap: balance' } });
+  const action = b.link(`${id}-link`, link, label, shape === 'line' ? 'primary' : 'light', { name: label, icon: 'arrow-right', iconPosition: 'end' });
+  if (shape === 'corner') {
+    return b.el(id, 'div', { name: 'Enquire', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingInlineStart: '42%' }, phone: { paddingInlineStart: '0', paddingBlockStart: tok('space.2xl') } } }, [
+      b.el(`${id}-field`, 'div', { name: 'Enquire field', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.xl'), paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.field'), color: tok('color.on-field') }, phone: { paddingBlock: tok('space.2xl') } } }, [words, action])
+    ]);
+  }
+  const solid = shape === 'field';
+  return b.el(id, 'div', { name: 'Enquire', styles: { base: { paddingBlock: tok(solid ? 'space.3xl' : 'space.2xl'), paddingInline: tok('container.gutter'), ...(solid ? { marginBlockStart: tok('space.3xl'), background: tok('color.field'), color: tok('color.on-field') } : {}) }, phone: { paddingBlock: tok('space.2xl') } } }, [
+    b.el(`${id}-row`, 'div', { name: 'Enquire row', styles: { base: { layout: 'row', wrap: true, align: 'end', justify: 'space-between', gap: tok('space.xl'), ...(solid ? {} : { paddingBlockStart: tok('space.lg'), ...OPENING_RULE }), ...WIDTH } } }, [words, action])
   ]);
 }
 
-/** The enquiry row every entry closes on: a sentence and one primary link to the kit's enquiry page. */
-export function enquiryRow(b: ContentBuilder, text: string, label: string, link: LinkValue, solid = false): string {
-  // A page with no solid field of its own makes its enquiry the one solid field (the theme's one solid field per
-  // page); a page that already has one keeps the enquiry a plain ruled row. The solid panel owns the whole gap above
-  // it (space.3xl), so the part before it ends without padding of its own.
-  if (solid) {
-    return b.el('enquire', 'div', { name: 'Enquire', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el('enquire-row', 'div', { name: 'Enquire panel', styles: { base: { layout: 'row', wrap: true, align: 'end', justify: 'space-between', gap: tok('space.xl'), paddingBlock: tok('space.3xl'), paddingInline: tok('space.2xl'), background: tok('color.field'), color: tok('color.on-field'), ...WIDTH }, phone: { paddingBlock: tok('space.2xl'), paddingInline: tok('space.lg') } } }, [
-        b.text('enquire-text', 'p', text, { name: 'Enquire text', styles: { textStyle: tok('text.h2'), maxWidth: '16ch' } }),
-        b.link('enquire-link', link, label, 'light', { name: label, icon: 'arrow-right', iconPosition: 'end' })
-      ])
-    ]);
-  }
-  return b.el('enquire', 'div', { name: 'Enquire', styles: { base: { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-    b.el('enquire-row', 'div', { name: 'Enquire row', styles: { base: { layout: 'row', wrap: true, align: 'center', justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default'), ...WIDTH } } }, [
-      b.text('enquire-text', 'p', text, { name: 'Enquire text', styles: { textStyle: tok('text.h3') } }),
-      b.link('enquire-link', link, label, 'primary', { name: label, icon: 'arrow-right', iconPosition: 'end' })
-    ])
-  ]);
-}
+/** The close of an index page. */
+export const archiveClose = (b: ContentBuilder, text: string, label: string, link: LinkValue, shape: CloseShape) => close(b, 'close', text, label, link, shape);
+
+/** The enquiry an entry page closes on, before its way to the next entry. */
+export const enquiryRow = (b: ContentBuilder, text: string, label: string, link: LinkValue, shape: CloseShape) => close(b, 'enquire', text, label, link, shape);
 
 /**
  * The previous and next entries under the 2px ink rule, then a way back to the whole index. The next entry is the
- * closing move: its mono label over its title at h2 size with an arrow, the whole block one link; the previous entry is
+ * closing move: its label over its title at h2 size with an arrow, the whole block one link; the previous entry is
  * a small text link after it. On the last entry, where there is no next one, the previous entry takes the closing move
  * itself (its label, its title at h2 size, an arrow pointing back), so the page ends as strongly as every other. Each
  * vanishes when there is no entry on its side. The link back to the index (`all`), a quiet text link, is there on every
  * kit's layout, so a visitor who arrived on an entry from elsewhere has a way to the rest; a layout for any collection
  * (the article) has no index of its own to name and leaves it out.
+ *
+ * `shape` is how a kit draws them: `line` under the heavy rule, `band` with the next title at display size on a soft band
+ * across the page, `pair` with the quiet links beside the next title.
  */
-export function entryNav(b: ContentBuilder, nextLabel: string, prevLabel: string, all?: { label: string; link: LinkValue }): string {
-  // A display link to the entry on one side: a mono label over its title at h2 size with an arrow. An interaction group,
+export function entryNav(b: ContentBuilder, nextLabel: string, prevLabel: string, all?: { label: string; link: LinkValue }, shape: 'line' | 'band' | 'pair' = 'line'): string {
+  const band = shape === 'band';
+  // A display link to the entry on one side: a label over its title at h2 size with an arrow. An interaction group,
   // so its title underlines while the pointer is anywhere over the block, as an index row's cue does. The title never
   // hyphenates (a long title breaks between words, as the headings do).
   const large = (side: 'next' | 'prev', label: string) => {
     const id = side === 'next' ? 'next' : 'prev-large';
-    const arrow = b.icon(`${id}-arrow`, side === 'next' ? 'arrow-right' : 'arrow-left', { styles: { flexShrink: 0, textStyle: tok('text.h3'), color: tok('color.brand') } });
+    const arrow = b.icon(`${id}-arrow`, side === 'next' ? 'arrow-right' : 'arrow-left', { styles: { flexShrink: 0, textStyle: tok('text.h3'), ...(band ? {} : { color: tok('color.brand') }) } });
     const title = b.text(`${id}-title`, 'p', { $entry: `${side}Entry.title` }, {
       name: side === 'next' ? 'Next title' : 'Previous title',
       styles: {
-        base: { textStyle: tok('text.h2'), minWidth: '0', overflowWrap: 'break-word', customCss: 'text-underline-offset: 0.12em; hyphens: manual' },
+        base: { textStyle: tok(band ? 'text.display' : 'text.h2'), minWidth: '0', overflowWrap: 'break-word', customCss: 'text-underline-offset: 0.12em; hyphens: manual' },
         'base:groupHover': { textDecorationLine: 'underline' }
       }
     });
@@ -185,7 +186,7 @@ export function entryNav(b: ContentBuilder, nextLabel: string, prevLabel: string
         styles: { base: { layout: 'stack', gap: tok('space.xs'), minHeight: '44px', paddingBlock: tok('space.md') } }
       },
       [
-        b.text(`${id}-label`, 'p', label, { name: `${label} label`, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+        b.text(`${id}-label`, 'p', label, { name: `${label} label`, styles: { textStyle: tok('text.eyebrow'), ...(band ? {} : { color: tok('color.brand') }) } }),
         b.el(`${id}-title-row`, 'div', { name: 'Title and arrow', styles: { base: { layout: 'row', align: 'center', gap: tok('space.md') } } }, side === 'next' ? [title, arrow] : [arrow, title])
       ]
     );
@@ -194,13 +195,17 @@ export function entryNav(b: ContentBuilder, nextLabel: string, prevLabel: string
   const prev = b.el('prev-small', 'div', { name: `${prevLabel} (small)`, when: { $entry: 'nextEntry' }, collapseEmpty: true }, [
     b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: prevLabel, when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } })
   ]);
+  // A band's links are drawn in its own ink.
   const back = all ? [b.link('all', all.link, all.label, 'link', { name: all.label, styles: { customCss: TAP_TARGET } })] : [];
-  return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-    b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: { layout: 'stack', align: 'start', gap: tok('space.sm'), paddingBlockStart: tok('space.md'), ...OPENING_RULE, ...WIDTH } } }, [
+  const quiet = [prev, ...back];
+  const row: ResponsiveStyles = shape === 'pair'
+    ? { base: { layout: 'grid', gridTemplate: '2fr 1fr', columnGap: tok('space.xl'), rowGap: tok('space.md'), align: 'end', paddingBlockStart: tok('space.md'), ...OPENING_RULE, ...WIDTH }, phone: { gridTemplate: '1fr' } }
+    : { base: { layout: 'stack', align: 'start', gap: tok('space.sm'), ...(band ? {} : { paddingBlockStart: tok('space.md'), ...OPENING_RULE }), ...WIDTH } };
+  return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), ...(band ? { marginBlockStart: tok('space.2xl'), background: tok('color.surface-alt') } : {}) } } }, [
+    b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: row }, [
       large('next', nextLabel),
       large('prev', prevLabel),
-      prev,
-      ...back
+      ...(shape === 'pair' ? [b.el('more-quiet', 'div', { name: 'Other links', collapseEmpty: true, styles: { base: { layout: 'stack', align: 'end', gap: tok('space.2xs'), paddingBlockEnd: tok('space.md') }, phone: { align: 'start' } } }, quiet)] : quiet)
     ])
   ]);
 }

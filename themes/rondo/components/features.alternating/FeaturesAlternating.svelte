@@ -2,7 +2,7 @@
 	/**
 	 * Alternating rows: each feature a picture beside a display-size statement, the picture stepping left and right down the page
 	 * (seven of twelve columns by default, or the split the owner sets) and every second one stopping a column short and square, with
-	 * a lime mono tile carrying the row's count laid over its start corner. On a phone the picture follows the text.
+	 * a lime tile carrying the row's count laid over its start corner. On a phone the picture follows the text.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -115,7 +115,7 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
-	/* The marker: a square in the brand colour and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.alternating__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -127,17 +127,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.alternating__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.alternating--tone-inverse) .alternating__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.alternating__heading {
 		max-width: 16em;
@@ -195,7 +184,7 @@
 		gap: var(--so-space-3xl);
 		counter-reset: alternating;
 	}
-	/* Each row is its copy and its picture, with a lime mono tile (the row's own count) laid over the picture's start
+	/* Each row is its copy and its picture, with a lime tile (the row's own count) laid over the picture's start
 	   corner; on a phone the picture follows the text. */
 	.alternating__row {
 		display: grid;
@@ -360,6 +349,43 @@
 		:where(.alternating__row--frame-start:nth-child(even)) > .alternating__frame,
 		.alternating__row:where(.alternating__row--frame-start:nth-child(even))::before {
 			grid-column: 2 / var(--alternating-line);
+		}
+	}
+
+	/* Mixed: each picture has a proportion of its own, a wide frame, a tall one, then a square, and over again. */
+	:where(.alternating--shape-mixed .alternating__row:nth-child(3n + 1) .alternating__frame) :global(.alternating__picture) {
+		aspect-ratio: 21 / 9;
+	}
+	:where(.alternating--shape-mixed .alternating__row:nth-child(3n + 2) .alternating__frame) :global(.alternating__picture) {
+		aspect-ratio: 4 / 5;
+	}
+	:where(.alternating--shape-mixed .alternating__row:nth-child(3n) .alternating__frame) :global(.alternating__picture) {
+		aspect-ratio: 1;
+	}
+	@media (min-width: 1024px) {
+		/* The wide frame runs the page's width, its words on the line beneath. */
+		.alternating__frame:where(.alternating--shape-mixed .alternating__row:nth-child(3n + 1) > *),
+		.alternating__row:where(.alternating--shape-mixed *):where(:nth-child(3n + 1))::before {
+			grid-row: 1;
+			grid-column: 1 / -1;
+		}
+		.alternating__copy:where(.alternating--shape-mixed .alternating__row:nth-child(3n + 1) > *) {
+			grid-row: 2;
+			grid-column: 1 / -1;
+		}
+		.alternating__copy:where(.alternating--shape-mixed .alternating__row:nth-child(3n + 1) > *) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
+			max-width: none;
+		}
+		.alternating__copy:where(.alternating--shape-mixed .alternating__row:nth-child(3n + 1) > *) > * {
+			grid-column: 2;
+		}
+		.alternating__row-eyebrow:where(.alternating--shape-mixed .alternating__row:nth-child(3n + 1) *),
+		.alternating__title:where(.alternating--shape-mixed .alternating__row:nth-child(3n + 1) *) {
+			grid-column: 1;
+			grid-row: auto / span 2;
 		}
 	}
 </style>

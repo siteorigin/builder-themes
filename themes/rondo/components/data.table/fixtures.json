@@ -278,5 +278,138 @@
         ]
       }
     }
+  },
+  "rates-stacked": {
+    "props": {
+      "heading": "Sample rates",
+      "caption": "Sample figures, replace with your own",
+      "rowHeaders": true,
+      "table": {
+        "columns": [
+          {
+            "id": "col_item",
+            "label": "Service"
+          },
+          {
+            "id": "col_scope",
+            "label": "What is in it"
+          },
+          {
+            "id": "col_time",
+            "label": "Typical length"
+          },
+          {
+            "id": "col_fee",
+            "label": "From",
+            "align": "end"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_item": [
+                {
+                  "text": "Identity"
+                }
+              ],
+              "col_scope": [
+                {
+                  "text": "Name check, logo, type and colour, a one-page guide"
+                }
+              ],
+              "col_time": [
+                {
+                  "text": "4 to 6 weeks"
+                }
+              ],
+              "col_fee": [
+                {
+                  "text": "0,000"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_item": [
+                {
+                  "text": "Website"
+                }
+              ],
+              "col_scope": [
+                {
+                  "text": "Up to eight pages, built and handed over with training"
+                }
+              ],
+              "col_time": [
+                {
+                  "text": "6 to 10 weeks"
+                }
+              ],
+              "col_fee": [
+                {
+                  "text": "0,000"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_3",
+            "cells": {
+              "col_item": [
+                {
+                  "text": "Retainer"
+                }
+              ],
+              "col_scope": [
+                {
+                  "text": "A fixed number of hours a month, used as you like"
+                }
+              ],
+              "col_time": [
+                {
+                  "text": "Monthly"
+                }
+              ],
+              "col_fee": [
+                {
+                  "text": "0,000"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_4",
+            "cells": {
+              "col_item": [
+                {
+                  "text": "A long service name that has to wrap inside its own column of the table"
+                }
+              ],
+              "col_scope": [
+                {
+                  "text": "A long description that runs for a while so the row grows taller than its neighbours do, and the table scrolls rather than the page"
+                }
+              ],
+              "col_time": [
+                {
+                  "text": "Open-ended"
+                }
+              ],
+              "col_fee": [
+                {
+                  "text": "0,000"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "variants": {
+      "narrow": "stack"
+    }
   }
 }

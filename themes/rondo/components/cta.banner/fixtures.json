@@ -126,5 +126,12 @@
       "secondaryLink": { "type": "email", "target": "hello@example.com" }
     },
     "variants": { "tone": "inverse" }
+  },
+  "with-picture": {
+    "props": {
+      "heading": "Planning something like this?",
+      "image": { "assetId": "@media:gd-courtyard", "alt": "A long dinner table laid in a stone courtyard" }
+    },
+    "variants": { "layout": "picture" }
   }
 }

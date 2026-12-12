@@ -129,7 +129,7 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
-	/* The marker: a square in the brand colour and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.bento__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -141,17 +141,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.bento__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.bento--tone-inverse) .bento__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.bento__heading {
 		max-width: 16em;

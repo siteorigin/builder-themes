@@ -124,7 +124,7 @@
 		gap: var(--so-space-sm);
 		min-width: 0;
 	}
-	/* The marker: a square and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.audio__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -136,17 +136,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.audio__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.audio--tone-inverse) .audio__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.audio__heading {
 		font-family: var(--so-text-h2-family);
@@ -173,7 +162,7 @@
 		opacity: 0.8;
 	}
 
-	/* The recording as a ruled row: a heavy rule opens it, the title in display type, the artist in the marker face. */
+	/* The recording as a ruled row: a heavy rule opens it, the title in display type, the artist in the label face. */
 	.audio__card {
 		display: flex;
 		flex-direction: column;

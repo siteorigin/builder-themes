@@ -2,7 +2,7 @@
 	/**
 	 * Pricing with a billing switch: the Pricing columns, each with a monthly and an annual price, and a square two-option
 	 * switch under the heading that shows one period's prices at a time. Ruled columns with the recommended plan alone on
-	 * a solid field, prices in display type with their notes in the marker face. The prices not chosen stay in the page;
+	 * a solid field, prices in display type with their notes in the label face. The prices not chosen stay in the page;
 	 * without scripts every price shows with its own note and the switch is left out, and a printed page shows the
 	 * period chosen.
 	 */
@@ -168,17 +168,6 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
 	}
-	.billing__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.billing--tone-inverse) .billing__eyebrow::before {
-		background: var(--so-color-accent);
-	}
 	.billing__heading {
 		max-width: 14em;
 		font-family: var(--so-text-h2-family);
@@ -342,7 +331,7 @@
 		opacity: 0.78;
 	}
 
-	/* The amount in display type; the words around it (from, per project, plus GST) small in the marker face on its
+	/* The amount in display type; the words around it (from, per project, plus GST) small in the label face on its
 	   baseline. */
 	.billing__prices {
 		display: flex;

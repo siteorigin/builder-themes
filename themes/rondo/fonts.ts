@@ -1,19 +1,22 @@
 /**
  * The web fonts Rondo ships (all SIL OFL 1.1, bundled as variable WOFF2 from Fontsource): Space Grotesk for display,
- * DM Sans for text and controls, JetBrains Mono for the small markers (eyebrows, index numbers) and Bricolage Grotesque
- * for the Warm variation's headings, with a few more sans-serif faces Site styles can offer beside them.
+ * DM Sans for text and controls, JetBrains Mono for code and Fraunces Italic for the Warm variation's
+ * headings, with a few more sans-serif faces Site styles can offer beside them.
  */
 import type { PackFontSource } from '@catalogue/pack';
 import { builtinFont } from '@catalogue/builtin-fonts';
 
-/** The Warm variation's display face: an expressive grotesque, its weight axis from 200 to 800. */
-const BRICOLAGE_GROTESQUE: PackFontSource = {
-  family: 'Bricolage Grotesque Variable',
-  name: 'Bricolage Grotesque',
-  category: 'sans-serif',
-  stack: "'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif",
-  css: '@fontsource-variable/bricolage-grotesque/index.css',
-  noticeFile: '@fontsource-variable/bricolage-grotesque/LICENSE',
+/**
+ * The Warm variation's display face: Fraunces in its italic alone, its weight axis from 100 to 900. With no upright face
+ * shipped, every heading set in it is drawn in the italic, whatever style the text asks for.
+ */
+const FRAUNCES_ITALIC: PackFontSource = {
+  family: 'Fraunces Variable',
+  name: 'Fraunces Italic',
+  category: 'serif',
+  stack: "'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif",
+  css: '@fontsource-variable/fraunces/wght-italic.css',
+  noticeFile: '@fontsource-variable/fraunces/LICENSE',
   license: 'OFL-1.1'
 };
 
@@ -29,4 +32,4 @@ const JETBRAINS_MONO: PackFontSource = {
   license: 'OFL-1.1'
 };
 
-export const RONDO_FONTS: PackFontSource[] = [...['Space Grotesk', 'DM Sans', 'Inter', 'Plus Jakarta Sans'].map(builtinFont), BRICOLAGE_GROTESQUE, JETBRAINS_MONO];
+export const RONDO_FONTS: PackFontSource[] = [...['Space Grotesk', 'DM Sans', 'Inter', 'Plus Jakarta Sans'].map(builtinFont), FRAUNCES_ITALIC, JETBRAINS_MONO];

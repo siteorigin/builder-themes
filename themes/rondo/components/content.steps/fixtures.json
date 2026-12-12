@@ -346,5 +346,52 @@
       ],
       "actionLabel": ""
     }
+  },
+  "pictures": {
+    "props": {
+      "heading": "From the first call to the last song",
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "circle-check",
+          "image": {
+            "assetId": "@media:gd-planning",
+            "alt": "First call"
+          },
+          "title": "First call",
+          "description": "What we settle here, and what you take away from it."
+        },
+        {
+          "id": "item-2",
+          "icon": "circle-check",
+          "image": {
+            "assetId": "@media:gd-townhall-portrait",
+            "alt": "Paper and proposal"
+          },
+          "title": "Paper and proposal",
+          "description": "What we settle here, and what you take away from it."
+        },
+        {
+          "id": "item-3",
+          "icon": "circle-check",
+          "image": {
+            "assetId": "@media:gd-orchard-portrait",
+            "alt": "Table and flowers"
+          },
+          "title": "Table and flowers",
+          "description": "What we settle here, and what you take away from it."
+        },
+        {
+          "id": "item-4",
+          "icon": "circle-check",
+          "image": {
+            "assetId": "@media:gd-courtyard",
+            "alt": "The day itself"
+          },
+          "title": "The day itself",
+          "description": "What we settle here, and what you take away from it."
+        }
+      ]
+    }
   }
 }

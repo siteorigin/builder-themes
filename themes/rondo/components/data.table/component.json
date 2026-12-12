@@ -253,6 +253,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"narrow": {
+			"label": "On a phone",
+			"prop": "variant_narrow",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Scrolls sideways"
+				},
+				"stack": {
+					"label": "One row under another"
+				}
+			}
 		}
 	}
 }

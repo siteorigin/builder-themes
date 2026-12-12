@@ -1,12 +1,18 @@
 <script>
 	/**
 	 * Rondo's look: a one-column form of square, strong-edged fields (a 1px ink edge, 2px with a focus ring), labels set
-	 * above them in the marker face and what a field takes between its label and its control. From desktop a rail takes
+	 * above them in the label face and what a field takes between its label and its control. From desktop a rail takes
 	 * the first five of twelve columns and stays beside the form: the heading, then the direct route on the page's one
 	 * solid field (details: the email set large and linked, then a ruled row for each other way in or next step), and
 	 * the form starts on the half-way column a step lower. On a phone the rail comes first. A note can sit beside the
 	 * send button; a sent message is a ruled line with a small accent tile, an error a panel with a heavy edge that
 	 * offers the rail's first linked method.
+	 *
+	 * That is the default arrangement, with the details beside the form. Four others change what leads:
+	 * - Form first: the form at the start, wide, and the rail at the end as a tall solid field running off the page.
+	 * - Email first: the heading and the first way to write, at title size, across the page, the form beneath.
+	 * - Sheet: the rail across the top as a strip of facts, then each question on a ruled row, its label beside it.
+	 * - Panel: the section on the solid field, the form standing on paper and out of the field's foot.
 	 *
 	 * Until the form can send, the reason comes before the first field (at the top of the solid field when there is
 	 * one), the fields are shown but take no answers, and the button stays off: nobody writes an enquiry that cannot go.
@@ -81,6 +87,7 @@
 		details = [],
 		actionNote = 'We reply within two working days.',
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -438,9 +445,12 @@
 
 {#snippet mark(kind)}<svg class="so-form__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{#if kind === 'sent'}<path d="M13.25 4.75 6.5 11.5 2.75 7.75" />{:else if kind === 'setup'}<circle cx="8" cy="8" r="6.25" /><path d="M8 7.5v3.75" /><circle cx="8" cy="4.9" r="0.9" fill="currentColor" stroke="none" />{:else}<circle cx="8" cy="8" r="6.25" /><path d="M8 4.75v3.75" /><circle cx="8" cy="11.1" r="0.9" fill="currentColor" stroke="none" />{/if}</svg>{/snippet}
 
-<!-- Why the form cannot send yet, before its first field: at the top of the solid field beside the form, over the way
-     round it, or above the fields when there is no field. Until then the fields are shown but take no answers. -->
+<!-- Why the form cannot send yet, on a strip before its first field. Until it can, the fields are shown but take no
+     answers, and the way that does work stands where the send button would be pressed (instead). -->
 {#snippet setupNotice()}<p class="so-form__setup">{@render mark('setup')}<span>{setup}</span></p>{/snippet}
+
+<!-- While the form cannot send, the first way that can, as the form's own main button, in front of the one that is off. -->
+{#snippet instead()}{#if setup && fallback}<SoLink link={fallback.link} appearance="primary" class="so-form__instead">{fallback.value}</SoLink>{/if}{/snippet}
 
 <!-- The way round a form that did not send: the rail's first linked method, as its label and its link. -->
 {#snippet way()}<span class="so-form__way">{#if has(fallback.label)}<span>{fallback.label}</span>{/if}<SoLink link={fallback.link} appearance="plain" class="so-form__setup-route">{fallback.value}</SoLink></span>{/snippet}
@@ -549,7 +559,7 @@
 	</button>
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, !ready && 'so-form--off', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${rail ? variant_layout : 'default'}`, !ready && 'so-form--off', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', rail && 'so-form__inner--split', so_o?.container]}>
 		{#if rail}
 			<div class={['so-form__rail', setup && direct && 'so-form__rail--setup', so_o?.rail]}>
@@ -573,7 +583,6 @@
 			{#if direct}
 				<!-- The solid field: how to reach the business without the form, and what happens after either. -->
 				<div class={['so-form__direct', so_o?.direct]}>
-					{#if setup}{@render setupNotice()}{/if}
 					{#if has(directHeading)}
 						{#if directLevel === 'h2'}<h2 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h2>
 						{:else if directLevel === 'h4'}<h4 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h4>
@@ -604,7 +613,7 @@
 			</div>
 		{/if}
 		<div class={['so-form__body', so_o?.body]}>
-			{#if setup && !direct}{@render setupNotice()}{/if}
+			{#if setup}{@render setupNotice()}{/if}
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -710,7 +719,7 @@
 				</div>
 				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
-				<div class="so-form__actions">{@render send()}{#if has(actionNote) && !(setup && direct)}<p data-so-text={so_text?.('actionNote')} class={['so-form__note', so_o?.note]}>{actionNote}</p>{/if}</div>
+				<div class="so-form__actions">{@render instead()}{@render send()}{#if has(actionNote) && !(setup && direct)}<p data-so-text={so_text?.('actionNote')} class={['so-form__note', so_o?.note]}>{actionNote}</p>{/if}</div>
 			</form>
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced. Empty, they take no room. -->
 			<div class="so-form__messages" bind:this={messages}>
@@ -855,14 +864,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
-	.so-form__direct-heading::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-accent);
-	}
 	.so-form__routes {
 		display: flex;
 		flex-direction: column;
@@ -925,7 +926,7 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
-	/* The form cannot send yet: said before the first field, on a ruled strip, with the way round it. */
+	/* The form cannot send yet: said before the first field, on a strip of the accent. */
 	.so-form__setup {
 		display: flex;
 		align-items: flex-start;
@@ -933,17 +934,14 @@
 		margin: 0;
 		margin-block-end: var(--so-space-md);
 		padding: var(--so-space-sm) var(--so-space-md);
-		border: 1px solid currentColor;
+		background: var(--so-color-accent);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		color: var(--so-form-ink);
+		color: var(--so-color-text);
 	}
-	:where(.so-form__direct) > .so-form__setup {
-		margin: 0;
-		padding: 0 0 var(--so-space-md);
-		border: 0;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 30%, transparent);
-		color: inherit;
+	:where(.so-form__actions) :global(.so-form__instead) {
+		max-width: 100%;
+		overflow-wrap: anywhere;
 	}
 	.so-form__setup-text {
 		display: flex;
@@ -1003,17 +1001,6 @@
 		align-items: start;
 		gap: 0.75em;
 	}
-	.so-form__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.so-form--tone-inverse) .so-form__eyebrow::before {
-		background: var(--so-color-accent);
-	}
 	.so-form__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
@@ -1068,7 +1055,7 @@
 	.so-form__field:where(:has(> .so-form__check)) {
 		margin-block-end: var(--so-space-xs);
 	}
-	/* Labels above the controls in the marker face. */
+	/* Labels above the controls in the label face. */
 	.so-form__label {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -1568,6 +1555,230 @@
 		.so-form__control:where([aria-invalid='true']:not(:focus-visible)) {
 			outline: 1px solid CanvasText;
 			outline-offset: -2px;
+		}
+	}
+
+	/* ---- Layouts. Each is the same rail and form, so one never loses what another shows. ---- */
+
+	/* Form first, and Panel: the rail is written on the theme's solid field, so the direct route needs no block. */
+	.so-form:where(.so-form--layout-panel),
+	.so-form__rail:where(.so-form--layout-form-first *) {
+		--form-field: var(--so-color-field, var(--so-color-brand));
+		--form-field-ink: var(--so-color-on-field, var(--so-color-on-brand));
+	}
+	.so-form__rail:where(.so-form--layout-form-first *, .so-form--layout-panel *) {
+		--so-surface-ink: var(--form-field-ink);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 56%, transparent);
+		color: var(--form-field-ink);
+	}
+	.so-form__lead:where(.so-form--layout-form-first *, .so-form--layout-panel *) {
+		color: inherit;
+	}
+	.so-form__direct:where(.so-form--layout-form-first *, .so-form--layout-panel *, .so-form--layout-direct-first *, .so-form--layout-sheet *) {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+	}
+
+	/* Form first: the rail runs off both edges of a phone, and off the page's end from desktop. */
+	.so-form:where(.so-form--layout-form-first) {
+		padding-block-start: 0;
+	}
+	.so-form__rail:where(.so-form--layout-form-first *) {
+		max-width: none;
+		padding-block: var(--so-space-2xl);
+		background: var(--form-field);
+		border-image: linear-gradient(var(--form-field) 0 0) fill 0 / 0 / 0 100vmax;
+	}
+
+	/* Panel: the field stops short of the foot, so the paper the form stands on steps out of it. */
+	.so-form:where(.so-form--layout-panel) {
+		--form-hang: var(--so-space-2xl);
+		padding-block-end: 0;
+		background: linear-gradient(var(--form-field) 0 0) 0 0 / 100% calc(100% - var(--form-hang)) no-repeat var(--so-color-background);
+	}
+	.so-form__body:where(.so-form--layout-panel *) {
+		max-width: none;
+		margin-inline: calc(var(--so-space-sm) - var(--so-container-gutter));
+		padding: var(--so-space-xl) calc(var(--so-container-gutter) - var(--so-space-sm)) var(--so-space-lg);
+		background: var(--so-color-background);
+		color: var(--so-form-ink);
+	}
+	.so-form__form:where(.so-form--layout-panel *) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+
+	/* Email first: the first route at title size, the rest in a row beneath it. */
+	:where(.so-form--layout-direct-first .so-form__route:first-child) :global(.so-form__route-value) {
+		font-family: var(--so-text-h1-family);
+		font-size: min(var(--so-text-h1-size), 10.5cqi);
+		line-height: 1.1;
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-decoration-thickness: max(2px, 0.04em);
+		text-underline-offset: 0.12em;
+	}
+	.so-form__direct:where(.so-form--layout-direct-first *) {
+		container-type: inline-size;
+	}
+	.so-form__rail:where(.so-form--layout-direct-first *, .so-form--layout-sheet *) {
+		position: static;
+	}
+
+	@media (min-width: 768px) {
+		.so-form__rail:where(.so-form--layout-direct-first *, .so-form--layout-sheet *),
+		.so-form__body:where(.so-form--layout-direct-first *, .so-form--layout-sheet *) {
+			max-width: none;
+		}
+		.so-form__routes:where(.so-form--layout-direct-first *, .so-form--layout-sheet *) {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		.so-form__route:where(.so-form--layout-direct-first *, .so-form--layout-sheet *) {
+			border-block-end: 0;
+		}
+		.so-form__route:where(.so-form--layout-direct-first *):where(:first-child) {
+			grid-column: 1 / -1;
+			padding-block: var(--so-space-md) var(--so-space-lg);
+			border-block-end: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+		}
+
+		/* Sheet: a question to a row, its label in the first third, under a hairline. */
+		.so-form__form:where(.so-form--layout-sheet *) {
+			grid-template-columns: minmax(0, 1fr);
+			padding-block-start: 0;
+		}
+		.so-form__field:where(.so-form--layout-sheet *) {
+			grid-row: auto;
+			grid-column: 1 / -1;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-rows: auto;
+			column-gap: var(--so-grid-gutter);
+			row-gap: 0;
+			margin-block-end: 0;
+			padding-block: var(--so-space-md);
+			border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+		}
+		.so-form__field:where(.so-form--layout-sheet *) > * {
+			grid-column: 2;
+		}
+		.so-form__label:where(.so-form--layout-sheet .so-form__field > *) {
+			grid-column: 1;
+			grid-row: 1;
+			align-self: start;
+			padding-block-start: var(--so-space-sm);
+		}
+		.so-form__actions:where(.so-form--layout-sheet *) {
+			margin-block-start: var(--so-space-lg);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.so-form__rail:where(.so-form--layout-form-first *) {
+			position: relative;
+			inset: auto;
+			grid-row: 1;
+			grid-column: calc(var(--form-columns) - round(var(--form-columns) * 5 / 12, 1) + 1) / -1;
+			align-self: stretch;
+			padding-block: var(--so-space-3xl);
+			padding-inline: var(--so-space-2xl) 0;
+			border-image: linear-gradient(var(--form-field) 0 0) fill 0 / 0 / 0 100vmax 0 0;
+		}
+		.so-form__rail:where(.so-form--layout-form-first *):where(:dir(rtl)) {
+			border-image-outset: 0 0 0 100vmax;
+		}
+		.so-form__body:where(.so-form--layout-form-first *) {
+			grid-row: 1;
+			grid-column: 1 / calc(var(--form-columns) - round(var(--form-columns) * 5 / 12, 1) + 1);
+			margin-block-start: var(--so-space-3xl);
+			padding-inline-end: var(--so-space-2xl);
+		}
+
+		.so-form:where(.so-form--layout-panel) {
+			--form-hang: var(--so-space-section);
+		}
+		/* A rail longer than the form keeps its last line on the field. */
+		.so-form__rail:where(.so-form--layout-panel *) {
+			padding-block-end: calc(var(--form-hang) + var(--so-space-xl));
+		}
+		.so-form__body:where(.so-form--layout-panel *) {
+			align-self: stretch;
+			margin: 0;
+			padding: var(--so-space-2xl);
+			/* Off the page's end edge. */
+			border-image: linear-gradient(var(--so-color-background) 0 0) fill 0 / 0 / 0 100vmax 0 0;
+		}
+		.so-form__body:where(.so-form--layout-panel *):where(:dir(rtl)) {
+			border-image-outset: 0 0 0 100vmax;
+		}
+
+		.so-form__rail:where(.so-form--layout-direct-first *, .so-form--layout-sheet *) {
+			grid-column: 1 / -1;
+			padding-inline-end: 0;
+		}
+		/* Email first, from desktop: the heading, then the email across the page, then the form beside the other routes
+		   and the note. The rail gives its parts to the page's grid; the last row takes the form's extra height, so what
+		   stands beside it keeps together at the top. */
+		.so-form__inner:where(.so-form--layout-direct-first *) {
+			grid-template-rows: repeat(14, auto) 1fr;
+			row-gap: 0;
+		}
+		.so-form__rail:where(.so-form--layout-direct-first *),
+		.so-form__direct:where(.so-form--layout-direct-first *),
+		.so-form__routes:where(.so-form--layout-direct-first *) {
+			display: contents;
+		}
+		.so-form__intro:where(.so-form--layout-direct-first *) {
+			grid-row: 1;
+			grid-column: 1 / -1;
+			margin-block-end: var(--so-space-xl);
+		}
+		.so-form__direct-heading:where(.so-form--layout-direct-first *) {
+			grid-row: 2;
+			grid-column: 1 / -1;
+			padding-block-end: var(--so-space-sm);
+			border-block-end: var(--so-space-rule, 2px) solid currentColor;
+		}
+		.so-form__route:where(.so-form--layout-direct-first *),
+		.so-form__direct-note:where(.so-form--layout-direct-first *) {
+			grid-column: 1 / calc(round(down, var(--form-columns) / 3, 1) + 1);
+			align-self: start;
+		}
+		.so-form__route:where(.so-form--layout-direct-first *):where(:first-child) {
+			grid-row: 3;
+			grid-column: 1 / -1;
+			container-type: inline-size;
+			margin-block-end: var(--so-space-xl);
+		}
+		.so-form__direct-note:where(.so-form--layout-direct-first *) {
+			margin-block-start: var(--so-space-md);
+		}
+		.so-form__heading:where(.so-form--layout-direct-first *) {
+			max-width: 14em;
+		}
+		.so-form__intro:where(.so-form--layout-sheet *) {
+			display: grid;
+			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: end;
+		}
+		.so-form__eyebrow:where(.so-form--layout-sheet *) {
+			grid-column: 1 / -1;
+			justify-self: start;
+		}
+		.so-form__body:where(.so-form--layout-direct-first *) {
+			grid-row: 4 / -1;
+			grid-column: calc(round(down, var(--form-columns) / 3, 1) + 1) / -1;
+			margin-block-start: 0;
+			z-index: 1;
+		}
+		.so-form__body:where(.so-form--layout-sheet *) {
+			grid-column: 1 / -1;
+			margin-block-start: 0;
 		}
 	}
 </style>

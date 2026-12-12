@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Contact details: a display-size heading with its standfirst and one action stepped in beside it, then the ways to
-	 * reach the business (email, phone, address, hours) as ruled rows of icon, mono label and value, the first value
+	 * reach the business (email, phone, address, hours) as ruled rows of icon, label and value, the first value
 	 * (the email) set large. A method with a link is one generous target, its value the link.
 	 */
 	import { has } from '../runtime/util.js';
@@ -123,17 +123,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.contact__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.contact--tone-inverse) .contact__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.contact__heading {
 		font-family: var(--so-text-h1-family);

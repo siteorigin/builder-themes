@@ -5,8 +5,8 @@
  *
  * Route plan (every route is exactly one thing):
  *   /                       static page   Home
- *   /services/              collection    Services (archive: a numbered ruled index); detail pages /services/<slug>/
- *   /case-studies/          collection    Case studies (archive: two-column grid of 3:2 covers); /case-studies/<slug>/
+ *   /services/              collection    Services (archive: tall blocks side by side); detail pages /services/<slug>/
+ *   /case-studies/          collection    Case studies (archive: blocks of words and picture); /case-studies/<slug>/
  *   /industries/            collection    Industries (archive); detail pages /industries/<slug>/
  *   /about/                 static page   About
  *   /contact/               static page   Contact (enquiry form with the direct route beside it, five questions)
@@ -43,19 +43,47 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
     tags: ['digital marketing', 'marketing agency', 'seo', 'ppc', 'paid ads', 'email marketing', 'analytics', 'case studies'],
     siteDescription: '{siteName} is a small digital marketing agency: search and content, paid media, email and lifecycle, and the reporting that ties them together.',
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: search, paid media, email and measurement, planned together and reported plainly.' }, (b) => [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: search, paid media, email and measurement, planned together and on one page a month.' }, (b) => [
         // 1. The proposition on the flood, the ask on a cobalt block, and a campaign of the agency's own running off the page.
         b.place('hero.split', {
           eyebrow: 'Digital marketing agency',
           heading: 'Marketing your finance team can follow',
-          lead: '{siteName} plans and runs search, paid media and email, and reports on all three in plain words.',
+          lead: '{siteName} plans and runs search, paid media and email, and sends one page a month that says what each of them earned.',
           primaryLabel: 'Request a discovery call',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See the services',
           secondaryLink: collectionLink('services'),
-          image: sampleImage('gm-campaign')
-        }, { variant: { tone: 'brand' }, overrides: { container: { base: { 'var:copyShare': 6 } }, media: { base: { objectPosition: '50% 85%' } } } }),
-        // 2. Contextual evidence: the cases, then the panel of how evidence is kept.
+          image: sampleImage('gm-placements')
+        }, { variant: { tone: 'brand' }, overrides: { container: { base: { 'var:copyShare': 6 } }, media: { base: { objectPosition: '50% 50%' } } } }),
+        // 2. The four channels, stepping down the page in colour.
+        b.place('features.grid', {
+          eyebrow: 'Services',
+          heading: 'Four channels, one plan',
+          lead: 'Most clients begin with one and add another when the first is steady.',
+          items: [
+            { icon: 'search', title: 'Search and content', description: 'Be the answer when someone nearby types the question.', linkLabel: 'How search works here', link: collectionLink('services') },
+            { icon: 'megaphone', title: 'Paid media', description: 'Fewer campaigns, each with an aim and a date to switch it off.', linkLabel: 'How we buy media', link: collectionLink('services') },
+            { icon: 'mail', title: 'Email and lifecycle', description: 'Letters to people who already bought, sent when they are useful.', linkLabel: 'How we write email', link: collectionLink('services') },
+            { icon: 'chart-line', title: 'Analytics', description: 'Tracking that agrees with your till, in accounts you own.', linkLabel: 'How we count', link: collectionLink('services') }
+          ]
+        }, { variant: { layout: 'stair' } }),
+        b.place(
+          'stats.row',
+          {
+            eyebrow: 'How we keep score',
+            heading: 'What gets measured, and who can check it',
+            lead: 'A result appears in a case only once the client has checked the figures and agreed to publish them.',
+            items: [
+              { value: 'Before', unit: '', label: 'A written baseline', context: 'Enquiries, orders and sign-ups as your own records show them, noted before anything changes' },
+              { value: 'Monthly', unit: '', label: 'A review and a one-page note', context: 'What moved against the baseline, what did not, and which page or campaign we change next' },
+              { value: 'Yours', unit: '', label: 'Every figure checkable at its source', context: 'Analytics, ad and email accounts stay in your name, so you can check any number yourself' }
+            ],
+            note: ''
+          },
+          // Its values are words (principles, not figures), so they are set at section-heading size rather than the stat
+          // scale the component keeps for real numbers, and the process below keeps the page's large numerals.
+          { variant: { layout: 'three-columns', tone: 'inverse', opening: 'inset' }, overrides: { ...SECONDARY_SECTION, value: { base: { textStyle: tok('text.h2') } } } }
+        ),
         b.place(
           'blog.posts',
           {
@@ -74,39 +102,6 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           // The first case leads, the other two beside it: one case to read, two to compare.
           { variant: { layout: 'featured' } }
         ),
-        b.place(
-          'stats.row',
-          {
-            eyebrow: 'How we keep score',
-            heading: 'What gets measured, and who can check it',
-            lead: 'A result appears in a case only once the client has checked the figures and agreed to publish them.',
-            items: [
-              { value: 'Before', unit: '', label: 'A written baseline', context: 'Enquiries, orders and sign-ups as your own records show them, noted before anything changes' },
-              { value: 'Monthly', unit: '', label: 'A review and a one-page note', context: 'What moved against the baseline, what did not, and which page or campaign we change next' },
-              { value: 'Yours', unit: '', label: 'Every figure checkable at its source', context: 'Analytics, ad and email accounts stay in your name, so you can check any number yourself' }
-            ],
-            note: ''
-          },
-          // Its values are words (principles, not figures), so they are set at section-heading size rather than the stat
-          // scale the component keeps for real numbers, and the process below keeps the page's large numerals.
-          { variant: { layout: 'three-columns', tone: 'inverse', opening: 'inset' }, overrides: { ...SECONDARY_SECTION, value: { base: { textStyle: tok('text.h2') } } } }
-        ),
-        // 3. Service disciplines: the ruled, numbered index, read from the collection.
-        b.place(
-          'blog.posts',
-          {
-            eyebrow: 'Services',
-            heading: 'Four disciplines, planned together',
-            lead: 'Most clients begin with one and add another when the first is steady. Each has its own page: who it suits, what it covers and what happens next.',
-            collection: '@collection:services',
-            count: 4,
-            showExcerpt: true,
-            showDate: false,
-            showAuthor: false,
-            showCategories: false
-          },
-          { variant: { layout: 'text' } }
-        ),
         // 4. Industries, as titles alone.
         b.place(
           'blog.posts',
@@ -123,38 +118,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'text', opening: 'split' }, overrides: SECONDARY_SECTION }
         ),
-        // 5. Working process.
-        b.place(
-          'content.steps',
-          {
-            eyebrow: 'How an engagement runs',
-            heading: 'Four steps, and you can stop after any of them',
-            lead: 'Nothing here needs a contract longer than a month. We would rather earn the next month than lock it in.',
-            steps: [
-              { title: 'Discovery call', icon: 'phone', description: 'Thirty minutes. You describe the business and the problem; we ask what you have already tried and say honestly whether we are the right people.' },
-              { title: 'Workshop and baseline', icon: 'clipboard-list', description: 'A half day with the people who touch marketing. We map the channels, record where things stand and agree what “working” would look like.' },
-              { title: 'Plan and first move', icon: 'compass', description: 'A written plan for the first three months, with the first change chosen and the reason for choosing it.' },
-              { title: 'Run and report', icon: 'chart-line', description: 'We do the work, you see every account, and a short monthly note says what changed, what we learned and what we will do next.' }
-            ],
-            // No action here: the discovery call is the page's closing field, one section down.
-            actionLabel: '',
-            actionLink: NO_LINK
-          },
-          // The steps in a row, so the home does not run the industries' ruled list straight into another.
-          { variant: { tone: 'muted' }, overrides: SECONDARY_SECTION }
-        ),
-        // 6. Team.
-        b.place('team.grid', {
-          eyebrow: 'The team',
-          heading: 'Three people you will actually talk to',
-          lead: 'A small agency, so the person on the discovery call is the person who runs the work.',
-          people: [
-            { portrait: sampleImage('gm-person-2'), name: 'Daniel Okafor', role: 'Founder and strategist', bio: 'Ran marketing for owner-run businesses before starting {siteName}. Leads the discovery calls and writes the plans.', link: NO_LINK },
-            { portrait: sampleImage('gm-person-1'), name: 'Priya Raman', role: 'Channel lead', bio: 'Plans and runs paid media and email. Keeps a list of every test and the reason it was run.', link: NO_LINK },
-            { portrait: sampleImage('gm-person-3'), name: 'Sasha Brenner', role: 'Analyst', bio: 'Sets up tracking and writes the monthly note. Distrusts any chart that cannot be read aloud.', link: NO_LINK }
-          ]
-        }, { overrides: SECONDARY_SECTION }),
-        // 7. The discovery call.
+        // 5. The discovery call.
         b.place('cta.banner', {
           eyebrow: 'Discovery call',
           heading: 'Thirty minutes on what is and is not working',
@@ -163,23 +127,23 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'Email us instead',
           secondaryLink: EMAIL
-        })
+        }, { variant: { layout: 'block' } })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'How {siteName} works, and the three people who do it.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'About',
-          heading: 'A small agency that writes things down',
-          lead: '{siteName} started because too many owner-run businesses were paying for marketing nobody could explain to them. We keep it small, so the people you meet are the people doing the work.'
-        }, { variant: { tone: 'brand' } }),
+          heading: 'If we cannot explain it, we do not run it',
+          lead: '{siteName} started because too many owner-run businesses were paying for marketing nobody could explain to them. So the three of us do the work, and then account for it.'
+        }, { variant: { tone: 'brand', layout: 'block' } }),
         b.place(
           'content.media',
           {
             eyebrow: 'How we work',
-            heading: 'Plans on paper before anything goes live',
+            heading: 'It starts on a table, with cards',
             body: [
-              'Every engagement starts on a table with channel maps, index cards and sticky notes. It is not a ritual. It is the quickest way to find out what your marketing is actually made of.',
-              'From there the plan lives on a wall, then in a document you keep: what we will do, **why that first**, and how we will know. When a plan changes, the reason goes in the same document.'
+              'Every channel you pay for goes on the table as a card, with what it costs and what it brings in. Twenty minutes later everyone can see which card nobody can defend.',
+              'The cards that stay become the plan: what we will do, **why that first**, and how we will know. When a plan changes, the reason goes in the same document.'
             ],
             points: [
               { text: 'You own every account: analytics, ads and email' },
@@ -194,10 +158,29 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           { variant: { layout: 'media-end' } }
         ),
         b.place(
+          'content.steps',
+          {
+            eyebrow: 'How an engagement runs',
+            heading: 'Month by month, and you can leave after any of them',
+            lead: 'Nothing here needs a contract longer than a month. We would rather earn the next month than lock it in.',
+            steps: [
+              { title: 'Discovery call', icon: 'phone', description: 'Thirty minutes. You describe the business and the problem; we ask what you have already tried and say honestly whether we are the right people.' },
+              { title: 'Workshop and baseline', icon: 'clipboard-list', description: 'A half day with the people who touch marketing. We map the channels, record where things stand and agree what “working” would look like.' },
+              { title: 'Plan and first move', icon: 'compass', description: 'A written plan for the first three months, with the first change chosen and the reason for choosing it.' },
+              { title: 'Run and report', icon: 'chart-line', description: 'We do the work, you see every account, and a short monthly note says what changed, what we learned and what we will do next.' }
+            ],
+            // No action here: the discovery call is the page's closing field, one section down.
+            actionLabel: '',
+            actionLink: NO_LINK
+          },
+          // The steps in a row, so the home does not run the industries' ruled list straight into another.
+          { variant: { tone: 'inverse' } }
+        ),
+        b.place(
           'features.grid',
           {
             eyebrow: 'What we will not do',
-            heading: 'Four things we will not do',
+            heading: 'Ask us for these and we will decline',
             lead: '',
             items: [
               { icon: 'x', title: 'No promised results', description: 'Nobody can honestly promise one. We promise a baseline, a plan and honest reporting.', linkLabel: '', link: NO_LINK },
@@ -206,17 +189,18 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               { icon: 'x', title: 'No flattering reports', description: 'The monthly note includes what did not work, and what we are doing about it.', linkLabel: '', link: NO_LINK }
             ]
           },
-          { variant: { tone: 'muted' } }
+          { variant: { layout: 'large' } }
         ),
-        b.place('layout.section', {}, { slots: { content: [b.place('block.facts', {
-          heading: '{siteName} at a glance',
-          items: [
-            { label: 'Disciplines', value: 'Search and content, paid media, email and lifecycle, analytics set-up', link: NO_LINK },
-            { label: 'Works with', value: 'Owner-run businesses and small teams', link: NO_LINK },
-            { label: 'Where', value: 'Remote, with workshop days at your premises', link: NO_LINK },
-            { label: 'First step', value: 'A thirty-minute discovery call', link: pageLink('contact') }
+        b.place('team.grid', {
+          eyebrow: 'The team',
+          heading: 'Strategy, channels, numbers',
+          lead: 'Whoever takes your call runs the work.',
+          people: [
+            { portrait: sampleImage('gm-person-2'), name: 'Daniel Okafor', role: 'Founder and strategist', bio: 'Ran marketing for owner-run businesses before starting {siteName}. Leads the discovery calls and writes the plans.', link: NO_LINK },
+            { portrait: sampleImage('gm-person-1'), name: 'Priya Raman', role: 'Channel lead', bio: 'Plans and runs paid media and email. Keeps a list of every test and the reason it was run.', link: NO_LINK },
+            { portrait: sampleImage('gm-person-3'), name: 'Sasha Brenner', role: 'Analyst', bio: 'Sets up tracking and writes the monthly note. Distrusts any chart that cannot be read aloud.', link: NO_LINK }
           ]
-        })] } }),
+        }, { variant: { tone: 'muted', opening: 'inset' } }),
         b.place('cta.banner', {
           eyebrow: 'Say hello',
           heading: 'Talk first, propose second',
@@ -224,15 +208,16 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           primaryLabel: 'Request a discovery call',
           primaryLink: pageLink('contact'),
           secondaryLabel: ''
-        })
+        }, { variant: { layout: 'line' } })
       ]),
 
       // Not in the menu: the header's action is the way here, so the row is not two routes to one page.
       kitPage({ key: 'contact', title: 'Contact', inMenu: false, route: '/contact/', description: 'Request a discovery call with {siteName}.' }, (b) => {
         const form = b.place('contact.form', {
-          eyebrow: 'Enquiry',
-          heading: 'Tell us about the business',
-          lead: 'Your name, email, business and what you want to change are all we need; the website and service are optional. Never send analytics logins or passwords: when work begins, you add us as a user.',
+          eyebrow: 'Discovery call',
+          heading: 'Thirty minutes. Bring last month’s numbers.',
+          headingLevel: 'h1',
+          lead: 'Tell us what you sell and what you want to change. Never send logins or passwords: when work begins, you add us as a user.',
           fields: [
             { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
@@ -252,13 +237,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           submitLabel: 'Send my enquiry',
           successMessage: 'Thank you. We will reply within two working days with a few times for a call.',
           errorMessage: 'We could not confirm that your message arrived. Try again in a moment, or email us.'
-        });
+        }, { variant: { layout: 'form-first' } });
         return [
-          b.place('intro.page', {
-            eyebrow: 'Contact',
-            heading: 'Request a discovery call',
-            lead: 'Thirty minutes to describe the business and the problem. We will say whether we can help and what we would look at first.'
-          }, { variant: { tone: 'brand' } }),
           form,
           b.place(
             'faq.list',
@@ -269,7 +249,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               items: [
                 { question: 'Do you need logins to our accounts before we talk?', answer: [{ type: 'p', spans: [{ text: 'No. The call needs nothing from you. When work begins you add us as users to accounts you own; passwords never need to travel in an email or a form.' }] }] },
                 { question: 'Will you promise results?', answer: [{ type: 'p', spans: [{ text: 'No, and be wary of anyone who does. We promise a written baseline, a plan with reasons, and reporting that includes what did not work.' }] }] },
-                { question: 'How is the work priced?', answer: [{ type: 'p', spans: [{ text: 'A monthly fee for the work, agreed after the discovery call and stated before anything starts. Ad spend is separate, paid by you to the platforms and never marked up.' }] }] },
+                { question: 'How is the work priced?', answer: [{ type: 'p', spans: [{ text: 'A monthly fee for the work, agreed after the discovery call and fixed for the quarter. Ad spend is separate, paid by you to the platforms and never marked up.' }] }] },
                 { question: 'How long is an engagement?', answer: [{ type: 'p', spans: [{ text: 'Plans are written for three months and reviewed monthly. You can stop at the end of any month.' }] }] },
                 { question: 'Can you work alongside our own team or another agency?', answer: [{ type: 'p', spans: [{ text: 'Yes. Many engagements are one discipline next to people who already do the rest. We will say in the plan who owns what.' }] }] }
               ]
@@ -317,11 +297,11 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               '## Who it suits',
               'Businesses with a real offer and a website that nobody finds. Often the site was built once and never looked at again.',
               '## What you get',
-              'An audit that says in plain words what is blocking you, a plan listing pages to fix, pages to write and pages to retire, and a brief for each piece of writing. We can write it, or edit what you or your team writes.',
+              'An audit that says what is blocking you, a plan listing pages to fix, pages to write and pages to retire, and a brief for each piece of writing. We can write it, or edit what you or your team writes.',
               '## How we work',
               'Start with the pages that already almost work. Fix those, then write new ones in the order that matches how your customers buy. Every change goes in a log with the reason beside it.',
               '## Next step',
-              'Request a discovery call. If search looks like the right place to start, we scope the audit in writing before you spend anything.'
+              'Request a discovery call. If search looks like the right place to start, we scope the audit before you spend anything.'
             ].join('\n\n')
           },
           {
@@ -371,7 +351,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
-            title: 'Analytics and reporting set-up',
+            title: 'Analytics',
             publishedAt: '2026-07-24',
             draft: false,
             excerpt: 'Tracking that respects consent, set up once, and a single page that tells you what happened and what to do next.',
@@ -455,7 +435,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               'We chose three things in order: one list, one calendar, one honest listing. Adverts were left alone, because there was nothing yet to point them at.',
               '## How the work ran',
               'The lists were merged and anyone without a clear consent was asked again. A calendar of emails covered the year, each tied to something the shop already did: bulb week, the spring sale, the autumn planting weekend. Plant labels carried a short line and a web address for the care guide.',
-              '## What happens next',
+              '## Who runs it now',
               'The garden centre runs the calendar itself, and checks its listing and opening hours each spring before the season starts.'
             ].join('\n\n')
           },
@@ -465,7 +445,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             publishedAt: '2026-09-02',
             draft: false,
             authors: [{ credit: 'Daniel Okafor' }, { credit: 'Sasha Brenner' }],
-            excerpt: 'Every client came by recommendation, so the partners’ most common first-meeting questions became plain-English guides for people searching for a bookkeeper.',
+            excerpt: 'Every client came by recommendation, so the partners’ most common first-meeting questions became jargon-free guides for people searching for a bookkeeper.',
             featuredImage: sampleRef('gm-case-ledgerlamp'),
             values: {
               period: 'January to June 2026',
@@ -484,7 +464,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               'The partners already answer the same ten questions in every first meeting. Those answers, written down, would be the content. No blog, no news page, no calendar of “thought leadership”.',
               '## How the work ran',
               'We interviewed the partners, wrote the questions into a plan and edited their drafts into guides a worried freelancer could follow at midnight. Each guide ends on one clear next step. Enquiries from each page were tracked from day one.',
-              '## What happens next',
+              '## The next guide',
               'The partners add a guide a month, written from the next question a client asks in a first meeting.'
             ].join('\n\n')
           },
@@ -513,7 +493,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               'We would do less. One offer, the one operations could fulfil reliably, and a single question for each campaign: what would make us turn it off?',
               '## How the work ran',
               'We paused most of the account in stages, rebuilt around the chosen offer and wrote the stop rules before launch. Two versions of the landing page were drawn on paper first, then built, so the test was about the message and not the layout.',
-              '## What happens next',
+              '## When it stops',
               'Each campaign runs until its stop rule, and the monthly note says which rule came closest to being used.'
             ].join('\n\n')
           }
@@ -541,7 +521,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
         inMenu: true,
         entries: [
           {
-            title: 'Garden centres and independent retail',
+            title: 'Garden centres and shops',
+            featuredImage: sampleRef('gm-case-fieldstone'),
             publishedAt: '2026-09-18',
             draft: false,
             excerpt: 'Busy seasons, thin shoulders and a customer list scattered between the till and somebody’s inbox.',
@@ -559,7 +540,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
-            title: 'Bookkeeping, accountancy and other professional services',
+            title: 'Accountants and advisers',
+            featuredImage: sampleRef('gm-case-ledgerlamp'),
             publishedAt: '2026-08-30',
             draft: false,
             excerpt: 'Clients who arrive by recommendation, a website that says who you are and not what you can explain.',
@@ -577,7 +559,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
-            title: 'Delivery, logistics and subscription services',
+            title: 'Deliveries and subscriptions',
+            featuredImage: sampleRef('gm-case-parcelunion'),
             publishedAt: '2026-08-02',
             draft: false,
             excerpt: 'An advertising account that grew by accident, and a promise operations may not be able to keep.',
@@ -609,7 +592,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
-        tagline: 'Search, paid media, email and measurement, planned together and reported in plain words.',
+        tagline: 'Search, paid media, email and measurement, on one plan, with one set of numbers.',
         contactHeading: 'Contact',
         contact: [{ label: 'Request a discovery call', link: pageLink('contact') }, { label: 'hello@example.com', link: EMAIL }],
         copyright: '© {year} {siteName}.',

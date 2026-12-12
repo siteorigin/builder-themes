@@ -267,7 +267,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 
 /* A list's category filter: a row of pills above its items, the one chosen filled in. Disabled until the page's script
    runs, they look the same, so nothing moves when they start working. */
-/* A collection's search and filters (drawn by the Builder): mono labels, square controls with a clear edge, and a
+/* A collection's search and filters (drawn by the Builder): labels, square controls with a clear edge, and a
    checked box filled with a square of the action colour, Rondo's marker. The :not() lifts each rule past the
    Builder's own scoped styles. */
 .so-browse__label:not(#so-print) { font-family: var(--so-text-eyebrow-family); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform, none); }

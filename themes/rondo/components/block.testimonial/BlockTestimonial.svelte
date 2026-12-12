@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Testimonial: one client's words set in display type under a heavy ink rule, with who said them in the marker face
+	 * Testimonial: one client's words set in display type under a heavy ink rule, with who said them in the label face
 	 * (a square portrait, or their initials on a lime tile), an optional link to where the quote first appeared, and a
 	 * disclosure line at the foot. No card on paper; the featured size sets the quote larger for a section of its own.
 	 */

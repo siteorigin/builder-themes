@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Schedule: an event's running order as a ruled mono timetable. Each day opens on a heavy rule with its name at the start (from
-	 * desktop its rows step in to the fifth column), and each item is a hairline row: its time in mono in a narrow rail, then its
+	 * Schedule: an event's running order as a ruled timetable. Each day opens on a heavy rule with its name at the start (from
+	 * desktop its rows step in to the fifth column), and each item is a hairline row: its time in a narrow rail, then its
 	 * title in display type, its details and its place. Items that name no day run under no heading. The time stays beside its item
 	 * on a phone too, in a narrower rail.
 	 */
@@ -129,7 +129,7 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
-	/* The marker: a square in the brand colour and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.schedule__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -141,17 +141,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.schedule__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.schedule--tone-inverse) .schedule__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.schedule__heading {
 		max-width: 16em;
@@ -201,7 +190,7 @@
 		}
 	}
 
-	/* A ruled timetable: each day opens on a heavy rule, each item is a hairline row of a mono time and its title. */
+	/* A ruled timetable: each day opens on a heavy rule, each item is a hairline row of a time and its title. */
 	.schedule__body {
 		display: flex;
 		flex-direction: column;

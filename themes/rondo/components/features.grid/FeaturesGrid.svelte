@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Services index: each card is a ruled row, a mono index, a display title, its description and an icon across the
+	 * Services index: each card is a ruled row, an index, a display title, its description and an icon across the
 	 * page, the list opened by a heavy rule. Options give two, three or four columns, or the heading pinned beside a
 	 * single column of rows as they scroll past. A card's own picture (a logo, an app icon or a thumbnail) takes the
 	 * icon's place in its own colours. A row with a link is that link: it stretches over the row, which moves on hover and
@@ -135,17 +135,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.features__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.features--tone-inverse) .features__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.features__heading {
 		font-family: var(--so-text-h2-family);
@@ -525,6 +514,158 @@
 		}
 		.features__heading:where(.features--opening-split .features__intro:where(.features:not(.features--layout-sticky-split) *):has(> .features__heading + .features__lead) > *) {
 			grid-column: 1 / var(--features-half);
+		}
+	}
+
+	/* Stair: the cards are solid blocks, each a step lower than the one before, in the theme's field, soft and dark grounds
+	   in turn. On a phone they stack flush, each stepped in a little further. */
+	.features__grid:where(.features--layout-stair *) {
+		border-block-start: 0;
+	}
+	.features__card:where(.features--layout-stair *) {
+		--features-ground: var(--so-color-field, var(--so-color-brand));
+		--features-ink: var(--so-color-on-field, var(--so-color-on-brand));
+		--features-mark: var(--so-color-field-accent, currentColor);
+		--so-surface-ink: var(--features-ink);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 56%, transparent);
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas:
+			'idx mark'
+			'title title'
+			'text text'
+			'link link';
+		/* The title starts on the block's lower half, whatever its neighbour's height. */
+		grid-template-rows: auto minmax(min-content, 1fr) auto auto;
+		padding: var(--so-space-lg);
+		border-block-end: 0;
+		background: var(--features-ground);
+		color: var(--features-ink);
+	}
+	.features__card:where(.features--layout-stair *):where(:nth-child(3n + 2)) {
+		--features-ground: var(--so-color-surface-alt);
+		--features-ink: var(--so-color-text);
+		--features-mark: var(--so-color-brand);
+	}
+	.features__card:where(.features--layout-stair.features--tone-muted *):where(:nth-child(3n + 2)) {
+		--features-ground: var(--so-color-surface);
+	}
+	.features__card:where(.features--layout-stair *):where(:nth-child(3n)) {
+		--features-ground: var(--so-color-inverse);
+		--features-ink: var(--so-color-on-inverse);
+		--features-mark: var(--so-color-accent);
+	}
+	.features__card:where(.features--layout-stair.features--tone-inverse *):where(:nth-child(3n)) {
+		--features-ground: var(--so-color-background);
+		--features-ink: var(--so-color-text);
+		--features-mark: var(--so-color-brand);
+	}
+	.features__card:where(.features--layout-stair *)::before,
+	.features__text:where(.features--layout-stair *) {
+		color: inherit;
+		opacity: 1;
+	}
+	.features__mark:where(.features--layout-stair *) {
+		color: var(--features-mark);
+	}
+	.features__title:where(.features--layout-stair *) {
+		align-self: end;
+		margin-block-start: var(--so-space-2xl);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		overflow-wrap: anywhere;
+	}
+	:where(.features--layout-stair .features__card) :global(.features__link) {
+		--so-btn-fg: currentColor;
+	}
+	:where(.features--layout-stair .features__card) :global(a.features__link:where(:focus-visible))::before {
+		outline-offset: calc(-1 * var(--so-space-xs));
+	}
+	@media (min-width: 768px) {
+		.features__grid:where(.features--layout-stair *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.features__card:where(.features--layout-stair *) {
+			padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-xl);
+		}
+		.features__card:where(.features--layout-stair *):where(:nth-child(even)) {
+			translate: 0 var(--so-space-xl);
+		}
+		.features__grid:where(.features--layout-stair *) {
+			padding-block-end: var(--so-space-xl);
+		}
+	}
+	@media (min-width: 1024px) {
+		.features__grid:where(.features--layout-stair *) {
+			--features-fall: var(--so-space-2xl);
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+			grid-auto-rows: minmax(22rem, auto);
+			padding-block-end: calc(var(--features-fall) * 3);
+		}
+		.features__grid:where(.features--layout-stair *):where(:not(:has(> :nth-child(4)))) {
+			padding-block-end: calc(var(--features-fall) * 2);
+		}
+		.features__card:where(.features--layout-stair *):where(:nth-child(4n + 1)) {
+			translate: none;
+		}
+		.features__card:where(.features--layout-stair *):where(:nth-child(4n + 2)) {
+			translate: 0 var(--features-fall);
+		}
+		.features__card:where(.features--layout-stair *):where(:nth-child(4n + 3)) {
+			translate: 0 calc(var(--features-fall) * 2);
+		}
+		.features__card:where(.features--layout-stair *):where(:nth-child(4n + 4)) {
+			translate: 0 calc(var(--features-fall) * 3);
+		}
+	}
+
+	/* Large: each title is a line of the page's first-heading type, the words small at its end. */
+	.features__title:where(.features--layout-large *) {
+		font-family: var(--so-text-h1-family);
+		font-size: calc(var(--so-text-h1-size) * 0.86);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+	}
+	.features__card:where(.features--layout-large *) {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			'title'
+			'text';
+		row-gap: var(--so-space-sm);
+	}
+	.features__card:where(.features--layout-large *)::before,
+	.features__mark:where(.features--layout-large *) {
+		display: none;
+	}
+	@media (min-width: 768px) {
+		.features__card:where(.features--layout-large *) {
+			grid-template-areas:
+				'title'
+				'text'
+				'link';
+			transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+	}
+	@media (min-width: 1024px) {
+		.features__card:where(.features--layout-large *) {
+			grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+			grid-template-areas:
+				'title text'
+				'title link';
+			grid-template-rows: auto 1fr;
+			row-gap: var(--so-space-xs);
+			padding-block: var(--so-space-xl) var(--so-space-2xl);
+		}
+		.features__title:where(.features--layout-large *) {
+			padding-inline-end: var(--so-space-xl);
+		}
+	}
+	@media (hover: hover) {
+		:where(.features--layout-large:not(.features--tone-inverse) .features__card--linked:hover) .features__title {
+			color: var(--so-color-brand);
 		}
 	}
 </style>

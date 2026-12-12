@@ -195,8 +195,7 @@
 		min-width: 0;
 	}
 
-	/* The marker: a square in the brand colour (lime on a dark band) and a mono label. The square sits level with the
-	   label's first line, so a label that wraps keeps it at its start rather than between its lines. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.hero__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -208,20 +207,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.hero__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-opening-accent, var(--so-color-brand));
-	}
-	:where(.hero--tone-muted) .hero__eyebrow::before {
-		background: var(--so-color-brand);
-	}
-	:where(.hero--tone-inverse) .hero__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 
 	.hero__heading {
@@ -318,7 +303,7 @@
 		color: var(--so-color-inverse);
 	}
 
-	/* The window's bar: a hairline under the project's title in the marker face, on the field. */
+	/* The window's bar: a hairline under the project's title in the label face, on the field. */
 	.hero__chrome {
 		flex: none;
 		padding-block-end: var(--so-space-sm);
@@ -355,7 +340,7 @@
 
 	/* The caption strip: the project's note under a heavy ink rule that runs the figure's full width, as every heavy
 	   rule in the theme does, the sentence in the small text style held to a readable measure by its end padding. The
-	   mono face stays with the frame's short label above the picture. */
+	   label face stays with the frame's short label above the picture. */
 	.hero__caption {
 		flex: none;
 		padding-block-start: var(--so-space-sm);

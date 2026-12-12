@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Team: portraits on one ratio (4:5, square from desktop up), every second person stepped down the page, each name set
-	 * in display type over a mono role and a line about them. Two people each take half the row from desktop up, a 4:5
+	 * in display type over a role and a line about them. Two people each take half the row from desktop up, a 4:5
 	 * portrait of three columns with their name, role and line beside it at its foot under a heavy rule, the second
 	 * stepped down, so a pair never outweighs the work around it;
 	 * on a phone each person is a ruled row, a square portrait at the start and their name, role and line beside it. A
@@ -136,17 +136,6 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
 	}
-	.team__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.team--tone-inverse) .team__eyebrow::before {
-		background: var(--so-color-accent);
-	}
 	.team__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
@@ -270,7 +259,7 @@
 			text-underline-offset: 0.12em;
 		}
 	}
-	/* The role is a mono marker line. */
+	/* The role is a small label line. */
 	.team__role {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);

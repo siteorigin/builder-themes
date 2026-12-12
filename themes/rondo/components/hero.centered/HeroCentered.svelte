@@ -135,7 +135,7 @@
 		text-align: start;
 	}
 
-	/* The marker: a square in the brand colour (lime on dark and brand fields) and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.hero__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -147,23 +147,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.hero__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-opening-accent, var(--so-color-brand));
-	}
-	:where(.hero--tone-muted) .hero__eyebrow::before {
-		background: var(--so-color-brand);
-	}
-	:where(.hero--tone-inverse) .hero__eyebrow::before {
-		background: var(--so-color-accent);
-	}
-	:where(.hero--tone-brand) .hero__eyebrow::before {
-		background: var(--so-color-field-accent, var(--so-color-accent));
 	}
 
 	.hero__heading {
@@ -251,7 +234,7 @@
 		}
 	}
 
-	/* The note is a mono footnote under the buttons. */
+	/* The note is a footnote under the buttons. */
 	.hero__note {
 		margin-block-start: var(--so-space-xs);
 		max-width: 34em;

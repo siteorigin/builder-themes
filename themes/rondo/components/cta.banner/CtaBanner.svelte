@@ -1,11 +1,16 @@
 <script>
 	/**
-	 * Call to action: a closing panel on the page's own ground, with a large heading, a line of copy, one button and an
-	 * optional text link. The tone paints the panel, not the band: the theme's solid field by default, soft or dark. From desktop the
-	 * heading runs across the whole panel and the lead and the actions share the line beneath it, the lead at the start
-	 * and the actions at the end, resting on its last line.
+	 * Call to action: the page's closing invitation, a large heading, a line of copy, one button and an optional text
+	 * link. Four compositions:
+	 * - Stepped: the theme's solid field edge to edge, its first step cut from the top corner; the heading runs across it
+	 *   and the lead and the actions share the line beneath.
+	 * - Block: the field fills the end of the page only and runs off its edge, the copy stacked on it.
+	 * - Line: no field; the heading and the actions share a line under a rule, on the page's own ground.
+	 * - Picture: a picture runs off the end edge beside the field and a step above it (with none chosen, the stepped field).
+	 * The tone paints the field: the theme's solid colour by default, soft or dark.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
@@ -17,7 +22,9 @@
 		primaryLink = { href: 'mailto:hello@example.com' },
 		secondaryLabel = '',
 		secondaryLink = null,
+		image = null,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -28,11 +35,12 @@
 	} = $props();
 
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
+	const layout = $derived(variant_layout === 'picture' && !has(image) ? 'default' : variant_layout);
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 </script>
 
 <section
-	class={['cta', 'so-section', `cta--tone-${variant_tone}`, so_o?.root, className]}
+	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['cta__inner', so_o?.container]}>
@@ -58,6 +66,11 @@
 				</div>
 			{/if}
 		</div>
+		{#if layout === 'picture'}
+			<figure class={['cta__figure', so_o?.figure]}>
+				<SoImage {image} sizes="(min-width: 1024px) 50vw, 100vw" frame={so_px?.media} class={['cta__media', so_o?.media]} />
+			</figure>
+		{/if}
 	</div>
 </section>
 
@@ -154,20 +167,6 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-	}
-	.cta__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-field-accent, var(--so-color-accent));
-	}
-	:where(.cta--tone-inverse) .cta__eyebrow::before {
-		background: var(--so-color-accent);
-	}
-	:where(.cta--tone-muted) .cta__eyebrow::before {
-		background: var(--so-color-brand);
 	}
 
 	.cta__heading {
@@ -288,6 +287,131 @@
 			align-self: end;
 			justify-content: end;
 			margin-block-start: var(--so-space-xl);
+		}
+	}
+
+	/* ---- Layouts ---- */
+
+	/* Block: the field at the page's end, whole-cornered. */
+	.cta__panel:where(.cta--layout-block *, .cta--layout-picture *) {
+		padding-block: var(--so-space-2xl);
+		clip-path: none;
+	}
+	.cta__heading:where(.cta--layout-block *, .cta--layout-line *, .cta--layout-picture *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	@media (max-width: 1023.98px) {
+		.cta__inner:where(.cta--layout-block *) {
+			padding-inline-start: var(--so-space-xl);
+		}
+		.cta__panel:where(.cta--layout-block *) {
+			padding-inline-start: var(--so-space-lg);
+		}
+	}
+
+	/* Line: the page's own ground and ink, whatever the tone. */
+	.cta:where(.cta--layout-line) {
+		padding-block-end: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+	}
+	.cta__inner:where(.cta--layout-line *) {
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.cta__panel:where(.cta--layout-line *) {
+		--so-surface-action: var(--so-color-brand);
+		--so-surface-action-text: var(--so-color-on-brand);
+		--so-surface-action-hover: var(--so-color-brand-strong);
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		padding: var(--so-space-lg) 0 0;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
+		clip-path: none;
+		background: none;
+		color: var(--so-color-text);
+	}
+	.cta__lead:where(.cta--layout-line *) {
+		color: var(--so-color-muted);
+	}
+	:where(.cta--layout-line .cta__actions) :global(.cta__primary) {
+		--so-surface-ink: var(--so-color-focus);
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		--so-btn-bg: var(--so-color-brand);
+		--so-btn-bg-hover: var(--so-color-brand-strong);
+		--so-btn-fg: var(--so-color-on-brand);
+	}
+	:where(.cta--layout-line .cta__actions) :global(.cta__secondary) {
+		--so-btn-fg: var(--so-color-text);
+	}
+
+	/* Picture: over the field on a phone, beside it from desktop. */
+	.cta__inner:where(.cta--layout-picture *) {
+		display: flex;
+		flex-direction: column-reverse;
+	}
+	.cta__figure {
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+	:where(.cta__figure) :global(.cta__media) {
+		width: 100%;
+		height: 100%;
+		min-height: 0;
+		aspect-ratio: inherit;
+		object-fit: inherit;
+		object-position: inherit;
+		border-radius: 0;
+	}
+
+	@media (min-width: 1024px) {
+		.cta__panel:where(.cta--layout-block *, .cta--layout-picture *) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: none;
+			align-content: end;
+			padding-block: var(--so-space-3xl);
+		}
+		.cta__copy:where(.cta--layout-block *, .cta--layout-picture *) {
+			display: flex;
+			grid-area: auto;
+			gap: var(--so-space-xs);
+		}
+		.cta__actions:where(.cta--layout-block *, .cta--layout-picture *) {
+			grid-area: auto;
+			justify-content: start;
+		}
+		.cta__panel:where(.cta--layout-block *) {
+			/* Seven of the page's twelve columns, and on to its edge. */
+			width: calc(50% + min(50% - var(--so-container-gutter), var(--so-container-content) / 2) / 6);
+			margin-inline-start: auto;
+			padding-inline: var(--so-space-2xl) max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2);
+		}
+		.cta__inner:where(.cta--layout-picture *) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+		.cta__panel:where(.cta--layout-picture *) {
+			margin-block-start: calc(var(--so-space-step, var(--so-space-2xl)) * 1.5);
+			padding-inline: max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2) var(--so-space-2xl);
+		}
+		.cta__figure {
+			position: relative;
+			min-height: 34rem;
+			aspect-ratio: auto;
+		}
+		:where(.cta__figure) :global(.cta__media) {
+			position: absolute;
+			inset: 0;
+		}
+		.cta__panel:where(.cta--layout-line *) {
+			padding: var(--so-space-lg) 0 0;
 		}
 	}
 </style>

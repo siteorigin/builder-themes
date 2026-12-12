@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Carousel: a row of pictures that scrolls sideways, three, two or one at a time. Each slide is opened by a heavy
-	 * rule with a numbered mono caption under its picture, and every second slide steps down. The site's carousel
+	 * rule with a numbered caption under its picture, and every second slide steps down. The site's carousel
 	 * runtime does the scrolling, the Previous and Next buttons and the keyboard.
 	 */
 	import { has } from '../runtime/util.js';
@@ -93,7 +93,7 @@
 		gap: var(--so-space-sm);
 		min-width: 0;
 	}
-	/* The marker: a square and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.carousel__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -105,17 +105,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.carousel__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.carousel--tone-inverse) .carousel__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.carousel__heading {
 		font-family: var(--so-text-h1-family);
@@ -159,7 +148,7 @@
 		}
 	}
 
-	/* Each slide is opened by a heavy rule and numbered in the marker face, the second slide stepped down from the
+	/* Each slide is opened by a heavy rule and numbered in the label face, the second slide stepped down from the
 	   first. The numbers are the carousel's own and count whatever is added or removed. */
 	:where(.carousel__inner) :global(.carousel__track) {
 		display: flex;

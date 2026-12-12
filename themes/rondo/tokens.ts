@@ -86,7 +86,7 @@ export const RONDO_TOKENS: TokenDef[] = [
   { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem)', lineHeight: '1.5', weight: 400, tracking: '-0.012em' } },
   { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1.125rem', lineHeight: '1.55', weight: 400, tracking: '-0.006em' } },
   { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.9375rem', lineHeight: '1.5', weight: 400, tracking: '0em' } },
-  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: { token: 'font.mono' }, size: '0.75rem', lineHeight: '1.4', weight: 500, tracking: '0.08em', transform: 'uppercase' } },
+  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: display, size: '1rem', lineHeight: '1.3', weight: 500, tracking: '-0.01em' } },
   { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(3.25rem, 1.6rem + 5.6vw, 6.5rem)', lineHeight: '0.95', weight: 500, tracking: '-0.05em' } },
   {
     id: 'text.button',

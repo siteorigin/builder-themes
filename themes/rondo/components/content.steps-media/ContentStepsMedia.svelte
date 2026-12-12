@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Steps with pictures: ruled steps, each an oversize mono numeral over its title, beside a picture that stays in view on a
+	 * Steps with pictures: ruled steps, each an oversize numeral over its title, beside a picture that stays in view on a
 	 * solid field it steps off. Choosing a step opens its description and shows its own picture; one step is open at a time, the
 	 * first until the visitor chooses another. The open step sits under a heavy rule, and the picture is stepped down from the first
 	 * step.
@@ -149,7 +149,7 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
-	/* The marker: a square in the brand colour and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.tour__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -161,17 +161,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.tour__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.tour--tone-inverse) .tour__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.tour__heading {
 		max-width: 16em;

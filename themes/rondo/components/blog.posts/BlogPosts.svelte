@@ -1,14 +1,14 @@
 <script>
 	/**
 	 * Selected work: the newest entries of a collection, introduced by their words before their pictures. A 2 px ink rule
-	 * opens the list; each tile reads a head line (its mono index, its labels, and the cue that it opens), its title in
+	 * opens the list; each tile reads a head line (its index, its labels, and the cue that it opens), its title in
 	 * display type, its one-line premise, and then its cover. Across a row the head lines, titles and premises share
 	 * their lines and only the covers step down, the drop changing sides from row to row, so the step is a move on the
 	 * grid rather than a ragged edge. A last row with fewer entries than columns is composed rather than left with a
 	 * hole: a pair takes half the width each, a single entry sets its words beside a cover one tile wide. The first
 	 * entry's index sits on the accent tile: the place to start. Featured first runs the newest entry large across the
 	 * columns, its cover beside its words; the side by side layouts set the words beside the cover; Text only is a
-	 * numbered, ruled project index (mono number, display title, mono meta at the end, an arrow) with no thumbnails. The
+	 * numbered, ruled project index (number, display title, meta at the end, an arrow) with no thumbnails. The
 	 * Builder fills `items` from the collection, category, tag and count chosen (Full post aside: a placed list carries
 	 * each entry's excerpt, not its text); the component only draws them. Every tile and row is one link, its title
 	 * stretched over it: one tab stop, the keyboard's ring round the whole tile, and the title underlined while a pointer
@@ -93,7 +93,7 @@
 	const shape = $derived(Object.hasOwn(SHAPES, layout) ? (SHAPE_CHOICES.includes(imageShape) ? imageShape : SHAPES[layout]) : '');
 	const more = $derived(showReadMore && has(readMoreLabel));
 	const sizes = (first) => (first ? SIZES.lead : beside ? SIZES.side : layout === 'standard' ? SIZES.column : SIZES[across]);
-	/** The tile's index, in the marker face: 01, 02 … */
+	/** The tile's index, in the label face: 01, 02 … */
 	const ordinal = (index) => String(index + 1).padStart(2, '0');
 </script>
 
@@ -212,7 +212,7 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
-	/* The marker: a violet square and a mono label (lime on a dark ground). */
+	/* The marker: the label above the heading. */
 	.posts__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -224,17 +224,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.posts__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.posts--tone-inverse) .posts__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.posts__heading {
 		font-family: var(--so-text-h2-family);
@@ -379,7 +368,7 @@
 	}
 	/* The cue's words wrap within a bounded width rather than pushing the labels off the line; the arrow keeps its place. */
 	.posts__go {
-		flex: 0 1 auto;
+		flex: none;
 		max-inline-size: 12em;
 		display: inline-flex;
 		align-items: baseline;
@@ -396,7 +385,7 @@
 		margin-block-start: var(--so-space-xs);
 	}
 
-	/* The meta line: category, then date and author, in the marker face. */
+	/* The meta line: category, then date and author, in the label face. */
 	.posts__category,
 	.posts__meta {
 		font-family: var(--so-text-eyebrow-family);
@@ -411,7 +400,7 @@
 	}
 	/* On a pictured tile the category is a short line of words in the small text style, as written and in the quiet
 	   text colour, so a long list of them ("Email and lifecycle, Search and content") reads as a phrase rather than a
-	   shouted code and the brand colour is left to the cue; the index keeps the marker face. */
+	   shouted code and the brand colour is left to the cue; the index keeps the label face. */
 	:where(.posts:not(.posts--layout-text)) .posts__category {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);

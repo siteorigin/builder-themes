@@ -329,17 +329,6 @@
 		align-items: start;
 		gap: 0.75em;
 	}
-	.so-search__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.so-search--tone-inverse) .so-search__eyebrow::before {
-		background: var(--so-color-accent);
-	}
 	.so-search__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);

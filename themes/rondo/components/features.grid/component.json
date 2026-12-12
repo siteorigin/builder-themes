@@ -505,6 +505,12 @@
 				"sticky-split": {
 					"label": "Heading pinned beside cards",
 					"fullListingOnly": true
+				},
+				"stair": {
+					"label": "Stepped color blocks"
+				},
+				"large": {
+					"label": "Large titles"
 				}
 			}
 		},

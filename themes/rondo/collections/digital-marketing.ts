@@ -1,16 +1,16 @@
 /**
  * The collection layouts of the Good Measure kit: the detail pages of its services, case studies and sectors, in
  * Rondo's language. Each opens on a page-wide title with the standfirst stepped to the right, a heavy ink rule, and a
- * ruled list of mono-labelled facts; every fact is bound to a custom field of the collection and vanishes when the
- * field is empty. The case layout reads the owner-supplied result: with none, it says plainly that no figures are
- * published and lets the baseline (set in the opening) and the activity carry the evidence.
+ * ruled list of labelled facts; every fact is bound to a custom field of the collection and vanishes when the
+ * field is empty. The case layout reads the owner-supplied result: with none, its facts say that no figures are
+ * published and it lets the baseline (set in the opening) and the activity carry the evidence.
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
 import type { Condition, StyleProps } from '@shared/types';
-import { OPENING_RULE, ROW_LINK, WIDTH, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, indexRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
+import { OPENING_RULE, ROW_LINK, WIDTH, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowTitle } from './parts';
 
 const entry = (field: string) => ({ $entry: field });
 
@@ -18,18 +18,18 @@ const entry = (field: string) => ({ $entry: field });
  * A page-wide band: the content column inside page gutters, with `id` as the node's ID. Its parts sit `gap` apart
  * (space.xl); a band of ruled rows passes '0', so each row's own padding alone spaces the rules.
  */
-const band = (b: ContentBuilder, id: string, name: string, children: string[], tone: 'background' | 'surface-alt' = 'background', gap: 'space.xl' | '0' = 'space.xl') =>
+const band = (b: ContentBuilder, id: string, name: string, children: string[], tone: 'background' | 'surface-alt' | 'field' = 'background', gap: 'space.xl' | '0' = 'space.xl') =>
   b.el(
     id,
     'div',
-    { name, styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), background: tok(`color.${tone}`), color: tok('color.text') } } },
+    { name, styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), background: tok(`color.${tone}`), color: tok(tone === 'field' ? 'color.on-field' : 'color.text') } } },
     [
       b.el(`${id}-column`, 'div', { name: `${name} column`, styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', gap: gap === '0' ? '0' : tok(gap) } } }, children)
     ]
   );
 
 /**
- * A mono label above a value, in the facts grid (which draws the one heavy rule that opens them). Vanishes when the
+ * A label above a value, in the facts grid (which draws the one heavy rule that opens them). Vanishes when the
  * field is empty. `hairline` says where it parts from the fact before it with a hairline: `stacked`, only when the facts
  * stack (tablet and phone); `always`, also on a desktop line of its own; nothing for the first fact.
  */
@@ -86,29 +86,28 @@ const row = (b: ContentBuilder, id: string, label: string, field: string, opts: 
 };
 
 /**
- * The opening: the kind as a short mono key and the entry's detail (a channel, a sector) beside it in sentence case, the
- * title across the page and the standfirst stepped to the right under a heavy rule, with anything `after` it (a case's
+ * The opening: the kind as a short label and the entry's detail (a channel, a sector) beside it in sentence case, the
+ * title across the solid field and the standfirst stepped to the right under a heavy rule, with anything `after` it (a case's
  * baseline) in the same step.
  */
 const opening = (b: ContentBuilder, eyebrow: string, eyebrowField: string, after: string[] = []) =>
   band(b, 'opening', 'Opening', [
-    b.el('eyebrow-row', 'p', { name: 'Eyebrow', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, align: 'baseline', columnGap: tok('space.sm'), textStyle: tok('text.eyebrow'), color: tok('color.brand') } } }, [
+    b.el('eyebrow-row', 'p', { name: 'Eyebrow', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, align: 'baseline', columnGap: tok('space.sm'), textStyle: tok('text.eyebrow') } } }, [
       b.text('kind', 'span', eyebrow, { name: 'Kind' }),
-      b.text('eyebrow-field', 'span', entry(eyebrowField), { name: 'Detail', when: entry(eyebrowField), styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
+      b.text('eyebrow-field', 'span', entry(eyebrowField), { name: 'Detail', when: entry(eyebrowField), styles: { textStyle: tok('text.small') } })
     ]),
     b.text('title', 'h1', entry('title'), { name: 'Title', styles: { textStyle: tok('text.display'), maxWidth: '16em', overflowWrap: 'break-word' } }),
     b.el('standfirst-rule', 'div', { name: 'Standfirst', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg'), paddingBlockStart: tok('space.lg'), ...OPENING_RULE }, desktop: { paddingInlineStart: '50%' } } }, [
-      b.text('excerpt', 'p', entry('excerpt'), { name: 'Excerpt', when: entry('excerpt'), styles: { textStyle: tok('text.lead'), color: tok('color.text') } }),
+      b.text('excerpt', 'p', entry('excerpt'), { name: 'Excerpt', when: entry('excerpt'), styles: { textStyle: tok('text.lead') } }),
       ...after
     ])
-  ]);
+  ], 'field');
 
-/** The featured picture, as wide as the page's content (3:2, or another `ratio`). */
-/** The entry's picture across the content width; `gapAbove` pads it from what comes before, a gap that goes with it. */
-const picture = (b: ContentBuilder, ratio = '3 / 2', gapAbove?: 'space.2xl') =>
-  b.el('picture', 'div', { name: 'Picture', collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), ...(gapAbove ? { paddingBlockStart: tok(gapAbove) } : {}) } } }, [
+/** The entry's picture across the content width, a step under what comes before it. */
+const picture = (b: ContentBuilder) =>
+  b.el('picture', 'div', { name: 'Picture', collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.2xl') } } }, [
     b.el('picture-column', 'div', { name: 'Picture column', collapseEmpty: true, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
-      b.image('image', entry('featuredImage'), { name: 'Featured picture', when: entry('featuredImage'), styles: { width: 'fill', aspectRatio: ratio, objectFit: 'cover' } })
+      b.image('image', entry('featuredImage'), { name: 'Featured picture', when: entry('featuredImage'), styles: { width: 'fill', aspectRatio: '3 / 2', objectFit: 'cover' } })
     ])
   ]);
 
@@ -126,7 +125,7 @@ const bodyBand = (b: ContentBuilder) =>
   ]);
 
 /** The enquiry row every page of the kit ends on. */
-const enquiry = (b: ContentBuilder, text: string, label: string) => enquiryRow(b, text, label, pageLink('contact'), true);
+const enquiry = (b: ContentBuilder, text: string, label: string) => enquiryRow(b, text, label, pageLink('contact'), 'line');
 
 const SERVICE_LAYOUT = collectionLayout(
   {
@@ -149,7 +148,7 @@ const SERVICE_LAYOUT = collectionLayout(
       ]),
       picture(b),
       bodyBand(b),
-      enquiry(b, 'Thirty minutes, by video or phone.', 'Request a discovery call'),
+      enquiry(b, 'Ask us what it would cost, and what it would earn.', 'Request a discovery call'),
       entryNav(b, 'Next service', 'Previous service', { label: 'All services', link: collectionLink('services') })
     ])
   ]
@@ -159,7 +158,7 @@ const SERVICE_LAYOUT = collectionLayout(
 const CASE_COLUMNS = { layout: 'grid', columns: 12, columnGap: tok('space.lg') } as const;
 const at = (start: number, span: number, extra: Record<string, unknown> = {}) => ({ columnStart: String(start), columnSpan: String(span), ...extra });
 
-/** A mono label over a value in the case's summary; the whole fact goes when its value is empty. */
+/** A label over a value in the case's summary; the whole fact goes when its value is empty. */
 const summaryFact = (b: ContentBuilder, id: string, label: string, value: string, extra: Record<string, Record<string, unknown>> = {}) =>
   b.el(id, 'div', { name: label, when: entry(value), styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlock: tok('space.sm'), borderBlockEnd: tok('border.default') }, ...extra } }, [
     b.text(`${id}-label`, 'dt', label, { name: `${label} label`, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
@@ -180,7 +179,7 @@ const resultDropAfterBaseline = (b: ContentBuilder) =>
   ]);
 
 /**
- * One step of the case's measured panel: a mono index, its name and the entry's own words for it. From wide up the steps
+ * One step of the case's measured panel: an index, its name and the entry's own words for it. From wide up the steps
  * share the field's width (the focal one a larger share, so a case that leaves a step empty closes up) and each starts
  * lower than the one before it, the drop drawn only for a step that is there, so the first visible step always starts
  * at the top. Stacked, a hairline in the field's ink closes each step but the result, which every case has.
@@ -213,7 +212,7 @@ const CASE_LAYOUT = collectionLayout(
   {
     id: 'digital-marketing-case',
     name: 'Good Measure: case study',
-    description: 'A case study: the client across the page over a summary (sector, period and services beside the standfirst), then the case on one solid field as three descending steps (where it started, what we changed, the owner-supplied result or a plain note that none is published), the picture, and the story beside the people who did the work.',
+    description: 'A case study: the client across the page over a summary (sector, period and services beside the standfirst), the campaign’s picture beside the name, then the case on one solid field as descending steps (where it started, what we changed, and the result when the owner supplies one), and the story beside the people who did the work.',
     tags: ['case study', 'agency', 'marketing', 'evidence', 'creative'],
     target: 'entry',
     kind: 'editorial'
@@ -227,7 +226,12 @@ const CASE_LAYOUT = collectionLayout(
       b.el('summary-facts', 'dl', { name: 'At a glance', collapseEmpty: true, styles: { base: { ...at(1, 5), order: '-1', layout: 'stack', customCss: 'margin-block: 0' }, tablet: { columnStart: '1', columnSpan: '1', order: '0' }, phone: { columnStart: '1', columnSpan: '1', order: '0', layout: 'grid', columns: 2, columnGap: tok('space.md') } } }, [
         summaryFact(b, 'fact-sector', 'Sector', 'field.sector'),
         summaryFact(b, 'fact-period', 'Period', 'field.period'),
-        summaryFact(b, 'fact-services', 'Services used', 'categories', { phone: { columnSpan: '2' } })
+        summaryFact(b, 'fact-services', 'Services used', 'categories', { phone: { columnSpan: '2' } }),
+        // With no result supplied, the page says so here, among the facts, rather than giving its absence a step.
+        b.el('fact-no-result', 'div', { name: 'No result', unless: entry('field.result'), styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlock: tok('space.sm'), borderBlockEnd: tok('border.default') }, phone: { columnSpan: '2' } } }, [
+          b.text('fact-no-result-label', 'dt', 'Figures', { name: 'Figures label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
+          b.text('fact-no-result-value', 'dd', 'None published for this case', { name: 'No result note', styles: { textStyle: tok('text.body'), marginInline: '0' } })
+        ])
       ])
     ]);
     const openingBand = band(b, 'opening', 'Opening', [
@@ -236,27 +240,32 @@ const CASE_LAYOUT = collectionLayout(
         b.text('kind', 'span', 'Case study', { name: 'Kind' }),
         b.text('example-note', 'span', entry('field.exampleNote'), { name: 'Example note', when: entry('field.exampleNote'), styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
       ]),
-      b.text('title', 'h1', entry('title'), { name: 'Title', styles: { textStyle: tok('text.display'), maxWidth: '16em', overflowWrap: 'break-word' } }),
+      // The client's name at the start and the campaign beside it, running off the page's end edge.
+      b.el('title-row', 'div', { name: 'Title and picture', styles: { base: { layout: 'row', align: 'end', justify: 'space-between', gap: tok('space.xl') }, tablet: { layout: 'stack', align: 'stretch' }, phone: { layout: 'stack', align: 'stretch' } } }, [
+        b.text('title', 'h1', entry('title'), { name: 'Title', styles: { base: { textStyle: tok('text.display'), minWidth: '0', customCss: 'flex: 1 1 0', overflowWrap: 'break-word' }, tablet: { customCss: 'flex: none' }, phone: { customCss: 'flex: none' } } }),
+        b.el('picture', 'div', { name: 'Picture', when: entry('featuredImage'), styles: { base: { width: '52%', flexShrink: 0, customCss: 'margin-inline-end: calc(-1 * var(--so-container-gutter))' }, tablet: { width: 'fill', customCss: 'margin-inline-end: 0' }, phone: { width: 'fill', customCss: 'margin-inline-end: 0' } } }, [
+          b.image('image', entry('featuredImage'), { name: 'Featured picture', styles: { width: 'fill', aspectRatio: '4 / 3', objectFit: 'cover' } })
+        ])
+      ]),
       summary
     ]);
 
     // The case itself on the page's one solid field: before, change and after, each a step lower than the last.
     const result = b.text('step-result-value', 'p', entry('field.result'), { name: 'Result', when: entry('field.result'), styles: { textStyle: tok('text.lead') } });
-    const noResult = b.text('step-no-result', 'p', 'No figures are published for this case.', { name: 'No result note', unless: entry('field.result'), styles: { textStyle: tok('text.body'), maxWidth: '30ch' } });
     // The opening's own padding is the gap above the field, so the case starts one step under the summary.
     const caseField = b.el('measure', 'section', { name: 'The case', styles: { base: { paddingInline: tok('container.gutter') } } }, [
       b.el('measure-field', 'div', { name: 'The case field', styles: { base: { ...WIDTH, layout: 'row', align: 'start', gap: tok('space.xl'), paddingBlock: tok('space.2xl'), paddingInline: tok('space.2xl'), background: tok('color.field'), color: tok('color.on-field') }, tablet: { layout: 'stack', gap: tok('space.lg') }, phone: { layout: 'stack', gap: tok('space.lg'), paddingBlock: tok('space.xl'), paddingInline: tok('space.lg') } } }, [
         caseStep(b, 'step-start', '1', 'Where it started', [], [b.text('step-start-value', 'p', entry('field.baseline'), { name: 'Where it started', styles: { textStyle: tok('text.body') } })], { when: entry('field.baseline') }),
         caseStep(b, 'step-change', '2', 'What we changed', [stepDrop(b, 'step-change-drop', 'space.lg', 'field.baseline')], [b.text('step-change-value', 'p', entry('field.activity'), { name: 'What we changed', styles: { textStyle: tok('text.lead') } })], { when: entry('field.activity'), focal: true }),
         // With no activity before it, the result drops one step under the baseline.
-        caseStep(b, 'step-result', '3', 'Result', [stepDrop(b, 'step-result-drop', 'space.2xl', 'field.activity'), resultDropAfterBaseline(b)], [result, noResult], {
+        caseStep(b, 'step-result', '3', 'Result', [stepDrop(b, 'step-result-drop', 'space.2xl', 'field.activity'), resultDropAfterBaseline(b)], [result], {
+          when: entry('field.result'),
           last: true,
           headings: [
             b.text('step-result-label', 'h2', 'Result', { name: 'Result heading', when: entry('field.activity'), styles: { textStyle: tok('text.h3') } }),
-            // With no activity, a supplied result takes the emphasis; the plain note that none is published never does.
+            // With no activity before it, the result takes the emphasis.
             b.el('step-result-label-alone', 'div', { name: 'Result heading, no activity', unless: entry('field.activity'), collapseEmpty: true }, [
-              b.text('step-result-label-focal', 'h2', 'Result', { name: 'Result heading, focal', when: entry('field.result'), styles: FOCAL_HEADING }),
-              b.text('step-result-label-plain', 'h2', 'Result', { name: 'Result heading, plain', unless: entry('field.result'), styles: { textStyle: tok('text.h3') } })
+              b.text('step-result-label-focal', 'h2', 'Result', { name: 'Result heading, focal', styles: FOCAL_HEADING })
             ])
           ]
         })
@@ -280,9 +289,8 @@ const CASE_LAYOUT = collectionLayout(
       b.el('case', 'article', { name: 'Case study' }, [
         openingBand,
         caseField,
-        picture(b, '16 / 9', 'space.2xl'),
         story,
-        enquiryRow(b, 'Thirty minutes on a problem like this one.', 'Request a discovery call', pageLink('contact')),
+        enquiryRow(b, 'Thirty minutes on a problem like this one.', 'Request a discovery call', pageLink('contact'), 'corner'),
         entryNav(b, 'Next case', 'Previous case', { label: 'All case studies', link: collectionLink('cases') })
       ])
     ];
@@ -308,38 +316,35 @@ const SECTOR_LAYOUT = collectionLayout(
         row(b, 'row-services', 'Services that usually apply', 'field.services', { when: entry('field.services') })
       ], 'surface-alt', '0'),
       bodyBand(b),
-      enquiry(b, 'Thirty minutes, by video or phone.', 'Request a discovery call'),
+      enquiry(b, 'Ask us what it would cost, and what it would earn.', 'Request a discovery call'),
       entryNav(b, 'Next sector', 'Previous sector', { label: 'All industries', link: collectionLink('sectors') })
     ])
   ]
 );
 
 /**
- * The case studies index: a stepped lead, then ruled rows where the facts a visitor compares lead: the title as the link
- * to the case, sector and period as facts, the services used after a mono key, the excerpt and a text link, with
- * a smaller picture (about a third of the width) at the row's end. On a phone the picture follows the words.
+ * The case studies index: a stepped lead, then one block per case: its title and excerpt on a solid field, its picture
+ * filling the other half. On a phone the picture follows the words.
  */
 const CASES_INDEX_LAYOUT = collectionLayout(
   {
     id: 'digital-marketing-cases',
     name: 'Good Measure: case studies index',
-    description: 'The index of case studies: a stepped lead, then ruled rows of the linked title, sector and period, the services used and the excerpt, with a smaller picture at the end of each row.',
+    description: 'The index of case studies: a stepped lead, then a block for each case, its title and excerpt on a solid field beside its picture.',
     tags: ['case studies', 'index', 'agency', 'marketing', 'evidence'],
     target: 'archive',
     kind: 'editorial'
   },
   (b) => {
-    const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.md'), flexGrow: 1, minWidth: '0' } } }, [
+    const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', justify: 'end', gap: tok('space.sm'), minWidth: '0', paddingBlock: tok('space.xl'), paddingInline: tok('space.xl'), background: tok('color.inverse'), color: tok('color.on-inverse') }, phone: { paddingInline: tok('space.md'), paddingBlock: tok('space.lg') } } }, [
       // The entry's own note when it is a fictional example, as on its page; a real case leaves it out.
-      b.text('row-example-note', 'p', { $item: 'field.exampleNote' }, { name: 'Example note', when: { $item: 'field.exampleNote' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted'), order: '-1' } }),
-      rowTitle(b, 'row-title', 'h2', 'text.h2'),
-      rowFacts(b, 'row-facts', [rowFact(b, 'row-fact-sector', 'Sector', 'field.sector'), rowFact(b, 'row-fact-period', 'Period', 'field.period'), rowFact(b, 'row-fact-services', 'Services used', 'categories')]),
-      b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: tok('container.reading') } }),
-      rowCue(b, 'row-link', 'Read the case')
+      b.text('row-example-note', 'p', { $item: 'field.exampleNote' }, { name: 'Example note', when: { $item: 'field.exampleNote' }, styles: { textStyle: tok('text.eyebrow') } }),
+      rowTitle(b, 'row-title', 'h2', 'text.h1'),
+      b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { maxWidth: tok('container.reading') } }),
+      rowCue(b, 'row-link', 'Read the case', 'inherit')
     ]);
-    // On a phone the picture is left out, so the cases read as one comparable list: title, facts, services, summary.
-    const picture = b.el('row-picture', 'div', { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { width: '33%', flexShrink: 0 }, phone: { hidden: true } } }, [
-      b.image('row-image', { $item: 'featuredImage' }, { name: 'Picture', styles: { width: 'fill', aspectRatio: '3 / 2', objectFit: 'cover' } })
+    const picture = b.el('row-picture', 'div', { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { minWidth: '0' } } }, [
+      b.image('row-image', { $item: 'featuredImage' }, { name: 'Picture', styles: { base: { width: 'fill', height: '100%', minHeight: '26rem', objectFit: 'cover' }, phone: { height: 'auto', minHeight: '0', aspectRatio: '3 / 2' } } })
     ]);
     const row = b.el(
       'row',
@@ -348,61 +353,84 @@ const CASES_INDEX_LAYOUT = collectionLayout(
         name: 'Case study',
         ...ROW_LINK,
         styles: {
-          base: { layout: 'row', align: 'start', gap: tok('space.2xl'), paddingBlock: tok('space.xl'), borderBlockEnd: tok('border.default') },
-          phone: { layout: 'stack', gap: tok('space.md') }
+          base: { layout: 'grid', gridTemplate: '1fr 1fr', gap: '0' },
+          phone: { gridTemplate: '1fr' }
         }
       },
       [words, picture]
     );
     return [
       archiveLead(b, 'Where each case started, what was changed and who did the work.', { filters: true }),
-      archiveList(b, 'Case studies on this page', row),
-      archiveClose(b, 'Thirty minutes on a problem like yours.', 'Request a discovery call', pageLink('contact'))
+      archiveList(b, 'Case studies on this page', row, { base: { layout: 'stack', gap: tok('space.lg') } }),
+      archiveClose(b, 'Which of these sounds like you?', 'Request a discovery call', pageLink('contact'), 'field')
     ];
   }
 );
 
+/** One service as a tall block of the field, so the channels stand side by side and are compared line by line. */
+const channelColumn = (b: ContentBuilder) =>
+  b.el('row', 'article', { name: 'Service', ...ROW_LINK, styles: { base: { layout: 'stack', justify: 'space-between', gap: tok('space.2xl'), minWidth: '0', minHeight: '34rem', paddingBlock: tok('space.xl'), paddingInline: tok('space.lg'), background: tok('color.field'), color: tok('color.on-field') }, phone: { minHeight: '0', gap: tok('space.lg'), paddingInline: tok('container.gutter') } } }, [
+    b.el('row-heading', 'div', { name: 'Title', styles: { base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0' } } }, [
+      b.text('row-channel', 'p', { $item: 'field.channel' }, { name: 'Channel', when: { $item: 'field.channel' }, styles: { textStyle: tok('text.eyebrow') } }),
+      rowTitle(b, 'row-title', 'h2', 'text.subhead')
+    ]),
+    b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0' } } }, [
+      b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.lead') } }),
+      b.text('row-audience', 'p', { $item: 'field.audience' }, { name: 'Who it is for', when: { $item: 'field.audience' }, styles: { textStyle: tok('text.small'), paddingBlockStart: tok('space.sm'), borderBlockStart: tok('border.strong'), customCss: 'border-color: currentcolor' } }),
+      rowCue(b, 'row-link', 'Read about the service', 'inherit')
+    ])
+  ]);
+
+/** One industry: its picture over a block that names it and then says the situation its businesses are usually in. */
+const situation = (b: ContentBuilder) =>
+  b.el('row', 'article', { name: 'Industry', ...ROW_LINK, styles: { base: { layout: 'stack', minWidth: '0' }, tablet: { layout: 'grid', gridTemplate: '1fr 1fr' }, phone: { layout: 'stack' } } }, [
+    b.el('row-picture', 'div', { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { minWidth: '0' } } }, [
+      b.image('row-image', { $item: 'featuredImage' }, { name: 'Picture', styles: { base: { width: 'fill', aspectRatio: '1 / 1', objectFit: 'cover' }, phone: { aspectRatio: '3 / 2' } } })
+    ]),
+    b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.md'), flexGrow: 1, minWidth: '0', paddingBlock: tok('space.xl'), paddingInline: tok('space.lg'), background: tok('color.inverse'), color: tok('color.on-inverse') }, phone: { paddingInline: tok('container.gutter') } } }, [
+      rowTitle(b, 'row-title', 'h2', 'text.subhead'),
+      b.text('row-problem', 'p', { $item: 'excerpt' }, { name: 'The situation', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.lead'), flexGrow: 1 } }),
+      rowCue(b, 'row-link', 'Where we would start', 'inherit')
+    ])
+  ]);
+
 /**
- * The services index: a stepped lead, then ruled rows with no pictures. Each service's name at h2 size at the start,
- * its summary, channel and who it is for stepped to the right half, and a cue; the whole row one link to the service.
+ * The services index: a stepped lead, then the services as tall blocks of the field side by side across the page, each
+ * its channel and name at the head and its summary, who it is for and a cue at the foot; the block is one link.
  */
 const SERVICES_INDEX_LAYOUT = collectionLayout(
   {
     id: 'digital-marketing-services',
     name: 'Good Measure: services index',
-    description: 'The index of services: a stepped lead, then ruled rows of each service’s name beside its summary, channel and who it is for, the whole row one link to the service.',
+    description: 'The index of services: a stepped lead, then the services as tall solid blocks side by side, each with its channel, name, summary and who it is for; the block is one link to the service.',
     tags: ['services', 'index', 'agency', 'marketing'],
     target: 'archive',
     kind: 'structured'
   },
   (b) => [
-    archiveLead(b, 'Four disciplines, planned together and reported in the same plain words.'),
-    archiveList(
-      b,
-      'Services on this page',
-      indexRow(b, 'Service', { facts: [rowFact(b, 'row-fact-channel', 'Channel', 'field.channel'), rowFact(b, 'row-fact-audience', 'Who it is for', 'field.audience')], cue: 'Read about the service' })
-    ),
-    archiveClose(b, 'Not sure which discipline comes first?', 'Request a discovery call', pageLink('contact'))
+    archiveLead(b, 'Four disciplines, planned together and added up on the same page.'),
+    archiveList(b, 'Services on this page', channelColumn(b), { base: { layout: 'grid', gridTemplate: 'repeat(auto-fit, minmax(15rem, 1fr))', gap: tok('space.2xs') }, tablet: { gridTemplate: '1fr 1fr' }, phone: { gridTemplate: '1fr' } }, true),
+    archiveClose(b, 'Start with the channel that leaks most.', 'Request a discovery call', pageLink('contact'), 'corner')
   ]
 );
 
 /**
- * The industries index: a stepped lead, then ruled rows with no pictures. Each sector's name at h2 size at the start,
- * its summary and the problem it usually has stepped to the right half, and a cue; the whole row one link to the sector.
+ * The industries index: a stepped lead, then one block per sector across the page, its picture over its name and the
+ * situation its businesses are usually in; the block is one link to the sector.
  */
 const SECTORS_INDEX_LAYOUT = collectionLayout(
   {
     id: 'digital-marketing-sectors',
     name: 'Good Measure: industries index',
-    description: 'The index of industries: a stepped lead, then ruled rows of each sector’s name beside its summary and the problem it usually has, the whole row one link to the sector.',
+    description: 'The index of industries: a stepped lead, then a block for each sector across the page, its picture over its name and usual situation; the block is one link to the sector.',
     tags: ['industries', 'sectors', 'index', 'agency', 'marketing'],
     target: 'archive',
     kind: 'structured'
   },
   (b) => [
     archiveLead(b, 'The kinds of business we work with most, the problem each usually has, and where we start.'),
-    archiveList(b, 'Industries on this page', indexRow(b, 'Industry', { facts: [rowFact(b, 'row-fact-problem', 'The usual problem', 'field.problem')], cue: 'Read about the sector' })),
-    archiveClose(b, 'Is your business not on the list?', 'Request a discovery call', pageLink('contact'))
+    archiveList(b, 'Industries on this page', situation(b), { base: { layout: 'grid', columns: 3, gap: tok('space.2xs') }, tablet: { columns: 1 }, phone: { columns: 1 } }, true),
+    archiveClose(b, 'How do your customers find you?', 'Request a discovery call', pageLink('contact'), 'field')
   ]
 );
 

@@ -3,14 +3,15 @@
  * thinking as much as its work.
  *
  * Route plan
- *   /                   Home (page): graphic statement, three selected projects, positioning, three services,
- *                       the four-stage process (dark band), what a finished identity contains, the two people, invitation
- *   /studio/            Studio (page): who the studio is, four working principles, the two people in full, invitation
- *   /work/              Work: the `projects` collection's archive (featured first, then a grid; filterable by discipline)
+ *   /                   Home (page): graphic statement, three selected projects, positioning (dark band), three
+ *                       services, the four-stage process beside its picture, invitation
+ *   /studio/            Studio (page): the two people, what leaves with the client (dark band), four house rules
+ *                       down a stair, invitation
+ *   /work/              Work: the `projects` collection's archive (a spread for each; filterable by discipline)
  *   /work/<slug>/       a case study (entry layout `branding-agency-case`)
- *   /services/          Services: the `services` collection's archive (a numbered, ruled index)
+ *   /services/          Services: the `services` collection's archive (a spread around a tall picture for each)
  *   /services/<slug>/   a service (entry layout `branding-agency-service`)
- *   /start/             Start a project (page): the brief form, an email fallback and what happens next. Not in the
+ *   /start/             Start a project (page): the brief form on the field, three questions that help write it, answers. Not in the
  *                       menus: the header's action and the footer's contact list lead to it.
  *
  * Menu order (pages, then collections marked inMenu): Home, Studio, Work, Services. Header action: "Start a project".
@@ -25,8 +26,6 @@ import { tok } from '@catalogue/dsl';
 
 /** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
 const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.subhead') } } };
-/** The same for a section with a lead: the lead drops to body size, so the head still leads it. */
-const SECONDARY_SECTION = { ...SECONDARY_HEAD, lead: { base: { textStyle: tok('text.body') } } };
 
 const PROJECTS = '@collection:projects';
 const SERVICES = '@collection:services';
@@ -68,8 +67,8 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
         // 1. The graphic statement.
         b.place('hero.split', {
           eyebrow: 'Brand strategy and identity',
-          heading: 'We make small organisations look like what they are.',
-          lead: 'We work out what you stand for, then draw the mark, the voice and the system that say it, in that order.',
+          heading: 'Brands that look like who they are.',
+          lead: 'First the argument about what you stand for. Then the mark, the voice and the system that win it.',
           primaryLabel: 'Start a project',
           primaryLink: pageLink('start'),
           secondaryLabel: 'See the work',
@@ -127,52 +126,23 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'text', opening: 'inset' } }
         ),
-        // 5. The process, on the muted ground (the page's one solid field is its call to action).
+        // 5. The process, each round shown by the work it makes.
         b.place(
-          'content.steps',
+          'content.steps-media',
           {
             eyebrow: 'How a project runs',
-            heading: 'Four stages, each ending in something you can hold.',
-            lead: 'You see the working at every stage, with the reasoning attached. Nothing is drawn until the thinking is agreed.',
+            heading: 'Four rounds, from argument to artwork',
+            lead: 'Nothing is drawn until the thinking is agreed.',
             steps: [
-              { icon: 'message-square', title: 'Listen', description: 'Interviews, a look at what exists and a day with your team. We write down what we heard and ask you to correct it.' },
-              { icon: 'target', title: 'Position', description: 'One page that says who you are for, what you offer and how you sound. It is agreed before a single mark is drawn.' },
-              { icon: 'pen-tool', title: 'Design', description: 'Marks, type, colour and a first set of applications, shown on real things: a door, a bag, a leaflet, a screen.' },
-              { icon: 'package', title: 'Hand over', description: 'Guidelines short enough to read, files organised for the person who inherits them, and a session to get your team using them.' }
+              { title: 'Listen', description: 'Interviews, a look at what exists and a day with your team. You get back what we heard, and correct it.', image: sampleImage('fs-process') },
+              { title: 'Position', description: 'One page that says who you are for, what you offer and how you sound.', image: sampleImage('fs-orchard-cover') },
+              { title: 'Design', description: 'Marks, type and colour, drawn straight onto real things: a door, a bag, a leaflet, a screen.', image: sampleImage('fs-kettle-detail') },
+              { title: 'Hand over', description: 'Guidelines, files named for whoever inherits them, and a session to get your team using both.', image: sampleImage('fs-lowtide-detail') }
             ]
           },
-          { variant: { tone: 'muted' }, overrides: SECONDARY_SECTION }
+          { variant: { tone: 'muted' } }
         ),
-        // 6. The working shown: what a finished identity contains (a demonstration of deliverables, with no claims).
-        b.place(
-          'content.media',
-          {
-            eyebrow: 'What you receive',
-            heading: 'The working shown, not only the result.',
-            body: [
-              'You see sketches, colour chips and tracing-paper studies as the identity takes shape, with the reasoning written beside them. At the end you get the files and a short document. A finished identity usually holds these.'
-            ],
-            points: [
-              { text: 'A positioning page: who you are for, what you offer, how you sound' },
-              { text: 'A mark and a wordmark, with the rules for using them' },
-              { text: 'Type and colour, checked for print and for contrast on screen' },
-              { text: 'Applications drawn on real things: signs, packaging, print, screens' },
-              { text: 'Guidelines short enough to be read, and files named for whoever inherits them' }
-            ],
-            image: sampleImage('fs-process'),
-            actionLabel: '',
-            linkLabel: ''
-          },
-          { variant: { layout: 'media-end' }, overrides: { ...SECONDARY_HEAD, body: { base: { textStyle: tok('text.body') } } } }
-        ),
-        // 7. The two people.
-        b.place('team.grid', {
-          eyebrow: 'The studio',
-          heading: 'The two people you will work with',
-          lead: 'No account managers between you and the work. Maya and Tomas are in the first conversation and the last.',
-          people: people(false)
-        }, { overrides: SECONDARY_SECTION }),
-        // 8. The invitation: the page's one violet field.
+        // 6. The invitation: the page's one violet field.
         b.place('cta.banner', {
           eyebrow: 'Start a project',
           heading: 'Tell us what you are making and what is in the way.',
@@ -187,46 +157,52 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
       kitPage({ key: 'studio', title: 'Studio', route: '/studio/', description: 'The people, the principles and the way of working behind {siteName}.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Studio',
-          heading: 'A small studio that argues with the brief first.',
-          lead: 'We would rather spend a week on the right question than a month on the wrong answer. That is most of what we do differently.'
+          heading: 'We argue with the brief first.',
+          lead: 'A week on the right question beats a month on the wrong answer. Maya and Tomas will have both conversations with you.',
+          image: sampleImage('fs-process')
         }, { variant: { tone: 'brand' } }),
+        b.place('team.grid', {
+          eyebrow: 'The people',
+          heading: 'One asks. One draws.',
+          lead: 'Tomas writes the positioning; Maya draws what it describes. Both are in every project, from the first conversation to the files you hand to a printer.',
+          people: people(true)
+        }),
         b.place(
           'content.media',
           {
-            eyebrow: 'Who we are',
-            heading: 'Two people, one desk, no hand-offs.',
+            eyebrow: 'What you receive',
+            heading: 'What leaves the studio with you',
             body: [
-              '{siteName} is a brand strategy and identity studio of two. Tomas asks the questions and writes the positioning; Maya draws what the answers describe. Between them they take a project from the first conversation to the files you hand to a printer.',
-              'We keep the studio small on purpose. The people in the first meeting are the people making the work, and nothing you tell us is passed through anyone else.'
+              'A finished identity is a working kit, and this is what is usually in it.'
             ],
-            points: [{ text: 'The same two people from first call to final files' }, { text: 'Sketches and options shown at every stage, with the reasoning' }, { text: 'Files organised for whoever inherits them' }],
-            image: sampleImage('fs-orchard-cover'),
+            points: [
+              { text: 'A positioning page: who you are for, what you offer, how you sound' },
+              { text: 'A mark and a wordmark, with the rules for using them' },
+              { text: 'Type and colour, checked for print and for contrast on screen' },
+              { text: 'Applications drawn on real things: signs, packaging, print, screens' },
+              { text: 'Guidelines short enough to be read, and files named for whoever inherits them' }
+            ],
+            image: sampleImage('fs-marrow-detail'),
             actionLabel: '',
             linkLabel: ''
           },
-          { variant: { layout: 'default' } }
+          { variant: { layout: 'default', tone: 'inverse' }, overrides: { ...SECONDARY_HEAD, body: { base: { textStyle: tok('text.body') } } } }
         ),
         b.place(
           'features.grid',
           {
             eyebrow: 'How we work',
-            heading: 'Four things we hold to.',
+            heading: 'House rules',
             lead: '',
             items: [
-              { icon: 'message-square', title: 'Say it plainly', description: 'If a positioning line needs explaining, it is not finished. We write for the people you are trying to reach, not for a panel of judges.' },
+              { icon: 'message-square', title: 'Say it out loud', description: 'If a positioning line needs explaining, it is not finished. We write for the people you are trying to reach, not for a panel of judges.' },
               { icon: 'target', title: 'Use less', description: 'One typeface doing the work of three, one colour that means something, a mark that survives the photocopier.' },
               { icon: 'package', title: 'Design for the second person', description: 'Whoever inherits your files in three years should not need us to use them. The guidelines are written for them.' },
               { icon: 'eye', title: 'Show the working', description: 'You see sketches and options at every stage, with the reasoning attached, so each decision is yours and none is a surprise.' }
             ]
           },
-          { variant: { tone: 'muted' } }
+          { variant: { layout: 'stair' } }
         ),
-        b.place('team.grid', {
-          eyebrow: 'The people',
-          heading: 'Maya and Tomas.',
-          lead: 'Both are in every project. If you send a brief, one of them reads it.',
-          people: people(true)
-        }),
         b.place('cta.banner', {
           eyebrow: 'Start a project',
           heading: 'Have something that needs saying clearly?',
@@ -235,22 +211,18 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
           primaryLink: pageLink('start'),
           secondaryLabel: 'See the work',
           secondaryLink: collectionLink('projects')
-        })
+        }, { variant: { layout: 'block' } })
       ]),
 
       // Not in the menus: the header's action and the footer's contact list lead here.
       kitPage({ key: 'start', title: 'Start a project', route: '/start/', description: 'Send {siteName} a short brief: who you are, what you need and roughly when.', inMenu: false }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Start a project',
-          heading: 'Tell us what you are making.',
-          lead: 'A page is plenty. Say who you are, what you need and when you would like it done.'
-        }, { variant: { tone: 'brand' } }),
         b.place(
           'contact.form',
           {
-            eyebrow: 'The brief',
-            heading: 'Your brief',
-            lead: 'Only your name, an email address and the brief itself are needed. The rest helps us reply with something useful.',
+            eyebrow: 'Start a project',
+            heading: 'Bring us the problem, not the logo.',
+            headingLevel: 'h1',
+            lead: 'Your name, an address to reply to and the problem in your own words. Everything else is optional.',
             fields: [
               { label: 'Your name', name: 'name', type: 'text', required: true },
               { label: 'Email', name: 'email', type: 'email', required: true, hint: 'This is where we reply.' },
@@ -302,15 +274,27 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             directHeading: 'Rather write directly?',
             details: [
               { label: 'Email', value: 'hello@example.com', link: EMAIL },
-              { label: 'What happens next', value: 'Questions about the brief, or a suggested first call', link: NO_LINK }
+              { label: 'Worth including', value: 'The sentence you are tired of explaining, and a link to what you have now', link: NO_LINK }
             ],
             actionNote: 'Maya or Tomas reads every brief and replies within three working days.',
             submitLabel: 'Send the brief',
             successMessage: 'Thank you. Your brief has reached us. Maya or Tomas will read it and reply within three working days, either with questions or with a suggested first call.',
             errorMessage: 'We could not confirm that your brief arrived. Try again in a moment, or email it to us.'
           },
-          {}
+          { variant: { layout: 'panel' } }
         ),
+        b.place('content.steps', {
+          eyebrow: 'Stuck on the brief?',
+          heading: 'Three questions, one step at a time',
+          lead: 'Answer them in order and you have written it.',
+          steps: [
+            { icon: 'eye', title: 'What do people get wrong about you?', description: 'The customer who thought you were something else. The sign nobody reads. Start with the annoyance.' },
+            { icon: 'target', title: 'What should they say instead?', description: 'One sentence, in the words your best customer would use to a friend.' },
+            { icon: 'calendar', title: 'What forces the date?', description: 'An opening, a print run, a funding round. If nothing does, say that too.' }
+          ],
+          actionLabel: '',
+          actionLink: NO_LINK
+        }, { variant: { tone: 'muted' } }),
         b.place('faq.list', {
           eyebrow: 'Before you send it',
           heading: 'Questions we are usually asked.',
@@ -388,18 +372,18 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               sector: 'Food and drink',
               year: '2026',
               brief: 'A neighbourhood bakery with a loyal queue and a sign nobody could read from across the street. It wanted something as warm as the bread smelled, and something a baker could use on a Sunday without calling us.',
-              approach: 'We took the fold of the paper bag as the mark: one geometric shape that can be stamped, printed or cut from card. The palette of oat, rye and burnt crust came from the ovens, not from a mood board.',
+              approach: 'We took the fold of the paper bag as the mark: one geometric shape that can be stamped, printed or cut from card. The violet is the bilberry in Friday’s tart and the lime is the peel in its glaze: two loud colours on plain brown paper.',
               outcome: 'One shape, stamped by hand or printed on a box. The shop’s bags, cards and boxes now come from one short set of files.',
               detail: sampleImage('fs-kettle-detail'),
-              detailCaption: 'Before the work: the croissant stamp and brush-marked price card the shop had been making do with.'
+              detailCaption: 'The fold closes the bag; the croissant and the price card are stamped and brushed by whoever opens up.'
             },
             body: [
               '## What the shop had',
-              'Kettle & Fold had good bread, a queue out of the door on Saturdays and a hand-painted sign that had faded to the colour of the brick behind it. Its packaging was whatever the supplier had in stock, with a croissant stamp on top.',
+              'Kettle & Fold had good bread, a queue out of the door on Saturdays and a hand-painted sign that had faded to the colour of the brick behind it. Its packaging was whatever the supplier had in stock.',
               'Tomas spent a morning behind the counter before we wrote anything down. The staff already described the place in three words, warm, quick and a bit messy, and none of the three was visible from the pavement.',
               '## What we drew',
               'The bakers fold every bag the same way, a quick double crease that closes the top. That fold became the mark: an upright and two folded leaves, the shop’s initial, drawn to be read at the size of a thumbnail and cut from a single piece of card. It works as a stamp, a sticker, a sign and a die for the box.',
-              'The type is one sturdy grotesque in two weights. The colour comes from the things on the shelves: oat for paper, rye for ink, and a burnt-crust brown kept for the stamp so it always feels hand-applied.',
+              'The type is one sturdy grotesque in two weights. The colour comes from the counter: bilberry violet and lime on brown paper, with crust brown for the mark. The croissant stamp is cut by hand, so no two bags are quite the same.',
               '## What we handed over',
               'The shop got the mark in every format a printer or a stamp-maker asks for, a one-page guide to the palette and the type, and a set of price cards and bag templates the staff can print themselves. The guide is short enough to pin up next to the till.'
             ].join('\n\n')
@@ -418,7 +402,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               sector: 'Community health',
               year: '2026',
               brief: 'A new health co-operative, owned by its members, opening in a converted shop. It needed a look that did not feel like a clinic, and signs that work for people reading in a second language or in a hurry.',
-              approach: 'Three short sessions with staff and members came before any drawing, and every one ended in the same answer: be plain. A clear name on the door, a few pictograms drawn to be understood in half a second, one calm colour.',
+              approach: 'Three short sessions with staff and members came before any drawing, and every one ended in the same answer: stop shouting. A clear name on the door, a few pictograms drawn to be understood in half a second, one calm colour.',
               process: sampleImage('fs-process'),
               processCaption: 'Sketches, colour chips and tracing paper from the pictogram stage.',
               detail: sampleImage('fs-marrow-detail'),
@@ -479,7 +463,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               sector: 'Housing',
               year: '2025',
               brief: 'A housing association with a good local reputation and an annual report nobody finished reading. It wanted its letters, door plates and newsletter to feel as though they came from one organisation.',
-              approach: 'We began with the thing every resident touches: the door number. A calm green, an embossed numeral and a plain way of explaining things then carried through to the letters, the newsletter and the annual report.',
+              approach: 'We began with the thing every resident touches: the door number. A calm green, an embossed numeral and a direct way of explaining things then carried through to the letters, the newsletter and the annual report.',
               detail: sampleImage('fs-orchard-detail'),
               detailCaption: 'Embossed door-number plates on a painted green door.'
             },
@@ -487,7 +471,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               '## Starting at the door',
               'Residents of Orchard Row meet the association in two places: the door of their home and the letters that arrive through it. Both had grown by accident. The door plates came from three different suppliers, and the letters from at least four different templates, each with its own idea of what a heading was.',
               '## One voice',
-              'Tomas rewrote a sample of letters with the housing officers who sent them. The rule was simple: say what is happening, say what happens next, say who to call. Maya drew the typography around that rule, so the structure of a letter is the same whether it is about a repair or a rent review.',
+              'Tomas rewrote a sample of letters with the housing officers who sent them. The rule was simple: say what is being done, when, and who to call. Maya drew the typography around that rule, so the structure of a letter is the same whether it is about a repair or a rent review.',
               'The door plate came last and set everything else. An embossed numeral on a green plate, in the same grotesque as the letters, so the home and the post it receives clearly belong together.',
               '## What we handed over',
               'The association has a short guidelines booklet, letter and newsletter templates its own team can edit, and a specification for the plates that any supplier can quote against. The annual report is laid out on the same grid, in the same two colours, and is considerably shorter than the one before.'

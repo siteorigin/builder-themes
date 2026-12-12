@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title and description for the top of inner pages, with an optional breadcrumb that leads back up to Home from the pages above it.",
+	"description": "The title and description at the top of an inner page, with an optional picture and breadcrumb, in six compositions: stepped, on a solid block, or with the picture down the side, across the top, above the title or under it.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -65,6 +65,12 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": null,
+			"group": "Media"
+		},
 		"showBreadcrumbs": {
 			"type": "boolean",
 			"label": "Show breadcrumb",
@@ -75,7 +81,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"image"
 	],
 	"outline": {
 		"root": {
@@ -179,6 +186,22 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Image container",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"parallax"
+			]
 		}
 	},
 	"variantAxes": {
@@ -198,6 +221,31 @@
 				},
 				"brand": {
 					"label": "Brand color"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Stepped"
+				},
+				"block": {
+					"label": "Description on a block"
+				},
+				"side": {
+					"label": "Image down the side"
+				},
+				"cover": {
+					"label": "Image across the top"
+				},
+				"above": {
+					"label": "Image above the title"
+				},
+				"split": {
+					"label": "Title beside description"
 				}
 			}
 		}

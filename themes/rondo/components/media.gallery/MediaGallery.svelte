@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Gallery: pictures on mixed shapes (or each as shot, whole) in a repeating run of wide and tall, each second one stepped down the page, with a
-	 * caption under each: a mono index, then the words as a sentence. A picture can open full size in the page's image
+	 * caption under each: an index, then the words as a sentence. A picture can open full size in the page's image
 	 * viewer (one viewer for the whole gallery, stepping from picture to picture), follow a link, or do nothing. With the Settle in image entrance,
 	 * each picture settles in the first time it scrolls into view, the ones that come into view together one after
 	 * another (a printout, a page without scripts and a visitor who asks for reduced motion simply show it). A slot with no
@@ -112,7 +112,7 @@
 		gap: var(--so-space-sm);
 		min-width: 0;
 	}
-	/* The marker: a square and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.gallery__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -124,17 +124,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.gallery__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.gallery--tone-inverse) .gallery__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.gallery__heading {
 		font-family: var(--so-text-h2-family);
@@ -162,7 +151,7 @@
 	}
 
 
-	/* A masonry-like run of mixed shapes: pictures of different widths and ratios, a mono caption under each, every
+	/* A masonry-like run of mixed shapes: pictures of different widths and ratios, a caption under each, every
 	   second one stepped down. One column on phones (the even ones set in from the edge), two on tablets, and from
 	   desktop the twelve columns of the site's grid in a repeating run of four: wide, tall, tall, wide. */
 	.gallery__grid {
@@ -204,7 +193,7 @@
 		aspect-ratio: auto;
 		height: auto;
 	}
-	/* Its place in the run as a mono index, then the caption as a sentence in the small text style, held to a readable
+	/* Its place in the run as an index, then the caption as a sentence in the small text style, held to a readable
 	   measure under a hairline that spans the picture. The numbers are the gallery's own and count whatever is added or
 	   removed. */
 	.gallery__caption {

@@ -131,6 +131,10 @@
 	.hero:where(.hero--tone-default:not(.hero--bare, .hero--layout-cover, .hero--layout-column)) {
 		background: linear-gradient(var(--hero-ground) 0 0) 0 0 / 100% calc(100% - var(--so-space-section) - 2 * var(--so-space-step, var(--so-space-2xl))) no-repeat var(--so-color-background);
 	}
+	/* With the picture down the edge or hung above, it stops where the content does: the space after it is the page's. */
+	.hero:where(.hero--tone-default:is(.hero--layout-cover, .hero--layout-column):not(.hero--bare)) {
+		background: linear-gradient(var(--hero-ground) 0 0) 0 0 / 100% calc(100% - var(--so-space-section)) no-repeat var(--so-color-background);
+	}
 	.hero:where(:dir(rtl)) {
 		--hero-bleed-start: 0 100vmax 0 0;
 		--hero-bleed-end: 0 0 0 100vmax;
@@ -170,7 +174,7 @@
 		width: 100%;
 	}
 
-	/* The marker: a square in the action colour and a mono label. A label that wraps keeps its square on its first line. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.hero__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -182,20 +186,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.hero__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((var(--so-text-eyebrow-line-height) * 1em - 0.85em) / 2);
-		background: var(--so-color-opening-accent, var(--so-color-brand));
-	}
-	:where(.hero--tone-muted) .hero__eyebrow::before {
-		background: var(--so-color-brand);
-	}
-	:where(.hero--tone-inverse, .hero--tone-brand) .hero__eyebrow::before {
-		background: var(--so-color-field-accent, var(--so-color-accent));
 	}
 
 	.hero__heading {
@@ -557,7 +547,7 @@
 		/* Cover: the field and the picture hang from the header, the picture one step longer, and the statement runs
 		   beneath. */
 		.hero:where(.hero--layout-cover:not(.hero--bare)) {
-			padding-block: 0 var(--so-space-section);
+			padding-block: 0 calc(var(--so-space-section) + var(--so-space-lg));
 		}
 		.hero__copy:where(.hero--layout-cover:not(.hero--bare) *) {
 			grid-row: 1;

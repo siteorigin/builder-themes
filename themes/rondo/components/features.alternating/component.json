@@ -476,6 +476,9 @@
 				},
 				"wide": {
 					"label": "Wide"
+				},
+				"mixed": {
+					"label": "A different shape each"
 				}
 			}
 		}

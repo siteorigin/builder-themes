@@ -3,7 +3,7 @@
 	 * Compact signup form (a block) that sends messages to an external form service: an HTTPS form endpoint (Formspree, Basin,
 	 * Getform and similar), Web3Forms or Netlify Forms. Rondo theme code component.
 	 *
-	 * Look: a heavy ink rule over a display-type heading and a one-column form of square, ink-edged fields with mono labels
+	 * Look: a heavy ink rule over a display-type heading and a one-column form of square, ink-edged fields with labels
 	 * above them, on paper; the muted and dark tones are solid fields.
 	 *
 	 * Without JavaScript it is an ordinary form post, checked by the browser. With JavaScript it checks the fields
@@ -684,17 +684,6 @@
 		display: inline-flex;
 		align-items: start;
 		gap: 0.75em;
-	}
-	.so-form__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where([class*='--tone-inverse'], [class*='--tone-brand']) .so-form__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	:where(.so-form--tone-inverse) .so-form__eyebrow {
 		color: var(--so-color-accent);

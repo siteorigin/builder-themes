@@ -101,6 +101,13 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": null,
+			"group": "Media",
+			"description": "Shown by the layout with a picture beside the field."
 		}
 	},
 	"copyFields": [
@@ -108,7 +115,8 @@
 		"heading",
 		"lead",
 		"primaryLabel",
-		"secondaryLabel"
+		"secondaryLabel",
+		"image"
 	],
 	"outline": {
 		"root": {
@@ -298,6 +306,22 @@
 				"textTransform",
 				"color"
 			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Image container",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"parallax"
+			]
 		}
 	},
 	"variantAxes": {
@@ -314,6 +338,25 @@
 				},
 				"inverse": {
 					"label": "Dark panel"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Stepped field"
+				},
+				"block": {
+					"label": "Field at the side"
+				},
+				"line": {
+					"label": "Plain line"
+				},
+				"picture": {
+					"label": "Picture beside the field"
 				}
 			}
 		}

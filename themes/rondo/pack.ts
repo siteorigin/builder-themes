@@ -12,7 +12,7 @@ export const RONDO = createPack({
   name: "Rondo",
   version: '0.1.0',
   license: "MIT-0",
-  description: "Bold and graphic: huge sans-serif headlines over a stair of solid colour that runs off the page, square corners, wide project spreads and mono-numbered ruled lists. Six looks, from bone and violet to lime, black, white and apricot. For creative businesses that sell judgement and craft: branding and marketing agencies, freelance designers, film studios and wedding planners.",
+  description: "Bold and graphic: huge headlines over a stair of solid colour that runs off the page, square corners, wide project spreads and ruled lists. Six looks, from bone and violet to lime, black, white and rose. For creative businesses that sell judgement and craft: branding and marketing agencies, freelance designers, film studios and wedding planners.",
   tokens: RONDO_TOKENS,
   contrastPairs: RONDO_CONTRAST_PAIRS,
   baseCss: RONDO_BASE_CSS,
@@ -22,8 +22,9 @@ export const RONDO = createPack({
     examples: RONDO_EXAMPLES,
     // How the site assistant should use the theme: its rhythm of tones, how pages begin and end, how long copy runs.
     guidance: [
-      'Rondo is expressive and graphic: very large headings, a stair of solid colour under them, wide asymmetric spacing, square corners and ruled lists, with small mono labels. Keep to the page ground, its ink, the one solid field and its action; the accent is a small mark, never a text colour on paper.',
-      'Begin the home page with a hero (hero.split for a picture, with its Image above the heading and Image down the side layouts for other openings; hero.centered for a type-only statement; hero.screenshot with its Edge to edge frame for one photograph or film still), inner pages with a Page introduction on the brand colour or the page ground, and end most pages with one Call to action.',
+      'Rondo is expressive and graphic: very large headings, a stair of solid colour under them, wide asymmetric spacing, square corners and ruled lists, with small sentence-case labels. Keep to the page ground, its ink, the one solid field and its action; the accent is a small mark, never a text colour on paper.',
+      'Begin the home page with a hero (hero.split for a picture, with its Image above the heading and Image down the side layouts for other openings; hero.centered for a type-only statement; hero.screenshot with its Edge to edge frame for one photograph or film still).',
+      'Begin inner pages with a Page introduction in one of its layouts (Description on a block, Image down the side, Image across the top, Image above the title, Title beside description), a different one on neighbouring pages. End most pages with one Call to action, whose layouts (Field at the side, Plain line, Picture beside the field) also vary from page to page.',
       'Use one dark (inverse) band in the middle of a long page and never two dark sections in a row; alternate default and muted tones between the others. The Call to action goes last, straight above the footer.',
       'Show services, steps and indexes as the ruled lists the theme provides (features.grid, content.steps, blog.posts in its text layout) rather than stacks of cards.',
       'Keep headings short (under eight words) because they are set very large; supporting text is one or two plain sentences. Write for the trade in specific words, never for "solutions".',

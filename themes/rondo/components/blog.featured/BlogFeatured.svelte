@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Featured entry: one project shown very large. A wide picture with its title set big on a solid violet field that
-	 * overlaps the picture's edge (to its side in Image left, over its foot in Standard), a mono meta line above the
+	 * overlaps the picture's edge (to its side in Image left, over its foot in Standard), a meta line above the
 	 * title. The Builder fills `items` with that one entry from the collection, category and tag chosen, or with the
 	 * entry `entry` pins; the component only draws it.
 	 */
@@ -114,17 +114,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.featured-post__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.featured-post--tone-inverse) .featured-post__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.featured-post__heading {
 		font-family: var(--so-text-h2-family);

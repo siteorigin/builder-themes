@@ -4,13 +4,13 @@
  * demonstration material.
  *
  * Route plan
- *   /               Home (static page): positioning and portrait, three selected projects, capabilities, a short
- *                   process, biography, availability (plain editable text), contact invitation
- *   /work/          Selected work: the `projects` collection's archive (alternating index of its projects)
+ *   /               Home (static page): positioning and one finished piece, three selected projects, three
+ *                   services, the bench and its owner, availability (plain editable text), contact invitation
+ *   /work/          Selected work: the `projects` collection's archive (titles at display size)
  *   /work/<slug>/   Project detail: the collection's entry layout `freelance-designer-case`
- *   /services/      Services (static page: three services, what each suits and delivers, questions)
+ *   /services/      Services (static page: three services, what each delivers and what moves its fee, questions)
  *   /about/         About (static page: full biography, profile facts, working style)
- *   /contact/       Contact (static page: a short enquiry form, the direct email beside it and first on a phone)
+ *   /contact/       Contact (static page: a letter: the email at title size, then a short form)
  *
  * Navigation (header and footer are filled by the Builder): the pages in order, Home, Services, About, Contact, then
  * the collections marked `inMenu`, so Selected work comes last. Home has the header's wordmark as well.
@@ -25,8 +25,6 @@ import { tok } from '@catalogue/dsl';
 
 /** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
 const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.subhead') } } };
-/** The same for a section with a lead: the lead drops to body size, so the head still leads it. */
-const SECONDARY_SECTION = { ...SECONDARY_HEAD, lead: { base: { textStyle: tok('text.body') } } };
 
 const PROJECTS = '@collection:projects';
 const EMAIL = { type: 'email', target: 'hello@example.com' } as const;
@@ -35,20 +33,6 @@ const NO_LINK = { type: 'none', target: '' } as const;
 /** One paragraph of rich text. */
 const para = (text: string) => [{ type: 'p', spans: [{ text }] }];
 
-const cell = (text: string) => [{ text }];
-/** The three services compared: what each hands over, and what its fee depends on. */
-const SERVICE_TABLE = {
-  columns: [
-    { id: 'col_service', label: 'Service' },
-    { id: 'col_receive', label: 'You receive' },
-    { id: 'col_fee', label: 'The fee depends on' }
-  ],
-  rows: [
-    ['Identity and packaging', 'Mark, colour and type system, print artwork and a short usage guide', 'How many items are packed or printed, and whether a name is needed'],
-    ['Editorial and books', 'Cover, interior template, typesetting and print-ready files', 'Page count, number of titles and how much is illustrated'],
-    ['Product and interface', 'User flows, wireframes, screen designs and handoff notes', 'Number of user journeys, and how much research comes first']
-  ].map(([service, receive, fee], i) => ({ id: `row_${i + 1}`, cells: { col_service: cell(service), col_receive: cell(receive), col_fee: cell(fee) } }))
-};
 
 export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
   {
@@ -59,9 +43,9 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
     variation: 'proof',
     siteTypes: ['portfolio', 'personal', 'business'],
     tags: ['freelance', 'graphic designer', 'designer portfolio', 'portfolio', 'identity', 'editorial design', 'packaging', 'case studies'],
-    siteDescription: '{siteName} is an independent designer working on identity, editorial and product design for small publishers, food and drink brands and community projects.',
+    siteDescription: '{siteName} is an independent designer working on identity, editorial and product design for independent publishers, food and drink brands and community projects.',
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: identity, editorial and product design for small publishers, food and drink brands and community projects.' }, (b) => [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: identity, editorial and product design for independent publishers, food and drink brands and community projects.' }, (b) => [
         // The text carries the page: the heading, the lead and both actions stay whole when the portrait is removed.
         b.place(
           'hero.split',
@@ -95,14 +79,14 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'grid' } }),
         b.place('features.grid', {
           eyebrow: 'What I do',
-          heading: 'Three kinds of work, one designer throughout',
+          heading: 'Printed, packed or tapped',
           lead: 'Pick the closest, or describe the project and I will tell you which fits.',
           items: [
             {
               icon: 'pen-tool',
               image: { assetId: null, alt: '' },
               title: 'Identity, packaging and brand systems',
-              description: 'Marks, type and colour, and the rules for using them, drawn up so a small team can keep them going without me.',
+              description: 'Marks, type and colour, and the rules for using them, drawn up so your team can keep them going without me.',
               linkLabel: 'What is included',
               link: pageLink('services')
             },
@@ -118,30 +102,17 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
               icon: 'smartphone',
               image: { assetId: null, alt: '' },
               title: 'Product and interface design',
-              description: 'Flows, wireframes and screens for small apps and sites, handed to your developer as a working design file with notes.',
+              description: 'Flows, wireframes and screens for apps and sites, handed to your developer as a working design file with notes.',
               linkLabel: 'What is included',
               link: pageLink('services')
             }
           ]
-        }, { variant: { tone: 'muted' } }),
-        b.place('content.steps', {
-          eyebrow: 'How a project runs',
-          heading: 'Four steps, and you see something at each one',
-          lead: '',
-          steps: [
-            { icon: 'message-square', title: 'Brief', description: 'A conversation and a short written brief, so we agree on the problem before anyone draws anything.' },
-            { icon: 'pencil', title: 'Sketch', description: 'Rough routes on paper or in plain boxes. You choose one to take further, or tell me to start again.' },
-            { icon: 'layers', title: 'Make', description: 'The chosen route built properly, with a review half way through and one round of changes after it.' },
-            { icon: 'package', title: 'Hand over', description: 'Final files, a short guide to using them, and a call to go through it. I stay reachable for questions afterwards.' }
-          ],
-          actionLabel: 'Read about the services',
-          actionLink: pageLink('services')
-        }, { variant: { tone: 'inverse' }, overrides: SECONDARY_SECTION }),
+        }, { variant: { layout: 'large' } }),
         b.place('content.media', {
           eyebrow: 'About',
-          heading: 'One designer, close to the work',
+          heading: 'It all gets made on this bench',
           body: [
-            'I design things that get printed, packed or tapped. I started in-house at a regional publisher, spent a few years in a small branding studio, and went independent to stay close to the work.',
+            'I design things that get printed, packed or tapped. I started in-house at a regional publisher, spent a few years in a branding studio, and went independent to stay close to the work.',
             'These days I take on a handful of projects at a time and do the design myself, with an illustrator, developer or printer brought in when a project needs one.'
           ],
           points: [],
@@ -150,14 +121,14 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           actionLink: NO_LINK,
           linkLabel: 'Read the full biography',
           link: pageLink('about')
-        }, { variant: { tone: 'muted', layout: 'default' }, overrides: { container: { base: { 'var:pictureShare': 7 } } } }),
+        }, { variant: { tone: 'default', layout: 'media-end' }, overrides: { container: { base: { 'var:pictureShare': 7 } } } }),
         // Availability is an ordinary sentence the owner rewrites when the diary changes, not a live indicator.
         b.place('content.text', {
           eyebrow: 'Availability',
-          heading: 'Timing',
+          heading: 'My diary, and yours',
           body: [
-            'Say when you need the work and roughly how big it is, and I will tell you when I can start. A short brief is enough to begin, and I reply to every enquiry within three working days.',
-            'If I cannot meet your date, I will say so plainly, and point you to someone who can.'
+            'Say when you need the work and roughly how big it is, and I will tell you when I can start. I reply to every enquiry within three working days.',
+            'If I cannot meet your date, I will tell you the same day, and point you to someone who can.'
           ]
         }, { overrides: SECONDARY_HEAD }),
         b.place(
@@ -170,64 +141,58 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             primaryLink: pageLink('contact'),
             secondaryLabel: 'Email hello@example.com',
             secondaryLink: EMAIL
-          }
-        )
+          }, { variant: { layout: 'line' } })
       ]),
 
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Identity, editorial and product design from {siteName}: what each service suits and what you receive.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Services',
-          heading: 'Three kinds of work, each with a clear shape',
-          lead: 'Pick the one closest to what you need, or tell me about the project and I will tell you which fits. I quote a fixed fee in writing before any work starts.'
-        }, { variant: { tone: 'default' } }),
-        b.place('features.grid', {
+          heading: 'Books, brands, screens',
+          lead: 'Three trades that share one bench. Each has a fixed fee, quoted after we have talked.'
+        }, { variant: { tone: 'default', layout: 'split' } }),
+        b.place('features.alternating', {
           eyebrow: '',
-          heading: 'What I offer',
+          heading: '',
           lead: '',
           items: [
             {
-              icon: 'pen-tool',
-              image: { assetId: null, alt: '' },
-              title: 'Identity, packaging and brand systems',
-              description: 'For food and drink brands, community projects and new small businesses that need to look like one thing wherever they appear: a tin, a market stall, a website.',
-              linkLabel: 'Ask about identity',
-              link: pageLink('contact')
-            },
-            {
-              icon: 'book-open',
-              image: { assetId: null, alt: '' },
-              title: 'Editorial and book design',
-              description: 'For small publishers, authors publishing their own work, and journals or zines that want a cover and an interior that belong together and still work in a series.',
+              eyebrow: 'Editorial and book design',
+              title: 'A cover and an interior that belong together',
+              text: 'For publishers, authors bringing out their own work, and journals that have to hold up as a series. You receive the cover, an interior template and print-ready files; the fee follows the page count, the number of titles and how much is illustrated.',
+              image: sampleImage('ar-saltmarsh-spread'),
+              side: 'end',
               linkLabel: 'Ask about a book',
               link: pageLink('contact')
             },
             {
-              icon: 'smartphone',
-              image: { assetId: null, alt: '' },
-              title: 'Product and interface design',
-              description: 'For community groups, small organisations and early products that need an app or site designed by someone who will talk to the people who use it.',
+              eyebrow: 'Identity and packaging',
+              title: 'The same name on a tin, a stall and a site',
+              text: 'For food and drink brands that need to look like one thing wherever they turn up. You receive the mark, colour and type, print artwork and a usage guide; the fee follows how many items are packed or printed.',
+              image: sampleImage('ar-tern-cover'),
+              side: 'start',
+              linkLabel: 'Ask about identity',
+              link: pageLink('contact')
+            },
+            {
+              eyebrow: 'Product and interface design',
+              title: 'An app drawn with the people who will use it',
+              text: 'For community groups and early products. Your developer receives flows, wireframes, finished screens and notes; the fee follows the number of journeys and how much research comes first.',
+              image: sampleImage('ar-commonground-cover'),
+              side: 'end',
               linkLabel: 'Ask about an app',
               link: pageLink('contact')
             }
           ]
-        }, { variant: { opening: 'inset' } }),
-        // What each delivers and what moves its fee, side by side.
-        b.place('data.table', {
-          eyebrow: 'Scope and fee',
-          heading: 'What you receive, and what moves the price',
-          lead: '',
-          caption: '',
-          table: SERVICE_TABLE
-        }, { variant: { tone: 'muted' } }),
+        }),
         b.place('faq.list', {
           eyebrow: 'Before you write',
           heading: 'Questions people ask first',
           lead: '',
           items: [
-            { question: 'Do you take on work outside these three areas?', answer: para('Sometimes. If it is close, such as a poster series, a menu or a small website, tell me about it and I will say honestly whether I am the right person.') },
+            { question: 'Do you take on work outside these three areas?', answer: para('Sometimes. If it is close, such as a poster series, a menu or a one-page website, tell me about it and I will say honestly whether I am the right person.') },
             { question: 'Who handles printing and development?', answer: para('Printers and developers are separate trades, and you pay them directly. I prepare files to their specifications, talk to them when needed and can suggest people I have worked with before.') },
-            { question: 'How is a project priced?', answer: para('I quote a fixed fee in writing after our first conversation, based on the scope in the table above. If the scope changes during the work, we agree the change before I carry on.') },
-            { question: 'Can you work with my existing designer or developer?', answer: para('Yes. I am used to joining small teams and sharing files and notes in whatever tools they already use.') },
+            { question: 'How is a project priced?', answer: para('I quote a fixed fee after our first conversation, based on the scope we agreed. If the scope changes during the work, we agree the change before I carry on.') },
+            { question: 'Can you work with my existing designer or developer?', answer: para('Yes. I am used to joining other people’s teams and sharing files and notes in whatever tools they already use.') },
             { question: 'What do you need from me to start?', answer: para('A short brief: what you are making, who it is for and any dates that matter. A rough budget helps too, because it tells me which options are realistic.') }
           ]
         }),
@@ -241,35 +206,21 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
             secondaryLink: NO_LINK
-          }
-        )
+          }, { variant: { layout: 'block' } })
       ]),
 
-      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: an independent designer working with small publishers, food and drink brands and community projects.' }, (b) => [
+      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: an independent designer working with independent publishers, food and drink brands and community projects.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'About',
-          heading: 'I design the things people read, hold and tap',
-          lead: 'A designer working alone, with a small circle of printers, developers and writers I trust.'
-        }, { variant: { tone: 'default' } }),
-        b.place('content.media', {
-          eyebrow: 'Biography',
-          heading: 'The designer behind {siteName}',
-          body: [
-            'I grew up above a newsagent, which probably explains why I like things that are printed, folded and handed across a counter.',
-            'I trained in-house at a regional publisher, then in a small branding studio, and went independent to stay close to the work.'
-          ],
-          points: [],
-          image: sampleImage('ar-portrait'),
-          actionLabel: '',
-          actionLink: NO_LINK,
-          linkLabel: '',
-          link: NO_LINK
-        }, { variant: { layout: 'default' }, overrides: { container: { base: { 'var:pictureShare': 7 } }, media: { base: { objectPosition: '50% 15%' } } } }),
+          heading: 'I grew up above a newsagent.',
+          lead: 'It probably explains why I like things that are printed, folded and handed across a counter.',
+          image: sampleImage('ar-portrait')
+        }, { variant: { tone: 'default', layout: 'side' }, overrides: { media: { base: { objectPosition: '50% 20%' } } } }),
         b.place('content.text', {
-          eyebrow: 'How I work',
-          heading: 'A few projects at a time',
+          eyebrow: 'Biography',
+          heading: 'Guidebooks, tide tables, then everything else',
           body: [
-            'The publisher taught me guidebooks, tide tables and proofreading. The studio taught me how to run a project from first call to final files, and how much of the job is listening.',
+            'I trained in-house at a regional publisher, where I learned guidebooks, tide tables and proofreading, then in a branding studio, which taught me how to run a project from first call to final files, and how much of the job is listening.',
             'I design everything myself instead of passing it down a chain. When a project needs an illustrator, a developer or a printer, I bring in people I have worked with before and tell you who they are.',
             'Away from the screen I walk, read slowly and collect printers’ offcuts, which end up pinned above my desk. I am happy to work in English or Portuguese.'
           ]
@@ -303,15 +254,19 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             ]
           }
         }),
-        b.place('content.text', {
-          eyebrow: 'Working style',
-          heading: 'One designer, start to finish',
-          body: [
-            '**You talk to the person doing the work.** There is no account manager between us. I write the brief back to you, so we agree what we are solving before anything is drawn.',
-            '**You see things early.** Rough sketches come before polished ones, so changing direction costs minutes, not weeks.',
-            '**You get files you can use without me.** Every project ends with the final artwork and a short guide to using it, written for whoever looks after the brand or the product next.'
-          ]
-        }),
+        b.place('content.steps', {
+          eyebrow: 'Working together',
+          heading: 'Sketch, argue, make, post',
+          lead: '',
+          steps: [
+            { icon: 'message-square', title: 'We talk', description: 'You talk to the person doing the work. I write the brief back to you, so we agree what we are solving.' },
+            { icon: 'pencil', title: 'I sketch', description: 'Rough routes, early. Changing direction costs minutes at this point, not weeks.' },
+            { icon: 'layers', title: 'I make it', description: 'One route built properly, a review half way through and a round of changes after it.' },
+            { icon: 'package', title: 'You have the files', description: 'Final artwork and a short guide for whoever looks after it next.' }
+          ],
+          actionLabel: '',
+          actionLink: NO_LINK
+        }, { variant: { layout: 'split', tone: 'inverse' } }),
         b.place(
           'cta.banner',
           {
@@ -322,22 +277,17 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
             secondaryLink: NO_LINK
-          }
-        )
+          }, { variant: { layout: 'line' } })
       ]),
 
       // Not in the menu: the header's action is the way here.
       kitPage({ key: 'contact', title: 'Contact', inMenu: false, route: '/contact/', description: 'Discuss a project with {siteName}: email directly or send a short enquiry.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Contact',
-          heading: 'Tell me about the project',
-          lead: 'A few lines are plenty: what you are making, who it is for, and roughly when you would like to start.'
-        }, { variant: { tone: 'default' } }),
         // Not connected to any form service until the owner connects one.
         b.place('contact.form', {
-          eyebrow: '',
-          heading: 'Send a short enquiry',
-          lead: 'Four fields. The timeframe is optional, and a rough idea is enough.',
+          eyebrow: 'Contact',
+          heading: 'Write me a letter.',
+          headingLevel: 'h1',
+          lead: 'Tell me what you are making, who will hold it and when it has to exist. I read everything myself, usually over the first coffee, and I write back. Alex',
           fields: [
             { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
@@ -346,7 +296,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           ],
           endpoint: '',
           accessKey: '',
-          directHeading: 'Email is quickest',
+          directHeading: 'Post it here',
           details: [
             { label: 'Email', value: 'hello@example.com', link: EMAIL },
             { label: 'Where', value: 'Working remotely, and meeting in person by arrangement', link: NO_LINK }
@@ -355,7 +305,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           submitLabel: 'Send enquiry',
           successMessage: 'Thank you. I read every enquiry myself and will reply within three working days.',
           errorMessage: 'I could not confirm that your enquiry arrived. Please try again, or email me.'
-        }, { variant: { tone: 'muted' } })
+        }, { variant: { layout: 'direct-first' }, overrides: { heading: { base: { textStyle: tok('text.display') } } } })
       ])
     ],
     collections: [
@@ -393,13 +343,13 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
         inMenu: true,
         entries: [
           {
-            title: 'Saltmarsh Press: a coastal book series',
+            title: 'Saltmarsh Press',
             slug: 'saltmarsh-press',
             terms: { categories: ['editorial'] },
             publishedAt: '2026-09-10',
             draft: false,
             authors: [{ credit: 'Alex Rowan' }],
-            excerpt: 'A cover and interior system for a small press that publishes short books about the coast, built so each new title slots in without a new brief.',
+            excerpt: 'A cover and interior system for a coastal press that publishes short books about the coast, built so each new title slots in without a new brief.',
             featuredImage: sampleRef('ar-saltmarsh-cover'),
             values: {
               client: 'Saltmarsh Press (fictional demo client)',
@@ -423,7 +373,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
-            title: 'Tern & Co.: packaging for a small tea brand',
+            title: 'Tern & Co.',
             slug: 'tern-and-co',
             terms: { categories: ['identity', 'packaging'] },
             publishedAt: '2026-05-06',
@@ -444,7 +394,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             },
             body: [
               '## The problem',
-              'Tern & Co. blends and sells tea in small batches, mostly at markets and to a handful of independent shops. The packaging had been bought off the shelf and labelled by hand. They needed something that could be reproduced cheaply in short runs, that felt like one brand across tins, pouches and inserts, and that left room for new blends without a redesign.',
+              'Tern & Co. blends and sells tea a few kilos at a time, mostly at markets and to a handful of independent shops. The packaging had been bought off the shelf and labelled by hand. They needed something that could be reproduced cheaply in short runs, that felt like one brand across tins, pouches and inserts, and that left room for new blends without a redesign.',
               '## Decisions',
               'The mark is a stylised tern drawn from a few straight cuts, so it can be debossed, stamped or printed in one colour with no loss. Each blend gets its own colour on the same pale stock, with the name set in the same place every time, so a new flavour means changing an ink and a word.',
               'I limited the print to two colours because short runs get expensive quickly, and I tested the mark at stamp size before anything else. The tissue and card inserts carry short, plain instructions for brewing rather than copy about the leaf.',
@@ -453,13 +403,13 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
-            title: 'Common Ground: an app for a community garden network',
+            title: 'Common Ground',
             slug: 'common-ground',
             terms: { categories: ['product'] },
             publishedAt: '2026-01-22',
             draft: false,
             authors: [{ credit: 'Alex Rowan' }],
-            excerpt: 'Flows, wireframes and screens for a small app that helps volunteers share watering rotas and plots, drawn so one volunteer developer could build it.',
+            excerpt: 'Flows, wireframes and screens for an app that helps volunteers share watering rotas and plots, drawn so one volunteer developer could build it.',
             featuredImage: sampleRef('ar-commonground-cover'),
             values: {
               client: 'Common Ground (fictional demo client)',
@@ -474,12 +424,12 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             },
             body: [
               '## The problem',
-              'Common Ground connects several community gardens. Rotas lived in group chats and on a laminated sheet in a shed, so plots changed hands by word of mouth and watering gaps went unnoticed until something wilted. The volunteers wanted a small app, built by one developer in spare hours, so the design had to be easy to build as well as easy to use.',
+              'Common Ground connects several community gardens. Rotas lived in group chats and on a laminated sheet in a shed, so plots changed hands by word of mouth and watering gaps went unnoticed until something wilted. The volunteers wanted an app, built by one developer in spare hours, so the design had to be easy to build as well as easy to use.',
               '## Decisions',
               'I started at the gardens, talking to the coordinators and a few members, and drew the whole thing as flows on cards and string before opening any design software. That showed that most people only did two things: check whose turn it was to water, and ask about a plot. So the app opens on the week’s rota and everything else sits one tap away.',
               'Type is large and contrast is strong, because people use it outdoors in bright light with dirty hands. I kept the component set to a handful of pieces so the developer could finish it in one go.',
               '## What was made',
-              'User-flow diagrams, wireframes, the interface design for the core screens and a small component library, plus notes written for the developer explaining the reasoning behind each screen.'
+              'User-flow diagrams, wireframes, the interface design for the core screens and a component library, plus notes written for the developer explaining the reasoning behind each screen.'
             ].join('\n\n')
           }
         ]
@@ -491,10 +441,10 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
-        tagline: 'Identity, editorial and product design for small teams with big ideas.',
+        tagline: 'Books, brands and screens, designed and finished at one desk.',
         contact: [{ label: 'Discuss a project', link: pageLink('contact') }, { label: 'hello@example.com', link: EMAIL }],
         copyright: '© {year} {siteName}.'
-      })
+      }, { variant: { tone: 'light' } })
     ]
   }
 );

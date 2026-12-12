@@ -2,7 +2,7 @@
 	/**
 	 * Pricing comparison: two to four plans compared feature by feature, as a ruled table. From tablet up the plans are
 	 * columns beside the features, each opened by a heavy rule with its name and price in display type and its period in
-	 * the marker face; the recommended one is the page's solid field, ink from its name down to its button. On a phone
+	 * the label face; the recommended one is the page's solid field, ink from its name down to its button. On a phone
 	 * each feature stacks its plans' values under it, each labelled with its plan, and only the recommended plan keeps
 	 * its field and flag.
 	 */
@@ -166,17 +166,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.compare__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.compare--tone-inverse) .compare__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.compare__heading {
 		max-width: 14em;

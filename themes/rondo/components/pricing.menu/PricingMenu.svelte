@@ -2,7 +2,7 @@
 	/**
 	 * Price list: items grouped under their category, each category opened by a heavy rule with its name in display type
 	 * in a rail at the start and its items beside it as ruled rows: the name and price in display type, a short
-	 * description and mono badges (GF, Vegan, 45 min) beneath. Or two columns that read down the first, then the second.
+	 * description and badges (GF, Vegan, 45 min) beneath. Or two columns that read down the first, then the second.
 	 */
 	import { has } from '../runtime/util.js';
 
@@ -145,17 +145,6 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
 	}
-	.menu__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.menu--tone-inverse) .menu__eyebrow::before {
-		background: var(--so-color-accent);
-	}
 	.menu__heading {
 		max-width: 14em;
 		font-family: var(--so-text-h2-family);
@@ -270,7 +259,7 @@
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
-	/* Badges in the marker face: small square labels. */
+	/* Badges in the label face: small square labels. */
 	.menu__badges {
 		display: flex;
 		flex-wrap: wrap;

@@ -975,20 +975,26 @@
 	.so-header__menu {
 		display: none;
 		flex: none;
+		align-self: stretch;
+		margin-block: calc(-1 * var(--so-space-sm));
+		margin-inline-end: calc(-1 * var(--so-container-gutter));
 	}
-	/* A square button with a strong edge: the theme's one marker for a control that opens something. */
+	/* A solid block in the header's end corner, in the action's colours, as the action is on a wider screen. */
 	.so-header__toggle {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 44px;
-		height: 44px;
-		border: 2px solid currentColor;
+		width: 72px;
+		min-height: 72px;
+		height: 100%;
+		border: 0;
 		border-radius: 0;
-		color: inherit;
+		background: var(--so-surface-action, var(--so-color-brand));
+		color: var(--so-surface-action-text, var(--so-color-on-brand));
 	}
-	:where(.so-header__menu[open]) .so-header__toggle {
-		background: color-mix(in srgb, currentColor 6%, transparent);
+	.so-header__toggle:where(:focus-visible) {
+		outline-offset: -6px;
+		outline-color: currentColor;
 	}
 	.so-header__toggle-icon {
 		width: 24px;
@@ -1047,8 +1053,7 @@
 		}
 	}
 	/* Each link is DM Sans at 600, muted at rest and the header's ink under the pointer (with an underline there, where the
-	   click lands). The current page, or the section holding it, is set in the ink and carries a small solid square of
-	   the mark colour under its first letter: a mark, never a control, so it has no edge of its own. */
+	   click lands). The current page, or the section holding it, is set in the ink over a heavy bar on the header's foot. */
 	.so-header__link {
 		position: relative;
 		display: flex;
@@ -1066,7 +1071,7 @@
 		letter-spacing: var(--so-text-button-tracking);
 		text-decoration: none;
 	}
-	/* The current page, or the section holding it, is set in the ink, with the square. */
+	/* The current page, or the section holding it, is set in the ink, with the bar. */
 	.so-header__link:where([aria-current='page']),
 	:where(.so-header__group--current) > .so-header__link {
 		color: inherit;
@@ -1075,11 +1080,10 @@
 	:where(.so-header__group--current) > .so-header__link::after {
 		content: '';
 		position: absolute;
-		inset-block-end: var(--so-space-2xs);
-		inset-inline-start: var(--so-header-link-x);
-		width: var(--so-space-xs);
-		height: var(--so-space-xs);
-		/* The theme's marker rule: violet on the paper bar, the lime mark on an ink bar, where violet would sink. */
+		/* A heavy bar on the header's foot, as wide as the words. */
+		inset-block-end: 0;
+		inset-inline: var(--so-header-link-x);
+		height: 4px;
 		background: var(--so-color-brand);
 	}
 	:where(.so-header--surface-inverse) .so-header__link:where([aria-current='page'])::after,
@@ -1237,6 +1241,52 @@
 		padding-block: max(0px, calc(0.55em - var(--so-btn-edge-give, 0px)));
 		padding-inline: max(0px, calc(1.15em - var(--so-btn-edge-give, 0px)));
 		font-size: var(--so-text-button-size);
+	}
+	/* The row: the brand at the start edge, the links from the half-way line every Rondo opening shares, and the action a
+	   solid block the header's whole height in the page's top corner. */
+	@media (min-width: 768px) {
+		.so-header:where(:not(.so-header--compact)) {
+			overflow-x: clip;
+		}
+		.so-header__inner:where(:not(.so-header--compact) > *) {
+			min-height: 80px;
+			padding-block: 0;
+		}
+		.so-header__brand:where(:not(.so-header--compact) *) {
+			margin-block: var(--so-space-sm);
+		}
+		:where(.so-header__item) > .so-header__link:where(:not(.so-header--compact .so-header__sub *, .so-header__sub *)) {
+			align-self: stretch;
+		}
+		.so-header__cta:where(:not(.so-header--compact) *) {
+			position: relative;
+			align-self: stretch;
+			align-items: center;
+			margin-inline-end: calc(-1 * var(--so-container-gutter));
+			padding-inline: var(--so-space-lg);
+			border-radius: 0;
+		}
+		.so-header__cta:where(:not(.so-header--compact) *):where(:focus-visible) {
+			outline-offset: -6px;
+		}
+		/* On a screen wider than the page's content the block carries on to the edge. */
+		.so-header__cta:where(.so-btn--primary):where(:not(.so-header--compact) *)::after {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(100% - 1px);
+			width: 100vmax;
+			background: inherit;
+		}
+	}
+	@media (min-width: 1024px) {
+		.so-header__nav:where(:not(.so-header--compact, .so-header--measure) *) {
+			min-width: calc(50% + var(--so-space-sm));
+			justify-content: space-between;
+		}
+		.so-header__cta:where(:not(.so-header--compact) *) {
+			padding-inline: var(--so-space-xl);
+		}
 	}
 	/* Under a finger (a tablet, a touch laptop) every control in the bar clears 44 px. */
 	@media (pointer: coarse) {

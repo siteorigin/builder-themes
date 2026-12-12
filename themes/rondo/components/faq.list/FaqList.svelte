@@ -104,17 +104,6 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
 	}
-	.faq__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.faq--tone-inverse) .faq__eyebrow::before {
-		background: var(--so-color-accent);
-	}
 	.faq__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
@@ -177,8 +166,7 @@
 		padding-block-start: max(0px, calc((2.5rem - 1lh) / 2));
 	}
 
-	/* The marker: a square box with a plus drawn in it, which loses its upright bar as the row opens (a minus), and
-	   fills violet while open. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.faq__mark {
 		position: relative;
 		flex: none;
@@ -269,7 +257,7 @@
 	}
 
 	@media (min-width: 768px) {
-		/* From tablet each question is numbered in the marker face. The numbers are the list's own. */
+		/* From tablet each question is numbered in the label face. The numbers are the list's own. */
 		.faq__summary::before {
 			counter-increment: faq;
 			content: counter(faq, decimal-leading-zero);

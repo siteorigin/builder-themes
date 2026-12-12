@@ -2,7 +2,7 @@
 	/**
 	 * Content with picture: a stepped split. The picture takes its share of the site grid,
 	 * laid on an offset solid field and stepped down from the copy's first line, with the copy and its actions beside it. The
-	 * points are ruled rows, each counted in mono and ended with a tick, and the actions close the section. On a phone and a
+	 * points are ruled rows, each counted in the label face and ended with a tick, and the actions close the section. On a phone and a
 	 * tablet everything stacks in reading order: the copy, the picture it talks about, the points, the actions. From desktop
 	 * up the picture sits beside the copy (first unless the layout puts it last), and the points run across the whole width
 	 * under both, in two columns, so a long list never leaves the picture standing over empty paper, with the actions
@@ -122,7 +122,7 @@
 		align-items: start;
 		min-width: 0;
 	}
-	/* The marker: a square in the brand colour and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.media__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -135,17 +135,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.media__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.media--tone-inverse) .media__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.media__heading {
 		max-width: 12em;
@@ -175,7 +164,7 @@
 	}
 
 	/* The points are ruled rows: a heavy rule opens the list, a hairline closes each row, each row led by its own count
-	   in mono and ended by its tick. */
+	   in the label face and ended by its tick. */
 	.media__points {
 		display: flex;
 		flex-direction: column;

@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Pricing: ruled columns, one per plan, each opened by a heavy rule: a mono index, the name in display type, the
-	 * price large with its prefix and period small in the marker face and any note on what moves it on its own line in
+	 * Pricing: ruled columns, one per plan, each opened by a heavy rule: an index, the name in display type, the
+	 * price large with its prefix and period small in the label face and any note on what moves it on its own line in
 	 * small sentence-case text, a ruled check list and a button. The plan
 	 * with a badge is the recommended one: it alone stands on a solid ink field with a lime badge. No cards, no
 	 * shadows. From desktop the columns share their rows, so prices, lists and buttons line up across them.
@@ -126,17 +126,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.pricing__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.pricing--tone-inverse) .pricing__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.pricing__heading {
 		max-width: 14em;
@@ -278,7 +267,7 @@
 		opacity: 0.78;
 	}
 
-	/* The amount in display type; the words around it (from, per project, plus GST) small in the marker face on its
+	/* The amount in display type; the words around it (from, per project, plus GST) small in the label face on its
 	   baseline. */
 	.pricing__price-row {
 		display: flex;
@@ -297,7 +286,7 @@
 		overflow-wrap: break-word;
 	}
 	/* A note on the price (what moves it, what it includes) is a sentence: on its own line under the amount, in the
-	   small text style rather than the tracked marker face, so it reads while plans are compared. */
+	   small text style rather than the label face, so it reads while plans are compared. */
 	.pricing__price-note {
 		flex-basis: 100%;
 		min-width: 0;

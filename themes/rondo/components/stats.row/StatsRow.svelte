@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Stats: display-size figures under one heavy rule, set apart by space (hairlines between them only where they stack on a
-	 * phone), each with its label a small mono line beneath and a line of context under that, and a note set as a mono footnote. A figure with no value and no label is left out,
+	 * phone), each with its label a small line beneath and a line of context under that, and a note set as a footnote. A figure with no value and no label is left out,
 	 * and one with only a label or only a value keeps just that. The figures sit four across, three across, or two across beside the
 	 * heading.
 	 */
@@ -104,7 +104,7 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
-	/* The marker: a square in the brand colour and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.stats__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -116,17 +116,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.stats__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.stats--tone-inverse) .stats__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.stats__heading {
 		max-width: 16em;
@@ -183,7 +172,7 @@
 	.stats__figure:where(:not(:last-child)) {
 		border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 	}
-	/* The label is a small mono line under the figure; it stays first in the source, as the term it describes. */
+	/* The label is a small line under the figure; it stays first in the source, as the term it describes. */
 	.stats__label {
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-eyebrow-family);
@@ -259,7 +248,7 @@
 		opacity: 0.78;
 	}
 
-	/* The note is a mono footnote under the figures. */
+	/* The note is a footnote under the figures. */
 	.stats__note {
 		max-width: 52em;
 		font-family: var(--so-text-eyebrow-family);

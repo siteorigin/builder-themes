@@ -2,7 +2,7 @@
 	"componentId": "logos.strip",
 	"contractVersion": 1,
 	"name": "Logo strip",
-	"description": "A ruled, numbered index of client, partner or stockist names in the marker face (or their logos in one grey at one optical size) under a short label, optionally a slow ticker. Logos without an image show the name.",
+	"description": "A ruled, numbered index of client, partner or stockist names in the label face (or their logos in one grey at one optical size) under a short label, optionally a slow ticker. Logos without an image show the name.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
