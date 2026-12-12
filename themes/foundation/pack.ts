@@ -10,7 +10,7 @@ import { FOUNDATION_CONTENT } from './content';
 export const FOUNDATION = createPack({
   id: 'foundation',
   name: 'Foundation',
-  version: '0.2.0',
+  version: '0.3.0',
   license: 'MIT-0',
   description:
     'Calm, restrained design on warm paper and near-black ink: Fraunces serif headings over Inter body text, hairline rules, generous whitespace, a deep green brand colour and a sparing amber accent. Suits interior designers, architects and other small service businesses, design studio portfolios and blogs.',
