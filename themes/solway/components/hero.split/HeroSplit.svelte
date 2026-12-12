@@ -13,7 +13,7 @@
 	 *
 	 * The facts are set one of six ways. On the visit card: a sheet of paper that also holds the actions and crosses the
 	 * picture's edge. A ruled line above the actions. A ruled list, one to a row. Heavy lines of type. A quiet caption under
-	 * the picture. Plain lines, each with its icon, which step along the edge of a curved picture. Facts left empty vanish; with none, the actions sit under the lead.
+	 * the picture. Plain lines, each with its icon. Facts left empty vanish; with none, the actions sit under the lead.
 	 * An action waits for both its words and its link, and a hero with nothing to show is left out of the page; the editor's
 	 * Edit (so_editing) keeps it, to be filled.
 	 */
@@ -972,7 +972,7 @@
 			object-position: 50% 62%;
 		}
 
-		/* Curve: the picture leads from the page's edge, and its inner edge is one large arc; the facts step along it. */
+		/* Curve: the picture leads from the page's edge, and its inner edge is one large arc. */
 		.hero:where(.hero--layout-curve:not(.hero--bare)) {
 			padding-block-end: 0;
 		}
@@ -1009,15 +1009,6 @@
 		}
 		.hero__heading:where(.hero--layout-curve:not(.hero--bare) .hero__heading) {
 			font-size: min(var(--so-text-display-size), 5cqw);
-		}
-		.hero__facts:where(.hero--layout-curve.hero--facts-plain:not(.hero--bare) .hero__facts) {
-			--hero-steps: var(--so-space-xl);
-		}
-		.hero__fact:where(.hero--layout-curve.hero--facts-plain:not(.hero--bare) .hero__fact:nth-child(2)) {
-			margin-inline-start: calc(-1 * var(--hero-steps));
-		}
-		.hero__fact:where(.hero--layout-curve.hero--facts-plain:not(.hero--bare) .hero__fact:nth-child(n + 3)) {
-			margin-inline-start: calc(-2.4 * var(--hero-steps));
 		}
 		:where(.hero--layout-curve) :global(.hero__media) {
 			object-position: 24% 40%;

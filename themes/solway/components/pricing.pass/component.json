@@ -1,0 +1,401 @@
+{
+	"componentId": "pricing.pass",
+	"contractVersion": 1,
+	"name": "A pass, drawn class by class",
+	"description": "A pass or package drawn as what it buys: one mark for each class or session, with a class that uses more than one drawn as a longer mark. A visitor picks how many of the second kind they would take and sees what is left. Use for class passes, session blocks and credits, with the price beside it.",
+	"category": "pricing",
+	"tags": [
+		"pass",
+		"package",
+		"credits",
+		"sessions",
+		"classes",
+		"price",
+		"punch card"
+	],
+	"icon": "ticket",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What ten classes buy",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Say how the pass is used, in a sentence.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"total": {
+			"type": "number",
+			"label": "Classes on the pass",
+			"default": 10,
+			"min": 1,
+			"max": 20,
+			"step": 1,
+			"description": "How many marks are drawn."
+		},
+		"firstOne": {
+			"type": "string",
+			"label": "One class is called",
+			"default": "class",
+			"sampleDefault": true
+		},
+		"firstMany": {
+			"type": "string",
+			"label": "More than one",
+			"default": "classes",
+			"sampleDefault": true
+		},
+		"secondOne": {
+			"type": "string",
+			"label": "One of the second kind is called",
+			"default": "",
+			"description": "A class that uses more than one of the pass, such as a reformer class. Leave both empty if every class counts the same."
+		},
+		"secondMany": {
+			"type": "string",
+			"label": "More than one of the second kind",
+			"default": ""
+		},
+		"secondCost": {
+			"type": "number",
+			"label": "How many the second kind uses",
+			"default": 2,
+			"min": 1,
+			"max": 5,
+			"step": 1,
+			"description": "How much of the pass one of them takes."
+		},
+		"secondCount": {
+			"type": "number",
+			"label": "Second kind, to start with",
+			"default": 2,
+			"min": 0,
+			"max": 10,
+			"step": 1,
+			"description": "How many the drawing shows before a visitor picks."
+		},
+		"question": {
+			"type": "string",
+			"label": "Question over the numbers",
+			"default": "How many of each?",
+			"sampleDefault": true
+		},
+		"price": {
+			"type": "string",
+			"label": "Price",
+			"default": "£110",
+			"sampleDefault": true
+		},
+		"terms": {
+			"type": "string",
+			"label": "What the price is for",
+			"default": "for ten classes",
+			"sampleDefault": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action",
+			"default": ""
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"firstOne",
+		"firstMany",
+		"secondOne",
+		"secondMany",
+		"question",
+		"price",
+		"terms",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "foot",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "buy",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "price",
+									"tag": "span",
+									"text": {
+										"$prop": "price"
+									},
+									"when": {
+										"$prop": "price"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "terms",
+									"tag": "span",
+									"text": {
+										"$prop": "terms"
+									},
+									"when": {
+										"$prop": "terms"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"marks": {
+			"nodeId": "marks",
+			"label": "Marks",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"tally": {
+			"nodeId": "tally",
+			"label": "What it comes to",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "Choice and price",
+			"styleControls": [
+				"rowGap",
+				"columnGap"
+			]
+		},
+		"buy": {
+			"nodeId": "buy",
+			"label": "Price and action",
+			"styleControls": [
+				"rowGap",
+				"columnGap"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"terms": {
+			"nodeId": "terms",
+			"label": "What the price is for",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "opening",
+			"options": {
+				"opening": {
+					"label": "Opening ground"
+				},
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Six physiotherapy sessions, a long one using two",
+			"props": {
+				"heading": "Six sessions, long or short",
+				"lead": "A long session uses two.",
+				"total": 6,
+				"firstOne": "session",
+				"firstMany": "sessions",
+				"secondOne": "long session",
+				"secondMany": "long sessions",
+				"secondCost": 2,
+				"secondCount": 1,
+				"question": "How many long ones?",
+				"price": "£270",
+				"terms": "for six sessions"
+			}
+		}
+	],
+	"fullListingOnly": true
+}

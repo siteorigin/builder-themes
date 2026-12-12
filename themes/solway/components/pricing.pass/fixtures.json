@@ -1,0 +1,179 @@
+{
+	"two-kinds": {
+		"props": {
+			"heading": "Ten classes, your own mix",
+			"lead": "A mat class uses one. A reformer class uses two.",
+			"firstOne": "mat class",
+			"firstMany": "mat classes",
+			"secondOne": "reformer class",
+			"secondMany": "reformer classes",
+			"question": "How many on the reformer?",
+			"actionLabel": "Ask about the pass",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"all-second": {
+		"props": {
+			"heading": "Ten classes, your own mix",
+			"lead": "A mat class uses one. A reformer class uses two.",
+			"firstOne": "mat class",
+			"firstMany": "mat classes",
+			"secondOne": "reformer class",
+			"secondMany": "reformer classes",
+			"question": "How many on the reformer?",
+			"actionLabel": "Ask about the pass",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondCount": 5
+		}
+	},
+	"one-second": {
+		"props": {
+			"heading": "Ten classes, your own mix",
+			"lead": "A mat class uses one. A reformer class uses two.",
+			"firstOne": "mat class",
+			"firstMany": "mat classes",
+			"secondOne": "reformer class",
+			"secondMany": "reformer classes",
+			"question": "How many on the reformer?",
+			"actionLabel": "Ask about the pass",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondCount": 1
+		}
+	},
+	"twenty": {
+		"props": {
+			"heading": "Ten classes, your own mix",
+			"lead": "A mat class uses one. A reformer class uses two.",
+			"firstOne": "mat class",
+			"firstMany": "mat classes",
+			"secondOne": "reformer class",
+			"secondMany": "reformer classes",
+			"question": "How many on the reformer?",
+			"actionLabel": "Ask about the pass",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"total": 20,
+			"secondCount": 3,
+			"terms": "for twenty classes, to use within a year of the day you buy them"
+		}
+	},
+	"six-cost-three": {
+		"props": {
+			"heading": "Ten classes, your own mix",
+			"lead": "A mat class uses one. A reformer class uses two.",
+			"firstOne": "mat class",
+			"firstMany": "mat classes",
+			"secondOne": "reformer class",
+			"secondMany": "reformer classes",
+			"question": "How many on the reformer?",
+			"actionLabel": "Ask about the pass",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"total": 6,
+			"secondCost": 3,
+			"secondCount": 1
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A mat class uses one. A reformer class uses two.",
+			"firstOne": "mat class",
+			"firstMany": "sessions in the large studio",
+			"secondOne": "reformer class",
+			"secondMany": "sessions with a teacher on your own",
+			"question": "How many on the reformer?",
+			"actionLabel": "Ask about the pass",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"price": "",
+			"terms": "",
+			"question": ""
+		}
+	},
+	"two-kinds-inverse": {
+		"props": {
+			"heading": "Ten classes, your own mix",
+			"lead": "A mat class uses one. A reformer class uses two.",
+			"firstOne": "mat class",
+			"firstMany": "mat classes",
+			"secondOne": "reformer class",
+			"secondMany": "reformer classes",
+			"question": "How many on the reformer?",
+			"actionLabel": "Ask about the pass",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"every-spacing": {
+		"props": {
+			"heading": "Ten classes, your own mix",
+			"lead": "A mat class uses one. A reformer class uses two.",
+			"firstOne": "mat class",
+			"firstMany": "mat classes",
+			"secondOne": "reformer class",
+			"secondMany": "reformer classes",
+			"question": "How many on the reformer?",
+			"actionLabel": "Ask about the pass",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "9rem"
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": "5rem"
+				}
+			},
+			"marks": {
+				"base": {
+					"rowGap": "1.5rem"
+				}
+			},
+			"foot": {
+				"base": {
+					"rowGap": "3rem",
+					"columnGap": "3rem"
+				}
+			},
+			"buy": {
+				"base": {
+					"rowGap": "2rem",
+					"columnGap": "3rem"
+				}
+			}
+		}
+	}
+}

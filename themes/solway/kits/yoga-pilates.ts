@@ -416,25 +416,30 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'pricing', title: 'Pricing', route: '/pricing/', description: 'Passes, memberships and single-class fees at {siteName}.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: '',
-          heading: 'Passes and fees',
-          lead: 'What each option costs and what it includes. Fees are stated in full, and nothing here is a booking.',
-          facts: [
-            { icon: 'pound-sterling', label: `First beginner class ${PASS_LIST[0].price}` },
-            { icon: 'layers', label: 'A reformer class counts as two on a pass' }
-          ],
-          // The passes start just under this card, so its next step is the enquiry, not a jump down the page.
-          actionLabel: 'Ask which option suits you',
-          actionLink: pageLink('book'),
-          image: sampleImage('studio-detail')
-        }, { variant: { layout: 'centered', facts: 'plain' } }),
+        // A reformer class uses two of a pass, which is hard to say and easy to see: ten marks, dealt again as you choose.
+        b.place('pricing.pass', {
+          heading: 'Ten classes, your own mix',
+          headingLevel: 'h1',
+          lead: 'On the ten-class pass a mat class uses one and a reformer class uses two. Come when you can, within three months.',
+          total: 10,
+          firstOne: 'mat class',
+          firstMany: 'mat classes',
+          secondOne: 'reformer class',
+          secondMany: 'reformer classes',
+          secondCost: 2,
+          secondCount: 2,
+          question: 'How many on the reformer?',
+          price: PASS_LIST[1].price,
+          terms: PASS_LIST[1].period,
+          actionLabel: PASS_LIST[1].actionLabel,
+          actionLink: pageLink('book')
+        }, { variant: { tone: 'opening' } }),
         connect(
           b,
           b.place('pricing.plans', {
-            eyebrow: 'Passes',
-            heading: 'Pay in the way that suits you',
-            lead: 'Try one class, buy ten to use when you can, or join for the month.',
+            eyebrow: '',
+            heading: 'Or one class, or every month',
+            lead: 'The pass beside the two other ways to pay.',
             plans: passRows(PASS_LIST)
           }, { anchor: 'passes' }),
           'plans',

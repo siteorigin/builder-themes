@@ -192,50 +192,65 @@ export const THERAPIST_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How counselling with {siteName} works: conversation first, at your pace, with practical ideas when you want them.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Approach',
+        // The page practises what it says: eight lines are the short version, and each opens on as much more as you want.
+        b.place('faq.list', {
+          eyebrow: '',
           heading: 'How I work',
-          lead: 'What counselling with me is like, so you can decide whether it feels right before you get in touch.',
-          facts: [
-            { icon: 'clock', label: 'Unhurried' },
-            { icon: 'users', label: 'Decided together' },
-            { icon: 'message-circle', label: 'No jargon' }
-          ],
-          actionLabel: 'About Eleanor',
-          actionLink: pageLink('about'),
-          image: sampleImage('therapist-session')
-        }),
-        b.place('content.text', {
-          heading: 'Conversation first',
-          body: [
-            'Counselling is, above all, a conversation with someone whose only job in that session is to listen to you. I will not tell you what to do. I will ask questions, reflect back what I hear and sometimes say what I notice, and you can tell me when I have got it wrong.',
-            'My way of working is integrative: mainly talking and listening, with ideas borrowed from other approaches when they help. If you would like something practical, such as a way of slowing down a racing mind, we can try it. If you would rather simply talk, that is fine too. I will always say if I think something is outside what I can help with.'
+          headingLevel: 'h1',
+          lead: 'These lines are the short version. Open any of them for the rest.',
+          structuredData: false,
+          items: [
+            {
+              question: 'Mostly we talk, and my only job is to listen.',
+              answer: [
+                'Counselling is, above all, a conversation with someone whose only job in that session is to listen to you. I will not tell you what to do. I will ask questions, reflect back what I hear and sometimes say what I notice, and you can tell me when I have got it wrong.',
+                'My way of working is integrative: mainly talking and listening, with ideas borrowed from other approaches when they help. If you would like something practical, such as a way of slowing down a racing mind, we can try it. If you would rather simply talk, that is fine too. I will always say if I think something is outside what I can help with.'
+              ]
+            },
+            {
+              question: 'Say as much or as little as you like.',
+              answer: [
+                'We begin by getting to know each other. I will ask what has brought you here and what you hope might be different, and you can say as much or as little as you like. Nobody needs to tell their whole story in the first session. By the end of the third or fourth session we will both have a sense of whether this is useful, and we can say so if it is not.'
+              ]
+            },
+            {
+              question: 'Come for a few weeks, or much longer.',
+              answer: [
+                `Most people meet weekly or fortnightly for ${SESSION_LENGTH}, at the same time each time. Some come for a few weeks to think through one situation; others stay much longer. We agree how it is going every so often, and you can end at any point, with or without a reason.`
+              ]
+            },
+            {
+              question: 'There is no homework.',
+              answer: [
+                'Some people like to carry something from the session into their week, such as a question to think about or something to notice. Others prefer to leave it in the room. Both are fine, and neither is homework.'
+              ]
+            },
+            {
+              question: 'Tell me when something is not working.',
+              answer: [
+                'To come when you can, to tell me when something is not working, and to let me know if your circumstances change. Counselling can stir things up before it settles them, and if a session leaves you feeling raw you can always tell me at the next one.'
+              ]
+            },
+            {
+              question: 'What you tell me stays with me, unless someone is at serious risk.',
+              answer: [
+                'What you tell me stays with me. I keep short, secure notes so that I can remember where we left off, and you can ask to see them. The usual limits apply: I would only share something without your agreement if I believed you or someone else were at serious risk of harm, or if the law required it, and I would tell you first wherever I could. I also take my own work to supervision, without any identifying details.'
+              ]
+            },
+            {
+              question: 'I am not a doctor or an emergency service.',
+              answer: [
+                'It is not a diagnosis, a medical treatment or an emergency service. I cannot prescribe or advise about medication, and I will suggest you speak to your GP if I think that would help. If you are worried about your immediate safety, please use the urgent contacts on the [Contact page](/contact/).'
+              ]
+            },
+            {
+              question: 'Stop whenever you want to.',
+              answer: [
+                'When it is time to finish, we will take a session or two to look back at what has changed and what you want to keep hold of. You are always welcome to get in touch again later.'
+              ]
+            }
           ]
-        }),
-        b.place(
-          'content.text',
-          {
-            eyebrow: 'Sessions in more detail',
-            heading: 'What working together looks like',
-            body: [
-              '### The first few sessions',
-              'We begin by getting to know each other. I will ask what has brought you here and what you hope might be different, and you can say as much or as little as you like. Nobody needs to tell their whole story in the first session. By the end of the third or fourth session we will both have a sense of whether this is useful, and we can say so if it is not.',
-              '### How often, and for how long',
-              `Most people meet weekly or fortnightly for ${SESSION_LENGTH}, at the same time each time. Some come for a few weeks to think through one situation; others stay much longer. We agree how it is going every so often, and you can end at any point, with or without a reason.`,
-              '### Between sessions',
-              'Some people like to carry something from the session into their week, such as a question to think about or something to notice. Others prefer to leave it in the room. Both are fine, and neither is homework.',
-              '### What I ask of you',
-              'To come when you can, to tell me when something is not working, and to let me know if your circumstances change. Counselling can stir things up before it settles them, and if a session leaves you feeling raw you can always tell me at the next one.',
-              '### Confidentiality and your notes',
-              'What you tell me stays with me. I keep short, secure notes so that I can remember where we left off, and you can ask to see them. The usual limits apply: I would only share something without your agreement if I believed you or someone else were at serious risk of harm, or if the law required it, and I would tell you first wherever I could. I also take my own work to supervision, without any identifying details.',
-              '### What counselling is not',
-              'It is not a diagnosis, a medical treatment or an emergency service. I cannot prescribe or advise about medication, and I will suggest you speak to your GP if I think that would help. If you are worried about your immediate safety, please use the urgent contacts on the [Contact page](/contact/).',
-              '### Ending',
-              'When it is time to finish, we will take a session or two to look back at what has changed and what you want to keep hold of. You are always welcome to get in touch again later.'
-            ]
-          },
-          { variant: { tone: 'muted' } }
-        ),
+        }, { variant: { layout: 'reading', tone: 'opening' }, overrides: { container: { base: { 'var:headingShare': 3 } } } }),
         b.place('cta.banner', {
           eyebrow: '',
           heading: 'If this sounds like a good fit',
