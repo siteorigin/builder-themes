@@ -10,6 +10,9 @@
 	 * - The `tablecloth` layout sets the words on the bare part of one wide picture, such as a table seen from above: the
 	 *   picture runs to the window's edge at the end and fades into the page's ground under the words, so they always
 	 *   stand on the ground's own colour whatever the picture is.
+	 * - The `menu` layout is a printed menu laid open beside the dish: the picture runs large to the window's edge, and
+	 *   the words are a page of their own inside a keyline, centred over the double rule, with the dish's price set as
+	 *   large as a heading at the end of its dotted line.
 	 * - With a dish, the one in the picture is set between the heading and the text as the menu sets it: its name, a
 	 *   dotted leader and its price, the supporting text reading as its description.
 	 * - With facts (the hours, the address, a phone number) every layout closes on the service strip: one ruled band
@@ -61,7 +64,10 @@
 	const wordedPrice = $derived(has(dishPrice) && (String(dishPrice).trim().length > 12 || !/\p{N}/u.test(String(dishPrice))));
 	const worded = $derived(headed || has(lead) || (actioned && !stripped) || has(note) || has(serviceLinks));
 	/** The picture comes before the copy: beside it at the start, above it on a phone. */
-	const pictureFirst = $derived(['media-start', 'serving', 'tablecloth'].includes(variant_layout));
+	const pictureFirst = $derived(['media-start', 'serving', 'tablecloth', 'menu'].includes(variant_layout));
+	/** The letters in the heading's longest word, so the menu page can set it whole inside its frame. A script written
+	 *  without spaces breaks anywhere, so the count stops at 18. */
+	const longest = $derived(Math.min(18, Math.max(10, ...String(heading ?? '').split(/[\s-]+/).map((word) => word.length))));
 	/** The layouts whose practical links are lines of a menu. */
 	const menuLinks = $derived(variant_layout === 'serving' || variant_layout === 'tablecloth');
 </script>
@@ -113,6 +119,7 @@
 		className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	style:--hero-word={variant_layout === 'menu' ? longest : undefined}
 >
 	<div class={['hero__container', so_o?.container]}>
 		{#if pictureFirst}{@render picture()}{/if}
@@ -898,6 +905,131 @@
 		:where(.hero--layout-tablecloth .hero__figure) :global(.hero__media:where(:dir(rtl))) {
 			/* The picture is not mirrored, so its busy side is the one by the words: it starts to show beyond them. */
 			mask-image: linear-gradient(to left, transparent 27%, currentColor 46%);
+		}
+	}
+
+	/*
+	 * The menu layout: the dish and the page of the menu it is on. The picture runs from the header down to the strip and
+	 * on to the window's edge; the page beside it has a keyline inside its edge, the heading centred over the double rule
+	 * and the dish under it, its price as large as a heading.
+	 */
+	.hero:where(.hero--layout-menu.hero--picture) {
+		padding-block-start: 0;
+		overflow-x: clip;
+	}
+	.hero__container:where(.hero--layout-menu.hero--picture *) {
+		row-gap: 0;
+		padding-block-end: var(--so-space-md);
+	}
+	:where(.hero--layout-menu) .hero__figure {
+		margin: 0 calc(var(--so-container-gutter) * -1);
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		aspect-ratio: 3 / 2;
+	}
+	:where(.hero--layout-menu .hero__figure) :global(.hero__media) {
+		border-radius: 0;
+		outline: 0;
+	}
+	:where(.hero--layout-menu.hero--picture) .hero__content {
+		position: relative;
+		container-type: inline-size;
+		align-items: stretch;
+		padding: var(--so-space-lg) var(--so-space-md) var(--so-space-md);
+		background-color: var(--so-color-opening, var(--so-color-background));
+		/* On a phone the page lies over the foot of the picture. */
+		margin-block-start: calc(var(--so-space-xl) * -1);
+	}
+	:where(.hero--layout-menu.hero--picture.hero--tone-muted) .hero__content {
+		background-color: var(--so-color-surface-alt);
+	}
+	:where(.hero--layout-menu.hero--picture.hero--tone-inverse) .hero__content {
+		background-color: var(--so-color-inverse);
+	}
+	/* The keyline: a heavy line and a hairline inside it, as round a printed menu. */
+	:where(.hero--layout-menu.hero--picture) .hero__content::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border: 1px solid var(--hero-ink);
+		outline: 1px solid var(--hero-edge);
+		outline-offset: -6px;
+		pointer-events: none;
+	}
+	:where(.hero--layout-menu.hero--picture) :is(.hero__eyebrow, .hero__heading) {
+		text-align: center;
+	}
+	:where(.hero--layout-menu.hero--picture) .hero__heading {
+		max-width: none;
+		font-family: var(--so-text-display-family);
+		font-size: min(var(--so-text-display-size), 16.5cqi, 165cqi / var(--hero-word, 10));
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	:where(.hero--layout-menu.hero--picture) .hero__dish {
+		align-items: last baseline;
+		margin-block-start: var(--so-space-md);
+	}
+	.hero__dish-price:where(.hero--layout-menu.hero--picture .hero__dish:not(.hero__dish--worded) *) {
+		color: var(--hero-label);
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.5), 27cqi);
+		line-height: 0.9;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	/* The page is too narrow for a price in words beside the dish, so it goes under it at every width. */
+	:where(.hero--layout-menu.hero--picture) .hero__dish--worded {
+		display: block;
+	}
+	.hero__dish--worded:where(.hero--layout-menu.hero--picture *)::before {
+		content: none;
+	}
+	.hero__dish-price:where(.hero--layout-menu.hero--picture .hero__dish--worded *) {
+		display: block;
+		max-inline-size: none;
+		color: var(--hero-label);
+		text-align: start;
+	}
+	:where(.hero--layout-menu.hero--picture) .hero__lead {
+		max-width: 24em;
+	}
+	@media (min-width: 768px) {
+		:where(.hero--layout-menu.hero--picture) .hero__content {
+			padding: var(--so-space-xl) var(--so-space-xl) var(--so-space-lg);
+		}
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.hero--layout-menu) .hero__figure {
+			aspect-ratio: 2 / 1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.hero__container:where(.hero--layout-menu.hero--picture *) {
+			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
+			min-block-size: clamp(30rem, 100svh - 10.2rem, 40rem);
+			padding-block-end: 0;
+		}
+		:where(.hero--layout-menu.hero--picture) .hero__content {
+			grid-column: var(--hero-line) / -1;
+			align-self: stretch;
+			justify-content: center;
+			margin-block: var(--so-space-md);
+			padding: var(--so-space-lg);
+		}
+		:where(.hero--layout-menu) .hero__figure {
+			position: relative;
+			grid-column: 1 / var(--hero-line);
+			aspect-ratio: auto;
+			margin: 0;
+			margin-inline-start: calc((100vw - min(100vw, var(--so-container-content) + 2 * var(--so-container-gutter))) / -2 - var(--so-container-gutter));
+		}
+		:where(.hero--layout-menu .hero__figure) :global(.hero__media) {
+			position: absolute;
+			inset: 0;
 		}
 	}
 

@@ -109,9 +109,11 @@
 	/**
 	 * Short answers share a row where the form is wide enough: every run of them (between group headings and wide
 	 * fields) goes two to a row, a last one left over taking the whole of it. A ticket and a poster set a run of three
-	 * as three. Each field's share of the row, and whether it opens the row.
+	 * as three. A brief opens on one question alone, the first, as its title line. Each field's share of the row, and
+	 * whether it opens the row.
 	 */
 	const SHORT_TYPES = ['text', 'email', 'tel', 'number', 'date', 'time', 'select'];
+	const firstShown = $derived((fields ?? []).findIndex((field) => !isHidden(field)));
 	const shares = $derived.by(() => {
 		const out = (fields ?? []).map(() => '');
 		let run = [];
@@ -125,7 +127,8 @@
 		(fields ?? []).forEach((field, i) => {
 			if (isHidden(field)) return;
 			if (startsGroup[i]) close();
-			if (SHORT_TYPES.includes(field?.type)) run.push(i);
+			if (variant_layout === 'brief' && i === firstShown) close();
+			else if (SHORT_TYPES.includes(field?.type)) run.push(i);
 			else close();
 		});
 		close();
@@ -1208,8 +1211,9 @@
 	}
 
 	/*
-	 * The event brief: a letter in parts. The words run across its head; each group of questions has its name in the rail,
-	 * set as a heading, and its answers beside it, written on rules rather than in boxes.
+	 * The event brief: a sheet of paper with a tinted margin, as a brief is prepared before a meeting. Each part has its
+	 * name in the margin, set as a heading, and its answers beside it, written on rules. The first question is the
+	 * brief's title line, the rest of the first part is written large, and the parts after it are in plain type.
 	 */
 	:where(.so-form--layout-brief) .so-form__inner {
 		grid-template-columns: minmax(0, 1fr);
@@ -1220,9 +1224,13 @@
 		grid-row: auto;
 	}
 	:where(.so-form--layout-brief) .so-form__form {
-		margin-block-start: var(--so-space-xl);
-		padding-block-start: 0;
-		border-block-start: 0;
+		--brief-pad: var(--so-space-md);
+		position: relative;
+		margin-block-start: var(--so-space-lg);
+		padding: 0 var(--brief-pad) var(--so-space-lg);
+		border: 1px solid var(--form-rule);
+		border-block-start: 6px solid var(--form-label);
+		background-color: var(--form-field);
 		gap: var(--so-space-lg) var(--so-space-xl);
 	}
 	:where(.so-form--layout-brief) .so-form__group {
@@ -1230,36 +1238,59 @@
 		margin: var(--so-space-lg) 0 0;
 		padding-block-start: var(--so-space-lg);
 		border-block-start: 0;
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-menu-category-size, var(--so-text-h3-size));
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-menu-category-weight, var(--so-text-h3-weight));
-		letter-spacing: var(--so-text-h3-tracking);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: none;
 		text-wrap: balance;
 	}
-	/* The rule over a part runs the width of the letter, over the rail and the answers. */
+	/* The rule over a part runs the width of the sheet, over the margin and the answers. */
 	:where(.so-form--layout-brief) .so-form__group::before {
 		content: '';
 		position: absolute;
 		inset-block-start: 0;
-		inset-inline-start: 0;
-		inline-size: 100cqi;
-		border-block-start: 1px solid currentColor;
-		color: var(--so-form-ink, inherit);
-		opacity: 0.5;
+		inset-inline-start: calc(var(--brief-pad) * -1);
+		inline-size: calc(100cqi + 2 * var(--brief-pad));
+		border-block-start: 1px solid var(--form-rule);
+	}
+	/* The sheet's own edge is the first part's rule. */
+	.so-form__group:where(.so-form--layout-brief *):where(:not(.so-form__field ~ .so-form__group))::before {
+		content: none;
 	}
 	.so-form__group:where(.so-form--layout-brief *):where(:not(.so-form__field ~ .so-form__group)) {
 		margin-block-start: 0;
 		padding-block-start: var(--so-space-lg);
 	}
 	:where(.so-form--layout-brief) .so-form__control {
-		--form-fill: var(--form-ground);
 		padding-inline: 0;
 		border-width: 0 0 1px;
 		border-radius: 0;
 		background-color: transparent;
 		font-size: var(--so-text-lead-size);
+	}
+	/* The first part is what the brief is about, so its answers are written large, in the face of the headings. */
+	.so-form__control:where(.so-form--layout-brief *):where(:not(.so-form__group ~ .so-form__group ~ * *, textarea)) {
+		border-block-end-width: 2px;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.so-form__control:where(.so-form--layout-brief .so-form__form > .so-form__field:not(.so-form__field ~ *) *):where(:not(textarea)) {
+		min-block-size: 60px;
+		border-block-end: 4px double var(--form-label);
+		color: var(--form-label);
+		font-size: var(--so-text-h2-size);
+		line-height: 1.2;
+		background-size: 0.5rem 0.5rem;
+	}
+	/* An answer with a problem has its rule in the error colour, heavy: a frame would run through its first letter. */
+	.so-form__control:where(.so-form--layout-brief *):where([aria-invalid='true']) {
+		border-color: transparent;
+		border-block-end: 3px solid var(--form-error);
+		box-shadow: none;
 	}
 	:where(.so-form--layout-brief) select.so-form__control {
 		padding-inline-end: 1.75rem;
@@ -1272,7 +1303,16 @@
 		min-block-size: 6rem;
 	}
 	/* Wide: the part's name takes the first two of the six columns and its answers the other four, short ones in pairs. */
-	@container (min-width: 46rem) {
+	@container (min-width: 44rem) {
+		/* The margin: tinted, the depth of the sheet, under the parts' names. */
+		:where(.so-form--layout-brief .so-form__form)::before {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: 0;
+			inline-size: calc((100cqi - 5 * var(--so-space-xl)) / 3 + var(--so-space-xl) * 1.5 + var(--brief-pad));
+			background-color: color-mix(in srgb, var(--form-label) 9%, transparent);
+		}
 		:where(.so-form--layout-brief .so-form__form) > .so-form__group {
 			grid-column: 1 / span 2;
 		}
@@ -1296,12 +1336,18 @@
 	}
 
 	/* The button and the line about sending stand under the answers. */
+	@media (min-width: 768px) {
+		:where(.so-form--layout-brief) .so-form__form {
+			--brief-pad: var(--so-space-lg);
+			padding-block-end: var(--so-space-xl);
+		}
+	}
 	@media (min-width: 1024px) {
 		:where(.so-form--layout-brief) .so-form__actions {
 			grid-column: 3 / -1;
 		}
 		:where(.so-form--layout-brief) .so-form__messages {
-			margin-inline-start: calc((100% + var(--so-space-xl)) / 3);
+			margin-inline-start: calc((100% - 2 * var(--so-space-lg) + var(--so-space-xl)) / 3 + var(--so-space-lg));
 		}
 	}
 

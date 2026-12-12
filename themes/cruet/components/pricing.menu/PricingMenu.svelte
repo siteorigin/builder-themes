@@ -254,7 +254,7 @@
 	}
 	:where(.menu--tone-inverse) {
 		--menu-mark: var(--so-color-accent);
-		--menu-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--menu-quiet: color-mix(in srgb, var(--so-color-on-inverse) 90%, var(--so-color-inverse));
 		--menu-label: var(--so-color-accent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -575,6 +575,12 @@
 		line-height: var(--so-text-body-line-height);
 		color: var(--menu-quiet);
 		text-wrap: pretty;
+	}
+
+	/* On a dark ground small type thins, so it stands a little further from the dish's name and is leaded more. */
+	.menu__description:where(.menu--tone-inverse *) {
+		margin-block-start: var(--so-space-xs);
+		line-height: calc(var(--so-text-body-line-height) + 0.1);
 	}
 
 	/* Badges are words, set quietly under the dish's name and price, each after a small olive diamond: never a box, a

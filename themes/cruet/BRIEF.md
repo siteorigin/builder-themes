@@ -158,7 +158,7 @@ The four openings differ in composition as well as colour, so no two read as one
 
 | Kit | Look | First screen | Below it |
 | --- | --- | --- | --- |
-| Juniper Table | Terracotta Kitchen | Cream; a three-line Fraunces heading and a priced dish beside a matted plate; tomato strip | The menu as a paper sheet beside the fish, the kitchen pass, private room, questions, the visit |
+| Juniper Table | Terracotta Kitchen | A menu laid open: the pasta large to the window's edge, beside it a keylined page with the heading centred and its price as large; tomato strip | The menu as a paper sheet beside the fish, the kitchen pass, private room, questions, the visit |
 | Morning Crumb | Neighbourhood Bakery | Gold; centred header and heading, the facts, then bread across the whole width | Four upright products, a small menu, the story, the visit, orders, notes |
 | Gather Catering | Garden Party | Dark green; a tray being served, to the window's edge, beside the words and three menus to follow | A ruled comparison of events, three pictured ways to serve, a set menu in three columns on green, the area, questions |
 | Rolling Ember | Street Corner | Chilli red; the week's timetable beside the hatch; mustard strip | The flatbreads on near-black, private hire, the grill, a red call to action |
@@ -169,7 +169,7 @@ Past Home, every kit carries its own composition:
 | --- | --- |
 | Juniper Table | Menus, a centred title page straight into the dishes; About, beside the room at night; Private dining, a wide picture with the title stepped into it; Visit, the week's hours on tomato; Reservations, party size, services and the private room beside the table |
 | Morning Crumb | Menu, a dark board from its first line; Our story, a title page over the oven, then the two days of a loaf; Visit, beside the counter; Orders, the boxed cake and bagged loaves across the window over the notice, collection and delivery in one line |
-| Gather Catering | Menus, beside the platters, then three menus side by side and three ways to serve them, in words; Gallery, one candlelit table across the window, then a garden lunch told in order; Process, the kitchen, then a running order; Quote, a plum title page |
+| Gather Catering | Menus, beside the platters, then three menus side by side and three ways to serve them, in words; Gallery, one candlelit table across the window, then a garden lunch told in order; Process, the kitchen, then a running order; Quote, a plum title page, then the brief as a sheet with a tinted margin, the kind of event its title line |
 | Rolling Ember | Menu and Contact, red posters with a mustard strip; Find us, the week as a mustard street poster; Event catering, the truck across the page over a red band; About, a near-black poster beside the grill |
 
 Every route is either a static kit page or a collection route, never both. No kit simulates a booking, order or
@@ -219,7 +219,7 @@ one-way overlap contract still win where they conflict.
 - `pricing.menu`: a `showNav` property and `nav` part; layouts `default`, `columns`, `single`, `excerpt`; closing
   links `linkLabel`/`link` and `secondaryLinkLabel`/`secondaryLink` (under the head in the excerpt); an `image` shown
   in the excerpt.
-- `hero.split`: a `links` list (practical links under the service note) and `masthead`, `serving` and `tablecloth` layouts.
+- `hero.split`: a `links` list (practical links under the service note) and `masthead`, `serving`, `tablecloth` and `menu` layouts.
 - `intro.page`: `facts` (label, value, link) and an `image`; eight layouts and a `page` tone.
 - `content.media`: a `rail` layout. `cta.banner`: `ruled` and `band` layouts.
 - `content.schedule`: per-stop `actionLabel` and `actionLink`; `emptyText` with its own `emptyActionLabel` and

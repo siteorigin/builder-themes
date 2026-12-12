@@ -64,8 +64,8 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
     variation: 'terracotta-kitchen',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: seasonal plates, a long table by the window and a table for you.' }, (b) => [
-        // 1. The masthead across the page: what the kitchen cooks, the way to reserve, the service times, and a way in
-        //    to the hours and the phone from the first screen; the pass beside it, inset.
+        // 1. The menu laid open: the dish, large, and beside it the page it is on, with its price as large as a heading;
+        //    under both the service times, the address, the phone and the way to reserve.
         b.place('hero.split', {
           eyebrow: '',
           heading: 'Hand-rolled pasta and harbour fish',
@@ -84,7 +84,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
             { label: 'Call', text: PHONE.phone, link: PHONE.phoneLink }
           ],
           image: sampleImage('pasta-finish', 'Wide ribbons of pappardelle in tomato sauce as a hand scatters torn basil over them')
-        }, { variant: { layout: 'masthead' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
+        }, { variant: { layout: 'menu' } }),
         // 2. The menus and the plates we are known for, in one: a few dishes from each menu as the menu sets them, with
         //    their prices, the way into each full menu and a plate beside them.
         b.place('pricing.menu', {

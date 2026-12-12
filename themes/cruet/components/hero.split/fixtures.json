@@ -554,5 +554,170 @@
 		"variants": {
 			"layout": "tablecloth"
 		}
+	},
+	"menu-page": {
+		"props": {
+			"image": {
+				"assetId": "@media:pasta-finish",
+				"alt": "A bowl of pasta in tomato sauce, finished with basil"
+			},
+			"eyebrow": "",
+			"heading": "Hand-rolled pasta and harbour fish",
+			"dishName": "Handmade pappardelle",
+			"dishPrice": "$22",
+			"lead": "Slow-cooked fennel and tomato ragù.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Call",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"primaryLabel": "Request a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "Menus",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		},
+		"variants": {
+			"layout": "menu"
+		}
+	},
+	"menu-page-long": {
+		"props": {
+			"image": {
+				"assetId": "@media:pasta-finish",
+				"alt": "A bowl of pasta in tomato sauce, finished with basil"
+			},
+			"eyebrow": "From the dinner menu",
+			"heading": "Neighbourhood cooking from the harbour, the market and the garden",
+			"dishName": "Slow-roasted shoulder of lamb with braised fennel and preserved lemon",
+			"dishPrice": "Market price, ask your server",
+			"lead": "For two or three to share, carved at the table. Please tell your server about any allergy before you order, and allow forty minutes.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Call",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"primaryLabel": "Request a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "Menus",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		},
+		"variants": {
+			"layout": "menu"
+		}
+	},
+	"menu-page-bare": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Hand-rolled pasta and harbour fish",
+			"dishName": "Handmade pappardelle",
+			"dishPrice": "$22",
+			"lead": "Slow-cooked fennel and tomato ragù.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Call",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"primaryLabel": "Request a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "Menus",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "menu"
+		}
 	}
 }
