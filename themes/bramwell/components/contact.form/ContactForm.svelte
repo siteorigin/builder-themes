@@ -137,6 +137,8 @@
 		const list = choicesOf(field);
 		return list.length > 1 && list.length % 2 === 0 && list.every((choice) => choice.label.length <= 14);
 	};
+	// Three as short share one row where there is room for a pair of fields.
+	const threeShort = (field) => choicesOf(field).length === 3 && choicesOf(field).every((choice) => choice.label.length <= 14);
 	const isShort = (field) => !['textarea', 'choice', 'checkboxes', 'checkbox', 'file', 'hidden'].includes(field?.type);
 	const paired = $derived.by(() => {
 		const out = [];
@@ -606,7 +608,7 @@
 							<!-- A required group of checkboxes says how many it takes, in its legend so it is read with the group, unless
 							     the owner's own hint under it already says so. -->
 							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}{#if field.type === 'checkboxes' && field.required && !hintOf(field)}<span class="so-form__legend-note">{text().formChooseSome}</span>{/if}</legend>
-							<div class={['so-form__options', shortChoices(field) && 'so-form__options--short']}>
+							<div class={['so-form__options', shortChoices(field) && 'so-form__options--short', threeShort(field) && 'so-form__options--three']}>
 								{#each choicesOf(field) as choice, j (choice.key)}
 									<!-- The input covers its whole row, so the row is the target; the box is drawn beside the words. -->
 									<label class="so-form__option">
@@ -1248,6 +1250,12 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
+	/* Three short answers share one row. */
+	@media (min-width: 640px) {
+		.so-form__options:where(.so-form__options--three) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
 	/* Four answers make two even rows of two rather than three and one left over. */
 	@media (min-width: 640px) {
 		.so-form__options:where(:has(> :nth-child(4):last-child)) {
@@ -1577,7 +1585,7 @@
 	/* In one column the ways to write are a short row rather than a list. */
 	.so-form__direct-list:where(.so-form--layout-letter .so-form__direct-list) {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 		column-gap: var(--so-grid-gutter);
 	}
 	.so-form__direct:where(.so-form--layout-letter .so-form__direct),
@@ -1598,8 +1606,9 @@
 			display: contents;
 		}
 		.so-form__step-list:where(.so-form--layout-letter .so-form__step-list) {
+			/* Side by side in the form's full measure; one under another where it shares the page with a picture. */
 			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(clamp(12rem, (42rem - 100%) * 999, 100%), 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 

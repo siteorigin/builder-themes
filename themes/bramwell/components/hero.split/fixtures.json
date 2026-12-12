@@ -988,6 +988,42 @@
 			]
 		}
 	},
+	"plan-across-a-picture": {
+		"variants": {
+			"layout": "foot",
+			"panel": "cascade"
+		},
+		"props": {
+			"heading": "A plan for the years ahead",
+			"factsHeading": "An example plan",
+			"facts": [
+				{
+					"id": "a",
+					"label": "This year",
+					"value": "Know where you stand"
+				},
+				{
+					"id": "b",
+					"label": "Next",
+					"value": "Cut back to three days"
+				},
+				{
+					"id": "c",
+					"label": "Retirement",
+					"value": "Draw on the right pot first"
+				},
+				{
+					"id": "d",
+					"label": "Later on",
+					"value": "Keep the house, plan for care"
+				}
+			],
+			"image": {
+				"assetId": "@media:red-canoe",
+				"alt": "A couple carrying a red canoe down a grassy hillside towards a lake"
+			}
+		}
+	},
 	"doors-fill-the-opening": {
 		"variants": {
 			"layout": "doors",

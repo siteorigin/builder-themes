@@ -24,6 +24,7 @@
  * depends on pricing or metrics, so the site is complete without them.
  */
 import type { SiteKit } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import { connect } from './law-firm';
 
@@ -62,13 +63,15 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           primaryLabel: 'Arrange an introduction',
           primaryLink: pageLink('contact'),
           secondaryLabel: '',
-          // The opening is the thing a client receives: one example plan, each stage beginning where the last leaves off.
+          // The opening is the thing a client receives, and what it is for: one example plan, stepping down as work does,
+          // with the life it makes room for opening up above it.
+          image: sampleImage('red-canoe'),
           factsHeading: 'An example plan: a couple easing out of work',
           facts: [
-            { label: 'This year', value: 'Add up the pensions, savings and what a year really costs' },
-            { label: 'At sixty', value: 'Drop to three days; live on savings before pensions' },
-            { label: 'At sixty-seven', value: 'State pension begins; take less from everything else' },
-            { label: 'Later on', value: 'The house, care, and what passes to the family' }
+            { label: 'Now', value: 'Add up the pensions, savings and what a year really costs' },
+            { label: 'At 60', value: 'Drop to three days; live on savings before pensions' },
+            { label: 'At 67', value: 'State pension begins; take less from everything else' },
+            { label: 'Later', value: 'The house, care, and what passes to the family' }
           ]
         }, { variant: { tone: 'default', panel: 'cascade', layout: 'foot' } });
         // Four starting points, read here rather than chosen: each is one reader's situation, set out in a sentence, and
@@ -265,55 +268,65 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Meet us before you decide', lead: 'An introduction is a conversation about your situation and how we work. Nothing more.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange an introduction with {siteName}: tell us what you would like to talk about.' }, (b) => [
-        b.place('contact.form', {
-          eyebrow: '',
-          heading: 'Arrange an introduction',
-          headingLevel: 'h1',
-          lead: 'Tell us what you would like to talk about and how to reach you. Please do not include account numbers, balances or identity documents in this form.',
-          stepsHeading: 'Towards a first meeting',
-          steps: [
-            { title: 'We reply by email', text: 'Usually to arrange an introduction by phone, video or in person.' },
-            { title: 'First conversation', text: 'We ask about your situation and what you want, and you ask us anything. There is no commitment to go further.' },
-            { title: 'A short written summary', text: 'If you go further, we gather the facts together and send what we understood, so you can correct it.' }
-          ],
-          contacts: CONTACT,
-          fields: [
-            { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-            { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-            { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional.' },
-            {
-              label: 'What would you like to talk about?',
-              name: 'service-interest',
-              type: 'select',
-              required: true,
-              placeholder: 'Choose a service',
-              options: [
-                { label: 'Retirement and later-life planning', value: 'retirement' },
-                { label: 'Planning around a family change', value: 'family' },
-                { label: 'Planning for an owner-managed business', value: 'business' },
-                { label: 'Not sure yet', value: 'not-sure' }
-              ]
-            },
-            {
-              label: 'How would you prefer to meet?',
-              name: 'meeting-preference',
-              type: 'choice',
-              required: false,
-              options: [
-                { label: 'By phone', value: 'phone' },
-                { label: 'By video', value: 'video' },
-                { label: 'In person', value: 'in-person' }
-              ]
-            },
-            { label: 'Anything you would like us to know beforehand', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'In general terms. No account numbers, balances or documents, please.' }
-          ],
-          provider: 'endpoint',
-          endpoint: '',
-          accessKey: '',
-          submitLabel: 'Send message',
-          whatNext: 'We reply by email.',
-          privacyNotice: ['We use what you send only to reply to you, by email. This form is not for advice, and nothing on this site is personal advice.']
-        }, { variant: { layout: 'letter' } })
+        // The first meeting, as the visitor will find it: a planner, and an empty chair. The picture stays beside the form
+        // while it is filled in, and above it on a phone; without the picture the form takes the page.
+        b.el('introduction', 'div', { name: 'Picture and form', styles: { base: { layout: 'stack' }, desktop: { customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr)); align-items: start' } } }, [
+          b.el('introduction-side', 'div', { name: 'Picture', collapseEmpty: true, styles: { base: { background: tok('color.intro') }, desktop: { customCss: 'align-self: stretch' } } }, [
+            b.image('introduction-picture', sampleImage('other-chair'), {
+              name: 'The first meeting',
+              styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover' }, tablet: { aspectRatio: '16/10', customCss: 'object-position: 50% 12%' }, desktop: { aspectRatio: 'auto', objectPosition: '62% 50%', position: 'sticky', top: 'calc(var(--so-header-offset, 4rem))', height: 'calc(100svh - var(--so-header-offset, 4rem))', minHeight: '34rem', maxHeight: '60rem' } }
+            })
+          ]),
+          b.place('contact.form', {
+            eyebrow: 'Arrange an introduction',
+            heading: 'The other chair is yours',
+            headingLevel: 'h1',
+            lead: 'Tell us what you would like to talk about and how to reach you. Please do not include account numbers, balances or identity documents in this form.',
+            stepsHeading: 'Towards a first meeting',
+            steps: [
+              { title: 'We reply by email', text: 'Usually to arrange an introduction by phone, video or in person.' },
+              { title: 'First conversation', text: 'We ask about your situation and what you want, and you ask us anything. There is no commitment to go further.' },
+              { title: 'A short written summary', text: 'If you go further, we gather the facts together and send what we understood, so you can correct it.' }
+            ],
+            contacts: CONTACT,
+            fields: [
+              { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+              { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional.' },
+              {
+                label: 'What would you like to talk about?',
+                name: 'service-interest',
+                type: 'select',
+                required: true,
+                placeholder: 'Choose a service',
+                options: [
+                  { label: 'Retirement and later-life planning', value: 'retirement' },
+                  { label: 'Planning around a family change', value: 'family' },
+                  { label: 'Planning for an owner-managed business', value: 'business' },
+                  { label: 'Not sure yet', value: 'not-sure' }
+                ]
+              },
+              {
+                label: 'How would you prefer to meet?',
+                name: 'meeting-preference',
+                type: 'choice',
+                required: false,
+                options: [
+                  { label: 'By phone', value: 'phone' },
+                  { label: 'By video', value: 'video' },
+                  { label: 'In person', value: 'in-person' }
+                ]
+              },
+              { label: 'Anything you would like us to know beforehand', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'In general terms. No account numbers, balances or documents, please.' }
+            ],
+            provider: 'endpoint',
+            endpoint: '',
+            accessKey: '',
+            submitLabel: 'Send message',
+            whatNext: 'We reply by email.',
+            privacyNotice: ['We use what you send only to reply to you, by email. This form is not for advice, and nothing on this site is personal advice.']
+          }, { variant: { layout: 'letter' } })
+        ])
       ]),
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'General information about this website: it is not personal advice, and the value of investments can fall as well as rise.', inMenu: false }, (b) => [
         b.place('intro.page', { eyebrow: 'Disclosures', heading: 'About the information on this site', lead: 'What this website is, and what it is not.', showBreadcrumbs: true }),

@@ -79,8 +79,12 @@
 		: variant_layout
 	);
 	// The picture's width at each screen, for the browser to choose its file.
+	// A plan along the foot with a picture: the stages step down across it, and the picture opens up above them.
+	const vista = $derived(variant_layout === 'foot' && panel === 'cascade' && aside === 'both' && variant_size !== 'compact');
+	// The longest word among the stages' names: they are all set at the size it fits its column at.
+	const stageWord = $derived(Math.max(1, ...rows.flatMap((fact) => String(fact.label ?? '').split(/\s+/).map((word) => word.length))));
 	const strip = $derived(panel === 'steps' || panel === 'routes' || variant_layout === 'column' || variant_layout === 'column-end' || variant_layout === 'foot');
-	const pictureSizes = $derived(variant_layout === 'panorama' || variant_layout === 'cover' ? '100vw' : (aside === 'both' && !strip) || variant_layout === 'picture-rail' ? '(min-width: 1024px) 40vw, 100vw' : '(min-width: 1024px) 67vw, 100vw');
+	const pictureSizes = $derived(variant_layout === 'panorama' || variant_layout === 'cover' ? '100vw' : vista ? '(min-width: 1024px) 60vw, 100vw' : (aside === 'both' && !strip) || variant_layout === 'picture-rail' ? '(min-width: 1024px) 40vw, 100vw' : '(min-width: 1024px) 67vw, 100vw');
 </script>
 
 <section
@@ -94,13 +98,14 @@
 		`hero--panel-${panel}`,
 		`hero--aside-${aside}`,
 		`hero--size-${variant_size}`,
+		vista && 'hero--vista',
 		!hasContent && 'hero--no-content',
 		so_o?.root,
 		className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['hero__inner', so_o?.container]} style:--hero-across={across}>
+	<div class={['hero__inner', so_o?.container]} style:--hero-across={across} style:--hero-stages={vista ? rows.length : undefined} style:--hero-word={vista ? stageWord : undefined}>
 		{#if hasMasthead}
 			<div class={['hero__masthead', so_o?.masthead]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -1872,6 +1877,130 @@
 		:where(.hero--panel-compare:not(.hero--size-compact) .hero__fact:first-child) :is(.hero__fact-value, .hero__fact-after) {
 			font-size: calc(var(--so-text-display-size) * 1.02);
 			line-height: 1.02;
+		}
+	}
+
+	/* ---- A plan stepping down across a picture: as each stage drops, more of the picture opens above it. On a phone the
+	   stages are bars climbing over the foot of the picture; from desktop up they are columns, the words beside them. ---- */
+	:where(.hero--vista) .hero__aside {
+		display: grid;
+		margin-inline: calc(-1 * var(--hero-bleed));
+		overflow: hidden;
+	}
+	:where(.hero--vista) :is(.hero__figure, .hero__panel) {
+		grid-area: 1 / 1;
+		min-width: 0;
+	}
+	:where(.hero--vista) .hero__figure {
+		align-self: start;
+		height: auto;
+		margin: 0;
+		aspect-ratio: 10 / 7;
+	}
+	:where(.hero--vista .hero__figure) :global(.hero__media) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 0;
+	}
+	:where(.hero--vista) .hero__panel {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: end;
+		padding: 62vw 0 0;
+		background: transparent;
+	}
+	/* What the plan is an example of, along its foot. */
+	:where(.hero--vista) .hero__panel-title {
+		order: 1;
+		margin: 0;
+		padding-block: var(--so-space-sm);
+		padding-inline: var(--hero-bleed);
+		background: var(--so-color-plate, var(--so-color-surface));
+		color: var(--so-color-on-plate, var(--so-color-text));
+	}
+	:where(.hero--vista) .hero__fact {
+		padding-inline: var(--so-container-gutter) var(--hero-bleed);
+		/* A look whose panels share one colour still shows where each stage begins. */
+		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+	}
+	@media (min-width: 640px) and (max-width: 1023.98px) {
+		:where(.hero--vista) .hero__figure {
+			aspect-ratio: 100 / 58;
+		}
+		:where(.hero--vista) .hero__panel {
+			padding-block-start: 54vw;
+		}
+	}
+	@media (min-width: 1024px) {
+		.hero:where(.hero--vista) {
+			padding-block-start: 0;
+		}
+		:where(.hero--vista) .hero__inner {
+			grid-template-rows: auto minmax(0, 1fr);
+			min-height: min(46rem, calc(100svh - 4.5rem));
+		}
+		:where(.hero--vista) .hero__masthead {
+			grid-row: 1;
+			grid-column: 1 / span 5;
+			padding-block: var(--so-space-2xl) 0;
+			padding-inline-end: var(--so-space-lg);
+		}
+		:where(.hero--vista) .hero__heading:where(:not(.hero__heading--long)) {
+			font-size: calc(var(--so-text-display-size) * 0.92);
+		}
+		:where(.hero--vista) .hero__content {
+			grid-row: 2;
+			grid-column: 1 / span 5;
+			align-self: end;
+			padding-block: var(--so-space-lg) var(--so-space-2xl);
+			padding-inline-end: var(--so-space-xl);
+		}
+		:where(.hero--vista) .hero__aside {
+			grid-row: 1 / -1;
+			grid-column: 6 / -1;
+			margin-inline: 0 calc(-1 * var(--hero-bleed));
+		}
+		:where(.hero--vista) .hero__figure {
+			align-self: stretch;
+			height: 100%;
+			aspect-ratio: auto;
+		}
+		:where(.hero--vista) .hero__panel {
+			padding-block-start: 15rem;
+		}
+		:where(.hero--vista) .hero__panel-title {
+			padding-inline: var(--so-space-md);
+		}
+		:where(.hero--vista) .hero__facts {
+			grid-template-columns: repeat(var(--hero-stages, 4), minmax(0, 1fr));
+			gap: 0;
+			grid-auto-rows: auto;
+			align-items: end;
+		}
+		:where(.hero--vista) .hero__fact {
+			display: flex;
+			flex-direction: column;
+			align-items: start;
+			justify-content: start;
+			gap: var(--so-space-sm);
+			border-block-start: 0;
+			border-inline-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+			min-height: calc(12.5rem + (var(--hero-stages, 4) - var(--hero-at)) * 3.75rem);
+			container-type: inline-size;
+			margin-inline-start: 0;
+			padding: var(--so-space-md);
+		}
+		:where(.hero--vista) .hero__fact-label {
+			font-size: min(calc(var(--so-text-h2-size) * 1.08), calc(100cqi / (var(--hero-word, 6) * 0.6)));
+			white-space: normal;
+			overflow-wrap: break-word;
+		}
+		:where(.hero--vista) .hero__fact-value {
+			font-size: var(--so-text-body-size);
+			line-height: 1.4;
+			text-wrap: pretty;
 		}
 	}
 </style>

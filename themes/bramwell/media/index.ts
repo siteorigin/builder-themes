@@ -12,6 +12,8 @@ const LICENSE = 'CC0-1.0';
 const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.jpg`, import.meta.url)), name, alt, license: LICENSE });
 
 export const BRAMWELL_MEDIA: PackMediaSource[] = [
+  photo("red-canoe", "Red canoe", "A couple in their sixties carrying a red canoe on their shoulders down a grassy hillside towards a lake"),
+  photo("other-chair", "The other chair", "A planner leaning forward in her armchair to listen, with an empty green armchair facing her across a low table"),
   photo("meeting-room", "Meeting room", "A calm meeting room with a long oak table, notebooks, a teapot and a window onto city rooftops"),
   photo("production-table", "Production table", "Two planners in blue workwear reviewing trays of metal brackets laid out in stages along a factory table"),
   photo("silver-impeller", "Machined impeller", "A large milled aluminium impeller with curved blades around a bored hub, close up against plain graphite"),
