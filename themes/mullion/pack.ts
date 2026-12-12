@@ -12,7 +12,7 @@ export const MULLION = createPack({
   name: "Mullion",
   version: '0.1.0',
   license: "MIT-0",
-  description: "A photographic monograph: one large picture opens every page, its caption starting at its own edge, with a short title and one action hung beside it like a wall label. One quiet sans-serif, square pictures with no frame or shadow, and a ground that changes with the exhibition: warm grey, gallery white, deep umber or a painted ochre wall.",
+  description: "A photographic monograph: one large picture opens the main pages, its caption starting at its own edge, with a short title and one action hung beside it like a wall label. One quiet sans-serif, square-cornered pictures without shadows, and a ground that changes with the exhibition: warm grey, gallery white, deep umber or a painted ochre wall.",
   tokens: MULLION_TOKENS,
   contrastPairs: MULLION_CONTRAST_PAIRS,
   baseCss: MULLION_BASE_CSS,

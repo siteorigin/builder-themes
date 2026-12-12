@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Services grid",
-	"description": "A heading followed by repeatable cards, each with an icon or its own picture (a full-colour logo, app icon or thumbnail), a title, description and optional link. Use for services, features, benefits or products.",
+	"description": "A heading followed by repeatable cards, each with an icon or its own photograph (cropped to 3:2), a title, description and optional link. Use for services, features, benefits or products.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -83,7 +83,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A full-colour logo, app icon or thumbnail shown in place of the icon. A picture of a photo’s shape runs across the card; a logo, icon or wordmark shows as a mark."
+					"description": "A photograph shown in place of the icon, cropped to 3:2. Not for logos: they would be cut off."
 				},
 				"title": {
 					"type": "string",

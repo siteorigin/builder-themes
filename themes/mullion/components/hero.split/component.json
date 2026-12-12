@@ -159,14 +159,14 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "Optional. A closer view or a companion picture, hung smaller beside the first.",
+			"description": "Optional. A closer view or a companion picture, hung smaller beside the first. Shown only with Picture last or Picture first.",
 			"group": "Media"
 		},
 		"detailCaption": {
 			"type": "string",
 			"label": "Second caption",
 			"default": "",
-			"description": "Shown under the second picture.",
+			"description": "Shown under the second picture, with Picture last or Picture first.",
 			"group": "Media"
 		}
 	},
