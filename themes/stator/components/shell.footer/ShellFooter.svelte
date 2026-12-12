@@ -357,7 +357,8 @@
 	}
 
 	/* The contact column spans a phone's two columns, and two of a tablet's four, so an address is not broken across
-	   lines; from desktop every column has the room. */
+	   lines. From desktop the columns share the row, and none is narrower than its longest word, so an email address stays
+	   whole; only one longer than 20rem breaks. */
 	:where(.footer__column--contact) {
 		grid-column: 1 / -1;
 	}
@@ -383,7 +384,7 @@
 		.footer__columns {
 			grid-template-columns: minmax(16rem, 22rem);
 			grid-auto-flow: column;
-			grid-auto-columns: minmax(0, 1fr);
+			grid-auto-columns: minmax(min-content, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		.footer__brand {
@@ -392,6 +393,10 @@
 		}
 		:where(.footer__column--contact) {
 			grid-column: auto;
+		}
+		:where(.footer__columns) li {
+			max-width: 20rem;
+			overflow-wrap: break-word;
 		}
 		:where(.footer--layout-minimal) .footer__columns {
 			grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);

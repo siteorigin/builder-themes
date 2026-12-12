@@ -800,11 +800,13 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 	.install__dot {
 		display: none;
 	}
-	/* Desktop: the verdict on one side of the stage, the table it is drawn from on the other, both large. */
-	@media (min-width: 1024px) {
+	/* A wide page: the verdict on one side of the stage, the table it is drawn from on the other, both large. A narrower
+	   one keeps the verdict above the table, since output never wraps; the verdict's column is never under its words, so a
+	   long one scrolls with the table and is not drawn over it. */
+	@media (min-width: 1280px) {
 		.install__output:where(:has(> .install__evidence)) {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) auto;
+			grid-template-columns: minmax(max-content, 1fr) auto;
 			column-gap: var(--so-space-xl);
 		}
 		.install__verdict:where(:has(~ *), .install__result > *) {
