@@ -81,6 +81,11 @@ more is in them, Team gives each person a band of colour, About turns on an ampe
 Contact is one large sentence, an address at the size of a poster or a letter to write, and Portfolio's covers take
 their shapes from the rooms.
 
+The patterns have the same hand: a sunrise over the words, services that dovetail into the invitation under them, stages
+on a folded sheet, packages one inside another, a speaker by the door, bookends, a letter slot, and a closing line whose
+full stop is the button. Search fills its box with one ink and marks each word it finds in the same. The plain index
+hangs its titles from the page's edge.
+
 `terracotta` (plaster pink and fired clay) and `mono` (white, ink, concrete, Inter, square black lines) are offered as further
 looks and are no kit's default.
 

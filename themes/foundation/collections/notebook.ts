@@ -156,9 +156,9 @@ export const SPREAD_LAYOUT = collectionLayout(
     const yours = b.el('yours', 'div', {
       name: 'Your page',
       styles: {
-        base: { layout: 'stack', gap: '0px', justify: 'center', radius: tok('radius.frame'), minWidth: '0px', paddingInline: tok('space.2xl'), paddingBlock: tok('space.2xl'), customCss: 'flex: 1 1 50%; align-self: stretch; min-height: 15rem; background-image: repeating-linear-gradient(180deg, transparent 0 2.9375rem, color-mix(in srgb, var(--so-color-brand) 26%, transparent) 2.9375rem 3rem); background-size: auto' },
+        base: { layout: 'stack', gap: '0px', justify: 'center', radius: tok('radius.frame'), minWidth: '0px', paddingInline: tok('space.2xl'), paddingBlock: tok('space.2xl'), customCss: 'flex: 1 1 50%; align-self: stretch; min-height: 14.875rem; background-image: repeating-linear-gradient(180deg, transparent 0 2.9375rem, color-mix(in srgb, var(--so-color-brand) 26%, transparent) 2.9375rem 3rem); background-size: auto' },
         tablet: { paddingInline: tok('space.lg') },
-        phone: { paddingInline: tok('space.md'), customCss: 'flex: 1 1 100%; min-height: 12rem' }
+        phone: { paddingInline: tok('space.md'), customCss: 'flex: 1 1 100%; min-height: 11.875rem' }
       }
     }, [
       b.text('yours-words', 'p', 'This page is yours. Tried it at home?', { name: 'Words', styles: { base: { textStyle: tok('text.h2'), color: tok('color.brand'), customCss: 'font-style: italic; font-weight: 400; line-height: 3rem; max-width: 10em' }, phone: { customCss: 'font-style: italic; font-weight: 400; font-size: 1.5rem; line-height: 3rem' } } }),
