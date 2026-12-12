@@ -15,8 +15,8 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
       singularName: 'Article',
       kind: 'editorial',
       route: '/articles/',
-      pageSize: 9,
-      archivePreset: { layout: 'featured', columns: 2, show: { excerpt: true, date: true, author: true, categories: true } },
+      pageSize: 7,
+      archivePreset: { layout: 'featured', columns: 3, show: { excerpt: true, date: true, author: true, categories: true } },
       rss: true,
       taxonomies: {
         categories: { label: 'Topics', terms: { objects: { label: 'Objects' }, streets: { label: 'Streets' }, rooms: { label: 'Rooms' } } },

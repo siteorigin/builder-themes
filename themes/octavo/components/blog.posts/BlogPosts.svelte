@@ -1436,11 +1436,18 @@
 		display: flex;
 		flex-direction: column;
 	}
+	:where(.posts__card--numbered.posts__card--row) .posts__headline {
+		font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
+	}
 	/* On a phone the summary runs on under the picture, rather than down a strip beside it. */
 	@container posts (max-width: 39.99rem) {
 		.posts__card:where(.posts__card--numbered.posts__card--row.posts__card--pictured) {
+			grid-template-columns: 2rem minmax(0, 1fr) 4.75rem;
 			grid-template-rows: auto auto 1fr;
 			row-gap: var(--so-space-xs);
+		}
+		:where(.posts__card--numbered.posts__card--row) .posts__headline {
+			font-size: var(--so-text-h3-size);
 		}
 		.posts__body:where(.posts__card--numbered.posts__card--row.posts__card--pictured > .posts__body) {
 			display: contents;
@@ -1469,9 +1476,6 @@
 	}
 	:where(.posts__card--text) > .posts__number {
 		align-self: baseline;
-	}
-	:where(.posts__card--numbered.posts__card--row) .posts__headline {
-		font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
 	}
 	/* In the rail a numbered story is its number, topic, date and title: the large story has the one picture. */
 	.posts__card:where(.posts__card--numbered.posts__card--brief) {
