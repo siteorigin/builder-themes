@@ -177,7 +177,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           checkQuote: 'Please reply by Wednesday.',
           check: 'Nobody asked for a reply by a day. Keep the line if it helps, or take it out.',
           note: ''
-        }),
+        }, { variant: { tone: 'stage' } }),
         b.place('demo.example', {
           eyebrow: '',
           heading: 'A long policy, in brief',

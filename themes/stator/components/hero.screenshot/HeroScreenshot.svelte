@@ -378,6 +378,9 @@
 	:where(.hero--frame-window) .hero__caption {
 		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
 	}
+	:where(.hero--tone-stage.hero--frame-plain) .hero__caption {
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
 	:where(.hero--tone-stage.hero--frame-window) .hero__caption {
 		color: var(--so-color-muted);
 	}

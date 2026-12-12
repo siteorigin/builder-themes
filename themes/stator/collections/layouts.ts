@@ -3,8 +3,8 @@
  * collection starts with a clean page the author then edits like any page:
  *
  * - `article`: a dated piece in one reading column (what a new blog starts with);
- * - `detail`: a product page, such as a use case or a workflow: a muted header band, the picture in an interface frame
- *   and the text in one reading column;
+ * - `detail`: a product page, such as a use case or a workflow: the title and the picture on the stage, the text in one
+ *   reading column;
  * - `feature` and `guide`: the same page with one fact before the text, for a collection that has the field: where the
  *   feature is available (`availability`), or what the guide needs (`requires`). A layout shows only fields its
  *   collection has, since the Builder reports any other as a problem;
@@ -12,9 +12,8 @@
  * - `example`: a hand-written example, labelled as static and with where it comes from before its text, undated;
  * - `list`: the collection's own address, every entry in one ruled, dated list.
  *
- * Every entry shares one header band (muted, its facts in mono), one picture treatment (the interface frame, at one
- * figure width, never taller than the screen can take, so a phone screenshot stands at phone size instead of filling
- * the page) and one previous/next pair (two labelled cells on a hairline). Styles are structured properties, not
+ * Every entry opens on the look's product stage, as its kit's Home does: the title large, its facts in mono, and the
+ * picture standing on the stage's foot, cropped by it and by the page's edge. All share one previous/next pair (two labelled cells on a hairline). Styles are structured properties, not
  * custom CSS, so the generator emits every one of them.
  */
 import { tok } from '@catalogue/dsl';
@@ -22,13 +21,6 @@ import { collectionLayout } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
 import type { GraphNode } from '@shared/types';
-
-/** The width every entry's picture shares: wider than the reading column, so interface text stays legible, and the
- * same on every layout, so the frame's edge never jumps between a feature, a guide, a release and an example. */
-const FIGURE_WIDTH = '60rem';
-/** How tall a picture may stand: a portrait phone screen shows whole at about phone size, a wide screen is unaffected.
- * On a phone the picture is cropped 4:5 to an interface's working area (past a sidebar, from the top), so it reads. */
-const FIGURE_HEIGHT = '36rem';
 
 const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', ...extra });
 
@@ -51,14 +43,57 @@ function more(b: ContentBuilder): string {
   ]);
 }
 
-/** The header band: eyebrow, title, lead and the line of facts under it. */
-function band(b: ContentBuilder, eyebrow: { $entry: string }, facts: string[], room: 'space.3xl' | 'space.xl' = 'space.3xl'): string {
-  return b.el('header', 'header', { name: 'Header band', styles: { base: { paddingBlock: tok(room), paddingInline: tok('container.gutter'), background: tok('color.surface-alt'), color: tok('color.text'), borderBlockEnd: tok('border.default') } } }, [
-    b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ gap: tok('space.md') }) } }, [
-      b.text('eyebrow', 'p', eyebrow, { name: 'Eyebrow', when: eyebrow, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
-      b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
-      b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Lead', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
-      b.el('meta', 'p', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), textStyle: tok('text.small'), fontFamily: tok('font.mono'), color: tok('color.muted') } } }, facts)
+/** How an entry's picture stands in its opening: a wide screen, its end running off the page's edge; or one beside a
+ * large title, at half the row. A release's is a phone screen, as tall as the opening. */
+type Stand = 'wide' | 'half' | 'phone';
+
+/** The ink of the opening's small text: the stage's own, a little quieter. */
+const QUIET = { token: 'color.on-stage', alpha: 0.84 };
+/** From the content's end edge to the window's. */
+const TO_EDGE = 'calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2))';
+/** The stage's fine rings, as the theme's heroes draw them. */
+const RINGS = 'background-image: repeating-radial-gradient(circle at 84% 135%, transparent 0 calc(var(--so-space-stage-ring) - 1.5px), var(--so-color-stage-line) calc(var(--so-space-stage-ring) - 1px) var(--so-space-stage-ring));';
+
+/** The entry's picture, standing on the opening's foot and cropped by it, as a screen sliding out of the page. */
+function screen(b: ContentBuilder, stand: Stand): string {
+  const phone = stand === 'phone';
+  return b.el('picture-column', 'div', {
+    name: 'Picture column', collapseEmpty: true,
+    styles: {
+      base: { width: phone ? '26rem' : stand === 'wide' ? '58%' : '50%', maxWidth: phone ? '40%' : '100%', flexShrink: 0, alignSelf: 'end', paddingBlockStart: tok('space.2xl'), ...(phone ? {} : { marginInlineEnd: TO_EDGE }) },
+      tablet: { width: phone ? '20rem' : 'fill', maxWidth: phone ? '45%' : 'none', ...(phone ? {} : { alignSelf: 'stretch', paddingBlockStart: '0' }) },
+      phone: { width: 'fill', maxWidth: 'none', alignSelf: 'stretch', paddingBlockStart: '0' }
+    }
+  }, [
+    b.image('image', { $entry: 'featuredImage' }, {
+      name: 'Picture', when: { $entry: 'featuredImage' },
+      styles: {
+        base: {
+          width: '100%', objectFit: 'cover', objectPosition: '0% 0%', shadow: tok('shadow.lg'),
+          ...(phone ? { maxHeight: '33rem', customCss: 'border-start-start-radius: var(--so-radius-lg); border-start-end-radius: var(--so-radius-lg)' } : { aspectRatio: '3/2', customCss: 'border-start-start-radius: var(--so-radius-lg)' })
+        },
+        ...(phone ? { phone: { maxHeight: '26rem' } } : {})
+      }
+    })
+  ]);
+}
+
+/** The opening every entry shares: the stage across the page, the title large on it, and the entry's picture standing
+ * on its foot at the end. With no picture the title has the row to itself. */
+function opening(b: ContentBuilder, eyebrow: { $entry: string }, facts: string[], stand: Stand): string {
+  return b.el('header', 'header', { name: 'Opening', styles: { base: { paddingInline: tok('container.gutter'), background: tok('color.stage'), color: tok('color.on-stage'), overflow: 'clip', customCss: RINGS } } }, [
+    b.el('header-row', 'div', { name: 'Opening row', styles: {
+      base: { layout: 'row', align: 'center', gap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' },
+      ...(stand === 'phone' ? {} : { tablet: { layout: 'stack', align: 'stretch', gap: '0' } }),
+      phone: { layout: 'stack', align: 'stretch', gap: '0' }
+    } }, [
+      b.el('header-column', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.md'), flexGrow: 1, minWidth: '0', maxWidth: '56rem', paddingBlock: tok('space.section') }, phone: { paddingBlock: tok('space.2xl') } } }, [
+        b.text('eyebrow', 'p', eyebrow, { name: 'Eyebrow', when: eyebrow, styles: { textStyle: tok('text.eyebrow'), color: QUIET } }),
+        b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok(stand === 'wide' ? 'text.h1' : 'text.display') } }),
+        b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Lead', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: QUIET, maxWidth: '34rem' } }),
+        b.el('meta', 'p', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), textStyle: tok('text.small'), fontFamily: tok('font.mono'), color: QUIET } } }, facts)
+      ]),
+      screen(b, stand)
     ])
   ]);
 }
@@ -72,92 +107,75 @@ function content(b: ContentBuilder, parts: string[], id = '', room: 'space.2xl' 
 }
 
 const body = (b: ContentBuilder) => b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } });
-/** The entry's picture in the interface frame (a hairline, the large radius, the theme's low shadow), at the shared
- * figure width and centred, in its own band between the header and the text. A phone crops it from the top: to 4:5 by
- * default, or to 3:2 for the product pages, whose pictures are close-ups drawn at 3:2. A release keeps its picture
- * whole and flat (WHOLE_ON_PHONE), as a gallery's phone screens stand, since it is usually a screen of the app, which
- * a crop would cut through: on a phone at 18rem wide at most, its height its own. */
-const WIDE_ON_PHONE = { aspectRatio: '3/2', objectPosition: '0% 0%' };
-const WHOLE_ON_PHONE = null;
-const figure = (b: ContentBuilder, after = false, phoneCrop: Record<string, string> | null = { aspectRatio: '4/5', objectPosition: '38% 0%' }, gap: 'space.2xl' | 'space.lg' = 'space.2xl') =>
-  b.el('picture-band', 'div', { name: 'Picture', collapseEmpty: true, styles: { base: after ? { paddingBlockEnd: tok(gap), paddingInline: tok('container.gutter') } : { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-    b.el('picture-column', 'div', { name: 'Picture column', collapseEmpty: true, styles: { base: { layout: 'stack', align: 'center', width: 'fill', maxWidth: FIGURE_WIDTH, marginInline: 'auto' } } }, [
-      b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { width: 'auto', maxWidth: '100%', maxHeight: FIGURE_HEIGHT, radius: tok('radius.lg'), border: tok('border.default'), ...(phoneCrop ? { shadow: tok('shadow.md') } : {}), background: tok('color.surface') }, phone: phoneCrop ? { width: 'fill', objectFit: 'cover', ...phoneCrop } : { maxWidth: '18rem', maxHeight: '48rem' } } })
-    ])
-  ]);
 const tags = (b: ContentBuilder) => b.rich('tags', { $entry: 'tags.links' }, { name: 'Tags', when: { $entry: 'tags.links' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } });
 
 export const ARTICLE_LAYOUT = collectionLayout(
-  { id: 'article', name: 'Article', description: 'A header band with the category, title, lead, date, author and reading time; the picture and the text in one reading column; and links to the previous and next entries.', tags: ['blog', 'post', 'news', 'article', 'update'], target: 'entry', kind: 'editorial' },
+  { id: 'article', name: 'Article', description: 'The category, title, lead, date, author and reading time on the stage with the picture standing beside them; the text in one reading column; and links to the previous and next entries.', tags: ['blog', 'post', 'news', 'article', 'update'], target: 'entry', kind: 'editorial' },
   (b) => [
     b.el('article', 'article', { name: 'Article' }, [
-      band(b, { $entry: 'categories' }, [dateFact(b), b.text('author', 'span', { $entry: 'author' }, { name: 'Author', when: { $entry: 'author' } }), b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })]),
-      figure(b),
+      opening(b, { $entry: 'categories' }, [dateFact(b), b.text('author', 'span', { $entry: 'author' }, { name: 'Author', when: { $entry: 'author' } }), b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })], 'half'),
       content(b, [body(b), tags(b)]),
       more(b)
     ])
   ]
 );
 
-/** A product page: the band, with the one fact the collection's entries carry (when they carry one) before the reading
- * time, then the picture in its frame, the text and the next entry. */
-const productPage = (id: string, name: string, fact?: { field: string; name: string }) => (b: ContentBuilder) => [
+/** A product page: the opening, with the one fact the collection's entries carry (when they carry one) before the
+ * reading time, then the text and the next entry. */
+const productPage = (id: string, name: string, stand: Stand, fact?: { field: string; name: string }) => (b: ContentBuilder) => [
   b.el(id, 'article', { name }, [
-    band(b, { $entry: 'categories' }, [
+    opening(b, { $entry: 'categories' }, [
       ...(fact ? [b.text(fact.field, 'span', { $entry: `field.${fact.field}` }, { name: fact.name, when: { $entry: `field.${fact.field}` } })] : []),
       b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })
-    ]),
-    figure(b, false, WIDE_ON_PHONE),
+    ], stand),
     content(b, [body(b), tags(b)]),
     more(b)
   ])
 ];
 
 export const DETAIL_LAYOUT = collectionLayout(
-  { id: 'detail', name: 'Product detail', description: 'A use case, workflow or other product page: a muted header band with the title and lead, the picture in an interface frame, the text in one reading column and links to the next and previous entries.', tags: ['use case', 'workflow', 'product', 'detail'], target: 'entry' },
-  productPage('detail', 'Detail')
+  { id: 'detail', name: 'Product detail', description: 'A use case, workflow or other product page: the title and lead large on the stage with the picture running off the page’s edge beside them, the text in one reading column and links to the next and previous entries.', tags: ['use case', 'workflow', 'product', 'detail'], target: 'entry' },
+  productPage('detail', 'Detail', 'wide')
 );
 
 export const FEATURE_LAYOUT = collectionLayout(
-  { id: 'feature', name: 'Feature', description: 'A feature page: a muted header band that says where the feature is available (the Availability field) under the title and lead, the picture in an interface frame, the text in one reading column and links to the next and previous entries.', tags: ['feature', 'product', 'plan', 'availability'], target: 'entry' },
-  productPage('feature', 'Feature', { field: 'availability', name: 'Where it is available' })
+  { id: 'feature', name: 'Feature', description: 'A feature page: the title and lead large on the stage, where the feature is available (the Availability field) under them and the picture running off the page’s edge beside them, the text in one reading column and links to the next and previous entries.', tags: ['feature', 'product', 'plan', 'availability'], target: 'entry' },
+  productPage('feature', 'Feature', 'wide', { field: 'availability', name: 'Where it is available' })
 );
 
 export const GUIDE_LAYOUT = collectionLayout(
-  { id: 'guide', name: 'Guide', description: 'A guide: a muted header band that says what the guide needs (the Requires field) under the title and lead, the picture in an interface frame, the text in one reading column and links to the next and previous entries.', tags: ['guide', 'documentation', 'how to', 'tutorial'], target: 'entry' },
-  productPage('guide', 'Guide', { field: 'requires', name: 'What it needs' })
+  { id: 'guide', name: 'Guide', description: 'A guide: the title and lead large on the stage, what the guide needs (the Requires field) under them and its picture, when it has one, beside them, the text in one reading column and links to the next and previous entries.', tags: ['guide', 'documentation', 'how to', 'tutorial'], target: 'entry' },
+  productPage('guide', 'Guide', 'half', { field: 'requires', name: 'What it needs' })
 );
 
 export const RELEASE_LAYOUT = collectionLayout(
-  { id: 'release', name: 'Release note', description: 'A release: the kind of change in mono above the title, which names the version, then the date and version, then what changed in one reading column and the picture after it, with links to the newer and older releases.', tags: ['release', 'changelog', 'version', 'update', 'notes'], target: 'entry' },
+  { id: 'release', name: 'Release note', description: 'A release: the kind of change in mono above the title, which names the version, then the date and version, with a phone screen standing beside them, then what changed in one reading column, with links to the newer and older releases.', tags: ['release', 'changelog', 'version', 'update', 'notes'], target: 'entry' },
   (b) => [
     b.el('release', 'article', { name: 'Release note' }, [
-      band(
+      opening(
         b,
         { $entry: 'field.kind' },
-        [dateFact(b), b.text('version', 'span', { $entry: 'field.version' }, { name: 'Version', when: { $entry: 'field.version' } }), b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })]
+        [dateFact(b), b.text('version', 'span', { $entry: 'field.version' }, { name: 'Version', when: { $entry: 'field.version' } }), b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })],
+        'phone'
       ),
       content(b, [body(b)]),
-      figure(b, true, WHOLE_ON_PHONE),
       more(b)
     ])
   ]
 );
 
 export const EXAMPLE_LAYOUT = collectionLayout(
-  { id: 'example', name: 'Static example', description: 'A hand-written example: a muted header band, a visible note that it is a static example and where it comes from, then the example text in one reading column.', tags: ['example', 'sample', 'demo', 'output', 'walkthrough'], target: 'entry' },
+  { id: 'example', name: 'Static example', description: 'A hand-written example: the title and lead large on the stage with the picture beside them, a visible note that it is a static example and where it comes from, then the example text in one reading column.', tags: ['example', 'sample', 'demo', 'output', 'walkthrough'], target: 'entry' },
   (b) => [
     b.el('example', 'article', { name: 'Static example' }, [
-      // No date: an example shows a format, and is not news. Its band and note are low, so the example itself shows at once.
-      band(b, { $entry: 'categories' }, [], 'space.xl'),
+      // No date: an example shows a format, and is not news. 
+      opening(b, { $entry: 'categories' }, [], 'wide'),
       content(b, [
         b.el('provenance', 'aside', { name: 'Provenance', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.md'), paddingInline: tok('space.lg'), radius: tok('radius.md'), background: tok('color.surface'), border: tok('border.default') } } }, [
           b.text('provenance-label', 'p', 'Static example', { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.text') } }),
           b.text('provenance-text', 'p', { $entry: 'field.provenance' }, { name: 'Where it comes from', when: { $entry: 'field.provenance' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
         ])
       ], 'provenance-', 'space.lg'),
-      // The example as a picture first, then the same one as text to read and copy.
-      figure(b, true, WIDE_ON_PHONE, 'space.lg'),
       content(b, [body(b)], '', 'space.lg'),
       more(b)
     ])

@@ -74,7 +74,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           imagePhone: sampleImage('taskline-hero-phone'),
           frameTitle: '',
           caption: 'Sample project: Website relaunch'
-        }, { variant: { frame: 'plain' } }),
+        }, { variant: { tone: 'stage', frame: 'plain' } }),
         b.place('features.alternating', {
           eyebrow: 'What it does',
           heading: 'From plan to review',
@@ -190,7 +190,19 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'workflows', title: 'Workflows', route: '/workflows/', description: 'Written examples of how a team could run its week in {siteName}.' }, (b) => [
-        b.place('blog.posts', { collection: WORKFLOWS, eyebrow: 'Workflows', heading: 'Two ways to run a project', headingLevel: 'h1', lead: 'One takes two weeks, the other four. Both are written examples, from the first task to the last review.', emptyText: 'The written examples are on their way, and will appear here.', count: 6, showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'Read the example' }, { variant: { layout: 'image-left' } }),
+// How long each takes is what a team asks first, so the page opens on the two drawn to one scale.
+        b.place('hero.screenshot', {
+          eyebrow: 'Workflows',
+          heading: 'Two weeks or four?',
+          lead: 'Two ways to run a project, drawn to the same scale. Both are written examples.',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('taskline-plans'),
+          imagePhone: sampleImage('taskline-plans-phone'),
+          frameTitle: '',
+          caption: ''
+        }, { variant: { tone: 'stage', frame: 'plain' } }),
+        b.place('blog.posts', { collection: WORKFLOWS, eyebrow: '', heading: 'From the first task to the last review', lead: '', emptyText: 'The written examples are on their way, and will appear here.', count: 6, columns: '2', showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'Read the example' }, { variant: { layout: 'grid' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Try one on your own board', lead: 'Start on the free plan and set up a board the same way.', primaryLabel: 'See pricing', primaryLink: pageLink('pricing'), secondaryLabel: '' }, stage)
       ]),
       kitPage({ key: 'faq', title: 'FAQs', route: '/faq/', description: 'Answers about {siteName}: plans, data, imports and support.' }, (b) => [

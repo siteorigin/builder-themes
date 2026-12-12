@@ -165,7 +165,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           actionLink: NO_LINK,
           linkLabel: '',
           link: NO_LINK
-        }, { variant: { layout: 'media-end', shape: 'phone' }, overrides: { container: { base: { 'var:pictureShare': 5 } } } }),
+        }, { variant: { tone: 'stage', layout: 'media-end', shape: 'phone' }, overrides: { container: { base: { 'var:pictureShare': 6 } } } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Other fixes',

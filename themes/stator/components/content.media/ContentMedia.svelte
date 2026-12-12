@@ -44,7 +44,7 @@
 
 {#snippet picture()}
 	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes={variant_shape === 'phone' ? '(min-width: 768px) 288px, 256px' : '(min-width: 768px) 100vw, 180vw'} class={['media__image', so_o?.media]} />
+		<SoImage {image} eager={so_eager} sizes={variant_shape === 'phone' && variant_tone === 'stage' ? '(min-width: 768px) 528px, 100vw' : variant_shape === 'phone' ? '(min-width: 768px) 288px, 256px' : '(min-width: 768px) 100vw, 180vw'} class={['media__image', so_o?.media]} />
 	</figure>
 {/snippet}
 
@@ -355,6 +355,54 @@
 			width: min(18rem, 100%);
 		}
 	}
+	/* A phone screen on the stage: no panel round it and no device. The screen stands on the section's foot, large enough
+	   to read from across the room and cropped by that foot, so the part the words talk about is what shows. */
+	.media:where(.media--tone-stage.media--shape-phone:not(.media--bare)) {
+		padding-block-end: 0;
+		overflow: clip;
+	}
+	.media__inner:where(.media--tone-stage.media--shape-phone *) {
+		row-gap: var(--so-space-xl);
+	}
+	.media__content:where(.media--tone-stage.media--shape-phone *) {
+		padding-block-end: var(--so-space-section);
+	}
+	.media__heading:where(.media--tone-stage.media--shape-phone *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.media__frame:where(.media--tone-stage.media--shape-phone *) {
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		overflow: visible;
+	}
+	:where(.media--tone-stage.media--shape-phone .media__frame) :global(.media__image:where(:not(.so-img--placeholder))) {
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		border: 0;
+		border-radius: calc(var(--so-radius-frame, var(--so-radius-lg)) * 1.5) calc(var(--so-radius-frame, var(--so-radius-lg)) * 1.5) 0 0;
+		box-shadow: var(--so-shadow-lg);
+	}
+	@media (max-width: 767.98px) {
+		.media__content:where(.media--tone-stage.media--shape-phone *) {
+			padding-block-end: 0;
+		}
+	}
+	@media (min-width: 768px) {
+		.media__frame:where(.media--tone-stage.media--shape-phone *) {
+			align-self: end;
+			justify-content: end;
+		}
+		:where(.media--tone-stage.media--shape-phone .media__frame) :global(.media__image:where(:not(.so-img--placeholder))) {
+			width: min(33rem, 100%);
+			aspect-ratio: 4 / 5;
+		}
+	}
+
 	/* A landscape interface beside its copy would be too small to read on a tablet: it takes the full measure. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		.media__inner:where(:not(.media--shape-phone *)) {

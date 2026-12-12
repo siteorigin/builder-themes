@@ -69,7 +69,7 @@
 							<!-- Code reads left to right whatever the page's direction; a line wider than the panel scrolls inside
 							     it, so the panel is focusable and named for the keyboard. -->
 							<div class={['alternating__code', so_o?.rowCode, so_oi?.[item.id]?.rowCode]} dir="ltr" role="region" aria-label={has(item.title) ? item.title : 'Code'} tabindex="0">
-								<pre class="alternating__pre"><code data-so-text={so_text?.('items.code', item.id)} class="alternating__code-text">{item.code}</code></pre>
+								<pre class="alternating__pre"><code data-so-text={so_text?.('items.code', item.id)} class="alternating__code-text">{#if so_editing}{item.code}{:else}{#each String(item.code).split('\n') as line, l}{#if l}{'\n'}{/if}{#if /^[$>] /.test(line)}<b class="alternating__prompt">{line}</b>{:else}{line}{/if}{/each}{/if}</code></pre>
 							</div>
 						{:else if !has(item.image) && !so_editing}
 							<!-- No picture: a published row is its copy alone; the empty frame stays in Edit, to be filled. -->
@@ -351,6 +351,20 @@
 		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
 		border-color: color-mix(in srgb, var(--so-color-on-inverse) 24%, var(--so-color-inverse));
 	}
+	/* What was typed stands out from what came back. */
+	.alternating__prompt {
+		font-weight: var(--so-text-h3-weight);
+		color: var(--so-color-accent);
+	}
+	/* The first sample is the section's picture: on the product stage, larger, its command in the stage's own ink. */
+	.alternating__code:where(.alternating__row:first-child *) {
+		border-color: transparent;
+		background: var(--so-color-stage, var(--so-color-brand));
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+	}
+	.alternating__prompt:where(.alternating__row:first-child *) {
+		color: inherit;
+	}
 	.alternating__code:where(:focus-visible) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
@@ -530,6 +544,12 @@
 		:where(.alternating__row--bare) :global(.alternating__link) {
 			grid-area: 3 / 3;
 			margin-block-start: var(--so-space-md);
+		}
+	}
+	@media (min-width: 1024px) {
+		.alternating__code-text:where(.alternating__row:first-child *) {
+			font-size: calc(var(--so-text-body-size) * 1.12);
+			font-weight: var(--so-text-eyebrow-weight);
 		}
 	}
 </style>

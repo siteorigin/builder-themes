@@ -115,7 +115,7 @@
 					"label": "Code",
 					"default": "",
 					"multiline": true,
-					"description": "Optional. A command and what it prints, or a short code sample, shown as real, selectable text on a terminal panel in place of the picture. Spaces are kept, so columns line up; a line longer than about 40 characters scrolls inside the panel on a phone."
+					"description": "Optional. A command and what it prints, or a short code sample, shown as real, selectable text on a terminal panel in place of the picture. Spaces are kept, so columns line up; a line longer than about 40 characters scrolls inside the panel on a phone. In the first row it stands on the product stage, larger."
 				},
 				"side": {
 					"type": "enum",

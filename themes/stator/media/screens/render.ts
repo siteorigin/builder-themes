@@ -7,8 +7,9 @@
  *   npx tsx --tsconfig tsconfig.json themes/stator/media/screens/render.ts timeline   those whose ID ends so
  *   ... --out <dir>                                                                  somewhere else, to compare
  *
- * Each is drawn to be read where the theme shows it. The hero is two columns of the board with one task crossing between
- * them (864 × 486 CSS pixels, 16:9, with a narrower crop of its own for phones); the four workspace views fill a feature row or a tab (800 × 500);
+ * Each is drawn to be read where the theme shows it. The hero is the week's board with one task crossing between two
+ * columns (864 × 486 CSS pixels, 16:9, with a narrower crop of its own for phones; the two workflows on one scale
+ * are drawn the same size); the four workspace views fill a feature row or a tab (800 × 500);
  * the four focused views, one example each, fill a Features card and its entry page (420 × 280, 3:2); and
  * the four tab views, compact, fill the Features tabs (600 × 375), which a phone shows at 135% of its panel. Phones crop a
  * picture to 4:5 from its top left, so the left half of each wide view holds the part its copy talks about. There is
@@ -135,6 +136,30 @@ body { font: 500 14px/1.4 Inter, sans-serif; color: var(--ink); background: var(
 .views .i { width: 15px; height: 15px; }
 .grow { flex: 1; }
 
+/* Two plans on one scale */
+.plans { position: relative; height: 100%; padding-top: 44px; display: grid; grid-template-rows: 1fr 1fr; gap: 14px; background: var(--panel); }
+.rules { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.rules span { padding: 13px 16px; font: 500 13px/1.2 Mono, monospace; color: var(--muted); border-inline-start: 1px solid var(--line-2); }
+.rules span:first-child { border: 0; }
+.plan { position: relative; display: flex; }
+.run { position: relative; width: calc(25% * var(--weeks)); padding: 22px 24px; border-radius: 0 16px 16px 0; display: flex; flex-direction: column; overflow: hidden; }
+.plan.long .run { border-radius: 16px 0 0 0; }
+.run b { font-size: 60px; font-weight: 680; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+.run small { margin-top: 8px; font-size: 19px; font-weight: 550; letter-spacing: -.01em; }
+.plan.short .run { background: #c7d7ff; color: var(--ink); }
+.plan.long .run { background: #0b1733; color: #fff; }
+.parts { position: absolute; inset: auto 0 0 0; display: grid; grid-template-columns: repeat(var(--weeks), 1fr); }
+.parts span { padding: 13px 16px 15px 24px; font-size: 15px; font-weight: 600; border-inline-start: 1px solid rgb(255 255 255 / .22); border-block-start: 1px solid rgb(255 255 255 / .22); white-space: nowrap; }
+.plan.short .parts span { border-color: rgb(18 32 51 / .18); }
+.parts span:first-child { border-inline-start: 0; }
+.plan.long .parts span:last-child { background: #c9f0dc; color: #0d3a26; }
+.plans.small { padding-top: 36px; gap: 10px; }
+.small .rules span { padding: 10px 12px; }
+.small .run { padding: 16px; }
+.small .run b { font-size: 28px; }
+.small .run small { font-size: 15px; margin-top: 5px; }
+.small .parts span { height: 34px; padding: 0; }
+
 /* Board */
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 16px 18px 0; flex: 1; min-height: 0; background: var(--ground); }
 .col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -152,31 +177,44 @@ body { font: 500 14px/1.4 Inter, sans-serif; color: var(--ink); background: var(
 .add { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 8px; font-size: 13px; font-weight: 600; color: var(--faint); }
 .add .i { width: 15px; height: 15px; }
 
-/* The hero: two columns to the picture's edges and the one task crossing between them. */
-.cross { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 100%; background: #fff; }
-.cross section { position: relative; padding: 20px 34px; }
-.cross h3 { font-size: 30px; font-weight: 680; letter-spacing: -.035em; line-height: 1.2; }
-.cross .from { background: #f3f6fd; color: #52647b; }
-.cross .to { background: #dfe8ff; color: #12339a; }
-.cross .gap { position: absolute; inset: 74px 34px 128px; border: 2.5px dashed #a9b9dc; border-radius: 16px; }
-.cross .rest { position: absolute; left: 34px; right: 34px; bottom: -22px; display: flex; align-items: baseline; justify-content: space-between; height: 92px; padding: 18px 22px; border-radius: 16px; background: #fff; color: var(--ink); }
-.cross .rest b { font-size: 20px; font-weight: 620; letter-spacing: -.02em; }
-.cross .rest span { font-size: 16px; color: var(--muted); }
-.cross .task { position: absolute; left: 178px; top: 92px; width: 560px; height: 236px; padding: 30px 34px 28px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 22px; background: var(--accent); color: #fff; transform: rotate(-3.5deg); box-shadow: 0 22px 28px -14px rgb(18 51 154 / .42), 0 3px 8px rgb(18 51 154 / .18); }
-.cross .task b { font-size: 58px; font-weight: 680; letter-spacing: -.05em; line-height: 1.02; }
-.cross .by { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 600; letter-spacing: -.015em; }
+/* The hero: three columns of the board, full of the week's cards, and the one task crossing between two of them. */
+.cross { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); height: 100%; background: #fff; }
+.cross section { display: flex; flex-direction: column; gap: 11px; min-width: 0; padding: 17px 16px 0; border-inline-start: 1px solid var(--line); }
+.cross section:first-child { border: 0; }
+.cross h3 { display: flex; align-items: baseline; justify-content: space-between; height: 32px; padding-inline: 4px; font-size: 22px; font-weight: 680; letter-spacing: -.03em; line-height: 1.2; }
+.cross h3 small { font: 500 14px/1 Mono, monospace; color: var(--muted); letter-spacing: 0; }
+.cross .from { background: #f3f6fd; }
+.cross .to { background: #cfddff; color: #12339a; }
+.cross .to h3 small { color: #12339a; }
+.cross .end { background: #e6f5ee; color: #0f5a46; }
+.cross .end h3 small { color: #0f5a46; }
+.cross .gap { height: 158px; flex: none; border: 2.5px dashed #a9b9dc; border-radius: 14px; }
+.cross .room { height: 158px; flex: none; }
+.cross .rest { display: flex; flex-direction: column; justify-content: space-between; height: 106px; flex: none; padding: 14px 15px 13px; border-radius: 14px; background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgb(18 32 51 / .1); }
+.cross .rest b { font-size: 19px; font-weight: 640; letter-spacing: -.025em; line-height: 1.18; }
+.cross .rest > span { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 550; color: var(--muted); }
+.cross .rest > span .av { margin-inline-start: auto; }
+.cross .rest.wait > span { color: var(--block); }
+.cross .rest.ok > span { color: var(--done); }
+.cross .av { width: 30px; height: 30px; font-size: 12px; }
+.cross .task { position: absolute; left: 112px; top: 62px; width: 372px; height: 156px; padding: 20px 22px 18px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 18px; background: var(--accent); color: #fff; transform: rotate(-4deg); box-shadow: 0 26px 30px -12px rgb(18 51 154 / .5), 0 4px 10px rgb(18 51 154 / .22); }
+.cross .task b { font-size: 37px; font-weight: 680; letter-spacing: -.045em; line-height: 1.04; }
+.cross .by { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; letter-spacing: -.015em; }
 .cross .by em { margin-inline-start: auto; font-style: normal; color: #dfe8ff; }
-.cross .av { width: 40px; height: 40px; font-size: 15px; }
-.cross .hand { position: absolute; right: -14px; bottom: -34px; width: 56px; height: 56px; fill: var(--ink); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+.cross .hand { position: absolute; right: -12px; bottom: -28px; width: 46px; height: 46px; fill: var(--ink); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
 .slimmed { height: 100%; }
-.slimmed .cross section { padding: 18px 16px; }
-.slimmed .cross h3 { font-size: 20px; }
-.slimmed .cross .gap { inset: 62px 16px 26px; border-width: 2px; }
-.slimmed .cross .task { left: 34px; top: 92px; width: 272px; height: 224px; padding: 20px 20px 18px; border-radius: 18px; }
-.slimmed .cross .task b { font-size: 41px; line-height: 1.04; }
-.slimmed .cross .by { font-size: 15.5px; gap: 8px; }
-.slimmed .cross .av { width: 30px; height: 30px; font-size: 11.5px; }
-.slimmed .cross .hand { width: 42px; height: 42px; right: -6px; bottom: -26px; }
+.slimmed .cross { grid-template-columns: 1fr 1fr; }
+.slimmed .cross section { gap: 9px; padding: 14px 11px 0; }
+.slimmed .cross h3 { font-size: 18px; height: 26px; }
+.slimmed .cross .gap, .slimmed .cross .room { height: 148px; }
+.slimmed .cross .rest { height: 92px; padding: 11px 12px; border-radius: 12px; }
+.slimmed .cross .rest b { font-size: 16px; letter-spacing: -.035em; }
+.slimmed .cross .rest > span { white-space: nowrap; font-size: 13px; }
+.slimmed .cross .task { left: 40px; top: 48px; width: 246px; height: 140px; padding: 16px 17px 14px; border-radius: 16px; }
+.slimmed .cross .task b { font-size: 30px; }
+.slimmed .cross .by { font-size: 14.5px; gap: 8px; }
+.slimmed .cross .av { width: 26px; height: 26px; font-size: 10.5px; }
+.slimmed .cross .hand { width: 38px; height: 38px; right: -8px; bottom: -22px; }
 
 /* The hero's board: three lanes, each on its own ground. */
 .top.hero { height: 58px; gap: 16px; padding: 0 20px; }
@@ -388,19 +426,24 @@ const card = (t: Task) => {
 const STAGE_COLOUR: Record<Stage, string> = { backlog: 'var(--backlog)', week: 'var(--week)', review: 'var(--review)', done: 'var(--done)' };
 
 /**
- * The hero: one task, filled in the app's blue and far larger than anything else, on its way from one column to the
- * next. Its old place is an empty outline; a quiet card at the foot of each column says this is a board. The phone's
- * picture is the same moment in a narrower crop.
+ * The hero: the week's board, three columns of real cards, with one task filled in the app's blue and twice the size of
+ * the rest on its way from one column to the next; its old place is an empty outline. The phone's picture is the same
+ * moment with two of the columns.
  */
 const pointer = '<svg class="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.3 1.5L9.4 18.6z"/></svg>';
-const handover = (after: string, beside: string) => `<div class="cross">
-  <section class="from"><h3>This week</h3><i class="gap"></i>${after}</section>
-  <section class="to"><h3>In review</h3>${beside}</section>
+const rest = (title: string) => {
+  const t = TASKS.find((x) => x.title === title)!;
+  const [cls, note] = t.blockedBy ? ['wait', `Waits on ${t.blockedBy}`] : t.stage === 'done' ? ['ok', `${icon('check')}Done`] : ['', `Due ${t.due}`];
+  return `<div class="rest ${cls}"><b>${t.title}</b><span>${note}${avatar(t.owner!)}</span></div>`;
+};
+const handover = (phone = false) => `<div class="cross">
+  <section class="from"><h3>This week<small>4</small></h3><i class="gap"></i>${rest('Set up analytics')}${rest('Build pricing page')}${rest('Draft homepage copy')}</section>
+  <section class="to"><h3>In review<small>2</small></h3><i class="room"></i>${rest('Pricing page copy')}</section>
+  ${phone ? '' : `<section class="end"><h3>Done<small>4</small></h3>${['Site map agreed', 'Content audit', 'Set up staging site', 'Choose type and colours'].map(rest).join('')}</section>`}
   <div class="task"><b>Homepage hero design</b><span class="by">${avatar('lena')}<span>Lena Ortiz</span><em>Due Thu 12</em></span>${pointer}</div>
 </div>`;
-const quiet = (title: string, note: string) => `<div class="rest"><b>${title}</b><span>${note}</span></div>`;
-const board = () => handover(quiet('Build pricing page', 'Tom Becker'), quiet('Pricing page copy', 'Priya Nair'));
-const boardPhone = () => `<div class="slimmed">${handover('', '')}</div>`;
+const board = () => handover();
+const boardPhone = () => `<div class="slimmed">${handover(true)}</div>`;
 
 // The timeline counts working days (Mon 9 Dec is 0, Mon 16 is 5, Mon 23 is 10), one scale for the week rules, bars, old
 // positions, arrows and the launch. Task names sit in a column at the start, so a phone's crop from the left keeps the
@@ -590,10 +633,22 @@ const weeklyTab = () => `<div class="main" style="height:100%">${mini('Week of 9
     <div class="stack-slip"><b>Build pricing page</b><small>new date <span class="num">Mon 16</span></small></div>
     <div class="stack-slip"><b>Set up analytics</b><small>no new date, waits on Maya</small></div></div></div></div></div>`;
 
+// The two workflows on one scale: four weeks across, each plan a bar as long as it takes, so the picture says which is
+// the shorter before a word is read. On a phone the bars stand under their names.
+const PLANS = [
+  { weeks: 2, name: 'Two weeks', what: 'A product sprint', parts: ['Plan and build', 'Finish and review'], cls: 'short' },
+  { weeks: 4, name: 'Four weeks', what: 'A website relaunch', parts: ['Copy', 'Design', 'Build', 'Review, launch'], cls: 'long' }
+];
+const plans = (phone = false) => `<div class="plans${phone ? ' small' : ''}"><div class="rules">${[1, 2, 3, 4].map((w) => `<span>${phone ? w : `Week ${w}`}</span>`).join('')}</div>
+  ${PLANS.map((p) => `<section class="plan ${p.cls}" style="--weeks:${p.weeks}"><div class="run"><b>${p.name}</b><small>${p.what}</small>
+    <div class="parts">${p.parts.map((x) => `<span>${phone ? '' : x}</span>`).join('')}</div></div></section>`).join('')}</div>`;
+
 /** Each picture: its CSS canvas and the size it is saved at (16:9 for the hero, 16:10 for the workspace views, 3:2 for the focused ones). */
 const SCREENS: Record<string, { width: number; height: number; out: [number, number]; draw: () => string }> = {
   'taskline-hero': { width: 864, height: 486, out: [2400, 1350], draw: board },
   'taskline-hero-phone': { width: 332, height: 372, out: [1328, 1488], draw: boardPhone },
+  'taskline-plans': { width: 864, height: 486, out: [2400, 1350], draw: () => plans() },
+  'taskline-plans-phone': { width: 332, height: 372, out: [1328, 1488], draw: () => plans(true) },
   'taskline-timeline-phone': { width: 332, height: 400, out: [1328, 1600], draw: timelinePhone },
   'taskline-timeline': { width: 800, height: 500, out: [2048, 1280], draw: timeline },
   'taskline-task': { width: 640, height: 400, out: [2048, 1280], draw: taskTab },

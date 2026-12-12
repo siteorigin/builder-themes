@@ -187,7 +187,7 @@
 			"default": "",
 			"group": "Picture",
 			"multiline": true,
-			"description": "Optional. What a command prints, shown in the frame as real, selectable text on a terminal ground, in place of the picture: write the command on the first line after a $, then its output. Spaces are kept, so columns line up; a line longer than about 40 characters scrolls inside the frame on a phone. On the full-width stage, a first line of output with a blank line after it is set large, as the result."
+			"description": "Optional. What a command prints, shown in the frame as real, selectable text on a terminal ground, in place of the picture: write the command on the first line after a $, then its output. Spaces are kept, so columns line up; a line longer than about 40 characters scrolls inside the frame on a phone. On the full-width stage, a first line of output with a blank line after it is set large, as the result; on a phone, output in three or more columns then shows its first and last."
 		},
 		"image": {
 			"type": "image",

@@ -1,6 +1,6 @@
 /**
  * Stator's sample pictures: original, fictional interface screens in the public domain (see NOTICE.md), shown by its site
- * kits, layouts and patterns through `sampleImage('<id>')`. They show invented products only. Taskline's fifteen screens
+ * kits, layouts and patterns through `sampleImage('<id>')`. They show invented products only. Taskline's screens
  * are drawn from one set of sample data by `screens/render.ts`, Draftwise's ten by `screens/draftwise.ts` from the
  * documents its kit prints as text, and Trailnote's eight phone screens by `screens/trailnote.ts`. Branchkit, a command
  * line tool, has no pictures: its kit shows the tool's output as real text (`kits/branchkit-samples.ts`). The build
@@ -15,8 +15,10 @@ const LICENSE = 'CC0-1.0';
 const picture = (id: string, file: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${file}`, import.meta.url)), name, alt, license: LICENSE });
 
 export const STATOR_MEDIA: PackMediaSource[] = [
-  picture('taskline-hero', 'taskline-hero.jpg', 'Taskline board', 'A sample board close up: the task Homepage hero design, due Thu 12 for Lena Ortiz, being moved from the column This week, where its place is an empty outline, to In review'),
-  picture('taskline-hero-phone', 'taskline-hero-phone.jpg', 'Taskline board, for phones', 'A sample task, Homepage hero design, due Thu 12 for Lena Ortiz, being moved from This week, where its place is an empty outline, to In review'),
+  picture('taskline-hero', 'taskline-hero.jpg', 'Taskline board', 'A sample board of three columns, This week, In review and Done, with a card for each task: Homepage hero design, due Thu 12 for Lena Ortiz, larger than the rest, is being moved from This week, where its place is an empty outline, to In review'),
+  picture('taskline-hero-phone', 'taskline-hero-phone.jpg', 'Taskline board, for phones', 'Two columns of a sample board, This week and In review: the task Homepage hero design, due Thu 12 for Lena Ortiz, is being moved from the first, where its place is an empty outline, to the second'),
+  picture('taskline-plans', 'taskline-plans.jpg', 'Taskline workflows, to scale', 'Two sample plans on one scale of four weeks: a product sprint takes the first two, one to plan and build and one to finish and review; a website relaunch takes all four: copy, design, build, then review and launch'),
+  picture('taskline-plans-phone', 'taskline-plans-phone.jpg', 'Taskline workflows, for phones', 'Two sample plans on one scale of four weeks: a product sprint takes two, a website relaunch all four'),
   picture('taskline-timeline-phone', 'taskline-timeline-phone.jpg', 'Taskline timeline, for phones', 'A sample timeline: Homepage hero design has moved two days later, Build pricing page moved with it, and the line runs on from there to the launch on 23 December'),
   picture('taskline-timeline', 'taskline-timeline.jpg', 'Taskline timeline', 'A sample timeline of working days from 9 December: Homepage hero design has moved two days later, its old dates outlined, and Build pricing page, which waits on it, moved with it; Set up analytics waits on Draft homepage copy; the launch is on Monday 23'),
   picture('taskline-task', 'taskline-task.jpg', 'Taskline task panel', 'A sample task, Draft homepage copy, open beside the week’s list, with its owner, due date, a checklist two of three done and two comments'),
@@ -34,8 +36,8 @@ export const STATOR_MEDIA: PackMediaSource[] = [
   picture('taskline-timeline-tab', 'taskline-timeline-tab.jpg', 'Taskline timeline, compact', 'A sample timeline across two weeks: Homepage hero design moved two days later, its old dates outlined, and Build pricing page, which waits on it, moved with it; Set up analytics waits on Draft homepage copy'),
   picture('taskline-review-tab', 'taskline-review-tab.jpg', 'Taskline review, compact', 'A sample review queue: Homepage hero design from Lena Ortiz, needing review, with a note and Approve and Request changes buttons, then Pricing page copy from Priya Nair'),
   picture('taskline-weekly-tab', 'taskline-weekly-tab.jpg', 'Taskline weekly summary, compact', 'A sample weekly summary: 8 tasks finished, 6 under way and 1 blocked, each project with its finished, under way and blocked tasks, and the two tasks carried over'),
-  picture('draftwise-hero', 'draftwise-hero.jpg', 'Draftwise draft, marked', 'A sample draft: three facts from the brief, each joined to the line it became, and a fourth line marked in yellow, Please reply by Wednesday, which is not in the brief'),
-  picture('draftwise-hero-phone', 'draftwise-hero-phone.jpg', 'Draftwise draft, marked, for phones', 'A sample draft with the words that came from the brief underlined and the line it added, Please reply by Wednesday, marked in yellow and labelled Not in your brief'),
+  picture('draftwise-hero', 'draftwise-hero.jpg', 'Draftwise draft, marked', 'A brief that says Sam owns the pricing page, and over it the draft written from it: Sam owns the pricing page from here, the brief’s words in white on black, then Please reply by Wednesday, marked in yellow because it was not in the brief'),
+  picture('draftwise-hero-phone', 'draftwise-hero-phone.jpg', 'Draftwise draft, marked, for phones', 'A brief that says Sam owns the pricing page, and under it the draft: those words again in white on black, then Please reply by Wednesday, marked in yellow because it was not in the brief'),
   picture('draftwise-brief', 'draftwise-brief.jpg', 'Draftwise brief', 'A sample brief for a meeting follow-up, with its audience, goal, tone and three key points, beside the three sections the draft will have: What was decided, Who owns what and What to do next'),
   picture('draftwise-draft', 'draftwise-draft.jpg', 'Draftwise first draft', 'A sample first draft, Follow-up: website relaunch planning, each paragraph under the section it fills, with the brief it came from beside it'),
   picture('draftwise-review', 'draftwise-review.jpg', 'Draftwise review', 'A sample draft under review: the line Please reply by Wednesday is marked as not in the brief, with Keep and Take out under it; beside it the checklist, dates and names confirmed, one item waiting, and Mark as reviewed not yet available'),

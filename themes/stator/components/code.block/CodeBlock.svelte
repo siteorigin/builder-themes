@@ -258,6 +258,11 @@
 		font: inherit;
 		letter-spacing: inherit;
 	}
+	/* With its output under it, the code is what was typed: it stands out from what came back. */
+	.codeblock__code:where(.codeblock__pre:has(+ .codeblock__output) *) {
+		font-weight: var(--so-text-h3-weight);
+		color: var(--so-color-accent);
+	}
 	@media (min-width: 768px) {
 		.codeblock__pre {
 			padding-inline: var(--so-space-lg);
