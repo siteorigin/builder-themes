@@ -600,6 +600,9 @@
 				},
 				"text": {
 					"label": "Text only"
+				},
+				"keys": {
+					"label": "Key tags on a board"
 				}
 			}
 		}

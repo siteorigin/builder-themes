@@ -146,28 +146,24 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
           description: 'The servicing, brake, suspension, tyre, electrical and fault-finding work {siteName} does.'
         },
         (b) => [
-          b.place('intro.page', {
-            eyebrow: 'Services',
-            heading: 'Servicing and repairs', image: sampleImage('westside-engine'),
-            lead: 'What each job involves, so you can tell whether we can help before you ask.'
-          }, { variant: { layout: 'media-start' } }),
-          // The services themselves, so each row opens that service's own page and a new service joins the list.
+          // The services themselves, on the board behind the desk: each tag opens that service's own page, and a new service gets a hook.
           b.place(
             'blog.posts',
             {
               eyebrow: '',
-              heading: 'Jobs we do',
-              lead: '',
+              heading: 'Servicing and repairs',
+              headingLevel: 'h1',
+              lead: 'What each job involves, so you can tell whether we can help before you ask.',
               collection: '@collection:services',
               count: 12,
+              columns: '3',
               showDate: false,
               showAuthor: false,
-              showCategories: true,
+              showCategories: false,
               showExcerpt: true,
-              showReadMore: true,
-              readMoreLabel: 'See what is covered'
+              showReadMore: false
             },
-            { variant: { layout: 'image-right' } }
+            { variant: { tone: 'inverse', layout: 'keys' } }
           ),
           b.place(
             'content.text',

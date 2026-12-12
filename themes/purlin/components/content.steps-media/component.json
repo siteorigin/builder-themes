@@ -390,6 +390,9 @@
 				},
 				"media-first": {
 					"label": "Picture first"
+				},
+				"props": {
+					"label": "On steel props"
 				}
 			}
 		}

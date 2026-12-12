@@ -44,12 +44,39 @@
 	} = $props();
 
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
-	const pictured = $derived(variant_layout !== 'text');
+	const keys = $derived(variant_layout === 'keys');
+	const pictured = $derived(variant_layout !== 'text' && !keys);
 	/** Each entry's title is a heading one rank under the list's own (the list's rank when it has no heading). */
 	const itemLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
 </script>
+
+<!-- What an entry's tag hangs from: the hook in the board, a split ring through the tag's eyelet, and a car key. -->
+{#snippet hung(kind)}
+	<svg class="posts__key" viewBox="0 0 96 204" aria-hidden="true" focusable="false">
+		<g class={['posts__key-swing', `posts__key-swing--${kind}`]}>
+			{#if kind === 0}
+				<path class="posts__key-metal" d="M36 116h18v62l-9 12-9-9v-8l5-5-5-6v-7l5-5-5-6z" />
+				<path class="posts__key-head" d="M31 54h28a11 11 0 0 1 11 11v38a17 17 0 0 1-17 17H37a17 17 0 0 1-17-17V65a11 11 0 0 1 11-11z" />
+				<path class="posts__key-mark" d="M34 78h22v10H34zM34 94h22v10H34z" />
+			{:else if kind === 1}
+				<path class="posts__key-metal" d="M38 112h14v68l-7 9-7-7v-9l5-5-5-5v-8l5-5-5-5z" />
+				<path class="posts__key-head" d="M45 52c17 0 29 13 29 30 0 14-9 24-18 33H34c-9-9-18-19-18-33 0-17 12-30 29-30z" />
+				<path class="posts__key-mark" d="M45 74a11 11 0 1 1 0 22 11 11 0 0 1 0-22z" />
+			{:else}
+				<path class="posts__key-metal" d="M37 108h16v74l-8 8-8-8v-7l6-5-6-5v-10l6-5-6-5z" />
+				<path class="posts__key-head" d="M28 54h34l13 16v28l-13 16H28L15 98V70z" />
+				<path class="posts__key-mark" d="M29 80h32v5H29zM29 91h32v5H29z" />
+			{/if}
+			<circle class="posts__key-hole" cx="45" cy="64" r="5" />
+		</g>
+		<circle class="posts__key-eyelet" cx="88" cy="62" r="7" />
+		<path class="posts__key-ring" d="M45 64a24 24 0 1 1 43-2" />
+		<path class="posts__key-hook" d="M66 8v22a7 7 0 0 0 13 2" />
+		<circle class="posts__key-plate" cx="66" cy="9" r="7" />
+	</svg>
+{/snippet}
 
 {#if entries.length > 0 || so_text}
 <section
@@ -73,8 +100,9 @@
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
 		{#if entries.length > 0}
 			<ul class={['posts__list', so_o?.list]}>
-				{#each entries as item (item.id)}
+				{#each entries as item, index (item.id)}
 					<li class="posts__item">
+						{#if keys}{@render hung(index % 3)}{/if}
 						<article class={['posts__card', pictured && has(item.image) && 'posts__card--pictured', so_o?.card]}>
 							{#if pictured && has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
@@ -106,7 +134,7 @@
 	/*
 	 * Purlin's latest notes: entries as ruled rows, a hairline above each, a 3:2 thumbnail at the start edge (or the end, or
 	 * alternating) beside the category, the title (a heading) as the link, the date and byline, and the excerpt. Grid, Masonry and Featured
-	 * first set the same entries in columns, each under its own rule; Text only drops the pictures. The whole row is the
+	 * first set the same entries in columns, each under its own rule; Text only drops the pictures; Keys hangs them on a board. The whole row is the
 	 * title link's target. No cards, no shadows.
 	 */
 	:where(.posts--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
@@ -333,6 +361,70 @@
 		:where(.posts--layout-text .posts__body) > :global(*) { grid-column: 1 / span 4; }
 		:where(.posts--layout-text .posts__body) > .posts__text { grid-column: 6 / span 4; grid-row: 1 / -1; align-self: center; }
 		:where(.posts--layout-text .posts__body) > .posts__more { grid-column: 10 / -1; grid-row: 1 / -1; align-self: center; justify-self: end; margin: 0; text-align: end; white-space: nowrap; }
+	}
+
+	/*
+	 * Keys: the board behind a garage's desk. A perforated steel panel in the sign's colour, and on it a hook for each
+	 * entry, with a car key and a broad paper tag on one ring. The tag carries the entry's title and excerpt and is its
+	 * link. The board repeats its hooks for as many entries as there are.
+	 */
+	:where(.posts--layout-keys) {
+		--keys-board: var(--so-color-sign, var(--so-color-brand));
+		--keys-paper: var(--so-color-on-inverse);
+		--keys-ink: var(--so-color-inverse);
+	}
+	.posts:where(.posts--layout-keys) { padding-block: var(--so-space-xl) var(--so-space-2xl); }
+	.posts__list:where(.posts--layout-keys *) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg) var(--so-space-md);
+		padding: var(--so-space-lg) var(--so-space-sm) var(--so-space-xl);
+		border: 1px solid color-mix(in srgb, var(--keys-board) 70%, black);
+		border-radius: var(--so-radius-lg);
+		background-color: var(--keys-board);
+		background-image: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--keys-board) 62%, black) 0 0.14rem, transparent 0.17rem);
+		background-size: 1.25rem 1.25rem;
+		box-shadow: inset 0 2px 0 color-mix(in srgb, var(--keys-board) 78%, white), inset 0 -3px 0 color-mix(in srgb, var(--keys-board) 76%, black);
+	}
+	.posts__item:where(.posts--layout-keys *) { --keys-art: calc(4.75rem * var(--posts-thumbnail-scale) / 100); position: relative; display: grid; min-height: calc(var(--keys-art) * 2.1); padding-block-start: calc(var(--keys-art) * 0.32); padding-inline-start: calc(var(--keys-art) * 0.7); border: 0; }
+	.posts__card:where(.posts--layout-keys *) {
+		padding-block: var(--so-space-md) var(--so-space-lg);
+		padding-inline: calc(var(--keys-art) * 0.44) var(--so-space-md);
+		border-radius: 1.4rem var(--so-radius-sm) var(--so-radius-sm) 1.4rem;
+		corner-shape: bevel;
+		background-color: var(--keys-paper);
+		color: var(--keys-ink);
+		box-shadow: 0 0.35rem 0.6rem color-mix(in srgb, black 34%, transparent);
+		--posts-quiet: color-mix(in srgb, currentColor 82%, var(--keys-paper));
+		--so-surface-ink: currentColor;
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	:where(.posts--layout-keys .posts__body) .posts__name { display: block; }
+	:where(.posts--layout-keys .posts__body) .posts__name::before { content: none; }
+	:where(.posts--layout-keys .posts__body) :global(.posts__title) { font-size: calc(var(--so-text-h3-size) * 1.22); line-height: 1.08; }
+	:where(.posts--layout-keys .posts__card) :global(.posts__title:where(:focus-visible))::after { outline-offset: -5px; }
+	.posts__key { position: absolute; z-index: 1; inset-block-start: 0; inset-inline-start: 0; width: var(--keys-art); height: auto; overflow: visible; pointer-events: none; }
+	.posts__key:where(:dir(rtl)) { transform: scaleX(-1); }
+	.posts__key-swing { transform-origin: 46px 56px; transform: rotate(7deg); }
+	.posts__key-swing:where(.posts__key-swing--1) { transform: rotate(13deg); }
+	.posts__key-swing:where(.posts__key-swing--2) { transform: rotate(3deg); }
+	.posts__key-head { fill: var(--keys-ink); stroke: color-mix(in srgb, var(--keys-ink) 66%, white); stroke-width: 1.5; }
+	.posts__key-mark { fill: color-mix(in srgb, var(--keys-ink) 70%, white); }
+	.posts__key-metal { fill: color-mix(in srgb, var(--keys-paper) 72%, var(--keys-ink)); stroke: color-mix(in srgb, var(--keys-paper) 34%, var(--keys-ink)); stroke-width: 1.5; stroke-linejoin: round; }
+	.posts__key-hole { fill: var(--keys-board); }
+	.posts__key-eyelet { fill: var(--keys-board); stroke: color-mix(in srgb, var(--keys-paper) 50%, var(--keys-ink)); stroke-width: 4; }
+	.posts__key-ring { fill: none; stroke: color-mix(in srgb, var(--keys-paper) 84%, var(--keys-ink)); stroke-width: 4; stroke-linecap: round; }
+	.posts__key-hook { fill: none; stroke: var(--keys-ink); stroke-width: 5; stroke-linecap: round; }
+	.posts__key-plate { fill: var(--keys-ink); }
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		.posts__key-swing { transition: transform 300ms ease; }
+		.posts__key-swing:where(.posts__item:hover *) { transform: rotate(-2deg); }
+	}
+	@media (min-width: 640px) {
+		.posts__list:where(.posts--layout-keys *) { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: var(--so-space-lg); }
+	}
+	@media (min-width: 1024px) {
+		.posts__list:where(.posts--layout-keys *) { grid-template-columns: repeat(var(--posts-n), minmax(0, 1fr)); }
 	}
 	@media (forced-colors: active) { .posts__eyebrow::before, .posts__name::before { background: Highlight; } }
 </style>

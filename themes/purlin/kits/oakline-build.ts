@@ -193,18 +193,18 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How a {siteName} project runs, from the first conversation to handover.' }, (b) => [
-        b.place('content.steps', {
-          eyebrow: 'Process',
+        b.place('content.steps-media', {
+          eyebrow: '',
           heading: 'How a project runs',
           lead: 'Four stages, so you know what comes next and what we need from you.',
           steps: [
-            { icon: 'phone', title: 'First conversation', description: 'You describe the project. We ask about the house, the timing and how you live in it.' },
-            { icon: 'ruler', title: 'Site visit and quote', description: 'We measure up, look at what is there and write the scope and cost down.' },
-            { icon: 'hard-hat', title: 'The build', description: 'We agree a start date, set up the site and keep you updated as each stage finishes.' },
-            { icon: 'circle-check', title: 'Handover', description: 'We walk through the finished work with you and put right what needs it.' }
+            { title: 'First conversation', description: 'You describe the project. We ask about the house, the timing and how you live in it.' },
+            { title: 'Site visit and quote', description: 'We measure up, look at what is there and write the scope and cost down.' },
+            { title: 'The build', description: 'We agree a start date, set up the site and keep you updated as each stage finishes.' },
+            { title: 'Handover', description: 'We walk through the finished work with you and put right what needs it.', image: sampleImage('oakline-kitchen-after') }
           ],
           headingLevel: 'h1'
-        }, { variant: { tone: 'inverse', layout: 'split' } }),
+        }, { variant: { tone: 'inverse', layout: 'props' }, overrides: { layout: { base: { 'var:stepsShare': 8 } } } }),
         b.place('block.facts', {
           heading: 'What you can expect',
           headingLevel: 'h2',

@@ -132,5 +132,344 @@
 				}
 			]
 		}
+	},
+	"props": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"lead": "What comes next, and what we need from you.",
+			"steps": [
+				{
+					"id": "p0",
+					"title": "First conversation",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p1",
+					"title": "Site visit and quote",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p2",
+					"title": "The build",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p3",
+					"title": "Handover",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "props",
+			"tone": "inverse"
+		}
+	},
+	"props-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"lead": "What comes next, and what we need from you.",
+			"steps": [
+				{
+					"id": "p0",
+					"title": "A much longer stage name that runs over several lines",
+					"description": "What happens at this stage and what the client gets from it.What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p1",
+					"title": "A much longer stage name that runs over several lines",
+					"description": "What happens at this stage and what the client gets from it.What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p2",
+					"title": "A much longer stage name that runs over several lines",
+					"description": "What happens at this stage and what the client gets from it.What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p3",
+					"title": "A much longer stage name that runs over several lines",
+					"description": "What happens at this stage and what the client gets from it.What happens at this stage and what the client gets from it.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "props",
+			"tone": "inverse"
+		}
+	},
+	"props-no-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"lead": "What comes next, and what we need from you.",
+			"steps": [
+				{
+					"id": "p0",
+					"title": "First conversation",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p1",
+					"title": "Site visit and quote",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p2",
+					"title": "The build",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "props",
+			"tone": "default"
+		}
+	},
+	"props-two": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"lead": "What comes next, and what we need from you.",
+			"steps": [
+				{
+					"id": "p0",
+					"title": "First conversation",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p1",
+					"title": "Site visit and quote",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "props",
+			"tone": "inverse"
+		}
+	},
+	"props-five": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"lead": "What comes next, and what we need from you.",
+			"steps": [
+				{
+					"id": "p0",
+					"title": "First conversation",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p1",
+					"title": "Site visit and quote",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p2",
+					"title": "The build",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p3",
+					"title": "Handover",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p4",
+					"title": "Aftercare",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "props",
+			"tone": "inverse"
+		}
+	},
+	"props-narrow": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"lead": "What comes next, and what we need from you.",
+			"steps": [
+				{
+					"id": "p0",
+					"title": "First conversation",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p1",
+					"title": "Site visit and quote",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p2",
+					"title": "The build",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p3",
+					"title": "Handover",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "props",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 4
+				}
+			}
+		}
+	},
+	"props-wide": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"lead": "What comes next, and what we need from you.",
+			"steps": [
+				{
+					"id": "p0",
+					"title": "First conversation",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p1",
+					"title": "Site visit and quote",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p2",
+					"title": "The build",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p3",
+					"title": "Handover",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "props",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 8
+				}
+			}
+		}
 	}
 }
