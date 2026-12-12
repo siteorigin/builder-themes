@@ -718,6 +718,11 @@
 	}
 	.so-form__control:where(select:dir(rtl)) { background-position: 0.8rem 50%, 1.1rem 50%; }
 	@media (forced-colors: active) { .so-form__control:where(select) { appearance: auto; background-image: none; } }
+	/* The browser draws its calendar and clock in black, which a dark field hides: the same signs in the field's own ink. */
+	.so-form__control:where([type='date'], [type='time'])::-webkit-calendar-picker-indicator { background: var(--so-form-ink); mask: var(--picker-sign) center / 1.25rem no-repeat; opacity: 1; }
+	.so-form__control:where([type='date']) { --picker-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M4 5h16v16H4zM4 10h16M8 2v5M16 2v5'/%3E%3C/svg%3E"); }
+	.so-form__control:where([type='time']) { --picker-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+	@media (forced-colors: active) { .so-form__control:where([type='date'], [type='time'])::-webkit-calendar-picker-indicator { background: CanvasText; } }
 	@media (hover: hover) {
 		.so-form__control:where(:hover:not([readonly], :disabled, [aria-invalid='true'])) { border-color: var(--so-form-edge-hover); }
 	}

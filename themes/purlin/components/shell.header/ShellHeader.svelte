@@ -741,10 +741,13 @@
 	}
 	:where(.so-header__item--current) > :global(.so-header__link)::after { background: var(--so-color-brand); }
 	:where(.so-header--surface-inverse .so-header__item--current) > :global(.so-header__link)::after { background: var(--so-color-accent); }
+	/* The sign's ground can be the brand colour itself, so its marks take the sign's own ink. */
+	:where(.so-header--surface-sign .so-header__item--current) > :global(.so-header__link)::after { background: currentColor; }
 	@media (hover: hover) {
 		:global(.so-header__link):where(:hover)::after { background: color-mix(in srgb, currentColor 28%, transparent); }
 		:where(.so-header__item--current) > :global(.so-header__link):where(:hover)::after { background: var(--so-color-brand); }
 		:where(.so-header--surface-inverse .so-header__item--current) > :global(.so-header__link):where(:hover)::after { background: var(--so-color-accent); }
+		:where(.so-header--surface-sign .so-header__item--current) > :global(.so-header__link):where(:hover)::after { background: currentColor; }
 	}
 	/* The chevron button follows the link closely; before the script starts (the button hidden) the link keeps its own
 	   padding, so it never runs into the next one. */
@@ -893,8 +896,10 @@
 		:global(.so-header__link)::after { display: none; }
 		:where(.so-header__item--current) > :global(.so-header__link) { box-shadow: inset 3px 0 0 var(--so-color-brand); padding-inline-start: var(--so-space-sm); }
 		:where(.so-header--surface-inverse .so-header__item--current) > :global(.so-header__link) { box-shadow: inset 3px 0 0 var(--so-color-accent); }
+		:where(.so-header--surface-sign .so-header__item--current) > :global(.so-header__link) { box-shadow: inset 3px 0 0 currentColor; }
 		:where(.so-header__item--current) > :global(.so-header__link):where(:dir(rtl)) { box-shadow: inset -3px 0 0 var(--so-color-brand); }
 		:where(.so-header--surface-inverse .so-header__item--current) > :global(.so-header__link):where(:dir(rtl)) { box-shadow: inset -3px 0 0 var(--so-color-accent); }
+		:where(.so-header--surface-sign .so-header__item--current) > :global(.so-header__link):where(:dir(rtl)) { box-shadow: inset -3px 0 0 currentColor; }
 		.so-header__sub-toggle { width: 44px; height: 44px; }
 		.so-header__sub {
 			position: static;
@@ -937,7 +942,8 @@
 	:where(.so-header--bar) .so-header__inner { align-items: stretch; padding-block: 0; }
 	.so-header__inner:where(.so-header--bar .so-header__inner:has(> :global(.so-header__call))) { max-width: none; padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2)) 0; }
 	:where(.so-header--bar .so-header__inner) > * { align-self: center; }
-	:where(.so-header--bar) :global(.so-header__call) { align-self: stretch; padding-inline: var(--so-space-lg); background: var(--so-color-call, var(--so-color-accent)); color: var(--so-color-on-call, var(--so-color-text)); }
+	/* The tab can share the bar's colour, so a hairline keeps its edge. */
+	:where(.so-header--bar) :global(.so-header__call) { align-self: stretch; padding-inline: var(--so-space-lg); border-inline-start: 1px solid color-mix(in srgb, currentColor 24%, transparent); background: var(--so-color-call, var(--so-color-accent)); color: var(--so-color-on-call, var(--so-color-text)); }
 	:where(.so-header--bar) :global(.so-header__call):where(:focus-visible) { outline-color: currentColor; outline-offset: -5px; }
 
 	/* The number under the name, as on the side of a van. */
@@ -1021,6 +1027,8 @@
 	@media (max-width: 599.98px) {
 		:where(.so-header--centered) :global(.so-header__call:where([href^='tel:'])) { justify-content: center; min-width: 48px; min-height: 44px; padding: 0; font-size: var(--so-text-h3-size); }
 		:where(.so-header--centered) :global(.so-header__call:where([href^='tel:'])) { border-radius: var(--so-radius-md); background: var(--so-color-call, var(--so-color-accent)); color: var(--so-color-on-call, var(--so-color-text)); }
+		/* The phone tab can be the sign's own colour, so on the sign the handset is the sign's button. */
+		:where(.so-header--centered.so-header--surface-sign) :global(.so-header__call:where([href^='tel:'])) { background: var(--so-color-sign-action, var(--so-color-on-brand)); color: var(--so-color-on-sign-action, var(--so-color-brand-strong)); }
 		:where(.so-header--centered) :global(:where(.so-header__call[href^='tel:']) .so-header__call-text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 	}
 	@media (forced-colors: active) {

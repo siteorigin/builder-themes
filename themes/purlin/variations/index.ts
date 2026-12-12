@@ -166,7 +166,8 @@ const VARIATIONS: StyleVariation[] = [
       'color.brand-strong': '#000000',
       'color.on-brand': '#ffffff',
       'color.accent': '#ff7a2f',
-      'color.inverse': '#1a1b1a',
+      // A step lighter than the brand's near-black, so a closing band and the footer under it read as two.
+      'color.inverse': '#343432',
       'color.on-inverse': '#f3f3f0',
       'color.border': '#c2c4bc',
       'color.sign': '#dcddd7',
