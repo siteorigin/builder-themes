@@ -100,14 +100,15 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"minHeight"
 			],
 			"variables": {
 				"copyShare": {
 					"css": "--intro-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns the title takes beside the picture or the content, from desktop up.",
+					"description": "How many of twelve columns the title takes beside the picture, or in the side column layout beside the content, from desktop up.",
 					"min": 3,
 					"max": 8,
 					"step": 1,
@@ -129,12 +130,19 @@
 				}
 			}
 		},
+		"copyColumn": {
+			"nodeId": "copyColumn",
+			"label": "Title side",
+			"styleControls": []
+		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -144,6 +152,47 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"panoramaPair": {
+			"nodeId": "panoramaPair",
+			"label": "Title and description row",
+			"styleControls": [],
+			"variables": {
+				"headingShare": {
+					"css": "--intro-panorama-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many twelfths of the available width the title takes beside its description over a panorama, from desktop up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide lead"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Title column",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Description column",
+			"styleControls": []
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -176,8 +225,46 @@
 			"styleControls": [
 				"objectPosition"
 			]
+		},
+		"companionColumn": {
+			"nodeId": "companionColumn",
+			"label": "Picture or content side",
+			"styleControls": []
+		},
+		"beside": {
+			"nodeId": "beside",
+			"label": "Beside the title",
+			"styleControls": [
+				"rowGap"
+			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and companion",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"copyColumn",
+				"companionColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Heading and lead",
+			"part": "panoramaPair",
+			"variable": "headingShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

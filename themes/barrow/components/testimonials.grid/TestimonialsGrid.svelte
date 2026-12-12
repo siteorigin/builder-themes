@@ -49,11 +49,11 @@
 							item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
 						]}
 					>
-						<blockquote class="testimonials__quote-block">
+						<blockquote class={['testimonials__quote-block', so_o?.quoteBlock, so_oi?.[item.id]?.quoteBlock]}>
 							<SoIcon name="quote" class="testimonials__mark" />
 							<p data-so-text={so_text?.('items.quote', item.id)} class={['testimonials__quote', item.featured ? so_o?.featuredQuote : so_o?.quote, item.featured ? so_oi?.[item.id]?.featuredQuote : so_oi?.[item.id]?.quote]}>{item.quote}</p>
 						</blockquote>
-						<div class="testimonials__person">
+						<div class={['testimonials__person', so_o?.person, so_oi?.[item.id]?.person]}>
 							{#if has(item.portrait)}<SoImage image={item.portrait} sizes="44px" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
 							<div class="testimonials__signature">
 								<cite data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</cite>

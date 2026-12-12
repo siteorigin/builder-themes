@@ -152,6 +152,7 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
+				"minHeight",
 				"rowGap",
 				"align"
 			],
@@ -160,7 +161,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest.",
+					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest. On a Product wall it is the near side, beside the products.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -190,6 +191,8 @@
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
 				"gap",
 				"align"
 			]
@@ -272,7 +275,33 @@
 			"label": "Image container",
 			"styleControls": [
 				"aspectRatio"
-			]
+			],
+			"variables": {
+				"stageInset": {
+					"css": "--hero-stage-inset",
+					"kind": "number",
+					"label": "Picture inset",
+					"description": "Copy on the picture: how far in from the copy’s edge the picture starts, from tablet up. 100 is as drawn.",
+					"min": 75,
+					"max": 140,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Closer to the edge"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 125,
+							"label": "Further in"
+						}
+					]
+				}
+			}
 		},
 		"media": {
 			"nodeId": "media",
@@ -284,6 +313,19 @@
 				"radius",
 				"shadow"
 			]
+		},
+		"products": {
+			"nodeId": "products",
+			"label": "Products",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"companionColumn": {
+			"nodeId": "companionColumn",
+			"label": "Beside the copy",
+			"styleControls": []
 		}
 	},
 	"slots": {
@@ -299,12 +341,12 @@
 	"handles": [
 		{
 			"kind": "split",
-			"label": "Copy and picture",
+			"label": "Copy and what stands beside it",
 			"part": "container",
 			"variable": "copyShare",
 			"between": [
 				"content",
-				"figure"
+				"companionColumn"
 			],
 			"of": 12,
 			"sizing": "tracks"

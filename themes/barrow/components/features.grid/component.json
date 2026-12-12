@@ -369,7 +369,9 @@
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"heading": {
@@ -399,6 +401,13 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns"
+			]
+		},
+		"spacedGrid": {
+			"nodeId": "spacedGrid",
+			"label": "Card spacing",
+			"styleControls": [
+				"columnGap"
 			]
 		},
 		"card": {
@@ -443,6 +452,22 @@
 			"label": "Card picture",
 			"styleControls": [
 				"height"
+			],
+			"list": "items"
+		},
+		"cardFrame": {
+			"nodeId": "cardFrame",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio"
+			],
+			"list": "items"
+		},
+		"wideImage": {
+			"nodeId": "wideImage",
+			"label": "Wide picture",
+			"styleControls": [
+				"aspectRatio"
 			],
 			"list": "items"
 		},

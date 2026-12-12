@@ -20,5 +20,84 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"sizes-and-spacing": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section and says who it is for."
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.2xl"
+					},
+					"minHeight": "60rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px",
+					"gap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "420px",
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "12em"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "20em"
+				}
+			},
+			"card": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.lg"
+					},
+					"paddingInline": {
+						"token": "space.lg"
+					},
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"cardImage": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			},
+			"cardBody": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					},
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.md"
+					}
+				}
+			},
+			"cardText": {
+				"base": {
+					"maxWidth": "18em"
+				}
+			}
+		}
 	}
 }

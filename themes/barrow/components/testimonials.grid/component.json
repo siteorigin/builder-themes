@@ -465,6 +465,14 @@
 			],
 			"list": "items"
 		},
+		"quoteBlock": {
+			"nodeId": "quoteBlock",
+			"label": "Quote and mark",
+			"styleControls": [
+				"rowGap"
+			],
+			"list": "items"
+		},
 		"featuredQuote": {
 			"nodeId": "featuredQuote",
 			"label": "Large quote",
@@ -472,6 +480,14 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			],
+			"list": "items"
+		},
+		"person": {
+			"nodeId": "person",
+			"label": "Signature",
+			"styleControls": [
+				"columnGap"
 			],
 			"list": "items"
 		},

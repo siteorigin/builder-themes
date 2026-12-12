@@ -36,5 +36,36 @@
 				"url": ""
 			}
 		}
+	},
+	"every-control": {
+		"props": {
+			"title": "A short video",
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			}
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"maxWidth": "480px",
+					"aspectRatio": "1/1"
+				}
+			}
+		}
+	},
+	"hosted-wide-shape": {
+		"props": {
+			"title": "A short video",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			}
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"aspectRatio": "21/9"
+				}
+			}
+		}
 	}
 }

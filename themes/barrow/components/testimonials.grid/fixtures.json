@@ -168,5 +168,100 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"sizes-and-spacing": {
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.2xl"
+					},
+					"minHeight": "60rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px",
+					"gap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "500px",
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "10em"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "20em"
+				}
+			},
+			"grid": {
+				"base": {
+					"columnGap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"card": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.xl"
+					},
+					"paddingInline": {
+						"token": "space.md"
+					}
+				}
+			},
+			"featuredCard": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.xl"
+					},
+					"paddingInline": {
+						"token": "space.md"
+					}
+				}
+			},
+			"quoteBlock": {
+				"base": {
+					"rowGap": {
+						"token": "space.xl"
+					}
+				}
+			},
+			"quote": {
+				"base": {
+					"maxWidth": "16em"
+				}
+			},
+			"featuredQuote": {
+				"base": {
+					"maxWidth": "14em"
+				}
+			},
+			"person": {
+				"base": {
+					"columnGap": {
+						"token": "space.xl"
+					}
+				}
+			},
+			"portrait": {
+				"base": {
+					"width": "72px",
+					"aspectRatio": "1/1"
+				}
+			}
+		}
 	}
 }

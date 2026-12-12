@@ -266,5 +266,239 @@
 		"variants": {
 			"highlight": "four"
 		}
+	},
+	"narrow-features": {
+		"overrides": {
+			"comparison": {
+				"base": {
+					"var:featureScale": 70
+				}
+			}
+		}
+	},
+	"wide-features": {
+		"overrides": {
+			"comparison": {
+				"base": {
+					"var:featureScale": 130
+				}
+			}
+		}
+	},
+	"narrow-features-four-plans": {
+		"props": {
+			"planOne": {
+				"name": "Plan one",
+				"price": "$10",
+				"period": "per month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "Plan two",
+				"price": "$20",
+				"period": "per month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "Plan three",
+				"price": "$40",
+				"period": "per month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planFour": {
+				"name": "Plan four",
+				"price": "$80",
+				"period": "per month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"features": [
+				{
+					"id": "f1",
+					"feature": "First feature",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "f2",
+					"feature": "Second feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "f3",
+					"feature": "Third feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "A short note",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "f4",
+					"feature": "Fourth feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "excluded",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "A short note"
+				}
+			]
+		},
+		"variants": {
+			"highlight": "four"
+		},
+		"overrides": {
+			"comparison": {
+				"base": {
+					"var:featureScale": 70
+				}
+			}
+		}
+	},
+	"wide-features-four-plans": {
+		"props": {
+			"planOne": {
+				"name": "Plan one",
+				"price": "$10",
+				"period": "per month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "Plan two",
+				"price": "$20",
+				"period": "per month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "Plan three",
+				"price": "$40",
+				"period": "per month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planFour": {
+				"name": "Plan four",
+				"price": "$80",
+				"period": "per month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"features": [
+				{
+					"id": "f1",
+					"feature": "First feature",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "f2",
+					"feature": "Second feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "f3",
+					"feature": "Third feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "A short note",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "f4",
+					"feature": "Fourth feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "excluded",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "A short note"
+				}
+			]
+		},
+		"variants": {
+			"highlight": "four"
+		},
+		"overrides": {
+			"comparison": {
+				"base": {
+					"var:featureScale": 130
+				}
+			}
+		}
 	}
 }

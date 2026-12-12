@@ -87,7 +87,9 @@
 	// No store to read: the page shows the product its author named.
 	const away = $derived(!shopOn && has(awayTitle));
 	const name = $derived(away ? awayTitle : shop.product?.title);
+	const facing = $derived(has(statement) || has(statementNote));
 	const built = $derived(variant_content !== 'blocks');
+	const pictured = $derived(!away || has(awayPicture));
 	const trade = $derived(['order', 'bay', 'label', 'counter'].includes(variant_layout));
 </script>
 
@@ -101,32 +103,26 @@
 {/snippet}
 
 {#snippet naming()}
-	<div class="product-details__head">
-		{#if steps.length}
-			<nav class={['product-details__trail', so_o?.trail]} aria-label={has(trailLabel) ? trailLabel : 'Breadcrumb'}>
-				<ol class="product-details__steps">
-					{#each steps as step (step.id ?? step.label)}
-						<li class="product-details__step">
-							{#if has(step.link)}<SoLink data-so-text={so_text?.('trail.label', step.id)} link={step.link} appearance="plain" class="product-details__step-link">{step.label}</SoLink>{:else}<span data-so-text={so_text?.('trail.label', step.id)}>{step.label}</span>{/if}
-						</li>
-					{/each}
-					<li class="product-details__step product-details__step--current" aria-current="page"><span class="product-details__step-name">{name}</span></li>
-				</ol>
-			</nav>
-		{/if}
-		{#if showVendor && has(shop.product?.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
-		<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{name}</svelte:element>
-		{#if built && !away}<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={['product-details__price', so_o?.price]} />{/if}
-	</div>
+	{#if steps.length}
+		<nav class={['product-details__trail', so_o?.trail]} aria-label={has(trailLabel) ? trailLabel : 'Breadcrumb'}>
+			<ol class="product-details__steps">
+				{#each steps as step (step.id ?? step.label)}
+					<li class="product-details__step">
+						{#if has(step.link)}<SoLink data-so-text={so_text?.('trail.label', step.id)} link={step.link} appearance="plain" class="product-details__step-link">{step.label}</SoLink>{:else}<span data-so-text={so_text?.('trail.label', step.id)}>{step.label}</span>{/if}
+					</li>
+				{/each}
+				<li class="product-details__step product-details__step--current" aria-current="page"><span class="product-details__step-name">{name}</span></li>
+			</ol>
+		</nav>
+	{/if}
+	{#if showVendor && has(shop.product?.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
+	<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{name}</svelte:element>
+	{#if built && !away}<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={['product-details__price', so_o?.price]} />{/if}
 {/snippet}
 
 {#snippet pictures()}
-	{#if !away || has(awayPicture)}
-		<div class={['product-details__column', 'product-details__column--gallery', so_o?.galleryColumn]}>
-			{#if away}<SoImage image={awayPicture} sizes="(min-width: 768px) 50vw, 100vw" class={['product-details__away-picture', so_o?.image]} />
-			{:else if variant_content === 'built-in'}<ShopGallery {showThumbnails} beside={thumbnails === 'beside' && !trade} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />{:else}{@render slot_gallery?.()}{/if}
-		</div>
-	{/if}
+	{#if away}<SoImage image={awayPicture} sizes="(min-width: 768px) 50vw, 100vw" class={['product-details__away-picture', so_o?.image]} />
+	{:else if variant_content === 'built-in'}<ShopGallery {showThumbnails} beside={thumbnails === 'beside' && !trade} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />{:else}{@render slot_gallery?.()}{/if}
 {/snippet}
 
 <!-- The choices and the purchase, or what stands in their place: no store yet, or nothing left to buy. -->
@@ -165,12 +161,8 @@
 
 <!-- The one fact the trade sells by. -->
 {#snippet fact()}
-	{#if has(statement) || has(statementNote)}
-		<div class="product-details__fact">
-			{#if has(statement)}<p data-so-text={so_text?.('statement')} class={['product-details__statement', statement.length > 60 && 'product-details__statement--long', so_o?.statement]}>{statement}</p>{/if}
-			{#if has(statementNote)}<p data-so-text={so_text?.('statementNote')} class={['product-details__statement-note', so_o?.statementNote]}>{statementNote}</p>{/if}
-		</div>
-	{/if}
+	{#if has(statement)}<p data-so-text={so_text?.('statement')} class={['product-details__statement', statement.length > 60 && 'product-details__statement--long', so_o?.statement]}>{statement}</p>{/if}
+	{#if has(statementNote)}<p data-so-text={so_text?.('statementNote')} class={['product-details__statement-note', so_o?.statementNote]}>{statementNote}</p>{/if}
 {/snippet}
 
 {#if shopOn || has(emptyMessage) || has(awayTitle)}
@@ -187,36 +179,48 @@
 		{/if}
 		{#if shop.product || away}
 			<div class={['product-details__columns', away && !has(awayPicture) && 'product-details__columns--unpictured', so_o?.columns]}>
-				{#if trade}
+				{#if variant_layout === 'order'}
+					<!-- The order stands over the garment on the page, so it comes before it in reading and keyboard order too. -->
+					<div class="product-details__stage">
+						<div class={['product-details__head', so_o?.orderName]}>{@render naming()}</div>
+						<div class={['product-details__order', so_o?.orderPanel, so_o?.buyPanel]}>{@render buying()}{#if !built}{@render slot_details?.()}{/if}</div>
+						{#if pictured}<div class={['product-details__column', 'product-details__column--gallery', so_o?.orderGallery, so_o?.galleryColumn]}>{@render pictures()}</div>{/if}
+					</div>
+				{:else if variant_layout === 'counter'}
+					<div class="product-details__stage">
+						<div class={['product-details__floor', so_o?.floor]}>
+							<div class="product-details__head">{@render naming()}</div>
+							<div class="product-details__face">
+								{#if pictured}<div class={['product-details__column', 'product-details__column--gallery', so_o?.counterGallery, so_o?.galleryColumn]}>{@render pictures()}</div>{/if}
+								{#if facing}<div class={['product-details__fact', so_o?.counterFact, so_o?.factPanel]}>{@render fact()}</div>{/if}
+							</div>
+							<div class={['product-details__order', so_o?.buyPanel]}>{@render buying()}{#if !built}{@render slot_details?.()}{/if}</div>
+						</div>
+					</div>
+				{:else if trade}
 					<div class="product-details__stage">
 						<div class="product-details__floor">
-							{@render naming()}
-							<!-- The order stands over the garment on the page, so it comes before it in reading and keyboard order too. -->
-							{#if variant_layout === 'order'}<div class="product-details__order">{@render buying()}{#if !built}{@render slot_details?.()}{/if}</div>{/if}
-							<div class="product-details__face">
-								{@render pictures()}
-								{#if variant_layout === 'label' && !has(statement)}
-									<!-- No list to print: the description takes the label. -->
-									<div class="product-details__fact">{@render telling()}</div>
-								{:else if variant_layout !== 'order'}{@render fact()}{/if}
+							<div class="product-details__head">{@render naming()}</div>
+							<div class={['product-details__face', so_o?.face]}>
+								{#if pictured}<div class={['product-details__column', 'product-details__column--gallery', variant_layout === 'label' ? so_o?.labelGallery : so_o?.bayGallery, so_o?.galleryColumn]}>{@render pictures()}</div>{/if}
+								<!-- A label with no list to print takes the description. -->
+								{#if facing || variant_layout === 'label'}<div class={['product-details__fact', variant_layout === 'label' ? so_o?.labelFact : so_o?.bayFact, so_o?.factPanel]}>{#if variant_layout === 'label' && !has(statement)}{@render telling()}{:else}{@render fact()}{/if}</div>{/if}
 							</div>
-							{#if variant_layout !== 'order'}
-								<div class="product-details__order">
-									{#if variant_layout === 'bay'}{@render telling()}{/if}
-									{@render buying()}{#if !built}{@render slot_details?.()}{/if}
-								</div>
-							{/if}
+							<div class={['product-details__order', so_o?.buyPanel]}>
+								{#if variant_layout === 'bay'}{@render telling()}{/if}
+								{@render buying()}{#if !built}{@render slot_details?.()}{/if}
+							</div>
 						</div>
 					</div>
 				{:else}
 					<!-- The product is named, and priced, before its pictures: first in reading order at every width. From tablet
 					     the name sits at the top of the details column, beside the gallery. -->
-					{@render naming()}
-					{@render pictures()}
+					<div class="product-details__head">{@render naming()}</div>
+					{#if pictured}<div class={['product-details__column', 'product-details__column--gallery', variant_layout === 'split' && so_o?.splitGallery, so_o?.galleryColumn]}>{@render pictures()}</div>{/if}
 				{/if}
 				<!-- What follows the opening. Beside a garment it runs down as catalogue copy, so no picture stands over a gap. -->
 				<div class={['product-details__column', !trade && 'product-details__column--details', trade && (variant_layout === 'order' ? 'product-details__copy' : 'product-details__more'), so_o?.details]}>
-					{#if !trade || variant_layout === 'order'}{@render fact()}{/if}
+					{#if facing && (!trade || variant_layout === 'order')}<div class={['product-details__fact', so_o?.factPanel]}>{@render fact()}</div>{/if}
 					{#if !trade}{@render buying()}{/if}
 					{#if !trade || variant_layout === 'order' || variant_layout === 'counter' || (variant_layout === 'label' && has(statement))}{@render telling()}{/if}
 					{#if slot_details && (!trade || built)}
@@ -226,7 +230,7 @@
 							<div class={['product-details__notes', so_o?.notes]}>
 								{#each notes as note (note.id)}
 									<details class={['product-details__note', so_o?.note, so_oi?.[note.id]?.note]}>
-										<summary class="product-details__note-summary">
+										<summary class={['product-details__note-summary', so_o?.noteSummary, so_oi?.[note.id]?.noteSummary]}>
 											<span data-so-text={so_text?.('notes.title', note.id)} class="product-details__note-title">{note.title}</span>
 											<span class="product-details__note-mark" aria-hidden="true"><SoIcon name="plus" class="product-details__note-icon" /></span>
 										</summary>
@@ -270,13 +274,21 @@
 		margin-inline: auto;
 	}
 	/* The Columns part. Its split is how many of twelve columns the gallery takes beside the details in the split
-	   layout: half in Barrow, so the whole picture and its thumbnails fit the first screen. */
+	   layout: half in Barrow, so the whole picture and its thumbnails fit the first screen. The trades have their own: the
+	   name beside the order and the garment beside its copy (Order on top), and the middle bay (Measured), 100 being as
+	   drawn. */
 	.product-details__columns {
 		--product-split: 6;
+		--product-order-name: 4;
+		--product-order-gallery: 8;
+		--product-bay-picture-scale: 100;
 		display: grid;
 		gap: var(--so-space-md);
 	}
+	/* --product-description-scale is how wide the description stands beside the facts under a trade's opening, 100 being
+	   as drawn. */
 	.product-details__column {
+		--product-description-scale: 100;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
@@ -683,6 +695,7 @@
 		background: var(--so-color-campaign, var(--so-color-surface-alt));
 	}
 	.product-details__floor {
+		--product-counter-gallery: 4;
 		display: grid;
 		width: 100%;
 	}
@@ -696,6 +709,8 @@
 		}
 		:where(.product-details__stage) :is(.product-details__trail, .product-details__vendor) {
 			flex-basis: 100%;
+			/* A long name ends in an ellipsis rather than widening the page. */
+			min-width: 0;
 		}
 	}
 	.product-details__order {
@@ -714,6 +729,8 @@
 		min-width: 0;
 	}
 	.product-details__face {
+		--product-label-gallery: 3;
+		--product-bay-gallery: 8;
 		min-width: 0;
 	}
 	.product-details__statement,
@@ -763,6 +780,9 @@
 			column-gap: var(--so-space-3xl, 6rem);
 			align-items: start;
 		}
+		.product-details__more:where(:has(> :global(.shop-description))) {
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-3xl, 6rem)) * 5 / 11 * var(--product-description-scale) / 100)) minmax(0, 1fr);
+		}
 		/* With a description the facts and the answers share the column beside it; without one they stand side by side. */
 		:where(.product-details__more:has(> :global(.shop-description))) > :is(.product-details__facts, .product-details__notes) {
 			grid-column: 2;
@@ -784,7 +804,7 @@
 		margin-inline: auto;
 		padding-block: var(--so-space-md) var(--so-space-section);
 	}
-	:is(.product-details__stage, .product-details__floor, .product-details__face):where(.product-details--layout-order *) {
+	.product-details__stage:where(.product-details--layout-order *) {
 		display: contents;
 	}
 	:is(.product-details__head, .product-details__order):where(.product-details--layout-order *) {
@@ -828,16 +848,18 @@
 	}
 	@media (min-width: 768px) {
 		.product-details__columns:where(.product-details--layout-order *) {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			/* Twelve columns for the owner's split, the first four drawn wider here, so that the name has room. */
+			--order-track: calc((100% - 11 * var(--so-space-md)) / 12);
+			grid-template-columns: repeat(4, calc((5 * var(--order-track) + var(--so-space-md)) / 4)) repeat(8, calc((7 * var(--order-track) - var(--so-space-md)) / 8));
 			align-items: start;
 			row-gap: var(--so-space-lg);
 			padding-block-start: var(--so-space-lg);
 		}
 		.product-details__head:where(.product-details--layout-order *) {
-			grid-column: span 5;
+			grid-column: 1 / span var(--product-order-name);
 		}
 		.product-details__order:where(.product-details--layout-order *) {
-			grid-column: span 7;
+			grid-column: calc(var(--product-order-name) + 1) / -1;
 			padding-inline-start: 0;
 		}
 		:where(.product-details--layout-order) .product-details__title {
@@ -849,15 +871,14 @@
 		}
 	}
 	@media (min-width: 1024px) {
-		.product-details__head:where(.product-details--layout-order *) {
-			grid-column: span 4;
+		.product-details__columns:where(.product-details--layout-order *) {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
-		.product-details__order:where(.product-details--layout-order *),
 		.product-details__column--gallery:where(.product-details--layout-order *) {
-			grid-column: span 8;
+			grid-column: 1 / span var(--product-order-gallery);
 		}
 		.product-details__copy {
-			grid-column: span 4;
+			grid-column: calc(var(--product-order-gallery) + 1) / -1;
 			align-self: stretch;
 			justify-content: space-between;
 			padding-block-start: var(--so-space-xs);
@@ -899,14 +920,16 @@
 	}
 	.product-details__face:where(.product-details--layout-bay *) {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+		/* Sixteen columns, so that eight twelfths of them are the eleven the piece stands on. */
+		--bay-line: calc(17 - round(16 * var(--product-bay-gallery) / 12, 1));
+		grid-template-columns: repeat(16, minmax(0, 1fr));
 	}
 	:where(.product-details--layout-bay .product-details__face) > .product-details__column--gallery {
-		grid-column: 2;
+		grid-column: var(--bay-line) / -1;
 		grid-row: 1;
 	}
 	.product-details__fact:where(.product-details--layout-bay *) {
-		grid-column: 1;
+		grid-column: 1 / var(--bay-line);
 		grid-row: 1;
 		display: flex;
 		flex-direction: column;
@@ -951,7 +974,7 @@
 	}
 	@media (min-width: 1024px) {
 		.product-details__floor:where(.product-details--layout-bay *) {
-			grid-template-columns: minmax(0, 3.2fr) minmax(0, 5fr) minmax(0, 4fr);
+			grid-template-columns: minmax(0, 3.2fr) minmax(0, calc(100% * 5 / 12.2 * var(--product-bay-picture-scale) / 100)) minmax(0, 4fr);
 			grid-template-rows: auto 1fr;
 			gap: 0;
 			padding: 0;
@@ -965,6 +988,7 @@
 			padding-inline: var(--stage-gutter) var(--so-space-md);
 		}
 		.product-details__fact:where(.product-details--layout-bay *) {
+			grid-column: 1;
 			grid-row: 2;
 			padding-block: var(--so-space-xl) var(--so-space-lg);
 			padding-inline: var(--stage-gutter) var(--so-space-md);
@@ -1064,7 +1088,7 @@
 		}
 		.product-details__face:where(.product-details--layout-label *) {
 			display: grid;
-			grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-xl)) * var(--product-label-gallery) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 		}
 		:where(.product-details--layout-label .product-details__face) > .product-details__column--gallery {
@@ -1135,7 +1159,7 @@
 		}
 		/* The name and the notes hang at the start; the picture runs the height of the poster, to the page's edge. */
 		.product-details__floor:where(.product-details--layout-counter *) {
-			grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc(100% * var(--product-counter-gallery) / 12));
 		}
 		.product-details__face:where(.product-details--layout-counter *) {
 			display: contents;

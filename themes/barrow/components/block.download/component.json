@@ -193,7 +193,7 @@
 										},
 										{
 											"kind": "element",
-											"id": "md-card",
+											"id": "row",
 											"tag": "div",
 											"link": {
 												"$item": "file"
@@ -269,6 +269,15 @@
 			"nodeId": "list",
 			"label": "Files",
 			"styleControls": [
+				"gap"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "File",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight",
 				"gap"
 			]
 		},

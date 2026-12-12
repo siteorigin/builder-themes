@@ -78,24 +78,30 @@
 {#if shopOn || has(unavailableMessage)}
 <section class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, `shop-search--arranged-${variant_arrangement}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['shop-search__inner', so_o?.container]}>
-		{#if has(heading) || has(shopOn ? lead : unavailableMessage)}
-			<div class="shop-search__intro">
-				{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-				{#if shopOn && has(lead)}
-					<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>
-				{:else if !shopOn && has(unavailableMessage)}
-					<p data-so-text={so_text?.('unavailableMessage')} class={['shop-search__lead', so_o?.lead]}>{unavailableMessage}</p>
-				{/if}
-			</div>
-		{/if}
-		{#if shopOn}
-			<form class="shop-search__form" role="search" onsubmit={submit}>
-				<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
-				<div class="shop-search__row">
-					<input class={['shop-search__field', so_o?.field]} id="{uid}-q" type="search" autocomplete="off" {placeholder} bind:this={input} bind:value={search.typed} oninput={() => (short = false)} onkeydown={keydown} aria-controls="{uid}-found" />
-					<button type="submit" class="so-btn so-btn--primary shop-search__submit">{text().searchButton}</button>
+		<div class={['shop-search__pair', so_o?.pair]}>
+			{#if has(heading) || has(shopOn ? lead : unavailableMessage)}
+				<div class={['shop-search__intro', so_o?.intro]}>
+					{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+					{#if shopOn && has(lead)}
+						<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>
+					{:else if !shopOn && has(unavailableMessage)}
+						<p data-so-text={so_text?.('unavailableMessage')} class={['shop-search__lead', so_o?.lead]}>{unavailableMessage}</p>
+					{/if}
 				</div>
-			</form>
+			{/if}
+			{#if shopOn}
+				<div class={['shop-search__side', so_o?.searchColumn]}>
+					<form class={['shop-search__form', so_o?.form]} role="search" onsubmit={submit}>
+						<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
+						<div class={['shop-search__row', so_o?.searchRow]}>
+							<input class={['shop-search__field', so_o?.field]} id="{uid}-q" type="search" autocomplete="off" {placeholder} bind:this={input} bind:value={search.typed} oninput={() => (short = false)} onkeydown={keydown} aria-controls="{uid}-found" />
+							<button type="submit" class={['so-btn', 'so-btn--primary', 'shop-search__submit', so_o?.submit]}>{text().searchButton}</button>
+						</div>
+					</form>
+				</div>
+			{/if}
+		</div>
+		{#if shopOn}
 			<div class="shop-search__found" id="{uid}-found">
 				<div class={['shop-search__outcome', settled && total === 0 && 'shop-search__outcome--none']}>
 					<p class="shop-search__count" role="status">{outcome}</p>
@@ -149,6 +155,13 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
+	/* The heading and the search box, as far apart as the container's own gap until they stand side by side. */
+	.shop-search__pair {
+		--shop-search-split: 4;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
+	}
 	.shop-search__intro {
 		display: flex;
 		flex-direction: column;
@@ -183,8 +196,7 @@
 		text-align: center;
 	}
 	.shop-search__form:where(.shop-search--arranged-centred *) {
-		align-self: center;
-		width: 100%;
+		margin-inline: auto;
 	}
 	.shop-search__outcome:where(.shop-search--arranged-centred *) {
 		align-items: center;
@@ -202,16 +214,20 @@
 	.shop-search__form:where(.shop-search--arranged-wide *) {
 		max-width: 56rem;
 	}
-	/* Beside: the title in four columns, the box in the rest; what is found runs under both. */
+	/* Beside: the title in its share of the row, the box in the rest; what is found runs under both. */
 	@media (min-width: 1024px) {
 		.shop-search__inner:where(.shop-search--arranged-rail *) {
 			display: grid;
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.shop-search__pair:where(.shop-search--arranged-rail *) {
+			display: grid;
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--shop-search-split) / 12) minmax(0, 1fr);
 			align-items: end;
 			column-gap: var(--so-space-2xl);
 		}
-		.shop-search__found:where(.shop-search--arranged-rail *) {
-			grid-column: 1 / -1;
+		.shop-search__intro:where(.shop-search--arranged-rail *) {
+			max-width: none;
 		}
 		.shop-search__form:where(.shop-search--arranged-rail *) {
 			max-width: none;

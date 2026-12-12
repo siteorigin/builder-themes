@@ -41,6 +41,8 @@
 	// Barrow keeps one button in its opening: a second route beside the primary is a text link, so the way into the shop
 	// is the only thing that reads as a button.
 	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'text' : 'primary');
+	// What stands beside the copy from desktop up: the wall's shelf where it has one, else the picture.
+	const shelfBeside = $derived(variant_layout === 'wall' && !!slot_products);
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
 </script>
 
@@ -82,8 +84,8 @@
 				{/if}
 			</div>
 		{/if}
-		{#if slot_products}<div class="hero__products">{@render slot_products()}</div>{/if}
-		<figure class={['hero__figure', so_o?.figure]}>
+		{#if slot_products}<div class={['hero__products', shelfBeside && so_o?.companionColumn, so_o?.products]}>{@render slot_products()}</div>{/if}
+		<figure class={['hero__figure', !shelfBeside && so_o?.companionColumn, so_o?.figure]}>
 			<!-- The browser picks the picture's size from how wide it shows: the whole width stacked and on stage, else its
 			     share of it. Written out plain, so the page's head can ask for the same picture first. -->
 			<SoImage {image} eager={so_eager} sizes="100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
@@ -120,6 +122,8 @@
 		position: relative;
 		display: flex;
 		flex-direction: column;
+		/* A minimum height taller than what it holds leaves the room around it. */
+		justify-content: center;
 		gap: var(--so-space-md);
 		width: 100%;
 		margin-inline: auto;
@@ -198,8 +202,9 @@
 	}
 
 	/* The Image container part: its width, height and aspect ratio are the picture's, which fills it and runs to the
-	   screen's edge, square and flat. */
+	   screen's edge, square and flat. On stage, how far in it starts is the owner's to set, 100 being as drawn. */
 	.hero__figure {
+		--hero-stage-inset: 100;
 		order: -1;
 		width: 100%;
 		max-width: 100%;
@@ -318,14 +323,14 @@
 		}
 		/* In a band the picture starts a quarter in, so its subject keeps its size, out of the ground's solid side. */
 		.hero__figure:where(.hero--layout-stage.hero--height-default:has(.hero__content) *) {
-			inset-inline-start: 25%;
-			width: 75%;
+			inset-inline-start: calc(25% * var(--hero-stage-inset) / 100);
+			width: calc(100% - 25% * var(--hero-stage-inset) / 100);
 		}
 		/* At a whole screen it stands a little in from the copy's edge and on the band's foot, with air over its subject. */
 		.hero__figure:where(.hero--layout-stage.hero--height-screen:has(.hero__content) *) {
 			inset-inline-start: auto;
 			inset-inline-end: 0;
-			width: 94.5%;
+			width: calc(100% - 5.5% * var(--hero-stage-inset) / 100);
 			justify-self: end;
 		}
 		.hero__figure:where(.hero--layout-stage:has(.hero__content) *)::after {
@@ -511,33 +516,43 @@
 	/* A whole first screen with products keeps its halves on a tablet: the copy over the products, the picture beside both. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		.hero__inner:where(:is(.hero--layout-default, .hero--layout-media-start).hero--height-screen *):where(:has(.hero__products > :global(*))) {
+			/* Twelve columns for the owner's split, drawn so that five and six of them are both half the screen. */
+			--hero-line: calc(var(--hero-split) + 1);
 			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: repeat(5, minmax(0, 6fr)) 0 repeat(6, minmax(0, 5fr));
 			grid-template-rows: minmax(0, 1fr) auto;
 			align-items: center;
 			gap: 0;
 			min-height: 38rem;
 		}
 		.hero__content:where(:is(.hero--layout-default, .hero--layout-media-start).hero--height-screen .hero__inner:has(.hero__products > :global(*)) *) {
+			grid-column: 1 / var(--hero-line);
 			padding-block: var(--so-space-xl);
 			padding-inline: var(--hero-edge) var(--so-space-lg);
+		}
+		.hero__products:where(.hero--layout-default.hero--height-screen *) {
+			grid-column: 1 / var(--hero-line);
 		}
 		.hero__figure:where(:is(.hero--layout-default, .hero--layout-media-start).hero--height-screen .hero__inner:has(.hero__products > :global(*)) *) {
 			order: 0;
 			grid-row: 1 / 3;
-			grid-column: 2;
+			grid-column: var(--hero-line) / -1;
 			align-self: stretch;
 			aspect-ratio: auto;
 			height: 100%;
 			contain: size;
 		}
 		/* Picture first: the halves change places. */
+		.hero__inner:where(.hero--layout-media-start.hero--height-screen *):where(:has(.hero__products > :global(*))) {
+			--hero-line: calc(13 - var(--hero-split));
+			grid-template-columns: repeat(6, minmax(0, 5fr)) 0 repeat(5, minmax(0, 6fr));
+		}
 		.hero__figure:where(.hero--layout-media-start.hero--height-screen .hero__inner:has(.hero__products > :global(*)) *) {
-			grid-column: 1;
+			grid-column: 1 / var(--hero-line);
 		}
 		.hero__content:where(.hero--layout-media-start.hero--height-screen .hero__inner:has(.hero__products > :global(*)) *),
 		.hero__products:where(.hero--layout-media-start.hero--height-screen *) {
-			grid-column: 2;
+			grid-column: var(--hero-line) / -1;
 		}
 
 		/* The wall on a tablet: the copy and the picture share a row, the shelf runs the full width under both. */

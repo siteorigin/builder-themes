@@ -327,6 +327,54 @@
 							"label": "Six"
 						}
 					]
+				},
+				"bayHeightScale": {
+					"css": "--product-bay-height-scale",
+					"kind": "number",
+					"label": "Tall bays: picture height",
+					"description": "How tall the pictures stand in Tall bays, all together. 100 is as drawn.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Short"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 120,
+							"label": "Tall"
+						}
+					]
+				},
+				"wideBay": {
+					"css": "--product-bay-wide",
+					"kind": "number",
+					"label": "Tall bays: first bay width",
+					"description": "How many of twelve columns the first of every three products takes from desktop up; the other two share the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Nearly even"
+						},
+						{
+							"value": 7,
+							"label": "Standard"
+						},
+						{
+							"value": 8,
+							"label": "Widest"
+						}
+					]
 				}
 			}
 		},

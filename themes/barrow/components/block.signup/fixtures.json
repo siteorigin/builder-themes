@@ -90,5 +90,48 @@
 				{ "id": "field-2", "label": "A question with nothing to choose", "name": "question", "type": "choice", "required": false, "options": [] }
 			]
 		}
+	},
+	"every-control": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"overrides": {
+			"form": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			},
+			"fieldRow": {
+				"base": {
+					"gap": "20px",
+					"paddingBlock": "16px",
+					"paddingInline": "16px"
+				}
+			}
+		}
+	},
+	"narrow-form": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"overrides": {
+			"inner": {
+				"base": {
+					"var:formWidth": 20
+				}
+			}
+		}
+	},
+	"wide-form": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"overrides": {
+			"inner": {
+				"base": {
+					"var:formWidth": 34
+				}
+			}
+		}
 	}
 }

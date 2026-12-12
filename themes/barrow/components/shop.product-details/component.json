@@ -401,6 +401,164 @@
 							"label": "Wide gallery"
 						}
 					]
+				},
+				"nameShare": {
+					"css": "--product-order-name",
+					"kind": "number",
+					"label": "Name width",
+					"description": "Order on top: how many of twelve columns the name takes beside the order, from tablet up; the order takes the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide order"
+						},
+						{
+							"value": 4,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Wide name"
+						}
+					]
+				},
+				"orderGalleryShare": {
+					"css": "--product-order-gallery",
+					"kind": "number",
+					"label": "Catalogue picture width",
+					"description": "Order on top: how many of twelve columns the picture takes beside its copy, from desktop up; the copy takes the rest.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Standard"
+						},
+						{
+							"value": 9,
+							"label": "Wide picture"
+						}
+					]
+				},
+				"bayPictureScale": {
+					"css": "--product-bay-picture-scale",
+					"kind": "number",
+					"label": "Middle bay width",
+					"description": "Measured: how wide the picture stands between the measurement and the order, from desktop up. 100 is as drawn.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Narrow"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 120,
+							"label": "Wide"
+						}
+					]
+				}
+			}
+		},
+		"floor": {
+			"nodeId": "floor",
+			"label": "Poster",
+			"styleControls": [],
+			"variables": {
+				"counterGalleryShare": {
+					"css": "--product-counter-gallery",
+					"kind": "number",
+					"label": "Poster picture width",
+					"description": "Counter: how many of twelve columns the picture takes beside the tasting notes, from tablet up; the notes take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide notes"
+						},
+						{
+							"value": 4,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"face": {
+			"nodeId": "face",
+			"label": "Opening pair",
+			"styleControls": [],
+			"variables": {
+				"labelGalleryShare": {
+					"css": "--product-label-gallery",
+					"kind": "number",
+					"label": "Label picture width",
+					"description": "Label: how many of twelve columns the picture takes beside the ingredients, from tablet up; the ingredients take the rest.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Wide ingredients"
+						},
+						{
+							"value": 3,
+							"label": "Standard"
+						},
+						{
+							"value": 4,
+							"label": "Wide picture"
+						}
+					]
+				},
+				"bayGalleryShare": {
+					"css": "--product-bay-gallery",
+					"kind": "number",
+					"label": "Bay picture width",
+					"description": "Measured: how many of twelve columns the picture takes beside the measurement, on a phone and a tablet; the measurement takes the rest.",
+					"min": 6,
+					"max": 8,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide measurement"
+						},
+						{
+							"value": 8,
+							"label": "Standard"
+						}
+					]
 				}
 			}
 		},
@@ -442,7 +600,33 @@
 			"label": "Details column",
 			"styleControls": [
 				"gap"
-			]
+			],
+			"variables": {
+				"descriptionScale": {
+					"css": "--product-description-scale",
+					"kind": "number",
+					"label": "Description width",
+					"description": "Under the Measured, Label and Counter openings: how wide the description stands beside the facts and answers, from desktop up. 100 is as drawn.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Narrow"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 120,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"title": {
 			"nodeId": "title",
@@ -484,6 +668,23 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"factPanel": {
+			"nodeId": "factPanel",
+			"label": "Big fact panel",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"buyPanel": {
+			"nodeId": "buyPanel",
+			"label": "Order panel",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
 			]
 		},
 		"options": {
@@ -549,7 +750,8 @@
 			"label": "Description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"notes": {
@@ -567,6 +769,66 @@
 				"paddingBlock"
 			],
 			"list": "notes"
+		},
+		"noteSummary": {
+			"nodeId": "noteSummary",
+			"label": "Answer row title",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			],
+			"list": "notes"
+		},
+		"splitGallery": {
+			"nodeId": "splitGallery",
+			"label": "Gallery side",
+			"styleControls": []
+		},
+		"orderName": {
+			"nodeId": "orderName",
+			"label": "Name side (Order on top)",
+			"styleControls": []
+		},
+		"orderPanel": {
+			"nodeId": "orderPanel",
+			"label": "Order side (Order on top)",
+			"styleControls": []
+		},
+		"orderGallery": {
+			"nodeId": "orderGallery",
+			"label": "Picture side (Order on top)",
+			"styleControls": []
+		},
+		"bayGallery": {
+			"nodeId": "bayGallery",
+			"label": "Picture side (Measured)",
+			"styleControls": []
+		},
+		"bayFact": {
+			"nodeId": "bayFact",
+			"label": "Measurement side (Measured)",
+			"styleControls": []
+		},
+		"labelGallery": {
+			"nodeId": "labelGallery",
+			"label": "Picture side (Label)",
+			"styleControls": []
+		},
+		"labelFact": {
+			"nodeId": "labelFact",
+			"label": "Ingredients side (Label)",
+			"styleControls": []
+		},
+		"counterGallery": {
+			"nodeId": "counterGallery",
+			"label": "Picture side (Counter)",
+			"styleControls": []
+		},
+		"counterFact": {
+			"nodeId": "counterFact",
+			"label": "Notes side (Counter)",
+			"styleControls": []
 		}
 	},
 	"handles": [
@@ -576,11 +838,71 @@
 			"part": "columns",
 			"variable": "galleryShare",
 			"between": [
-				"galleryColumn",
+				"splitGallery",
 				"details"
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Name and order",
+			"part": "columns",
+			"variable": "nameShare",
+			"between": [
+				"orderName",
+				"orderPanel"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Picture and catalogue copy",
+			"part": "columns",
+			"variable": "orderGalleryShare",
+			"between": [
+				"orderGallery",
+				"details"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Picture and measurement",
+			"part": "face",
+			"variable": "bayGalleryShare",
+			"between": [
+				"bayGallery",
+				"bayFact"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Picture and ingredients",
+			"part": "face",
+			"variable": "labelGalleryShare",
+			"between": [
+				"labelGallery",
+				"labelFact"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Picture and tasting notes",
+			"part": "floor",
+			"variable": "counterGalleryShare",
+			"between": [
+				"counterGallery",
+				"counterFact"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"slots": {

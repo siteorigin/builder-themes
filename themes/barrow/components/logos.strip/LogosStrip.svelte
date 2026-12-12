@@ -214,7 +214,9 @@
 		opacity: 0.78;
 	}
 
-	/* Two to a row on a phone, three on a tablet, then one centred row that wraps. */
+	/* Two to a row on a phone, three on a tablet, then one centred row that wraps. A logo asks for a little over a
+	   quarter or a third of the row and grows to its half or third, so a column gap narrows the logos in a row rather
+	   than pushing the last one out of it. */
 	.logos__row {
 		display: flex;
 		flex-wrap: wrap;
@@ -226,7 +228,8 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 50%;
+		flex: 1 1 34%;
+		max-width: 50%;
 		min-width: 0;
 		min-height: 44px;
 		padding-inline: var(--so-space-2xs);
@@ -272,7 +275,8 @@
 			margin-inline: auto;
 		}
 		.logos__item {
-			width: 33.333%;
+			flex-basis: 26%;
+			max-width: 33.333%;
 		}
 		:where(.logos__item) :global(.logos__image) {
 			height: 36px;
@@ -293,7 +297,8 @@
 			gap: var(--so-space-xl) var(--so-space-2xl);
 		}
 		.logos__item {
-			width: auto;
+			flex: 0 1 auto;
+			max-width: none;
 			padding-inline: 0;
 		}
 		:where(.logos__item) :global(.logos__image) {
@@ -330,7 +335,8 @@
 			column-gap: var(--so-space-2xl);
 		}
 		:where(.logos--live) .logos__item {
-			width: auto;
+			flex: 0 1 auto;
+			max-width: none;
 			padding-inline: 0;
 		}
 		:where(.logos--moving) .logos__viewport {

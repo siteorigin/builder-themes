@@ -219,8 +219,17 @@
 			"nodeId": "cardImage",
 			"label": "Collection image",
 			"styleControls": [
+				"width",
+				"aspectRatio",
 				"radius",
 				"background"
+			]
+		},
+		"cardCopy": {
+			"nodeId": "cardCopy",
+			"label": "Collection text",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"cardTitle": {

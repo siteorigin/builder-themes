@@ -53,6 +53,10 @@
 	});
 	/** Frames needs a picture to frame: with none, the cards stand as they do in Pictures. */
 	const cards = $derived(variant_cards === 'frames' && !pictured ? 'pictures' : variant_cards);
+	/** Which of the three grids it is: cards apart on the ground, pictures touching edge to edge, or joined in one panel. */
+	const framed = $derived(variant_layout !== 'routes' && cards === 'frames');
+	const spaced = $derived(variant_layout === 'routes' || cards === 'pictures');
+	const joined = $derived(!framed && !spaced);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -72,13 +76,13 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul class={['features__grid', so_o?.grid]}>
+			<ul class={['features__grid', so_o?.grid, spaced && so_o?.spacedGrid]}>
 				{#each items as item (item.id)}
-					<li class={['features__card', variant_layout !== 'routes' && variant_cards === 'default' && 'so-surface', has(item.linkLabel) && 'features__card--linked', so_o?.card, so_oi?.[item.id]?.card]}>
-						<div class="features__mark">
+					<li class={['features__card', joined && 'features__card--joined', variant_layout !== 'routes' && variant_cards === 'default' && 'so-surface', has(item.linkLabel) && 'features__card--linked', so_o?.card, so_oi?.[item.id]?.card]}>
+						<div class={['features__mark', framed && so_o?.cardFrame, framed && so_oi?.[item.id]?.cardFrame]}>
 							{#if has(item.image)}
 								{#if pictured}
-									<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+									<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', so_o?.cardImage, so_oi?.[item.id]?.cardImage, !framed && so_o?.wideImage, !framed && so_oi?.[item.id]?.wideImage]} />
 								{:else}
 									<SoImage image={item.image} sizes="auto, 4rem" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 								{/if}
@@ -169,8 +173,8 @@
 		opacity: 0.78;
 	}
 
-	/* One light panel; each card draws the hairlines on its far sides and pulls the next one over them, so the panel's
-	   own border is the only edge on the outside. */
+	/* One light panel; each joined card draws the hairlines on its far sides and pulls the next one over them, so the
+	   panel's own border is the only edge on the outside. */
 	.features__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -186,12 +190,14 @@
 		grid-template-rows: subgrid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
-		margin-block-end: -1px;
-		margin-inline-end: -1px;
 		padding: var(--so-space-lg);
 		border-block-end: var(--so-border-default);
 		border-inline-end: var(--so-border-default);
 		color: var(--so-color-text);
+	}
+	.features__card--joined {
+		margin-block-end: -1px;
+		margin-inline-end: -1px;
 	}
 	.features__mark {
 		display: flex;

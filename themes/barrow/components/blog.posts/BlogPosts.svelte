@@ -65,6 +65,68 @@
 	const sizes = (first, lone = false) => (first ? SIZES.lead : beside || lone ? SIZES.side : variant_layout === 'standard' ? SIZES.column : SIZES[across]);
 </script>
 
+{#snippet introduction()}
+	{#if hasIntro}
+		<div class={['posts__intro', so_o?.intro]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
+		</div>
+	{/if}
+{/snippet}
+
+{#snippet words(item)}
+	<div class={['posts__body', so_o?.cardBody]}>
+		{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+		<SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>
+		{#if (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
+			<p class={['posts__meta', so_o?.cardMeta]}>
+				{#if showDate && has(item.dateLabel)}
+					<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
+				{/if}
+				{#if showAuthor && has(item.byline)}<span>{item.byline}</span>{/if}
+			</p>
+		{/if}
+		{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+		{#if more}<span class={['posts__more', so_o?.cardReadMore]} aria-hidden="true">{readMoreLabel}</span>{/if}
+	</div>
+{/snippet}
+
+{#snippet list()}
+	{#if entries.length > 0}
+		<ul class={['posts__list', `posts__list--columns-${across}`, so_o?.list]}>
+			{#each entries as item, index (item.id)}
+				{@const first = variant_layout === 'featured' && index === 0}
+				{@const lone = variant_layout === 'featured' && index === 1 && entries.length === 2}
+				{@const image = pictured && has(item.image)}
+				<li class={['posts__item', (first || lone) && 'posts__item--lead']}>
+					<article
+						class={[
+							'posts__card',
+							first && 'posts__card--lead',
+							image && first && 'posts__card--split',
+							image && (beside || lone) && 'posts__card--side',
+							image && variant_layout === 'alternating' && index % 2 === 1 && 'posts__card--flip',
+							more && 'posts__card--more',
+							image && first && so_o?.leadCard,
+							so_o?.card
+						]}
+					>
+						{#if image}
+							<div class={['posts__media', first && so_o?.leadFrame]}>
+								<SoImage image={item.image} sizes={sizes(first, lone)} class={['posts__image', so_o?.cardImage]} />
+							</div>
+						{/if}
+						{#if image && first}<div class={['posts__lead-copy', so_o?.leadCopy]}>{@render words(item)}</div>{:else}{@render words(item)}{/if}
+					</article>
+				</li>
+			{/each}
+		</ul>
+	{/if}
+{/snippet}
+
 <section
 	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, imageShape === 'auto' && 'posts--shape-auto', entries.length === 0 && 'posts--empty', so_o?.root, className]}
 	id={so_id}
@@ -72,56 +134,14 @@
 	data-appear-stagger={so_stagger}
 >
 	<div class={['posts__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class="posts__intro">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
+		{#if variant_layout === 'text' && has(heading)}
+			<div class={['posts__columns', so_o?.columns]}>
+				<div class={['posts__rail', so_o?.introColumn]}>{@render introduction()}</div>
+				{#if entries.length > 0}<div class={['posts__entries', so_o?.postsColumn]}>{@render list()}</div>{/if}
 			</div>
-		{/if}
-		{#if entries.length > 0}
-			<ul class={['posts__list', `posts__list--columns-${across}`, so_o?.list]}>
-				{#each entries as item, index (item.id)}
-					{@const first = variant_layout === 'featured' && index === 0}
-					{@const lone = variant_layout === 'featured' && index === 1 && entries.length === 2}
-					{@const image = pictured && has(item.image)}
-					<li class={['posts__item', (first || lone) && 'posts__item--lead']}>
-						<article
-							class={[
-								'posts__card',
-								first && 'posts__card--lead',
-								image && first && 'posts__card--split',
-								image && (beside || lone) && 'posts__card--side',
-								image && variant_layout === 'alternating' && index % 2 === 1 && 'posts__card--flip',
-								more && 'posts__card--more',
-								so_o?.card
-							]}
-						>
-							{#if image}
-								<div class="posts__media">
-									<SoImage image={item.image} sizes={sizes(first, lone)} class={['posts__image', so_o?.cardImage]} />
-								</div>
-							{/if}
-							<div class={['posts__body', so_o?.cardBody]}>
-								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>
-								{#if (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
-									<p class={['posts__meta', so_o?.cardMeta]}>
-										{#if showDate && has(item.dateLabel)}
-											<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
-										{/if}
-										{#if showAuthor && has(item.byline)}<span>{item.byline}</span>{/if}
-									</p>
-								{/if}
-								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-								{#if more}<span class={['posts__more', so_o?.cardReadMore]} aria-hidden="true">{readMoreLabel}</span>{/if}
-							</div>
-						</article>
-					</li>
-				{/each}
-			</ul>
+		{:else}
+			{@render introduction()}
+			{@render list()}
 		{/if}
 	</div>
 </section>
@@ -197,7 +217,12 @@
 	 * One column, each entry ruled off from the next: Standard and Text only at a reading width, the side by side layouts
 	 * across the section. Grid, Masonry and Featured first lay their cards in columns (below).
 	 */
+	/* The Posts part. Its variables: how many of twelve columns a picture takes beside its text, the size of Grid's
+	   thumbnails and the space in Masonry, each a percentage of the standard one. */
 	.posts__list {
+		--posts-picture-split: 4.8;
+		--posts-thumbnail-scale: 100;
+		--posts-masonry-spacing: 100;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -210,23 +235,41 @@
 		border-block-start: 1px solid var(--posts-rule);
 	}
 
-	/* Text only, from desktop up: the heading in a column of its own beside the ruled list. */
+	/* Text only, under a heading: the heading over the list, the container's own gap apart, and from desktop up in a
+	   column of its own beside it. The split is how many of twelve columns the heading takes. */
+	.posts__columns {
+		--posts-split: 4;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
+	}
 	@media (min-width: 1024px) {
-		.posts__inner:where(.posts--layout-text *):where(:has(.posts__heading)) {
-			display: grid;
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-			align-items: start;
-			column-gap: var(--so-space-2xl);
+		.posts__columns {
+			flex-direction: row;
+			align-items: flex-start;
 		}
-		.posts__inner:where(.posts--layout-text *):where(:has(.posts__heading)) > :where(:not(:first-child)) {
-			grid-column: 2;
+		.posts__rail {
+			flex: var(--posts-split) 1 0;
+			min-width: 0;
 		}
-		.posts__list:where(.posts--layout-text .posts__inner:has(.posts__heading) *) {
+		.posts__entries {
+			flex: calc(12 - var(--posts-split)) 1 0;
+			min-width: 0;
+		}
+		/* With no entries yet (in the editor), the heading keeps its column. */
+		.posts__columns:where(.posts--empty *)::after {
+			content: '';
+			flex: calc(12 - var(--posts-split)) 1 0;
+		}
+		.posts__intro:where(.posts__columns *),
+		.posts__list:where(.posts__columns *) {
 			max-width: none;
 		}
 	}
 
+	/* The Featured post part, on the first card of Featured first: how many of twelve columns its picture takes. */
 	.posts__card {
+		--posts-lead-split: 6;
 		position: relative;
 		display: flex;
 		flex-direction: column;
@@ -275,11 +318,11 @@
 	:where(.posts--layout-masonry) .posts__list {
 		display: block;
 		column-count: 1;
-		column-gap: var(--so-space-xl);
+		column-gap: calc(var(--so-space-xl) * var(--posts-masonry-spacing) / 100);
 	}
 	:where(.posts--layout-masonry) .posts__item {
 		break-inside: avoid;
-		margin-block-end: var(--so-space-xl);
+		margin-block-end: calc(var(--so-space-xl) * var(--posts-masonry-spacing) / 100);
 	}
 	/* A card in Masonry is a bordered box with no fill, so an entry without a picture is plainly its own. Grid and
 	   Featured first are Barrow's flat index instead: no box, the picture, the title and the excerpt on the ground. */
@@ -383,32 +426,33 @@
 		}
 		/* The picture beside the text, on the reading side unless the layout says otherwise. */
 		.posts__card--side {
-			display: grid;
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-			align-items: start;
+			flex-direction: row;
+			align-items: flex-start;
 			gap: var(--so-space-xl);
 		}
 		/* Image left and Image right keep their side of the screen whichever way the text runs; Alternating starts where reading starts. */
 		.posts__card--flip,
 		:where(.posts--layout-image-right) .posts__card--side:where(:dir(ltr)),
 		:where(.posts--layout-image-left) .posts__card--side:where(:dir(rtl)) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+			flex-direction: row-reverse;
 		}
-		:where(.posts__card--flip) .posts__media,
-		:where(.posts--layout-image-right .posts__card--side:dir(ltr)) .posts__media,
-		:where(.posts--layout-image-left .posts__card--side:dir(rtl)) .posts__media {
-			grid-area: 1 / 2;
+		:where(.posts__card--side) .posts__media {
+			flex: var(--posts-picture-split) 1 0;
 		}
-		:where(.posts__card--flip) .posts__body,
-		:where(.posts--layout-image-right .posts__card--side:dir(ltr)) .posts__body,
-		:where(.posts--layout-image-left .posts__card--side:dir(rtl)) .posts__body {
-			grid-area: 1 / 1;
+		:where(.posts__card--side) .posts__body {
+			flex: calc(12 - var(--posts-picture-split)) 1 0;
 		}
 		.posts__card--split {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			flex-direction: row;
 			align-items: center;
 			gap: var(--so-space-xl);
+		}
+		:where(.posts__card--split) .posts__media {
+			flex: var(--posts-lead-split) 1 0;
+		}
+		.posts__lead-copy {
+			flex: calc(12 - var(--posts-lead-split)) 1 0;
+			min-width: 0;
 		}
 	}
 	@container posts (min-width: 944px) {
@@ -450,7 +494,7 @@
 		}
 		:where(.posts--layout-grid) .posts__media {
 			flex: none;
-			width: 5.5rem;
+			width: calc(5.5rem * var(--posts-thumbnail-scale) / 100);
 		}
 		:where(.posts--layout-grid .posts__card) :global(.posts__image) {
 			border-radius: var(--so-radius-picture, var(--so-radius-sm));

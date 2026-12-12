@@ -79,7 +79,7 @@
 						{@const about = typeof item.description === 'string' ? item.description.trim() : ''}
 						<li class={['collection-grid__card', !image && !pictured && 'collection-grid__card--plain', so_o?.card]}>
 							{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else if pictured}<span class={['collection-grid__image', 'collection-grid__initial', so_o?.cardImage]} aria-hidden="true">{Array.from(item.title.trim())[0]?.toUpperCase()}</span>{/if}
-							<div class="collection-grid__text">
+							<div class={['collection-grid__text', so_o?.cardCopy]}>
 								<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)} aria-describedby={about ? `${uid}-${i}` : undefined}><span class="collection-grid__name">{item.title}</span><span class="collection-grid__arrow" aria-hidden="true"></span></a>
 								{#if about}<p class={['collection-grid__about', so_o?.cardDescription]} id={`${uid}-${i}`}>{about}</p>{/if}
 							</div>
@@ -188,7 +188,8 @@
 		display: block;
 		flex: none;
 		width: 64px;
-		height: 64px;
+		height: auto;
+		aspect-ratio: 1;
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-surface-alt);
@@ -347,7 +348,6 @@
 		}
 		.collection-grid__image {
 			width: 48px;
-			height: 48px;
 		}
 	}
 
@@ -434,7 +434,6 @@
 	}
 	.collection-grid__image:where(.collection-grid--layout-board *) {
 		width: 80px;
-		height: auto;
 		aspect-ratio: 4 / 5;
 		border-radius: var(--so-radius-picture, 0px);
 		background: var(--so-color-picture-mat, var(--so-color-surface-alt));

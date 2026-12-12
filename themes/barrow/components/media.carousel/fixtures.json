@@ -130,5 +130,98 @@
 			"lead": "A sentence or two that introduces this section.",
 			"slides": []
 		}
+	},
+	"sizes-and-spacing": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section and says who it is for."
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.2xl"
+					},
+					"minHeight": "50rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px",
+					"gap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "420px",
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "12em"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "20em"
+				}
+			},
+			"track": {
+				"base": {
+					"columnGap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"slide": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.md"
+					}
+				}
+			},
+			"image": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			}
+		}
+	},
+	"two-columns-wide-gap": {
+		"variants": {
+			"layout": "two-columns"
+		},
+		"overrides": {
+			"track": {
+				"base": {
+					"columnGap": {
+						"token": "space.2xl"
+					}
+				}
+			}
+		}
+	},
+	"one-column-wide-gap": {
+		"variants": {
+			"layout": "one-column"
+		},
+		"overrides": {
+			"track": {
+				"base": {
+					"columnGap": {
+						"token": "space.2xl"
+					}
+				}
+			}
+		}
 	}
 }

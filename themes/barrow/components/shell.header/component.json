@@ -227,13 +227,31 @@
 				"hidden"
 			]
 		},
+		"noticeInner": {
+			"nodeId": "noticeInner",
+			"label": "Notice",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"maxWidth"
+			]
+		},
 		"container": {
 			"nodeId": "container",
 			"label": "Header row",
 			"styleControls": [
+				"maxWidth",
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
 			]
 		},
 		"brand": {
@@ -247,6 +265,13 @@
 				"textTransform",
 				"letterSpacing",
 				"color"
+			]
+		},
+		"navList": {
+			"nodeId": "navList",
+			"label": "Menu list",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"link": {

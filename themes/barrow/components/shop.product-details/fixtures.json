@@ -402,5 +402,590 @@
 		"variants": {
 			"layout": "bay"
 		}
+	},
+	"order-splits-least": {
+		"props": {
+			"trail": [
+				{
+					"id": "step-shop",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "step-category",
+					"label": "A category",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/category"
+					}
+				}
+			],
+			"choiceNote": "The fact that decides between the options.",
+			"statement": "",
+			"awayTitle": "A product with a name that runs to a second line on most screens",
+			"awayPicture": {
+				"assetId": "@media:form-story",
+				"alt": "A sample picture"
+			},
+			"emptyMessage": "The online shop is unavailable right now."
+		},
+		"variants": {
+			"layout": "order"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:nameShare": 3,
+					"var:orderGalleryShare": 6
+				}
+			}
+		}
+	},
+	"order-splits-most": {
+		"props": {
+			"trail": [
+				{
+					"id": "step-shop",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "step-category",
+					"label": "A category",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/category"
+					}
+				}
+			],
+			"choiceNote": "The fact that decides between the options.",
+			"statement": "",
+			"awayTitle": "A product with a name that runs to a second line on most screens",
+			"awayPicture": {
+				"assetId": "@media:form-story",
+				"alt": "A sample picture"
+			},
+			"emptyMessage": "The online shop is unavailable right now."
+		},
+		"variants": {
+			"layout": "order"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:nameShare": 6,
+					"var:orderGalleryShare": 9
+				}
+			}
+		}
+	},
+	"measured-least": {
+		"props": {
+			"trail": [
+				{
+					"id": "step-shop",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "step-category",
+					"label": "A category",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/category"
+					}
+				}
+			],
+			"choiceNote": "The fact that decides between the options.",
+			"statement": "46 cm",
+			"awayTitle": "A product with a name that runs to a second line on most screens",
+			"awayPicture": {
+				"assetId": "@media:form-story",
+				"alt": "A sample picture"
+			},
+			"emptyMessage": "The online shop is unavailable right now."
+		},
+		"variants": {
+			"layout": "bay"
+		},
+		"overrides": {
+			"face": {
+				"base": {
+					"var:bayGalleryShare": 6
+				}
+			},
+			"columns": {
+				"base": {
+					"var:bayPictureScale": 75
+				}
+			}
+		}
+	},
+	"measured-most": {
+		"props": {
+			"trail": [
+				{
+					"id": "step-shop",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "step-category",
+					"label": "A category",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/category"
+					}
+				}
+			],
+			"choiceNote": "The fact that decides between the options.",
+			"statement": "46 cm",
+			"awayTitle": "A product with a name that runs to a second line on most screens",
+			"awayPicture": {
+				"assetId": "@media:form-story",
+				"alt": "A sample picture"
+			},
+			"emptyMessage": "The online shop is unavailable right now."
+		},
+		"variants": {
+			"layout": "bay"
+		},
+		"overrides": {
+			"face": {
+				"base": {
+					"var:bayGalleryShare": 8
+				}
+			},
+			"columns": {
+				"base": {
+					"var:bayPictureScale": 125
+				}
+			}
+		}
+	},
+	"label-least": {
+		"props": {
+			"trail": [
+				{
+					"id": "step-shop",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "step-category",
+					"label": "A category",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/category"
+					}
+				}
+			],
+			"choiceNote": "The fact that decides between the options.",
+			"statement": "One part, a second part, a third part with a longer name, a fourth part, a fifth part, a sixth part, a seventh part",
+			"awayTitle": "A product with a name that runs to a second line on most screens",
+			"awayPicture": {
+				"assetId": "@media:form-story",
+				"alt": "A sample picture"
+			},
+			"emptyMessage": "The online shop is unavailable right now.",
+			"statementNote": "Everything in it, in order."
+		},
+		"variants": {
+			"layout": "label"
+		},
+		"overrides": {
+			"face": {
+				"base": {
+					"var:labelGalleryShare": 2
+				}
+			},
+			"details": {
+				"base": {
+					"var:descriptionScale": 75
+				}
+			}
+		}
+	},
+	"label-most": {
+		"props": {
+			"trail": [
+				{
+					"id": "step-shop",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "step-category",
+					"label": "A category",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/category"
+					}
+				}
+			],
+			"choiceNote": "The fact that decides between the options.",
+			"statement": "One part, a second part, a third part with a longer name, a fourth part, a fifth part, a sixth part, a seventh part",
+			"awayTitle": "A product with a name that runs to a second line on most screens",
+			"awayPicture": {
+				"assetId": "@media:form-story",
+				"alt": "A sample picture"
+			},
+			"emptyMessage": "The online shop is unavailable right now.",
+			"statementNote": "Everything in it, in order."
+		},
+		"variants": {
+			"layout": "label"
+		},
+		"overrides": {
+			"face": {
+				"base": {
+					"var:labelGalleryShare": 5
+				}
+			},
+			"details": {
+				"base": {
+					"var:descriptionScale": 125
+				}
+			}
+		}
+	},
+	"counter-least": {
+		"props": {
+			"trail": [
+				{
+					"id": "step-shop",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "step-category",
+					"label": "A category",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/category"
+					}
+				}
+			],
+			"choiceNote": "The fact that decides between the options.",
+			"statement": "First note, second note, third note",
+			"awayTitle": "A product with a name that runs to a second line on most screens",
+			"awayPicture": {
+				"assetId": "@media:form-story",
+				"alt": "A sample picture"
+			},
+			"emptyMessage": "The online shop is unavailable right now."
+		},
+		"variants": {
+			"layout": "counter"
+		},
+		"overrides": {
+			"floor": {
+				"base": {
+					"var:counterGalleryShare": 3
+				}
+			}
+		}
+	},
+	"counter-most": {
+		"props": {
+			"trail": [
+				{
+					"id": "step-shop",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "step-category",
+					"label": "A category",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/category"
+					}
+				}
+			],
+			"choiceNote": "The fact that decides between the options.",
+			"statement": "First note, second note, third note",
+			"awayTitle": "A product with a name that runs to a second line on most screens",
+			"awayPicture": {
+				"assetId": "@media:form-story",
+				"alt": "A sample picture"
+			},
+			"emptyMessage": "The online shop is unavailable right now."
+		},
+		"variants": {
+			"layout": "counter"
+		},
+		"overrides": {
+			"floor": {
+				"base": {
+					"var:counterGalleryShare": 6
+				}
+			}
+		}
+	},
+	"order-every-size-set": {
+		"props": {
+			"trail": [
+				{
+					"id": "step-shop",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "step-category",
+					"label": "A category",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/category"
+					}
+				}
+			],
+			"choiceNote": "The fact that decides between the options.",
+			"statement": "",
+			"awayTitle": "A product with a name that runs to a second line on most screens",
+			"awayPicture": {
+				"assetId": "@media:form-story",
+				"alt": "A sample picture"
+			},
+			"emptyMessage": "The online shop is unavailable right now."
+		},
+		"variants": {
+			"layout": "order"
+		},
+		"overrides": {
+			"buyPanel": {
+				"base": {
+					"paddingBlock": "56px",
+					"paddingInline": "72px",
+					"rowGap": "40px"
+				}
+			},
+			"factPanel": {
+				"base": {
+					"paddingBlock": "48px",
+					"paddingInline": "40px"
+				}
+			},
+			"noteSummary": {
+				"base": {
+					"paddingBlock": "20px",
+					"paddingInline": "24px",
+					"minHeight": "88px"
+				}
+			},
+			"description": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			}
+		}
+	},
+	"measured-every-size-set": {
+		"props": {
+			"trail": [
+				{
+					"id": "step-shop",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "step-category",
+					"label": "A category",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/category"
+					}
+				}
+			],
+			"choiceNote": "The fact that decides between the options.",
+			"statement": "46 cm",
+			"awayTitle": "A product with a name that runs to a second line on most screens",
+			"awayPicture": {
+				"assetId": "@media:form-story",
+				"alt": "A sample picture"
+			},
+			"emptyMessage": "The online shop is unavailable right now."
+		},
+		"variants": {
+			"layout": "bay"
+		},
+		"overrides": {
+			"buyPanel": {
+				"base": {
+					"paddingBlock": "56px",
+					"paddingInline": "72px",
+					"rowGap": "40px"
+				}
+			},
+			"factPanel": {
+				"base": {
+					"paddingBlock": "48px",
+					"paddingInline": "40px"
+				}
+			},
+			"noteSummary": {
+				"base": {
+					"paddingBlock": "20px",
+					"paddingInline": "24px",
+					"minHeight": "88px"
+				}
+			},
+			"description": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			}
+		}
+	},
+	"label-every-size-set": {
+		"props": {
+			"trail": [
+				{
+					"id": "step-shop",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "step-category",
+					"label": "A category",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/category"
+					}
+				}
+			],
+			"choiceNote": "The fact that decides between the options.",
+			"statement": "One part, a second part, a third part with a longer name, a fourth part, a fifth part, a sixth part, a seventh part",
+			"awayTitle": "A product with a name that runs to a second line on most screens",
+			"awayPicture": {
+				"assetId": "@media:form-story",
+				"alt": "A sample picture"
+			},
+			"emptyMessage": "The online shop is unavailable right now.",
+			"statementNote": "Everything in it, in order."
+		},
+		"variants": {
+			"layout": "label"
+		},
+		"overrides": {
+			"buyPanel": {
+				"base": {
+					"paddingBlock": "56px",
+					"paddingInline": "72px",
+					"rowGap": "40px"
+				}
+			},
+			"factPanel": {
+				"base": {
+					"paddingBlock": "48px",
+					"paddingInline": "40px"
+				}
+			},
+			"noteSummary": {
+				"base": {
+					"paddingBlock": "20px",
+					"paddingInline": "24px",
+					"minHeight": "88px"
+				}
+			},
+			"description": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			}
+		}
+	},
+	"counter-every-size-set": {
+		"props": {
+			"trail": [
+				{
+					"id": "step-shop",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "step-category",
+					"label": "A category",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/category"
+					}
+				}
+			],
+			"choiceNote": "The fact that decides between the options.",
+			"statement": "First note, second note, third note",
+			"awayTitle": "A product with a name that runs to a second line on most screens",
+			"awayPicture": {
+				"assetId": "@media:form-story",
+				"alt": "A sample picture"
+			},
+			"emptyMessage": "The online shop is unavailable right now."
+		},
+		"variants": {
+			"layout": "counter"
+		},
+		"overrides": {
+			"buyPanel": {
+				"base": {
+					"paddingBlock": "56px",
+					"paddingInline": "72px",
+					"rowGap": "40px"
+				}
+			},
+			"factPanel": {
+				"base": {
+					"paddingBlock": "48px",
+					"paddingInline": "40px"
+				}
+			},
+			"noteSummary": {
+				"base": {
+					"paddingBlock": "20px",
+					"paddingInline": "24px",
+					"minHeight": "88px"
+				}
+			},
+			"description": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			}
+		}
 	}
 }

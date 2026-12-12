@@ -48,5 +48,34 @@
 			],
 			"transcriptLabel": "Read the transcript"
 		}
+	},
+	"every-control": {
+		"props": {
+			"title": "A short title for the recording",
+			"artist": "Who made it, or a subtitle",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A first paragraph of the transcript."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		},
+		"overrides": {
+			"caption": {
+				"base": {
+					"rowGap": "16px"
+				}
+			},
+			"extras": {
+				"base": {
+					"gap": "40px"
+				}
+			}
+		}
 	}
 }

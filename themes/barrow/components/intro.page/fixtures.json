@@ -103,5 +103,281 @@
 				}
 			]
 		}
+	},
+	"rail-every-control": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-story",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "rail"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"minHeight": "60rem"
+				}
+			},
+			"content": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.lg"
+					},
+					"paddingInline": {
+						"token": "space.md"
+					}
+				}
+			},
+			"beside": {
+				"base": {
+					"rowGap": {
+						"token": "space.lg"
+					}
+				}
+			}
+		},
+		"slots": {
+			"under": [
+				{
+					"component": "shop.collection-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "list",
+						"tone": "plain"
+					}
+				}
+			],
+			"beside": [
+				{
+					"component": "shop.product-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "two-columns",
+						"tone": "plain"
+					}
+				},
+				{
+					"component": "content.text",
+					"variants": {
+						"tone": "default"
+					}
+				}
+			]
+		}
+	},
+	"picture-every-control": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-story",
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"minHeight": "44rem"
+				}
+			},
+			"content": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.lg"
+					},
+					"paddingInline": {
+						"token": "space.md"
+					}
+				}
+			}
+		}
+	},
+	"rail-narrow-title": {
+		"variants": {
+			"layout": "rail"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 3
+				}
+			}
+		},
+		"slots": {
+			"under": [
+				{
+					"component": "shop.collection-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "list",
+						"tone": "plain"
+					}
+				}
+			],
+			"beside": [
+				{
+					"component": "shop.product-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "two-columns",
+						"tone": "plain"
+					}
+				}
+			]
+		}
+	},
+	"picture-narrow-title": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-story",
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 3
+				}
+			}
+		}
+	},
+	"media-start-narrow-title": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-story",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 3
+				}
+			}
+		}
+	},
+	"rail-wide-title": {
+		"variants": {
+			"layout": "rail"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		},
+		"slots": {
+			"under": [
+				{
+					"component": "shop.collection-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "list",
+						"tone": "plain"
+					}
+				}
+			],
+			"beside": [
+				{
+					"component": "shop.product-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "two-columns",
+						"tone": "plain"
+					}
+				}
+			]
+		}
+	},
+	"picture-wide-title": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-story",
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"media-start-wide-title": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-story",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"panorama-narrow-heading": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-story",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "panorama"
+		},
+		"overrides": {
+			"panoramaPair": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"panorama-wide-heading": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-story",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "panorama"
+		},
+		"overrides": {
+			"panoramaPair": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
 	}
 }

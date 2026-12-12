@@ -50,5 +50,41 @@
 		"variants": {
 			"layout": "bays"
 		}
+	},
+	"bays-least": {
+		"props": {
+			"heading": "",
+			"source": "manual",
+			"pageSize": 3
+		},
+		"variants": {
+			"layout": "bays"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:bayHeightScale": 75,
+					"var:wideBay": 5
+				}
+			}
+		}
+	},
+	"bays-most": {
+		"props": {
+			"heading": "",
+			"source": "manual",
+			"pageSize": 3
+		},
+		"variants": {
+			"layout": "bays"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:bayHeightScale": 125,
+					"var:wideBay": 8
+				}
+			}
+		}
 	}
 }

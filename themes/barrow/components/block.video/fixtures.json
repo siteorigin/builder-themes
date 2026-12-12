@@ -10,5 +10,36 @@
 			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
 		}
+	},
+	"every-control": {
+		"props": {
+			"title": "A short video",
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			}
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"maxWidth": "480px",
+					"aspectRatio": "1/1"
+				}
+			}
+		}
+	},
+	"hosted-wide-shape": {
+		"props": {
+			"title": "A short video",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			}
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"aspectRatio": "21/9"
+				}
+			}
+		}
 	}
 }

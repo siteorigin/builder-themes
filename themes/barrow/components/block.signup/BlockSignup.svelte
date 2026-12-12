@@ -484,7 +484,7 @@
 		{/if}
 		<div class="so-form__body">
 			<form
-				class="so-form__form"
+				class={['so-form__form', so_o?.form]}
 				method="POST"
 				action={nativeAction}
 				enctype={sendsFiles ? 'multipart/form-data' : undefined}
@@ -570,7 +570,7 @@
 						<div class={['so-form__field', paired[i] && 'so-form__field--paired']}>
 							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
 							{#if oneRow}
-								<div class="so-form__row">
+								<div class={['so-form__row', so_o?.fieldRow]}>
 									{@render control(field, i)}
 									{@render send()}
 								</div>
@@ -655,8 +655,10 @@
 		color-scheme: dark;
 	}
 
-	/* One column; wide, as in a full-width row of a page, the offer at the start and the form beside it. */
+	/* One column; wide, as in a full-width row of a page, the offer at the start and the form beside it, in a column
+	   this many rem wide. */
 	.so-form__inner {
+		--signup-form-width: 26;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
@@ -693,9 +695,12 @@
 		color: var(--so-form-muted);
 	}
 	.so-form__body {
-		/* An email field needs no more than this, however wide the card: past it the form keeps to the start edge. */
-		max-width: 34rem;
 		min-width: 0;
+	}
+	/* An email field needs no more than this, however wide the card: past it the form keeps to the start edge. */
+	.so-form__form,
+	.so-form__messages {
+		max-width: 34rem;
 	}
 	.so-form__form {
 		display: grid;
@@ -1285,7 +1290,7 @@
 			padding: var(--so-space-2xl);
 		}
 		.so-form__inner:where(.so-form__inner--split) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--signup-form-width) * 1rem));
 			align-items: center;
 			column-gap: var(--so-space-2xl);
 		}
@@ -1322,8 +1327,8 @@
 		}
 		/* With nothing beside it, the form keeps a width it needs, in the middle of the band, rather than an email
 		   field a page wide. */
-		:where(.so-form__inner:not(.so-form__inner--split)) .so-form__body {
-			width: 100%;
+		:where(.so-form__inner:not(.so-form__inner--split)) .so-form__form,
+		:where(.so-form__inner:not(.so-form__inner--split)) .so-form__messages {
 			margin-inline: auto;
 		}
 	}

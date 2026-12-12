@@ -264,9 +264,12 @@
 	}
 	/* Two columns on a phone, three on a tablet, four wide: a grid read by comparing neighbours, with a gap small
 	   enough to keep the products together and a row gap large enough to keep each card's text with its picture. */
-	/* --product-shelf is how many stand side by side on a Shelf, from desktop up: the owner's to set. */
+	/* --product-shelf is how many stand side by side on a Shelf, from desktop up: the owner's to set. So are, for
+	   Tall bays, how tall the pictures stand (100 being as drawn) and how many of twelve columns the first of three takes. */
 	.product-grid__grid {
 		--product-shelf: 6;
+		--product-bay-height-scale: 100;
+		--product-bay-wide: 7;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--so-space-lg) var(--so-space-sm);
@@ -410,11 +413,11 @@
 		display: grid;
 		position: relative;
 		--shelf-picture: auto;
-		--shelf-picture-height: 72vw;
+		--shelf-picture-height: calc(72vw * var(--product-bay-height-scale) / 100);
 	}
 	.product-grid__item:where(.product-grid--layout-bays *):where(:nth-child(3n + 1)) {
 		grid-column: 1 / -1;
-		--shelf-picture-height: 78vw;
+		--shelf-picture-height: calc(78vw * var(--product-bay-height-scale) / 100);
 	}
 	.product-grid__staged {
 		position: absolute;
@@ -443,11 +446,11 @@
 		}
 		.product-grid__item:where(.product-grid--layout-bays *) {
 			grid-column: span 3;
-			--shelf-picture-height: var(--so-space-bay-height, clamp(18rem, 36vw, 42rem));
+			--shelf-picture-height: calc(var(--so-space-bay-height, clamp(18rem, 36vw, 42rem)) * var(--product-bay-height-scale) / 100);
 		}
 		.product-grid__item:where(.product-grid--layout-bays *):where(:nth-child(3n + 1)) {
 			grid-column: span 6;
-			--shelf-picture-height: var(--so-space-bay-height, clamp(18rem, 36vw, 42rem));
+			--shelf-picture-height: calc(var(--so-space-bay-height, clamp(18rem, 36vw, 42rem)) * var(--product-bay-height-scale) / 100);
 		}
 		.product-grid__item:where(.product-grid--layout-bays *):where(:last-child:nth-child(3n + 2)) {
 			grid-column: span 6;
@@ -458,13 +461,20 @@
 	}
 	@media (min-width: 1100px) {
 		.product-grid__item:where(.product-grid--layout-bays *):where(:nth-child(3n + 1)) {
-			grid-column: span 7;
+			grid-column: span var(--product-bay-wide);
+		}
+		/* The third takes half of what the first leaves, rounded down, and the second the rest. */
+		.product-grid__item:where(.product-grid--layout-bays *) {
+			--bay-third: round(down, (12 - var(--product-bay-wide)) / 2, 1);
+		}
+		.product-grid__item:where(.product-grid--layout-bays *):where(:nth-child(3n + 2)) {
+			grid-column: span calc(12 - var(--product-bay-wide) - var(--bay-third));
 		}
 		.product-grid__item:where(.product-grid--layout-bays *):where(:nth-child(3n)) {
-			grid-column: span 2;
+			grid-column: span var(--bay-third);
 		}
 		.product-grid__item:where(.product-grid--layout-bays *):where(:last-child:nth-child(3n + 2)) {
-			grid-column: span 5;
+			grid-column: span calc(12 - var(--product-bay-wide));
 		}
 		.product-grid__item:where(.product-grid--layout-bays *):where(:only-child) {
 			grid-column: 1 / -1;
