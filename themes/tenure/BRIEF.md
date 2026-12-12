@@ -97,6 +97,8 @@ The rail and numbered rows (Bramwell's move) may appear inside sections; they ar
 | `team.grid` | Principals as portraits with a nameplate standing on the foot, then area of work and an italic motto, at every width when all are pictured; otherwise ruled entries with a small plate. Others as a ruled roster under "Also on the team"; one colleague alone takes the whole row. A small practice's own page gives each principal their line, very large, beside a tall portrait that runs to the page's edge; or names only, in the order they stand in a photograph of everyone above. An empty list is not published. |
 | `team.directory` (new) | **Adviser directory**: segmented focus filter (a select on phones), the chosen focus in the address (`?focus=`), principals first, each person's areas shown. Or everyone in one unbroken picture the width of the page, where choosing an area lets the others stand back instead of leaving; or by area, each kind of work large with the people who do it beside it. Without scripts every adviser is listed. Reads a People collection. |
 | `team.profile` (new) | **Adviser profile**: the opening of one person's page. The 4:5 portrait at the start with their qualifications and registration under it; beside it role, name (the page's title), works-on line, their italic motto, a contact ledger whose phone and email are set in the serif and open a call or a message, a button that names them, and a link to their work; then their background. On phones and without a portrait the picture becomes a small plate (or an initials monogram) beside the name, so the number and the button are on the first screen. |
+| `team.introduction` (new) | **Adviser introduction**: one person’s page, opened by what matters most about meeting them. *Names* stands the portrait between given and family name; *Number* makes the telephone number the largest thing on the page and saves the person to a phone’s contacts; *Office* keeps everyone listed down a deep column, the open person marked; *Story* opens on the biography with the portrait set into it. Each kit uses its own. |
+| `content.checklist` (new) | **The list to gather**: each thing’s name at display size beside a box to tick, what counts as it at the end of the line. Ticking sends nothing. It prints with empty boxes. |
 | `testimonials.grid` | One quotation large in serif italic, two smaller beside, each with name and context, and a **required disclosure line** under the set. Kits ship it unused. |
 | `faq.list` | A rail heading beside ruled questions, each a disclosure with a thin plus; or, for three or four short answers, every answer in view in columns. |
 | `data.table` | A ruled table with an optional **level** column (one to three filled bars plus the word) and a notes line beneath for the disclaimer. As a **worked bill** (a fee page's example) it keeps to the reading width, an "In all" group heading stands on an ink rule over the totals, whose amounts are heavier; on phones each row is a ruled entry with its amount on the title's line. As **steps**, a charge made in bands is drawn: each band as long as its amount, its rate very large, so a fee that falls as the portfolio grows is seen to fall. |
@@ -117,7 +119,7 @@ for the Builder, recorded as a gap, never a theme component.
 
 ## New components
 
-`content.cycle`, `team.directory`, `team.profile`, `block.disclosure` and `block.registration` are Tenure's own. Whether
+`content.cycle`, `content.checklist`, `team.directory`, `team.profile`, `team.introduction`, `block.disclosure` and `block.registration` are Tenure's own. Whether
 `block.disclosure` and `block.registration` belong in the shared contract (so Foundation and Bramwell could place
 them) is a question for the coordinator; they are built here as Tenure's.
 
@@ -126,8 +128,8 @@ them) is a question for the coordinator; they are built here as Tenure's.
 - **People** (structured): name (title), role, principal (yes or no), areas (a grouping, so the directory can
   filter), focus line, motto, contact details (office phone and email, each a link), the profile's button (words
   naming them, and where it goes), a link to their work, qualifications, registration and a public-register link,
-  portrait (featured image); body is the biography. Entry: `team.profile` (portrait, contact ledger, a button that
-  names them, credentials), then their colleagues on linen. Each kit's Contact form asks who the visitor would like to
+  portrait (featured image); body is the biography. Entry: `team.introduction`, in the arrangement
+  each kit has chosen (contact details, a button that names them, credentials, their colleagues). Each kit's Contact form asks who the visitor would like to
   speak to. Archive: `team.directory`.
 - **Services** (structured, where a kit has them): who it suits, the facts, who does the work and an invitation in their
   name. The entry shows that person's portrait and name beside the facts and ends on their portrait, with a button that
@@ -237,7 +239,7 @@ callouts with a thick start-edge bar (DESIGN.md anti-pattern 11; disclosures use
 - **Gate A2 (foundations):** approved by the supplied brief, 2026-12-11. Sheet: `.tmp/foundations/tenure/`; every
   contrast pair passes.
 - **Components:** done. All 62 scaffold components redesigned in Tenure's language, and five of its own:
-  `content.cycle`, `team.directory`, `team.profile`, `block.disclosure`, `block.registration`. Every component is captured at 360 and
+  `content.cycle`, `content.checklist`, `team.directory`, `team.profile`, `team.introduction`, `block.disclosure`, `block.registration`. Every component is captured at 360 and
   1280 and reviewed; `lint:design` reports 0 errors (18 warnings, mostly spacing budgets and the regular weight 400 the
   serif voice is set at).
 - **Content:** done. Four kits with route plans in each kit's doc comment: `planner` (Harrow & Lane Planning, the

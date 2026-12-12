@@ -398,7 +398,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
       {
         key: 'people',
         settings: peopleSettings('The planners and colleagues of {siteName}.'),
-        entryLayout: 'tenure-person-entry',
+        entryLayout: 'tenure-person-names',
         archiveLayout: 'tenure-people-directory',
         inMenu: true,
         entries: [

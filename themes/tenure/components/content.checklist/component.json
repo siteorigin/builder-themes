@@ -1,0 +1,273 @@
+{
+	"componentId": "content.checklist",
+	"contractVersion": 1,
+	"name": "Checklist",
+	"description": "Things to gather or do, each with a box the visitor can tick as they find it, and a button that prints the page. Nothing ticked is sent or kept. For what to bring to a first meeting, or what an executor will need.",
+	"category": "content",
+	"tags": [
+		"checklist",
+		"list",
+		"documents",
+		"prepare",
+		"print"
+	],
+	"icon": "circle-check",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What to bring with you",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Tick things off as you find them. You do not need everything before we meet.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Item",
+					"default": "Something to find",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "What counts",
+					"default": "",
+					"multiline": true,
+					"description": "What to look for, and what will do instead."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "Proof of who you are",
+					"description": "A passport or driving licence."
+				},
+				{
+					"id": "item-2",
+					"title": "Recent statements",
+					"description": "Banks, savings and pensions. One of each is enough."
+				},
+				{
+					"id": "item-3",
+					"title": "Policies you already have",
+					"description": "The documents, or just the name of the company."
+				}
+			],
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"multiline": true,
+			"description": "What to do about anything that cannot be found. Leave empty for none.",
+			"group": "Text"
+		},
+		"printLabel": {
+			"type": "string",
+			"label": "Print button label",
+			"default": "Print this page",
+			"description": "A button that prints the page the list is on. Leave empty for none.",
+			"group": "Action"
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "List",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"titleShare": {
+					"css": "--checklist-title-share",
+					"kind": "number",
+					"label": "Name width",
+					"description": "How many of thirteen parts of the line the name of each thing takes beside what counts as it, from tablet up; the words take the rest.",
+					"min": 6,
+					"max": 10,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 7,
+							"label": "Wide words"
+						},
+						{
+							"value": 9,
+							"label": "Wide name"
+						}
+					]
+				}
+			}
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Line",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"columnGap"
+			]
+		},
+		"itemTitle": {
+			"nodeId": "itemTitle",
+			"label": "Item",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"itemText": {
+			"nodeId": "itemText",
+			"label": "What counts",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"print": {
+			"nodeId": "print",
+			"label": "Print button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [],
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.title",
+		"items.description",
+		"note",
+		"printLabel"
+	]
+}

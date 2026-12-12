@@ -9,8 +9,8 @@
  *                                                           broker or insurer, a way to begin
  *   /cover/                    Cover index                  collection `cover` (structured), archive layout
  *   /cover/<slug>/             Cover type (3 entries)       collection `cover`, entry layout
- *   /business-protection/      Business protection          static page: key person cover, then shareholder
- *                                                           protection, each on its own, a comparison, questions
+ *   /business-protection/      Business protection          static page: one owner, two losses, key person and
+ *                                                           shareholder protection, an invitation from Luis
  *   /claims/                   When you claim               static page: the claims cycle, the documents, questions,
  *                                                           the notice that the insurer decides
  *   /broker-or-insurer/        Broker or insurer?           static page: the difference, side by side, how we are paid
@@ -27,6 +27,7 @@
  * testimonials. How the broker is paid and every regulated fact are bracketed placeholders for the owner.
  */
 import type { SiteKit } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
@@ -212,71 +213,112 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
         return [hero, claims, people, stages, cover, broker, figures, begin];
       }),
 
-      kitPage({ key: 'business-protection', title: 'Business protection', route: '/business-protection/', description: 'Key person cover and shareholder protection, explained separately: what each protects, who owns it and who it pays.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Two different questions, two different kinds of cover', lead: 'What would happen to the business if someone it depends on could not work? And what would happen to their share of it? Each has its own answer.', image: sampleImage('joinery-workshop') }, { variant: { tone: 'inverse', layout: 'split-start' } }),
-        b.place(
-          'content.text',
-          {
-            eyebrow: 'Key person cover',
-            heading: 'Protecting the business from losing someone it relies on',
-            body: [
-              'If a director who wins the work, or the one person who knows how everything runs, died or fell seriously ill, the business could lose income while it finds or trains a replacement.',
-              'Key person cover pays the business a sum to bridge that gap. The business owns the policy and pays for it. How it is taxed depends on how it is set up, so ask your accountant.'
-            ]
+      kitPage({ key: 'business-protection', title: 'Business protection', route: '/business-protection/', description: 'One person wins orders and owns shares. How key person cover and shareholder protection address those two different losses.' }, (b) => {
+        const workshop = b.place('layout.section', {}, {
+          name: 'The workshop',
+          variant: { spacing: 'none', width: 'full' },
+          slots: { content: [
+            b.image('workshop', sampleImage('joinery-workshop'), { name: 'Joinery workshop', styles: {
+              base: { width: 'fill', aspectRatio: '10/3', objectFit: 'cover', objectPosition: '50% 48%' },
+              tablet: { aspectRatio: '3/1' },
+              phone: { aspectRatio: '21/10', objectPosition: '50% 57%' }
+            } })
+          ] }
+        });
+        const emphasis = { color: tok('color.brand'), fontWeight: 600 };
+        const example = b.place('layout.section', {}, {
+          name: 'One person, two roles',
+          variant: { spacing: 'compact' },
+          overrides: {
+            root: { desktop: { paddingBlockStart: tok('space.2xl') } },
+            container: { base: { gap: tok('space.md') } }
           },
-          { variant: { tone: 'muted' } }
-        ),
-        b.place(
-          'content.media',
-          {
-            eyebrow: 'Shareholder protection',
-            heading: 'Letting the owners who remain buy the share of one who cannot',
-            body: [
-              'If an owner dies, their share usually passes to their family, who may want money rather than a business. Shareholder protection, sometimes called buy-and-sell cover, gives the remaining owners the money to buy it at a fair price.',
-              'It needs an agreement between the owners as well as the policies, which your solicitor draws up.'
-            ],
-            points: [{ text: 'Usually one policy on each owner' }, { text: 'Pays the owners who remain, or a trust for them' }, { text: 'Works alongside a written agreement between the owners' }],
-            image: sampleImage('kitchen-table'),
-            actionLabel: '',
-            linkLabel: ''
-          },
-          { variant: { layout: 'default' } }
-        ),
-        b.place(
-          'data.table',
-          {
-            eyebrow: 'Side by side',
-            heading: 'How the two differ',
-            lead: '',
-            caption: 'Key person cover and shareholder protection compared',
-            levelColumn: '',
-            rowHeaders: true,
-            table: table(
-              [{ label: 'Compared' }, { label: 'Key person cover' }, { label: 'Shareholder protection' }],
-              [
-                ['It protects', 'The business’s income and stability', 'The ownership of the business'],
-                ['Who owns the policy', 'The business', 'Each owner, usually in trust'],
-                ['Who receives the money', 'The business', 'The remaining owners'],
-                ['What else is needed', 'Nothing more, usually', 'An agreement between the owners'],
-                ['Who else should be involved', 'Your accountant', 'Your accountant and solicitor']
-              ]
-            ),
-            note: 'General information, not advice. The right arrangement depends on your business, its ownership and its tax position.'
-          },
-          { variant: { tone: 'muted', narrow: 'rows' } }
-        ),
-        b.place('faq.list', {
-          eyebrow: 'Questions',
-          heading: 'What owners ask us',
-          lead: 'If yours is not here, call us and a broker will answer it.',
-          items: [
-            { question: 'Do we need both?', answer: 'Often, but not always. A business with one owner may need only key person cover; a partnership of equals may need shareholder protection first.' },
-            { question: 'How much cover is enough?', answer: 'We work it out with you and your accountant from the profits, the value of the shares and the cost of replacing the person.' },
-            { question: 'Can you work with our solicitor?', answer: 'Yes. Shareholder protection only works with a sound agreement between the owners, so we work alongside them from the start.' }
-          ]
-        }),
-        b.place('cta.banner', { ...review('Talk to Luis about your business', 'An hour with the owners is usually enough to see what is needed and what you already have.'), primaryLabel: 'Write to Luis', primaryLink: { type: 'email', target: 'luis@fairwater.example' }, secondaryLabel: 'Review our business cover', secondaryLink: REVIEW }, closing)
-      ]),
+          slots: { content: [
+            b.text('title', 'h1', 'Business protection', { styles: { textStyle: tok('text.display') } }),
+            b.el('roles', 'p', { name: 'Two roles', styles: {
+              textStyle: tok('text.h2'), maxWidth: '24em', customCss: 'font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2); line-height: 1.24'
+            } }, [
+              b.text('imagine', 'span', 'Imagine that the person who '),
+              b.text('orders', 'strong', 'wins most of the orders', { styles: emphasis }),
+              b.text('also', 'span', ' also '),
+              b.text('shares', 'strong', 'owns a share', { styles: emphasis }),
+              b.text('business', 'span', ' of the business.')
+            ]),
+            b.text('loss', 'p', 'If that person died, the business would have two different problems to solve.', { styles: { textStyle: tok('text.lead') } })
+          ] }
+        });
+
+        // One person, two losses: the page divides down its middle, and each half answers the same questions in the same order.
+        const side = (id: 'work' | 'share', heading: string, paragraphs: string[], owner: string, recipient: string, agreement: string) => {
+          const answer = (key: string, question: string, text: string) => b.el(`${id}-${key}`, 'p', { name: question }, [
+            b.text(`${id}-${key}-question`, 'strong', question),
+            b.text(`${id}-${key}-answer`, 'span', ` ${text}`)
+          ]);
+          const start = id === 'work';
+          // Each half's colour runs to the page's edge; its words keep to the page's own margins.
+          const edge = 'max(var(--so-container-gutter), calc(50vw - var(--so-container-content) / 2))';
+          return b.el(id, 'div', { name: heading, styles: {
+            base: {
+              layout: 'stack', gap: tok('space.lg'), paddingBlock: tok('space.2xl'),
+              background: start ? tok('color.surface-alt') : tok('color.inverse'), color: start ? tok('color.text') : tok('color.on-inverse'),
+              customCss: 'padding-inline: var(--so-container-gutter)'
+            },
+            desktop: {
+              paddingBlock: tok('space.3xl'),
+              customCss: start ? `padding-inline: ${edge} var(--so-space-2xl)` : `padding-inline: var(--so-space-2xl) ${edge}`
+            }
+          } }, [
+            b.text(`${id}-heading`, 'h2', heading, { styles: { textStyle: tok('text.h1') } }),
+            b.rich(`${id}-cover`, paragraphs, { name: 'What the policy covers', styles: { textStyle: tok('text.lead') } }),
+            b.el(`${id}-terms`, 'div', { name: 'Policy details', styles: { layout: 'stack', gap: tok('space.md') } }, [
+              answer('owner', 'Who owns the policy?', owner),
+              answer('recipient', 'Who receives the money?', recipient),
+              answer('agreement', 'What else is needed?', agreement)
+            ])
+          ]);
+        };
+        const work = side('work', 'The orders still have to come in.', [
+          'The workshop could lose income while it finds someone to win new orders. It may also have to pay for recruitment and training.',
+          'Key person cover can help the business meet those costs if the person dies or develops an illness covered by the policy.'
+        ], 'The business. It also pays the premiums.', 'The business.',
+        'Usually the owners need no separate agreement. Ask your accountant how to arrange the policy and how it will be taxed.');
+        const share = side('share', 'Their family may inherit a share of the business.', [
+          'The family may prefer to sell their share. The other owners may want to buy it but need the money to do so.',
+          'Shareholder protection can provide that money. You may also hear it called buy-and-sell cover.'
+        ], 'In one common arrangement, each owner takes out a policy on their own life and places it in trust for the others.',
+        'In that arrangement, the trustees receive the money for the remaining owners. Other policies may pay the owners directly.',
+        'A written agreement between the owners sets out how the shares can be bought and sold. Your solicitor draws it up to work alongside the policies.');
+
+        const both = b.place('layout.section', {}, {
+          name: 'Deciding on cover',
+          variant: { spacing: 'compact' },
+          slots: { content: [
+            b.text('both', 'h2', 'Does the business need both?', { styles: { textStyle: tok('text.h2') } }),
+            b.rich('assessment', [
+              'It depends on what the person does and what they own. Someone can be essential to the business without owning any of it. An owner may have little part in its day-to-day work.',
+              'We look at the income the business could lose, the cost of replacing the person and the value of the shares. We work with your accountant and solicitor where needed.'
+            ], { styles: { textStyle: tok('text.lead'), maxWidth: '38em' } }),
+            b.text('notice', 'p', 'This is general information. The right arrangement depends on your business, its ownership and its tax position.', { styles: { textStyle: tok('text.small') } })
+          ] }
+        });
+        const luis = b.place('cta.banner', {
+          eyebrow: '',
+          heading: 'Talk to Luis Ortega',
+          lead: 'Tell Luis who owns the business and whose work it depends on. If you already have policies or an agreement between the owners, bring them along.',
+          portrait: sampleImage('p-luis-ortega'),
+          primaryLabel: 'Write to Luis',
+          primaryLink: { type: 'email', target: 'luis@fairwater.example' },
+          contacts: [{ label: 'Ask for Luis', value: PHONE, link: tel }]
+        }, { variant: { tone: 'sheet', layout: 'compact' }, overrides: { root: { base: { background: tok('color.surface-alt') } } } });
+        const losses = b.place('layout.section', {}, {
+          name: 'Two losses',
+          variant: { spacing: 'none', width: 'full' },
+          slots: { content: [
+            b.el('losses', 'div', { name: 'Two losses', styles: { base: { layout: 'grid', columns: 1, gap: '0px' }, desktop: { columns: 2 } } }, [work, share])
+          ] }
+        });
+        return [workshop, example, losses, both, luis];
+      }),
 
       kitPage({ key: 'claims', title: 'When you claim', route: '/claims/', description: 'What happens when you claim through {siteName}: who does what, the documents usually needed, and reviewing your cover afterwards.' }, (b) => {
         return [
@@ -464,7 +506,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
       {
         key: 'people',
         settings: peopleSettings('The brokers of {siteName}.'),
-        entryLayout: 'tenure-person-entry',
+        entryLayout: 'tenure-person-number',
         archiveLayout: 'tenure-people-brokers',
         inMenu: true,
         entries: [

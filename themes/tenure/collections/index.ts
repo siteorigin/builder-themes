@@ -132,6 +132,63 @@ export const TENURE_PERSON_ENTRY = collectionLayout(
   ]
 );
 
+/**
+ * A person's page opened the way their practice would introduce them. The facts are the same collection fields
+ * everywhere; what comes first is not.
+ */
+const personIntroduction = (about: { id: string; name: string; description: string }, layout: string, o: { peopleLabel: string; contactSave?: string }) => collectionLayout(
+  { ...about, tags: ['person', 'adviser', 'profile', 'team', 'biography'], target: 'entry', kind: 'structured' },
+  (b) => [
+    put(
+      b,
+      'team.introduction',
+      {
+        showBreadcrumbs: true,
+        portrait: { $entry: 'featuredImage' },
+        eyebrow: { $entry: 'field.role' },
+        heading: { $entry: 'title' },
+        lead: { $entry: 'field.focus' },
+        quote: { $entry: 'field.motto' },
+        contacts: { $entry: 'field.details', fields: { label: 'label', value: 'value', link: 'link' } },
+        primaryLabel: { $entry: 'field.invite' },
+        primaryLink: { $entry: 'field.inviteLink' },
+        saveLabel: o.contactSave ?? '',
+        secondaryLabel: { $entry: 'field.workLabel' },
+        secondaryLink: { $entry: 'field.workLink' },
+        body: { $entry: 'body' },
+        qualifications: { $entry: 'field.qualifications' },
+        registration: { $entry: 'field.registration' },
+        firmLabel: 'The firm’s registration and complaints',
+        firmLink: pageLink('disclosures'),
+        peopleLabel: o.peopleLabel
+      },
+      { variant: { layout }, name: 'Introduction' },
+      { listSources: fromCollection('people', { name: 'title', role: 'field.role', link: 'entryLink' }) }
+    )
+  ]
+);
+
+export const TENURE_PERSON_NAMES = personIntroduction(
+  { id: 'tenure-person-names', name: 'Adviser, portrait between the names', description: 'One adviser introduced: their portrait between their given and family names, how to reach them on a deep band, then their story, their professional standing and the others at the firm.' },
+  'names',
+  { peopleLabel: 'Also at the firm' }
+);
+export const TENURE_PERSON_OFFICE = personIntroduction(
+  { id: 'tenure-person-office', name: 'Adviser, inside the office', description: 'One person’s work on a light sheet, with everyone in the office listed beside it and the open person marked.' },
+  'office',
+  { peopleLabel: 'People at the office' }
+);
+export const TENURE_PERSON_NUMBER = personIntroduction(
+  { id: 'tenure-person-number', name: 'Adviser, a number to keep', description: 'The telephone number to ring, very large, with the person to ask for and a button that saves them to a phone; then what they look after and their professional standing.' },
+  'number',
+  { peopleLabel: 'You can also speak to', contactSave: 'Save to your contacts' }
+);
+export const TENURE_PERSON_STORY = personIntroduction(
+  { id: 'tenure-person-story', name: 'Adviser, a pen portrait', description: 'The person’s name across the page and their story under it, the portrait set into the prose, with how to reach them on a deep panel beside it.' },
+  'story',
+  { peopleLabel: 'Also at the practice' }
+);
+
 const peopleDirectory = (about: { id: string; name: string; description: string }, layout: string, close: [heading: string, lead: string, ask: Ask]) => collectionLayout(
   {
     ...about,
@@ -412,6 +469,10 @@ export const TENURE_INSIGHTS_DATED = insightsIndex({ id: 'tenure-insights-dated'
 
 export const TENURE_COLLECTION_LAYOUTS: CollectionLayout[] = [
   TENURE_PERSON_ENTRY,
+  TENURE_PERSON_NAMES,
+  TENURE_PERSON_OFFICE,
+  TENURE_PERSON_NUMBER,
+  TENURE_PERSON_STORY,
   TENURE_PEOPLE_DIRECTORY,
   TENURE_PEOPLE_PRACTICE,
   TENURE_PEOPLE_PRINCIPALS,

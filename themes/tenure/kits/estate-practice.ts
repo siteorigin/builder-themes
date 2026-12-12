@@ -106,6 +106,9 @@ function person(o: { name: string; slug: string; date: string; principal?: boole
 const PLANNING_FEES = { ...pageLink('fees'), anchor: 'planning-fees' };
 const ESTATE_FEES = { ...pageLink('fees'), anchor: 'estate-fees' };
 
+/** Something to find before a meeting. */
+const find = (title: string, description: string) => ({ title, description });
+
 /** Each opening list takes its names and prices from the schedule it links to. */
 const feeSummary = ({ name, price, period }: { name: string; price: string; period: string }) => ({
   category: '', name, price: period ? `${price} ${period}` : price, description: '', tags: ''
@@ -429,36 +432,31 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           { label: 'Planning ahead', text: 'For a will or a lasting power of attorney', link: { type: 'anchor', target: 'planning-ahead' } },
           { label: 'After a death', text: 'What an executor will need', link: { type: 'anchor', target: 'after-a-death' } }
         ] }),
-        b.place(
-          'content.steps',
-          {
-            eyebrow: 'Planning ahead',
-            heading: 'For a will or lasting power of attorney',
-            lead: '',
-            steps: [
-              step('Who is involved', 'Full names and addresses of the people you want to include, and of your executors and attorneys.'),
-              step('What you own', 'A rough list: your home, savings, pensions, investments, policies and anything of particular value.'),
-              step('What you owe', 'A mortgage or loans, roughly how much and with whom.'),
-              step('Any existing will', 'Or trust documents, so we can see what is already in place.')
-            ],
-            actionLabel: '',
-            actionLink: null
-          },
-          { variant: { tone: 'muted', numbering: 'plain' }, anchor: 'planning-ahead' }
-        ),
-        b.place('content.steps', {
-          eyebrow: 'After a death',
-          heading: 'What an executor will need',
-          lead: 'Gather what you can find. We can write to banks and others for the rest.',
-          steps: [
-            step('The death certificate', 'Several certified copies; we will tell you how many.'),
-            step('The will', 'The original, if you have it, or where it is kept.'),
-            step('Statements and policies', 'Recent letters from banks, pensions, insurers and investments.'),
-            step('Property and debts', 'The deeds or mortgage details, and any bills or loans in the person’s name.')
+        // Lists to use rather than read: each thing is ticked as it is found, and the page prints for the drawer it is in.
+        b.place('content.checklist', {
+          heading: 'For a will or lasting power of attorney',
+          lead: 'Tick things off as you find them. Nothing you tick is sent to us or kept.',
+          items: [
+            find('Who is involved', 'Full names and addresses of the people you want to include, and of your executors and attorneys.'),
+            find('What you own', 'A rough list: your home, savings, pensions, investments, policies and anything of particular value.'),
+            find('What you owe', 'A mortgage or loans, roughly how much and with whom.'),
+            find('Any existing will', 'Or trust documents, so we can see what is already in place.')
           ],
-          actionLabel: '',
-          actionLink: null
-        }, { variant: { tone: 'inverse', layout: 'split', numbering: 'plain' }, anchor: 'after-a-death' }),
+          note: '',
+          printLabel: 'Print both lists'
+        }, { variant: { tone: 'muted' }, anchor: 'planning-ahead' }),
+        b.place('content.checklist', {
+          heading: 'What an executor will need',
+          lead: 'Find what you can, in any order. We can write to banks and others for the rest.',
+          items: [
+            find('The death certificate', 'Several certified copies; we will tell you how many.'),
+            find('The will', 'The original, if you have it, or where it is kept.'),
+            find('Statements and policies', 'Recent letters from banks, pensions, insurers and investments.'),
+            find('Property and debts', 'The deeds or mortgage details, and any bills or loans in the person’s name.')
+          ],
+          note: '',
+          printLabel: ''
+        }, { variant: { tone: 'inverse' }, anchor: 'after-a-death' }),
         // The checklists sit in a linen section, which gives them the page's edges and the linen ending.
         b.place('cta.banner', consult('Cannot find something?', 'Come anyway. We can write to the bank, the insurer or the land register for most of it.'), closing)
       ]),
@@ -598,7 +596,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
       {
         key: 'people',
         settings: peopleSettings('The people of {siteName}.'),
-        entryLayout: 'tenure-person-entry',
+        entryLayout: 'tenure-person-story',
         archiveLayout: 'tenure-people-practice',
         inMenu: true,
         entries: [

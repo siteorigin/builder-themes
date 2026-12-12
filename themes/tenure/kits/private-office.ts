@@ -8,8 +8,8 @@
  *                                                           the office is for, the people, the philosophy, the
  *                                                           year, figures, insights, an introduction
  *   /philosophy/               Philosophy                   static page: what we believe, four convictions, a way in
- *   /who-we-serve/             Who we are right for         static page: the families we work with, the minimums
- *                                                           (owner placeholders), when we are not the right fit
+ *   /who-we-serve/             Who we are right for         static page: a family after a sale, the principals,
+ *                                                           discretion, example minimums and alternatives
  *   /investments/              Investment approach          static page: approach, mandates by level of risk, risk
  *                                                           notice, questions
  *   /reporting/                Reporting and reviews        static page: the cycle, what you receive and how often
@@ -34,6 +34,7 @@
  * are bracketed placeholders for the owner.
  */
 import type { SiteKit } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
@@ -62,7 +63,7 @@ const EMAIL = 'office@calderprivate.example';
 const OFFICE = '3 Wharf Lane, Port Elstow';
 const ACTION = 'Request an introduction';
 const muted = { variant: { tone: 'muted' } };
-/** How this practice opens its inner pages, and the signed letter every page closes on. */
+/** How this practice opens its inner pages, and the signed letter most pages close on. */
 const opening = { variant: { tone: 'inverse' } };
 /** The bright leaves of a dark site: what there is to read is on the light sheet. */
 const sheet = { variant: { tone: 'sheet' } };
@@ -122,13 +123,6 @@ const FAMILIES = [
   { title: 'Wealth across generations', description: 'Parents who want to help children and grandchildren without taking away their own security.', advisers: 'Inès Moreau', portrait: sampleImage('p-ines-moreau'), advisersLink: personLink('ines-moreau'), linkLabel: '', link: null },
   { title: 'Professionals near retirement', description: 'Several pensions, a portfolio and property to be turned into an income that lasts.', advisers: 'Hugo Ferreira', portrait: sampleImage('p-hugo-ferreira'), advisersLink: personLink('hugo-ferreira'), linkLabel: '', link: null },
   { title: 'Trustees', description: 'Family trusts that need their investments looked after and their decisions recorded.', advisers: 'Inès Moreau', portrait: sampleImage('p-ines-moreau'), advisersLink: personLink('ines-moreau'), linkLabel: '', link: null }
-];
-
-/** What the office and a family ask of each other before they begin: on Who we are right for. */
-const FIT = [
-  { title: 'Is there one thing to decide, or many?', description: 'If it is one, a planner on a fixed fee will serve you better, and we will say so. We earn our fee where the decisions touch each other: a sale that changes the tax, a gift that changes the income, a trust that outlives both.', advisers: 'Fiona Calder', portrait: sampleImage('p-fiona-calder'), advisersLink: personLink('fiona-calder'), linkLabel: '', link: null },
-  { title: 'Will you leave the portfolio to us?', description: 'We manage within limits you agree, and make the decisions inside them without ringing first. If you would enjoy choosing the investments yourself, you would find that frustrating, and an adviser who recommends and waits would suit you more.', advisers: 'Hugo Ferreira', portrait: sampleImage('p-hugo-ferreira'), advisersLink: personLink('hugo-ferreira'), linkLabel: '', link: null },
-  { title: 'Who else should be in the room?', description: 'We like to meet a husband, a wife or grown children early, and to know your accountant and solicitor. You decide how much each of them hears. It is hard to look after a family through one person, and harder for them if that person dies first.', advisers: 'Inès Moreau', portrait: sampleImage('p-ines-moreau'), advisersLink: personLink('ines-moreau'), linkLabel: '', link: null }
 ];
 
 /** Who signs the office's letters: the principal whose page it closes. */
@@ -292,45 +286,111 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         b.place('cta.banner', introduction('If this sounds like the office you want', 'The introductory meetings carry no charge, and we will say honestly whether we are the right fit.'), closing)
       ]),
 
-      kitPage({ key: 'who-we-serve', title: 'Who we are right for', route: '/who-we-serve/', description: 'The families {siteName} works with, the minimums for ongoing service, and when another firm would suit you better.' }, (b) => {
-        const minimums = b.place('block.facts', {
-          heading: 'Before we begin',
-          items: [
-            { label: 'Investable assets', value: 'Example: from £1 million', link: null },
-            { label: 'Ongoing fee', value: 'Example: from £12,000 a year', link: null },
-            { label: 'Introductory meetings', value: 'No charge', link: null },
-            { label: 'New families each year', value: 'Only as many as our principals have time for', link: null }
-          ]
+      kitPage({ key: 'who-we-serve', title: 'Who we are right for', route: '/who-we-serve/', description: 'How {siteName} helps a family weigh spending, gifts and investments after a business sale, what the office costs and when another adviser may suit you better.' }, (b) => {
+        const title = b.place('intro.page', { eyebrow: '', heading: 'A family has sold its business.', lead: '' }, {
+          overrides: {
+            root: { base: { paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.lg') } },
+            heading: { base: { textStyle: tok('text.display'), maxWidth: '17em' } }
+          }
         });
-        const fit = b.place('block.disclosure', {
-          label: 'If we are not the right office',
-          text: 'We will say so in the first meeting, and suggest where to go instead. A smaller portfolio is often better served by an independent planner on a fixed fee.',
-          linkLabel: '',
-          link: null
+        const question = (id: string, words: string) => b.link(`question-${id}`, { type: 'anchor', target: id }, words, 'link');
+        const scenario = b.place('layout.section', {}, {
+          name: 'After the sale',
+          variant: { spacing: 'none' },
+          slots: { content: [
+            b.el('questions', 'p', { name: 'Decisions after the sale', styles: {
+              textStyle: tok('text.h2'), maxWidth: '27em', customCss: 'font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2); line-height: 1.32'
+            } }, [
+              b.text('how-much', 'span', 'How much can they '),
+              question('spend', 'spend each year?'),
+              b.text('what', 'span', ' What can they '),
+              question('give', 'give their children?'),
+              b.text('how', 'span', ' And how should they '),
+              question('invest', 'invest the money'),
+              b.text('later', 'span', ' they will need later?')
+            ]),
+            b.text('purpose', 'p', 'Each decision changes the others. This is the kind of work we do.', { styles: { textStyle: tok('text.lead') } }),
+            b.image('family', sampleImage('family-photographs'), { name: 'Family photographs', styles: {
+              base: { width: 'fill', aspectRatio: '3/1', objectFit: 'cover', objectPosition: '25% 25%', marginBlockStart: tok('space.md') },
+              phone: { aspectRatio: '5/3', objectPosition: '12% 42%', marginBlockStart: '0px' }
+            } })
+          ] }
         });
-        return [
-          b.place('intro.page', { eyebrow: '', heading: 'Few enough families to know every one', lead: 'We are not the right office for everyone. Here is what we ask of a new family, and what they should ask of us.', image: sampleImage('family-photographs') }, { overrides: { media: { base: { objectPosition: '12% 42%' } } }, variant: { layout: 'split' } }),
-          // On paper, the facts and the note ruled on it like every other ledger in the theme, with no boxes.
-          b.place('layout.split', {}, { slots: { primary: [minimums], secondary: [fit] }, name: 'Minimums' }),
-          b.place('features.grid', {
-            eyebrow: '',
-            heading: 'Three questions that tell us both',
-            lead: '',
-            advisedByLabel: 'Ask',
-            items: FIT
-          }, { variant: { tone: 'sheet', layout: 'ledger' } }),
-          b.place('faq.list', {
-            eyebrow: 'Questions',
-            heading: 'What families ask before an introduction',
-            lead: 'If yours is not here, call the office and a principal will answer it.',
-            items: [
-              { question: 'Is the minimum fixed?', answer: 'Example: not always. We make exceptions for the children of families we already look after.' },
-              { question: 'Do you only manage investments?', answer: 'No. Most families use us for planning and their family affairs as well. You may begin with one and add the others later.' },
-              { question: 'Who will we deal with day to day?', answer: 'Your principal, by name, with one colleague who knows your affairs as well as they do.' }
+
+        const decision = (id: string, heading: string, text: string, principal: typeof SIGNED, slug: string) =>
+          b.el(id, 'div', { name: heading, anchor: id, styles: { layout: 'stack', gap: tok('space.md') } }, [
+            b.image(`${id}-portrait`, sampleImage(principal.portrait), { name: principal.name, styles: {
+              base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '50% 20%' },
+              phone: { aspectRatio: '5/4', objectPosition: '50% 16%' }
+            } }),
+            b.text(`${id}-title`, 'h2', heading, { styles: { textStyle: tok('text.h3') } }),
+            b.text(`${id}-text`, 'p', text),
+            b.link(`${id}-profile`, { type: 'entry', target: personId(slug) }, `Ask ${principal.name}`, 'link', {
+              styles: { minHeight: '44px', customCss: 'display: inline-flex; align-items: center' }
+            })
+          ]);
+        const spend = decision('spend', 'What they can spend',
+          'The sale proceeds may have to support the parents for the rest of their lives. We start with what they spend in a year and how much they want to keep within easy reach.', SIGNED, 'fiona-calder');
+        const give = decision('give', 'What they can give',
+          'Suppose one of their children needs a deposit for a home. We look at what a gift today would leave the parents to live on, and when the money would help their child most.', INES, 'ines-moreau');
+        const invest = decision('invest', 'What they can invest',
+          'Money for next year’s bills has a different job from money the family can leave invested for years. We agree what each part is for and how much its value may rise or fall.', HUGO, 'hugo-ferreira');
+
+        // Each question is answered by the principal who would sit across the table while it was decided.
+        const decisions = b.place('layout.section', {}, {
+          name: 'Three decisions',
+          variant: { tone: 'sheet' },
+          slots: { content: [
+            b.el('decisions', 'div', { name: 'Three decisions', styles: {
+              base: { layout: 'grid', columns: 1, rowGap: tok('space.2xl'), customCss: 'column-gap: var(--so-grid-gutter)' },
+              tablet: { columns: 3 },
+              desktop: { columns: 3 }
+            } }, [spend, give, invest])
+          ] }
+        });
+
+        const office = b.place('layout.split', {}, {
+          name: 'Working with the office',
+          slots: {
+            primary: [
+              b.text('discretion', 'h2', 'How we make decisions', { styles: { textStyle: tok('text.h2') } }),
+              b.rich('limits', [
+                'You agree the purpose of the investments and the limits we must keep to. Within those limits, we buy and sell without asking you to approve each decision.',
+                'If you prefer to choose every investment yourself, an adviser who makes recommendations and waits for your approval may suit you better.'
+              ])
+            ],
+            secondary: [
+              b.text('people', 'h2', 'Who you deal with', { styles: { textStyle: tok('text.h2') } }),
+              b.text('principal', 'p', 'One principal looks after your family, with a colleague who knows your affairs. We can work with your accountant and solicitor. You decide which members of your family take part and what we share with them.')
             ]
-          }, answered),
-          b.place('cta.banner', introduction('Request an introduction', 'Tell us a little about your family and we will arrange a first meeting with a principal.', INES), closing)
-        ];
+          }
+        });
+        const terms = b.place('layout.split', {}, {
+          name: 'Before arranging a meeting',
+          variant: { tone: 'muted' },
+          slots: {
+            primary: [
+              b.text('terms', 'h2', 'Before arranging a meeting', { styles: { textStyle: tok('text.h2') } }),
+              b.text('free', 'p', 'The two introductory meetings are free.', { styles: { textStyle: tok('text.lead') } })
+            ],
+            secondary: [
+              b.rich('minimums', [
+                'As an example, we usually work with families who have at least £1 million to invest. We charge £6,000 once for setting up and a minimum of £12,000 a year for ongoing service. We may make exceptions for the children of families we already advise.',
+                'For help with a single decision, an independent planner who charges a fixed fee may be a better fit. We will tell you if we think so.'
+              ]),
+              b.link('fees', pageLink('fees'), 'How we are paid', 'text')
+            ]
+          }
+        });
+        const begin = b.place('cta.banner', {
+          eyebrow: '',
+          heading: 'Tell us what your family is deciding.',
+          lead: 'We will arrange a first meeting with a principal.',
+          primaryLabel: ACTION,
+          primaryLink: pageLink('contact'),
+          contacts: [CONTACTS[0]]
+        }, { variant: { tone: 'inverse', layout: 'compact' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } });
+        return [title, scenario, decisions, office, terms, begin];
       }),
 
       kitPage({ key: 'investments', title: 'Investment approach', route: '/investments/', description: 'How {siteName} invests: a few mandates, chosen by what the money is for and the risk you can live with.' }, (b) => {
@@ -527,7 +587,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
       {
         key: 'people',
         settings: peopleSettings('The principals and colleagues of {siteName}.'),
-        entryLayout: 'tenure-person-entry',
+        entryLayout: 'tenure-person-office',
         archiveLayout: 'tenure-people-principals',
         inMenu: true,
         entries: [
