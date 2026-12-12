@@ -266,22 +266,32 @@ function otherThingsToSay(b: B): string[] {
   ];
 }
 
-/** One sentence with as many endings as there are practice areas: the part people say first, and where each ending leads. */
-function oneSentenceManyEndings(o: { id: string; name: string; description: string; start: string; after: string; also: string; close: Close }): CollectionLayout {
+/** One sentence and a dark hall: the part people say first, then a door ajar for each way it ends. */
+function aDoorForEachEnding(o: { id: string; name: string; description: string; start: string; after: string; also: string; close: Close }): CollectionLayout {
   return collectionLayout({ id: o.id, name: o.name, description: o.description, tags: ['index', 'services', 'practice areas', 'list'], target: 'archive', kind: 'structured' }, (b) => {
-    const large = 'font-size: clamp(2.75rem, 7vw, 6.5rem); line-height: 1.02; letter-spacing: -0.045em';
-    const ending = b.el('ending', 'div', { name: 'Practice area', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.2xs'), color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { color: tok('color.brand') } } }, [
-      b.text('ending-words', 'p', { $item: 'field.ending' } as never, { name: 'How the sentence ends', when: { $item: 'field.ending' } as never, styles: { textStyle: tok('text.display'), fontWeight: '400', color: tok('color.brand'), customCss: `${large}; text-wrap: balance` } }),
-      b.text('ending-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.lead'), fontWeight: '600', customCss: 'text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-wrap: balance' } })
+    // The leaf hangs on the start side of its frame and stands a third open, with the next room's light beyond it.
+    const LIGHT = 'var(--so-color-on-inverse)';
+    const DARK = 'var(--so-color-inverse)';
+    const frame = (ratio: string, edge: string) => `aspect-ratio: ${ratio}; display: grid; background-image: linear-gradient(to right, color-mix(in srgb, ${LIGHT} 60%, var(--so-color-accent)) 55%, ${LIGHT}); border-style: solid; border-width: ${edge} ${edge} 0; border-color: color-mix(in srgb, ${DARK} 80%, ${LIGHT})`;
+    const spill = (height: string) => `height: ${height}; background-image: linear-gradient(to bottom, color-mix(in srgb, ${LIGHT} 60%, transparent), transparent); clip-path: polygon(66% 0, 98% 0, 84% 100%, 0 100%)`;
+    const door = b.el('door', 'div', { name: 'Practice area', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', color: 'inherit', textDecorationLine: 'none', minWidth: '0' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+      b.el('frame', 'div', { name: 'Door', styles: { base: { customCss: frame('1 / 1.7', '0.625rem') }, phone: { customCss: frame('1 / 1.2', '0.375rem') } } }, [
+        b.el('leaf', 'div', { name: 'Leaf', styles: { base: { customCss: `width: 66%; display: grid; align-items: center; justify-items: end; padding-inline-end: 7%; background-image: linear-gradient(to right, color-mix(in srgb, ${DARK} 94%, ${LIGHT}), color-mix(in srgb, ${DARK} 74%, ${LIGHT})); clip-path: polygon(0 0, 100% 4%, 100% 97%, 0 100%)` } } }, [
+          b.el('handle', 'div', { name: 'Handle', styles: { base: { customCss: 'width: 0.75rem; height: 0.75rem; border-radius: 50%; background-color: var(--so-color-accent)' } } }, [])
+        ])
+      ]),
+      b.el('spill', 'div', { name: 'Light on the floor', styles: { base: { customCss: spill('4rem') }, phone: { customCss: spill('2.25rem') } } }, []),
+      b.el('door-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlockStart: tok('space.xs') } } }, [
+        b.text('ending-words', 'p', { $item: 'field.ending' } as never, { name: 'How the sentence ends', when: { $item: 'field.ending' } as never, styles: { textStyle: tok('text.h1'), fontWeight: '400', customCss: 'font-size: clamp(1.5rem, 3.1vw, 2.375rem); line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance' } }),
+        b.text('ending-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.body'), fontWeight: '400', customCss: 'text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-wrap: balance' } })
+      ])
     ]);
     return [
-      b.el('index', 'section', { name: 'One sentence', styles: { base: { paddingBlock: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.3xl') } } }, [
-        b.el('index-column', 'div', { name: 'One sentence', styles: { base: column({ gap: tok('space.2xl') }) } }, [
-          b.el('sentence', 'div', { name: 'One sentence', styles: { base: { layout: 'stack', gap: tok('space.sm') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
-            b.text('start', 'p', o.start, { name: 'How it starts', styles: { base: { textStyle: tok('text.display'), customCss: large }, desktop: { columnSpan: '5', position: 'sticky', top: '7rem', customCss: `${large}; white-space: nowrap` } } }),
-            b.el('endings', 'div', { name: 'How it ends', styles: { base: { layout: 'stack', gap: tok('space.xl'), customCss: 'padding-inline-start: 1.5rem' }, desktop: { columnSpan: '7', gap: tok('space.2xl'), customCss: 'padding-inline-start: 0' } } }, [each(b, 'each', 'Practice areas', { $archive: true }, ending)])
-          ]),
-          b.el('also', 'div', { name: 'And the rest', styles: { base: { layout: 'stack', gap: tok('space.xs') }, desktop: { customCss: 'margin-inline-start: calc((100% + var(--so-grid-gutter)) * 5 / 12)' } } }, [
+      b.el('index', 'section', { name: 'The hall', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.3xl') } } }, [
+        b.el('index-column', 'div', { name: 'The hall', styles: { base: column({ gap: tok('space.xl') }) } }, [
+          b.text('start', 'p', o.start, { name: 'How it starts', styles: { base: { textStyle: tok('text.display'), customCss: 'font-size: clamp(3rem, 9vw, 8rem); line-height: 1; letter-spacing: -0.05em' } } }),
+          b.el('doors', 'div', { name: 'Doors', styles: { base: { customCss: 'display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--so-space-2xl) clamp(1.25rem, 4.5vw, 4.5rem)' }, phone: { customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-xl) var(--so-space-lg)' } } }, [each(b, 'each', 'Practice areas', { $archive: true }, door)]),
+          b.el('also', 'div', { name: 'And the rest', styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlockStart: tok('space.lg') } } }, [
             b.text('after', 'p', o.after, { name: 'After the sentence', styles: { textStyle: tok('text.lead'), fontWeight: '600' } }),
             b.text('also-words', 'p', o.also, { name: 'What else', styles: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' } })
           ])
@@ -438,10 +448,10 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
     related: { heading: 'Something else?' },
     close: { heading: 'Tell us what has happened', lead: 'Describe the matter in general terms and say which area it concerns. The firm replies by email and says plainly whether it can act.', label: 'Contact the firm' }
   }),
-  oneSentenceManyEndings({
+  aDoorForEachEnding({
     id: 'law-firm-practice-archive',
     name: 'Law firm: practice areas index',
-    description: 'One sentence people say, as large as the page allows, with an ending for each practice area: the ending in the firm’s colour over the name of the area, the whole of it a link; then what else the firm helps with and a closing band.',
+    description: 'A dark hall with a door ajar for each practice area: the start of a sentence people say across the top, and under each door how it ends there and the name of the area, the whole of it a link; then what else the firm helps with and a closing band.',
     start: 'I’m leaving',
     after: 'Much depends on the end of the sentence.',
     also: 'People arrive as well. We help them buy a first home, take on staff, start a business together and make arrangements for somebody who depends on them.',
