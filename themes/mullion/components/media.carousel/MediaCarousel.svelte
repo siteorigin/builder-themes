@@ -28,6 +28,15 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
 	const sizes = $derived(
@@ -59,7 +68,7 @@
 					<li class="carousel__slide">
 						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
 							<figure class="carousel__figure">
-								<SoImage image={item.image} fallbackAlt="Slide" {sizes} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
+								<SoImage image={item.image} fallbackAlt="Slide" sizes={cropped(item.image, 3 / 2, sizes)} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
 								{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 							</figure>
 						</SoLink>

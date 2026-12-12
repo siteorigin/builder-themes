@@ -37,12 +37,21 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	const hasPlate = $derived(has(image) || so_editing === true);
 </script>
 
 {#snippet picture()}
 	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 70vw, 100vw" class={['media__image', so_o?.media]} />
+		<SoImage {image} eager={so_eager} sizes={cropped(image, 3 / 2, '(min-width: 768px) 70vw, 100vw')} class={['media__image', so_o?.media]} />
 		{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['media__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 	</figure>
 {/snippet}

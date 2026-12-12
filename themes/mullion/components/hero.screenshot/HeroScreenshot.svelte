@@ -39,7 +39,18 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel));
+	/** The owner may set the slot as tall as a square on a phone, and 2:1 from tablet up, whatever shape it starts as. */
+	const sizes = $derived(`${cropped(image, 2, variant_width === 'full' ? '(min-width: 768px) 100vw' : '(min-width: 1320px) 1320px')}, ${cropped(image, 1, '100vw')}`);
 	/** Published with no picture, the opening is its words alone: no empty frame, and no caption under nothing. */
 	const hasFigure = $derived(has(image) || so_editing === true);
 </script>
@@ -96,7 +107,7 @@
 				<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
 			{/if}
 			<div class={['hero__frame', so_o?.frame]}>
-				<SoImage {image} eager={so_eager} sizes={variant_width === 'full' ? '100vw' : '(min-width: 1320px) 1320px, 100vw'} class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes={sizes} class={['hero__media', so_o?.media]} />
 			</div>
 			{#if has(captionTitle) || has(caption)}
 				<figcaption class={['hero__caption', so_o?.label]}>

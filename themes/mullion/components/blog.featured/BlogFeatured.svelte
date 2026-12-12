@@ -32,6 +32,15 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
@@ -53,7 +62,7 @@
 		{/if}
 		{#each entries as item (item.id)}
 			<article class={['featured-post__card', so_o?.card]}>
-				{#if has(item.image)}<SoImage image={item.image} sizes="(min-width: 1024px) 66vw, 100vw" class={['featured-post__image', so_o?.cardImage]} />{/if}
+				{#if has(item.image)}<SoImage image={item.image} sizes={cropped(item.image, 3 / 2, variant_layout === 'standard' ? '100vw' : '(min-width: 1024px) 66vw, 100vw')} class={['featured-post__image', so_o?.cardImage]} />{/if}
 				<div class={['featured-post__body', so_o?.cardBody]}>
 					<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
 					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}

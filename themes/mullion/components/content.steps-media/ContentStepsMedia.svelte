@@ -27,6 +27,15 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	const uid = $props.id();
 
 	/** The step the visitor chose; until then (or once it is removed) the first is open. */
@@ -52,7 +61,7 @@
 	<div class={['tour__stage', so_o?.stage]}>
 		{#each steps as step (step.id)}
 			<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
-				<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
+				<SoImage image={step.image} sizes={cropped(step.image, 3 / 2, 'auto, (min-width: 1320px) 820px, (min-width: 768px) 62vw, 100vw')} class={['tour__picture', so_o?.picture]} />
 			</figure>
 		{/each}
 	</div>

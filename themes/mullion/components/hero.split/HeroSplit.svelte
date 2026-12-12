@@ -58,6 +58,15 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	const hasPlate = $derived(has(image) || so_editing === true);
 	// A picture's width over its height. An upright one, or a panorama wider than 9:5, keeps its own shape rather than
 	// being cut to the landscape slot (or shrunk inside it, when the placement shows it whole).
@@ -68,6 +77,20 @@
 	const paired = $derived(!wall && !cover && has(image) && has(detail));
 	const upright = $derived(!wall && !cover && !matted && !paired && own !== undefined && own < 1);
 	const panorama = $derived(!wall && !cover && !matted && !paired && own !== undefined && own > 1.8);
+
+	// What the plate needs to know about the width its picture is drawn at: the slot's, and more where the slot cuts it.
+	// Cut into the picture, the slot is nearly as tall as the window, so a wide window's picture follows its height.
+	const sizes = $derived(
+		cover
+			? `(min-width: 768px) max(100vw, ${Math.round((own ?? 1.5) * 90)}vh), ${cropped(image, 4 / 5, '100vw')}`
+			: paired
+				? `${cropped(image, 4 / 5, '(min-width: 1024px) 560px, (min-width: 768px) 56vw')}, ${cropped(image, 3 / 4, '64vw')}`
+				: wall || matted || upright
+					? '(min-width: 1320px) 983px, (min-width: 1024px) 75vw, 100vw'
+					: panorama
+						? `(min-width: 1320px) 983px, (min-width: 1024px) 75vw, (min-width: 768px) 100vw, ${cropped(image, 3 / 2, '100vw')}`
+						: `${cropped(image, 7 / 5, '(min-width: 1320px) 983px, (min-width: 1024px) 75vw, (min-width: 768px) 100vw')}, ${cropped(image, 5 / 4, '100vw')}`
+	);
 
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
@@ -115,7 +138,7 @@
 		<figure class={['hero__plate', upright && 'hero__plate--upright', panorama && 'hero__plate--panorama', paired && 'hero__plate--pair', so_o?.plate]} style:--hero-own={wall || upright || panorama ? own : undefined}>
 			<div class={['hero__figure', so_o?.figure]}>
 				<!-- Nine of twelve columns from desktop up at the default split. On phones it runs edge to edge. -->
-				<SoImage {image} eager={so_eager} sizes={cover ? '100vw' : paired ? '(min-width: 1024px) 560px, 100vw' : '(min-width: 1320px) 983px, (min-width: 1024px) 75vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} {sizes} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 			</div>
 			{#if has(captionTitle) || has(caption)}
 				<figcaption class={['hero__caption', so_o?.label]}>
@@ -125,7 +148,7 @@
 			{/if}
 			{#if paired}
 				<div class={['hero__figure', 'hero__figure--detail', so_o?.detailFigure]}>
-					<SoImage image={detail} eager={so_eager} sizes="(min-width: 1024px) 440px, 55vw" class={['hero__media', so_o?.detailMedia]} />
+					<SoImage image={detail} eager={so_eager} sizes={`${cropped(detail, 5 / 6, '(min-width: 1024px) 440px, (min-width: 768px) 42vw')}, ${cropped(detail, 5 / 8, '36vw')}`} class={['hero__media', so_o?.detailMedia]} />
 				</div>
 				{#if has(detailCaption)}<p data-so-text={so_text?.('detailCaption')} class={['hero__caption', 'hero__caption--detail', so_o?.detailCaption]}>{detailCaption}</p>{/if}
 			{/if}

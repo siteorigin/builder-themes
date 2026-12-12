@@ -30,6 +30,15 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	/** Each plan's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
@@ -56,7 +65,7 @@
 				{#each plans as plan (plan.id)}
 					{@const featured = has(plan.badge)}
 					<li class={['pricing__plan', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
-						{#if variant_layout === 'pictures' && has(plan.image)}<SoImage image={plan.image} sizes="(min-width: 768px) 33vw, 100vw" class={['pricing__image', so_o?.image, so_oi?.[plan.id]?.image]} />{/if}
+						{#if variant_layout === 'pictures' && has(plan.image)}<SoImage image={plan.image} sizes={`${cropped(plan.image, 4 / 5, '(min-width: 768px) 33vw')}, ${cropped(plan.image, 1, '100vw')}`} class={['pricing__image', so_o?.image, so_oi?.[plan.id]?.image]} />{/if}
 						<div class="pricing__head">
 							<div class="pricing__title-row">
 								<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>

@@ -34,6 +34,15 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	const open = $derived(variant_layout === 'columns' || variant_layout === 'labels');
 	const hasPicture = $derived(variant_layout === 'picture' && (has(image) || so_editing === true));
 	/** An answer shown open has a heading of its own, one level below the section's (Heading 6 at most). */
@@ -45,7 +54,7 @@
 	<div class={['faq__inner', hasPicture && 'faq__inner--picture', so_o?.container]}>
 		{#if hasPicture}
 			<figure class={['faq__picture', so_o?.picture]}>
-				<SoImage {image} sizes="(min-width: 1024px) 480px, 100vw" class={['faq__image', so_o?.image]} />
+				<SoImage {image} sizes={`${cropped(image, 4 / 5, '(min-width: 1024px) 480px')}, ${cropped(image, 4 / 3, '100vw')}`} class={['faq__image', so_o?.image]} />
 				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class="faq__caption">{caption}</figcaption>{/if}
 			</figure>
 		{/if}

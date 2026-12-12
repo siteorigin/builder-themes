@@ -55,6 +55,15 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 	// A picture's width over its height, for a masonry row that sets its pictures to one height.
 	const ratio = (image) => (Number(image?.width) > 0 && Number(image?.height) > 0 ? Number(image.width) / Number(image.height) : undefined);
@@ -149,6 +158,16 @@
 	// visitor can move from work to work by heading.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
+	// The slot's shape (width over height) where a layout cuts its pictures to one; none where each keeps its own.
+	const slot = $derived(
+		imageShape === 'auto'
+			? masonry || variant_layout === 'sequence'
+				? undefined
+				: variant_layout === 'standard'
+					? 16 / 9
+					: 3 / 2
+			: String(imageShape).split('/').reduce((wide, high) => Number(wide) / Number(high))
+	);
 	const sizes = $derived(
 		variant_layout === 'standard'
 			? '(min-width: 768px) 704px, 100vw'
@@ -158,7 +177,7 @@
 				? // A contact sheet's entry can be as wide as 2:1 at 20rem high; a row of columns is narrower.
 					'(min-width: 768px) 40rem, 100vw'
 			: variant_layout === 'grid' || variant_layout === 'featured'
-				? `(min-width: 1024px) ${Math.round(100 / Number(columns))}vw, (min-width: 768px) 50vw, 100vw`
+				? `(min-width: 1024px) ${Math.round(100 / (rest || Number(columns)))}vw, (min-width: 768px) 50vw, 100vw`
 				: '(min-width: 1024px) 58vw, 100vw'
 	);
 </script>
@@ -207,7 +226,7 @@
 						style:--posts-lone2={masonry ? Number(narrow.get(item.id).lone) : undefined}
 					>
 						<article class={['posts__card', so_o?.card]}>
-							{#if pictured && has(item.image)}<SoImage image={item.image} sizes={variant_layout === 'featured' && i === 0 ? '(min-width: 1024px) 66vw, 100vw' : sizes} class={['posts__image', so_o?.cardImage]} />{/if}
+							{#if pictured && has(item.image)}<SoImage image={item.image} sizes={variant_layout === 'featured' && i === 0 ? cropped(item.image, slot ?? 3 / 2, '100vw') : masonry && share(item) > 2 ? '(min-width: 768px) 60rem, 100vw' : slot ? cropped(item.image, slot, sizes) : sizes} class={['posts__image', so_o?.cardImage]} />{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
 								<svelte:element this={itemHeading} class="posts__name"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink></svelte:element>
 								{#if sorted(item)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}

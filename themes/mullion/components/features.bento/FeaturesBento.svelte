@@ -34,6 +34,15 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
@@ -69,7 +78,7 @@
 						{/if}
 					</div>
 				{/if}
-				<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+				<SoImage image={featured?.image} eager={so_eager} sizes={cropped(featured?.image, 4 / 3, '(min-width: 1024px) 66vw, 100vw')} class={['bento__featured-image', so_o?.featuredImage]} />
 			</li>
 			{#each items as item (item.id)}
 				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
@@ -81,7 +90,7 @@
 						{/if}
 					</div>
 					{#if has(item.image)}
-						<SoImage image={item.image} sizes="auto, 100vw" class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+						<SoImage image={item.image} sizes={cropped(item.image, 3 / 2, 'auto, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw')} class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 					{/if}
 				</li>
 			{/each}

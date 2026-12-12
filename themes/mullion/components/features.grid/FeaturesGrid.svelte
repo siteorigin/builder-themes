@@ -28,7 +28,26 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	// What a picture needs to know about the width it is drawn at, by layout.
+	const sizes = $derived(
+		variant_layout === 'four-columns'
+			? 'auto, (min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw'
+			: variant_layout === 'two-columns'
+				? 'auto, (min-width: 768px) 50vw, 100vw'
+				: variant_layout === 'default'
+					? 'auto, (min-width: 1024px) 112px, 100vw'
+					: 'auto, (min-width: 1024px) 60vw, 100vw'
+	);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
@@ -57,7 +76,7 @@
 				{#each items as item (item.id)}
 					<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
 						{#if has(item.image)}
-							<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+							<SoImage image={item.image} sizes={cropped(item.image, 3 / 2, sizes)} class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 						{:else}
 							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 						{/if}

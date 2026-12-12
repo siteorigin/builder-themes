@@ -62,6 +62,15 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	const pictured = $derived((variant_layout === 'picture' || variant_layout === 'wall') && (has(image) || so_editing === true));
 
 	const uid = $props.id();
@@ -464,7 +473,7 @@
 		{#if pictured}
 			<figure class={['so-form__picture', so_o?.picture]}>
 				<div class={['so-form__plate', so_o?.plate]}>
-					<SoImage {image} sizes="(min-width: 1024px) 50vw, 100vw" class="so-form__image" />
+					<SoImage {image} sizes={`${cropped(image, 4 / 5, '(min-width: 1024px) 50vw')}, ${cropped(image, 5 / 4, '100vw')}`} class="so-form__image" />
 				</div>
 				{#if has(captionTitle) || has(caption)}
 					<figcaption class={['so-form__caption', so_o?.caption]}>

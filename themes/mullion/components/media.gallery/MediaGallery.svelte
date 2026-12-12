@@ -40,6 +40,15 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	const uid = $props.id();
 	// A picture not chosen yet holds its place while the page is edited; on the site it is left out (with its caption),
 	// so the rest pair among themselves and a gallery with none draws nothing.
@@ -86,6 +95,12 @@
 	// With a title and a lead, the lead takes the second half of the row; alone it starts the row.
 	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
 	// What the picture needs to know about the width it is drawn at, by layout.
+	const sizesOf = (image, index) => {
+		if (variant_layout === 'sequence' || variant_fit === 'contain') return sizes;
+		// Staggered, every other picture is smaller and may be cut to an upright slot.
+		if (variant_layout === 'staggered' && index % 2) return cropped(image, 4 / 5, '(min-width: 768px) 50vw, 72vw');
+		return cropped(image, 3 / 2, sizes);
+	};
 	const sizes = $derived(
 		variant_layout === 'sequence'
 			? '100vw'
@@ -135,7 +150,7 @@
 									<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
 									<SoImage
 										image={item.action === 'image' ? thumbnail(item.image) : item.image}
-										{sizes}
+										sizes={sizesOf(item.image, shown.indexOf(item))}
 										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
 										data-appear={settle ? 'settle' : undefined}
 										data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
