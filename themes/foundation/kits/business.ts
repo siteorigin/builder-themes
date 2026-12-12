@@ -15,17 +15,19 @@ const MODEL_FIRST = {
   root: { base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.2xl') }, phone: { paddingBlockEnd: tok('space.xl') } },
   container: { base: { layout: 'stack', gap: '0px', customCss: 'flex-direction: column-reverse' } },
   figure: {
-    base: { aspectRatio: '16/7', width: 'calc(100% + 2 * var(--hero-bleed))', minHeight: '0px', marginInlineStart: 'calc(-1 * var(--hero-bleed))', marginInlineEnd: 'calc(-1 * var(--hero-bleed))' },
+    base: { aspectRatio: '13/5', maxHeight: 'max(22rem, calc(100vh - 20.5rem))', width: 'calc(100% + 2 * var(--hero-bleed))', minHeight: '0px', marginInlineStart: 'calc(-1 * var(--hero-bleed))', marginInlineEnd: 'calc(-1 * var(--hero-bleed))' },
     tablet: { aspectRatio: '16/9' },
     phone: { aspectRatio: '1/1' }
   },
-  media: { base: { objectPosition: '50% 55%' }, tablet: { objectPosition: '50% 80%' }, phone: { objectPosition: '25% 50%' } },
+  media: { base: { objectPosition: '50% 70%' }, tablet: { objectPosition: '50% 80%' }, phone: { objectPosition: '25% 50%' } },
   content: {
-    base: { width: 'fill', paddingBlockStart: tok('space.xl'), paddingBlockEnd: '0px', paddingInline: '0px', customCss: 'display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--so-space-2xl); row-gap: var(--so-space-lg); align-items: start' },
+    base: { width: 'fill', paddingBlockStart: tok('space.lg'), paddingBlockEnd: '0px', paddingInline: '0px', customCss: 'display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--so-space-2xl); row-gap: var(--so-space-md); align-items: start' },
     tablet: { customCss: 'display: flex' },
     phone: { paddingBlockStart: tok('space.lg'), customCss: 'display: flex' }
   },
-  heading: { base: { textStyle: tok('text.display'), maxWidth: 'none' } }
+  // One line as wide as the model above it; a longer one wraps at the same size.
+  heading: { base: { textStyle: tok('text.display'), maxWidth: 'none', customCss: 'grid-column: 1 / -1; font-size: clamp(2.5rem, 7.7vw, 6.5rem); line-height: 1.04' }, phone: { customCss: 'font-size: clamp(2.125rem, 10vw, 2.75rem); line-height: 1.06' } },
+  lead: { base: { maxWidth: '40em' } }
 };
 
 /** A picture with nothing round it, square at its corners as cut card is. */

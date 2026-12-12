@@ -152,8 +152,8 @@ export const STUDIO_KIT: SiteKit = siteKit(
     siteTypes: ['portfolio', 'business'],
     tags: ['portfolio', 'design studio', 'interior design', 'architect', 'architecture', 'photography', 'creative agency', 'project gallery', 'case studies', 'consultation'],
     siteDescription: '{siteName} is a design studio. See the work, how we go about it, and how to start a project.',
-    // One dark room, lit: the look the photographs of finished work are shown in.
-    variation: 'night',
+    // The blue outside the window as the lamps come on: between the kit's day and its night.
+    variation: 'dusk',
     pages: [
       // The work opens the site: one project across the whole page, then the wall of others, before a word about method.
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [

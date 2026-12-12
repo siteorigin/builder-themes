@@ -304,10 +304,11 @@ describe('the Journal kit', () => {
       'Three questions to ask before you plan a kitchen': [{ credit: 'Hannah Wells' }]
     });
     const home = pageAt(s, '/');
-    // The newest posts open the page, a link under them leads to the rest, and one further down to who writes them.
-    const posts = instances(s, home.id)[0];
-    expect(posts.definitionId).toMatch(/blog\.posts$/);
-    expect(posts.props).toMatchObject({ collection: 'journal', headingLevel: 'h1' });
+    // The newest note opens the page with the three before it under it, a link leads to the rest, and one further down to
+    // who writes them.
+    const nodes = Object.values(s.pages[home.id].nodes);
+    expect(nodes.flatMap((n) => (n.kind === 'repeat' ? [n.list] : []))).toMatchObject([{ $query: { collectionId: 'journal', limit: 1 } }, { $query: { collectionId: 'journal', offset: 1, limit: 3 } }]);
+    expect(nodes.filter((n) => n.kind === 'text' && n.tag === 'h1')).toHaveLength(1);
     const links = Object.values(s.pages[home.id].nodes).flatMap((n) => (n.kind === 'link' ? [n.link] : []));
     expect(links).toEqual([
       { type: 'collection', target: 'journal' },

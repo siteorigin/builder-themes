@@ -52,8 +52,8 @@ Three sites that no one should take for the same one.
 
 | Kit | Look | Dominant colour | First screen | Type and edges | For |
 |---|---|---|---|---|---|
-| Business (default) | Foundation's own | Ivory, sand and deep green | Words in a third, the green kitchen over two thirds, and its card model crossing the line between them | Fraunces 530, pill buttons, square openings | A homeowner choosing a studio |
-| Studio | `night` | Botanical green-black | Title over one panoramic room at dusk | Larger, lighter Fraunces, fine mint edge, tight corners | A client judging the work |
+| Business (default) | Foundation's own | Ivory, sand and deep green | The card model as wide as the window, with the headline on one line under it | Fraunces 530, pill buttons, square openings | A homeowner choosing a studio |
+| Studio | `dusk` | Dusk blue and lamplight | Title over one panoramic room at dusk | Larger, lighter Fraunces, fine lamplight edge, tight corners | A client judging the work |
 | Journal | `harbour` | Pale blue and navy | Navy bar, a ruled notebook page with a tilted photograph, a loose list of notes beside it | Lora, italic dates, squared buttons | A reader |
 
 Each kit carries its opening through its own pages:
@@ -69,7 +69,8 @@ Each kit carries its opening through its own pages:
   the last evening as one passage of things to try in the dark.
   About is a statement on full mint, then the practice at its table. Contact is the site's question with the phone and
   email under it and the lit door, beside the form.
-- **Journal, a notebook kept in public:** Home is two pages of it, the newest note and then the table it was written at, with
+- **Journal, a notebook kept in public:** Home is the notebook lying open: the newest note's drawing and its first thought crossed
+  out on one page, what came of it on the other, and earlier notes along the foot; then the table it was written at, with
   each thing on it named in the margin. About is a letter beside its writers, Contact a letter to write beside the
   addresses. The journal's index is ruled rows of date, words and picture, each row one link, and an article opens as the
   lead story does. Its footer gives the editors' addresses.
@@ -86,7 +87,7 @@ on a folded sheet, packages one inside another, a speaker by the door, bookends,
 full stop is the button. Search fills its box with one ink and marks each word it finds in the same. The plain index
 hangs its titles from the page's edge.
 
-`terracotta` (plaster pink and fired clay) and `mono` (white, ink, concrete, Inter, square black lines) are offered as further
+`night` (botanical green-black and mint), `terracotta` (plaster pink and fired clay) and `mono` (white, ink, concrete, Inter, square black lines) are offered as further
 looks and are no kit's default.
 
 ## Pictures

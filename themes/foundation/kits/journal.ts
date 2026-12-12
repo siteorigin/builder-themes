@@ -3,6 +3,8 @@
  * with four sample posts on Foundation's article layout, and About and Contact round it off.
  */
 import type { SiteKit } from '@catalogue/content';
+import type { ContentBuilder } from '@catalogue/content-dsl';
+import type { GraphNode } from '@shared/types';
 import { row, SHEET, SLIM } from '../collections/notebook';
 import { OPEN_FORM } from '../layouts/parts';
 import { tok } from '@catalogue/dsl';
@@ -26,8 +28,57 @@ const WRITERS = [
 /** What each thing on the table is doing there, down the margin beside the picture of them. */
 const LEFT_OUT = ['The blue is the chair’s. There was not enough left for the cushion.', 'A chair we drew before we sat in one.', 'Three whites. By four o’clock two of them were gray.', 'The handle that hit the oven door.'];
 
-/** Where the index beside the newest note starts: eight of the grid's twelve columns and a gap along. */
-const UNDER_THE_INDEX = 'calc((100% + var(--so-space-xl)) * 8 / 12)';
+/** The fold of an open notebook, over its paper. */
+const FOLD = 'linear-gradient(90deg, transparent 47%, color-mix(in srgb, var(--so-color-text) 6%, transparent) 49.9%, color-mix(in srgb, var(--so-color-text) 20%, transparent) 50%, color-mix(in srgb, var(--so-color-text) 4%, transparent) 50.1%, transparent 52%), var(--so-color-surface)';
+
+/** The newest note across two pages, and the older ones under it. A note with no drawing shows its picture instead. */
+function openNotebook(b: ContentBuilder): string[] {
+  const nodes = b.nodes as Record<string, GraphNode>;
+  const art = (id: string, styles: Parameters<ContentBuilder['image']>[2]) => [
+    b.image(`${id}-drawing`, { $item: 'field.drawing' }, { ...styles, name: 'Drawing', when: { $item: 'field.drawing' } }),
+    b.image(`${id}-picture`, { $item: 'featuredImage' }, { ...styles, name: 'Picture', when: { $item: 'featuredImage' }, unless: { $item: 'field.drawing' } })
+  ];
+  const newest = b.el('newest', 'article', { name: 'Newest note', link: { $item: 'entryLink' }, styles: {
+    base: { layout: 'grid', gridTemplate: 'repeat(2, minmax(0, 1fr))', gap: '0px', background: FOLD, color: tok('color.text'), textDecorationLine: 'none' },
+    'base:hover': { color: tok('color.brand') },
+    phone: { layout: 'stack', background: tok('color.surface') }
+  } }, [
+    b.el('newest-left', 'div', { name: 'Left page', styles: { base: { layout: 'stack', gap: '0px', paddingInline: tok('space.xl'), paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.xl') }, phone: { paddingInline: tok('space.md'), paddingBlockEnd: '0px' } } }, [
+      ...art('newest', { styles: { base: { width: 'fill', aspectRatio: '3/2', objectFit: 'contain' } } }),
+      b.text('newest-crossed', 'p', { $item: 'field.crossedOut' }, { name: 'First thought', when: { $item: 'field.crossedOut' }, styles: { base: { textStyle: tok('text.h1'), color: tok('color.muted'), paddingBlockStart: tok('space.sm'), customCss: 'font-style: italic; font-weight: 400; text-decoration: line-through 0.07em var(--so-color-brand); text-wrap: balance' }, phone: { customCss: 'font-style: italic; font-weight: 400; font-size: 1.75rem; text-decoration: line-through 0.07em var(--so-color-brand); text-wrap: balance' } } }),
+      b.text('newest-changed', 'p', { $item: 'field.changed' }, { name: 'Changed since', when: { $item: 'field.changed' }, styles: { base: { ...BY_HAND, paddingBlockStart: tok('space.xs'), customCss: 'font-style: italic; font-weight: 400; font-size: 1.5rem; line-height: 1.35; text-wrap: balance' }, phone: { customCss: 'font-style: italic; font-weight: 400; font-size: 1.1875rem; line-height: 1.4' } } })
+    ]),
+    b.el('newest-right', 'div', { name: 'Right page', styles: { base: { layout: 'stack', justify: 'center', gap: tok('space.lg'), paddingInline: tok('space.2xl'), paddingBlock: tok('space.xl') }, tablet: { paddingInline: tok('space.lg') }, phone: { paddingInline: tok('space.md'), paddingBlockStart: tok('space.lg'), gap: tok('space.sm') } } }, [
+      b.text('newest-title', 'h2', { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance; overflow-wrap: anywhere' }, tablet: { textStyle: tok('text.h1') }, phone: { textStyle: tok('text.h1') } } }),
+      b.text('newest-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { base: { textStyle: tok('text.lead'), maxWidth: '28em', customCss: 'text-wrap: pretty' } } }),
+      b.el('newest-who', 'p', { name: 'Date and writer', collapseEmpty: true, styles: { base: { ...BY_HAND, layout: 'row', wrap: true, columnGap: tok('space.sm') } } }, [
+        b.text('newest-date', 'span', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' } }),
+        b.text('newest-writer', 'span', { $item: 'author' }, { name: 'Writer', when: { $item: 'author' } })
+      ])
+    ])
+  ]);
+  nodes.lead = { id: 'lead', kind: 'repeat', name: 'The newest note', list: { $query: { collectionId: JOURNAL, limit: 1 }, empty: 'The first page is still blank. Please come back soon.' }, children: [newest] } as GraphNode;
+  const older = b.el('older', 'article', { name: 'Earlier note', link: { $item: 'entryLink' }, styles: {
+    base: { layout: 'grid', gridTemplate: 'minmax(0, 2fr) minmax(0, 3fr)', columnGap: tok('space.md'), align: 'center', minWidth: '0px', color: tok('color.text'), textDecorationLine: 'none', customCss: 'flex: 1 1 13rem' },
+    'base:hover': { color: tok('color.brand'), textDecorationLine: 'underline' },
+    tablet: { layout: 'stack', gap: tok('space.sm'), align: 'stretch', customCss: 'flex: 1 1 9rem' },
+    phone: { layout: 'grid', align: 'center', columnGap: tok('space.md'), gridTemplate: 'minmax(0, 1fr) minmax(0, 3fr)', customCss: 'flex: none' }
+  } }, [
+    b.el('older-art', 'div', { name: 'Drawing', styles: { base: { minWidth: '0px' } } }, art('older', { styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover' } } })),
+    b.text('older-title', 'h3', { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance; overflow-wrap: anywhere' } } })
+  ]);
+  nodes.earlier = { id: 'earlier', kind: 'repeat', name: 'Earlier notes', list: { $query: { collectionId: JOURNAL, offset: 1, limit: 3 } }, children: [older] } as GraphNode;
+  return [
+    b.el('notebook', 'section', { name: 'Notebook', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.xl') }, phone: { paddingInline: tok('space.sm'), paddingBlockStart: tok('space.md') } } }, [
+      b.el('notebook-sheet', 'div', { name: 'Open notebook', styles: { base: { ...SHEET, layout: 'stack', gap: '0px', customCss: 'overflow: hidden' } } }, [
+        b.text('notebook-title', 'h1', 'Notes on making a home work', { name: 'Heading', styles: { base: { textStyle: tok('text.h3'), color: tok('color.brand'), paddingInline: tok('space.xl'), paddingBlock: tok('space.md'), borderBlockEnd: '2px solid color-mix(in srgb, var(--so-color-brand) 38%, transparent)', customCss: 'font-style: italic; font-weight: 400; font-size: 1.5rem' }, phone: { paddingInline: tok('space.md'), paddingBlock: tok('space.sm'), customCss: 'font-style: italic; font-weight: 400; font-size: 1.1875rem' } } }),
+        'lead',
+        b.el('before', 'div', { name: 'Earlier notes', styles: { base: { layout: 'row', wrap: true, gap: tok('space.xl'), paddingInline: tok('space.xl'), paddingBlock: tok('space.lg'), borderBlockStart: '2px solid color-mix(in srgb, var(--so-color-brand) 38%, transparent)' }, phone: { layout: 'stack', gap: tok('space.md'), paddingInline: tok('space.md') } } }, ['earlier'])
+      ]),
+      b.link('all-notes', collectionLink('journal'), 'All notes', 'text', { icon: 'arrow-right', iconPosition: 'end', styles: { base: { minHeight: '44px', marginBlockStart: tok('space.md'), marginInlineStart: 'max(0px, calc((100% - var(--so-container-content)) / 2))' } } })
+    ])
+  ];
+}
 
 /** What a reader can put right. */
 const NOTES = ['Start with the chair, not the sofa', 'Three questions to ask before you plan a kitchen', 'Choosing a white that stays white', 'A reading corner in a square meter', 'Something else'];
@@ -89,19 +140,9 @@ export const JOURNAL_KIT: SiteKit = siteKit(
     variation: 'harbour',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        // The newest post opens the page, picture and words in one frame, with the rest as an index beside it: one feed, so
-        // no post shows twice.
-        b.place(
-          'blog.posts',
-          { collection: JOURNAL, heading: 'Notes on making a home work', headingLevel: 'h1', eyebrow: '', lead: 'What each project teaches us, written down.', count: 4 },
-          { variant: { layout: 'featured' }, overrides: { root: { base: { paddingBlockEnd: tok('space.lg') } } } }
-        ),
-        // The way on from the four newest, for a reader who wants the rest.
-        b.el('more-notes', 'div', { name: 'More notes', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.xl') } } }, [
-          b.el('more-notes-row', 'div', { name: 'Row', styles: { base: { layout: 'row', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
-            b.link('all-notes', collectionLink('journal'), 'All notes', 'text', { icon: 'arrow-right', iconPosition: 'end', styles: { base: { minHeight: '44px', marginInlineStart: UNDER_THE_INDEX }, tablet: { marginInlineStart: '0px' }, phone: { marginInlineStart: '0px' } } })
-          ])
-        ]),
+        // The notebook itself, open at the newest note: what was drawn and crossed out on one page, what came of it on the
+        // other, and the notes before it along the foot, each known by its drawing.
+        ...openNotebook(b),
         // The next page of the notebook: what was on the table, each thing named in the margin beside the picture of it, then
         // who writes, and the last line left for the reader's address.
         b.el('table', 'section', { name: 'On the table', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingInline: tok('space.sm'), paddingBlockStart: '0px', paddingBlockEnd: tok('space.2xl') } } }, [

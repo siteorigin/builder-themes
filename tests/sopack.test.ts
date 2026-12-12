@@ -306,14 +306,14 @@ describe('the release record', () => {
     expect(offers.siteKits[0].pages[0]).toEqual({ key: 'home', title: business.pages[0].title });
     for (const kit of offers.siteKits) expect(kit.variation, kit.id).toBe(manifest.siteKits!.find((k) => k.id === kit.id)!.variation);
     expect(offers.defaultKit).toBe('business');
-    expect(offers.styleVariations.map((v) => v.id)).toEqual(['night', 'terracotta', 'mono', 'harbour']);
+    expect(offers.styleVariations.map((v) => v.id)).toEqual(['night', 'dusk', 'terracotta', 'mono', 'harbour']);
     // Surface, ink and accent, as the Builder's picker shows an installed theme's variations.
     expect(offers.styleVariations[0]).toEqual({ id: 'night', name: 'Night', swatches: ['#10231f', '#eef2e8', '#e6b672'] });
     expect(offers.fonts).toEqual(['Inter', 'Fraunces', 'Lora']);
-    // Every page of every kit on both screens, in its own style and in each of the theme's others (four for Business,
-    // three for Studio and Journal, each made in one of them), in the Builder's order, each the bytes beside the release
+    // Every page of every kit on both screens, in its own style and in each of the theme's others (five for Business,
+    // four for Studio and Journal, each made in one of them), in the Builder's order, each the bytes beside the release
     // that covers.json lists.
-    expect(covers).toHaveLength(2 * (3 * 5 + 5 * 4 + 3 * 4));
+    expect(covers).toHaveLength(2 * (3 * 6 + 5 * 5 + 3 * 5));
     expect(covers.slice(0, 2).map((c) => [c.kit, c.page, c.viewport, c.variation, c.file, c.width, c.height])).toEqual([
       ['business', 'home', 'desktop', undefined, 'covers/desktop.business.home.webp', 2560, 1600],
       ['business', 'home', 'phone', undefined, 'covers/phone.business.home.webp', 780, 1688]
@@ -321,7 +321,7 @@ describe('the release record', () => {
     const styled = covers.filter((c) => c.kit === 'business' && c.page === 'home' && c.viewport === 'desktop');
     expect(styled.map((c) => [c.variation, c.file])).toEqual([
       [undefined, 'covers/desktop.business.home.webp'],
-      ...['night', 'terracotta', 'mono', 'harbour'].map((v) => [v, `covers/desktop-style.business.home.${v}.webp`])
+      ...['night', 'dusk', 'terracotta', 'mono', 'harbour'].map((v) => [v, `covers/desktop-style.business.home.${v}.webp`])
     ]);
     for (const c of covers) {
       expect(Object.hasOwn(c, 'variation'), c.file).toBe(c.variation !== undefined);
@@ -357,7 +357,7 @@ describe('the release record', () => {
     // A cover of a page the kit lacks, a second cover of a page in one style, and one in a style the theme lacks.
     expect(() => coversWith((c) => [...c, { ...c[0], page: 'gone' }])).toThrow('covers.json lists a cover of business/gone, which the release does not offer.');
     expect(() => coversWith((c) => [...c, c.find((x) => x.variation === 'night')!])).toThrow('covers.json lists two desktop covers of business/home in night.');
-    expect(() => coversWith((c) => c.map((x, i) => (i === 0 ? { ...x, variation: 'dusk' } : x)))).toThrow('in the style "dusk", which is not one of the theme\'s other style variations');
+    expect(() => coversWith((c) => c.map((x, i) => (i === 0 ? { ...x, variation: 'fog' } : x)))).toThrow('in the style "fog", which is not one of the theme\'s other style variations');
   });
 
   it('takes covers only as plain files where the Builder writes them, within their weight, whole WebPs of the size it draws', async () => {
@@ -490,11 +490,11 @@ describe('the release record', () => {
     );
     // Every style the theme has, even one no kit was drawn in.
     expect(() => coversWith((c) => c.filter((x) => x.variation !== 'harbour'))).toThrow('The Business site kit (business) has no desktop or phone cover of its Home page (home) in the Harbour style (harbour)');
-    expect(() => coversWith((c) => c.filter((x) => x.kit !== 'studio' || x.variation === undefined))).toThrow('The Studio site kit (studio) has no desktop or phone cover of its Home page (home) in the Terracotta style (terracotta)');
+    expect(() => coversWith((c) => c.filter((x) => x.kit !== 'studio' || x.variation === undefined))).toThrow('The Studio site kit (studio) has no desktop or phone cover of its Home page (home) in the Night style (night)');
     // A kit made in one of the theme's styles is drawn in the others, never again in its own.
-    expect(coversWith((c) => c, offers).filter((c) => c.kit === 'studio')).toHaveLength(2 * 5 * 4);
+    expect(coversWith((c) => c, offers).filter((c) => c.kit === 'studio')).toHaveLength(2 * 5 * 5);
     const night = releaseOffers({ ...manifest, siteKits: manifest.siteKits!.map((k) => (k.id === 'business' ? { ...k, variation: 'night' } : k)) });
-    expect(coversWith((c) => c.filter((x) => !(x.kit === 'business' && x.variation === 'night')), night).filter((c) => c.kit === 'business')).toHaveLength(2 * 3 * 4);
+    expect(coversWith((c) => c.filter((x) => !(x.kit === 'business' && x.variation === 'night')), night).filter((c) => c.kit === 'business')).toHaveLength(2 * 3 * 5);
     expect(() => coversWith((c) => c, night)).toThrow('covers.json lists a cover of business/home in the style "night", which is not one of the theme\'s other style variations.');
     const covers = releaseCovers(pictures, release, offers);
     const all = { ...offers, covers };
@@ -504,8 +504,8 @@ describe('the release record', () => {
     const stray = { ...all, covers: [...covers, { ...covers[0], page: 'gone' }] };
     expect(offersProblem(record(manifest, stray))).toMatch(/is a cover of the page "gone", which the kit lacks/);
     // A cover in a style the release lacks, and a second cover of a page in one style.
-    const unknown = { ...all, covers: covers.map((c, i) => (i === 0 ? { ...c, variation: 'dusk' } : c)) };
-    expect(offersProblem(record(manifest, unknown))).toMatch(/style variation "dusk", which the release lacks/);
+    const unknown = { ...all, covers: covers.map((c, i) => (i === 0 ? { ...c, variation: 'fog' } : c)) };
+    expect(offersProblem(record(manifest, unknown))).toMatch(/style variation "fog", which the release lacks/);
     const twice = { ...all, covers: [...covers, covers.find((c) => c.variation === 'night')!] };
     expect(offersProblem(record(manifest, twice))).toMatch(/is a second desktop cover of that page in that style/);
   });
