@@ -109,6 +109,8 @@ export interface Listing {
   image?: ReturnType<typeof sampleImage>;
   /** Where the picture keeps its subject when it is cropped. */
   position?: string;
+  /** A picture of one piece in its setting, by the last part of its address: it heads the list while that piece stands first. */
+  hero?: { image: ReturnType<typeof sampleImage>; product: string; position?: string };
   /** The whole shop rather than the collection in the page's address. */
   all?: boolean;
   /** What the page ends on: the shop's own help with choosing, which is also what it offers before a store is connected. */
@@ -120,7 +122,7 @@ const categories = (b: ContentBuilder, layout: 'links' | 'list') => b.place('sho
 
 /** A listing's products: the collection in the page's address, or with `all` everything the shop sells, with its filters. */
 const catalogue = (b: ContentBuilder, what: Listing, variant: Record<string, string>) =>
-  b.place('shop.product-grid', { heading: '', lead: '', pageSize: 12, showBadge: true, unavailableMessage: SHOP_UNAVAILABLE, ...(what.all ? { source: 'manual' } : {}) }, { variant, slots: { filters: [b.place('shop.collection-filters')] } });
+  b.place('shop.product-grid', { heading: '', lead: '', pageSize: 12, showBadge: true, unavailableMessage: SHOP_UNAVAILABLE, ...(what.all ? { source: 'manual' } : {}), ...(what.hero ? { picture: what.hero.image, pictureProduct: what.hero.product } : {}) }, { variant, ...(what.hero?.position ? { overrides: { picture: { base: { objectPosition: what.hero.position } } } } : {}), slots: { filters: [b.place('shop.collection-filters')] } });
 
 const ending = (b: ContentBuilder, what: Listing): string[] => (what.after ? [what.after(b)] : []);
 
@@ -135,7 +137,7 @@ export const coverListing = (b: ContentBuilder, what: Listing): string[] => [
   ...ending(b, what)
 ];
 export const railListing = (b: ContentBuilder, what: Listing): string[] => [
-  b.place('intro.page', { eyebrow: '', heading: what.title, lead: what.lead, showBreadcrumbs: !what.all }, { variant: { layout: 'rail', tone: 'default' }, overrides: { container: { base: { 'var:copyShare': 3 } }, lead: { base: { textStyle: { token: 'text.body' } } } }, slots: { under: [categories(b, 'list')], beside: [catalogue(b, what, { layout: 'two-columns', tone: 'plain' })] } }),
+  b.place('intro.page', { eyebrow: '', heading: what.title, lead: what.lead, showBreadcrumbs: !what.all }, { variant: { layout: 'rail', tone: 'default' }, overrides: { container: { base: { 'var:copyShare': 3 } }, lead: { base: { textStyle: { token: 'text.body' } } } }, slots: { under: [categories(b, 'list')], beside: [catalogue(b, what, { layout: what.hero ? 'lead' : 'two-columns', tone: 'plain' })] } }),
   ...ending(b, what)
 ];
 export const halfListing = (b: ContentBuilder, what: Listing): string[] => what.all ? [
@@ -330,11 +332,11 @@ export const searchKitPage = (description: string, look: { heading: string; lead
  * A shelf of products, in the store's own order: edge to edge under an opening, or inside one. `across` is how many stand
  * side by side from desktop up.
  */
-export function shelf(b: ContentBuilder, across: number, pageSize = across, { tone = 'default', showBadge = false } = {}): string {
+export function shelf(b: ContentBuilder, across: number, pageSize = across, { tone = 'default', showBadge = false, picture }: { tone?: string; showBadge?: boolean; picture?: { image: ReturnType<typeof sampleImage>; product: string; position?: string } } = {}): string {
   return b.place(
     'shop.product-grid',
-    { heading: '', lead: '', linkLabel: '', link: NO_LINK, source: 'manual', pageSize, showBadge },
-    { variant: { layout: 'shelf', tone }, ...(across === 6 ? {} : { overrides: { grid: { base: { 'var:shelfColumns': across } } } }) }
+    { heading: '', lead: '', linkLabel: '', link: NO_LINK, source: 'manual', pageSize, showBadge, ...(picture ? { picture: picture.image, pictureProduct: picture.product } : {}) },
+    { variant: { layout: 'shelf', tone }, ...(across === 6 && !picture?.position ? {} : { overrides: { ...(across === 6 ? {} : { grid: { base: { 'var:shelfColumns': across } } }), ...(picture?.position ? { picture: { base: { objectPosition: picture.position } } } : {}) } }) }
   );
 }
 

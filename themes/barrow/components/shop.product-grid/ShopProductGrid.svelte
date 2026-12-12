@@ -7,6 +7,8 @@
 	 * products a last row would strand.
 	 * As a Shelf it is Barrow's shop window: one continuous row of products, edge to edge with barely a gap, right under
 	 * a campaign or in its Products area; it scrolls sideways below desktop. On the picture, the one or two products a campaign shows.
+	 * One product of a Shelf can stand twice as wide, in a campaign picture of its own. One first gives the first product
+	 * the whole width of the list, as its hero, and sets the rest in threes under it.
 	 * As a Wall it is the same edge-to-edge surface in rows, for a whole catalogue: it pages and filters as a grid does.
 	 * With filters, Barrow's listing is a toolbar over the whole width, then a line that says how many products match;
 	 * when the filters match nothing, that line says so and holds the way back, Clear all, in the same place.
@@ -87,10 +89,21 @@
 	// columns, the fifth of five in four) lies across the row instead, as a single product always does. Which one is
 	// alone depends on the columns at that width, so each count of columns marks its own, and the styles pick one.
 	const complete = $derived(!preview && grid.status === 'ready' && !grid.hasMore && count > 1);
-	const alone = (i, across) => complete && i === count - 1 && count % across === 1 && !(whole === 4 && across === 3);
+	const alone = (i, across) => complete && variant_layout !== 'lead' && i === count - 1 && count % across === 1 && !(whole === 4 && across === 3);
 	const summary = $derived(!settled ? '' : count === 0 ? (narrowed ? emptyMessage || text().browseNone : '') : count === 1 && !grid.hasMore ? text().browseOne : fill(text().browseMany, { count: grid.hasMore ? `${count}+` : count }));
-	// The campaign picture belongs to one product: it shows in that product's wide bay and nowhere else.
-	const staged = (product, i) => variant_layout === 'bays' && i % 3 === 0 && has(picture) && product.handle === pictureProduct.trim();
+	// The campaign picture belongs to one product: it shows in that product's wide bay, its double place on a Shelf or
+	// at the head of One first, and nowhere else.
+	const staged = (product, i) => has(picture) && product.handle === pictureProduct.trim() && (variant_layout === 'shelf' || (variant_layout === 'bays' && i % 3 === 0) || (variant_layout === 'lead' && i === 0));
+	// The pictured product is not among the Shelf's: the others share its room, so the row has no hole.
+	const unstaged = $derived(variant_layout === 'shelf' && has(picture) && !grid.products.some(staged));
+	// One first: after the first, the rest stand in threes; the two or four left over stand in halves, so no row ends
+	// short. On a phone they stand in twos, and one left over lies across the row.
+	const leading = (i) => {
+		if (variant_layout !== 'lead') return '';
+		const rest = count - 1;
+		const halves = rest % 3 === 2 ? 2 : rest % 3 === 1 && rest > 1 ? 4 : 0;
+		return [i > 0 && i >= count - halves && 'product-grid__item--half', i > 0 && i === count - 1 && rest % 2 === 1 && 'product-grid__item--alone-2'];
+	};
 	let body;
 	/** Clear all through the filters' own button, which also forgets a price range it refused. */
 	async function clearFilters() {
@@ -132,9 +145,9 @@
 				{/if}
 				<ShopNote status={grid.status} empty={!grid.products.length && !narrowed} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 				{#if grid.products.length}
-					<ul class={['product-grid__grid', preview && !shelf && 'product-grid__grid--full-rows', few && 'product-grid__grid--few', !preview && whole === 2 && 'product-grid__grid--pair', !preview && whole === 4 && 'product-grid__grid--four', so_o?.grid]} aria-busy={grid.status === 'loading'}>
+					<ul class={['product-grid__grid', preview && !shelf && 'product-grid__grid--full-rows', few && 'product-grid__grid--few', !preview && whole === 2 && 'product-grid__grid--pair', !preview && whole === 4 && 'product-grid__grid--four', unstaged && 'product-grid__grid--unstaged', so_o?.grid]} aria-busy={grid.status === 'loading'}>
 						{#each grid.products as product, i (product.id)}
-							<li class={['product-grid__item', alone(i, 2) && 'product-grid__item--alone-2', alone(i, 3) && 'product-grid__item--alone-3', alone(i, 4) && 'product-grid__item--alone-4']}><ShopCard {product} heading={cardLevel} sample={grid.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} />{#if staged(product, i)}<div class="product-grid__staged"><SoImage image={picture} sizes="(min-width: 768px) 60vw, 100vw" class={['product-grid__picture', so_o?.picture]} /></div>{/if}</li>
+							<li class={['product-grid__item', alone(i, 2) && 'product-grid__item--alone-2', alone(i, 3) && 'product-grid__item--alone-3', alone(i, 4) && 'product-grid__item--alone-4', variant_layout === 'shelf' && staged(product, i) && 'product-grid__item--staged', leading(i)]}><ShopCard {product} heading={cardLevel} sample={grid.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} />{#if staged(product, i)}<div class="product-grid__staged"><SoImage image={picture} sizes="(min-width: 768px) 60vw, 100vw" class={['product-grid__picture', so_o?.picture]} /></div>{/if}</li>
 						{/each}
 					</ul>
 				{/if}
@@ -265,11 +278,14 @@
 	/* Two columns on a phone, three on a tablet, four wide: a grid read by comparing neighbours, with a gap small
 	   enough to keep the products together and a row gap large enough to keep each card's text with its picture. */
 	/* --product-shelf is how many stand side by side on a Shelf, from desktop up: the owner's to set. So are, for
-	   Tall bays, how tall the pictures stand (100 being as drawn) and how many of twelve columns the first of three takes. */
+	   Tall bays, how tall the pictures stand (100 being as drawn) and how many of twelve columns the first of three takes; for a Shelf's campaign picture, how many
+	   places it takes; and, for One first, how tall its pictures stand. */
 	.product-grid__grid {
 		--product-shelf: 6;
 		--product-bay-height-scale: 100;
 		--product-bay-wide: 7;
+		--product-staged: 2;
+		--product-lead-height: 100;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--so-space-lg) var(--so-space-sm);
@@ -382,6 +398,33 @@
 		}
 	}
 
+	@media (min-width: 1024px) {
+		.product-grid__grid:where(.product-grid__grid--unstaged) {
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+			grid-template-columns: none;
+		}
+	}
+	/* The product in the campaign picture takes the room of two or three, its picture at the height of its neighbours'. */
+	.product-grid__item:where(.product-grid__item--staged) {
+		position: relative;
+		--shelf-picture: 4 / 5;
+	}
+	/* It takes one place while the Shelf scrolls, so the figure in it is in view. */
+	@media (min-width: 1024px) {
+		.product-grid__item:where(.product-grid__item--staged) {
+			grid-column: span var(--product-staged);
+			/* Its own width less the gaps it bridges, so its foot is level with its neighbours'. */
+			container-type: inline-size;
+			--shelf-picture: auto;
+			--shelf-picture-height: calc((100cqi - (var(--product-staged) - 1) * var(--so-space-shelf-gap, 2px)) * 1.25 / var(--product-staged));
+		}
+	}
+	.product-grid__staged:where(.product-grid--layout-shelf *) {
+		height: var(--shelf-picture-height, auto);
+		aspect-ratio: var(--shelf-picture);
+	}
+
 	/* The shelf's tiles fill whatever height it is given: each wrapper hands its own on. */
 	.product-grid__body:where(.product-grid--layout-shelf *),
 	.product-grid__main:where(.product-grid--layout-shelf *) {
@@ -481,6 +524,52 @@
 		}
 	}
 
+	/* One first: the first product across the whole list, as tall as a first screen allows, its name and price a step
+	   larger; the rest in threes under it, the last two or four in halves. A campaign picture lies over its own product's;
+	   without one the shop skin sets the store's picture in one half and the name in the other. */
+	.product-grid__grid:where(.product-grid--layout-lead *) {
+		row-gap: var(--so-space-xl);
+	}
+	.product-grid__item:where(.product-grid--layout-lead *) {
+		position: relative;
+		--shelf-picture-height: auto;
+	}
+	.product-grid__item:where(.product-grid--layout-lead *):where(:first-child) {
+		grid-column: 1 / -1;
+		--shelf-picture-height: calc(92vw * var(--product-lead-height) / 100);
+	}
+	/* A campaign picture lies wide, and is shown whole on a phone. */
+	.product-grid__item:where(.product-grid--layout-lead *):where(:has(> .product-grid__staged)) {
+		--shelf-picture-height: calc(62vw * var(--product-lead-height) / 100);
+	}
+	.product-grid__staged:where(.product-grid--layout-lead *) {
+		border-radius: var(--so-radius-picture, 0px);
+		overflow: hidden;
+	}
+	@media (min-width: 768px) {
+		.product-grid__grid:where(.product-grid--layout-lead *) {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+			row-gap: var(--so-space-xl);
+		}
+		.product-grid__item:where(.product-grid--layout-lead *):where(:not(:first-child)) {
+			grid-column: span 2;
+		}
+		.product-grid__item:where(.product-grid--layout-lead *):where(:first-child) {
+			--shelf-picture-height: calc(clamp(22rem, 42vw, 44rem) * var(--product-lead-height) / 100);
+		}
+		.product-grid__item:where(.product-grid__item--half) {
+			grid-column: span 3;
+			--shelf-picture: 1 / 1;
+		}
+		/* Two in all: the first keeps two thirds, the other stands beside it at the same height. */
+		.product-grid__item:where(.product-grid--layout-lead *):where(:first-child:nth-last-child(2)) {
+			grid-column: span 4;
+		}
+		.product-grid__item:where(.product-grid--layout-lead *):where(:first-child:nth-last-child(2) ~ *) {
+			--shelf-picture-height: calc(clamp(22rem, 42vw, 44rem) * var(--product-lead-height) / 100);
+		}
+	}
+
 	/* On the picture: the one or two products a campaign shows, each with its own picture, name and price, standing
 	   straight on the panel's ground. On a phone each is a line of its own, the price at its far end, so the shop's own grid keeps the large pictures; from tablet up each has a width of its own. */
 	.product-grid:where(.product-grid--layout-tag) {
@@ -514,7 +603,7 @@
 	   first, its name and price take the rest (the shop skin draws the card), rather than one card beside empty ones.
 	   A single product does at every width; the last of a list where the columns at that width leave it alone. The
 	   shop skin in base.css.ts repeats these conditions for the card itself. */
-	.product-grid__item:where(:only-child:not(.product-grid--layout-shelf *, .product-grid--layout-tag *, .product-grid--layout-wall *, .product-grid--layout-bays *)) {
+	.product-grid__item:where(:only-child:not(.product-grid--layout-shelf *, .product-grid--layout-tag *, .product-grid--layout-wall *, .product-grid--layout-bays *, .product-grid--layout-lead *)) {
 		grid-column: 1 / -1;
 		display: grid;
 		grid-template-columns: subgrid;
@@ -601,13 +690,13 @@
 
 	/* Two products in all stand as a pair across the width, and four as two rows of two on a tablet. */
 	@media (min-width: 768px) {
-		.product-grid__grid:where(.product-grid__grid--pair:not(.product-grid--layout-shelf *, .product-grid--layout-tag *, .product-grid--layout-wall *, .product-grid--layout-bays *)) {
+		.product-grid__grid:where(.product-grid__grid--pair:not(.product-grid--layout-shelf *, .product-grid--layout-tag *, .product-grid--layout-wall *, .product-grid--layout-bays *, .product-grid--layout-lead *)) {
 			--product-picture: 1 / 1;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 	@media (min-width: 768px) and (max-width: 1099.98px) {
-		.product-grid__grid:where(.product-grid__grid--four:not(.product-grid--layout-shelf *, .product-grid--layout-tag *, .product-grid--layout-wall *, .product-grid--layout-bays *)) {
+		.product-grid__grid:where(.product-grid__grid--four:not(.product-grid--layout-shelf *, .product-grid--layout-tag *, .product-grid--layout-wall *, .product-grid--layout-bays *, .product-grid--layout-lead *)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}

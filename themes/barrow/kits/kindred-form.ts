@@ -242,36 +242,33 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted', shape: 'square' } })
       ]),
       kitPage({ key: 'delivery-and-returns', title: 'Delivery and returns', route: '/delivery-and-returns/', description: 'How delivery and returns work at {siteName}.' }, (b) => [
-        // The parcel as it arrives, and the four ways one can be wrong, each at the size of the question it is.
-        b.place('intro.page', { eyebrow: 'Delivery and returns', heading: 'Open the parcel first', lead: 'Then find what you have. Delivery options and prices are shown at checkout, before you pay.', image: sampleImage('kindred-parcel', 'A cleanser, a moisturiser and a lip balm in white tissue in an open kraft box, in clear sunlight') }, {
-          variant: { layout: 'rail' },
-          overrides: { figure: { tablet: { aspectRatio: '16/9' }, phone: { aspectRatio: '1/1' } } },
-          slots: {
-            beside: [
-              b.place('block.facts', {
-                heading: '',
-                items: [
-                  { label: 'Sealed, and not wanted', value: 'Keep it sealed and email us your order number. The returns policy, shown at checkout, gives the window.', link: NO_LINK },
-                  { label: 'Damaged or leaking', value: 'Photograph it in its parcel before you move it, and email us the picture. We will reply with what to do.', link: NO_LINK },
-                  { label: 'Opened, and it does not suit you', value: 'Stop using it and write to us. The returns policy says whether opened skin care can come back.', link: NO_LINK },
-                  { label: 'A reaction on your skin', value: 'Rinse it off. We can send the full ingredient list; if it does not settle, see a pharmacist or a doctor.', link: NO_LINK }
-                ]
-              }, { variant: { layout: 'stacked' }, overrides: { root: { base: { background: 'transparent', border: 'none', paddingBlock: '0px', paddingInline: '0px' } }, label: { base: { textStyle: { token: 'text.h2' }, color: { token: 'color.text' } } }, value: { base: { textStyle: { token: 'text.lead' } } }, row: { base: { paddingBlock: { token: 'space.lg' } } } } }),
-              b.place('contact.details', { eyebrow: '', heading: '', lead: '', items: [{ icon: 'mail', label: 'Write to us about an order', value: 'hello@kindredform.example', link: email('hello@kindredform.example') }], actionLabel: '', actionLink: NO_LINK }, { variant: { layout: 'rows' } })
-            ]
-          }
+        // The parcel as it arrives, half the page, and where to write.
+        b.place('intro.page', { eyebrow: '', heading: 'Open the parcel first', lead: 'Then find what you have. Delivery options and prices are shown at checkout, before you pay.', image: sampleImage('kindred-parcel', 'A cleanser, a moisturiser and a lip balm in white tissue in an open kraft box, in clear sunlight') }, {
+          variant: { layout: 'media-start' },
+          overrides: { container: { base: { 'var:copyShare': 6 } }, heading: { base: { textStyle: { token: 'text.display' } } }, figure: { tablet: { aspectRatio: '16/9' }, phone: { aspectRatio: '1/1' } }, media: { base: { objectPosition: '50% 60%' } } },
+          slots: { under: [b.place('contact.details', { eyebrow: '', heading: '', lead: '', items: [{ icon: 'mail', label: 'Write to us about an order', value: 'hello@kindredform.example', link: email('hello@kindredform.example') }], actionLabel: '', actionLink: NO_LINK }, { variant: { layout: 'rows' } })] }
         }),
+        // What can be wrong with a parcel, each question at the size it is asked, its answer across from it.
+        b.place('layout.section', {}, { slots: { content: [b.place('block.facts', {
+            heading: '',
+            items: [
+              { label: 'Sealed, and not wanted', value: 'Keep it sealed and email us your order number. The returns policy, shown at checkout, gives the window.', link: NO_LINK },
+              { label: 'Damaged or leaking', value: 'Photograph it in its parcel before you move it, and email us the picture. We will reply with what to do.', link: NO_LINK },
+              { label: 'Opened, and it does not suit you', value: 'Stop using it and write to us. The returns policy says whether opened skin care can come back.', link: NO_LINK }
+            ]
+          }, { overrides: { label: { base: { textStyle: { token: 'text.h1' }, color: { token: 'color.text' } } }, value: { base: { textStyle: { token: 'text.lead' } } }, row: { base: { gridTemplate: '7fr 5fr', paddingBlock: { token: 'space.2xl' } }, phone: { gridTemplate: '1fr', paddingBlock: { token: 'space.lg' }, gap: { token: 'space.xs' } } } } })] } }),
+        // The one that is about skin, not a parcel, stands apart from them at the size it deserves.
         b.place('hero.split', {
           eyebrow: '',
-          heading: 'New to a product? Patch test it first',
+          heading: 'A reaction on your skin? Rinse it off',
           headingLevel: 'h2',
-          lead: 'A little on the inside of your forearm, left for a day, tells you more than any returns policy.',
+          lead: 'We can send the full ingredient list. If it does not settle, see a pharmacist or a doctor. Next time, try a little on your forearm a day before.',
           primaryLabel: 'How to patch test',
           primaryLink: collectionLink('guides'),
           secondaryLabel: '',
           secondaryLink: NO_LINK,
           image: DROP
-        }, { variant: { tone: 'default', layout: 'default', height: 'story' }, overrides: { container: { base: { 'var:copyShare': 4 } } } })
+        }, { variant: { tone: 'inverse', layout: 'default', height: 'story' }, overrides: { container: { base: { 'var:copyShare': 5 } } } })
       ]),
       ...sampleProductPages(KINDRED_FORM_SHOP, ['daily-serum'], {
         'gel-cleanser': {

@@ -110,7 +110,8 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           secondaryLink: NO_LINK,
           image: sampleImage('alder-campaign', 'Two people seen from the shoulders down: one in an olive field overshirt over an oat sweater, the other in an oat sweater with a rust lambswool scarf')
         }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { figure: { phone: { aspectRatio: '1/1' } }, media: { base: { objectPosition: '50% 30%' }, phone: { objectPosition: '88% 20%' } } } }),
-        shelf(b, 6),
+        // Five pieces, the shirt worn and twice as wide on a green wall, so the row has one place to look first.
+        shelf(b, 6, 5, { picture: { image: sampleImage('alder-shirt-worn', 'The pale blue linen shirt worn with its sleeves rolled, tucked into sand chinos, against an olive green wall'), product: 'linen-shirt', position: '70% 30%' } }),
         b.place('shop.collection-grid', { heading: 'Departments', lead: '' }, { variant: { layout: 'board' } }),
         // The cloth, close enough to see the weave, edge to edge: the shop's second campaign.
         b.place('hero.split', {

@@ -99,4 +99,8 @@ export const BARROW_MEDIA: PackMediaSource[] = [
   photo("alder-twill", "alder-twill.jpg", "Cotton twill", "Olive cotton twill seen close, with a felled seam and a dark button"),
   photo("alder-knit", "alder-knit.jpg", "Merino cuff", "The folded cuff of an oat merino sweater seen close"),
   photo("alder-leather", "alder-leather.jpg", "Belt leather", "Brown belt leather seen close, with an edge and a row of stitching"),
+  photo("form-lead-table", "form-lead-table.jpg", "Coffee table, alone", "The low oak coffee table alone on bare boards, a shaft of daylight on the clay wall behind it"),
+  photo("form-lead-vase", "form-lead-vase.jpg", "Vase and branch", "The tall speckled stoneware vase on bare boards with one crooked branch reaching across a clay wall"),
+  photo("form-lead-throw", "form-lead-throw.jpg", "Throw on a bench", "The oat wool throw spilling over an oak bench in front of a clay wall"),
+  photo("alder-shirt-worn", "alder-shirt-worn.jpg", "Linen shirt worn", "The pale blue linen shirt worn with its sleeves rolled, tucked into sand chinos, against an olive green wall"),
 ];

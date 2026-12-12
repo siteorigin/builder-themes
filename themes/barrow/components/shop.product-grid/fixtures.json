@@ -86,5 +86,89 @@
 				}
 			}
 		}
+	},
+	"lead": {
+		"props": {
+			"heading": "",
+			"source": "manual",
+			"pageSize": 4
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"lead-two": {
+		"props": {
+			"heading": "",
+			"source": "manual",
+			"pageSize": 2
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"lead-three": {
+		"props": {
+			"heading": "",
+			"source": "manual",
+			"pageSize": 3
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"lead-five": {
+		"props": {
+			"heading": "",
+			"source": "manual",
+			"pageSize": 5
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"lead-most": {
+		"props": {
+			"heading": "",
+			"source": "manual",
+			"pageSize": 4
+		},
+		"variants": {
+			"layout": "lead"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:leadHeight": 130
+				}
+			}
+		}
+	},
+	"lead-least": {
+		"props": {
+			"heading": "",
+			"source": "manual",
+			"pageSize": 4
+		},
+		"variants": {
+			"layout": "lead"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:leadHeight": 80
+				}
+			}
+		}
+	},
+	"shelf": {
+		"props": {
+			"heading": "",
+			"source": "manual",
+			"pageSize": 5
+		},
+		"variants": {
+			"layout": "shelf"
+		}
 	}
 }

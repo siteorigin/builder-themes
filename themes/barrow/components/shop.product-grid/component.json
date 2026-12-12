@@ -130,14 +130,14 @@
 				"alt": ""
 			},
 			"group": "Campaign picture",
-			"description": "In Tall bays: a picture of one product in its setting, shown in its wide bay instead of the store's own."
+			"description": "A picture of one product in its setting, shown instead of the store's own: in the wide bay of Tall bays, at the head of One first, or on a Shelf, where that product then takes the room of two."
 		},
 		"pictureProduct": {
 			"type": "string",
 			"label": "Product it shows",
 			"default": "",
 			"group": "Campaign picture",
-			"description": "The last part of that product's address, such as oak-stool. The picture shows only while that product stands in a wide bay, so it is never sold under another's name."
+			"description": "The last part of that product's address, such as oak-stool. The picture shows only while that product stands in that place, so it is never sold under another's name."
 		},
 		"fullRows": {
 			"type": "boolean",
@@ -375,6 +375,54 @@
 							"label": "Widest"
 						}
 					]
+				},
+				"shelfPicture": {
+					"css": "--product-staged",
+					"kind": "number",
+					"label": "Shelf: campaign picture width",
+					"description": "How many products' room the campaign picture takes on a Shelf, from desktop up. While the Shelf scrolls it takes one.",
+					"min": 1,
+					"max": 3,
+					"step": 1,
+					"default": 2,
+					"presets": [
+						{
+							"value": 1,
+							"label": "One"
+						},
+						{
+							"value": 2,
+							"label": "Two"
+						},
+						{
+							"value": 3,
+							"label": "Three"
+						}
+					]
+				},
+				"leadHeight": {
+					"css": "--product-lead-height",
+					"kind": "number",
+					"label": "One first: picture height",
+					"description": "How tall the first product's picture stands in One first. 100 is as drawn.",
+					"min": 80,
+					"max": 130,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 85,
+							"label": "Short"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 120,
+							"label": "Tall"
+						}
+					]
 				}
 			}
 		},
@@ -538,6 +586,9 @@
 				},
 				"bays": {
 					"label": "Tall bays"
+				},
+				"lead": {
+					"label": "One first"
 				}
 			}
 		}
