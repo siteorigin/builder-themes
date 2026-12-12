@@ -188,9 +188,9 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         b.place('media.gallery', {
           eyebrow: 'The room',
           heading: 'A look around',
-          lead: 'Tables and plates, as they are on an ordinary evening.',
+          lead: 'Tables and plates, as they are on an ordinary day.',
           images: [
-            { image: sampleImage('dining-room', 'Wooden tables laid with linen beside a tall window'), caption: 'Linen-laid tables by the window', action: 'image' },
+            { image: sampleImage('dining-room', 'Wooden tables set with linen napkins beside a tall window'), caption: 'Wooden tables by the window', action: 'image' },
             { image: sampleImage('dish-squash', 'Roasted squash with browned butter, toasted seeds and sage'), caption: 'Roasted squash, brown butter and sage', action: 'image' },
             { image: sampleImage('dish-tart', 'A plum and almond tart with a slice cut out beside a bowl of cream'), caption: 'Plum and almond tart', action: 'image' }
           ]
@@ -316,7 +316,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         contactHeading: 'Find us',
         contact: [
           { label: '14 Juniper Lane, Harbour Quarter', link: { type: 'page', target: '@page:visit' } },
-          { label: 'Tuesday to Sunday, from 5 pm', link: { type: 'none', target: '' } },
+          { label: 'Dinner Tuesday to Sunday, from 5 pm', link: { type: 'none', target: '' } },
           { label: '+1 555 0142', link: { type: 'tel', target: '+15550142' } },
           { label: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }
         ],

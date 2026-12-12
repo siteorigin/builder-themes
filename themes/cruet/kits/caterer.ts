@@ -70,7 +70,7 @@ export const EVENT_TYPES = [
     service: 'Plated, in courses',
     notice: 'Four weeks',
     publishedAt: '2026-10-01',
-    featuredImage: 'table-evening',
+    featuredImage: 'private-room',
     body: 'For a birthday or an anniversary, a chef and a server come to your kitchen, cook the courses and clear up. We ask about your kitchen first, since we cook in it.'
   }
 ];
@@ -165,7 +165,7 @@ export const CATERER_KIT: SiteKit = siteKit(
         b.place('media.gallery', {
           eyebrow: 'How it goes out',
           heading: 'Passed, boxed or laid out',
-          lead: 'Examples of the three ways we serve, with what each might hold.',
+          lead: 'Examples of three of the ways we serve, with what each might hold.',
           images: [
             { image: sampleImage('canapes', 'A slate tray of small tartlets and skewers being passed at an event'), caption: 'Passed: tartlets and skewers at a reception', action: 'image' },
             { image: sampleImage('lunch-boxes', 'Kraft boxes of grain salad, chicken and fruit on a meeting-room table'), caption: 'Boxed: grain salad, chicken and fruit for a team meeting', action: 'image' },
@@ -223,7 +223,7 @@ export const CATERER_KIT: SiteKit = siteKit(
         b.place('features.grid', {
           eyebrow: '',
           heading: 'Dropped off, shared or plated',
-          lead: 'Any menu can be served any of three ways, priced per guest in your quote, and you can mix them.',
+          lead: 'Most menus can be served in any of these three ways, priced per guest in your quote, and you can mix them.',
           showIcons: false,
           items: [
             { image: { assetId: null, alt: '' }, title: 'Drop-off', description: 'Trays or boxes, ready to serve, set out on your tables at an agreed time. We collect the next day, or everything is compostable.', linkLabel: '', link: { type: 'none', target: '' } },
@@ -237,8 +237,8 @@ export const CATERER_KIT: SiteKit = siteKit(
         // No band: one whole table across the window, then a garden lunch told in the order it happens. The story's words stand by themselves if its pictures go.
         intro(b, {
           heading: 'One long table, from linen to last plate',
-          lead: 'What a garden lunch looks like when we cook, carry and clear it.',
-          image: sampleImage('evening-table', 'A long table with candles and plum-coloured flowers laid under garden trees at dusk')
+          lead: 'What a garden meal looks like when we cook, carry and clear it.',
+          image: sampleImage('evening-table', 'A long table with candles and plum-coloured leaves laid under garden trees at dusk')
         }, { tone: 'page', layout: 'picture' }),
         b.place('features.alternating', {
           eyebrow: '',

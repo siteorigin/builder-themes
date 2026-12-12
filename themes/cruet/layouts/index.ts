@@ -132,7 +132,7 @@ const runningOrder = () => ({ eyebrow: '', heading: 'The running order', lead: '
 const roomPictures = () =>
   pictures(
     ['sourdough', 'A sourdough loaf cut open to show its crumb', 'The loaf, cut once it has cooled'],
-    ['dining-room', 'Wooden tables laid with linen beside a tall window', 'The corner table by the window'],
+    ['dining-room', 'Wooden tables set with linen napkins beside a tall window', 'The corner table by the window'],
     ['dish-squash', 'Roasted squash with sage and pumpkin seeds on a plate', 'Roasted squash, while it lasts'],
     ['dough-hands', 'Hands shaping dough on a floured bench', 'Shaping, the night before'],
     ['coffee-croissant', 'A cup of coffee beside a croissant on a marble table', 'Coffee and something warm'],
@@ -168,7 +168,7 @@ export const CRUET_LAYOUTS: PageLayout[] = [
     b.place('content.text', {}, muted)
   ]),
   pageLayout({ id: 'about', name: 'About', description: 'An introduction, the story beside a picture and the values behind the food.', category: 'about', tags: ['about', 'story', 'who we are', 'kitchen'] }, (b) => [
-    intro(b, { image: sampleImage('dining-room', 'Wooden tables laid with linen beside a tall window') }, 'step'),
+    intro(b, { image: sampleImage('dining-room', 'Wooden tables set with linen napkins beside a tall window') }, 'step'),
     b.place('content.media', { note: 'Baked on the day, in small batches.', image: breadPicture(), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
     b.place('content.text', { eyebrow: '', heading: 'How we cook' }, muted)
   ]),
@@ -204,7 +204,7 @@ export const CRUET_LAYOUTS: PageLayout[] = [
     b.place('cta.banner', { ...ctaLinks, secondaryLabel: 'Contact us', secondaryLink: pageLink('contact') }, muted)
   ]),
   pageLayout({ id: 'visit', name: 'Visit: hours and location', description: 'Where you are, when you are open and how to get there, with a map and the questions guests ask before they come.', category: 'contact', tags: ['visit', 'hours', 'location', 'opening hours', 'find us', 'directions'] }, (b) => [
-    intro(b, { lead: 'Where we are, when we are open and how to reach us.', image: sampleImage('dining-room', 'Wooden tables laid with linen beside a tall window') }, 'step'),
+    intro(b, { lead: 'Where we are, when we are open and how to reach us.', image: sampleImage('dining-room', 'Wooden tables set with linen napkins beside a tall window') }, 'step'),
     b.place('visit.strip', { ...bareVisit, ...visitLinks, phone: '+1 555 0134', phoneLink: { type: 'tel', target: '+15550134' } }),
     b.place('media.map', { eyebrow: '', heading: 'On the map' }, muted),
     b.place('faq.list', { eyebrow: '', heading: 'Before you come' })
@@ -235,7 +235,7 @@ export const CRUET_LAYOUTS: PageLayout[] = [
 
   // Home pages.
   pageLayout({ id: 'home-restaurant', name: 'Home: restaurant', description: 'A masthead hero, the visit strip, signature plates, the story beside a picture, questions and a call to book.', category: 'home', tags: ['home', 'restaurant', 'dinner', 'bistro'] }, (b) => [
-    b.place('hero.split', { ...heroLinks, image: sampleImage('dining-room', 'Wooden tables laid with linen beside a tall window') }, { variant: { layout: 'masthead' } }),
+    b.place('hero.split', { ...heroLinks, image: sampleImage('dining-room', 'Wooden tables set with linen napkins beside a tall window') }, { variant: { layout: 'masthead' } }),
     b.place('visit.strip', { ...visitLinks, ...bareVisit }),
     b.place('features.grid', plates(), { variant: { layout: 'four-columns', tone: 'muted' } }),
     b.place('content.media', { eyebrow: 'Our kitchen', heading: 'The pass is open, so you can watch', note: '', points: [], body: ['We cook what the market has and change the menu when it changes. When something is not good that week, it comes off the list.'], image: sampleImage('kitchen-pass', 'Plated dishes on the pass under a warm lamp'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
@@ -246,7 +246,7 @@ export const CRUET_LAYOUTS: PageLayout[] = [
     b.place('hero.centered', { ...counterHero, primaryLabel: 'See the menu', primaryLink: pageLink('menu'), secondaryLabel: 'Visit us', secondaryLink: pageLink('visit') }),
     b.place('visit.strip', { ...bareVisit, address: '9 Cooper Street\nOld Market', addressNote: 'A counter and eight seats.', hours: CAFE_WEEK, hoursNote: 'Times are local.', contactHeading: 'Order ahead', contactText: 'Cakes and loaves by the day before.' }),
     b.place('features.grid', { eyebrow: '', heading: 'From the counter', lead: 'What is in the cabinet changes by the day. These are there most mornings.', showIcons: false, items: COUNTER }, { variant: { layout: 'four-columns' } }),
-    b.place('pricing.menu', { eyebrow: '', heading: 'The short menu', lead: 'A few things from each part of the menu.', note: 'Please tell us about any allergy before you order.', items: CAFE_SHORT_MENU }, { variant: { layout: 'excerpt', tone: 'muted' } }),
+    b.place('pricing.menu', { eyebrow: '', heading: 'The short menu', lead: 'A few things from the menu.', note: 'Please tell us about any allergy before you order.', items: CAFE_SHORT_MENU }, { variant: { layout: 'excerpt', tone: 'muted' } }),
     b.place('content.media', { note: 'Baked on the day, in small batches.', image: breadPicture(), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
     b.place('cta.banner', { eyebrow: '', heading: 'Come while the trays are full', lead: 'The counter is fullest in the first hour. For a cake or a few loaves, ask us the day before.', primaryLabel: 'Visit us', primaryLink: pageLink('visit'), secondaryLabel: '' }, dark)
   ]),

@@ -13,7 +13,7 @@ const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id,
 
 export const CRUET_MEDIA: PackMediaSource[] = [
   // Restaurant
-  photo('dining-room', 'Dining room', 'Wooden tables laid with linen and olive branches beside a tall window in warm afternoon light'),
+  photo('dining-room', 'Dining room', 'Wooden tables set with linen napkins and olive branches beside a tall window in warm afternoon light'),
   photo('table-evening', 'Evening table', 'A table for two laid with linen, wine glasses, bread and a candle beside a dark window'),
   photo('dish-squash', 'Roasted squash', 'Roasted honeynut squash with browned butter, seeds and sage on a stoneware plate'),
   photo('dish-pasta', 'Hand-rolled pasta', 'Ribbons of hand-rolled pasta with a slow tomato and fennel sauce in a shallow bowl'),
@@ -43,7 +43,7 @@ export const CRUET_MEDIA: PackMediaSource[] = [
   photo('prep-kitchen', 'Prep kitchen', 'Starters being plated on a stainless steel counter in a prep kitchen'),
   photo('dessert-table', 'Dessert table', 'A tiered stand of small cakes, tarts and macarons with fresh flowers'),
   photo('garden-platters', 'Shared platters', 'Hands passing a platter of roasted vegetables across a garden table with torn bread, salad and a plum tart'),
-  photo('evening-table', 'Garden table at dusk', 'A long table with candles and plum-coloured flowers laid under garden trees at dusk'),
+  photo('evening-table', 'Garden table at dusk', 'A long table with candles and plum-coloured leaves laid under garden trees at dusk'),
   photo('tray-service', 'Canapés on a tray', 'A server in a green apron carrying a round tray of canapés at a garden party'),
   photo('linen-table', 'Lunch on linen', 'Hands passing a platter of roasted vegetables across a linen-covered table, seen from above, with salad, bread and white flowers'),
   photo('wedding-service', 'Serving a wedding table', 'A server setting down a platter of sliced roast meat among white flowers and green leaves on a garden table'),

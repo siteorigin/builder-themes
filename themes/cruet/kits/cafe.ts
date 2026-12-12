@@ -25,6 +25,7 @@ export const CAFE_MENU = [
   { category: 'Bakes', name: 'Butter croissant', price: '$4', description: 'Folded over two days. Baked from 6 am.', tags: '' },
   { category: 'Bakes', name: 'Cardamom bun', price: '$4.50', description: 'Glazed and warm from the oven on Saturdays and Sundays.', tags: 'Seasonal' },
   { category: 'Bakes', name: 'Almond croissant', price: '$5', description: 'Filled with almond cream and baked twice.', tags: '' },
+  { category: 'Bakes', name: 'Fruit tart', price: '$6', description: 'Seasonal fruit on almond cream, in a crisp case.', tags: '' },
   { category: 'Bakes', name: 'Sourdough loaf', price: '$9', description: 'Our long-fermented house loaf. Order two days ahead for a whole one.', tags: '' },
   { category: 'Savoury', name: 'Cheese and chive scone', price: '$4.50', description: 'Best eaten warm.', tags: 'Vegetarian' },
   { category: 'Savoury', name: 'Toast with ricotta and honey', price: '$8', description: 'Thick slices of sourdough, whipped ricotta and local honey.', tags: 'Vegetarian' },
@@ -42,7 +43,7 @@ export const COUNTER = [
   { image: sampleImage('pastry-case', 'Fruit tarts and almond croissants in the pastry case'), title: 'Tarts and almond croissants', description: 'Seasonal fruit, almond cream and a crisp case.', linkLabel: '', link: { type: 'none', target: '' } }
 ];
 
-/** The short menu: a few things from each part of the menu, as the menu has them. */
+/** The short menu: a few things from the menu, as the menu has them. */
 export const CAFE_SHORT_MENU = ['Flat white', 'Cardamom latte', 'Butter croissant', 'Sourdough loaf', 'Toast with ricotta and honey', 'Ham and gruyère toastie'].map((name) => {
   const item = CAFE_MENU.find((entry) => entry.name === name);
   if (!item) throw new Error(`No item called ${name} on the menu.`);
@@ -91,7 +92,7 @@ export const CAFE_KIT: SiteKit = siteKit(
         b.place('pricing.menu', {
           eyebrow: 'The short menu',
           heading: 'Coffee, bakes and a little lunch',
-          lead: 'A few things from each part of the menu, with their prices.',
+          lead: 'A few things from the menu, with their prices.',
           linkLabel: 'See the whole menu',
           link: pageLink('menu'),
           items: CAFE_SHORT_MENU,
@@ -193,7 +194,7 @@ export const CAFE_KIT: SiteKit = siteKit(
           lead: 'If yours is not here, ask at the counter or ring us.',
           items: faqs(
             ['Do you take reservations?', 'No. We are a counter with a few tables, so it is first come, first served. For a group, order food ahead and we will have it ready.'],
-            ['Can I bring my dog?', 'Dogs are welcome at the benches on the pavement. Water bowls are by the door.'],
+            ['Can I bring my dog?', 'Dogs are welcome at the bench on the pavement. Water bowls are by the door.'],
             ['Do you have oat or other plant milks?', 'We stock oat milk. Ask at the counter if you need something else.'],
             ['Is there step-free access?', 'Yes. The door is level with the pavement, and one end of the counter is lower.'],
             ['Can I pay by card?', 'Yes, by card or cash.']

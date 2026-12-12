@@ -145,7 +145,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
             ['Is the schedule always right?', 'It is the plan. We update it when it changes, but check it before you set out, especially in bad weather.'],
             ['Do you take cards?', 'Yes, by card or cash at the hatch.'],
             ['Can I order ahead?', 'Not at the moment. Come to the hatch; the queue moves quickly.'],
-            ['Do you have vegetarian and vegan food?', 'Yes. The halloumi and falafel flatbreads, and most sides, are meat-free. Ask about allergies at the hatch.'],
+            ['Do you have vegetarian and vegan food?', 'Yes. The halloumi and falafel flatbreads, and all the sides, are meat-free. Ask about allergies at the hatch.'],
             ['Can you come to my event?', [{ type: 'p', spans: [{ text: 'Yes. Tell us about it on the ' }, { text: 'event catering page', link: pageLink('event-catering') }, { text: '.' }] }]]
           )
         })
@@ -210,7 +210,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           lead: '',
           images: [
             { image: sampleImage('hatch-flatbread', 'A charred flatbread filled with chicken, herbs and pickled onion held out from the truck’s hatch'), caption: 'Chicken, herbs and pickled onion', action: 'image' },
-            { image: sampleImage('truck-market', 'The truck lit by string lights at an evening market'), caption: 'Pier Market, after dark', action: 'image' }
+            { image: sampleImage('truck-market', 'The truck lit by string lights at an evening market'), caption: 'Pier Market, at dusk', action: 'image' }
           ]
         }, { variant: { tone: 'muted', layout: 'lead' } }),
         b.place('content.text', {

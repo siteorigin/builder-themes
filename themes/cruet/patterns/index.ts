@@ -17,7 +17,7 @@ const heroLinks = { primaryLabel: 'Reserve a table', primaryLink: pageLink('rese
 export const CRUET_PATTERNS: Pattern[] = [
   // Openings.
   pattern({ id: 'masthead-and-visit', name: 'Masthead and visit strip', description: 'A hero with a picture, then the address, hours and next step in one band.', category: 'hero', tags: ['hero', 'hours', 'visit', 'opening'] }, (b) => [
-    b.place('hero.split', { ...heroLinks, image: sampleImage('dining-room', 'Wooden tables laid with linen beside a tall window') }),
+    b.place('hero.split', { ...heroLinks, image: sampleImage('dining-room', 'Wooden tables set with linen napkins beside a tall window') }),
     b.place('visit.strip', { ...bareVisit, labelLevel: 'h3', primaryLabel: 'Reserve a table', primaryLink: pageLink('reservations') })
   ]),
   pattern({ id: 'counter-opening', name: 'Counter opening', description: 'A centred hero for a café or bakery, then the visit strip.', category: 'hero', tags: ['hero', 'cafe', 'bakery', 'opening'] }, (b) => [
