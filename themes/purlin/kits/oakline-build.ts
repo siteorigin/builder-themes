@@ -10,7 +10,6 @@
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { requestPage } from './request-page';
 import { PROJECT_WORDS, workFields, jobFacts, jobPictures } from './work';
 
 /** An entry as a kit writes it: with the fixed ID (`entryId`) other content links to, which the entry type omits. */
@@ -275,102 +274,100 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'accent' } })
       ]),
 
-      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Tell {siteName} about your project.', inMenu: false }, (b) =>
-        requestPage(b, {
-          intro: {
-            eyebrow: 'Request a quote',
-            heading: 'Tell us about your project',
-            lead: 'Say what you want built and where. We will use these details to get back to you. Leave out anything you do not know yet.'
-          },
-          call: {
-            heading: 'Rather talk it through?',
-            items: [
-              { icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
-              { icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK },
-              { icon: 'map-pin', label: 'Where we build', value: AREAS, link: NO_LINK },
-              { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
-            ]
-          },
-          form: {
-            eyebrow: '',
-            heading: 'The project',
-            lead: 'Plans and photographs can follow by email once we have been in touch. Questions marked * need an answer.',
-            provider: 'endpoint',
-            endpoint: '',
-            accessKey: '',
-            submitLabel: 'Send request',
-            fields: [
-              { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-              { label: 'Phone', name: 'phone', type: 'tel', required: true, placeholder: '' },
-              { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '' },
-              {
-                label: 'Project type',
-                name: 'project-type',
-                type: 'select',
-                required: true,
-                placeholder: 'Choose one',
-                options: [
-                  { id: 'type-extension', label: 'House extension', value: 'extension' },
-                  { id: 'type-loft', label: 'Loft conversion', value: 'loft' },
-                  { id: 'type-kitchen', label: 'Kitchen renovation', value: 'kitchen' },
-                  { id: 'type-bathroom', label: 'Bathroom renovation', value: 'bathroom' },
-                  { id: 'type-refurb', label: 'General refurbishment', value: 'refurbishment' },
-                  { id: 'type-other', label: 'Something else', value: 'other' }
-                ]
-              },
-              {
-                label: 'Where is the property?',
-                name: 'location',
-                type: 'select',
-                required: true,
-                placeholder: 'Choose your area',
-                options: [
-                  { id: 'loc-oakline', label: 'Oakline', value: 'oakline' },
-                  { id: 'loc-stonebridge', label: 'Stonebridge', value: 'stonebridge' },
-                  { id: 'loc-westmere', label: 'Westmere', value: 'westmere' },
-                  { id: 'loc-kingsford', label: 'Kingsford', value: 'kingsford' },
-                  { id: 'loc-other', label: 'Somewhere else', value: 'other' }
-                ],
-                hint: 'Somewhere else? Name the town in your notes.'
-              },
-              {
-                label: 'When would you like to start?',
-                name: 'timeframe',
-                type: 'select',
-                required: false,
-                placeholder: 'Roughly',
-                options: [
-                  { id: 'time-soon', label: 'As soon as possible', value: 'soon' },
-                  { id: 'time-3', label: 'In the next three months', value: 'three-months' },
-                  { id: 'time-6', label: 'In three to six months', value: 'six-months' },
-                  { id: 'time-later', label: 'Later, or just exploring', value: 'later' }
-                ]
-              },
-              {
-                label: 'Size of the project',
-                name: 'size',
-                type: 'select',
-                required: false,
-                placeholder: 'Optional',
-                options: [
-                  { id: 'size-room', label: 'A single room', value: 'room' },
-                  { id: 'size-rooms', label: 'Several rooms', value: 'several-rooms' },
-                  { id: 'size-large', label: 'An extension or conversion', value: 'large' },
-                  { id: 'size-unsure', label: 'Not sure yet', value: 'unsure' }
-                ]
-              },
-              { label: 'About the project', name: 'description', type: 'textarea', required: true, placeholder: '', hint: 'What you would like built or changed, and anything that is already decided.' }
-            ]
-          },
-          next: {
-            heading: 'From brief to site visit',
-            steps: [
-              { icon: 'inbox', title: 'We read your brief', description: 'We look at what you want built, where, and roughly when.' },
-              { icon: 'house', title: 'We visit the property', description: 'We arrange a time to see the house and talk the project through.' },
-              { icon: 'file-text', title: 'You get a written quote', description: 'We set out the work and the cost before anything is agreed.' }
-            ]
-          }
-        }, 'brief'))
+      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Tell {siteName} about your project.', inMenu: false }, (b) => [
+        b.place('contact.form', {
+          eyebrow: 'Request a quote',
+          heading: 'Tell us about your project',
+          headingLevel: 'h1',
+          lead: 'We’ll talk through your plans and arrange a visit before we write your quote.',
+          provider: 'endpoint',
+          endpoint: '',
+          accessKey: '',
+          fallbackLabel: `Call ${PHONE}`,
+          fallbackLink: PHONE_LINK,
+          submitLabel: 'Send request',
+          fields: [
+            {
+              label: 'Project type',
+              name: 'project-type',
+              type: 'choice',
+              required: true,
+              placeholder: 'Choose one',
+              hint: 'Choose one. Questions marked * need an answer.',
+              options: [
+                { id: 'type-extension', label: 'House extension', value: 'extension' },
+                { id: 'type-loft', label: 'Loft conversion', value: 'loft' },
+                { id: 'type-kitchen', label: 'Kitchen renovation', value: 'kitchen' },
+                { id: 'type-bathroom', label: 'Bathroom renovation', value: 'bathroom' },
+                { id: 'type-refurb', label: 'General refurbishment', value: 'refurbishment' },
+                { id: 'type-other', label: 'Something else', value: 'other' }
+              ]
+            },
+            {
+              label: 'About the project',
+              name: 'description',
+              type: 'textarea',
+              required: true,
+              placeholder: '',
+              hint: 'Tell us what you’d like built or changed and what you’ve decided so far. You can email plans and photos once we’ve been in touch.'
+            },
+            {
+              label: 'Where is the property?',
+              name: 'location',
+              type: 'select',
+              required: true,
+              placeholder: 'Choose your area',
+              options: [
+                { id: 'loc-oakline', label: 'Oakline', value: 'oakline' },
+                { id: 'loc-stonebridge', label: 'Stonebridge', value: 'stonebridge' },
+                { id: 'loc-westmere', label: 'Westmere', value: 'westmere' },
+                { id: 'loc-kingsford', label: 'Kingsford', value: 'kingsford' },
+                { id: 'loc-other', label: 'Somewhere else', value: 'other' }
+              ],
+              hint: 'Somewhere else? Name the town in your notes.'
+            },
+            {
+              label: 'When would you like to start?',
+              name: 'timeframe',
+              type: 'select',
+              required: false,
+              placeholder: 'Roughly',
+              options: [
+                { id: 'time-soon', label: 'As soon as possible', value: 'soon' },
+                { id: 'time-3', label: 'In the next three months', value: 'three-months' },
+                { id: 'time-6', label: 'In three to six months', value: 'six-months' },
+                { id: 'time-later', label: 'Later, or just exploring', value: 'later' }
+              ]
+            },
+            {
+              label: 'Size of the project',
+              name: 'size',
+              type: 'select',
+              required: false,
+              placeholder: 'Optional',
+              options: [
+                { id: 'size-room', label: 'A single room', value: 'room' },
+                { id: 'size-rooms', label: 'Several rooms', value: 'several-rooms' },
+                { id: 'size-large', label: 'An extension or conversion', value: 'large' },
+                { id: 'size-unsure', label: 'Not sure yet', value: 'unsure' }
+              ]
+            },
+            { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+            { label: 'Phone', name: 'phone', type: 'tel', required: true, placeholder: '' },
+            { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '' }
+          ]
+        }, { variant: { tone: 'muted', frame: 'drawing' } }),
+        b.place('block.facts', {
+          heading: 'Rather talk it through?',
+          headingLevel: 'h2',
+          items: [
+            { label: 'Phone', value: PHONE, link: PHONE_LINK },
+            { label: 'Hours', value: HOURS, link: NO_LINK },
+            { label: 'Where we build', value: AREAS, link: NO_LINK },
+            { label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
+          ]
+        }, { variant: { tone: 'inverse', layout: 'grid' }, anchor: 'call-us' })
+      ])
     ],
     collections: [
       {

@@ -225,12 +225,12 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
       kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Tell {siteName} what needs doing and where, and ask for a quote.' }, (b) =>
         requestPage(b, {
           intro: {
-            eyebrow: 'Request a quote',
-            heading: 'Tell us about the job',
-            lead: 'Describe what is wrong or what you want fitted, and where it is. We quote repairs and fitting after we have seen the job; a maintenance check is priced when you book it.'
+            eyebrow: '',
+            heading: 'Turn the valve nearest your problem',
+            lead: 'Then tell us where it is and what you can see. We call to arrange a look and quote once we have seen the pipework. A maintenance check is priced when you book it.'
           },
           call: {
-            heading: 'Rather call?',
+            heading: 'Or ring us about it',
             items: [
               { icon: 'phone', label: 'Phone', value: PHONE, link: TEL },
               { icon: 'clock', label: 'Hours', value: HOURS, link: { type: 'none', target: '' } },
@@ -238,32 +238,20 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
               { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
             ]
           },
+          object: { frame: 'valves', sign: true, details: 'inverse' },
           form: {
-            eyebrow: '',
-            heading: 'Job details',
-            lead: 'A rough description is fine. We ask if we need more. Questions marked * need an answer.',
-            endpoint: '',
-            accessKey: '',
             submitLabel: 'Send request',
             fields: [
+              { label: 'Type of job', name: 'job', type: 'choice', required: true, options: ['Blocked drain or toilet', 'Leaking tap or pipe', 'Hot water system', 'Bathroom plumbing', 'Kitchen or laundry', 'Maintenance check', 'Something else'] },
+              { label: 'What needs doing?', name: 'message', type: 'textarea', required: true, hint: 'Say what is wrong, where in the house and when it started.' },
+              { label: 'Area', name: 'area', type: 'select', required: true, options: ['Harbour Bay', 'Millbrook', 'Eastside', 'North Quay', 'Somewhere else'], hint: 'Somewhere else? Name the town in your notes.' },
+              { label: 'Best way to reach you', name: 'contact', type: 'choice', required: false, options: ['Phone', 'Email'], hint: 'We call your phone number unless you choose email and give an address.' },
               { label: 'Name', name: 'name', type: 'text', required: true },
               { label: 'Phone', name: 'phone', type: 'tel', required: true },
-              { label: 'Email (optional)', name: 'email', type: 'email', required: false },
-              { label: 'Best way to reach you', name: 'contact', type: 'choice', required: false, options: ['Phone', 'Email'], hint: 'We call your phone number unless you choose email and give an address.' },
-              { label: 'Area', name: 'area', type: 'select', required: true, options: ['Harbour Bay', 'Millbrook', 'Eastside', 'North Quay', 'Somewhere else'], hint: 'Somewhere else? Name the town in your notes.' },
-              { label: 'Type of job', name: 'job', type: 'select', required: true, options: ['Blocked drain or toilet', 'Leaking tap or pipe', 'Hot water system', 'Bathroom plumbing', 'Kitchen or laundry', 'Maintenance check', 'Something else'] },
-              { label: 'What needs doing?', name: 'message', type: 'textarea', required: true, hint: 'Say what is wrong, where in the house and when it started.' }
-            ]
-          },
-          next: {
-            heading: 'From your message to a dry floor',
-            steps: [
-              { icon: 'inbox', title: 'We read your request', description: 'We look at the job, the area and the best way to reach you.' },
-              { icon: 'phone-call', title: 'We get in touch', description: 'We ask anything we need to know and arrange a time to see the job.' },
-              { icon: 'clipboard-list', title: 'You get a written quote', description: 'We price it once we have seen the pipework.' }
+              { label: 'Email (optional)', name: 'email', type: 'email', required: false }
             ]
           }
-        }, 'phone'))
+        }, 'object'))
     ],
     collections: [
       {

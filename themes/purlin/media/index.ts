@@ -66,7 +66,7 @@ export const PURLIN_MEDIA: PackMediaSource[] = [
   photo('clearday-bathroom', 'Clean bathroom', 'A shining white bathroom with folded towels and a clear glass screen, soft daylight'),
   photo('clearday-team', 'Cleaning kit', 'A caddy of cleaning cloths and brushes in a neat row on a worktop, plain unlabelled bottles,'),
   photo('clearday-living', 'Living room', 'A fresh tidy living room with vacuum-lined carpet, cushions straight, afternoon light'),
-  cutout('westside-raised', 'Car on the lift', 'A silver hatchback raised on a two-post lift, seen from the side with its wheels hanging'),
+  cutout('westside-raised', 'Car on the lift', 'A silver estate car raised on a two-post lift, seen from the side with its wheels hanging'),
   photo('westside-hero', 'Westside hero', 'A tidy independent car workshop interior with a hatchback raised on a lift, tool wall behind, soft daylight through a roller door,'),
   photo('westside-bay', 'Workshop bay', 'An empty workshop bay with a two-post lift, floor clean, tyres stacked along the wall'),
   photo('westside-tech', 'Mechanic hands', 'A mechanic\'s hands in black gloves checking a car engine with a torch, shallow focus, no face'),

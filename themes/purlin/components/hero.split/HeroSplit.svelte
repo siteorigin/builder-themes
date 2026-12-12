@@ -34,6 +34,8 @@
 
 	/** The lift and the columns hold six services: more than that are listed under a wide picture instead. */
 	const layout = $derived(['lift', 'columns'].includes(variant_layout) && services?.length > 6 ? 'stacked' : variant_layout);
+	// Four columns are too thin on a phone, so there each service carries its own quarter of the picture, two by two.
+	const quartered = $derived(layout === 'columns' && services?.length === 4 && !!image?.src);
 	// The canvas also supplies a class for picking an unstyled part.
 	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 </script>
@@ -41,7 +43,7 @@
 {#snippet picture()}
 	{#if image?.src || so_text}
 	<figure class={['hero__figure', styled(so_o?.figure) && 'hero__figure--sized', so_o?.figure]}>
-		<SoImage {image} eager={so_eager} sizes={['stacked', 'photo-first', 'plate', 'centered', 'pipes', 'portrait', 'breakers', 'lift', 'columns', 'wipe'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
+		<SoImage {image} eager={so_eager} sizes={['stacked', 'photo-first', 'plate', 'centered', 'pipes', 'portrait', 'breakers', 'lift', 'columns', 'wipe'].includes(variant_layout) ? (quartered ? '(max-width: 599.98px) 200vw, 100vw' : '100vw') : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 	</figure>
 	{/if}
 {/snippet}
@@ -52,6 +54,7 @@
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${layout}`,
+		quartered && 'hero--quartered',
 		so_o?.root,
 		className
 	]}
@@ -89,6 +92,7 @@
 			<ul class={['hero__services', so_o?.services]} style:--hero-count={services.length}>
 				{#each services as item (item.id)}
 					<li class={['hero__service', has(item.image) && 'hero__service--pictured']}>
+						{#if quartered}<span class="hero__service-quarter" aria-hidden="true"><SoImage image={{ ...image, alt: '' }} eager={so_eager} sizes="200vw" /></span>{/if}
 						{#if has(item.image)}<span class="hero__service-picture"><SoImage image={item.image} eager={so_eager} sizes="(min-width: 1024px) 25vw, 50vw" class={['hero__service-image', so_o?.serviceImage]} /></span>{/if}
 						<span class="hero__service-copy">
 							<SoLink data-so-text={so_text?.('services.label', item.id)} link={item.link} appearance="plain" class={['hero__service-name', so_o?.serviceName]}>{item.label}</SoLink>
@@ -690,7 +694,7 @@
 	:where(.hero--layout-lift .hero__service) :global(.hero__service-arrow) { display: none; }
 	.hero__service:where(.hero--layout-lift .hero__services > :nth-child(1)) { grid-area: 1 / 1; --hero-x: 0.15; --hero-from: 0; --hero-drop: 0.15; }
 	.hero__service:where(.hero--layout-lift .hero__services > :nth-child(4)) { grid-area: 1 / 2; --hero-x: 0.39; --hero-from: 0.333; --hero-drop: 0.095; }
-	.hero__service:where(.hero--layout-lift .hero__services > :nth-child(6)) { grid-area: 1 / 3; --hero-x: 0.93; --hero-from: 0.75; --hero-drop: 0.135; }
+	.hero__service:where(.hero--layout-lift .hero__services > :nth-child(6)) { grid-area: 1 / 3; --hero-x: 0.948; --hero-from: 0.75; --hero-drop: 0.16; }
 	.hero__service:where(.hero--layout-lift .hero__services > :nth-child(2)) { grid-area: 3 / 1; --hero-x: 0.174; --hero-from: 0; --hero-drop: 0.08; }
 	.hero__service:where(.hero--layout-lift .hero__services > :nth-child(3)) { grid-area: 3 / 2; --hero-x: 0.6; --hero-from: 0.333; --hero-drop: 0.08; }
 	/* The tyre's name stands where its line comes down. */
@@ -756,11 +760,25 @@
 		.hero__service:where(.hero--layout-columns .hero__service:not(:first-child)) { border-inline-start: 1px solid var(--hero-sheet-rule); }
 		.hero__service-note:where(.hero--layout-columns *) { display: none; }
 		:where(.hero--layout-columns .hero__service) :global(.hero__service-name) { font-size: var(--so-text-body-size); overflow-wrap: anywhere; }
+		/* Two by two: each cell shows its quarter of the picture's width, at the height where the planting is. */
+		.hero__figure:where(.hero--quartered *) { display: none; }
+		.hero__services:where(.hero--quartered *) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--hero-sheet-rule); }
+		.hero__service:where(.hero--quartered .hero__services > *, .hero--quartered .hero__service:not(:first-child)) { align-content: start; padding: 0; border: 0; background: var(--so-color-sheet, var(--so-color-surface)); }
+		:where(.hero--quartered) .hero__service-quarter { display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 5; }
+		:where(.hero--quartered .hero__service-quarter) :global(img) { position: absolute; inset-block-start: -62%; inset-inline-start: 0; width: 400%; max-width: none; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+		:where(.hero--quartered .hero__service:nth-child(2) .hero__service-quarter) :global(img) { inset-inline-start: -100%; }
+		:where(.hero--quartered .hero__service:nth-child(3) .hero__service-quarter) :global(img) { inset-inline-start: -200%; }
+		:where(.hero--quartered .hero__service:nth-child(4) .hero__service-quarter) :global(img) { inset-inline-start: -300%; }
+		.hero__service-copy:where(.hero--quartered *) { padding-block: var(--so-space-xs) var(--so-space-md); padding-inline: var(--so-container-gutter) var(--so-space-xs); }
+		.hero__service-copy:where(.hero--quartered .hero__service:nth-child(even) *) { padding-inline: var(--so-space-sm) var(--so-space-xs); }
+		.hero__service-note:where(.hero--quartered *) { display: block; }
+		:where(.hero--quartered .hero__service) :global(.hero__service-name) { font-size: var(--so-text-h3-size); }
 		/* More than four names need the room of a list under the picture. */
 		.hero__services:where(.hero--layout-columns :has(> :nth-child(5))) { grid-row: 3; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		.hero__service:where(.hero--layout-columns :has(> :nth-child(5)) > *) { padding: var(--so-space-sm) var(--so-container-gutter); background: var(--so-color-sheet, var(--so-color-surface)); border-block-end: 1px solid var(--hero-sheet-rule); }
 	}
 	@media (min-width: 600px) {
+		:where(.hero--quartered) .hero__service-quarter { display: none; }
 		.hero__service:where(.hero--layout-columns .hero__figure ~ .hero__services > *) { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--so-color-sheet, var(--so-color-surface)) 84%, transparent) 80%, var(--so-color-sheet, var(--so-color-surface))); }
 		.hero__service:where(.hero--layout-columns .hero__services > *) { padding: var(--so-space-md); }
 		.hero__service:where(.hero--layout-columns .hero__services > :first-child) { padding-inline-start: min(var(--hero-edge), 4rem); }

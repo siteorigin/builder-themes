@@ -233,9 +233,9 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
         [
         ...requestPage(b, {
           intro: {
-            eyebrow: 'Request a quote',
-            heading: 'Tell us about the job',
-            lead: 'Say what you need, whether it is for a home or a business, and where. We quote each job after we have seen it.'
+            eyebrow: '',
+            heading: 'Which switch is it?',
+            lead: 'Put one up, then say what you want done or what has stopped working. We come and look, then price the circuits, the fittings and the testing in writing.'
           },
           call: {
             heading: 'Rather call?',
@@ -246,32 +246,20 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
               { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
             ]
           },
+          object: { frame: 'board', details: 'default' },
           form: {
-            eyebrow: '',
-            heading: 'Job details',
-            lead: 'A rough description is fine. We ask if we need more. Questions marked * need an answer.',
-            endpoint: '',
-            accessKey: '',
             submitLabel: 'Send request',
             fields: [
+              { label: 'Type of job', name: 'job', type: 'choice', required: true, options: ['Consumer unit or rewire', 'Lighting', 'Sockets or extra circuits', 'Garden lighting', 'Fault finding or repair', 'Office or shop wiring', 'Distribution board', 'Something else'] },
+              { label: 'What needs doing?', name: 'message', type: 'textarea', required: true, hint: 'Say what you want done, or what has stopped working and when.' },
+              { label: 'Is this for', name: 'sector', type: 'choice', required: true, options: ['A home', 'A business'] },
+              { label: 'Area', name: 'area', type: 'select', required: true, options: ['Fernhill', 'Ashgrove', 'Riverside', 'Marlow', 'Somewhere else'], hint: 'Somewhere else? Name the town in your notes.' },
               { label: 'Name', name: 'name', type: 'text', required: true },
               { label: 'Phone', name: 'phone', type: 'tel', required: true },
-              { label: 'Email (optional)', name: 'email', type: 'email', required: false },
-              { label: 'Is this for', name: 'sector', type: 'select', required: true, options: ['A home', 'A business'] },
-              { label: 'Type of job', name: 'job', type: 'select', required: true, options: ['Consumer unit or rewire', 'Lighting', 'Sockets or extra circuits', 'Garden lighting', 'Fault finding or repair', 'Office or shop wiring', 'Distribution board', 'Something else'] },
-              { label: 'Area', name: 'area', type: 'select', required: true, options: ['Fernhill', 'Ashgrove', 'Riverside', 'Marlow', 'Somewhere else'], hint: 'Somewhere else? Name the town in your notes.' },
-              { label: 'What needs doing?', name: 'message', type: 'textarea', required: true, hint: 'Say what you want done, or what has stopped working and when.' }
-            ]
-          },
-          next: {
-            heading: 'After you send it',
-            steps: [
-              { icon: 'inbox', title: 'We read your request', description: 'We see whether it is for a home or a business, and what the job is.' },
-              { icon: 'phone-call', title: 'We get in touch', description: 'We ask anything we need to know and arrange a time to look at the work.' },
-              { icon: 'clipboard-list', title: 'You get a written quote', description: 'We price the circuits, the fittings and the testing after a look at the job.' }
+              { label: 'Email (optional)', name: 'email', type: 'email', required: false }
             ]
           }
-        }, 'desk'),
+        }, 'object'),
         b.place(
           'faq.list',
           {

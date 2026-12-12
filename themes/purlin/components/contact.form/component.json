@@ -529,6 +529,18 @@
 				},
 				"sheet": {
 					"label": "Request sheet"
+				},
+				"ticket": {
+					"label": "Job card with a tear-off stub"
+				},
+				"board": {
+					"label": "Fuse board, a switch for each choice"
+				},
+				"valves": {
+					"label": "Pipe, a valve for each choice"
+				},
+				"drawing": {
+					"label": "Drawing of a house, a room for each choice"
 				}
 			}
 		}
