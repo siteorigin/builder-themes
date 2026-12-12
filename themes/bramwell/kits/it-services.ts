@@ -67,7 +67,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           primaryLabel: 'Discuss your needs',
           primaryLink: CONTACT,
           secondaryLabel: '',
-          image: sampleImage('cold-technician'),
+          image: sampleImage('patch-cables'),
           factsHeading: '',
           facts: [
             { label: 'Managed support', value: '', link: entry('en_managed') },
@@ -77,7 +77,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             { label: 'Technology planning', value: '', link: entry('en_planning') },
             { label: 'Example projects', value: '', link: collectionLink('projects') }
           ]
-        }, { variant: { panel: 'index', layout: 'picture-rail' }, overrides: { media: { base: { objectPosition: '50% 22%' }, desktop: { objectPosition: '50% 22%' } } } }),
+        }, { variant: { panel: 'index', layout: 'patch' }, overrides: { media: { base: { objectPosition: '100% 50%' } } } }),
         // How support runs, right under the index of what is supported.
         b.place(
           'content.steps',
@@ -155,11 +155,20 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'industries', title: 'Industries', route: '/industries/', description: 'The sectors {siteName} supports: professional services, healthcare practices, and light manufacturing and distribution.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Industries',
+        // The three sectors are the opening: a place each, and the thing in it that cannot stop.
+        b.place('hero.split', {
+          eyebrow: '',
           heading: 'Three kinds of business we know well',
-          lead: 'Each has its own pressures and its own things that cannot go wrong. We say which we have worked with so you can judge the fit for yourself.'
-        }, { variant: { tone: 'default', layout: 'statement' } }),
+          lead: 'Each has something that cannot stop. We start there, and say which we have worked with so you can judge the fit.',
+          primaryLabel: '',
+          secondaryLabel: '',
+          factsHeading: '',
+          facts: [
+            { label: 'Professional services', value: 'Offices with staff in, out and at home', image: sampleImage('open-office') },
+            { label: 'Healthcare practices', value: 'Surgeries, clinics and dental practices', image: sampleImage('clinic-desk') },
+            { label: 'Manufacturing and distribution', value: 'Workshops, warehouses and packing floors', image: sampleImage('packing-floor') }
+          ]
+        }, { variant: { tone: 'default', panel: 'portraits', layout: 'foot', size: 'compact' } }),
         b.place(
           'data.table',
           {
@@ -182,19 +191,6 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             }
           },
           { variant: { tone: 'default' } }
-        ),
-        b.place(
-          'media.gallery',
-          {
-            eyebrow: '',
-            heading: '',
-            lead: '',
-            images: [
-              { image: sampleImage('open-office'), caption: 'Professional services' },
-              { image: sampleImage('clinic-desk'), caption: 'Healthcare practices' },
-              { image: sampleImage('packing-floor'), caption: 'Light manufacturing and distribution' }
-            ]
-          }
         ),
         b.place(
           'cta.banner',

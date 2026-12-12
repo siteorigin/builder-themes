@@ -1057,5 +1057,104 @@
 				}
 			]
 		}
+	},
+	"cover-ledger": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Parts made to your drawings",
+			"lead": "We machine, fabricate and inspect parts for equipment builders.",
+			"primaryLabel": "Request a quotation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"image": {
+				"assetId": "@media:silver-impeller",
+				"alt": ""
+			},
+			"factsHeading": "",
+			"facts": [
+				{
+					"label": "Processes",
+					"value": "Milling, turning, welding"
+				},
+				{
+					"label": "Materials",
+					"value": "Aluminum, steels, plastics"
+				},
+				{
+					"label": "We quote from",
+					"value": "A PDF drawing"
+				}
+			]
+		},
+		"variant": {
+			"layout": "cover",
+			"panel": "ledger"
+		}
+	},
+	"patch-index": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Managed IT for businesses without an IT team",
+			"lead": "Devices, accounts, networks and backups.",
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"image": {
+				"assetId": "@media:patch-cables",
+				"alt": ""
+			},
+			"factsHeading": "",
+			"facts": [
+				{
+					"label": "Managed support",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"label": "Networks",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"label": "Cloud migration",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"label": "Backup and recovery",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"label": "Technology planning",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			]
+		},
+		"variant": {
+			"layout": "patch",
+			"panel": "index",
+			"tone": "muted"
+		}
 	}
 }

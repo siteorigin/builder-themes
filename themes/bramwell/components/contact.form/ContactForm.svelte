@@ -595,8 +595,6 @@
 				{#if provider === 'netlify'}<input type="hidden" name="form-name" value={netlifyName} />{/if}
 				{#if provider === 'web3forms'}<input type="hidden" name="access_key" value={key} />{/if}
 				{#if nativeRedirect}<input type="hidden" name="redirect" value={nativeRedirect} />{/if}
-				<!-- A form that cannot send yet says so before anyone fills it in, not after. -->
-				{#if noticeKind === 'setup' && notice}<p class={['so-form__status', 'so-form__status--setup', 'so-form__setup']}>{@render mark('setup')}<span class="so-form__setup-words">{notice}{#if directRoutes.length}<SoLink link={directRoutes[0].link} appearance="link" class="so-form__meanwhile-link">{directRoutes[0].value}</SoLink>{/if}</span></p>{/if}
 				{#each fields as field, i (field.id)}
 					<!-- A long form changes subject here: a heading across the form, one level under the form's own. -->
 					{#if has(field.group) && !isHidden(field)}<svelte:element this={subLevel} data-so-text={so_text?.('fields.group', field.id)} class={['so-form__group', i === firstShown && 'so-form__group--first']}>{field.group}</svelte:element>{/if}
@@ -688,6 +686,8 @@
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 				<div class="so-form__actions">
 					{@render send()}
+					<!-- A form that cannot send yet says so beside its button, small, with the way that does work. -->
+					{#if noticeKind === 'setup' && notice}<p class={['so-form__status', 'so-form__status--setup', 'so-form__setup']}>{@render mark('setup')}<span class="so-form__setup-words">{notice}{#if directRoutes.length}<SoLink link={directRoutes[0].link} appearance="link" class="so-form__meanwhile-link">{directRoutes[0].value}</SoLink>{/if}</span></p>{/if}
 					{#if has(whatNext) && ready}<p data-so-text={so_text?.('whatNext')} class={['so-form__next', so_o?.next]}>{whatNext}</p>{/if}
 				</div>
 			</form>
@@ -1426,9 +1426,7 @@
 	.so-form__status:where(:not(:empty)) {
 		margin-block-start: var(--so-space-md);
 	}
-	/* It spans the field grid, a line of its own above the first field. */
 	.so-form__status:where(.so-form__setup) {
-		grid-column: 1 / -1;
 		margin-block: 0;
 	}
 	.so-form__status:where(.so-form__status--setup, .so-form__status--sending) {
@@ -1437,14 +1435,10 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-form-muted);
 	}
-	/* Until the form is connected, the notice says so in the form's own ink on a hairline panel, so it reads as the
-	   state of the form rather than a footnote, with the ways to write or call just above it. */
+	/* Until the form is connected, a quiet line beside the button says so and gives the way to write that does work. */
 	.so-form__status:where(.so-form__setup) {
-		max-width: none;
-		padding: var(--so-space-sm) var(--so-space-md);
-		border-radius: var(--so-radius-md);
-		background: color-mix(in srgb, var(--so-form-ink) 7%, transparent);
-		color: var(--so-form-ink);
+		max-width: 46em;
+		color: var(--so-form-muted);
 	}
 	.so-form__status:where(.so-form__status--sent, .so-form__status--error):where(:not(:empty)) {
 		padding: var(--so-space-md);
@@ -1795,11 +1789,6 @@
 	.so-form__control:where(.so-form--layout-sheet .so-form__control:focus-visible) {
 		outline-offset: 6px;
 	}
-	.so-form__status:where(.so-form--layout-sheet .so-form__setup) {
-		padding: var(--so-space-md);
-		border: 0;
-		border-radius: 0;
-	}
 	:where(.so-form--layout-sheet .so-form__form) > :global(.so-form__privacy) {
 		padding: var(--so-space-md);
 	}
@@ -1863,14 +1852,12 @@
 			grid-template-rows: auto auto auto minmax(0, 1fr);
 		}
 	}
-	/* While the form is not connected, the way that does work is in the same notice, at reading size. */
 	.so-form__setup-words {
 		display: flex;
 		flex: 1 1 auto;
 		flex-wrap: wrap;
 		align-items: baseline;
-		justify-content: space-between;
-		gap: 0 var(--so-space-lg);
+		gap: 0 var(--so-space-sm);
 		min-width: 0;
 	}
 	:where(.so-form__setup-words) :global(.so-form__meanwhile-link) {
@@ -1878,7 +1865,7 @@
 		align-items: center;
 		min-height: 44px;
 		margin-block: calc((44px - 1lh) / -2);
-		font-size: var(--so-text-body-size);
+		color: var(--so-form-ink);
 		font-weight: var(--so-text-button-weight);
 		overflow-wrap: anywhere;
 	}

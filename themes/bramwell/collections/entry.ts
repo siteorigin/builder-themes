@@ -36,6 +36,15 @@ type Binding = Record<string, unknown>;
  */
 export const TAP_TARGET = 'display: inline-flex; align-items: center';
 
+/** The arrow of a row that is a link: an icon, so it turns round with the page on a right-to-left site (base.css). */
+const arrow = (b: B, id: string, size: string, styles: ResponsiveStyles = {}): string => {
+  const sized = (css = '') => `width: ${size}; height: ${size}; flex: none${css ? `; ${css}` : ''}`;
+  return b.icon(id, 'arrow-right', {
+    name: 'Arrow',
+    styles: { base: { customCss: sized(styles.base?.customCss as string | undefined) }, ...(styles.desktop ? { desktop: { customCss: sized(styles.desktop.customCss as string | undefined) } } : {}) }
+  });
+};
+
 /** The page's content column, centred at the theme's content width. */
 const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...extra });
 
@@ -46,8 +55,6 @@ const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', widt
  */
 const MEASURE = '46ch';
 const LEAD_MEASURE = '44ch';
-/** A text with room beside it, its facts being across the page: a little longer a line, at about 78 characters. */
-const WIDE_MEASURE = '54ch';
 
 /**
  * The theme's ruled rail, on the site's own grid: one column on phones and tablets; from desktop the rail takes four of
@@ -108,8 +115,8 @@ export interface EntryOptions {
   kind?: 'structured' | 'editorial';
   /** What kind of record this is, over the title: "Service", "Example engagement". */
   kicker: string;
-  /** The way back to the index. */
-  back: { label: string; collection: string };
+  /** The way back to the index; none where the layout does not know whose index it is. */
+  back?: { label: string; collection: string };
   /** Shown under the title in the header, before anything else: a closed role's notice. */
   headerAfter?: (b: B) => string[];
   /** The field the header's summary reads (default the excerpt), or false for none. */
@@ -136,6 +143,12 @@ export interface EntryOptions {
   };
   /** With the facts across the page: what stands beside the text, over the record's action. */
   ask?: { heading: string; text: string; /** Before the text on a phone: a role to apply for. */ first?: boolean };
+  /**
+   * How the text's own sections are set, in the Text section's forms: `hung` (headings beside the text), `sheet` (ruled
+   * rows), `columns` (two columns), `stages` (numbered), `chapters` (large headings). Left out, the text runs down one
+   * column. `wide` gives it the whole page, with what would stand beside it (`ask`) in a ruled row under it.
+   */
+  prose?: { as: 'hung' | 'sheet' | 'columns' | 'stages' | 'chapters'; wide?: boolean };
   /** Short facts stand two to a row on a phone. */
   shortFacts?: boolean;
   /** A lead picture at 3:2 above the text, when the entry has one. */
@@ -153,6 +166,8 @@ export interface EntryOptions {
 /** Quiet words on a strong ground: the ground's own ink, softened, so they hold on any of the theme's looks. */
 const QUIET = 'color: color-mix(in srgb, currentColor 82%, transparent)';
 /** A fact of the strip hangs from a rule of the ground's own ink. */
+/** Facts in a strip share the width. Four stand two and two on a tablet, so none is left on a row of its own. */
+const ACROSS = 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--so-space-lg) var(--so-grid-gutter)';
 const STRIP_FACT = 'border-width: 1px 0 0; border-style: solid; border-color: currentColor; padding-block-start: var(--so-space-sm)';
 /** The grounds a layout's own bands take, with their ink. */
 const INTRO_GROUND = { background: tok('color.intro'), color: tok('color.on-intro') };
@@ -187,7 +202,11 @@ function factRow(b: B, id: string, name: string, label: string | Binding, value:
       b.text(`${id}-value`, 'dd', value as never, {
         name,
         ...(date ? { datetime: value as never } : {}),
-        styles: { textStyle: tok(strip ? 'text.h3' : 'text.body'), marginInline: '0', customCss: 'font-variant-numeric: tabular-nums; white-space: pre-line; text-wrap: pretty' }
+        styles: {
+          base: { textStyle: tok(strip ? 'text.h3' : 'text.body'), marginInline: '0', customCss: 'font-variant-numeric: tabular-nums; white-space: pre-line; text-wrap: pretty' },
+          // Two to a row on a phone, a date still keeps to one line.
+          ...(strip ? { phone: { textStyle: tok('text.body'), fontWeight: '600' } } : {})
+        }
       })
     ]
   );
@@ -264,7 +283,7 @@ function strip(b: B, o: EntryOptions['rail'], ask = false, short = false): strin
     { name: 'At a glance', ariaLabel: o.heading, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter'), ...FIELD_GROUND } } },
     [
       b.el('strip-row', 'div', { name: 'Facts and actions', styles: { base: column({ gap: tok('space.lg') }) } }, [
-        b.el('facts-list', 'dl', { name: 'Facts', collapseEmpty: true, styles: { base: { marginBlock: '0', customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--so-space-lg) var(--so-grid-gutter)' }, ...(short ? { phone: { customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-md) var(--so-grid-gutter)' } } : {}) } }, rows),
+        b.el('facts-list', 'dl', { name: 'Facts', collapseEmpty: true, styles: { base: { marginBlock: '0', customCss: ACROSS }, ...(o.facts?.length === 4 ? { tablet: { customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-lg) var(--so-grid-gutter)' }, desktop: { customCss: ACROSS } } : {}), ...(short ? { phone: { customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-md) var(--so-grid-gutter)' } } : {}) } }, rows),
         ...(actions.length ? [b.el('rail-actions', 'div', { name: 'Actions', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, gap: tok('space.sm'), align: 'center' } } }, actions)] : [])
       ])
     ]
@@ -331,7 +350,7 @@ function header(b: B, o: EntryOptions): string {
   const poster = opening === 'field' && o.facts === 'across';
   const large = opening === 'statement' || opening === 'ledger' || opening === 'portrait' || poster;
   const summary = o.excerpt === false ? undefined : (o.excerpt ?? 'excerpt');
-  const back = b.link('back', collectionLink(o.back.collection), o.back.label, 'text', { name: 'Back to the index', icon: 'arrow-left', styles: { customCss: `${TAP_TARGET}; color: inherit` } });
+  const back = o.back ? [b.link('back', collectionLink(o.back.collection), o.back.label, 'text', { name: 'Back to the index', icon: 'arrow-left', styles: { customCss: `${TAP_TARGET}; color: inherit` } })] : [];
   // A person is named, not labelled.
   const kicker = opening === 'portrait' ? '' : b.text('kicker', 'p', o.kicker, {
     name: 'Kind of record',
@@ -352,7 +371,7 @@ function header(b: B, o: EntryOptions): string {
   if (opening === 'statement' || poster)
     return b.el('header', 'header', { name: 'Opening', styles: { ...pad, desktop: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl') } } }, [
       b.el('header-grid', 'div', { name: 'Title and summary', styles: RAIL_GRID('space.xl') }, [
-        b.el('header-name', 'div', { name: 'Kind and title', styles: cell({ layout: 'stack', gap: tok('space.sm'), align: 'start' }, { desktop: { columnSpan: '12' } }) }, [back, kicker, title]),
+        b.el('header-name', 'div', { name: 'Kind and title', styles: cell({ layout: 'stack', gap: tok('space.sm'), align: 'start' }, { desktop: { columnSpan: '12' } }) }, [...back, kicker, title]),
         b.el('header-title', 'div', { name: 'Summary', collapseEmpty: true, styles: cell({ layout: 'stack', gap: tok('space.md'), align: 'start' }, { desktop: { columnSpan: '8', columnStart: '5' } }) }, [...lead, ...after])
       ])
     ]);
@@ -362,7 +381,7 @@ function header(b: B, o: EntryOptions): string {
     return b.el('header', 'header', { name: 'Opening', styles: { base: { color: tok('color.text'), customCss: 'overflow-x: clip' } } }, [
       b.el('header-grid', 'div', { name: 'Words and facts', styles: { base: { layout: 'stack' }, desktop: { customCss: 'display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: min(30rem, calc(100vh - 12rem))' } } }, [
         b.el('header-title', 'div', { name: 'Title and summary', styles: { base: { layout: 'stack', gap: tok('space.xl'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter'), justify: 'between' }, desktop: { paddingBlock: tok('space.2xl'), customCss: `padding-inline: ${BLEED} var(--so-space-2xl)` } } }, [
-          b.el('header-start', 'div', { name: 'Way back', styles: { base: { layout: 'stack', align: 'start' } } }, [back]),
+          b.el('header-start', 'div', { name: 'Way back', styles: { base: { layout: 'stack', align: 'start' } } }, back),
           b.el('header-words', 'div', { name: 'Kind, title and summary', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [kicker, title, ...lead, ...after])
         ]),
         b.el('header-facts', 'aside', { name: 'At a glance', ariaLabel: o.rail.heading, collapseEmpty: true, styles: { base: { layout: 'stack', justify: 'between', gap: tok('space.xl'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter'), ...FIELD_GROUND }, desktop: { paddingBlock: tok('space.2xl'), customCss: `padding-inline: var(--so-space-xl) ${BLEED}` } } }, openFacts(b, o.rail, 'stack'))
@@ -373,7 +392,7 @@ function header(b: B, o: EntryOptions): string {
   if (opening === 'ledger')
     return b.el('header', 'header', { name: 'Opening', styles: { ...pad, desktop: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl') } } }, [
       b.el('header-grid', 'div', { name: 'Title and facts', styles: { base: column({ gap: tok('space.xl') }) } }, [
-        b.el('header-title', 'div', { name: 'Title and summary', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start' } } }, [back, kicker, title, ...lead, ...after]),
+        b.el('header-title', 'div', { name: 'Title and summary', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start' } } }, [...back, kicker, title, ...lead, ...after]),
         b.el('header-facts', 'aside', { name: 'At a glance', ariaLabel: o.rail.heading, collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg') } } }, openFacts(b, o.rail, 'rows'))
       ])
     ]);
@@ -382,7 +401,7 @@ function header(b: B, o: EntryOptions): string {
   if (opening === 'masthead')
     return b.el('header', 'header', { name: 'Opening', styles: { ...pad, desktop: { paddingBlock: tok('space.xl') } } }, [
       b.el('header-grid', 'div', { name: 'Title and summary', styles: { ...RAIL_GRID('space.md'), desktop: { ...RAIL_GRID('space.md').desktop, align: 'end' } } }, [
-        b.el('header-title', 'div', { name: 'Kind and title', styles: cell({ layout: 'stack', gap: tok('space.sm'), align: 'start' }, { desktop: { columnSpan: '7' } }) }, [back, kicker, title]),
+        b.el('header-title', 'div', { name: 'Kind and title', styles: cell({ layout: 'stack', gap: tok('space.sm'), align: 'start' }, { desktop: { columnSpan: '7' } }) }, [...back, kicker, title]),
         b.el('header-words', 'div', { name: 'Summary', collapseEmpty: true, styles: cell({ layout: 'stack', gap: tok('space.md'), align: 'start' }, { desktop: { columnSpan: '5' } }) }, [...lead, ...after])
       ])
     ]);
@@ -395,10 +414,10 @@ function header(b: B, o: EntryOptions): string {
       b.el('header-grid', 'div', { name: 'Portrait and words', styles: { base: column({ layout: 'stack', gap: tok('space.lg') }), tablet: { customCss: 'display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 0' }, desktop: { customCss: 'display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 0' } } }, [
         // With no portrait the way back keeps the portrait's columns, so the name still starts on the biography's line.
         b.el('header-rail', 'div', { name: 'Way back, without a portrait', unless: { $entry: 'featuredImage' } as never, styles: { base: { layout: 'stack', align: 'start' }, tablet: { customCss: 'width: 17rem; margin-inline-end: var(--so-grid-gutter); grid-column: 1; grid-row: 1 / span 2' }, desktop: { customCss: `width: ${FIVE}; margin-inline-end: var(--so-grid-gutter); grid-column: 1; grid-row: 1 / span 2` } } }, [
-          b.link('back-rail', collectionLink(o.back.collection), o.back.label, 'text', { name: 'Back to the index', icon: 'arrow-left', styles: { customCss: `${TAP_TARGET}; color: inherit` } })
+          ...(o.back ? [b.link('back-rail', collectionLink(o.back.collection), o.back.label, 'text', { name: 'Back to the index', icon: 'arrow-left', styles: { customCss: `${TAP_TARGET}; color: inherit` } })] : [])
         ]),
         b.el('header-title', 'div', { name: 'Name and role', styles: cell({ layout: 'stack', gap: tok('space.xs'), align: 'start' }, {}, { tablet: { customCss: 'grid-column: 2; grid-row: 1' }, desktop: { customCss: 'grid-column: 2; grid-row: 1' } }) }, [
-          b.el('header-back', 'div', { name: 'Way back', when: { $entry: 'featuredImage' } as never, styles: { base: { layout: 'stack', align: 'start' } } }, [back]),
+          b.el('header-back', 'div', { name: 'Way back', when: { $entry: 'featuredImage' } as never, styles: { base: { layout: 'stack', align: 'start' } } }, back),
           title,
           ...(role ? [b.text('role', 'p', { $entry: role.field }, { name: role.label, when: { $entry: role.field }, styles: { textStyle: tok('text.h3') } })] : [])
         ]),
@@ -417,7 +436,7 @@ function header(b: B, o: EntryOptions): string {
     return b.el('header', 'header', { name: 'Opening', styles: { base: { ...INTRO_GROUND, customCss: 'overflow-x: clip' } } }, [
       b.el('header-grid', 'div', { name: 'Words and picture', styles: { base: column({ layout: 'stack' }), desktop: { customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr))' } } }, [
         b.el('header-title', 'div', { name: 'Title and summary', styles: { base: { layout: 'stack', gap: tok('space.xl'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingInline: '0', paddingBlock: tok('space.2xl'), justify: 'between', customCss: `padding-inline: max(0px, calc(${BLEED} - (100vw - 100%) / 2)) var(--so-space-xl)` } } }, [
-          b.el('header-start', 'div', { name: 'Way back', styles: { base: { layout: 'stack', align: 'start' } } }, [back]),
+          b.el('header-start', 'div', { name: 'Way back', styles: { base: { layout: 'stack', align: 'start' } } }, back),
           b.el('header-words', 'div', { name: 'Kind, title and summary', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [kicker, title, ...lead, ...after])
         ]),
         b.image('opening-picture', { $entry: 'featuredImage' }, {
@@ -428,7 +447,7 @@ function header(b: B, o: EntryOptions): string {
       ])
     ]);
 
-  const start = b.el('header-start', 'div', { name: 'Way back', styles: cell({ layout: 'stack', align: 'start' }, RAIL_SPAN) }, [back]);
+  const start = b.el('header-start', 'div', { name: 'Way back', styles: cell({ layout: 'stack', align: 'start' }, RAIL_SPAN) }, back);
   const words = b.el('header-title', 'div', { name: 'Title and summary', styles: cell({ layout: 'stack', gap: tok('space.md'), align: 'start' }, TEXT_SPAN) }, [
     // The kind sits tight over the title it names.
     b.el('header-name', 'div', { name: 'Kind and title', styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [kicker, title]),
@@ -448,17 +467,44 @@ function text(b: B, o: EntryOptions): string {
         : undefined;
   // The note keeps to the text's measure, so its small print never runs wider than the account it qualifies.
   const note = own ? b.el('note-measure', 'div', { name: 'Note', collapseEmpty: true, styles: { base: { layout: 'stack', maxWidth: MEASURE } } }, [own]) : undefined;
+  const after = o.opening === 'ledger' || o.opening === 'portrait';
   // With the facts across the page and nothing beside it, the text keeps its line, the wide column's.
-  return b.el('text', 'div', { name: 'Text', collapseEmpty: true, styles: cell({ layout: 'stack', gap: tok('space.xl'), minWidth: '0', maxWidth: tok('container.reading') }, o.relatedAs === 'beside' ? { desktop: { columnSpan: '7' } } : TEXT_SPAN, (o.facts === 'across' && !o.ask) || o.opening === 'ledger' || o.opening === 'portrait' ? { desktop: { columnStart: o.opening === 'portrait' ? '6' : '5', ...(o.opening === 'portrait' ? { columnSpan: '7' } : {}) } } : {}) }, [
-    ...(o.picture && o.opening !== 'picture' ? [b.image('picture', { $entry: 'featuredImage' }, { name: 'Lead picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', ...(o.opening === 'masthead' ? {} : { maxWidth: MEASURE }), aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.md') } })] : []),
+  const span: ResponsiveStyles = o.prose?.wide
+    ? { desktop: { columnSpan: '12' } }
+    : o.relatedAs === 'beside'
+      ? { desktop: { columnSpan: '7' } }
+      : (o.facts === 'across' && !o.ask) || after
+        ? { desktop: { columnStart: o.opening === 'portrait' ? '6' : '5', columnSpan: o.opening === 'portrait' ? '7' : '8' } }
+        : TEXT_SPAN;
+  return b.el('text', 'div', { name: 'Text', collapseEmpty: true, styles: cell({ layout: 'stack', gap: tok('space.xl'), minWidth: '0', ...(o.prose ? {} : { maxWidth: tok('container.reading') }) }, span) }, [
+    ...(o.picture && o.opening !== 'picture' ? [b.image('picture', { $entry: 'featuredImage' }, { name: 'Lead picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', ...(o.opening === 'masthead' || o.prose ? {} : { maxWidth: MEASURE }), aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.md') } })] : []),
     ...(o.summary ? [b.text('summary', 'p', { $entry: o.summary }, { name: 'Summary', when: { $entry: o.summary }, styles: { textStyle: tok('text.lead'), maxWidth: MEASURE } })] : []),
-    b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' }, styles: { maxWidth: o.ask || o.relatedAs === 'beside' || o.facts === 'across' || o.opening === 'ledger' || o.opening === 'record' ? WIDE_MEASURE : MEASURE } }),
+    o.prose ? prose(b, o.prose.as) : b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' }, styles: { maxWidth: MEASURE } }),
     ...(note ? [note] : [])
   ]);
 }
 
+/** The entry's text in one of the Text section's forms: the same single piece of writing, its sections laid out. */
+function prose(b: B, as: NonNullable<EntryOptions['prose']>['as']): string {
+  const id = b.place(
+    'content.text',
+    { eyebrow: '', heading: '', body: { $entry: 'body' } },
+    { id: 'body', name: 'Text', variant: { layout: 'stacked', sections: as }, overrides: { root: { base: { paddingBlock: '0', paddingInline: '0' } } } }
+  );
+  Object.assign(b.nodes[id], { when: { $entry: 'body' } });
+  return id;
+}
+
 /** Beside a text whose facts run across the page: the question it leaves open and the record's action, in reach as the text scrolls. */
 function askBeside(b: B, o: EntryOptions): string {
+  if (o.prose?.wide)
+    return b.el('ask', 'aside', { name: 'After the text', ariaLabel: o.ask!.heading, styles: { base: { layout: 'stack', gap: tok('space.md'), align: 'start', paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.strong') }, desktop: { layout: 'grid', gridTemplate: 'site', columnSpan: '12', columnGap: tok('grid.gutter') } } }, [
+      b.text('ask-heading', 'h2', o.ask!.heading, { name: 'Heading', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '4' } } }),
+      b.el('ask-words', 'div', { name: 'Text and action', styles: { base: { layout: 'stack', gap: tok('space.md'), align: 'start' }, desktop: { columnSpan: '8' } } }, [
+        b.text('ask-text', 'p', o.ask!.text, { name: 'Text', styles: { textStyle: tok('text.lead'), maxWidth: '30em', customCss: 'text-wrap: pretty' } }),
+        ...(o.rail.actions ? o.rail.actions(b) : [])
+      ])
+    ]);
   return b.el(
     'ask',
     'aside',
@@ -476,7 +522,7 @@ function relatedBeside(b: B, r: EntryRelated): string {
   const item = (field: string) => ({ $item: field });
   const row = b.el('also-row', 'div', { name: 'Entry', link: item(r.fields.link), styles: { base: { layout: 'row', width: 'fill', justify: 'between', align: 'baseline', gap: tok('space.md'), paddingBlock: tok('space.md'), borderBlockEnd: tok('border.default'), color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { color: tok('color.brand') } } }, [
     b.text('also-title', 'span', item(r.fields.title), { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'flex: 1 1 auto' } }),
-    b.text('also-arrow', 'span', '→', { name: 'Arrow', styles: { textStyle: tok('text.h3') } })
+    arrow(b, 'also-arrow', '1.375rem')
   ]);
   (b.nodes as Record<string, unknown>)['also-each'] = {
     id: 'also-each',
@@ -545,12 +591,13 @@ export function entryLayout(o: EntryOptions): CollectionLayout {
       'div',
       {
         name: 'Rail and text',
+        collapseEmpty: true,
         styles: {
           base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') },
           desktop: { paddingBlock: tok(held ? 'space.2xl' : 'space.3xl') }
         }
       },
-      [b.el('main-grid', 'div', { name: 'Rail and text grid', styles: RAIL_GRID('space.xl') }, columns)]
+      [b.el('main-grid', 'div', { name: 'Rail and text grid', collapseEmpty: true, styles: RAIL_GRID('space.xl') }, columns)]
     );
     return [
       b.el('record', 'article', { name: o.name }, [header(b, o), ...(o.compare ? [compare(b, o.compare)] : []), ...(across ? [rail(b, o.rail, 'across', Boolean(o.ask), o.shortFacts)] : []), main]),
@@ -611,7 +658,7 @@ export interface ArchiveOptions {
   query?: { where?: Array<{ field: string; op: string; value: unknown }>; direction?: 'asc' | 'desc'; empty: string };
   /** Small print under the list. */
   footnote?: string;
-  /** Where the entry goes, said at rest where there is no hover to show it: "See the service →". */
+  /** Where the entry goes, said at rest where there is no hover to show it: "See the service". */
   cue: string;
   close: EntryClose;
 }
@@ -625,7 +672,7 @@ function archiveLead(b: B, lead: string | undefined): string[] {
   return [
     b.el('lead-band', 'section', { name: 'Introduction', styles: { base: { ...INTRO_GROUND, paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter'), customCss: 'margin-block-start: calc(-1 * var(--so-space-lg))' }, desktop: { paddingBlockEnd: tok('space.2xl') } } }, [
       b.el('lead-grid', 'div', { name: 'Introduction column', styles: RAIL_GRID('space.md') }, [
-        b.text('lead', 'p', lead, { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '38em', customCss: `text-wrap: pretty; ${QUIET}` }, desktop: { columnSpan: '8', columnStart: '5' } } })
+        b.text('lead', 'p', lead, { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '30em', customCss: `text-wrap: pretty; ${QUIET}` }, desktop: { columnSpan: '8', columnStart: '5' } } })
       ])
     ])
   ];
@@ -646,7 +693,7 @@ export function archiveLayout(o: ArchiveOptions): CollectionLayout {
     ];
     const meta = small.length ? [b.el('row-meta', 'p', { name: 'Small print', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.sm'), textStyle: tok('text.small') } } }, small)] : [];
     const field = o.summary === false ? undefined : (o.summary ?? 'excerpt');
-    const summary = field ? [b.text('row-excerpt', 'p', { $item: field }, { name: 'Summary', when: { $item: field }, styles: { textStyle: tok(form === 'spreads' || form === 'chapters' || form === 'register' ? 'text.lead' : 'text.body'), ...quiet } })] : [];
+    const summary = field ? [b.text('row-excerpt', 'p', { $item: field }, { name: 'Summary', when: { $item: field }, styles: { textStyle: tok(form === 'spreads' || form === 'chapters' || form === 'register' ? 'text.lead' : 'text.body'), maxWidth: '30em', ...quiet } })] : [];
     const fact = (f: { label: string; field: string }, i: number, ruled: boolean) =>
       b.el(`fact-${i}`, 'div', { name: f.label, when: { $item: f.field }, styles: { base: { layout: 'stack', gap: '0', textStyle: tok('text.small'), ...(ruled ? { customCss: 'border-width: 1px 0 0; border-style: solid; border-color: color-mix(in srgb, currentColor 26%, transparent); padding-block: var(--so-space-sm)' } : {}) } } }, [
         b.text(`fact-${i}-label`, 'dt', f.label, { name: `${f.label} label`, styles: quiet }),
@@ -657,7 +704,11 @@ export function archiveLayout(o: ArchiveOptions): CollectionLayout {
         ? [b.el('facts', 'dl', { name: 'Facts', collapseEmpty: true, ...(o.facts.length === 1 ? { when: { $item: o.facts[0].field } } : {}), styles: { base: { layout: 'stack', marginBlock: '0', ...(ruled ? {} : { gap: tok('space.xs') }) } } }, o.facts.map((f, i) => fact(f, i, ruled)))]
         : [];
     // A table's rows carry an arrow of their own, so only the other forms spell out where the row goes.
-    const cue = () => b.text('row-cue', 'span', o.cue, { name: 'Cue', styles: { textStyle: tok('text.small'), fontWeight: '600', ...(strong ? {} : { color: tok('color.brand') }) } });
+    const cue = () =>
+      b.el('row-cue', 'div', { name: 'Way on', styles: { base: { layout: 'row', align: 'center', gap: tok('space.xs'), textStyle: tok('text.small'), ...(strong ? {} : { color: tok('color.brand') }) } } }, [
+        b.text('row-cue-words', 'span', o.cue, { name: 'Cue', styles: { fontWeight: '600' } }),
+        arrow(b, 'row-cue-arrow', '1.1em')
+      ]);
     const stack = (id: string, name: string, kids: string[], gap = 'space.xs', extra: Record<string, unknown> = {}, span: ResponsiveStyles = {}) =>
       b.el(id, 'div', { name, collapseEmpty: true, styles: cell({ layout: 'stack', gap: tok(gap), minWidth: '0', ...extra }, span) }, kids);
     const picture = (ratio: string, span: ResponsiveStyles = {}) =>
@@ -724,7 +775,7 @@ export function archiveLayout(o: ArchiveOptions): CollectionLayout {
         // The small picture stands inside the title's own cell, so a list without pictures starts at the table's edge.
         const words = stack('row-head', 'Title', [title, ...meta, ...summary], 'space.2xs');
         const named = thumbnail.length ? b.el('row-name', 'div', { name: 'Picture and title', styles: { base: { minWidth: '0', customCss: 'display: contents' }, desktop: { layout: 'row', gap: tok('space.md'), align: 'start', customCss: 'display: flex; grid-column: 1' } } }, [...thumbnail, words]) : words;
-        row = item([named, b.text('row-arrow', 'span', '→', { name: 'Arrow', styles: { base: { textStyle: tok('text.h3'), customCss: 'grid-column: 2; align-self: start' }, desktop: { customCss: 'grid-column: -2; order: 1; align-self: start' } } }), ...cells], {
+        row = item([named, arrow(b, 'row-arrow', '1.375rem', { base: { customCss: 'grid-column: 2; align-self: start' }, desktop: { customCss: 'grid-column: -2; order: 1; align-self: start' } }), ...cells], {
           base: { paddingBlock: tok('space.lg'), borderBlockEnd: tok('border.default'), customCss: 'display: grid; grid-template-columns: minmax(0, 1fr) 1.5rem; column-gap: var(--so-space-md); row-gap: var(--so-space-2xs)' },
           desktop: { customCss: `display: grid; ${columns}; column-gap: var(--so-grid-gutter); align-items: ${o.pictured ? 'start' : 'baseline'}` }
         });
@@ -743,7 +794,7 @@ export function archiveLayout(o: ArchiveOptions): CollectionLayout {
         const rule = b.el('row-rule', 'div', { name: 'Line, without a picture', unless: { $item: 'cardImage' } as never, styles: { base: { borderBlockStart: tok('border.default'), width: 'fill', customCss: 'flex: 0 0 100%' } } }, []);
         const kind = b.el('row-rail', 'div', { name: 'Kind, without a picture', unless: { $item: 'cardImage' } as never, styles: { base: { layout: 'stack', textStyle: tok('text.small') }, desktop: { customCss: 'flex: 0 0 calc((100% + var(--so-grid-gutter)) / 3 - var(--so-grid-gutter)); align-self: start' } } }, o.tag ? [b.text('row-kind', 'span', { $item: o.tag }, { name: 'Kind', when: { $item: o.tag }, styles: { fontWeight: '600' } })] : []);
         const kicker = meta.length ? [b.el('row-kicker', 'div', { name: 'Small print, over a picture\'s words', when: { $item: 'cardImage' } as never, styles: { base: { layout: 'stack' } } }, meta)] : [];
-        for (const id of ['row-excerpt']) if (b.nodes[id]) ((b.nodes[id] as unknown as { styles: ResponsiveStyles }).styles.base ??= {}).maxWidth = '36em';
+        for (const id of ['row-excerpt']) if (b.nodes[id]) ((b.nodes[id] as unknown as { styles: ResponsiveStyles }).styles.base ??= {}).maxWidth = '30em';
         row = item([rule, picture('3/2', { desktop: { customCss: 'object-position: 50% 25%; flex: 7 1 0; min-width: 0' } }), kind, stack('row-words', 'Words', [...kicker, title, ...summary, ...facts(), cue()], 'space.sm', {}, { desktop: { customCss: 'flex: 5 1 0' } })], {
           base: { layout: 'stack', gap: tok('space.md') },
           desktop: { layout: 'row', wrap: true, gap: tok('grid.gutter'), align: 'end' }
@@ -773,7 +824,7 @@ export function archiveLayout(o: ArchiveOptions): CollectionLayout {
       default:
         // With the lead in the page's rail, the rows have the wide column to themselves: the title over its words.
         if (o.leadAs === 'rail') {
-          row = item([stack('row-head', 'Title and words', [...meta, title, ...summary], 'space.xs', { customCss: 'grid-column: 1' }), b.text('row-arrow', 'span', '→', { name: 'Arrow', styles: { textStyle: tok('text.h2'), customCss: 'grid-column: 2; grid-row: 1; line-height: 1' } }), ...(o.facts?.length ? [b.el('row-facts', 'div', { name: 'Facts', styles: { base: { customCss: 'grid-column: 1 / -1' } } }, facts())] : [])], {
+          row = item([stack('row-head', 'Title and words', [...meta, title, ...summary], 'space.xs', { customCss: 'grid-column: 1' }), arrow(b, 'row-arrow', '1.75rem', { base: { customCss: 'grid-column: 2; grid-row: 1' } }), ...(o.facts?.length ? [b.el('row-facts', 'div', { name: 'Facts', styles: { base: { customCss: 'grid-column: 1 / -1' } } }, facts())] : [])], {
             base: { paddingBlock: tok('space.lg'), borderBlockEnd: tok('border.default'), customCss: 'display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--so-space-lg); row-gap: var(--so-space-md); align-items: start' },
             desktop: { paddingBlock: tok('space.xl') }
           });
@@ -808,8 +859,7 @@ export function archiveLayout(o: ArchiveOptions): CollectionLayout {
           ? [
               b.el('index-grid', 'div', { name: 'Lead and entries', styles: RAIL_GRID('space.xl') }, [
                 b.el('index-rail', 'div', { name: 'Lead', styles: cell({ layout: 'stack', gap: tok('space.lg'), align: 'start' }, RAIL_SPAN, { desktop: { position: 'sticky', top: '7rem' } }) }, [
-                  ...(o.lead ? [b.text('lead', 'p', o.lead, { name: 'Lead', styles: { textStyle: tok('text.lead'), maxWidth: '24em', customCss: 'text-wrap: pretty' } })] : []),
-                  b.link('lead-action', o.close.primaryLink, o.close.primaryLabel, 'primary', { name: 'Enquiry' })
+                  ...(o.lead ? [b.text('lead', 'p', o.lead, { name: 'Lead', styles: { textStyle: tok('text.lead'), maxWidth: '24em', customCss: 'text-wrap: pretty' } })] : [])
                 ]),
                 b.el('index-list', 'div', { name: 'Entries column', styles: cell({ layout: 'stack', gap: tok('space.lg'), minWidth: '0' }, TEXT_SPAN) }, [...before, rows, ...foot])
               ])

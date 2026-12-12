@@ -320,7 +320,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             primaryLink: pageLink('quote'),
             secondaryLabel: 'See our capabilities',
             secondaryLink: collectionLink('capabilities'),
-            image: sampleImage('turned-parts'),
+            image: sampleImage('silver-impeller'),
             factsHeading: '',
             // Facts the owner can edit: what the shop runs, what it runs it in, and what a quotation starts from.
             facts: [
@@ -328,7 +328,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               { label: 'Materials', value: 'Aluminum, steels, engineering plastics' },
               { label: 'We quote from', value: 'A PDF drawing and the quantity' }
             ]
-          }, { variant: { panel: 'ledger', layout: 'column' }, overrides: { media: { base: { objectPosition: '100% 60%' } } } }),
+          }, { variant: { panel: 'ledger', layout: 'cover' }, overrides: { media: { base: { objectPosition: '100% 50%' } } } }),
           // The job on its way through the building, each stage with its picture: no other kit shows its process this way.
           b.place('content.steps-media', {
             eyebrow: 'How a job moves',
@@ -751,7 +751,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           { label: 'Projects', link: collectionLink('projects'), column: '1' },
           { label: 'Resources', link: collectionLink('resources'), column: '2' },
           { label: 'About', link: pageLink('about'), column: '2' },
-          { label: 'Request a quotation', link: pageLink('quote'), column: '2' }
+          { label: 'Quotations', link: pageLink('quote'), column: '2' }
         ],
         contactHeading: 'Quotations',
         contact: [

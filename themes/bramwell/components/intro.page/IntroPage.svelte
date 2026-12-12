@@ -225,7 +225,7 @@
 		text-wrap: balance;
 	}
 	.intro__lead {
-		max-width: 34em;
+		max-width: 30em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);

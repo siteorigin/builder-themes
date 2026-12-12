@@ -225,7 +225,7 @@
 	}
 	.steps__text {
 		grid-column: 2;
-		max-width: 34em;
+		max-width: 30em;
 		margin-block-start: var(--so-space-xs);
 		color: var(--steps-quiet);
 		font-family: var(--so-text-body-family);
@@ -509,7 +509,7 @@
 		}
 		:where(.steps--layout-stages) .steps__text {
 			grid-row: 2;
-			max-width: 34em;
+			max-width: 30em;
 		}
 		:where(.steps--layout-stages) .steps__meta {
 			grid-row: 1 / span 2;

@@ -246,7 +246,7 @@
 	}
 	/* What a row says is what a reader decides on, so it reads near the ink, not in the quiet colour of tags and dates. */
 	.features__text {
-		max-width: 34em;
+		max-width: 30em;
 		color: color-mix(in srgb, currentColor 86%, transparent);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);

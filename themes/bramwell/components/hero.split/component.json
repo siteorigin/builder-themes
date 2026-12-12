@@ -659,6 +659,12 @@
 				},
 				"doors": {
 					"label": "Doors fill the opening"
+				},
+				"cover": {
+					"label": "Picture behind the words"
+				},
+				"patch": {
+					"label": "Picture into the facts"
 				}
 			}
 		},

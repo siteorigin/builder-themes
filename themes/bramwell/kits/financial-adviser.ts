@@ -388,7 +388,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             slug: 'family-change-planning',
             draft: false,
             publishedAt: '2026-06-02',
-            excerpt: 'Making sense of the money side of a marriage, separation, new child, inheritance or bereavement, at a pace you can manage.',
+            excerpt: 'Working out which financial decisions need attention now and which can wait, at a pace you can manage.',
             values: {
               suitedTo: 'Families dealing with a change: a marriage, a separation, a new child, an inheritance or a bereavement',
               covers: 'Working out what the change means for income and commitments, protecting the people who depend on you, setting priorities',

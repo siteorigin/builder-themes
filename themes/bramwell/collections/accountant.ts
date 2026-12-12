@@ -34,7 +34,7 @@ export const ACCOUNTANT_SERVICE_ARCHIVE = archiveLayout({
   lead: 'Take one service or several. Each is agreed in writing before work starts.',
   form: 'register',
   tag: 'field.rhythm',
-  cue: 'See the service →',
+  cue: 'See the service',
   close: {
     heading: 'Not sure which you need?',
     lead: 'Many clients start with one service and add others later. Tell us where you are now and we will suggest a sensible place to begin.',

@@ -3,6 +3,10 @@
 	 * The strong move: the long-form rail. The heading group sits in a start rail and the text hangs from one strong
 	 * rule in the wide column, held to a reading measure, its first paragraph set as a lead, with a rhythm that gives
 	 * subheadings, lists, quotes and links room. Stacked below desktop, the same rule under the heading.
+	 *
+	 * `sections` sets how the text's own sections (each heading 2 and what follows it) are laid out, by the room the text
+	 * has rather than the window's: one after another, or with the headings beside the text, as ruled rows, in two
+	 * columns, as numbered stages, or each opening on a large heading. The text stays one piece of writing in all of them.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
@@ -14,6 +18,7 @@
 		body = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_sections = 'flow',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -24,7 +29,7 @@
 </script>
 
 <section
-	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, so_o?.root, className]}
+	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, `text--sections-${variant_sections}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['text__inner', so_o?.container]}>
@@ -120,7 +125,7 @@
 		border-block-start: 1px solid currentColor;
 	}
 	:where(.text__content) :global(.text__body) {
-		max-width: 38em;
+		max-width: 30em;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -183,5 +188,173 @@
 		.text__heading {
 			max-width: none;
 		}
+	}
+
+	/* ---- How the text's sections are set. Each is one column in a narrow space, and its own form where there is room. ---- */
+	.text__content:where(.text:not(.text--sections-flow) .text__content) {
+		container-type: inline-size;
+	}
+	/* With no heading of its own the text has the whole width, and needs no rule over it. */
+	.text__inner:where(.text:not(.text--sections-flow) .text__inner:not(:has(> .text__intro))) {
+		display: block;
+		max-width: var(--so-container-content);
+	}
+	.text__content:where(.text:not(.text--sections-flow) .text__content:only-child) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.text:not(.text--sections-flow)) :global(.text__body) {
+		max-width: none;
+	}
+	:where(.text:not(.text--sections-flow)) :global(.text__body > *) {
+		max-width: 30em;
+	}
+	:where(.text:not(.text--sections-flow)) :global(.text__body > h2) {
+		margin-top: var(--so-space-2xl);
+		max-width: 22em;
+		text-wrap: balance;
+	}
+	:where(.text:not(.text--sections-flow)) :global(.text__body > h2:where(:first-child)) {
+		margin-top: 0;
+	}
+	/* The opening paragraph of a text in sections is its standfirst. */
+	:where(.text--sections-hung, .text--sections-chapters) :global(.text__body > p:where(:first-child:has(~ h2))) {
+		max-width: 30em;
+		font-size: var(--so-text-h3-size);
+		line-height: 1.36;
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: pretty;
+	}
+
+	/* Ruled rows and columns: a line over every section. */
+	:where(.text--sections-sheet, .text--sections-columns) :global(.text__body > h2) {
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid currentColor;
+		max-width: none;
+	}
+	:where(.text--sections-sheet, .text--sections-columns) :global(.text__body > h2 + *) {
+		margin-top: var(--so-space-xs);
+	}
+
+	/* Numbered stages: the number stands in a margin of its own, over a line that runs the length of its stage. */
+	:where(.text--sections-stages) :global(.text__body) {
+		--text-margin: clamp(2.75rem, 12cqi, 6rem);
+		counter-reset: stage;
+	}
+	:where(.text--sections-stages) :global(.text__body > :where(h2, h2 ~ *)) {
+		margin-inline-start: var(--text-margin);
+	}
+	:where(.text--sections-stages) :global(.text__body > h2) {
+		position: relative;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	:where(.text--sections-stages) :global(.text__body > h2::before) {
+		counter-increment: stage;
+		content: counter(stage);
+		position: absolute;
+		inset-inline-start: calc(-1 * var(--text-margin));
+		color: var(--so-color-brand);
+		font-variant-numeric: tabular-nums;
+	}
+	:where(.text--sections-stages.text--tone-inverse) :global(.text__body > h2::before) {
+		color: inherit;
+	}
+
+	/* Large headings: each section opens under a rule, on a heading the size of a page section's. */
+	:where(.text--sections-chapters) :global(.text__body > h2) {
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid currentColor;
+		max-width: none;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+
+	@container (min-width: 36rem) {
+		/* Headings in the first third, the text in the rest, on the site grid's own columns. A heading may stand over two rows, so one that wraps never
+		   pushes the second paragraph down. */
+		:where(.text--sections-hung, .text--sections-sheet) :global(.text__body) {
+			display: grid;
+			grid-template-columns: calc((100% + var(--so-grid-gutter)) / 3) minmax(0, 1fr);
+			align-items: start;
+		}
+		:where(.text--sections-hung, .text--sections-sheet) :global(.text__body > *) {
+			grid-column: 1 / -1;
+		}
+		:where(.text--sections-hung, .text--sections-sheet) :global(.text__body > h2) {
+			grid-column: 1;
+			grid-row: span 2;
+			margin-top: var(--so-space-2xl);
+			padding-inline-end: var(--so-grid-gutter);
+		}
+		:where(.text--sections-hung, .text--sections-sheet) :global(.text__body > :where(h2 ~ :not(h2))) {
+			grid-column: 2;
+		}
+		/* What a heading introduces starts on the heading's own line. */
+		:where(.text--sections-hung, .text--sections-sheet) :global(.text__body > h2 + *) {
+			margin-top: calc(var(--so-space-2xl) + 0.1em);
+		}
+		:where(.text--sections-hung, .text--sections-sheet) :global(.text__body > h2:where(:first-child)),
+		:where(.text--sections-hung, .text--sections-sheet) :global(.text__body > h2:where(:first-child) + *) {
+			margin-top: 0;
+		}
+		:where(.text--sections-sheet) :global(.text__body > h2),
+		:where(.text--sections-sheet) :global(.text__body > h2 + *) {
+			margin-top: var(--so-space-xl);
+			padding-block-start: var(--so-space-md);
+			border-block-start: 1px solid currentColor;
+		}
+		:where(.text--sections-sheet) :global(.text__body > h2 + *) {
+			max-width: none;
+			padding-inline-end: max(0px, 100% - 30em);
+		}
+		/* Large headings run across; the text stands in from them. */
+		:where(.text--sections-chapters) :global(.text__body > :where(h2 ~ :not(h2))) {
+			margin-inline-start: calc((100% + var(--so-grid-gutter)) / 3);
+		}
+	}
+	@container (min-width: 42rem) {
+		/* Two columns, for a text of up to five sections: a longer one is read down the page instead. */
+		:where(.text--sections-columns) :global(.text__body:where(:not(:has(> h2:nth-of-type(6))))) {
+			columns: 2;
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.text--sections-columns) :global(.text__body:where(:not(:has(> h2:nth-of-type(6)))) > p:where(:first-child:has(~ h2))) {
+			column-span: all;
+			margin-block-end: var(--so-space-xl);
+		}
+		:where(.text--sections-columns) :global(.text__body > h2) {
+			break-after: avoid;
+		}
+		:where(.text--sections-columns) :global(.text__body > :where(p, li)) {
+			break-inside: avoid;
+		}
+	}
+
+	/* Pictures, tables and code inside the text keep its width and the theme's corners. */
+	:global(.text__body > :where(.so-rich__figure)) {
+		margin-block: var(--so-space-xl);
+	}
+	:global(.text__body :where(.so-rich__figure) img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: var(--so-radius-md);
+	}
+	:global(.text__body :where(.so-rich__figure) figcaption) {
+		margin-top: var(--so-space-xs);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: color-mix(in srgb, currentColor 78%, transparent);
+	}
+	:global(.text__body :where(.so-rich__table, .so-rich__code)) {
+		max-width: 100%;
+		overflow-x: auto;
 	}
 </style>

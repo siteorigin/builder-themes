@@ -138,6 +138,27 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           lead: 'How we work with clients, what we ask of you, and what you can expect from us at each stage.',
           image: sampleImage('law-library')
         }, { variant: { tone: 'muted', layout: 'portrait' } }),
+        // The promise of the page, shown: phrases people meet in legal papers, and what the firm would write instead.
+        b.place(
+          'hero.split',
+          {
+            eyebrow: '',
+            heading: 'What the papers say, and what we tell you',
+            headingLevel: 'h2',
+            lead: 'Three phrases that turn up in ordinary letters and contracts. General explanations, not advice on yours.',
+            primaryLabel: '',
+            secondaryLabel: '',
+            factsHeading: 'Legal phrases in ordinary words',
+            beforeLabel: 'The phrase',
+            afterLabel: 'In ordinary words',
+            facts: [
+              { label: 'In a letter', value: '“Without prejudice”', after: 'We can talk about settling without it being held against either of us later' },
+              { label: 'In a contract', value: '“Time is of the essence”', after: 'Miss this date and the other side may be able to walk away' },
+              { label: 'In a lease or a loan', value: '“Jointly and severally liable”', after: 'Each of you can be asked for all of it, not only a share' }
+            ]
+          },
+          { variant: { tone: 'default', panel: 'compare', layout: 'foot', size: 'compact' } }
+        ),
         b.place('content.text', {
           eyebrow: 'Principles',
           heading: 'Say it once, then do what we said',
@@ -468,7 +489,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Helen Marsh' }],
             excerpt: 'A short list of the papers, dates and questions that make a first conversation with any law firm more useful.',
-            featuredImage: sampleRef('ledger-desk'),
+            featuredImage: sampleRef('consultation-room'),
             body: [
               'A first conversation goes further when both sides start from the same facts. You do not need to be organised or to know the law. These are the things that help most.',
               '## Gather the papers',

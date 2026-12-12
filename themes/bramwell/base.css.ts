@@ -354,6 +354,9 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-img--placeholder svg { width: 36px; height: 36px; }
 
 .so-icon { width: 1.25em; height: 1.25em; flex: none; }
+/* An arrow drawn as an icon points the way the page reads: the two horizontal arrows turn round on a right-to-left page.
+   At no specificity, so a component that moves or turns its own arrow still decides. */
+:where(.so-icon:dir(rtl):has(> path[d^='m12 5 7 7'], > path[d^='m12 19-7-7'])) { transform: scaleX(-1); }
 .so-divider { border: 0; border-top: 1px solid var(--so-color-border); margin: 0; width: 100%; }
 
 .so-rich--check, .so-rich--bullet { display: grid; gap: 0.65em; }

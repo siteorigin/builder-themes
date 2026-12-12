@@ -38,6 +38,7 @@ export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
   // Capabilities.
   entryLayout({
     id: 'engineering-capability-entry',
+    prose: { as: 'sheet', wide: true },
     name: 'Capability',
     description: 'A capability in the theme\'s record grammar: the title and summary, processes, materials and what it suits at a glance with the quotation action beside the picture and text, the other capabilities and a quotation band.',
     tags: ['capability', 'service', 'manufacturing', 'engineering'],
@@ -68,13 +69,14 @@ export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
     lead: 'Four capabilities that run in one building, so a part can move from the saw to the inspection bench without leaving the site. Each page lists the processes, materials and the kind of work it suits.',
     form: 'spreads',
     facts: [{ label: 'Processes', field: 'field.processes' }],
-    cue: 'See the capability →',
+    cue: 'See the capability',
     close: QUOTE_CLOSE
   }),
 
   // Projects.
   entryLayout({
     id: 'engineering-project-entry',
+    prose: { as: 'stages' },
     name: 'Project',
     description: 'A project in the theme\'s record grammar: the title and summary, the sector, capabilities used and scope at a glance beside the picture and the account of the work, other projects and a quotation band.',
     tags: ['project', 'case study', 'manufacturing', 'engineering'],
@@ -104,13 +106,14 @@ export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
     lead: 'Illustrative projects, each told as the situation, the problem, the decisions made and what the work produced. Customer names and figures are left out: they show how we work, not what any customer achieved.',
     form: 'pictures',
     tag: 'field.sector',
-    cue: 'Read the project →',
+    cue: 'Read the project',
     close: QUOTE_CLOSE
   }),
 
   // Resources.
   entryLayout({
     id: 'engineering-resource-entry',
+    prose: { as: 'sheet' },
     name: 'Technical resource',
     description: 'A technical resource in the theme\'s record grammar: the title and summary with the specification summary, the format at a glance with a download button that is left out while the record has no file (and a way to ask for it instead), the text, other resources and a quotation band.',
     tags: ['resource', 'specification', 'download', 'datasheet'],
@@ -146,7 +149,7 @@ export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
     strong: true,
     tag: 'field.format',
     summary: 'field.specSummary',
-    cue: 'View document details →',
+    cue: 'View document details',
     close: QUOTE_CLOSE
   })
 ];

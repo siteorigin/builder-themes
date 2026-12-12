@@ -126,13 +126,13 @@ No two kits share a look or a first screen. The rail and the field are what they
 
 | Kit | Demo business | Look | First screen | Primary action |
 | --- | --- | --- | --- | --- |
-| `consultant` | Northline Advisory | the theme's own: mineral and petroleum | one piece of work, its picture and its record | Discuss your needs |
+| `consultant` | Northline Advisory | the theme's own: mineral and petroleum | one piece of work, before and after, either side of an arrow | Discuss your needs |
 | `accountant` | Clearbrook Accounting | `ledger`: white, yellow, black | four services as a full-height yellow index | Request a consultation |
-| `law-firm` | Alder Practice | `paper`: cream and umber | a quiet headline over an umber register of four practice areas | Contact the firm |
-| `financial-adviser` | Westmere Planning | `evergreen`: olive and straw | a panorama over a deep green opening | Arrange an introduction |
+| `law-firm` | Alder Practice | `paper`: cream and umber | the three lawyers and what each handles, beside a quiet headline | Contact the firm |
+| `financial-adviser` | Westmere Planning | `evergreen`: green and mint | an example plan, stepping down the page in four dates | Arrange an introduction |
 | `recruitment` | Bridgefield Talent | `signal`: persimmon, condensed headings | two doors, one for each side of a hire | Register a vacancy; Send your details |
-| `it-services` | Northpoint Technology | `slate`: blue and navy | an engineer at the rack beside a six-part index | Discuss your business needs |
-| `engineering` | Stonebridge Engineering | `charcoal`: graphite and brass | machined parts, full height, over a specification strip | Request a quotation |
+| `it-services` | Northpoint Technology | `slate`: blue and navy | a wall of cables running into a six-part index | Discuss your business needs |
+| `engineering` | Stonebridge Engineering | `charcoal`: graphite and silver | a machined impeller behind the words, over a short specification ledger | Request a quotation |
 
 Route plans (static page or collection-owned route, never both) are recorded in the kit files and the handoff report.
 

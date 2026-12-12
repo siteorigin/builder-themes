@@ -507,7 +507,7 @@
 			flex-direction: column;
 			gap: var(--so-space-md);
 		}
-		:where(.team--layout-wide .team__grid--pair:not(.team__grid--plain)) :global(.team__portrait:where(:nth-child(1))) {
+		:where(.team--layout-wide .team__grid--pair:not(.team__grid--plain)) :global(.team__portrait) {
 			width: 100%;
 			max-width: none;
 			aspect-ratio: 5 / 4;
@@ -546,7 +546,7 @@
 			grid-column: 1;
 			margin-block-start: 0;
 		}
-		:where(.team--layout-wide .team__grid:not(.team__grid--plain), .team--layout-rows .team__grid:not(.team__grid--plain)) :global(.team__portrait:where(:nth-child(1))) {
+		:where(.team--layout-wide .team__grid:not(.team__grid--plain), .team--layout-rows .team__grid:not(.team__grid--plain)) :global(.team__portrait) {
 			grid-row: auto;
 			grid-column: 1;
 			aspect-ratio: 1 / 1;
@@ -565,7 +565,7 @@
 			padding-block-start: 0;
 			border-block-start: 0;
 		}
-		:where(.team--layout-rows .team__grid:not(.team__grid--plain)) :global(.team__portrait:where(:nth-child(1))) {
+		:where(.team--layout-rows .team__grid:not(.team__grid--plain)) :global(.team__portrait) {
 			grid-row: 1;
 			grid-column: 1 / span 5;
 			aspect-ratio: 5 / 4;
@@ -582,7 +582,7 @@
 			padding-block: var(--so-space-md) 0;
 			border-block-start: 1px solid currentColor;
 		}
-		:where(.team--layout-rows .team__grid:not(.team__grid--plain) .team__member:nth-child(2n)) :global(.team__portrait:where(:nth-child(1))) {
+		:where(.team--layout-rows .team__grid:not(.team__grid--plain) .team__member:nth-child(2n)) :global(.team__portrait) {
 			grid-column: 8 / -1;
 		}
 		.team__text:where(.team--layout-rows .team__grid:not(.team__grid--plain) .team__member:nth-child(2n) .team__text) {

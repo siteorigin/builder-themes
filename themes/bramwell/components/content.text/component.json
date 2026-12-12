@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A heading in a start rail and rich text hung from one rule at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.",
+	"description": "A heading in a start rail and rich text hung from one rule at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. Its sections can flow, hang their headings beside the text, stand as ruled rows, run in two columns, be numbered as stages or open on a large heading each. For longer copy, policies, stories and the text of a record.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -157,6 +157,7 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
+				"paddingInline",
 				"background",
 				"minHeight"
 			]
@@ -270,6 +271,31 @@
 				},
 				"stacked": {
 					"label": "Heading above text"
+				}
+			}
+		},
+		"sections": {
+			"label": "Sections of the text",
+			"prop": "variant_sections",
+			"default": "flow",
+			"options": {
+				"flow": {
+					"label": "One after another"
+				},
+				"hung": {
+					"label": "Headings beside the text"
+				},
+				"sheet": {
+					"label": "Ruled rows"
+				},
+				"columns": {
+					"label": "Two columns"
+				},
+				"stages": {
+					"label": "Numbered stages"
+				},
+				"chapters": {
+					"label": "Large headings"
 				}
 			}
 		}

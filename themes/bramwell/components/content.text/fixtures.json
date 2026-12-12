@@ -214,5 +214,598 @@
 				}
 			]
 		}
+	},
+	"record-hung": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The review looks at how a job moves through the business, from the first call to the last invoice, and where it waits."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "When this fits"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The order book is full and the owner still signs off every quote. People work hard, and the same questions come back each week."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "How the work runs"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We sit with each team for a day and follow three live jobs from start to finish."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "one conversation with each person who handles the job"
+							}
+						],
+						[
+							{
+								"text": "the forms, sheets and messages it passes through"
+							}
+						]
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What stays out of scope"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Payroll, tax and legal questions. If we find one, we say so and you take it to the right adviser."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What happens next"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A short report, read through together, with the changes in the order we would make them."
+						}
+					]
+				}
+			]
+		},
+		"variant": {
+			"layout": "stacked",
+			"sections": "hung"
+		}
+	},
+	"record-sheet": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The review looks at how a job moves through the business, from the first call to the last invoice, and where it waits."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "When this fits"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The order book is full and the owner still signs off every quote. People work hard, and the same questions come back each week."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "How the work runs"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We sit with each team for a day and follow three live jobs from start to finish."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "one conversation with each person who handles the job"
+							}
+						],
+						[
+							{
+								"text": "the forms, sheets and messages it passes through"
+							}
+						]
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What stays out of scope"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Payroll, tax and legal questions. If we find one, we say so and you take it to the right adviser."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What happens next"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A short report, read through together, with the changes in the order we would make them."
+						}
+					]
+				}
+			]
+		},
+		"variant": {
+			"layout": "stacked",
+			"sections": "sheet"
+		}
+	},
+	"record-columns": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The review looks at how a job moves through the business, from the first call to the last invoice, and where it waits."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "When this fits"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The order book is full and the owner still signs off every quote. People work hard, and the same questions come back each week."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "How the work runs"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We sit with each team for a day and follow three live jobs from start to finish."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "one conversation with each person who handles the job"
+							}
+						],
+						[
+							{
+								"text": "the forms, sheets and messages it passes through"
+							}
+						]
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What stays out of scope"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Payroll, tax and legal questions. If we find one, we say so and you take it to the right adviser."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What happens next"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A short report, read through together, with the changes in the order we would make them."
+						}
+					]
+				}
+			]
+		},
+		"variant": {
+			"layout": "stacked",
+			"sections": "columns"
+		}
+	},
+	"record-stages": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The review looks at how a job moves through the business, from the first call to the last invoice, and where it waits."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "When this fits"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The order book is full and the owner still signs off every quote. People work hard, and the same questions come back each week."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "How the work runs"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We sit with each team for a day and follow three live jobs from start to finish."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "one conversation with each person who handles the job"
+							}
+						],
+						[
+							{
+								"text": "the forms, sheets and messages it passes through"
+							}
+						]
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What stays out of scope"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Payroll, tax and legal questions. If we find one, we say so and you take it to the right adviser."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What happens next"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A short report, read through together, with the changes in the order we would make them."
+						}
+					]
+				}
+			]
+		},
+		"variant": {
+			"layout": "stacked",
+			"sections": "stages"
+		}
+	},
+	"record-chapters": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The review looks at how a job moves through the business, from the first call to the last invoice, and where it waits."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "When this fits"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The order book is full and the owner still signs off every quote. People work hard, and the same questions come back each week."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "How the work runs"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We sit with each team for a day and follow three live jobs from start to finish."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "one conversation with each person who handles the job"
+							}
+						],
+						[
+							{
+								"text": "the forms, sheets and messages it passes through"
+							}
+						]
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What stays out of scope"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Payroll, tax and legal questions. If we find one, we say so and you take it to the right adviser."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What happens next"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A short report, read through together, with the changes in the order we would make them."
+						}
+					]
+				}
+			]
+		},
+		"variant": {
+			"layout": "stacked",
+			"sections": "chapters"
+		}
+	},
+	"sections-hung-beside-heading": {
+		"props": {
+			"eyebrow": "The service",
+			"heading": "Operating model review",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The review looks at how a job moves through the business, from the first call to the last invoice, and where it waits."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "When this fits"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The order book is full and the owner still signs off every quote. People work hard, and the same questions come back each week."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "How the work runs"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We sit with each team for a day and follow three live jobs from start to finish."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "one conversation with each person who handles the job"
+							}
+						],
+						[
+							{
+								"text": "the forms, sheets and messages it passes through"
+							}
+						]
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What stays out of scope"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Payroll, tax and legal questions. If we find one, we say so and you take it to the right adviser."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What happens next"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A short report, read through together, with the changes in the order we would make them."
+						}
+					]
+				}
+			]
+		},
+		"variant": {
+			"sections": "sheet"
+		}
 	}
 }

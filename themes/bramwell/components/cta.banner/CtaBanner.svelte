@@ -214,7 +214,7 @@
 		align-items: center;
 	}
 	.cta__note {
-		max-width: 34em;
+		max-width: 30em;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -314,7 +314,7 @@
 	}
 	:where(.cta--layout-line) .cta__lead {
 		margin-block-start: var(--so-space-xs);
-		max-width: 40em;
+		max-width: 30em;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);

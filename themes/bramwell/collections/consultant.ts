@@ -23,6 +23,7 @@ const CASE_ROWS = { title: 'title', tag: 'field.sector', description: 'excerpt',
 
 export const CONSULTANT_SERVICE_ENTRY = entryLayout({
   id: 'consultant-service-entry',
+  prose: { as: 'hung' },
   name: 'Service',
   description: 'A service page in the theme\'s record grammar: the title and summary, the service at a glance with the enquiry action beside the full description, what the client keeps, the other services and an enquiry invitation.',
   tags: ['service', 'consulting', 'advisory'],
@@ -53,12 +54,12 @@ export const CONSULTANT_SERVICE_ENTRY = entryLayout({
 export const CONSULTANT_SERVICE_ARCHIVE = archiveLayout({
   id: 'consultant-service-archive',
   name: 'Services index',
-  description: 'The lead and the enquiry route in the rail beside the services, each a large ruled row that opens its page, then an enquiry invitation.',
+  description: 'The lead in the rail beside the services, each a large ruled row that opens its page, then an enquiry invitation.',
   tags: ['service', 'index', 'consulting'],
   lead: 'Each service is a defined piece of work with a written scope. Most clients start with one.',
   form: 'rows',
   leadAs: 'rail',
-  cue: 'See the service →',
+  cue: 'See the service',
   close: {
     heading: 'Not sure which one fits?',
     lead: 'Most engagements begin with a conversation about the problem, not a choice from a list.',
@@ -70,6 +71,7 @@ export const CONSULTANT_SERVICE_ARCHIVE = archiveLayout({
 
 export const CONSULTANT_CASE_ENTRY = entryLayout({
   id: 'consultant-case-entry',
+  prose: { as: 'chapters' },
   name: 'Case study',
   description: 'A case study in the theme\'s record grammar: the title beside its picture, what changed in ruled pairs of before and after on the strong field, the engagement at a glance beside the account, other case studies and an enquiry invitation.',
   tags: ['case study', 'project', 'consulting'],
@@ -97,7 +99,7 @@ export const CONSULTANT_CASE_ARCHIVE = archiveLayout({
   form: 'spreads',
   lead: 'Examples of the work, each told as it happened: the situation, what we did and what it changed.',
   tag: 'field.sector',
-  cue: 'Read the case study →',
+  cue: 'Read the case study',
   query: {
     direction: 'desc',
     empty: 'No case studies are published yet. The services pages describe the work we take on, and a first conversation is the quickest way to see whether it fits.'

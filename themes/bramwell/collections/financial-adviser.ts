@@ -17,6 +17,7 @@ const GENERAL_NOTE = 'This page is general information, not personal advice. The
 export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
   recordEntryLayout({
     id: 'financial-adviser-service-entry',
+    prose: { as: 'hung', wide: true },
     opening: 'ledger',
     name: 'Financial adviser: service',
     description: 'A service in the theme\'s record grammar: the title over three ruled rows, who it suits, what it covers and the first step, with the action to arrange an introduction, then the text in the same column, a general note, the other services and a closing band.',
@@ -40,11 +41,13 @@ export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
     description: 'Services one after another with room around them, each opening its page: the name set large beside a summary and who it suits, then a closing band to arrange an introduction.',
     lead: 'Each service has its own page: what it covers, who it suits and how it usually begins.',
     facts: [{ field: 'suitedTo', label: 'Who it suits' }],
-    cue: 'See the service →',
+    cue: 'See the service',
     close: CLOSE
   }),
   articleEntryLayout({
     id: 'financial-adviser-resource-entry',
+    prose: { as: 'chapters', wide: true },
+    facts: 'across',
     relatedAs: 'columns',
     name: 'Financial adviser: resource',
     description: 'A resource in the theme\'s record grammar: the title and summary, its topic, date and author at a glance beside the text, a general note, more resources and a closing band.',
@@ -61,7 +64,7 @@ export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
     name: 'Financial adviser: resources index',
     description: 'The lead and the way to arrange an introduction in the rail beside the guides, each a large ruled row: the topic and date, the title and its lead, then a closing band to arrange an introduction.',
     lead: 'Guides to questions people often ask before a first conversation. General information, not advice on your own circumstances.',
-    cue: 'Read the guide →',
+    cue: 'Read the guide',
     close: CLOSE
   })
 ];

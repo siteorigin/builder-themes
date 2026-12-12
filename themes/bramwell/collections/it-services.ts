@@ -23,13 +23,14 @@ const enquire = (b: B) => [b.link('enquire', pageLink('contact'), 'Discuss your 
 
 export const IT_SERVICE_ENTRY = entryLayout({
   id: 'it-services-service-entry',
+  prose: { as: 'columns', wide: true },
   name: 'Service',
   description: 'A service page in the theme\'s record grammar: the title and summary, how it is delivered and who it suits at a glance with the enquiry action beside the text, the other services and the enquiry route at the end.',
   tags: ['service', 'it', 'managed services'],
   kicker: 'Service',
   opening: 'masthead',
   facts: 'across',
-  ask: { heading: 'Not sure it stops where you need it to?', text: 'Say what you have now and who looks after it. We will tell you which parts this covers and which are a project.' },
+  ask: { heading: 'Not sure this covers what you need?', text: 'Say what you have now and who looks after it. We will tell you which parts this covers and which are a project.' },
   back: { label: 'All services', collection: 'services' },
   rail: {
     heading: 'The service at a glance',
@@ -41,12 +42,12 @@ export const IT_SERVICE_ENTRY = entryLayout({
     actions: enquire
   },
   related: { eyebrow: 'Also', heading: 'Other services', fields: { title: 'title', tag: 'field.delivery', description: 'excerpt', link: 'entryLink' } },
-  close: { eyebrow: 'Talk to us', heading: 'Talk it through with us', lead: ENQUIRY_LEAD, primaryLabel: 'Discuss your business needs', primaryLink: pageLink('contact') }
+  close: { heading: 'Talk it through with us', lead: ENQUIRY_LEAD, primaryLabel: 'Discuss your business needs', primaryLink: pageLink('contact') }
 });
 
 export const IT_SERVICE_ARCHIVE = archiveLayout({
   id: 'it-services-service-archive',
-  cue: 'See the service →',
+  cue: 'See the service',
   name: 'Services',
   description: 'A sentence on how the services fit together and a table of them: the name, how each is delivered and what it covers.',
   tags: ['service', 'it', 'index'],
@@ -63,6 +64,7 @@ export const IT_SERVICE_ARCHIVE = archiveLayout({
 
 export const IT_PROJECT_ENTRY = entryLayout({
   id: 'it-services-project-entry',
+  prose: { as: 'hung' },
   name: 'Project',
   description: 'A project page in the theme\'s record grammar: the title and summary, who it was for and what we did at a glance beside the lead picture and the account, other projects and the enquiry route at the end.',
   tags: ['project', 'case study', 'it'],
@@ -86,7 +88,7 @@ export const IT_PROJECT_ENTRY = entryLayout({
 
 export const IT_PROJECT_ARCHIVE = archiveLayout({
   id: 'it-services-project-archive',
-  cue: 'Read the project →',
+  cue: 'Read the project',
   name: 'Projects',
   description: 'A sentence on what the examples are and a table of the projects: a small picture, the title, the sector, the work and the kind of engagement.',
   tags: ['project', 'case study', 'it', 'index'],

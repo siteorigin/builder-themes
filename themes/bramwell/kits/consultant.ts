@@ -99,8 +99,8 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             beforeLabel: 'How it was',
             afterLabel: 'How it runs now',
             facts: [
+              { label: 'Sign-off', value: 'Most quotes wait for the owner', after: 'Only the exceptions do' },
               { label: 'Prices', value: 'A sheet for every estimator', after: 'One shared price sheet' },
-              { label: 'Sign-off', value: 'Most quotes wait for the owner', after: 'The owner sees the exceptions' },
               { label: 'Enquiries', value: 'Retyped in three places', after: 'One place, a name on each' }
             ]
           },
@@ -167,19 +167,41 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How a {siteName} engagement runs, from the first conversation to the handover.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'How an engagement runs', lead: 'The shape is the same whatever the problem: listen, agree the scope, work alongside your people, then hand over something you can use without us.', image: sampleImage('process-wall') }, { variant: { tone: 'inverse', layout: 'split' } }),
+        // What an engagement is, before how it runs: what each stage takes from the client, and what it leaves with them.
+        b.place(
+          'hero.split',
+          {
+            eyebrow: '',
+            heading: 'What you bring, and what you keep',
+            headingLevel: 'h2',
+            lead: 'Four stages. Each one takes a little from you and leaves something you can use without us.',
+            primaryLabel: '',
+            secondaryLabel: '',
+            factsHeading: 'What each stage takes and leaves',
+            beforeLabel: 'You bring',
+            afterLabel: 'You keep',
+            facts: [
+              { label: 'Introductory conversation', value: 'The problem, as you see it', after: 'A straight view on it' },
+              { label: 'Scope and brief', value: 'The questions you want answered', after: 'A brief you approve' },
+              { label: 'Working together', value: 'Your people’s own account of the work', after: 'Findings they have checked' },
+              { label: 'Handover', value: 'An hour with your leadership team', after: 'A report, a plan and the working papers' }
+            ]
+          },
+          { variant: { tone: 'muted', panel: 'compare', layout: 'foot' } }
+        ),
         b.place('content.steps', {
           eyebrow: '',
-          heading: 'Four steps',
-          lead: 'Each one ends with something you can read, approve or keep before the next begins.',
+          heading: 'How the work happens',
+          lead: 'Who does what at each stage.',
           steps: [
-            { title: 'Introductory conversation', description: 'Usually by video. You describe the problem and what has been tried. We ask questions, and say whether we think an engagement would help. If it would not, we say that too.', outcome: 'A view on whether there is work worth scoping', duration: 'About an hour' },
-            { title: 'Scope and brief', description: 'We write a short brief: the questions to answer, who we will talk to, how long it will take, what you will receive and what is outside the scope. Nothing starts until you have approved it.', outcome: 'A written brief you approve' },
-            { title: 'Working together', description: 'We interview people at every level, observe the work as it is done and read the documents people actually use. Findings are shared as we go and checked with the people who described them, so the report holds no surprises.', outcome: 'Findings checked with your team as we go' },
-            { title: 'Handover', description: 'A readout session with your leadership team. If you want help carrying out the changes, we agree that as a separate piece of work.', outcome: 'A report, a plan and the working papers' }
+            { title: 'Introductory conversation', description: 'Usually by video. You describe the problem and what has been tried. We ask questions, and say whether we think an engagement would help. If it would not, we say that too.', duration: 'About an hour' },
+            { title: 'Scope and brief', description: 'We write a short brief: the questions to answer, who we will talk to, how long it will take, what you will receive and what is outside the scope. Nothing starts until you have approved it.' },
+            { title: 'Working together', description: 'We interview people at every level, observe the work as it is done and read the documents people actually use. Findings are shared as we go and checked with the people who described them, so the report holds no surprises.' },
+            { title: 'Handover', description: 'A readout session with your leadership team. If you want help carrying out the changes, we agree that as a separate piece of work.' }
           ],
           actionLabel: '',
           actionLink: { type: 'none', target: '' }
-        }),
+        }, { variant: { layout: 'across' } }),
         b.place('content.text', {
           eyebrow: 'How we work',
           heading: 'Three habits we keep',

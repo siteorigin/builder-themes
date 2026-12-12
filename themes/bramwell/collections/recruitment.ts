@@ -44,6 +44,7 @@ const CLOSED = eq({ $entry: 'field.status' }, 'closed');
 /** Specialism pages: a sector's page in the theme's one record grammar, its typical roles in the rail with both routes. */
 export const RECRUITMENT_SPECIALISM_ENTRY = entryLayout({
   id: 'recruitment-specialism-entry',
+  prose: { as: 'sheet', wide: true },
   name: 'Specialism',
   description: 'A sector page in the theme\'s record grammar: a poster on the strong field with the sector as large as a Home heading, its typical roles, hiring types and both enquiry routes along the foot, then the text, the other specialisms and both routes again at the end.',
   tags: ['specialism', 'sector', 'recruitment'],
@@ -71,13 +72,14 @@ export const RECRUITMENT_SPECIALISM_ARCHIVE = archiveLayout({
   tags: ['specialism', 'sector', 'recruitment', 'index'],
   form: 'doors',
   lead: 'Each consultant keeps to one or two sectors, so the conversation starts from the work and the people, not from a job title.',
-  cue: 'See the roles we fill →',
+  cue: 'See the roles we fill',
   close: closeFor(false)
 });
 
 /** An opportunity page: the facts in the rail with the apply action that follows the record's state, the role beside them. */
 export const RECRUITMENT_OPPORTUNITY_ENTRY = entryLayout({
   id: 'recruitment-opportunity-entry',
+  prose: { as: 'columns' },
   name: 'Opportunity',
   description: 'A role page in the theme\'s record grammar: the title and summary (with a notice when the role is closed), status, sector, location, arrangement and contract at a glance with an apply action that hides when the role is closed or has no destination, the role beside it, other open roles and the routes at the end.',
   tags: ['opportunity', 'job', 'role', 'recruitment'],
@@ -152,7 +154,7 @@ export const RECRUITMENT_OPPORTUNITY_ARCHIVE = archiveLayout({
     empty: 'No roles are open at the moment. New ones are added as employers brief us, so send your details and a consultant will write when something fits.'
   },
   footnote: 'Only open roles are listed here. A role that has closed keeps its own page but takes no more applications.',
-  cue: 'See the role →',
+  cue: 'See the role',
   close: {
     eyebrow: 'Not seeing the right role?',
     heading: 'Tell us what you are looking for',

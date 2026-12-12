@@ -16,7 +16,7 @@ export interface EntryFact {
 }
 
 /** How a kit sets its record pages, and how it sets an index (./entry.ts). */
-type EntrySetting = Pick<EntryOptions, 'opening' | 'facts' | 'relatedAs' | 'ask'>;
+type EntrySetting = Pick<EntryOptions, 'opening' | 'facts' | 'relatedAs' | 'ask' | 'prose'>;
 type ArchiveSetting = Pick<ArchiveOptions, 'form' | 'strong' | 'ratio' | 'leadAs'>;
 
 /** The contact route every professional-services kit closes on. */
@@ -53,6 +53,7 @@ export function recordEntryLayout(o: {
     opening: o.opening,
     facts: o.factsAt,
     relatedAs: o.relatedAs,
+    prose: o.prose,
     back: o.back,
     rail: {
       heading: o.panelHeading,
@@ -90,6 +91,7 @@ export function personEntryLayout(o: {
     facts: o.facts,
     ask: o.ask,
     relatedAs: o.relatedAs,
+    prose: o.prose,
     back: o.back,
     rail: {
       heading: 'Profile',
@@ -113,7 +115,7 @@ export function articleEntryLayout(o: {
   description: string;
   note: string;
   kicker: string;
-  back: { label: string; collection: string };
+  back?: { label: string; collection: string };
   related: { eyebrow: string; heading: string };
   close: Close;
   /** The action under the question beside the text (`ask`). */
@@ -130,6 +132,7 @@ export function articleEntryLayout(o: {
     facts: o.facts,
     ask: o.ask,
     relatedAs: o.relatedAs,
+    prose: o.prose,
     back: o.back,
     rail: {
       heading: 'About this article',
@@ -181,7 +184,7 @@ export function peopleArchiveLayout(o: { id: string; name: string; description: 
     form: o.form ?? 'directory',
     ratio: o.ratio ?? '4/5',
     tag: `field.${o.roleField}`,
-    cue: 'View profile →',
+    cue: 'View profile',
     close: { heading: o.closing.heading, lead: o.closing.lead, primaryLabel: o.closing.label, primaryLink: CONTACT, note: 'We reply by email.' }
   });
 }
@@ -210,9 +213,24 @@ export function articleArchiveLayout(o: { id: string; name: string; description:
 
 const GENERAL_NOTE = 'This page is general information, not legal advice. Sending a message to the firm does not create a lawyer-client relationship.';
 
+/** The article a new blog starts with, on any site: the same record, with no profession's words in it. */
+export const ARTICLE_ENTRY = articleEntryLayout({
+  id: 'article-entry',
+  opening: 'statement',
+  prose: { as: 'hung', wide: true },
+  facts: 'across',
+  name: 'Article',
+  description: 'An article for any site: the title and summary, its topic, date, author and reading time across the page, the picture and the text with its headings beside it, more articles and a way to get in touch.',
+  note: '',
+  kicker: 'Article',
+  related: { eyebrow: 'Read next', heading: 'More articles' },
+  close: { heading: 'Have a question?', lead: 'Write to us about anything on this page, and we will reply by email.', label: 'Get in touch' }
+});
+
 export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
   recordEntryLayout({
     id: 'law-firm-practice-entry',
+    prose: { as: 'sheet' },
     opening: 'statement',
     name: 'Law firm: practice area',
     description: 'A practice area in the theme\'s record grammar: the title and summary, who the firm acts for, typical matters and the first step at a glance with the contact action beside the text, a general note, the other practice areas and a closing band.',
@@ -236,7 +254,7 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
     description: 'Practice areas two across between hairlines, each opening its page: the name, a summary and who the firm acts for, then a closing band to contact the firm.',
     lead: 'Each practice area has its own page: what we do, who we act for and how a matter usually begins.',
     facts: [{ field: 'forWhom', label: 'Who we act for' }],
-    cue: 'See the practice area →',
+    cue: 'See the practice area',
     close: { heading: 'Not sure which area your matter falls under?', lead: 'Describe it in general terms. The firm replies by email and says plainly whether it can act, and who would handle it.', label: 'Contact the firm' }
   }),
   personEntryLayout({
@@ -265,9 +283,10 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
   }),
   articleEntryLayout({
     id: 'law-firm-insight-entry',
+    prose: { as: 'hung' },
     opening: 'statement',
     facts: 'across',
-    ask: { heading: 'Is this your situation?', text: 'An article can only describe the general position. Tell the firm which part applies to you.' },
+    ask: { heading: 'What to tell us', text: 'Say which part applies to you, any dates that cannot move, and what you would like to happen. Leave out confidential detail.' },
     askLabel: 'Contact the firm',
     name: 'Law firm: insight',
     description: 'An article in the theme\'s record grammar: the title and summary, its topic, date and author at a glance beside the text, more insights and a closing band to contact the firm.',
@@ -282,7 +301,7 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
     name: 'Law firm: insights index',
     description: 'Articles as ruled rows that open each article: the title with its category and date beside its lead, then a closing band to contact the firm.',
     lead: 'Answers to questions people bring to us. General information, not advice on your own matter.',
-    cue: 'Read the article →',
+    cue: 'Read the article',
     close: { heading: 'Questions about your own situation?', lead: 'An article can only explain the general position. Tell the firm what has happened and it will say whether it can help.', label: 'Contact the firm' }
   })
 ];
