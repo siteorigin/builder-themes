@@ -8,10 +8,10 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		value = '0',
+		value = '14',
 		unit = '',
-		label = 'What this figure measures',
-		footnote = 'Where the figure comes from, or when it was measured.',
+		label = 'Guest rooms',
+		footnote = 'In the main house, the loft and the gatehouse.',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,

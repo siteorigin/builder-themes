@@ -20,7 +20,7 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "sparkles"
+			"default": "door-open"
 		},
 		"image": {
 			"type": "image",
@@ -33,7 +33,7 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "A short title",
+			"default": "A door to the garden",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -71,13 +71,13 @@
 		"badge": {
 			"type": "string",
 			"label": "Badge",
-			"default": "Badge",
+			"default": "Step-free",
 			"sampleDefault": true
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence or two about this feature: what it is and who it is for.",
+			"default": "The Garden Room opens onto the walled garden, level from the car park to the bed.",
 			"multiline": true,
 			"sampleDefault": true
 		},

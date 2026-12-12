@@ -47,7 +47,7 @@
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
-			"default": "A line about what this site is for.",
+			"default": "A quiet place to stay, beside the river.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -321,7 +321,9 @@
 		"newsletter": {
 			"label": "Newsletter sign-up",
 			"description": "One Signup form, above the footer's small print.",
-			"componentIds": ["block.signup"],
+			"componentIds": [
+				"block.signup"
+			],
 			"max": 1
 		}
 	},

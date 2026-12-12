@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title for the top of an inner page: the location as a small eyebrow, the title at the start and a one-line summary in a rail beside it, ruled off below. An optional breadcrumb leads back up to Home.",
+	"description": "A compact title for the top of an inner page, on a band of the site's introduction colour: the location as a small eyebrow, a large title at the start and a one-line summary in a rail beside it. An optional breadcrumb leads back up to Home.",
 	"category": "hero",
 	"tags": [
 		"breadcrumb",
@@ -176,10 +176,13 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "muted",
+			"default": "panel",
 			"options": {
+				"panel": {
+					"label": "Introduction colour"
+				},
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"

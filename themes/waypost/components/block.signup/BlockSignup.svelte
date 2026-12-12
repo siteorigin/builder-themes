@@ -27,9 +27,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Get our newsletter',
+		heading = 'A letter from the house',
 		headingLevel = 'h3',
-		lead = 'A sentence on what people receive when they sign up, and how often.',
+		lead = 'A monthly letter about the garden, the kitchen and the dates of the house walks.',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',

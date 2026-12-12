@@ -12,9 +12,9 @@
 	let {
 		icon = 'info',
 		eyebrow = '',
-		heading = 'A short heading',
+		heading = 'Arriving after eight?',
 		headingLevel = 'h3',
-		text = 'A sentence or two about the note, offer or next step.',
+		text = 'Tell us when you ask for your dates and we will leave the porch light on and your key inside.',
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',

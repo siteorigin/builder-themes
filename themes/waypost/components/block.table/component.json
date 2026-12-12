@@ -32,7 +32,7 @@
 				"columns": [
 					{
 						"id": "col_item",
-						"label": "Item"
+						"label": "Experience"
 					},
 					{
 						"id": "col_when",
@@ -50,17 +50,17 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "First item"
+									"text": "River walk"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Mondays"
+									"text": "Tuesdays, 10am"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$10"
+									"text": "£24"
 								}
 							]
 						}
@@ -70,17 +70,17 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "Second item"
+									"text": "Market breakfast"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Wednesdays"
+									"text": "Saturdays, 8am"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$20"
+									"text": "£16"
 								}
 							]
 						}
@@ -90,17 +90,17 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "Third item"
+									"text": "Pottery afternoon"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Saturdays"
+									"text": "First Sunday, 2pm"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$40"
+									"text": "£55"
 								}
 							]
 						}

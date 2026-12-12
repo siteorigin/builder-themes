@@ -224,7 +224,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
         b.place('intro.page', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h1', lead: 'Each rate shown is illustrative and includes breakfast.', showBreadcrumbs: false }),
         listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '2', cardCue: 'View the room', factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size' }, { variant: { layout: 'rows' } }), 'rooms'),
         b.place('notice.status', { kind: 'illustrative', label: 'Rates', text: 'Rates are illustrative. We confirm the rate for your dates when you ask.', updated: '', linkLabel: '', link: { type: 'none', target: '' } }),
-        b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'Check-in', value: 'From 3pm' }, { id: 'd2', label: 'Check-out', value: 'By 11am' }, { id: 'd3', label: 'Breakfast', value: 'Included in the rate' }], phone: '+44 1632 960120', email: 'stay@alderhouse.example', note: 'A request is not a confirmed booking.' })
+        b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'A request is not a confirmed booking.' })
       ]),
       kitPage({ key: 'experiences', title: 'Experiences', route: '/experiences/', description: 'What guests of {siteName} can arrange: the river, the market, the night sky and the pottery.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Experiences', heading: 'Four ways to spend a day', headingLevel: 'h1', lead: 'Each is arranged for the guests of the house. Ask when you request your dates and we will tell you what runs when.', showBreadcrumbs: false }),
@@ -232,7 +232,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
         b.place('content.media', { eyebrow: 'In the village', heading: 'Breakfast at the market', body: ['On market mornings we walk guests into the village to the stalls for bread, cheese and jam, and a coffee on the way back.'], points: [{ text: 'Market mornings only' }, { text: 'A ten-minute walk each way' }], image: sampleImage('alder-exp-market'), actionLabel: '', link: { type: 'none', target: '' }, linkLabel: '' }, { variant: { layout: 'media-end', tone: 'muted' } }),
         b.place('content.media', { eyebrow: 'After dark', heading: 'An evening under the stars', body: ['The valley is far from street lights. On clear nights we lay out rugs on the lawn, hand round blankets and point out what is overhead.'], points: [{ text: 'Clear nights only' }, { text: 'Blankets and hot drinks provided' }], image: sampleImage('alder-exp-stars'), actionLabel: '', link: { type: 'none', target: '' }, linkLabel: '' }),
         b.place('content.media', { eyebrow: 'Making', heading: 'An afternoon at the pottery', body: ['A potter in the next village runs a small afternoon class for guests: you throw one bowl, and she fires and posts it to you.'], points: [{ text: 'About two hours' }, { text: 'Small groups, booked in advance' }], image: sampleImage('alder-exp-pottery'), actionLabel: '', link: { type: 'none', target: '' }, linkLabel: '' }, { variant: { layout: 'media-end', tone: 'muted' } }),
-        b.place('booking.panel', { eyebrow: '', heading: 'Ask about experiences', lead: 'Tell us which you would like and when you are staying. We will say what runs on your dates.', primaryLabel: 'Ask about experiences', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'For', value: 'Guests of the house' }, { id: 'd2', label: 'Arranged', value: 'When you request your dates' }], phone: '+44 1632 960120', email: 'stay@alderhouse.example', note: 'A request is not a confirmed booking.' })
+        b.place('booking.panel', { eyebrow: '', heading: 'Ask about experiences', lead: 'Tell us which you would like and when you are staying. We will say what runs on your dates.', primaryLabel: 'Ask about experiences', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'A request is not a confirmed booking.' })
       ]),
       kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Pictures of the house, the garden and the rooms at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Gallery', heading: 'The house and its garden', headingLevel: 'h1', lead: 'The house from the valley, the walled garden, the lounge, the breakfast room and two of the rooms.', showBreadcrumbs: false }),
@@ -247,10 +247,13 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
             { id: 'g6', image: sampleImage('alder-loft-2'), caption: 'Loft Suite', action: 'image', link: { type: 'none', target: '' } }
           ]
         }),
-        b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: 'See the rooms', secondaryLink: pageLink('rooms'), details: [{ id: 'd1', label: 'Check-in', value: 'From 3pm' }, { id: 'd2', label: 'Check-out', value: 'By 11am' }, { id: 'd3', label: 'Breakfast', value: 'Included in the rate' }], phone: '+44 1632 960120', email: 'stay@alderhouse.example', note: 'A request is not a confirmed booking.' })
+        b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: 'See the rooms', secondaryLink: pageLink('rooms'), details: [], phone: '', email: '', note: 'A request is not a confirmed booking.' })
       ]),
       kitPage({ key: 'location', title: 'Location', route: '/location/', description: 'How to reach {siteName} and what is nearby.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Location', heading: 'Finding the house', headingLevel: 'h1', lead: 'In a river valley, at the end of a lane. Arrival details are written down here so you never need to call to find us.', showBreadcrumbs: false }),
+        b.place('hero.panorama', {
+          eyebrow: 'Location', heading: 'Finding the house', headingLevel: 'h1', lead: 'In a river valley, at the end of a lane. Arrival details are written down here so you never need to call to find us.',
+          image: sampleImage('alder-exp-river'), primaryLabel: '', secondaryLabel: '', note: ''
+        }, { variant: { layout: 'panel-below', shape: 'wide' } }),
         b.place('place.arrival', {
           eyebrow: 'Arrival',
           heading: 'How to get here',
@@ -273,7 +276,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
           ],
           note: 'Times are approximate, from the front door.'
         }, { variant: { tone: 'muted' } }),
-        b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'Check-in', value: 'From 3pm' }, { id: 'd2', label: 'Check-out', value: 'By 11am' }, { id: 'd3', label: 'Breakfast', value: 'Included in the rate' }], phone: '+44 1632 960120', email: 'stay@alderhouse.example', note: 'A request is not a confirmed booking.' })
+        b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'A request is not a confirmed booking.' })
       ]),
       kitPage({ key: 'book', title: 'Request availability', route: '/book/', description: 'Ask {siteName} about your dates.' }, (b) => [
         b.place('contact.form', {

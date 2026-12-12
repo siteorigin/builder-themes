@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Page introduction: a short title at the start with its location as the eyebrow, and the page's one-line summary
-	 * set in a rail beside it from desktop, all above a hairline. With Breadcrumbs on, the trail from Home to the page
-	 * sits small above the title. Compact on purpose: an inner page opens on its title and moves on to the content, with
-	 * no repeated scenery.
+	 * Page introduction: a large title at the start with its location as the eyebrow, and the page's one-line summary
+	 * set in a rail beside it from desktop, on a band of the site's own introduction colour, so an inner page opens as
+	 * plainly in the site's character as Home does. With Breadcrumbs on, the trail from Home to the page sits small above
+	 * the title. Compact on purpose: the page moves on to its content, with no repeated scenery.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -16,7 +16,7 @@
 		headingLevel = 'h1',
 		lead = 'Fourteen rooms in a country house above the river, each with a view of the garden or the valley.',
 		showBreadcrumbs = false,
-		variant_tone = 'muted',
+		variant_tone = 'panel',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -77,12 +77,19 @@
 	/* The grounds: each tone paints its own, from the core tokens. */
 	.intro {
 		--intro-rule: var(--so-color-border);
-		padding-block: var(--so-space-2xl) var(--so-space-lg);
+		padding-block: var(--so-space-2xl) var(--so-space-xl);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
 		align-content: center;
+	}
+	.intro:where(.intro--tone-panel) {
+		background-color: var(--so-color-intro, var(--so-color-surface-alt));
+		color: var(--so-color-intro-text, var(--so-color-text));
+		--intro-label: currentColor;
+		--intro-crumb: currentColor;
+		--intro-lead: currentColor;
 	}
 	.intro:where(.intro--tone-muted) {
 		background-color: var(--so-color-surface-alt);
@@ -100,11 +107,14 @@
 		margin-inline: auto;
 	}
 
-	/* The content is one block ruled off below: breadcrumb, then the title, then (from desktop) the summary in a rail
+	/* The content is one block: breadcrumb, then the title, then (from desktop) the summary in a rail
 	   beside it. */
 	.intro__content {
 		display: grid;
 		gap: var(--so-space-md);
+	}
+	/* On the page's own grounds it is ruled off below; a band of its own colour ends by itself. */
+	.intro__content:where(.intro:not(.intro--tone-panel) *) {
 		padding-block-end: var(--so-space-lg);
 		border-block-end: 1px solid var(--intro-rule);
 	}
@@ -176,14 +186,15 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-brand);
+		color: var(--intro-label, var(--so-color-brand));
 	}
 	:where(.intro--tone-inverse) .intro__eyebrow {
 		color: var(--so-color-accent);
 	}
 	.intro__heading {
 		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
+		font-size: calc(var(--so-text-h1-size) * 1.12);
+		text-wrap: balance;
 		line-height: var(--so-text-h1-line-height);
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
@@ -196,7 +207,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
-		color: var(--so-color-muted);
+		color: var(--intro-lead, var(--so-color-muted));
 	}
 	:where(.intro--tone-inverse) .intro__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
@@ -204,7 +215,7 @@
 
 	@media (min-width: 1024px) {
 		.intro {
-			padding-block: var(--so-space-3xl) var(--so-space-lg);
+			padding-block: var(--so-space-3xl) var(--so-space-2xl);
 		}
 		.intro__content--rail {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);

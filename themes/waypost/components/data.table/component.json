@@ -123,7 +123,7 @@
 							],
 							"col_size": [
 								{
-									"text": "38 m²"
+									"text": "28 m²"
 								}
 							],
 							"col_rate": [
@@ -148,17 +148,17 @@
 							],
 							"col_bed": [
 								{
-									"text": "King and a sofa bed"
+									"text": "King and a single"
 								}
 							],
 							"col_size": [
 								{
-									"text": "52 m²"
+									"text": "42 m²"
 								}
 							],
 							"col_rate": [
 								{
-									"text": "210"
+									"text": "245"
 								}
 							]
 						}
@@ -178,17 +178,17 @@
 							],
 							"col_bed": [
 								{
-									"text": "Double"
+									"text": "Twin or super-king"
 								}
 							],
 							"col_size": [
 								{
-									"text": "30 m²"
+									"text": "24 m²"
 								}
 							],
 							"col_rate": [
 								{
-									"text": "140"
+									"text": "145"
 								}
 							]
 						}
@@ -213,12 +213,12 @@
 							],
 							"col_size": [
 								{
-									"text": "26 m²"
+									"text": "22 m²"
 								}
 							],
 							"col_rate": [
 								{
-									"text": "125"
+									"text": "135"
 								}
 							]
 						}
@@ -378,7 +378,7 @@
 								],
 								"col_size": [
 									{
-										"text": "38 m²"
+										"text": "28 m²"
 									}
 								],
 								"col_rate": [
@@ -403,17 +403,17 @@
 								],
 								"col_bed": [
 									{
-										"text": "King and a sofa bed"
+										"text": "King and a single"
 									}
 								],
 								"col_size": [
 									{
-										"text": "52 m²"
+										"text": "42 m²"
 									}
 								],
 								"col_rate": [
 									{
-										"text": "210"
+										"text": "245"
 									}
 								]
 							}
@@ -433,17 +433,17 @@
 								],
 								"col_bed": [
 									{
-										"text": "Double"
+										"text": "Twin or super-king"
 									}
 								],
 								"col_size": [
 									{
-										"text": "30 m²"
+										"text": "24 m²"
 									}
 								],
 								"col_rate": [
 									{
-										"text": "140"
+										"text": "145"
 									}
 								]
 							}
@@ -468,12 +468,12 @@
 								],
 								"col_size": [
 									{
-										"text": "26 m²"
+										"text": "22 m²"
 									}
 								],
 								"col_rate": [
 									{
-										"text": "125"
+										"text": "135"
 									}
 								]
 							}

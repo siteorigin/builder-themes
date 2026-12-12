@@ -21,7 +21,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Key facts"
+			"default": "Good to know"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -87,8 +87,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First fact",
-					"value": "First value",
+					"label": "Check-in",
+					"value": "From 3pm",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -96,8 +96,8 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second fact",
-					"value": "Second value",
+					"label": "Check-out",
+					"value": "By 11am",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -105,8 +105,8 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Third fact",
-					"value": "A longer value, a sentence that runs over a line",
+					"label": "Breakfast",
+					"value": "Included in the rate, cooked to order from half past seven",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -114,8 +114,8 @@
 				},
 				{
 					"id": "item-4",
-					"label": "Fourth fact",
-					"value": "Fourth value",
+					"label": "Parking",
+					"value": "Free, beside the house",
 					"link": {
 						"type": "none",
 						"target": ""

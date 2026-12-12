@@ -92,10 +92,10 @@ const about = (b: ContentBuilder, heading: string, tone: 'default' | 'muted' = '
   only(b, b.place('content.text', { eyebrow: '', heading, headingLevel: 'h2', body: e('body') }, { variant: { tone } }), 'body');
 
 /** A panorama opening: the picture with the entry's name, kind and summary on its title panel. */
-const panorama = (b: ContentBuilder, layout: 'panel-overlap' | 'panel-below', caption = '') =>
+const panorama = (b: ContentBuilder, layout: 'panel-overlap' | 'panel-below' | 'panel-beside', caption = '', factList: unknown = []) =>
   b.place(
     'hero.panorama',
-    { eyebrow: e('field.kicker'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), image: e('featuredImage'), primaryLabel: '', secondaryLabel: '', caption, note: '' },
+    { eyebrow: e('field.kicker'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), image: e('featuredImage'), primaryLabel: '', secondaryLabel: '', caption, note: '', factsLabel: 'At a glance', facts: factList },
     { variant: { layout } }
   );
 
@@ -295,7 +295,7 @@ export const TOUR_LAYOUT = layout(
 export const PROPERTY_LAYOUT = layout(
   'property',
   'Property for sale',
-  'The house beside its address, the facts with the tenure, the sale status, the guide price and the viewing request together, the photographs, its key features, floorplans at their natural ratio, the description, then a viewing request.',
+  'The house beside its address on one joined surface, the facts with the tenure, the sale status, the guide price and the viewing request together, the photographs, its key features, floorplans at their natural ratio, the description, then a viewing request.',
   ['property', 'house', 'for sale', 'agent', 'listing'],
   (b) => {
     const c: Cues = {
@@ -306,8 +306,7 @@ export const PROPERTY_LAYOUT = layout(
       next: [['You send', 'The property and what you would like'], ['We reply', 'By phone or email, within a working day'], ['Then', 'Nothing is agreed until you decide']]
     };
     return [
-      split(b),
-      facts(b, 'ruled'),
+      panorama(b, 'panel-beside', '', FACTS),
       decision(b, c),
       pictures(b, 'Inside and out'),
       particulars(b, 'Key features', 'two-columns', 'default'),

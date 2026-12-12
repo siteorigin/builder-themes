@@ -12,9 +12,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Four places to spend a day here',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'The house is small enough to know by the second morning, and open to guests all day.',
 		featured = {
 			title: 'The featured item',
 			description: 'A few sentences about the item that leads the grid.',

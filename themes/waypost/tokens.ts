@@ -39,6 +39,8 @@ export const WAYPOST_TOKENS: TokenDef[] = [
   { id: 'color.panel-accent', label: 'Labels on the title panel', group: 'color', value: '#2c4a47' },
   { id: 'color.panel-action', label: 'Title panel button', group: 'color', value: '#2c4a47' },
   { id: 'color.panel-action-text', label: 'Title panel button text', group: 'color', value: '#ffffff' },
+  { id: 'color.intro', label: 'Page introduction', group: 'color', value: '#d9d4c7', description: 'The band that opens an inner page with its title.' },
+  { id: 'color.intro-text', label: 'Text on the page introduction', group: 'color', value: '#22302f' },
   { id: 'color.key', label: 'Key column', group: 'color', value: '#2c4a47', description: 'The column of routes beside a panorama, such as the days on offer.' },
   { id: 'color.key-text', label: 'Text on the key column', group: 'color', value: '#f4f1e8' },
   // The secondary (outlined) button: its text follows the text around it, and its edge is a softer shade of that text,

@@ -37,54 +37,60 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
   and that Cormorant, Playfair and Montserrat now read as template defaults, so: weight 500 only, large sentence-case
   headlines of a line or two, no italic spam, no thin hairline text at small sizes (labels and prices are Inter), and
   Inter caps (`text.eyebrow`) only for short location or section labels.
-- **Colour:** canvas `#f4f3ed`, ink `#153a43`, brand and action `#1e5a68`, muted `#52656a`, surface white, `color.sand`
-  `#dccdb7` (Waypost's own token, read with a fallback), border `#ccd5d2`, dark ground `#173039`. One variation per
-  palette: Coastal (default), Countryside, City Residence (tighter section spacing). Font roles never change.
-- **Surfaces:** space and hairlines. The one elevated surfaces are the title panel over the panorama and the fact band
-  lifted onto it. Cards are not boxed: a 3:2 picture over a ruled ledger.
+- **Colour:** the base look is limestone: canvas `#f7f5ef`, ink `#22302f`, a limestone title panel and introduction band
+  `#d9d4c7`. Every kit ships in its own scheme, none shared, and each shows in the ground and the large areas of the
+  first screen: Coastal (a saturated sea-glass panel `#105767`), Countryside (linen `#ebe1bf` and olive `#384820`),
+  Headland (white, pine ink and a lichen key column `#cfd982`), City Residence (a navy bar `#1c3564` over mineral white,
+  square and tight) and Slate (a dark blue-grey page `#1e2c35` with limestone lettering). The large areas are Waypost's
+  own tokens, each read with a fallback: `color.header*`, `color.panel*` (the title surface), `color.key*` (the list
+  column), `color.intro*` (the band an inner page opens on). Font roles never change between looks.
+- **Surfaces:** space and hairlines. The title surface is solid and steps up over the picture's edge; nothing casts a
+  shadow. Cards are not boxed: a 3:2 picture over a ruled ledger.
 - **Shape:** 2 to 4 px radii, square buttons (`radius.button` = `radius.sm`), 3:2 card pictures, 4:3 detail pictures, a
   2:1 panorama, floorplans at their natural ratio.
 - **Motion:** sections fade in at the standard pace (`defaults.motion`); 180 to 260 ms interface state only; no
   parallax, autoplay or scroll scenes; reduced-motion respected.
-- **Imagery:** original fictional CC0 pictures generated for each kit (77 photographs, five floorplans, a masterplan),
+- **Imagery:** original fictional CC0 pictures generated for each kit (photographs, floorplans and a masterplan),
   all in `media/` with `NOTICE.md`; renderings of the unbuilt development are labelled "Illustrative rendering"; the
   people in the portraits are fictional.
 - **Voice:** calm, specific, practical. "A quiet house beside the river"; "Request availability".
 
 ## Moves by family
 
-- `shell`: an opaque header with a brand cell, a bar under the current page and one full-height action that stays beside
-  the menu on phones; a dark footer whose columns hang from one rule.
-- `hero`: `hero.panorama`, a panorama with a solid title panel (never text on the photograph) that can carry the facts
-  that decide a visit and a few labelled routes in, so each kit's first screen answers where, what, whether it fits and
-  what to do. Six layouts, one per kind of opening: `panel-overlap` (the panel stepped over the picture's lower corner),
-  `panel-below` (a strip under a long low picture), `panel-beside` (the picture beside a one-column panel of facts),
-  `index` (the routes as a rail beside the picture), `sheet` (a title strip over the picture with the facts ruled
-  beside it, as on a drawing sheet) and `sequence` (two pictures); a `wide` shape (3:1 on a desktop) and a `sand`
-  tone. `hero.centered` is a start-aligned type-led
-  opening; `hero.split` hangs copy from a rule beside a picture that runs to the page edge; `hero.screenshot` is a
-  ruled introduction over a hairline plate.
-- `intro`: a ruled compact title, lead in a side rail from 1024 px.
-- `facts`: `facts.band`, a ruled `<dl>` of three to five label-over-value facts, optionally lifted onto the hero.
+- `shell`: an opaque header in the scheme's own colour, with a brand cell, a bar under the current page and one
+  full-height action that stays beside the menu on phones; a dark footer in one block whose columns hang from one rule.
+- `hero`: `hero.panorama`, a panorama meeting a solid title surface with no gap (never text on the photograph), which can
+  carry the facts that decide a visit and a few linked routes, so each kit's first screen answers where, what, whether
+  it fits and what to do. Seven layouts: `panel-overlap` (the panel stepped over the picture's lower corner, for
+  detail pages), `panel-below` (the title stepping up over a long low picture), `panel-beside` (a full-height panel
+  stepping over a tall picture), `index` (the routes as a full-height key column), `homes` (the title over a panorama
+  cut into lots, each a linked property), `sheet` (a ledger of facts beside the picture over a title block, as on a
+  drawing sheet) and `sequence` (two pictures); each has its own phone composition. `hero.centered` is a start-aligned
+  type-led opening; `hero.split` hangs copy from a rule beside a picture that runs to the page edge;
+  `hero.screenshot` is a ruled introduction over a hairline plate.
+- `intro`: `intro.page`, a large title with the lead in a side rail, on a band of the scheme's introduction colour, so an
+  inner page opens in the site's character too. A page about a place opens on `hero.panorama` instead.
+- `facts`: `facts.band`, a ruled `<dl>` of three to five label-over-value facts, joined to the title surface above it.
 - `listing`: `listing.cards`, built to compare: a picture (or, for a home, its whole plan) with its status in words and a
   square mark, title and summary, then up to four labelled facts in fixed columns (a missing value keeps its place),
-  price with basis and a visible cue; one link per entry. Photo-led cards on the home bands; on the index pages a ruled
-  row per entry, so each fact reads down its column (four facts go one line wide from 1200 px).
+  a serif price with its basis and a visible cue; one link per entry. Cards on the home bands; on the index pages a
+  ruled row per entry led by a large picture, with the facts in one band along the picture's foot, so each still reads
+  down its column. On a phone the picture runs the full width. Without links it shows rooms or areas. A Home list that shows some of a collection ends on a link to the rest.
 - `features`, `content`: groups of ruled amenity lists; a rail beside a reading column; a place story with a 4:3 picture;
   numbered steps on one rule; alternating, bento and tabs stay in the same ruled language.
-- `trip`, `place`, `area`: an itinerary on a time rail; arrival text on a sand panel; nearby places with distances at the
+- `trip`, `place`, `area`: an itinerary on a time rail; arrival text on a solid panel, beside its picture or stepped over it; nearby places with distances at the
   end edge.
 - `media`, `floorplan`: a large first picture over a ruled 4:3 mosaic; plans on a drawing sheet at their natural ratio with
   tabs, caption and a download link.
 - `data`, `pricing`: a ruled specification sheet; rate sheets as ruled rows with prices at the end edge.
-- `team`, `testimonials`, `logos`, `stats`: portraits at one 4:5 ratio, passages in a rail, hairline-divided marks that
+- `team`, `testimonials`, `logos`, `stats`: large portraits (a pair shares the whole width), passages in a rail, hairline-divided marks that
   never move, figures hung from their own rule.
 - `faq`, `blog`, `contact`, `cta`: a heading rail beside a ruled list; dated ruled rows; a ruled list of methods and an
   enquiry form that says what happens next; a full-bleed band. A kit's enquiry page is one `contact.form` in its `desk`
   layout: the page title, phone and email routes that work before the form is connected, the form in a raised panel
   with its not-connected notice first, and numbered next steps.
 - `notice`, `booking`: an honest status line (owner, provider or illustrative), and on every detail page a decision line
-  under the facts (status, price with its basis, the one action and its note); a dark closing band with one action,
+  under the facts (status, price with its basis, the one action and its note); a dark closing band built as the opening is, the title beside the ask, with one action, a ruled row of particulars,
   real `tel:` and `mailto:` links and a note that a request is not a booking.
 - `layout`, `block`, `site`, `shop`: token-only and plain on purpose (below).
 
@@ -116,17 +122,17 @@ Detail pages are composed per kind (`collections/index.ts`), not one template: a
 facts lifted onto it, then its pictures and particulars; the cottage record opens on its living room beside the title,
 then the sheet a group plans by (who sleeps where, what is provided, arriving); a tour joins its title under the
 panorama, then the day on its time rail and what is and is not included, what to bring and who it suits side by side;
-a property for sale sits beside its address, then photographs, key features and the plan; a home in a development is
+a property for sale stands beside a full-height panel of its address and facts, then photographs, key features and the plan; a home in a development is
 led by its plan, then its labelled renderings. Each entry's practical rows live in one `particulars` list (group, label,
 detail) drawn by `features.grid`, and every section that reads one list is placed only when the entry has rows.
 
-| Kit | Site | Palette | Routes |
+| Kit | Site | Style variation | Routes |
 |---|---|---|---|
 | `alder-house` | a country-house hotel, 14 rooms | Countryside | `/` · `/rooms/` · `/rooms/<room>/` (4) · `/experiences/` · `/gallery/` · `/location/` · `/book/` |
 | `seaward-cottage` | one holiday cottage | Coastal | `/` · `/cottage/` (1 entry) · `/accommodation/` · `/gallery/` · `/amenities/` · `/area-guide/` · `/faqs/` · `/book/` |
-| `open-trail` | a guided-tour operator, 5 tours | Coastal | `/` · `/tours/` · `/tours/<tour>/` (5) · `/about/` · `/faqs/` · `/contact/` |
+| `open-trail` | a guided-tour operator, 5 tours | Headland | `/` · `/tours/` · `/tours/<tour>/` (5) · `/about/` · `/faqs/` · `/contact/` |
 | `harbour-hill` | an independent estate agent, 6 properties | City Residence | `/` · `/properties/` · `/properties/<property>/` (6) · `/sell/` · `/team/` · `/contact/` |
-| `stonewater` | a waterfront development, 4 home types | City Residence | `/` · `/development/` · `/homes/` · `/homes/<home>/` (4) · `/location/` · `/progress/` (3 dated updates) · `/enquire/` |
+| `stonewater` | a waterfront development, 4 home types | Slate | `/` · `/development/` · `/homes/` · `/homes/<home>/` (4) · `/location/` · `/progress/` (3 dated updates) · `/enquire/` |
 
 Alder House is the default kit (`defaults.siteKit`). The kits' conversion page always has the page key `book`, because
 the collection layouts send their action to it.
@@ -141,12 +147,12 @@ review count or scarcity appears anywhere. Pages are British in spelling and cur
 | Alder House | Request availability | `/book/` request form | No provider is connected by default. The form says it is a request; an owner with a booking provider points the primary link at it |
 | Seaward Cottage | Ask about dates | `/book/` enquiry form | The form says it is not a reservation; no calendar is shown, so none implies availability |
 | Open Trail | Ask about this tour / Ask about dates | `/contact/` form with the tour chosen from a list | The form says what happens next (we reply, you decide, we confirm) |
-| Harbour & Hill | Book a viewing | `/contact/` form | The form says a viewing request is not an offer |
+| Harbour & Hill | Request a viewing | `/contact/` form | The form says a viewing request is not an offer |
 | Stonewater | Enquire about this home / Request the brochure | `/enquire/` form | The form says it is not a reservation; no brochure file ships, so the brochure is requested |
 
 ## How it differs
 
-- **Foundation:** panorama plus facts, not an editorial split with a landscape; cool stone and teal, not warm paper and
+- **Foundation:** panorama plus facts, not an editorial split with a landscape; stone, linen, sea-glass and slate grounds, not warm paper and
   green; square, not pill; ruled lists, not bento or framed rounded media; a title panel that overlaps a wide picture.
 - **Ledger and Bramwell:** the property agent leads with the place, the price basis and the status, not an executive;
   the facts are on the card, not behind a biography.
@@ -155,8 +161,7 @@ review count or scarcity appears anywhere. Pages are British in spelling and cur
 - **Table and Cruet:** the stay, tour or property decision organises the site; food and drink only support the
   destination.
 
-The overlap check is the specification's one-way contract (Waypost owns the distinction, and asks nothing of the others);
-no Codex overlap review was run in this stage.
+The overlap check is the specification's one-way contract: Waypost owns the distinction, and asks nothing of the others.
 
 ## Research adopted and rejected
 
@@ -205,15 +210,23 @@ Gathered with generic design queries before any layout was written.
 | Full-screen brand film before the rooms | reject-for-this-theme | Not used |
 
 Place cues, in one sentence each: Alder House, the long low roofline of the house is the panorama's proportion; Seaward
-Cottage, the horizon of the bay, with the teal of the cottage door as the theme's action colour; Open Trail, the path
-is the itinerary's continuous rail; Harbour & Hill, streets stepping down to the quay are the stepped overlap of title
-panel and picture; Stonewater, the limestone façade is the sand surface and the thin drawn lines of the plans.
+Cottage, the teal of the cottage door is the whole title surface; Open Trail, the lichen column reads as the key beside a
+map; Harbour & Hill, streets stepping down to the quay are the lots the panorama is cut into; Stonewater, the limestone
+lettering and fine rules of a drawing sheet.
 
-Each kit's home opens with its own hero layout, so the five first screens (the catalogue covers) are five
-compositions: Alder House `panel-below` + `wide` with rooms and check-in times joined under the title; Seaward Cottage
-`panel-beside` with sleeps, bedrooms, bathrooms and dogs before the enquiry; Open Trail `index` + `wide` with the five
-days out as a rail; Harbour & Hill `panel-overlap` + `wide` whose two routes, buying and selling, are its actions;
-Stonewater `sheet` on sand with the stage, bedrooms, sizes and prices ruled beside the labelled rendering.
+Five places, five characters. Each kit's home opens with its own layout in its own scheme, so the five first screens (the
+catalogue covers) are five compositions:
+
+| Kit | Who decides, and what | Opening | Ground |
+|---|---|---|---|
+| Alder House | a couple choosing a weekend | `panel-below`: a framed evening panorama, the title stepping over its foot, the house in four figures | linen frame, ivory content |
+| Seaward Cottage | a family checking one cottage fits | `panel-beside`: a tall picture beside a full-height panel of what it sleeps | saturated sea-glass |
+| Open Trail | a group picking a day out | `index`: the five tours as a key column, each opening its own page | white and lichen |
+| Harbour & Hill | a buyer looking for a street, a seller for a valuation | `homes`: the title first, then the harbour and three homes for sale | mineral white under a navy bar |
+| Stonewater | a buyer comparing homes off-plan | `sheet`: stage, bedrooms, sizes and prices ruled beside the labelled rendering, the title at the sheet's foot | dark slate |
+
+Inner pages keep the same ground: the introduction band in the scheme's colour, or, for Alder House's Location, Seaward
+Cottage's Area guide and Open Trail's About, a picture with the title stepping over it.
 
 ## Plain on purpose
 
@@ -231,15 +244,12 @@ failures, at 360 and 1280). That is the component's design, reviewed and kept, n
 
 ## Progress
 
-Bar: 8 (not scored: `/recursive-design-improvement` was not run in this stage; the captures were read and fixed by the
-author of the stage instead)
-
 | Step | Status | Date | Commit |
 | --- | --- | --- | --- |
 | Gate A1: brief | approved by the supplied specification | 2026-12-11 | |
 | Scaffold | done | 2026-12-11 | |
 | Gate A2: foundations | approved by the supplied specification | 2026-12-11 | |
-| Content | done: 5 kits, 10 layouts, 5 patterns, 3 variations, 6 collection layouts | 2026-12-11 | |
+| Content | done: 5 kits, 10 layouts, 5 patterns, 5 variations, 6 collection layouts | 2026-12-11 | |
 | Gate B: showcase and kits | approved by the supplied specification | 2026-12-11 | |
 | Handover | done; `builder:check` skipped (no Builder checkout) | 2026-12-11 | |
 
@@ -253,4 +263,4 @@ author of the stage instead)
 | pricing, testimonials, logos, tabs, schedule, steps-media, alternating | designed | captured; no kit uses them |
 | layout, block, site, shop | plain on purpose | token-correct, 44 px targets |
 
-Open lint: `spacing-budget` warnings (more than five space values at one size) on 13 components; 0 errors.
+Open lint: `spacing-budget` warnings (more than five space values at one size) on some components; 0 errors.

@@ -76,7 +76,7 @@
 								{#if groupOf(item) === name}
 									<li class={['features__card', has(item.image) || has(item.icon) ? 'features__card--marked' : '', so_o?.card]}>
 										{#if has(item.image)}
-											<SoImage image={item.image} sizes="96px" class={['features__image', so_o?.cardImage]} />
+											<SoImage image={item.image} sizes="120px" class={['features__image', so_o?.cardImage]} />
 										{:else if has(item.icon)}
 											<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 										{/if}
@@ -225,7 +225,7 @@
 		color: var(--so-color-accent);
 	}
 	:where(.features__card) :global(.features__image) {
-		width: 5rem;
+		width: 7.5rem;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);

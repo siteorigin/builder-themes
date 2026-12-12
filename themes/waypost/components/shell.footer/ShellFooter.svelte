@@ -26,7 +26,7 @@
 		showLogo = false,
 		logo = null,
 		showSiteName = true,
-		tagline = 'A line about what this site is for.',
+		tagline = 'A quiet place to stay, beside the river.',
 		linksHeading = 'Explore',
 		links2Heading = '',
 		links3Heading = '',

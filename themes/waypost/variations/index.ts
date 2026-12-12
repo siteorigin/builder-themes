@@ -30,6 +30,7 @@ const panel = (ground: string, text: string, muted: string, accent: string, acti
   'color.panel-action': action,
   'color.panel-action-text': actionText
 });
+const intro = (ground: string, text: string) => ({ 'color.intro': ground, 'color.intro-text': text });
 const key = (ground: string, text: string) => ({ 'color.key': ground, 'color.key-text': text });
 
 const VARIATIONS: StyleVariation[] = [
@@ -52,6 +53,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.sand': '#d0e3dc',
       ...header('#f6f7f3', '#12333b', '#0b3f4b', '#ffffff'),
       ...panel('#105767', '#f0fbf8', '#cbe5df', '#f0d29b', '#e0faf4', '#0b3f4b'),
+      ...intro('#105767', '#f0fbf8'),
       ...key('#e0faf4', '#0b3f4b')
     }
   }),
@@ -74,6 +76,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.sand': '#ebe1bf',
       ...header('#ebe1bf', '#232b18', '#384820', '#fbf7e6'),
       ...panel('#ebe1bf', '#232b18', '#54573d', '#5b4a1e', '#384820', '#fbf7e6'),
+      ...intro('#ebe1bf', '#232b18'),
       ...key('#384820', '#f5f0df'),
       'radius.button': '4px',
       'space.panorama-inset': '24px',
@@ -100,6 +103,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.sand': '#e2e9b9',
       ...header('#ffffff', '#14302a', '#17493d', '#ffffff'),
       ...panel('#ffffff', '#14302a', '#4f615a', '#2a6450', '#17493d', '#ffffff'),
+      ...intro('#cfd982', '#14302a'),
       ...key('#cfd982', '#14302a'),
       'text.eyebrow': { family: body, size: '0.9375rem', lineHeight: '1.4', weight: 600, tracking: '0em', transform: 'none' }
     }
@@ -123,6 +127,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.sand': '#e2e6ed',
       ...header('#1c3564', '#ffffff', '#ffffff', '#1c3564'),
       ...panel('#f0f1f4', '#14213c', '#4d5566', '#1c3564', '#1c3564', '#ffffff'),
+      ...intro('#1c3564', '#ffffff'),
       ...key('#1c3564', '#ffffff'),
       'text.display': { family: display, size: 'clamp(2.5rem, 1.35rem + 3.6vw, 4.5rem)', lineHeight: '1.04', weight: 500, tracking: '-0.03em' },
       'text.h1': { family: display, size: 'clamp(2.125rem, 1.5rem + 2.1vw, 3.25rem)', lineHeight: '1.08', weight: 500, tracking: '-0.026em' },
@@ -160,6 +165,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.error': '#ffb1a8',
       ...header('#1e2c35', '#f1ede3', '#e8dabd', '#1e2c35'),
       ...panel('#1e2c35', '#f1ede3', '#b9c4c6', '#dcc193', '#e8dabd', '#1e2c35'),
+      ...intro('#1e2c35', '#f1ede3'),
       ...key('#e8dabd', '#1e2c35'),
       'text.display': { family: display, size: 'clamp(2.5rem, 1.15rem + 4.7vw, 5.25rem)', lineHeight: '1.05', weight: 500, tracking: '-0.012em' },
       'text.eyebrow': { family: body, size: '0.75rem', lineHeight: '1.4', weight: 500, tracking: '0.16em', transform: 'uppercase' },

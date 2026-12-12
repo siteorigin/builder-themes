@@ -86,7 +86,7 @@
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "From £165",
+					"default": "From £145",
 					"sampleDefault": true
 				},
 				"period": {
@@ -111,7 +111,7 @@
 			},
 			"default": {
 				"name": "Garden room",
-				"price": "From £165",
+				"price": "From £145",
 				"period": "a night, illustrative",
 				"actionLabel": "",
 				"actionLink": {
@@ -129,13 +129,13 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "River suite",
+					"default": "Loft suite",
 					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "From £240",
+					"default": "From £245",
 					"sampleDefault": true
 				},
 				"period": {
@@ -159,8 +159,8 @@
 				}
 			},
 			"default": {
-				"name": "River suite",
-				"price": "From £240",
+				"name": "Loft suite",
+				"price": "From £245",
 				"period": "a night, illustrative",
 				"actionLabel": "",
 				"actionLink": {

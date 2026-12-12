@@ -244,7 +244,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           ]
         // The path is the rail: the five days out run down it beside the picture and the title.
         }, { variant: { layout: 'index', shape: 'wide' } }),
-        listFrom(b, b.place('listing.cards', { eyebrow: 'The tours', heading: 'Five days out', headingLevel: 'h2', lead: 'On foot, by bike and on the water, for half a day or a whole one, with a local guide. Prices are illustrative.', columns: '3', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits' }), 'tours'),
+        listFrom(b, b.place('listing.cards', { eyebrow: 'The tours', heading: 'Three to start with', headingLevel: 'h2', lead: 'On foot, by bike and on the water, for half a day or a whole one, with a local guide. Prices are illustrative.', columns: '3', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits', actionLabel: 'See all five tours', actionLink: pageLink('tours') }), 'tours', { limit: 3 }),
         b.place('content.media', {
           eyebrow: 'Who leads the day',
           heading: 'Two local guides, ten guests at most',
@@ -287,9 +287,12 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
         b.place('booking.panel', { eyebrow: '', heading: 'Not sure which?', lead: 'Write to us and we will suggest the tours that suit you.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'You tell us', value: 'What you like doing and how long you would like to be out' }, { id: 'd2', label: 'We reply', value: 'With the tours that suit, and their dates' }], phone: '+44 1632 960371', email: 'hello@opentrail.example', note: 'An enquiry is not a booking.' })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The guides who lead the tours at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About', heading: 'The people who lead the days', headingLevel: 'h1', lead: 'Two guides, both local, who lead every tour themselves.', showBreadcrumbs: false }),
+        b.place('hero.panorama', {
+          eyebrow: 'About', heading: 'The people who lead the days', headingLevel: 'h1', lead: 'Two guides, both local, who lead every tour themselves.',
+          image: sampleImage('ot-ridge-1'), primaryLabel: '', secondaryLabel: '', note: ''
+        }, { variant: { layout: 'panel-below', shape: 'wide' } }),
         b.place('team.grid', {
-          eyebrow: '', heading: 'Your guides', headingLevel: 'h2', lead: '',
+          eyebrow: '', heading: '', headingLevel: 'h2', lead: '',
           people: [
             { id: 'p1', portrait: sampleImage('ot-guide-1'), name: 'Maren Holt', role: 'Lead guide, coast and water', bio: 'Maren grew up on the estuary and leads the headland and paddle tours.', link: NONE },
             { id: 'p2', portrait: sampleImage('ot-guide-2'), name: 'Idris Vane', role: 'Guide, hills and cycling', bio: 'Idris leads the ridge, the marsh walk and the cycle ride.', link: NONE }
@@ -316,7 +319,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           ],
           structuredData: true
         }),
-        b.place('booking.panel', { eyebrow: '', heading: 'Tell us which tour and when', lead: 'Tell us the tour, the dates you have in mind and who is coming.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: 'See the tours', secondaryLink: pageLink('tours'), details: [{ id: 'd1', label: 'We reply', value: 'With the dates we run it and the price for your group' }, { id: 'd2', label: 'Once agreed', value: 'The guide writes with the meeting point and what to bring' }], phone: '+44 1632 960371', email: 'hello@opentrail.example', note: 'An enquiry is not a booking.' })
+        b.place('booking.panel', { eyebrow: '', heading: 'Tell us which tour and when', lead: 'Tell us the tour, the dates you have in mind and who is coming.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: 'See the tours', secondaryLink: pageLink('tours'), details: [], phone: '', email: '', note: 'An enquiry is not a booking.' })
       ]),
       kitPage({ key: 'book', title: 'Contact and booking', route: '/contact/', description: 'Ask {siteName} about a tour.' }, (b) => [
         b.place('contact.form', {

@@ -60,6 +60,7 @@ export const WAYPOST_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'panel-button', use: 'Title panel button text', fg: 'color.panel-action-text', bg: 'color.panel-action', state: 'rest', group: 'button', fixable: false },
   { id: 'panel-button-hover', use: 'Title panel button text on hover', fg: 'color.panel-action-text', bg: { mix: ['color.panel-action', 86, 'color.panel-text'] }, state: 'hover', group: 'button', fixable: false },
   { id: 'panel-focus', use: 'Keyboard focus outline on the title panel', fg: 'color.panel-action', bg: 'color.panel', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'intro-text', use: 'Text on the page introduction', fg: 'color.intro-text', bg: 'color.intro', state: 'rest', group: 'text', fixable: false },
   { id: 'key-text', use: 'Text on the key column', fg: 'color.key-text', bg: 'color.key', state: 'rest', group: 'text', fixable: false },
   { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },
   { id: 'callout-muted', use: 'Muted text in callout boxes', fg: 'color.muted', bg: calloutTint, state: 'rest', group: 'muted' },

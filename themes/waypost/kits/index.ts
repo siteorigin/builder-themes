@@ -1,7 +1,8 @@
 /**
- * Waypost's site kits: five complete demo sites for places people stay in, tour or buy, each in the palette that suits it
- * (Alder House: Countryside; Seaward Cottage and Open Trail: Coastal; Harbour & Hill and Stonewater: City Residence).
- * Each kit file names its route plan. Alder House comes first: it is the kit New project selects.
+ * Waypost's site kits: five complete demo sites for places people stay in, tour or buy, each with an opening of its own
+ * and a style variation no other kit uses (Alder House: Countryside; Seaward Cottage: Coastal; Open Trail: Headland;
+ * Harbour & Hill: City Residence; Stonewater: Slate). Each kit file names its route plan. Alder House comes first: it is
+ * the kit New project selects.
  */
 import type { SiteKit } from '@catalogue/content';
 import { ALDER_HOUSE_KIT } from './alder-house';

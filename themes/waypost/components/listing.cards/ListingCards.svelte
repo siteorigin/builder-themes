@@ -5,13 +5,14 @@
 	 * every entry (a small fact band: Sleeps, Bed, Size), then the price with its basis and a visible cue. The whole
 	 * entry is one link. `grid` lines every entry's rows up across a row of cards; `rows` is a ruled comparison: the
 	 * picture, the text, the facts in fixed columns and the price at the end, so each fact reads down its column. On a
-	 * phone a row puts a small picture beside the title so the facts and price stay near the top.
+	 * phone a row's picture runs the full width over its words. A list that shows only some of a collection can end on a
+	 * link to the rest (`actionLabel`).
 	 *
 	 * Without a picture the entry draws Waypost's contour artwork; a fact with no value leaves its column empty rather
 	 * than moving the next fact into its place, and a fact whose label is empty is not shown. Up to four facts: four
 	 * stand two by two on a phone.
 	 *
-	 * The status is a solid tag on the picture's corner; on a plan, or beside a phone row's small picture, it stands
+	 * The status is a solid tag on the picture's corner; on a plan, or in a row, it stands
 	 * above the title instead, so it never covers the drawing or breaks inside a narrow frame. A picture's label
 	 * (`imageLabel`) sits on its end corner in a card and under the picture, as a caption, in a row.
 	 *
@@ -30,6 +31,8 @@
 		columns = '3',
 		cardCue = 'View details',
 		imageLabel = '',
+		actionLabel = '',
+		actionLink = null,
 		factLabel1 = 'Sleeps',
 		factLabel2 = 'Bed',
 		factLabel3 = 'Size',
@@ -160,9 +163,9 @@
 								<SoLink link={item.link} card="div" class="listing__card" aria-labelledby={linked ? (showCue ? `${ref}-title ${ref}-cue` : `${ref}-title`) : undefined}>
 									<div class={['listing__media', plan && 'listing__media--plan', labelled && 'listing__media--labelled', so_o?.media, so_oi?.[item.id]?.media]}>
 										{#if plan}
-											<SoImage image={item.plan} sizes="(min-width: 1024px) 320px, (min-width: 768px) 40vw, 100vw" class={['listing__plan', so_o?.plan, so_oi?.[item.id]?.plan]} />
+											<SoImage image={item.plan} sizes="(min-width: 768px) 40vw, 100vw" class={['listing__plan', so_o?.plan, so_oi?.[item.id]?.plan]} />
 										{:else if has(item.image)}
-											<SoImage image={item.image} sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw" class={['listing__image', so_o?.image, so_oi?.[item.id]?.image]} />
+											<SoImage image={item.image} sizes="(min-width: 1280px) 560px, (min-width: 768px) 50vw, 100vw" class={['listing__image', so_o?.image, so_oi?.[item.id]?.image]} />
 											{#if labelled}<span class="listing__image-label">{imageLabel}</span>{/if}
 										{:else}
 											{@render contour()}
@@ -207,6 +210,11 @@
 			{:else if so_editing && !hasIntro}
 				<!-- In Edit only: a list with no entries and no intro keeps a place to click, so entries can be added. -->
 				<p class="listing__empty">Add entries to show the list.</p>
+			{/if}
+			{#if has(actionLabel) && has(actionLink)}
+				<div class="listing__actions">
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['listing__action', so_o?.action]}>{actionLabel}</SoLink>
+				</div>
 			{/if}
 		</div>
 	</section>
@@ -380,8 +388,7 @@
 		font-weight: var(--so-text-small-weight);
 	}
 	/*
-	 * A row's picture is small, so its label leaves it: a quiet caption under the picture, never over it, and the row
-	 * grows to hold it.
+	 * In a row the picture's label is a quiet caption under it, never over it, and the row grows to hold it.
 	 */
 	:where(.listing--layout-rows) .listing__media:where(.listing__media--labelled) {
 		display: flex;
@@ -741,6 +748,34 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
+	/* Two to a row on a tablet, an odd last entry takes the whole row, its picture beside its words. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.listing__item:where(.listing--layout-grid .listing__list > :nth-child(odd):last-child:not(:only-child)) {
+			display: block;
+			grid-column: 1 / -1;
+		}
+		:where(.listing--layout-grid .listing__item:nth-child(odd):last-child:not(:only-child)) :global(.listing__card) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-rows: auto auto 1fr;
+			grid-template-areas: 'media body' 'media facts' 'media foot';
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.listing__media:where(.listing--layout-grid .listing__item:nth-child(odd):last-child:not(:only-child) *) {
+			grid-area: media;
+		}
+		.listing__body:where(.listing--layout-grid .listing__item:nth-child(odd):last-child:not(:only-child) *) {
+			grid-area: body;
+			padding-block-start: 0;
+		}
+		.listing__facts:where(.listing--layout-grid .listing__item:nth-child(odd):last-child:not(:only-child) *) {
+			grid-area: facts;
+		}
+		.listing__foot:where(.listing--layout-grid .listing__item:nth-child(odd):last-child:not(:only-child) *) {
+			grid-area: foot;
+		}
+	}
 	@media (min-width: 1024px) {
 		.listing__intro {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -827,9 +862,9 @@
 	}
 
 	/*
-	 * Rows: a ruled comparison. On a phone a small picture sits beside the title, and the facts and price run the full
-	 * width under them; from a tablet the picture leads a wider row; from a desktop every row is one line of columns
-	 * (picture, text, facts, price), so each fact reads down its column from row to row.
+	 * Rows: a ruled comparison. On a phone each entry is a full-width picture with its words, facts and price under it;
+	 * from a tablet the picture leads the row, larger again from a desktop, where each fact reads down its column from
+	 * row to row.
 	 */
 	:where(.listing--layout-rows) .listing__list {
 		row-gap: 0;
@@ -875,10 +910,7 @@
 	:where(.listing--layout-rows) .listing__foot {
 		grid-area: foot;
 	}
-	/* On a phone a row with four facts gives its text more of the width and sets its fact band closer. */
-	:where(.listing--layout-rows.listing--slots-4) :where(.listing__item) :global(.listing__card) {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-	}
+	/* Four facts stand two by two, so the band is set closer. */
 	:where(.listing--layout-rows.listing--slots-4) .listing__fact {
 		padding-block: var(--so-space-xs);
 	}
@@ -889,84 +921,20 @@
 		padding-block-end: var(--so-space-sm);
 	}
 	/*
-	 * On a phone only the status, kicker and title stand beside the small picture; the summary runs the full width under
-	 * them, and the price stands over the cue at the start edge, as in a card. The text block lays its lines on the
-	 * row's own tracks (a subgrid), so the summary can start under the picture.
+	 * On a phone the picture runs the row's full width, as the property is chosen by it, and everything else reads in one
+	 * column under it, the price and its cue on one line.
 	 */
 	@media (max-width: 767.98px) {
-		@supports (grid-template-rows: subgrid) {
-			:where(.listing--layout-rows) :where(.listing__item) :global(.listing__card) {
-				grid-template-areas: none;
-				grid-template-rows: auto auto 1fr auto auto auto auto;
-			}
-			:where(.listing--layout-rows) .listing__media {
-				z-index: 1;
-				grid-area: 1 / 1 / 4 / 2;
-				margin-block-end: var(--so-space-sm);
-			}
-			/*
-			 * The small picture's label is too long for its width: it leaves the picture's column and runs across the
-			 * row on one line, under the picture and above the summary, so it never breaks into a stack of words.
-			 */
-			:where(.listing--layout-rows) .listing__media:where(.listing__media--labelled) {
-				display: contents;
-			}
-			:where(.listing--layout-rows .listing__media--labelled) :global(.listing__image) {
-				z-index: 1;
-				grid-area: 1 / 1 / 4 / 2;
-				margin-block-end: var(--so-space-xs);
-			}
-			:where(.listing--layout-rows) .listing__image-label {
-				grid-area: 4 / 1 / 5 / -1;
-				margin-block-end: var(--so-space-sm);
-				text-wrap: wrap;
-			}
-			:where(.listing--layout-rows) .listing__body {
-				display: grid;
-				grid-area: 1 / 1 / 6 / -1;
-				grid-template-columns: subgrid;
-				grid-template-rows: subgrid;
-				row-gap: 0;
-				column-gap: normal;
-				padding-block: 0;
-			}
-			:where(.listing--layout-rows) .listing__status {
-				grid-area: 1 / 2;
-				margin-block-end: var(--so-space-xs);
-			}
-			:where(.listing--layout-rows) .listing__kicker {
-				grid-area: 2 / 2;
-				margin-block-end: var(--so-space-xs);
-			}
-			:where(.listing--layout-rows) .listing__title {
-				grid-area: 3 / 2;
-				margin-block-end: var(--so-space-sm);
-			}
-			:where(.listing--layout-rows) .listing__summary {
-				grid-area: 5 / 1 / 6 / -1;
-				margin-block-end: var(--so-space-sm);
-			}
-			:where(.listing--layout-rows) .listing__facts {
-				grid-area: 6 / 1 / 7 / -1;
-			}
-			:where(.listing--layout-rows) .listing__foot {
-				grid-area: 7 / 1 / 8 / -1;
-			}
-		}
-		:where(.listing--layout-rows) .listing__foot {
-			flex-direction: column;
-			align-items: flex-start;
-		}
-		:where(.listing--layout-rows) .listing__cue {
-			align-self: flex-start;
-			margin-inline-start: 0;
-		}
-		/* A small, fixed picture leaves the title most of the width, set a little smaller so a long one stays short. */
 		:where(.listing--layout-rows) :where(.listing__item) :global(.listing__card) {
-			grid-template-columns: 6rem minmax(0, 1fr);
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas: 'media' 'body' 'facts' 'foot';
 		}
-		:where(.listing--layout-rows) .listing__title {
-			font-size: calc(var(--so-text-h3-size) * 0.9);
+		:where(.listing--layout-rows) .listing__body {
+			padding-block-start: var(--so-space-md);
+		}
+		/* A cue that doesn't fit beside its price starts the next line. */
+		:where(.listing--layout-rows) .listing__cue {
+			margin-inline-start: 0;
 		}
 	}
 	@media (min-width: 768px) {
@@ -1008,24 +976,44 @@
 		}
 	}
 	/*
-	 * From a desktop a row is one line of columns. Four facts need more width before their labels fit side by side, so
-	 * a row with four keeps the tablet arrangement until 1200 pixels.
+	 * From a desktop a row is a spread: a large picture at the start, the name and the summary beside it, the price and its
+	 * cue at the end edge, and the facts in one ruled band along the picture's foot. The columns are the same in every row,
+	 * so each fact still reads down from row to row.
 	 */
 	@media (min-width: 1024px) {
-		:where(.listing--layout-rows:not(.listing--slots-4)) :where(.listing__item) :global(.listing__card) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
-			grid-template-areas: 'media body facts foot';
-			grid-template-rows: auto;
+		.listing:where(.listing--layout-rows) {
+			--listing-lead: minmax(0, 11fr);
 		}
-		/* In a row the facts stand as columns of their own, label over value, with no band around them. */
-		:where(.listing--layout-rows:not(.listing--slots-4)) .listing__facts {
-			border-block: 0;
+		.listing:where(.listing--layout-rows.listing--slots-4) {
+			--listing-lead: minmax(0, 9fr);
 		}
-		:where(.listing--layout-rows:not(.listing--slots-4)) .listing__fact {
-			padding-block: 0;
+		:where(.listing--layout-rows) .listing__item {
+			padding-block: var(--so-space-xl);
 		}
-		/* The price and its cue stand together at the end of the row. */
-		:where(.listing--layout-rows:not(.listing--slots-4)) .listing__foot {
+		:where(.listing--layout-rows) :where(.listing__item) :global(.listing__card) {
+			grid-template-columns: var(--listing-lead) minmax(0, 8fr) minmax(0, 6fr);
+			grid-template-areas: 'media body foot' 'media facts facts';
+			grid-template-rows: 1fr auto;
+			column-gap: var(--so-space-2xl);
+		}
+		:where(.listing--layout-rows) .listing__title {
+			font-size: calc(var(--so-text-h2-size) * 0.86);
+			line-height: var(--so-text-h2-line-height);
+			letter-spacing: var(--so-text-h2-tracking);
+		}
+		:where(.listing--layout-rows) .listing__summary {
+			margin-block-start: var(--so-space-sm);
+			font-family: var(--so-text-body-family);
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+			font-weight: var(--so-text-body-weight);
+			letter-spacing: var(--so-text-body-tracking);
+		}
+		:where(.listing--layout-rows) .listing__facts {
+			align-self: end;
+			margin-block-end: 0;
+		}
+		:where(.listing--layout-rows) .listing__foot {
 			flex-direction: column;
 			align-items: flex-end;
 			align-self: start;
@@ -1033,34 +1021,7 @@
 			padding-block: 0;
 			text-align: end;
 		}
-		:where(.listing--layout-rows:not(.listing--slots-4)) .listing__cue {
-			align-self: flex-end;
-			margin-inline-start: 0;
-		}
-	}
-	@media (min-width: 1200px) {
-		:where(.listing--layout-rows.listing--slots-4) :where(.listing__item) :global(.listing__card) {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) minmax(0, 13fr) minmax(0, 8fr);
-			grid-template-areas: 'media body facts foot';
-			grid-template-rows: auto;
-		}
-		/* In a row the facts stand as columns of their own, label over value, with no band around them. */
-		:where(.listing--layout-rows.listing--slots-4) .listing__facts {
-			border-block: 0;
-		}
-		:where(.listing--layout-rows.listing--slots-4) .listing__fact {
-			padding-block: 0;
-		}
-		/* The price and its cue stand together at the end of the row. */
-		:where(.listing--layout-rows.listing--slots-4) .listing__foot {
-			flex-direction: column;
-			align-items: flex-end;
-			align-self: start;
-			gap: var(--so-space-sm);
-			padding-block: 0;
-			text-align: end;
-		}
-		:where(.listing--layout-rows.listing--slots-4) .listing__cue {
+		:where(.listing--layout-rows) .listing__cue {
 			align-self: flex-end;
 			margin-inline-start: 0;
 		}

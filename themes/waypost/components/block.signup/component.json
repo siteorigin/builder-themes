@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Get our newsletter",
+			"default": "A letter from the house",
 			"group": "Text"
 		},
 		"headingLevel": {
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what people receive when they sign up, and how often.",
+			"default": "A monthly letter about the garden, the kitchen and the dates of the house walks.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true

@@ -10,7 +10,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'Downloads',
+		heading = 'To read before you come',
 		headingLevel = 'h3',
 		files,
 		variant_tone = 'default',

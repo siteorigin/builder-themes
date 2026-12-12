@@ -667,16 +667,35 @@
 	:where(.hero--layout-homes) .hero__eyebrow {
 		max-width: none;
 	}
+	/* Below a desktop the picture comes straight after the title, and the copy, the actions and the homes follow it. */
+	@media (max-width: 1023.98px) {
+		.hero:where(.hero--layout-homes) {
+			--hero-ratio: 16 / 10;
+		}
+		.hero__panel:where(.hero--layout-homes *) {
+			display: contents;
+		}
+		.hero__title:where(.hero--layout-homes *) {
+			grid-row: 1;
+			padding-block: var(--so-space-xl) var(--so-space-lg);
+			padding-inline: var(--hero-edge);
+		}
+		.hero__details:where(.hero--layout-homes *) {
+			grid-row: 3;
+			padding-block: var(--so-space-lg) var(--so-space-md);
+			padding-inline: var(--hero-edge);
+			color: var(--hero-panel-ink);
+		}
+		.hero__routes:where(.hero--layout-homes *) {
+			grid-row: 4;
+		}
+	}
 
-	/* On a phone each layout keeps its own shape. Beside: a square picture and a narrow step, the particulars hung in from
-	   the title. Index: the general facts close the panel, so the routes follow them. Sheet: the ledger of label and value. */
+	/* On a phone each layout keeps its own shape. Beside: a tall picture and a narrow step. Index: the general facts close the panel, so the routes follow them. Sheet: the ledger of label and value. */
 	@media (max-width: 767.98px) {
 		.hero:where(.hero--layout-panel-beside) {
-			--hero-ratio: 1 / 1;
+			--hero-ratio: 5 / 4;
 			--hero-tab: 62%;
-		}
-		.hero__details:where(.hero--layout-panel-beside *) {
-			padding-inline-start: var(--so-space-xl);
 		}
 		.hero__facts:where(.hero--layout-index.hero--has-routes *) {
 			order: 1;
@@ -704,7 +723,8 @@
 			--hero-ratio: 2 / 1;
 			--hero-art-ratio: 4 / 1;
 			--hero-mat: var(--so-space-panorama-inset, 0px);
-			--hero-lift: var(--so-space-panel-lift, 4rem);
+			/* On a tablet a title often runs past the step, so the step holds the label alone; a desktop raises it. */
+			--hero-lift: 2.75rem;
 			--hero-tab: 64%;
 		}
 		.hero:where(.hero--shape-wide) {
@@ -753,6 +773,10 @@
 			grid-auto-flow: row;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+		/* An odd last route takes the whole row, so the column's colour never stands empty beside it. */
+		.hero__route:where(.hero--layout-index *):where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
 
 		.hero__body:where(.hero--layout-panel-overlap *) {
 			position: relative;
@@ -796,6 +820,7 @@
 		.hero {
 			--hero-ratio: 5 / 2;
 			--hero-art-ratio: 5 / 1;
+			--hero-lift: var(--so-space-panel-lift, 4rem);
 			--hero-fact-size: calc(var(--so-text-h3-size) * 1.12);
 		}
 		.hero:where(.hero--shape-wide) {
@@ -897,6 +922,10 @@
 			grid-column: 2;
 			grid-row: 1;
 			min-height: 45rem;
+		}
+		/* With no action of its own the surface is shorter, so the price and the action under it reach the first screen. */
+		.hero__body:where(.hero--layout-panel-beside *):where(:not(:has(.hero__actions))) {
+			min-height: 35rem;
 		}
 		:where(.hero--layout-panel-beside) .hero__panel {
 			--hero-step: var(--so-space-3xl);
@@ -1003,7 +1032,7 @@
 		/* Homes: the title across the top and its copy beside it; under them the panorama is cut into lots, the picture
 		   first and then a home to each column, its name and particulars joined under it. */
 		.hero__inner:where(.hero--layout-homes *) {
-			grid-template-columns: var(--hero-edge) minmax(0, 15fr) minmax(0, 17fr) var(--hero-edge);
+			grid-template-columns: var(--hero-edge) minmax(0, 18fr) minmax(0, 14fr) var(--hero-edge);
 			column-gap: 0;
 		}
 		.hero__inner:where(.hero--layout-homes *) {

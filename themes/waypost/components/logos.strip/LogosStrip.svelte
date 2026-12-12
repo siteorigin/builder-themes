@@ -170,7 +170,7 @@
 			align-items: start;
 		}
 		.logos__row {
-			grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
 		}
 		/* No label: the cells take the whole width. */
 		.logos__row--alone {
