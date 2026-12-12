@@ -7,9 +7,11 @@
  *   people a shop buys from.
  * - Titles: a ruled list, the title at heading size with its line of copy beside it and a small picture at the end. For
  *   practical notes a shopper looks up.
+ *
+ * Each ends on a link to the shop, and says so kindly when the collection has no entries yet.
  */
 import { tok } from '@catalogue/dsl';
-import { collectionLayout } from '@catalogue/content-dsl';
+import { collectionLayout, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { GraphNode } from '@shared/types';
 
@@ -27,9 +29,33 @@ const loop = (b: ContentBuilder, row: string): string => {
   (b.nodes as Record<string, GraphNode>).loop = { id: 'loop', kind: 'repeat', name: 'Entries on this page', list: { $archive: true }, children: [row] } as GraphNode;
   return 'loop';
 };
+/**
+ * What the page says before its first entry is published. Only a query's loop can carry a message, so this one looks
+ * for a single entry of the collection, on whichever page of the archive it is, and draws nothing when it finds one.
+ */
+const none = (b: ContentBuilder): string => {
+  const found = b.el('found', 'span', { name: 'Nothing to draw', unless: { $item: 'entryLink' } }, []);
+  (b.nodes as Record<string, GraphNode>).none = {
+    id: 'none',
+    kind: 'repeat',
+    name: 'Message while there are no entries',
+    list: { $query: { collectionId: '$current', limit: 1 }, empty: 'There is nothing to read here yet. The first one will appear on this page.' },
+    children: [found]
+  } as GraphNode;
+  return 'none';
+};
+/** Under the entries: the message while there are none, then the way on. */
+const foot = (b: ContentBuilder): string =>
+  b.el('foot', 'div', { name: 'Message and way on', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start', textStyle: tok('text.lead') } } }, [
+    none(b),
+    b.link('onward', pageLink('shop'), 'Go to the shop', 'text', { name: 'Shop link', icon: 'arrow-right', iconPosition: 'end' })
+  ]);
 const section = (b: ContentBuilder, gap: string, row: string) => [
   b.el('entries', 'section', { name: 'Entries', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } } }, [
-    b.el('entries-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', gap } } }, [loop(b, row)])
+    b.el('entries-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', gap: tok('space.xl') } } }, [
+      b.el('rows', 'div', { name: 'Rows', collapseEmpty: true, styles: { base: { layout: 'stack', gap } } }, [loop(b, row)]),
+      foot(b)
+    ])
   ])
 ];
 
