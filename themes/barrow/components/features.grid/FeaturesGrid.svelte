@@ -5,6 +5,8 @@
 	 * single column of cards as they scroll past. A card's own picture (a logo, an app icon or a thumbnail) takes the
 	 * icon's place in its own colours. Ruled routes drops the panel for Barrow's index of routes (the category directory's
 	 * language): cards between two hairlines, each linked card one target, its link at the foot of every card's text.
+	 * Frames sets tall pictures side by side from one edge of the screen to the other, as the product shelf does, each
+	 * with its words under it: for one thing seen at several moments (an order packed, sent and returned).
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -19,6 +21,7 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_cards = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -42,12 +45,24 @@
 	 * banner far wider than tall, or one whose size is unknown.
 	 */
 	const wide = (image) => Number(image?.width) >= Number(image?.height) * 1.3 && Number(image?.width) <= Number(image?.height) * 2.5;
+	/** One treatment for the whole grid: pictures across their cards when at least half of those shown are wide, else marks. */
+	const pictured = $derived.by(() => {
+		const shown = items.filter((item) => has(item.image));
+		if (variant_cards !== 'default') return shown.length > 0;
+		return shown.filter((item) => wide(item.image)).length * 2 >= shown.length;
+	});
+	/** Frames needs a picture to frame: with none, the cards stand as they do in Pictures. */
+	const cards = $derived(variant_cards === 'frames' && !pictured ? 'pictures' : variant_cards);
+	/** Which of the three grids it is: cards apart on the ground, pictures touching edge to edge, or joined in one panel. */
+	const framed = $derived(variant_layout !== 'routes' && cards === 'frames');
+	const spaced = $derived(variant_layout === 'routes' || cards === 'pictures');
+	const joined = $derived(!framed && !spaced);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
+	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--cards-${cards}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['features__inner', so_o?.container]}>
@@ -61,13 +76,13 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul class={['features__grid', so_o?.grid]}>
+			<ul class={['features__grid', so_o?.grid, spaced && so_o?.spacedGrid]}>
 				{#each items as item (item.id)}
-					<li class={['features__card', variant_layout !== 'routes' && 'so-surface', has(item.linkLabel) && 'features__card--linked', so_o?.card, so_oi?.[item.id]?.card]}>
-						<div class="features__mark">
+					<li class={['features__card', joined && 'features__card--joined', variant_layout !== 'routes' && variant_cards === 'default' && 'so-surface', has(item.linkLabel) && 'features__card--linked', so_o?.card, so_oi?.[item.id]?.card]}>
+						<div class={['features__mark', framed && so_o?.cardFrame, framed && so_oi?.[item.id]?.cardFrame]}>
 							{#if has(item.image)}
-								{#if wide(item.image)}
-									<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								{#if pictured}
+									<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', so_o?.cardImage, so_oi?.[item.id]?.cardImage, !framed && so_o?.wideImage, !framed && so_oi?.[item.id]?.wideImage]} />
 								{:else}
 									<SoImage image={item.image} sizes="auto, 4rem" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 								{/if}
@@ -158,8 +173,8 @@
 		opacity: 0.78;
 	}
 
-	/* One light panel; each card draws the hairlines on its far sides and pulls the next one over them, so the panel's
-	   own border is the only edge on the outside. */
+	/* One light panel; each joined card draws the hairlines on its far sides and pulls the next one over them, so the
+	   panel's own border is the only edge on the outside. */
 	.features__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -175,12 +190,14 @@
 		grid-template-rows: subgrid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
-		margin-block-end: -1px;
-		margin-inline-end: -1px;
 		padding: var(--so-space-lg);
 		border-block-end: var(--so-border-default);
 		border-inline-end: var(--so-border-default);
 		color: var(--so-color-text);
+	}
+	.features__card--joined {
+		margin-block-end: -1px;
+		margin-inline-end: -1px;
 	}
 	.features__mark {
 		display: flex;
@@ -200,6 +217,8 @@
 	:where(.features__mark) :global(.features__image--wide) {
 		width: 100%;
 		height: auto;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
 		border-radius: var(--so-radius-md);
 	}
 	.features__title {
@@ -229,6 +248,13 @@
 		}
 		.features__card {
 			padding: var(--so-space-xl);
+		}
+		/* Three cards are one row from a tablet up, never two and an empty corner. */
+		:where(.features--layout-default) .features__grid:where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.features__card:where(.features--layout-default .features__grid:has(> :nth-child(3):last-child) > *) {
+			padding: var(--so-space-lg);
 		}
 
 		/* Pinned: the heading stays in view beside one column of cards while they scroll past. They lie on the site's
@@ -438,6 +464,88 @@
 		.features__grid:where(.features--layout-routes *):where(:has(> :last-child:nth-child(2))) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+	}
+
+	/* Pictures, no panel: each card is its picture, with its words on the section's own ground. */
+	.features__grid:where(.features--cards-pictures:not(.features--layout-routes) *) {
+		gap: var(--so-space-xl) var(--so-space-product-gap, var(--so-space-lg));
+		overflow: visible;
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+	.features__card:where(.features--cards-pictures:not(.features--layout-routes) *) {
+		row-gap: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		color: inherit;
+	}
+	:where(.features--cards-pictures:not(.features--layout-routes) .features__mark) :global(.features__image--wide) {
+		border-radius: var(--so-radius-picture, 0px);
+	}
+	:where(.features--tone-inverse.features--cards-pictures) .features__text {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+
+	/* Frames: the section runs to the screen's edges and the pictures touch, so a row shot on one ground reads as one long
+	   picture. Two side by side on a phone, the whole row from a tablet up; the words keep the page's gutter. */
+	.features:where(.features--cards-frames:not(.features--layout-routes)) {
+		padding-block-start: 0;
+		padding-inline: var(--so-space-campaign-inset, 0px);
+	}
+	.features__inner:where(.features--cards-frames:not(.features--layout-routes) *) {
+		max-width: none;
+		gap: var(--so-space-xl);
+	}
+	.features__intro:where(.features--cards-frames:not(.features--layout-routes) *) {
+		padding-block-start: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+	}
+	.features__grid:where(.features--cards-frames:not(.features--layout-routes) *) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		row-gap: var(--so-space-xl);
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+	.features__card:where(.features--cards-frames:not(.features--layout-routes) *) {
+		row-gap: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		color: inherit;
+	}
+	.features__mark:where(.features--cards-frames:not(.features--layout-routes) *) {
+		justify-content: center;
+		aspect-ratio: 4 / 5;
+		margin-block-end: var(--so-space-md);
+		background: var(--so-color-surface-alt);
+	}
+	:where(.features--cards-frames:not(.features--layout-routes) .features__mark) :global(.features__image--wide) {
+		height: 100%;
+		aspect-ratio: auto;
+		border-radius: 0;
+	}
+	:where(.features--cards-frames:not(.features--layout-routes) .features__card) > :global(:not(.features__mark)) {
+		margin-inline: var(--so-container-gutter) var(--so-space-sm);
+	}
+	:where(.features--cards-frames:not(.features--layout-routes) .features__card:nth-child(even)) > :global(:not(.features__mark)) {
+		margin-inline: var(--so-space-sm) var(--so-container-gutter);
+	}
+	@media (min-width: 768px) {
+		.features__grid:where(.features--cards-frames:not(.features--layout-routes) *) {
+			grid-template-columns: repeat(auto-fit, minmax(22%, 1fr));
+		}
+		:where(.features--cards-frames:not(.features--layout-routes) .features__card) > :global(:not(.features__mark)),
+		:where(.features--cards-frames:not(.features--layout-routes) .features__card:nth-child(even)) > :global(:not(.features__mark)) {
+			margin-inline: var(--so-container-gutter) var(--so-space-sm);
+		}
+	}
+	:where(.features--tone-inverse.features--cards-frames) .features__text {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
 	}
 
 	/* Printed, the pinned heading takes its place above the cards. */

@@ -223,6 +223,46 @@
 				"maxWidth"
 			]
 		},
+		"groups": {
+			"nodeId": "groups",
+			"label": "Categories",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"categoryShare": {
+					"css": "--menu-category-split",
+					"kind": "number",
+					"label": "Category width",
+					"description": "How many of twelve columns each category takes beside its items in the layout with categories at the side, from tablet up; the items take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide items"
+						},
+						{
+							"value": 4,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Category and items",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"category": {
 			"nodeId": "category",
 			"label": "Category headings",

@@ -192,7 +192,7 @@
 		     nothing, so a visitor who followed a link to search is not left on an empty page. -->
 		<p class="so-search__unavailable" data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
 		<div class="so-search__body" data-search-ignore>
-			<form class="so-search__form" role="search" aria-labelledby={has(heading) ? uid + '-heading' : undefined} aria-label={has(heading) ? undefined : text().searchLandmark} onsubmit={submit}>
+			<form class={['so-search__form', so_o?.form]} role="search" aria-labelledby={has(heading) ? uid + '-heading' : undefined} aria-label={has(heading) ? undefined : text().searchLandmark} onsubmit={submit}>
 				<label class={['so-search__label', so_o?.label]} for={uid + '-q'}>{label || text().searchLabel}</label>
 				<!-- The magnifier, the query, the clear button and the submit are one shape, as PageSugar's search-query-field. -->
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -227,7 +227,7 @@
 			</form>
 			<p class="so-search__status" id={uid + '-status'} role="status">{#if status === 'empty'}{emptyMessage || text().searchEmpty}{:else if status === 'searching'}{text().searchSearching}{:else if status === 'failed'}{text().searchFailed}{:else if status === 'done' && found}{#each outcome as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if found.total === 0}{' '}{noResultsMessage || text().searchAdvice}{/if}{/if}</p>
 			{#if status === 'done' && found && shown}
-				<ol class="so-search__results" aria-label={fill(text().searchResults, { query: found.words })}>
+				<ol class={['so-search__results', so_o?.results]} aria-label={fill(text().searchResults, { query: found.words })}>
 					{#each found.results as result (result.route)}
 						<li class="so-search__result">
 							<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->

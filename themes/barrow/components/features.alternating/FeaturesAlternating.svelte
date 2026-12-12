@@ -59,13 +59,15 @@
 		<ul class={['alternating__rows', so_o?.rows]}>
 			{#each items as item (item.id)}
 				<li class={['alternating__row', item.side === 'start' && 'alternating__row--frame-start', !has(item.image) && 'alternating__row--no-picture', so_o?.row, so_oi?.[item.id]?.row]}>
-					<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
-						{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
-						{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
-						{#if has(item.linkLabel)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
-						{/if}
+					<div class="alternating__side">
+						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
+							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
+							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
+							{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
+							{#if has(item.linkLabel)}
+								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
+							{/if}
+						</div>
 					</div>
 					<figure class="alternating__frame">
 						<SoImage
@@ -164,6 +166,10 @@
 		row-gap: var(--so-space-lg);
 	}
 
+	/* The copy's place in the row, and in it the Row copy part, which a maximum width narrows. */
+	.alternating__side {
+		min-width: 0;
+	}
 	.alternating__copy {
 		display: flex;
 		flex-direction: column;
@@ -211,7 +217,7 @@
 		min-width: 0;
 		overflow: clip;
 		border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
-		border-radius: var(--so-radius-lg);
+		border-radius: var(--so-radius-picture, var(--so-radius-lg));
 		background: color-mix(in srgb, currentColor 4%, transparent);
 	}
 	:where(.alternating__frame) :global(.alternating__picture) {
@@ -255,7 +261,7 @@
 		.alternating__row:where(.alternating__row--frame-start) {
 			--alternating-line: calc(var(--alternating-columns) - var(--alternating-span) + 1);
 		}
-		.alternating__copy {
+		.alternating__side {
 			grid-column: 1 / var(--alternating-line);
 		}
 		.alternating__frame {
@@ -265,7 +271,7 @@
 			order: -1;
 			grid-column: 1 / var(--alternating-line);
 		}
-		:where(.alternating__row--frame-start) > .alternating__copy {
+		:where(.alternating__row--frame-start) > .alternating__side {
 			grid-column: var(--alternating-line) / -1;
 		}
 	}
@@ -280,8 +286,10 @@
 		gap: var(--so-space-2xl);
 	}
 	@media (min-width: 1024px) {
-		:global(:where(html:not([data-so-editing]))) :where(.alternating__row--no-picture) > .alternating__copy {
+		:global(:where(html:not([data-so-editing]))) :where(.alternating__row--no-picture) > .alternating__side {
 			grid-column: 1 / -1;
+		}
+		:global(:where(html:not([data-so-editing]))) :where(.alternating__row--no-picture) .alternating__copy {
 			max-width: var(--so-container-reading);
 		}
 	}

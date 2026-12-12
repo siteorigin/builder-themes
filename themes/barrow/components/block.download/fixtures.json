@@ -61,5 +61,16 @@
 			"heading": "",
 			"files": []
 		}
+	},
+	"every-control": {
+		"overrides": {
+			"row": {
+				"base": {
+					"paddingBlock": "20px",
+					"minHeight": "120px",
+					"gap": "40px"
+				}
+			}
+		}
 	}
 }

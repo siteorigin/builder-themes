@@ -493,5 +493,116 @@
 		"props": {
 			"links": []
 		}
+	},
+	"every-control": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "First service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/first"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Second service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/second"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Third service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/third"
+					},
+					"sub": true
+				},
+				{
+					"id": "n6",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"notice": "A short notice shown on every page, such as a closure or new opening hours.",
+			"noticeLabel": "More details",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/notice"
+			},
+			"logo": {
+				"assetId": "@media:form-story",
+				"alt": "The site’s logo"
+			}
+		},
+		"overrides": {
+			"noticeInner": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.lg"
+					},
+					"paddingInline": {
+						"token": "space.2xl"
+					},
+					"maxWidth": "60rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "70rem"
+				}
+			},
+			"logo": {
+				"base": {
+					"height": "56px",
+					"maxWidth": "240px"
+				}
+			},
+			"navList": {
+				"base": {
+					"gap": {
+						"token": "space.md"
+					}
+				}
+			}
+		}
 	}
 }

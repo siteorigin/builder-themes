@@ -264,5 +264,424 @@
 		"variants": {
 			"layout": "routes"
 		}
+	},
+	"pictures": {
+		"variants": {
+			"cards": "pictures"
+		}
+	},
+	"frames": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "package",
+					"image": {
+						"assetId": "@media:form-story",
+						"alt": "A sample picture"
+					},
+					"title": "First moment",
+					"description": "A sentence or two about the first moment.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "package",
+					"image": {
+						"assetId": "@media:form-story",
+						"alt": "A sample picture"
+					},
+					"title": "Second moment",
+					"description": "A sentence or two about the second moment.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "package",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A moment with a longer name",
+					"description": "A longer passage about the third moment, to show how the words under one picture sit beside shorter ones.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "package",
+					"image": {
+						"assetId": "@media:form-story",
+						"alt": "A sample picture"
+					},
+					"title": "Fourth moment",
+					"description": "A sentence or two about the fourth moment.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "four-columns",
+			"cards": "frames"
+		}
+	},
+	"sizes-and-spacing": {
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.2xl"
+					},
+					"minHeight": "60rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px",
+					"rowGap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"intro": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					},
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.xl"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "10em"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "20em"
+				}
+			},
+			"card": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.2xl"
+					},
+					"paddingInline": {
+						"token": "space.md"
+					}
+				}
+			},
+			"cardText": {
+				"base": {
+					"maxWidth": "16em"
+				}
+			},
+			"cardIcon": {
+				"base": {
+					"width": "40px",
+					"height": "40px"
+				}
+			}
+		}
+	},
+	"pictures-sizes": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "package",
+					"image": {
+						"assetId": "@media:form-story",
+						"alt": "A sample picture"
+					},
+					"title": "First moment",
+					"description": "A sentence or two about the first moment.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "package",
+					"image": {
+						"assetId": "@media:form-story",
+						"alt": "A sample picture"
+					},
+					"title": "Second moment",
+					"description": "A sentence or two about the second moment.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "package",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A moment with a longer name",
+					"description": "A longer passage about the third moment, to show how the words under one picture sit beside shorter ones.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "package",
+					"image": {
+						"assetId": "@media:form-story",
+						"alt": "A sample picture"
+					},
+					"title": "Fourth moment",
+					"description": "A sentence or two about the fourth moment.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"cards": "pictures",
+			"layout": "four-columns"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.2xl"
+					},
+					"minHeight": "60rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px",
+					"rowGap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"intro": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					},
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.xl"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "10em"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "20em"
+				}
+			},
+			"spacedGrid": {
+				"base": {
+					"columnGap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"wideImage": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			}
+		}
+	},
+	"routes-spacing": {
+		"props": {
+			"heading": "Before you order",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Size and care",
+					"description": "Chest, length and sleeve for every size, and how to wash each fibre.",
+					"linkLabel": "Size and care guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/size-and-care"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "truck",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Delivery and returns",
+					"description": "How delivery works, and how to send back something that does not fit.",
+					"linkLabel": "How it works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/delivery-and-returns"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "coffee",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Grind and ratio",
+					"description": "Every coffee comes whole or ground for your method, chosen on its page.",
+					"linkLabel": "Ratios by method",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/brewing"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "routes"
+		},
+		"overrides": {
+			"spacedGrid": {
+				"base": {
+					"columnGap": {
+						"token": "space.3xl"
+					}
+				}
+			}
+		}
+	},
+	"frames-sizes": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "package",
+					"image": {
+						"assetId": "@media:form-story",
+						"alt": "A sample picture"
+					},
+					"title": "First moment",
+					"description": "A sentence or two about the first moment.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "package",
+					"image": {
+						"assetId": "@media:form-story",
+						"alt": "A sample picture"
+					},
+					"title": "Second moment",
+					"description": "A sentence or two about the second moment.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "package",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A moment with a longer name",
+					"description": "A longer passage about the third moment, to show how the words under one picture sit beside shorter ones.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "package",
+					"image": {
+						"assetId": "@media:form-story",
+						"alt": "A sample picture"
+					},
+					"title": "Fourth moment",
+					"description": "A sentence or two about the fourth moment.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "four-columns",
+			"cards": "frames"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.2xl"
+					},
+					"paddingInline": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"cardFrame": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			}
+		}
 	}
 }

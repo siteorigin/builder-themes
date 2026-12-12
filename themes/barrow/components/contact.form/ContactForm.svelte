@@ -46,6 +46,7 @@
 	import { has, isDate } from '../runtime/util.js';
 	import { visitorText } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
@@ -61,6 +62,8 @@
 		formName = 'contact',
 		fields,
 		submitLabel = '',
+		directLabel = '',
+		directLink = null,
 		successMessage = '',
 		errorMessage = '',
 		privacyNotice = [],
@@ -546,7 +549,7 @@
 						<!-- Disabled while a message sends, as the text fields are read-only: its answers were already taken. -->
 						<!-- Radio buttons are a radio group, so it can say its answer is missing; each button is read with the group's
 						     problem. A group of checkboxes is a group by its legend. -->
-						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+						<fieldset class={['so-form__field', 'so-form__choices', so_o?.fieldGroup]} role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
 							<div class="so-form__options">
 								{#each choicesOf(field) as choice, j (choice.key)}
@@ -583,7 +586,7 @@
 						<!-- Never shown, so it has no row: its value, else the page it is sent from, as the router has it now. -->
 						<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
 					{:else if field.type === 'checkbox'}
-						<div class="so-form__field">
+						<div class={['so-form__field', so_o?.fieldGroup]}>
 							<label class="so-form__option so-form__check">
 								<input
 									class="so-form__toggle"
@@ -608,7 +611,7 @@
 							{@render fieldError(i)}
 						</div>
 					{:else}
-						<div class={['so-form__field', paired[i] && 'so-form__field--paired']}>
+						<div class={['so-form__field', paired[i] && 'so-form__field--paired', so_o?.fieldGroup]}>
 							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
 							<!-- A hint shares the control's row of the field, as a file's shares its chooser's. -->
 							{#if field.type !== 'file' && hintOf(field)}<div class="so-form__hinted">{@render control(field, i)}{@render hint(field, i)}</div>{:else}{@render control(field, i)}{/if}
@@ -626,7 +629,10 @@
 				</div>
 				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
-				<div class="so-form__actions">{@render send()}</div>
+				<div class="so-form__actions">
+					{@render send()}
+					{#if has(directLabel)}<SoLink data-so-text={so_text?.('directLabel')} link={directLink} appearance={ready ? 'text' : 'primary'} class="so-form__direct">{directLabel}</SoLink>{/if}
+				</div>
 			</form>
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced. Empty, they take no room. -->
 			<div class="so-form__messages">
@@ -883,6 +889,22 @@
 	.so-form__control:where(:autofill) {
 		-webkit-text-fill-color: var(--so-form-ink);
 		box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--so-form-tick) 6%, var(--so-form-field));
+	}
+	/* The browser's calendar and clock buttons, drawn in the field's own ink: its own icons follow the page's colour
+	   scheme, not the field's, so they all but vanish on a dark look's field. */
+	.so-form__control::-webkit-calendar-picker-indicator {
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Cpath d='M3 4h18v18H3z'/%3E%3C/svg%3E") center / 1.125em no-repeat;
+		forced-color-adjust: none;
+		cursor: pointer;
+	}
+	.so-form__control:where([type='time'])::-webkit-calendar-picker-indicator {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+	}
+	/* The first field to put right is jumped to: it stops below the sticky header, with its label in view. */
+	.so-form__control,
+	.so-form__toggle {
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 	}
 	/* Email addresses and phone numbers are typed left to right, whichever way the page runs, and start at the side
 	   the page's text does. */
@@ -1145,8 +1167,15 @@
 		align-items: center;
 		justify-items: center;
 	}
+	/* The direct way to write leads while the form cannot send. */
+	:where(.so-form__actions) :global(.so-form__direct:where(.so-btn--primary)) {
+		order: -1;
+	}
 	/* A phone's send button spans the form, under the thumb. */
 	@media (max-width: 767.98px) {
+		:where(.so-form__actions) :global(.so-form__direct:where(.so-btn--primary)) {
+			width: 100%;
+		}
 		:where(.so-form__actions) .so-form__send {
 			width: 100%;
 		}

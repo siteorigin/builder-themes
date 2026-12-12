@@ -487,13 +487,15 @@
 			"label": "Featured card text",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
 			]
 		},
 		"featuredImage": {
 			"nodeId": "featuredImage",
 			"label": "Featured picture",
 			"styleControls": [
+				"minHeight",
 				"objectPosition",
 				"scale",
 				"transition",
@@ -524,7 +526,8 @@
 			"label": "Card text",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
 			],
 			"list": "items"
 		},

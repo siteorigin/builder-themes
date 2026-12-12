@@ -689,6 +689,36 @@
 				"maxWidth"
 			]
 		},
+		"comparison": {
+			"nodeId": "comparison",
+			"label": "Comparison",
+			"variables": {
+				"featureScale": {
+					"css": "--compare-feature-scale",
+					"kind": "number",
+					"label": "Feature column width",
+					"description": "How wide the feature names’ column is beside the plans, from tablet up, as a percentage of its standard width.",
+					"min": 70,
+					"max": 130,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Narrow"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 120,
+							"label": "Wide"
+						}
+					]
+				}
+			}
+		},
 		"plans": {
 			"nodeId": "plans",
 			"label": "Plans row",

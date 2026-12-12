@@ -36,7 +36,7 @@
 	class={['testimonial', `testimonial--size-${variant_size}`, `testimonial--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<blockquote class="testimonial__body">
+	<blockquote class={['testimonial__body', so_o?.quoteBody]}>
 		<SoIcon name="quote" class="testimonial__mark" />
 		<p data-so-text={so_text?.('quote')} class={['testimonial__quote', so_o?.quote]}>{quote}</p>
 	</blockquote>
@@ -55,7 +55,7 @@
 									class={['testimonial__portrait', so_o?.portrait]}
 								/>
 							{:else if has(initials)}
-								<div class="testimonial__disc"><span data-so-text={so_text?.('initials')} class="testimonial__initials">{initials}</span></div>
+								<div class={['testimonial__disc', so_o?.portrait]}><span data-so-text={so_text?.('initials')} class="testimonial__initials">{initials}</span></div>
 							{/if}
 							{#if has(name) || has(role)}
 								<div class="testimonial__person">
@@ -177,7 +177,8 @@
 		justify-content: center;
 		flex-shrink: 0;
 		width: 48px;
-		height: 48px;
+		min-height: 0;
+		aspect-ratio: 1 / 1;
 		border-radius: var(--so-radius-pill);
 		background: color-mix(in srgb, currentColor 7%, transparent);
 	}

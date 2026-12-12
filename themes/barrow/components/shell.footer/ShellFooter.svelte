@@ -71,7 +71,7 @@
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, columns.length > 1 && ['footer--columns', `footer--groups-${groups}`], so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__top', so_o?.columns]}>
-			<div class="footer__brand">
+			<div class={['footer__brand', so_o?.identity]}>
 				{#if logoShown}
 					<div class={['footer__lockup', nameHidden && 'footer__lockup--alone']}>
 						<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
@@ -80,7 +80,7 @@
 				{:else}
 					<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
 				{/if}
-				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 				{#if has(social)}
 					<ul class="footer__social">
 						{#each social as item (item.id)}
@@ -103,7 +103,7 @@
 						{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
 						{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
 					{/if}
-					<ul class="footer__list">
+					<ul class={['footer__list', so_o?.linkList]}>
 						{#each column.items as item (item.id)}
 							<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 						{/each}
@@ -113,7 +113,7 @@
 			{#if has(contact)}
 				<div class="footer__group footer__contact">
 					{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
-					<ul class="footer__list">
+					<ul class={['footer__list', so_o?.linkList]}>
 						{#each contact as item (item.id)}
 							<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 						{/each}
@@ -145,10 +145,12 @@
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		padding-block: var(--so-space-section) var(--so-space-xl);
 		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it; with none set, this does nothing. */
+		align-content: center;
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	.footer:where(.footer--tone-light) {
+	.footer:where(.footer--tone-light, .footer--tone-campaign) {
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
@@ -156,6 +158,12 @@
 		--so-surface-ink-secondary-edge: initial;
 		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+	}
+	.footer:where(.footer--tone-light, .footer--tone-campaign) {
+		--footer-quiet: 86%;
+	}
+	.footer:where(.footer--tone-campaign) {
+		background: var(--so-color-campaign, var(--so-color-surface-alt));
 	}
 	.footer:where(.footer--layout-minimal) {
 		padding-block-start: var(--so-space-3xl);
@@ -190,8 +198,6 @@
 		gap: var(--so-space-sm);
 		grid-column: 1 / -1;
 		min-width: 0;
-		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid currentColor;
 	}
 	:where(.footer--layout-minimal) .footer__brand {
 		max-width: 28em;
@@ -199,12 +205,16 @@
 		border-block-start: none;
 	}
 	.footer__name {
-		font-family: var(--so-font-display);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
-		text-transform: var(--so-text-h3-transform, none);
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
+		overflow-wrap: anywhere;
+	}
+	:where(.footer--layout-minimal) .footer__name {
+		font-size: var(--so-text-h2-size);
 	}
 	/* The logo stands level with the name, at about the height of its first line; shown alone it is a little taller.
 	   In a brand column too narrow for both, the name moves under the logo rather than squeezing beside it. */
@@ -242,7 +252,7 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		color: color-mix(in srgb, currentColor var(--footer-quiet, 72%), transparent);
 	}
 
 	/* Icon buttons a full touch target wide, pulled out so their icons line up with the text. */
@@ -261,7 +271,7 @@
 		width: 44px;
 		height: 44px;
 		border-radius: var(--so-radius-sm);
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		color: color-mix(in srgb, currentColor var(--footer-quiet, 72%), transparent);
 	}
 	:where(.footer__social-item) :global(.footer__social-link:where(:active)) {
 		background: color-mix(in srgb, currentColor 14%, transparent);
@@ -290,23 +300,23 @@
 		display: none;
 	}
 	.footer__heading {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-button-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
 	}
 	.footer__list {
 		display: flex;
 		flex-direction: column;
 		overflow-wrap: anywhere;
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
 	}
 	:where(.footer--layout-minimal) .footer__list {
 		flex-direction: row;
@@ -315,8 +325,8 @@
 		gap: var(--so-space-xs) var(--so-space-xl);
 	}
 	:where(.footer__top, .footer__bottom) :global(.footer__link) {
-		--so-btn-fg: color-mix(in srgb, currentColor 72%, transparent);
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		--so-btn-fg: color-mix(in srgb, currentColor var(--footer-quiet, 72%), transparent);
+		color: color-mix(in srgb, currentColor var(--footer-quiet, 72%), transparent);
 	}
 
 	/* The sign-up, the Signup form in the Newsletter sign-up slot: a card of its own across the footer, between the links
@@ -358,7 +368,7 @@
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
 		font-variant-numeric: tabular-nums;
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		color: color-mix(in srgb, currentColor var(--footer-quiet, 72%), transparent);
 	}
 	.footer__legal {
 		display: flex;
@@ -456,10 +466,24 @@
 		}
 		/* The brand, four columns of links and the contact details fit one row from the narrowest desktop up. */
 		:where(.footer--columns) .footer__top {
-			grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		.footer__brand {
-			grid-column: auto;
+		:where(.footer--groups-2) .footer__top {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.footer--groups-3) .footer__top {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.footer--groups-5) .footer__top {
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+		}
+		/* The shop's name is the footer's sign, across its width, with what the shop is at the far end of its line. */
+		.footer__brand:where(.footer--layout-default *) {
+			flex-flow: row wrap;
+			align-items: end;
+			justify-content: space-between;
+			column-gap: var(--so-space-2xl);
+			padding-block-end: var(--so-space-md);
 		}
 		.footer__group {
 			gap: var(--so-space-md);
@@ -523,15 +547,6 @@
 		padding-block-start: 0;
 		border-block-start: none;
 	}
-	.footer__heading {
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
-		opacity: 0.72;
-	}
 	/* A link is a name or an address, never hyphenated: an email split as "ex-ample" reads as a different address. */
 	:where(.footer__list) :global(.footer__link) {
 		hyphens: manual;
@@ -543,6 +558,25 @@
 		/* A last group left alone on its row takes the whole row, so an email in it has room to stay on one line. */
 		:where(.footer--columns .footer__top) > .footer__group:where(:last-child:nth-child(even)) {
 			grid-column: 1 / -1;
+		}
+	}
+
+	/* On a phone the footer stays in proportion to a short page: closer rows, and a third group under the first two lays
+	   its links across the width. */
+	@media (max-width: 767.98px) {
+		.footer {
+			padding-block: var(--so-space-xl) var(--so-space-lg);
+		}
+		.footer__top:where(:not(.footer--layout-minimal *)) {
+			row-gap: var(--so-space-lg);
+		}
+		.footer__group:where(:nth-child(4):last-child) {
+			grid-column: 1 / -1;
+		}
+		.footer__list:where(.footer__group:nth-child(4):last-child *) {
+			flex-direction: row;
+			flex-wrap: wrap;
+			column-gap: var(--so-space-lg);
 		}
 	}
 </style>

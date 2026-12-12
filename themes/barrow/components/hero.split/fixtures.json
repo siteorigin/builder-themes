@@ -36,5 +36,264 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"copy-narrowest": {
+		"props": {
+			"primaryLabel": "Shop the range",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"image": {
+				"assetId": "@media:ember-hero",
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"copy-widest-picture-first": {
+		"props": {
+			"primaryLabel": "Shop the range",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"image": {
+				"assetId": "@media:ember-hero",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"wall-narrowest": {
+		"props": {
+			"primaryLabel": "Shop the range",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"image": {
+				"assetId": "@media:ember-hero",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "wall",
+			"height": "screen"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "block.facts",
+					"props": {}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"screen-products-narrowest": {
+		"props": {
+			"primaryLabel": "Shop the range",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"image": {
+				"assetId": "@media:ember-hero",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "media-start",
+			"height": "screen"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "block.facts",
+					"props": {}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"wall-widest": {
+		"props": {
+			"primaryLabel": "Shop the range",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"image": {
+				"assetId": "@media:ember-hero",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "wall",
+			"height": "screen"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "block.facts",
+					"props": {}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"screen-products-widest": {
+		"props": {
+			"primaryLabel": "Shop the range",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"image": {
+				"assetId": "@media:ember-hero",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "media-start",
+			"height": "screen"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "block.facts",
+					"props": {}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"stage-inset-least": {
+		"props": {
+			"primaryLabel": "Shop the range",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"image": {
+				"assetId": "@media:ember-hero",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "stage",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"var:stageInset": 75
+				}
+			}
+		}
+	},
+	"stage-inset-most": {
+		"props": {
+			"primaryLabel": "Shop the range",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"image": {
+				"assetId": "@media:ember-hero",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "stage",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"var:stageInset": 140
+				}
+			}
+		}
+	},
+	"every-size-set": {
+		"props": {
+			"primaryLabel": "Shop the range",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"image": {
+				"assetId": "@media:ember-hero",
+				"alt": ""
+			}
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "block.facts",
+					"props": {}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"minHeight": "760px"
+				}
+			},
+			"content": {
+				"base": {
+					"paddingBlock": "90px",
+					"paddingInline": "70px"
+				}
+			},
+			"products": {
+				"base": {
+					"paddingBlock": "30px",
+					"paddingInline": "70px"
+				}
+			}
+		}
 	}
 }

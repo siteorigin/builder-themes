@@ -219,8 +219,17 @@
 			"nodeId": "cardImage",
 			"label": "Collection image",
 			"styleControls": [
+				"width",
+				"aspectRatio",
 				"radius",
 				"background"
+			]
+		},
+		"cardCopy": {
+			"nodeId": "cardCopy",
+			"label": "Collection text",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"cardTitle": {
@@ -253,8 +262,14 @@
 				"muted": {
 					"label": "Soft background"
 				},
+				"campaign": {
+					"label": "Campaign panel"
+				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"plain": {
+					"label": "No background"
 				}
 			}
 		},
@@ -266,8 +281,14 @@
 				"directory": {
 					"label": "Directory"
 				},
+				"board": {
+					"label": "Store board"
+				},
 				"links": {
 					"label": "Category links"
+				},
+				"list": {
+					"label": "Category list"
 				}
 			}
 		}

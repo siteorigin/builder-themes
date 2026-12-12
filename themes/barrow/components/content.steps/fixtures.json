@@ -65,5 +65,89 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"every-control": {
+		"props": {
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "32px"
+				}
+			}
+		}
+	},
+	"split": {
+		"props": {
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"narrow-heading": {
+		"props": {
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"wide-heading": {
+		"props": {
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"close-steps": {
+		"overrides": {
+			"list": {
+				"base": {
+					"var:spacingScale": 50
+				}
+			}
+		}
+	},
+	"airy-steps": {
+		"overrides": {
+			"list": {
+				"base": {
+					"var:spacingScale": 150
+				}
+			}
+		}
 	}
 }

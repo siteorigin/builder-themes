@@ -88,7 +88,7 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "md-quote",
+					"id": "quoteBody",
 					"tag": "blockquote",
 					"children": [
 						{
@@ -169,6 +169,13 @@
 				"transitionEasing",
 				"gap",
 				"maxWidth"
+			]
+		},
+		"quoteBody": {
+			"nodeId": "quoteBody",
+			"label": "Quotation mark and quote",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"quote": {

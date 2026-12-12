@@ -106,6 +106,7 @@
 			"type": "enum",
 			"label": "Action style",
 			"default": "primary",
+			"description": "Link drawn as a search box is still a link: nobody can type in it. Set Action link to your search page.",
 			"options": [
 				{
 					"value": "primary",
@@ -114,6 +115,10 @@
 				{
 					"value": "secondary",
 					"label": "Outlined button"
+				},
+				{
+					"value": "search",
+					"label": "Link drawn as a search box"
 				}
 			],
 			"group": "Action"
@@ -176,6 +181,29 @@
 				{
 					"value": "inverse",
 					"label": "Dark"
+				},
+				{
+					"value": "campaign",
+					"label": "Campaign panel"
+				}
+			]
+		},
+		"navPosition": {
+			"type": "enum",
+			"label": "Arrangement",
+			"default": "start",
+			"options": [
+				{
+					"value": "start",
+					"label": "Links beside the name"
+				},
+				{
+					"value": "end",
+					"label": "Links at the end"
+				},
+				{
+					"value": "centred",
+					"label": "Name in the middle"
 				}
 			]
 		},
@@ -199,13 +227,31 @@
 				"hidden"
 			]
 		},
+		"noticeInner": {
+			"nodeId": "noticeInner",
+			"label": "Notice",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"maxWidth"
+			]
+		},
 		"container": {
 			"nodeId": "container",
 			"label": "Header row",
 			"styleControls": [
+				"maxWidth",
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
 			]
 		},
 		"brand": {
@@ -219,6 +265,13 @@
 				"textTransform",
 				"letterSpacing",
 				"color"
+			]
+		},
+		"navList": {
+			"nodeId": "navList",
+			"label": "Menu list",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"link": {

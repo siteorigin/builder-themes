@@ -64,9 +64,9 @@
 			</div>
 		{/if}
 		{#if has(days) || has(actionLabel)}
-			<div class="schedule__body">
+			<div class={['schedule__body', so_o?.days]}>
 				{#each days as day (day.id)}
-					<div class="schedule__day">
+					<div class={['schedule__day', so_o?.dayGroup]}>
 						{#if has(day.label)}
 							<svelte:element this={dayHeading} class={['schedule__day-heading', so_o?.day]}>{day.label}</svelte:element>
 						{/if}
@@ -76,7 +76,7 @@
 								<li class={['schedule__item', so_o?.item]}>
 									<!-- A time reads in its own direction, so "10:30–11:15" never runs backwards in right-to-left text. -->
 									{#if has(words(item.time))}<p class={['schedule__time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>{/if}
-									<div class="schedule__text">
+									<div class={['schedule__text', so_o?.entryText]}>
 										{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
 										{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class="schedule__details">{item.details}</p>{/if}
 										{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class="schedule__place">{item.place}</p>{/if}

@@ -99,5 +99,26 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"every-control": {
+		"overrides": {
+			"step": {
+				"base": {
+					"paddingBlock": "20px"
+				}
+			},
+			"stepTitle": {
+				"base": {
+					"paddingBlock": "20px",
+					"paddingInline": "40px",
+					"minHeight": "88px"
+				}
+			},
+			"stepDetails": {
+				"base": {
+					"paddingInline": "40px"
+				}
+			}
+		}
 	}
 }

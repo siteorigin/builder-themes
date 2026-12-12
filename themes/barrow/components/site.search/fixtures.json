@@ -41,5 +41,74 @@
 	},
 	"inverse": {
 		"variants": { "tone": "inverse" }
+	},
+	"sizes-and-spacing": {
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.2xl"
+					},
+					"minHeight": "40rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "600px",
+					"gap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "10em"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "18em"
+				}
+			},
+			"form": {
+				"base": {
+					"rowGap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"field": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.sm"
+					},
+					"paddingInline": {
+						"token": "space.lg"
+					},
+					"gap": {
+						"token": "space.md"
+					},
+					"minHeight": "72px"
+				}
+			},
+			"submit": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.sm"
+					},
+					"paddingInline": {
+						"token": "space.xl"
+					},
+					"minHeight": "56px"
+				}
+			},
+			"results": {
+				"base": {
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			}
+		}
 	}
 }

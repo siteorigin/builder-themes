@@ -291,7 +291,7 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-tab",
+											"id": "tab",
 											"tag": "dt",
 											"children": [
 												{
@@ -318,37 +318,44 @@
 											"shownWhenChosen": true,
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-heading",
-													"tag": "h3",
-													"text": {
-														"$item": "heading"
-													},
-													"when": {
-														"$item": "heading"
-													},
-													"itemHeading": true
-												},
-												{
-													"kind": "rich",
-													"id": "md-copy",
-													"text": {
-														"$item": "copy"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "md-action",
-													"link": {
-														"$item": "actionLink"
-													},
-													"label": {
-														"$item": "actionLabel"
-													},
-													"appearance": "text",
-													"when": {
-														"$item": "actionLabel"
-													}
+													"kind": "element",
+													"id": "panelCopy",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "panelTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "heading"
+															},
+															"when": {
+																"$item": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "rich",
+															"id": "panelBody",
+															"text": {
+																"$item": "copy"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "md-action",
+															"link": {
+																"$item": "actionLink"
+															},
+															"label": {
+																"$item": "actionLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "actionLabel"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -413,6 +420,15 @@
 				"justify"
 			]
 		},
+		"tab": {
+			"nodeId": "tab",
+			"label": "Tabs",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
 		"panels": {
 			"nodeId": "panels",
 			"label": "Panels",
@@ -452,6 +468,27 @@
 					]
 				}
 			}
+		},
+		"panelCopy": {
+			"nodeId": "panelCopy",
+			"label": "Panel text",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"panelTitle": {
+			"nodeId": "panelTitle",
+			"label": "Panel heading",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"panelBody": {
+			"nodeId": "panelBody",
+			"label": "Panel copy",
+			"styleControls": [
+				"maxWidth"
+			]
 		},
 		"frame": {
 			"nodeId": "frame",

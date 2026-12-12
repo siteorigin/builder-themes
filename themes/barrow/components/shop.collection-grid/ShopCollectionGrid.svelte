@@ -2,8 +2,11 @@
 	/**
 	 * Collection grid: Barrow's category directory. The collections chosen, or the store’s own list, as a ruled index of
 	 * routes into the shop: a small picture, the collection’s name and what the merchant says is in it, each one link.
+	 * As a Store board, the categories are the shop's own signs: each name at headline size across the page, what is in
+	 * it beside it and its picture at the line's end.
 	 * As Category links, it is the row of categories under a collection's title: each name a link, the collection the
-	 * page shows marked as the current page, so a shopper moves to the next category without the menu.
+	 * page shows marked as the current page, so a shopper moves to the next category without the menu. As a Category list,
+	 * the same links stand one to a ruled line, for a narrow column.
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
@@ -39,7 +42,8 @@
 	// When any route says what is in it, every name starts level with the top of its picture, so names in a row line up.
 	const described = $derived(collections_.some((item) => typeof item.description === 'string' && item.description.trim()));
 	// When some routes have a picture, one without keeps their measure with a quiet square holding its initial.
-	const pictured = $derived(collections_.some((item) => picture(item.image, '64px')));
+	const pictureSizes = $derived(variant_layout === 'board' ? '(min-width: 1024px) 104px, 80px' : '64px');
+	const pictured = $derived(collections_.some((item) => picture(item.image, pictureSizes)));
 	// The collection this page shows: the storefront's /collections/[handle] template names it in its parameters, a
 	// collection's own page in its address. A product's handle (/products/[handle]) names no collection.
 	const here = $derived(/\/collections\/\[handle\]/.test(page.route?.id ?? '') ? page.params?.handle : /\/collections\/([^/[\]]+)\/?$/.exec(page.route?.id ?? '')?.[1]);
@@ -57,7 +61,7 @@
 			</div>
 		{/if}
 		<ShopNote status={list.status} empty={!collections_.length} sampled={list.unreached} retry={list.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-		{#if collections_.length && variant_layout === 'links'}
+		{#if collections_.length && (variant_layout === 'links' || variant_layout === 'list')}
 			<nav aria-labelledby={has(heading) ? `${uid}-heading` : undefined} aria-label={has(heading) ? undefined : has(navLabel) ? navLabel : 'Shop categories'}>
 				<ul role="list" class={['collection-grid__links', so_o?.grid]}>
 					{#each collections_ as item (item.id)}
@@ -71,11 +75,11 @@
 			<nav aria-labelledby={has(heading) ? `${uid}-heading` : undefined} aria-label={has(heading) ? undefined : has(navLabel) ? navLabel : 'Shop categories'}>
 				<ul role="list" class={['collection-grid__grid', `collection-grid__grid--columns-${columns}`, described && 'collection-grid__grid--described', so_o?.grid]}>
 					{#each collections_ as item, i (item.id)}
-						{@const image = picture(item.image, '64px')}
+						{@const image = picture(item.image, pictureSizes)}
 						{@const about = typeof item.description === 'string' ? item.description.trim() : ''}
 						<li class={['collection-grid__card', !image && !pictured && 'collection-grid__card--plain', so_o?.card]}>
 							{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else if pictured}<span class={['collection-grid__image', 'collection-grid__initial', so_o?.cardImage]} aria-hidden="true">{Array.from(item.title.trim())[0]?.toUpperCase()}</span>{/if}
-							<div class="collection-grid__text">
+							<div class={['collection-grid__text', so_o?.cardCopy]}>
 								<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)} aria-describedby={about ? `${uid}-${i}` : undefined}><span class="collection-grid__name">{item.title}</span><span class="collection-grid__arrow" aria-hidden="true"></span></a>
 								{#if about}<p class={['collection-grid__about', so_o?.cardDescription]} id={`${uid}-${i}`}>{about}</p>{/if}
 							</div>
@@ -100,6 +104,15 @@
 	}
 	.collection-grid:where(.collection-grid--tone-muted) {
 		background: var(--so-color-surface-alt);
+	}
+	.collection-grid:where(.collection-grid--tone-campaign) {
+		background: var(--so-color-campaign, var(--so-color-surface-alt));
+	}
+	/* None of its own: it stands on what it is placed in, such as a page's title. */
+	.collection-grid:where(.collection-grid--tone-plain) {
+		padding: 0;
+		background: none;
+		color: inherit;
 	}
 	.collection-grid:where(.collection-grid--tone-inverse) {
 		background: var(--so-color-inverse);
@@ -175,7 +188,8 @@
 		display: block;
 		flex: none;
 		width: 64px;
-		height: 64px;
+		height: auto;
+		aspect-ratio: 1;
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-surface-alt);
@@ -273,6 +287,9 @@
 		color: var(--so-color-muted);
 		max-width: 44ch;
 	}
+	:where(.collection-grid--tone-campaign) :is(.collection-grid__lead, .collection-grid__about, .collection-grid__arrow) {
+		color: color-mix(in srgb, var(--so-color-text) 86%, transparent);
+	}
 	:where(.collection-grid--tone-inverse) .collection-grid__about {
 		color: var(--so-color-on-inverse);
 	}
@@ -331,7 +348,6 @@
 		}
 		.collection-grid__image {
 			width: 48px;
-			height: 48px;
 		}
 	}
 
@@ -398,6 +414,88 @@
 		}
 	}
 
+	/* The store board: one category to a line, its name at headline size, what is in it in a column of its own and its
+	   picture, a product's 4:5, at the end. The only rules on the page's width, so it reads as the shop's directory. */
+	.collection-grid:where(.collection-grid--layout-board) {
+		padding-block: var(--so-space-2xl) var(--so-space-section);
+	}
+	.collection-grid__grid:where(.collection-grid--layout-board *) {
+		grid-template-columns: minmax(0, 1fr);
+		--collection-grid-rule: currentColor;
+		border-block-end: 0;
+	}
+	.collection-grid__card:where(.collection-grid--layout-board *) {
+		flex-direction: row-reverse;
+		align-items: center;
+		gap: var(--so-space-lg);
+		padding-block: var(--so-space-md);
+		border-block-start: 0;
+		border-block-end: 1px solid var(--so-color-border);
+	}
+	.collection-grid__image:where(.collection-grid--layout-board *) {
+		width: 80px;
+		aspect-ratio: 4 / 5;
+		border-radius: var(--so-radius-picture, 0px);
+		background: var(--so-color-picture-mat, var(--so-color-surface-alt));
+	}
+	.collection-grid__text:where(.collection-grid--layout-board *) {
+		min-height: 0;
+		justify-content: center;
+		gap: var(--so-space-xs);
+	}
+	.collection-grid__title:where(.collection-grid--layout-board *) {
+		display: block;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	/* On a narrow phone a long name in capitals still fits its line. */
+	@media (max-width: 479.98px) {
+		.collection-grid__card:where(.collection-grid--layout-board *) {
+			gap: var(--so-space-md);
+		}
+		.collection-grid__image:where(.collection-grid--layout-board *) {
+			width: 64px;
+		}
+		.collection-grid__title:where(.collection-grid--layout-board *) {
+			font-size: calc(var(--so-text-h1-size) * 0.84);
+		}
+	}
+	.collection-grid__arrow:where(.collection-grid--layout-board *) {
+		display: none;
+	}
+	.collection-grid__about:where(.collection-grid--layout-board *) {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	@media (min-width: 1024px) {
+		.collection-grid__text:where(.collection-grid--layout-board *) {
+			display: grid;
+			grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+			align-items: center;
+			gap: var(--so-space-2xl);
+		}
+		.collection-grid__image:where(.collection-grid--layout-board *) {
+			width: 104px;
+		}
+	}
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		.collection-grid__name:where(.collection-grid--layout-board *) {
+			display: inline-block;
+			transition: translate 220ms cubic-bezier(0.16, 1, 0.3, 1);
+		}
+		.collection-grid__name:where(.collection-grid--layout-board .collection-grid__card:hover *) {
+			translate: 12px 0;
+			text-decoration: none;
+		}
+		.collection-grid__name:where(.collection-grid--layout-board .collection-grid__card:hover *):where(:dir(rtl)) {
+			translate: -12px 0;
+		}
+	}
+
 	/* Category links: the categories as one wrapping row of names, each a 44 px target, the current one in ink with a
 	   2 px rule under it, as the header marks its current item. The row sits close under a collection's title. */
 	.collection-grid:where(.collection-grid--layout-links) {
@@ -447,7 +545,35 @@
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
+	:where(.collection-grid--tone-campaign) .collection-grid__link {
+		color: color-mix(in srgb, var(--so-color-text) 86%, transparent);
+	}
+	:where(.collection-grid--tone-campaign) .collection-grid__link:where([aria-current='page']) {
+		color: var(--so-color-text);
+	}
 	:where(.collection-grid--tone-inverse) .collection-grid__link {
 		color: var(--so-color-on-inverse);
+	}
+	:where(.collection-grid--tone-plain) .collection-grid__link {
+		color: color-mix(in srgb, currentColor 88%, transparent);
+	}
+	:where(.collection-grid--tone-plain) .collection-grid__link:where([aria-current='page']) {
+		color: inherit;
+	}
+
+	/* Category list: one to a line, each a whole row, the current one in full ink with its mark at the line's start. */
+	.collection-grid__links:where(.collection-grid--layout-list *) {
+		flex-direction: column;
+		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	}
+	.collection-grid__link-item:where(.collection-grid--layout-list *) {
+		border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	}
+	.collection-grid__link:where(.collection-grid--layout-list *) {
+		flex: 1;
+		min-height: 48px;
+	}
+	.collection-grid:where(.collection-grid--tone-plain) {
+		padding: 0;
 	}
 </style>

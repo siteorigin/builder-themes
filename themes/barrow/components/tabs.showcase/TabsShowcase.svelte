@@ -58,7 +58,7 @@
 						<SoLink
 							appearance="plain"
 							so_control
-							class="tabs__tab"
+							class={['tabs__tab', so_o?.tab]}
 							role="tab"
 							id={tabId(tab)}
 							aria-selected={open === tab.id}
@@ -82,9 +82,9 @@
 						tabindex="0"
 						data-tab-label={label(tab, i)}
 					>
-						<div class="tabs__content">
-							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
+						<div class={['tabs__content', so_o?.panelCopy]}>
+							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class={['tabs__title', so_o?.panelTitle]}>{tab.heading}</svelte:element>{/if}
+							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class={['tabs__copy', so_o?.panelBody]} />{/if}
 							{#if has(tab.actionLabel)}
 								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
 							{/if}

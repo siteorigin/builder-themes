@@ -22,5 +22,19 @@
 			"role": "",
 			"disclosure": ""
 		}
+	},
+	"every-control": {
+		"overrides": {
+			"quoteBody": {
+				"base": {
+					"rowGap": "40px"
+				}
+			},
+			"portrait": {
+				"base": {
+					"width": "80px"
+				}
+			}
+		}
 	}
 }

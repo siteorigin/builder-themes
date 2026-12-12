@@ -157,5 +157,86 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"sizes-and-spacing": {
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.2xl"
+					},
+					"minHeight": "60rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px",
+					"gap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "500px",
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "10em"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "20em"
+				}
+			},
+			"grid": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"featuredBody": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.md"
+					},
+					"rowGap": {
+						"token": "space.md"
+					}
+				}
+			},
+			"featuredImage": {
+				"base": {
+					"minHeight": "480px"
+				}
+			},
+			"cardBody": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.md"
+					},
+					"rowGap": {
+						"token": "space.md"
+					}
+				}
+			},
+			"cardImage": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			}
+		}
 	}
 }

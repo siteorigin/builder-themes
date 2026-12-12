@@ -254,7 +254,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"container": {
@@ -271,6 +272,14 @@
 				"gap"
 			]
 		},
+		"identity": {
+			"nodeId": "identity",
+			"label": "Brand block",
+			"styleControls": [
+				"paddingBlock",
+				"rowGap"
+			]
+		},
 		"logo": {
 			"nodeId": "logo",
 			"label": "Logo",
@@ -285,6 +294,22 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"tagline": {
+			"nodeId": "tagline",
+			"label": "Tagline",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"linkList": {
+			"nodeId": "linkList",
+			"label": "Link list",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"copyright": {
@@ -338,6 +363,9 @@
 				},
 				"light": {
 					"label": "Light"
+				},
+				"campaign": {
+					"label": "Campaign panel"
 				}
 			}
 		},

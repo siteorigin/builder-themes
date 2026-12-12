@@ -32,6 +32,7 @@
 		retryLabel = '',
 		variant_tone = 'default',
 		variant_layout = 'results',
+		variant_arrangement = 'stacked',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -75,26 +76,32 @@
 </script>
 
 {#if shopOn || has(unavailableMessage)}
-<section class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, `shop-search--arranged-${variant_arrangement}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['shop-search__inner', so_o?.container]}>
-		{#if has(heading) || has(shopOn ? lead : unavailableMessage)}
-			<div class="shop-search__intro">
-				{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-				{#if shopOn && has(lead)}
-					<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>
-				{:else if !shopOn && has(unavailableMessage)}
-					<p data-so-text={so_text?.('unavailableMessage')} class={['shop-search__lead', so_o?.lead]}>{unavailableMessage}</p>
-				{/if}
-			</div>
-		{/if}
-		{#if shopOn}
-			<form class="shop-search__form" role="search" onsubmit={submit}>
-				<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
-				<div class="shop-search__row">
-					<input class={['shop-search__field', so_o?.field]} id="{uid}-q" type="search" autocomplete="off" {placeholder} bind:this={input} bind:value={search.typed} oninput={() => (short = false)} onkeydown={keydown} aria-controls="{uid}-found" />
-					<button type="submit" class="so-btn so-btn--primary shop-search__submit">{text().searchButton}</button>
+		<div class={['shop-search__pair', so_o?.pair]}>
+			{#if has(heading) || has(shopOn ? lead : unavailableMessage)}
+				<div class={['shop-search__intro', so_o?.intro]}>
+					{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+					{#if shopOn && has(lead)}
+						<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>
+					{:else if !shopOn && has(unavailableMessage)}
+						<p data-so-text={so_text?.('unavailableMessage')} class={['shop-search__lead', so_o?.lead]}>{unavailableMessage}</p>
+					{/if}
 				</div>
-			</form>
+			{/if}
+			{#if shopOn}
+				<div class={['shop-search__side', so_o?.searchColumn]}>
+					<form class={['shop-search__form', so_o?.form]} role="search" onsubmit={submit}>
+						<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
+						<div class={['shop-search__row', so_o?.searchRow]}>
+							<input class={['shop-search__field', so_o?.field]} id="{uid}-q" type="search" autocomplete="off" {placeholder} bind:this={input} bind:value={search.typed} oninput={() => (short = false)} onkeydown={keydown} aria-controls="{uid}-found" />
+							<button type="submit" class={['so-btn', 'so-btn--primary', 'shop-search__submit', so_o?.submit]}>{text().searchButton}</button>
+						</div>
+					</form>
+				</div>
+			{/if}
+		</div>
+		{#if shopOn}
 			<div class="shop-search__found" id="{uid}-found">
 				<div class={['shop-search__outcome', settled && total === 0 && 'shop-search__outcome--none']}>
 					<p class="shop-search__count" role="status">{outcome}</p>
@@ -136,6 +143,10 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	.shop-search:where(.shop-search--tone-campaign) {
+		background: var(--so-color-campaign, var(--so-color-surface-alt));
+		--so-color-muted: color-mix(in srgb, var(--so-color-text) 86%, var(--so-color-campaign, var(--so-color-surface-alt)));
+	}
 	.shop-search__inner {
 		display: flex;
 		flex-direction: column;
@@ -143,6 +154,13 @@
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	/* The heading and the search box, as far apart as the container's own gap until they stand side by side. */
+	.shop-search__pair {
+		--shop-search-split: 4;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
 	}
 	.shop-search__intro {
 		display: flex;
@@ -170,6 +188,50 @@
 	:where(.shop-search--tone-inverse) .shop-search__lead {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
+	}
+	/* In the middle: the title, the box and its count on the page's centre line; what is found keeps the whole width. */
+	:where(.shop-search--arranged-centred) .shop-search__intro {
+		align-self: center;
+		align-items: center;
+		text-align: center;
+	}
+	.shop-search__form:where(.shop-search--arranged-centred *) {
+		margin-inline: auto;
+	}
+	.shop-search__outcome:where(.shop-search--arranged-centred *) {
+		align-items: center;
+		text-align: center;
+	}
+	/* Large title, wide box: the shop's sign, and a box eight columns long. */
+	:where(.shop-search--arranged-wide) .shop-search__intro {
+		max-width: none;
+	}
+	:where(.shop-search--arranged-wide) .shop-search__heading {
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.shop-search__form:where(.shop-search--arranged-wide *) {
+		max-width: 56rem;
+	}
+	/* Beside: the title in its share of the row, the box in the rest; what is found runs under both. */
+	@media (min-width: 1024px) {
+		.shop-search__inner:where(.shop-search--arranged-rail *) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.shop-search__pair:where(.shop-search--arranged-rail *) {
+			display: grid;
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--shop-search-split) / 12) minmax(0, 1fr);
+			align-items: end;
+			column-gap: var(--so-space-2xl);
+		}
+		.shop-search__intro:where(.shop-search--arranged-rail *) {
+			max-width: none;
+		}
+		.shop-search__form:where(.shop-search--arranged-rail *) {
+			max-width: none;
+		}
 	}
 	/* One result lies across the row on the grid's own columns, its picture a card's width and its name and price
 	   beside it, as in the product grid. */
@@ -308,5 +370,17 @@
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 		caret-color: var(--so-color-text);
+	}
+	/* The browser's own clear button is drawn for a white box and is a few pixels wide: this one takes the box's ink and
+	   is a fingertip across, its cross in the middle. Escape clears the box as well. */
+	.shop-search__field::-webkit-search-cancel-button {
+		appearance: none;
+		width: 44px;
+		height: 44px;
+		margin-block: -12px;
+		margin-inline-end: calc(-1 * var(--so-space-sm));
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1 1l12 12M13 1L1 13' stroke='%23000' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+		cursor: pointer;
 	}
 </style>
