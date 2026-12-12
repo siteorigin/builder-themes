@@ -348,6 +348,10 @@
 				"gap"
 			]
 		},
+		"inset": {
+			"nodeId": "inset",
+			"label": "Inset"
+		},
 		"copy": {
 			"nodeId": "copy",
 			"label": "Copy and buttons",
@@ -471,7 +475,7 @@
 			"part": "content",
 			"variable": "headingShare",
 			"between": [
-				"title",
+				"inset",
 				"copy"
 			],
 			"of": 12,

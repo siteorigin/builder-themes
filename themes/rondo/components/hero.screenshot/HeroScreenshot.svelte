@@ -83,6 +83,11 @@
 						{/if}
 					</div>
 				{/if}
+				{#if so_editing && hasTitle && has(lead) && variant_layout === 'default'}
+					<!-- The divider measures two boxes on the same row. Give the canvas the space beside the copy,
+					     leaving the full-width title on its own row and the empty space out of the export. -->
+					<div class={['hero__inset', so_o?.inset]} aria-hidden="true"></div>
+				{/if}
 				{#if hasCopy}
 					<div class={['hero__copy', !has(lead) && 'hero__copy--actions', so_o?.copy]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
@@ -159,6 +164,9 @@
 		width: 100%;
 	}
 
+	.hero__inset {
+		display: none;
+	}
 	.hero__title {
 		display: flex;
 		flex-direction: column;
@@ -469,6 +477,15 @@
 		}
 		.hero__title {
 			grid-column: 1 / -2;
+		}
+		.hero__inset {
+			display: block;
+			grid-column: 1 / var(--hero-line);
+			grid-row: 2;
+			align-self: stretch;
+		}
+		.hero__copy:where(:not(:first-child)) {
+			grid-row: 2;
 		}
 		.hero__copy {
 			grid-column: var(--hero-line) / -1;
