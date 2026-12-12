@@ -315,11 +315,13 @@ Published, MIT-0. Brief: `themes/rondo/BRIEF.md`.
   - `hero`, `intro`: the stair with its picture at either side, above the statement or down the edge; six inner
     openings.
   - `features`: ruled rows, large titles alone or descending blocks of colour; solid fields of different sizes;
-    pictures that step left and right.
+    pictures that step left and right, or plates with large numbers.
   - `content`: steps as a drawn stair, each tread lower than the last.
-  - `blog`: selected work with its covers stepping down a row, as wide spreads, or as a numbered index.
+  - `blog`: selected work with its covers stepping down a row, as wide spreads, one wide over two, or as a numbered
+    index.
   - `stats`, `testimonials`, `team`: figures and quotes at display size; every second portrait stepped down.
-  - `cta`: a stepped field, a flat band, a block, a plain line of large words or a picture with the ask on it.
+  - `cta`: a stepped field, a flat band, a block, a compact strip, a plain line of large words, the address at display
+    size, or the field climbing into a wide picture. Each kit mostly keeps to a close of its own.
   - `contact`: the email set large; the form as a sheet, on a panel, first or after the direct routes.
 
 ## Barrow (`barrow`)
@@ -337,8 +339,9 @@ Published, MIT-0. Brief: `themes/barrow/BRIEF.md`.
   resting shadows. Only Cool goods sets its products on tiles.
 - **Motion:** none on entrance.
 - **Kits:**
-  - Alder Thread (clothing, the default; Neutral): a worn overshirt on a charcoal stage over a shelf of garments.
-  - Form & Grain (homeware; Warm goods): the title across the page over three tall bays, each a priced piece.
+  - Alder Thread (clothing, the default; Neutral): an overshirt being fastened, on a charcoal stage over a shelf of
+    garments.
+  - Form & Grain (homeware; Warm goods): the title across the page over three tall, unequal bays, each a priced piece.
   - Kindred Form (skin care; Fresh goods): a close still life in one half, the copy over a priced counter in the
     other.
   - Ember Parcel Coffee (Bright goods): orange over a dark brewing picture, beside a wall of bags.
@@ -350,7 +353,8 @@ Published, MIT-0. Brief: `themes/barrow/BRIEF.md`.
   - `hero`: one opening with an area for products: beside the picture, on it, around a product wall or over tall bays,
     at a band's, a screen's or a story's height.
   - `shop`: products in columns, as a shelf, a wall, bays or a pair on the picture; categories as tabs, a ruled index
-    or a store board of large names; the options, facts and delivery beside the buy button.
+    or a store board of large names; the options, facts and delivery beside the buy button. A page whose store is not
+    connected yet says so and keeps the rest.
   - `intro`: a title beside a picture, on it, over a panorama, across the page or in a side column, its categories
     under it.
   - `contact`: an answer before a form; cards, ruled lines or the first address as a sign.
