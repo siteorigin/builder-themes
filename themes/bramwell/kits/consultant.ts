@@ -22,6 +22,7 @@
 import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
 
 /** The index rows of a collection, each linking to its page. */
 const ROWS = { title: 'title', description: 'excerpt', link: 'entryLink' };
@@ -98,6 +99,77 @@ const CASE_FIELDS = {
     }
   }
 };
+
+const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
+
+/** The whole firm in one drawing: two advisers, a line straight down from each, and the client at the end of both. */
+function nobodyInBetween(b: ContentBuilder): string[] {
+  const adviser = (id: string, picture: string, name: string, role: string, crop: string) =>
+    b.el(id, 'div', { name, styles: { base: { layout: 'stack' } } }, [
+      b.image(`${id}-portrait`, sampleImage(picture), { name: 'Portrait', styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: crop }, tablet: { aspectRatio: '1/1' }, desktop: { aspectRatio: '3/2' } } }),
+      b.el(`${id}-strip`, 'div', { name: 'Straight to you', styles: { base: { customCss: 'display: grid; grid-template-columns: clamp(1.25rem, 6vw, 7rem) minmax(0, 1fr); flex-grow: 1' } } }, [
+        // The line, in the colour of the block it runs into.
+        b.el(`${id}-line`, 'div', { name: 'Line', styles: { base: { background: tok('color.accent') } } }, []),
+        b.el(`${id}-words`, 'div', { name: 'Who it is', styles: { base: { layout: 'stack', paddingBlockStart: tok('space.sm'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('space.sm') }, desktop: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('space.lg') } } }, [
+          b.text(`${id}-name`, 'h2', name, { name: 'Name', styles: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } }),
+          b.text(`${id}-role`, 'p', role, { name: 'Role', styles: { textStyle: tok('text.body'), customCss: 'text-wrap: balance' } })
+        ])
+      ])
+    ]);
+  return [
+    b.el('between', 'section', { name: 'Nobody in between', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse') } } }, [
+      b.el('between-head', 'div', { name: 'Introduction', styles: { base: { paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.xl') } } }, [
+        b.el('between-column', 'div', { name: 'Introduction', styles: { base: { ...COLUMN, gap: tok('space.sm') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } }, [
+          b.text('between-title', 'h1', 'Nobody in between', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '8' } } }),
+          b.text('between-lead', 'p', 'The adviser who scopes your work is the one who does it.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '24em', customCss: 'text-wrap: balance' }, desktop: { columnSpan: '4' } } })
+        ])
+      ]),
+      b.el('between-two', 'div', { name: 'The two advisers', styles: { base: { customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))' } } }, [
+        adviser('nadia', 'p-nadia-okafor', 'Nadia Okafor', 'Principal, operations and strategy', '50% 20%'),
+        adviser('tom', 'p-tom-ashby', 'Tom Ashby', 'Senior adviser, process and systems', '50% 20%')
+      ]),
+      b.el('between-you', 'div', { name: 'You', styles: { base: { background: tok('color.accent'), color: tok('color.inverse'), paddingBlock: tok('space.md'), paddingInline: tok('container.gutter') } } }, [
+        b.el('between-you-column', 'div', { name: 'You', styles: { base: COLUMN } }, [
+          b.text('between-you-word', 'p', 'You', { name: 'You', styles: { fontWeight: '600', customCss: 'font-size: clamp(6rem, 25vw, 22rem); line-height: 0.86; letter-spacing: -0.055em; text-align: center; padding-block-end: 0.06em' } })
+        ])
+      ])
+    ]),
+    b.el('why', 'section', { name: 'Why there are two of us', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.3xl') } } }, [
+      b.el('why-column', 'div', { name: 'Why there are two of us', styles: { base: { ...COLUMN, gap: tok('space.xl') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), rowGap: tok('space.2xl'), align: 'start' } } }, [
+        b.text('why-story', 'p', 'We kept seeing the same thing in the businesses we worked for. The firm grows, its habits do not, and every decision ends up waiting for the owner. We did not want to build a firm like that ourselves.', { name: 'Why', styles: { base: { textStyle: tok('text.h2'), fontWeight: '400', customCss: 'line-height: 1.35; text-wrap: pretty' }, desktop: { columnSpan: '12', maxWidth: '62rem' } } }),
+        b.text('why-nadia', 'p', 'Nadia leads operating model reviews and growth planning. Earlier work was in operations roles inside owner-led manufacturing and distribution firms.', { name: 'Nadia', styles: { base: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '6' } } }),
+        b.text('why-tom', 'p', 'Tom leads process and systems work, and starts by watching how the work is really done before helping the team to change it.', { name: 'Tom', styles: { base: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '6' } } })
+      ])
+    ])
+  ];
+}
+
+/** The four stages by who does what in each, and the last thing the advisers do. */
+function thenWeLeave(b: ContentBuilder): string[] {
+  const stage = (id: string, title: string, text: string) =>
+    b.el(id, 'div', { name: title, styles: { base: { layout: 'stack', gap: tok('space.xs') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+      b.text(`${id}-title`, 'h3', title, { name: 'Who does what', styles: { base: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '6' } } }),
+      b.text(`${id}-text`, 'p', text, { name: 'What happens', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '6', customCss: 'padding-block-start: 0.5em; text-wrap: pretty' } } })
+    ]);
+  return [
+    b.el('stages', 'section', { name: 'How the work happens', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.3xl') } } }, [
+      b.el('stages-column', 'div', { name: 'How the work happens', styles: { base: { ...COLUMN, gap: tok('space.xl') }, desktop: { gap: tok('space.2xl') } } }, [
+        b.text('stages-title', 'h2', 'How the work happens', { name: 'Heading', styles: { textStyle: tok('text.lead'), fontWeight: '600' } }),
+        stage('stage-talk', 'You talk. We ask.', 'About an hour, usually by video. You describe the problem and what has been tried. We say whether we think an engagement would help. If it would not, we say that too.'),
+        stage('stage-brief', 'We write. You approve.', 'A short brief: the questions to answer, who we will talk to, how long it will take, what you will receive and what is outside the scope. Nothing starts until you have approved it.'),
+        stage('stage-work', 'Your people show us.', 'We talk to people at every level, watch the work as it is done and read the documents people actually use. They see the findings first and correct them, so the report holds no surprises.'),
+        stage('stage-hand', 'You take it from here.', 'An hour with your leadership team to go through the report, the plan and the working papers. If you want help carrying it out, that is a separate piece of work.')
+      ])
+    ]),
+    b.el('leave', 'section', { name: 'Then we leave', styles: { base: { background: tok('color.accent'), color: tok('color.inverse'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter'), overflow: 'hidden' }, desktop: { paddingBlock: tok('space.2xl') } } }, [
+      b.el('leave-column', 'div', { name: 'Then we leave', styles: { base: { ...COLUMN, gap: tok('space.lg') } } }, [
+        b.text('leave-text', 'p', 'We plan the handover from the first conversation. What we write is written for people who were not in the room, so it goes on working when we are not in it either.', { name: 'Text', styles: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' } }),
+        // The last letters are already past the edge of the window.
+        b.text('leave-title', 'h2', 'Then we leave', { name: 'Heading', styles: { fontWeight: '600', customCss: 'font-size: calc((100vw - max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))) / 5.7); line-height: 0.9; letter-spacing: -0.05em; white-space: nowrap; margin-inline-end: -50vw' } })
+      ])
+    ])
+  ];
+}
 
 export const CONSULTANT_KIT: SiteKit = siteKit(
   {
@@ -187,14 +259,13 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How a {siteName} engagement runs, from the first conversation to the handover.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'How an engagement runs', lead: 'The shape is the same whatever the problem: listen, agree the scope, work alongside your people, then hand over something you can use without us.', image: sampleImage('process-wall') }, { variant: { tone: 'inverse', layout: 'split' } }),
         // What an engagement is, before how it runs: what each stage takes from the client, and what it leaves with them.
         b.place(
           'hero.split',
           {
             eyebrow: '',
             heading: 'What you bring, and what you keep',
-            headingLevel: 'h2',
+            headingLevel: 'h1',
             lead: 'Four stages. Each one takes a little from you and leaves something you can use without us.',
             primaryLabel: '',
             secondaryLabel: '',
@@ -210,53 +281,11 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted', panel: 'compare', layout: 'foot' } }
         ),
-        b.place('content.steps', {
-          eyebrow: '',
-          heading: 'How the work happens',
-          lead: 'Who does what at each stage.',
-          steps: [
-            { title: 'Introductory conversation', description: 'Usually by video. You describe the problem and what has been tried. We ask questions, and say whether we think an engagement would help. If it would not, we say that too.', duration: 'About an hour' },
-            { title: 'Scope and brief', description: 'We write a short brief: the questions to answer, who we will talk to, how long it will take, what you will receive and what is outside the scope. Nothing starts until you have approved it.' },
-            { title: 'Working together', description: 'We interview people at every level, observe the work as it is done and read the documents people actually use. Findings are shared as we go and checked with the people who described them, so the report holds no surprises.' },
-            { title: 'Handover', description: 'A readout session with your leadership team. If you want help carrying out the changes, we agree that as a separate piece of work.' }
-          ],
-          actionLabel: '',
-          actionLink: { type: 'none', target: '' }
-        }, { variant: { layout: 'across' } }),
-        b.place('content.text', {
-          eyebrow: 'How we work',
-          heading: 'Three habits we keep',
-          body: [
-            '**We write things down.** Scopes, findings and plans are written for the people who use them, so anyone who was not in the room can use them.',
-            '**We work with your people.** The people who do the work know most about it. Their account is the starting point, and they see the findings before anyone else does.',
-            '**We say when we cannot help.** Some problems need a lawyer, an accountant or a technical specialist. If that is what you need, we will tell you and leave the appointment to you.'
-          ]
-        }, { variant: { tone: 'muted' } }),
+        ...thenWeLeave(b),
         b.place('cta.banner', { eyebrow: '', heading: 'Ready to talk it through?', lead: 'Tell us what is going on and roughly when you would like help.', primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The two advisers behind {siteName}, and why the practice works the way it does.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Two advisers, by design', lead: '{siteName} is two advisers who would rather do the work themselves than hand it down.' }, { variant: { tone: 'inverse', layout: 'statement' } }),
-        b.place(
-          'team.grid',
-          {
-            eyebrow: '',
-            heading: 'Whoever scopes it, runs it',
-            lead: '',
-            people: [
-              { portrait: sampleImage('p-nadia-okafor'), name: 'Nadia Okafor', role: 'Principal, operations and strategy', bio: 'Leads operating model reviews and growth planning. Earlier work was in operations roles inside owner-led manufacturing and distribution firms.' },
-              { portrait: sampleImage('p-tom-ashby'), name: 'Tom Ashby', role: 'Senior adviser, process and systems', bio: 'Leads process and systems work. Starts by watching how the work is really done, then helps the team redesign it.' }
-            ]
-          },
-          { variant: { tone: 'default', layout: 'rows' } }
-        ),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'Advice from the people who do the work',
-          body: [
-            '{siteName} began because the founders kept seeing the same pattern in the businesses they worked for: a firm grows, its habits do not change, and the owner ends up as the bottleneck in every decision.',
-            'Each engagement is led by one of us, start to finish. Scopes, findings and plans are set down so that people who were not in the room can use them, and when another specialist would serve you better we tell you who.'
-          ]
-        }, { variant: { tone: 'muted' } }),
+        ...nobodyInBetween(b),
         b.place('cta.banner', { eyebrow: '', heading: 'Start with a conversation', lead: 'Tell us about the business and what is getting in its way.', primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Tell {siteName} what you need help with and roughly when.' }, (b) => [

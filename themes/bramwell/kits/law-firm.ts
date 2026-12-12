@@ -24,6 +24,7 @@
  */
 import type { SiteKit, PackNode } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
 
 // A collection's ID in the made project is its key. A connected list names it so (its query is carried as written).
 const PRACTICE = 'practice-areas';
@@ -45,6 +46,42 @@ const CONTACT = [
   { icon: 'map-pin', label: 'Office', value: '2 Alder Court, Millbrook', link: NO_LINK },
   { icon: 'clock', label: 'Hours', value: 'Monday to Friday, 9am to 5pm', link: NO_LINK }
 ];
+
+/** The first message as the firm hopes to get it: what happened and by when, with the names left out. */
+function namesLeftOut(b: ContentBuilder): string[] {
+  const words = (id: string, text: string) => b.text(id, 'span', text, { name: 'Words' });
+  /** A solid bar the height of the type. Its words are there to be heard, and are the colour of the bar. */
+  const bar = (id: string, text: string) =>
+    b.text(id, 'span', text, { name: 'Left out', styles: { background: tok('color.inverse'), color: tok('color.inverse'), customCss: 'display: inline-block; overflow: hidden; vertical-align: -0.12em; height: 0.92em; white-space: nowrap; line-height: 1' } });
+  return [
+    b.el('message', 'section', { name: 'A first message', styles: { base: { background: tok('color.surface'), color: tok('color.text'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.3xl') } } }, [
+      b.el('message-column', 'div', { name: 'A first message', styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+        b.el('message-words', 'p', { name: 'An example', styles: { base: { textStyle: tok('text.display'), customCss: 'font-size: clamp(2.375rem, 7.4vw, 5.9rem); line-height: 1.16; text-wrap: pretty' } } }, [
+          words('message-1', 'My landlord'),
+          bar('message-name', '(name left out)'),
+          words('message-2', 'wants me out of'),
+          bar('message-address', '(address left out)'),
+          words('message-3', 'by the end of March. I have lived there nine years.')
+        ])
+      ])
+    ])
+  ];
+}
+
+/** The other way to reach the firm: its address as large as a sign, over its own front door. */
+function theDoor(b: ContentBuilder): string[] {
+  return [
+    b.el('door', 'section', { name: 'The office', styles: { base: { background: tok('color.field'), color: tok('color.on-field') } } }, [
+      b.el('door-words', 'div', { name: 'Where we are', styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.2xl') } } }, [
+        b.el('door-column', 'div', { name: 'Where we are', styles: { base: { layout: 'stack', gap: tok('space.md'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } }, [
+          b.text('door-title', 'h2', 'Or knock at 2\u00a0Alder\u00a0Court, Millbrook', { name: 'Address', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '7' } } }),
+          b.text('door-text', 'p', 'Monday to Friday, nine to five. Please arrange a time first, so the right person is in.', { name: 'When', styles: { base: { textStyle: tok('text.lead'), maxWidth: '28em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '5' } } })
+        ])
+      ]),
+      b.image('door-picture', sampleImage('firm-doorway'), { name: 'The front door', styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '62% 50%' }, tablet: { aspectRatio: '16/9' }, desktop: { aspectRatio: '2/1' } } })
+    ])
+  ];
+}
 
 /** A link straight to one entry: a row that names a service opens that service. */
 const entry = (entryId: string) => ({ type: 'entry', target: entryId });
@@ -221,22 +258,23 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Tell us what you are dealing with', lead: 'A short message is enough to start. We reply by email.', primaryLabel: 'Contact the firm', primaryLink: pageLink('contact'), secondaryLabel: '', note: '' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}: choose a practice area and tell us briefly what the matter is about.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Write, call, or come to the door', lead: 'We are at 2 Alder Court, Millbrook, Monday to Friday. Please arrange a time before you visit, so the right person is in.', image: sampleImage('firm-doorway') }, { variant: { tone: 'field', layout: 'split' } }),
+        ...namesLeftOut(b),
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Send us a message',
-          lead: 'A few lines are enough. Please do not include confidential detail or documents in this form: we ask for those once we have spoken.',
+          heading: 'That is enough to\u00a0start',
+          headingLevel: 'h1',
+          lead: 'Leave out the other person’s name, and anything confidential. We have to check that we do not already act for them before we can hear the rest.',
           stepsHeading: 'After you write to us',
           steps: [
             { title: 'We reply by email', text: 'Someone from the firm reads your message, usually to arrange a short call.' },
             { title: 'First conversation', text: 'We hear what has happened, what you want and any dates that matter. We tell you if we are not the right firm.' },
             { title: 'Your client care letter', text: 'Before work starts: what we will do, who will do it and how it is charged.' }
           ],
-          contacts: CONTACT,
+          contacts: CONTACT.slice(0, 2),
           fields: [
-            { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-            { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-            { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional. Say if there is a time of day we should avoid.' },
+            { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
+            { label: 'Your email', name: 'email', type: 'email', required: true, placeholder: '' },
+            { label: 'Your phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional. Say if there is a time of day we should avoid.' },
             {
               label: 'Practice area',
               name: 'practice-area',
@@ -251,7 +289,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
                 { label: 'Not sure', value: 'not-sure' }
               ]
             },
-            { label: 'Briefly, what is the matter about?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'In general terms only. No confidential detail, please.' },
+            { label: 'Briefly, what is the matter about?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'What happened, and any date that matters. No names but yours, please.' },
             { label: 'I understand that sending this form does not create a lawyer-client relationship', name: 'acknowledged', type: 'checkbox', required: true }
           ],
           provider: 'endpoint',
@@ -260,7 +298,8 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           submitLabel: 'Send to the firm',
           whatNext: 'We reply by email.',
           privacyNotice: ['The firm uses what you send only to reply to you. Nothing on this site is legal advice.']
-        })
+        }),
+        ...theDoor(b)
       ]),
       kitPage({ key: 'legal-notice', title: 'Legal notice', route: '/legal-notice/', description: 'General information about this website: it is not legal advice and contact through it creates no lawyer-client relationship.', inMenu: false }, (b) => [
         b.place('intro.page', { eyebrow: 'Legal notice', heading: 'About the information on this site', lead: 'What this website is, and what it is not.', showBreadcrumbs: true }),

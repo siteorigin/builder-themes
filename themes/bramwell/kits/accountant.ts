@@ -119,6 +119,50 @@ function theEngagementLetter(b: ContentBuilder): string[] {
   ];
 }
 
+/** The team as the answer to "who do I ask?": a face in the line like a word, and the question to bring them. */
+function whoToAsk(b: ContentBuilder): string[] {
+  const ask = (id: string, picture: string, name: string, question: string) =>
+    b.el(id, 'p', { name, styles: { base: { customCss: 'text-wrap: pretty' } } }, [
+      b.text(`${id}-ask`, 'span', 'Ask', { name: 'Ask' }),
+      b.el(`${id}-who`, 'span', { name, styles: { base: { customCss: 'white-space: nowrap' } } }, [
+        b.image(`${id}-face`, sampleImage(picture), { name: 'Face', styles: { base: { objectFit: 'cover', objectPosition: '50% 18%', customCss: 'display: inline-block; width: 1.5em; height: 1.18em; vertical-align: -0.24em; margin-inline: 0.04em 0' } } }),
+        b.text(`${id}-name`, 'span', name, { name: 'Name' })
+      ]),
+      b.text(`${id}-question`, 'span', question, { name: 'What to ask' })
+    ]);
+  const does = (id: string, name: string, role: string, text: string) =>
+    b.el(id, 'div', { name, styles: { base: { layout: 'stack', gap: tok('space.2xs') }, desktop: { columnSpan: '4' } } }, [
+      b.text(`${id}-name`, 'h3', name, { name: 'Name', styles: { textStyle: tok('text.h2') } }),
+      b.text(`${id}-role`, 'p', role, { name: 'Role', styles: { textStyle: tok('text.lead'), fontWeight: '600' } }),
+      b.text(`${id}-text`, 'p', text, { name: 'What they do', styles: { textStyle: tok('text.lead'), maxWidth: '32em', marginBlockStart: tok('space.xs'), customCss: 'text-wrap: pretty' } })
+    ]);
+  return [
+    b.el('ask', 'section', { name: 'Who to ask', styles: { base: { background: tok('color.field'), color: tok('color.on-field'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.2xl') } } }, [
+      b.el('ask-column', 'div', { name: 'Who to ask', styles: { base: { ...COLUMN, gap: tok('space.lg') } } }, [
+        b.text('ask-title', 'h1', 'Who do I ask?', { name: 'Heading', styles: { textStyle: tok('text.h2') } }),
+        b.el('ask-lines', 'div', { name: 'Ask one of us', styles: { base: { textStyle: tok('text.display'), layout: 'stack', gap: '0.42em', customCss: 'font-size: clamp(2.5rem, 7vw, 5.6rem); line-height: 1.2; text-wrap: pretty' } } }, [
+          ask('ask-mei', 'p-mei-tanaka', 'Mei', 'what you earned last month.'),
+          ask('ask-james', 'p-james-whitlow', 'James', 'whether to buy the van now or in April.'),
+          ask('ask-priya', 'p-priya-nair', 'Priya', 'how to stop typing everything twice.')
+        ])
+      ])
+    ]),
+    b.el('yours', 'section', { name: 'One of us is yours', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.2xl') } } }, [
+      b.el('yours-column', 'div', { name: 'One of us is yours', styles: { base: { ...COLUMN, gap: tok('space.md') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } }, [
+        b.text('yours-title', 'h2', 'Or ask the one who is yours', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '7' } } }),
+        b.text('yours-text', 'p', 'Every client has one of us who knows the business and answers for the work. If that person is away, somebody else has been told enough to cover.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '5' } } })
+      ])
+    ]),
+    b.el('desks', 'section', { name: 'What each of us does', styles: { base: { background: tok('color.surface-alt'), color: tok('color.text'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.2xl') } } }, [
+      b.el('desks-column', 'div', { name: 'What each of us does', styles: { base: { ...COLUMN, gap: tok('space.xl') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+        does('desk-mei', 'Mei Tanaka', 'Bookkeeping lead', 'Runs the monthly books and the payroll. If a figure looks wrong, Mei rings you that week, not at the year end.'),
+        does('desk-james', 'James Whitlow', 'Partner, accounts and tax', 'Prepares the year-end accounts and tax returns, and has the first conversation with most new clients.'),
+        does('desk-priya', 'Priya Nair', 'Client onboarding manager', 'Looks after your first month: the software, the routine, and how a receipt gets from your pocket to us.')
+      ])
+    ])
+  ];
+}
+
 /** Places a component whose `items` list shows a collection's published entries, so a new entry reaches the page by itself. */
 function connected(b: ContentBuilder, componentId: string, props: Record<string, unknown>, opts: Parameters<ContentBuilder['place']>[2], collectionId: string): string {
   const id = b.place(componentId, props, opts);
@@ -255,16 +299,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Ready for the first conversation?', lead: 'Request a consultation and tell us a little about the business. That half hour is where it all starts.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'team', title: 'Team', route: '/team/', description: 'The people at {siteName} who will look after your books.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Team', heading: 'The people who look after your books', lead: 'Three desks, one set of files, and a name to ask for.' }, { variant: { layout: 'statement', tone: 'field' } }),
-        b.place('team.grid', { eyebrow: '', heading: '', lead: '', people: PEOPLE }, { variant: { layout: 'wide' } }),
-        b.place('content.text', {
-          eyebrow: 'How we work',
-          heading: 'One named person for each client',
-          body: [
-            'Every client has one person who knows the business and answers the questions. If that person is away, someone else on the team is briefed to cover.',
-            'If a figure looks wrong we ring you the week we notice it, not at the year end.'
-          ]
-        }, { variant: { tone: 'muted' } }),
+        ...whoToAsk(b),
         b.place('cta.banner', { eyebrow: '', heading: 'Meet us for a conversation', lead: 'Request a consultation and tell us about the business.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Practical questions about working with {siteName}: who we help, how the first conversation works, pricing and documents.' }, (b) => [
