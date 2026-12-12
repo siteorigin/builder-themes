@@ -52,9 +52,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class={['product-grid__body', slot_filters && grid.canSort && 'product-grid__body--filtered']}>
+		<div class={['product-grid__body', slot_filters && grid.canSort && 'product-grid__body--filtered', so_o?.body]}>
 			{#if slot_filters && grid.canSort}<div class="product-grid__filters">{@render slot_filters()}</div>{/if}
-			<div class="product-grid__main">
+			<div class={['product-grid__main', so_o?.main]}>
 				<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 				{#if grid.products.length}
 					<ul class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
@@ -101,7 +101,7 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		padding-block-start: var(--so-space-md);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.product-grid__intro > * {
 		max-width: 760px;
@@ -163,12 +163,13 @@
 		text-align: center;
 	}
 	.product-grid__body {
+		--product-grid-filters: 15;
 		display: grid;
 		gap: var(--so-space-xl);
 	}
 	@media (min-width: 1024px) {
 		.product-grid__body:where(.product-grid__body--filtered) {
-			grid-template-columns: 15rem minmax(0, 1fr);
+			grid-template-columns: calc(1rem * var(--product-grid-filters)) minmax(0, 1fr);
 		}
 	}
 </style>

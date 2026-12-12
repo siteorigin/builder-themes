@@ -11,13 +11,34 @@ export const RONDO_TOKENS: TokenDef[] = [
   { id: 'color.surface-alt', label: 'Alternate background', group: 'color', value: '#ece6d8' },
   { id: 'color.text', label: 'Primary text', group: 'color', value: '#161616' },
   { id: 'color.muted', label: 'Muted text', group: 'color', value: '#57534f' },
-  { id: 'color.brand', label: 'Brand', group: 'color', value: '#5b2be0' },
-  { id: 'color.brand-strong', label: 'Brand (strong)', group: 'color', value: '#4417b5' },
+  { id: 'color.brand', label: 'Brand', group: 'color', value: '#5222ca' },
+  { id: 'color.brand-strong', label: 'Brand (strong)', group: 'color', value: '#3d14a0' },
   { id: 'color.on-brand', label: 'Text on brand color', group: 'color', value: '#ffffff' },
   // The large solid field (the panel with oversize type, the board a hero picture steps off). Violet as shipped, so the
   // one field and the one action share a colour; a variation may set it apart (Mono's field is ink). Components that
   // read it give the brand colour as a fallback, so they keep working on another theme's site.
-  { id: 'color.field', label: 'Solid field', group: 'color', value: '#5b2be0' },
+  { id: 'color.field', label: 'Solid field', group: 'color', value: '#5222ca' },
+  // The action on a solid field (the opening's, the closing invitation's) and the bar at the top of every page: shipped
+  // as the field's own ink and the page's own colours, and what a style variation changes to give a site another face.
+  { id: 'color.on-field', label: 'Text on the solid field', group: 'color', value: '#ffffff' },
+  { id: 'color.field-accent', label: 'Accent on the solid field', group: 'color', value: '#e2fb73' },
+  { id: 'color.field-action', label: 'Button on the solid field', group: 'color', value: '#ffffff' },
+  { id: 'color.on-field-action', label: 'Button text on the solid field', group: 'color', value: '#3d14a0' },
+  { id: 'color.header', label: 'Header', group: 'color', value: '#f6f2e9' },
+  { id: 'color.on-header', label: 'Text on the header', group: 'color', value: '#161616' },
+  { id: 'color.header-action', label: 'Header button', group: 'color', value: '#5222ca' },
+  { id: 'color.on-header-action', label: 'Header button text', group: 'color', value: '#ffffff' },
+  { id: 'color.header-mark', label: 'Header current page bar', group: 'color', value: '#5222ca' },
+  // Every page's opening: shipped as the page's own colours and the solid field, so a style variation can flood it.
+  { id: 'color.opening', label: 'Opening', group: 'color', value: '#f6f2e9' },
+  { id: 'color.on-opening', label: 'Text on the opening', group: 'color', value: '#161616' },
+  { id: 'color.opening-accent', label: 'Accent on the opening', group: 'color', value: '#5222ca' },
+  { id: 'color.opening-field', label: 'Solid field in the opening', group: 'color', value: '#5222ca' },
+  { id: 'color.on-opening-field', label: 'Text on the opening’s field', group: 'color', value: '#ffffff' },
+  { id: 'color.opening-action', label: 'Button on the opening', group: 'color', value: '#5222ca' },
+  { id: 'color.on-opening-action', label: 'Button text on the opening', group: 'color', value: '#ffffff' },
+  { id: 'color.footer', label: 'Footer', group: 'color', value: '#161616' },
+  { id: 'color.on-footer', label: 'Text on the footer', group: 'color', value: '#f6f2e9' },
   { id: 'color.accent', label: 'Accent', group: 'color', value: '#d8f36a' },
   { id: 'color.inverse', label: 'Dark sections', group: 'color', value: '#161616' },
   { id: 'color.on-inverse', label: 'Text on dark sections', group: 'color', value: '#f6f2e9' },
@@ -43,13 +64,14 @@ export const RONDO_TOKENS: TokenDef[] = [
   },
 
   // Font families
-  { id: 'font.body', label: 'Body font', group: 'font', value: "'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif" },
+  { id: 'font.body', label: 'Body font', group: 'font', value: "'DM Sans Variable', 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" },
   { id: 'font.display', label: 'Display font', group: 'font', value: "'Space Grotesk Variable', 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" },
   // Small markers: eyebrows, index numbers and captions. Components that read it give a fallback.
   { id: 'font.mono', label: 'Marker font', group: 'font', value: "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" },
 
   // Text styles. Display type is big, tight and plain: Space Grotesk at 500, tracked in as it grows.
-  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.75rem, 0.9rem + 7.4vw, 7rem)', lineHeight: '0.98', weight: 500, tracking: '-0.045em' } },
+  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.9rem, 0.9rem + 7.3vw, 7rem)', lineHeight: '0.98', weight: 500, tracking: '-0.045em' } },
+  { id: 'text.poster', label: 'Display beside a step', group: 'text', value: { family: display, size: 'clamp(2.9rem, 0.9rem + 7.3vw, 7rem)', lineHeight: '0.98', weight: 500, tracking: '-0.045em' } },
   { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.6rem, 1.1rem + 5.4vw, 5.5rem)', lineHeight: '1', weight: 500, tracking: '-0.04em' } },
   { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(2rem, 1.15rem + 3vw, 3.5rem)', lineHeight: '1.04', weight: 500, tracking: '-0.035em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem)', lineHeight: '1.15', weight: 500, tracking: '-0.025em' } },
@@ -61,10 +83,11 @@ export const RONDO_TOKENS: TokenDef[] = [
     group: 'text',
     value: { family: 'inherit', size: '1.05em', lineHeight: 'inherit', weight: 600, tracking: 'inherit', transform: 'inherit' }
   },
+  { id: 'text.subhead', label: 'Second section heading', group: 'text', value: { family: display, size: 'clamp(1.65rem, 1.2rem + 1.65vw, 2.6rem)', lineHeight: '1.06', weight: 500, tracking: '-0.035em' } },
   { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem)', lineHeight: '1.5', weight: 400, tracking: '-0.012em' } },
-  { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1.125rem', lineHeight: '1.6', weight: 400, tracking: '-0.008em' } },
+  { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1.125rem', lineHeight: '1.55', weight: 400, tracking: '-0.006em' } },
   { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.9375rem', lineHeight: '1.5', weight: 400, tracking: '0em' } },
-  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: { token: 'font.mono' }, size: '0.75rem', lineHeight: '1.4', weight: 500, tracking: '0.08em', transform: 'uppercase' } },
+  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: display, size: '1rem', lineHeight: '1.3', weight: 500, tracking: '-0.01em' } },
   { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(3.25rem, 1.6rem + 5.6vw, 6.5rem)', lineHeight: '0.95', weight: 500, tracking: '-0.05em' } },
   {
     id: 'text.button',
@@ -83,6 +106,9 @@ export const RONDO_TOKENS: TokenDef[] = [
   { id: 'space.xl', label: 'XL', group: 'space', value: '32px' },
   { id: 'space.2xl', label: '2XL', group: 'space', value: '48px' },
   { id: 'space.3xl', label: '3XL', group: 'space', value: '72px' },
+  { id: 'space.step', label: 'Step', group: 'space', value: '48px', description: 'How far one step of the stair drops: the opening’s picture below its field, and the field below the picture.' },
+  { id: 'space.rise', label: 'Rise', group: 'space', value: '9rem', description: 'How far the page climbs into an edge-to-edge opening picture, carrying the heading.' },
+  { id: 'space.rule', label: 'Heavy rule', group: 'space', value: '2px', description: 'The weight of the strong rules that open lists, tables and footers.' },
   { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(3.5rem, 1.5rem + 6.2vw, 8rem)' },
 
   // Containers

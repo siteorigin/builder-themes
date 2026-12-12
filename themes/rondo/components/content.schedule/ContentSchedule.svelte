@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Schedule: an event's running order as a ruled mono timetable. Each day opens on a heavy rule with its name at the start (from
-	 * desktop its rows step in to the fifth column), and each item is a hairline row: its time in mono in a narrow rail, then its
+	 * Schedule: an event's running order as a ruled timetable. Each day opens on a heavy rule with its name at the start (from
+	 * desktop its rows step in to the fifth column), and each item is a hairline row: its time in a narrow rail, then its
 	 * title in display type, its details and its place. Items that name no day run under no heading. The time stays beside its item
 	 * on a phone too, in a narrower rail.
 	 */
@@ -67,7 +67,7 @@
 			</div>
 		{/if}
 		{#if has(days) || has(actionLabel)}
-			<div class="schedule__body">
+			<div class={['schedule__body', so_o?.days]}>
 				{#each days as day (day.id)}
 					<div class="schedule__day">
 						{#if has(day.label)}
@@ -81,7 +81,7 @@
 									{#if has(words(item.time))}<p class={['schedule__time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>{/if}
 									<div class="schedule__text">
 										{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
-										{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class="schedule__details">{item.details}</p>{/if}
+										{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.details]}>{item.details}</p>{/if}
 										{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class="schedule__place">{item.place}</p>{/if}
 									</div>
 								</li>
@@ -129,7 +129,7 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
-	/* The marker: a square in the brand colour and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.schedule__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -141,17 +141,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.schedule__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.schedule--tone-inverse) .schedule__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.schedule__heading {
 		max-width: 16em;
@@ -201,8 +190,9 @@
 		}
 	}
 
-	/* A ruled timetable: each day opens on a heavy rule, each item is a hairline row of a mono time and its title. */
+	/* A ruled timetable: each day opens on a heavy rule, each item is a hairline row of a time and its title. */
 	.schedule__body {
+		--schedule-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -214,7 +204,7 @@
 		gap: var(--so-space-sm);
 		min-width: 0;
 		padding-block-start: var(--so-space-sm);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.schedule__day-heading {
 		font-family: var(--so-text-h3-family);
@@ -234,7 +224,7 @@
 	}
 	.schedule__item {
 		display: grid;
-		grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 5.25rem) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		min-width: 0;
 		padding-block: var(--so-space-md);
@@ -306,7 +296,7 @@
 	@media screen and (min-width: 1024px) {
 		.schedule__day {
 			--schedule-columns: max(2, var(--so-grid-columns));
-			--schedule-line: calc(max(1, round(var(--schedule-columns) / 3, 1)) + 1);
+			--schedule-line: calc(round(max(1, min(var(--schedule-columns) - 1, var(--schedule-columns) * var(--schedule-split) / 12)), 1) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--schedule-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);

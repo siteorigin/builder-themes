@@ -297,5 +297,55 @@
         }
       ]
     }
+  },
+  "credits": {
+    "props": {
+      "heading": "Studio hours",
+      "items": [
+        {
+          "label": "Monday to Thursday",
+          "value": "9am – 6pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Friday",
+          "value": "9am – 1pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Saturday and Sunday",
+          "value": "Closed",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Email",
+          "value": "hello@example.com",
+          "link": {
+            "type": "email",
+            "target": "hello@example.com"
+          }
+        },
+        {
+          "label": "Phone",
+          "value": "+1 555 0177",
+          "link": {
+            "type": "tel",
+            "target": "+15550177"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "credits"
+    }
   }
 }

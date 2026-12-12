@@ -2,7 +2,7 @@
 	/**
 	 * Pricing with a billing switch: the Pricing columns, each with a monthly and an annual price, and a square two-option
 	 * switch under the heading that shows one period's prices at a time. Ruled columns with the recommended plan alone on
-	 * a solid field, prices in display type with their notes in the marker face. The prices not chosen stay in the page;
+	 * a solid field, prices in display type with their notes in the label face. The prices not chosen stay in the page;
 	 * without scripts every price shows with its own note and the switch is left out, and a printed page shows the
 	 * period chosen.
 	 */
@@ -14,7 +14,7 @@
 		eyebrow = 'Retainers',
 		heading = 'Keep the studio on call',
 		headingLevel = 'h2',
-		lead = 'Sample prices: replace them with your own. Pay month to month, or for the year in one go.',
+		lead = 'Sample prices. Pay month to month, or for the year in one go.',
 		monthlyLabel = 'Monthly',
 		annualLabel = 'Annual',
 		switchLabel = 'Billing period',
@@ -97,7 +97,7 @@
 								<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>
 								{#if featured}<span data-so-text={so_text?.('plans.badge', plan.id)} class="billing__badge">{plan.badge}</span>{/if}
 							</div>
-							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{@render prose(plan.description)}</p>{/if}
+							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class={['billing__description', so_o?.description, so_oi?.[plan.id]?.description]}>{@render prose(plan.description)}</p>{/if}
 						</div>
 						<div class="billing__prices">
 							{@render price('monthly', plan.monthlyPrice, plan.monthlyNote)}
@@ -168,17 +168,6 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
 	}
-	.billing__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.billing--tone-inverse) .billing__eyebrow::before {
-		background: var(--so-color-accent);
-	}
 	.billing__heading {
 		max-width: 14em;
 		font-family: var(--so-text-h2-family);
@@ -244,7 +233,7 @@
 		gap: var(--so-space-xl);
 		min-width: 0;
 		padding-block: var(--so-space-xl);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		color: inherit;
 		background: none;
 	}
@@ -342,7 +331,7 @@
 		opacity: 0.78;
 	}
 
-	/* The amount in display type; the words around it (from, per project, plus GST) small in the marker face on its
+	/* The amount in display type; the words around it (from, per project, plus GST) small in the label face on its
 	   baseline. */
 	.billing__prices {
 		display: flex;

@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Site header: an opaque paper bar under a hairline of ink, with the brand as a display-type wordmark, the site's
-	 * links in Inter 600 (a small square under the current page, violet on paper and lime on ink; a link can hold a submenu) and one square violet
-	 * action, an optional notice above and an optional link to the site's search page. On a phone, or wherever the
+	 * Site header: an opaque bar in the look's own header colour, flush against the opening below it, with the brand as
+	 * a display-type wordmark, the site's links in DM Sans 600 (a small square under the current page; a link can hold a
+	 * submenu) and one square action, an optional notice above and an optional link to the site's search page. On a phone, or wherever the
 	 * row cannot hold everything on one line, it folds into a full-screen paper menu of large numbered links with the
 	 * action kept at its foot. Sticky by default.
 	 */
@@ -561,7 +561,7 @@
 <header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', !live && 'so-header--plain', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<div class="so-header__notice">
-			<div class="so-header__notice-inner">
+			<div class={['so-header__notice-inner', so_o?.notice]}>
 				<p class={['so-header__notice-text', noticeLong && 'so-header__notice-text--long']}>
 					<span>{noticeWords.head}<span class={noticeWords.keep ? 'so-header__notice-last' : undefined}
 							>{noticeWords.last}{#if noticeLinkText}<span class="so-header__notice-dot" aria-hidden="true">·</span>{/if}</span
@@ -589,7 +589,7 @@
 		<!-- The logo and the name are one lockup, the mark level with the name's first line. -->
 		<a class={['so-header__brand', 'so-action', `so-header__brand--${logoBox}`, logo?.src && nameShown && 'so-header__brand--lockup']} href={resolve(home())} aria-label={nameShown || logoAlt ? undefined : name || text().home} lang={nameShown || logoAlt || name ? undefined : textLang('home')}>
 			{#if logo?.src}
-				<SoImage image={nameShown ? { ...logo, decorative: true } : logo} class={`so-header__logo so-header__logo--${logoBox}`} sizes={logoSizes} eager />
+				<SoImage image={nameShown ? { ...logo, decorative: true } : logo} class={[`so-header__logo so-header__logo--${logoBox}`, so_o?.logo]} sizes={logoSizes} eager />
 			{/if}
 			{#if nameShown}
 				<span class={['so-header__name', so_o?.brand]}>{name}</span>
@@ -697,17 +697,22 @@
 		/* A bar link's inline padding: the room each pill takes beside its words, narrower on a tablet's shorter row. */
 		--so-header-link-x: var(--so-space-sm);
 		/* Its own light ground: the theme's colours for what is drawn straight on it. */
-		--so-surface-ink: initial;
-		--so-surface-ink-text: initial;
+		--so-header-ground: var(--so-color-header, var(--so-color-background));
+		--so-header-ink: var(--so-color-on-header, var(--so-color-text));
+		--so-surface-ink: var(--so-header-ink);
+		--so-surface-ink-text: var(--so-header-ground);
 		--so-surface-ink-hover: initial;
-		--so-surface-ink-secondary: initial;
-		--so-surface-ink-secondary-edge: initial;
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-action: var(--so-color-header-action, var(--so-color-brand));
+		--so-surface-action-text: var(--so-color-on-header-action, var(--so-color-on-brand));
+		--so-surface-action-hover: color-mix(in srgb, var(--so-surface-action) 88%, var(--so-header-ink));
 		position: relative;
 		z-index: 50;
-		border-block-end: 1px solid currentColor;
-		background: var(--so-color-background);
+		/* No rule under the bar: the opening's field or ground is its edge. */
+		background: var(--so-header-ground);
 		/* Everything inside takes its colour from here, so one colour change reaches the whole header. */
-		color: var(--so-color-text);
+		color: var(--so-header-ink);
 	}
 	.so-header:where(.so-header--sticky) {
 		position: sticky;
@@ -726,10 +731,16 @@
 	   the header reaches the menu too. A submenu's panel, which hangs over the page on wider screens, takes the
 	   header's surface (see .so-header__sub). */
 	.so-header:where(.so-header--surface-surface) {
-		background: var(--so-color-surface);
+		--so-header-ground: var(--so-color-surface);
+		--so-header-ink: var(--so-color-text);
+		--so-surface-action: var(--so-color-brand);
+		--so-surface-action-text: var(--so-color-on-brand);
 	}
 	.so-header:where(.so-header--surface-subtle) {
-		background: var(--so-color-surface-alt);
+		--so-header-ground: var(--so-color-surface-alt);
+		--so-header-ink: var(--so-color-text);
+		--so-surface-action: var(--so-color-brand);
+		--so-surface-action-text: var(--so-color-on-brand);
 	}
 	/* Dark: what is drawn straight on it (focus rings, the action) takes its light ink. */
 	.so-header:where(.so-header--surface-inverse) {
@@ -738,7 +749,10 @@
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
-		border-color: transparent;
+		--so-header-ground: var(--so-color-inverse);
+		--so-header-ink: var(--so-color-on-inverse);
+		--so-surface-action: var(--so-color-on-inverse);
+		--so-surface-action-text: var(--so-color-inverse);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -859,9 +873,9 @@
 		color: inherit;
 		/* The wordmark is set as a third-level heading: the display face, at a size that steps down on phones. */
 		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
+		font-size: calc(var(--so-text-h3-size) * 1.2);
 		font-weight: var(--so-text-h3-weight);
-		line-height: var(--so-text-h3-line-height);
+		line-height: 1.1;
 		/* A heading's tracking, which the theme resets for right-to-left and East Asian scripts. */
 		letter-spacing: var(--so-text-h3-tracking);
 		text-decoration: none;
@@ -886,6 +900,16 @@
 	   beside it has wrapped as far as it can (it gives up its room first), so a logo that fits keeps its size. */
 	.so-header__name {
 		flex-shrink: 1000;
+	}
+	/* On the one-row header a name may wrap between its words, never inside one. */
+	@media (min-width: 768px) {
+		.so-header__brand {
+			min-width: min-content;
+			max-width: 50%;
+		}
+		.so-header__name {
+			overflow-wrap: break-word;
+		}
 	}
 	:where(.so-header__brand--lockup) > .so-header__name {
 		padding-block: max(0px, calc((var(--so-header-mark) - 1.2em) / 2));
@@ -951,20 +975,26 @@
 	.so-header__menu {
 		display: none;
 		flex: none;
+		align-self: stretch;
+		margin-block: calc(-1 * var(--so-space-sm));
+		margin-inline-end: calc(-1 * var(--so-container-gutter));
 	}
-	/* A square button with a strong edge: the theme's one marker for a control that opens something. */
+	/* A solid block in the header's end corner, in the action's colours, as the action is on a wider screen. */
 	.so-header__toggle {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 44px;
-		height: 44px;
-		border: 2px solid currentColor;
+		width: 72px;
+		min-height: 72px;
+		height: 100%;
+		border: 0;
 		border-radius: 0;
-		color: inherit;
+		background: var(--so-surface-action, var(--so-color-brand));
+		color: var(--so-surface-action-text, var(--so-color-on-brand));
 	}
-	:where(.so-header__menu[open]) .so-header__toggle {
-		background: color-mix(in srgb, currentColor 6%, transparent);
+	.so-header__toggle:where(:focus-visible) {
+		outline-offset: -6px;
+		outline-color: currentColor;
 	}
 	.so-header__toggle-icon {
 		width: 24px;
@@ -1022,9 +1052,8 @@
 			gap: 0;
 		}
 	}
-	/* Each link is Inter at 600, muted at rest and the header's ink under the pointer (with an underline there, where the
-	   click lands). The current page, or the section holding it, is set in the ink and carries a small solid square of
-	   the mark colour under its first letter: a mark, never a control, so it has no edge of its own. */
+	/* Each link is DM Sans at 600, muted at rest and the header's ink under the pointer (with an underline there, where the
+	   click lands). The current page, or the section holding it, is set in the ink over a heavy bar on the header's foot. */
 	.so-header__link {
 		position: relative;
 		display: flex;
@@ -1034,7 +1063,7 @@
 		padding-inline: var(--so-header-link-x);
 		border-radius: 0;
 		color: color-mix(in srgb, currentColor 72%, transparent);
-		/* Set as the theme's button labels are: Inter at 600. */
+		/* Set as the theme's button labels are: DM Sans at 600. */
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);
 		font-weight: var(--so-text-button-weight);
@@ -1042,7 +1071,7 @@
 		letter-spacing: var(--so-text-button-tracking);
 		text-decoration: none;
 	}
-	/* The current page, or the section holding it, is set in the ink, with the square. */
+	/* The current page, or the section holding it, is set in the ink, with the bar. */
 	.so-header__link:where([aria-current='page']),
 	:where(.so-header__group--current) > .so-header__link {
 		color: inherit;
@@ -1051,12 +1080,11 @@
 	:where(.so-header__group--current) > .so-header__link::after {
 		content: '';
 		position: absolute;
-		inset-block-end: var(--so-space-2xs);
-		inset-inline-start: var(--so-header-link-x);
-		width: var(--so-space-xs);
-		height: var(--so-space-xs);
-		/* The theme's marker rule: violet on the paper bar, the lime mark on an ink bar, where violet would sink. */
-		background: var(--so-color-brand);
+		/* A heavy bar on the header's foot, as wide as the words. */
+		inset-block-end: 0;
+		inset-inline: var(--so-header-link-x);
+		height: 4px;
+		background: var(--so-color-header-mark, var(--so-color-brand));
 	}
 	:where(.so-header--surface-inverse) .so-header__link:where([aria-current='page'])::after,
 	:where(.so-header--surface-inverse .so-header__group--current) > .so-header__link::after {
@@ -1214,6 +1242,52 @@
 		padding-inline: max(0px, calc(1.15em - var(--so-btn-edge-give, 0px)));
 		font-size: var(--so-text-button-size);
 	}
+	/* The row: the brand at the start edge, the links from the half-way line every Rondo opening shares, and the action a
+	   solid block the header's whole height in the page's top corner. */
+	@media (min-width: 768px) {
+		.so-header:where(:not(.so-header--compact)) {
+			overflow-x: clip;
+		}
+		.so-header__inner:where(:not(.so-header--compact) > *) {
+			min-height: 80px;
+			padding-block: 0;
+		}
+		.so-header__brand:where(:not(.so-header--compact) *) {
+			margin-block: var(--so-space-sm);
+		}
+		:where(.so-header__item) > .so-header__link:where(:not(.so-header--compact .so-header__sub *, .so-header__sub *)) {
+			align-self: stretch;
+		}
+		.so-header__cta:where(:not(.so-header--compact) *) {
+			position: relative;
+			align-self: stretch;
+			align-items: center;
+			margin-inline-end: calc(-1 * var(--so-container-gutter));
+			padding-inline: var(--so-space-lg);
+			border-radius: 0;
+		}
+		.so-header__cta:where(:not(.so-header--compact) *):where(:focus-visible) {
+			outline-offset: -6px;
+		}
+		/* On a screen wider than the page's content the block carries on to the edge. */
+		.so-header__cta:where(.so-btn--primary):where(:not(.so-header--compact) *)::after {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(100% - 1px);
+			width: 100vmax;
+			background: inherit;
+		}
+	}
+	@media (min-width: 1024px) {
+		.so-header__nav:where(:not(.so-header--compact, .so-header--measure) *) {
+			min-width: calc(50% + var(--so-space-sm));
+			justify-content: space-between;
+		}
+		.so-header__cta:where(:not(.so-header--compact) *) {
+			padding-inline: var(--so-space-xl);
+		}
+	}
 	/* Under a finger (a tablet, a touch laptop) every control in the bar clears 44 px. */
 	@media (pointer: coarse) {
 		.so-header {
@@ -1314,7 +1388,7 @@
 			gap: 0;
 			margin-inline: 0;
 			counter-reset: so-nav;
-			border-block-start: 2px solid currentColor;
+			border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		}
 		.so-header__item {
 			display: block;
@@ -1445,7 +1519,7 @@
 		gap: 0;
 		margin-inline: 0;
 		counter-reset: so-nav;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	:where(.so-header--compact) .so-header__item {
 		display: block;

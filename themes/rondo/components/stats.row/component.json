@@ -97,28 +97,28 @@
 					"id": "item-1",
 					"value": "12",
 					"unit": "projects",
-					"label": "Sample figure",
+					"label": "Projects finished",
 					"context": "Replace with a count you can stand behind"
 				},
 				{
 					"id": "item-2",
 					"value": "4",
 					"unit": "weeks",
-					"label": "Sample figure",
+					"label": "To a first design",
 					"context": "Replace with the timing you really keep"
 				},
 				{
 					"id": "item-3",
 					"value": "6–8",
 					"unit": "weeks",
-					"label": "Sample figure",
+					"label": "From brief to launch",
 					"context": "Replace with a range from your own jobs"
 				},
 				{
 					"id": "item-4",
 					"value": "24",
 					"unit": "hours",
-					"label": "Sample figure",
+					"label": "To a reply",
 					"context": "Replace with the reply time you promise"
 				}
 			],
@@ -394,6 +394,14 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			],
+			"list": "items"
+		},
+		"context": {
+			"nodeId": "context",
+			"label": "Context",
+			"styleControls": [
+				"maxWidth"
 			],
 			"list": "items"
 		},

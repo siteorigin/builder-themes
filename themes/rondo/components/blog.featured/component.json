@@ -303,6 +303,13 @@
 				"gap"
 			]
 		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -416,8 +423,19 @@
 			"label": "Excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture beside the text",
+			"styleControls": []
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Text beside the picture",
+			"styleControls": []
 		}
 	},
 	"handles": [
@@ -427,8 +445,8 @@
 			"part": "card",
 			"variable": "pictureShare",
 			"between": [
-				"cardImage",
-				"cardBody"
+				"picture",
+				"words"
 			],
 			"of": 12,
 			"sizing": "space"

@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Tabbed showcase: a square mono tab strip between a heavy rule and a hairline, the chosen tab in ink with a heavy underline, over
+	 * Tabbed showcase: a square tab strip between a heavy rule and a hairline, the chosen tab in ink with a heavy underline, over
 	 * one panel at a time: a display-size statement and text beside a picture on a solid field it steps off. The first tab is open until
 	 * the visitor chooses another; the tabs move with the arrow keys.
 	 */
@@ -20,6 +20,7 @@
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
+		so_oi,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -62,7 +63,7 @@
 						<SoLink
 							appearance="plain"
 							so_control
-							class="tabs__tab"
+							class={['tabs__tab', so_o?.tab, so_oi?.[tab.id]?.tab]}
 							role="tab"
 							id={tabId(tab)}
 							aria-selected={open === tab.id}
@@ -87,8 +88,8 @@
 						data-tab-label={label(tab, i)}
 					>
 						<div class="tabs__content">
-							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
+							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class={['tabs__title', so_o?.panelTitle, so_oi?.[tab.id]?.panelTitle]}>{tab.heading}</svelte:element>{/if}
+							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class={['tabs__copy', so_o?.panelCopy]} />{/if}
 							{#if has(tab.actionLabel)}
 								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
 							{/if}
@@ -136,7 +137,7 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
-	/* The marker: a square in the brand colour and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.tabs__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -148,17 +149,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.tabs__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.tabs--tone-inverse) .tabs__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.tabs__heading {
 		max-width: 16em;
@@ -214,7 +204,7 @@
 		gap: var(--so-space-xl);
 	}
 
-	/* A square mono tab strip: a heavy rule above it, a hairline below, each tab a box with a hairline between; the chosen tab
+	/* A square tab strip: a heavy rule above it, a hairline below, each tab a box with a hairline between; the chosen tab
 	   is ink with a heavy underline that sits on the hairline. A row too long for the screen scrolls. */
 	.tabs__rail {
 		border-block: 2px solid currentColor;
@@ -245,6 +235,14 @@
 		text-decoration: none;
 		white-space: nowrap;
 		color: var(--so-color-muted);
+	}
+	/* On a phone three short names share the width; longer ones scroll. */
+	@media (max-width: 767.98px) {
+		:where(.tabs__list) :global(.tabs__tab) {
+			flex: 1 0 auto;
+			justify-content: center;
+			padding-inline: var(--so-space-sm);
+		}
 	}
 	:where(.tabs--tone-inverse .tabs__list) :global(.tabs__tab) {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 70%, var(--so-color-inverse));
@@ -320,7 +318,7 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The picture on a solid field it steps off, like a print laid on a coloured board. */
+	/* The picture on a low step of the field colour, past its outer edge and under half its foot. */
 	.tabs__frame {
 		position: relative;
 		min-width: 0;
@@ -329,13 +327,10 @@
 	.tabs__frame::before {
 		content: '';
 		position: absolute;
-		inset-block: var(--so-space-md) calc(var(--so-space-md) * -1);
-		inset-inline: var(--so-space-md) calc(var(--so-space-md) * -1);
+		inset-block: 50% calc(var(--so-space-lg) * -1);
+		inset-inline: 50% calc(var(--so-space-md) * -1);
 		z-index: -1;
-		background: var(--so-color-brand);
-	}
-	:where(.tabs--tone-inverse) .tabs__frame::before {
-		background: var(--so-color-accent);
+		background: var(--so-color-field, var(--so-color-brand));
 	}
 	.tabs__frame:where(:has(.so-img--placeholder))::before {
 		display: none;

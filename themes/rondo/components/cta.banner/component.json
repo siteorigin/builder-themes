@@ -101,6 +101,13 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": null,
+			"group": "Media",
+			"description": "Shown by the two layouts with a picture: beside the field, or under it across the page."
 		}
 	},
 	"copyFields": [
@@ -108,7 +115,8 @@
 		"heading",
 		"lead",
 		"primaryLabel",
-		"secondaryLabel"
+		"secondaryLabel",
+		"image"
 	],
 	"outline": {
 		"root": {
@@ -219,7 +227,33 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"panelShare": {
+					"css": "--cta-panel-split",
+					"kind": "number",
+					"label": "Field width",
+					"description": "How many of twelve columns the field takes beside its picture in the Picture layout, from desktop up; the picture takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide field"
+						}
+					]
+				}
+			}
 		},
 		"panel": {
 			"nodeId": "panel",
@@ -234,14 +268,80 @@
 				"paddingInline",
 				"minHeight",
 				"columnGap"
-			]
+			],
+			"variables": {
+				"fieldStep": {
+					"css": "--cta-step-scale",
+					"kind": "number",
+					"label": "Step height",
+					"description": "How deep the field’s step is, in hundredths of its own depth: the notch cut from its corner, its drop beside a picture, or its overlap of a wide still.",
+					"min": 0,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flat"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 150,
+							"label": "Deep"
+						}
+					]
+				}
+			}
+		},
+		"field": {
+			"nodeId": "field",
+			"label": "Field beside the picture",
+			"styleControls": []
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
-				"gap"
-			]
+				"gap",
+				"paddingBlock"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--cta-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the supporting text in the Letter layout, from desktop up; the text takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -298,8 +398,39 @@
 				"textTransform",
 				"color"
 			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Image container",
+			"styleControls": [
+				"aspectRatio",
+				"minHeight"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"parallax"
+			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Field and picture",
+			"part": "container",
+			"variable": "panelShare",
+			"between": [
+				"field",
+				"figure"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -314,6 +445,37 @@
 				},
 				"inverse": {
 					"label": "Dark panel"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Stepped field"
+				},
+				"block": {
+					"label": "Field at the side"
+				},
+				"band": {
+					"label": "Flat field across the page"
+				},
+				"line": {
+					"label": "Plain line"
+				},
+				"picture": {
+					"label": "Picture beside the field"
+				},
+				"strip": {
+					"label": "Compact strip, the button a solid block"
+				},
+				"letter": {
+					"label": "Button as a display-size address"
+				},
+				"still": {
+					"label": "Field standing on a wide picture"
 				}
 			}
 		}
@@ -355,7 +517,7 @@
 									"token": "color.field"
 								},
 								"color": {
-									"token": "color.on-brand"
+									"token": "color.on-field"
 								}
 							},
 							"tone-muted": {

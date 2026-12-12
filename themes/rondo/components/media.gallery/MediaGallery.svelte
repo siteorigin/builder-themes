@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Gallery: pictures on mixed shapes (or each as shot, whole) in a repeating run of wide and tall, each second one stepped down the page, with a
-	 * caption under each: a mono index, then the words as a sentence. A picture can open full size in the page's image
+	 * caption under each: an index, then the words as a sentence. A picture can open full size in the page's image
 	 * viewer (one viewer for the whole gallery, stepping from picture to picture), follow a link, or do nothing. With the Settle in image entrance,
 	 * each picture settles in the first time it scrolls into view, the ones that come into view together one after
 	 * another (a printout, a page without scripts and a visitor who asks for reduced motion simply show it). A slot with no
@@ -35,6 +35,15 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** The pictures shown: every slot while the owner edits, so an empty one can be filled; only the filled ones otherwise. */
 	const shown = $derived(so_editing === true ? images : images.filter((item) => has(item.image)));
+	/**
+	 * What a picture that opens full size shows here: its smaller copies, so the full one loads only when opened. One
+	 * whose largest copy is still too small for a phone's frame (a 1024px original's is 480px) shows itself instead.
+	 */
+	const preview = (image) => {
+		const small = thumbnail(image);
+		const widest = Math.max(0, ...String(small?.srcset ?? '').split(', ').map((copy) => parseInt(copy.split(' ')[1], 10) || 0));
+		return widest >= 800 ? small : image;
+	};
 </script>
 
 {#if has(shown) || so_editing === true}
@@ -56,9 +65,8 @@
 						<li class="gallery__item">
 							<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 								<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
-									<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
 									<SoImage
-										image={item.action === 'image' ? thumbnail(item.image) : item.image}
+										image={item.action === 'image' ? preview(item.image) : item.image}
 										sizes="(min-width: 1280px) 720px, (min-width: 1024px) 58vw, (min-width: 768px) 50vw, 100vw"
 										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
 										data-appear={imageEntrance === 'settle' ? 'settle' : undefined}
@@ -112,7 +120,7 @@
 		gap: var(--so-space-sm);
 		min-width: 0;
 	}
-	/* The marker: a square and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.gallery__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -124,17 +132,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.gallery__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.gallery--tone-inverse) .gallery__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.gallery__heading {
 		font-family: var(--so-text-h2-family);
@@ -162,10 +159,11 @@
 	}
 
 
-	/* A masonry-like run of mixed shapes: pictures of different widths and ratios, a mono caption under each, every
+	/* A masonry-like run of mixed shapes: pictures of different widths and ratios, a caption under each, every
 	   second one stepped down. One column on phones (the even ones set in from the edge), two on tablets, and from
 	   desktop the twelve columns of the site's grid in a repeating run of four: wide, tall, tall, wide. */
 	.gallery__grid {
+		--gallery-split: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl) var(--so-grid-gutter);
@@ -193,13 +191,18 @@
 	:where(.gallery__item:nth-child(4n + 2), .gallery__item:nth-child(4n + 3)) :global(.gallery__image) {
 		aspect-ratio: 4 / 5;
 	}
+	@media (min-width: 1024px) {
+		:where(.gallery__item:last-child:nth-child(odd):not(:first-child)) :global(.gallery__image) {
+			aspect-ratio: 2 / 1;
+		}
+	}
 	/* As shot: every picture keeps its own shape, whole, for work whose framing is the point (a film's stills, a
 	   poster); the run of wide and narrow columns and the stepped second picture still give it the gallery's rhythm. */
 	:where(.gallery--shape-natural .gallery__figure) :global(.gallery__image) {
 		aspect-ratio: auto;
 		height: auto;
 	}
-	/* Its place in the run as a mono index, then the caption as a sentence in the small text style, held to a readable
+	/* Its place in the run as an index, then the caption as a sentence in the small text style, held to a readable
 	   measure under a hairline that spans the picture. The numbers are the gallery's own and count whatever is added or
 	   removed. */
 	.gallery__caption {
@@ -245,7 +248,7 @@
 	@media (min-width: 1024px) {
 		.gallery__grid {
 			--gallery-columns: max(2, var(--so-grid-columns));
-			--gallery-wide: round(var(--gallery-columns) * 7 / 12, 1);
+			--gallery-wide: round(var(--gallery-columns) * var(--gallery-split) / 12, 1);
 			--gallery-narrow: calc(var(--gallery-columns) - var(--gallery-wide));
 			grid-template-columns: repeat(var(--gallery-columns), minmax(0, 1fr));
 		}
@@ -260,6 +263,10 @@
 		}
 		.gallery__item:where(:nth-child(4n + 4)) {
 			grid-column: calc(var(--gallery-narrow) + 1) / -1;
+		}
+		/* An odd last picture has no partner, so it closes the run as a wide one; so does a picture on its own. */
+		.gallery__item:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
 		}
 	}
 	/* The opening (BRIEF.md, stepping). From a tablet the eyebrow, heading and standfirst sit on the site's columns and

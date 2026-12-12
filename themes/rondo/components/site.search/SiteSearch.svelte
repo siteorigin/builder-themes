@@ -230,14 +230,14 @@
 			{#if status === 'done' && found && shown}
 				<ol class="so-search__results" aria-label={fill(text().searchResults, { query: found.words })}>
 					{#each found.results as result (result.route)}
-						<li class="so-search__result">
+						<li class={['so-search__result', so_o?.result]}>
 							<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
 							<a class="so-search__link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined}>
 								<!-- One span, so the title's words and its marks flow as one line of text inside the link. -->
 								<span lang={result.lang} dir={result.dir}>{#each result.title as part}{#if part.mark}<mark class="so-search__mark">{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
 							</a>
 							{#if result.excerpt.length}
-								<p class="so-search__excerpt" lang={result.lang} dir={result.dir}>
+								<p class={['so-search__excerpt', so_o?.excerpt]} lang={result.lang} dir={result.dir}>
 									{#each result.excerpt as part}{#if part.mark}<mark class="so-search__mark">{part.text}</mark>{:else}{part.text}{/if}{/each}
 								</p>
 							{/if}
@@ -297,7 +297,6 @@
 		--so-search-edge: var(--so-color-on-inverse);
 		--so-search-edge-hover: var(--so-color-accent);
 		background: var(--so-color-inverse);
-		color-scheme: dark;
 	}
 	/* The Container part: hung from a heavy rule, the intro over the search on a phone and a tablet, the heading in a start
 	   rail beside it from desktop (see below). */
@@ -309,7 +308,7 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 		padding-block-start: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	/* The eyebrow sits on the heading; the lead takes a step of its own, larger from desktop. */
 	.so-search__intro {
@@ -328,17 +327,6 @@
 		display: inline-flex;
 		align-items: start;
 		gap: 0.75em;
-	}
-	.so-search__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.so-search--tone-inverse) .so-search__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.so-search__heading {
 		font-family: var(--so-text-h2-family);
@@ -557,7 +545,7 @@
 		flex-direction: column;
 		margin-block-start: var(--so-space-md);
 		counter-reset: so-search;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.so-search__result {
 		display: grid;

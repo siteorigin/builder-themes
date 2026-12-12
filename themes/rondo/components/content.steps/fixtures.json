@@ -346,5 +346,152 @@
       ],
       "actionLabel": ""
     }
+  },
+  "pictures": {
+    "props": {
+      "heading": "From the first call to the last song",
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "circle-check",
+          "image": {
+            "assetId": "@media:gd-planning",
+            "alt": "First call"
+          },
+          "title": "First call",
+          "description": "What we settle here, and what you take away from it."
+        },
+        {
+          "id": "item-2",
+          "icon": "circle-check",
+          "image": {
+            "assetId": "@media:gd-townhall-portrait",
+            "alt": "Paper and proposal"
+          },
+          "title": "Paper and proposal",
+          "description": "What we settle here, and what you take away from it."
+        },
+        {
+          "id": "item-3",
+          "icon": "circle-check",
+          "image": {
+            "assetId": "@media:gd-orchard-portrait",
+            "alt": "Table and flowers"
+          },
+          "title": "Table and flowers",
+          "description": "What we settle here, and what you take away from it."
+        },
+        {
+          "id": "item-4",
+          "icon": "circle-check",
+          "image": {
+            "assetId": "@media:gd-courtyard",
+            "alt": "The day itself"
+          },
+          "title": "The day itself",
+          "description": "What we settle here, and what you take away from it."
+        }
+      ]
+    }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "Your first project with us",
+      "lead": "What happens from the day you book to the day you are handed the files.",
+      "steps": [
+        {
+          "icon": "calendar",
+          "title": "Book a first call",
+          "description": "Online or by phone. No brief needed."
+        },
+        {
+          "icon": "mail",
+          "title": "Fill in a short form",
+          "description": "We email it the day before so your workshop starts with you, not paperwork."
+        },
+        {
+          "icon": "compass",
+          "title": "Workshop",
+          "description": "Half a day to find the point of view and agree a plan with you."
+        },
+        {
+          "icon": "pen-tool",
+          "title": "Design rounds",
+          "description": "Usually three, each with something to look at and mark up between them."
+        },
+        {
+          "icon": "circle-check",
+          "title": "Handover",
+          "description": "A written summary for you and, if you want one, for your developer."
+        }
+      ],
+      "actionLabel": "Book a first call",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      }
+    },
+    "variants": {
+      "layout": "split",
+      "tone": "muted"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 5
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "Your first project with us",
+      "lead": "What happens from the day you book to the day you are handed the files.",
+      "steps": [
+        {
+          "icon": "calendar",
+          "title": "Book a first call",
+          "description": "Online or by phone. No brief needed."
+        },
+        {
+          "icon": "mail",
+          "title": "Fill in a short form",
+          "description": "We email it the day before so your workshop starts with you, not paperwork."
+        },
+        {
+          "icon": "compass",
+          "title": "Workshop",
+          "description": "Half a day to find the point of view and agree a plan with you."
+        },
+        {
+          "icon": "pen-tool",
+          "title": "Design rounds",
+          "description": "Usually three, each with something to look at and mark up between them."
+        },
+        {
+          "icon": "circle-check",
+          "title": "Handover",
+          "description": "A written summary for you and, if you want one, for your developer."
+        }
+      ],
+      "actionLabel": "Book a first call",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      }
+    },
+    "variants": {
+      "layout": "split",
+      "tone": "muted"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 8
+        }
+      }
+    }
   }
 }

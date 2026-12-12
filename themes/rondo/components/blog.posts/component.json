@@ -432,6 +432,13 @@
 				"gap"
 			]
 		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -455,7 +462,33 @@
 			"label": "Entries",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"pictureWidthAdjust": {
+					"css": "--posts-picture-adjust",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How much wider or narrower each picture is beside its text, in hundredths of the row: the layouts with the picture at one side, Alternating, and the large rows of Prints.",
+					"min": -10,
+					"max": 4,
+					"step": 1,
+					"default": 0,
+					"presets": [
+						{
+							"value": -8,
+							"label": "Wider text"
+						},
+						{
+							"value": 0,
+							"label": "Original"
+						},
+						{
+							"value": 4,
+							"label": "Wider picture"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -526,7 +559,8 @@
 			"label": "Card excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardReadMore": {
@@ -536,8 +570,67 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"leadCard": {
+			"nodeId": "leadCard",
+			"label": "First article",
+			"styleControls": [],
+			"variables": {
+				"pictureShare": {
+					"css": "--posts-lead-share",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the first article’s picture takes beside its text in the Featured layout; the text takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide picture"
+						},
+						{
+							"value": 8,
+							"label": "Widest picture"
+						}
+					]
+				}
+			}
+		},
+		"leadPicture": {
+			"nodeId": "leadPicture",
+			"label": "First picture",
+			"styleControls": []
+		},
+		"leadCopy": {
+			"nodeId": "leadCopy",
+			"label": "First article’s text",
+			"styleControls": []
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and text",
+			"part": "leadCard",
+			"variable": "pictureShare",
+			"between": [
+				"leadPicture",
+				"leadCopy"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -571,6 +664,9 @@
 				},
 				"alternating": {
 					"label": "Alternating"
+				},
+				"prints": {
+					"label": "One wide, two beside"
 				},
 				"grid": {
 					"label": "Grid"

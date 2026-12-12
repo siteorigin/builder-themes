@@ -1,14 +1,14 @@
 <script>
 	/**
 	 * Selected work: the newest entries of a collection, introduced by their words before their pictures. A 2 px ink rule
-	 * opens the list; each tile reads a head line (its mono index, its labels, and the cue that it opens), its title in
+	 * opens the list; each tile reads a head line (its index, its labels, and the cue that it opens), its title in
 	 * display type, its one-line premise, and then its cover. Across a row the head lines, titles and premises share
 	 * their lines and only the covers step down, the drop changing sides from row to row, so the step is a move on the
 	 * grid rather than a ragged edge. A last row with fewer entries than columns is composed rather than left with a
 	 * hole: a pair takes half the width each, a single entry sets its words beside a cover one tile wide. The first
 	 * entry's index sits on the accent tile: the place to start. Featured first runs the newest entry large across the
 	 * columns, its cover beside its words; the side by side layouts set the words beside the cover; Text only is a
-	 * numbered, ruled project index (mono number, display title, mono meta at the end, an arrow) with no thumbnails. The
+	 * numbered, ruled project index (number, display title, meta at the end, an arrow) with no thumbnails. The
 	 * Builder fills `items` from the collection, category, tag and count chosen (Full post aside: a placed list carries
 	 * each entry's excerpt, not its text); the component only draws them. Every tile and row is one link, its title
 	 * stretched over it: one tab stop, the keyboard's ring round the whole tile, and the title underlined while a pointer
@@ -52,7 +52,7 @@
 	} = $props();
 
 	/** The shape each layout crops its pictures to unless told otherwise. Masonry keeps each picture's own; Text only shows none. */
-	const SHAPES = { standard: '16/9', 'image-left': '3/2', 'image-right': '3/2', alternating: '3/2', grid: '4/3', featured: '4/3' };
+	const SHAPES = { standard: '16/9', 'image-left': '3/2', 'image-right': '3/2', alternating: '3/2', grid: '4/3', featured: '4/3', prints: '3/2' };
 	const SHAPE_CHOICES = ['16/9', '3/2', '4/3', '1/1', '3/4'];
 	/** The layouts in columns, and those that set the picture beside the text. */
 	const IN_COLUMNS = ['grid', 'masonry', 'featured'];
@@ -92,8 +92,8 @@
 	);
 	const shape = $derived(Object.hasOwn(SHAPES, layout) ? (SHAPE_CHOICES.includes(imageShape) ? imageShape : SHAPES[layout]) : '');
 	const more = $derived(showReadMore && has(readMoreLabel));
-	const sizes = (first) => (first ? SIZES.lead : beside ? SIZES.side : layout === 'standard' ? SIZES.column : SIZES[across]);
-	/** The tile's index, in the marker face: 01, 02 … */
+	const sizes = (first) => (first || layout === 'prints' ? SIZES.lead : beside ? SIZES.side : layout === 'standard' ? SIZES.column : SIZES[across]);
+	/** The tile's index, in the label face: 01, 02 … */
 	const ordinal = (index) => String(index + 1).padStart(2, '0');
 </script>
 
@@ -118,7 +118,7 @@
 >
 	<div class={['posts__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="posts__intro">
+			<div class={['posts__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -141,12 +141,13 @@
 								image && beside && 'posts__card--side',
 								image && layout === 'alternating' && index % 2 === 1 && 'posts__card--flip',
 								meta && 'posts__card--meta',
+								image && first && so_o?.leadCard,
 								so_o?.card
 							]}
 						>
 							{#if pictured}
 								<!-- A tile reads its labels, its title and its premise before its picture, in that order here too. -->
-								<div class={['posts__body', so_o?.cardBody]}>
+								<div class={['posts__body', image && first && so_o?.leadCopy, so_o?.cardBody]}>
 									<div class="posts__head">
 										<span class="posts__index" aria-hidden="true">{ordinal(index)}</span>
 										{#if meta}<div class="posts__labels">{@render labels(item)}</div>{/if}
@@ -156,7 +157,7 @@
 									{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
 								</div>
 								{#if image}
-									<div class="posts__media">
+									<div class={['posts__media', image && first && so_o?.leadPicture]}>
 										<SoImage image={item.image} sizes={sizes(first)} class={['posts__image', so_o?.cardImage]} />
 									</div>
 								{/if}
@@ -188,6 +189,10 @@
 		/* With a minimum height taller than the content, the content sits in the middle. */
 		align-content: center;
 	}
+	/* The prints run to the page's edges and stop there. */
+	.posts:where(.posts--layout-prints) {
+		overflow-x: clip;
+	}
 	.posts:where(.posts--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}
@@ -212,7 +217,7 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
-	/* The marker: a violet square and a mono label (lime on a dark ground). */
+	/* The marker: the label above the heading. */
 	.posts__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -224,17 +229,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.posts__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.posts--tone-inverse) .posts__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.posts__heading {
 		font-family: var(--so-text-h2-family);
@@ -268,6 +262,7 @@
 	 * columns (below), Featured first's large entry carrying the opening rule itself; Text only is the numbered index.
 	 */
 	.posts__list {
+		--posts-picture-adjust: 0;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -275,17 +270,18 @@
 	}
 	:where(.posts:not(.posts--layout-text, .posts--layout-featured)) .posts__list {
 		padding-block-start: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	:where(.posts--layout-standard) .posts__list {
 		max-width: var(--so-container-reading);
 	}
-	:where(.posts--layout-standard, .posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__item:where(:not(:first-child)) {
+	:where(.posts--layout-standard, .posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating, .posts--layout-prints) .posts__item:where(:not(:first-child)) {
 		padding-block-start: var(--so-space-xl);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 	}
 
 	.posts__card {
+		--posts-lead-share: 7;
 		position: relative;
 		display: flex;
 		flex-direction: column;
@@ -348,6 +344,7 @@
 	/* The head line: the index, the labels as written, and the cue that the tile opens, pushed to the line's end. */
 	.posts__head {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: baseline;
 		column-gap: var(--so-space-sm);
 		min-width: 0;
@@ -370,7 +367,8 @@
 		box-shadow: none;
 	}
 	.posts__labels {
-		flex: 1 1 auto;
+		/* Room for a longish word beside the cue; on the narrowest phones the cue takes the next line instead. */
+		flex: 1 1 6.5em;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
@@ -379,7 +377,7 @@
 	}
 	/* The cue's words wrap within a bounded width rather than pushing the labels off the line; the arrow keeps its place. */
 	.posts__go {
-		flex: 0 1 auto;
+		flex: none;
 		max-inline-size: 12em;
 		display: inline-flex;
 		align-items: baseline;
@@ -396,7 +394,7 @@
 		margin-block-start: var(--so-space-xs);
 	}
 
-	/* The meta line: category, then date and author, in the marker face. */
+	/* The meta line: category, then date and author, in the label face. */
 	.posts__category,
 	.posts__meta {
 		font-family: var(--so-text-eyebrow-family);
@@ -411,7 +409,7 @@
 	}
 	/* On a pictured tile the category is a short line of words in the small text style, as written and in the quiet
 	   text colour, so a long list of them ("Email and lifecycle, Search and content") reads as a phrase rather than a
-	   shouted code and the brand colour is left to the cue; the index keeps the marker face. */
+	   shouted code and the brand colour is left to the cue; the index keeps the label face. */
 	:where(.posts:not(.posts--layout-text)) .posts__category {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -520,7 +518,7 @@
 	 */
 	:where(.posts--layout-text) .posts__list {
 		gap: 0;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	:where(.posts--layout-text) .posts__card {
 		display: grid;
@@ -614,8 +612,13 @@
 			grid-column: 3;
 			line-height: 44px;
 		}
+		/* The body lays its words on the row's own three columns, beside the number and the arrow, so its padding and the
+		   space between them are there to set. */
 		:where(.posts--layout-text) .posts__body {
-			display: contents;
+			grid-row: 1;
+			display: grid;
+			grid-template-columns: subgrid;
+			align-items: start;
 		}
 		:where(.posts--layout-text) .posts__title-heading {
 			grid-column: 2;
@@ -743,7 +746,7 @@
 		grid-column: 1 / -1;
 		margin-block-end: var(--so-space-2xl);
 		padding-block-start: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.posts__card--lead {
 		gap: var(--so-space-lg);
@@ -772,7 +775,7 @@
 		/* The picture beside the text, on the reading side unless the layout says otherwise. */
 		.posts__card--side {
 			display: grid;
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-columns: calc((100% - var(--so-space-xl)) * (40 + var(--posts-picture-adjust)) / 100) minmax(0, 1fr);
 			align-items: start;
 			gap: var(--so-space-xl);
 		}
@@ -786,7 +789,7 @@
 		.posts__card--flip,
 		:where(.posts--layout-image-right) .posts__card--side:where(:dir(ltr)),
 		:where(.posts--layout-image-left) .posts__card--side:where(:dir(rtl)) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-space-xl)) * (40 + var(--posts-picture-adjust)) / 100);
 		}
 		:where(.posts__card--flip) .posts__media,
 		:where(.posts--layout-image-right .posts__card--side:dir(ltr)) .posts__media,
@@ -798,10 +801,107 @@
 		:where(.posts--layout-image-left .posts__card--side:dir(rtl)) .posts__body {
 			grid-area: 1 / 1;
 		}
+		/* Alternating is the theme's wide project spreads: the picture two thirds of a wide page (half of a narrower one) and the words
+		   beside it, a step lower each time the side changes, with a short bar of the field's colour stepping off the
+		   picture's foot toward the next one. No rule between them; the space and the change of side part them. */
+		.posts__list:where(.posts--layout-alternating *) {
+			gap: var(--so-space-section);
+		}
+		.posts__item:where(.posts--layout-alternating *):where(:not(:first-child)) {
+			padding-block-start: 0;
+			border-block-start: 0;
+		}
+		.posts__card--side:where(.posts--layout-alternating *) {
+			grid-template-columns: var(--posts-spread, calc((100% - var(--so-space-xl)) * (50 + var(--posts-picture-adjust)) / 100) minmax(0, 1fr));
+			column-gap: var(--so-space-xl);
+		}
+		.posts__card--flip:where(.posts--layout-alternating *) {
+			grid-template-columns: var(--posts-spread-flip, minmax(0, 1fr) calc((100% - var(--so-space-xl)) * (50 + var(--posts-picture-adjust)) / 100));
+		}
+		.posts__body:where(.posts--layout-alternating .posts__card--side *) {
+			align-self: end;
+		}
+		.posts__body:where(.posts--layout-alternating .posts__card--flip *) {
+			align-self: start;
+			padding-block-start: var(--so-space-3xl);
+		}
+		.posts__media:where(.posts--layout-alternating *) {
+			position: relative;
+		}
+		.posts__media:where(.posts--layout-alternating *)::after {
+			content: '';
+			position: absolute;
+			inset-block-start: 100%;
+			inset-inline: 50% 0;
+			block-size: var(--so-space-xl);
+			background: var(--so-color-field, var(--so-color-brand));
+		}
+		.posts__media:where(.posts--layout-alternating .posts__card--flip *)::after {
+			inset-inline: 0 50%;
+		}
+		:where(.posts--layout-alternating .posts__card) :global(.posts__title) {
+			font-size: var(--so-text-h2-size);
+		}
+		/*
+		 * Prints is a designer's portfolio laid out on a table: one print across nine columns and off the page's edge, its
+		 * words in the margin at its foot, then two smaller ones at different sizes and heights, the second on a sheet of
+		 * the field's colour that runs off the page. Then again, for as many as there are.
+		 */
+		.posts__list:where(.posts--layout-prints *) {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			gap: var(--so-space-section) var(--so-grid-gutter);
+		}
+		.posts__item:where(.posts--layout-prints *) {
+			grid-column: 1 / span 5;
+			align-self: end;
+		}
+		.posts__item:where(.posts--layout-prints *):where(:not(:first-child)) {
+			padding-block-start: 0;
+			border-block-start: 0;
+		}
+		.posts__item:where(.posts--layout-prints *):where(:nth-child(3n + 1)) {
+			grid-column: 1 / -1;
+		}
+		.posts__item:where(.posts--layout-prints *):where(:nth-child(3n + 3)) {
+			grid-column: 7 / -1;
+			margin-block-start: var(--so-space-2xl);
+		}
+		.posts__card:where(.posts--layout-prints .posts__item:not(:nth-child(3n + 1)) > *) {
+			flex-direction: column-reverse;
+		}
+		.posts__card:where(.posts--layout-prints .posts__item:nth-child(3n + 1):not(.posts__item--bare) > *) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-space-xl)) * (75 + var(--posts-picture-adjust)) / 100);
+			align-items: end;
+			gap: var(--so-space-xl);
+		}
+		/* The margin holds the labels and the arrow on one line; the cue's words would not fit beside them. */
+		.posts__more:where(.posts--layout-prints .posts__item:nth-child(3n + 1) .posts__head *) {
+			display: none;
+		}
+		.posts__media:where(.posts--layout-prints .posts__item:nth-child(3n + 1) *) {
+			margin-inline-end: calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
+		}
+		.posts__media:where(.posts--layout-prints .posts__item:nth-child(3n + 3) *) {
+			position: relative;
+			isolation: isolate;
+		}
+		.posts__media:where(.posts--layout-prints .posts__item:nth-child(3n + 3) *)::before {
+			content: '';
+			position: absolute;
+			z-index: -1;
+			inset-block: calc(-1 * var(--so-space-xl)) var(--so-space-2xl);
+			inset-inline: 50% calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
+			background: var(--so-color-field, var(--so-color-brand));
+		}
+		:where(.posts--layout-prints .posts__card) :global(.posts__title) {
+			font-size: var(--so-text-h2-size);
+		}
 		/* Featured first: the picture takes seven columns of twelve and the words start level with its top, one step in. */
 		.posts__card--split {
 			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--posts-lead-share) / 12) minmax(0, 1fr);
 			align-items: start;
 			gap: var(--so-grid-gutter);
 		}
@@ -923,6 +1023,10 @@
 		}
 		:where(.posts--layout-text .posts__card:not(.posts__card--meta)) :is(.posts__text, .posts__more) {
 			grid-column: 2;
+		}
+		/* A title with nothing beside it runs the whole row, in a closer list. */
+		:where(.posts--layout-text .posts__card:not(.posts__card--meta)) .posts__title-heading:where(:only-child) {
+			grid-column: 1 / -1;
 		}
 		/* The excerpt's first line sits level with the title's, as features.grid's description does. */
 		:where(.posts--layout-text .posts__card:not(.posts__card--meta)) .posts__text {
@@ -1155,6 +1259,15 @@
 		}
 		.posts__heading:where(.posts--opening-split .posts__intro:has(> .posts__heading + .posts__lead) > *) {
 			grid-column: 1 / var(--posts-half);
+		}
+	}
+
+	/* The full spread, once the words keep a comfortable line on their third. */
+	@container posts (min-width: 900px) {
+		.posts__card--side:where(.posts--layout-alternating *) {
+			--posts-spread: calc((100% - var(--so-space-2xl)) * (200 / 3 + var(--posts-picture-adjust)) / 100) minmax(0, 1fr);
+			--posts-spread-flip: minmax(0, 1fr) calc((100% - var(--so-space-2xl)) * (200 / 3 + var(--posts-picture-adjust)) / 100);
+			column-gap: var(--so-space-2xl);
 		}
 	}
 </style>

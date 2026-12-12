@@ -257,7 +257,33 @@
 				"paddingInline",
 				"gap",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"labelShare": {
+					"css": "--facts-label-split",
+					"kind": "number",
+					"label": "Label width",
+					"description": "How many of twelve columns the labels take beside their values, where the two stand side by side; the values take the rest.",
+					"min": 3,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide values"
+						},
+						{
+							"value": 6,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide labels"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -266,6 +292,13 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Facts",
+			"styleControls": [
+				"columnGap"
 			]
 		},
 		"row": {
@@ -328,6 +361,9 @@
 				},
 				"grid": {
 					"label": "Grid of pairs"
+				},
+				"credits": {
+					"label": "Film credits"
 				}
 			}
 		}

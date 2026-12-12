@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title and description for the top of inner pages, with an optional breadcrumb that leads back up to Home from the pages above it.",
+	"description": "The title and description at the top of an inner page, with an optional picture and breadcrumb, in six compositions: stepped, on a solid block, or with the picture down the side, across the top, above the title or under it.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -65,6 +65,12 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": null,
+			"group": "Media"
+		},
 		"showBreadcrumbs": {
 			"type": "boolean",
 			"label": "Show breadcrumb",
@@ -75,7 +81,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"image"
 	],
 	"outline": {
 		"root": {
@@ -144,15 +151,125 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--intro-copy-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the copy takes beside the picture in the Default layout, from desktop up; the picture takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide copy"
+						}
+					]
+				},
+				"sideCopyShare": {
+					"css": "--intro-side-split",
+					"kind": "number",
+					"label": "Copy width in Side",
+					"description": "How many of twelve columns the copy takes beside the picture in the Side layout, from desktop up; the picture takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
 				"maxWidth",
-				"rowGap"
-			]
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--intro-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes in the Split layout, from desktop up; the supporting text follows one column after it.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide text"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide heading"
+						}
+					]
+				},
+				"coverRise": {
+					"css": "--intro-cover-rise",
+					"kind": "number",
+					"label": "Picture overlap",
+					"description": "How far the title rises into the picture in the Cover layout, from desktop up, in hundredths of its own rise.",
+					"min": 0,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "None"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 150,
+							"label": "Deep"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -177,10 +294,75 @@
 			"styleControls": [
 				"textStyle",
 				"color",
-				"maxWidth"
+				"maxWidth",
+				"paddingBlock",
+				"paddingInline"
 			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Image container",
+			"styleControls": [
+				"aspectRatio",
+				"minHeight"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"parallax"
+			]
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Copy beside the picture",
+			"styleControls": []
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture beside the copy",
+			"styleControls": []
+		},
+		"sideCopy": {
+			"nodeId": "sideCopy",
+			"label": "Copy beside the tall picture",
+			"styleControls": []
+		},
+		"sidePicture": {
+			"nodeId": "sidePicture",
+			"label": "Tall picture beside the copy",
+			"styleControls": []
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"copy",
+				"picture"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "container",
+			"variable": "sideCopyShare",
+			"between": [
+				"sideCopy",
+				"sidePicture"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -195,6 +377,34 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand color"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Stepped"
+				},
+				"block": {
+					"label": "Description on a block"
+				},
+				"side": {
+					"label": "Image down the side"
+				},
+				"cover": {
+					"label": "Image across the top"
+				},
+				"above": {
+					"label": "Image above the title"
+				},
+				"split": {
+					"label": "Title beside description"
 				}
 			}
 		}

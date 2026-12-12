@@ -2,7 +2,7 @@
 	/**
 	 * Content with picture: a stepped split. The picture takes its share of the site grid,
 	 * laid on an offset solid field and stepped down from the copy's first line, with the copy and its actions beside it. The
-	 * points are ruled rows, each counted in mono and ended with a tick, and the actions close the section. On a phone and a
+	 * points are ruled rows, each counted in the label face and ended with a tick, and the actions close the section. On a phone and a
 	 * tablet everything stacks in reading order: the copy, the picture it talks about, the points, the actions. From desktop
 	 * up the picture sits beside the copy (first unless the layout puts it last), and the points run across the whole width
 	 * under both, in two columns, so a long list never leaves the picture standing over empty paper, with the actions
@@ -65,7 +65,7 @@
 		{#if has(points)}
 			<ul class={['media__points', so_o?.points]}>
 				{#each points as point (point.id)}
-					<li class="media__point">
+					<li class={['media__point', so_o?.point, so_oi?.[point.id]?.point]}>
 						<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
 						<span data-so-text={so_text?.('points.text', point.id)} class="media__point-text">{point.text}</span>
 					</li>
@@ -122,7 +122,7 @@
 		align-items: start;
 		min-width: 0;
 	}
-	/* The marker: a square in the brand colour and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.media__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -135,17 +135,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.media__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.media--tone-inverse) .media__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.media__heading {
 		max-width: 12em;
@@ -175,13 +164,13 @@
 	}
 
 	/* The points are ruled rows: a heavy rule opens the list, a hairline closes each row, each row led by its own count
-	   in mono and ended by its tick. */
+	   in the label face and ended by its tick. */
 	.media__points {
 		display: flex;
 		flex-direction: column;
 		width: 100%;
 		max-width: 34em;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		counter-reset: media-point;
 	}
 	.media__point {
@@ -250,8 +239,8 @@
 		text-align: start;
 	}
 
-	/* The picture on a solid field it steps off, like a print laid on a board: the theme's field colour on paper (else the
-	   brand's), violet on a dark ground. */
+	/* The picture stands on a low step of the theme's field colour, which shows past its outer edge and under half its
+	   foot: the opening's stair, small. */
 	.media__frame {
 		position: relative;
 		min-width: 0;
@@ -260,14 +249,10 @@
 	.media__frame::before {
 		content: '';
 		position: absolute;
-		inset-block: var(--so-space-md) calc(var(--so-space-md) * -1);
-		inset-inline: calc(var(--so-space-md) * -1) var(--so-space-md);
+		inset-block: 50% calc(var(--so-space-xl) * -1);
+		inset-inline: calc(var(--so-space-md) * -1) 50%;
 		z-index: -1;
-		/* Ink, not the field colour: the page's one solid field is its hero or its call to action. */
-		background: var(--so-color-text);
-	}
-	:where(.media--tone-inverse) .media__frame::before {
-		background: var(--so-color-brand);
+		background: var(--so-color-field, var(--so-color-brand));
 	}
 	/* A picture that is still its placeholder keeps its own tint: the field behind would only repeat it. */
 	.media__frame:where(:has(.so-img--placeholder))::before {
@@ -339,6 +324,11 @@
 		.media__actions {
 			grid-row: 2;
 			margin-block-start: var(--so-space-xl);
+		}
+		/* Over a list of points and with no action of its own, the copy stands on the picture's foot, next to the list. */
+		.media__content:where(.media--layout-default:not(.media--no-picture) .media__inner:has(> .media__points):not(:has(> .media__actions)) > *) {
+			grid-row: 1 / 3;
+			align-self: end;
 		}
 		:where(.media--layout-media-end) .media__frame {
 			grid-column: var(--media-line) / -1;

@@ -479,7 +479,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"minHeight"
 			]
 		},
 		"featuredBody": {
@@ -498,7 +499,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"minHeight"
 			]
 		},
 		"card": {
@@ -534,6 +536,14 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			],
+			"list": "items"
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Card text",
+			"styleControls": [
+				"maxWidth"
 			],
 			"list": "items"
 		},

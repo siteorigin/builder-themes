@@ -1,13 +1,14 @@
 <script>
 	/**
-	 * Process steps: oversize numerals in the brand colour under a heavy rule, each with its title and description, an
-	 * icon at the corner. From desktop they run in a row with every second step stepped down, four at most to a row
-	 * (five or six steps go three and three, so a description never runs a few words to a line). The split layout is a
-	 * ruled index instead: a heavy rule opens it and hairlines part the stages, each a mono count beside its title with
-	 * the description under it (no icon); from desktop the heading holds its column while the stages scroll past it,
-	 * and the button follows the last stage.
+	 * Process steps, drawn as the stair they are: one unbroken line that runs along each step and drops to the next, the
+	 * title and description standing under its tread, with a picture there when a step has one. Four at most to a flight
+	 * (five or six steps go three and three). On a phone the stair runs down the page, each step a little further in.
+	 * The split layout is a ruled index instead: a heavy rule opens it and hairlines part the stages, each a count beside
+	 * its title with the description under it (no icon or picture); from desktop the heading holds its column while the
+	 * stages scroll past it, and the button follows the last stage.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -50,7 +51,7 @@
 >
 	<div class={['steps__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class={['steps__intro', so_o?.intro]}>
+			<div class={['steps__intro', so_o?.intro, variant_layout === 'split' && so_o?.rail]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -59,11 +60,15 @@
 			</div>
 		{/if}
 		{#if has(steps)}
-			<ol class="steps__list">
+			<ol class={['steps__list', so_o?.list]}>
 				{#each steps as step (step.id)}
-					<li class="steps__step">
+					<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
 						<div class="steps__track">
+							{#if has(step.image) && variant_layout !== 'split'}
+								<SoImage image={step.image} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" fallbackAlt="" class={['steps__picture', so_o?.stepImage, so_oi?.[step.id]?.stepImage]} />
+							{:else}
 							<div class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} class="steps__icon" /></div>
+							{/if}
 						</div>
 						<div class="steps__body">
 							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
@@ -99,6 +104,7 @@
 	}
 
 	.steps__inner {
+		--steps-split: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -125,17 +131,6 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
 	}
-	.steps__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.steps--tone-inverse) .steps__eyebrow::before {
-		background: var(--so-color-accent);
-	}
 	.steps__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
@@ -160,22 +155,53 @@
 		opacity: 0.78;
 	}
 
-	/* Each step is a heavy rule, an oversize numeral (the list's own count, with the step's icon small beside it) and
-	   its title and description. */
+	/* The stair: each step is a tread (a rule over its content), joined to the one before by a riser. */
 	.steps__list {
+		--steps-rise-scale: 100;
+		--steps-rise: calc(var(--so-space-xl) * var(--steps-rise-scale) / 100);
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-xl);
 		min-width: 0;
 		counter-reset: steps;
 	}
 	.steps__step {
+		--steps-line: calc(var(--so-space-rule, 2px) + 1px);
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
 		min-width: 0;
-		padding-block-start: var(--so-space-sm);
-		border-block-start: 2px solid currentColor;
+		padding-block: var(--so-space-md) var(--so-space-xl);
+		padding-inline-start: var(--so-space-md);
+		border-block-start: var(--steps-line) solid currentColor;
+	}
+	/* On a phone the steps hang from one rail at the start edge, each on a short tread. */
+	.steps__step:where(.steps--layout-default *)::before {
+		content: '';
+		position: absolute;
+		inset-block: calc(-1 * var(--steps-line)) 0;
+		inset-inline-start: 0;
+		border-inline-start: var(--steps-line) solid currentColor;
+	}
+	.steps__step:where(.steps--layout-default *):where(:last-child)::before {
+		display: none;
+	}
+	@media (max-width: 767.98px) {
+		.steps__step:where(.steps--layout-default *) {
+			border-block-start-color: transparent;
+			padding-inline-start: var(--so-space-lg);
+		}
+		.steps__step:where(.steps--layout-default *)::after {
+			content: '';
+			position: absolute;
+			inset-block-start: calc(-1 * var(--steps-line));
+			inset-inline-start: 0;
+			inline-size: var(--so-space-2xl);
+			border-block-start: var(--steps-line) solid currentColor;
+		}
+		.steps__step:where(.steps--layout-default *):where(:last-child) {
+			padding-block-end: 0;
+		}
 	}
 	.steps__track {
 		display: flex;
@@ -184,24 +210,18 @@
 	.steps__marker {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		width: 100%;
-		min-height: 40px;
-		font-size: var(--so-text-body-size);
+		min-height: 1lh;
+		font-size: calc(var(--so-text-body-size) * 1.55);
 		color: var(--so-color-brand);
-	}
-	.steps__marker::before {
-		counter-increment: steps;
-		content: counter(steps, decimal-leading-zero);
-		font-family: var(--so-text-stat-family);
-		font-size: calc(var(--so-text-stat-size) * 0.8);
-		line-height: 0.9;
-		font-weight: var(--so-text-stat-weight);
-		letter-spacing: var(--so-text-stat-tracking);
-		font-variant-numeric: tabular-nums;
 	}
 	:where(.steps--tone-inverse) .steps__marker {
 		color: var(--so-color-accent);
+	}
+	:where(.steps__track) :global(.steps__picture) {
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		border-radius: 0;
 	}
 	.steps__body {
 		display: flex;
@@ -238,15 +258,32 @@
 			width: 100%;
 		}
 	}
-	/* On a tablet the steps in a row run two across, the second of each pair stepped down a little. */
-	@media (min-width: 768px) and (max-width: 1023.98px) {
+	/* From a tablet the flight runs across the page, two treads to a flight there and four at most from desktop: each step
+	   starts where the one before it ends, a rise lower, and its riser climbs back up to that tread. */
+	@media (min-width: 768px) {
 		:where(.steps--layout-default) .steps__list {
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: var(--so-space-2xl) var(--so-grid-gutter);
+			row-gap: var(--so-space-xl);
 		}
-		:where(.steps--layout-default) .steps__step:where(:nth-child(even)) {
-			margin-block-start: var(--so-space-lg);
+		:where(.steps--layout-default) .steps__step {
+			margin-block-start: calc(var(--steps-at, 0) * var(--steps-rise));
+			padding-block-end: 0;
+			padding-inline: 0 var(--so-space-xl);
+		}
+		.steps__step:where(.steps--layout-default *)::before {
+			display: none;
+			inset-block: auto 100%;
+			block-size: calc(var(--steps-rise) + var(--steps-line));
+		}
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.steps__step:where(.steps--layout-default *):where(:nth-child(even)) {
+			--steps-at: 1;
+			padding-inline-start: var(--so-space-md);
+		}
+		.steps__step:where(.steps--layout-default *):where(:nth-child(even))::before {
+			display: block;
 		}
 	}
 
@@ -255,30 +292,37 @@
 			margin-block-start: var(--so-space-md);
 		}
 
-		/* In a row: up to four steps across, each opened by its rule, every second one stepped down. Five or six wrap
-		   three to a row, seven or more four to a row, each row a full step below the last. */
+		/* Up to five treads in one flight; six steps or more run three to a flight. */
 		:where(.steps--layout-default) .steps__list {
-			display: grid;
+			--steps-rise: calc(var(--so-space-2xl) * var(--steps-rise-scale) / 100);
 			grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
 			grid-auto-flow: column;
-			gap: var(--so-space-2xl) var(--so-grid-gutter);
 		}
-		.steps__list:where(.steps--layout-default .steps__list:has(> :nth-child(5))) {
+		.steps__list:where(.steps--layout-default .steps__list:has(> :nth-child(6))) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			grid-auto-flow: row;
 		}
-		.steps__list:where(.steps--layout-default .steps__list:has(> :nth-child(7))) {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :nth-child(2)),
+		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(6)) > :nth-child(3n + 2)) {
+			--steps-at: 1;
 		}
-		:where(.steps--layout-default) .steps__step:where(:nth-child(even)) {
-			margin-block-start: var(--so-space-xl);
+		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :nth-child(3)),
+		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(6)) > :nth-child(3n)) {
+			--steps-at: 2;
 		}
-		/* Three to a row, the middle column is the one stepped down, so both rows make the same stair. */
-		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(5)):not(:has(> :nth-child(7))) > *) {
-			margin-block-start: 0;
+		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :nth-child(4)) {
+			--steps-at: 3;
 		}
-		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(5)):not(:has(> :nth-child(7))) > :nth-child(3n + 2)) {
-			margin-block-start: var(--so-space-xl);
+		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :nth-child(5)) {
+			--steps-at: 4;
+		}
+		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :not(:first-child)),
+		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(6)) > :not(:nth-child(3n + 1))) {
+			padding-inline-start: var(--so-space-md);
+		}
+		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :not(:first-child))::before,
+		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(6)) > :not(:nth-child(3n + 1)))::before {
+			display: block;
 		}
 
 		/* Split: the heading rail takes the columns before the half-way line, kept clear of it, and holds still
@@ -286,7 +330,7 @@
 		   openings share, the button under the last. */
 		:where(.steps--layout-split) .steps__inner {
 			--steps-rail-tracks: max(2, var(--so-grid-columns));
-			--steps-rail-line: calc(round(down, var(--steps-rail-tracks) / 2, 1) + 1);
+			--steps-rail-line: calc(round(max(1, min(var(--steps-rail-tracks) - 1, var(--steps-rail-tracks) * var(--steps-split) / 12)), 1) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--steps-rail-tracks), minmax(0, 1fr));
 			align-items: start;
@@ -309,10 +353,10 @@
 	}
 
 	/* Split, at every width: a ruled index. A heavy rule opens it, a hairline parts each stage from the next, and each
-	   stage is its count in the marker face beside its title, the description under the title. */
+	   stage is its count in the label face beside its title, the description under the title. */
 	:where(.steps--layout-split) .steps__list {
 		gap: 0;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	:where(.steps--layout-split) .steps__step {
 		display: grid;
@@ -330,6 +374,8 @@
 		min-height: 0;
 	}
 	:where(.steps--layout-split) .steps__marker::before {
+		counter-increment: steps;
+		content: counter(steps);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);

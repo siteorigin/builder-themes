@@ -1,33 +1,42 @@
 /**
- * Frame Current: a small film production studio (commercial, documentary and brand-film briefs). Every person, client
+ * Frame Current: a film production studio (commercial, documentary and brand-film briefs). Every person, client
  * and film in it is fictional demonstration material.
  *
  * Route plan
- *   /                     Home (static)      positioning + reel poster, selected projects, capabilities, process, team, brief action
- *   /reel/                Reel (static)      the reel's poster, the films it draws from, captions and transcripts
+ *   /                     Home (static)      a still edge to edge, the four films cut together by runtime, three kinds of film in tabs, brief action
+ *   /reel/                Film stills (static) frames from the films, what their pages hold, captions and transcripts
  *   /projects/            Projects (collection archive, in the menu)
  *   /projects/<slug>/     a film's page (collection entry layout `video-production-project`)
- *   /services/            Services (static)  three services, delivery formats (16:9 and 9:16), what moves the cost, questions
+ *   /services/            Services (static)  three services in three proportions, five gates, delivery formats, the cost, questions
  *   /team/                Team (static)      the three roles, how a project is crewed
- *   /contact/             Contact (static)   production brief (no uploads), the email and reply time beside it
+ *   /contact/             Contact (static)   production brief opening on one moment, with a route for existing footage
  *
- * Header: Projects, Reel, Services, Team, and the action "Send a production brief" (Contact). The header and footer
+ * Header: Projects, Film stills, Services, Team, and the action "Send a production brief" (Contact). The header and footer
  * give their links explicitly so the archive sits first (the Builder otherwise lists pages, then collections).
  *
- * The site reads in full with video blocked: nothing here depends on a player. The reel is a poster with an honest
- * note (a Video section needs an address, and an empty one draws no player), and a film's "Watch" action appears only
+ * The site reads in full with video blocked: nothing here depends on a player. The films are shown as frames
+ * (a Video section needs an address, and an empty one draws no player), and a film's "Watch" action appears only
  * when its `watch` field holds a link, which the seed leaves empty.
  */
 import type { SiteKit } from '@catalogue/content';
-import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { type ContentBuilder, collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
-/** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
-const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.h3') } } };
-/** The same for a section with a lead: the lead drops to body size, so the head still leads it. */
-const SECONDARY_SECTION = { ...SECONDARY_HEAD, lead: { base: { textStyle: tok('text.body') } } };
 
-const PROJECTS = '@collection:projects';
+const NO_LINK = { type: 'none', target: '' } as const;
 const EMAIL = { type: 'email', target: 'hello@example.com' } as const;
+
+/** Fills a Sequence with the collection's films, newest first: the runtime as its time, then the title, words, still and link. */
+const programme = (id: string, b: ContentBuilder) => {
+  Object.assign(b.nodes[id], {
+    listSources: {
+      frames: {
+        query: { collectionId: 'projects', limit: 4, sort: [{ field: 'publishedAt', direction: 'desc' }] },
+        fields: { time: 'field.runtime', title: 'title', caption: 'excerpt', image: 'featuredImage', link: 'entryLink' }
+      }
+    }
+  });
+  return id;
+};
 
 /** A table in the form the project stores it: columns by ID, each row's cells under them. */
 const table = (columns: string[], rows: string[][]) => {
@@ -70,126 +79,70 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
     id: 'video-production',
     name: 'Frame Current',
     description:
-      'For a film or video production company: it leads with the reel poster and selected films, with project pages carrying credits and stills, services with delivery formats, the production process, a team page and a production brief form.',
+      'For a film or video production company: it leads with a film still and selected films, with project pages carrying credits and stills, services with delivery formats, the production process, a team page and a production brief form.',
+    variation: 'mono',
     siteTypes: ['business', 'portfolio'],
     tags: ['video production', 'film production', 'production company', 'videographer', 'documentary', 'brand film', 'showreel', 'commercials'],
     siteDescription:
-      '{siteName} is a small film production studio making commercial, documentary and brand films, and saying plainly what each stage needs from you.',
+      '{siteName} is a film production studio making commercial, documentary and brand films, from a lit wheelhouse to a bakery at three in the morning.',
     pages: [
       kitPage(
         { key: 'home', title: 'Home', route: '/', description: '{siteName}: documentary, brand and commercial films, planned in the open and delivered in every shape you need.' },
         (b) => [
-          // The statement first, with the reel as a poster beneath it: the proposition reads before anything plays.
+          // Opens on the footage: one still edge to edge, the black page stepping up into it with the statement.
           b.place(
             'hero.screenshot',
             {
               eyebrow: 'Film production studio',
-              heading: 'Films about real places and the people in them.',
-              lead: '{siteName} is a small production studio. We take commercial, documentary and brand-film briefs, say what each stage needs from you, and deliver the cut in every shape it will be shown in.',
+              heading: 'Films about real places and people.',
+              lead: 'Commercial, documentary and brand films, planned with you and cut for every screen.',
               primaryLabel: 'Send a production brief',
               primaryLink: pageLink('contact'),
-              secondaryLabel: 'About the reel',
+              secondaryLabel: 'See the stills',
               secondaryLink: pageLink('reel'),
-              image: sampleImage('fc-reel', 'Film crew silhouettes setting up a camera on a shingle beach at blue hour'),
+              image: sampleImage('fc-cabin'),
               frameTitle: '',
-              caption: 'Reel poster: a crew setting up on a shingle beach at blue hour. The reel itself is not published in this demo.'
+              caption: ''
             },
-            { variant: { frame: 'plain' } }
+            { variant: { frame: 'full' }, overrides: { content: { base: { 'var:headingShare': 8 } } } }
           ),
-          b.place('blog.posts', {
-            eyebrow: 'Selected projects',
-            heading: 'Four films, four kinds of brief',
-            lead: 'A ferry documentary, a pottery’s brand film, a market-stall spot and a self-initiated night study. Each page gives the synopsis, our role and the credits.',
-            collection: PROJECTS,
-            count: 4,
-            columns: '2',
-            imageShape: '16/9',
-            showExcerpt: true,
-            showDate: false,
-            showAuthor: false,
-            showCategories: true,
-            showReadMore: true,
-            readMoreLabel: 'Project details'
-          }, { variant: { layout: 'grid' } }),
-          b.place(
-            'features.grid',
-            {
-              eyebrow: 'What we make',
-              heading: 'Three ways to brief us',
-              lead: 'Most briefs fit one of these. If yours sits between two, say so in the form and we will shape the job around it.',
-              items: [
-                {
-                  icon: 'clapperboard',
-                  title: 'Commercial and brand films',
-                  description: 'Thirty seconds to three minutes, written with you, shot in one to three days and cut for where it will actually play.',
-                  linkLabel: 'What you receive',
-                  link: pageLink('services')
-                },
-                {
-                  icon: 'film',
-                  title: 'Documentary and interviews',
-                  description: 'Observational shorts and portraits of people at work. We agree what we will and will not show before the camera comes out.',
-                  linkLabel: 'How we work on location',
-                  link: pageLink('services')
-                },
-                {
-                  icon: 'scissors',
-                  title: 'Cut-downs and social edits',
-                  description: 'A film you already have, re-cut as 16:9, 9:16 and 1:1, with captions and a still frame for each version.',
-                  linkLabel: 'Delivery formats',
-                  link: pageLink('services')
-                }
-              ]
-            },
-            { variant: { tone: 'muted', opening: 'inset' } }
+          // The programme: the newest films cut edge to edge, each beside how long it runs. The rows are the collection's own.
+          programme(
+            b.place('media.sequence', { eyebrow: '', heading: 'Four films in 37 minutes', lead: '' }),
+            b
           ),
-          // The five gates, each saying what the client provides there. Revision rules sit in Post.
-          b.place(
-            'content.steps',
-            {
-              eyebrow: 'Production process',
-              heading: 'Five gates from brief to delivery',
-              lead: 'Each gate ends with something you can approve. Work on the next one starts when you have.',
-              steps: [
-                {
-                  icon: 'clipboard-list',
-                  title: 'Brief',
-                  description: 'A call and a one-page brief: what the film is for, who watches it, where it plays. You provide the audience, the date that matters and who signs off.'
-                },
-                {
-                  icon: 'map-pin',
-                  title: 'Pre-production',
-                  description: 'Treatment, shot list, schedule, locations and permissions, agreed in writing before a day is booked. You provide access to people and places, and approval of the treatment.'
-                },
-                {
-                  icon: 'camera',
-                  title: 'Shoot',
-                  description: 'A small crew for one to three days, with the producer on set to keep the day to the plan. You provide someone who can make decisions on the day.'
-                },
-                {
-                  icon: 'scissors',
-                  title: 'Post',
-                  description: 'Rough cut, fine cut, then grade, mix and captions. Two rounds of notes on the rough cut and one on the fine cut, each as a single document. You provide consolidated notes by the agreed date.'
-                },
-                {
-                  icon: 'download',
-                  title: 'Delivery',
-                  description: 'Masters and cut-downs in the shapes you asked for, with captions, a poster frame and delivery notes. You provide final sign-off and where the files should go.'
-                }
-              ],
-              actionLabel: 'Read the questions we are asked most',
-              actionLink: pageLink('services')
-            },
-            // The split layout: the heading holds its column while the five gates run beside it, so this home's process
-            // is not the same stair as the other kits'.
-            { variant: { tone: 'default', layout: 'split' }, overrides: SECONDARY_SECTION }
-          ),
-          b.place('team.grid', {
-            eyebrow: 'Credits and team',
-            heading: 'Three people hold every film from brief to delivery',
-            lead: 'Sound, grade and music are booked for each project and credited on its page.',
-            people: PEOPLE
-          }, { variant: { tone: 'muted' }, overrides: SECONDARY_SECTION }),
+          b.place('tabs.showcase', {
+            eyebrow: 'What we make',
+            heading: 'Three ways in',
+            lead: 'If your film sits between two of these, say so and we will shape the job around it.',
+            tabIcons: false,
+            tabs: [
+              {
+                label: 'Documentary',
+                heading: 'People at work, left to get on with it',
+                copy: ['Observational shorts and portraits. We agree what we will and will not show before the camera comes out.'],
+                actionLabel: 'How we film on location',
+                actionLink: pageLink('services'),
+                image: sampleImage('fc-set')
+              },
+              {
+                label: 'Brand',
+                heading: 'Thirty seconds to three minutes',
+                copy: ['Written with you, shot in one to three days and cut for the screen it will actually play on.'],
+                actionLabel: 'What you receive',
+                actionLink: pageLink('services'),
+                image: sampleImage('fc-kiln')
+              },
+              {
+                label: 'Cut-downs',
+                heading: 'The film you have, re-framed',
+                copy: ['16:9, 9:16 and 1:1, with captions and a still frame for each version.'],
+                actionLabel: 'See the formats',
+                actionLink: pageLink('services'),
+                image: sampleImage('fc-tidewater-still')
+              }
+            ]
+          }),
           b.place('cta.banner', {
             eyebrow: 'Production brief',
             heading: 'What is the film for?',
@@ -197,58 +150,53 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             primaryLabel: 'Send a production brief',
             primaryLink: pageLink('contact'),
             secondaryLabel: 'Email the studio',
-            secondaryLink: EMAIL
-          })
+            secondaryLink: EMAIL,
+            image: sampleImage('fc-reel')
+          }, { variant: { layout: 'still' } })
         ]
       ),
       kitPage(
-        { key: 'reel', title: 'Reel', route: '/reel/', description: 'The {siteName} reel: where it will play, the four films it draws on, and how captions and transcripts work.' },
+        { key: 'reel', title: 'Film stills', route: '/reel/', description: 'Frames from four films by {siteName}, what each page about them holds, and how captions and transcripts work.' },
         (b) => [
           b.place('intro.page', {
-            eyebrow: 'Reel',
-            heading: 'The reel',
-            lead: 'A reel is the quickest way to judge a crew. This demo has none published yet, so the four films it would draw on are written up below: what each was for, our role and the credits.',
-            showBreadcrumbs: false
-          }, { variant: { tone: 'default' } }),
-          b.place('content.media', {
-            eyebrow: 'Demonstration reel',
-            heading: 'Judge the crew from the films',
-            points: [{ text: 'The synopsis: what each film was for' }, { text: 'Our role, stage by stage' }, { text: 'The credits, and a Watch action wherever the film can play' }],
-            body: [
-              'Each of the four films has a write-up on Projects that you can read even when the video is unavailable.'
-            ],
-            image: sampleImage('fc-reel', 'Film crew silhouettes setting up a camera on a shingle beach at blue hour'),
-            actionLabel: 'See the projects',
-            actionLink: collectionLink('projects'),
-            linkLabel: 'Send a production brief',
-            link: pageLink('contact')
-          }, { variant: { layout: 'default' } }),
-          b.place('blog.posts', {
-            eyebrow: 'Selected films',
-            heading: 'Four projects, in order',
-            collection: PROJECTS,
-            count: 4,
-            showExcerpt: true,
-            showDate: false,
-            showAuthor: false,
-            showCategories: true
-          }, { variant: { layout: 'text', tone: 'muted' } }),
+            eyebrow: 'Film stills',
+            heading: 'Four films, held still',
+            lead: 'An empty deck, a shelf of bowls, a harbour wall and flour in the light.',
+            showBreadcrumbs: false,
+            image: sampleImage('fc-nightshift')
+          }, { variant: { tone: 'default', layout: 'cover' } }),
+          // The films first, as frames: nothing here pretends to play.
+          b.place('media.gallery', {
+            eyebrow: '',
+            heading: '',
+            lead: '',
+            images: [
+              { image: sampleImage('fc-ferry'), caption: 'The Last Ferry: a deckhand at first light', action: 'image', link: NO_LINK },
+              { image: sampleImage('fc-ferry-still'), caption: 'The Last Ferry: wet benches and one thermos', action: 'image', link: NO_LINK },
+              { image: sampleImage('fc-kiln-still'), caption: 'Kiln Season: a shelf waiting for the glaze', action: 'image', link: NO_LINK },
+              { image: sampleImage('fc-braze'), caption: 'Kiln Season: the last of the heat', action: 'image', link: NO_LINK },
+              { image: sampleImage('fc-tidewater'), caption: 'Tidewater Co-op: the scales, before the stall opens', action: 'image', link: NO_LINK },
+              { image: sampleImage('fc-tidewater-still'), caption: 'Tidewater Co-op: the harbour wall', action: 'image', link: NO_LINK },
+              { image: sampleImage('fc-nightshift-still'), caption: 'Night Shift: flour, and the second batch', action: 'image', link: NO_LINK }
+            ]
+          }, { variant: { shape: 'natural' } }),
           b.place('content.text', {
             eyebrow: 'Captions and transcripts',
-            heading: 'Every film is readable without sound or picture',
+            heading: 'Every film can be read as well as watched',
             body: [
               'Every film we deliver ships with captions, and films with speech come with a transcript. On a project page the transcript is a link beside the film, shown when the film has one.',
-              'A film that cannot play, because of a blocked player, a slow connection or a locked-down office network, still has a page: the synopsis and the credits, with the poster and stills where there are any. That page is the film’s fallback, not an afterthought.',
               'If you need a film in another form, say so in your brief: an audio description, a shorter cut, a version without music.'
             ]
           }),
           b.place('cta.banner', {
             eyebrow: 'Production brief',
-            heading: 'Want to see the work in motion?',
+            heading: 'Have a film in mind?',
             lead: 'Send a brief and we will show you the relevant films, with the crew who made them, on a call.',
             primaryLabel: 'Send a production brief',
-            primaryLink: pageLink('contact')
-          })
+            primaryLink: pageLink('contact'),
+            secondaryLabel: 'Read about the four films',
+            secondaryLink: collectionLink('projects')
+          }, { variant: { layout: 'line' } })
         ]
       ),
       kitPage(
@@ -256,46 +204,88 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
         (b) => [
           b.place('intro.page', {
             eyebrow: 'Services',
-            heading: 'What we make, and what you receive',
-            lead: 'Three kinds of job, each with a fixed set of deliverables. Prices are quoted from your brief, never from a rate card, because the shoot days decide most of it.',
+            heading: 'Wide, tall or square',
+            lead: 'Three kinds of film, framed for where they will be watched. Each is quoted from your brief, because the shoot days decide most of it.',
             showBreadcrumbs: false
-          }, { variant: { tone: 'default' } }),
-          b.place('features.grid', {
-            eyebrow: 'Three services',
-            heading: 'Pick the nearest, then tell us where it differs',
-            lead: 'Each one ends in the same set of files, so the cost of a job is about the shoot and the edit, not the formats.',
+          }, { variant: { tone: 'default', layout: 'split' } }),
+          b.place('features.alternating', {
+            eyebrow: '',
+            heading: '',
+            lead: '',
             items: [
               {
-                icon: 'clapperboard',
-                title: 'Commercial and brand films',
-                description:
-                  'Thirty seconds to three minutes for a launch, a campaign or an about page. You get a treatment before we book anything, a fixed quote for the shoot days, and a cut built for where it will play: a venue screen, a landing page or the pre-roll before a local screening.',
-                linkLabel: 'Send a brief for this',
+                eyebrow: 'Documentary and interviews',
+                title: 'We arrive before the camera does',
+                text: 'Time on location first, then an agreement about what we will and will not show. The people in the film see the cut before you do.',
+                image: sampleImage('fc-ferry-still'),
+                side: 'end',
+                linkLabel: 'Brief a documentary',
                 link: pageLink('contact')
               },
               {
-                icon: 'film',
-                title: 'Documentary and interviews',
-                description:
-                  'Observational shorts, interview-led portraits and event films. We spend time on location before we film, agree what we will and will not show, and let the people in the film see the cut before you do.',
-                linkLabel: 'Send a brief for this',
+                eyebrow: 'Commercial and brand films',
+                title: 'One idea, held for thirty seconds',
+                text: 'A treatment before anything is booked, a fixed quote for the shoot days, and a cut built for a venue screen, a landing page or the seconds before a feature.',
+                image: sampleImage('fc-braze'),
+                side: 'start',
+                linkLabel: 'Brief a brand film',
                 link: pageLink('contact')
               },
               {
-                icon: 'scissors',
-                title: 'Cut-downs and social edits',
-                description:
-                  'Your existing film, re-cut for the places it lives: 16:9 for the site, 9:16 for stories and short video, 1:1 for feeds. Open captions and a poster frame come with each version. Send links to the footage, not the files.',
-                linkLabel: 'Send a brief for this',
+                eyebrow: 'Cut-downs and social edits',
+                title: 'A second life for the film you have',
+                text: 'Re-framed shot by shot for phones, feeds and foyers, with open captions and a poster frame. Send links to the footage, not the files.',
+                image: sampleImage('fc-nightshift-still'),
+                side: 'end',
+                linkLabel: 'Brief a re-cut',
                 link: pageLink('contact')
               }
             ]
-          }),
+          }, { variant: { shape: 'mixed' } }),
+          // The five gates, each saying what the client provides there. Revision rules sit in Post.
+          b.place(
+            'content.steps',
+            {
+              eyebrow: 'Production process',
+              heading: 'Five decisions before the final cut',
+              lead: 'Each gate ends with something you can approve. Work on the next one starts when you have.',
+              steps: [
+                {
+                  icon: 'clipboard-list',
+                  title: 'Brief',
+                  description: 'What the film is for, who watches it and where it plays. You name the date and who signs off.'
+                },
+                {
+                  icon: 'map-pin',
+                  title: 'Planning',
+                  description: 'Treatment, shot list, locations and permissions. You approve the treatment and open the doors.'
+                },
+                {
+                  icon: 'camera',
+                  title: 'Shoot',
+                  description: 'A small crew for one to three days, producer on set. You send someone who can decide.'
+                },
+                {
+                  icon: 'scissors',
+                  title: 'Post',
+                  description: 'Rough cut, fine cut, grade, mix and captions. You send two rounds of notes, then one.'
+                },
+                {
+                  icon: 'download',
+                  title: 'Delivery',
+                  description: 'Every shape you asked for, with captions and a poster frame. You say where the files go.'
+                }
+              ],
+              actionLabel: '',
+              actionLink: NO_LINK
+            },
+            { variant: { tone: 'inverse' } }
+          ),
           b.place(
             'data.table',
             {
               eyebrow: 'Deliverables',
-              heading: 'The shapes a film leaves in',
+              heading: 'What you are handed at the end',
               lead: 'Aspect ratios are agreed in the brief, not discovered in the edit. Ask for the ones you need and no others.',
               caption: 'Delivery formats and what comes with each',
               table: table(
@@ -309,7 +299,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               ),
               rowHeaders: true
             },
-            { variant: { tone: 'muted' } }
+            { variant: { tone: 'muted', narrow: 'stack' } }
           ),
           b.place('content.text', {
             eyebrow: 'What moves the cost',
@@ -317,7 +307,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             body: [
               '**Shoot days.** One day on one location is a different job from three days across a region.',
               '**Locations and permissions.** Public places, private premises and anywhere a permit is needed are quoted in the brief.',
-              '**Crew.** A director and a camera operator is one price; a producer on set, sound and a second camera is another.',
+              '**Crew.** The three of us is one price; a sound recordist, a gaffer and a second camera is another.',
               '**Music and licences.** Library music, a commissioned composer and archive footage are each quoted as their own line.',
               '**Versions.** Every extra aspect ratio, language or length is more edit time, so it is listed, not assumed.'
             ]
@@ -335,7 +325,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
                 },
                 {
                   question: 'What do you need from us at each stage?',
-                  answer: ['The Home page lists it gate by gate. In short: a clear audience and sign-off at the brief, access at pre-production, a decision-maker on the shoot day, consolidated notes in post and a delivery destination at the end.']
+                  answer: ['The five gates above list it. In short: a clear audience and sign-off at the brief, access at planning, a decision-maker on the shoot day, consolidated notes in post and a delivery destination at the end.']
                 },
                 {
                   question: 'Who owns the finished film?',
@@ -366,8 +356,9 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             heading: 'Brief us in ten minutes.',
             lead: 'Format, audience, location, timing and scope. No uploads, and a reply within three working days.',
             primaryLabel: 'Send a production brief',
-            primaryLink: pageLink('contact')
-          })
+            primaryLink: pageLink('contact'),
+            image: sampleImage('fc-tidewater')
+          }, { variant: { layout: 'still' } })
         ]
       ),
       kitPage(
@@ -375,58 +366,73 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
         (b) => [
           b.place('intro.page', {
             eyebrow: 'Team',
-            heading: 'Three roles, three people you will actually talk to',
-            lead: 'A small studio means the person who answers your brief is on the shoot and in the edit. For anything beyond these three, we book a specialist and credit them on the project page.',
+            heading: 'Director, producer, camera',
+            lead: 'The person who answers your brief is on the shoot and in the edit.',
             showBreadcrumbs: false
           }, { variant: { tone: 'default' } }),
+          // The faces straight under the title, as opening credits run.
           b.place('team.grid', {
-            eyebrow: 'The studio',
-            heading: 'Director, producer, director of photography',
-            lead: 'Each role is named on every project page, with the name beside it.',
+            eyebrow: '',
+            heading: '',
+            lead: '',
             people: PEOPLE
-          }, { variant: { opening: 'inset' } }),
-          b.place(
-            'content.text',
-            {
-              eyebrow: 'How we crew a project',
-              heading: 'Who is on a shoot, and who is not',
-              body: [
-                'Most shoots run with the three of us and one specialist: a sound recordist, a gaffer or a second camera, whichever the film needs. We say who in the quote.',
-                'Colour grade, sound mix and music are done by people we book per project. They are credited on the project page with their role, and listed in the delivery notes if they are one of the licences you hold.',
-                'You will have one point of contact, Kofi, from the first reply to the last file.'
+          }),
+          // Then the credits, as a film ends on them: the three who are always there, and who is booked for the film.
+          b.place('layout.section', {}, {
+            variant: { tone: 'muted' },
+            slots: {
+              content: [
+                b.place('block.facts', {
+                  heading: 'On every shoot',
+                  headingLevel: 'h2',
+                  items: [
+                    { label: 'Direction, edit', value: 'Ines Duarte', link: NO_LINK },
+                    { label: 'Production', value: 'Kofi Mensah', link: NO_LINK },
+                    { label: 'Photography', value: 'Lena Voss', link: NO_LINK }
+                  ]
+                }, { variant: { layout: 'credits' } }),
+                b.place('block.facts', {
+                  heading: 'Booked for the film',
+                  headingLevel: 'h2',
+                  items: [
+                    { label: 'Sound', value: 'A recordist, when anyone speaks', link: NO_LINK },
+                    { label: 'Light', value: 'A gaffer, when it is dark', link: NO_LINK },
+                    { label: 'Second camera', value: 'For anything that happens once', link: NO_LINK },
+                    { label: 'Grade, mix, music', value: 'Booked per project, named in the quote', link: NO_LINK }
+                  ]
+                }, { variant: { layout: 'credits' } })
               ]
-            },
-            { variant: { tone: 'muted' } }
-          ),
+            }
+          }),
           b.place('cta.banner', {
             eyebrow: 'Production brief',
             heading: 'Start with the brief.',
             lead: 'It goes to all three of us. Kofi replies within three working days.',
             primaryLabel: 'Send a production brief',
-            primaryLink: pageLink('contact')
-          })
+            primaryLink: pageLink('contact'),
+            image: sampleImage('fc-crew')
+          }, { variant: { layout: 'still' } })
         ]
       ),
       kitPage(
-        { key: 'contact', title: 'Contact', route: '/contact/', description: 'Send {siteName} a production brief: the kind of film, who it is for and what it should do. No uploads; we reply within three working days.' },
+        { key: 'contact', title: 'Contact', route: '/contact/', description: 'Tell {siteName} about one moment we could film, or send a link to existing footage. Kofi replies within three working days.' },
         (b) => [
-          b.place('intro.page', {
-            eyebrow: 'Contact',
-            heading: 'Send a production brief',
-            lead: 'Five answers are enough to start: who you are, how to reach you, the kind of film, who it is for and what it should do. Where and when help, but can wait for the reply.',
-            showBreadcrumbs: false
-          }, { variant: { tone: 'default' } }),
-          // Not connected to a form service until the owner connects one. No uploads: references go in as links.
           b.place(
             'contact.form',
             {
               eyebrow: 'Production brief',
-              heading: 'Tell us about the film',
-              lead: 'Every field is plain text or a choice. Where you do not know yet, say so: an honest “not decided” helps more than a guess.',
+              heading: 'What could we film you doing?',
+              headingLevel: 'h1',
+              lead: '',
+              image: sampleImage('fc-braze'),
               fields: [
-                { label: 'Your name', name: 'name', type: 'text', required: true },
-                { label: 'Email', name: 'email', type: 'email', required: true },
-                { label: 'Organisation (optional)', name: 'organisation', type: 'text' },
+                {
+                  label: 'Describe one moment',
+                  name: 'moment',
+                  type: 'textarea',
+                  required: true,
+                  placeholder: 'I braze the last joint on a frame.'
+                },
                 {
                   label: 'Kind of film',
                   name: 'film-type',
@@ -434,31 +440,33 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
                   required: true,
                   options: options('Commercial or brand film', 'Documentary or interview', 'Cut-downs or social edits', 'Not sure yet')
                 },
-                { label: 'Who is the film for?', name: 'audience', type: 'text', required: true, hint: 'Customers, staff, funders, a festival. One line is enough.' },
+                { label: 'Who is the film for?', name: 'audience', type: 'text', required: true },
+                { label: 'Where would we film? (optional)', name: 'location', type: 'text' },
+                { label: 'When must it be finished? (optional)', name: 'finish', type: 'text' },
                 {
-                  label: 'What should it do, and what exists already?',
+                  label: 'What should the film do, and what exists already?',
                   name: 'scope',
                   type: 'textarea',
                   required: true,
-                  hint: 'What the film should do, how long it might be, and any footage or references. Paste links; please do not attach files.'
+                  hint: 'Include a rough length if you know it. Send references as links, never attachments.'
                 },
-                { label: 'Where would it be shot? (optional)', name: 'location', type: 'text', hint: 'A town, a region or “we do not know yet”.' },
-                { label: 'When does it need to be finished? (optional)', name: 'finish', type: 'text', hint: 'A date, a month, or “not decided”.' }
+                { label: 'Organisation (optional)', name: 'organisation', type: 'text' },
+                { label: 'Your name', name: 'name', type: 'text', required: true },
+                { label: 'Email', name: 'email', type: 'email', required: true }
               ],
               endpoint: '',
               accessKey: '',
-              directHeading: 'Rather write?',
+              directHeading: 'Already have footage?',
               details: [
-                { label: 'Email', value: 'hello@example.com', link: EMAIL },
-                { label: 'References', value: 'Send links to footage or references, never attachments', link: { type: 'none', target: '' } },
-                { label: 'Shoots', value: 'On location, in the region and beyond; travel and permits are quoted per brief', link: { type: 'none', target: '' } }
+                { label: '', value: 'hello@example.com', link: EMAIL },
+                { label: '', value: 'Email a link and tell us where to start watching.', link: NO_LINK }
               ],
               actionNote: 'Kofi reads every brief and replies within three working days.',
               submitLabel: 'Send the brief',
               successMessage: 'Thank you. Your brief has reached the studio, and Kofi will reply within three working days.',
               errorMessage: 'We could not confirm that the brief arrived. Try again in a moment, or email the same details.'
             },
-            { variant: { tone: 'muted' } }
+            { variant: { layout: 'brief' }, overrides: { heading: { base: { textStyle: tok('text.display') } } } }
           )
         ]
       )
@@ -499,8 +507,9 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               titleField: 'caption',
               default: [],
               fields: {
-                image: { type: 'image', label: 'Image', default: { assetId: null, alt: '' } },
-                caption: { type: 'string', label: 'Caption', default: '' }
+                time: { type: 'string', label: 'Time in the film', default: '' },
+                caption: { type: 'string', label: 'What is heard', default: '' },
+                image: { type: 'image', label: 'Image', default: { assetId: null, alt: '' } }
               }
             }
           },
@@ -518,7 +527,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             publishedAt: '2026-09-18',
             draft: false,
             authors: [{ credit: 'Ines Duarte' }],
-            excerpt: 'A winter on an estuary’s last passenger crossing, told from the deck: one deckhand, one thermos, the regulars.',
+            excerpt: 'A winter on an estuary’s last passenger crossing, told from the deck.',
             featuredImage: sampleRef('fc-ferry'),
             values: {
               client: 'Harbourline Ferries (fictional)',
@@ -529,8 +538,10 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               synopsis: 'The 06:40 crossing carries the same handful of passengers every weekday. Over one winter we rode it every morning and let the deck, not an interviewer, set the pace.',
               credits: credits('**Director:** Ines Duarte', '**Producer:** Kofi Mensah', '**Director of photography:** Lena Voss', '**Edit and sound mix:** Ines Duarte'),
               stills: [
-                { image: sampleImage('fc-ferry-still'), caption: 'Wet passenger benches and a thermos in the first light.' },
-                { image: sampleImage('fc-set'), caption: 'Ashore between crossings: the camera and reflector set up in a lane above the harbour.' }
+                { time: '0:20', caption: 'Boots on wet steel. No voices.', image: sampleImage('fc-ferry-ramp') },
+                { time: '6:05', caption: 'The rope creaks. The engine drops a note.', image: sampleImage('fc-ferry-rope') },
+                { time: '11:40', caption: 'A heater, ticking.', image: sampleImage('fc-ferry-still') },
+                { time: '22:10', caption: 'Water, and nothing else.', image: sampleImage('fc-ferry-wake') }
               ]
             },
             body: [
@@ -549,7 +560,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             publishedAt: '2026-08-05',
             draft: false,
             authors: [{ credit: 'Ines Duarte' }],
-            excerpt: 'A brand film for a family pottery, shot over a single firing: hands, heat and the pause before the lid comes off.',
+            excerpt: 'One firing at a family pottery, and the wait before the lid comes off.',
             featuredImage: sampleRef('fc-kiln'),
             values: {
               client: 'Cinderhill Pottery (fictional)',
@@ -559,7 +570,12 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               deliverables: '16:9 master; 9:16 and 1:1 cut-downs; silent versions for the market-stall screen',
               synopsis: 'One firing, one day, no voice-over. The film follows a bowl from the shelf to the kiln and back out, and lets the glow and the waiting do the talking.',
               credits: credits('**Director and edit:** Ines Duarte', '**Producer:** Kofi Mensah', '**Director of photography:** Lena Voss'),
-              stills: [{ image: sampleImage('fc-kiln-still'), caption: 'Unglazed bowls on the workshop shelves, waiting for the firing.' }]
+              stills: [
+                { time: '0:08', caption: 'A radio, two rooms away.', image: sampleImage('fc-kiln-still') },
+                { time: '0:52', caption: 'Breathing. The kiln hums.', image: sampleImage('fc-kiln-wait') },
+                { time: '1:47', caption: 'The lid grates. One line of speech.', image: sampleImage('fc-kiln-lid') },
+                { time: '2:41', caption: 'The glaze pings as it cools.', image: sampleImage('fc-kiln-cool') }
+              ]
             },
             body: [
               'Kiln Season is a demonstration brand film. Cinderhill Pottery and its people are fictional.',
@@ -572,22 +588,27 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
-            title: 'Tidewater Co-op',
+            title: 'Tidewater Co‑op',
+            slug: 'tidewater-co-op',
             terms: { categories: ['commercial'] },
             publishedAt: '2026-06-24',
             draft: false,
             authors: [{ credit: 'Kofi Mensah' }],
-            excerpt: '30- and 15-second spots for a harbour co-operative’s market stall, shot at sunrise for a stall screen and a local cinema.',
+            excerpt: 'Two spots for a market stall and a local cinema, shot in one sunrise.',
             featuredImage: sampleRef('fc-tidewater'),
             values: {
               client: 'Tidewater Fish Co-op (fictional)',
               year: '2026',
-              runtime: '30 s and 15 s',
-              studioRole: 'Production, camera and edit',
+              runtime: '30 s, 15 s',
+              studioRole: 'Direction, production, camera and edit',
               deliverables: '16:9 spots with captions; 9:16 versions',
               synopsis: 'A harbour market at first light: ice, crates and the first customers of the day. Two spots, one shoot, built so the shorter one stands alone.',
               credits: credits('**Director:** Ines Duarte', '**Producer:** Kofi Mensah', '**Director of photography:** Lena Voss', '**Music:** library track, licensed for the stall and the cinema'),
-              stills: [{ image: sampleImage('fc-tidewater-still'), caption: 'Blue crates stacked on the harbour wall.' }]
+              stills: [
+                { time: '0:02', caption: 'Crates down, hard.', image: sampleImage('fc-tidewater-still') },
+                { time: '0:09', caption: 'Ice.', image: sampleImage('fc-tidewater-ice') },
+                { time: '0:24', caption: 'Paper, a fold, a nod.', image: sampleImage('fc-tidewater-wrap') }
+              ]
             },
             body: [
               'Tidewater Co-op is a demonstration commercial. The co-operative and everyone in it are fictional.',
@@ -605,7 +626,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             publishedAt: '2026-04-10',
             draft: false,
             authors: [{ credit: 'Lena Voss' }],
-            excerpt: 'A bakery at three in the morning, one baker and no talking: a self-initiated observational study in flour dust and window light.',
+            excerpt: 'A bakery at three in the morning. One baker, no talking.',
             featuredImage: sampleRef('fc-nightshift'),
             values: {
               client: 'Self-initiated',
@@ -615,7 +636,12 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               deliverables: '16:9 master with captions',
               synopsis: 'From the first light in the bakery window to the first bread on the shelf, with nobody speaking and every sound left in.',
               credits: credits('**Director:** Ines Duarte', '**Producer:** Kofi Mensah', '**Director of photography:** Lena Voss', '**Sound:** recorded on location by the crew'),
-              stills: [{ image: sampleImage('fc-nightshift-still'), caption: 'Flour dust in the light over a steel bench.' }]
+              stills: [
+                { time: '0:00', caption: 'Rain.', image: sampleImage('fc-nightshift-street') },
+                { time: '2:30', caption: 'The oven fan. It never stops.', image: sampleImage('fc-nightshift-still') },
+                { time: '4:15', caption: 'Dough on steel, four turns.', image: sampleImage('fc-nightshift-hands') },
+                { time: '8:20', caption: 'A bolt, a door, the first bus.', image: sampleImage('fc-nightshift-door') }
+              ]
             },
             body: [
               'Night Shift is a demonstration film made by the studio for itself. The bakery and the baker are fictional.',
@@ -637,7 +663,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
         siteName: '{siteName}',
         links: [
           { label: 'Projects', link: collectionLink('projects') },
-          { label: 'Reel', link: pageLink('reel') },
+          { label: 'Film stills', link: pageLink('reel') },
           { label: 'Services', link: pageLink('services') },
           { label: 'Team', link: pageLink('team') }
         ],
@@ -652,7 +678,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
         linksHeading: 'Explore',
         links: [
           { label: 'Projects', link: collectionLink('projects'), column: '1' },
-          { label: 'Reel', link: pageLink('reel'), column: '1' },
+          { label: 'Film stills', link: pageLink('reel'), column: '1' },
           { label: 'Services', link: pageLink('services'), column: '1' },
           { label: 'Team', link: pageLink('team'), column: '1' }
         ],
@@ -662,7 +688,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
           { label: 'hello@example.com', link: EMAIL }
         ],
         copyright: '© {year} {siteName}.'
-      })
+      }, { variant: { layout: 'minimal' } })
     ]
   }
 );

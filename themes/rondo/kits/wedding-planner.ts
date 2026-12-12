@@ -15,7 +15,7 @@
  * project action is "Enquire about your date".
  *
  * Home order: a concise statement (hero.split); selected celebrations (blog.posts, grid); the package overview
- * (features.grid); the planner (content.media); the process (content.steps, the one dark band); a practical FAQ; a
+ * (features.bento); the planner (content.media, the one dark band); a practical FAQ; a
  * short date-and-place enquiry (contact.form).
  *
  * Packages are a static page, not a collection: three packages that are read side by side, with a visible pricing
@@ -39,7 +39,7 @@ const FAQ = [
   {
     question: 'Do you only plan full weddings?',
     answer: answer(
-      'No. There are three packages, and the smallest hands you a finished plan and a planner on the day. We also plan suppers, civic ceremonies and elopements, down to a couple and two witnesses.'
+      'No. There are three packages, and the smallest takes the plan you have made and gives you a planner on the day. We also plan suppers, civic ceremonies and elopements, down to a couple and two witnesses.'
     )
   },
   {
@@ -171,7 +171,7 @@ const ENQUIRY_SERVICES = [
 
 /** A secondary section (planner, process, questions, the quick enquiry): its head a step down, so the celebrations and
  * packages stay the page's lead, as on the other kits' homes. */
-const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.h3') } } };
+const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.subhead') } } };
 /** The same for a section with a lead: the lead drops to body size, so the head still leads it. */
 const SECONDARY_SECTION = { ...SECONDARY_HEAD, lead: { base: { textStyle: tok('text.body') } } };
 
@@ -185,22 +185,23 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
     tags: ['wedding', 'wedding planner', 'event planner', 'events', 'elopement', 'celebrations', 'packages', 'wedding packages'],
     variation: 'warm',
     siteDescription:
-      '{siteName} plans and designs weddings, suppers and small elopements, with a written fee agreed before anything is booked.',
+      '{siteName} plans and designs weddings, suppers and elopements, from the first call to the last dance.',
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: wedding planning and design, with packages and a fee agreed in writing.', inMenu: false }, (b) => [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: wedding planning and design, with three packages and a year of good company.', inMenu: false }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Wedding planner',
           heading: 'Weddings with a point of view.',
-          lead: '{siteName} plans and designs weddings, suppers and small elopements around Aldermere and the Saltings coast: one planner, one timeline and a very good spreadsheet, with the fee in writing before anything is booked.',
+          lead: 'Big suppers, civic ceremonies and elopements for two, around Aldermere and along the Saltings coast.',
           primaryLabel: 'Enquire about your date',
           primaryLink: pageLink('enquire'),
           secondaryLabel: 'See recent celebrations',
           secondaryLink: collectionLink('celebrations'),
-          image: sampleImage('gd-townhall-portrait')
-        }),
+          image: sampleImage('gd-celebration')
+        // The celebration itself first, held at the photograph's top so both heads stay whole, then the statement.
+        }, { variant: { layout: 'cover' }, overrides: { container: { base: { 'var:copyShare': 5 } }, media: { base: { objectPosition: '50% 0%' } } } }),
         b.place('blog.posts', {
           eyebrow: 'Selected celebrations',
-          heading: 'Three days, written up',
+          heading: 'An orchard, a town hall, a headland',
           lead: 'Example celebrations: a supper in a walled orchard, a town hall wedding and an elopement on a coastal headland.',
           collection: CELEBRATIONS,
           count: 3,
@@ -214,34 +215,22 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
         // The newest celebration large and the two before it beside it, on the wider crop a venue needs: the planner's
         // home leads with one day told properly, where the branding studio's leads with an even row of projects.
         }, { variant: { layout: 'featured', opening: 'split' }, anchor: 'celebrations' }),
-        b.place('features.grid', {
+        b.place('features.bento', {
           eyebrow: 'Packages',
-          heading: 'Three ways to work together',
-          lead: 'Choose how much of the day you want us to hold. Prices are samples, and every fee is written down before anything is booked.',
+          heading: 'How much of the day shall we hold?',
+          lead: 'All of it, half of it, or only the day itself. The prices are samples.',
+          featured: {
+            title: 'Full Planning',
+            description: 'From the first venue viewing to the morning-after breakfast. From £7,500, a sample price.',
+            image: sampleImage('gd-courtyard'),
+            linkLabel: 'Everything it covers',
+            link: pageLink('services')
+          },
           items: [
-            {
-              icon: 'calendar-check',
-              title: 'Day Coordination',
-              description: 'For couples who have planned it themselves and want to hand over the day. From £1,400, a sample price.',
-              linkLabel: 'See what is included',
-              link: pageLink('services')
-            },
-            {
-              icon: 'clipboard-list',
-              title: 'Partial Planning',
-              description: 'For couples with a date and a venue who want a planner for everything else. From £3,800, a sample price.',
-              linkLabel: 'See what is included',
-              link: pageLink('services')
-            },
-            {
-              icon: 'heart',
-              title: 'Full Planning',
-              description: 'For couples who want one person to hold the whole project, from the first viewing to the morning after. From £7,500, a sample price.',
-              linkLabel: 'See what is included',
-              link: pageLink('services')
-            }
+            { title: 'Partial Planning', description: 'You have the date and the venue; we take on the rest. From £3,800, a sample price.', image: sampleImage('gd-townhall-detail'), linkLabel: 'What we take on', link: pageLink('services') },
+            { title: 'Day Coordination', description: 'You planned it; we run it, from set-up to the last dance. From £1,400, a sample price.', image: sampleImage('gd-orchard-detail'), linkLabel: 'What the day includes', link: pageLink('services') }
           ]
-        }, { variant: { tone: 'muted' } }),
+        }),
         b.place('content.media', {
           eyebrow: 'Your planner',
           heading: 'Elodie Marsh plans the day, and is there for it.',
@@ -251,7 +240,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           ],
           points: [
             { text: 'One planner from the first call to the morning after' },
-            { text: 'A written fee, agreed before anything is booked' },
+            { text: 'The fee agreed before a single booking' },
             { text: 'No commercial arrangements with suppliers' }
           ],
           image: sampleImage('gd-planner'),
@@ -259,20 +248,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           actionLink: pageLink('about'),
           linkLabel: '',
           link: { type: 'none', target: '' }
-        }, { variant: { layout: 'default' }, overrides: { ...SECONDARY_HEAD, body: { base: { textStyle: tok('text.body') } }, media: { base: { objectPosition: '50% 15%' } } } }),
-        b.place('content.steps', {
-          eyebrow: 'The process',
-          heading: 'What happens at each stage',
-          lead: 'The same four stages for a supper for ten and a wedding for a hundred, in a different order of fuss.',
-          steps: [
-            { icon: 'phone', title: 'First call', description: 'Thirty minutes about the date, the place and the guests. Not sure of any of them? Come anyway.' },
-            { icon: 'file-text', title: 'Proposal and fee', description: 'Within a week you have a written scope, a fee and a payment schedule. Nothing is booked until you say yes.' },
-            { icon: 'pen-tool', title: 'Plan and design', description: 'Monthly calls, supplier shortlists, a budget you can read, and a design direction for tables, paper and flowers.' },
-            { icon: 'calendar-check', title: 'The final month and the day', description: 'Every supplier confirmed in writing, a run sheet for each, and Elodie on site from set-up onwards.' }
-          ],
-          actionLabel: 'The full process',
-          actionLink: pageLink('process')
-        }, { variant: { tone: 'inverse' }, overrides: SECONDARY_SECTION }),
+        }, { variant: { layout: 'media-end', tone: 'inverse' }, overrides: { ...SECONDARY_HEAD, body: { base: { textStyle: tok('text.body') } }, media: { base: { objectPosition: '50% 15%' } } } }),
         b.place('faq.list', {
           eyebrow: 'Practical questions',
           heading: 'What couples ask before they write',
@@ -297,6 +273,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send my date',
+          actionNote: 'We reply within three working days.',
           successMessage: 'Thank you. We have your details and will reply within three working days.',
           errorMessage: `That did not send. Please try again, or email ${EMAIL}.`
         }, { variant: { tone: 'muted' }, overrides: SECONDARY_SECTION })
@@ -306,60 +283,61 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Packages',
           heading: 'Three packages, priced after we talk',
-          lead: 'Each one says who it is for and what it includes. The prices are samples, shown as “from” amounts; the fee you receive is written for your day.'
-        }),
+          lead: 'The prices are samples, shown as “from” amounts. Yours is worked out for your guests, your venue and your date.',
+          image: sampleImage('gd-courtyard')
+        }, { variant: { tone: 'brand', layout: 'above' } }),
         b.place('pricing.plans', {
           eyebrow: 'What is included',
           heading: 'Choose how much of the day we hold',
-          lead: 'Every package includes the same promise: a written fee, one planner, and no commercial arrangements with suppliers.',
+          lead: '',
           plans: PLANS
         }, { anchor: 'packages' }),
         b.place('content.text', {
           eyebrow: 'How pricing works',
-          heading: 'A fee for our work, and nothing hidden behind it',
+          heading: 'You pay us for planning, and suppliers for the rest',
           body: [
-            'We price every celebration after a first call, and the number we send is a written fee, not a range that drifts. You see the scope, the fee and the payment dates before you decide anything.',
-            'The fee pays for our planning, design and presence. It does not include what we book for you: the venue, catering, flowers, hire, music, paper and transport. You pay those suppliers directly, on the terms in their own quotes, and we compare the quotes with you.',
+            'After the first call you have the scope, the fee and the payment dates on one page, before you decide anything. The venue, the food, the flowers and the band are paid directly, on their own quotes, and we compare those with you.',
             'We take nothing from suppliers, so no recommendation of ours is paid for. If we have worked with a supplier before, we say so.'
           ]
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { tone: 'inverse' } }),
         b.place('data.table', {
           eyebrow: 'What moves the price',
           heading: 'Five things that change the fee',
           lead: '',
           caption: 'What changes a fee, and how',
           table: PRICE_TABLE
-        }),
+        }, { variant: { narrow: 'stack' } }),
         b.place('cta.banner', {
           eyebrow: 'Not sure which fits?',
-          heading: 'Send the date and the place, and we will say which package suits.',
+          heading: 'Send the date and the place. We will say which one fits.',
           lead: 'No date yet is fine. The first call is thirty minutes and carries no obligation.',
           primaryLabel: 'Enquire about your date',
           primaryLink: pageLink('enquire'),
           secondaryLabel: 'How the process works',
-          secondaryLink: pageLink('process')
-        })
+          secondaryLink: pageLink('process'),
+          image: sampleImage('gd-orchard')
+        }, { variant: { layout: 'picture' } })
       ]),
 
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How {siteName} plans a celebration, stage by stage, and what we ask of you.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'The planning process',
           heading: 'From the first call to the morning after',
-          lead: 'Four stages, in order. Each one ends with something you can read, and nothing moves on until you say so.'
-        }),
+          lead: 'Four stages, in order. Each ends with something to hold: a date, a proposal, a table laid for two, a party.'
+        }, { variant: { layout: 'split' } }),
         b.place('content.steps', {
           eyebrow: 'Four stages',
-          heading: 'What happens, and what we need from you',
+          heading: 'A year, in four pictures',
           lead: '',
           steps: [
-            { icon: 'phone', title: 'First call', description: 'Thirty minutes about the date, the place and the guests. You bring what you know; we bring questions. No fee, no booking.' },
-            { icon: 'file-text', title: 'Proposal and fee', description: 'A written scope, a fee and a payment schedule within a week of the call. You tell us yes, no, or what to change.' },
-            { icon: 'pen-tool', title: 'Plan and design', description: 'Monthly calls, supplier shortlists, a budget and a design direction. You choose; we brief, book and keep the paperwork.' },
-            { icon: 'calendar-check', title: 'The final month and the day', description: 'Suppliers confirmed, a run sheet for each, a rehearsal if you have one. On the day you are a guest; we are not.' }
+            { icon: 'phone', image: sampleImage('gd-planning'), title: 'First call', description: 'Thirty minutes about the date, the place and the guests. You bring what you know; we bring questions. No fee, no booking.' },
+            { icon: 'file-text', image: sampleImage('gd-townhall-portrait'), title: 'Proposal and fee', description: 'A written scope, a fee and a payment schedule within a week of the call. You tell us yes, no, or what to change.' },
+            { icon: 'pen-tool', image: sampleImage('gd-orchard-portrait'), title: 'Plan and design', description: 'Monthly calls, supplier shortlists, a budget and a design direction. You choose; we brief, book and keep the paperwork.' },
+            { icon: 'calendar-check', image: sampleImage('gd-celebration'), title: 'The final month and the day', description: 'Suppliers confirmed, a run sheet for each, a rehearsal if you have one. On the day you are a guest; we are not.' }
           ],
           actionLabel: '',
           actionLink: { type: 'none', target: '' }
-        }),
+        }, { overrides: { stepImage: { base: { objectPosition: '72% 50%' } } } }),
         b.place('content.schedule', {
           eyebrow: 'The planning calendar',
           heading: 'When things usually happen',
@@ -369,7 +347,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
             { day: 'Before the day', time: '9 months', title: 'Core suppliers', details: 'Catering, photography and music, booked from compared quotes.', place: '' },
             { day: 'Before the day', time: '6 months', title: 'Design direction', details: 'Tables, paper and flowers agreed, and the invitations commissioned.', place: '' },
             { day: 'Before the day', time: '3 months', title: 'Invitations and logistics', details: 'Invitations out, accommodation and transport settled, the timeline drafted.', place: '' },
-            { day: 'Before the day', time: '1 month', title: 'Final numbers', details: 'Guest numbers, dietary needs and seating confirmed; every supplier confirmed in writing.', place: '' },
+            { day: 'Before the day', time: '1 month', title: 'Final numbers', details: 'Guest numbers, dietary needs and seating confirmed; every supplier confirmed.', place: '' },
             { day: 'The day', time: 'Morning', title: 'Set-up', details: 'Elodie on site with the run sheet, meeting each supplier as they arrive.', place: '' },
             { day: 'The day', time: 'Afternoon', title: 'Ceremony', details: 'Guests seated, readers and musicians cued, and the room turned round for the meal while drinks are served.', place: '' },
             { day: 'The day', time: 'Evening', title: 'Supper and the evening', details: 'Courses, speeches and music kept to the run sheet, and each supplier signed off as they leave.', place: '' },
@@ -377,7 +355,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           ],
           actionLabel: '',
           actionLink: { type: 'none', target: '' }
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { tone: 'inverse' } }),
         b.place('content.text', {
           eyebrow: 'From you',
           heading: 'What we ask of you',
@@ -402,46 +380,48 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'About',
           heading: 'Elodie Marsh plans the day, and is there for it',
-          lead: 'A planner, a designer of tables and paper, and the person who answers when you write.'
-        }),
-        b.place('content.media', {
+          lead: 'A planner, a designer of tables and paper, and the person who answers when you write.',
+          image: sampleImage('gd-planner')
+        }, { variant: { tone: 'brand', layout: 'side' }, overrides: { media: { base: { objectPosition: '50% 15%' } } } }),
+        b.place('content.text', {
           eyebrow: 'The planner',
-          heading: 'A small practice, on purpose',
+          heading: 'A practice of one, with good company',
           body: [
-            '{siteName} is one planner and a small circle of assistants she has worked with for years. Elodie takes a limited number of celebrations at a time, so she can brief every supplier herself and be on site for each one.',
-            'She trained in event production and moved to weddings because she liked the problem: a day that feels unhurried to the people in it, and takes a great many small decisions to make so.',
+            'Elodie trained in event production and moved to weddings because she liked the problem: a day that feels unhurried to the people in it, and takes several hundred decisions to make so.',
+            'She takes a limited number of celebrations a year, for up to a hundred and twenty guests, and brings in assistants she has worked with for years. She is based in Aldermere and works along the Saltings coast, further by agreement.',
             'This is a demonstration profile. The practice, the planner and her history are fictional.'
-          ],
-          points: [
-            { text: 'Weddings, suppers, elopements and civic ceremonies' },
-            { text: 'Based in Aldermere, working along the Saltings coast, further by agreement' },
-            { text: 'Takes celebrations of up to a hundred and twenty guests, elopements included' }
-          ],
-          image: sampleImage('gd-planner'),
-          actionLabel: '',
-          actionLink: { type: 'none', target: '' },
-          linkLabel: '',
-          link: { type: 'none', target: '' }
-        }, { variant: { layout: 'media-end' }, overrides: { media: { base: { objectPosition: '50% 15%' } } } }),
+          ]
+        }),
+        b.place('media.gallery', {
+          eyebrow: '',
+          heading: 'Things she has laid, tied and carried',
+          lead: 'Details from the example celebrations on this site.',
+          images: [
+            { image: sampleImage('gd-orchard-detail'), caption: 'Apricots and roses for the orchard supper' },
+            { image: sampleImage('gd-coast-portrait'), caption: 'A bouquet tied that morning' },
+            { image: sampleImage('gd-townhall-detail'), caption: 'Ribbon on every end chair' },
+            { image: sampleImage('gd-coast-detail'), caption: 'Two glasses, one flat stone' }
+          ]
+        }, { variant: { tone: 'muted' } }),
         b.place('features.grid', {
           eyebrow: 'How she works',
           heading: 'Four promises',
           lead: '',
           items: [
             { icon: 'handshake', title: 'One planner throughout', description: 'The person who takes your first call plans your day and is there for it.', linkLabel: '', link: { type: 'none', target: '' } },
-            { icon: 'file-text', title: 'A fee in writing', description: 'You have the scope, the fee and the payment dates before you decide.', linkLabel: '', link: { type: 'none', target: '' } },
+            { icon: 'file-text', title: 'The fee first', description: 'You have the scope, the fee and the payment dates before you decide.', linkLabel: '', link: { type: 'none', target: '' } },
             { icon: 'list-checks', title: 'Plans with a second plan', description: 'Every outdoor plan has an indoor one, agreed with you before the invitations go out.', linkLabel: '', link: { type: 'none', target: '' } },
             { icon: 'scale', title: 'No supplier favours', description: 'No commissions, no arrangements, no paid recommendations. If she has worked with a supplier before, she says so.', linkLabel: '', link: { type: 'none', target: '' } }
           ]
-        }, { variant: { tone: 'inverse' } }),
+        }, { variant: { layout: 'large' } }),
         b.place('content.text', {
           eyebrow: 'Good to know',
           heading: 'Who she is not for',
           body: [
             'If you want a planner to choose everything and tell you nothing, this is the wrong practice. Elodie plans with you, not for you, and the decisions stay yours.',
-            'If you want a hundred-and-fifty-guest wedding at a venue three hours away in ten weeks, ask her anyway. She will tell you plainly what can be done.'
+            'If you want a hundred-and-fifty-guest wedding at a venue three hours away in ten weeks, ask her anyway. She will tell you straight away what can be done.'
           ]
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { tone: 'inverse' } }),
         b.place('cta.banner', {
           eyebrow: 'Write to Elodie',
           heading: 'Tell her the date, or tell her you do not have one.',
@@ -450,19 +430,20 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           primaryLink: pageLink('enquire'),
           secondaryLabel: 'See the process',
           secondaryLink: pageLink('process')
-        })
+        }, { variant: { layout: 'line' } })
       ]),
 
       kitPage({ key: 'enquire', title: 'Enquire', route: '/enquire/', description: 'Enquire about your date with {siteName}. An unknown date or venue is welcome.', inMenu: false }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Enquire',
           heading: 'Enquire about your date',
-          lead: 'Tell us when and where, or tell us you do not know yet. A date here is a request, not a booking, and we do not hold dates until a package is agreed.'
-        }),
+          lead: 'A date here is a request, not a booking. We do not hold dates until a package is agreed.',
+          image: sampleImage('gd-coast')
+        }, { variant: { tone: 'brand', layout: 'side' }, overrides: { media: { base: { objectPosition: '32% 50%' } } } }),
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Your enquiry',
-          lead: 'Only your names and email are needed. Leave the rest open, or answer “we do not know yet”.',
+          heading: 'Two answers are enough',
+          lead: 'Your names and an email. Leave the rest open, or answer “we do not know yet”.',
           fields: [
             { label: 'Your names', name: 'names', type: 'text', required: true, placeholder: '' },
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
@@ -556,7 +537,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
-            title: 'The Town Hall Wedding',
+            title: 'The Town\u00a0Hall Wedding',
             slug: 'town-hall-wedding',
             terms: { categories: ['ceremony'] },
             publishedAt: '2026-06-06',
@@ -598,7 +579,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
               setting: 'A grassy headland above a shingle beach',
               season: 'Spring',
               scope: 'Day coordination',
-              guestCount: 'Two guests and two witnesses',
+              guestCount: 'The couple and two witnesses',
               credits: '',
               exampleNote: 'Example celebration: fictional people and a fictional day.',
               portrait: sampleRef('gd-coast-portrait'),
@@ -630,7 +611,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
-        tagline: 'Wedding planning and design for small, specific celebrations.',
+        tagline: 'Wedding planning and design for suppers, town halls and headlands.',
         copyright: '© {year} {siteName}.',
         contact: [
           { label: 'Enquire about your date', link: pageLink('enquire') },

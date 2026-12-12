@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Downloads: documents to take away as ruled rows under a heavy ink rule, each with a square lime tile (its format in
-	 * the marker face, or ruled lines when none is given), its name, size and a line about it. A row with a file is one
+	 * the label face, or ruled lines when none is given), its name, size and a line about it. A row with a file is one
 	 * link that downloads it, marked with a downward arrow; from a wide block the rows run in two columns. The muted and
 	 * dark tones are solid fields.
 	 */
@@ -16,6 +16,7 @@
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
+		so_oi,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -36,7 +37,7 @@
 		<ul class={['download__list', so_o?.list]}>
 			{#each files as item (item.id)}
 				<li class="download__item">
-					<SoLink link={item.file} card="div" class="download__row">
+					<SoLink link={item.file} card="div" class={['download__row', so_o?.fileRow, so_oi?.[item.id]?.fileRow]}>
 						<div class={['download__tile', so_o?.tile]}>
 							{#if has(item.format)}
 								<span data-so-text={so_text?.('files.format', item.id)} class="download__format">{item.format}</span>
@@ -51,7 +52,7 @@
 						<div class="download__text">
 							<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title]}>{item.title}</p>
 							{#if has(item.size)}<p data-so-text={so_text?.('files.size', item.id)} class="download__size">{item.size}</p>{/if}
-							{#if has(item.description)}<p data-so-text={so_text?.('files.description', item.id)} class="download__description">{@render prose(item.description)}</p>{/if}
+							{#if has(item.description)}<p data-so-text={so_text?.('files.description', item.id)} class={['download__description', so_o?.description, so_oi?.[item.id]?.description]}>{@render prose(item.description)}</p>{/if}
 						</div>
 						{#if has(item.file)}
 							<div class="download__glyph-line"><SoIcon name="arrow-right" class="download__glyph" /></div>
@@ -72,7 +73,7 @@
 		container-type: inline-size;
 		width: 100%;
 		padding-block: var(--so-space-md) var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
 		background: none;
 		color: var(--so-color-text);

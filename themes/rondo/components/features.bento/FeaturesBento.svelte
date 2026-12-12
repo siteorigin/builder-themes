@@ -2,7 +2,7 @@
 	/**
 	 * Feature fields: solid colour fields of different sizes on one hairline-ruled grid, no shadows and no rounded corners. The
 	 * featured field is violet with white text, two cells wide and from desktop two rows tall; the second is lime with ink, the
-	 * third ink, the rest paper and warm paper, each counted in mono. Pictures run to the foot of their field. The featured
+	 * third ink, the rest paper and warm paper. Pictures run to the foot of their field. The featured
 	 * field can sit at either end of the row.
 	 */
 	import { has } from '../runtime/util.js';
@@ -80,7 +80,7 @@
 				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
 					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
+						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['bento__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
 						{#if has(item.linkLabel)}
 							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
 						{/if}
@@ -129,7 +129,7 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
-	/* The marker: a square in the brand colour and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.bento__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -141,17 +141,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.bento__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.bento--tone-inverse) .bento__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.bento__heading {
 		max-width: 16em;
@@ -208,7 +197,6 @@
 		--bento-rule: color-mix(in srgb, currentColor 30%, transparent);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		counter-reset: bento;
 		border-block-end: 1px solid var(--bento-rule);
 		border-inline-end: 1px solid var(--bento-rule);
 	}
@@ -224,7 +212,6 @@
 		border-radius: 0;
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
-		counter-increment: bento;
 	}
 	.bento__card:where(:nth-child(odd)) {
 		background: var(--so-color-surface-alt);
@@ -277,24 +264,10 @@
 		background: var(--so-color-on-inverse);
 		color: var(--so-color-inverse);
 	}
-	.bento__featured::before,
-	.bento__card::before {
-		content: counter(bento, decimal-leading-zero);
-		padding-block-start: var(--so-space-lg);
-		padding-inline: var(--so-space-lg);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		font-variant-numeric: tabular-nums;
-		opacity: 0.72;
-	}
-
 	.bento__body {
 		display: flex;
 		flex-direction: column;
-		padding-block: var(--so-space-md) var(--so-space-lg);
+		padding-block: var(--so-space-lg);
 		padding-inline: var(--so-space-lg);
 	}
 	.bento__title {
@@ -368,11 +341,6 @@
 		}
 		.bento__body {
 			padding-block-end: var(--so-space-xl);
-			padding-inline: var(--so-space-xl);
-		}
-		.bento__featured::before,
-		.bento__card::before {
-			padding-block-start: var(--so-space-xl);
 			padding-inline: var(--so-space-xl);
 		}
 		:where(.bento__featured) :global(.bento__featured-image) {

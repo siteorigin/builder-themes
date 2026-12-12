@@ -45,5 +45,179 @@
       "heading": "3人のデザイナー、1つのテーブル、引き継ぎなし",
       "lead": "私たちについて、プロジェクトの進め方、お願いしたいことを、平易な言葉でお伝えします。"
     }
+  },
+  "stepped-picture": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "Two people who argue with the brief first",
+      "lead": "Who we are, how a project runs and what we need from you, in plain words.",
+      "image": {
+        "assetId": "@media:fs-process",
+        "alt": "Sketches, colour chips and tracing paper layered on a desk"
+      }
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "brand"
+    }
+  },
+  "side-picture": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "One designer, close to the work",
+      "lead": "Who we are, how a project runs and what we need from you, in plain words.",
+      "image": {
+        "assetId": "@media:ar-desk",
+        "alt": "A desk with printed proofs, a ruler and pencils"
+      }
+    },
+    "variants": {
+      "layout": "side",
+      "tone": "default"
+    }
+  },
+  "cover-picture": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "A crew of three, on location",
+      "lead": "Who we are, how a project runs and what we need from you, in plain words.",
+      "image": {
+        "assetId": "@media:fc-reel",
+        "alt": "A film crew in silhouette on a shingle beach"
+      }
+    },
+    "variants": {
+      "layout": "cover",
+      "tone": "default"
+    }
+  },
+  "above-picture": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "Planned at one table, on paper",
+      "lead": "Who we are, how a project runs and what we need from you, in plain words.",
+      "image": {
+        "assetId": "@media:gd-planning",
+        "alt": "A planner’s table with a timeline and fabric swatches"
+      }
+    },
+    "variants": {
+      "layout": "above",
+      "tone": "default"
+    }
+  },
+  "split-picture": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "How we work",
+      "lead": "Who we are, how a project runs and what we need from you, in plain words.",
+      "image": {
+        "assetId": "@media:gm-workshop",
+        "alt": "A workshop table with channel maps and sticky notes"
+      }
+    },
+    "variants": {
+      "layout": "split",
+      "tone": "default"
+    }
+  },
+  "block-brand": {
+    "props": {
+      "eyebrow": "About",
+      "heading": "We write things down",
+      "lead": "Who we are, how a project runs and what we need from you, in plain words."
+    },
+    "variants": {
+      "layout": "block",
+      "tone": "brand"
+    }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "Two people who argue with the brief first",
+      "lead": "Who we are, how a project runs and what we need from you, in plain words.",
+      "image": {
+        "assetId": "@media:fs-process",
+        "alt": "Sketches, colour chips and tracing paper layered on a desk"
+      }
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "brand"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 5
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "Two people who argue with the brief first",
+      "lead": "Who we are, how a project runs and what we need from you, in plain words.",
+      "image": {
+        "assetId": "@media:fs-process",
+        "alt": "Sketches, colour chips and tracing paper layered on a desk"
+      }
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "brand"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 8
+        }
+      }
+    }
+  },
+  "side-least": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "One designer, close to the work",
+      "lead": "Who we are, how a project runs and what we need from you, in plain words.",
+      "image": {
+        "assetId": "@media:ar-desk",
+        "alt": "A desk with printed proofs, a ruler and pencils"
+      }
+    },
+    "variants": {
+      "layout": "side",
+      "tone": "default"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:sideCopyShare": 5
+        }
+      }
+    }
+  },
+  "side-most": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "One designer, close to the work",
+      "lead": "Who we are, how a project runs and what we need from you, in plain words.",
+      "image": {
+        "assetId": "@media:ar-desk",
+        "alt": "A desk with printed proofs, a ruler and pencils"
+      }
+    },
+    "variants": {
+      "layout": "side",
+      "tone": "default"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:sideCopyShare": 8
+        }
+      }
+    }
   }
 }

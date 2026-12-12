@@ -94,7 +94,7 @@
 		gap: var(--so-space-sm);
 		min-width: 0;
 	}
-	/* The marker: a square and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.video__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -106,17 +106,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.video__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.video--tone-inverse) .video__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.video__heading {
 		font-family: var(--so-text-h1-family);

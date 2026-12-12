@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Data table: a heading, supporting text and a table, its columns and rows of cells each a line of words that may be
-	 * bold, italic or linked, under a heavy 2px rule: mono column headings over a hairline, hairline rows, the first
+	 * bold, italic or linked, under a heavy 2px rule: column headings over a hairline, hairline rows, the first
 	 * column in display type and every figure on tabular numerals.
 	 *
 	 * The table is the site's runtime Table: each column's name is a header cell, so a screen reader announces it with
@@ -9,7 +9,8 @@
 	 * region's start while the values scroll past. A column aligned to the end lines its figures up on their last
 	 * digit, figures alone keep their own reading order on a right-to-left page, and a table wider than the screen
 	 * scrolls sideways inside its own focusable region, so the page itself never does. That region is named by the
-	 * caption, else the heading. Printed, every column is on the sheet.
+	 * caption, else the heading. Or, with "One row under another", a phone reads each row as a short group: its first
+	 * cell as the title and every other cell under its column's name. Printed, every column is on the sheet.
 	 */
 	import SoTable from '../runtime/Table.svelte';
 
@@ -18,10 +19,11 @@
 		heading = 'Our working week',
 		headingLevel = 'h2',
 		lead = '',
-		caption = 'Sample timetable, replace with your own',
+		caption = 'Sample timetable',
 		table,
 		rowHeaders = false,
 		variant_tone = 'default',
+		variant_narrow = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -31,10 +33,17 @@
 	} = $props();
 
 	const text = (v) => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '');
+	/**
+	 * Each column's name, for the cells to carry once the rows are stacked on a phone and the header row is out of sight:
+	 * the runtime Table draws the cells, so the names reach them as custom properties its styles write out before each.
+	 */
+	const labels = $derived(
+		variant_narrow === 'stack' ? (Array.isArray(table?.columns) ? table.columns : []).map((c, i) => `--table-label-${i + 1}: ${JSON.stringify(text(c?.label))}`).join('; ') : undefined
+	);
 	const headingText = $derived(text(heading).trim());
 </script>
 
-<section class={['so-table', 'so-section', `so-table--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section style={labels} class={['so-table', 'so-section', `so-table--tone-${variant_tone}`, `so-table--narrow-${variant_narrow}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-table__inner', so_o?.container]}>
 		{#if eyebrow || headingText || lead}
 			<div class={['so-table__intro', so_o?.intro]}>
@@ -105,7 +114,7 @@
 		gap: var(--so-space-sm);
 		min-width: 0;
 	}
-	/* The marker: a square and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.so-table__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -117,17 +126,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.so-table__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.so-table--tone-inverse) .so-table__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.so-table__heading {
 		font-family: var(--so-text-h2-family);
@@ -155,11 +153,11 @@
 	}
 
 
-	/* The table under a heavy rule: mono column headings over a hairline, hairline rows, the first column in display type
+	/* The table under a heavy rule: column headings over a hairline, hairline rows, the first column in display type
 	   and every figure on tabular numerals. These rules outweigh the runtime Table's own scoped ones. */
 	/* design-lint-allow selector-weight: the runtime Table styles itself with scoped classes; Rondo draws it over them */
 	.so-table__inner :global(.so-table__scroll) {
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		font-variant-numeric: tabular-nums;
 	}
 	/* design-lint-allow selector-weight: outweighs the runtime's cell */
@@ -194,6 +192,83 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: color-mix(in srgb, currentColor 72%, transparent);
+	}
+	/* One row under another, on a phone: the header row leaves the page but not the reading order, and each cell after the
+	   first says its column's name above it. */
+	@media (max-width: 767.98px) {
+		:where(.so-table--narrow-stack) .so-table__inner :global(:is(table, tbody, tr, caption, td, tbody th)) {
+			display: block;
+			width: auto;
+			min-width: 0;
+			max-width: none;
+			text-align: start;
+			/* A stacked cell has the whole line: its words go down whole, and only one longer than the line breaks. */
+			hyphens: manual;
+			overflow-wrap: break-word;
+		}
+		:where(.so-table--narrow-stack) .so-table__inner :global(thead) {
+			display: block;
+			position: absolute;
+			inset-inline-start: 0;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			/* Its sticky headings would otherwise still count towards the page's width. */
+			contain: strict;
+		}
+		:where(.so-table--narrow-stack) .so-table__inner :global(tbody tr) {
+			padding-block: var(--so-space-md);
+			border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+		}
+		/* design-lint-allow selector-weight: outweighs the runtime's cell */
+		:where(.so-table--narrow-stack) .so-table__inner :global(tbody .so-table__cell) {
+			position: static;
+			padding: 0;
+			border: 0;
+			background: none;
+			box-shadow: none;
+		}
+		/* design-lint-allow selector-weight: outweighs the runtime's cell */
+		:where(.so-table--narrow-stack) .so-table__inner :global(tbody .so-table__cell:not(:first-child)) {
+			margin-block-start: var(--so-space-sm);
+		}
+		/* The shadow a pinned column casts over what scrolls under it: nothing scrolls here. */
+		/* design-lint-allow selector-weight: outweighs the runtime's pinned cell */
+		:where(.so-table--narrow-stack) .so-table__inner :global(tbody .so-table__cell:first-child::after) {
+			content: none;
+		}
+		:where(.so-table--narrow-stack) :global(:where(tbody .so-table__cell:not(:first-child))::before) {
+			content: var(--table-label);
+			display: block;
+			font-family: var(--so-text-eyebrow-family);
+			font-size: var(--so-text-small-size);
+			line-height: var(--so-text-small-line-height);
+			font-weight: var(--so-text-eyebrow-weight);
+			letter-spacing: var(--so-text-eyebrow-tracking);
+			opacity: 0.75;
+		}
+		:where(.so-table--narrow-stack) :global(:where(tbody .so-table__cell):nth-child(2)) {
+			--table-label: var(--table-label-2, '');
+		}
+		:where(.so-table--narrow-stack) :global(:where(tbody .so-table__cell):nth-child(3)) {
+			--table-label: var(--table-label-3, '');
+		}
+		:where(.so-table--narrow-stack) :global(:where(tbody .so-table__cell):nth-child(4)) {
+			--table-label: var(--table-label-4, '');
+		}
+		:where(.so-table--narrow-stack) :global(:where(tbody .so-table__cell):nth-child(5)) {
+			--table-label: var(--table-label-5, '');
+		}
+		:where(.so-table--narrow-stack) :global(:where(tbody .so-table__cell):nth-child(6)) {
+			--table-label: var(--table-label-6, '');
+		}
+		:where(.so-table--narrow-stack) :global(:where(tbody .so-table__cell):nth-child(7)) {
+			--table-label: var(--table-label-7, '');
+		}
+		:where(.so-table--narrow-stack) :global(:where(tbody .so-table__cell):nth-child(8)) {
+			--table-label: var(--table-label-8, '');
+		}
 	}
 	/* The opening (BRIEF.md, stepping). From a tablet the eyebrow, heading and standfirst sit on the site's columns and
 	   share two lines with every other Rondo section: the start edge, and a step line (column 5 of twelve on a tablet,

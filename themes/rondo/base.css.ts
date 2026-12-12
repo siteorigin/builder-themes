@@ -22,6 +22,7 @@ const SURFACES = `:where(
 ) {
   --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; --so-table-pin-fill: initial;
   --so-surface-ink-secondary: initial; --so-surface-ink-secondary-edge: initial;
+  --so-surface-action: initial; --so-surface-action-text: initial; --so-surface-action-hover: initial;
 }
 :where(${ends('--tone-muted')}) { --so-table-pin-fill: var(--so-color-surface-alt); }
 :where(${ends('--tone-inverse')}) {
@@ -178,6 +179,8 @@ ${SURFACES}
 /* A heading inside long text is a subhead, not a section heading: a step above the third level, well below the page's
    own headings, with room above it and its paragraph close beneath. */
 .so-rich h2 { font-family: var(--so-text-h3-family); font-size: calc(var(--so-text-h3-size) * 1.3); line-height: 1.1; font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h2-tracking); }
+.so-rich :is(h2, h3, h4) { break-after: avoid; }
+.so-rich p { orphans: 4; widows: 4; }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-rich h4 { font-family: var(--so-text-h4-family); font-size: var(--so-text-h4-size); line-height: var(--so-text-h4-line-height); font-weight: var(--so-text-h4-weight); letter-spacing: var(--so-text-h4-tracking); text-transform: var(--so-text-h4-transform); }
 .so-rich blockquote { padding-inline-start: 1em; border-inline-start: 2px solid currentColor; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: 1.25; letter-spacing: var(--so-text-h3-tracking); }
@@ -266,7 +269,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 
 /* A list's category filter: a row of pills above its items, the one chosen filled in. Disabled until the page's script
    runs, they look the same, so nothing moves when they start working. */
-/* A collection's search and filters (drawn by the Builder): mono labels, square controls with a clear edge, and a
+/* A collection's search and filters (drawn by the Builder): labels, square controls with a clear edge, and a
    checked box filled with a square of the action colour, Rondo's marker. The :not() lifts each rule past the
    Builder's own scoped styles. */
 .so-browse__label:not(#so-print) { font-family: var(--so-text-eyebrow-family); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform, none); }
@@ -324,8 +327,9 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* Pressing still answers with its colour, without the movement. */
 @media (prefers-reduced-motion: reduce) { :is(a, button).so-btn:active { transform: none; } }
 .so-btn--primary {
-  --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
-  --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong));
+  /* A solid field and the header may each have an action colour of their own (--so-surface-action). */
+  --so-btn-bg: var(--so-surface-action, var(--so-surface-ink, var(--so-color-brand))); --so-btn-fg: var(--so-surface-action-text, var(--so-surface-ink-text, var(--so-color-on-brand)));
+  --so-btn-bg-hover: var(--so-surface-action-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong)));
 }
 :is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
 /* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and
@@ -355,7 +359,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* Right to left, the arrow points the way the text runs and moves that way. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
 .so-btn--text:has(.so-link__icon)::after { content: none; }
-.so-btn--light { --so-btn-bg: var(--so-color-on-brand); --so-btn-fg: var(--so-color-brand-strong); --so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand)); }
+.so-btn--light { --so-btn-bg: var(--so-surface-action, var(--so-surface-ink, var(--so-color-field-action))); --so-btn-fg: var(--so-surface-action-text, var(--so-surface-ink-text, var(--so-color-on-field-action))); --so-btn-bg-hover: var(--so-surface-action-hover, var(--so-surface-ink-hover, color-mix(in srgb, var(--so-color-field-action) 88%, var(--so-color-field)))); }
 :is(a, button).so-btn--light:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); }
 /* The tab chosen, or a choice that is on, is marked by more than its state: its border, an inner ring on a filled
    button, a heavier underline on a text button or link. After the buttons' own rules, which they

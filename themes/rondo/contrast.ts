@@ -24,7 +24,20 @@ const grounds: Array<[token: string, label: string]> = [
 
 export const RONDO_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'button', use: 'Button text', fg: 'color.on-brand', bg: 'color.brand', state: 'rest', group: 'button' },
-  { id: 'field-text', use: 'Text on the solid field', fg: 'color.on-brand', bg: 'color.field', state: 'rest', group: 'field-text' },
+  { id: 'field-text', use: 'Text on the solid field', fg: 'color.on-field', bg: 'color.field', state: 'rest', group: 'field-text' },
+  { id: 'field-action', use: 'Button text on the solid field', fg: 'color.on-field-action', bg: 'color.field-action', state: 'rest', group: 'field-action' },
+  { id: 'field-action-hover', use: 'Button text on the solid field on hover', fg: 'color.on-field-action', bg: { mix: ['color.field-action', 88, 'color.field'] }, state: 'hover', group: 'field-action' },
+  { id: 'field-accent', use: 'Accent marks on the solid field', fg: 'color.field-accent', bg: 'color.field', state: 'rest', group: 'field-accent', fixable: false, min: 3 },
+  { id: 'opening-text', use: 'Text on the opening', fg: 'color.on-opening', bg: 'color.opening', state: 'rest', group: 'opening-text' },
+  { id: 'opening-accent', use: 'Accent marks on the opening', fg: 'color.opening-accent', bg: 'color.opening', state: 'rest', group: 'opening-accent', fixable: false, min: 3 },
+  { id: 'opening-field-text', use: 'Text on the opening’s field', fg: 'color.on-opening-field', bg: 'color.opening-field', state: 'rest', group: 'opening-field-text' },
+  { id: 'opening-action', use: 'Button text on the opening', fg: 'color.on-opening-action', bg: 'color.opening-action', state: 'rest', group: 'opening-action' },
+  { id: 'opening-action-hover', use: 'Button text on the opening on hover', fg: 'color.on-opening-action', bg: { mix: ['color.opening-action', 88, 'color.on-opening'] }, state: 'hover', group: 'opening-action' },
+  { id: 'header-text', use: 'Text on the header', fg: 'color.on-header', bg: 'color.header', state: 'rest', group: 'header-text' },
+  { id: 'header-action', use: 'Header button text', fg: 'color.on-header-action', bg: 'color.header-action', state: 'rest', group: 'header-action' },
+  { id: 'header-action-hover', use: 'Header button text on hover', fg: 'color.on-header-action', bg: { mix: ['color.header-action', 88, 'color.on-header'] }, state: 'hover', group: 'header-action' },
+  { id: 'footer-text', use: 'Text on the footer', fg: 'color.on-footer', bg: 'color.footer', state: 'rest', group: 'footer-text' },
+  { id: 'footer-accent', use: 'Accent marks on the footer', fg: 'color.accent', bg: 'color.footer', state: 'rest', group: 'footer-accent', fixable: false, min: 3 },
   { id: 'button-hover', use: 'Button text on hover', fg: 'color.on-brand', bg: 'color.brand-strong', state: 'hover', group: 'button' },
   { id: 'light-button', use: 'Light button text', fg: 'color.brand-strong', bg: 'color.on-brand', state: 'rest', group: 'light-button', fixable: false, varyingGround: true },
   { id: 'light-button-hover', use: 'Light button text on hover', fg: 'color.brand-strong', bg: { mix: ['color.on-brand', 88, 'color.brand'] }, state: 'hover', group: 'light-button', fixable: false, varyingGround: true },
@@ -47,7 +60,7 @@ export const RONDO_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-button', use: 'Button text in dark sections', fg: 'color.inverse', bg: 'color.on-inverse', state: 'rest', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-button-hover', use: 'Button text in dark sections on hover', fg: 'color.inverse', bg: { mix: ['color.on-inverse', 88, 'color.inverse'] }, state: 'hover', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
-  // The lime (or apricot, or pale blue) mark: ink on the accent, as drawn on index markers, check tiles and small fields.
+  // The lime (or coral) mark: ink on the accent, as drawn on index markers, check tiles and small fields.
   { id: 'accent-field', use: 'Ink on accent marks and fields', fg: 'color.inverse', bg: 'color.accent', state: 'rest', group: 'accent-field' },
   { id: 'accent-field-text', use: 'Text on accent marks and fields', fg: 'color.text', bg: 'color.accent', state: 'rest', group: 'accent-field' },
   { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },

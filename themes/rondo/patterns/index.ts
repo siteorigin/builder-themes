@@ -40,7 +40,7 @@ export const RONDO_PATTERNS: Pattern[] = [
     b.place('content.media', { image: sampleImage('fs-wall'), ...mediaLinks }, { variant: { layout: 'media-end' } }),
     b.place('team.grid', {}, muted)
   ]),
-  pattern({ id: 'process-and-call', name: 'Process and a call to action', description: 'The stages of the work as oversize numerals, then a dark band to start.', category: 'content', tags: ['process', 'steps', 'how it works', 'cta'] }, (b) => [
+  pattern({ id: 'process-and-call', name: 'Process and a call to action', description: 'The stages of the work as a stepped line with icons, then a dark band to start.', category: 'content', tags: ['process', 'steps', 'how it works', 'cta'] }, (b) => [
     b.place('content.steps', { actionLabel: 'Start a project', actionLink: pageLink('contact') }),
     b.place('cta.banner', ctaLinks, dark)
   ]),

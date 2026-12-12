@@ -503,5 +503,59 @@
         }
       }
     }
+  },
+  "plates": {
+    "props": {
+      "items": [
+        {
+          "eyebrow": "Workshop",
+          "title": "Half a day to find the point of view",
+          "text": "We sit down with you and the people who know the business, look at what is already out there and agree what the work has to say. Within the week you get a one-page brief and honest budget guidance.",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and abstract type specimens pinned to a studio wall"
+          },
+          "side": "end",
+          "linkLabel": "What the workshop covers",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/visit"
+          }
+        },
+        {
+          "eyebrow": "Design",
+          "title": "Drafts you can hold and click",
+          "text": "Identity routes on paper, page layouts in the browser, revised with you until they are right. Everything stays yours, whether or not we build the site.",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper layered on a desk"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "Launch",
+          "title": "A site you can run yourself, and a note every Friday",
+          "text": "We build it so you can edit it, then train whoever will look after it. Once work starts, a short note each Friday says what was done and what comes next.",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers for a bicycle repair collective"
+          },
+          "side": "end",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "shape": "plates"
+    }
   }
 }

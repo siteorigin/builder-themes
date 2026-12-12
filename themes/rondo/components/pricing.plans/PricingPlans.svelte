@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Pricing: ruled columns, one per plan, each opened by a heavy rule: a mono index, the name in display type, the
-	 * price large with its prefix and period small in the marker face and any note on what moves it on its own line in
+	 * Pricing: ruled columns, one per plan, each opened by a heavy rule: an index, the name in display type, the
+	 * price large with its prefix and period small in the label face and any note on what moves it on its own line in
 	 * small sentence-case text, a ruled check list and a button. The plan
 	 * with a badge is the recommended one: it alone stands on a solid ink field with a lime badge. No cards, no
 	 * shadows. From desktop the columns share their rows, so prices, lists and buttons line up across them.
@@ -14,7 +14,7 @@
 		eyebrow = 'Packages',
 		heading = 'Three ways to start, one fee for each',
 		headingLevel = 'h2',
-		lead = 'Sample prices: replace them with your own. Every fee is agreed in writing before work begins, and nothing is added without your say-so.',
+		lead = 'Sample prices. Every fee is agreed in writing before work begins, and nothing is added without your say-so.',
 		plans = [],
 		variant_tone = 'default',
 		variant_opening = 'stepped',
@@ -61,7 +61,7 @@
 								<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
 								{#if featured}<span data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</span>{/if}
 							</div>
-							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
+							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class={['pricing__description', so_o?.description, so_oi?.[plan.id]?.description]}>{@render prose(plan.description)}</p>{/if}
 						</div>
 						<p class="pricing__price-row">
 							{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
@@ -127,17 +127,6 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
 	}
-	.pricing__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.pricing--tone-inverse) .pricing__eyebrow::before {
-		background: var(--so-color-accent);
-	}
 	.pricing__heading {
 		max-width: 14em;
 		font-family: var(--so-text-h2-family);
@@ -180,7 +169,7 @@
 		gap: var(--so-space-xl);
 		min-width: 0;
 		padding-block: var(--so-space-xl);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		color: inherit;
 		background: none;
 	}
@@ -278,7 +267,7 @@
 		opacity: 0.78;
 	}
 
-	/* The amount in display type; the words around it (from, per project, plus GST) small in the marker face on its
+	/* The amount in display type; the words around it (from, per project, plus GST) small in the label face on its
 	   baseline. */
 	.pricing__price-row {
 		display: flex;
@@ -297,7 +286,7 @@
 		overflow-wrap: break-word;
 	}
 	/* A note on the price (what moves it, what it includes) is a sentence: on its own line under the amount, in the
-	   small text style rather than the tracked marker face, so it reads while plans are compared. */
+	   small text style rather than the label face, so it reads while plans are compared. */
 	.pricing__price-note {
 		flex-basis: 100%;
 		min-width: 0;
@@ -380,6 +369,17 @@
 		/* One plan keeps half the row, the width it has beside a second, rather than stretching its rules across it. */
 		.pricing__grid:where(:has(> :only-child)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		/* The recommended plan's field stands a step above its neighbours and a step below them; what is on it stays in
+		   line with theirs. */
+		.pricing__grid:where(:has(> .pricing__plan--featured)) {
+			margin-block: var(--so-space-lg);
+		}
+		.pricing__plan:where(.pricing__plan--featured) {
+			border-image: linear-gradient(var(--so-color-inverse) 0 0) fill 0 / 0 / var(--so-space-xl) 0;
+		}
+		:where(.pricing--tone-inverse) .pricing__plan:where(.pricing__plan--featured) {
+			border-image-source: linear-gradient(var(--so-color-brand) 0 0);
 		}
 		.pricing__plan {
 			grid-row: span 4;

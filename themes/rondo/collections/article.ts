@@ -1,6 +1,6 @@
 /**
  * Rondo's layout for an article (a blog post, a news item, a journal entry), and the one a new collection's entries
- * start with: the category as a mono key, the title at display size across the page, the excerpt stepped to the right
+ * start with: the category as a label, the title at display size across the page, the excerpt stepped to the right
  * half under the heavy rule with the date, author and reading time beneath it, the featured image across the page, the
  * text in a reading column stepped in on a wide screen, its tags, and the previous and next entries. Every part reads
  * the entry through `{ $entry: field }` and vanishes when its field is empty, so it suits any collection of articles.

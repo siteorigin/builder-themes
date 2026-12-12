@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Carousel: a row of pictures that scrolls sideways, three, two or one at a time. Each slide is opened by a heavy
-	 * rule with a numbered mono caption under its picture, and every second slide steps down. The site's carousel
+	 * rule with a numbered caption under its picture, and every second slide steps down. The site's carousel
 	 * runtime does the scrolling, the Previous and Next buttons and the keyboard.
 	 */
 	import { has } from '../runtime/util.js';
@@ -45,7 +45,7 @@
 				{#each slides as item (item.id)}
 					<li class="carousel__slide">
 						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
-							<figure class="carousel__figure">
+							<figure class={['carousel__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
 								<SoImage image={item.image} fallbackAlt="Slide" sizes={variant_layout === 'one-column' ? '(min-width: 1280px) 1200px, (min-width: 768px) 93vw, 77vw' : variant_layout === 'two-columns' ? '(min-width: 1280px) 588px, (min-width: 768px) 45vw, 77vw' : '(min-width: 1280px) 384px, (min-width: 1024px) 30vw, (min-width: 768px) 45vw, 77vw'} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
 								{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 							</figure>
@@ -93,7 +93,7 @@
 		gap: var(--so-space-sm);
 		min-width: 0;
 	}
-	/* The marker: a square and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.carousel__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -105,17 +105,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.carousel__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.carousel--tone-inverse) .carousel__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.carousel__heading {
 		font-family: var(--so-text-h1-family);
@@ -159,7 +148,7 @@
 		}
 	}
 
-	/* Each slide is opened by a heavy rule and numbered in the marker face, the second slide stepped down from the
+	/* Each slide is opened by a heavy rule and numbered in the label face, the second slide stepped down from the
 	   first. The numbers are the carousel's own and count whatever is added or removed. */
 	:where(.carousel__inner) :global(.carousel__track) {
 		display: flex;
@@ -174,7 +163,7 @@
 		display: flex;
 		flex-direction: column;
 		padding-block-start: var(--so-space-xs);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.carousel__figure {
 		display: flex;

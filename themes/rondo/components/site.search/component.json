@@ -287,6 +287,20 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"result": {
+			"nodeId": "result",
+			"label": "Result",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"excerpt": {
+			"nodeId": "excerpt",
+			"label": "Result text",
+			"styleControls": [
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [

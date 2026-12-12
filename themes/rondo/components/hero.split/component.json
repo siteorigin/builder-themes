@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "Heading, supporting copy and actions beside a large image. The image side can be swapped.",
+	"description": "A statement at poster scale with a large picture on a stepped colour field. The picture can stand at either side, above the statement or down the whole side of the page.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -231,7 +231,37 @@
 				"background",
 				"color",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"fieldStep": {
+					"css": "--hero-step-scale",
+					"kind": "number",
+					"label": "Step height",
+					"description": "How far the colour field steps past the picture, in hundredths of its own step.",
+					"min": 0,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flat"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 150,
+							"label": "Deep"
+						}
+					]
+				}
+			}
 		},
 		"container": {
 			"nodeId": "container",
@@ -276,7 +306,9 @@
 			"label": "Copy",
 			"styleControls": [
 				"gap",
-				"align"
+				"align",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -356,7 +388,8 @@
 			"nodeId": "figure",
 			"label": "Image container",
 			"styleControls": [
-				"aspectRatio"
+				"aspectRatio",
+				"minHeight"
 			]
 		},
 		"media": {
@@ -399,6 +432,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand color"
 				}
 			}
 		},
@@ -412,6 +448,12 @@
 				},
 				"media-start": {
 					"label": "Image first on wide screens"
+				},
+				"cover": {
+					"label": "Image above the heading"
+				},
+				"column": {
+					"label": "Image down the side"
 				}
 			}
 		}
@@ -444,6 +486,14 @@
 				"color": {
 					"token": "color.on-inverse"
 				}
+			},
+			"tone-brand": {
+				"background": {
+					"token": "color.field"
+				},
+				"color": {
+					"token": "color.on-field"
+				}
 			}
 		},
 		"children": [
@@ -468,15 +518,7 @@
 								"part": "eyebrow",
 								"rules": {
 									"base": {
-										"textStyle": "text.eyebrow",
-										"color": {
-											"token": "color.brand"
-										}
-									},
-									"tone-inverse": {
-										"color": {
-											"token": "color.accent"
-										}
+										"textStyle": "text.eyebrow"
 									}
 								},
 								"text": {
@@ -491,7 +533,7 @@
 								"part": "heading",
 								"rules": {
 									"base": {
-										"textStyle": "text.h1"
+										"textStyle": "text.display"
 									}
 								},
 								"text": {
@@ -509,14 +551,8 @@
 									"base": {
 										"textStyle": "text.lead",
 										"color": {
-											"token": "color.muted"
+											"token": "color.on-field"
 										}
-									},
-									"tone-inverse": {
-										"color": {
-											"token": "color.on-inverse"
-										},
-										"opacity": 0.78
 									}
 								},
 								"text": {

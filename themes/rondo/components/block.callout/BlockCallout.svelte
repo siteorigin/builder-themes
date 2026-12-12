@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Callout: a note set apart by a heavy ink rule across its top, with no box on paper. An icon heads a rule down the
-	 * gutter beside the display-type heading, text and button; a mono eyebrow, when there is one, sits above them. The
+	 * gutter beside the display-type heading, text and button; a eyebrow, when there is one, sits above them. The
 	 * muted and dark tones are solid fields.
 	 */
 	import { has } from '../runtime/util.js';
@@ -61,7 +61,7 @@
 		container-type: inline-size;
 		width: 100%;
 		padding-block: var(--so-space-md) var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
 		background: none;
 		color: var(--so-color-text);
@@ -90,17 +90,6 @@
 		display: inline-flex;
 		align-items: start;
 		gap: 0.75em;
-	}
-	.callout__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where([class*='--tone-inverse'], [class*='--tone-brand']) .callout__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	:where(.callout--tone-inverse) .callout__eyebrow {
 		color: var(--so-color-accent);
