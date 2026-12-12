@@ -47,11 +47,11 @@
 					"presets": [
 						{
 							"value": 4,
-							"label": "Wide Secondary"
+							"label": "Wider Secondary"
 						},
 						{
 							"value": 5,
-							"label": "Wider Secondary"
+							"label": "Wide Secondary"
 						},
 						{
 							"value": 6,
@@ -59,11 +59,11 @@
 						},
 						{
 							"value": 7,
-							"label": "Wider Primary"
+							"label": "Wide Primary"
 						},
 						{
 							"value": 8,
-							"label": "Wide Primary"
+							"label": "Wider Primary"
 						}
 					]
 				}

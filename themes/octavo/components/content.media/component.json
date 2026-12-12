@@ -354,7 +354,7 @@
           "presets": [
             {
               "value": 3,
-              "label": "A narrow picture"
+              "label": "Narrow picture"
             },
             {
               "value": 4,
@@ -362,11 +362,11 @@
             },
             {
               "value": 5,
-              "label": "A wider picture"
+              "label": "Wide picture"
             },
             {
               "value": 6,
-              "label": "Half the width, with the picture first"
+              "label": "Equal"
             }
           ]
         }

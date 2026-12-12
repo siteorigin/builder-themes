@@ -278,7 +278,7 @@
 					"presets": [
 						{
 							"value": 6,
-							"label": "Wide copy"
+							"label": "Equal"
 						},
 						{
 							"value": 8,
