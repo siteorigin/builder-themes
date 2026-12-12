@@ -44,7 +44,7 @@
 
 {#snippet picture()}
 	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes={variant_shape === 'phone' ? '(min-width: 768px) 288px, 256px' : '100vw'} class={['media__image', so_o?.media]} />
+		<SoImage {image} eager={so_eager} sizes={variant_shape === 'phone' ? '(min-width: 768px) 288px, 256px' : '(min-width: 768px) 100vw, 180vw'} class={['media__image', so_o?.media]} />
 	</figure>
 {/snippet}
 
