@@ -244,11 +244,12 @@ poster size and its bar figure. Inside, a page opens on its own business instead
 - Review: About is a spread (title beside the editor's letter), Issues the issue numbers as giant numerals, Subscribe the
   rates, Letters the form.
 - Newsletter: About a navy head with its own print over the letter and the garden's facts, Sponsor a ruled rate sheet with a sample of the
-  paragraph sold, Questions the questions beside their title.
+  paragraph sold, Questions the readers and the writer answering each other across the page.
 - Institute: People a ruled directory, Data the tables with their sources in the margin and the newest year large,
   Contact its desks.
 
-Search pages suggest entries to read under the field. Until a sign-up form is connected, it offers an email address that works.
+The Review's search page has the issue's index by subject under the field, and the Newsletter's lists its letters by their
+weather; the Review's Essays are a contents page by page number. Until a sign-up form is connected, it offers an email address that works.
 
 - `review` (base): The Lantern Review, a fictional quarterly of long essays about cities. Pages: home (the current issue's
   lead essay as the page's lead, then the rest of the issue's contents grouped by department, then a subscription

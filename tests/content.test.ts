@@ -312,7 +312,7 @@ describe("Broadsheet's content", () => {
     const elsewhere = JSON.stringify([rest, pages.filter((p) => !['home', 'letters', 'subscribe'].includes(p.key)), newsletterRest, BROADSHEET_PACK.siteKits!.filter((k) => k.id !== 'review' && k.id !== 'newsletter'), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
     expect(elsewhere).not.toContain('@media:');
     expect(startersFor(THEME)[0]).toMatchObject({ id: 'review', kit: true });
-    expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['print-letter', 'entry'], ['report', 'entry'], ['index', 'archive'], ['prints', 'archive']]);
+    expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['print-letter', 'entry'], ['report', 'entry'], ['index', 'archive'], ['prints', 'archive'], ['contents', 'archive']]);
   });
 
   it('has the page layouts the Builder asks for by name, and one of every kind', () => {
@@ -361,7 +361,7 @@ describe("Broadsheet's content", () => {
     const essays = s.collections.essays;
     const used = Object.values(essays.settings.template!.nodes).map((n) => (n as { definitionId?: string }).definitionId).filter(Boolean);
     expect(used).toContain('broadsheet.content.text');
-    expect(Object.keys(essays.settings.fields ?? {})).toEqual(['pullQuote', 'note', 'cover']);
+    expect(Object.keys(essays.settings.fields ?? {})).toEqual(['pullQuote', 'note', 'cover', 'startPage']);
     expect(JSON.stringify(essays.settings.template)).toContain('field.pullQuote');
     expect(Object.values(essays.entries).filter((e) => e.values?.pullQuote).length).toBeGreaterThan(0);
     const home = pageAt(s, '/');

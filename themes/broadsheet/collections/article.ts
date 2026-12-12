@@ -17,6 +17,7 @@
  * - Index, the archive layout: the entries as a newspaper index, a dateline column at the start and the headline,
  *   department, headline, standfirst and byline on the reading measure beside it, rows parted by space and no boxes.
  *   The department is a muted label over each headline, as blog.posts' indexes set it (D58).
+ * - Contents page: the entries as a magazine's contents, by the page each starts on (`startPage`), in the brand colour.
  *
  * Every node reads the entry it is shown for through `{ $entry: field }` (an index's rows through `{ $item: field }`),
  * so a new collection starts with a finished page that the author then edits like any page.
@@ -321,4 +322,47 @@ export const PRINTS_LAYOUT = indexLayout(
     tags: ['newsletter', 'archive', 'index', 'pictures', 'list']
   },
   true
+);
+
+/** The contents page of a printed issue: each piece by the page it starts on. */
+export const CONTENTS_LAYOUT = collectionLayout(
+  {
+    id: 'contents',
+    name: 'Contents page',
+    description: 'The entries as a magazine’s contents page: the page each piece starts on, large in the brand color, beside its headline, its writer in italic and its standfirst, with the department and date in small type under them. Reads the collection’s Page it starts on field; an entry without one leaves the number out.',
+    tags: ['magazine', 'contents', 'archive', 'index', 'essays'],
+    target: 'archive',
+    kind: 'editorial'
+  },
+  (b) => {
+    const italic = 'font-style: italic; font-weight: 400';
+    const number = b.el('folio', 'div', { name: 'Page number', styles: { base: { minWidth: '0' } } }, [
+      b.text('page', 'p', { $item: 'field.startPage' }, { name: 'Page', when: { $item: 'field.startPage' }, styles: { base: { textStyle: tok('text.display'), color: tok('color.brand'), customCss: 'font-variant-numeric: lining-nums tabular-nums; line-height: 0.9' }, phone: { textStyle: tok('text.h2'), customCss: 'line-height: 1' } } })
+    ]);
+    const words = b.el('words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0' } } }, [
+      b.el('headline', 'div', { name: 'Headline', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }, phone: { textStyle: tok('text.story') } } }, [
+        b.link('title', { $item: 'entryLink' }, { $item: 'title' }, 'plain', { name: 'Title', styles: { customCss: 'display: inline-block; padding-block: max(0px, calc((44px - 1lh) / 2)); margin-block: min(0px, calc((1lh - 44px) / 2)); outline-offset: 0' } })
+      ]),
+      b.text('author', 'p', { $item: 'author' }, { name: 'Writer', when: { $item: 'author' }, styles: { textStyle: tok('text.lead'), customCss: italic } }),
+      b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Standfirst', when: { $item: 'excerpt' }, styles: { base: { textStyle: tok('text.body'), maxWidth: '36rem', paddingBlockStart: tok('space.xs'), customCss: 'text-wrap: pretty' } } }),
+      b.el('filed', 'div', { name: 'Department and date', styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), rowGap: '0' } } }, [
+        b.text('categories', 'p', { $item: 'categories' }, { name: 'Department', when: { $item: 'categories' }, styles: SMALL }),
+        b.text('date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: SMALL })
+      ])
+    ]);
+    const row = b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'grid', gridTemplate: '8rem minmax(0, 1fr)', columnGap: tok('space.lg'), align: 'start' }, phone: { columnGap: tok('space.sm'), customCss: 'grid-template-columns: 3.25rem minmax(0, 1fr)' } } }, [number, words]);
+    const nodes = b.nodes as Record<string, GraphNode>;
+    nodes.loop = { id: 'loop', kind: 'repeat', name: 'Entries on this page', list: { $archive: true }, children: [row] } as GraphNode;
+    // As on the Index: a collection with nothing in it says so.
+    const blank = b.el('blank', 'span', { name: 'Nothing', unless: { $item: 'entryLink' } }, []);
+    nodes.none = {
+      id: 'none',
+      kind: 'repeat',
+      name: 'When there are no entries',
+      list: { $query: { collectionId: '$current', limit: 1 }, empty: 'Nothing has been published here yet. The first piece will appear on this page.' },
+      children: [blank]
+    } as GraphNode;
+    const column = b.el('index-column', 'div', { name: 'Column', styles: { base: { ...COLUMN, maxWidth: 'calc(52rem + var(--so-space-xl))', gap: tok('space.2xl') } } }, ['loop', 'none']);
+    return [b.el('index', 'section', { name: 'Contents', styles: { base: { ...PAGE, paddingBlockEnd: tok('space.section') } } }, [column])];
+  }
 );

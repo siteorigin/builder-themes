@@ -6,13 +6,47 @@
  * which the Archive collection keeps current, so nobody pastes a letter onto Home each week (REVIEW.md D11). About,
  * Sponsor and Questions round it off. Every sign-up form waits for the author to connect a mailing service.
  */
-import type { LinkValue } from '@shared/types';
+import type { GraphNode, LinkValue } from '@shared/types';
 import type { SiteKit } from '@catalogue/content';
+import type { ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { signupSection } from '../layouts';
 
 const ISSUES = '@collection:issues';
+
+/** What readers ask, with the writer's answers. */
+const QUESTIONS: Array<[id: string, question: string, answer: string]> = [
+  ['cost', 'Is it free?', 'Yes, and it will stay free. Most letters carry a short paragraph from a sponsor, marked as theirs, which pays for the mailing service.'],
+  ['delivery', 'When does it arrive?', 'Every Friday at seven in the morning, Eastern time. If it has not come by eight, look in your spam folder and mark it as safe.'],
+  ['garden', 'Where is the garden?', 'On a windy hill a mile from the sea, in USDA zone 7, on heavy clay. If your garden is colder, drier or sandier, the timings will be different and the reasons will be the same.'],
+  ['write', 'Can I write to you?', 'Yes. Reply to any letter you receive, or use the email address below. I answer what I can, and some questions turn into letters of their own, with your name left out unless you ask for it in.'],
+  ['stop', 'How do I stop it?', 'Every letter ends with a link that stops them. One click, no questions, and no letter asking you to stay.']
+];
+
+/** The letters by the weather each was written in: the line from the notebook, then the letter it belongs to. */
+const weatherSection = (b: ContentBuilder) => {
+  const row = b.el('weather-row', 'article', { name: 'Letter', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 3fr) minmax(0, 2fr)', columnGap: tok('space.2xl'), rowGap: tok('space.sm'), align: 'baseline', paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') } } }, [
+    b.text('weather-line', 'p', { $item: 'field.notebook' }, { name: 'Weather', styles: { base: { textStyle: tok('text.story'), customCss: 'font-style: italic; font-weight: 400; text-wrap: pretty' } } }),
+    b.el('weather-letter', 'div', { name: 'Letter', styles: { base: { layout: 'stack', gap: tok('space.2xs'), minWidth: '0' } } }, [
+      b.link('weather-title', { $item: 'entryLink' }, { $item: 'title' }, 'link', { name: 'Title', styles: { textStyle: tok('text.lead'), customCss: 'display: inline-block; padding-block: max(0px, calc((44px - 1lh) / 2)); text-wrap: balance' } }),
+      b.text('weather-date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
+    ])
+  ]);
+  (b.nodes as Record<string, GraphNode>)['weather-loop'] = {
+    id: 'weather-loop',
+    kind: 'repeat',
+    name: 'Letters by their weather',
+    list: { $query: { collectionId: ISSUES, where: [{ field: 'field.notebook', op: 'exists' }], sort: [{ field: 'publishedAt', direction: 'desc' }] }, empty: 'No letters yet. The first will be listed here by the morning it was written.' },
+    children: [row]
+  } as GraphNode;
+  return b.el('weather', 'section', { name: 'By the weather', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.section'), background: tok('color.surface-alt') } } }, [
+    b.el('weather-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.text('weather-heading', 'h2', 'Or find it by the weather', { name: 'Heading', styles: { textStyle: tok('text.h2'), paddingBlockEnd: tok('space.md') } }),
+      'weather-loop'
+    ])
+  ]);
+};
 /** The sign-up form at the top of Home, which the header's button and other pages' notices go to. */
 const SIGNUP: LinkValue = { ...pageLink('home'), anchor: 'signup' };
 const WRITER = 'Ada Whitlock';
@@ -182,26 +216,32 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'default' } })
       ]),
       kitPage({ key: 'faq', title: 'Questions', route: '/questions/', description: 'Questions readers ask about {siteName}.' }, (b) => [
-        // The page opens on the questions: the title holds the start column and they run beside it.
-        b.place('faq.list', {
-          eyebrow: 'Questions',
-          heading: 'What readers ask before signing up',
-          headingLevel: 'h1',
-          lead: 'If yours is not here, reply to any letter, or write to letters@example.com. I read every one.',
-          items: [
-            { question: 'Is it free?', answer: ['Yes, and it will stay free. Most letters carry a short paragraph from a sponsor, marked as theirs, which pays for the mailing service.'] },
-            { question: 'When does it arrive?', answer: ['Every Friday at seven in the morning, Eastern time. If it has not come by eight, look in your spam folder and mark it as safe.'] },
-            { question: 'Where is the garden?', answer: ['On a windy hill a mile from the sea, in USDA zone 7, on heavy clay. If your garden is colder, drier or sandier, the timings will be different and the reasons will be the same.'] },
-            { question: 'Can I write to you?', answer: ['Yes. Reply to any letter you receive, or use the email address above. I answer what I can, and some questions turn into letters of their own, with your name left out unless you ask for it in.'] },
-            { question: 'How do I stop it?', answer: ['Every letter ends with a link that stops them. One click, no questions, and no letter asking you to stay.'] }
-          ]
-        }, { variant: { layout: 'beside' } }),
+        // Two people writing to each other: each question comes from the start side in a reader's italic, and the reply
+        // steps in under it from the other, signed once at the end.
+        b.el('correspondence', 'section', { name: 'Readers’ questions', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.section'), paddingBlockEnd: tok('space.section'), background: tok('color.inverse'), color: tok('color.on-inverse') } } }, [
+          b.el('correspondence-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+            b.text('questions-title', 'h1', 'The letter goes both ways', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), paddingBlockEnd: tok('space.xl'), customCss: 'font-size: calc(var(--so-text-display-size) * 1.55); line-height: 0.98; max-width: 9em; text-wrap: balance' }, phone: { paddingBlockEnd: '0', customCss: 'font-size: var(--so-text-display-size)' } } }),
+            ...QUESTIONS.map(([id, question, answer]) =>
+              b.el(id, 'div', { name: question, styles: { base: { layout: 'grid', gridTemplate: '5fr 7fr', rowGap: tok('space.md') }, phone: { customCss: 'grid-template-columns: 2.5rem minmax(0, 1fr)' } } }, [
+                b.text(`${id}-question`, 'h2', question, { name: 'Reader’s question', styles: { base: { textStyle: tok('text.h1'), color: tok('color.accent'), customCss: 'grid-column: 1 / -1; font-style: italic; font-weight: 400' }, phone: { textStyle: tok('text.h2') } } }),
+                b.text(`${id}-answer`, 'p', answer, { name: 'Reply', styles: { base: { textStyle: tok('text.lead'), customCss: 'grid-column: 2; max-width: 36rem; text-wrap: pretty' }, phone: { textStyle: tok('text.body'), customCss: 'grid-column: 2' } } })
+              ])
+            ),
+            b.el('sign-off', 'div', { name: 'Signature and address', styles: { base: { layout: 'grid', gridTemplate: '5fr 7fr' }, phone: { customCss: 'grid-template-columns: 2.5rem minmax(0, 1fr)' } } }, [
+              b.el('sign-off-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.sm'), customCss: 'grid-column: 2' }, phone: { customCss: 'grid-column: 2' } } }, [
+                b.text('signature', 'p', WRITER, { name: 'Signature', styles: { textStyle: tok('text.h1'), customCss: 'font-style: italic; font-weight: 400' } }),
+                b.text('invitation', 'p', 'If your question is not here, reply to any letter or write to me. I read every one.', { name: 'Invitation', styles: { textStyle: tok('text.body'), customCss: 'max-width: 30rem; text-wrap: pretty' } }),
+                b.link('address', { type: 'email', target: 'letters@example.com' }, 'letters@example.com', 'link', { name: 'Email address', styles: { textStyle: tok('text.lead'), color: tok('color.on-inverse'), customCss: 'display: inline-flex; align-items: center; align-self: start; min-height: 44px' } })
+              ])
+            ])
+          ])
+        ]),
         signupSection(b, SIGNUP_COPY, { tone: 'muted', width: 'default' })
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
         b.place('site.search', { eyebrow: '', heading: 'Search the letters', headingLevel: 'h1', lead: 'Every letter in the archive. Search by a plant, a month or a line you remember.', placeholder: 'A plant, a month or a line' }),
-        b.place('blog.posts', { collection: ISSUES, heading: 'The last three letters', lead: '', count: 3, imageShape: '1/1', showCategories: false, showAuthor: false }, { variant: { layout: 'standard', tone: 'muted' } })
+        weatherSection(b)
       ])
     ],
     collections: [

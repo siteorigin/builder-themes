@@ -9,8 +9,9 @@
  * every issue with its contents; About is the masthead; Subscribe has the rates and the questions; Letters is how to
  * write in.
  */
-import type { LinkValue } from '@shared/types';
+import type { GraphNode, LinkValue } from '@shared/types';
 import type { SiteKit } from '@catalogue/content';
+import type { ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
@@ -20,6 +21,37 @@ const ESSAYS = '@collection:essays';
 /** The current issue's tag: its pieces on Home and Issues, and the archive the cover links to. */
 const CURRENT_ISSUE = 'issue-14';
 const ISSUE_14: LinkValue = { ...collectionLink('essays'), term: { taxonomy: 'tags', id: CURRENT_ISSUE } };
+/** The subjects the issue's index lists, each a tag of the essays. */
+const SUBJECTS: Array<[id: string, label: string]> = [['books', 'Books'], ['bridges', 'Bridges'], ['libraries', 'Libraries'], ['night-work', 'Night work'], ['rivers', 'Rivers']];
+
+/** The index at the back of the issue: each subject with the pieces filed under it, and the page each starts on. */
+const indexSection = (b: ContentBuilder) => {
+  const nodes = b.nodes as Record<string, GraphNode>;
+  // Each subject is one inline box, so no column breaks inside it.
+  const subjects = SUBJECTS.map(([id, label]) => {
+    const line = b.el(`${id}-line`, 'p', { name: 'Piece', styles: { base: { layout: 'row', gap: tok('space.md'), justify: 'space-between', align: 'baseline', textStyle: tok('text.body') } } }, [
+      b.link(`${id}-title`, { $item: 'entryLink' }, { $item: 'title' }, 'plain', { name: 'Title', styles: { customCss: 'display: inline-block; padding-block: max(0px, calc((44px - 1lh) / 2)); text-wrap: pretty' } }),
+      b.text(`${id}-page`, 'span', { $item: 'field.startPage' }, { name: 'Page', when: { $item: 'field.startPage' }, styles: { color: tok('color.brand'), customCss: 'flex: none; font-variant-numeric: lining-nums tabular-nums; word-break: keep-all; white-space: nowrap' } })
+    ]);
+    nodes[`${id}-loop`] = {
+      id: `${id}-loop`,
+      kind: 'repeat',
+      name: `Pieces on ${label.toLowerCase()}`,
+      list: { $query: { collectionId: ESSAYS, where: [{ field: 'terms.tags', op: 'contains', value: id }], sort: [{ field: 'title' }] }, empty: 'Nothing yet.' },
+      children: [line]
+    } as GraphNode;
+    return b.el(`${id}-subject`, 'div', { name: label, styles: { base: { layout: 'stack', gap: '0', paddingBlockEnd: tok('space.xl'), customCss: 'display: inline-flex; width: 100%' } } }, [
+      b.text(`${id}-heading`, 'h3', label, { name: 'Subject', styles: { textStyle: tok('text.story'), customCss: 'font-style: italic; font-weight: 400' } }),
+      `${id}-loop`
+    ]);
+  });
+  return b.el('index', 'section', { name: 'Index', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.2xl') } } }, [
+    b.el('index-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') } } }, [
+      b.text('index-heading', 'h2', 'Index to Issue 14', { name: 'Heading', styles: { textStyle: tok('text.h2') } }),
+      b.el('index-subjects', 'div', { name: 'Subjects', styles: { base: { customCss: 'columns: 3 16rem; column-gap: var(--so-space-2xl)' } } }, subjects)
+    ])
+  ]);
+};
 const SUBSCRIBE = { label: 'Subscribe from $6 a month', link: pageLink('subscribe') };
 /** Where a subscription is taken: the address the footer gives for subscriptions. */
 const SUBSCRIPTIONS_DESK: LinkValue = { type: 'email', target: 'subscriptions@example.com' };
@@ -255,7 +287,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
         b.place('site.search', { eyebrow: '', heading: 'Search the Review', headingLevel: 'h1', lead: 'Every essay, dispatch and review the magazine has published. Search by title, by a writer or by a line you remember.', placeholder: 'A title, a writer or a line' }),
-        b.place('blog.posts', { collection: ESSAYS, category: 'essays', showCategories: false, heading: 'Or start with one of these', lead: '', count: 2, columns: '2' }, { variant: { layout: 'grid', tone: 'muted' } })
+        indexSection(b)
       ])
     ],
     collections: [
@@ -279,11 +311,12 @@ export const REVIEW_KIT: SiteKit = siteKit(
             pullQuote: { type: 'string', label: 'Pull quote', default: '', multiline: true },
             // The colophon the essay ends on: how it was made, and the cover of the issue it ran in.
             note: { type: 'string', label: 'About the piece', default: '', multiline: true },
-            cover: { type: 'image', label: 'Cover of its issue', default: { assetId: null, alt: '' } }
+            cover: { type: 'image', label: 'Cover of its issue', default: { assetId: null, alt: '' } },
+            startPage: { type: 'string', label: 'Page it starts on', default: '' }
           }
         },
         entryLayout: 'essay',
-        archiveLayout: 'index',
+        archiveLayout: 'contents',
         inMenu: true,
         entries: [
           {
@@ -293,7 +326,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Ruth Ainsley' }],
             excerpt: 'Ruth Ainsley spent four seasons with the volunteers who rebuild a riverbank in woven willow, and found a kind of civic life that keeps no minutes.',
-            values: { pullQuote: 'The bank does not care who paid for it. It only knows whether somebody came back after the last flood.', note: 'Ruth Ainsley went out with the volunteers from October to the following September. They asked her to bring gloves.', cover: CROSSINGS },
+            values: { pullQuote: 'The bank does not care who paid for it. It only knows whether somebody came back after the last flood.', note: 'Ruth Ainsley went out with the volunteers from October to the following September. They asked her to bring gloves.', cover: CROSSINGS, startPage: '8' },
             body: [
               'The river is lowest in October, and that is when the volunteers come down to the bank. They arrive in ones and twos from half past seven, park on the verge by the old pumping station, and carry the tools down the steps in the order they will need them: the stakes first, then the mallets, then the bundles of willow cut the afternoon before.',
               'Nobody is in charge, exactly. A retired surveyor named Alan keeps the tide table and decides which stretch to work on, and a woman who runs the bakery on the high street brings a flask and a tin of something, and between them the morning gets organized. By nine there are usually eleven or twelve people standing in the shallows.',
@@ -313,7 +346,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Tomas Lindqvist' }],
             excerpt: 'One night in October, from the rail bridge at the river’s mouth to the road bridge by the waterworks: what nine crossings say about the city that argued over each of them.',
-            values: { pullQuote: 'A bridge is an argument that two places belong to each other. Every one of these nine was opposed by somebody.', note: 'Tomas Lindqvist walked the nine bridges between ten at night and seven in the morning, and went home by bus.', cover: CROSSINGS },
+            values: { pullQuote: 'A bridge is an argument that two places belong to each other. Every one of these nine was opposed by somebody.', note: 'Tomas Lindqvist walked the nine bridges between ten at night and seven in the morning, and went home by bus.', cover: CROSSINGS, startPage: '22' },
             body: [
               'I started at the rail bridge a little after ten, because the last freight train crosses at a quarter to eleven and I wanted to feel it go over. The bridge shook, and so did I, and then the river was quiet again and I set off upstream.',
               'There are nine bridges between the mouth of the river and the waterworks, and you can walk all of them in a night if you do not stop for long. I stopped for a long time at most of them.',
@@ -329,7 +362,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Priya Natarajan' }],
             excerpt: 'Four branch libraries still stay open until ten. A season at their desks with the people who use them after dark, and the staff who keep the lights on.',
-            values: { pullQuote: 'After eight o’clock the library stops being a place to borrow books and becomes a place to be.', note: 'Priya Natarajan is the Review’s research editor. She returned every book.', cover: CROSSINGS },
+            values: { pullQuote: 'After eight o’clock the library stops being a place to borrow books and becomes a place to be.', note: 'Priya Natarajan is the Review’s research editor. She returned every book.', cover: CROSSINGS, startPage: '36' },
             body: [
               'The Wren Street library closes its doors at ten, and at a quarter to the librarian walks the floor saying the same thing to everyone, quietly, by name. Most of them already have their coats on.',
               'Four branches in the city still keep these hours. They were kept on, the story goes, because nobody remembered to cut them, and now that the evening readers are counted, nobody wants to.',
@@ -345,7 +378,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Daniel Reyes' }],
             excerpt: 'The crew who rebuilt the bridge’s east span worked from midnight to six. Notes from the deck, between the welding and the first bus.',
-            values: { note: 'Daniel Reyes wore a borrowed hard hat for all eleven nights, and has been asked to give it back.', cover: CROSSINGS },
+            values: { note: 'Daniel Reyes wore a borrowed hard hat for all eleven nights, and has been asked to give it back.', cover: CROSSINGS, startPage: '50' },
             body: [
               'The bridge closes to traffic at midnight, and the crew arrive ten minutes later in two vans and a flatbed. By half past, the floodlights are up and the east span looks like a stage set.',
               'I went back on eleven nights over a month. The work changed every time; the rhythm never did. Tea at two, a break at four, and at a quarter to six everything packed away so the first bus could cross on time.'
@@ -358,7 +391,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Joel Okafor' }],
             excerpt: 'The keeper on the Mill Cut opens the span eleven times on a busy day. A shift in the control room, watching the water.',
-            values: { note: 'Joel Okafor spent one shift in the control room, from the morning tide to the evening one.', cover: CROSSINGS },
+            values: { note: 'Joel Okafor spent one shift in the control room, from the morning tide to the evening one.', cover: CROSSINGS, startPage: '58' },
             body: [
               'The control room sits on a steel stalk above the bridge, and from it you can see a mile of river in both directions. The keeper watches it the way other people watch the weather.',
               'Every opening is logged by hand in a ledger that goes back to 1964. On the day I visited there were seven, and the keeper knew five of the boats by name.'
@@ -371,7 +404,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Samuel Petrakis' }],
             excerpt: 'Hannah Cole’s The Walking Map argues that a city is the size of the walk its oldest residents can still manage. It is a better argument than it first sounds.',
-            values: { note: 'Samuel Petrakis is the Review’s deputy editor. He measured his own walk before writing this: eleven minutes.', cover: CROSSINGS },
+            values: { note: 'Samuel Petrakis is the Review’s deputy editor. He measured his own walk before writing this: eleven minutes.', cover: CROSSINGS, startPage: '66' },
             body: [
               'Hannah Cole begins with her grandmother, who at ninety could still walk from her flat to the market and back, and measured her city by that walk. Everything inside it was home; everything beyond it was somewhere else.',
               'The book stretches that idea further than it will go in places, but its best chapters, on benches, crossings and the width of pavements, should be read by anyone who draws a street plan.'
