@@ -89,19 +89,21 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           {
             eyebrow: '',
             heading: 'Operations advice for growing businesses',
-            lead: 'One example: how a regional installer priced its work, and how it prices it now.',
+            lead: 'One example: a regional installer’s quotes used to wait for the owner. Now only the exceptions do.',
             primaryLabel: 'Discuss your needs',
             primaryLink: pageLink('contact'),
             secondaryLabel: 'See the case studies',
             secondaryLink: collectionLink('case-studies'),
-            // The kit opens on a piece of its work, as a record: what was beside what is, line by line.
-            factsHeading: 'A new quoting process for a regional installer',
-            beforeLabel: 'How it was',
-            afterLabel: 'How it runs now',
+            // The kit opens on a piece of its work, drawn as the work runs: where a quote waited, and the same line without the
+            // wait. The stage with nothing after it is the one that is gone.
+            factsHeading: '',
+            beforeLabel: 'A quote, as it was',
+            afterLabel: 'The same quote now',
             facts: [
-              { label: 'Sign-off', value: 'Most quotes wait for the owner', after: 'Only the exceptions do' },
-              { label: 'Prices', value: 'A sheet for every estimator', after: 'One shared price sheet' },
-              { label: 'Enquiries', value: 'Retyped in three places', after: 'One place, a name on each' }
+              { label: 'Enquiry', value: 'Retyped in three places', after: 'Entered once' },
+              { label: 'Price', value: 'A sheet for every estimator', after: 'One shared sheet' },
+              { label: 'Sign-off', value: 'Waits for the owner', after: '' },
+              { label: 'Quote', value: 'Sent', after: 'Sent' }
             ]
           },
           { variant: { tone: 'inverse', panel: 'compare', layout: 'foot' } }

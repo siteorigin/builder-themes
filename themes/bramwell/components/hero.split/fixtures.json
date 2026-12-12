@@ -956,6 +956,43 @@
 			]
 		}
 	},
+	"before-and-after-a-stage-gone": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "foot",
+			"panel": "compare"
+		},
+		"props": {
+			"heading": "From five ways of pricing a job to one",
+			"factsHeading": "An example engagement",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Enquiry",
+					"value": "Retyped in three places",
+					"after": "Entered once"
+				},
+				{
+					"id": "b",
+					"label": "Price",
+					"value": "A sheet for every estimator",
+					"after": "One shared sheet"
+				},
+				{
+					"id": "c",
+					"label": "Sign-off",
+					"value": "Waits for the managing director",
+					"after": ""
+				},
+				{
+					"id": "d",
+					"label": "Quotation",
+					"value": "Sent",
+					"after": "Sent"
+				}
+			]
+		}
+	},
 	"plan-in-stages": {
 		"variants": {
 			"layout": "foot",

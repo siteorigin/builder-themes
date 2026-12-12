@@ -1778,60 +1778,18 @@
 		margin-block-start: 0;
 	}
 
-	/* ---- A specification sheet: every answer a cell of one ruled sheet, each subject under a bar of the strong field ---- */
-	.so-form__form:where(.so-form--layout-sheet .so-form__form) {
-		gap: 0;
-		align-items: stretch;
-		border: 1px solid var(--so-form-edge);
-		border-block-end: 0;
-		background: var(--so-form-field);
-	}
+	/* ---- A specification sheet: each subject a stage of its own, its name large in the margin and its questions beside it ---- */
 	.so-form__group:where(.so-form--layout-sheet .so-form__group) {
-		margin: 0;
-		padding: var(--so-space-sm) var(--so-space-md);
-		border-block: 1px solid var(--so-form-edge);
-		border-block-start-color: transparent;
-		background: var(--so-color-field, var(--so-color-inverse));
-		color: var(--so-color-on-field, var(--so-color-on-inverse));
+		border-block-start-color: var(--so-form-ink);
+		font-family: var(--so-text-h2-family);
+		font-size: calc(var(--so-text-h2-size) * 0.8);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
 	}
-	.so-form__field:where(.so-form--layout-sheet .so-form__field) {
-		gap: var(--so-space-2xs);
-		padding: var(--so-space-sm) var(--so-space-md);
-		border-block-end: 1px solid var(--so-form-edge);
-	}
-	.so-form__label:where(.so-form--layout-sheet .so-form__label) {
-		font-weight: var(--so-text-button-weight);
-		color: var(--so-form-ink);
-	}
-	/* The cell being filled in lights as a whole. */
-	.so-form__field:where(.so-form--layout-sheet .so-form__field:focus-within) {
-		background: color-mix(in srgb, currentColor 8%, transparent);
-	}
-	/* Inside its cell the place to write is a tint on a solid line. */
-	.so-form__control:where(.so-form--layout-sheet .so-form__control:not([type='file'], [aria-invalid='true'])) {
-		padding-inline: var(--so-space-xs);
-		border-color: transparent;
-		border-block-end: 1px solid color-mix(in srgb, var(--so-form-ink) 60%, transparent);
-		border-radius: 0;
-		background: color-mix(in srgb, var(--so-form-ink) 8%, transparent);
-		font-size: var(--so-text-lead-size);
-	}
-	.so-form__control:where(.so-form--layout-sheet .so-form__control:focus-visible) {
-		outline-offset: 6px;
-	}
-	:where(.so-form--layout-sheet .so-form__form) > :global(.so-form__privacy) {
-		padding: var(--so-space-md);
-	}
-	.so-form__actions:where(.so-form--layout-sheet .so-form__actions) {
-		padding: var(--so-space-md);
-		border-block: 1px solid var(--so-form-edge);
-	}
-	@media (min-width: 640px) {
-		/* The second of two answers on a line is ruled off from the first. */
-		.so-form__field:where(.so-form--layout-sheet .so-form__field--paired) {
-			box-shadow: 1px 0 0 var(--so-form-edge);
-			clip-path: inset(0 -1px 0 0);
-		}
+	.so-form__group:where(.so-form--layout-sheet .so-form__group--first) {
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid var(--so-form-ink);
 	}
 	@media (min-width: 1024px) {
 		.so-form__inner:where(.so-form--layout-guided .so-form__inner--split, .so-form--layout-sheet .so-form__inner--split) {
@@ -1870,16 +1828,57 @@
 			max-width: none;
 		}
 		.so-form__body:where(.so-form--layout-sheet .so-form__body) {
-			grid-row: 2 / span 3;
-			grid-column: 1 / calc(var(--form-columns) - 2);
+			grid-row: 2;
+			grid-column: 1 / -1;
 		}
-		.so-form__direct:where(.so-form--layout-sheet .so-form__direct),
+		.so-form__direct:where(.so-form--layout-sheet .so-form__direct) {
+			grid-row: 3;
+			grid-column: 1 / var(--form-line);
+		}
 		.so-form__steps:where(.so-form--layout-sheet .so-form__steps) {
-			grid-column: calc(var(--form-columns) - 2) / -1;
+			grid-row: 3;
+			grid-column: var(--form-line) / -1;
 			max-width: none;
 		}
-		.so-form__inner:where(.so-form--layout-sheet .so-form__inner--split) {
-			grid-template-rows: auto auto auto minmax(0, 1fr);
+		/* The names keep a column to themselves: each spans more rows than a stage has, and a row nothing stands in is no height. */
+		.so-form__form:where(.so-form--layout-sheet .so-form__form:has(> .so-form__group--first)) {
+			position: relative;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			row-gap: 0;
+		}
+		.so-form__group:where(.so-form--layout-sheet .so-form__form:has(> .so-form__group--first) .so-form__group) {
+			grid-row: span 12;
+			grid-column: 1;
+			margin: 0;
+			padding-block: var(--so-space-lg);
+			border: 0;
+		}
+		.so-form__group:where(.so-form--layout-sheet .so-form__form:has(> .so-form__group--first) .so-form__group)::before {
+			content: '';
+			position: absolute;
+			inset-inline: 0;
+			margin-block-start: calc(-1 * var(--so-space-lg));
+			border-block-start: 1px solid var(--so-form-ink);
+		}
+		.so-form__field:where(.so-form--layout-sheet .so-form__form:has(> .so-form__group--first) .so-form__field) {
+			grid-column: 2 / -1;
+			padding-block: var(--so-space-lg);
+		}
+		.so-form__field:where(.so-form--layout-sheet .so-form__form:has(> .so-form__group--first) .so-form__field--paired) {
+			grid-column: auto;
+		}
+		.so-form__field:where(.so-form--layout-sheet .so-form__form:has(> .so-form__group--first) .so-form__field + .so-form__field) {
+			padding-block-start: var(--so-space-sm);
+		}
+		.so-form__field:where(.so-form--layout-sheet .so-form__form:has(> .so-form__group--first) .so-form__group + .so-form__field--paired + .so-form__field--paired) {
+			padding-block-start: var(--so-space-lg);
+		}
+		:where(.so-form--layout-sheet .so-form__form:has(> .so-form__group--first)) > :global(.so-form__privacy) {
+			grid-column: 2 / -1;
+			padding-block-end: var(--so-space-lg);
+		}
+		.so-form__actions:where(.so-form--layout-sheet .so-form__form:has(> .so-form__group--first) .so-form__actions) {
+			grid-column: 2 / -1;
 		}
 	}
 	.so-form__setup-words {

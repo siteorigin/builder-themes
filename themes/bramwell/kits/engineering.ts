@@ -523,6 +523,11 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'quote', title: 'Request a quotation', route: '/request-a-quote/', description: 'Tell us the part, the material, the quantity and when you need it. We reply by email.', inMenu: false }, (b) => [
+        // The shop works from drawings, so the page opens on one: a flanged hub in three views that agree with each other.
+        b.image('quote-drawing', sampleImage('flanged-hub'), {
+          name: 'Drawing',
+          styles: { base: { width: 'fill', aspectRatio: '4/3', objectFit: 'cover', objectPosition: '55% 50%' }, tablet: { aspectRatio: '24/7' }, desktop: { aspectRatio: '24/7' } }
+        }),
         b.place(
           'contact.form',
           {
@@ -547,10 +552,6 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             accessKey: '',
             submitLabel: 'Send the request',
             fields: [
-              { group: 'Your details', label: 'Company', name: 'company', type: 'text', required: true, placeholder: '' },
-              { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
-              { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-              { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional.' },
               {
                 group: 'The part',
                 label: 'Capability of interest',
@@ -567,7 +568,8 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
                 ]
               },
               { label: 'Material', name: 'material', type: 'text', required: false, placeholder: '', hint: 'For example: aluminum, stainless steel, a plastic. Say if it is supplied by you.' },
-              { label: 'Quantity or volume', name: 'quantity', type: 'text', required: false, placeholder: '', hint: 'For example: a prototype batch, then repeat orders each quarter.' },
+              { label: 'Notes', name: 'notes', type: 'textarea', required: false, placeholder: '', hint: 'The part, what it goes into, finish, reports you need, anything that makes the job unusual.' },
+              { group: 'How many, and when', label: 'Quantity or volume', name: 'quantity', type: 'text', required: false, placeholder: '', hint: 'For example: a prototype batch, then repeat orders each quarter.' },
               {
                 label: 'Timescale',
                 name: 'timescale',
@@ -581,7 +583,10 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
                   { id: 't4', label: 'No fixed date yet', value: 'none' }
                 ]
               },
-              { label: 'Notes', name: 'notes', type: 'textarea', required: false, placeholder: '', hint: 'The part, what it goes into, finish, reports you need, anything that makes the job unusual.' }
+              { group: 'Where the quotation goes', label: 'Company', name: 'company', type: 'text', required: true, placeholder: '' },
+              { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+              { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional.' }
             ],
             privacyNotice: ['Drawings and specifications you send us are treated as confidential and used only to prepare your quotation. If you need an agreement signed first, say so in the notes.'],
             whatNext: 'We reply by email.'

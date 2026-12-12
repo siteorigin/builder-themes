@@ -175,7 +175,7 @@
 					"type": "string",
 					"label": "After",
 					"default": "",
-					"description": "What it became, when the evidence is Before and after; the value is what it was before."
+					"description": "What it became, when the evidence is Before and after; the value is what it was before. Along the foot, leave it empty for a stage that no longer happens: the facts are then drawn as two lines of work, with that stage's time missing from the second."
 				},
 				"link": {
 					"type": "link",

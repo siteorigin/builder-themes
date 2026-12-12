@@ -74,11 +74,11 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
             factsHeading: '',
-            // The three principals, each under the work they do: the practice index is the people who practise.
+            // The three solicitors, each where their work is done: a buyer's doorstep, a staff canteen, a family's kitchen table.
             facts: [
-              { label: 'Helen Marsh', value: 'Property, tenancy and business agreements', image: sampleImage('p-helen-marsh'), link: entry('en_helen') },
-              { label: 'Oluwaseun Bello', value: 'Employment, and disputes at work', image: sampleImage('p-oluwaseun-bello'), link: entry('en_seun') },
-              { label: 'Ingrid Solberg', value: 'Wills, powers of attorney and estates', image: sampleImage('p-ingrid-solberg'), link: entry('en_ingrid') }
+              { label: 'Helen Marsh', value: 'Property, tenancy and business agreements', image: sampleImage('helen-doorstep'), link: entry('en_helen') },
+              { label: 'Oluwaseun Bello', value: 'Employment, and disputes at work', image: sampleImage('bello-canteen'), link: entry('en_seun') },
+              { label: 'Ingrid Solberg', value: 'Wills, powers of attorney and estates', image: sampleImage('solberg-kitchen'), link: entry('en_ingrid') }
             ]
           },
           { variant: { panel: 'portraits', layout: 'column-end' } }
