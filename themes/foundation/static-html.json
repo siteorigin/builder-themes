@@ -41,8 +41,8 @@
 	},
 	"features.grid": {
 		"check": "static",
-		"shipped": "b67620f99444e689501bb7cd057a127bdeace79e8baedf943731567bbdddefed",
-		"unmarked": "d2f94d64f95242ad9e290a0e4f49114ad7baf5ce3a1303a0a6e84a1c88108c5a"
+		"shipped": "e8b2b1390072047efb7bdf803019156b70a413dc06968a27fc75171f5770cf88",
+		"unmarked": "28789958a2723939ee4c9057dbb079c1eaa1b9a79577e7be57692130ead0a644"
 	},
 	"features.bento": {
 		"check": "static",

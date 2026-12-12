@@ -314,6 +314,7 @@
 		}
 		:where(.features--layout-sticky-split .features__inner) > .features__intro {
 			grid-column: span var(--features-span);
+			max-width: none;
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 			min-width: 0;

@@ -181,7 +181,6 @@
 	.menu__intro {
 		display: grid;
 		gap: var(--so-space-xs);
-		max-width: 40rem;
 		margin-block-end: var(--so-space-2xl);
 	}
 	.menu__eyebrow {
@@ -194,6 +193,7 @@
 		text-transform: var(--so-text-eyebrow-transform);
 	}
 	.menu__heading {
+		max-width: 40rem;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);

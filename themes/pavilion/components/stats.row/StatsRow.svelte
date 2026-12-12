@@ -126,7 +126,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: 760px;
 		min-width: 0;
 	}
 	.stats__eyebrow {
@@ -142,6 +141,7 @@
 		color: var(--so-color-accent);
 	}
 	.stats__heading {
+		max-width: 760px;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
