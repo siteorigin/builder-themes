@@ -255,6 +255,43 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 
+	/* A short opening for pages where the choice immediately below it needs the first screen. */
+	.intro:where(.intro--layout-compact) {
+		padding-block: var(--so-space-lg);
+		overflow-wrap: anywhere;
+	}
+	:where(.intro--layout-compact) .intro__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	:where(.intro--layout-compact) .intro__lead {
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	@media (min-width: 768px) {
+		:where(.intro--layout-compact) .intro__words:where(:has(.intro__heading):has(.intro__lead)) {
+			display: grid;
+			align-self: stretch;
+			align-items: center;
+			justify-items: start;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.intro--layout-compact) .intro__eyebrow {
+			grid-column: 1 / -1;
+		}
+		:where(.intro--layout-compact .intro__heading) + .intro__lead {
+			margin-block-start: 0;
+		}
+	}
+
 	/* The plaque: the deep panel on linen, its foot on the section's, the trail above it on the linen. */
 	.intro:where(.intro--layout-plaque) {
 		padding-block: var(--so-space-lg) 0;

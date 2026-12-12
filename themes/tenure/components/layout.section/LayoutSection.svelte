@@ -84,13 +84,13 @@
 	}
 
 	/* Spacing: the section's air, two thirds of it, half again, or none. */
-	:where(.section--spacing-compact) {
+	.section:where(.section--spacing-compact) {
 		padding-block: calc(var(--so-space-section) * 0.6);
 	}
-	:where(.section--spacing-spacious) {
+	.section:where(.section--spacing-spacious) {
 		padding-block: calc(var(--so-space-section) * 1.5);
 	}
-	:where(.section--spacing-none) {
+	.section:where(.section--spacing-none) {
 		padding-block: 0;
 	}
 
@@ -104,10 +104,10 @@
 	:where(.section--height-screen) {
 		min-height: 100svh;
 	}
-	:where(.section--position-center) {
+	.section:where(.section--position-center) {
 		align-content: center;
 	}
-	:where(.section--position-end) {
+	.section:where(.section--position-end) {
 		align-content: end;
 	}
 
@@ -127,7 +127,7 @@
 	:where(.section--width-full) .section__container {
 		max-width: none;
 	}
-	:where(.section--width-full) {
+	.section:where(.section--width-full) {
 		padding-inline: 0;
 	}
 </style>

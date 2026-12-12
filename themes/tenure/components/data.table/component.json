@@ -361,6 +361,9 @@
 				},
 				"facing": {
 					"label": "Two facing sheets, for a comparison of two"
+				},
+				"steps": {
+					"label": "Steps: each part a band as long as its amount"
 				}
 			}
 		}

@@ -3,19 +3,23 @@
 	 * A price list as a ledger: the heading and a sentence, then each category's serif heading in a start rail beside
 	 * its items (or two groups across, in the columns layout), each group hung from an ink rule with a hairline between
 	 * items: the name with its price at the end edge in tabular figures, a line on what it covers, and its badges as
-	 * small quiet words, never pills. A note under the list for what the prices include.
+	 * small quiet words, never pills. In the summary the heading and a link to the detail stand beside the prices.
+	 * A note under the list for what the prices include.
 	 *
 	 * Items that name the same category are listed together under it, in the order each is first named; items that name
 	 * none come first, under the section's own heading. An item's badges are the words between the commas of its
 	 * Badges field.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		eyebrow = '',
 		heading = 'Fees for a single piece of work',
 		headingLevel = 'h2',
 		lead = 'For advice on one question, without an ongoing arrangement. Each fee is fixed before we start.',
+		actionLabel = '',
+		actionLink = null,
 		items,
 		note = 'Fees include VAT where it applies. If a question turns out to need more work, we say so and agree the fee before going further.',
 		variant_tone = 'default',
@@ -52,7 +56,8 @@
 		}
 		return [plain, ...named].filter((g) => g.items.length);
 	});
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const hasAction = $derived(has(actionLabel) && has(actionLink));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || hasAction);
 </script>
 
 <section
@@ -67,6 +72,9 @@
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if hasAction}
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="link" class={['menu__action', so_o?.action]}>{actionLabel}</SoLink>
+				{/if}
 			</div>
 		{/if}
 		{#each groups as group (group.key)}
@@ -163,6 +171,15 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 
+	:where(.menu__intro) :global(.menu__action) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+		max-inline-size: 100%;
+		margin-block-start: var(--so-space-xs);
+		font-weight: var(--so-text-button-weight);
+	}
+
 	/* A group: its serif heading, then its items under an ink rule. */
 	.menu__group {
 		display: grid;
@@ -239,6 +256,68 @@
 		font-weight: var(--so-text-small-weight);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
+	}
+
+	/* Summary bands can sit in pairs. Align the amounts by their end edge and separate them with space. */
+	.menu:where(.menu--layout-summary) {
+		padding-block: var(--so-space-lg);
+		overflow-wrap: anywhere;
+	}
+	:where(.menu--layout-summary) .menu__inner {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-md);
+	}
+	:where(.menu--layout-summary) .menu__heading {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		font-weight: var(--so-text-display-weight);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	:where(.menu--layout-summary) .menu__lead {
+		margin-block-start: var(--so-space-xs);
+	}
+	:where(.menu--layout-summary) .menu__items {
+		display: grid;
+		gap: var(--so-space-md);
+		border-block-start: 0;
+	}
+	:where(.menu--layout-summary) .menu__item {
+		grid-template-columns: minmax(0, 1fr) fit-content(48%);
+		align-items: baseline;
+		column-gap: var(--so-space-md);
+		padding-block: 0;
+		border-block-end: 0;
+	}
+	:where(.menu--layout-summary) .menu__name {
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+	}
+	:where(.menu--layout-summary) .menu__price {
+		white-space: normal;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	@media (min-width: 768px) {
+		.menu:where(.menu--layout-summary) {
+			padding-block: var(--so-space-2xl);
+		}
+		:where(.menu--layout-summary) .menu__inner:where(:has(.menu__intro):has(.menu__group)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: center;
+		}
+		:where(.menu--layout-summary .menu__intro) ~ .menu__group,
+		:where(.menu--layout-summary .menu__intro ~ .menu__group) ~ .menu__note {
+			grid-column: 2;
+		}
+		:where(.menu--layout-summary) .menu__price {
+			font-size: calc(var(--so-text-h3-size) * 1.25);
+		}
 	}
 
 	/* Tablet up, one column: each category in a start rail beside its items. */

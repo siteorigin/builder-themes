@@ -1212,5 +1212,127 @@
 		"variants": {
 			"measure": "facing"
 		}
+	},
+	"steps-long-words": {
+		"props": {
+			"caption": "",
+			"levelColumn": "",
+			"rowHeaders": true,
+			"totals": true,
+			"note": "",
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Part"
+					},
+					{
+						"id": "b",
+						"label": "How it is worked out"
+					},
+					{
+						"id": "c",
+						"label": "Amount",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "The first part"
+								}
+							],
+							"b": [
+								{
+									"text": "at 1%"
+								}
+							],
+							"c": [
+								{
+									"text": "$10,000"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "A part with a much longer name that runs over two lines"
+								}
+							],
+							"b": [
+								{
+									"text": "A sentence that says how this part of the bill is reached"
+								}
+							],
+							"c": [
+								{
+									"text": "$7,500"
+								}
+							]
+						}
+					},
+					{
+						"id": "g",
+						"groupColumnId": "a",
+						"cells": {
+							"a": [
+								{
+									"text": "In all"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"a": [
+								{
+									"text": "Each year"
+								}
+							],
+							"b": [
+								{
+									"text": "The parts together"
+								}
+							],
+							"c": [
+								{
+									"text": "$17,500"
+								}
+							]
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"a": [
+								{
+									"text": "The first year"
+								}
+							],
+							"b": [
+								{
+									"text": "With setting up"
+								}
+							],
+							"c": [
+								{
+									"text": "$23,500"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"measure": "steps"
+		}
 	}
 }

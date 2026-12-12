@@ -19,7 +19,7 @@ import { tok } from '@catalogue/dsl';
 import type { CollectionLayout } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { StyleProps } from '@shared/types';
-import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
+import { collectionLayout, collectionLink, pageLink, sampleImage } from '@catalogue/content-dsl';
 
 type Extra = { when?: unknown; listSources?: unknown };
 
@@ -132,7 +132,7 @@ export const TENURE_PERSON_ENTRY = collectionLayout(
   ]
 );
 
-const peopleDirectory = (about: { id: string; name: string; description: string }, close: [heading: string, lead: string, ask: Ask]) => collectionLayout(
+const peopleDirectory = (about: { id: string; name: string; description: string }, layout: string, close: [heading: string, lead: string, ask: Ask]) => collectionLayout(
   {
     ...about,
     tags: ['people', 'team', 'directory', 'advisers', 'index'],
@@ -140,17 +140,19 @@ const peopleDirectory = (about: { id: string; name: string; description: string 
     kind: 'structured'
   },
   (b) => [
-    put(b, 'team.directory', { eyebrow: '', heading: '', lead: '' }, { name: 'Directory' }, { listSources: fromCollection('people', PEOPLE_FIELDS) }),
+    put(b, 'team.directory', { eyebrow: '', heading: '', lead: '' }, { variant: { layout }, name: 'Directory' }, { listSources: fromCollection('people', PEOPLE_FIELDS) }),
     conversation(b, ...close)
   ]
 );
 
 export const TENURE_PEOPLE_DIRECTORY = peopleDirectory(
-  { id: 'tenure-people-directory', name: 'Adviser directory', description: 'Everyone at the firm with their portrait, role and areas of focus, filtered by area, then a way to arrange a first conversation.' },
+  { id: 'tenure-people-directory', name: 'Adviser directory', description: 'Everyone at the firm in one picture, with their roles; choosing an area picks out who advises on it. Then a way to arrange a first conversation.' },
+  'together',
   ['Not sure who to speak to?', 'Tell us a little about what is on your mind and we will introduce you to the person best placed to help.', 'planner']
 );
 export const TENURE_PEOPLE_PRACTICE = peopleDirectory(
-  { id: 'tenure-people-practice', name: 'Directory, with a consultation', description: 'Everyone at the practice with their portrait, role and areas of focus, filtered by area, then a way to book a consultation.' },
+  { id: 'tenure-people-practice', name: 'Directory, with a consultation', description: 'Each area of the practice’s work, large, beside the people who do it, then a way to book a consultation.' },
+  'areas',
   ['Whoever you call will find the right person', 'Tell us whether you are planning ahead or settling an estate, and we will book you in with one of the three.', 'estate']
 );
 
@@ -263,7 +265,7 @@ export const TENURE_SERVICE_LEDGER = serviceIndex({ id: 'tenure-service-ledger',
 export const TENURE_SERVICE_SHEET_INDEX = serviceIndex({ id: 'tenure-service-sheet-index', name: 'Services on a light sheet', description: 'The services as a ledger on the light sheet, for a site in a dark style, then a way to begin.' }, { tone: 'sheet', layout: 'ledger' }, 'office');
 export const TENURE_SERVICE_PICTURES = serviceIndex({ id: 'tenure-service-pictures', name: 'Services with pictures', description: 'The services three across, each under its own picture, then a way to begin.' }, { layout: 'default' }, 'broker', SERVICE_PICTURE_FIELDS);
 
-const peoplePrincipals = (about: { id: string; name: string; description: string }, close: [heading: string, lead: string, ask: Ask]) => collectionLayout(
+const peoplePrincipals = (about: { id: string; name: string; description: string }, variant: Record<string, string>, close: [heading: string, lead: string, ask: Ask], picture?: string) => collectionLayout(
   {
     ...about,
     tags: ['people', 'team', 'principals', 'index'],
@@ -271,18 +273,23 @@ const peoplePrincipals = (about: { id: string; name: string; description: string
     kind: 'structured'
   },
   (b) => [
-    put(b, 'team.grid', { eyebrow: '', heading: '', lead: '' }, { name: 'People' }, { listSources: fromCollection('people', { name: 'title', role: 'field.role', principal: 'field.principal', motto: 'field.motto', bio: 'field.focus', portrait: 'featuredImage', link: 'entryLink' }) }),
+    // Everyone in one photograph, at work, the width of the page; their names follow in the order they stand.
+    ...(picture ? [b.place('layout.section', {}, { variant: { spacing: 'none', width: 'full' }, name: 'Everyone together', slots: { content: [b.image('everyone', sampleImage(picture), { name: 'Photograph', styles: { base: { width: '100%', aspectRatio: '21/10', objectFit: 'cover', objectPosition: '50% 38%' }, phone: { aspectRatio: '5/4', objectPosition: '46% 38%' } } })] } })] : []),
+    put(b, 'team.grid', { eyebrow: '', heading: '', lead: '' }, { variant, name: 'People' }, { listSources: fromCollection('people', { name: 'title', role: 'field.role', principal: 'field.principal', motto: 'field.motto', bio: 'field.focus', portrait: 'featuredImage', link: 'entryLink' }) }),
     conversation(b, ...close)
   ]
 );
 
 export const TENURE_PEOPLE_PRINCIPALS = peoplePrincipals(
-  { id: 'tenure-people-principals', name: 'Principals', description: 'A small practice’s people: the principals large, each with a line in their own words, and any colleagues under them; then a way to arrange a first conversation.' },
+  { id: 'tenure-people-principals', name: 'Principals', description: 'A small practice’s people: each principal beside the line they work by, set very large, and any colleagues under them; then a way to arrange a first conversation.' },
+  { layout: 'voices' },
   ['A principal will call you', 'Tell us what has changed for your family, and the principal who knows that change best will ring to introduce themselves.', 'office']
 );
 export const TENURE_PEOPLE_BROKERS = peoplePrincipals(
-  { id: 'tenure-people-brokers', name: 'Principals, with a review', description: 'The principals large, each with a line in their own words, and any colleagues under them; then a way to have existing cover reviewed.' },
-  ['Ask a broker to review your cover', 'Tell us which policies you have, and your broker will arrange a time to go through them with you.', 'broker']
+  { id: 'tenure-people-brokers', name: 'Principals, with a review', description: 'Everyone in one photograph, their names large beneath it with what each of them does; then a way to have existing cover reviewed.' },
+  { layout: 'names' },
+  ['Ask a broker to review your cover', 'Tell us which policies you have, and your broker will arrange a time to go through them with you.', 'broker'],
+  'brokers-at-work'
 );
 
 /**

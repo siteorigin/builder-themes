@@ -376,6 +376,9 @@
 				"default": {
 					"label": "Standard"
 				},
+				"compact": {
+					"label": "Compact, title beside supporting text"
+				},
 				"plaque": {
 					"label": "Deep plaque (sets its own colours)"
 				},

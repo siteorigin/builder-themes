@@ -427,31 +427,30 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'fees', title: 'How we are paid', route: '/fees/', description: 'How {siteName} is paid: by you alone, on a schedule agreed at the outset.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Fees', heading: 'How we are paid', lead: 'By you, and by no one else. Your fee is settled at the outset and shown as an amount in every report.' }, { variant: { layout: 'statement' } }),
+        b.place('intro.page', { eyebrow: '', heading: 'How we are paid', lead: 'By you, and by no one else. Your fee is settled at the outset and shown as an amount in every report.' }, { variant: { layout: 'compact' } }),
         b.place(
           'data.table',
           {
-            eyebrow: 'A worked example',
-            heading: 'What a family with £3 million would pay',
-            lead: 'An example first, then the schedule it comes from. Each rate applies to the part of the portfolio in its band.',
-            caption: 'The fee on a portfolio of £3 million',
+            eyebrow: '',
+            heading: 'The fee on £3 million',
+            lead: 'An example. The rate falls as the portfolio grows, and each rate applies only to the part in its band.',
+            caption: '',
             table: table(
-              [{ label: 'Part of the portfolio' }, { label: 'How it is worked out' }, { label: 'Fee', align: 'end' }],
+              [{ label: 'Part of the portfolio' }, { label: 'Rate, or how it is worked out' }, { label: 'Fee', align: 'end' }],
               [
-                ['The first £1 million', '1% of this part', '£10,000'],
-                ['The next £1 million', '0.75% of this part', '£7,500'],
-                ['The remaining £1 million', '0.5% of this part', '£5,000'],
+                ['The first £1 million', '1%', '£10,000'],
+                ['The next £1 million', '0.75%', '£7,500'],
+                ['The remaining £1 million', '0.5%', '£5,000'],
                 { group: 'In all' },
-                ['The three parts together', 'Added up, before the minimum', '£22,500'],
-                ['Each year', 'The larger of that and our £12,000 minimum: 0.75% of the portfolio overall', '£22,500'],
-                ['The first year', 'Each year’s fee, plus £6,000 for setting up', '£28,500']
+                ['Each year', 'The three parts together: 0.75% of the portfolio overall, and more than our £12,000 minimum', '£22,500'],
+                ['The first year', 'With £6,000 for setting up', '£28,500']
               ]
             ),
             levelColumn: '',
             totals: true,
             note: 'Until the three parts add up to more than the minimum, the fee is the minimum. Above it, each rate applies only to the part of the portfolio in its band, so as the portfolio grows the fee as an amount rises while the overall rate falls.'
           },
-          { variant: { tone: 'sheet', narrow: 'rows' } }
+          { variant: { tone: 'sheet', measure: 'steps' } }
         ),
         b.place('pricing.plans', {
           eyebrow: '',

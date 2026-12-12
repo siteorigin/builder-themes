@@ -641,6 +641,12 @@
 				},
 				"roster": {
 					"label": "Roster only"
+				},
+				"voices": {
+					"label": "In their words"
+				},
+				"names": {
+					"label": "Names, under a group photograph"
 				}
 			}
 		}

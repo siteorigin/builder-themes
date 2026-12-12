@@ -12,6 +12,9 @@
 	 * plaque at a person's scale.
 	 *
 	 * Who is a principal is each person's own switch. With nobody marked, everyone is a principal, as a plain team.
+	 * In their words: each principal a spread of their own, what they say set very large beside a tall portrait that runs
+	 * to the page's edge, the portraits changing sides. One without a line of their own is listed with the colleagues.
+	 * Names: no portraits, the names large in columns, to stand under a photograph of everyone together.
 	 * The roster layout shows everyone as a row, for a short list of colleagues beside a page that is about one person.
 	 */
 	import { has } from '../runtime/util.js';
@@ -43,7 +46,9 @@
 	const list = $derived(Array.isArray(people) ? people : []);
 	const anyPrincipal = $derived(list.some((person) => person?.principal === true));
 	/** The roster layout lists everyone as a row (colleagues under a profile); otherwise the principals come first. */
-	const large = (person) => variant_layout !== 'roster' && (!anyPrincipal || person?.principal === true);
+	const voices = $derived(variant_layout === 'voices');
+	const named = $derived(variant_layout === 'names');
+	const large = (person) => variant_layout !== 'roster' && (named || !anyPrincipal || person?.principal === true) && (!voices || has(person?.motto));
 	const principals = $derived(list.filter(large));
 	const hasLarge = $derived(principals.length > 0);
 	/** Large portraits only when every principal has one: one missing picture never leaves an empty frame in the row. */
@@ -98,20 +103,20 @@
 				role="list"
 				class={[
 					'team__grid',
-					pictured ? 'team__grid--pictured' : 'team__grid--plates',
-					bare && 'team__grid--bare',
-					principals.length === 1 && 'team__grid--one',
-					principals.length === 4 && 'team__grid--four',
+					voices ? 'team__grid--voices' : named ? 'team__grid--names' : pictured ? 'team__grid--pictured' : 'team__grid--plates',
+					!voices && !named && bare && 'team__grid--bare',
+					!voices && !named && principals.length === 1 && 'team__grid--one',
+					!voices && !named && principals.length === 4 && 'team__grid--four',
 					so_o?.grid
 				]}
 			>
 				{#each people ?? [] as person (person.id)}
 					{#if principals.includes(person)}
 						<li class={['team__member', has(person.link) && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
-							{#if has(person.portrait)}
+							{#if named}<!-- The photograph above shows them. -->{:else if has(person.portrait)}
 								<SoImage
 									image={decorative(person.portrait)}
-									sizes={pictured ? (principals.length === 1 ? '(min-width: 768px) 50vw, 90vw' : '(min-width: 1280px) 400px, (min-width: 768px) 46vw, 90vw') : '(min-width: 768px) 120px, 88px'}
+									sizes={voices ? '(min-width: 768px) 42vw, 100vw' : pictured ? (principals.length === 1 ? '(min-width: 768px) 50vw, 90vw' : '(min-width: 1280px) 400px, (min-width: 768px) 46vw, 90vw') : '(min-width: 768px) 120px, 88px'}
 									class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]}
 								/>
 							{:else}
@@ -702,5 +707,131 @@
 		.team__roster:where(:has(> :nth-child(4):last-child)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+	}
+
+	/* In their words: the line each principal lives by, very large; the portrait tall, out to the page's edge. */
+	.team__grid:where(.team__grid--voices) {
+		gap: var(--so-space-2xl);
+		border-block-start: 0;
+	}
+	.team__member:where(.team__grid--voices .team__member) {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			'plate'
+			'more'
+			'head';
+		row-gap: var(--so-space-md);
+		padding-block: 0;
+		border-block-end: 0;
+	}
+	:where(.team__grid--voices .team__member) :global(.team__portrait) {
+		width: calc(100% + 2 * var(--so-container-gutter));
+		max-width: none;
+		margin-inline: calc(-1 * var(--so-container-gutter));
+		aspect-ratio: 1 / 1;
+		border-radius: 0;
+		object-position: 50% 16%;
+	}
+	.team__initials:where(.team__grid--voices .team__initials) {
+		width: 7rem;
+		height: auto;
+		align-self: start;
+		margin-inline: 0;
+		aspect-ratio: 4 / 5;
+	}
+	.team__more:where(.team__grid--voices .team__more) {
+		display: contents;
+	}
+	.team__motto:where(.team__grid--voices .team__motto) {
+		grid-area: more;
+		max-width: none;
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-display-weight);
+		line-height: 1.12;
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	.team__bio:where(.team__grid--voices .team__bio) {
+		margin-block-start: calc(-1 * var(--so-space-xs));
+	}
+	.team__head:where(.team__grid--voices .team__head) {
+		align-self: start;
+	}
+	@media (min-width: 768px) {
+		.team__grid:where(.team__grid--voices) {
+			gap: var(--so-space-3xl);
+		}
+		.team__member:where(.team__grid--voices .team__member) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-rows: 1fr auto auto;
+			grid-template-areas:
+				'plate more'
+				'plate head'
+				'plate bio';
+			column-gap: calc(1.5 * var(--so-grid-gutter));
+			row-gap: var(--so-space-sm);
+		}
+		.team__member:where(.team__grid--voices .team__member:nth-child(even)) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-areas:
+				'more plate'
+				'head plate'
+				'bio plate';
+		}
+		:where(.team__grid--voices .team__member) :global(.team__portrait) {
+			width: calc(100% + var(--so-container-gutter));
+			margin-inline: calc(-1 * var(--so-container-gutter)) 0;
+			aspect-ratio: 5 / 6;
+			height: 100%;
+			max-height: 44rem;
+		}
+		:where(.team__grid--voices .team__member:nth-child(even)) :global(.team__portrait) {
+			margin-inline: 0 calc(-1 * var(--so-container-gutter));
+		}
+		.team__motto:where(.team__grid--voices .team__motto) {
+			align-self: center;
+			font-size: calc(var(--so-text-display-size) * 1.3);
+			line-height: 1.06;
+		}
+		.team__bio:where(.team__grid--voices .team__bio) {
+			grid-area: bio;
+			margin-block-start: 0;
+		}
+	}
+	.team__initials:where(.team__grid--voices .team__initials) {
+		width: 7rem;
+		height: auto;
+		margin-inline: 0;
+	}
+
+	/* Names: large, in the order people stand in the photograph above, with nothing drawn between them. */
+	.team__grid:where(.team__grid--names) {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+		gap: var(--so-space-xl) calc(1.5 * var(--so-grid-gutter));
+		border-block-start: 0;
+	}
+	.team__member:where(.team__grid--names .team__member) {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		padding-block: 0;
+		border-block-end: 0;
+	}
+	.team__more:where(.team__grid--names .team__more) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.team__head:where(.team__grid--names .team__head) {
+		align-self: start;
+	}
+	.team__name:where(.team__grid--names .team__name) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.team__role:where(.team__grid--names .team__role) {
+		font-size: var(--so-text-body-size);
 	}
 </style>

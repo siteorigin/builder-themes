@@ -67,5 +67,46 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"statement-figures": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The first meeting "
+						},
+						{
+							"text": "costs nothing",
+							"strong": true
+						},
+						{
+							"text": ". A written plan is "
+						},
+						{
+							"text": "from $1,800",
+							"strong": true
+						},
+						{
+							"text": ", and everything after it is your choice."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The amounts are examples."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "statement"
+		}
 	}
 }

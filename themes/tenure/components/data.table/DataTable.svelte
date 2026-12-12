@@ -15,6 +15,9 @@
 	 * column is aligned to the end (an amount), its value stands at the end of the title's line, as on a printed bill. Only one of the
 	 * two is shown at a time, so a screen reader meets the table once.
 	 *
+	 * A charge made in parts can be drawn as steps: each part a band across the page, as long as its amount is beside the
+	 * largest, with its rate very large; the totals follow under them.
+	 *
 	 * A comparison of two (a name and two columns) can be drawn as two facing sheets, a pale one and a taller deep one,
 	 * the same point answered on each, the first answer in display type since it is the one that decides. The sheets
 	 * stay side by side on a phone, with each point's name over its pair.
@@ -72,6 +75,16 @@
 	/** The level column's place, counted from one; levels are drawn in the first eight columns. */
 	const levelAt = $derived(has(levelColumn) && steps.length ? columns.findIndex((column) => fold(column?.label) === fold(levelColumn)) + 1 : 0);
 	const words = (cell) => (Array.isArray(cell) ? cell.map((span) => (typeof span?.text === 'string' ? span.text : '')).join('') : typeof cell === 'string' || typeof cell === 'number' ? String(cell) : '');
+	/** The steps: only where the last column holds amounts. */
+	const stepped = $derived(variant_measure === 'steps' && amountColumn !== null && rowList.length > 0);
+	/** An amount's number, whichever of "," and "." its thousands are parted by; 0 for one written in words. */
+	const numberOf = (cell) => {
+		const found = words(cell).match(/\d[\d.,\s]*/)?.[0].replace(/\s/g, '').replace(/[.,]$/, '') ?? '';
+		return Number(found.replace(/[.,](?=\d{3}(\D|$))/g, '').replace(',', '.')) || 0;
+	};
+	/** A part's length beside the longest part; every part is full length when any amount is written in words. */
+	const parts = $derived(stepped ? segments.slice(0, totalsFrom >= 0 ? -1 : undefined).flatMap((run) => run.rows.map(({ row }) => numberOf(row.cells?.[amountColumn.id]))) : []);
+	const shareOf = (row) => (parts.every((amount) => amount > 0) ? numberOf(row.cells?.[amountColumn.id]) / Math.max(...parts) : 1);
 	/** A cell's spans, for the phone's rows: a plain string or number reads as its words. */
 	const spansOf = (cell) => (Array.isArray(cell) ? cell : typeof cell === 'string' || typeof cell === 'number' ? [{ text: String(cell) }] : []);
 	const labelOf = (column) => (typeof column?.label === 'string' ? column.label : words(column?.label));
@@ -153,7 +166,7 @@
 		'so-section',
 		`data-table--tone-${variant_tone}`,
 		`data-table--narrow-${asRows && columns.length && rowList.length ? 'rows' : 'scroll'}`,
-		`data-table--measure-${variant_measure === 'facing' && !facing ? 'full' : variant_measure}`,
+		`data-table--measure-${(variant_measure === 'facing' && !facing) || (variant_measure === 'steps' && !stepped) ? 'full' : variant_measure}`,
 		captionFromHeading && 'data-table--caption-from-heading',
 		totalsFrom >= 0 && 'data-table--totals',
 		levelAt > 0 && levelAt <= 8 && `data-table--level-${levelAt}`,
@@ -175,7 +188,7 @@
 			</div>
 		{/if}
 		<div class="data-table__body">
-			{#if !facing}<div class="data-table__table">
+			{#if !facing && !stepped}<div class="data-table__table">
 				<SoTable
 					table={shown}
 					caption={captionFromHeading ? heading.trim() : caption}
@@ -210,6 +223,28 @@
 							</li>
 						{/each}
 					</ul>
+				</div>
+			{:else if stepped}
+				<div class="data-table__bands">
+					{#if has(caption)}<p class="data-table__rows-caption">{caption}</p>{/if}
+					{#each segments as segment, s (segment.key)}
+						{#if segment.rows.length}
+							{@const sums = totalsFrom >= 0 && s === segments.length - 1}
+							{#if segment.head !== null}<p class={sums ? 'so-visually-hidden' : 'data-table__band-head'}>{segment.head}</p>{/if}
+							<ul class={sums ? 'data-table__sums' : 'data-table__steps'} role="list" aria-label={segment.head ?? undefined}>
+								{#each segment.rows as { row } (row.id)}
+									<li class={sums ? 'data-table__sum' : 'data-table__step'} style:--step-share={sums ? undefined : shareOf(row)}>
+										<p class="data-table__step-title">{@render spans(row.cells?.[columns[0].id])}</p>
+										{#each pairColumns as column (column.id)}
+											{@const cell = row.cells?.[column.id]}
+											{#if words(cell).trim()}<p class={['data-table__step-detail', !sums && words(cell).trim().length < 8 && 'data-table__step-detail--figure']}><span class="so-visually-hidden">{labelOf(column)}: </span>{@render spans(cell)}</p>{/if}
+										{/each}
+										<p class="data-table__step-amount"><span class="so-visually-hidden">{labelOf(amountColumn)}: </span>{@render spans(row.cells?.[amountColumn.id])}</p>
+									</li>
+								{/each}
+							</ul>
+						{/if}
+					{/each}
 				</div>
 			{:else if asRows && columns.length && rowList.length}
 				<div class="data-table__rows">
@@ -790,6 +825,129 @@
 	@media (forced-colors: active) {
 		.data-table__side,
 		.data-table__answer {
+			border: 1px solid;
+		}
+	}
+
+	/* Steps: each part a band from the page's starting edge, as long as its amount is beside the largest, so a charge that
+	   falls is seen to fall. The totals follow on the section's own ground. */
+	.data-table:where(.data-table--measure-steps) {
+		--step-ground: var(--so-color-inverse);
+		--step-ink: var(--so-color-on-inverse);
+		--step-mark: var(--so-color-accent);
+		overflow-x: clip;
+	}
+	.data-table:where(.data-table--measure-steps.data-table--tone-inverse) {
+		--step-ground: var(--so-color-on-inverse);
+		--step-ink: var(--so-color-inverse);
+		--step-mark: var(--so-color-inverse);
+	}
+	.data-table__bands {
+		display: grid;
+		gap: var(--so-space-lg);
+	}
+	.data-table__band-head {
+		color: var(--data-table-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.data-table__steps,
+	.data-table__sums {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.data-table__steps {
+		gap: 1px;
+		margin-inline: calc(50% - 50vw);
+	}
+	.data-table__step {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: baseline;
+		gap: 0 var(--so-space-md);
+		width: calc(100% * var(--step-share, 1));
+		min-width: min(13rem, 100%);
+		padding-block: var(--so-space-md);
+		padding-inline: var(--so-container-gutter) var(--so-space-md);
+		background-color: var(--step-ground);
+		color: var(--step-ink);
+	}
+	.data-table__step-title {
+		grid-column: 1 / -1;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	.data-table__step-detail {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-wrap: pretty;
+	}
+	.data-table__step-detail--figure {
+		color: var(--step-mark);
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		font-weight: var(--so-text-display-weight);
+		line-height: 1.1;
+		letter-spacing: var(--so-text-display-tracking);
+		font-variant-numeric: lining-nums;
+	}
+	.data-table__step-amount {
+		grid-column: 2;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		text-align: end;
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	.data-table__sums {
+		gap: var(--so-space-lg);
+	}
+	.data-table__sum {
+		display: grid;
+		align-content: start;
+		gap: var(--so-space-2xs);
+	}
+	.data-table__step-amount:where(.data-table__sum .data-table__step-amount) {
+		grid-column: auto;
+		grid-row: 1;
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		text-align: start;
+	}
+	.data-table__step-title:where(.data-table__sum .data-table__step-title) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+	}
+	@media (min-width: 768px) {
+		.data-table__bands {
+			gap: var(--so-space-xl);
+		}
+		.data-table__step {
+			padding-block: var(--so-space-lg);
+			padding-inline: max(var(--so-container-gutter), calc(50vw - var(--so-container-content) / 2)) var(--so-space-lg);
+		}
+		.data-table__step-detail--figure {
+			font-size: calc(var(--so-text-display-size) * 1.5);
+			line-height: 1;
+		}
+		.data-table__step-amount {
+			font-size: var(--so-text-h2-size);
+		}
+		.data-table__sums {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		.data-table__step-detail:where(.data-table__sum .data-table__step-detail) {
+			max-width: 34em;
+		}
+	}
+	@media (forced-colors: active) {
+		.data-table__step {
 			border: 1px solid;
 		}
 	}

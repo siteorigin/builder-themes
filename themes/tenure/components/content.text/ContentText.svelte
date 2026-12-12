@@ -3,6 +3,10 @@
 	 * A page of a letter: an ink rule across the measure, the heading under it in the margin (sticky beside the text
 	 * from desktop up, or above it), and the text in one readable column whose first paragraph opens a size larger, as
 	 * a standfirst does.
+	 *
+	 * As a statement, the first paragraph is the section: set at display size across the page, its bold words in the
+	 * marking colour rather than heavier, so the figures or names in it stand out of a sentence that reads aloud. What
+	 * follows it is ordinary text.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
@@ -157,6 +161,49 @@
 			flex: calc(12 - var(--text-split)) 1 0;
 			padding-block-start: var(--so-space-lg);
 			border-block-start: 1px solid currentColor;
+		}
+	}
+
+	/* A statement: the first paragraph at display size, its bold words marked by colour. */
+	.text__inner:where(.text--layout-statement .text__inner) {
+		gap: var(--so-space-md);
+	}
+	.text__intro:where(.text--layout-statement .text__intro) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	.text__heading:where(.text--layout-statement .text__heading) {
+		max-width: none;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	:where(.text--layout-statement .text__content) :global(.text__body > p:where(:first-child)) {
+		max-width: 24em;
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-h2-size) * 1.06);
+		font-weight: var(--so-text-display-weight);
+		line-height: 1.2;
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: pretty;
+	}
+	:where(.text--layout-statement .text__content) :global(.text__body) {
+		max-width: none;
+	}
+	:where(.text--layout-statement .text__content) :global(.text__body > p:where(:not(:first-child))) {
+		max-width: 38em;
+		margin-block-start: var(--so-space-lg);
+	}
+	:where(.text--layout-statement .text__content) :global(.text__body > p:where(:first-child) strong) {
+		color: var(--text-mark);
+		font-weight: inherit;
+	}
+	@media (min-width: 768px) {
+		:where(.text--layout-statement .text__content) :global(.text__body > p:where(:first-child)) {
+			font-size: calc(var(--so-text-display-size) * 0.92);
+			line-height: 1.16;
 		}
 	}
 </style>

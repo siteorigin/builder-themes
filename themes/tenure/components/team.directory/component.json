@@ -325,6 +325,22 @@
 					"label": "Deep"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Portraits and a filter"
+				},
+				"together": {
+					"label": "Everyone in one picture"
+				},
+				"areas": {
+					"label": "By area: what, then who"
+				}
+			}
 		}
 	},
 	"examples": [],

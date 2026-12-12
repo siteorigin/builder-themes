@@ -72,6 +72,21 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Link to details",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
 		"items": {
 			"type": "list",
 			"label": "Items",
@@ -160,6 +175,7 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"actionLabel",
 		"note",
 		"items.name",
 		"items.price",
@@ -180,7 +196,7 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"intro": {
@@ -207,6 +223,14 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Details link",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"category": {
@@ -285,6 +309,9 @@
 				},
 				"columns": {
 					"label": "Two columns"
+				},
+				"summary": {
+					"label": "Summary, heading beside prices"
 				}
 			}
 		}

@@ -228,5 +228,113 @@
 			"lead": "",
 			"people": []
 		}
+	},
+	"together": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"focus": "Retirement income",
+					"areas": "Retirement, Later life",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"focus": "Business owners",
+					"areas": "Business owners, Retirement",
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"focus": "Families and protection",
+					"areas": "Families",
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "together"
+		}
+	},
+	"by-area": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"focus": "Retirement income",
+					"areas": "Retirement planning and everything that follows, Later life",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"focus": "Business owners",
+					"areas": "Business owners, Retirement",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"focus": "Families and protection",
+					"areas": "",
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "areas"
+		}
 	}
 }

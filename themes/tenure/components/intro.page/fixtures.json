@@ -10,6 +10,28 @@
 			"lead": ""
 		}
 	},
+	"compact": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Who pays the fees?",
+			"lead": "The amounts on this page are examples. We confirm the cost in writing before we start.",
+			"showBreadcrumbs": false
+		},
+		"variants": {
+			"layout": "compact"
+		}
+	},
+	"compact-long-words": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Testamentsvollstreckung",
+			"lead": "Nachlassverbindlichkeiten und Erbschaftsteuererklärung"
+		},
+		"variants": {
+			"layout": "compact",
+			"tone": "inverse"
+		}
+	},
 	"linen": {
 		"props": {
 			"eyebrow": "Fees",

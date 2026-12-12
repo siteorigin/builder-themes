@@ -18,8 +18,8 @@
  *                                                           help, questions, if you would rather not act
  *   /documents/                Documents to gather          static page: checklists for planning ahead and after a
  *                                                           death, printable lists
- *   /fees/                     Fixed fees                   static page: will and attorney fees, administration
- *                                                           compared with what is and is not included, questions
+ *   /fees/                     Fixed fees                   static page: who pays, planning and executor fees,
+ *                                                           a worked grant bill, questions
  *   /people/                   People directory             collection `people` (structured), archive layout
  *   /people/<slug>/            Profile (3 entries)          collection `people`, entry layout
  *   /disclosures/              Disclosures                  static page, footer only (layout `tenure-disclosures`)
@@ -105,6 +105,50 @@ function person(o: { name: string; slug: string; date: string; principal?: boole
 /** The two halves of the Fixed fees page. */
 const PLANNING_FEES = { ...pageLink('fees'), anchor: 'planning-fees' };
 const ESTATE_FEES = { ...pageLink('fees'), anchor: 'estate-fees' };
+
+/** Each opening list takes its names and prices from the schedule it links to. */
+const feeSummary = ({ name, price, period }: { name: string; price: string; period: string }) => ({
+  category: '', name, price: period ? `${price} ${period}` : price, description: '', tags: ''
+});
+const feeDetails = (text: string) => ({
+  badge: '', pricePrefix: '', actionLabel: '', actionLink: null,
+  features: [{ type: 'p', spans: [{ text }] }]
+});
+const planningFees = [
+  {
+    name: 'One will', price: '£450', period: '', priceNote: 'Fixed fee for one person',
+    description: 'We listen to your wishes at the first meeting. You sign your will with us at the second.',
+    ...feeDetails('We draft your will, explain it in a letter and keep the signed original safe.')
+  },
+  {
+    name: 'Two wills for a couple', price: '£700', period: '', priceNote: 'Fixed fee for both',
+    description: 'We draft matching wills that reflect each person’s own wishes.',
+    ...feeDetails('You come to two meetings together. We keep both originals safe.')
+  },
+  {
+    name: 'Lasting power of attorney', price: '£400', period: 'each', priceNote: 'Plus the registration fee',
+    description: 'You choose who can make decisions for you if one day you cannot.',
+    ...feeDetails('Each power covers either property and finance or health and welfare. We handle registration for you.')
+  }
+];
+const grantFee = '£2,200';
+const executorFees = [
+  {
+    name: 'Guidance', price: '£220', period: 'an hour', priceNote: 'Only for the time you ask for',
+    description: 'We meet when you need us and answer your questions as you go.',
+    ...feeDetails('You value the estate, prepare any tax account and apply for the grant. You also do all the work that follows, just as you would with the grant alone.')
+  },
+  {
+    name: 'The grant only', price: grantFee, period: '', priceNote: 'Fixed fee. Usually a few months.',
+    description: 'We write to banks, pension providers and others to value the estate. We prepare any tax account and apply for the grant.',
+    ...feeDetails('You collect the money, pay debts, arrange any sale or transfer of the home, prepare final accounts and share out what is left.')
+  },
+  {
+    name: 'Full administration', price: 'From £6,500', period: '', priceNote: 'Fixed fee. Usually six months to a year.',
+    description: 'We do everything covered by the grant service, then collect the money, pay debts, prepare final accounts and distribute what is left.',
+    ...feeDetails('We keep you informed at every stage. You arrange any sale or transfer of the home, or ask us for a separate quote.')
+  }
+];
 
 const consult = (heading: string, lead: string) => ({ eyebrow: '', heading, lead, primaryLabel: ACTION, primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null, contacts: CONTACTS });
 
@@ -420,69 +464,68 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'fees', title: 'Fixed fees', route: '/fees/', description: 'The fixed fees of {siteName} for wills, lasting powers of attorney and estate administration, with what each includes.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Fixed fees, for wills and for estates', lead: 'For a will or a power of attorney, you pay us. For an estate, our fee is paid from the estate, not by the executors themselves. Either way you will know the cost, and what it does not include, in writing before any work starts.' }, { variant: { tone: 'inverse', layout: 'statement' } }),
-        b.place(
-          'pricing.plans',
-          {
-            eyebrow: 'Planning ahead',
-            heading: 'Wills and lasting powers of attorney',
-            lead: 'The amounts on this page are examples.',
-            plans: [
-              { name: 'A will', pricePrefix: '', price: '£450', period: '', priceNote: 'A fixed fee', description: 'A will for one person, drafted, explained and signed with us.', badge: '', features: ['Two meetings: one to listen, one to sign', 'A letter that goes through it with you', 'The original kept safely'], actionLabel: '', actionLink: null },
-              { name: 'Wills for a couple', pricePrefix: '', price: '£700', period: '', priceNote: 'A fixed fee for both', description: 'Matching wills for two people, each with their own wishes.', badge: '', features: ['Two meetings together', 'Both originals kept safely'], actionLabel: '', actionLink: null },
-              { name: 'Lasting power of attorney', pricePrefix: '', price: '£400', period: 'each', priceNote: 'Plus the registration fee', description: 'Choosing who can decide for you, if one day you cannot.', badge: '', features: ['Property and finance, or health and welfare', 'Registration handled for you'], actionLabel: '', actionLink: null }
-            ],
-            noteLabel: 'Not included',
-            note: 'The fee to register a lasting power of attorney, example £90 each, is paid to the office that registers it, not to us.'
-          },
-          { ...muted, anchor: 'planning-fees' }
-        ),
-        b.place('pricing.compare', {
-          eyebrow: 'Estate administration',
-          heading: 'Helping executors: what each level includes',
-          lead: 'The fee for an estate is fixed once we understand it, and confirmed in writing. Guidance is charged by the hour, only for the time you ask for. The amounts are examples.',
-          planOne: { name: 'Guidance', price: '£220', period: 'an hour', actionLabel: '', actionLink: null },
-          planTwo: { name: 'The grant only', price: '£2,200', period: 'fixed', actionLabel: '', actionLink: null },
-          planThree: { name: 'Full administration', price: 'From £6,500', period: 'fixed', actionLabel: '', actionLink: null },
-          planFour: { name: '', price: '', period: '', actionLabel: '', actionLink: null },
-          highlightLabel: '',
-          features: [
-            { feature: 'Meetings to answer your questions', detail: '', one: 'included', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'excluded', fourNote: '' },
-            { feature: 'Valuing the estate', detail: 'Writing to banks, pensions and others', one: 'excluded', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'excluded', fourNote: '' },
-            { feature: 'Applying for the grant', detail: 'With any tax account the estate needs', one: 'excluded', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'excluded', fourNote: '' },
-            { feature: 'Collecting money and paying debts', detail: '', one: 'excluded', oneNote: '', two: 'excluded', twoNote: '', three: 'included', threeNote: '', four: 'excluded', fourNote: '' },
-            { feature: 'Selling or transferring the home', detail: '', one: 'excluded', oneNote: '', two: 'excluded', twoNote: '', three: 'text', threeNote: 'Quoted separately', four: 'excluded', fourNote: '' },
-            { feature: 'Final accounts and distribution', detail: '', one: 'excluded', oneNote: '', two: 'excluded', twoNote: '', three: 'included', threeNote: '', four: 'excluded', fourNote: '' }
-          ],
-          includedLabel: 'Included',
-          excludedLabel: 'Not included',
-          note: 'Our fees at every level are shown before tax, which we add when we invoice the estate.\nPaid to others from the estate, at cost: the probate application fee, copies of the grant, searches, and a surveyor’s valuation of a home if one is needed. Valuing the estate, where a level includes it, is our work gathering values from banks and others. Each charge is listed in your engagement letter.\nHow long it takes: a grant usually takes a few months; a full administration, six months to a year.'
-        }, { variant: { highlight: 'none' }, anchor: 'estate-fees' }),
-        b.place(
-          'data.table',
-          {
-            eyebrow: 'A worked example',
-            heading: 'What an estate might pay for the grant',
-            lead: 'An estate with a home and a few bank accounts, no inheritance tax to pay, and executors who want to finish the rest themselves.',
-            caption: 'The grant only, for this estate',
-            table: table(
-              [{ label: 'Charge' }, { label: 'Paid to' }, { label: 'Amount', align: 'end' }],
-              [
-                ['Our fixed fee, before tax', 'Us', '£2,200'],
-                ['Tax on our fee, at 20%', 'Us, passed on to the tax office', '£440'],
-                ['Probate application fee', 'The court', '£300'],
-                ['Copies of the grant, six at £10 each', 'The court', '£60'],
-                ['A surveyor’s valuation of the home', 'The surveyor, at cost, with any tax they charge', '£350'],
-                { group: 'In all' },
-                ['Paid from the estate', '', '£3,350']
-              ]
-            ),
-            levelColumn: '',
-            totals: true,
-            note: 'The total is every line above, added together and paid from the estate; nothing is paid by the executors themselves. Court fees are paid as they fall due and listed in your engagement letter.'
-          },
-          { variant: { tone: 'muted', narrow: 'rows', measure: 'reading' } }
-        ),
+        b.place('intro.page', {
+          eyebrow: '',
+          heading: 'Who pays the fees?',
+          lead: 'The amounts on this page are examples. Before we start, we put the cost and what it excludes in writing.',
+          showBreadcrumbs: false
+        }, { variant: { layout: 'compact' } }),
+        b.place('pricing.menu', {
+          heading: 'You pay',
+          lead: 'Fixed fees, plus registration for each power of attorney.',
+          actionLabel: 'What the planning fees cover',
+          actionLink: { type: 'anchor', target: PLANNING_FEES.anchor },
+          items: planningFees.map(feeSummary),
+          note: ''
+        }, { variant: { layout: 'summary', tone: 'muted' } }),
+        b.place('pricing.menu', {
+          heading: 'The estate pays',
+          lead: 'Executors pay nothing personally. Fees are before tax.',
+          actionLabel: 'What we do for executors',
+          actionLink: { type: 'anchor', target: ESTATE_FEES.anchor },
+          items: executorFees.map(feeSummary),
+          note: ''
+        }, { variant: { layout: 'summary', tone: 'inverse' } }),
+        b.place('pricing.plans', {
+          eyebrow: '',
+          heading: 'Wills and lasting powers of attorney',
+          lead: 'These examples show the fixed fees you pay us.',
+          plans: planningFees,
+          noteLabel: 'Registration costs extra',
+          note: 'For each lasting power of attorney, you pay the registration fee to the office that registers it. An example fee is £90 per power.'
+        }, { variant: { layout: 'across' }, anchor: PLANNING_FEES.anchor }),
+        b.place('pricing.plans', {
+          eyebrow: '',
+          heading: 'How we help executors',
+          lead: 'We meet to answer your questions at every level. Once we understand the estate, we agree a fixed fee in writing for the grant or full administration. These examples exclude tax, which we add when we invoice the estate.',
+          plans: executorFees,
+          noteLabel: 'What the estate pays to others',
+          note: 'The estate pays at cost for the probate application, copies of the grant, searches and a surveyor’s valuation of the home if needed. We list each charge in your engagement letter.'
+        }, { ...muted, anchor: ESTATE_FEES.anchor }),
+        b.place('data.table', {
+          eyebrow: '',
+          heading: 'A worked example for the grant alone',
+          lead: 'The estate has a home and a few bank accounts. There is no inheritance tax to pay. The executors want us to obtain the grant so they can finish the work themselves.',
+          caption: '',
+          table: table(
+            [{ label: 'Charge' }, { label: 'Amount', align: 'end' }],
+            [
+              { group: 'To our practice' },
+              ['Our fixed fee before tax', grantFee],
+              ['Tax on our fee at 20%, which we pass on to the tax office', '£440'],
+              { group: 'To the court' },
+              ['Probate application fee', '£300'],
+              ['Six copies of the grant at £10 each', '£60'],
+              { group: 'To the surveyor' },
+              ['Valuation of the home at cost, including any tax the surveyor charges', '£350'],
+              { group: 'In all' },
+              ['The estate pays', '£3,350']
+            ]
+          ),
+          levelColumn: '',
+          totals: true,
+          note: 'The estate pays every charge shown here. The executors pay nothing themselves. Court fees are paid as they fall due and listed in your engagement letter.'
+        }, { variant: { narrow: 'rows', measure: 'reading' } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions about fees',

@@ -30,6 +30,7 @@
 import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
 import { investmentTable, table } from '../defaults';
 import { clientDocument } from '../layouts/index';
 import { personId,
@@ -298,11 +299,20 @@ export const PLANNER_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'How {siteName} is paid: by you alone, at fixed fees agreed in writing before any work begins.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'How we are paid', lead: 'By you, and by no one else. Every fee is fixed, and you see it ahead of any work. No product provider pays us anything, so nothing we recommend changes what we earn.' }, opening),
+        // The whole arrangement as one sentence a planner would say across the table; the schedule and a sum come after it.
+        b.place('intro.page', { eyebrow: '', heading: 'How we are paid', lead: 'By you, and by no one else. The amounts on this page are examples.' }, { variant: { layout: 'compact' } }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: '',
+          body: [
+            { type: 'p', spans: [{ text: 'Our first conversation ' }, { text: 'costs nothing', strong: true }, { text: '. A financial plan is ' }, { text: 'from £1,800', strong: true }, { text: ', paid once. Putting it in place is ' }, { text: '£400 for each recommendation', strong: true }, { text: ' you choose to take up. Ongoing advice is ' }, { text: '£1,200 a\u00a0year', strong: true }, { text: ', and you can stop at any time.' }] },
+            { type: 'p', spans: [{ text: 'Every fee is fixed, and you see it ahead of any work. No product provider pays us anything, so nothing we recommend changes what we earn.' }] }
+          ]
+        }, { variant: { layout: 'statement' }, name: 'The fees in a sentence', overrides: { root: { base: { paddingBlockStart: tok('space.md') } } } }),
         b.place('pricing.plans', {
           eyebrow: '',
-          heading: 'What each stage costs',
-          lead: 'The amounts on this page are examples.',
+          heading: 'What each fee covers',
+          lead: '',
           plans: [
             { name: 'First conversation', pricePrefix: '', price: 'No charge', period: '', priceNote: '', description: 'An hour to understand what you need and whether we can help.', badge: '', features: ['At our office or by video', 'No obligation'], actionLabel: '', actionLink: null },
             { name: 'Financial plan', pricePrefix: 'From', price: '£1,800', period: 'once', priceNote: 'Quoted after the first conversation', description: 'Your plan in writing, with the reasoning behind every recommendation.', badge: '', features: ['Two meetings', 'Cash-flow modelling', 'A written report'], actionLabel: '', actionLink: null },
@@ -311,32 +321,15 @@ export const PLANNER_KIT: SiteKit = siteKit(
           ],
           noteLabel: 'Not included in our fees',
           note: 'Platform and fund charges are paid to those providers, not to us. We show them as amounts, not only percentages, in your plan and in every review.'
-        }, { variant: { layout: 'across' } }),
-        b.place(
-          'data.table',
-          {
-            eyebrow: 'A worked example',
-            heading: 'What a couple might pay',
-            lead: 'A couple asks for a plan, takes up two of its recommendations, and stays with us for ongoing advice.',
-            caption: 'One couple’s fees, stage by stage',
-            table: table(
-              [{ label: 'Stage' }, { label: 'When it is paid' }, { label: 'Fee', align: 'end' }],
-              [
-                ['First conversation', 'Before anything is agreed', 'No charge'],
-                ['Financial plan', 'Once, when the plan is delivered', '£1,800'],
-                ['Putting the plan in place', 'Once for each of the two: 2\u00a0×\u00a0£400', '£800'],
-                ['Ongoing advice', 'Each year, while they want it', '£1,200'],
-                { group: 'In all' },
-                ['The first year', 'The plan, putting it in place and a year of advice', '£3,800'],
-                ['Each year after', 'Ongoing advice alone', '£1,200']
-              ]
-            ),
-            levelColumn: '',
-            totals: true,
-            note: 'Platform and fund charges are on top of these, paid to those providers, and shown as amounts before you agree to anything.'
-          },
-          { variant: { tone: 'inverse', narrow: 'rows', measure: 'reading' } }
-        ),
+        }, muted),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'What one couple might pay',
+          body: [
+            { type: 'p', spans: [{ text: 'They ask for a plan, take up two of its recommendations and stay with us: £1,800 + 2\u00a0×\u00a0£400 + £1,200 makes ' }, { text: '£3,800 in the first year', strong: true }, { text: '. Each year after, they pay for advice alone: ' }, { text: '£1,200', strong: true }, { text: '.' }] },
+            { type: 'p', spans: [{ text: 'An example. Platform and fund charges are on top of these, paid to those providers, and shown as amounts before you agree to anything.' }] }
+          ]
+        }, { variant: { tone: 'inverse', layout: 'statement' }, name: 'A worked example' }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions about fees',

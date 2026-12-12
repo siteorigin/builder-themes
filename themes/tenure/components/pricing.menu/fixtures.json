@@ -125,6 +125,69 @@
 			"note": ""
 		}
 	},
+	"summary": {
+		"variants": {
+			"layout": "summary",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "The estate pays",
+			"lead": "Example fees before tax.",
+			"actionLabel": "See how we help executors",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/executors/"
+			},
+			"items": [
+				{
+					"id": "guidance",
+					"name": "Guidance",
+					"price": "£220 an hour",
+					"category": "",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "grant",
+					"name": "The grant only",
+					"price": "£2,200",
+					"category": "",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "administration",
+					"name": "Full administration",
+					"price": "From £6,500",
+					"category": "",
+					"description": "",
+					"tags": ""
+				}
+			],
+			"note": ""
+		}
+	},
+	"summary-long-words": {
+		"variants": {
+			"layout": "summary",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Erbschaftsteuererklärung",
+			"lead": "",
+			"items": [
+				{
+					"id": "single",
+					"name": "Nachlassauseinandersetzung",
+					"price": "Kostenvoranschlag",
+					"category": "Testamentsvollstreckung",
+					"description": "",
+					"tags": ""
+				}
+			],
+			"note": ""
+		}
+	},
 	"linen-columns": {
 		"props": {},
 		"variants": {

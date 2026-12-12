@@ -255,6 +255,9 @@
 				},
 				"stacked": {
 					"label": "Heading above text"
+				},
+				"statement": {
+					"label": "A statement: the first paragraph very large"
 				}
 			}
 		}
