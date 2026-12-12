@@ -7,8 +7,8 @@
  *   the visit details beside the text and the neighbouring programmes.
  * - `charity-story`: a story told by the people in it: who tells it and the programme it is about beside the title, the
  *   picture, the text with its headings in the margin, and the other stories.
- * - `charity-role`: a volunteer role: title band, what the role involves, practical information and an Offer to
- *   volunteer action that goes to the volunteer form.
+ * - `charity-role`: a volunteer role: its hours on a clock with an Offer to volunteer action that goes to the volunteer
+ *   form, what the role involves beside its picture, and practical information.
  *
  * Archive layouts (`{ $archive: true }` loops over the entries the page lists): `charity-programmes-index`,
  * `charity-stories-index` and `charity-roles-index`, each a title band, the entries and a closing action.
@@ -17,7 +17,7 @@ import { item, tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout, PackNode } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { CARD_ROW, OPENING, OPENING_LINK, STEP_ACROSS_ON_PHONE, TAP_TARGET, agendaIntro, linkedTitle, entryNeighbours, TURNING_CARD, backBar, entryBody } from './dated';
+import { CARD_ROW, STEP_ACROSS_ON_PHONE, agendaIntro, linkedTitle, entryNeighbours, TURNING_CARD, backBar, entryBody } from './dated';
 
 
 /** The page width the index sits in, centred. */
@@ -30,8 +30,6 @@ const WIDTH = { maxWidth: tok('container.content'), marginInline: 'auto', width:
 function neighbours(b: ContentBuilder, labels: { newer: string; older: string }): string {
   return entryNeighbours(b, labels);
 }
-
-const NO_LINK = { type: 'none', target: '' } as const;
 
 /** Visit details in a loose column beside the account of the session. Either can stand alone. */
 function programmeVisit(b: ContentBuilder): string {
@@ -59,13 +57,6 @@ function programmeVisit(b: ContentBuilder): string {
     ])
   ]);
 }
-
-/** What a role asks, beside its text. */
-const tasksPanel = (b: ContentBuilder): string =>
-  b.el('doing', 'section', { name: 'What you would do', when: { $entry: 'field.tasks' } as never, styles: { base: { layout: 'stack', gap: tok('space.md'), customCss: 'grid-column: 2; grid-row: 1; min-width: 0' }, phone: { customCss: 'grid-column: 1; grid-row: auto' } } }, [
-    b.text('doing-heading', 'h2', 'What you would do', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
-    b.el('doing-panel', 'div', { name: 'Tasks', styles: { base: { paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), background: tok('color.surface'), color: tok('color.text'), border: tok('border.default'), radius: tok('radius.md') } } }, [b.rich('doing-text', { $entry: 'field.tasks' }, { name: 'Tasks' })])
-  ]);
 
 /**
  * Another collection's entries under an index or an entry: the programmes a role belongs to, the stories behind the
@@ -181,33 +172,31 @@ export const CHARITY_ROLE_LAYOUT = collectionLayout(
   {
     id: 'charity-role',
     name: 'Volunteer role',
-    description: 'A volunteer role page: its title and summary, what the role involves, practical information and an Offer to volunteer action.',
+    description: 'A volunteer role page: its title over a clock with its hours shaded and an Offer to volunteer action, what the role involves beside its picture, and practical information.',
     tags: ['charity', 'volunteer', 'role', 'nonprofit'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => {
     const back = backBar(b, 'All roles', collectionLink('roles'));
-    const intro = b.place(
-      'hero.split',
-      {
-        eyebrow: { $entry: 'categories' },
-        heading: { $entry: 'title' },
-        lead: { $entry: 'excerpt' },
-        primaryLabel: '',
-        primaryLink: NO_LINK,
-        secondaryLabel: '',
-        secondaryLink: NO_LINK,
-        dateLabel: '',
-        dateDay: '',
-        dateTime: '',
-        facts: [],
-        note: '',
-        image: { $entry: 'featuredImage' }
-      },
-      { variant: { layout: 'media-start', size: 'page' } }
+    const intro = b.place('hero.clock', {
+      eyebrow: '',
+      heading: { $entry: 'title' },
+      hours: { $entry: 'field.commitment' },
+      lead: { $entry: 'excerpt' },
+      actionLabel: 'Offer to volunteer',
+      actionLink: { ...pageLink('get-involved'), anchor: 'volunteer-form' }
+    });
+    // What the role is, beside the picture of it being done; what it needs follows in the panel.
+    const doing = b.place(
+      'content.media',
+      { eyebrow: '', heading: 'What you would do', body: { $entry: 'field.tasks' }, points: [], image: { $entry: 'featuredImage' }, actionLabel: '', linkLabel: '' },
+      { variant: { layout: 'media-end' } }
     );
-    const about = entryBody(b, undefined, tasksPanel(b));
+    // The role in its own words, large, straight after its hours.
+    const about = b.el('about', 'section', { name: 'About the role', when: { $entry: 'body' } as never, styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('about-width', 'div', { name: 'Width', styles: { base: { ...WIDTH } } }, [b.rich('body', { $entry: 'body' }, { name: 'Text', styles: { base: { textStyle: tok('text.h3'), maxWidth: '50rem' } } } as never)])
+    ]);
     const practical = b.place(
       'info.panel',
       {
@@ -221,7 +210,7 @@ export const CHARITY_ROLE_LAYOUT = collectionLayout(
       { variant: { tone: 'muted' }, overrides: STEP_ACROSS_ON_PHONE }
     );
     const where = feed(b, 'where', 'The programmes volunteers keep going', 'programmes');
-    return [back, intro, practical, about, neighbours(b, { newer: 'Another role', older: 'Another role' }), where, offer(b)];
+    return [back, intro, about, practical, doing, neighbours(b, { newer: 'Another role', older: 'Another role' }), where];
   }
 );
 
@@ -318,33 +307,22 @@ export const CHARITY_ROLES_INDEX_LAYOUT = collectionLayout(
   {
     id: 'charity-roles-index',
     name: 'Volunteer roles index',
-    description: 'The volunteer roles index: a title band, a section for each role with its time, title, summary, tasks and picture, and an Offer to volunteer action.',
+    description: 'The volunteer roles index: a title band, a clock for each role with the hours it asks for shaded, its title, time and summary, and an Offer to volunteer action.',
     tags: ['charity', 'volunteer', 'role', 'index', 'nonprofit'],
     target: 'archive',
     kind: 'structured'
   },
   (b) => {
     const intro = lead(b, 'Each role says what it involves and how much time it asks. If none fits, tell us what you could offer.');
-    // A role is chosen by what it asks of you, so each has a section of its own: its time and its tasks beside its
-    // picture, read from the entry. A category with one role is a whole page about that role.
-    const wayIn = b.link('role-more', { $item: 'entryLink' } as never, 'See the role', 'plain', { name: 'Way in', styles: { textStyle: tok('text.body'), color: tok('color.brand'), fontWeight: 650, alignSelf: 'start', customCss: TAP_TARGET } });
-    const roleTitle = linkedTitle(b, 'role-title', 0);
-    (b.nodes[roleTitle] as unknown as { styles: { base: Record<string, unknown> } }).styles.base.textStyle = tok('text.h2');
-    const role = b.el('role', 'article', { name: 'Role', styles: { base: { background: tok('color.surface'), radius: tok('radius.lg'), border: tok('border.default'), overflow: 'hidden', customCss: 'display: flex; align-items: stretch' }, phone: { customCss: 'flex-direction: column' } } }, [
-      b.el('role-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.md'), justify: 'center', paddingBlock: tok('space.2xl'), paddingInline: tok('space.2xl'), customCss: 'flex: 1 1 0; min-width: 0' }, tablet: { paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') }, phone: { paddingBlock: tok('space.lg'), paddingInline: tok('space.md') } } }, [
-        b.text('role-time', 'p', { $item: 'field.commitment' }, { name: 'Time asked', when: { $item: 'field.commitment' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-        roleTitle,
-        b.text('role-summary', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
-        b.rich('role-tasks', { $item: 'field.tasks' } as never, { name: 'What the role involves', when: { $item: 'field.tasks' } } as never),
-        wayIn
-      ]),
-      b.image('role-picture', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { objectFit: 'cover', customCss: 'flex: 0 0 50%; width: 50%; min-height: 30rem; height: auto' }, phone: { aspectRatio: '3/2', customCss: 'flex: none; order: -1; width: 100%; min-height: 0; height: auto' } } })
-    ]);
+    // A role is chosen by the hours it asks for, so each is its own clock: a morning beside an evening is seen at once.
+    const role = b.place(
+      'hero.clock',
+      { eyebrow: '', heading: { $item: 'title' }, headingLevel: 'h2', hours: { $item: 'field.commitment' }, lead: { $item: 'excerpt' }, actionLabel: 'See the role', actionLink: { $item: 'entryLink' } },
+      { id: 'role', variant: { tone: 'page' } }
+    );
     const loop = 'role-loop';
     b.nodes[loop] = { id: loop, kind: 'repeat', name: 'Roles on this page', list: { $archive: true }, children: [role] } as unknown as PackNode & never;
-    const list = b.el('roles', 'section', { name: 'Roles', collapseEmpty: true, styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el('roles-width', 'div', { name: 'Width', collapseEmpty: true, styles: { base: { ...WIDTH, layout: 'stack', gap: tok('space.xl') }, phone: { gap: tok('space.lg') } } }, [loop])
-    ]);
+    const list = b.el('roles', 'div', { name: 'Roles', collapseEmpty: true, styles: { base: { layout: 'stack', gap: '0' } } }, [loop]);
     return [intro, list, offer(b)];
   }
 );

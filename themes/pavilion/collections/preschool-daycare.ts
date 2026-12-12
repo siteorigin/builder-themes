@@ -5,17 +5,14 @@
  *   and the group's own text, then the practical-information panel read from the entry's `practical` list and an
  *   Arrange a visit action, then the neighbouring groups (younger, then older) as ruled cards. Every part reads the entry (`{ $entry: field }`),
  *   so an entry with no picture, no highlights or no practical rows still makes a clear page.
- * - `preschool-age-groups` (archive): the index at /age-groups/, one ruled card for each group (range, name, one
- *   sentence, a link), then a plain note on who sets the ranges and the visit action.
+ * - `preschool-age-groups` (archive): the index at /age-groups/, each group under an acorn, a sapling or an oak,
+ *   in its own order, with its room's picture, range, name, sentence and link, then a note and the visit action.
  */
-import { item, tok } from '@catalogue/dsl';
+import { tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
-import type { CollectionLayout, PackNode } from '@catalogue/content';
-import { agendaIntro, backBar, entryBody, entryListPanel, entryNeighbours } from './dated';
+import type { CollectionLayout } from '@catalogue/content';
+import { backBar, entryBody, entryListPanel, entryNeighbours } from './dated';
 
-
-/** The page width the index sits in, centred (as the Builder's own starter archive does). */
-const WIDTH = { maxWidth: tok('container.content'), marginInline: 'auto', width: 'fill' } as const;
 
 const NO_LINK = { type: 'none', target: '' } as const;
 
@@ -97,55 +94,25 @@ export const PRESCHOOL_AGE_GROUPS_LAYOUT = collectionLayout(
   {
     id: 'preschool-age-groups',
     name: 'Age groups index',
-    description: 'The age groups index: one ruled card for each group with its range, name, a sentence and a link, then a note and an Arrange a visit action.',
+    description: 'The age groups index: the groups in order under an acorn, a sapling and an oak on one line of ground, each with its picture, range, name, a sentence and a link, then a note and an Arrange a visit action.',
     tags: ['preschool', 'daycare', 'age group', 'nursery', 'index'],
     target: 'archive',
     kind: 'structured'
   },
   (b) => {
-    const muted = { color: tok('color.muted') };
-    const picture = b.image('picture', { $item: 'featuredImage' } as never, {
-      name: 'Picture',
-      when: { $item: 'featuredImage' },
-      styles: { base: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.sm') } }
-    });
-    const range = b.text('range', 'p', item('field.ageRange'), {
-      name: 'Age range',
-      when: { $item: 'field.ageRange' },
-      styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }
-    });
-    const title = b.text('title', 'h2', item('title'), {
-      name: 'Name',
-      styles: { base: { textStyle: tok('text.h3') } }
-    });
-    const summary = b.text('summary', 'p', item('excerpt'), { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: muted } });
-    // The whole card is the group's link (as the programme cards are), so this is its cue, not a second link.
-    const more = b.text('more', 'p', item('field.routeLabel'), {
-      name: 'Group cue',
-      when: { $item: 'field.routeLabel' },
-      styles: { base: { textStyle: tok('text.small'), color: tok('color.brand'), fontWeight: 650, marginBlockStart: 'auto', paddingBlockStart: tok('space.sm') } }
-    });
-    const words = b.el('words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), flexGrow: 1 } } }, [range, title, summary, more]);
-    const card = b.el(
-      'card',
-      'article',
-      {
-        name: 'Age group',
-        link: item('entryLink') as never,
-        styles: { base: { layout: 'stack', gap: tok('space.sm'), background: tok('color.surface'), border: tok('border.default'), radius: tok('radius.md'), overflow: 'hidden', height: '100%' } }
-      },
-      [picture, words]
+    // The groups in their order, each under its stage of the tree, read from the collection: the last is always the oak.
+    const groups = b.place(
+      'routes.growing',
+      { eyebrow: '', heading: '', headingLevel: 'h2', lead: 'Children move up when they are ready, with visits to the next room first.' },
+      { id: 'groups' }
     );
-    const loop = 'groups-loop';
-    b.nodes[loop] = { id: loop, kind: 'repeat', name: 'Age groups on this page', list: { $archive: true }, children: [card] } as unknown as PackNode & never;
-    const row = b.el(
-      'row',
-      'div',
-      { name: 'Age groups', styles: { base: { layout: 'grid', columns: 3, gap: tok('space.xl'), ...WIDTH }, tablet: { columns: 2 }, phone: { columns: 1 } } },
-      [loop]
-    );
-    // The index's own heading stands on the opening ground; the cards start the page's.
-    const section = b.el('entries', 'section', { name: 'Entries', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [row]);
+    (b.nodes[groups] as unknown as { listSources: unknown }).listSources = {
+      items: {
+        query: { collectionId: 'age-groups', sort: [{ field: 'field.order', direction: 'asc' }], limit: 6 },
+        fields: { label: 'field.ageRange', title: 'title', description: 'excerpt', image: 'featuredImage', linkLabel: 'field.routeLabel', link: 'entryLink' },
+        empty: 'The groups are being arranged. Phone or email us to ask about a place.'
+      }
+    };
     const note = b.place(
       'cta.banner',
       {
@@ -157,7 +124,7 @@ export const PRESCHOOL_AGE_GROUPS_LAYOUT = collectionLayout(
       },
       { variant: { layout: 'band' } }
     );
-    return [agendaIntro(b, 'Three groups, three rooms. Children move up when they are ready, with visits to the next room first.'), section, note];
+    return [groups, note];
   }
 );
 

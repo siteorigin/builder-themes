@@ -175,13 +175,9 @@
 
 	/* The button takes the opening's own colours, which a look changes with its ground. */
 	:where(.prints__aside) :global(.prints__action) {
-		background: var(--so-color-board-action, var(--so-color-brand));
-		color: var(--so-color-on-board-action, var(--so-color-on-brand));
-	}
-	@media (hover: hover) {
-		:where(.prints__aside) :global(.prints__action:where(:hover)) {
-			background: var(--so-color-board-action-hover, var(--so-color-brand-strong));
-		}
+		--so-btn-bg: var(--so-color-board-action, var(--so-color-brand));
+		--so-btn-fg: var(--so-color-on-board-action, var(--so-color-on-brand));
+		--so-btn-bg-hover: var(--so-color-board-action-hover, var(--so-color-brand-strong));
 	}
 	:where(.prints__aside) :global(.prints__action:where(:focus-visible)) {
 		outline-color: var(--so-color-on-opening, var(--so-color-text));

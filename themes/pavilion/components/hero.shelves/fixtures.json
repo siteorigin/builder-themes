@@ -1,0 +1,364 @@
+{
+	"three-shelves": {
+		"props": {
+			"eyebrow": "Donate",
+			"heading": "Help pay for what the programmes use",
+			"lead": "Volunteers give their time. Your money buys the things they run out of.",
+			"actionLabel": "Ask about giving",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"shelves": [
+				{
+					"id": "item-1",
+					"title": "In the garden",
+					"description": "Seeds, compost and tools",
+					"drawing": "garden"
+				},
+				{
+					"id": "item-2",
+					"title": "At the table",
+					"description": "Ingredients and kitchen supplies",
+					"drawing": "kitchen"
+				},
+				{
+					"id": "item-3",
+					"title": "In the workshop",
+					"description": "Tools and spare parts",
+					"drawing": "workshop"
+				}
+			]
+		}
+	},
+	"one-shelf": {
+		"props": {
+			"eyebrow": "Donate",
+			"heading": "Help pay for what the programmes use",
+			"lead": "Volunteers give their time. Your money buys the things they run out of.",
+			"actionLabel": "Ask about giving",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"shelves": [
+				{
+					"id": "item-2",
+					"title": "At the table",
+					"description": "Ingredients and kitchen supplies",
+					"drawing": "kitchen"
+				}
+			]
+		}
+	},
+	"two-shelves": {
+		"props": {
+			"eyebrow": "Donate",
+			"heading": "Help pay for what the programmes use",
+			"lead": "Volunteers give their time. Your money buys the things they run out of.",
+			"actionLabel": "Ask about giving",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"shelves": [
+				{
+					"id": "item-1",
+					"title": "In the garden",
+					"description": "Seeds, compost and tools",
+					"drawing": "garden"
+				},
+				{
+					"id": "item-2",
+					"title": "At the table",
+					"description": "Ingredients and kitchen supplies",
+					"drawing": "kitchen"
+				}
+			]
+		}
+	},
+	"six-shelves": {
+		"props": {
+			"eyebrow": "Donate",
+			"heading": "Help the neighbourhood programmes replace everything they use",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"actionLabel": "Ask about giving",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"shelves": [
+				{
+					"id": "item-1",
+					"title": "In the garden",
+					"description": "Seeds, compost and tools",
+					"drawing": "garden"
+				},
+				{
+					"id": "item-2",
+					"title": "At the table",
+					"description": "Ingredients and kitchen supplies",
+					"drawing": "kitchen"
+				},
+				{
+					"id": "item-3",
+					"title": "In the workshop",
+					"description": "Tools and spare parts",
+					"drawing": "workshop"
+				},
+				{
+					"id": "item-4",
+					"title": "In the reading corner",
+					"description": "Picture books, dictionaries, and large-print novels for people who find ordinary type hard to read",
+					"drawing": "books"
+				},
+				{
+					"id": "item-5",
+					"title": "On the rail",
+					"description": "Coats and jumpers",
+					"drawing": "clothes"
+				},
+				{
+					"id": "item-6",
+					"title": "Neighbourhood decorating",
+					"description": "Paint and brushes",
+					"drawing": "paint"
+				}
+			]
+		}
+	},
+	"shelves-only": {
+		"props": {
+			"heading": "",
+			"shelves": [
+				{
+					"id": "item-1",
+					"title": "In the garden",
+					"description": "Seeds, compost and tools",
+					"drawing": "garden"
+				},
+				{
+					"id": "item-2",
+					"title": "At the table",
+					"description": "Ingredients and kitchen supplies",
+					"drawing": "kitchen"
+				},
+				{
+					"id": "item-3",
+					"title": "In the workshop",
+					"description": "Tools and spare parts",
+					"drawing": "workshop"
+				}
+			]
+		}
+	},
+	"split-heading-narrow": {
+		"props": {
+			"eyebrow": "Donate",
+			"heading": "Help the neighbourhood programmes replace everything they use",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"actionLabel": "Ask about giving",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"shelves": [
+				{
+					"id": "item-1",
+					"title": "In the garden",
+					"description": "Seeds, compost and tools",
+					"drawing": "garden"
+				},
+				{
+					"id": "item-2",
+					"title": "At the table",
+					"description": "Ingredients and kitchen supplies",
+					"drawing": "kitchen"
+				},
+				{
+					"id": "item-3",
+					"title": "In the workshop",
+					"description": "Tools and spare parts",
+					"drawing": "workshop"
+				},
+				{
+					"id": "item-4",
+					"title": "In the reading corner",
+					"description": "Picture books, dictionaries, and large-print novels for people who find ordinary type hard to read",
+					"drawing": "books"
+				},
+				{
+					"id": "item-5",
+					"title": "On the rail",
+					"description": "Coats and jumpers",
+					"drawing": "clothes"
+				},
+				{
+					"id": "item-6",
+					"title": "Neighbourhood decorating",
+					"description": "Paint and brushes",
+					"drawing": "paint"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"eyebrow": "Donate",
+			"heading": "Help the neighbourhood programmes replace everything they use",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"actionLabel": "Ask about giving",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"shelves": [
+				{
+					"id": "item-1",
+					"title": "In the garden",
+					"description": "Seeds, compost and tools",
+					"drawing": "garden"
+				},
+				{
+					"id": "item-2",
+					"title": "At the table",
+					"description": "Ingredients and kitchen supplies",
+					"drawing": "kitchen"
+				},
+				{
+					"id": "item-3",
+					"title": "In the workshop",
+					"description": "Tools and spare parts",
+					"drawing": "workshop"
+				},
+				{
+					"id": "item-4",
+					"title": "In the reading corner",
+					"description": "Picture books, dictionaries, and large-print novels for people who find ordinary type hard to read",
+					"drawing": "books"
+				},
+				{
+					"id": "item-5",
+					"title": "On the rail",
+					"description": "Coats and jumpers",
+					"drawing": "clothes"
+				},
+				{
+					"id": "item-6",
+					"title": "Neighbourhood decorating",
+					"description": "Paint and brushes",
+					"drawing": "paint"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 7
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "Donate",
+			"heading": "Help pay for what the programmes use",
+			"lead": "Volunteers give their time. Your money buys the things they run out of.",
+			"actionLabel": "Ask about giving",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"shelves": [
+				{
+					"id": "item-1",
+					"title": "In the garden",
+					"description": "Seeds, compost and tools",
+					"drawing": "garden"
+				},
+				{
+					"id": "item-2",
+					"title": "At the table",
+					"description": "Ingredients and kitchen supplies",
+					"drawing": "kitchen"
+				},
+				{
+					"id": "item-3",
+					"title": "In the workshop",
+					"description": "Tools and spare parts",
+					"drawing": "workshop"
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "120px",
+					"minHeight": "1200px"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px",
+					"rowGap": "72px"
+				}
+			},
+			"intro": {
+				"base": {
+					"rowGap": "48px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "220px"
+				}
+			},
+			"action": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "48px"
+				}
+			},
+			"cupboard": {
+				"base": {
+					"radius": "40px",
+					"paddingBlock": "64px",
+					"paddingInline": "64px"
+				}
+			},
+			"shelf": {
+				"base": {
+					"paddingBlock": "32px"
+				}
+			},
+			"edge": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "48px"
+				}
+			},
+			"title": {
+				"base": {
+					"maxWidth": "90px"
+				}
+			},
+			"description": {
+				"base": {
+					"maxWidth": "110px"
+				}
+			}
+		}
+	}
+}

@@ -6,6 +6,8 @@
 	"hero.bands",
 	"hero.activities",
 	"hero.footprints",
+	"hero.shelves",
+	"hero.clock",
 	"hero.mobile",
 	"hero.handover",
 	"hero.marked",
@@ -76,5 +78,6 @@
 	"shop.purchase",
 	"routes.audience",
 	"routes.doors",
+	"routes.growing",
 	"info.panel"
 ]

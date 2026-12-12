@@ -18,7 +18,7 @@
  *                                                         contact.form (volunteer enquiry), cta.banner
  *   /get-involved/roles/       Volunteer roles (archive)  collection `roles`, layout charity-roles-index
  *   /get-involved/roles/<slug>/ Volunteer role            layout charity-role (2 seeded)
- *   /donate/                   Donate                     hero.split (wide: the supplies over their uses), content.text,
+ *   /donate/                   Donate                     hero.shelves (the supplies, by programme), content.media,
  *                                                         info.panel, faq.list, cta.banner
  *   /contact/                  Contact                    contact.form (a joined board with the contacts), info.panel
  *
@@ -351,7 +351,7 @@ const ROLES: KitCollection = {
       terms: { categories: ['outdoors'] },
       publishedAt: demoDate(-30),
       draft: false,
-      excerpt: 'Welcome people to Saturday garden days, hand out tools and keep the break table going. About one Saturday morning a month.',
+      excerpt: 'Welcome people to Saturday garden days, hand out tools and keep the break table going.',
       featuredImage: sampleRef('charity-hands'),
       body: 'A host is the first person someone meets at a garden day. You do not need to know about gardening. You do need to be happy to say hello, explain how the day works and point people to a job.',
       values: {
@@ -372,7 +372,7 @@ const ROLES: KitCollection = {
       terms: { categories: ['workshop'] },
       publishedAt: demoDate(-31),
       draft: false,
-      excerpt: 'Mend small household items beside the people who bring them, and show them how. About one Thursday evening a month.',
+      excerpt: 'Mend small household items beside the people who bring them, and show them how.',
       featuredImage: sampleRef('charity-bench'),
       body: 'Fixers look at what people bring, say honestly whether it can be mended and then mend it or guide the owner through doing it. You can be good at one kind of repair. You do not need to cover everything.',
       values: {
@@ -674,37 +674,30 @@ export const CHARITY_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'donate', title: 'Donate', route: '/donate/', description: 'How to give to {siteName}, and what donations pay for.' }, (b) => [
-        b.place(
-          'hero.split',
-          {
-            eyebrow: 'Donate',
-            heading: 'Help pay for what the programmes use',
-            lead: 'Volunteers give their time. Your money buys the things they run out of.',
-            primaryLabel: 'Ask about giving',
-            primaryLink: pageLink('contact'),
-            secondaryLabel: '',
-            secondaryLink: NO_LINK,
-            dateLabel: '',
-            dateDay: '',
-            dateTime: '',
-            facts: [
-            { label: 'In the garden', value: 'Seeds, compost and tools' },
-            { label: 'At the table', value: 'Ingredients and kitchen supplies' },
-            { label: 'In the workshop', value: 'Tools and spare parts' }
-            ],
-            note: '',
-            image: sampleImage('charity-supplies')
-          },
-          { variant: { layout: 'wide', size: 'page' } }
-        ),
-        b.place('content.text', {
-          eyebrow: 'What donations pay for',
+        b.place('hero.shelves', {
+          eyebrow: '',
+          heading: 'Help pay for what the programmes use',
+          lead: 'Volunteers give their time. Your money buys the things they run out of.',
+          actionLabel: 'Ask about giving',
+          actionLink: pageLink('contact'),
+          shelves: [
+            { title: 'In the garden', description: 'Seeds, compost and tools', drawing: 'garden' },
+            { title: 'At the table', description: 'Ingredients and kitchen supplies', drawing: 'kitchen' },
+            { title: 'In the workshop', description: 'Tools and spare parts', drawing: 'workshop' }
+          ]
+        }),
+        b.place('content.media', {
+          eyebrow: '',
           heading: 'It keeps the hall open and busy',
           body: [
             'Giving does not buy a result for any one person. It keeps the three programmes running at the hall: the garden days, the shared table and the repair workshop.',
             'It also pays to hire the hall itself, which is the cost we cannot do without.'
-          ]
-        }),
+          ],
+          points: [],
+          image: sampleImage('charity-supplies'),
+          actionLabel: '',
+          linkLabel: ''
+        }, { variant: { layout: 'media-end' } }),
         b.place(
           'info.panel',
           {

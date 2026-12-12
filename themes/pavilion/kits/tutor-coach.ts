@@ -12,7 +12,7 @@
  *   /approach/                Approach        content.steps (opening), content.text, features.alternating, cta.banner
  *   /about/                   About           hero.split (portrait at the page edge), content.text, info.panel, content.text,
  *                                             cta.banner
- *   /faqs/                    FAQs            faq.list (opening), cta.banner
+ *   /faqs/                    FAQs            faq.list (opening, with the question pencil)
  *   /contact/                 Contact         contact.form (opening, with the contacts; not connected)
  *
  * Collections: `programmes` (4, entry and index pages), `instructors` (1, data only: the tutor's profile), `faqs` (6,
@@ -295,12 +295,16 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Answers to common questions about lessons, formats and fees.' }, (b) => [
-        b.place('faq.list', { eyebrow: 'FAQs', heading: 'Questions and answers', headingLevel: 'h1', lead: 'About lessons, formats, fees and what to send. Anything missing? Ask.', items: faqItems() }, { variant: { tone: 'opening' } }),
-        b.place(
-          'cta.banner',
-          { eyebrow: 'Still wondering?', heading: 'Ask us directly', lead: 'If your question is not here, send it with your enquiry.', primaryLabel: 'Ask about lessons', primaryLink: pageLink('contact') },
-          { variant: { layout: 'default', tone: 'inverse' } }
-        )
+        b.place('faq.list', {
+          eyebrow: '',
+          heading: 'Questions and answers',
+          headingLevel: 'h1',
+          lead: 'About lessons, formats, fees and what to send. Anything missing? Ask.',
+          items: faqItems(),
+          openFirst: true,
+          actionLabel: 'Ask about lessons',
+          actionLink: pageLink('contact')
+        }, { variant: { tone: 'opening', drawing: 'pencil' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask about lessons with {siteName}.' }, (b) => [
         b.place(
