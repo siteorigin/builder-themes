@@ -335,6 +335,10 @@
 		/* Where the surround is narrow or gone the words keep a margin of their own. */
 		padding: 0 max(0px, calc(var(--so-space-lg) - var(--so-space-mat, 100vw))) max(0px, calc(var(--so-space-lg) - var(--so-space-mat, 100vw)));
 	}
+	/* With no picture above them they keep the same margin from the top. */
+	:where(.posts__card--lead:not(:has(.posts__media))) .posts__body {
+		padding-block-start: max(0px, calc(var(--so-space-lg) - var(--so-space-mat, 100vw)));
+	}
 
 	.posts__category {
 		font-family: var(--so-text-eyebrow-family);

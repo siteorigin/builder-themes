@@ -156,6 +156,10 @@
 		/* Where the surround is narrow or gone the words keep a margin of their own. */
 		padding: 0 max(0px, calc(var(--so-space-lg) - var(--so-space-mat, 100vw))) max(0px, calc(var(--so-space-lg) - var(--so-space-mat, 100vw)));
 	}
+	/* With no picture above them they keep the same margin from the top. */
+	:where(.featured-post__card) .featured-post__body:where(:first-child) {
+		padding-block-start: max(0px, calc(var(--so-space-lg) - var(--so-space-mat, 100vw)));
+	}
 	.featured-post__category {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
