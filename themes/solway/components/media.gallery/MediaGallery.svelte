@@ -133,7 +133,14 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform);
+	}	.gallery__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
 	}
+
 	.gallery__lead {
 		max-width: 34em;
 		color: var(--sx-quiet);

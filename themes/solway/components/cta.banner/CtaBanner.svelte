@@ -104,7 +104,7 @@
 								{#if shownFacts.includes(fact)}
 									<li class={['cta__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
 										{#if has(fact.icon)}<SoIcon name={fact.icon} class={['cta__fact-icon', so_o?.factIcon]} />{/if}
-										<span data-so-text={so_text?.('facts.label', fact.id)}>{fact.label}</span>
+										<span data-so-text={so_text?.('facts.label', fact.id)}>{@render address(fact.label)}</span>
 									</li>
 								{/if}
 							{/each}

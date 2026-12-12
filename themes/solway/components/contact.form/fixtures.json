@@ -552,5 +552,32 @@
 				}
 			}
 		}
+	},
+	"layout-card-opening": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "card",
+			"tone": "opening"
+		}
+	},
+	"layout-centered-opening": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "opening"
+		}
+	},
+	"layout-card-default": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "card",
+			"tone": "default"
+		}
 	}
 }

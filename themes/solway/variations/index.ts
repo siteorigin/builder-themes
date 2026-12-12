@@ -1,16 +1,17 @@
 /**
- * Solway's style variations: other values for its tokens, the same structure as six different sites, chosen in Site
+ * Solway's style variations: other values for its tokens, the same structure as seven different sites, chosen in Site
  * styles. Each sets the opening ground and what sits on it, the headings' face or weight, the corners, and the visit
  * card's paper, inset, edge and lift, as well as the page's colours.
  *
  * - Sage Practice is the theme's own look (its tokens in tokens.ts), listed so a project on another look can go back.
- * - Clear Clinic: white and icy blue, Source Serif headings, 8px corners, a finely edged card, for clinical practices.
+ * - Clear Clinic: white and clear aqua, Source Serif headings, 8px corners, a finely edged card, for clinical practices.
  * - Warm Studio: a burnt sienna opening over warm sand, light Lora, 24px corners, for studios and salons.
  * - Morning Light: a full marigold opening, firm Source Serif, pine actions, for physiotherapy and movement.
  * - First Light: a lilac opening, large light Lora, 28px corners, plum actions, for yoga and quiet studios.
- * - Charcoal Room: a charcoal opening, heavy Source Sans, square corners, coral actions, for trainers.
+ * - Track Day: a flamingo opening with wine-dark type, heavy Source Sans, slanted pictures, for trainers and coaches.
+ * - Charcoal Room: a charcoal opening, heavy Source Sans, square corners, coral actions, for strength rooms and workshops.
  *
- * Each site kit ships in a look of its own.
+ * Each site kit ships in a look of its own; Charcoal Room is a spare.
  *
  * Applying a variation sets its tokens over the site's current values, so each is completed below with Solway's own
  * value for every token any of them sets (a variation never keeps what another left behind). Focus, error, on-brand
@@ -43,7 +44,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'clear-clinic',
     name: 'Clear Clinic',
-    description: 'Light: white pages opening on icy blue, crisp 8px corners, a finely edged visit card that barely lifts, petrol actions and firm Source Serif headings; suits physiotherapy and dental practices.',
+    description: 'Light: white pages opening on clear aqua, crisp 8px corners, a finely edged visit card that barely lifts, petrol actions and firm Source Serif headings; suits physiotherapy and dental practices.',
     tags: ['clinical', 'cool', 'blue', 'clean', 'physiotherapy', 'dental'],
     tokens: {
       'color.background': '#ffffff',
@@ -57,10 +58,10 @@ const VARIATIONS: StyleVariation[] = [
       'color.on-inverse': '#eef6f9',
       'color.accent': '#b5d9e6',
       'color.border': '#cbdde4',
-      'color.opening': '#b3d8e8',
-      'color.on-opening': '#0f3442',
-      'color.on-opening-muted': '#274855',
-      'color.opening-label': '#14546c',
+      'color.opening': '#86d0de',
+      'color.on-opening': '#08303f',
+      'color.on-opening-muted': '#123f4e',
+      'color.opening-label': '#0b4355',
       'font.display': SOURCE_SERIF.stack,
       'text.display': text('text.display', { weight: 560, tracking: '-0.02em', lineHeight: '1.08' }),
       'text.h1': text('text.h1', { weight: 560, tracking: '-0.018em', lineHeight: '1.1' }),
@@ -181,6 +182,44 @@ const VARIATIONS: StyleVariation[] = [
     }
   }),
   styleVariation({
+    id: 'track-day',
+    name: 'Track Day',
+    description: 'Saturated: pages open on flamingo pink with wine-dark type, heavy Source Sans headlines and pictures cut on a slant, then settle on clean white with raspberry actions; suits personal trainers, run coaches and sports clubs.',
+    tags: ['pink', 'raspberry', 'energetic', 'athletic', 'running', 'fitness', 'coaching'],
+    tokens: {
+      'color.background': '#ffffff',
+      'color.surface': '#ffffff',
+      'color.surface-alt': '#fdecee',
+      'color.text': '#2c1226',
+      'color.muted': '#654a5c',
+      'color.brand': '#a81f4b',
+      'color.brand-strong': '#831538',
+      'color.inverse': '#2c1226',
+      'color.on-inverse': '#fff1f2',
+      'color.accent': '#ff9fab',
+      'color.border': '#ecd0d6',
+      'color.opening': '#ff8593',
+      'color.on-opening': '#2c0f24',
+      'color.on-opening-muted': '#451a35',
+      'color.opening-label': '#4b0f31',
+      'font.display': SOURCE_SANS.stack,
+      'text.display': text('text.display', { weight: 840, tracking: '-0.035em', lineHeight: '0.98', size: 'clamp(2.6rem, 1.4rem + 4.6vw, 5rem)' }),
+      'text.h1': text('text.h1', { weight: 840, tracking: '-0.03em', lineHeight: '1.02' }),
+      'text.h2': text('text.h2', { weight: 800, tracking: '-0.026em', lineHeight: '1.06' }),
+      'text.h3': text('text.h3', { weight: 740, tracking: '-0.012em' }),
+      'text.stat': text('text.stat', { weight: 840 }),
+      'radius.sm': '4px',
+      'radius.md': '6px',
+      'radius.lg': '6px',
+      'radius.button': '6px',
+      'space.picture-slant': 'clamp(3rem, 8vw, 8rem)',
+      'space.card-inset': 'clamp(1.25rem, 0.8rem + 1.4vw, 1.75rem)',
+      'border.card': '1px solid rgb(44 15 36 / 0.12)',
+      'shadow.card': '0 1px 2px rgb(44 15 36 / 0.08), 0 14px 28px -16px rgb(44 15 36 / 0.32)',
+      ...shadows('44 18 38')
+    }
+  }),
+  styleVariation({
     id: 'charcoal-room',
     name: 'Charcoal Room',
     description: 'Dark: pages open on charcoal with heavy Source Sans headlines and coral labels over a square-cornered visit card, then settle on pale stone with burnt coral actions; suits personal trainers and strength coaches.',
@@ -193,7 +232,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.muted': '#565a5c',
       'color.brand': '#a83c20',
       'color.brand-strong': '#842c15',
-      'color.inverse': '#232628',
+      'color.inverse': '#151719',
       'color.on-inverse': '#f6f2ed',
       'color.accent': '#ff9e7d',
       'color.border': '#d4cfc7',

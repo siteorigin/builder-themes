@@ -6,8 +6,8 @@
 	 * the same card, so a page opens and closes on the same object.
 	 *
 	 * The layout says how the three meet from desktop up. Picture last: the picture hangs from the header beside the
-	 * words and the card crosses onto its foot. Picture first: the mirror of it. Upright card: the words
-	 * on the page's own ground, the picture framed by the opening colour, the card on end over its side. Panorama: centred words, then the picture from edge to edge with the card across its foot.
+	 * words and the card crosses onto its foot. Picture first: the mirror of it. Appointment panel: the
+	 * picture fills its half of the opening and the card lies across its lower third. Panorama: centred words, then the picture from edge to edge with the card across its foot.
 	 * Headline: the words run the full width, with the card and the picture beneath. Card over picture: the words move
 	 * into the card, which stands over the side of a wide picture. A landscape picture beside the words runs off the page's edge.
 	 * On a phone and a tablet each is one column, the card overlapping the picture's foot (where the picture leads, the
@@ -454,6 +454,59 @@
 		}
 	}
 
+	/* Panorama keeps its centred words at every width. */
+	@media (max-width: 1023.98px) {
+		.hero__content:where(.hero--layout-panorama .hero__content) {
+			align-items: center;
+			text-align: center;
+		}
+	}
+
+	/* Upright, on a phone and a tablet: the appointment card comes straight after the words, and lies over the top of
+	   the picture that follows it. */
+	@media (max-width: 1023.98px) {
+		.hero:where(.hero--layout-upright.hero--carded:not(.hero--bare)) {
+			--hero-tail: 0px;
+			padding-block-end: 0;
+		}
+		:where(.hero--layout-upright.hero--carded:not(.hero--bare)) .hero__figure {
+			order: 2;
+		}
+		.hero__card:where(.hero--layout-upright.hero--carded .hero__figure + .hero__card) {
+			margin-block: 0 calc(-1 * var(--so-space-xl) - var(--so-space-3xl));
+		}
+		.hero__figure:where(.hero--layout-upright.hero--carded .hero__figure) {
+			aspect-ratio: 1 / 1.1;
+		}
+		/* Words first, with a portrait: the face comes straight after the heading, and the sentence follows the card. */
+		.hero:where(.hero--layout-default.hero--frame-portrait.hero--carded:not(.hero--bare)) {
+			--hero-tail: 0px;
+			padding-block-end: var(--so-space-2xl);
+		}
+		:where(.hero--layout-default.hero--frame-portrait.hero--carded:not(.hero--bare)) .hero__container {
+			row-gap: 0;
+		}
+		:where(.hero--layout-default.hero--frame-portrait.hero--carded:not(.hero--bare)) .hero__content {
+			display: contents;
+		}
+		:is(.hero__eyebrow, .hero__heading):where(.hero--layout-default.hero--frame-portrait.hero--carded:not(.hero--bare) *) {
+			order: -1;
+		}
+		:where(.hero--layout-default.hero--frame-portrait.hero--carded:not(.hero--bare) .hero__content) > :global(:first-child) {
+			margin-block-start: var(--so-space-lg);
+		}
+		.hero__figure:where(.hero--layout-default.hero--frame-portrait.hero--carded .hero__figure) {
+			margin-block-start: var(--so-space-lg);
+		}
+		.hero__card:where(.hero--layout-default.hero--frame-portrait.hero--carded .hero__figure + .hero__card) {
+			margin-block-start: calc(-1 * var(--so-space-3xl));
+		}
+		.hero__lead:where(.hero--layout-default.hero--frame-portrait.hero--carded:not(.hero--bare) .hero__lead) {
+			order: 3;
+			margin-block-start: var(--so-space-lg);
+		}
+	}
+
 	/* With no picture the card hangs from the foot of the ground. */
 	.hero:where(.hero--bare.hero--carded) {
 		--hero-tail: var(--so-space-3xl);
@@ -572,45 +625,34 @@
 			border-end-end-radius: var(--so-radius-lg);
 		}
 
-		/* Upright: a split ground. The words stand on the page's own, the picture is framed by a surround of the opening
-		   colour that runs to the page's edge, and the card stands on end over its side, the last three columns of twelve. */
+		/* Upright: the picture fills its half of the opening, from the header to the foot and out to the page's edge, and
+		   the appointment card lies across its lower third, a step out over the words' ground and below it. */
 		.hero:where(.hero--layout-upright.hero--carded:not(.hero--bare)) {
-			--hero-ground: var(--so-color-background);
-			color: var(--so-color-text);
-		}
-		:where(.hero--layout-upright.hero--carded:not(.hero--bare) .hero__container)::before {
-			content: '';
-			grid-row: 1 / -1;
-			grid-column: var(--hero-line) / -1;
-			margin-inline-end: calc(-1 * var(--hero-edge));
-			margin-block-end: calc(var(--hero-tail) - var(--so-space-lg));
-			background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
-		}
-		.hero__eyebrow:where(.hero--layout-upright.hero--carded:not(.hero--bare) .hero__eyebrow) {
-			color: var(--so-color-brand);
-		}
-		.hero__lead:where(.hero--layout-upright.hero--carded:not(.hero--bare) .hero__lead) {
-			color: var(--so-color-muted);
+			--hero-tail: var(--so-space-2xl);
 		}
 		.hero__content:where(.hero--layout-upright.hero--carded:not(.hero--bare) .hero__content) {
 			grid-row: 1 / -1;
 			align-self: center;
+			padding-block: var(--so-space-2xl) calc(var(--so-space-2xl) + var(--hero-tail));
 			padding-inline-end: var(--so-space-lg);
+		}
+		.hero__figure:where(.hero--layout-upright.hero--carded .hero__figure) {
+			width: calc(100% + var(--hero-edge));
+			aspect-ratio: auto;
+			height: clamp(36rem, 50cqw, 48rem);
+			min-height: 0;
+			margin-block-end: var(--hero-tail);
+			margin-inline-end: calc(-1 * var(--hero-edge));
+			border-radius: 0;
+		}
+		:where(.hero--layout-upright.hero--carded .hero__figure) :global(.hero__media) {
+			object-position: 50% 12%;
 		}
 		.hero__card:where(.hero--layout-upright.hero--carded:not(.hero--bare) .hero__card) {
 			grid-row: 1 / -1;
-			grid-column: span round(max(1, var(--hero-columns) / 4), 1) / -1;
+			grid-column: var(--hero-line) / -1;
 			align-self: end;
-			margin: 0;
-		}
-		.hero__figure:where(.hero--layout-upright.hero--carded .hero__figure) {
-			position: relative;
-			grid-column: var(--hero-line) / -2;
-			width: auto;
-			min-height: 0;
-			margin-block: var(--so-space-xl) var(--hero-step);
-			margin-inline: var(--so-space-xl) 0;
-			border-radius: var(--so-radius-lg);
+			margin-inline-start: calc(-1 * var(--so-space-2xl));
 		}
 
 		/* Panorama: centred words, the picture from edge to edge beneath them, the card across its foot. */
@@ -655,7 +697,7 @@
 		}
 		.hero__content:where(.hero--layout-headline:not(.hero--bare) .hero__content) {
 			grid-column: 1 / -1;
-			padding-block: var(--so-space-xl) var(--so-space-lg);
+			padding-block: var(--so-space-lg) var(--so-space-md);
 		}
 		:where(.hero--layout-headline:not(.hero--bare) .hero__container) > .hero__lead {
 			grid-row: 2;
@@ -673,7 +715,7 @@
 		}
 		.hero__figure:where(.hero--layout-headline .hero__figure) {
 			grid-row: 2 / -1;
-			grid-column: span round(max(1, var(--hero-columns) * 8 / 12), 1) / -1;
+			grid-column: span round(max(1, var(--hero-columns) * 9 / 12), 1) / -1;
 			width: calc(100% + var(--hero-edge) - var(--so-space-xl));
 			aspect-ratio: auto;
 			height: 0;
@@ -681,6 +723,13 @@
 			margin-inline: var(--so-space-xl) calc(-1 * var(--hero-edge));
 			margin-block-end: var(--hero-step);
 			border-radius: var(--so-radius-lg) 0 0 var(--so-radius-lg);
+			clip-path: polygon(var(--so-space-picture-slant, 0px) 0, 100% 0, 100% 100%, 0 100%);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.hero__figure:where(.hero--layout-headline .hero__figure:dir(rtl)) {
+			clip-path: polygon(0 0, calc(100% - var(--so-space-picture-slant, 0px)) 0, 100% 100%, 0 100%);
 		}
 	}
 

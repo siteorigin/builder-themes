@@ -3,7 +3,8 @@
 	 * The enquiry form, set for a practice or studio: a heading and one orienting sentence, then a single column of
 	 * fields with their labels above, a quiet note (such as "please do not send medical details"), the privacy line
 	 * directly above the send button, and the form's own messages under it. From desktop the introduction hangs in a
-	 * rail beside the form. Until it is connected, a notice above the fields says so in a visitor's words, with the
+	 * rail beside the form. Two more layouts set the form on the visit card: beside its introduction, or one centred
+	 * column under it, the card hanging from the foot of the ground, so a page can open on its own enquiry. Until it is connected, a notice above the fields says so in a visitor's words, with the
 	 * practice's phone and email where the form is given them. On the published site a form that cannot send (not
 	 * connected, or set up so it cannot be answered) shows only that notice, with the reason, under its introduction:
 	 * no fields to fill in for nothing. In the editor's Edit the fields stay, with the send button drawn as unavailable.
@@ -51,6 +52,7 @@
 		offlineEmail = '',
 		redirect = null,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_editing,
 		so_o = undefined,
@@ -471,7 +473,7 @@
 	{/if}
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', 'so-container', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['so-form__intro', so_o?.intro]}>
@@ -489,17 +491,18 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class={['so-form__body', so_o?.body]}>
+		<div class={['so-form__body', variant_layout !== 'default' && 'so-surface', so_o?.body]}>
 		{#if !connected || fallback}
-			<!-- Said before the fields, so nobody writes out a message first; on the published site, in their place. -->
+			<!-- Said before the fields, so nobody writes out a message first; on the published site, in their place. The ways
+			     that do work come first and large, then why. -->
 			<div class="so-form__offline" id={uid + '-offline'}>
-				<p data-so-text={connected ? undefined : so_text?.('offlineMessage')} class="so-form__offline-text">{offlineText}</p>
 				{#if phoneLink || emailLink}
 					<ul class="so-form__ways">
 						{#if phoneLink}<li class="so-form__way"><SoIcon name="phone" class="so-form__way-icon" /><SoLink link={phoneLink} appearance="link" class="so-form__way-link"><bdi>{phone}</bdi></SoLink></li>{/if}
-						{#if emailLink}<li class="so-form__way"><SoIcon name="mail" class="so-form__way-icon" /><SoLink link={emailLink} appearance="link" class="so-form__way-link">{email}</SoLink></li>{/if}
+						{#if emailLink}<li class="so-form__way"><SoIcon name="mail" class="so-form__way-icon" /><SoLink link={emailLink} appearance="link" class="so-form__way-link"><!-- It may break after its @ and before a dot, never inside a word. --><span>{#each String(email).split(/(?<=@)|(?=\.)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}</span></SoLink></li>{/if}
 					</ul>
 				{/if}
+				<p data-so-text={connected ? undefined : so_text?.('offlineMessage')} class="so-form__offline-text">{offlineText}</p>
 			</div>
 		{/if}
 		{#if !fallback}
@@ -636,6 +639,11 @@
 		--sx-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
 		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
 	}
+	:where(.so-form--tone-opening) {
+		background-color: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		color: var(--so-color-on-opening, var(--so-color-text));
+		--sx-quiet: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
 	.so-form {
 		align-content: center;
 		padding-block: var(--so-space-section);
@@ -674,6 +682,17 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 	}
+	.so-form__eyebrow:where(.so-form--tone-opening .so-form__eyebrow) {
+		color: var(--so-color-opening-label, var(--so-color-brand));
+	}
+	.so-form__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-wrap: balance;
+	}
 	.so-form__inner {
 		--form-split: 4;
 		display: grid;
@@ -691,6 +710,45 @@
 	.so-form__form {
 		display: grid;
 		gap: var(--so-space-lg);
+	}
+
+	/* On the visit card: the theme's paper, edge and shadow. The ground stops a step above the card's foot. */
+	.so-form:where(:not(.so-form--layout-default)) {
+		--form-hang: var(--so-space-2xl);
+		--form-ground: var(--so-color-background);
+		padding-block: var(--so-space-2xl) 0;
+		background: linear-gradient(var(--form-ground), var(--form-ground)) top / 100% calc(100% - var(--form-hang)) no-repeat var(--so-color-background);
+	}
+	.so-form:where(.so-form--tone-opening:not(.so-form--layout-default)) {
+		--form-ground: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+	}
+	.so-form:where(.so-form--tone-muted:not(.so-form--layout-default)) {
+		--form-ground: var(--so-color-surface-alt);
+	}
+	.so-form:where(.so-form--tone-inverse:not(.so-form--layout-default)) {
+		--form-ground: var(--so-color-inverse);
+	}
+	.so-form__body:where(:not(.so-form--layout-default) > .so-form__inner > .so-form__body) {
+		--sx-quiet: var(--so-color-muted);
+		--sx-rule: var(--so-color-border);
+		--sx-panel: transparent;
+		padding: clamp(var(--so-space-lg), 4cqi, var(--so-space-xl));
+		border: var(--so-border-card, var(--so-border-default));
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-card, var(--so-color-surface));
+		color: var(--so-color-text);
+		box-shadow: var(--so-shadow-card, var(--so-shadow-md));
+	}
+	.so-form__inner:where(.so-form--layout-centered .so-form__inner) {
+		justify-items: center;
+	}
+	.so-form__intro:where(.so-form--layout-centered .so-form__intro) {
+		justify-items: center;
+		text-align: center;
+	}
+	.so-form__body:where(.so-form--layout-centered .so-form__body) {
+		width: 100%;
+		max-width: 44rem;
 	}
 
 	/* A field: its label above, a rounded control a fingertip tall, a visible ring on focus. The component draws all of
@@ -819,19 +877,34 @@
 	   the ways to ask instead beneath its sentence, each a fingertip tall. */
 	.so-form__offline {
 		display: grid;
-		gap: var(--so-space-xs);
-		padding: var(--so-space-md) clamp(var(--so-space-md), 4cqi, var(--so-space-lg));
+		gap: var(--so-space-sm);
+		padding: var(--so-space-lg);
 		border: 1px solid var(--sx-rule);
 		border-radius: var(--so-radius-md);
 		background-color: var(--sx-panel);
 	}
+	.so-form__offline:where(.so-form:not(.so-form--layout-default) .so-form__offline) {
+		padding: 0;
+		border: 0;
+		gap: var(--so-space-md);
+	}
 	.so-form__offline-text {
 		max-width: 34em;
 	}
+	.so-form__offline-text:where(.so-form__ways + .so-form__offline-text) {
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--sx-rule);
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	/* The number and the address are what the visitor came for, so they take a heading's size. */
 	.so-form__ways {
-		display: flex;
-		flex-wrap: wrap;
-		column-gap: var(--so-space-lg);
+		display: grid;
+		row-gap: var(--so-space-xs);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -888,19 +961,29 @@
 		border-color: var(--so-color-error-on-inverse);
 	}
 
+	@media (min-width: 768px) {
+		.so-form:where(:not(.so-form--layout-default)) {
+			padding-block-start: var(--so-space-3xl);
+		}
+	}
 	@media (min-width: 1024px) {
-		.so-form__inner {
+		.so-form__inner:where(:not(.so-form--layout-centered) > .so-form__inner) {
 			grid-template-columns: calc((100% - var(--so-space-xl)) * var(--form-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 			align-items: start;
 		}
-		.so-form__intro,
-		.so-form__body {
+		:is(.so-form__intro, .so-form__body):where(:not(.so-form--layout-centered) > .so-form__inner > *) {
 			max-width: none;
 		}
-		.so-form__intro {
+		.so-form__intro:where(:not(.so-form--layout-centered) > .so-form__inner > .so-form__intro) {
 			position: sticky;
 			inset-block-start: var(--so-space-xl);
+		}
+		.so-form__body:where(.so-form--layout-card .so-form__body) {
+			align-self: end;
+		}
+		.so-form__intro:where(.so-form--layout-card .so-form__intro) {
+			padding-block-end: calc(var(--form-hang) + var(--so-space-2xl));
 		}
 	}
 </style>

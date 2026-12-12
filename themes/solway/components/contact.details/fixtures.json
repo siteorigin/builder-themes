@@ -359,5 +359,89 @@
 				}
 			}
 		}
+	},
+	"layout-columns-default": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "default"
+		}
+	},
+	"layout-panel-default": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "panel",
+			"tone": "default"
+		}
+	},
+	"layout-large-inverse": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "large",
+			"tone": "inverse"
+		}
+	},
+	"layout-large-opening": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "large",
+			"tone": "opening"
+		}
+	},
+	"layout-panel-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:therapist-room",
+				"alt": "Two armchairs in a daylit counselling room"
+			}
+		},
+		"variants": {
+			"layout": "panel",
+			"tone": "default"
+		}
+	},
+	"layout-columns-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:therapist-room",
+				"alt": "Two armchairs in a daylit counselling room"
+			}
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "default"
+		}
+	},
+	"layout-large-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:therapist-room",
+				"alt": "Two armchairs in a daylit counselling room"
+			}
+		},
+		"variants": {
+			"layout": "large",
+			"tone": "default"
+		}
+	},
+	"layout-default-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:therapist-room",
+				"alt": "Two armchairs in a daylit counselling room"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
 	}
 }

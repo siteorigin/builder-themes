@@ -1,18 +1,26 @@
 <script>
 	/**
 	 * Page introduction, Solway's opening for an inner page, the home page's opening at a quieter scale: the same
-	 * coloured ground under the header, holding the title and one orienting sentence directly under it as one reading
-	 * block. A page with practical facts of its own (what a first appointment costs, how long it lasts, how to pay)
-	 * gathers them with its next step into a small visit card, the paper the home page opens on and every page closes on,
-	 * which hangs from the foot of the ground. A single fact with no next step is a quiet note under the sentence
-	 * instead, and with no facts the next step is a text link there. Breadcrumbs are off unless asked for, and then small
-	 * and quiet. An introduction with nothing to show is left out of the page; the editor's Edit (so_editing) keeps it, to
-	 * be filled.
+	 * coloured ground under the header, holding the title and one orienting sentence as one reading block. A page with
+	 * practical facts of its own (what a first appointment costs, how long it lasts, how to pay) gathers them with its
+	 * next step into a small visit card, the paper the home page opens on and every page closes on, which hangs from the
+	 * foot of the ground. A single fact with no next step is a quiet note under the sentence instead, and with no facts
+	 * the next step is a text link there.
+	 *
+	 * The layouts are the home page's, so an inner page can open as its site does, with a picture or without one. Words
+	 * first: the picture hangs from the header at the far side. Picture first: the mirror of it, the card taking the
+	 * picture's place when there is none. Split: the words on the page's own ground, a panel of the opening colour beside
+	 * them. Centred: the card lies across the foot. Headline: the title at the home page's size across the full width.
+	 * Words on the card: the title moves onto the card, over a picture from edge to edge. On a phone each is one column.
+	 *
+	 * Breadcrumbs are off unless asked for, and then small and quiet. An introduction with nothing to show is left out
+	 * of the page; the editor's Edit (so_editing) keeps it, to be filled.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
@@ -24,15 +32,19 @@
 		facts = [],
 		actionLabel = '',
 		actionLink = null,
+		image = { src: null, alt: '' },
 		showBreadcrumbs = false,
 		variant_tone = 'opening',
+		variant_layout = 'default',
 		so_text,
 		so_editing,
 		so_oi,
 		so_o = undefined,
+		so_px = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_eager = false,
 		class: className = ''
 	} = $props();
 
@@ -50,7 +62,10 @@
 	const noted = $derived(shownFacts.length === 1 && !acts);
 	const hasTitle = $derived(has(eyebrow) || has(heading));
 	const hasCopy = $derived(has(lead) || noted || (!carded && acts));
-	const hasContent = $derived(steps.length > 0 || hasTitle || hasCopy || carded);
+	const pictured = $derived(has(image));
+	// Words on the card needs a picture to lie over; without one the title keeps the ground.
+	const plated = $derived(variant_layout === 'plate' && pictured);
+	const hasContent = $derived(steps.length > 0 || hasTitle || hasCopy || carded || pictured);
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
 	const textLang = visitorTextLang();
@@ -58,46 +73,107 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
+{#snippet title()}
+	{#if steps.length}
+		<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
+		<nav class="intro__breadcrumb" aria-labelledby={nameId}>
+			<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
+			<ol class="intro__crumbs">
+				{#each steps as step, i (i)}
+					<li class="intro__crumb">
+						{#if i > 0}<span class="intro__crumb-mark" aria-hidden="true">/</span>{/if}
+						{#if i < steps.length - 1}
+							<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
+						{:else}
+							<span aria-current="page">{step.name}</span>
+						{/if}
+					</li>
+				{/each}
+			</ol>
+		</nav>
+	{/if}
+	{#if hasTitle}
+		<div class={['intro__title', so_o?.title]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+		</div>
+	{/if}
+{/snippet}
+{#snippet sentence()}
+	{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+{/snippet}
+{#snippet step()}
+	{#if !carded && acts}
+		<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="text" class={['intro__action', so_o?.action]}>{actionLabel}</SoLink>
+	{/if}
+{/snippet}
+
 <!-- An introduction with nothing to show is left out of the page; in Edit it stays to be filled. -->
 {#if hasContent || so_editing}
 <section
-	class={['intro', 'so-section', `intro--tone-${variant_tone}`, carded && 'intro--carded', !has(lead) && !carded && !noted && 'intro--title-only', so_o?.root, className]}
+	class={[
+		'intro',
+		'so-section',
+		`intro--tone-${variant_tone}`,
+		`intro--layout-${variant_layout}`,
+		carded && 'intro--carded',
+		pictured && 'intro--pictured',
+		plated && 'intro--plated',
+		!pictured && !has(lead) && !carded && !noted && 'intro--title-only',
+		so_o?.root,
+		className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['intro__inner', so_o?.container]}>
 		{#if hasContent}
 			<div class={['intro__content', so_o?.content]}>
-				{#if steps.length}
-					<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
-					<nav class="intro__breadcrumb" aria-labelledby={nameId}>
-						<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
-						<ol class="intro__crumbs">
-							{#each steps as step, i (i)}
-								<li class="intro__crumb">
-									{#if i > 0}<span class="intro__crumb-mark" aria-hidden="true">/</span>{/if}
-									{#if i < steps.length - 1}
-										<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
-									{:else}
-										<span aria-current="page">{step.name}</span>
-									{/if}
-								</li>
-							{/each}
-						</ol>
-					</nav>
-				{/if}
-				{#if hasTitle}
-					<div class={['intro__title', so_o?.title]}>
-						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-						{#if has(heading)}
-							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+				{#if !plated}
+					<div class="intro__words">
+						{@render title()}
+						{#if hasCopy}
+							<div class={['intro__copy', so_o?.copy]}>
+								{@render sentence()}
+								{#if noted}
+									<ul role="list" class={['intro__facts', 'intro__facts--note', so_o?.facts]}>
+										{#each facts ?? [] as item (item.id)}
+											{#if shownFacts.includes(item)}
+												<li class={['intro__fact', so_o?.fact, so_oi?.[item.id]?.fact]}>
+													{#if has(item.icon)}<SoIcon name={item.icon} class={['intro__fact-icon', so_o?.factIcon]} />{/if}
+													<span data-so-text={so_text?.('facts.label', item.id)} class="intro__fact-label">{item.label}</span>
+												</li>
+											{/if}
+										{/each}
+									</ul>
+								{/if}
+								{@render step()}
+							</div>
 						{/if}
 					</div>
 				{/if}
-				{#if hasCopy}
-					<div class={['intro__copy', so_o?.copy]}>
-						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
-						{#if noted}
-							<ul role="list" class={['intro__facts', 'intro__facts--note', so_o?.facts]}>
+				{#if pictured}
+					<figure class={['intro__figure', so_o?.figure]}>
+						<SoImage {image} eager={so_eager} sizes={['centered', 'plate'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['intro__media', so_o?.media]} />
+					</figure>
+				{/if}
+				{#if carded || plated}
+					<!-- The visit card: a light surface of its own (so-surface), whatever the panel's tone. -->
+					<div class={['intro__card', 'so-surface', so_o?.card]}>
+						{#if plated}
+							<div class="intro__words">
+								{@render title()}
+								{#if hasCopy}
+									<div class={['intro__copy', so_o?.copy]}>
+										{@render sentence()}
+										{@render step()}
+									</div>
+								{/if}
+							</div>
+						{/if}
+						{#if carded || noted}
+							<ul role="list" class={['intro__facts', noted && 'intro__facts--note', so_o?.facts]}>
 								{#each facts ?? [] as item (item.id)}
 									{#if shownFacts.includes(item)}
 										<li class={['intro__fact', so_o?.fact, so_oi?.[item.id]?.fact]}>
@@ -107,27 +183,9 @@
 									{/if}
 								{/each}
 							</ul>
-						{/if}
-						{#if !carded && acts}
-							<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="text" class={['intro__action', so_o?.action]}>{actionLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
-				{#if carded}
-					<!-- The visit card: a light surface of its own (so-surface), whatever the panel's tone. -->
-					<div class={['intro__card', 'so-surface', acts && 'intro__card--acts', so_o?.card]}>
-						<ul role="list" class={['intro__facts', so_o?.facts]}>
-							{#each facts ?? [] as item (item.id)}
-								{#if shownFacts.includes(item)}
-									<li class={['intro__fact', so_o?.fact, so_oi?.[item.id]?.fact]}>
-										{#if has(item.icon)}<SoIcon name={item.icon} class={['intro__fact-icon', so_o?.factIcon]} />{/if}
-										<span data-so-text={so_text?.('facts.label', item.id)} class="intro__fact-label">{item.label}</span>
-									</li>
-								{/if}
-							{/each}
-						</ul>
-						{#if acts}
-							<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="text" class={['intro__action', 'intro__action--card', so_o?.action]}>{actionLabel}</SoLink>
+							{#if carded && acts}
+								<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="text" class={['intro__action', 'intro__action--card', so_o?.action]}>{actionLabel}</SoLink>
+							{/if}
 						{/if}
 					</div>
 				{/if}
@@ -143,6 +201,8 @@
 		--intro-ground: var(--so-color-background);
 		--intro-hang: 0px;
 		--intro-pad: var(--so-space-2xl);
+		container: intro / inline-size;
+		overflow-x: clip;
 		align-content: center;
 		padding-inline: var(--so-container-gutter);
 		background: linear-gradient(var(--intro-ground), var(--intro-ground)) top / 100% calc(100% - var(--intro-hang)) no-repeat var(--so-color-background);
@@ -163,26 +223,67 @@
 		--intro-hang: var(--so-space-2xl);
 	}
 
-	/* The Container part. A visit card hangs the hang's depth below the ground, so the section keeps that much room. */
+	.intro:where(.intro--pictured) {
+		--intro-hang: var(--so-space-3xl);
+	}
+
+	/* Picture first with no card, on a phone and a tablet: the words come last, so the ground runs on to hold them all. */
+	@media (max-width: 1023.98px) {
+		.intro:where(.intro--layout-media-start.intro--pictured:not(.intro--carded)) {
+			--intro-hang: 0px;
+		}
+	}
+
+	/* The Container part. A card or a picture hangs the hang's depth below the ground. */
 	.intro__inner {
+		/* What lies between the content's edge and the screen's, for a picture that runs off the page. */
+		--intro-edge: calc(var(--so-container-gutter) + max(0px, (100cqw - var(--so-container-content)) / 2));
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 		padding-block: var(--intro-pad);
-		/* The card stands beside the title by the container's own width, so one an owner narrows keeps the stack. */
-		container-type: inline-size;
 	}
-	.intro__inner:where(.intro--carded .intro__inner) {
+	.intro__inner:where(:is(.intro--carded, .intro--pictured) .intro__inner) {
 		padding-block-end: 0;
 	}
-	/* The Copy part: one column on a phone and a tablet, the sentence under the title. From desktop the title and the
-	   sentence keep the first seven of twelve columns and the visit card stands in the last four. */
+	.intro__inner:where(.intro--plated .intro__inner, .intro--pictured.intro--layout-media-start .intro__inner) {
+		padding-block-start: 0;
+	}
+	@media (max-width: 1023.98px) {
+		.intro__inner:where(.intro--layout-media-start.intro--pictured:not(.intro--carded) .intro__inner) {
+			padding-block-end: var(--so-space-xl);
+		}
+	}
+	/* The Copy part: the words, the picture and the card, a column on a phone and a tablet. */
 	.intro__content {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
 	}
+	.intro__words {
+		display: flex;
+		flex-direction: column;
+		row-gap: inherit;
+		min-width: 0;
+	}
 
+	/* The picture: from edge to edge on a phone and a tablet, the card crossing its foot. */
+	.intro__figure {
+		margin-block-start: var(--so-space-md);
+		margin-inline: calc(-1 * var(--intro-edge));
+		aspect-ratio: 3 / 2;
+		overflow: hidden;
+		background: color-mix(in srgb, currentColor 10%, var(--intro-ground));
+	}
+	:where(.intro__figure) :global(.intro__media) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		min-height: 0;
+		aspect-ratio: auto;
+		object-fit: cover;
+		object-position: 50% 30%;
+	}
 	.intro__breadcrumb {
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -299,6 +400,20 @@
 		color: var(--so-color-text);
 		box-shadow: var(--so-shadow-card, var(--so-shadow-md));
 	}
+	.intro__card:where(.intro__figure + .intro__card) {
+		position: relative;
+		z-index: 1;
+		margin-block-start: calc(-1 * var(--so-space-md) - var(--so-space-2xl));
+	}
+	@media (max-width: 1023.98px) {
+		.intro__card:where(.intro--layout-media-start .intro__figure + .intro__card) {
+			margin-block-start: var(--so-space-xs);
+		}
+	}
+
+	.intro__facts:where(.intro__words + .intro__facts) {
+		margin-block-start: var(--so-space-xs);
+	}
 	.intro__facts {
 		display: flex;
 		flex-direction: column;
@@ -342,6 +457,73 @@
 		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 
+	/* The title moved onto the card, over the picture: the card's own colours. */
+	.intro__eyebrow:where(.intro--plated .intro__eyebrow) {
+		color: var(--so-color-brand);
+	}
+	:is(.intro__lead, .intro__breadcrumb):where(.intro--plated *) {
+		color: var(--so-color-muted);
+	}
+	/* Headline: the title at the home page's size. */
+	.intro__heading:where(.intro--layout-headline .intro__heading) {
+		max-width: none;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	/* Split: the words stand on the page's own ground. On a phone the colour begins behind the picture, which is framed
+	   by it, and runs to the card's foot. */
+	.intro:where(.intro--layout-split) {
+		--intro-panel: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+	}
+	.intro:where(.intro--layout-split.intro--tone-opening) {
+		--intro-ground: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.intro__eyebrow:where(.intro--layout-split.intro--tone-opening .intro__eyebrow) {
+		color: var(--so-color-brand);
+	}
+	:is(.intro__lead, .intro__breadcrumb):where(.intro--layout-split.intro--tone-opening *) {
+		color: var(--so-color-muted);
+	}
+	@media (max-width: 1023.98px) {
+		/* With no picture and no card, the coloured half becomes a band under the words, for what follows to stand on. */
+		.intro__inner:where(.intro--layout-split:not(.intro--carded, .intro--pictured) .intro__inner) {
+			padding-block-end: 0;
+		}
+		:where(.intro--layout-split:not(.intro--carded, .intro--pictured) .intro__content)::after {
+			content: '';
+			height: var(--so-space-3xl);
+			margin-block-start: var(--so-space-md);
+			margin-inline: calc(-1 * var(--intro-edge));
+			background: var(--intro-panel);
+		}
+		.intro__figure:where(.intro--layout-split .intro__figure) {
+			aspect-ratio: auto;
+			padding-block: var(--so-space-lg) var(--so-space-xl);
+			padding-inline: var(--so-container-gutter);
+			background: var(--intro-panel);
+		}
+		:where(.intro--layout-split .intro__figure) :global(.intro__media) {
+			height: auto;
+			aspect-ratio: 3 / 2;
+			border-radius: var(--so-radius-lg);
+		}
+		.intro__words:where(.intro--layout-centered .intro__words) {
+			align-items: center;
+			text-align: center;
+		}
+		:where(.intro--layout-media-start.intro--pictured, .intro--plated) .intro__figure {
+			order: -1;
+			margin-block-start: 0;
+		}
+		.intro__words:where(.intro--layout-media-start.intro--pictured .intro__words) {
+			margin-block-start: var(--so-space-xs);
+		}
+	}
+
 	/* A title on its own (the page layouts, an imported page) keeps a compact band. */
 	.intro:where(.intro--title-only) {
 		--intro-pad: var(--so-space-xl);
@@ -359,39 +541,286 @@
 		}
 	}
 
-	@container (min-width: 48rem) {
-		.intro__content {
+	/* A card with the room sets its facts side by side, a hairline between them, and its next step under them. */
+	@container intro-card (min-width: 34rem) {
+		.intro__facts:where(.intro__card .intro__facts) {
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			grid-auto-columns: minmax(min-content, auto);
+			grid-auto-flow: column;
+		}
+		.intro__fact:where(.intro__card .intro__fact) {
+			padding-block: 0;
+			padding-inline: var(--so-space-lg);
+		}
+		.intro__fact:where(.intro__card .intro__fact:first-child) {
+			padding-inline-start: 0;
+		}
+		.intro__fact:where(.intro__card .intro__fact:last-child) {
+			padding-inline-end: 0;
+		}
+		.intro__fact:where(.intro__card .intro__fact + .intro__fact) {
+			border-block-start: 0;
+			border-inline-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+		}
+	}
+
+	/* From desktop the words, the picture and the card share the site's grid. Each layout says only where the three
+	   stand; a share of twelve is scaled to the site's columns and rounded once, so edges meet the grid's lines. */
+	@media (min-width: 1024px) {
+		.intro__content {
+			--c: max(4, var(--so-grid-columns));
+			--c3: round(max(1, var(--c) / 4), 1);
+			--c4: round(max(1, var(--c) / 3), 1);
+			--c5: round(max(1, var(--c) * 5 / 12), 1);
+			--c6: round(max(1, var(--c) / 2), 1);
+			--c7: round(max(1, var(--c) * 7 / 12), 1);
+			--c8: round(max(1, var(--c) * 8 / 12), 1);
+			display: grid;
+			grid-template-columns: repeat(var(--c), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
-			row-gap: var(--so-space-md);
+			row-gap: 0;
 			align-items: start;
 		}
-		.intro__breadcrumb {
-			grid-column: 1 / -1;
+		.intro__words {
+			grid-row: 1;
+			grid-column: 1 / span var(--c8);
+			row-gap: var(--so-space-md);
 		}
-		/* Without a card the title and its sentence take eight of twelve columns, one reading block. */
-		:is(.intro__title, .intro__copy) {
-			grid-column: 1 / span round(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * 8 / 12)), 1);
+		.intro__card {
+			max-width: none;
+			margin-block-start: 0;
 		}
-		/* With a card they keep seven, and the card takes the last four, its foot below the panel's. */
-		:where(.intro--carded) .intro__content {
-			grid-template-rows: auto auto 1fr;
-		}
-		:where(.intro--carded) :is(.intro__title, .intro__copy) {
-			grid-column: 1 / span round(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * 7 / 12)), 1);
-		}
-		:where(.intro--carded) :is(.intro__copy) {
+
+		/* Words first, no picture: the words keep seven columns and the card stands in the last four, its foot below the
+		   ground's. Picture first mirrors it. */
+		.intro__words:where(.intro--carded .intro__words) {
+			grid-column: 1 / span var(--c7);
 			padding-block-end: calc(var(--intro-hang) + var(--intro-pad));
 		}
 		.intro__card {
-			grid-row: 1 / span 3;
-			grid-column: span round(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * 4 / 12)), 1) / -1;
+			grid-row: 1;
+			grid-column: span var(--c4) / -1;
 			align-self: end;
-			max-width: none;
 		}
-		:where(.intro__content:has(> .intro__breadcrumb)) .intro__card {
-			grid-row: 2 / span 2;
+		.intro__words:where(.intro--layout-media-start .intro__words) {
+			grid-column: span var(--c7) / -1;
+		}
+		.intro__card:where(.intro--layout-media-start .intro__card) {
+			grid-column: 1 / span var(--c4);
+		}
+
+		/* With a picture it hangs from the header, and the card crosses a column onto it. */
+		.intro__inner:where(.intro--pictured .intro__inner) {
+			padding-block: 0;
+		}
+		:where(.intro--pictured) .intro__content {
+			grid-template-rows: minmax(0, 1fr) auto;
+		}
+		.intro__words:where(.intro--pictured .intro__words) {
+			grid-column: 1 / span var(--c6);
+			align-self: center;
+			padding-block: var(--so-space-2xl) var(--so-space-xl);
+		}
+		/* With no card the words centre on the ground they stand on, which ends above the picture's foot. */
+		.intro__words:where(.intro--pictured:not(.intro--carded) .intro__words) {
+			padding-block: var(--so-space-2xl) calc(2 * var(--so-space-2xl) + var(--so-space-xs));
+		}
+		.intro__figure {
+			grid-row: 1 / -1;
+			grid-column: span var(--c6) / -1;
+			align-self: start;
+			width: 100%;
+			aspect-ratio: auto;
+			height: 0;
+			min-height: max(27rem, 100% - var(--so-space-xl));
+			margin-block: 0 var(--so-space-xl);
+			margin-inline: 0;
+			border-end-start-radius: var(--so-radius-lg);
+			border-end-end-radius: var(--so-radius-lg);
+		}
+		.intro__card:where(.intro__figure + .intro__card) {
+			grid-row: 2;
+			grid-column: 1 / span var(--c7);
+			margin-block-start: 0;
+			margin-inline-start: calc(-1 * var(--so-space-card-inset, var(--so-space-lg)));
+			container: intro-card / inline-size;
+		}
+		.intro__words:where(.intro--layout-media-start.intro--pictured .intro__words) {
+			grid-column: span var(--c5) / -1;
+		}
+		.intro__card:where(.intro--layout-media-start .intro__figure + .intro__card) {
+			grid-column: span var(--c6) / -1;
+			margin-inline-start: 0;
+		}
+		.intro__figure:where(.intro--layout-media-start .intro__figure) {
+			grid-column: 1 / span var(--c7);
+			width: calc(100% + var(--intro-edge) - var(--so-space-lg));
+			margin-inline: calc(-1 * var(--intro-edge)) 0;
+			border-end-start-radius: 0;
+		}
+
+		/* Split: a panel of the opening colour from the last five columns to the page's edge; the picture is framed by it
+		   and the card stands over its side. */
+		:where(.intro--layout-split .intro__content)::before {
+			content: '';
+			grid-row: 1 / -1;
+			grid-column: span var(--intro-panel-span, var(--c5)) / -1;
+			align-self: stretch;
+			margin-inline-end: calc(-1 * var(--intro-edge));
+			margin-block: calc(-1 * var(--intro-pad)) var(--intro-hang);
+			background: var(--intro-panel);
+		}
+		.intro:where(.intro--layout-split.intro--pictured) {
+			--intro-hang: var(--so-space-2xl);
+		}
+		:where(.intro--layout-split.intro--pictured .intro__content)::before {
+			--intro-panel-span: var(--c6);
+			margin-block-start: 0;
+		}
+		.intro__words:where(.intro--layout-split .intro__words) {
+			grid-column: 1 / span var(--c6);
+			align-self: center;
+			padding-inline-end: var(--so-space-lg);
+		}
+		.intro__figure:where(.intro--layout-split .intro__figure) {
+			position: relative;
+			grid-column: span calc(var(--c6) - 1) / -2;
+			width: auto;
+			min-height: 26rem;
+			margin-block: var(--so-space-xl) var(--so-space-lg);
+			margin-inline: var(--so-space-xl) 0;
+			border-radius: var(--so-radius-lg);
+		}
+		.intro__card:where(.intro--layout-split .intro__card) {
+			position: relative;
+			grid-row: 1 / -1;
+			grid-column: span var(--c3) / -1;
+			margin-inline-start: 0;
+		}
+		.intro__card:where(.intro--layout-split:not(.intro--pictured) .intro__card) {
+			grid-column: span var(--c4) / -1;
+		}
+
+		/* Centred: the words over the card, which lies across the foot of the ground or of a wide picture. */
+		.intro__words:where(.intro--layout-centered .intro__words) {
+			grid-column: 1 / -1;
+			align-items: center;
+			text-align: center;
+			padding-block-end: var(--so-space-xl);
+		}
+		.intro__words:where(.intro--layout-centered:not(.intro--carded, .intro--pictured) .intro__words) {
+			padding-block-end: 0;
+		}
+		.intro__card:where(.intro--layout-centered .intro__card) {
+			grid-row: 3;
+			grid-column: 1 / -1;
+			justify-self: center;
+			flex-flow: row wrap;
+			align-items: center;
+			justify-content: space-between;
+			column-gap: var(--so-space-2xl);
+			width: fit-content;
+			max-width: 100%;
+			margin-inline: 0;
+			container: none;
+		}
+		:is(.intro__facts):where(.intro--layout-centered .intro__card .intro__facts) {
+			flex-flow: row wrap;
+			column-gap: var(--so-space-2xl);
+		}
+		.intro__fact:where(.intro--layout-centered .intro__card .intro__fact) {
+			padding-block: 0;
+			border-block-start: 0;
+		}
+		:where(.intro--layout-centered .intro__card) :global(.intro__action--card) {
+			width: auto;
+			border-block-start: 0;
+		}
+		:where(.intro--layout-centered.intro--pictured) .intro__content {
+			grid-template-rows: auto auto auto;
+		}
+		:where(.intro--layout-centered .intro__figure) :global(.intro__media) {
+			object-position: 50% 40%;
+		}
+		.intro__figure:where(.intro--layout-centered .intro__figure) {
+			grid-row: 2 / -1;
+			grid-column: 1 / -1;
+			width: calc(100% + 2 * var(--intro-edge));
+			height: clamp(19rem, 29cqw, 32rem);
+			min-height: 0;
+			margin-inline: calc(-1 * var(--intro-edge));
+			border-radius: 0;
+		}
+		.intro:where(.intro--layout-centered.intro--pictured) {
+			--intro-hang: 12rem;
+		}
+
+		/* Headline: the title across the page; its sentence at the start beneath it, the facts or the picture beside. */
+		:where(.intro--layout-headline) .intro__words {
+			display: contents;
+		}
+		:is(.intro__breadcrumb, .intro__title):where(.intro--layout-headline *) {
+			grid-column: 1 / -1;
+		}
+		.intro__copy:where(.intro--layout-headline .intro__copy) {
+			grid-row: 3;
+			grid-column: 1 / span var(--c4);
+			padding-block: var(--so-space-lg) 0;
+		}
+		.intro__copy:where(.intro--layout-headline:not(.intro--carded, .intro--pictured) .intro__copy) {
+			grid-column: 1 / span var(--c7);
+		}
+		.intro__copy:where(.intro--layout-headline.intro--carded:not(.intro--pictured) .intro__copy) {
+			padding-block-end: calc(var(--intro-hang) + var(--so-space-xl));
+		}
+		:where(.intro--layout-headline) .intro__content {
+			grid-template-rows: auto auto minmax(0, 1fr) auto;
+		}
+		.intro__title:where(.intro--layout-headline.intro--pictured .intro__title) {
+			padding-block: var(--so-space-2xl) 0;
+		}
+		.intro__card:where(.intro--layout-headline .intro__card) {
+			grid-row: 3;
+			grid-column: span var(--c7) / -1;
+			margin-block-start: var(--so-space-lg);
+			container: intro-card / inline-size;
+		}
+		.intro__figure:where(.intro--layout-headline .intro__figure) {
+			grid-row: 3 / -1;
+			grid-column: span var(--c8) / -1;
+			width: calc(100% + var(--intro-edge) - var(--so-space-xl));
+			min-height: max(24rem, 100% - var(--so-space-xl));
+			margin-block-start: var(--so-space-lg);
+			margin-inline: var(--so-space-xl) calc(-1 * var(--intro-edge));
+			border-radius: var(--so-radius-lg) 0 0 var(--so-radius-lg);
+			clip-path: polygon(var(--so-space-picture-slant, 0px) 0, 100% 0, 100% 100%, 0 100%);
+		}
+		.intro__figure:where(.intro--layout-headline .intro__figure:dir(rtl)) {
+			clip-path: polygon(0 0, calc(100% - var(--so-space-picture-slant, 0px)) 0, 100% 100%, 0 100%);
+		}
+		.intro__card:where(.intro--layout-headline .intro__figure + .intro__card) {
+			grid-row: 4;
+			grid-column: 1 / span var(--c5);
+			margin-inline-start: 0;
+		}
+
+		/* Words on the card: the picture from edge to edge, the card low at its start and hanging from its foot. */
+		.intro__figure:where(.intro--plated .intro__figure) {
+			grid-column: 1 / -1;
+			width: calc(100% + 2 * var(--intro-edge));
+			min-height: max(27rem, 100% - var(--so-space-2xl));
+			margin-inline: calc(-1 * var(--intro-edge));
+			border-radius: 0;
+		}
+		.intro__card:where(.intro--plated .intro__card) {
+			grid-row: 1 / -1;
+			grid-column: 1 / span var(--c6);
+			margin-block-start: var(--so-space-3xl);
+			margin-inline-start: 0;
+			gap: var(--so-space-md);
+		}
+		.intro__words:where(.intro--plated .intro__words) {
+			padding: 0;
 		}
 	}
 </style>

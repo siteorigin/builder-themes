@@ -105,6 +105,7 @@ export const SOLWAY_TOKENS: TokenDef[] = [
     value: '12',
     description: 'How many columns sections lay out on at desktop width. Sections use fewer on tablets and phones.'
   },
+  { id: 'space.picture-slant', label: 'Picture slant', group: 'space', value: '0px', description: 'How far the leading edge of the picture under a full-width headline leans. Nothing for an upright edge.' },
   { id: 'space.card-inset', label: 'Visit card inset', group: 'space', value: 'clamp(1.25rem, 0.75rem + 1.6vw, 2rem)', description: 'The room inside the visit card, from its edge to its words.' },
   {
     id: 'grid.gutter',

@@ -478,6 +478,18 @@ ${ALL_PANELS()}
   }
 }
 
+/* A collection's index opens on the opening ground when the theme's own index layout follows its heading, with room
+   at the foot for the first of the cards to cross it. An index the theme has no layout for stays on the page's ground. */
+.so-archive.so-archive.so-archive:has(+ *) {
+  --so-surface-ink: var(--so-color-on-opening);
+  padding-block: var(--so-space-2xl) calc(var(--so-space-2xl) + var(--so-space-3xl));
+  background: var(--so-color-opening);
+  color: var(--so-color-on-opening);
+}
+.so-archive:has(+ *) .so-archive__inner .so-archive__header { color: inherit; margin: 0; }
+/* The centred indexes are a div, the others a section: the heading follows them to the middle. */
+.so-archive:has(+ div) .so-archive__inner .so-archive__header { justify-items: center; align-items: center; margin-inline: auto; text-align: center; }
+
 /* Two neighbouring sections on the same tone read as one band (from PageSugar's section wrapper, with the Section
    component): the second drops its top padding, so the space between their content is one section's padding rather
    than two. A jump to the second stops a little further below the sticky header, since its heading now sits at its

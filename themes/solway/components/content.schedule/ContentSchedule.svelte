@@ -24,6 +24,7 @@
 		headingLevel = 'h2',
 		lead = 'Classes repeat every week. Find a day and a time that suits you.',
 		items,
+		markedLevel = '',
 		emptyLabel = 'No sessions',
 		note = 'Timetable shown for information. Book through the studio; places are confirmed when you do.',
 		actionLabel = '',
@@ -90,6 +91,8 @@
 	});
 	/** The week layout's columns: one for each day, seven at most (an eighth wraps onto a row of its own). */
 	const columns = $derived(Math.min(Math.max(days.length, 1), 7));
+	/** A session at the level the owner singles out (Beginner, say) sits on a tint and has its level in a filled label. */
+	const marked = (item) => has(words(markedLevel)) && words(item.level).toLowerCase() === words(markedLevel).toLowerCase();
 	const links = (item) => has(words(item.linkLabel)) && has(item.link);
 	const tags = (item) => [words(item.level), words(item.format)].filter(Boolean);
 </script>
@@ -121,7 +124,7 @@
 						{#if day.items.length}
 							<ol class="schedule__items" role="list">
 								{#each day.items as item (item.id)}
-									<li class={['schedule__item', so_o?.item, so_oi?.[item.id]?.item]}>
+									<li class={['schedule__item', marked(item) && 'schedule__item--marked', so_o?.item, so_oi?.[item.id]?.item]}>
 										<!-- A time reads in its own direction, so "10:30–11:15" never runs backwards in right-to-left text. -->
 										{#if has(words(item.time))}
 											<p class={['schedule__time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{#each pieces(words(item.time)) as part, i (i)}{#if part.datetime}<time datetime={part.datetime}>{part.text}</time>{:else}{part.text}{/if}{/each}</bdi></p>
@@ -134,7 +137,7 @@
 											{/if}
 											{#if tags(item).length}
 												<ul class="schedule__tags">
-													{#if has(words(item.level))}<li data-so-text={so_text?.('items.level', item.id)} class={['schedule__tag', so_o?.tag]}>{words(item.level)}</li>{/if}
+													{#if has(words(item.level))}<li data-so-text={so_text?.('items.level', item.id)} class={['schedule__tag', marked(item) && 'schedule__tag--marked', so_o?.tag]}>{words(item.level)}</li>{/if}
 													{#if has(words(item.format))}<li data-so-text={so_text?.('items.format', item.id)} class={['schedule__tag', so_o?.tag]}>{words(item.format)}</li>{/if}
 												</ul>
 											{/if}
@@ -320,6 +323,16 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
+	/* The level singled out: the words say it, the tint finds it at a glance. */
+	.schedule__item--marked {
+		padding-inline: var(--so-space-sm);
+		border-radius: var(--so-radius-sm);
+		background: color-mix(in srgb, var(--so-color-opening, var(--so-color-accent)) 45%, transparent);
+	}
+	.schedule__tag--marked {
+		color: inherit;
+		font-weight: var(--so-text-button-weight);
+	}
 	/* The session's way in: the theme's arrow text link at the small size, a fingertip tall, its words on the box's
 	   middle; the negative margin gives the height back to the row. */
 	:global(.schedule__link) {
@@ -409,6 +422,11 @@
 			padding-inline: 0;
 			border-block-end: 1px solid var(--schedule-rule);
 		}
+		.schedule__item:where(.schedule--layout-week .schedule__item--marked) {
+			margin-block: var(--so-space-2xs);
+			padding: var(--so-space-sm);
+			border-block-end-color: transparent;
+		}
 		:where(.schedule--layout-week) .schedule__body {
 			display: grid;
 			align-content: start;
@@ -427,8 +445,7 @@
 		}
 		:where(.schedule--layout-week) .schedule__day-heading {
 			padding-block-end: var(--so-space-xs);
-			border-block-end: 1px solid var(--schedule-time);
-			font-size: var(--so-text-lead-size);
+			border-block-end: 2px solid var(--schedule-time);
 		}
 	}
 </style>

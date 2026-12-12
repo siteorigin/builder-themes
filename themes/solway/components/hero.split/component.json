@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "The opening for a service: a coloured ground, a heading that names the service and who it is for, a portrait or a picture of the space, and the visit card, one sheet holding the practical facts of a visit (where, how long, how) and the appointment actions, which crosses the picture's edge. Six layouts set the same parts differently: picture last or first, an upright card, a panorama under centred words, a full-width headline, or the words on the card over a wide picture. With no picture the card hangs from the foot of the ground.",
+	"description": "The opening for a service: a coloured ground, a heading that names the service and who it is for, a portrait or a picture of the space, and the visit card, one sheet holding the practical facts of a visit (where, how long, how) and the appointment actions, which crosses the picture's edge. Six layouts set the same parts differently: picture last or first, a card across a full-height picture, a panorama under centred words, a full-width headline, or the words on the card over a wide picture. With no picture the card hangs from the foot of the ground.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -545,7 +545,7 @@
 					"label": "Picture first"
 				},
 				"upright": {
-					"label": "Upright card over a tall picture"
+					"label": "Card across a full-height picture"
 				},
 				"panorama": {
 					"label": "Centred words over a wide picture"

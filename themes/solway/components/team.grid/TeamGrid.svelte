@@ -8,7 +8,8 @@
 	 * beside the name, so three people are not three screens and no name sits a portrait's height below another's.
 	 *
 	 * The other layouts have no cards. The roster is a compact directory read across, a hairline between people. Open
-	 * hangs tall portraits at different heights, the words beneath. The profile layout sets one person's portrait beside
+	 * hangs tall portraits at different heights, the words beneath. Centred has round portraits with the words down the
+	 * middle. The profile layout sets one person's portrait beside
 	 * their name, then the same practical details as one framed panel, then the full biography, for a solo practice or a lead practitioner; one
 	 * person alone has the details on the visit card, crossing the portrait's foot as in the page's opening. Every
 	 * detail leaves cleanly when it is empty; a person without a portrait starts with their name, with no empty frame.
@@ -210,7 +211,14 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
+	}	.team__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
 	}
+
 	.team__lead {
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -808,7 +816,7 @@
 	}
 
 	/* The roster and the open gallery have no cards: people stand on the section's own ground. */
-	.team__member:where(.team--layout-roster *, .team--layout-open *) {
+	.team__member:where(.team--layout-roster *, .team--layout-open *, .team--layout-centered *) {
 		grid-row: auto;
 		grid-template-rows: none;
 		margin: 0;
@@ -817,19 +825,19 @@
 		background: none;
 		color: inherit;
 	}
-	.team__grid:where(.team--layout-roster *, .team--layout-open *) {
+	.team__grid:where(.team--layout-roster *, .team--layout-open *, .team--layout-centered *) {
 		margin-block-end: 0;
 	}
-	:where(.team--layout-roster, .team--layout-open) :is(.team__copy, .team__visit) {
+	:where(.team--layout-roster, .team--layout-open, .team--layout-centered) :is(.team__copy, .team__visit) {
 		grid-row: auto;
 	}
-	:where(.team--layout-roster, .team--layout-open) :is(.team__head, .team__body, .team__visit) {
+	:where(.team--layout-roster, .team--layout-open, .team--layout-centered) :is(.team__head, .team__body, .team__visit) {
 		padding: 0;
 	}
-	.team__body:where(.team--layout-roster *, .team--layout-open *) {
+	.team__body:where(.team--layout-roster *, .team--layout-open *, .team--layout-centered *) {
 		padding-block-start: var(--so-space-sm);
 	}
-	.team__visit:where(.team--layout-roster *, .team--layout-open *) {
+	.team__visit:where(.team--layout-roster *, .team--layout-open *, .team--layout-centered *) {
 		grid-template-rows: none;
 		border: 0;
 		border-radius: 0;
@@ -862,7 +870,7 @@
 	:where(.team--layout-roster) :is(.team__copy, .team__visit) {
 		grid-column: -2;
 	}
-	.team__bio:where(.team--layout-roster *, .team--layout-open *) {
+	.team__bio:where(.team--layout-roster *, .team--layout-open *, .team--layout-centered *) {
 		max-inline-size: 34em;
 	}
 	@container team (min-width: 54rem) {
@@ -925,7 +933,41 @@
 			aspect-ratio: 5 / 7;
 		}
 	}
-	:where(.team--tone-inverse:is(.team--layout-roster, .team--layout-open)) :is(.team__role, .team__bio, .team__credentials, .team__fact-label) {
+	/* Centred: round portraits, everything about a person set down the middle beneath, up to three across. */
+	.team__intro:where(.team--layout-centered *) {
+		margin-inline: auto;
+		text-align: center;
+	}
+	.team__grid:where(.team--layout-centered *) {
+		gap: var(--so-space-2xl) var(--so-space-xl);
+	}
+	.team__member:where(.team--layout-centered *) {
+		align-content: start;
+		justify-items: center;
+		row-gap: var(--so-space-md);
+		text-align: center;
+	}
+	.team__figure:where(.team--layout-centered *) {
+		inline-size: min(100%, 16rem);
+	}
+	:where(.team--layout-centered .team__figure) :global(.team__portrait) {
+		aspect-ratio: 1;
+		object-position: 50% 18%;
+		border-radius: var(--so-radius-pill);
+	}
+	:where(.team--layout-centered) :is(.team__head, .team__body, .team__visit, .team__fact) {
+		justify-items: center;
+	}
+	:where(.team--layout-centered .team__visit) :global(.team__link--way) {
+		justify-self: center;
+	}
+	@container team (min-width: 40rem) {
+		:where(.team--layout-centered:not(.team--count-1)) .team__grid {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+			align-items: start;
+		}
+	}
+	:where(.team--tone-inverse:is(.team--layout-roster, .team--layout-open, .team--layout-centered)) :is(.team__role, .team__bio, .team__credentials, .team__fact-label) {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
 

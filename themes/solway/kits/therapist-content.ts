@@ -176,7 +176,7 @@ export const AREAS: Area[] = [
     slug: 'life-changes-and-loss',
     icon: 'compass',
     excerpt: 'Support through endings and new beginnings, from a move or a separation to the death of someone close.',
-    picture: 'therapist-room',
+    picture: 'therapist-session',
     suits: 'Adults going through a change they did not choose, or one they did choose that has turned out harder than expected.',
     body: [
       'Big changes unsettle us even when they are welcome. A relationship ending, a new baby, a move, redundancy, retirement, or the death of someone close can all leave us unsure who we are now and what comes next.',

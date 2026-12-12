@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A quiet opening for an inner page, on the coloured ground the home page opens on: the title with one orienting sentence directly under it, and, when the page has practical facts of its own, a small visit card beside the title holding those facts and the page's next step, hanging from the foot of the ground. One fact on its own is a note under the sentence; with no facts the next step is a text link there. Breadcrumbs are available but off by default.",
+	"description": "An opening for an inner page, on the coloured ground the home page opens on: the title with one orienting sentence directly under it, a picture if there is one, and, when the page has practical facts of its own, a small visit card holding those facts and the page's next step. Six layouts match the home page's openings: words first, picture first, a split ground, centred, a full-width headline, or the words on the card over a wide picture. Each works without a picture. One fact on its own is a note under the sentence; with no facts the next step is a text link there. Breadcrumbs are available but off by default.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -106,6 +106,16 @@
 				"target": ""
 			}
 		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "An optional picture of the person, the place or the work this page is about. Left empty, the layout keeps its shape without it."
+		},
 		"showBreadcrumbs": {
 			"type": "boolean",
 			"label": "Show breadcrumb",
@@ -118,7 +128,8 @@
 		"heading",
 		"lead",
 		"facts.label",
-		"actionLabel"
+		"actionLabel",
+		"image"
 	],
 	"outline": {
 		"root": {
@@ -325,6 +336,25 @@
 			"styleControls": [
 				"color"
 			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"parallax",
+				"radius",
+				"shadow"
+			]
 		}
 	},
 	"variantAxes": {
@@ -344,6 +374,31 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Words first"
+				},
+				"media-start": {
+					"label": "Picture first"
+				},
+				"split": {
+					"label": "Split ground"
+				},
+				"centered": {
+					"label": "Centred"
+				},
+				"headline": {
+					"label": "Full-width headline"
+				},
+				"plate": {
+					"label": "Words on the card, over a wide picture"
 				}
 			}
 		}

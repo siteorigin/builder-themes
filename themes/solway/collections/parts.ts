@@ -4,7 +4,7 @@
  * that holds only such blocks collapses with them. The fields they read are listed in README.md.
  */
 import { tok } from '@catalogue/dsl';
-import type { ContentBuilder } from '@catalogue/content-dsl';
+import { pageLink, type ContentBuilder } from '@catalogue/content-dsl';
 import type { LinkValue } from '@shared/types';
 
 /** An entry's field, as a binding or a condition. */
@@ -23,11 +23,11 @@ export const TAP_TARGET = 'display: inline-flex; align-items: center; justify-co
 /**
  * A list's linked title (an entry's name or title, its row's one link): the link inside the heading is stretched to at
  * least 44px tall (the heading is a flex box, so its one item fills it; a single line is centred in that height and the
- * extra height given back above and below, so the title sits as close to its role or summary as an unlinked one), and the words carry a soft underline at rest,
+ * extra height given back above, so the title sits as close to its role or summary as an unlinked one), and the words carry a soft underline at rest,
  * as team.grid's linked names do, since no other link in the row says it leads on. The base stylesheet's pointer
  * underline lands on the same line, darker.
  */
-export const LINKED_TITLE = 'display: flex; align-items: center; min-height: 44px; margin-block: min(0px, calc((1lh - 44px) / 2)); text-decoration-line: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent)';
+export const LINKED_TITLE = 'display: flex; align-items: center; min-height: 44px; margin-block-start: min(0px, calc((1lh - 44px) / 2)); text-decoration-line: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent)';
 
 /** The small label above a value in a list of facts. */
 const LABEL = { textStyle: tok('text.small'), color: tok('color.muted') };
@@ -80,4 +80,22 @@ export function archiveLoop(b: ContentBuilder, id: string, children: string[], n
   b.repeat(id, 'entries', children, { name });
   (b.nodes[id] as unknown as { list: unknown }).list = { $archive: true };
   return id;
+}
+
+/** An index's list, pulled up so its first cards cross the foot of the opening ground the page's heading sits on. */
+export const CROSSING = 'margin-block-start: calc(-1 * var(--so-space-3xl))';
+/** The section an index layout is. */
+export const INDEX_SECTION = { base: { paddingBlockEnd: tok('space.section'), paddingInline: tok('container.gutter') } } as const;
+
+/**
+ * The next step under an index, worded for someone still choosing, to the page where the site takes enquiries: Contact,
+ * Book or Location and booking, whichever it has (a link to a page the site lacks is left out, and so is the row when
+ * none is there).
+ */
+export function chooseNext(b: ContentBuilder, justify: 'start' | 'center' = 'start'): string {
+  return b.el('next', 'div', { name: 'Next step', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, gap: tok('space.sm'), align: 'center', justify, paddingBlockStart: tok('space.2xl'), ...WIDTH } } }, [
+    b.link('next-contact', pageLink('contact'), 'Ask which is right for you', 'primary', { name: 'Next step: Contact' }),
+    b.link('next-book', pageLink('book'), 'Ask which is right for you', 'primary', { name: 'Next step: Book' }),
+    b.link('next-location', pageLink('location'), 'Ask which is right for you', 'primary', { name: 'Next step: Location and booking' })
+  ]);
 }

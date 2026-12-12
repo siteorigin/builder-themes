@@ -1173,6 +1173,26 @@
 		}
 	}
 
+	/* From desktop an outlined action is a small visit card: the paper, edge and lift of the card the page opens on,
+	   hanging from the top of the page and a little past the header's foot. */
+	@media (min-width: 1024px) {
+		:where(.so-header:not(.so-header--compact) .so-header__inner) > :global(.so-header__cta:where(.so-btn--secondary)) {
+			--so-btn-bg: var(--so-color-card, var(--so-color-surface));
+			--so-btn-bg-hover: var(--so-color-card, var(--so-color-surface));
+			--so-btn-fg: var(--so-color-brand-strong);
+			align-self: flex-start;
+			min-height: calc(var(--header-bar) + var(--so-space-sm));
+			margin-block-end: calc(-1 * var(--so-space-sm));
+			padding: var(--so-space-sm) var(--so-space-lg);
+			border: var(--so-border-card, var(--so-border-default));
+			border-block-start: 0;
+			border-radius: 0 0 var(--so-radius-md) var(--so-radius-md);
+			background: var(--so-color-card, var(--so-color-surface));
+			color: var(--so-color-brand-strong);
+			box-shadow: var(--so-shadow-card, var(--so-shadow-md));
+		}
+	}
+
 	/* A dropdown's button is a fingertip square on a touch screen, at every width. */
 	@media (min-width: 1024px) and (pointer: coarse) {
 		.so-header__sub-toggle:where(.so-header:not(.so-header--compact) *) {

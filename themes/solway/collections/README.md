@@ -11,15 +11,19 @@ archive's loop the Builder drops a condition on a field the collection lacks, so
 value. A collection using `service-archive` or `person-archive` declares every field that archive's card reads (listed
 below), even one it leaves empty.
 
-The three entry layouts open with the theme's `intro.page` (the soft inset panel of every static inner page), its
-breadcrumb on, so a detail page leads back to its collection's index (Home / Treatments / Fillings).
+The entry layouts open with the theme's `intro.page` in one of its layouts, its breadcrumb on, so a detail page leads back to its collection's index (Home / Treatments / Fillings).
 
 | Layout id | Target | Use it for |
 | --- | --- | --- |
 | `service-entry` | entry | an area of support, service, treatment, class or programme |
-| `service-archive` | archive | the index of those |
+| `service-entry-framed`, `service-entry-picture-first`, `service-entry-centered`, `service-entry-headline` | entry | the same page with another opening; its practical panel is the visit card, crossing that opening at either side or across the page |
+| `service-archive` | archive | the index of those, rows on one long card |
+| `service-list` | archive | the same card, words first: large titles and who each suits, for services that share their length and fee |
+| `service-cards`, `service-centered`, `service-rows` | archive | the same index as cards two across, centred cards, or wide rows with a slanted picture |
 | `person-entry` | entry | a practitioner, instructor, stylist or trainer |
-| `person-archive` | archive | the index of people |
+| `person-entry-picture-first`, `person-entry-framed`, `person-entry-centered` | entry | the same page with the portrait leading, framed by the opening ground, or round and centred |
+| `person-archive` | archive | the index of people, as cards |
+| `person-roster`, `person-centered`, `person-portraits` | archive | the same index as a directory, round portraits, or tall portraits |
 | `article` | entry | a blog or news post (`kind: 'editorial'`); it is the theme's default entry layout |
 
 ## Built-in entry fields they read
@@ -44,7 +48,7 @@ breadcrumb on, so a detail page leads back to its collection's index (Home / Tre
 | `field.bookingLink` | link | the one next step. Absent: a link to the kit's Contact page |
 | `field.bookingLabel` | string | its words (only shown with `bookingLink`): "Book this class", "Request an appointment" |
 
-The archive row shows `featuredImage`, `title` (the row's one link), `excerpt`, `field.suits`, `field.duration`,
+Every service index shows `featuredImage`, `title` (the row's one link), `excerpt`, `field.suits`, `field.duration`,
 `field.format` and `field.fee`: declare all four of those fields.
 
 ## Custom fields: person layouts (`person-entry`, `person-archive`)
@@ -59,7 +63,7 @@ The archive row shows `featuredImage`, `title` (the row's one link), `excerpt`, 
 | `field.location` | string | "Where they work" |
 | `field.bookingLink` / `field.bookingLabel` | link / string | the one next step. Absent: a link to the kit's Contact page |
 
-`featuredImage` is the 4:5 portrait. `body` is the biography. The archive card shows `featuredImage`, `title` (the
+`featuredImage` is the 4:5 portrait. `body` is the biography. Every people index shows `featuredImage`, `title` (the
 card's one link), `field.role`, `excerpt`, `field.specialisms` and `field.days`: declare all four of those fields. The person page also lists the services that name them
 in `field.practitioner` only when the kit shows that with its own query; the layout itself does not query.
 

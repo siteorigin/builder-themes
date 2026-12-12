@@ -5,9 +5,15 @@
 	 * and time kept together under their own label, and an optional directions link follows. Anything absent is left out
 	 * rather than shown empty. An intro (eyebrow, heading, supporting copy and an optional action) hangs in a rail
 	 * beside them from desktop.
+	 *
+	 * Columns sets the intro above, then the methods and the hours side by side. Hours on a card is an opening for a
+	 * contact page: the intro and the methods on the page's own ground, the hours on the visit card over a panel of the
+	 * opening colour, and a picture of the place, where there is one, stands behind it. Large sets the first method (a number to call) at the size of a headline, for a business that
+	 * answers its phone, with the rest beneath it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
@@ -23,13 +29,17 @@
 		actionLabel = '',
 		actionLink = null,
 		actionStyle = 'secondary',
+		image = null,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
+		so_px = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_eager = false,
 		class: className = ''
 	} = $props();
 
@@ -38,6 +48,7 @@
 	const rows = $derived((Array.isArray(hours) ? hours : []).filter((row) => has(words(row?.day)) && has(words(row?.time))));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
 	const directions = $derived(has(words(directionsLabel)) && has(directionsLink));
+	const pictured = $derived(Boolean(image?.assetId || image?.src));
 	const uid = $props.id();
 	/**
 	 * A clock range: a time ("9", "9am", "10 am", "8:00", "8.30 pm"), a dash or "to", and another time. Split on it, a
@@ -54,7 +65,7 @@
 {#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)|(?=\.)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{value}{/if}{/snippet}
 
 <section
-	class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]}
+	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, pictured && 'contact--pictured', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['contact__inner', 'so-container', so_o?.container]}>
@@ -74,10 +85,10 @@
 				{/if}
 			</div>
 		{/if}
-		{#if methods.length || rows.length || directions}
+		{#if methods.length || rows.length || directions || pictured}
 			<div class={['contact__details', so_o?.details]}>
 				{#if methods.length}
-					<ul class={['contact__list', so_o?.list]}>
+					<ul role="list" class={['contact__list', so_o?.list]}>
 						{#each items ?? [] as item (item.id)}
 							{#if methods.includes(item)}
 								<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
@@ -89,8 +100,13 @@
 						{/each}
 					</ul>
 				{/if}
+				{#if pictured}
+					<figure class={['contact__figure', so_o?.figure]}>
+						<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" frame={so_px?.media} class={['contact__media', so_o?.media]} />
+					</figure>
+				{/if}
 				{#if rows.length}
-					<div class={['contact__hours', so_o?.hours]}>
+					<div class={['contact__hours', variant_layout === 'panel' && 'so-surface', so_o?.hours]}>
 						{#if has(hoursLabel)}<p data-so-text={so_text?.('hoursLabel')} class="contact__hours-label" id={uid + '-hours'}>{hoursLabel}</p>{/if}
 						<dl class="contact__rows" aria-labelledby={has(hoursLabel) ? uid + '-hours' : undefined}>
 							{#each rows as row (row.id)}
@@ -132,6 +148,12 @@
 		--sx-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
 		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
 	}
+	:where(.contact--tone-opening) {
+		background-color: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		color: var(--so-color-on-opening, var(--so-color-text));
+		--sx-quiet: var(--so-color-on-opening-muted, var(--so-color-muted));
+		--sx-rule: color-mix(in srgb, currentColor 24%, transparent);
+	}
 	.contact {
 		align-content: center;
 		padding-block: var(--so-space-section);
@@ -160,6 +182,17 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform);
+	}
+	.contact__eyebrow:where(.contact--tone-opening .contact__eyebrow) {
+		color: var(--so-color-opening-label, var(--so-color-brand));
+	}
+	.contact__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-wrap: balance;
 	}
 	.contact__lead {
 		max-width: 34em;
@@ -302,8 +335,168 @@
 		font-weight: var(--so-text-button-weight);
 	}
 
+	.contact__icon:where(.contact--tone-opening .contact__icon) {
+		color: inherit;
+	}
+
+	/* Large: the first method is the headline of the section; its label sits over it and its icon steps aside. */
+	:where(.contact--layout-large) .contact__list {
+		border-block-start: 0;
+	}
+	.contact__method:where(.contact--layout-large .contact__method:first-child) {
+		display: block;
+		padding-block-start: 0;
+	}
+	.contact__icon:where(.contact--layout-large .contact__method:first-child .contact__icon) {
+		display: none;
+	}
+	:where(.contact--layout-large .contact__method:first-child) :global(.contact__value) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* The picture of the place: a frame of its own, the hours' card crossing its foot where they are on one. */
+	.contact__figure {
+		width: 100%;
+		margin: 0;
+		aspect-ratio: 3 / 2;
+		overflow: hidden;
+		border-radius: var(--so-radius-lg);
+	}
+	:where(.contact__figure) :global(.contact__media) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.contact__hours:where(.contact--layout-panel .contact__figure + .contact__hours) {
+		position: relative;
+		width: calc(100% - 2 * var(--so-space-md));
+		margin-inline: var(--so-space-md);
+		margin-block-start: calc(-1 * var(--so-space-3xl));
+	}
+
+	/* Hours on a card: the visit card over a panel of the opening colour. */
+	.contact__hours:where(.contact--layout-panel .contact__hours) {
+		--sx-quiet: var(--so-color-muted);
+		--sx-rule: var(--so-color-border);
+		padding: var(--so-space-card-inset, var(--so-space-lg));
+		border: var(--so-border-card, var(--so-border-default));
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-card, var(--so-color-surface));
+		color: var(--so-color-text);
+		box-shadow: var(--so-shadow-card, var(--so-shadow-md));
+	}
+	.contact__row:where(.contact--layout-panel .contact__row:last-child) {
+		border-block-end: 0;
+		padding-block-end: 0;
+	}
+
 	@media (min-width: 1024px) {
-		.contact__inner:where(:has(> .contact__content + .contact__details)) {
+		/* Columns: the intro on its own row, the methods and the hours beneath it side by side. */
+		.contact__details:where(:is(.contact--layout-columns, .contact--layout-large) .contact__details) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-3xl);
+			align-items: start;
+		}
+		/* Large: the number across the page, then the other methods down one side and the hours down the other. */
+		.contact__list:where(.contact--layout-large .contact__list) {
+			display: contents;
+		}
+		.contact__details:where(.contact--layout-large .contact__details) {
+			row-gap: 0;
+		}
+		.contact__method:where(.contact--layout-large .contact__method) {
+			grid-column: 1;
+			width: 100%;
+		}
+		.contact__method:where(.contact--layout-large .contact__method:first-child) {
+			grid-column: 1 / -1;
+			padding-block-end: var(--so-space-xl);
+		}
+		.contact__hours:where(.contact--layout-large .contact__hours) {
+			grid-row: 2 / span 5;
+			grid-column: 2;
+			padding-block-start: var(--so-space-md);
+		}
+		.contact__figure:where(:is(.contact--layout-columns, .contact--layout-large) .contact__figure) {
+			grid-column: 1 / -1;
+			order: 1;
+			aspect-ratio: 21 / 9;
+			margin-block-start: var(--so-space-xl);
+		}
+		.contact:where(.contact--layout-panel) {
+			container: contact / inline-size;
+			overflow-x: clip;
+			padding-block: 0;
+		}
+		/* The panel layout's three parts stand on one grid: the intro over the methods, the hours beside them. */
+		.contact__inner:where(.contact--layout-panel .contact__inner) {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-xl);
+			padding-block: var(--so-space-3xl) var(--so-space-section);
+		}
+		.contact__inner:where(.contact--layout-panel .contact__inner)::before {
+			content: '';
+			grid-row: 1 / -1;
+			grid-column: 8 / -1;
+			margin-block-start: calc(-1 * var(--so-space-3xl));
+			margin-inline-end: calc(-1 * (var(--so-container-gutter) + max(0px, (100cqw - var(--so-container-content)) / 2)));
+			background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		}
+		.contact__details:where(.contact--layout-panel .contact__details) {
+			display: contents;
+		}
+		.contact__content:where(.contact--layout-panel .contact__content) {
+			grid-row: 1;
+			grid-column: 1 / span 6;
+		}
+		.contact__list:where(.contact--layout-panel .contact__list) {
+			grid-row: 2;
+			grid-column: 1 / span 6;
+			align-self: start;
+		}
+		.contact__hours:where(.contact--layout-panel .contact__hours) {
+			grid-row: 1 / span 2;
+			grid-column: 7 / -1;
+			align-self: center;
+			position: relative;
+			margin-block-end: calc(-1 * var(--so-space-xl));
+		}
+		/* A picture fills the panel but for a margin of its colour, and the hours stand across its lower half. */
+		.contact__inner:where(.contact--layout-panel.contact--pictured .contact__inner) {
+			min-height: 44rem;
+		}
+		.contact__figure:where(.contact--layout-panel .contact__figure) {
+			grid-row: 1 / span 2;
+			grid-column: 8 / -1;
+			aspect-ratio: auto;
+			height: 0;
+			min-height: calc(100% + var(--so-space-3xl));
+			margin-block-start: calc(-1 * var(--so-space-3xl));
+			margin-inline-start: var(--so-space-xl);
+			border-start-start-radius: 0;
+			border-start-end-radius: 0;
+		}
+		.contact__hours:where(.contact--layout-panel .contact__figure + .contact__hours) {
+			align-self: end;
+			width: auto;
+			margin-inline: 0 var(--so-space-xl);
+			margin-block-start: 0;
+		}
+		:where(.contact--layout-panel) :global(.contact__directions) {
+			grid-row: 3;
+			grid-column: 1 / span 6;
+		}
+
+		.contact__inner:where(.contact--layout-default .contact__inner:has(> .contact__content + .contact__details)) {
 			grid-template-columns: calc((100% - var(--so-space-xl)) * var(--contact-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 			align-items: start;

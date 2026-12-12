@@ -76,7 +76,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             points: [
               { text: 'The same person every week, in the same quiet room' },
               { text: 'No set number of sessions; we look at how it is going as we go' },
-              { text: 'Plain language and no pressure to say more than you want to' }
+              { text: 'No jargon, and no pressure to say more than you want to' }
             ],
             image: sampleImage('therapist-room'),
             actionLabel: `More about ${PRACTITIONER.split(' ')[0]}`,
@@ -197,7 +197,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             { icon: 'clock', label: `A call takes ${CALL_TIME}` },
             { icon: 'banknote', label: 'It is free, with no obligation' }
           ],
-          altNote: 'Prefer to talk?',
+          altNote: 'You can also ring',
           altLabel: `Call ${PHONE_TEXT}`,
           altLink: PHONE_LINK
         })
@@ -207,28 +207,23 @@ export const THERAPIST_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Approach',
           heading: 'How I work',
-          lead: 'A plain account of what counselling with me is like, so you can decide whether it feels right before you get in touch.',
-          actionLabel: `About ${PRACTITIONER.split(' ')[0]}`,
-          actionLink: pageLink('about')
+          lead: 'What counselling with me is like, so you can decide whether it feels right before you get in touch.',
+          facts: [
+            { icon: 'clock', label: 'Unhurried' },
+            { icon: 'users', label: 'Decided together' },
+            { icon: 'message-circle', label: 'No jargon' }
+          ],
+          actionLabel: 'About Eleanor',
+          actionLink: pageLink('about'),
+          image: sampleImage('therapist-session')
         }),
-        b.place(
-          'content.media',
-          {
-            eyebrow: 'In the room',
-            heading: 'Conversation first',
-            body: [
-              'Counselling is, above all, a conversation with someone whose only job in that session is to listen to you. I will not tell you what to do. I will ask questions, reflect back what I hear and sometimes say what I notice, and you can tell me when I have got it wrong.',
-              'My way of working is integrative: mainly talking and listening, with ideas borrowed from other approaches when they help. If you would like something practical, such as a way of slowing down a racing mind, we can try it. If you would rather simply talk, that is fine too.'
-            ],
-            points: [
-              { text: 'Unhurried: the session is yours, and I do not watch the clock' },
-              { text: 'Collaborative: we decide together what to focus on' },
-              { text: 'Honest: I will say if I think something is outside what I can help with' }
-            ],
-            image: sampleImage('therapist-room')
-          },
-          { variant: { layout: 'media-end' } }
-        ),
+        b.place('content.text', {
+          heading: 'Conversation first',
+          body: [
+            'Counselling is, above all, a conversation with someone whose only job in that session is to listen to you. I will not tell you what to do. I will ask questions, reflect back what I hear and sometimes say what I notice, and you can tell me when I have got it wrong.',
+            'My way of working is integrative: mainly talking and listening, with ideas borrowed from other approaches when they help. If you would like something practical, such as a way of slowing down a racing mind, we can try it. If you would rather simply talk, that is fine too. I will always say if I think something is outside what I can help with.'
+          ]
+        }),
         b.place(
           'content.text',
           {
@@ -265,23 +260,19 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             { icon: 'clock', label: `Sessions last ${SESSION_LENGTH}` },
             { icon: 'video', label: 'In person in Redland, or online' }
           ],
-          altNote: 'Prefer to talk?',
+          altNote: 'You can also ring',
           altLabel: `Call ${PHONE_TEXT}`,
           altLink: PHONE_LINK
         })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: `About ${PRACTITIONER}, the counsellor at {siteName}, and the room in Redland where sessions take place.` }, (b) => [
-        b.place('intro.page', {
-          eyebrow: '',
-          heading: `About ${PRACTITIONER.split(' ')[0]}`,
-          lead: 'A little about who you will be talking to, and the room where sessions take place.'
-        }),
         // The practitioner: portrait beside the full biography. Credentials are the owner's to add and are left empty.
         b.place(
           'team.grid',
           {
-            heading: 'Your counsellor',
+            heading: `About ${PRACTITIONER.split(' ')[0]}`,
+            headingLevel: 'h1',
             people: [
               {
                 portrait: sampleImage('therapist-practitioner', `${PRACTITIONER} in the counselling room`),
@@ -304,11 +295,11 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             eyebrow: 'The room',
             heading: 'A quiet place to talk',
             body: [
-              'Sessions take place in a calm, daylit room on the ground floor of a converted coach house in Redland. It is deliberately plain: two comfortable chairs, a small table with water and tissues, a few plants and a window onto a garden.',
+              'Sessions take place in a calm, daylit room on the ground floor of a converted coach house in Redland. It is kept simple on purpose: two comfortable chairs, a small table with water and tissues, a few plants and a window onto a garden.',
               'The room is step-free from the street, and there is a waiting area where you will not meet other clients. If you have any access needs, tell me and I will do what I can to meet them.'
             ],
             points: [{ text: 'A short walk from Redland station and several bus routes' }, { text: 'On-street parking nearby, free after 6pm' }, { text: `Address: ${ADDRESS_LINES.join(', ')}` }],
-            image: sampleImage('therapist-room-detail'),
+            image: sampleImage('therapist-room'),
             actionLabel: 'Fees and practical information',
             actionLink: pageLink('fees')
           },
@@ -324,7 +315,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             { icon: 'clock', label: `A call takes ${CALL_TIME}` },
             { icon: 'map-pin', label: 'Redland, Bristol, or online' }
           ],
-          altNote: 'Prefer to talk?',
+          altNote: 'You can also ring',
           altLabel: `Call ${PHONE_TEXT}`,
           altLink: PHONE_LINK
         })
@@ -438,7 +429,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
               { icon: 'clock', label: `A call takes ${CALL_TIME}` },
               { icon: 'banknote', label: 'It is free, with no obligation' }
             ],
-            altNote: 'Prefer to talk?',
+            altNote: 'You can also ring',
             altLabel: `Call ${PHONE_TEXT}`,
             altLink: PHONE_LINK
           })
@@ -449,7 +440,13 @@ export const THERAPIST_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Contact',
           heading: 'Request an introductory call',
-          lead: 'Tell me a little about what you are looking for, or simply ask a question. You do not need to explain everything now.'
+          lead: 'Tell me a little about what you are looking for, or simply ask a question. You do not need to explain everything now.',
+          facts: [
+            { icon: 'clock', label: CALL_TIME.charAt(0).toUpperCase() + CALL_TIME.slice(1) },
+            { icon: 'banknote', label: 'It is free' },
+            { icon: 'mail', label: 'I reply within two days' }
+          ],
+          image: sampleImage('therapist-room-detail')
         }),
         // Crisis signposting before the form, not under it: someone who needs help now should not have to scroll past an
         // enquiry to find it, and on a phone each number is one tap. That this practice is not an emergency service is
@@ -471,7 +468,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
         b.place('contact.form', {
           offlinePhone: PHONE_TEXT,
           offlineEmail: EMAIL_TEXT,
-          offlineMessage: 'Online enquiries are not switched on yet, so this form cannot send. Please call or email me instead.',
+          offlineMessage: 'The enquiry form on this site is not connected yet. Ring or write instead; if I do not pick up, leave a message and I will ring you back.',
           heading: 'Get in touch',
           lead: 'I read every message myself and reply within two working days, by email unless you ask me to call.',
           fields: [
@@ -502,11 +499,9 @@ export const THERAPIST_KIT: SiteKit = siteKit(
         b.place(
           'contact.details',
           {
-            heading: 'Call, email or visit',
-            lead: 'A call or email is just as welcome. If I do not pick up, leave a message and I will ring you back.',
+            heading: 'Where and when we would meet',
+            lead: 'In the room in Redland, or online from wherever you are private and comfortable.',
             items: [
-              { icon: 'phone', label: 'Phone', value: PHONE_TEXT, link: PHONE_LINK },
-              { icon: 'mail', label: 'Email', value: EMAIL_TEXT, link: EMAIL_LINK },
               { icon: 'map-pin', label: 'Address', value: ADDRESS_LINES.join(', '), link: NONE }
             ],
             hoursLabel: 'Session times',
@@ -532,7 +527,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           taxonomies: {}
         },
         entryLayout: 'service-entry',
-        archiveLayout: 'service-archive',
+        archiveLayout: 'service-list',
         inMenu: true,
         entries: AREAS.map(areaEntry)
       }

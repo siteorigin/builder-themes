@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "How to reach a practice in a hairline list: phone, email and address with line icons and tel and mailto links, opening hours as day and time rows, and an optional directions link. Anything left empty is omitted. There is no form.",
+	"description": "How to reach a practice in a hairline list: phone, email and address with line icons and tel and mailto links, opening hours as day and time rows, and an optional directions link. Anything left empty is omitted. There is no form. Other layouts set contact and hours in two columns, put the hours on the visit card over a coloured panel, or set the first detail (a phone number) at headline size; the last two can open a contact page with Heading 1.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -232,6 +232,16 @@
 			],
 			"description": "Filled for the page's appointment or enquiry action; outlined for a way to read more, so the filled button always means the next step.",
 			"group": "Action"
+		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "An optional picture of the place. With the hours on a card it stands behind the card; elsewhere it has a frame of its own."
 		}
 	},
 	"copyFields": [
@@ -244,7 +254,8 @@
 		"hours.day",
 		"hours.time",
 		"directionsLabel",
-		"actionLabel"
+		"actionLabel",
+		"image"
 	],
 	"outline": {
 		"root": {
@@ -565,6 +576,25 @@
 			"styleControls": [
 				"rowGap"
 			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"parallax",
+				"radius",
+				"shadow"
+			]
 		}
 	},
 	"examples": [
@@ -643,6 +673,28 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Introduction beside the details"
+				},
+				"columns": {
+					"label": "Contact and hours in columns"
+				},
+				"panel": {
+					"label": "Hours on the visit card"
+				},
+				"large": {
+					"label": "First detail large"
 				}
 			}
 		}

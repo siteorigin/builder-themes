@@ -50,7 +50,7 @@ export const INSTRUCTOR_LIST: Instructor[] = [
     role: 'Yoga teacher',
     teaches: 'Foundations yoga',
     days: 'Tuesday and Saturday mornings',
-    excerpt: 'Freya says what each shape is for in plain words, shows an easier and a harder way in, and leaves time to ask.',
+    excerpt: 'Freya says what each shape is for, shows an easier and a harder way in, and leaves time to ask.',
     body: [
       'Freya started in a church hall class and still teaches the way she was taught: slowly, with the instructions said out loud and no expectation that anyone looks like a picture.',
       'Her Foundations yoga class is where most people at the studio begin. She keeps the numbers small enough that she can see everyone, and she will always show a version that asks less of you.',
@@ -134,11 +134,11 @@ export const CLASS_LIST: StudioClass[] = [
     instructors: ['en_ofinstructorfreya', 'en_ofinstructormarisol'],
     body: [
       'Foundations yoga is where we suggest you begin. Each week the class takes a small handful of shapes and teaches them properly: where your feet go, what to feel, how to come out again.',
-      '## What happens in a class',
+      '### What happens in a class',
       'We start sitting or lying down and settle for a few minutes. The teacher shows each shape, says what it is for, and offers an easier and a harder way in. Blocks and bolsters are part of the class, not a sign you are doing it wrong. We finish with a few minutes of rest.',
-      '## Who it suits',
+      '### Who it suits',
       'Anyone new to yoga, and anyone who wants a slower, more explained class than they have been to before. You do not need to be flexible. There is no need to join in with everything.',
-      '## Before you come',
+      '### Before you come',
       'Tell the teacher at the desk if you have an injury or a condition you would like them to know about. We cannot give medical advice, so if you are unsure whether a class is right for you, please check with your own doctor or physiotherapist first.'
     ],
     picture: 'studio-mat'
@@ -161,11 +161,11 @@ export const CLASS_LIST: StudioClass[] = [
     instructors: ['en_ofinstructordaniel'],
     body: [
       'Pilates foundations teaches the method from the beginning. We work on a mat, with a small number of movements, in an order that builds slowly.',
-      '## What happens in a class',
+      '### What happens in a class',
       'We begin lying down with a few minutes of breathing and settling, then work through a short sequence. Daniel explains each movement before you try it and comes round to adjust where it helps. Nothing is rushed, and there is always a smaller version of a movement.',
-      '## Who it suits',
+      '### Who it suits',
       'Anyone starting Pilates, or coming back to it after a break. It is also a good first step before the reformer classes.',
-      '## Before you come',
+      '### Before you come',
       'Mention anything you would like the instructor to know, such as an injury or a recent operation, when you arrive. We cannot give medical advice, so if you are unsure, please ask your own doctor or physiotherapist first.'
     ],
     picture: 'studio-detail'
@@ -188,11 +188,11 @@ export const CLASS_LIST: StudioClass[] = [
     instructors: ['en_ofinstructordaniel'],
     body: [
       'The reformer is a wooden frame with a sliding carriage, springs and straps. It can look intimidating. In this class you are shown each part before you use it, and the springs are set for you.',
-      '## What happens in a class',
+      '### What happens in a class',
       'We keep the group small so Daniel can see everyone. You begin lying down on the carriage and learn how it moves, then work through a gentle sequence for the legs, back and arms. The springs make the movements lighter or harder, and he will change them as you go.',
-      '## Who it suits',
+      '### Who it suits',
       'People new to the reformer, whether or not they have done Pilates on a mat. You do not need to have done mat Pilates first.',
-      '## Before you come',
+      '### Before you come',
       'Reformer classes are small, so it helps to enquire first and let us know it is your first time. Mention any injury or condition when you arrive. We cannot give medical advice.'
     ],
     picture: 'studio-reformer'
@@ -215,11 +215,11 @@ export const CLASS_LIST: StudioClass[] = [
     instructors: ['en_ofinstructormarisol'],
     body: [
       'Slow flow links shapes together at a gentle pace. It is open to every level, and the teacher offers different versions of each shape so the whole room can work on the same thing in different ways.',
-      '## What happens in a class',
+      '### What happens in a class',
       'The class begins with a few minutes of settling, then moves through a sequence that repeats and develops so you learn it as you go. Props are offered throughout, and the last ten minutes are for resting.',
-      '## Who it suits',
+      '### Who it suits',
       'Everyone. People new to yoga often like to try Foundations yoga first, but you are welcome here from your first class if you would rather.',
-      '## Before you come',
+      '### Before you come',
       'Tell the teacher about anything you would like them to know. We cannot give medical advice, so if you are unsure, please ask your own doctor or physiotherapist first.'
     ],
     picture: 'studio-space'
@@ -242,11 +242,11 @@ export const CLASS_LIST: StudioClass[] = [
     instructors: ['en_ofinstructordaniel'],
     body: [
       'Strength Pilates builds on the mat basics. The movements are the ones you meet in Pilates foundations, with light weights and resistance bands added and a steadier pace.',
-      '## What happens in a class',
+      '### What happens in a class',
       'We warm up, work through a longer sequence with the weights and bands, and finish with stretching. Daniel suggests lighter or heavier options for each movement, so people with different amounts of experience work side by side.',
-      '## Who it suits',
+      '### Who it suits',
       'People who have already done some Pilates, perhaps in our foundations class. If you are not sure whether you are ready, ask and we will suggest a class to begin with.',
-      '## Before you come',
+      '### Before you come',
       'Let the instructor know about anything they should be aware of when you arrive. We cannot give medical advice.'
     ],
     picture: 'studio-hero'

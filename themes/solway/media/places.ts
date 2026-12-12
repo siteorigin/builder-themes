@@ -25,5 +25,11 @@ export const SOLWAY_PLACES_MEDIA: PackMediaSource[] = [
   photo('trainer-space', 'trainer-space.jpg', 'The training studio', 'An empty small training studio in daylight with a wooden floor, a rack of dumbbells, a rolled mat, a window and plants.'),
   photo('dental-welcome', 'dental-welcome.jpg', 'Dentist greeting a visitor', 'A dentist in a sage green tunic smiling at a patient at the start of an appointment, in a bright surgery with pale oak cupboards.'),
   photo('trainer-coaching', 'trainer-coaching.jpg', 'Coaching a band pull', 'A personal trainer and an older client smiling at each other while they both pull a resistance band at chest height, in a studio with a warm plaster wall.'),
+  photo('therapist-session', 'therapist-session.jpg', 'A counselling session', 'A counsellor in an armchair listening to a client, who sits with their back to the camera, in a daylit room with a large plant.'),
+  photo('physio-mill', 'physio-mill.jpg', 'The entrance to a converted mill', 'Glass doors into a brick mill building, with a level paved approach, a handrail, climbing plants and parking spaces beside it.'),
+  photo('dental-consult', 'dental-consult.jpg', 'A dentist explaining with a model', 'A dentist in a sage green tunic holding a model of teeth while he talks with a patient beside a bright window.'),
+  photo('studio-tea', 'studio-tea.jpg', 'Tea after a class', 'Four people sitting on cushions and a low bench with mugs of tea after a class, in a sunlit studio with rolled mats.'),
+  photo('trainer-track', 'trainer-track.jpg', 'Coaching on an athletics track', 'A personal trainer running beside an older client along a lane of an outdoor athletics track, under a pale open sky.'),
+  photo('salon-front', 'salon-front.jpg', 'A hair salon on a harbour street', 'A red-painted salon shopfront with plants by the open door, arched mirrors and leather chairs inside, and boats at the end of the street.'),
   photo('physio-conversation', 'physio-conversation.jpg', 'Physiotherapist listening to a patient', 'A physiotherapist on a stool listening to a patient who sits on a treatment couch and explains something with one hand, beside a window and a rolled exercise mat.'),
 ];

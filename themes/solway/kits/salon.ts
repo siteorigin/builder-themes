@@ -216,7 +216,7 @@ export const SALON_KIT: SiteKit = siteKit(
               { id: 'fact-1', icon: 'clock', label: 'We reply within one working day' },
               { id: 'fact-2', icon: 'map-pin', label: 'Little Harbour' }
             ],
-            altNote: 'Prefer to talk?',
+            altNote: 'Or call the salon',
             altLabel: `Call ${SALON_PHONE}`,
             altLink: telLink
           }
@@ -228,13 +228,14 @@ export const SALON_KIT: SiteKit = siteKit(
           heading: 'Services and prices',
           lead: 'Cuts, colour and occasion hair: what each appointment involves, how long it usually takes and our standard fee.',
           facts: [
-            { id: 'fact-1', icon: 'pound-sterling', label: '“From” prices agreed before we start' },
+            { id: 'fact-1', icon: 'pound-sterling', label: '“From” prices settled at the consultation' },
             { id: 'fact-2', icon: 'calendar', label: '24 hours’ notice to change or cancel' }
           ],
           // The menu starts just under this card, so its next step is the request, not a jump down the page.
           actionLabel: REQUEST,
-          actionLink: pageLink('book')
-        }),
+          actionLink: pageLink('book'),
+          image: sampleImage('salon-detail')
+        }, { variant: { layout: 'plate' } }),
         b.place(
           'pricing.menu',
           {
@@ -311,22 +312,18 @@ export const SALON_KIT: SiteKit = siteKit(
               { id: 'fact-1', icon: 'clock', label: 'We reply within one working day' },
               { id: 'fact-2', icon: 'map-pin', label: 'Fenwick Yard, Quay Street' }
             ],
-            altNote: 'Prefer to talk?',
+            altNote: 'Or call the salon',
             altLabel: `Call ${SALON_PHONE}`,
             altLink: telLink
           }
         )
       ]),
       kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Cuts, colour and styling at {siteName}, and the salon itself.' }, (b) => [
-        b.place('intro.page', {
+        b.place('media.gallery', {
           eyebrow: 'Gallery',
           heading: 'Cuts, colour and styling',
+          headingLevel: 'h1',
           lead: 'Different lengths and textures. Every caption says what was done, so you can ask for something similar.',
-          actionLabel: REQUEST,
-          actionLink: pageLink('book')
-        }),
-        b.place('media.gallery', {
-          heading: '',
           images: [
             { image: sampleImage('salon-work-1'), caption: 'A shoulder-length bob with soft layers', action: 'image' },
             { image: sampleImage('salon-work-2'), caption: 'Long layers with soft caramel tones, seen from behind', action: 'image' },
@@ -350,7 +347,7 @@ export const SALON_KIT: SiteKit = siteKit(
             points: [
               { id: 'p-1', text: 'Two cutting chairs and a backwash basin, so it stays quiet' },
               { id: 'p-2', text: 'Step-free entrance from the yard' },
-              { id: 'p-3', text: 'Plain bottles of what we use, and we will tell you what is in them' }
+              { id: 'p-3', text: 'Refill bottles of what we use, and we will tell you what is in them' }
             ],
             image: sampleImage('salon-interior'),
             actionLabel: 'Find the salon',
@@ -363,12 +360,12 @@ export const SALON_KIT: SiteKit = siteKit(
         b.place('cta.banner', {
           eyebrow: 'Appointments',
           heading: 'Like something you have seen?',
-          lead: 'Bring a picture or tell us in words. We will say what it would take and what it would cost before we start.',
+          lead: 'Bring a picture or tell us in words. We will say what it would take and what it would cost, and then you choose.',
           primaryLabel: REQUEST,
           primaryLink: pageLink('book'),
           secondaryLabel: '',
           facts: [{ id: 'fact-1', icon: 'clock', label: 'We reply within one working day' }],
-          altNote: 'Prefer to talk?',
+          altNote: 'Or call the salon',
           altLabel: `Call ${SALON_PHONE}`,
           altLink: telLink
         })
@@ -379,8 +376,9 @@ export const SALON_KIT: SiteKit = siteKit(
           heading: 'Find us on Quay Street',
           lead: 'A small salon in Fenwick Yard, two minutes from the harbour. Here is when we are open and how to get in.',
           actionLabel: REQUEST,
-          actionLink: pageLink('book')
-        }),
+          actionLink: pageLink('book'),
+          image: sampleImage('salon-front')
+        }, { variant: { layout: 'plate' } }),
         b.place('contact.details', {
           heading: 'Contact and opening hours',
           lead: 'Call or email if you have a question. We usually reply within one working day.',
@@ -391,14 +389,14 @@ export const SALON_KIT: SiteKit = siteKit(
           ],
           hoursLabel: 'Opening hours',
           hours: hoursRows
-        }),
+        }, { variant: { layout: 'columns' } }),
         b.place(
           'content.text',
           {
             eyebrow: 'Getting here',
             heading: 'Arriving and parking',
             body: paragraphs(
-              'The salon is at the back of Fenwick Yard, through the arch beside the bakery. The entrance is step-free and the door opens wide enough for a pushchair or a wheelchair.',
+              'Look for the red shopfront on Quay Street, at the corner of Fenwick Yard. The front door has one low step. The yard door beside it is step-free, and wide enough for a pushchair or a wheelchair.',
               'The nearest bus stop is Harbour Road, a two-minute walk. There is pay-and-display parking on Quay Street and in the Mill Lane car park, five minutes away.',
               'If you are running late, please call so we can plan around you. We would rather start a little late than rush your appointment.'
             )
@@ -415,23 +413,20 @@ export const SALON_KIT: SiteKit = siteKit(
             primaryLink: pageLink('book'),
             secondaryLabel: '',
             facts: [{ id: 'fact-1', icon: 'clock', label: 'We reply within one working day' }],
-            altNote: 'Prefer to talk?',
+            altNote: 'Or call the salon',
             altLabel: `Call ${SALON_PHONE}`,
             altLink: telLink
           }
         )
       ]),
       kitPage({ key: 'book', title: 'Book', route: '/book/', description: 'Ask {siteName} for an appointment.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Appointments',
-          heading: 'Ask for an appointment',
-          lead: 'Tell us what you would like and which days suit you. This sends a request, not a booking: nothing is booked until we reply to confirm a time.'
-        }),
         b.place('contact.form', {
           offlinePhone: SALON_PHONE,
           offlineEmail: SALON_EMAIL,
-          heading: 'Your request',
-          lead: 'The more you tell us, the better we can plan your time.',
+          eyebrow: 'Appointments',
+          heading: 'Ask for an appointment',
+          headingLevel: 'h1',
+          lead: 'Tell us what you would like and which days suit you. Nothing is booked until we reply to confirm a time.',
           fields: [
             { id: 'f-1', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f-2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
@@ -470,27 +465,25 @@ export const SALON_KIT: SiteKit = siteKit(
           successMessage: 'Thank you. Your request has been sent. Nothing is booked yet: we will reply to confirm a time.',
           errorMessage: `Your request did not send. Please call ${SALON_PHONE} or email ${SALON_EMAIL} instead.`,
           note: 'This is a request, not a booking, and we will reply to confirm a time. Please do not send card details here.'
-        }, { anchor: 'request' }),
+        }, { variant: { tone: 'opening', layout: 'card' }, anchor: 'request' }),
         b.place(
           'contact.details',
           {
-            heading: 'Prefer to talk?',
-            lead: 'Call or email and we will find a time with you. If nobody answers, leave a message: we ring back.',
+            heading: 'Or call in',
+            lead: 'We are on Quay Street, and glad to look at your hair and talk it over.',
             items: [
-              { id: 'item-1', icon: 'phone', label: 'Phone', value: SALON_PHONE, link: telLink },
-              { id: 'item-2', icon: 'mail', label: 'Email', value: SALON_EMAIL, link: mailLink },
               { id: 'item-3', icon: 'map-pin', label: 'Address', value: SALON_ADDRESS, link: NO_LINK }
             ],
             hoursLabel: 'Opening hours',
             hours: hoursRows
           },
-          { variant: { tone: 'muted' } }
+          { variant: { layout: 'columns' } }
         ),
         b.place(
           'content.steps',
           {
             eyebrow: 'Your first visit',
-            heading: 'What happens next',
+            heading: 'How we fix your time',
             lead: 'From asking to leaving, so there are no surprises on the day.',
             steps: [
               { id: 's-1', when: 'Before your visit', icon: 'send', title: 'You send a request', description: 'Tell us what you would like and which days suit you. A rough idea is enough.', note: 'A picture of the look you like helps.' },
@@ -528,7 +521,7 @@ export const SALON_KIT: SiteKit = siteKit(
           }
         },
         entryLayout: 'person-entry',
-        archiveLayout: 'person-archive',
+        archiveLayout: 'person-portraits',
         inMenu: true,
         entries: [
           {

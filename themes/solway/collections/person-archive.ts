@@ -8,7 +8,7 @@
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
-import { archiveLoop, item, linkText, LINKED_TITLE, WIDTH } from './parts';
+import { archiveLoop, CROSSING, INDEX_SECTION, item, linkText, LINKED_TITLE, WIDTH } from './parts';
 
 /** A small label over its value in the card's foot: what the person sees people for, or their days. */
 const LABEL = { textStyle: tok('text.small'), color: tok('color.muted'), fontWeight: '600' };
@@ -108,11 +108,11 @@ export const PERSON_ARCHIVE_LAYOUT = collectionLayout(
     // At most three across, each a third of the row: three people fill it, and a fourth starts the next row rather than
     // squeezing four portraits in.
     const grid = b.el('grid', 'div', { name: 'People', styles: {
-      base: { layout: 'grid', columns: 1, gap: tok('space.lg'), ...WIDTH },
+      base: { layout: 'grid', columns: 1, gap: tok('space.lg'), ...WIDTH, customCss: CROSSING },
       // The cards' own end margin is the space between rows of cards, as their rows are the grid's; the grid gives the
       // last one back.
-      desktop: { customCss: 'grid-template-columns: repeat(auto-fill, minmax(max(16rem, calc((100% - 2 * var(--so-space-lg)) / 3)), 1fr)); row-gap: 0; margin-block-end: calc(-1 * var(--so-space-lg))' }
+      desktop: { customCss: CROSSING + '; grid-template-columns: repeat(auto-fill, minmax(max(16rem, calc((100% - 2 * var(--so-space-lg)) / 3)), 1fr)); row-gap: 0; margin-block-end: calc(-1 * var(--so-space-lg))' }
     } }, [loop]);
-    return [b.el('section', 'section', { name: 'People list', styles: { base: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.section'), paddingInline: tok('container.gutter') } } }, [grid])];
+    return [b.el('section', 'section', { name: 'People list', styles: INDEX_SECTION }, [grid])];
   }
 );

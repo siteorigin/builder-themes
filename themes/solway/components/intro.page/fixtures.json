@@ -258,5 +258,435 @@
 			"facts": [],
 			"actionLabel": ""
 		}
+	},
+	"picture-default": {
+		"props": {
+			"eyebrow": "Your first appointment",
+			"heading": "What happens at your first appointment",
+			"lead": "Here is how a first visit goes, what to bring and what you can ask for.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "pound-sterling",
+					"label": "£65, paid on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "clipboard-list",
+					"label": "Bring any referral letters"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"picture-media-start": {
+		"props": {
+			"eyebrow": "Your first appointment",
+			"heading": "What happens at your first appointment",
+			"lead": "Here is how a first visit goes, what to bring and what you can ask for.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "pound-sterling",
+					"label": "£65, paid on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "clipboard-list",
+					"label": "Bring any referral letters"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"facts-media-start": {
+		"props": {
+			"eyebrow": "Your first appointment",
+			"heading": "What happens at your first appointment",
+			"lead": "Here is how a first visit goes, what to bring and what you can ask for.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "pound-sterling",
+					"label": "£65, paid on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "clipboard-list",
+					"label": "Bring any referral letters"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"picture-split": {
+		"props": {
+			"eyebrow": "Your first appointment",
+			"heading": "What happens at your first appointment",
+			"lead": "Here is how a first visit goes, what to bring and what you can ask for.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "pound-sterling",
+					"label": "£65, paid on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "clipboard-list",
+					"label": "Bring any referral letters"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"facts-split": {
+		"props": {
+			"eyebrow": "Your first appointment",
+			"heading": "What happens at your first appointment",
+			"lead": "Here is how a first visit goes, what to bring and what you can ask for.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "pound-sterling",
+					"label": "£65, paid on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "clipboard-list",
+					"label": "Bring any referral letters"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"picture-centered": {
+		"props": {
+			"eyebrow": "Your first appointment",
+			"heading": "What happens at your first appointment",
+			"lead": "Here is how a first visit goes, what to bring and what you can ask for.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "pound-sterling",
+					"label": "£65, paid on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "clipboard-list",
+					"label": "Bring any referral letters"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"facts-centered": {
+		"props": {
+			"eyebrow": "Your first appointment",
+			"heading": "What happens at your first appointment",
+			"lead": "Here is how a first visit goes, what to bring and what you can ask for.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "pound-sterling",
+					"label": "£65, paid on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "clipboard-list",
+					"label": "Bring any referral letters"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"picture-headline": {
+		"props": {
+			"eyebrow": "Your first appointment",
+			"heading": "What happens at your first appointment",
+			"lead": "Here is how a first visit goes, what to bring and what you can ask for.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "pound-sterling",
+					"label": "£65, paid on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "clipboard-list",
+					"label": "Bring any referral letters"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "headline"
+		}
+	},
+	"facts-headline": {
+		"props": {
+			"eyebrow": "Your first appointment",
+			"heading": "What happens at your first appointment",
+			"lead": "Here is how a first visit goes, what to bring and what you can ask for.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "pound-sterling",
+					"label": "£65, paid on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "clipboard-list",
+					"label": "Bring any referral letters"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		},
+		"variants": {
+			"layout": "headline"
+		}
+	},
+	"picture-plate": {
+		"props": {
+			"eyebrow": "Your first appointment",
+			"heading": "What happens at your first appointment",
+			"lead": "Here is how a first visit goes, what to bring and what you can ask for.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "pound-sterling",
+					"label": "£65, paid on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "clipboard-list",
+					"label": "Bring any referral letters"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "plate"
+		}
+	},
+	"picture-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "معلومات عملية",
+			"heading": "ماذا تتوقع في موعدك الأول",
+			"lead": "دليل قصير للزيارة الأولى: مدتها وما تحضره معك وما يحدث في النهاية.",
+			"actionLabel": "اطّلع على الرسوم",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "٤٥ دقيقة"
+				},
+				{
+					"id": "f2",
+					"icon": "map-pin",
+					"label": "مدخل بلا درج"
+				}
+			],
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "headline"
+		}
+	},
+	"picture-no-facts": {
+		"props": {
+			"eyebrow": "Practical information",
+			"actionLabel": "See the fees",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "plate"
+		}
+	},
+	"picture-inverse": {
+		"props": {
+			"eyebrow": "Your first appointment",
+			"heading": "What happens at your first appointment",
+			"lead": "Here is how a first visit goes, what to bring and what you can ask for.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "pound-sterling",
+					"label": "£65, paid on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "clipboard-list",
+					"label": "Bring any referral letters"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "inverse"
+		}
 	}
 }
