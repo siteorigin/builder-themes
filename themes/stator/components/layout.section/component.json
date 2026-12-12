@@ -74,6 +74,9 @@
 				},
 				"brand": {
 					"label": "Brand"
+				},
+				"stage": {
+					"label": "Product stage"
 				}
 			}
 		},

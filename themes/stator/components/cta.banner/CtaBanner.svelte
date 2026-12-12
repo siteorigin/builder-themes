@@ -64,8 +64,8 @@
 <style>
 	/* design-lint-allow-component spacing-budget: a panel groups copy and actions at three paddings, one per breakpoint */
 	/*
-	 * One dark panel on the page's own ground (the tone paints the panel, not the band). Start-aligned, the copy takes
-	 * the start of a row and the actions its end, on the copy's last baseline; Centred stacks them. The panel sets the
+	 * The stage again, to close the page: one wide panel on the page's own ground (the tone paints the panel, not the band). Start-aligned, the copy takes
+	 * the start of a row and the actions its end, level with its middle; Centred stacks them. The panel sets the
 	 * colours drawn on its ground, since the root's tone class is not always the panel's.
 	 */
 	.cta {
@@ -85,21 +85,26 @@
 		gap: var(--so-space-xl);
 		padding: var(--so-space-xl) var(--so-space-lg);
 		border: 1px solid var(--cta-line);
-		border-radius: var(--so-radius-lg);
-		background: var(--cta-ground);
+		border-radius: calc(var(--so-radius-frame, var(--so-radius-lg)) + var(--so-space-2xs));
+		background-color: var(--cta-ground);
 		color: var(--cta-ink);
 	}
 	:where(.cta--tone-default) {
-		--cta-ground: var(--so-color-brand);
-		--cta-ink: var(--so-color-on-brand);
+		--cta-ground: var(--so-color-stage, var(--so-color-brand));
+		--cta-ink: var(--so-color-on-stage, var(--so-color-on-brand));
 		--cta-line: transparent;
 	}
 	:where(.cta--tone-default) .cta__panel {
-		--so-surface-ink: var(--so-color-on-brand);
-		--so-surface-ink-text: var(--so-color-brand-strong);
-		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		background-image: repeating-radial-gradient(
+			circle at 82% 130%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
 	}
 	:where(.cta--tone-muted) {
 		--cta-ground: var(--so-color-surface-alt);
@@ -143,16 +148,16 @@
 		vertical-align: 0.05em;
 	}
 	.cta__heading {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
 	}
 	.cta__lead {
 		max-width: 34em;
 		margin-block-start: var(--so-space-xs);
-		color: color-mix(in srgb, currentColor 78%, transparent);
+		color: color-mix(in srgb, currentColor 84%, transparent);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		letter-spacing: var(--so-text-lead-tracking);
@@ -170,6 +175,15 @@
 		padding-block: max(0.2em, calc((2.75rem - 1lh) / 2));
 	}
 
+	@media (max-width: 479.98px) {
+		:where(.cta__actions) > :global(*) {
+			width: 100%;
+		}
+		:where(.cta__actions) :global(.cta__link) {
+			width: auto;
+			align-self: center;
+		}
+	}
 	@media (min-width: 768px) {
 		.cta__panel {
 			padding: var(--so-space-2xl);
@@ -184,7 +198,7 @@
 		}
 		:where(.cta--layout-start) .cta__panel {
 			grid-template-columns: minmax(0, 1fr) auto;
-			align-items: end;
+			align-items: center;
 			column-gap: var(--so-space-3xl);
 		}
 		:where(.cta--layout-start) .cta__actions {
@@ -193,7 +207,7 @@
 	}
 	@media (min-width: 1024px) {
 		.cta__panel {
-			padding: var(--so-space-3xl) var(--so-space-3xl);
+			padding: calc(var(--so-space-3xl) * 1.1) var(--so-space-3xl);
 		}
 	}
 

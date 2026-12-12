@@ -493,5 +493,10 @@
 		"props": {
 			"links": []
 		}
+	},
+	"stage": {
+		"props": {
+			"surface": "stage"
+		}
 	}
 }

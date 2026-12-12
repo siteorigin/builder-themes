@@ -26,15 +26,15 @@ const STORES = [
   { platform: 'android', label: 'Download for Android', link: { type: 'url', target: 'https://example.com/trailnote/android' } }
 ];
 
-/** The install close every page that sells the app ends on: the store buttons on the dark band. */
+/** The install close every page that sells the app ends on: the store buttons on the stage. */
 const downloadBand = (b: ContentBuilder, anchor: string) =>
   b.place('layout.section', {}, {
     anchor,
-    variant: { tone: 'inverse' },
+    variant: { tone: 'stage' },
     slots: {
       content: [
-        b.text(`${anchor}-heading`, 'h2', 'Take it on your next walk', { name: 'Heading', styles: { textStyle: tok('text.h2'), marginBlockEnd: tok('space.lg') } }),
-        b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' }, { variant: { tone: 'inverse' } })
+        b.text(`${anchor}-heading`, 'h2', 'Take it on your next walk', { name: 'Heading', styles: { textStyle: tok('text.h1'), marginBlockEnd: tok('space.lg') } }),
+        b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' }, { variant: { tone: 'stage' } })
       ]
     }
   });
@@ -47,6 +47,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
     siteTypes: ['product', 'other'],
     tags: ['mobile app', 'app landing page', 'ios', 'android', 'iphone', 'app store', 'google play', 'screenshots', 'release notes'],
     siteDescription: DESCRIPTION,
+    variation: 'field',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: DESCRIPTION }, (b) => [
         b.place('hero.device', {
@@ -58,7 +59,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           image: sampleImage('trailnote-map'),
           imageSecondary: sampleImage('trailnote-note'),
           caption: ''
-        }),
+        }, { variant: { tone: 'stage' } }),
         b.place('features.grid', {
           eyebrow: 'What it does',
           heading: 'Three things, done well',
@@ -212,6 +213,8 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        // The bar continues the stage the phones stand on.
+        surface: 'stage',
         links: [
           { label: 'Features', link: pageLink('features'), sub: false },
           { label: 'Screenshots', link: pageLink('screenshots'), sub: false },
@@ -242,7 +245,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
         contactHeading: 'Contact',
         contact: [{ label: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }],
         copyright: '© {year} {siteName}.'
-      })
+      }, { variant: { tone: 'dark' } })
     ]
   }
 );

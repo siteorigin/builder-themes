@@ -176,6 +176,10 @@
 				{
 					"value": "inverse",
 					"label": "Dark"
+				},
+				{
+					"value": "stage",
+					"label": "Product stage"
 				}
 			]
 		},

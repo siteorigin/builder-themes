@@ -20,7 +20,7 @@ const EXAMPLES = '@collection:examples';
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} turns a short brief into a structured first draft that you review, edit and make your own.';
 const muted = { variant: { tone: 'muted' } };
-const dark = { variant: { tone: 'inverse' } };
+const stage = { variant: { tone: 'default' } };
 
 /** Where every Start free trial action goes: the product's own sign-up. A placeholder on a reserved example domain until
  * the owner sets theirs. Actions that open the plans say so ("See plans"). */
@@ -70,9 +70,10 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
     siteTypes: ['product', 'business'],
     tags: ['ai', 'ai tool', 'assistant', 'writing', 'drafting', 'saas', 'free trial', 'startup', 'pricing'],
     siteDescription: DESCRIPTION,
+    variation: 'marker',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: DESCRIPTION }, (b) => [
-        b.place('hero.screenshot', {
+        b.place('hero.split', {
           eyebrow: 'Drafting for work documents',
           heading: 'From a short brief to a first draft',
           lead: 'Write a short brief. Get a structured draft and a checklist of what to confirm before you send it.',
@@ -80,12 +81,8 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           primaryLink: TRIAL,
           secondaryLabel: 'Read the example',
           secondaryLink: { ...pageLink('home'), anchor: 'example' },
-          image: sampleImage('draftwise-hero'),
-          frameTitle: '',
-          caption: 'A sample, written by hand: the brief, the draft written from it, and a Wednesday deadline the brief did not ask for, waiting for your decision.'
-        // A centred statement over the whole example, so Draftwise opens differently from the board-led SaaS kit and its
-        // brief and draft show wide.
-        }, { variant: { layout: 'centered' }, overrides: { media: { phone: { aspectRatio: '4/5', objectPosition: '0% 0%' } } } }),
+          image: sampleImage('draftwise-hero')
+        }),
         b.place('blog.posts', { collection: USE_CASES, eyebrow: 'Use cases', heading: 'The documents it drafts', lead: 'Each has its own template, and a page on what the draft includes and what you still check.', count: 3, columns: '3', showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'What the draft includes' }, { variant: { layout: 'grid', tone: 'muted' } }),
         b.place('content.steps', {
           eyebrow: 'How it works',
@@ -129,7 +126,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
             { question: 'Can I use my own templates?', answer: paragraphs('Yes. Add a template with the sections and tone you use, and drafts will follow it.') }
           ]
         }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Try it on a document you need this week', lead: 'The free trial includes every feature. You choose a plan when it ends.', primaryLabel: 'Start free trial', primaryLink: TRIAL, secondaryLabel: 'Read the examples', secondaryLink: pageLink('examples') }, dark)
+        b.place('cta.banner', { eyebrow: '', heading: 'Try it on a document you need this week', lead: 'The free trial includes every feature. You choose a plan when it ends.', primaryLabel: 'Start free trial', primaryLink: TRIAL, secondaryLabel: 'Read the examples', secondaryLink: pageLink('examples') }, stage)
       ]),
       kitPage({ key: 'use-cases', title: 'Use cases', route: '/use-cases/', description: 'The documents {siteName} helps with, and what each draft includes.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Use cases', heading: 'The documents it helps with', lead: 'Each use case has a template, and a short page on what a draft includes and what you still check.' }),
@@ -145,7 +142,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           linkLabel: 'How it works',
           link: pageLink('how-it-works')
         }, { variant: { layout: 'media-end', tone: 'muted' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Do you write something else?', lead: 'Tell us what you write and we will say honestly whether it fits.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, dark)
+        b.place('cta.banner', { eyebrow: '', heading: 'Do you write something else?', lead: 'Tell us what you write and we will say honestly whether it fits.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, stage)
       ]),
       kitPage({ key: 'how-it-works', title: 'How it works', route: '/how-it-works/', description: 'How a draft is made in {siteName}, and what stays with you.' }, (b) => [
         b.place('intro.page', { eyebrow: 'How it works', heading: 'Brief, draft, review', lead: 'Three steps. The last one is yours.' }),
@@ -172,12 +169,12 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
             { question: 'Can I see what a draft is based on?', answer: paragraphs('A draft is based on your brief. The review checklist lists what to confirm against your own sources.') }
           ]
         }, muted),
-        b.place('cta.banner', { eyebrow: '', heading: 'See it on your own brief', lead: 'Or read the whole example first: the brief, the draft and what the checklist said.', primaryLabel: 'Start free trial', primaryLink: TRIAL, secondaryLabel: 'Read the examples', secondaryLink: pageLink('examples') }, dark)
+        b.place('cta.banner', { eyebrow: '', heading: 'See it on your own brief', lead: 'Or read the whole example first: the brief, the draft and what the checklist said.', primaryLabel: 'Start free trial', primaryLink: TRIAL, secondaryLabel: 'Read the examples', secondaryLink: pageLink('examples') }, stage)
       ]),
       kitPage({ key: 'examples', title: 'Examples', route: '/examples/', description: 'Static examples of briefs and the drafts written from them, written by hand.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Examples', heading: 'Briefs and the drafts they led to', lead: 'Every example here is written by hand to show a format. They are not live results.' }),
         b.place('blog.posts', { collection: EXAMPLES, heading: '', eyebrow: '', count: 8, showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'Read the example' }, { variant: { layout: 'image-left' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Write your own brief', lead: 'Your trial starts with your own documents, not ours.', primaryLabel: 'Start free trial', primaryLink: TRIAL, secondaryLabel: '' }, dark)
+        b.place('cta.banner', { eyebrow: '', heading: 'Write your own brief', lead: 'Your trial starts with your own documents, not ours.', primaryLabel: 'Start free trial', primaryLink: TRIAL, secondaryLabel: '' }, stage)
       ]),
       kitPage({ key: 'pricing', title: 'Pricing', route: '/pricing/', description: 'Plans for {siteName}, with a free trial.' }, (b) => [
         // The page's title and the plans share the first band, so the prices are on the first screen.

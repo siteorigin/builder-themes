@@ -1,8 +1,9 @@
 <script>
 	/**
-	 * Split hero: copy at the start, the product in an interface frame that runs off the page's inline-end edge (or
-	 * the start edge with Image first), so the viewport, not the container, crops the interface and more of it shows.
-	 * Stacked on a phone, with the frame held to the gutters.
+	 * Split hero: copy at the start, and at the end Stator's stage, a field of colour from the header to the foot of
+	 * the opening that runs off the page's edge, with the product raised on it at its own proportions (so a square, a
+	 * tall and a wide screenshot each show whole). Image first puts the stage on the other side. Stacked on a phone,
+	 * the stage runs the width of the page under the copy.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -48,7 +49,7 @@
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
-		!has(image) && !so_editing && 'hero--bare',
+		has(image) || so_editing ? 'hero--ends-on-stage' : 'hero--bare',
 		so_o?.root,
 		className
 	]}
@@ -102,7 +103,7 @@
 		/* How far the frame runs past the container's edge to the page's own: the page gutter plus the margin the
 		   content width leaves. The section clips what is beyond, so the viewport crops the picture. */
 		--hero-bleed: calc((100vw - min(100vw, var(--so-container-content))) / 2 + var(--so-container-gutter));
-		padding-block: min(var(--so-space-section), var(--so-space-3xl)) var(--so-space-section);
+		padding-block-start: min(var(--so-space-section), var(--so-space-3xl));
 		overflow-x: clip;
 	}
 	.hero__container {
@@ -139,11 +140,11 @@
 	}
 	.hero__heading {
 		margin: 0 0 var(--so-space-sm);
-		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
-		line-height: var(--so-text-h1-line-height);
-		font-weight: var(--so-text-h1-weight);
-		letter-spacing: var(--so-text-h1-tracking);
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
 		text-wrap: balance;
 	}
 	.hero__lead {
@@ -169,29 +170,35 @@
 		gap: var(--so-space-sm);
 	}
 
-	/* The interface frame: ruled, lifted, and square where the page's edge crops it. */
+	/* The stage: from tablet down it lies under the copy, the page's full width. */
 	.hero__figure {
-		position: relative;
+		display: grid;
+		align-items: center;
 		min-width: 0;
 		margin: 0;
-		overflow: hidden;
-		aspect-ratio: 4 / 5;
-		border: 1px solid var(--so-color-border);
-		border-radius: var(--so-radius-lg);
-		background: var(--so-color-surface);
-		color: var(--so-color-text);
-		box-shadow: var(--so-shadow-md);
+		margin-inline: calc(-1 * var(--hero-bleed));
+		padding-block: var(--so-space-2xl);
+		padding-inline: var(--hero-bleed);
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 50% 120%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
 	}
-	:where(.hero--tone-inverse) .hero__figure {
-		border-color: color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent);
-		box-shadow: 0 0 0 1px color-mix(in srgb, var(--so-color-on-inverse) 8%, transparent), var(--so-shadow-md);
-	}
+	/* The product: ruled, lifted and whole, at its own proportions until it outgrows the stage, then cropped from its
+	   top-left corner. */
 	:where(.hero__figure) :global(.hero__media) {
 		display: block;
 		width: 100%;
-		height: 100%;
+		height: auto;
 		min-width: 0;
-		aspect-ratio: inherit;
+		max-height: 44rem;
+		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		background: var(--so-color-surface);
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
 		object-fit: cover;
 		object-position: left top;
 	}
@@ -203,8 +210,8 @@
 		align-items: center;
 		justify-content: center;
 		gap: var(--so-space-sm);
+		aspect-ratio: 4 / 3;
 		min-height: 0;
-		border: 0;
 		background: var(--so-color-surface);
 		color: var(--so-color-muted);
 	}
@@ -217,28 +224,6 @@
 		text-transform: uppercase;
 	}
 
-	/* Tablet: still stacked, but the frame already runs off the end edge. */
-	@media (min-width: 768px) {
-		.hero__figure {
-			aspect-ratio: 16 / 10;
-			margin-inline-end: calc(-1 * var(--hero-bleed));
-			border-inline-end: 0;
-			border-start-end-radius: 0;
-			border-end-end-radius: 0;
-		}
-		:where(.hero--layout-media-start) .hero__figure {
-			margin-inline: calc(-1 * var(--hero-bleed)) 0;
-			border-inline: 0 1px solid var(--so-color-border);
-			border-start-start-radius: 0;
-			border-end-start-radius: 0;
-			border-start-end-radius: var(--so-radius-lg);
-			border-end-end-radius: var(--so-radius-lg);
-		}
-		:where(.hero--layout-media-start.hero--tone-inverse) .hero__figure {
-			border-inline-end-color: color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent);
-		}
-	}
-
 	/* Desktop: the site's twelve columns, the copy keeping its share, the frame taking the rest and the bleed. */
 	@media (min-width: 1024px) {
 		.hero__container {
@@ -248,15 +233,27 @@
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
+		.hero:where(:not(.hero--bare)) {
+			padding-block: 0;
+		}
+		.hero__container:where(:not(.hero--bare *)) {
+			align-items: stretch;
+			min-height: 46rem;
+		}
 		.hero__content {
 			grid-row: 1;
 			grid-column: 1 / var(--hero-line);
+			align-self: center;
+			padding-block: var(--so-space-2xl);
 			padding-inline-end: var(--so-space-lg);
 		}
 		.hero__figure {
+			--hero-inset: calc(var(--so-space-stage-inset, 2rem) + var(--so-space-xs));
 			grid-row: 1;
 			grid-column: var(--hero-line) / -1;
-			aspect-ratio: 4 / 3;
+			margin-inline: 0 calc(-1 * var(--hero-bleed));
+			padding-block: var(--hero-inset);
+			padding-inline: var(--hero-inset) var(--hero-bleed);
 		}
 		/* The picture first: the copy keeps its columns, at the end. */
 		:where(.hero--layout-media-start) .hero__container {
@@ -268,12 +265,15 @@
 		}
 		:where(.hero--layout-media-start) .hero__figure {
 			grid-column: 1 / var(--hero-line);
+			margin-inline: calc(-1 * var(--hero-bleed)) 0;
+			padding-inline: var(--hero-bleed) var(--hero-inset);
 		}
 		/* No picture in a published page: the copy takes two thirds of the row from the start, so a long heading keeps
 		   a display measure instead of stacking in the picture's empty half. */
 		.hero__content:where(.hero--bare *) {
 			grid-column: 1 / span min(var(--hero-columns), 8);
-			padding-inline: 0;
+			padding: 0;
+			padding-block-end: var(--so-space-section);
 		}
 	}
 

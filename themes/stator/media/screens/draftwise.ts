@@ -8,8 +8,8 @@
  *   npx tsx --tsconfig tsconfig.json themes/stator/media/screens/draftwise.ts review     those whose ID ends so
  *   ... --out <dir>                                                                     somewhere else, to compare
  *
- * Each is drawn to be read where the kit shows it. The workspace (the brief and draft, then the review) fills the hero's full-width frame
- * (896 × 560 CSS pixels, its brief and draft in the start half, which a phone shows); the three How it works steps
+ * Each is drawn to be read where the kit shows it. The hero's brief and draft stand on the split hero's stage at nearly
+ * its own size (640 × 580 CSS pixels); the three How it works steps
  * (640 × 400) and the template picker (720 × 450) fill a step or a feature row at 16:10; the four
  * documents, one each, fill a use-case or example card and its entry page (420 × 280, 3:2). Phones crop a picture from
  * its top start, so the start of each wide view holds what its copy talks about. There is no window chrome: the theme's
@@ -48,9 +48,9 @@ const CSS = `
 @font-face { font-family: Inter; src: url(data:font/woff2;base64,${font('inter', 'inter-latin-wght-normal.woff2')}) format('woff2'); font-weight: 100 900; }
 @font-face { font-family: Mono; src: url(data:font/woff2;base64,${font('jetbrains-mono', 'jetbrains-mono-latin-wght-normal.woff2')}) format('woff2'); font-weight: 100 800; }
 :root {
-  --ink: #122033; --muted: #52647b; --faint: #5f6f85; --line: #e2e8f1; --line-2: #d5ddea;
-  --ground: #f6f8fc; --panel: #ffffff; --accent: #2454d6; --accent-soft: #e9effc;
-  --ok: #17704a; --ok-soft: #e2f3ea; --added: #8f5208; --added-soft: #fcf1df; --mark: #fdf0d5;
+  --ink: #141414; --muted: #5c5b55; --faint: #6b6a63; --line: #e6e4da; --line-2: #d3d0c3;
+  --ground: #f8f7f2; --panel: #ffffff; --accent: #141414; --accent-soft: #fff0ab;
+  --ok: #17704a; --ok-soft: #e2f3ea; --added: #8f5208; --added-soft: #fcf1df; --mark: #ffe476;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; height: 100%; }
@@ -124,22 +124,25 @@ body { font: 500 14px/1.45 Inter, sans-serif; color: var(--ink); background: var
 .card.added .t { color: var(--added); }
 .card .acts { display: flex; gap: 6px; margin-top: 6px; }
 
-/* Hero: the brief and draft at the start, the review at the end, each half of the frame. */
-.hero { display: grid; grid-template-columns: 448px 1fr; flex: 1; min-height: 0; }
-.lhs { display: flex; flex-direction: column; gap: 14px; padding: 16px 22px 0; border-inline-end: 1px solid var(--line); min-width: 0; }
-.briefbox { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px 12px; border-radius: 10px; background: var(--ground); border: 1px solid var(--line); }
-.briefbox .label { margin-block-end: 2px; }
+/* Hero: what went in, on ink; what came back, on paper. */
+.duo { background: #fff; }
+.in { padding: 22px 30px 24px; background: #141414; color: #fff; }
+.in .label, .out .label { display: block; font-size: 13px; }
+.in .label { color: #c9c7bd; }
+.in p { margin-top: 10px; font-size: 22px; line-height: 1.4; font-weight: 500; letter-spacing: -.012em; }
+.out { flex: 1; display: flex; flex-direction: column; padding: 24px 30px 24px; }
+.out h1 { margin: 10px 0 14px; font-size: 31.5px; line-height: 1.14; font-weight: 680; letter-spacing: -.032em; }
+.out p { font-size: 21.5px; line-height: 1.44; margin-bottom: 12px; letter-spacing: -.008em; }
+.out .hl { background: #ffd836; box-shadow: 0 0 0 4px #ffd836; -webkit-box-decoration-break: clone; }
+.out .ask { margin-top: 4px; font-weight: 600; }
+.decide { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 12px 12px 12px 16px; border: 1.5px solid #141414; background: #fff; color: #141414; font-size: 17px; }
+.decide .i { width: 22px; height: 22px; }
+.decide .btn { height: 40px; padding: 0 18px; border-radius: 4px; font-size: 16px; }
 .kv { display: grid; grid-template-columns: 76px 1fr; gap: 8px; font-size: 14.5px; line-height: 1.4; }
 .kv b { font-weight: 600; color: var(--muted); }
 .kv ul { list-style: none; display: flex; flex-direction: column; gap: 2px; }
 .kv li { display: flex; gap: 7px; }
 .kv li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--faint); margin-top: 8px; flex: none; }
-.draft > .label { display: block; margin-block-end: 6px; }
-.cue { display: flex; align-items: center; gap: 6px; font-size: 14px !important; font-weight: 650; color: var(--added); margin-top: -2px; }
-.cue .i { width: 16px; height: 16px; }
-.draft h1 { font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.015em; margin-block-end: 8px; }
-.draft p { font-size: 17px; line-height: 1.48; margin-block-end: 7px; }
-.hero .side { gap: 10px; padding: 18px 20px; }
 .side.quiet { background: var(--ground); gap: 8px; }
 .side.quiet .kv { grid-template-columns: 1fr; gap: 1px; font-size: 13.5px; }
 
@@ -210,20 +213,15 @@ const ADDED = DOCS.followup.draft[2].p;
 const briefRows = (d: Doc) => `${d.brief.map(([k, v]) => `<div class="kv"><b>${k}</b><span>${v}</span></div>`).join('')}${d.points.length ? `<div class="kv"><b>Key points</b><ul>${d.points.map((p) => `<li>${p}</li>`).join('')}</ul></div>` : ''}`;
 const checkCard = (c: Check, actions = true) => `<div class="card ${c.state}"><div class="t">${checkIcon(c.state)}${c.label}</div><p>${c.detail}</p>${c.state === 'added' && actions ? '<div class="acts"><span class="btn sm">Keep</span><span class="btn sm">Take out</span></div>' : ''}</div>`;
 
-/** The hero: the brief and the draft written from it at the start (all a phone's crop shows, the flag included), the
- * review at the end. */
+/** The hero, nearly square: the few words that went in, the draft that came back, and the one line it added, marked and
+ * waiting for a decision. A phone's crop and a small card both still show the marked line. */
 const workspace = () => {
   const d = DOCS.followup;
-  const done = d.checks.filter((c) => c.state === 'ok').length;
-  return `<div class="app">${top('Website relaunch follow-up', 'Drafts / Meeting follow-up', `<span class="waits">1 decision waiting</span><span class="btn off">Mark as reviewed</span>`)}
-  <div class="hero">
-    <section class="lhs">
-      <div class="briefbox"><span class="label">Brief</span>${d.brief.map(([k, v]) => `<div class="kv"><b>${k}</b><span>${v}</span></div>`).join('')}<div class="kv"><b>Key points</b><span>${d.points.join(' · ')}</span></div></div>
-      <div class="draft"><span class="label">First draft</span>
-        <h1>${d.title}</h1>${d.draft.map((x) => (x.p === ADDED ? `<p><span class="hl">${x.p}</span></p><p class="cue">${icon('flag')}Not in your brief: keep it or take it out</p>` : `<p>${x.p}</p>`)).join('')}</div>
-    </section>
-    <aside class="side"><h3>Review<small>${done} of ${d.checks.length} checked</small></h3>${d.checks.map((c) => checkCard(c)).join('')}</aside>
-  </div></div>`;
+  return `<div class="app duo">
+    <section class="in"><span class="label">Your brief</span><p>${d.points.join('. ')}.</p></section>
+    <section class="out"><span class="label">First draft</span><h1>${d.title}</h1>${d.draft.map((x) => (x.p === ADDED ? `<p class="ask"><span class="hl">${x.p}</span></p>` : `<p>${x.p}</p>`)).join('')}
+      <div class="decide">${icon('flag')}<b>Not in your brief</b><span class="grow"></span><span class="btn">Take out</span><span class="btn primary">Keep</span></div></section>
+  </div>`;
 };
 
 /** How it works, step 1: the brief filled in for the chosen template, with the next step under it (all a phone's crop
@@ -283,7 +281,7 @@ const single = (d: Doc) => () => {
 
 /** Each picture: its CSS canvas and the size it is saved at (16:10 for the workspace views, 3:2 for the documents). */
 const SCREENS: Record<string, { width: number; height: number; out: [number, number]; draw: () => string }> = {
-  'draftwise-hero': { width: 896, height: 560, out: [2048, 1280], draw: workspace },
+  'draftwise-hero': { width: 640, height: 580, out: [1920, 1740], draw: workspace },
   'draftwise-brief': { width: 640, height: 400, out: [2048, 1280], draw: brief },
   'draftwise-draft': { width: 640, height: 400, out: [2048, 1280], draw: draft },
   'draftwise-review': { width: 640, height: 400, out: [2048, 1280], draw: review },

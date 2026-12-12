@@ -203,17 +203,12 @@
 	.media__frame {
 		display: flex;
 		flex-direction: column;
-		padding-block-start: var(--so-space-lg);
-		padding-inline-start: var(--so-space-lg);
+		padding-block-start: calc(var(--so-space-stage-inset, 2rem) * 1.25);
+		padding-inline-start: calc(var(--so-space-stage-inset, 2rem) * 1.25);
 		overflow: hidden;
 		min-width: 0;
-		border-radius: var(--so-radius-lg);
-	}
-	:where(.media--tone-default) .media__frame {
-		background: color-mix(in srgb, var(--so-color-surface-alt) 55%, var(--so-color-background));
-	}
-	:where(.media--tone-muted) .media__frame {
-		background: color-mix(in srgb, var(--so-color-surface) 80%, var(--so-color-surface-alt));
+		border-radius: calc(var(--so-radius-frame, var(--so-radius-lg)) + var(--so-space-2xs));
+		background-color: var(--so-color-stage-soft, var(--so-color-surface-alt));
 	}
 	:where(.media--tone-inverse) .media__frame {
 		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
@@ -221,12 +216,12 @@
 	:where(.media__frame) :global(.media__image) {
 		width: 100%;
 		aspect-ratio: 16 / 10;
-		border: 1px solid var(--media-line);
+		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
 		border-block-end: 0;
 		border-inline-end: 0;
-		border-start-start-radius: var(--so-radius-md);
+		border-start-start-radius: var(--so-radius-frame, var(--so-radius-lg));
 		background: var(--so-color-surface);
-		box-shadow: var(--so-shadow-md);
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
 		object-fit: cover;
 		object-position: top left;
 	}
@@ -308,7 +303,7 @@
 		object-fit: cover;
 		object-position: top;
 		border: calc(var(--so-space-2xs) * 1.5) solid var(--so-color-inverse);
-		border-radius: calc(var(--so-radius-lg) * 3);
+		border-radius: 2.75rem;
 		background: var(--so-color-inverse);
 		box-shadow: var(--so-shadow-sm);
 	}

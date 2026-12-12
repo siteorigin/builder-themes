@@ -88,17 +88,15 @@
 	/* The tone sets the ground and three colours the rest reads: muted text, the panel's own ground, its hairlines. */
 	:where(.pricing--tone-default) {
 		--pricing-muted: var(--so-color-muted);
-		--pricing-panel: color-mix(in srgb, var(--so-color-surface-alt) 62%, var(--so-color-background));
+		--pricing-panel: var(--so-color-surface);
 		--pricing-line: var(--so-color-border);
-		--pricing-lift: var(--so-color-surface);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.pricing--tone-muted) {
 		--pricing-muted: var(--so-color-muted);
-		--pricing-panel: color-mix(in srgb, var(--so-color-background) 70%, var(--so-color-surface-alt));
+		--pricing-panel: var(--so-color-surface);
 		--pricing-line: color-mix(in srgb, var(--so-color-border) 100%, var(--so-color-text) 8%);
-		--pricing-lift: var(--so-color-surface);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
@@ -106,7 +104,6 @@
 		--pricing-muted: color-mix(in srgb, var(--so-color-on-inverse) 70%, var(--so-color-inverse));
 		--pricing-panel: color-mix(in srgb, var(--so-color-on-inverse) 4%, var(--so-color-inverse));
 		--pricing-line: color-mix(in srgb, var(--so-color-on-inverse) 16%, var(--so-color-inverse));
-		--pricing-lift: color-mix(in srgb, var(--so-color-on-inverse) 10%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -279,7 +276,7 @@
 		margin-block-start: var(--so-space-lg);
 	}
 
-	/* The recommended plan: the surface colour and the one elevation, standing a little proud of the panel. */
+	/* The recommended plan is the product stage in small: its colour and its action. */
 	.pricing__plan--featured {
 		position: relative;
 		z-index: 1;
@@ -287,12 +284,15 @@
 		margin: -1px;
 		border-block-start-color: transparent;
 		border-radius: var(--so-radius-lg);
-		background: var(--pricing-lift);
-		/* A hairline as well as the shadow, so the lift still reads on a dark variation, where shadows do not. */
-		box-shadow: var(--so-shadow-md), inset 0 0 0 1px var(--pricing-line);
-	}
-	:where(.pricing--tone-inverse) .pricing__plan--featured {
-		box-shadow: inset 0 0 0 1px var(--pricing-line);
+		box-shadow: var(--so-shadow-sm);
+		--pricing-muted: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		background-color: var(--so-color-stage, var(--so-color-brand));
 	}
 	/* The hairline after it would show at its rounded corners: the card's own edge stands in for it. */
 	.pricing__plan:where(.pricing__plan--featured + *) { border-block-start-color: transparent; }

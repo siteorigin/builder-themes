@@ -48,6 +48,8 @@ const SURFACES = `:where(
  * never taken for a neighbour on the same ground.
  */
 const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
+/** An opening that ends on the full-width stage (`--ends-on-stage`): its foot is the stage's, not the page's ground. */
+const ON_STAGE = ends('--ends-on-stage');
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or only a compact one (an element in a compact Section, such as a callout, would otherwise touch the next
@@ -58,11 +60,11 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
  */
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
-  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}, ${ends('--spacing-compact')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}, ${ends('--spacing-compact')}, ${ON_STAGE}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .concat(
     // A Call to action's band is always the page's own ground, so after a section on that ground its panel takes one
     // section's gap, not two.
-    `${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}, ${ends('--spacing-compact')}) + section.so-section.cta:not([class*='so-o-'])`
+    `${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}, ${ends('--spacing-compact')}, ${ON_STAGE}) + section.so-section.cta:not([class*='so-o-'])`
   )
   .join(',\n');
 
@@ -482,9 +484,9 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
 /** Stator base stylesheet: reset, document defaults and shared primitive styles, then Stator's own rules. */
 export const STATOR_BASE_CSS = `/* Stator theme base styles */
 ${SHARED_BASE_CSS}
-/* Stator's own rules. Headings and body take Inter's alternates (a tailed l, rounded quotes) so the page reads as one
-   precise voice; figures that sit in columns are set tabular by the component that shows them. */
-h1, h2, h3, h4 { font-feature-settings: 'cv05' 1, 'ss03' 1; }
+/* Stator's own rules. Text takes Inter's alternates (a tailed l, rounded quotes), which headings in another face leave out; figures that sit in columns are set tabular by the component that shows them. */
+body { font-feature-settings: 'cv05' 1, 'ss03' 1; }
+h1, h2 { font-feature-settings: normal; }
 /* Buttons are square-shouldered controls with one pale inner edge on the primary, never a glow. */
 .so-btn--primary { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), var(--so-shadow-sm); }
 .so-btn--primary:where(:active) { box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.18); }

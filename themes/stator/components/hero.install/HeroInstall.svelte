@@ -6,6 +6,9 @@
 	 * become a row of tabs over one bar; with one there are no tabs. Beside the copy (below it when centred) an interface
 	 * frame shows what the tool prints, as real text in a terminal panel, or else an optional picture of the product.
 	 *
+	 * Full-width stage puts the copy in a row and the output under it, large, on a dark stage the width of the page:
+	 * what the tool prints is the picture.
+	 *
 	 * The command is always real, selectable text. The Copy button exists only where the browser can copy (the
 	 * Clipboard API, or the textarea fallback), appears after the page's script has run, and says "Copied" only when
 	 * the copy actually happened: when it did not, the command is selected for the visitor to copy by hand instead, and
@@ -40,6 +43,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing = undefined,
 		so_o = undefined,
 		so_oi = undefined,
 		so_id = undefined,
@@ -55,6 +59,15 @@
 	const hasOutput = $derived(has(output));
 	const hasImage = $derived(has(image));
 	const hasFigure = $derived(hasOutput || hasImage);
+
+	/** The output, each line cut at the words that say a state, so a passing, waiting or failing line can be told apart
+	 * at a glance. The words stay as they are written: the colour only repeats them. */
+	const STATES = { passing: 'good', passed: 'good', ok: 'good', safe: 'good', merged: 'good', done: 'good', pending: 'wait', waiting: 'wait', warning: 'wait', protected: 'wait', failing: 'bad', failed: 'bad', error: 'bad' };
+	const lines = $derived(
+		String(output ?? '')
+			.split('\n')
+			.map((line) => (/^[$>] /.test(line) ? [{ text: line, state: 'command' }] : line.split(/(\b[a-z]+\b)/).map((text) => ({ text, state: STATES[text] }))))
+	);
 
 	/** The tab the visitor chose; until then (or once it is removed) the first is open. */
 	let chosen = $state(null);
@@ -137,6 +150,7 @@
 		`install--tone-${variant_tone}`,
 		`install--layout-${variant_layout}`,
 		hasFigure && 'install--has-figure',
+		hasFigure && variant_layout === 'stage' && 'install--ends-on-stage',
 		so_o?.root,
 		className
 	]}
@@ -229,7 +243,7 @@
 						<!-- Output reads left to right whatever the page's direction. A line wider than the panel scrolls inside
 						     it, so the panel is focusable and named for the keyboard. -->
 						<div class="install__screen" dir="ltr" role="region" aria-label={has(frameTitle) ? frameTitle : 'Terminal output'} tabindex="0">
-							<pre class="install__pre"><code data-so-text={so_text?.('output')} class={['install__output', so_o?.output]}>{output}</code></pre>
+							<pre class="install__pre"><code data-so-text={so_text?.('output')} class={['install__output', so_o?.output]}>{#if so_editing}{output}{:else}{#each lines as line, i}{#if i}{'\n'}{/if}{#each line as part}{#if part.state}<span class={`install__state install__state--${part.state}`}>{part.text}</span>{:else}{part.text}{/if}{/each}{/each}{/if}</code></pre>
 						</div>
 					{:else}
 						<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['install__media', so_o?.media]} />
@@ -274,7 +288,7 @@
 		margin-inline: auto;
 	}
 	@media (min-width: 1024px) {
-		:where(.install--has-figure:not(.install--layout-centered)) .install__container {
+		:where(.install--has-figure:not(.install--layout-centered, .install--layout-stage)) .install__container {
 			--install-columns: max(2, var(--so-grid-columns));
 			--install-span: round(max(1, min(var(--install-columns) - 1, var(--install-columns) * var(--install-split) / 12)), 1);
 			--install-line: calc(var(--install-span) + 1);
@@ -283,11 +297,11 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: center;
 		}
-		:where(.install--has-figure:not(.install--layout-centered)) .install__content {
+		:where(.install--has-figure:not(.install--layout-centered, .install--layout-stage)) .install__content {
 			grid-row: 1;
 			grid-column: 1 / var(--install-line);
 		}
-		:where(.install--has-figure:not(.install--layout-centered)) .install__figure {
+		:where(.install--has-figure:not(.install--layout-centered, .install--layout-stage)) .install__figure {
 			grid-row: 1;
 			grid-column: var(--install-line) / -1;
 		}
@@ -333,12 +347,12 @@
 	}
 
 	.install__heading {
-		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
-		line-height: var(--so-text-h1-line-height);
-		font-weight: var(--so-text-h1-weight);
-		letter-spacing: var(--so-text-h1-tracking);
-		text-transform: var(--so-text-h1-transform);
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
 		max-width: 16em;
 	}
 
@@ -622,5 +636,120 @@
 		width: 100%;
 		max-width: 64rem;
 		margin-inline: auto;
+	}
+
+	/* States in the output, on its dark panel: the word says it, the colour repeats it. */
+	.install__state {
+		color: var(--so-color-on-inverse);
+	}
+	.install__state--command {
+		font-weight: var(--so-text-h3-weight);
+	}
+	.install__state--good {
+		color: var(--so-color-accent);
+	}
+	.install__state--wait {
+		color: var(--so-color-wait-on-inverse, var(--so-color-on-inverse));
+	}
+	.install__state--bad {
+		color: var(--so-color-error-on-inverse);
+	}
+
+	/* Full-width stage: the copy in a row of two, then what the tool prints, large, on the stage the width of the
+	   page. The output is the picture, so it has no window around it. */
+	.install:where(.install--layout-stage.install--has-figure) {
+		padding-block-start: min(var(--so-space-section), var(--so-space-2xl));
+		padding-block-end: 0;
+		overflow-x: clip;
+	}
+	@media (min-width: 1024px) {
+		/* The opening fills a laptop's first screen under the header, the stage taking what the copy leaves. */
+		:where(.install--layout-stage.install--has-figure) .install__container {
+			min-height: calc(46rem - min(var(--so-space-section), var(--so-space-2xl)));
+		}
+		:where(.install--layout-stage) .install__content {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-space-2xl);
+			align-items: end;
+		}
+		:where(.install--layout-stage) .install__intro {
+			grid-row: 1 / span 2;
+		}
+		:where(.install--layout-stage) .install__try,
+		:where(.install--layout-stage) .install__actions {
+			grid-column: 2;
+		}
+		:where(.install--layout-stage) .install__try {
+			align-self: end;
+		}
+	}
+	:where(.install--layout-stage) .install__figure {
+		position: relative;
+		isolation: isolate;
+		flex: 1 0 auto;
+		padding-block: var(--so-space-xl);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+	}
+	:where(.install--layout-stage) .install__figure::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset-block: 0;
+		inset-inline: calc(50% - 50vw);
+background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 88% 115%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+	}
+	:where(.install--layout-stage) .install__frame:where(:has(.install__screen)) {
+		border: 0;
+		border-radius: 0;
+		background: none;
+		color: inherit;
+		box-shadow: none;
+	}
+	:where(.install--layout-stage) .install__frame-title:where(:has(+ .install__screen)) {
+		padding: 0 0 var(--so-space-md);
+		border: 0;
+		background: none;
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
+	/* From desktop the title keeps to the end of the first line, so the output starts at the top of its stage. */
+	@media (min-width: 1024px) {
+		:where(.install--layout-stage) .install__frame:where(:has(.install__screen)) {
+			position: relative;
+		}
+		:where(.install--layout-stage) .install__frame-title:where(:has(+ .install__screen)) {
+			position: absolute;
+			inset-block-start: 0;
+			inset-inline-end: 0;
+			max-width: 40%;
+			padding: 0;
+		}
+	}
+	.install__screen:where(.install--layout-stage *) {
+		background: none;
+		color: inherit;
+	}
+	:where(.install--layout-stage) .install__pre {
+		padding: 0;
+		font-size: clamp(calc(var(--so-text-small-size) * 0.93), 100cqi / 25, calc(var(--so-text-lead-size) * 1.4));
+		line-height: 1.32;
+	}
+	:where(.install--layout-stage) .install__caption {
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
+	/* On the stage a state is told by weight and a solid tag in the stage's own ink, which holds on any colour it takes. */
+	:where(.install--layout-stage) .install__state {
+		color: inherit;
+		font-weight: var(--so-text-h3-weight);
+	}
+	:where(.install--layout-stage) .install__state:where(.install__state--wait, .install__state--bad) {
+		box-shadow: -0.25em 0 0 var(--so-color-on-stage, var(--so-color-on-brand)), 0.25em 0 0 var(--so-color-on-stage, var(--so-color-on-brand));
+		background: var(--so-color-on-stage, var(--so-color-on-brand));
+		color: var(--so-color-stage, var(--so-color-brand));
 	}
 </style>

@@ -25,7 +25,7 @@ const RELEASES = '@collection:releases';
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} is a command line tool that shows which git branches are ahead, behind or safe to delete, and deletes the merged ones you have not protected.';
 const muted = { variant: { tone: 'muted' } };
-const dark = { variant: { tone: 'inverse' } };
+const stage = { variant: { tone: 'default' } };
 
 const COMMANDS = [
   { label: 'npm', command: 'npm install -g branchkit-example' },
@@ -57,7 +57,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
     siteTypes: ['product', 'community', 'other'],
     tags: ['developer tool', 'cli', 'open source', 'library', 'documentation', 'changelog', 'terminal', 'npm', 'git'],
     siteDescription: DESCRIPTION,
-    variation: 'neutral',
+    variation: 'console',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: DESCRIPTION }, (b) => [
         b.place('hero.install', {
@@ -76,7 +76,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
           image: { assetId: null, alt: '' },
           frameTitle: 'Sample output · ~/my-app',
           caption: ''
-        }),
+        }, { variant: { layout: 'stage' } }),
         b.place('demo.example', {
           eyebrow: 'How a tidy goes',
           heading: 'Preview what goes before anything does',
@@ -144,7 +144,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
             { eyebrow: 'branchkit config', title: 'One small file', text: 'Name your main branch and the branches tidy must never delete in .branchkit.toml. Config prints the settings in effect and where they came from.', code: [`# .branchkit.toml\n${CONFIG}`, session('branchkit config', configText())].join('\n\n'), image: { assetId: null, alt: '' }, side: 'start', linkLabel: 'Read the guides', link: pageLink('docs') }
           ]
         }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Try it on a repository', lead: 'Install it and run status. Nothing changes until you tidy.', primaryLabel: 'Get started', primaryLink: pageLink('getting-started'), secondaryLabel: '' }, { ...dark, overrides: { root: { base: { paddingBlockStart: tok('space.2xs') } } } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Try it on a repository', lead: 'Install it and run status. Nothing changes until you tidy.', primaryLabel: 'Get started', primaryLink: pageLink('getting-started'), secondaryLabel: '' }, { ...stage, overrides: { root: { base: { paddingBlockStart: tok('space.2xs') } } } })
       ]),
       kitPage({ key: 'getting-started', title: 'Getting started', route: '/getting-started/', description: 'Install {siteName} and run your first command.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Getting started', heading: 'From install to your first tidy', lead: 'Three steps. You need git and a repository. The commands and output on this page are examples.' }),
@@ -166,7 +166,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
               b.place('code.block', { title: 'What it prints', language: '', code: tidyText().join('\n'), showCopy: false, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '' }))
           ])
         ] } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Next: the guides', lead: 'Protect branches, read the status table and run it in CI.', primaryLabel: 'Documentation', primaryLink: pageLink('docs'), secondaryLabel: '' }, dark)
+        b.place('cta.banner', { eyebrow: '', heading: 'Next: the guides', lead: 'Protect branches, read the status table and run it in CI.', primaryLabel: 'Documentation', primaryLink: pageLink('docs'), secondaryLabel: '' }, stage)
       ]),
       kitPage({ key: 'docs', title: 'Documentation', route: '/docs/', description: 'Guides for {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Documentation', heading: 'Guides', lead: 'Protect branches, read the status table, and run it in continuous integration.' }),

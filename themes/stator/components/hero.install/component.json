@@ -700,6 +700,9 @@
 				},
 				"centered": {
 					"label": "Centered, picture below"
+				},
+				"stage": {
+					"label": "Copy above, output on the full-width stage"
 				}
 			}
 		}

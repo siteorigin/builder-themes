@@ -7,8 +7,8 @@
  *   npx tsx --tsconfig tsconfig.json themes/stator/media/screens/render.ts timeline   those whose ID ends so
  *   ... --out <dir>                                                                  somewhere else, to compare
  *
- * Each is drawn to be read where the theme shows it. The board fills the hero's full-width frame (896 × 560 CSS pixels,
- * so its type is about 19px across a 1280 px page); the four workspace views fill a feature row or a tab (800 × 500);
+ * Each is drawn to be read where the theme shows it. The board fills the hero's full-width frame (864 × 486 CSS pixels,
+ * 16:9, so a task's name is about 24px across a 1280 px page); the four workspace views fill a feature row or a tab (800 × 500);
  * the four focused views, one example each, fill a Features card and its entry page (420 × 280, 3:2); and
  * the four tab views, compact, fill the Features tabs (600 × 375), which a phone shows at 135% of its panel. Phones crop a
  * picture to 4:5 from its top left, so the left half of each wide view holds the part its copy talks about. There is
@@ -95,8 +95,8 @@ const CSS = `
 @font-face { font-family: Mono; src: url(data:font/woff2;base64,${font('jetbrains-mono', 'jetbrains-mono-latin-wght-normal.woff2')}) format('woff2'); font-weight: 100 800; }
 :root {
   --ink: #122033; --muted: #52647b; --faint: #5f6f85; --line: #e2e8f1; --line-2: #d5ddea;
-  --ground: #f6f8fc; --panel: #ffffff; --accent: #2454d6; --accent-soft: #e9effc;
-  --week: #2454d6; --review: #8f5208; --review-soft: #fcf1df; --done: #17704a; --done-soft: #e2f3ea;
+  --ground: #f6f8fc; --panel: #ffffff; --accent: #1944c7; --accent-soft: #e4ecff;
+  --week: #1944c7; --review: #8f5208; --review-soft: #fcf1df; --done: #17704a; --done-soft: #e2f3ea;
   --block: #b4410f; --block-soft: #fcebe3; --backlog: #8b98aa;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -151,6 +151,45 @@ body { font: 500 14px/1.4 Inter, sans-serif; color: var(--ink); background: var(
 .card.done .t { color: var(--muted); }
 .add { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 8px; font-size: 13px; font-weight: 600; color: var(--faint); }
 .add .i { width: 15px; height: 15px; }
+
+/* The hero's board: three lanes, each on its own ground. */
+.top.hero { height: 58px; gap: 16px; padding: 0 20px; }
+.top.hero .views { margin-inline-start: 12px; }
+.lanes { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; padding: 14px; }
+.lane { display: flex; flex-direction: column; gap: 10px; padding: 0 10px 10px; border-radius: 12px; }
+.lane h3 { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 4px; font-size: 17px; font-weight: 650; letter-spacing: -.015em; }
+.lane h3 i { font: 600 14px Mono, monospace; }
+.lane.week { background: #dce6ff; color: #12339a; }
+.lane.review { background: #eceff6; color: #33415f; }
+.lane.done { background: #d3f3e6; color: #0d5a40; }
+.bc { display: flex; flex-direction: column; justify-content: space-between; height: 97px; padding: 12px 14px 10px; border-radius: 10px; background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgb(18 32 80 / .1); }
+.bc b { font-size: 18px; font-weight: 650; letter-spacing: -.02em; line-height: 1.2; }
+.bm { display: flex; align-items: center; justify-content: space-between; }
+.st { display: inline-flex; align-items: center; gap: 5px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+.st.rev { color: var(--review); } .st.wait { color: var(--block); } .st.ok { color: var(--done); }
+.bc.on { background: var(--accent); color: #fff; box-shadow: 0 10px 24px -8px rgb(18 51 154 / .6); }
+.bc.on .st { color: #dfe8ff; }
+.bc.on { height: 126px; }
+.who { display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 10px 0 7px; border-radius: 8px; background: #fff; color: var(--ink); font-size: 15.5px; font-weight: 600; }
+.who .i { margin-inline-start: auto; }
+
+/* The task alone, and one open request: each large enough to read in a half-width picture. */
+.split.tight { grid-template-columns: 400px 1fr; }
+.split.tight .list { border-inline: 1px solid var(--line); }
+.split.tight .row { height: 52px; padding: 0 14px; font-size: 14.5px; line-height: 1.15; letter-spacing: -.01em; }
+.split.tight .panel { gap: 15px; padding: 20px 24px; }
+.split.tight .fields, .split.tight .checks, .split.tight .comment { font-size: 16px; }
+.split.tight .sec { font-size: 13px; }
+.one { display: flex; flex-direction: column; gap: 12px; flex: 1; padding: 14px 20px; background: var(--panel); }
+.one .by { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+.one .by .when { margin-inline-start: auto; font-size: 14px; color: var(--muted); }
+.one .pill { font-size: 13.5px; }
+.one .preview { flex: none; height: 104px; gap: 8px; padding: 16px; }
+.one .preview i { height: 9px; }
+.one .preview .blk { width: 62px; height: 20px; border-radius: 5px; }
+.one .preview small { font-size: 13px; right: 14px; top: 12px; }
+.one .reply { width: 296px; font-size: 16px; padding: 10px 13px; }
+.one .btn { height: 40px; padding: 0 12px; font-size: 14.5px; }
 
 /* Timeline */
 .tl { position: relative; flex: 1; background: var(--panel); }
@@ -293,12 +332,32 @@ const card = (t: Task) => {
 };
 const STAGE_COLOUR: Record<Stage, string> = { backlog: 'var(--backlog)', week: 'var(--week)', review: 'var(--review)', done: 'var(--done)' };
 
+/**
+ * The hero: three lanes large enough to read from across a room. The week's lane holds the one task being handed over,
+ * filled in the app's blue with its owner named in it; a task in review and the finished ones carry their
+ * own state in words and colour.
+ */
+const big = (title: string, owner: string, state: string, cls: string) => `<div class="bc ${cls}"><b>${title}</b><span class="bm">${state}${avatar(owner, 'lg')}</span></div>`;
+const shownOf = (stage: string, shown: number) => {
+  const all = TASKS.filter((t) => t.stage === stage).length;
+  return shown < all ? `${shown} of ${all}` : String(all);
+};
 const board = () => `<div class="main" style="height:100%">
-  ${top('Website relaunch', 'Projects / Marketing', `${team}${views('board')}<span class="btn primary">${icon('plus')}New task</span>`)}
-  <div class="board">${STAGES.map((s) => {
-    const tasks = TASKS.filter((t) => t.stage === s.id);
-    return `<section class="col"><h3><span class="dot" style="background:${STAGE_COLOUR[s.id]}"></span>${s.name}<span class="n">${tasks.length}</span></h3>${tasks.map(card).join('')}<span class="add">${icon('plus')}Add task</span></section>`;
-  }).join('')}</div></div>`;
+  <header class="top hero"><span class="mark">${icon('check')}</span><div class="crumb"><b>Website relaunch</b></div>${views('board')}<span class="grow"></span>${team}</header>
+  <div class="lanes">
+    <section class="lane week"><h3>This week<i>${shownOf('week', 3)}</i></h3>
+      <div class="bc on"><b>Draft homepage copy</b><span class="st">Due Thu 12</span><span class="who">${avatar('maya')}Maya Chen${icon('down')}</span></div>
+      ${big('Build pricing page', 'tom', '<span class="st">Due Mon 16</span>', '')}
+      ${big('Set up analytics', 'jonah', '<span class="st wait">Waits on Maya</span>', '')}
+    </section>
+    <section class="lane review"><h3>In review<i>${shownOf('review', 2)}</i></h3>
+      ${big('Homepage hero design', 'lena', '<span class="st rev">Needs review</span>', '')}
+      ${big('Pricing page copy', 'priya', '<span class="st rev">Needs review</span>', '')}
+    </section>
+    <section class="lane done"><h3>Done<i>${shownOf('done', 3)}</i></h3>
+      ${['Site map agreed', 'Content audit', 'Choose type and colours'].map((t, i) => big(t, ['maya', 'priya', 'lena'][i], `<span class="st ok">${icon('check')}Done</span>`, 'fin')).join('')}
+    </section>
+  </div></div>`;
 
 // The timeline counts working days (Mon 9 Dec is 0, Mon 16 is 5, Mon 23 is 10), one scale for the week rules, bars, old
 // positions, arrows and the launch. Task names sit in a column at the start, so a phone's crop from the left keeps the
@@ -344,36 +403,25 @@ const timeline = () => {
   </div></div>`;
 };
 
-const LIST_GROUPS: { name: string; stage: Stage }[] = [
-  { name: 'This week', stage: 'week' },
-  { name: 'In review', stage: 'review' }
-];
-const task = () => `<div class="main" style="height:100%">
-  ${top('Website relaunch', 'Projects / Marketing', `${views('list')}`)}
-  <div class="split"><div class="list">${LIST_GROUPS.map((g) => `<div class="head">${g.name}</div>${TASKS.filter((t) => t.stage === g.stage).map((t) => `<div class="row ${t.title === 'Draft homepage copy' ? 'on' : ''}"><span class="dot" style="background:${STAGE_COLOUR[t.stage]}"></span>${t.title}<span class="d num">${t.due}</span>${avatar(t.owner!, 'sm')}</div>`).join('')}`).join('')}</div>
-  <aside class="panel">
-    <div style="display:flex;align-items:center;gap:8px"><span class="pill week"><span class="dot" style="background:var(--week)"></span>This week</span><span class="tag">Copy</span></div>
-    <h2>Draft homepage copy</h2>
+/** The task alone, large: the panel with the owner, checklist and talk, then a strip of the week's list for its place. */
+const taskTab = () => `<div class="main" style="height:100%">${mini('Draft homepage copy', 'Website relaunch / This week')}
+  <div class="split tight"><aside class="panel">
     <dl class="fields"><dt>Owner</dt><dd>${avatar('maya', 'sm')}Maya Chen</dd><dt>Due</dt><dd class="num">${icon('calendar')}Thu 12 Dec</dd></dl>
     <div class="sec">Checklist <span class="n">2/3</span></div>
     <div class="checks"><div><span class="box on">${icon('check')}</span><span>Headline and lead</span></div><div><span class="box on">${icon('check')}</span><span>Three feature rows</span></div><div><span class="box"></span><span>Pricing teaser</span></div></div>
-    <div class="filerow">${icon('file')}homepage-copy-v3.docx<small>48 KB</small></div>
     <div class="comment">${avatar('jonah', 'sm')}<div><b>Jonah Reed</b><small>10:24</small><p>Rows read well. Can the lead be one line?</p></div></div>
     <div class="comment">${avatar('maya', 'sm')}<div><b>Maya Chen</b><small>11:02</small><p>Done. Sending it for review now.</p></div></div>
-  </aside></div></div>`;
+  </aside>
+  <div class="list"><div class="head">This week</div>${TASKS.filter((t) => t.stage === 'week').map((t) => `<div class="row ${t.title === 'Draft homepage copy' ? 'on' : ''}">${avatar(t.owner!, 'sm')}<span class="t">${t.title}</span></div>`).join('')}</div></div></div>`;
 
 const queueItem = (who: string, title: string, state: string, when: string, body = '') => `<div class="item ${body ? 'open' : ''}"><div class="h">${avatar(who)}<div class="from"><b>${title}</b><span class="by">${state}<small>From ${PEOPLE[who].name}</small></span></div><span class="when num">${when}</span></div>${body}</div>`;
 const preview = `<div class="preview"><i style="width:44%;height:9px;background:#122033"></i><i style="width:70%"></i><i style="width:58%"></i><span><i class="blk"></i><i class="blk ghosty"></i></span><div class="shot"></div><small>hero-v4.png</small></div>`;
-const openRequest = `<div class="open-body"><div class="left"><div class="reply">Headline works. Can the screenshot sit higher on a phone?</div>
-      <div class="acts"><span class="btn primary">${icon('check')}Approve</span><span class="btn">Request changes</span></div></div>${preview}</div>`;
-const review = () => `<div class="main" style="height:100%">
-  ${top('Review', 'Website relaunch', `${team}`)}
-  <div class="tabs"><span class="on">Waiting on you <span class="c">3</span></span><span>Waiting on others <span class="c">1</span></span><span>Approved this week <span class="c">4</span></span></div>
-  <div class="queue">
-    ${queueItem('lena', 'Homepage hero design', '<span class="pill review">Needs review</span>', 'Wed 11', openRequest)}
-    ${queueItem('priya', 'Pricing page copy', '<span class="pill review">Needs review</span>', 'Tue 10')}
-    ${queueItem('jonah', 'Analytics event plan', '<span class="pill block">Changes requested</span>', 'Mon 9')}
-  </div></div>`;
+/** One request, open and large: what is asked, the picture it is about, and the decision. */
+const reviewOne = () => `<div class="main" style="height:100%">${mini('Homepage hero design', 'Review / Website relaunch')}
+  <div class="one"><div class="by">${avatar('lena')}<b>Lena Ortiz</b><span class="pill review">Needs review</span><span class="when num">Wed 11</span></div>
+    ${preview}
+    <div class="reply">Headline works. Can the screenshot sit higher on a phone?</div>
+    <div class="acts"><span class="btn primary">${icon('check')}Approve</span><span class="btn">Request changes</span></div></div></div>`;
 
 /** Each project's tasks past Backlog this week: finished, under way, blocked. The totals above are their sums. */
 const PROJECTS: [string, number, number, number][] = [
@@ -459,12 +507,12 @@ const weeklyTab = () => `<div class="main" style="height:100%">${mini('Week of 9
     <div class="stack-slip"><b>Build pricing page</b><small>new date <span class="num">Mon 16</span></small></div>
     <div class="stack-slip"><b>Set up analytics</b><small>no new date, waits on Maya</small></div></div></div></div></div>`;
 
-/** Each picture: its CSS canvas and the size it is saved at (16:10 for the workspace views, 3:2 for the focused ones). */
+/** Each picture: its CSS canvas and the size it is saved at (16:9 for the hero, 16:10 for the workspace views, 3:2 for the focused ones). */
 const SCREENS: Record<string, { width: number; height: number; out: [number, number]; draw: () => string }> = {
-  'taskline-hero': { width: 896, height: 560, out: [2048, 1280], draw: board },
+  'taskline-hero': { width: 864, height: 486, out: [2400, 1350], draw: board },
   'taskline-timeline': { width: 800, height: 500, out: [2048, 1280], draw: timeline },
-  'taskline-task': { width: 800, height: 500, out: [2048, 1280], draw: task },
-  'taskline-review': { width: 800, height: 500, out: [2048, 1280], draw: review },
+  'taskline-task': { width: 640, height: 400, out: [2048, 1280], draw: taskTab },
+  'taskline-review': { width: 560, height: 350, out: [2048, 1280], draw: reviewOne },
   'taskline-weekly': { width: 800, height: 500, out: [2048, 1280], draw: weekly },
   'taskline-board-focus': { width: 420, height: 280, out: [1920, 1280], draw: boardFocus },
   'taskline-timeline-focus': { width: 420, height: 280, out: [1920, 1280], draw: timelineFocus },

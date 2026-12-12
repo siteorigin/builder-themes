@@ -18,7 +18,7 @@ const WORKFLOWS = '@collection:workflows';
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} keeps a small team’s tasks, owners and dates on one board, with a timeline, reviews and a weekly summary.';
 const muted = { variant: { tone: 'muted' } };
-const dark = { variant: { tone: 'inverse' } };
+const stage = { variant: { tone: 'default' } };
 
 /** Where the sign-up actions go: placeholders on example.com that the owner replaces with the product's own sign-up and
  * trial pages. Talk to us goes to the Contact page. */
@@ -64,22 +64,22 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
         b.place('hero.screenshot', {
           eyebrow: 'Project coordination for small teams',
           heading: 'Plan the work. See where it stands.',
-          lead: '{siteName} keeps tasks, owners and dates on one board, so a team of five knows what is next without another meeting.',
+          lead: 'Tasks, owners and deadlines together on one board.',
           primaryLabel: 'Start free',
           primaryLink: SIGNUP,
           secondaryLabel: 'See pricing',
           secondaryLink: pageLink('pricing'),
           image: sampleImage('taskline-hero'),
           frameTitle: '',
-          caption: 'A board with invented sample tasks.'
-        }),
+          caption: 'Sample project: Website relaunch'
+        }, { variant: { tone: 'stage' } }),
         b.place('features.alternating', {
           eyebrow: 'What it does',
           heading: 'From plan to review',
           lead: 'Plan the dates, do the work, get it approved. Each step happens where the task lives.',
           items: [
             { eyebrow: 'Timeline', title: 'See the whole plan on one line', text: 'Tasks sit on a timeline with their dependencies. Move one, and everything that waits on it moves too.', image: sampleImage('taskline-timeline'), linkLabel: 'Explore all features', link: pageLink('features') },
-            { eyebrow: 'Tasks', title: 'Everything about a task, in the task', text: 'The owner, the date, the checklist, the files and the discussion live in one panel, not across five tools.', image: sampleImage('taskline-task'), linkLabel: '', link: NO_LINK, side: 'start', phoneCrop: 'end' },
+            { eyebrow: 'Tasks', title: 'One place for every task', text: 'The owner, the date, the checklist, the files and the discussion live in one panel, not across five tools.', image: sampleImage('taskline-task'), linkLabel: '', link: NO_LINK, side: 'start' },
             { eyebrow: 'Review', title: 'Ask for a review without a meeting', text: 'Send work to a person, get an approval or a short list of changes back, and see what is still waiting.', image: sampleImage('taskline-review'), linkLabel: '', link: NO_LINK }
           ]
         }),
@@ -88,9 +88,9 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           heading: 'Who decides what, and when',
           lead: 'A week of handoffs, so nobody has to ask where things stand.',
           steps: [
-            { icon: 'calendar', title: 'Monday: the lead sets the week', description: 'A task leaves Backlog once it has an owner and a date, so everything past Backlog has both.' },
-            { icon: 'list-checks', title: 'Midweek: owners hand off', description: 'A blocked task names who it waits on, and lands on that person’s list.' },
-            { icon: 'circle-check', title: 'Friday: reviewers sign off', description: 'Approvals and change requests close the week, and the summary goes to everyone.' }
+            { icon: 'calendar', label: 'Mon', title: 'The lead sets the week', description: 'A task leaves Backlog once it has an owner and a date, so everything past Backlog has both.' },
+            { icon: 'list-checks', label: 'Wed', title: 'Owners hand work over', description: 'A blocked task names who it waits on, and lands on that person’s list.' },
+            { icon: 'circle-check', label: 'Fri', title: 'Reviewers sign off', description: 'Approvals and change requests close the week, and the summary goes to everyone.' }
           ],
           actionLabel: '',
           actionLink: NO_LINK
@@ -109,7 +109,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
         b.place('pricing.plans', {
           eyebrow: 'Pricing',
           heading: 'Three plans, priced per member',
-          lead: `Monthly prices shown; billed yearly, the paid plans cost ${SAVING}. Sample prices: replace them with your own.`,
+          lead: `Sample monthly prices. Billed yearly, the paid plans cost ${SAVING}.`,
           plans: PLANS.map((p) => ({ name: p.name, pricePrefix: '', price: p.monthly, period: free(p) ? FREE_NOTE : 'per member a month', priceNote: '', description: p.description, badge: p.badge, features: [], actionLabel: p.actionLabel, actionLink: p.actionLink })),
           linkLabel: 'Compare every feature, plan by plan',
           link: pageLink('pricing')
@@ -124,7 +124,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             { question: 'Can I move my tasks in?', answer: paragraphs('You can import tasks from a CSV file. Dates, owners and checklists come with them.') }
           ]
         }, muted),
-        b.place('cta.banner', { eyebrow: '', heading: 'Plan your next project in {siteName}', lead: 'Starter is free for up to five members. Team has a 14-day trial with everything Team includes.', primaryLabel: 'Start free', primaryLink: SIGNUP, secondaryLabel: 'Contact us', secondaryLink: pageLink('contact') }, dark)
+        b.place('cta.banner', { eyebrow: '', heading: 'Plan your next project in {siteName}', lead: 'Free for up to five members. Try Team for 14 days.', primaryLabel: 'Start free', primaryLink: SIGNUP, secondaryLabel: 'Contact us', secondaryLink: pageLink('contact') }, stage)
       ]),
       kitPage({ key: 'features', title: 'Features', route: '/features/', description: 'What {siteName} does: boards, timelines, reviews and a weekly summary.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Features', heading: 'Four parts, one workspace', lead: 'Plan, track, review and report in one place. Open any part for the detail; the screens show an invented sample project.' }),
@@ -139,7 +139,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             { label: 'Summary', icon: 'chart-bar', heading: 'Where the week ends', copy: paragraphs('Finished, in progress and blocked, by project, ready to read or email.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-weekly-tab') }
           ]
         }, muted),
-        b.place('cta.banner', { eyebrow: '', heading: 'Ready to look at the plans?', lead: 'Compare what each includes.', primaryLabel: 'See pricing', primaryLink: pageLink('pricing'), secondaryLabel: '' }, dark)
+        b.place('cta.banner', { eyebrow: '', heading: 'Ready to look at the plans?', lead: 'Compare what each includes.', primaryLabel: 'See pricing', primaryLink: pageLink('pricing'), secondaryLabel: '' }, stage)
       ]),
       kitPage({ key: 'pricing', title: 'Pricing', route: '/pricing/', description: 'Plans for {siteName}, with a comparison of what each includes.' }, (b) => [
         // The page's title and the offer share the first band, so the prices are on the first screen.
@@ -189,7 +189,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
       kitPage({ key: 'workflows', title: 'Workflows', route: '/workflows/', description: 'Written examples of how a small team could run its week in {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Workflows', heading: 'Two ways to run a week', lead: 'These are written examples, not customer stories: a way a team could set the product up, step by step.' }),
         b.place('blog.posts', { collection: WORKFLOWS, heading: '', eyebrow: '', count: 6, showDate: false, showAuthor: false, readMoreLabel: 'Read the example' }, { variant: { layout: 'image-left' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Try one on your own board', lead: 'Start on the free plan and set up a board the same way.', primaryLabel: 'See pricing', primaryLink: pageLink('pricing'), secondaryLabel: '' }, dark)
+        b.place('cta.banner', { eyebrow: '', heading: 'Try one on your own board', lead: 'Start on the free plan and set up a board the same way.', primaryLabel: 'See pricing', primaryLink: pageLink('pricing'), secondaryLabel: '' }, stage)
       ]),
       kitPage({ key: 'faq', title: 'FAQs', route: '/faq/', description: 'Answers about {siteName}: plans, data, imports and support.' }, (b) => [
         b.place('intro.page', { eyebrow: 'FAQs', heading: 'Questions, answered plainly', lead: 'If something is missing, ask us.' }),
@@ -326,6 +326,8 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        // The bar continues the stage the board descends from.
+        surface: 'stage',
         links: [
           { label: 'Features', link: pageLink('features'), sub: false },
           { label: 'Pricing', link: pageLink('pricing'), sub: false },
@@ -355,7 +357,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
         contactHeading: 'Contact',
         contact: [{ label: 'sales@taskline.example', link: { type: 'email', target: 'sales@taskline.example' } }],
         copyright: '© {year} {siteName}.'
-      })
+      }, { variant: { tone: 'dark' } })
     ]
   }
 );

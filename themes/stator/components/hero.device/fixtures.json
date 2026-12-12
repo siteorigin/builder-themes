@@ -201,5 +201,10 @@
 				"alt": "A task's detail screen with its owner and due date"
 			}
 		}
+	},
+	"stage": {
+		"variants": {
+			"tone": "stage"
+		}
 	}
 }

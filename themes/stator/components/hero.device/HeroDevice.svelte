@@ -122,6 +122,23 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* Stage: the whole opening is Stator's stage, a field of colour with fine rings, and the phones rise out of its
+	   foot. It sets the colours drawn on it, as the base stylesheet does for the tones it names. */
+	:where(.device--tone-stage) {
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 78% 110%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+
 	/* The top inset is the screenshot hero's, so every hero's eyebrow starts at the same height. */
 	.device {
 		align-content: center;
@@ -132,7 +149,7 @@
 
 	/* The copy's share of twelve columns beside the devices, from desktop up (a split, docs/SVELTE.md). */
 	.device__container {
-		--device-split: 6;
+		--device-split: 5;
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-xl);
@@ -198,12 +215,12 @@
 	}
 
 	.device__heading {
-		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
-		line-height: var(--so-text-h1-line-height);
-		font-weight: var(--so-text-h1-weight);
-		letter-spacing: var(--so-text-h1-tracking);
-		text-transform: var(--so-text-h1-transform);
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
 		max-width: 14em;
 	}
 
@@ -262,6 +279,12 @@
 		--so-btn-fg: var(--so-color-inverse);
 		border-color: var(--so-color-on-inverse);
 	}
+	:where(.device--tone-stage .device__item) :global(.device__store) {
+		--so-btn-bg: var(--so-surface-ink);
+		--so-btn-bg-hover: var(--so-surface-ink-hover);
+		--so-btn-fg: var(--so-surface-ink-text);
+		border-color: transparent;
+	}
 	/* On a phone a store button is the row's width, its icon and label centred as the other heroes' buttons are. */
 	@media (max-width: 479.98px) {
 		:where(.device__item) :global(.device__store) {
@@ -314,7 +337,7 @@
 		width: 100%;
 	}
 
-	/* A neutral phone: a slim dark edge and generous corners, flat on the stage, with the screen clipped to the inner
+	/* A neutral phone: a slim dark edge and a phone's own corners (hardware, so no look squares or swells them), flat on the stage, with the screen clipped to the inner
 	   curve. It is drawn at a size whose interface text reads: 17rem a phone beside the copy, 17.5rem alone. */
 	.device__phone {
 		--device-bezel: calc(var(--so-space-2xs) * 1.5);
@@ -322,7 +345,7 @@
 		min-width: 0;
 		overflow: clip;
 		border: var(--device-bezel) solid var(--so-color-inverse);
-		border-radius: calc(var(--so-radius-lg) * 3);
+		border-radius: 2.75rem;
 		background: var(--so-color-inverse);
 		/* A faint ring in the ground's ink: lost against a dark bezel on a light stage, it keeps the silhouette on a dark
 		   style's stage. */
@@ -367,5 +390,52 @@
 	}
 	:where(.device--layout-centered) .device__caption {
 		text-align: center;
+	}
+
+	:where(.device--tone-stage) .device__eyebrow,
+	:where(.device--tone-stage) .device__lead,
+	:where(.device--tone-stage) .device__note,
+	:where(.device--tone-stage) .device__caption {
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
+
+	/* On the stage the phones need no panel of their own: larger, standing on the foot of the opening, which crops them. */
+	:where(.device--tone-stage) .device__stage {
+		padding: 0;
+		border-radius: 0;
+		background: none;
+	}
+	:where(.device--tone-stage) .device__phone {
+		flex: 0 0 min(17.5rem, 100%);
+		border-color: color-mix(in srgb, var(--so-color-inverse) 92%, black);
+		background: color-mix(in srgb, var(--so-color-inverse) 92%, black);
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-lg));
+	}
+	.device:where(.device--tone-stage:not(.device--bare)) {
+		padding-block-end: 0;
+		overflow: clip;
+	}
+	:where(.device--tone-stage) .device__figure {
+		max-height: 34rem;
+	}
+	@media (min-width: 1024px) {
+		.device:where(.device--tone-stage:not(.device--bare, .device--layout-centered)) {
+			padding-block-start: 0;
+		}
+		:where(.device--tone-stage:not(.device--bare, .device--layout-centered)) .device__container {
+			height: 46rem;
+		}
+		:where(.device--tone-stage:not(.device--layout-centered)) .device__phone {
+			flex-basis: min(21.25rem, 50%);
+		}
+		/* The second phone stands a long step lower, so the foot of the opening takes its tab bar. */
+		:where(.device--tone-stage .device__phones) .device__phone--second {
+			margin-block-start: 9.5rem;
+		}
+		:where(.device--tone-stage:not(.device--bare, .device--layout-centered)) .device__figure {
+			align-self: start;
+			max-height: none;
+			padding-block-start: var(--so-space-xl);
+		}
 	}
 </style>

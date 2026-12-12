@@ -129,5 +129,10 @@
 				"target": "https://example.com/tour"
 			}
 		}
+	},
+	"stage": {
+		"variants": {
+			"tone": "stage"
+		}
 	}
 }

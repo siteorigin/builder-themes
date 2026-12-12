@@ -78,7 +78,9 @@
 								<SoImage image={item.image} sizes="(min-width: 768px) 288px, 280px" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 							</div>
 						{:else}
+							<div class="alternating__field">
 							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', item.phoneCrop && item.phoneCrop !== 'start' && `alternating__picture--crop-${item.phoneCrop}`, so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							</div>
 						{/if}
 					</li>
 				{/each}
@@ -89,9 +91,9 @@
 
 <style>
 	/*
-	 * The move: product walkthrough rows. Each row hangs from a hairline with its copy on one side and an interface frame on
-	 * the other, the side alternating; the copy keeps its mono index and its related link at the foot. On a phone the
-	 * words come first, whichever side the frame is on.
+	 * The move: a product walkthrough. Each row is one wide soft stage with a close view of the interface raised on it,
+	 * and its copy beside it, the side alternating; the copy keeps its mono index and its related link at the foot. On a
+	 * phone the words come first, whichever side the picture is on.
 	 */
 	:where(.alternating) {
 		--alternating-muted: var(--so-color-muted);
@@ -182,18 +184,16 @@
 	}
 
 	.alternating__rows {
-		--alternating-split: 5;
+		--alternating-split: 4;
 		display: grid;
+		row-gap: var(--so-space-3xl);
 		counter-reset: alternating;
-		border-block-start: 1px solid var(--alternating-rule);
 	}
 	.alternating__row {
 		counter-increment: alternating;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
-		padding-block: var(--so-space-2xl);
-		border-block-end: 1px solid var(--alternating-line);
 	}
 	.alternating__copy {
 		display: grid;
@@ -228,7 +228,7 @@
 		max-width: 16em;
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-h2-family);
-		font-size: calc(var(--so-text-h2-size) * 0.72);
+		font-size: calc(var(--so-text-h2-size) * 0.76);
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
@@ -255,15 +255,30 @@
 		}
 	}
 
-	/* The frame: hairline, radius, the one elevation, the top left of the interface showing. Landscape is 16:10, the
+	/* The stage: a soft field, the frame raised on it and running off its foot. */
+	.alternating__field {
+		display: grid;
+		min-width: 0;
+		overflow: hidden;
+		padding: calc(var(--so-space-stage-inset, 2rem) * 1.25) calc(var(--so-space-stage-inset, 2rem) * 1.25) 0;
+		border-radius: calc(var(--so-radius-frame, var(--so-radius-lg)) + var(--so-space-2xs));
+		background-color: var(--so-color-stage-soft, var(--so-color-surface-alt));
+	}
+	:where(.alternating--tone-inverse) .alternating__field {
+		background-color: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+		background-image: none;
+	}
+	/* The frame: a fine edge, the one elevation, the top left of the interface showing. Landscape is 16:10, the
 	   shape of a laptop screenshot, so a full interface shows whole rather than cut off at its end edge. */
 	:where(.alternating__row) :global(.alternating__picture) {
 		width: 100%;
 		aspect-ratio: 16 / 10;
-		border: 1px solid var(--alternating-line);
-		border-radius: var(--so-radius-lg);
+		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
+		border-block-end: 0;
+		border-start-start-radius: var(--so-radius-frame, var(--so-radius-lg));
+		border-start-end-radius: var(--so-radius-frame, var(--so-radius-lg));
 		background: var(--so-color-surface);
-		box-shadow: var(--so-shadow-md);
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
 		object-fit: cover;
 		object-position: top left;
 	}
@@ -369,10 +384,9 @@
 			flex: var(--alternating-split) 1 0;
 			min-width: 0;
 		}
-		:where(.alternating__row) :global(.alternating__picture) {
+		.alternating__field {
 			flex: calc(12 - var(--alternating-split)) 1 0;
 			min-width: 0;
-			width: auto;
 		}
 		.alternating__code {
 			flex: calc(12 - var(--alternating-split)) 1 0;
@@ -405,7 +419,7 @@
 	}
 	@media (min-width: 1024px) {
 		.alternating__row {
-			gap: var(--so-space-3xl);
+			gap: var(--so-space-2xl);
 		}
 	}
 
@@ -419,11 +433,8 @@
 		align-items: center;
 		min-width: 0;
 		padding: var(--so-space-xl) var(--so-space-md);
-		border-radius: var(--so-radius-lg);
-		background: color-mix(in srgb, var(--so-color-surface-alt) 70%, var(--so-color-background));
-	}
-	:where(.alternating--tone-muted) .alternating__stage {
-		background: color-mix(in srgb, var(--so-color-surface-alt) 60%, var(--so-color-surface));
+		border-radius: calc(var(--so-radius-frame, var(--so-radius-lg)) + var(--so-space-2xs));
+		background-color: var(--so-color-stage-soft, var(--so-color-surface-alt));
 	}
 	:where(.alternating--tone-inverse) .alternating__stage {
 		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
@@ -434,7 +445,7 @@
 		object-fit: cover;
 		object-position: top;
 		border: calc(var(--so-space-2xs) * 1.5) solid var(--so-color-inverse);
-		border-radius: calc(var(--so-radius-lg) * 3);
+		border-radius: 2.75rem;
 		background: var(--so-color-inverse);
 		box-shadow: var(--so-shadow-sm);
 	}

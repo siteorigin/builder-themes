@@ -481,6 +481,17 @@
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 	}
+	/* Stage: the bar continues the field of colour the opening stands on, with no line between them. */
+	:where(.so-header--surface-stage) {
+		--header-ground: var(--so-color-stage, var(--so-color-brand));
+		--header-ink: var(--so-color-on-stage, var(--so-color-on-brand));
+		--header-line: transparent;
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
 	.so-header {
 		position: relative;
 		z-index: 40;
@@ -557,11 +568,11 @@
 		text-transform: uppercase;
 	}
 	.so-header__mark {
-		background: var(--header-ink);
-		color: var(--header-ground);
+		background: var(--so-surface-ink, var(--so-color-brand));
+		color: var(--so-surface-ink-text, var(--so-color-on-brand));
 	}
 	.so-header__name {
-		font-family: var(--so-text-h3-family);
+		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
@@ -770,14 +781,14 @@
 		cursor: pointer;
 		user-select: none;
 	}
-	:where(.so-header--surface-inverse) .so-header__toggle {
+	:where(.so-header--surface-inverse, .so-header--surface-stage) .so-header__toggle {
 		background: none;
 		color: inherit;
 	}
 	:where(.so-header__menu[open]) > .so-header__toggle {
 		background: color-mix(in srgb, currentColor 8%, transparent);
 	}
-	:where(.so-header--surface-inverse .so-header__menu[open]) > .so-header__toggle {
+	:where(:is(.so-header--surface-inverse, .so-header--surface-stage) .so-header__menu[open]) > .so-header__toggle {
 		background: color-mix(in srgb, currentColor 10%, transparent);
 	}
 	.so-header__bars {
@@ -907,7 +918,7 @@
 			background: var(--so-color-surface);
 			color: var(--so-color-text);
 		}
-		:where(.so-header--surface-inverse) .so-header__search {
+		:where(.so-header--surface-inverse, .so-header--surface-stage) .so-header__search {
 			background: none;
 			color: inherit;
 		}

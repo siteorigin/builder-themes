@@ -56,6 +56,7 @@
 			<ol class="steps__list">
 				{#each steps as step (step.id)}
 					<li class="steps__step">
+						{#if has(step.label)}<span data-so-text={so_text?.('steps.label', step.id)} class="steps__label">{step.label}</span>{/if}
 						<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></span>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
 						{#if has(step.description)}
@@ -192,6 +193,19 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		font-variant-numeric: tabular-nums;
 	}
+	/* A step with a label of its own (a day, a date) is told by it instead of its number, and needs no icon. */
+	.steps__step:where(:has(> .steps__label))::before {
+		display: none;
+	}
+	.steps__label {
+		padding-inline-end: var(--so-space-md);
+		font-family: var(--so-font-mono, ui-monospace, monospace);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
 	.steps__step::after {
 		content: '';
 		grid-column: 2;
@@ -207,6 +221,9 @@
 		margin-block-start: var(--so-space-lg);
 		color: var(--steps-mark);
 		font-size: var(--so-text-h3-size);
+	}
+	.steps__marker:where(.steps__label + *) {
+		display: none;
 	}
 	.steps__title {
 		grid-column: 1 / -1;

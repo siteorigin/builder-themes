@@ -190,14 +190,25 @@
 		align-items: flex-start;
 		gap: var(--so-space-sm);
 	}
+	/* The mark stands before the name on one line, as in the header. */
+	.footer__brand:where(:has(.footer__mark)) {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		align-content: start;
+		gap: var(--so-space-sm);
+	}
+	.footer__brand:where(:has(.footer__mark)) > :where(:not(.footer__mark, .footer__name)) {
+		grid-column: 1 / -1;
+	}
 	.footer__mark {
 		display: grid;
 		place-items: center;
 		width: 1.75rem;
 		height: 1.75rem;
 		border-radius: var(--so-radius-sm);
-		background: var(--footer-ink);
-		color: var(--footer-ground);
+		background: var(--so-surface-ink, var(--so-color-brand));
+		color: var(--so-surface-ink-text, var(--so-color-on-brand));
 		font-size: var(--so-text-small-size);
 		line-height: 1;
 		font-weight: var(--so-text-h3-weight);
@@ -210,7 +221,7 @@
 		object-fit: contain;
 	}
 	.footer__name {
-		font-family: var(--so-text-h3-family);
+		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);

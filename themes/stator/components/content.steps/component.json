@@ -91,6 +91,12 @@
 					"default": "Say what happens at this step and what the reader gets from it.",
 					"multiline": true,
 					"sampleDefault": true
+				},
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "",
+					"description": "Shown on the rail instead of the step’s number and icon, such as a day or a date."
 				}
 			},
 			"default": [

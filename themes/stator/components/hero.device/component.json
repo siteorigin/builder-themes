@@ -327,7 +327,7 @@
 					"min": 4,
 					"max": 8,
 					"step": 1,
-					"default": 6,
+					"default": 5,
 					"presets": [
 						{
 							"value": 5,
@@ -525,6 +525,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
 				}
 			}
 		},
