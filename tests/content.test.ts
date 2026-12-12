@@ -283,24 +283,30 @@ describe("Broadsheet's content", () => {
     institute: { routes: ['/', '/people/', '/data/', '/contact/', '/search/'], collection: 'reports', route: '/reports/', entries: 4, menu: ['Reports', 'People', 'Contact'] }
   } as const;
 
-  it('starts new projects from the Review kit and new blogs on the article layout, with no motion, and sample pictures only for its shop and its current issue', () => {
+  it('starts new projects from the Review kit and new blogs on the article layout, with no motion, and sample pictures only for its shop, its current issue and the Newsletter’s sun prints', () => {
     expect(BROADSHEET_PACK.defaults).toEqual({ siteKit: 'review', entryLayout: 'article', motion: { entrance: 'none', speed: 'standard' } });
     expect(pack(THEME).switchFamily).toBe('broadsheet');
     expect(BROADSHEET_PACK.siteKits!.map((k) => k.id)).toEqual(['review', 'newsletter', 'institute']);
     // The only pictures it ships are the sample shop's drawn products (REVIEW.md D59), the current issue's cover on
-    // the Review kit's Home (D60), and nothing else names them but the components' review cases
+    // the Review kit's Home (D60), and the Newsletter's sun prints, and nothing else names them but the components' review cases
     const review = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'review')!;
     const shop = (review.shopSamples!.products ?? []).flatMap((p) => (p.images ?? []).map((i) => ('assetId' in i ? i.assetId : '')));
     const home = JSON.stringify(review.pages.find((p) => p.key === 'home')).match(/@media:[\w-]+/g) ?? [];
     expect(home).toEqual(['@media:issue-14-cover']);
+    // The Newsletter's four sun prints: the letterhead on its Home, the pocket on About, and the letters they were made for.
+    const newsletter = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'newsletter')!;
+    const prints = (value: unknown) => JSON.stringify(value).match(/@media:[\w-]+/g) ?? [];
+    expect(newsletter.pages.map((p) => [p.key, prints(p)]).filter(([, used]) => used.length)).toEqual([['home', ['@media:print-fennel']], ['about', ['@media:print-tools']]]);
+    expect(newsletter.collections!.flatMap((c) => c.entries ?? []).map((e) => prints(e))).toEqual([['@media:print-tools'], ['@media:print-leaves'], [], ['@media:print-garlic'], []]);
+    const { pages: _pages, collections: _collections, ...newsletterRest } = newsletter;
     // and the review cases that show a picture component filled in (the gallery's covers, REVIEW.md D62).
     const fixtures = readdirSync('themes/broadsheet/components').flatMap((id) => (existsSync(`themes/broadsheet/components/${id}/fixtures.json`) ? readFileSync(`themes/broadsheet/components/${id}/fixtures.json`, 'utf8').match(/@media:[\w-]+/g) ?? [] : []));
-    expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set([...shop, ...home, ...fixtures])].sort());
+    expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set([...shop, ...home, ...prints(newsletter), ...fixtures])].sort());
     const { shopSamples: _shop, pages, ...rest } = review;
-    const elsewhere = JSON.stringify([rest, pages.filter((p) => p.key !== 'home'), BROADSHEET_PACK.siteKits!.filter((k) => k.id !== 'review'), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
+    const elsewhere = JSON.stringify([rest, pages.filter((p) => p.key !== 'home'), newsletterRest, BROADSHEET_PACK.siteKits!.filter((k) => k.id !== 'review' && k.id !== 'newsletter'), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
     expect(elsewhere).not.toContain('@media:');
     expect(startersFor(THEME)[0]).toMatchObject({ id: 'review', kit: true });
-    expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['index', 'archive']]);
+    expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['print-letter', 'entry'], ['index', 'archive'], ['prints', 'archive']]);
   });
 
   it('has the page layouts the Builder asks for by name, and one of every kind', () => {
