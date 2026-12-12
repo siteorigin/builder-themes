@@ -10,6 +10,8 @@ import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink } from '@catalogue/content-dsl';
 import { entry, factRow, nextStep, READING, TAP_TARGET, WIDTH } from './parts';
 
+type Fact = 'practitioner' | 'level' | 'feeLink';
+
 /** How one look of the page differs: its opening's layout, and where the practical panel stands from desktop. */
 interface Look {
   id: string;
@@ -17,6 +19,8 @@ interface Look {
   opening: 'default' | 'media-start' | 'split' | 'centered' | 'headline';
   /** The panel after the explanation (end), before it (start), or lying across the page above it. */
   panel: 'end' | 'start' | 'across';
+  /** Facts the collections it is made for do not have: a layout shows only fields its entries carry. */
+  without: Fact[];
   /** How far the card crosses the opening from desktop. */
   cross: string;
 }
@@ -50,15 +54,16 @@ const serviceEntry = (look: Look) => collectionLayout(
     } }, nextStep(b, 'close', pageLink('contact'), 'Request an appointment', 'secondary'));
     const main = b.el('main', 'div', { name: 'Explanation', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.xl'), flexGrow: 1, minWidth: '0', ...(across ? { ...READING, marginInline: 'auto' } : {}) }, ...(across ? {} : { desktop: { paddingBlockStart: tok('space.2xl') } }) } }, [body, close]);
 
+    const has = (fact: Fact) => !look.without.includes(fact);
     const facts = b.el('facts', 'ul', { name: 'Practical facts', collapseEmpty: true, styles: {
       base: { layout: 'stack', gap: tok('space.md'), customCss: 'list-style-type: none; margin: 0; padding: 0' },
       ...(across ? { tablet: { customCss: 'list-style-type: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-md) var(--so-space-lg)' }, desktop: { customCss: 'list-style-type: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--so-space-lg)' } } : {})
     } }, [
-      factRow(b, 'with', 'With', 'user', 'field.practitioner.links', { rich: true, gate: 'field.practitioner' }),
+      ...(has('practitioner') ? [factRow(b, 'with', 'With', 'user', 'field.practitioner.links', { rich: true, gate: 'field.practitioner' })] : []),
       factRow(b, 'duration', 'How long', 'clock', 'field.duration'),
       factRow(b, 'format', 'Format', 'layers', 'field.format'),
       factRow(b, 'where', 'Where', 'map-pin', 'field.location'),
-      factRow(b, 'level', 'Level', 'users', 'field.level'),
+      ...(has('level') ? [factRow(b, 'level', 'Level', 'users', 'field.level')] : []),
       factRow(b, 'suits', 'Who it suits', 'heart', 'field.suits', { prose: true })
     ]);
     const fee = b.el('fee', 'div', { name: 'Fee', when: entry('field.fee'), styles: { base: { layout: 'stack', gap: tok('space.2xs'), ...(across ? { flexGrow: 1 } : { paddingBlockStart: tok('space.md'), borderBlockStart: tok('border.default') }) } } }, [
@@ -66,7 +71,7 @@ const serviceEntry = (look: Look) => collectionLayout(
       b.text('fee-value', 'span', entry('field.fee'), { name: 'Fee', styles: { base: { textStyle: tok('text.h3') } } }),
       b.text('fee-note', 'span', entry('field.feeNote'), { name: 'Fee note', when: entry('field.feeNote'), styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') } } }),
       // Where the fees are listed, when they live on another page: one tap from the fee to the figures.
-      b.link('fee-link', entry('field.feeLink'), entry('field.feeLinkLabel'), 'text', { name: 'Fees link', when: entry('field.feeLinkLabel'), styles: { base: { customCss: TAP_TARGET + '; justify-content: flex-start' } } })
+      ...(has('feeLink') ? [b.link('fee-link', entry('field.feeLink'), entry('field.feeLinkLabel'), 'text', { name: 'Fees link', when: entry('field.feeLinkLabel'), styles: { base: { customCss: TAP_TARGET + '; justify-content: flex-start' } } })] : [])
     ]);
     const action = b.el('action', 'div', { name: 'Next step', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, nextStep(b, 'next', pageLink('contact'), 'Request an appointment'));
     // Across the page the fee and the next step share the card's last line.
@@ -81,17 +86,19 @@ const serviceEntry = (look: Look) => collectionLayout(
     const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
       b.el('content-row', 'div', { name: 'Explanation and panel', styles: { base: { layout: 'stack', gap: tok('space.xl'), ...WIDTH }, ...(across ? {} : { desktop: { layout: 'row', align: 'start', gap: tok('space.2xl') } }) } }, [panel, main])
     ]);
-    return [b.el('service', 'article', { name: 'Service' }, [opening, content])];
+    // With no picture to cross, the opening's ground runs on a little, so the card crosses colour and never the words.
+    const ground = look.opening === 'split' ? [] : [b.el('ground', 'div', { name: 'Opening ground', unless: entry('featuredImage'), styles: { base: { paddingBlockEnd: tok('space.xl'), background: tok('color.opening') }, desktop: { paddingBlockEnd: look.panel === 'across' ? tok('space.3xl') : tok('space.xl') } } }, [])];
+    return [b.el('service', 'article', { name: 'Service' }, [opening, ...ground, content])];
   }
 );
 
 /** The theme's own: the opening's words first, the panel after the explanation. */
-export const SERVICE_ENTRY_LAYOUT = serviceEntry({ id: 'service-entry', name: 'Service', opening: 'default', panel: 'end', cross: 'var(--so-space-3xl)' });
+export const SERVICE_ENTRY_LAYOUT = serviceEntry({ id: 'service-entry', name: 'Service', opening: 'default', panel: 'end', without: ['practitioner', 'level', 'feeLink'], cross: 'var(--so-space-3xl)' });
 /** A split ground, the card standing deep in its coloured half: a dental practice's. */
-export const SERVICE_ENTRY_SPLIT_LAYOUT = serviceEntry({ id: 'service-entry-framed', name: 'Service, card on colour', opening: 'split', panel: 'end', cross: '(var(--so-space-3xl) + var(--so-space-3xl) + var(--so-space-3xl))' });
+export const SERVICE_ENTRY_SPLIT_LAYOUT = serviceEntry({ id: 'service-entry-framed', name: 'Service, card on colour', opening: 'split', panel: 'end', without: ['level'], cross: '(var(--so-space-3xl) + var(--so-space-3xl) + var(--so-space-3xl))' });
 /** Picture first, the panel before the explanation: a clinic's. */
-export const SERVICE_ENTRY_MEDIA_LAYOUT = serviceEntry({ id: 'service-entry-picture-first', name: 'Service, picture first', opening: 'media-start', panel: 'start', cross: 'var(--so-space-3xl)' });
+export const SERVICE_ENTRY_MEDIA_LAYOUT = serviceEntry({ id: 'service-entry-picture-first', name: 'Service, picture first', opening: 'media-start', panel: 'start', without: ['level'], cross: 'var(--so-space-3xl)' });
 /** Centred, the panel lying across the page: a class's. */
-export const SERVICE_ENTRY_CENTERED_LAYOUT = serviceEntry({ id: 'service-entry-centered', name: 'Service, centred', opening: 'centered', panel: 'across', cross: 'var(--so-space-3xl)' });
+export const SERVICE_ENTRY_CENTERED_LAYOUT = serviceEntry({ id: 'service-entry-centered', name: 'Service, centred', opening: 'centered', panel: 'across', without: [], cross: 'var(--so-space-3xl)' });
 /** A full-width headline over the picture: a programme's. */
-export const SERVICE_ENTRY_HEADLINE_LAYOUT = serviceEntry({ id: 'service-entry-headline', name: 'Service, headline', opening: 'headline', panel: 'end', cross: '(var(--so-space-3xl) + var(--so-space-2xl))' });
+export const SERVICE_ENTRY_HEADLINE_LAYOUT = serviceEntry({ id: 'service-entry-headline', name: 'Service, headline', opening: 'headline', panel: 'end', without: ['practitioner'], cross: '(var(--so-space-3xl) + var(--so-space-2xl))' });

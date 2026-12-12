@@ -109,7 +109,7 @@ const sessionSort = [{ field: 'field.day' }, { field: 'field.startsAt' }];
 const sessionFields = {
   day: 'field.day',
   time: 'field.time',
-  title: 'field.studioClass',
+  title: 'field.classTitle',
   details: 'field.details',
   place: 'field.place',
   level: 'field.level',
@@ -704,10 +704,10 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           pages: { detail: false, archive: false },
           description: 'The weekly timetable: one entry for each time a class runs.',
           fields: {
-            studioClass: { type: 'reference', label: 'Class', collection: CLASSES, default: '' },
+            classTitle: { type: 'string', label: 'Class as shown', description: 'The name visitors read in the timetable. The link below goes to the class’s page.', default: 'Class name', required: true },
             day: { type: 'enum', label: 'Day', default: '1', options: DAYS },
             startsAt: { type: 'string', label: 'Starts at (24-hour, such as 18:15)', description: 'Orders the day’s sessions.', default: '09:00' },
-            time: { type: 'string', label: 'Time as shown', description: 'The time as visitors read it, such as 6:15–7:10 pm.', default: '9:00–10:00 am' },
+            time: { type: 'string', label: 'Time as shown', description: 'The time as visitors read it, such as 6:15–7:10 pm.', default: '9:00–10:00 am', required: true },
             details: { type: 'string', label: 'Teacher or note', default: '' },
             place: { type: 'string', label: 'Room', default: 'Main studio' },
             level: { type: 'enum', label: 'Level', default: 'All levels', options: LEVELS },
@@ -724,7 +724,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: `2026-02-${String(20 - n).padStart(2, '0')}`,
             values: {
-              studioClass: c.id,
+              classTitle: c.title,
               day: s.day,
               startsAt: s.startsAt,
               time: s.time,

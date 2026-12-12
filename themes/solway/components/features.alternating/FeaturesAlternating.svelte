@@ -42,7 +42,7 @@
 	/** The rows a visitor sees; in the editor's Edit every entry stays, so an empty one can be filled. */
 	const shown = $derived((Array.isArray(items) ? items : []).filter((item) => so_editing || usable(item)));
 	/** The visit card gathers a pictured row's details; without a picture or a detail they stay under the words. */
-	const carded = (item) => has(item.image) && (has(item.suits) || has(item.duration) || has(item.format));
+	const carded = (item) => (has(item.suits) || has(item.duration) || has(item.format));
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -58,8 +58,8 @@
 			{/if}
 			{#if has(item.duration) || has(item.format)}
 				<ul class="alternating__facts">
-					{#if has(item.duration)}<li class="alternating__fact"><SoIcon name="clock" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.duration', item.id)} class="alternating__fact-label">{@render prose(item.duration)}</span></li>{/if}
-					{#if has(item.format)}<li class="alternating__fact"><SoIcon name="layers" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)} class="alternating__fact-label">{@render prose(item.format)}</span></li>{/if}
+					{#if has(item.duration)}<li class="alternating__fact"><SoIcon name="clock" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.duration', item.id)} class="alternating__fact-label"><bdi>{@render prose(item.duration)}</bdi></span></li>{/if}
+					{#if has(item.format)}<li class="alternating__fact"><SoIcon name="layers" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)} class="alternating__fact-label"><bdi>{@render prose(item.format)}</bdi></span></li>{/if}
 				</ul>
 			{/if}
 		</div>
@@ -293,6 +293,30 @@
 		.alternating__card:where(.alternating__row--side-start .alternating__card) {
 			grid-column: calc(var(--alternating-columns) - var(--alternating-span)) / -1;
 			margin: 0;
+		}
+	}
+
+	/* With no picture the card stands beside the words, on the page's other side. */
+	.alternating__card:where(.alternating__row--text .alternating__card) {
+		margin: 0;
+	}
+	@media (min-width: 768px) {
+		.alternating__row:where(.alternating__row--text.alternating__row--carded) {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-rows: auto;
+			column-gap: var(--so-space-2xl);
+			align-items: center;
+		}
+		:is(.alternating__copy, .alternating__card):where(.alternating__row--text.alternating__row--carded *) {
+			grid-row: 1;
+			grid-column: 1;
+			align-self: center;
+			padding-inline: 0;
+		}
+		.alternating__card:where(.alternating__row--text.alternating__row--carded .alternating__card) {
+			grid-column: 2;
+			padding: var(--so-space-card-inset, var(--so-space-lg));
 		}
 	}
 

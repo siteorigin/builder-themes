@@ -81,6 +81,8 @@
 	const hasIdentity = $derived(has(siteName) || logoShown || has(tagline) || (Array.isArray(social) && social.some((item) => has(item?.link))));
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
+	// A name with a word too long for its column at full size is set smaller.
+	const nameLong = $derived(named && siteName.split(/[\s-]+/).some((word) => word.length > 12));
 </script>
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, !groupCount && 'footer--plain', so_o?.root, className]} id={so_id} data-search-ignore>
@@ -90,7 +92,7 @@
 				{#if hasIdentity}
 					<div class="footer__identity">
 						{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
-						{#if named}<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>{/if}
+						{#if named}<p data-so-text={so_text?.('siteName')} class={['footer__name', nameLong && 'footer__name--long', logoShown && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>{/if}
 						{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
 						{#if has(social)}
 							<ul class="footer__social">
@@ -127,7 +129,7 @@
 						{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
 						<ul class="footer__contact">
 							{#each contactShown as item (item.id)}
-								<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', 'footer__detail', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+								<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', 'footer__detail', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}><bdi>{item.label}</bdi></SoLink></li>
 							{/each}
 						</ul>
 					</div>
@@ -139,7 +141,7 @@
 							{#each hoursShown as row (row.id)}
 								<div class="footer__hours-row">
 									{#if has(row.days)}<dt data-so-text={so_text?.('hours.days', row.id)}>{row.days}</dt>{/if}
-									{#if has(row.times)}<dd data-so-text={so_text?.('hours.times', row.id)}>{row.times}</dd>{/if}
+									{#if has(row.times)}<dd data-so-text={so_text?.('hours.times', row.id)}><bdi>{row.times}</bdi></dd>{/if}
 								</div>
 							{/each}
 						</dl>
@@ -206,6 +208,9 @@
 		font-size: var(--so-text-h2-size);
 		line-height: 1.15;
 		font-weight: var(--so-text-button-weight);
+	}
+	.footer__name:where(.footer__name--long) {
+		font-size: var(--so-text-h3-size);
 	}
 	.footer__tagline {
 		max-width: 22em;

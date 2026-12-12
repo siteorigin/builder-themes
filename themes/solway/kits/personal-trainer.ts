@@ -55,8 +55,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             'hero.split',
             {
               eyebrow: 'Personal training and coaching',
-              heading: 'Personal training for adults who want to feel stronger and keep it up',
-              lead: 'One-to-one coaching built around your week and your starting point, with no pressure to keep pace with anyone else.',
+              heading: 'Personal training to feel stronger and keep it up',
+              lead: 'One-to-one coaching for adults, built around your week and your starting point, with no pressure to keep pace with anyone else.',
               primaryLabel: 'Request a consultation',
               primaryLink: pageLink('contact'),
               secondaryLabel: 'How coaching works',

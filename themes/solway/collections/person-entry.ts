@@ -16,6 +16,8 @@ interface Look {
   name: string;
   opening: 'default' | 'media-start' | 'split' | 'centered';
   portrait: 'opening' | 'beside' | 'round';
+  /** Whether it shows languages and where they work as well as areas of focus and qualifications. */
+  full?: boolean;
 }
 
 const personEntry = (look: Look) => collectionLayout(
@@ -38,8 +40,11 @@ const personEntry = (look: Look) => collectionLayout(
     const details = b.el('details', 'ul', { name: 'Details', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.md'), borderBlockStart: tok('border.default'), borderBlockEnd: tok('border.default'), customCss: 'list-style-type: none; margin: 0; padding-inline: 0' } } }, [
       factRow(b, 'focus', 'Areas of focus', 'sparkles', 'field.specialisms', { prose: true }),
       factRow(b, 'credentials', 'Qualifications', 'badge-check', 'field.credentials', { prose: true }),
-      factRow(b, 'languages', 'Languages', 'message-circle', 'field.languages', { prose: true }),
-      factRow(b, 'where', 'Where they work', 'map-pin', 'field.location', { prose: true })
+      // Only where the collections it is made for have them: a layout shows only fields its entries carry.
+      ...(look.full ? [
+        factRow(b, 'languages', 'Languages', 'message-circle', 'field.languages', { prose: true }),
+        factRow(b, 'where', 'Where they work', 'map-pin', 'field.location', { prose: true })
+      ] : [])
     ]);
 
     const text = b.el('text', 'div', { name: 'Details and biography', styles: { base: { layout: 'stack', gap: tok('space.lg'), flexGrow: 1, minWidth: '0', ...READING, ...(look.portrait === 'beside' ? {} : { marginInline: 'auto' }) } } }, [
@@ -53,17 +58,24 @@ const personEntry = (look: Look) => collectionLayout(
     // The opening is the theme's inner-page opening (intro.page), as on every static inner page: the soft rounded panel
     // inset from the page's edges with their role, name and short introduction, under a breadcrumb that leads back to
     // the people's index (Home / Team / Dr Helen Park).
-    const opening = b.place('intro.page', { eyebrow: entry('field.role'), heading: entry('title'), lead: entry('excerpt'), ...(look.portrait === 'opening' ? { image: entry('featuredImage') } : {}), showBreadcrumbs: true }, { id: 'opening', name: 'Opening', variant: { layout: look.opening }, overrides: look.portrait === 'opening' ? { media: { base: { customCss: 'object-position: 50% 12%' } } } : undefined });
+    const openingFor = (id: string, layout: Look['opening'], pictured: boolean) => b.place('intro.page', { eyebrow: entry('field.role'), heading: entry('title'), lead: entry('excerpt'), ...(pictured ? { image: entry('featuredImage') } : {}), showBreadcrumbs: true }, { id, name: 'Opening', variant: { layout }, overrides: pictured ? { media: { base: { customCss: 'object-position: 50% 12%' } } } : undefined });
+    // A framed portrait's coloured half is nothing without the portrait, so a person without one opens on the plain ground.
+    const opening = look.portrait !== 'opening' || look.opening !== 'split'
+      ? [openingFor('opening', look.opening, look.portrait === 'opening')]
+      : [
+          b.el('opening-framed', 'div', { name: 'Opening with the portrait', when: entry('featuredImage') }, [openingFor('opening', 'split', true)]),
+          b.el('opening-plain', 'div', { name: 'Opening without a portrait', unless: entry('featuredImage') }, [openingFor('opening-words', 'default', false)])
+        ];
 
     const page = b.el('page', 'div', { name: 'Person', styles: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
       b.el('row', 'div', { name: 'Portrait and text', styles: { base: { layout: 'stack', gap: tok('space.xl'), ...WIDTH }, ...(centred ? {} : { desktop: { layout: 'row', align: 'start', gap: tok('space.2xl') } }) } }, [portrait, text].filter(Boolean))
     ]);
-    return [b.el('person', 'article', { name: 'Person' }, [opening, page])];
+    return [b.el('person', 'article', { name: 'Person' }, [...opening, page])];
   }
 );
 
 /** The theme's own: the opening's words, then the portrait beside the biography. */
-export const PERSON_ENTRY_LAYOUT = personEntry({ id: 'person-entry', name: 'Person', opening: 'default', portrait: 'beside' });
+export const PERSON_ENTRY_LAYOUT = personEntry({ id: 'person-entry', name: 'Person', opening: 'default', portrait: 'beside', full: true });
 /** The portrait first in the opening, running off the page's edge. */
 export const PERSON_ENTRY_MEDIA_LAYOUT = personEntry({ id: 'person-entry-picture-first', name: 'Person, portrait first', opening: 'media-start', portrait: 'opening' });
 /** The portrait framed by the opening ground, the words on the page's own. */

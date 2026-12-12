@@ -124,6 +124,8 @@
 	// logo shown alone names the link by its own alternative text.
 	const name = $derived(typeof siteName === 'string' ? siteName.trim() : '');
 	const nameShown = $derived(!!name && (showSiteName || !logo?.src));
+	// A name too long for a phone's bar at full size (a word over eight letters, or more than 18 characters) is set smaller there.
+	const nameLong = $derived(name.length > 18 || name.split(/\s+/).some((word) => word.length > 8));
 	const logoAlt = $derived(logo?.src && !logo.decorative && typeof logo.alt === 'string' ? logo.alt.trim() : '');
 
 	// The notice's words show it, so clearing them removes it; its link follows once it has a label and somewhere to go.
@@ -548,7 +550,7 @@
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
 			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
-			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
+			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', nameLong && 'so-header__name--long', so_o?.brand]}>{name}</span>{/if}
 		</a>
 		{#if searchRoute}
 			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
@@ -559,7 +561,7 @@
 		{#if phoneShown}
 			<SoLink link={phoneLink} appearance="plain" data-siteorigin-event={phoneLink.event} class={['so-header__phone', so_o?.phone]}>
 				<SoIcon name="phone" class="so-header__icon" />
-				<span data-so-text={so_text?.('phoneLabel')} class="so-header__phone-label">{phoneLabel}</span>
+				<span data-so-text={so_text?.('phoneLabel')} class="so-header__phone-label"><bdi>{phoneLabel}</bdi></span>
 			</SoLink>
 		{/if}
 		{#if ctaShown}
@@ -1011,13 +1013,19 @@
 		:where(.so-header__inner) :global(.so-header__cta) {
 			padding-inline: 0.85em;
 		}
-		/* A long name keeps to two lines beside the controls, ending in an ellipsis; the link still reads it whole. */
+		/* A name keeps to two lines beside the controls, three smaller ones when it is long, ending in an ellipsis; the link still reads it whole. */
 		.so-header__name {
 			display: -webkit-box;
 			-webkit-box-orient: vertical;
 			-webkit-line-clamp: 2;
 			line-clamp: 2;
 			overflow: hidden;
+		}
+		.so-header__name:where(.so-header__name--long) {
+			font-size: var(--so-text-small-size);
+			line-height: 1.2;
+			-webkit-line-clamp: 3;
+			line-clamp: 3;
 		}
 		/* What the bar leaves the action's words: the width less 5rem kept for the brand, each control the bar holds
 		   and its gap, and the button's own padding and edge. Past it the words end in an ellipsis, so the bar keeps one
@@ -1180,6 +1188,9 @@
 			--so-btn-bg: var(--so-color-card, var(--so-color-surface));
 			--so-btn-bg-hover: var(--so-color-card, var(--so-color-surface));
 			--so-btn-fg: var(--so-color-brand-strong);
+			/* Over the rule of a second row of links. */
+			position: relative;
+			z-index: 1;
 			align-self: flex-start;
 			min-height: calc(var(--header-bar) + var(--so-space-sm));
 			margin-block-end: calc(-1 * var(--so-space-sm));

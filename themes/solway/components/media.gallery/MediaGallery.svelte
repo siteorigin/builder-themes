@@ -42,7 +42,8 @@
 </script>
 
 <!-- A gallery with no picture to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
-{#if shown.length || so_editing}
+<!-- A gallery with no pictures yet is left out, unless its heading is the page's own title. -->
+{#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}

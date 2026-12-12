@@ -121,7 +121,7 @@
 							{#if shownFacts.includes(fact)}
 								<li class={['hero__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
 									{#if has(fact.icon)}<SoIcon name={fact.icon} class={['hero__fact-icon', so_o?.factIcon]} />{/if}
-									<span data-so-text={so_text?.('facts.label', fact.id)} class="hero__fact-label">{fact.label}</span>
+									<span data-so-text={so_text?.('facts.label', fact.id)} class="hero__fact-label"><bdi>{fact.label}</bdi></span>
 								</li>
 							{/if}
 						{/each}
@@ -473,7 +473,7 @@
 			order: 2;
 		}
 		.hero__card:where(.hero--layout-upright.hero--carded .hero__figure + .hero__card) {
-			margin-block: 0 calc(-1 * var(--so-space-xl) - var(--so-space-3xl));
+			margin-block: 0 calc(-1 * var(--so-space-xl) - var(--so-space-lg));
 		}
 		.hero__figure:where(.hero--layout-upright.hero--carded .hero__figure) {
 			aspect-ratio: 1 / 1.1;
@@ -604,6 +604,10 @@
 			border-end-end-radius: 0;
 		}
 
+		/* Its words have the narrower column: a heavy face is held to a size whose longest words still fit it. */
+		.hero__heading:where(.hero--layout-media-start:not(.hero--bare) .hero__heading) {
+			font-size: min(var(--so-text-display-size), 5cqw);
+		}
 		:where(.hero--layout-media-start:not(.hero--bare)) .hero__content {
 			grid-column: var(--hero-line) / -1;
 			padding-inline-start: var(--so-space-lg);
@@ -722,7 +726,9 @@
 			min-height: max(clamp(25rem, 34cqw, 38rem), 100% - var(--hero-step));
 			margin-inline: var(--so-space-xl) calc(-1 * var(--hero-edge));
 			margin-block-end: var(--hero-step);
-			border-radius: var(--so-radius-lg) 0 0 var(--so-radius-lg);
+			border-radius: 0;
+			border-start-start-radius: var(--so-radius-lg);
+			border-end-start-radius: var(--so-radius-lg);
 			clip-path: polygon(var(--so-space-picture-slant, 0px) 0, 100% 0, 100% 100%, 0 100%);
 		}
 	}
@@ -773,6 +779,19 @@
 			grid-row: 1;
 			grid-column: min(var(--hero-columns), calc(var(--hero-line) + 1)) / -1;
 			align-self: end;
+		}
+		/* Centred words stay centred, the card lying across the ground's foot beneath them. */
+		.hero__content:where(.hero--layout-panorama.hero--bare.hero--carded .hero__content) {
+			grid-row: 1;
+			grid-column: 1 / -1;
+			align-items: center;
+			padding-block: var(--so-space-3xl) var(--so-space-2xl);
+			text-align: center;
+		}
+		.hero__card:where(.hero--layout-panorama.hero--bare.hero--carded .hero__card) {
+			grid-row: 2;
+			grid-column: 1 / -1;
+			width: 100%;
 		}
 	}
 

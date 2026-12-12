@@ -323,7 +323,7 @@ export const SALON_KIT: SiteKit = siteKit(
           eyebrow: 'Gallery',
           heading: 'Cuts, colour and styling',
           headingLevel: 'h1',
-          lead: 'Different lengths and textures. Every caption says what was done, so you can ask for something similar.',
+          lead: 'Every length and texture is welcome here. Bring a picture you like, or ask for something close to our own work.',
           images: [
             { image: sampleImage('salon-work-1'), caption: 'A shoulder-length bob with soft layers', action: 'image' },
             { image: sampleImage('salon-work-2'), caption: 'Long layers with soft caramel tones, seen from behind', action: 'image' },
@@ -359,8 +359,8 @@ export const SALON_KIT: SiteKit = siteKit(
         ),
         b.place('cta.banner', {
           eyebrow: 'Appointments',
-          heading: 'Like something you have seen?',
-          lead: 'Bring a picture or tell us in words. We will say what it would take and what it would cost, and then you choose.',
+          heading: 'Have a look in mind?',
+          lead: 'Show us a picture or tell us in words. We will say what it would take and what it would cost, and then you choose.',
           primaryLabel: REQUEST,
           primaryLink: pageLink('book'),
           secondaryLabel: '',

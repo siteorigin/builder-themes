@@ -37,7 +37,7 @@
 
 	const withPicture = $derived(has(image));
 	// The card gathers points beside a picture; without either the points are a plain list under the words.
-	const carded = $derived(withPicture && has(points));
+	const carded = $derived(has(points));
 </script>
 
 {#snippet picture()}
@@ -205,6 +205,39 @@
 		}
 	}
 
+	/* With no picture the words and what goes with them share the page's width: the card (or, with no points, the text)
+	   stands beside the heading rather than leaving a picture's room empty. */
+	.media__card:where(.media--text-only .media__card) {
+		margin: 0;
+	}
+	@media (min-width: 1024px) {
+		.media__content:where(.media--text-only.media--carded .media__content) {
+			grid-row: 1;
+			grid-column: 1 / span round(max(1, var(--media-columns) * 7 / 12), 1);
+			align-self: center;
+		}
+		.media__card:where(.media--text-only .media__card) {
+			grid-row: 1;
+			grid-column: span round(max(1, var(--media-columns) * 5 / 12), 1) / -1;
+			align-self: center;
+			margin: 0;
+		}
+		.media__content:where(.media--text-only:not(.media--carded) .media__content) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-grid-gutter);
+			max-width: none;
+		}
+		:where(.media--text-only:not(.media--carded) .media__content) > * {
+			grid-column: 1;
+		}
+		:where(.media--text-only:not(.media--carded) .media__content) > :global(.media__body) {
+			grid-row: 1 / span 2;
+			grid-column: 2;
+		}
+	}
+
 	.media__extras {
 		display: flex;
 		flex-direction: column;
@@ -227,8 +260,8 @@
 			grid-column: 1 / var(--media-line);
 			padding-inline: 0 var(--so-space-xl);
 		}
-		.media__extras:where(.media--text-only .media__extras) {
-			grid-column: 1 / -1;
+		.media__extras:where(.media--text-only:not(.media--carded) .media__extras) {
+			grid-column: calc(round(max(1, var(--media-columns) * 5 / 12), 1) + 1) / -1;
 			padding-inline: 0;
 		}
 		.media__frame:where(.media:not(.media--carded):has(.media__extras) .media__frame) {

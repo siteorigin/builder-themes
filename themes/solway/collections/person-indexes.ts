@@ -87,7 +87,7 @@ export const PERSON_PORTRAITS_LAYOUT = collectionLayout(
   },
   (b) => {
     const card = b.el('card', 'div', { name: 'Visit card', styles: {
-      base: { layout: 'stack', gap: tok('space.sm'), flexGrow: 1, background: tok('color.surface'), border: tok('border.card'), radius: tok('radius.lg'), shadow: tok('shadow.card'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), marginInline: tok('space.md'), position: 'relative' }
+      base: { layout: 'stack', gap: tok('space.sm'), flexGrow: 1, background: tok('color.surface'), border: tok('border.card'), radius: tok('radius.lg'), shadow: tok('shadow.card'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), customCss: 'margin-inline: var(--so-space-md)', position: 'relative' }
     } }, [name(b), role(b), intro(b), facts(b, { base: { layout: 'stack', gap: tok('space.sm'), customCss: 'margin-block-start: auto; padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--so-color-border)' } })]);
     const row = b.el('person', 'article', { name: 'Person', styles: { base: { layout: 'stack', gap: '0', minWidth: '0' } } }, [
       portrait(b, { base: { width: 'fill', aspectRatio: '3/4', objectFit: 'cover', radius: tok('radius.lg'), customCss: 'object-position: 50% 20%; margin-block-end: calc(-1 * var(--so-space-3xl))' }, phone: { aspectRatio: '1/1' } }),

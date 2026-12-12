@@ -740,8 +740,11 @@
 			align-self: start;
 			padding-block-start: var(--so-space-sm);
 		}
-		.team__member:where(.team--layout-profile .team__member--unpictured) {
-			grid-template-columns: minmax(0, 1fr);
+		/* With no portrait the name stands in the portrait's column, the words beside it. */
+		.team__head:where(.team--layout-profile .team__member--unpictured *) {
+			grid-row: 1;
+			grid-column: 1;
+			padding-block-start: 0;
 		}
 	}
 
@@ -926,7 +929,7 @@
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			column-gap: var(--so-space-xl);
 		}
-		.team__member:where(.team--layout-open .team__member:nth-child(3n + 2)) {
+		.team__member:where(.team--layout-open .team__member--pictured:nth-child(3n + 2)) {
 			margin-block-start: var(--so-space-3xl);
 		}
 		:where(.team--layout-open .team__member:nth-child(3n + 2) .team__figure) :global(.team__portrait) {

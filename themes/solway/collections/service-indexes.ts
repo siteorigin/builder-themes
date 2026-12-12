@@ -44,8 +44,8 @@ export const SERVICE_CARDS_LAYOUT = collectionLayout(
   (b) => {
     const picture = b.image('picture', item('cardImage'), { name: 'Picture', when: item('cardImage'), styles: { base: { width: 'fill', aspectRatio: '16/9', objectFit: 'cover', objectPosition: '50% 15%', radius: tok('radius.lg') } } });
     const card = b.el('card', 'div', { name: 'Visit card', styles: {
-      base: { layout: 'stack', gap: tok('space.md'), flexGrow: 1, background: tok('color.surface'), border: tok('border.card'), radius: tok('radius.lg'), shadow: tok('shadow.card'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), marginInline: tok('space.lg'), position: 'relative' },
-      phone: { marginInline: tok('space.sm') }
+      base: { layout: 'stack', gap: tok('space.md'), flexGrow: 1, background: tok('color.surface'), border: tok('border.card'), radius: tok('radius.lg'), shadow: tok('shadow.card'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), customCss: 'margin-inline: var(--so-space-lg)', position: 'relative' },
+      phone: { customCss: 'margin-inline: var(--so-space-sm)' }
     } }, [title(b), summary(b), suits(b), facts(b, '; margin-block-start: auto; padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--so-color-border)')]);
     // The card is pulled up over the picture by the picture's own negative end margin, so a service without one starts with its card.
     (b.nodes[picture] as unknown as { styles: { base: Record<string, unknown> } }).styles.base.customCss = 'max-height: 20rem; margin-block-end: calc(-1 * var(--so-space-3xl))';
@@ -99,13 +99,13 @@ export const SERVICE_ROWS_LAYOUT = collectionLayout(
     } });
     const words = b.el('words', 'div', { name: 'Words', styles: {
       base: { layout: 'stack', gap: tok('space.md'), flexGrow: 1, minWidth: '0', paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') },
-      tablet: { paddingInline: '0', paddingBlock: tok('space.lg') },
-      desktop: { paddingInline: '0', paddingBlock: tok('space.xl') }
+      tablet: { paddingInline: tok('space.xl'), paddingBlock: tok('space.lg') },
+      desktop: { paddingInline: tok('space.xl'), paddingBlock: tok('space.xl') }
     } }, [linkText(b, b.text('title', 'h2', item('title'), { name: 'Title', styles: { base: { textStyle: tok('text.h2'), customCss: LINKED_TITLE } } }), item('entryLink')), summary(b), suits(b), facts(b)]);
     const row = b.el('service', 'article', { name: 'Programme', styles: {
       base: { layout: 'stack', gap: '0', background: tok('color.surface'), border: tok('border.card'), radius: tok('radius.lg'), shadow: tok('shadow.card'), overflow: 'hidden' },
-      tablet: { layout: 'row', align: 'center', gap: tok('space.xl'), paddingInline: '0' },
-      desktop: { layout: 'row', align: 'center', gap: tok('space.xl') }
+      tablet: { layout: 'row', align: 'center', gap: '0' },
+      desktop: { layout: 'row', align: 'center', gap: '0' }
     } }, [picture, words]);
     const list = b.el('list', 'div', { name: 'Programmes', styles: { base: { layout: 'stack', gap: tok('space.xl'), ...WIDTH, customCss: CROSSING } } }, [archiveLoop(b, 'loop', [row], 'Programmes on this page')]);
     return [b.el('section', 'section', { name: 'Programmes', styles: INDEX_SECTION }, [list, chooseNext(b)])];

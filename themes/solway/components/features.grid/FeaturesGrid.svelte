@@ -101,8 +101,8 @@
 								<div class={['features__details', so_o?.cardDetails]}>
 									{#if facts}
 										<ul role="list" class="features__facts">
-											{#if has(item.duration)}<li class="features__fact"><SoIcon name="clock" class="features__fact-icon" /><span data-so-text={so_text?.('items.duration', item.id)} class="features__fact-label">{@render prose(item.duration)}</span></li>{/if}
-											{#if has(item.format)}<li class="features__fact"><SoIcon name="layers" class="features__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)} class="features__fact-label">{@render prose(item.format)}</span></li>{/if}
+											{#if has(item.duration)}<li class="features__fact"><SoIcon name="clock" class="features__fact-icon" /><span data-so-text={so_text?.('items.duration', item.id)} class="features__fact-label"><bdi>{@render prose(item.duration)}</bdi></span></li>{/if}
+											{#if has(item.format)}<li class="features__fact"><SoIcon name="layers" class="features__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)} class="features__fact-label"><bdi>{@render prose(item.format)}</bdi></span></li>{/if}
 										</ul>
 									{/if}
 									{#if has(item.person) || linked}

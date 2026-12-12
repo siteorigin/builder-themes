@@ -142,7 +142,7 @@
 											{#if shownFacts.includes(item)}
 												<li class={['intro__fact', so_o?.fact, so_oi?.[item.id]?.fact]}>
 													{#if has(item.icon)}<SoIcon name={item.icon} class={['intro__fact-icon', so_o?.factIcon]} />{/if}
-													<span data-so-text={so_text?.('facts.label', item.id)} class="intro__fact-label">{item.label}</span>
+													<span data-so-text={so_text?.('facts.label', item.id)} class="intro__fact-label"><bdi>{item.label}</bdi></span>
 												</li>
 											{/if}
 										{/each}
@@ -178,7 +178,7 @@
 									{#if shownFacts.includes(item)}
 										<li class={['intro__fact', so_o?.fact, so_oi?.[item.id]?.fact]}>
 											{#if has(item.icon)}<SoIcon name={item.icon} class={['intro__fact-icon', so_o?.factIcon]} />{/if}
-											<span data-so-text={so_text?.('facts.label', item.id)} class="intro__fact-label">{item.label}</span>
+											<span data-so-text={so_text?.('facts.label', item.id)} class="intro__fact-label"><bdi>{item.label}</bdi></span>
 										</li>
 									{/if}
 								{/each}
@@ -792,8 +792,14 @@
 			min-height: max(24rem, 100% - var(--so-space-xl));
 			margin-block-start: var(--so-space-lg);
 			margin-inline: var(--so-space-xl) calc(-1 * var(--intro-edge));
-			border-radius: var(--so-radius-lg) 0 0 var(--so-radius-lg);
+			border-radius: 0;
+			border-start-start-radius: var(--so-radius-lg);
+			border-end-start-radius: var(--so-radius-lg);
 			clip-path: polygon(var(--so-space-picture-slant, 0px) 0, 100% 0, 100% 100%, 0 100%);
+		}
+		/* A wide crop of people keeps the tops of their heads. */
+		:where(.intro--layout-headline .intro__figure) :global(.intro__media) {
+			object-position: 50% 4%;
 		}
 		.intro__figure:where(.intro--layout-headline .intro__figure:dir(rtl)) {
 			clip-path: polygon(0 0, calc(100% - var(--so-space-picture-slant, 0px)) 0, 100% 100%, 0 100%);

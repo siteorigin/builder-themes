@@ -32,6 +32,12 @@ The entry layouts open with the theme's `intro.page` in one of its layouts, its 
 (rich text: the longer explanation or biography), `categories`, and for `article` also `publishedAt`, `author`,
 `readingTime`, `tags.links`, `prevEntry`, `nextEntry`, `entryNavLabel`.
 
+Each layout shows only fields its collections have, so a new site starts with nothing to put right. `service-entry`
+leaves out Level, With and the fees link; `service-entry-framed` and `service-entry-picture-first` leave out Level;
+`service-entry-headline` leaves out With; `service-entry-centered` shows every field. Of the person layouts only
+`person-entry` shows Languages and Where they work. A kit whose collection adds one of these fields takes a layout that
+shows it, or adds it to the layout's look (`without`, `full`).
+
 ## Custom fields: service layouts (`service-entry`, `service-archive`)
 
 | Field | Type | Shown as |
