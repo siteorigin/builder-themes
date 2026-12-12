@@ -22,33 +22,37 @@ classes are the theme contract (`shared/core-contract.ts`). Brief: `themes/found
 
 - **Audience:** small service businesses, design practices and writers with photographs of their own and a few plain
   sentences.
-- **Mood:** calm, sunlit and well made: rooms in real daylight, set like framed prints.
-- **Signature:** the mat. The main picture of a section sits in a wide coloured surround, as a print sits in its
-  mount. Where a page opens with words beside a picture, the surround becomes the picture's half of the page, out to
-  its edges: two grounds meeting on a line, never equal halves.
+- **Mood:** calm, sunlit and well made: rooms photographed in real daylight.
+- **Signature:** the picture is its side of the page. Where a page opens with words beside a picture, the picture runs
+  from the header to the section's foot and out to the window's edge, with nothing framing it, and the halves are
+  never equal. Ruled ledgers follow: steps, posts, prices, questions and contact methods.
 - **Fonts:** Fraunces for display and headings; Inter for text, labels and buttons. Harbour sets headings in Lora and
   Monochrome in Inter.
-- **Colour:** ivory (`#f8f3ea`), sand and a honey mat, mineral green for actions, a green-black dark ground.
+- **Colour:** ivory (`#f8f3ea`), two sands, mineral green for actions, a green-black dark ground.
 - **Surface model:** space, then hairlines; facts as ruled ledgers on the section's own ground, not rows of boxed
-  cards; nested round corners and pill buttons, squared in the looks that ask for it.
+  cards; small corners on pictures and pill buttons, squared in some looks. The other looks may hold a section's main
+  picture in a **surround** with nested corners; Foundation's own has none.
 - **Motion:** sections lift in at the presets' standard pace.
 - **Kits:**
-  - Business (the default; the theme's own look): words on ivory beside a green kitchen on a sand half page.
+  - Business (the default; the theme's own look): words in a third, a green kitchen over the rest, and the card model
+    it began as crossing the line between them, the theme's one overlap.
   - Studio (Night): a title over one panoramic room at dusk; Work tells one house through a day.
-  - Journal (Harbour): the newest post on a white card beside an index of the rest.
+  - Journal (Harbour): the newest post as a ruled notebook page, its photograph pasted in a little askew, beside a
+    loose list of the rest.
 - **Looks:** its own; Night (botanical green-black, mint edges); Terracotta (plaster pink, fired clay); Monochrome
-  (white, ink and concrete, square, no shadows); Harbour (pale blue and navy, white card). Terracotta and Monochrome
-  are no kit's.
+  (white, ink and concrete, square, no shadows); Harbour (pale blue and navy, white card and ruled lines). Terracotta
+  and Monochrome are no kit's.
 - **Layouts worth knowing:** Contact: visit us, Contact: a letter and About: a letter; a ruled Index for a collection.
 - **Moves by family:**
   - `hero`: the half page (`hero.split`); title and words on one line over a picture as wide as the page
     (`hero.screenshot`); type alone (`hero.centered`).
-  - `features` and `content`: hairline columns with a small mark; rows with one matted and one bare picture; a picture
-    beside words; steps as a numbered ledger.
-  - `media`: galleries of unequal cells, the wide pictures matted.
-  - `blog`: the lead story matted with a large title, beside a ruled index with small square pictures.
+  - `features` and `content`: hairline columns with a small mark; alternating rows; a picture beside words; steps as a
+    numbered ledger.
+  - `media`: galleries of unequal cells, the wide pictures in the surround where the look has one.
+  - `blog`: a large lead story beside a ruled index with small square pictures; opening a page, the story is a
+    notebook page.
   - `team`, `contact`: large portraits that become a compact directory on a phone; one ruled list of methods.
-  - `cta`: a matted panel in the brand colour, used once on a site's Home.
+  - `cta`: a panel in the brand colour, or the surround's colour from edge to edge with nothing boxed in.
   - `shell`: a quiet header with one outlined action; a footer that sets the name large, as a colophon.
 
 ## Broadsheet (`broadsheet`)
@@ -140,8 +144,8 @@ Published, MIT-0. Brief: `themes/octavo/BRIEF.md`.
   - `content`: long-form text, a large typeset passage, a letter on cover ink; pictures as posters off the edge.
   - `features`, `pricing`: ruled columns, numbered rows and a ruled mosaic, never icon cards; the recommended plan
     printed on cover ink.
-  - `team`, `contact`: small portraits beside their words, or large ones; a ruled list, large addresses or
-    departments.
+  - `team`, `contact`, `faq`: small portraits beside their words, or large ones; a ruled list, an invitation or
+    departments; open answers beside a drawing.
   - `cta`: a ruled band; on a cover ink, the ask at the first heading's size.
 
 ## Cruet (`cruet`)
@@ -166,7 +170,7 @@ Published, MIT-0. Brief: `themes/cruet/BRIEF.md`.
     matted plate, over a tomato strip.
   - Morning Crumb (café and bakery; Neighbourhood Bakery): a centred heading on gold over bread across the whole
     width.
-  - Gather Catering (caterer; Garden Party): a tray being served, to the window's edge, beside the words and the menus
+  - Gather Catering (caterer; Garden Party): a shared lunch on linen, the words on the cloth's bare part and the menus
     to follow.
   - Rolling Ember (food truck; Street Corner): the week's stops and times on chilli red, over a mustard strip.
 - **Looks:** Terracotta Kitchen (cream and tomato, the theme's own values); Evening Service (espresso and oxblood, no
@@ -175,10 +179,10 @@ Published, MIT-0. Brief: `themes/cruet/BRIEF.md`.
 - **Its own components:** `visit.strip` (address, hours and the next action), `services.compare` (kinds of event or
   service compared line by line).
 - **Moves by family:**
-  - `shell`: the name in the display face, a menu and visit route and one action, the masthead rule beneath; a dark
-    footer hung from the same rule.
-  - `hero`: a large heading beside a full-height picture; a picture to the edge with the links as menu lines; a wide
-    picture under or over a centred heading.
+  - `shell`: the name in the display face, a menu and visit route and one action, the masthead rule beneath; a footer
+    hung from the same rule, centred, as a letterhead or with the name across the page.
+  - `hero`: a large heading beside a full-height picture; a picture to the edge with the links as menu lines; words on
+    the bare cloth of one wide picture; a wide picture under or over a centred heading.
   - `intro`: eight openings, among them a ruled title, a title page, a title stepped into a wide picture, a poster and
     a counter board with its facts.
   - `pricing`: the menu itself: category links, name and price on one line, descriptions beneath; an excerpt on a
@@ -186,8 +190,8 @@ Published, MIT-0. Brief: `themes/cruet/BRIEF.md`.
   - `content`: a timetable of day, time, stop and street, also as a truck's opening or a street poster; pictures on
     mats; stories and steps joined by dotted lines.
   - `media`, `features`: pictures in even rows or behind one large one; dishes as open columns on dotted verticals.
-  - `cta`, `contact`: a keylined panel, an invitation under a rule, or a band across the window; plain lists and a
-    grouped enquiry form.
+  - `cta`, `contact`: a keylined panel, an invitation under a rule, or a band across the window; plain lists; a form
+    as a reservation slip, an order pad, an event brief or a poster.
 
 ## Tenure (`tenure`)
 
@@ -519,8 +523,8 @@ Published, MIT-0. Brief: `themes/purlin/BRIEF.md`.
   cleaners, garages, groomers.
 - **Mood:** plain, sturdy and quick: something fixed to a wall or a van rather than a web page.
 - **Signature:** a service sign above a job sheet. A full-width board of colour names the trade and the place in heavy
-  lettering, joined to a photograph of the work and closed by one ruled row of services. Every page carries the phone
-  number on a tab of its own.
+  lettering, joined to a photograph of the work and closed by one ruled row of services. The phone number is part of
+  the sign in every header.
 - **Fonts:** Archivo for lettering, its width and weight part of each look, from extra-condensed capitals to wide;
   Source Sans 3 for reading. Neighbourhood sets headlines in Libre Franklin.
 - **Colour:** one sign, one mark and one call colour to a look: evergreen and amber in the theme's own.
@@ -540,10 +544,11 @@ Published, MIT-0. Brief: `themes/purlin/BRIEF.md`.
   (concrete and orange); Hedgerow (leaf green); Daylight (lemon and deep blue); Forecourt (signal red and black).
 - **Its own components:** `content.routes` (a choice of two or more ways in), `content.scope` (what the work covers),
   `contact.areas` (the places served).
-- **Layouts worth knowing:** collection layouts for a service, a project and a note, an index of work and an index of
-  notes in rows.
+- **Layouts worth knowing:** collection layouts for a service (three: plain, with its steps beside, or booking first),
+  a project and a note, an index of work and an index of notes in rows.
 - **Moves by family:**
-  - `shell`: a dark line with the area, the hours and the phone tab; the number first again in the footer.
+  - `shell`: six headers, each with the number where a trade would put it: on a tab above or below the bar, as a block
+    at its end, on a plate with the name, under the name or beside it; the number first again in the footer.
   - `hero`, `intro`: nine arrangements of the sign; inner pages open as their Home does, or on the areas, stages,
     people or prices themselves.
   - `features`, `blog`, `content`, `faq`: one line of the job sheet everywhere.

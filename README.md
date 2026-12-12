@@ -27,7 +27,7 @@ never published, until it moves into `PUBLISHED_THEMES` in [`themes/index.ts`](t
 
 | Theme | For | Look |
 |---|---|---|
-| [Foundation](themes/foundation/) | Interior designers, architects, small service businesses, studio portfolios and blogs | Fraunces over Inter on ivory and sand, pictures set in wide honey mats, hairline ledgers, mineral green |
+| [Foundation](themes/foundation/) | Interior designers, architects, small service businesses, studio portfolios and blogs | Fraunces over Inter on ivory and sand, pictures that run to the window's edge, hairline ledgers, mineral green |
 | [Broadsheet](themes/broadsheet/) | Magazines, email newsletters, essayists and research groups | A newspaper front: Newsreader headlines, Libre Franklin capitals, ruled columns, black ink on off-white with one red |
 | [Barrow](themes/barrow/) | Small shops on a connected Shopify store: clothing, homeware, skin care, coffee, packaged goods | One campaign photograph joined to a shelf of priced products, Manrope, 4:5 pictures, a flat white shop floor |
 | [Bramwell](themes/bramwell/) | Consultants, accountants, law firms, financial advisers, recruiters, IT and engineering firms | IBM Plex Sans on mineral grey and petroleum, a narrow rail beside a wide field of evidence, numbered ruled rows |
@@ -35,7 +35,7 @@ never published, until it moves into `PUBLISHED_THEMES` in [`themes/index.ts`](t
 | [Mullion](themes/mullion/) | Photographers, architects, interior designers, artists and illustrators | One large picture hung like an exhibit with its caption at its edge, Plus Jakarta Sans, warm grey walls |
 | [Octavo](themes/octavo/) | Independent magazines and blogs, newsletters, authors, interview podcasts | Cut-paper covers on flat fields of ink beside a reading rail, heavy Source Sans 3 over Source Serif 4, ivory |
 | [Pavilion](themes/pavilion/) | Charities, community and faith groups, preschools and nurseries, tutors, small conferences | One joined board of title, photograph, next date and details, Nunito Sans over Source Sans 3, mist, marine and lime |
-| [Purlin](themes/purlin/) | Local trades and home services: plumbers, electricians, heating, builders, landscapers, cleaners, garages | A service sign over a ruled job sheet, heavy Archivo lettering, a phone tab on every page, evergreen and amber |
+| [Purlin](themes/purlin/) | Local trades and home services: plumbers, electricians, heating, builders, landscapers, cleaners, garages | A service sign over a ruled job sheet, heavy Archivo lettering, the phone number in every header, evergreen and amber |
 | [Rondo](themes/rondo/) | Branding and marketing agencies, freelance designers, video studios, wedding planners | Very large Space Grotesk on a stair of solid fields and pictures, bone, violet and lime |
 | [Solway](themes/solway/) | Therapists, physiotherapy and dental practices, yoga and Pilates studios, trainers, hair salons | A visit card of practical facts across the picture's edge, Lora over Source Sans 3, sage, ivory and deep green |
 | [Stator](themes/stator/) | Software products: SaaS apps, AI tools, mobile apps and developer tools | The product raised on one saturated stage, Sora over Inter with JetBrains Mono labels, periwinkle and electric blue |
