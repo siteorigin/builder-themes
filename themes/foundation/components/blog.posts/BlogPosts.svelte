@@ -1,7 +1,8 @@
 <script>
 	/**
 	 * Posts: the newest entries of a collection, in one of the layouts a collection's index offers (Full post aside: a
-	 * placed list carries each entry's excerpt, not its text). The Builder fills `items` from the collection, category,
+	 * placed list carries each entry's excerpt, not its text). Featured first holds the newest entry, picture over words,
+	 * in the theme's coloured surround, with a ruled index of the next three beside it and any more in a grid below. The Builder fills `items` from the collection, category,
 	 * tag and count chosen; the component only draws them.
 	 */
 	import { has, isDate } from '../runtime/util.js';
@@ -44,7 +45,7 @@
 	const BESIDE = ['image-left', 'image-right', 'alternating'];
 	/** How wide each picture is shown, for the browser to pick its file by. */
 	const SIZES = {
-		lead: '(min-width: 768px) 50vw, 100vw',
+		lead: '(min-width: 1024px) 700px, 100vw',
 		column: '(min-width: 768px) 720px, 100vw',
 		side: '(min-width: 768px) 40vw, 100vw',
 		2: '(min-width: 768px) 50vw, 100vw',
@@ -60,67 +61,96 @@
 	const beside = $derived(BESIDE.includes(variant_layout));
 	const across = $derived(IN_COLUMNS.includes(variant_layout) && ['2', '3', '4'].includes(String(columns)) ? String(columns) : '3');
 	const shape = $derived(Object.hasOwn(SHAPES, variant_layout) ? (SHAPE_CHOICES.includes(imageShape) ? imageShape : SHAPES[variant_layout]) : '');
+	// Opening a page with a lead story and its index, the introduction heads the index and the story has the full height.
+	const spread = $derived(variant_layout === 'featured' && headingLevel === 'h1' && hasIntro && entries.length > 1 && entries.length < 5);
+	// The entry itself is a notebook page whether or not others stand beside it yet.
+	const notebook = $derived(spread || (variant_layout === 'featured' && headingLevel === 'h1' && entries.length === 1));
 	const more = $derived(showReadMore && has(readMoreLabel));
 	const sizes = (first) => (first ? SIZES.lead : beside ? SIZES.side : variant_layout === 'standard' ? SIZES.column : SIZES[across]);
 </script>
 
+{#snippet media(item, first)}
+	<div class="posts__media">
+		<SoImage image={item.image} sizes={sizes(first)} class={['posts__image', so_o?.cardImage]} />
+	</div>
+{/snippet}
+
+{#snippet list(shown, from)}
+	<ul class={['posts__list', `posts__list--columns-${across}`, so_o?.list]}>
+		{#each shown as item, i (item.id)}
+			{@const index = from + i}
+			<li class={['posts__item', variant_layout === 'featured' && index === 0 && 'posts__item--lead']}>
+				{@render card(item, index)}
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
+{#snippet card(item, index)}
+	{@const first = variant_layout === 'featured' && index === 0}
+	{@const indexed = variant_layout === 'featured' && index > 0 && index < 4}
+	<!-- Beside a page's opening entry the others are a list of words, so nothing competes with its picture. -->
+	{@const image = pictured && has(item.image) && !(spread && indexed)}
+	<article
+		class={[
+			'posts__card',
+			first && 'posts__card--lead',
+			indexed && 'posts__card--index',
+			image && beside && 'posts__card--side',
+			image && variant_layout === 'alternating' && index % 2 === 1 && 'posts__card--flip',
+			more && 'posts__card--more',
+			first && 'so-surface',
+			so_o?.card
+		]}
+	>
+		{#if image && !(notebook && first)}{@render media(item, first)}{/if}
+		<div class={['posts__body', so_o?.cardBody]}>
+			<!-- On a notebook page the picture is pasted among the words. -->
+			{#if image && notebook && first}{@render media(item, first)}{/if}
+			{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+			<svelte:element this={itemHeading} class="posts__title-heading"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink></svelte:element>
+			{#if (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
+				<p class={['posts__meta', so_o?.cardMeta]}>
+					{#if showDate && has(item.dateLabel)}
+						<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
+					{/if}
+					{#if showAuthor && has(item.byline)}<span>{item.byline}</span>{/if}
+				</p>
+			{/if}
+			{#if showExcerpt && !indexed && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+			{#if more}<span class={['posts__more', so_o?.cardReadMore]} aria-hidden="true">{readMoreLabel}</span>{/if}
+		</div>
+	</article>
+{/snippet}
+
 <section
-	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, so_o?.root, className]}
+	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, headingLevel === 'h1' && 'posts--opening', spread && 'posts--spread', notebook && 'posts--notebook', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
 >
 	<div class={['posts__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class="posts__intro">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if entries.length > 0}
-			<ul class={['posts__list', `posts__list--columns-${across}`, so_o?.list]}>
-				{#each entries as item, index (item.id)}
-					{@const first = variant_layout === 'featured' && index === 0}
-					{@const image = pictured && has(item.image)}
-					<li class={['posts__item', first && 'posts__item--lead']}>
-						<article
-							class={[
-								'posts__card',
-								first && 'posts__card--lead',
-								image && first && 'posts__card--split',
-								image && beside && 'posts__card--side',
-								image && variant_layout === 'alternating' && index % 2 === 1 && 'posts__card--flip',
-								more && 'posts__card--more',
-								so_o?.card
-							]}
-						>
-							{#if image}
-								<div class="posts__media">
-									<SoImage image={item.image} sizes={sizes(first)} class={['posts__image', so_o?.cardImage]} />
-								</div>
+		<div class={['posts__flow', spread && so_o?.spread]}>
+			{#if hasIntro}
+				<div class="posts__intro">
+					{#if has(eyebrow) || has(heading)}
+						<div class="posts__intro-title">
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
+							{#if has(heading)}
+								<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
 							{/if}
-							<div class={['posts__body', so_o?.cardBody]}>
-								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-								<svelte:element this={itemHeading} class="posts__title-heading"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink></svelte:element>
-								{#if (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
-									<p class={['posts__meta', so_o?.cardMeta]}>
-										{#if showDate && has(item.dateLabel)}
-											<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
-										{/if}
-										{#if showAuthor && has(item.byline)}<span>{item.byline}</span>{/if}
-									</p>
-								{/if}
-								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-								{#if more}<span class={['posts__more', so_o?.cardReadMore]} aria-hidden="true">{readMoreLabel}</span>{/if}
-							</div>
-						</article>
-					</li>
-				{/each}
-			</ul>
-		{/if}
+						</div>
+					{/if}
+					{#if has(lead)}<div class="posts__intro-copy"><p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p></div>{/if}
+				</div>
+			{/if}
+			{#if spread}
+				<div class={['posts__item', 'posts__item--lead', so_o?.leadStory]}>{@render card(entries[0], 0)}</div>
+				<div class={['posts__side', so_o?.indexSide]}>{@render list(entries.slice(1), 1)}</div>
+			{:else if entries.length > 0}
+				{@render list(entries, 0)}
+			{/if}
+		</div>
 	</div>
 </section>
 
@@ -132,6 +162,13 @@
 		color: var(--so-color-text);
 		/* With a minimum height taller than the content, the content sits in the middle. */
 		align-content: center;
+	}
+	/* Opening a page, the section takes a page introduction's room above rather than a section's. */
+	.posts:where(.posts--opening) {
+		padding-block-start: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+	}
+	:where(.posts--opening.posts--layout-featured) .posts__inner {
+		gap: var(--so-space-xl);
 	}
 	.posts:where(.posts--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -152,6 +189,24 @@
 		margin-inline: auto;
 	}
 
+	/* The introduction and the posts, spaced as the container spaces them. The split is how many of twelve columns the lead
+	   story takes beside the index, where they open a page. */
+	.posts__flow {
+		--posts-split: 8;
+		display: flex;
+		flex-direction: column;
+		row-gap: inherit;
+	}
+	.posts__side,
+	.posts__intro-copy {
+		min-width: 0;
+	}
+	.posts__intro-title {
+		display: flex;
+		flex-direction: column;
+		row-gap: inherit;
+		min-width: 0;
+	}
 	.posts__intro {
 		display: flex;
 		flex-direction: column;
@@ -196,7 +251,7 @@
 		flex-direction: column;
 		gap: var(--so-space-xl);
 	}
-	:where(.posts--layout-standard, .posts--layout-text) .posts__list {
+	:where(.posts--layout-standard) .posts__list {
 		max-width: var(--so-container-reading);
 	}
 	:where(.posts--layout-standard, .posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating, .posts--layout-text) .posts__item:where(:not(:first-child)) {
@@ -204,7 +259,9 @@
 		border-block-start: var(--so-border-default);
 	}
 
+	/* Its split is how many of ten columns its picture takes beside its text, in the layouts that set them side by side. */
 	.posts__card {
+		--posts-card-split: 4;
 		position: relative;
 		display: flex;
 		flex-direction: column;
@@ -225,7 +282,7 @@
 		height: auto;
 		aspect-ratio: 3/2;
 		object-fit: cover;
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	:where(.posts--shape-16-9 .posts__card) :global(.posts__image) {
 		aspect-ratio: 16/9;
@@ -259,25 +316,64 @@
 		break-inside: avoid;
 		margin-block-end: var(--so-space-xl);
 	}
-	/* A card in columns is a bordered box with no fill, so an entry without a picture is plainly its own. */
-	:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__card:where(:not(.posts__card--lead)) {
-		height: 100%;
-		padding: var(--so-space-md);
-		border: var(--so-border-default);
-		border-radius: var(--so-radius-lg);
+	/* An entry in columns with no picture hangs from a hairline, so it is plainly its own; a picture is edge enough. */
+	:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__card:where(:not(.posts__card--lead, .posts__card--index, :has(.posts__media))) {
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 	}
 	/* Featured first: the newest entry large across every column, its picture beside its text where there is room. */
 	.posts__item--lead {
 		grid-column: 1 / -1;
 	}
+	/* The next three are an index: ruled rows of title and date, a small picture at the end. */
+	.posts__card--index {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		column-gap: var(--so-space-lg);
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+	}
+	.posts__card--index:where(:has(.posts__media)) {
+		grid-template-columns: minmax(0, 1fr) clamp(6rem, 20%, 7.5rem);
+	}
+	@media (max-width: 479.98px) {
+		.posts__card--index {
+			column-gap: var(--so-space-md);
+		}
+		.posts__card--index:where(:has(.posts__media)) {
+			grid-template-columns: minmax(0, 1fr) 5.25rem;
+		}
+		:where(.posts__card--index) .posts__meta {
+			column-gap: var(--so-space-sm);
+		}
+	}
+	:where(.posts__card--index) .posts__media {
+		grid-area: 1 / 2;
+	}
+	:where(.posts__card--index) :global(.posts__image) {
+		aspect-ratio: 1 / 1;
+	}
+	:where(.posts__card--index:has(.posts__media)) .posts__body {
+		grid-area: 1 / 1;
+	}
 	.posts__card--lead {
 		gap: var(--so-space-lg);
+		padding: var(--so-space-mat, var(--so-space-lg));
+		border: var(--so-border-mat, 0 solid transparent);
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		background: var(--so-color-mat, var(--so-color-surface-alt));
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
+		color: var(--so-color-text);
 	}
 	:where(.posts__card--lead) .posts__body {
 		gap: var(--so-space-md);
+		/* Where the surround is narrow or gone the words keep a margin of their own. */
+		padding: 0 max(0px, calc(var(--so-space-lg) - var(--so-space-mat, 100vw))) max(0px, calc(var(--so-space-lg) - var(--so-space-mat, 100vw)));
 	}
-	:where(.posts__card--lead) :global(.posts__image) {
-		border-radius: var(--so-radius-lg);
+	/* With no picture above them they keep the same margin from the top. */
+	:where(.posts__card--lead:not(:has(.posts__media))) .posts__body {
+		padding-block-start: max(0px, calc(var(--so-space-lg) - var(--so-space-mat, 100vw)));
 	}
 
 	.posts__category {
@@ -299,12 +395,12 @@
 		overflow-wrap: break-word;
 	}
 	:where(.posts__card--lead) :global(.posts__title) {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform, none);
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
 	.posts__meta {
 		display: flex;
@@ -321,6 +417,10 @@
 	.posts__text {
 		color: var(--so-color-muted);
 	}
+	:where(.posts__card--lead) .posts__meta,
+	:where(.posts__card--lead) .posts__text {
+		color: color-mix(in srgb, var(--so-color-text) 82%, var(--so-color-mat, var(--so-color-surface-alt)));
+	}
 	.posts__more {
 		font-weight: var(--so-text-button-weight);
 		color: var(--so-color-brand);
@@ -329,13 +429,13 @@
 	}
 
 	:where(.posts--tone-inverse) .posts__eyebrow,
-	:where(.posts--tone-inverse) .posts__category,
-	:where(.posts--tone-inverse) .posts__more {
+	:where(.posts--tone-inverse .posts__card:not(.posts__card--lead)) .posts__category,
+	:where(.posts--tone-inverse .posts__card:not(.posts__card--lead)) .posts__more {
 		color: var(--so-color-accent);
 	}
 	:where(.posts--tone-inverse) .posts__lead,
-	:where(.posts--tone-inverse) .posts__meta,
-	:where(.posts--tone-inverse) .posts__text {
+	:where(.posts--tone-inverse .posts__card:not(.posts__card--lead)) .posts__meta,
+	:where(.posts--tone-inverse .posts__card:not(.posts__card--lead)) .posts__text {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
@@ -343,6 +443,26 @@
 	@media (min-width: 1024px) {
 		.posts__lead {
 			margin-block-start: var(--so-space-md);
+		}
+		/* Over a frame as wide as the page, the title and its lead share one line. */
+		:where(.posts--layout-featured) .posts__intro {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			align-items: end;
+			column-gap: var(--so-space-2xl);
+			max-width: none;
+		}
+		:where(.posts--layout-featured) .posts__lead {
+			margin-block: 0 0.4em;
+		}
+		/* A page opening on posts is one spread: the lead story from the top, the introduction over the index beside it. */
+		:where(.posts--spread) .posts__intro {
+			display: flex;
+			align-items: start;
+			gap: var(--so-space-sm);
+		}
+		:where(.posts--spread) .posts__lead {
+			margin-block: 0;
 		}
 	}
 
@@ -352,8 +472,21 @@
 	 * breakpoints are: the widest is the content width itself, which a larger default text size never reaches in rem.
 	 */
 	@container posts (min-width: 704px) {
-		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
+		:where(.posts--layout-grid) .posts__list {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.posts--layout-featured) .posts__list {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-space-xl);
+		}
+		:where(.posts--layout-featured) .posts__item {
+			grid-column: span 4;
+		}
+		:where(.posts--layout-featured) .posts__item--lead {
+			grid-column: 1 / -1;
+		}
+		:where(.posts--layout-featured) .posts__item:where(:has(> .posts__card--index)) {
+			grid-column: span 12;
 		}
 		:where(.posts--layout-masonry) .posts__list {
 			column-count: 2;
@@ -361,7 +494,7 @@
 		/* The picture beside the text, on the reading side unless the layout says otherwise. */
 		.posts__card--side {
 			display: grid;
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-columns: calc((100% - var(--so-space-xl)) * var(--posts-card-split) / 10) minmax(0, 1fr);
 			align-items: start;
 			gap: var(--so-space-xl);
 		}
@@ -369,7 +502,7 @@
 		.posts__card--flip,
 		:where(.posts--layout-image-right) .posts__card--side:where(:dir(ltr)),
 		:where(.posts--layout-image-left) .posts__card--side:where(:dir(rtl)) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-space-xl)) * var(--posts-card-split) / 10);
 		}
 		:where(.posts__card--flip) .posts__media,
 		:where(.posts--layout-image-right .posts__card--side:dir(ltr)) .posts__media,
@@ -381,12 +514,6 @@
 		:where(.posts--layout-image-left .posts__card--side:dir(rtl)) .posts__body {
 			grid-area: 1 / 1;
 		}
-		.posts__card--split {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			align-items: center;
-			gap: var(--so-space-xl);
-		}
 	}
 	/* The heading only gives the title its place in the outline: the link inside carries the title's type. */
 	.posts__title-heading {
@@ -396,35 +523,207 @@
 		text-transform: inherit;
 	}
 	/* In two columns, a last entry alone on its row takes the row, its picture over the column above it and its text
-	   beside, so the grid never ends on an empty half. The gap is the columns' own plus the cards' padding on both
-	   sides, so the picture lines up with the one above. */
+	   beside, so the grid never ends on an empty half. */
 	@container posts (min-width: 704px) and (max-width: 943.98px) {
-		:where(.posts--layout-grid) .posts__item:where(:last-child:nth-child(odd)),
-		:where(.posts--layout-featured) .posts__item:where(:last-child:nth-child(even)) {
+		:where(.posts--layout-grid) .posts__item:where(:last-child:nth-child(odd)) {
 			grid-column: 1 / -1;
 		}
-		:where(.posts--layout-grid .posts__item:last-child:nth-child(odd), .posts--layout-featured .posts__item:last-child:nth-child(even)) .posts__card:where(:has(.posts__media)) {
+		:where(.posts--layout-grid .posts__item:last-child:nth-child(odd)) .posts__card:where(:has(.posts__media)) {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 			align-items: start;
-			column-gap: calc(var(--so-space-xl) + 2 * var(--so-space-md));
+			column-gap: var(--so-space-xl);
 		}
 	}
 	@container posts (min-width: 944px) {
-		:where(.posts--layout-grid, .posts--layout-featured) .posts__list:where(:not(.posts__list--columns-2)) {
+		:where(.posts--layout-grid) .posts__list:where(:not(.posts__list--columns-2)) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		/* The lead story takes seven of the twelve columns and stands as tall as the index beside it. */
+		:where(.posts--layout-featured) .posts__list:where(:has(> :nth-child(2))) {
+			grid-template-rows: auto auto auto;
+		}
+		:where(.posts--layout-featured) .posts__item--lead:where(:not(:last-child)) {
+			grid-row: 1 / span 3;
+			grid-column: 1 / span 7;
+			display: grid;
+		}
+		:where(.posts--layout-featured) .posts__item:where(:has(> .posts__card--index)) {
+			grid-column: 8 / -1;
+		}
+		:where(.posts--layout-featured .posts__item--lead:not(:last-child)) .posts__media {
+			flex: 1 0 auto;
+			display: grid;
+			min-height: 0;
+		}
+		/* The picture is at least its own shape, and fills whatever more the index beside it makes of the frame. */
+		:where(.posts--layout-featured .posts__item--lead:not(:last-child)) :global(.posts__image) {
+			min-height: 100%;
+			aspect-ratio: 3 / 2;
+			contain: size;
+		}
+		.posts__flow:where(.posts--spread *) {
+			--posts-line: calc(var(--posts-split) + 1);
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-space-xl);
+		}
+		:where(.posts--spread) .posts__intro {
+			grid-area: 1 / var(--posts-line) / 2 / -1;
+			padding-block-start: var(--so-space-lg);
+		}
+		:where(.posts--spread) .posts__item--lead {
+			grid-area: 1 / 1 / 3 / var(--posts-line);
+		}
+		.posts__side {
+			grid-area: 2 / var(--posts-line) / 3 / -1;
+			align-self: start;
+		}
+		:where(.posts--spread) .posts__list {
+			grid-template-columns: minmax(0, 1fr);
+			align-content: start;
+			row-gap: var(--so-space-lg);
+		}
+		:where(.posts--spread .posts__list) .posts__item:where(:has(> .posts__card--index)) {
+			grid-column: 1 / -1;
+		}
+		:where(.posts--spread) .posts__card--lead {
+			padding: var(--so-space-mat, var(--so-space-xl));
+			padding-block-end: var(--so-space-lg);
+		}
+		/* With no picture the story stands in the middle of its frame, which stays as tall as the index beside it. */
+		.posts__card--lead:where(.posts--spread *):where(:not(:has(.posts__media))) {
+			height: 100%;
+		}
+		:where(.posts--spread .posts__card--lead:not(:has(.posts__media))) .posts__body {
+			flex: 1 1 auto;
+			justify-content: center;
+			padding-block-start: max(0px, calc(var(--so-space-lg) - var(--so-space-mat, var(--so-space-xl))));
+		}
+		:where(.posts--spread .posts__card--lead) :global(.posts__title) {
+			font-size: calc(var(--so-text-h1-size) * 1.1);
 		}
 		:where(.posts--layout-masonry) .posts__list:where(:not(.posts__list--columns-2)) {
 			column-count: 3;
 		}
 	}
 	@container posts (min-width: 1200px) {
-		:where(.posts--layout-grid, .posts--layout-featured) .posts__list:where(.posts__list--columns-4) {
+		:where(.posts--layout-grid) .posts__list:where(.posts__list--columns-4) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 		:where(.posts--layout-masonry) .posts__list:where(.posts__list--columns-4) {
 			column-count: 4;
 		}
+	}
+
+	/*
+	 * Opening a page, the newest entry is a page of a notebook: its date first, the title, the picture pasted in a little
+	 * askew, then the first lines on the rules. The rules, the margin and the tilt are the theme's own, and a site whose
+	 * look sets none has the same page plain.
+	 */
+	:where(.posts--notebook) .posts__card--lead {
+		--sheet-margin: var(--so-space-sheet-margin, 0px);
+		--sheet-rule: var(--so-color-sheet-rule, transparent);
+		--sheet-line-color: color-mix(in srgb, var(--sheet-rule) 60%, transparent);
+		--sheet-edge: calc(var(--so-space-mat, var(--so-space-lg)) + var(--sheet-margin) - var(--so-space-md));
+		background-image: linear-gradient(to right, var(--sheet-rule) 2px, transparent 2px);
+		background-position: var(--sheet-edge) 0;
+		background-size: 100% 100%;
+		background-repeat: no-repeat;
+		gap: 0;
+		/* However narrow the surround, the date keeps clear of the top of the page and the last line of its foot. */
+		padding-block: max(var(--so-space-mat, 0px), var(--so-space-lg));
+	}
+	:where(.posts--notebook) .posts__card--lead:where(:dir(rtl)) {
+		background-image: linear-gradient(to left, var(--sheet-rule) 2px, transparent 2px);
+		background-position: calc(-1 * var(--sheet-edge)) 0;
+	}
+	/* The words and the picture are one column, spaced as the page is. */
+	.posts__body:where(.posts--notebook .posts__card--lead *) {
+		flex: 1 1 auto;
+		justify-content: start;
+		gap: inherit;
+		padding: 0;
+	}
+	:where(.posts--notebook .posts__card--lead) .posts__meta {
+		order: -3;
+		padding-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-sm);
+		border-block-end: 1px solid var(--sheet-line-color);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-style: italic;
+		line-height: var(--so-text-h3-line-height);
+	}
+	:where(.posts--notebook .posts__card--lead) .posts__category {
+		order: -4;
+	}
+	:where(.posts--notebook .posts__card--lead) .posts__title-heading {
+		order: -2;
+		padding-block-end: var(--so-space-lg);
+	}
+	/* The picture is pasted across the margin, a degree or so off true. */
+	:where(.posts--notebook .posts__card--lead) .posts__media {
+		order: -1;
+		rotate: calc(-1 * atan2(var(--sheet-margin), 170rem));
+	}
+	:where(.posts--notebook .posts__card--lead) .posts__text {
+		--sheet-line: 2.125rem;
+		margin-block-start: var(--so-space-lg);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--sheet-line);
+		background-image: linear-gradient(to top, var(--sheet-line-color) 1px, transparent 1px);
+		background-size: 100% var(--sheet-line);
+	}
+	/* With no picture the rules run on down the page. */
+	:where(.posts--notebook .posts__card--lead:not(:has(.posts__media))) .posts__text {
+		flex: 1 1 auto;
+	}
+	:where(.posts--notebook .posts__card--lead) .posts__meta,
+	:where(.posts--notebook .posts__card--lead) .posts__category,
+	:where(.posts--notebook .posts__card--lead) .posts__title-heading,
+	:where(.posts--notebook .posts__card--lead) .posts__text {
+		margin-inline: max(var(--sheet-margin), calc(var(--so-space-lg) - var(--so-space-mat, 100vw))) max(0px, calc(var(--so-space-lg) - var(--so-space-mat, 100vw)));
+	}
+	@media (max-width: 479.98px) {
+		/* A narrow sheet opens on its title and its picture; the category, the date and the writer come after them. */
+		:where(.posts--notebook .posts__card--lead) .posts__category,
+		:where(.posts--notebook .posts__card--lead) .posts__meta {
+			order: 0;
+		}
+		:where(.posts--notebook .posts__card--lead:has(.posts__media)) .posts__category,
+		:where(.posts--notebook .posts__card--lead:has(.posts__media):not(:has(.posts__category))) .posts__meta {
+			margin-block-start: var(--so-space-lg);
+		}
+		:where(.posts--notebook .posts__card--lead) .posts__meta {
+			column-gap: var(--so-space-sm);
+			margin-block-end: 0;
+			padding-block-end: 0;
+			border-block-end: 0;
+			font-size: var(--so-text-body-size);
+			line-height: 1.3;
+		}
+		:where(.posts--notebook .posts__card--lead) .posts__text {
+			margin-block-start: var(--so-space-xs);
+		}
+	}
+	/* On its own it keeps to a page's width. */
+	:where(.posts--notebook:not(.posts--spread)) .posts__list {
+		max-width: 800px;
+	}
+	/* The entries beside it are a loose list, parted by room alone. */
+	:where(.posts--spread) .posts__card--index {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.posts--spread .posts__card--index) .posts__body {
+		gap: var(--so-space-2xs);
+	}
+	:where(.posts--spread .posts__card--index) :global(.posts__title) {
+		font-size: calc(var(--so-text-h3-size) * 1.27);
+		line-height: 1.18;
 	}
 
 	/* At phone width the title is a fingertip tall however short it is (WCAG 2.5.5's 44 px). */
@@ -435,28 +734,21 @@
 			align-content: center;
 		}
 	}
-	/*
-	 * Wherever a finger can tap, the whole card follows its title's link, and under a mouse too while it shows Read more
-	 * (a cue only, which the card's one link covers). Otherwise a mouse leaves its picture and text their own.
-	 */
-	.posts__card--more {
+	/* A card's picture and words all lead to one post, so the whole card follows its title's link. */
+	.posts__card {
 		isolation: isolate;
 	}
-	:where(.posts__card--more) :global(a.posts__title:where(.so-stretched-link))::after {
+	:where(.posts__card) :global(a.posts__title:where(.so-stretched-link))::after {
 		content: '';
 		position: absolute;
 		inset: 0;
 		z-index: 1;
 	}
-	@media (any-pointer: coarse) {
-		.posts__card {
-			isolation: isolate;
-		}
-		:where(.posts__card) :global(a.posts__title:where(.so-stretched-link))::after {
-			content: '';
-			position: absolute;
-			inset: 0;
-			z-index: 1;
+	@media (hover: hover) {
+		:where(.posts__card:hover) :global(a.posts__title) {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.12em;
 		}
 	}
 </style>

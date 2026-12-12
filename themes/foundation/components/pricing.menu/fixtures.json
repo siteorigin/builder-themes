@@ -498,5 +498,295 @@
 				}
 			]
 		}
+	},
+	"ledger-least": {
+		"props": {
+			"eyebrow": "Menu",
+			"heading": "Vergleichsmöglichkeiten und Verwaltungsvorschriften",
+			"lead": "Everything is made here each morning.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "Porridge with stewed pears",
+					"price": "$9",
+					"description": "Oats, cinnamon and toasted hazelnuts.",
+					"tags": "Vegan"
+				},
+				{
+					"id": "item-2",
+					"category": "",
+					"name": "Eggs on sourdough",
+					"price": "$12",
+					"description": "Two free-range eggs, poached or scrambled, with cultured butter.",
+					"tags": "V"
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "Mushrooms on toast",
+					"price": "$14",
+					"description": "Field mushrooms, thyme and soft cheese.",
+					"tags": "V, GF on request"
+				},
+				{
+					"id": "item-4",
+					"category": "",
+					"name": "Soup of the day",
+					"price": "$11",
+					"description": "With seeded bread.",
+					"tags": "Vegan"
+				},
+				{
+					"id": "item-5",
+					"category": "",
+					"name": "Roast chicken salad",
+					"price": "$16",
+					"description": "Fennel, orange and almonds.",
+					"tags": "GF"
+				},
+				{
+					"id": "item-6",
+					"category": "",
+					"name": "Baked potato",
+					"price": "$10",
+					"description": "Slaw and a filling from the board.",
+					"tags": "GF"
+				},
+				{
+					"id": "item-7",
+					"category": "",
+					"name": "Flat white",
+					"price": "$5",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-8",
+					"category": "",
+					"name": "Pot of tea",
+					"price": "$4.50",
+					"description": "For one or two.",
+					"tags": ""
+				},
+				{
+					"id": "item-9",
+					"category": "",
+					"name": "Fresh orange juice",
+					"price": "$6",
+					"description": "",
+					"tags": "Vegan"
+				}
+			],
+			"note": "V vegetarian, GF made without gluten. Please tell us about any allergies before you order."
+		},
+		"overrides": {
+			"ledger": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"ledger-most": {
+		"props": {
+			"eyebrow": "Menu",
+			"heading": "Breakfast until three",
+			"lead": "Everything is made here each morning.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "Porridge with stewed pears",
+					"price": "$9",
+					"description": "Oats, cinnamon and toasted hazelnuts.",
+					"tags": "Vegan"
+				},
+				{
+					"id": "item-2",
+					"category": "",
+					"name": "Eggs on sourdough",
+					"price": "$12",
+					"description": "Two free-range eggs, poached or scrambled, with cultured butter.",
+					"tags": "V"
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "Mushrooms on toast",
+					"price": "$14",
+					"description": "Field mushrooms, thyme and soft cheese.",
+					"tags": "V, GF on request"
+				},
+				{
+					"id": "item-4",
+					"category": "",
+					"name": "Soup of the day",
+					"price": "$11",
+					"description": "With seeded bread.",
+					"tags": "Vegan"
+				},
+				{
+					"id": "item-5",
+					"category": "",
+					"name": "Roast chicken salad",
+					"price": "$16",
+					"description": "Fennel, orange and almonds.",
+					"tags": "GF"
+				},
+				{
+					"id": "item-6",
+					"category": "",
+					"name": "Baked potato",
+					"price": "$10",
+					"description": "Slaw and a filling from the board.",
+					"tags": "GF"
+				},
+				{
+					"id": "item-7",
+					"category": "",
+					"name": "Flat white",
+					"price": "$5",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-8",
+					"category": "",
+					"name": "Pot of tea",
+					"price": "$4.50",
+					"description": "For one or two.",
+					"tags": ""
+				},
+				{
+					"id": "item-9",
+					"category": "",
+					"name": "Fresh orange juice",
+					"price": "$6",
+					"description": "",
+					"tags": "Vegan"
+				}
+			],
+			"note": "V vegetarian, GF made without gluten. Please tell us about any allergies before you order."
+		},
+		"overrides": {
+			"ledger": {
+				"base": {
+					"var:headingShare": 7
+				}
+			}
+		}
+	},
+	"categories-least": {
+		"props": {
+			"eyebrow": "Menu",
+			"heading": "A heading long enough to wrap onto a second line of the section",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Slow-cooked dishes to share between two or more people at the table",
+					"name": "Twelve-hour braised shoulder of lamb with preserved lemon, green olives and buttered couscous",
+					"price": "$78 for two, $110 for three",
+					"description": "Needs ordering a day ahead. Served with three seasonal sides, flatbread from the wood oven and a sauce made from the braising juices.",
+					"tags": "Contains nuts, GF on request, Halal, Serves 2 to 3, Order a day ahead"
+				},
+				{
+					"id": "item-2",
+					"category": "Slow-cooked dishes to share between two or more people at the table",
+					"name": "Supercalifragilisticexpialidociousmarinatedvegetables",
+					"price": "$1,250.00",
+					"description": "",
+					"tags": ""
+				}
+			]
+		},
+		"overrides": {
+			"rates": {
+				"base": {
+					"var:categoryShare": 3
+				}
+			}
+		}
+	},
+	"categories-most": {
+		"props": {
+			"eyebrow": "Menu",
+			"heading": "A heading long enough to wrap onto a second line of the section",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Slow-cooked dishes to share between two or more people at the table",
+					"name": "Twelve-hour braised shoulder of lamb with preserved lemon, green olives and buttered couscous",
+					"price": "$78 for two, $110 for three",
+					"description": "Needs ordering a day ahead. Served with three seasonal sides, flatbread from the wood oven and a sauce made from the braising juices.",
+					"tags": "Contains nuts, GF on request, Halal, Serves 2 to 3, Order a day ahead"
+				},
+				{
+					"id": "item-2",
+					"category": "Slow-cooked dishes to share between two or more people at the table",
+					"name": "Supercalifragilisticexpialidociousmarinatedvegetables",
+					"price": "$1,250.00",
+					"description": "",
+					"tags": ""
+				}
+			]
+		},
+		"overrides": {
+			"rates": {
+				"base": {
+					"var:categoryShare": 6
+				}
+			}
+		}
+	},
+	"every-handle": {
+		"props": {},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "4rem",
+					"minHeight": "34rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "62rem",
+					"gap": "1.75rem"
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "40rem",
+					"gap": "1.75rem"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "36rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			},
+			"item": {
+				"base": {
+					"paddingBlock": "1.25rem"
+				}
+			},
+			"description": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			},
+			"note": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			}
+		}
 	}
 }

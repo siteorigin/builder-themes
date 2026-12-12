@@ -44,11 +44,21 @@
 	<div class={['features__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['features__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>{/if}
+				<div class={['features__intro-split', so_o?.introSplit]}>
+					{#if has(eyebrow) || has(heading)}
+						<div class={['features__intro-title', so_o?.introHeading]}>
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
+							{#if has(heading)}
+								<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
+							{/if}
+						</div>
+					{/if}
+					{#if has(lead)}
+						<div class={['features__intro-copy', so_o?.introCopy]}>
+							<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>
+						</div>
+					{/if}
+				</div>
 			</div>
 		{/if}
 		{#if has(items)}
@@ -98,6 +108,9 @@
 	:where(.features__inner) {
 		--features-split: 5;
 	}
+	:where(.features__intro-split) {
+		--features-intro-split: 7;
+	}
 	@media (min-width: 768px) {
 		:where(.features--layout-sticky-split .features__inner) {
 			display: grid;
@@ -109,6 +122,18 @@
 		}
 		:where(.features--layout-sticky-split .features__inner > .features__grid) {
 			grid-column: span calc(12 - var(--features-split));
+			min-width: 0;
+		}
+		:where(.features:not(.features--layout-sticky-split) .features__intro-split) {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		:where(.features:not(.features--layout-sticky-split) .features__intro-split > .features__intro-title) {
+			grid-column: span var(--features-intro-split);
+			min-width: 0;
+		}
+		:where(.features:not(.features--layout-sticky-split) .features__intro-split > .features__intro-copy) {
+			grid-column: span calc(12 - var(--features-intro-split));
 			min-width: 0;
 		}
 	}

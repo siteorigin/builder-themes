@@ -277,7 +277,9 @@
 			"label": "Copy",
 			"styleControls": [
 				"gap",
-				"align"
+				"align",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -357,7 +359,8 @@
 			"nodeId": "figure",
 			"label": "Image container",
 			"styleControls": [
-				"aspectRatio"
+				"aspectRatio",
+				"marginBlockStart"
 			]
 		},
 		"media": {
@@ -435,7 +438,7 @@
 			},
 			"tone-muted": {
 				"background": {
-					"token": "color.surface-alt"
+					"token": "color.mat"
 				}
 			},
 			"tone-inverse": {
@@ -492,7 +495,7 @@
 								"part": "heading",
 								"rules": {
 									"base": {
-										"textStyle": "text.h1"
+										"textStyle": "text.display"
 									}
 								},
 								"text": {

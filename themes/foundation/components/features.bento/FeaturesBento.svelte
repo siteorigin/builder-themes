@@ -61,18 +61,21 @@
 			<li class={['bento__featured', so_o?.featured]}>
 				<div class={['bento__body', so_o?.featuredBody]}>
 					<svelte:element this={itemHeading} class="bento__title">{featured?.title}</svelte:element>
-					{#if has(featured?.description)}<p class="bento__text bento__text--featured">{@render prose(featured.description)}</p>{/if}
+					{#if has(featured?.description)}<p class={['bento__text', 'bento__text--featured', so_o?.featuredText]}>{@render prose(featured.description)}</p>{/if}
 					{#if has(featured?.linkLabel)}
 						<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
 					{/if}
 				</div>
-				<SoImage image={featured?.image} eager={so_eager} sizes="(min-width: 1280px) 793px, (min-width: 1024px) 62vw, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+				<!-- On the site, a picture not chosen yet is left out; the editor keeps its empty frame to fill. -->
+				{#if featured?.image?.src || so_text}
+					<SoImage image={featured?.image} eager={so_eager} sizes="(min-width: 1280px) 793px, (min-width: 1024px) 62vw, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+				{/if}
 			</li>
 			{#each items as item (item.id)}
 				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
 					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
+						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['bento__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
 						{#if has(item.linkLabel)}
 							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
 						{/if}
@@ -220,6 +223,8 @@
 
 	:where(.bento__featured) :global(.bento__featured-image) {
 		width: 100%;
+		/* Takes the height a taller featured card gives it. */
+		flex: 1 0 auto;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
 	}

@@ -71,7 +71,7 @@
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, columns.length > 1 && ['footer--columns', `footer--groups-${groups}`], so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__top', so_o?.columns]}>
-			<div class="footer__brand">
+			<div class={['footer__brand', so_o?.brandStack]}>
 				{#if logoShown}
 					<div class={['footer__lockup', nameHidden && 'footer__lockup--alone']}>
 						<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
@@ -80,7 +80,7 @@
 				{:else}
 					<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
 				{/if}
-				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 				{#if has(social)}
 					<ul class="footer__social">
 						{#each social as item (item.id)}
@@ -96,7 +96,7 @@
 				{/if}
 			</div>
 			{#each columns as column (column.key)}
-				<nav class="footer__group footer__explore" aria-label={has(column.heading) ? column.heading : column.name}>
+				<nav class={['footer__group', 'footer__explore', variant_layout !== 'minimal' && so_o?.linkGroup]} aria-label={has(column.heading) ? column.heading : column.name}>
 					{#if has(column.heading)}
 						{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
 						{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
@@ -111,7 +111,7 @@
 				</nav>
 			{/each}
 			{#if has(contact)}
-				<div class="footer__group footer__contact">
+				<div class={['footer__group', 'footer__contact', variant_layout !== 'minimal' && so_o?.linkGroup]}>
 					{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
 					<ul class="footer__list">
 						{#each contact as item (item.id)}
@@ -125,7 +125,7 @@
 		<div class="footer__bottom">
 			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 			{#if has(legal)}
-				<ul class="footer__legal">
+				<ul class={['footer__legal', so_o?.legal]}>
 					{#each legal as item (item.id)}
 						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 					{/each}
@@ -143,10 +143,12 @@
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
-		padding-block: var(--so-space-section) var(--so-space-xl);
+		padding-block: clamp(3rem, 2.2rem + 3.4vw, 5rem) var(--so-space-xl);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
 	.footer:where(.footer--tone-light) {
 		--so-surface-ink: initial;
@@ -169,7 +171,8 @@
 		margin-inline: auto;
 	}
 
-	/* Columns, each under a hairline in the text's colour; the brand takes the first row on a tablet. */
+	/* The brand and its line set large at the start, as a colophon, then quiet columns of links with no rules over them;
+	   the brand takes the first row on a tablet. */
 	.footer__top {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -187,24 +190,27 @@
 	.footer__brand {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-md);
 		grid-column: 1 / -1;
 		min-width: 0;
-		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid currentColor;
 	}
 	:where(.footer--layout-minimal) .footer__brand {
+		gap: var(--so-space-xs);
 		max-width: 28em;
-		padding-block-start: 0;
-		border-block-start: none;
 	}
 	.footer__name {
 		font-family: var(--so-font-display);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	/* Beside a logo, or in one row with the links, the name is a label rather than the colophon's title. */
+	:where(.footer__lockup, .footer--layout-minimal) .footer__name {
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
-		text-transform: var(--so-text-h3-transform, none);
 	}
 	/* The logo stands level with the name, at about the height of its first line; shown alone it is a little taller.
 	   In a brand column too narrow for both, the name moves under the logo rather than squeezing beside it. */
@@ -235,14 +241,14 @@
 	}
 
 	.footer__tagline {
-		max-width: 22em;
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
-		font-weight: var(--so-text-body-weight);
-		letter-spacing: var(--so-text-body-tracking);
-		text-transform: var(--so-text-body-transform, none);
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		max-width: 24em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: color-mix(in srgb, currentColor 80%, transparent);
 	}
 
 	/* Icon buttons a full touch target wide, pulled out so their icons line up with the text. */
@@ -277,12 +283,6 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		min-width: 0;
-		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid currentColor;
-	}
-	:where(.footer--layout-minimal) .footer__group {
-		padding-block-start: 0;
-		border-block-start: none;
 	}
 	/* One row has no room for the contact column or the links' heading (the links keep it as their name). */
 	:where(.footer--layout-minimal) .footer__contact,
@@ -301,12 +301,22 @@
 		display: flex;
 		flex-direction: column;
 		overflow-wrap: anywhere;
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+	}
+	/* The contact column is as wide as its longest word, up to a limit from tablet up, so an ordinary email address is
+	   never cut in two; only one longer than the limit, or than a phone, breaks. */
+	@media (min-width: 768px) {
+		.footer__contact {
+			max-width: 18rem;
+		}
+	}
+	:where(.footer__contact) .footer__list {
+		overflow-wrap: break-word;
 	}
 	:where(.footer--layout-minimal) .footer__list {
 		flex-direction: row;
@@ -315,8 +325,8 @@
 		gap: var(--so-space-xs) var(--so-space-xl);
 	}
 	:where(.footer__top, .footer__bottom) :global(.footer__link) {
-		--so-btn-fg: color-mix(in srgb, currentColor 72%, transparent);
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		--so-btn-fg: color-mix(in srgb, currentColor 84%, transparent);
+		color: color-mix(in srgb, currentColor 84%, transparent);
 	}
 
 	/* The sign-up, the Signup form in the Newsletter sign-up slot: a card of its own across the footer, between the links
@@ -382,6 +392,11 @@
 			min-width: 44px;
 			min-height: 44px;
 		}
+		/* A block rather than a flex box, in which a long address could not break. */
+		:where(.footer__contact) :global(.footer__link) {
+			display: block;
+			padding-block: calc((44px - 1lh) / 2);
+		}
 	}
 
 	/* Below desktop each link is a full touch target, and the rows of links start at the left. */
@@ -391,6 +406,9 @@
 			align-items: center;
 			min-width: 44px;
 			padding-block: var(--so-space-sm);
+		}
+		:where(.footer__contact) :global(.footer__link) {
+			display: block;
 		}
 		:where(.footer__legal, .footer--layout-minimal .footer__list) :global(.footer__link) {
 			justify-content: center;
@@ -412,6 +430,16 @@
 		}
 		.footer__top {
 			grid-template-columns: minmax(0, 1fr);
+		}
+		/* One short menu runs along the line rather than down the screen. */
+		:where(.footer--layout-default:not(.footer--columns) .footer__explore) .footer__list {
+			flex-flow: row wrap;
+			column-gap: var(--so-space-lg);
+		}
+		/* Five or more would leave one alone on a second line, so they pair up. */
+		:where(.footer--layout-default:not(.footer--columns) .footer__explore) .footer__list:where(:has(> :nth-child(5))) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		/* Several columns of links pair up on a phone; the contact details keep a row of their own. */
 		:where(.footer--columns) .footer__top {
@@ -444,13 +472,13 @@
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		/* Several columns of links take three to a row under the brand: two or four when there are that many groups. */
 		:where(.footer--columns) .footer__top {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(min-content, 1fr);
 		}
 		:where(.footer--groups-2) .footer__top {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		:where(.footer--groups-4) .footer__top {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(min-content, 1fr);
 		}
 		.footer__bottom {
 			flex-wrap: wrap;
@@ -461,25 +489,57 @@
 	}
 
 	@media (min-width: 1024px) {
+		/* One row: the brand, then each group in a column of its own, at least as wide as its longest word. */
 		.footer__top {
-			grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+			grid-template-columns: minmax(0, 2.2fr);
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(min-content, 1fr);
+			column-gap: var(--so-space-2xl);
 		}
-		/* The brand, four columns of links and the contact details fit one row from the narrowest desktop up. */
 		:where(.footer--columns) .footer__top {
-			grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+			grid-template-columns: minmax(0, 1.8fr);
+			column-gap: var(--so-space-xl);
 		}
 		.footer__brand {
 			grid-column: auto;
 		}
 		.footer__group {
+			min-width: 8rem;
+		}
+		/* The columns' headings stand level with the name's first line. */
+		.footer__group {
 			gap: var(--so-space-md);
+		}
+		:where(.footer--layout-default) .footer__group {
+			padding-block-start: var(--so-space-md);
 		}
 		:where(.footer--layout-default) .footer__list {
 			gap: var(--so-space-sm);
 		}
+		/* A long menu runs in two columns, so it does not set the footer's height alone. */
+		:where(.footer--layout-default:not(.footer--columns) .footer__explore) .footer__list:where(:has(> :nth-child(7))) {
+			display: block;
+			column-count: 2;
+			column-gap: var(--so-space-lg);
+		}
+		:where(.footer--layout-default:not(.footer--columns) .footer__explore .footer__list:has(> :nth-child(7))) > li {
+			break-inside: avoid;
+			padding-block-end: var(--so-space-sm);
+		}
 		:where(.footer--layout-minimal) .footer__explore {
 			flex: 1 1 0;
 			min-width: 16rem;
+		}
+	}
+
+	/* Four columns of links and the contact details leave the brand no room on a small laptop: it keeps the first row. */
+	@media (min-width: 1024px) and (max-width: 1279.98px) {
+		:where(.footer--groups-5) .footer__top {
+			grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(min-content, 1fr);
+			grid-auto-flow: row;
+		}
+		:where(.footer--groups-5) .footer__brand {
+			grid-column: 1 / -1;
 		}
 	}
 

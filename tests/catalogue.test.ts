@@ -167,12 +167,15 @@ describe('a release entered in the index', () => {
     expect(s.release.compatibility.app).toEqual({ min: '0.1.0' });
     expect(s.release.offers.siteKits.map((k) => k.id)).toEqual(['business', 'studio', 'journal']);
     const pages = s.release.offers.siteKits.reduce((n, k) => n + k.pages.length, 0);
-    // A desktop and a phone cover of every page, in the kit's own style (no variation) and in each other style.
+    // A desktop and a phone cover of every page, in the kit's own style (no variation) and in each other style: never
+    // again in the style the kit is made in.
     const styles = [undefined, ...s.release.offers.styleVariations.map((v) => v.id)];
     expect(styles).toEqual([undefined, 'night', 'terracotta', 'mono', 'harbour']);
-    expect(s.release.offers.covers).toHaveLength(pages * 2 * styles.length);
+    expect(s.release.offers.siteKits.map((k) => k.variation)).toEqual([undefined, 'night', 'harbour']);
+    const drawnIn = (kit: { variation?: string }) => styles.filter((v) => v === undefined || v !== kit.variation);
+    expect(s.release.offers.covers).toHaveLength(s.release.offers.siteKits.reduce((n, k) => n + k.pages.length * 2 * drawnIn(k).length, 0));
     for (const kit of s.release.offers.siteKits)
-      for (const variation of styles)
+      for (const variation of drawnIn(kit))
         for (const page of kit.pages)
           for (const viewport of ['desktop', 'phone'])
             expect(

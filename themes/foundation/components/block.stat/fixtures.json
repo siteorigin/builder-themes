@@ -57,5 +57,39 @@
       "label": "初回のご相談から最終図面まで",
       "footnote": "二〜三部屋のプロジェクトの多くの場合。スケジュールは最初にご相談して決めます。"
     }
+  },
+  "every-handle": {
+    "props": {
+      "value": "£1,240",
+      "unit": "",
+      "label": "Raised for the Eastgate Food Bank at our summer bake sale",
+      "footnote": "Every penny from 112 cakes, counted on 14 July 2026."
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "paddingInline": "2rem",
+          "gap": "1.75rem",
+          "maxWidth": "26rem",
+          "minHeight": "34rem"
+        }
+      },
+      "figure": {
+        "base": {
+          "gap": "1.75rem"
+        }
+      },
+      "label": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "footnote": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      }
+    }
   }
 }

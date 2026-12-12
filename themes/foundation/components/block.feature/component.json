@@ -190,7 +190,8 @@
 				"transitionDuration",
 				"transitionEasing",
 				"gap",
-				"maxWidth"
+				"maxWidth",
+				"minHeight"
 			]
 		},
 		"icon": {

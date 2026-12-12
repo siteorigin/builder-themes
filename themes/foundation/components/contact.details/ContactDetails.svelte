@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Contact details: the ways to reach the business (email, phone, address, hours), each a small card with its icon,
-	 * beside a heading and one action from desktop up. A method with a link is one generous target, its value the link.
+	 * Contact details: the ways to reach the business (email, phone, address, hours), one ruled list with an icon
+	 * to each, beside a heading and one action from desktop up. A method with a link is one generous target, its value the link.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -60,7 +60,7 @@
 		{/if}
 		<ul class={['contact__list', so_o?.list]}>
 			{#each items as item (item.id)}
-				<li class={['contact__method', 'so-surface', so_o?.method, so_oi?.[item.id]?.method]}>
+				<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
 					<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
 					<div class="contact__text">
 						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
@@ -152,28 +152,26 @@
 		min-width: 0;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--so-space-md);
+		gap: 0 var(--so-space-xl);
 	}
-	/* Each method its own light card, which keeps the light ground's colours on any tone. */
+	/* One list on the section's own ground, a hairline over each method. */
 	.contact__method {
 		display: flex;
 		align-items: start;
 		gap: var(--so-space-md);
-		padding: var(--so-space-lg);
-		border: var(--so-border-default);
-		border-radius: var(--so-radius-md);
-		background: var(--so-color-surface);
-		color: var(--so-color-text);
+		padding-block: var(--so-space-lg);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
 	}
 	.contact__icon {
 		display: flex;
 		align-items: center;
-		justify-content: center;
-		width: 40px;
+		width: 32px;
 		min-height: 40px;
-		border-radius: var(--so-radius-pill);
-		background: color-mix(in srgb, var(--so-color-brand) 10%, transparent);
+		font-size: calc(var(--so-text-body-size) * 1.375);
 		color: var(--so-color-brand);
+	}
+	:where(.contact--tone-inverse) .contact__icon {
+		color: var(--so-color-accent);
 	}
 	.contact__text {
 		display: flex;
@@ -189,19 +187,27 @@
 		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-muted);
 	}
-	/* The value's link reaches up over its label and a little below, so the whole card's text is one target. */
+	:where(.contact--tone-inverse) .contact__label {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+	/* The value's link reaches up over its label and a little below, so the whole row's text is one target. */
 	:where(.contact__text) :global(.contact__value) {
-		--so-btn-fg: var(--so-color-text);
+		--so-btn-fg: currentColor;
 		width: 100%;
 		margin-block: calc(var(--so-space-lg) * -1) calc(var(--so-space-2xs) * -1);
 		padding-block: var(--so-space-lg) var(--so-space-2xs);
 		font-weight: var(--so-text-button-weight);
-		color: var(--so-color-text);
+		color: inherit;
 	}
 
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		.contact__list {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		/* An odd one out takes the whole last row, so its rule runs the full width. */
+		.contact__method:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
 		}
 	}
 	/* From desktop the introduction and the methods share the row, equally to start. */

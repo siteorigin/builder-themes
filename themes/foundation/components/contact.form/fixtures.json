@@ -4,6 +4,30 @@
       "endpoint": "https://formspree.io/f/example"
     }
   },
+  "picture-choices": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "fields": [
+        {
+          "label": "When would you like us to see the room?",
+          "name": "hour",
+          "type": "choice",
+          "choiceImage": { "assetId": "@media:hours", "alt": "A dining room from first light to after dark" },
+          "options": [
+            { "id": "dawn", "label": "First light through the upstairs window", "value": "First light" },
+            { "id": "noon", "label": "Midday in the kitchen", "value": "Midday" },
+            { "id": "four", "label": "Late afternoon after everyone gets home", "value": "Late afternoon" },
+            { "id": "dark", "label": "After dark with just the table lamp on", "value": "After dark" }
+          ],
+          "hint": "We’ll come to your home at the hour you choose."
+        },
+        { "label": "Your name", "name": "name", "type": "text", "required": true },
+        { "label": "The email address where we can reach you about the visit", "name": "email", "type": "email", "required": true }
+      ]
+    }
+  },
   "clinic-choices": {
     "props": {
       "eyebrow": "Northfield Physiotherapy",
@@ -175,6 +199,64 @@
       "container": {
         "base": {
           "var:introShare": 7
+        }
+      }
+    }
+  },
+  "every-handle": {
+    "props": {
+      "endpoint": "https://formspree.io/f/example"
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "minHeight": "34rem"
+        }
+      },
+      "container": {
+        "base": {
+          "maxWidth": "62rem",
+          "rowGap": "1.75rem"
+        }
+      },
+      "intro": {
+        "base": {
+          "rowGap": "1.75rem"
+        }
+      },
+      "heading": {
+        "base": {
+          "maxWidth": "36rem"
+        }
+      },
+      "lead": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "form": {
+        "base": {
+          "columnGap": "2.5rem"
+        }
+      },
+      "fieldRow": {
+        "base": {
+          "marginBlockEnd": "1.5rem"
+        }
+      },
+      "field": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      },
+      "submit": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
         }
       }
     }

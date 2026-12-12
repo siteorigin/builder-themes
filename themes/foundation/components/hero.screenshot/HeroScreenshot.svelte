@@ -20,8 +20,8 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: 'A floor plan laid out with fabric, timber and stone samples for one room' },
-		frameTitle = 'Sample design pack',
-		caption = 'Pages from a sample pack. The project shown is illustrative.',
+		frameTitle = 'Sample project',
+		caption = 'A sample picture. Show your own work here, and say what it is.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
@@ -37,6 +37,10 @@
 	const hasTitle = $derived(has(eyebrow) || has(heading));
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 	const hasCopy = $derived(has(lead) || hasActions);
+	// On the site, a picture not chosen yet is left out and the words take its place; the editor keeps its empty frame to fill.
+	const pictured = $derived(Boolean(image?.src || so_text));
+	// A phone's frame is 4:3, so a picture wider than that is cropped to its height and needs a wider copy to stay sharp.
+	const phoneWidth = $derived(Math.round(Math.max(1, (image?.width / image?.height) * 0.75 || 1) * 100));
 </script>
 
 <section
@@ -46,6 +50,7 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
+		!pictured && 'hero--words',
 		so_o?.root,
 		className
 	]}
@@ -84,28 +89,30 @@
 				{/if}
 			</div>
 		{/if}
-		<figure class={['hero__figure', so_o?.figure]}>
-			<div class={['hero__frame', so_o?.frame]}>
-				{#if variant_frame === 'window'}
-					<div class="hero__chrome">
-						<span class="hero__dots">
-							<span class="hero__dot"></span>
-							<span class="hero__dot"></span>
-							<span class="hero__dot"></span>
-						</span>
-						{#if has(frameTitle)}<span data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</span>{/if}
-					</div>
-				{/if}
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1200px, 100vw" class={['hero__media', so_o?.media]} />
-			</div>
-			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-		</figure>
+		{#if pictured}
+			<figure class={['hero__figure', so_o?.figure]}>
+				<div class={['hero__frame', so_o?.frame]}>
+					{#if variant_frame === 'window'}
+						<div class={['hero__chrome', so_o?.chrome]}>
+							<span class="hero__dots">
+								<span class="hero__dot"></span>
+								<span class="hero__dot"></span>
+								<span class="hero__dot"></span>
+							</span>
+							{#if has(frameTitle)}<span data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</span>{/if}
+						</div>
+					{/if}
+					<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1200px, (min-width: 768px) 100vw, {phoneWidth}vw" class={['hero__media', so_o?.media]} />
+				</div>
+				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+			</figure>
+		{/if}
 	</div>
 </section>
 
 <style>
 	.hero {
-		padding-block: clamp(4.5rem, 3rem + 5vw, 8rem);
+		padding-block: clamp(2rem, 1.4rem + 2.6vw, 3.5rem) clamp(3rem, 2rem + 4vw, 6rem);
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
@@ -179,13 +186,13 @@
 	}
 
 	.hero__heading {
-		max-width: 15em;
-		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
-		line-height: var(--so-text-h1-line-height);
-		font-weight: var(--so-text-h1-weight);
-		letter-spacing: var(--so-text-h1-tracking);
-		text-transform: var(--so-text-h1-transform, none);
+		max-width: 12em;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
 	}
 	:where(.hero--layout-centered) .hero__heading {
 		margin-inline: auto;
@@ -253,6 +260,13 @@
 		box-shadow: var(--so-shadow-md);
 	}
 
+	/* With no window round it the picture is a stage: the width of the page, in the theme's picture corners and edge. */
+	.hero__frame:where(.hero--frame-plain *) {
+		border: var(--so-border-mat, 1px solid transparent);
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
+	}
+
 	/* The window's bar: the dots at the start, the title centred, an empty column of the dots' width at the end. */
 	.hero__chrome {
 		display: grid;
@@ -304,6 +318,7 @@
 	}
 
 	.hero__caption {
+		text-wrap: pretty;
 		flex: none;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -312,6 +327,24 @@
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-muted);
+	}
+	/* A plain picture's caption names the work, so from tablet up it stands over the picture, where the first screen
+	   shows it. On a phone the picture comes first, close under the introduction. */
+	.hero__inner:where(.hero--frame-plain *) {
+		row-gap: var(--so-space-lg);
+	}
+	@media (min-width: 768px) {
+		.hero__inner:where(.hero--frame-plain *) {
+			row-gap: var(--so-space-xl);
+		}
+		.hero__figure:where(.hero--frame-plain *) {
+			flex-direction: column-reverse;
+		}
+	}
+	:where(.hero--frame-plain) .hero__caption {
+		max-width: 76ch;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
 	}
 	:where(.hero--tone-inverse) .hero__caption {
 		color: var(--so-color-on-inverse);
@@ -365,6 +398,9 @@
 		:where(.hero__frame) :global(.hero__media) {
 			aspect-ratio: 16 / 10;
 		}
+		:where(.hero--frame-plain .hero__frame) :global(.hero__media) {
+			aspect-ratio: 2 / 1;
+		}
 	}
 
 	/* From desktop the introduction lays out on the site's columns too: the title's share of twelve scaled to the
@@ -372,7 +408,7 @@
 	   resting on the same line. Centred, or with only one of them, it takes the whole width. */
 	@media (min-width: 1024px) {
 		.hero__inner {
-			row-gap: var(--so-space-3xl);
+			row-gap: var(--so-space-2xl);
 		}
 		.hero__intro,
 		.hero__figure {
@@ -398,5 +434,10 @@
 		.hero__copy:where(:only-child) {
 			grid-column: 1 / -1;
 		}
+	}
+
+	/* With no picture the introduction is the whole section, with a section's room above and below it. */
+	.hero:where(.hero--words) {
+		padding-block: var(--so-space-section);
 	}
 </style>

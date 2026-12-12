@@ -74,5 +74,58 @@
       "linkLabel": "調査の内容を見る",
       "link": { "type": "url", "target": "https://example.com/site-visit" }
     }
+  },
+  "every-handle": {
+    "props": {
+      "image": {
+        "assetId": "@media:studio",
+        "alt": ""
+      },
+      "title": "Samples you can hold",
+      "badge": "",
+      "description": "Fabric, timber and tile samples arrive in a box for each room, so you choose them in your own light rather than ours.",
+      "linkLabel": "How sampling works",
+      "link": {
+        "type": "url",
+        "target": "https://example.com/samples"
+      }
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "paddingInline": "2rem",
+          "gap": "1.75rem",
+          "maxWidth": "26rem",
+          "minHeight": "34rem"
+        }
+      },
+      "icon": {
+        "base": {
+          "width": "22rem",
+          "height": "3.5rem"
+        }
+      },
+      "image": {
+        "base": {
+          "aspectRatio": "4/3"
+        }
+      },
+      "title": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "badge": {
+        "base": {
+          "paddingInline": "1.25rem"
+        }
+      },
+      "description": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      }
+    }
   }
 }

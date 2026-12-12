@@ -46,13 +46,13 @@
 <section class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['product-grid__inner', so_o?.container]}>
 		{#if has(heading) || has(lead)}
-			<div class="product-grid__intro">
+			<div class={['product-grid__intro', so_o?.intro]}>
 				{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		<div class={['product-grid__body', slot_filters && grid.canSort && 'product-grid__body--filtered']}>
-			{#if slot_filters && grid.canSort}<div class="product-grid__filters">{@render slot_filters()}</div>{/if}
+			{#if slot_filters && grid.canSort}<div class={['product-grid__filters', so_o?.filters]}>{@render slot_filters()}</div>{/if}
 			<div class="product-grid__main">
 				<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 				{#if grid.products.length}
@@ -159,11 +159,19 @@
 	}
 	.product-grid__body {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
+	}
+	.product-grid__filters {
+		max-width: 100%;
 	}
 	@media (min-width: 1024px) {
 		.product-grid__body:where(.product-grid__body--filtered) {
-			grid-template-columns: 15rem minmax(0, 1fr);
+			grid-template-columns: auto minmax(0, 1fr);
+		}
+		.product-grid__filters {
+			width: 15rem;
+			min-width: 0;
 		}
 	}
 </style>

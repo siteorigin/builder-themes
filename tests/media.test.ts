@@ -10,7 +10,7 @@ const b64 = (s: string) => Buffer.from(s, 'base64');
 describe('sample pictures', () => {
   it('measures JPEG, lossy and lossless WebP, and the stand-in’s extended WebP', async () => {
     const hero = FOUNDATION_PACK.media!.find((m) => m.id === 'hero')!;
-    expect(imageSize(hero.src)).toEqual({ width: 1024, height: 1280 });
+    expect(imageSize(hero.src)).toEqual({ width: 1080, height: 1350 });
     // 5 × 3 pictures, as an encoder writes them.
     expect(imageSize(b64('UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoFAAMAAsBMJaACdLoAAAAAAOyPwrFP8W0joUyH/xDnEFtR1iAAAA=='))).toEqual({ width: 5, height: 3 });
     expect(imageSize(b64('UklGRh4AAABXRUJQVlA4TBEAAAAvBIAAAAdQsiJXpv+BiOh/AAA='))).toEqual({ width: 5, height: 3 });

@@ -197,6 +197,38 @@
 				"gap"
 			]
 		},
+		"ledger": {
+			"nodeId": "ledger",
+			"label": "Introduction and prices",
+			"styleControls": [],
+			"variables": {
+				"headingShare": {
+					"css": "--menu-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the introduction takes beside one list of prices with no category, from desktop up; the prices take the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide prices"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"introSide": {
+			"nodeId": "introSide",
+			"label": "Introduction side",
+			"styleControls": []
+		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
@@ -222,6 +254,33 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"rates": {
+			"nodeId": "rates",
+			"label": "Prices",
+			"styleControls": [],
+			"variables": {
+				"categoryShare": {
+					"css": "--menu-category-split",
+					"kind": "number",
+					"label": "Category width",
+					"description": "How many of twelve columns each category’s name takes beside its items in the Default layout, from tablet up; the items take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide items"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"category": {
 			"nodeId": "category",
@@ -272,6 +331,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and prices",
+			"part": "ledger",
+			"variable": "headingShare",
+			"between": [
+				"introSide",
+				"rates"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

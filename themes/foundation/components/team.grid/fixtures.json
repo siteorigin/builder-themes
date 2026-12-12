@@ -1,0 +1,52 @@
+{
+	"every-handle": {
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "4rem",
+					"minHeight": "34rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "62rem",
+					"gap": "1.75rem"
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "40rem",
+					"gap": "1.75rem"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "36rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			},
+			"grid": {
+				"base": {
+					"gap": "1.75rem"
+				}
+			},
+			"card": {
+				"base": {
+					"paddingBlock": "1.25rem",
+					"paddingInline": "1.25rem",
+					"gap": "1.75rem"
+				}
+			},
+			"portrait": {
+				"base": {
+					"aspectRatio": "4/3",
+					"width": "22rem"
+				}
+			}
+		}
+	}
+}

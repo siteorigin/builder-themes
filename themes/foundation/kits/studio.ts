@@ -1,54 +1,280 @@
 /**
- * The Studio kit: a portfolio site for a design practice, made from Foundation's page layouts. Home, Work, Process,
+ * The Studio kit: a portfolio site for a design practice, in the Night look. Home, Work, Process,
  * About and Contact, with the shared header and footer listing them.
  */
+import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
+import type { InstanceNode, ResponsiveStyles } from '@shared/types';
+import type { ContentBuilder } from '@catalogue/content-dsl';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { teamWithPortraits } from '../defaults';
+import { REVIEWS } from '../layouts';
+
+/** An invitation with nothing round it, its button under its words: the Home alone has the lit panel. */
+const OPEN_INVITATION = {
+  root: { base: { paddingBlock: tok('space.3xl'), background: tok('color.background') } },
+  panel: { base: { layout: 'stack', align: 'start', customCss: 'flex-wrap: nowrap', gap: tok('space.lg'), background: 'transparent', border: '0px solid transparent', radius: '0px', paddingBlock: '0px', paddingInline: '0px' } }
+};
+
+/** A picture the width of the window with nothing round it, close under its words. */
+const EDGE_TO_EDGE = {
+  root: { base: { paddingInline: '0px', paddingBlockEnd: '0px' } },
+  container: { base: { maxWidth: 'none', rowGap: '0px' } },
+  heading: { base: { textStyle: tok('text.h1'), maxWidth: 'none' } },
+  content: { base: { 'var:headingShare': 7, paddingBlockEnd: tok('space.xl'), maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', paddingInline: tok('container.gutter') } },
+  frame: { base: { border: '0px solid transparent', radius: '0px', shadow: 'none' } },
+  media: { base: { aspectRatio: '5/2' }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '2/1' } }
+};
+
+/**
+ * The light of each strip carried down into its column: the ground, and the ink that reads on it. Dawn is a shade under
+ * the look's alternate ground and noon most of the way to white, so the two stay apart where a look's pale grounds are close.
+ */
+const HOURS: Record<string, [ground: string | ReturnType<typeof tok>, ink: string]> = {
+  dawn: ['color-mix(in srgb, var(--so-color-surface-alt) 92%, var(--so-color-inverse))', 'color.text'],
+  noon: ['color-mix(in srgb, var(--so-color-on-inverse) 30%, white)', 'color.inverse'],
+  four: [tok('color.accent'), 'color.inverse'],
+  dark: [tok('color.inverse'), 'color.on-inverse']
+};
+const hourStyles = (style: (hour: [string | ReturnType<typeof tok>, string]) => ResponsiveStyles) => ({ list: 'items', items: Object.fromEntries(Object.entries(HOURS).map(([id, hour]) => [id, style(hour)])) });
+
+/** Four columns as wide as the picture's four strips, each on the light of its own hour; on a phone, four bands down the page. */
+const UNDER_THE_STRIPS = {
+  root: { base: { paddingBlock: '0px', paddingInline: '0px' } },
+  container: { base: { maxWidth: 'none' } },
+  grid: { base: { gridTemplate: 'repeat(4, minmax(0, 1fr))', gap: '0px' }, phone: { gridTemplate: 'minmax(0, 1fr)' } },
+  card: {
+    base: { borderBlockStart: '0px solid transparent', paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') },
+    tablet: { paddingInline: tok('space.md'), paddingBlock: tok('space.lg') },
+    phone: { customCss: 'column-gap: 0', paddingInline: tok('container.gutter'), paddingBlock: tok('space.lg') }
+  },
+  // The strip of the picture over each column is its sign, so it needs no icon.
+  cardIcon: { base: { hidden: true } },
+  cardTitle: { base: { textStyle: tok('text.h2'), customCss: 'font-size: clamp(1.5rem, 2.9vw, 3.25rem)' }, tablet: { textStyle: tok('text.h3') }, phone: { textStyle: tok('text.h2'), customCss: 'font-size: var(--so-text-h2-size)' } }
+};
+
+/** Who sits where at the round table, each beside their own things: ten o'clock, two o'clock and six. */
+const PLACES = [
+  { id: 'hannah', name: 'Hannah Wells', brings: 'Brings the plan and a pencil. Walks the house with you, draws every room and answers for the whole.', at: 'grid-column: 1; grid-row: 1; align-self: start; text-align: end; padding-block-start: 18%' },
+  { id: 'sofia', name: 'Sofia Alvarez', brings: 'Brings cloth, timber and one brass fitting. Chooses and orders every material, lamp and piece of furniture.', at: 'grid-column: 3; grid-row: 1; align-self: start; padding-block-start: 18%' },
+  { id: 'marcus', name: 'Marcus Lee', brings: 'Brings the diary and your keys. Runs the dates and the trades, and writes to you every Friday.', at: 'grid-column: 3; grid-row: 2; align-self: end' }
+];
+
+/** A phone number or an address in a line of its own, as tall as a thumb. */
+const DIRECT_LINK = { base: { customCss: 'display: inline-flex; align-items: center; min-height: 44px' } };
+
+/** The words on the page's own measure, beside pictures that run to the window's edges. */
+const ACROSS: ResponsiveStyles['base'] = { width: 'fill', maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', paddingInline: tok('container.gutter') };
+
+/** Both pictures of the corner cut alike, so the table, the chair and the lamp stand in the same place in each. */
+const SAME_SPOT: ResponsiveStyles['base'] = { width: 'fill', aspectRatio: '6/5', objectFit: 'cover', objectPosition: '50% 72%', radius: '0px' };
+const SAME_SPOT_NARROW: ResponsiveStyles['base'] = { aspectRatio: '4/7', objectPosition: '34% 50%' };
+
+const lit = (b: ContentBuilder, id: string) => {
+  (b.nodes[id] as InstanceNode).itemOverrides = {
+    card: hourStyles(([ground, ink]) => ({ base: { background: ground, color: tok(ink) } })),
+    cardText: hourStyles(([, ink]) => ({ base: { color: tok(ink) } }))
+  };
+  return id;
+};
 
 export const STUDIO_KIT: SiteKit = siteKit(
   {
     id: 'studio',
     name: 'Studio',
     description:
-      'A portfolio for a design or architecture practice: Home leads with the work, then a Work gallery of projects, a step-by-step Process page, About with the team, and Contact with a consultation enquiry form.',
+      'A portfolio for a design or architecture practice: Home opens on one project across the whole page over a wall of others, then a Work page that tells one house through a day, a step-by-step Process page, About on how the practice works, and Contact with a consultation enquiry form.',
     siteTypes: ['portfolio', 'business'],
     tags: ['portfolio', 'design studio', 'interior design', 'architect', 'architecture', 'photography', 'creative agency', 'project gallery', 'case studies', 'consultation'],
     siteDescription: '{siteName} is a design studio. See the work, how we go about it, and how to start a project.',
+    // One dark room, lit: the look the photographs of finished work are shown in.
+    variation: 'night',
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', layout: 'home-studio' }),
-      kitPage({ key: 'work', title: 'Work', route: '/work/', layout: 'portfolio', description: 'Selected projects by {siteName}.' }),
-      kitPage({ key: 'process', title: 'Process', route: '/process/', layout: 'process', description: 'How {siteName} takes a project from the first conversation to handover.' }),
+      // The work opens the site: one project across the whole page, then the wall of others, before a word about method.
+      kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
+        // One corner of one room twice, from the same spot: breakfast and after dark, meeting in the middle of the window.
+        b.el('opening', 'section', { name: 'Opening', styles: { base: { layout: 'stack', gap: tok('space.lg'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl') }, phone: { paddingBlockStart: tok('space.md') } } }, [
+          b.el('opening-title', 'div', { name: 'Title', styles: { base: ACROSS } }, [
+            b.text('title', 'h1', 'Every room has its hour', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } } })
+          ]),
+          b.el('two-hours', 'div', { name: 'One corner, two hours', styles: { base: { layout: 'grid', gridTemplate: 'repeat(2, minmax(0, 1fr))', gap: '0px' }, phone: { gridTemplate: 'repeat(2, minmax(0, 1fr))' } } }, [
+            b.image('at-breakfast', sampleImage('corner-morning'), { name: 'At breakfast', styles: { base: SAME_SPOT, phone: SAME_SPOT_NARROW } }),
+            b.image('after-dark', sampleImage('corner-night'), { name: 'After dark', styles: { base: SAME_SPOT, phone: SAME_SPOT_NARROW } })
+          ]),
+          b.el('opening-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: 'repeat(2, minmax(0, 1fr))', columnGap: tok('space.2xl'), rowGap: tok('space.lg') }, phone: { layout: 'stack' } } }, [
+            b.text('opening-caption', 'p', 'The same corner at Ashford, at breakfast and after supper. The table has not moved. The toast has become a glass of wine.', { name: 'Caption', styles: { base: { textStyle: tok('text.body'), color: tok('color.muted'), maxWidth: '30em' } } }),
+            b.el('opening-way-on', 'div', { name: 'Way on', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.md') } } }, [
+              b.text('opening-lead', 'p', 'We design houses around the time of day you will use them.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '30em' } } }),
+              b.link('tour', pageLink('work'), 'Tour the house', 'primary', { name: 'Button' })
+            ])
+          ])
+        ]),
+        b.place('media.gallery', {
+          eyebrow: '',
+          heading: 'Other houses, other hours',
+          lead: '',
+          images: [
+            { image: sampleImage('bedroom'), caption: 'Seven in the morning. The bed faces east, and the wall lamp leaves the table clear for a book.', action: 'image' },
+            { image: sampleImage('kitchen'), caption: 'Noon. The worktop sits where the daylight lands, so nobody chops in their own shadow.', action: 'image' },
+            { image: sampleImage('dining'), caption: 'Three o’clock. The long table stands by the tall window, so lunch can run on.', action: 'image' }
+          ]
+        }),
+        b.place('tabs.showcase', {
+          eyebrow: '',
+          heading: 'Three things settled before anything is drawn',
+          lead: '',
+          tabIcons: false,
+          tabs: [
+            { label: 'Light', heading: 'Where the day comes in', copy: 'We sit in the empty room at the hour you will use it, and mark where the light falls and where it leaves. The plan starts from those marks.', actionLabel: 'How we read a room', actionLink: pageLink('process'), image: sampleImage('staircase') },
+            { label: 'Touch', heading: 'What the hand finds first', copy: 'Walnut, oak and forest wool for a house in Millbrook, laid side by side on the table before anything is ordered.', actionLabel: 'How we test materials', actionLink: pageLink('process'), image: sampleImage('samples') },
+            { label: 'Dark', heading: 'What is left at night', copy: 'Every room has an evening. We choose one lamp for it and let the corners go.', actionLabel: 'How we finish one', actionLink: pageLink('process'), image: sampleImage('practice') }
+          ]
+        }, { variant: { tone: 'muted' } }),
+        b.place('cta.banner', {
+          eyebrow: '',
+          heading: 'Which hour is yours?',
+          lead: 'Tell us about the room and when you use it. We reply within two working days.',
+          primaryLabel: 'Start a project',
+          primaryLink: pageLink('contact'),
+          secondaryLabel: ''
+        }, { variant: { layout: 'start' } })
+      ]),
+      kitPage({ key: 'work', title: 'Work', route: '/work/', description: 'One house by {siteName}, from first light to after dark.' }, (b) => [
+        // One house told through a day: the stair at seven, then a room at noon and the front door at dusk.
+        b.place('media.carousel', {
+          eyebrow: '',
+          heading: 'Ashford, from first light',
+          headingLevel: 'h1',
+          lead: '',
+          slides: [
+            { image: sampleImage('staircase'), caption: 'Seven in the morning. The stair is plastered as one curve, so the light follows it up.' }
+          ]
+        }, { variant: { layout: 'one-column' }, overrides: { root: { base: { paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } }, container: { base: { gap: tok('space.xl') } }, heading: { base: { textStyle: tok('text.h1') } }, image: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '4/3' } } } }),
+        b.place('features.alternating', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          items: [
+            { image: sampleImage('midday'), eyebrow: 'Midday', title: 'A bench for the hard light', text: 'At noon the sun comes straight down and nobody wants to face it. So the seat runs along the wall beneath the window, and the bright patch is left on the floor.', linkLabel: '', link: { type: 'none', target: '' } },
+            { image: sampleImage('door'), side: 'start', eyebrow: 'Dusk', title: 'The hall light goes on first', text: 'It is on a timer, ten minutes before the family gets home. You see the step before you see the door.', linkLabel: '', link: { type: 'none', target: '' } }
+          ]
+        }, { variant: { tone: 'muted' } }),
+        // The day ends in the dining room, after dark.
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: 'After dark, one lamp',
+          headingLevel: 'h2',
+          lead: 'It hangs low enough to light the faces round the table, and nothing past the chairs. We left the walls in shadow on purpose.',
+          image: sampleImage('dining-dusk'),
+          caption: ''
+        }, { variant: { frame: 'plain' }, overrides: { heading: { base: { textStyle: tok('text.h2') } }, container: { base: { rowGap: tok('space.xl') } }, media: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '4/3' } } } }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Show us your room', lead: 'Tell us where it is and when you use it. We reply within two working days.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' }, overrides: OPEN_INVITATION })
+      ]),
+      kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How {siteName} takes a project from the first conversation to handover.' }, (b) => [
+        // One room, one day: four strips of the same photograph from first light to after dark, edge to edge, and each
+        // stage of the work standing under the hour it is named for.
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: 'We begin with the clock',
+          lead: 'North light turns a green wall gray by four. So we choose nothing until we know when you will be in the room.',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('hours'),
+          caption: ''
+        }, { variant: { frame: 'plain' }, overrides: EDGE_TO_EDGE }),
+        lit(b, b.place('features.grid', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          items: [
+            { id: 'dawn', icon: 'phone', title: 'First light', description: 'The first call. Fifteen minutes, free. You say which room matters most and when you are usually in it.', linkLabel: '' },
+            { id: 'noon', icon: 'ruler', title: 'Noon', description: 'The visit. Two hours, $350. We measure everything, and mark on the floor where the light lands and where it gives out.', linkLabel: '' },
+            { id: 'four', icon: 'palette', title: 'Four o’clock', description: 'A week of samples. Timber, cloth and paint stay in the room with you. We redraw whatever looks wrong by then.', linkLabel: '' },
+            { id: 'dark', icon: 'lamp', title: 'After dark', description: 'The last evening. Once the trades have gone we come back, set every lamp with you and list what is still to put right.', linkLabel: '' }
+          ]
+        }, { id: 'hours', variant: { layout: 'four-columns' }, overrides: UNDER_THE_STRIPS })),
+        b.place('content.steps-media', { eyebrow: '', heading: 'Things to hold along the way', lead: 'One stage ends with a plan to mark up, the last with a walk through every room.', steps: [REVIEWS[0], { ...REVIEWS[2], image: sampleImage('dining-dusk') }] }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Start with two hours at your table', lead: 'The first visit is a fixed $350, and the notes are yours to keep.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' } })
+      ]),
       // The About layout, telling the studio's own story: who does what on a project.
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The people behind {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: 'A small team of designers and a project manager, working from one studio.' }),
-        b.place('content.media', {
-          eyebrow: 'Our story',
-          heading: 'Who takes your project from sketch to site',
-          body: ['One designer leads each project from the first visit to the last delivery. A project manager runs the build, and an interior designer chooses and orders every material and piece of furniture.'],
-          points: [{ text: 'The same designer from first visit to handover' }, { text: 'A short update every Friday while the work is on' }, { text: 'Every supplier and price agreed in writing' }],
-          image: sampleImage('reading', 'A reading corner with a rust armchair beside tall oak shelves'),
-          actionLabel: '',
-          linkLabel: ''
-        }, { variant: { layout: 'media-end' } }),
-        b.place('team.grid', { lead: 'Three people, each looking after one part of your project.', people: teamWithPortraits() }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', { heading: 'Meet the designer who would lead your project', primaryLink: pageLink('contact'), secondaryLabel: '' })
+        // A round table from above with a place laid for each of the three, and each of them written beside their place.
+        b.el('table', 'section', { name: 'The table', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.xl') } } }, [
+          b.el('table-inner', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+            b.text('title', 'h1', 'There are three of us', { name: 'Title', styles: { base: { textStyle: tok('text.display'), customCss: 'text-align: center; text-wrap: balance' }, phone: { customCss: 'text-align: start; text-wrap: balance' } } }),
+            b.el('places', 'div', { name: 'Around the table', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr)', gap: tok('space.lg') }, tablet: { gridTemplate: 'repeat(3, minmax(0, 1fr))' }, phone: { layout: 'stack', gap: tok('space.xl') } } }, [
+              b.image('round-table', sampleImage('round-table'), { name: 'The table from above', styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', radius: '50%', columnStart: 2, customCss: 'grid-row: 1 / span 2' }, tablet: { columnStart: 1, columnSpan: 3, customCss: 'grid-row: 1; max-width: 34rem; justify-self: center' }, phone: { customCss: 'grid-row: auto' } } }),
+              ...PLACES.map((p) => b.el(p.id, 'div', { name: p.name, styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0px', customCss: p.at }, tablet: { customCss: 'grid-column: auto; grid-row: 2; align-self: start; text-align: start; padding-block-start: 0' }, phone: { customCss: 'grid-column: auto; grid-row: auto; text-align: start; padding-block-start: 0' } } }, [
+                b.text(`${p.id}-name`, 'h2', p.name, { name: 'Name', styles: { base: { textStyle: tok('text.h3') } } }),
+                b.text(`${p.id}-brings`, 'p', p.brings, { name: 'What they do', styles: { base: { textStyle: tok('text.body'), color: tok('color.muted'), customCss: 'text-wrap: pretty' } } })
+              ]))
+            ])
+          ])
+        ]),
+        // The one promise, on the lit ground.
+        b.place('hero.centered', {
+          eyebrow: '',
+          heading: 'One house at a time',
+          headingLevel: 'h2',
+          lead: 'The designer who walks your rooms on the first day is the one who hands them back on the last.',
+          note: ''
+        }, { variant: { tone: 'brand', layout: 'start' }, overrides: { root: { base: { paddingBlock: '96px' }, phone: { paddingBlock: '56px' } } } }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Bring a fourth chair', lead: 'Tell us about the room and when you use it. We reply within two working days.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' }, overrides: OPEN_INVITATION })
       ]),
       // The Contact layout, opening on the visit every other page's button offers.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Start a project with {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: 'Most projects start with a two-hour visit to your home.' }),
-        b.place('contact.details', {
+        // One room at its four hours is the first question: each window is an answer, and choosing one leaves it lit.
+        b.place('contact.form', {
           eyebrow: '',
-          heading: 'Arrange a consultation',
-          lead: 'The first visit is two hours in your home for a fixed $350. Email or call, and we reply within two working days to find a date.',
-          actionLabel: 'Email about a visit'
+          heading: 'Which hour is yours?',
+          headingLevel: 'h1',
+          lead: '',
+          fields: [
+            {
+              label: 'Choose the light you live in. We’ll come to your home at that hour.',
+              name: 'hour', type: 'choice', required: false, placeholder: '',
+              options: ['First light', 'Midday', 'Late afternoon', 'After dark'],
+              choiceImage: sampleImage('four-lights'),
+              hint: 'Our first visit lasts two hours and costs a fixed $350.'
+            },
+            { label: 'What should we notice in your room?', name: 'message', type: 'textarea', required: true, placeholder: 'The table catches the sun, but our chairs are in shadow…' },
+            { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
+            { label: 'Your email', name: 'email', type: 'email', required: true, placeholder: '' }
+          ],
+          submitLabel: 'Request a visit'
+        }, {
+          overrides: {
+            root: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl') }, phone: { paddingBlockStart: tok('space.lg') } },
+            container: { base: { gridTemplate: 'minmax(0, 1fr)', rowGap: tok('space.md'), maxWidth: tok('container.reading') } },
+            heading: { base: { textStyle: tok('text.display'), color: tok('color.brand'), customCss: 'text-align: center; text-wrap: balance' } },
+            // Let the room extend beyond the writing measure, right to the edges on a phone.
+            pictureGroup: {
+              base: { marginInline: 'max(calc((100% - 100vw) / 2 + var(--so-container-gutter)), calc(0px - var(--so-space-3xl) * 2))' },
+              tablet: { marginInline: '0px' },
+              phone: { marginInline: 'calc(0px - var(--so-container-gutter))' }
+            },
+            field: {
+              base: {
+                background: tok('color.surface'), border: '0px solid transparent', radius: '0px',
+                borderBlockEnd: '1px solid color-mix(in srgb, var(--so-color-text) 60%, transparent)',
+                minHeight: 'calc(1lh + var(--so-space-lg))'
+              }
+            }
+          }
         }),
-        b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, { variant: { tone: 'muted' } })
+        b.el('visit', 'section', { name: 'Talk to the studio', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.3xl') } } }, [
+          b.el('visit-details', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.sm'), maxWidth: tok('container.reading'), marginInline: 'auto' } } }, [
+            b.text('talk', 'p', 'Prefer to talk it through with Hannah, Sofia or Marcus?', { name: 'Words', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } } }),
+            b.el('direct', 'div', { name: 'Phone and email', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.lg') } } }, [
+              b.link('call', { type: 'tel', target: '+15550134' }, '+1 555 0134', 'link', { name: 'Phone', styles: DIRECT_LINK }),
+              b.link('write', { type: 'email', target: 'hello@example.com' }, 'hello@example.com', 'link', { name: 'Email', styles: DIRECT_LINK })
+            ])
+          ])
+        ])
       ])
     ]
   },
   {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Start a project', ctaLink: pageLink('contact') })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Start a project', ctaLink: pageLink('contact'), ctaStyle: 'secondary' })],
     footer: (b) => [b.place('shell.footer', { siteName: '{siteName}', tagline: 'Interior design, space planning and furnishing for homes and small workplaces.', copyright: '© {year} {siteName}.' })]
   }
 );

@@ -418,6 +418,43 @@
 				"gap"
 			]
 		},
+		"spread": {
+			"nodeId": "spread",
+			"label": "Opening spread",
+			"styleControls": [],
+			"variables": {
+				"featuredShare": {
+					"css": "--posts-split",
+					"kind": "number",
+					"label": "Featured width",
+					"description": "How many of twelve columns the lead story takes beside the index, where posts open a page in the Featured layout; the index takes the rest.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 9,
+							"label": "Widest story"
+						}
+					]
+				}
+			}
+		},
+		"leadStory": {
+			"nodeId": "leadStory",
+			"label": "Lead story",
+			"styleControls": []
+		},
+		"indexSide": {
+			"nodeId": "indexSide",
+			"label": "Index side",
+			"styleControls": []
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -461,7 +498,33 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--posts-card-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of ten columns each picture takes beside its text in the Image left, Image right and Alternating layouts; the text takes the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide text"
+						},
+						{
+							"value": 5,
+							"label": "Equal"
+						},
+						{
+							"value": 6,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
@@ -513,7 +576,8 @@
 			"label": "Card excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardReadMore": {
@@ -525,6 +589,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Lead story and index",
+			"part": "spread",
+			"variable": "featuredShare",
+			"between": [
+				"leadStory",
+				"indexSide"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

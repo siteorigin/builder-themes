@@ -9,17 +9,19 @@ import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { defaultItems, teamWithPortraits } from '../defaults';
+import { cardAndIndex, indexHeading, letterForm, OPEN_FACTS } from './parts';
+import { tok } from '@catalogue/dsl';
 
 /** A page's own title over its introduction, with nothing else said yet. */
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
 
 const muted = { variant: { tone: 'muted' } };
 
-/** The Process page's step pictures, in the order of the steps' defaults: the brief, the build, the handover. */
-const STEP_PICTURES: Array<[string, string]> = [
-  ['studio', 'Drawings and material samples spread across a studio table'],
-  ['kitchen', 'A kitchen with timber cabinets and a stone worktop'],
-  ['dining', 'A finished dining room beside a tall window']
+/** What a client checks at each stage of the Process page, each with its picture. */
+export const REVIEWS = [
+  { title: 'The measured plan', description: 'Every wall, window and socket drawn to scale, with two ways to arrange the rooms. You mark it up and we redraw it.', image: sampleImage('studio', 'Drawings and material samples spread across a studio table') },
+  { title: 'The materials board', description: 'The timber, cloth and stone for each room laid out together, to handle in your own light before anything is ordered.', image: sampleImage('samples', 'Hands laying green wool beside timber blocks and a floor plan') },
+  { title: 'The finished-room checklist', description: 'We walk each room with you and write down every door, drawer and lamp that still needs attention, then put it right.', image: sampleImage('green-kitchen', 'A finished kitchen with a deep green island and oak stools') }
 ];
 const dark = { variant: { tone: 'inverse' } };
 
@@ -74,10 +76,20 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
 
   // Home pages.
-  pageLayout({ id: 'home-studio', name: 'Home: studio', description: 'A split hero with a picture, services on a soft band, the approach beside a picture, what a client takes away and a call to action.', category: 'home', tags: ['home', 'studio', 'agency', 'business'] }, (b) => [
-    b.place('hero.split', { ...heroLinks, image: sampleImage('hero') }),
-    b.place('features.grid', {}, muted),
-    b.place('content.media', { image: sampleImage('studio'), ...mediaLinks }, { variant: { layout: 'media-end' } }),
+  pageLayout({ id: 'home-studio', name: 'Home: studio', description: 'A hero that opens on the work in its frame, services, the approach beside a picture, what a client takes away and a call to action.', category: 'home', tags: ['home', 'studio', 'agency', 'business'] }, (b) => [
+    // The work on the table leads: the picture first, its frame in the brand colour on the surround's own ground.
+    b.place('hero.split', {
+      eyebrow: 'On the table this week',
+      heading: 'Every room begins at this table',
+      lead: 'Walnut, oak and forest wool for a house in Millbrook: the plan, the timber and the cloth, settled side by side before anything is ordered.',
+      primaryLabel: 'See the work',
+      primaryLink: pageLink('work'),
+      secondaryLabel: 'Book a consultation',
+      secondaryLink: pageLink('contact'),
+      image: sampleImage('samples')
+    }, { variant: { tone: 'muted', layout: 'media-start' } }),
+    b.place('features.grid'),
+    b.place('content.media', { image: sampleImage('green-kitchen'), ...mediaLinks }, { variant: { layout: 'media-end' } }),
     // What the client is left holding, said plainly: a new site has no clients' words to quote yet.
     b.place('content.text', {
       eyebrow: 'What you get',
@@ -88,7 +100,7 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
         '**A note every Friday.** While the work is on: what was done, what comes next and anything that needs your say.'
       ]
     }, muted),
-    b.place('cta.banner', ctaLinks)
+    b.place('cta.banner', ctaLinks, { variant: { layout: 'start' } })
   ]),
   pageLayout({ id: 'home-centered', name: 'Home: centred', description: 'A centred hero on the brand colour, the names you work with, highlights in a bento grid, the numbers, questions and a call to action.', category: 'home', tags: ['home', 'landing', 'centred', 'bold'] }, (b) => [
     b.place('hero.centered', heroLinks, { variant: { tone: 'brand' } }),
@@ -124,8 +136,7 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
       eyebrow: 'Along the way',
       heading: 'What you will review at each stage',
       lead: 'Three stages, each ending with something on paper or in the room for you to check.',
-      // A picture for each of the three default steps; a step added later starts without one.
-      steps: defaultItems('content.steps-media', 'steps', (_step, i) => (i < STEP_PICTURES.length ? { image: sampleImage(...STEP_PICTURES[i]) } : {}))
+      steps: REVIEWS
     }, muted),
     b.place('faq.list'),
     // On the brand colour: a dark panel here would sit straight on the dark footer.
@@ -164,17 +175,21 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
     b.place('cta.banner', ctaLinks)
   ]),
   pageLayout({ id: 'legal', name: 'Policy', description: 'A plain page for a privacy policy, terms or another policy: the title and the text in one reading column.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => [
-    intro(b),
+    intro(b, { lead: 'What we keep when you write to us, why we keep it and how to have it removed.' }),
+    // Topics are Heading 3 marks: a text section reads those, and a "## " line only an article does.
     b.place('content.text', {
       eyebrow: '',
-      heading: '',
+      heading: 'Your information, and what we do with it',
       body: [
-        '## Who we are',
-        'Say who runs this website and how to reach you about this policy.',
-        '## What we collect',
-        'List what the site collects (messages sent through its forms, for example) and why.',
-        '## How long we keep it',
-        'Say how long you keep each kind of information, and how someone can ask you to remove theirs.'
+        '### Who we are',
+        '{siteName} runs this website and looks after the information sent through it. For anything about this policy, write to hello@example.com or call +1 555 0134.',
+        '### What we collect',
+        'When you send us a message we keep your name, your email address and whatever you tell us about your project. We use them to answer you and to plan the work, and for nothing else. We never sell them or pass them to advertisers.',
+        'If a project goes ahead, we share your address and the drawings with the builders and suppliers working on it, and with nobody else.',
+        '### How long we keep it',
+        'Messages that do not lead to a project are deleted after twelve months. Drawings, contracts and invoices stay on file for seven years, in case you need them again.',
+        '### What you can ask for',
+        'You can ask to see what we hold about you, to correct it or to have it removed. Write to us and we will reply within two working days.'
       ].join('\n\n')
     }, { variant: { layout: 'stacked' } })
   ]),
@@ -182,5 +197,41 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'blog', name: 'Blog', description: "An introduction, then the latest posts in a grid: the site's journal or news page.", category: 'blog', tags: ['blog', 'news', 'journal', 'posts', 'articles'] }, (b) => [
     intro(b),
     b.place('blog.posts', { heading: '', count: 6 })
+  ]),
+  pageLayout({ id: 'contact-visit', name: 'Contact: visit us', description: 'The place itself in the frame beside the phone number and email address, then the details and the questions people ask.', category: 'contact', tags: ['contact', 'visit', 'directions', 'phone', 'shop', 'studio'] }, (b) => [
+    b.place('hero.split', {
+      eyebrow: 'Visit or call',
+      heading: '{pageTitle}',
+      lead: 'Drop in during opening hours, or call first and we will have everything ready for you.',
+      primaryLabel: 'Call us',
+      primaryLink: { type: 'tel', target: '+15550134' },
+      secondaryLabel: 'Email us',
+      secondaryLink: { type: 'email', target: 'hello@example.com' },
+      image: sampleImage('shopfront')
+    }, muted),
+    b.place('contact.details', { eyebrow: '', heading: 'Before you come', lead: 'We reply to every message within two working days.', actionLabel: '' }),
+    b.place('faq.list', {}, muted)
+  ]),
+  pageLayout({ id: 'contact-letters', name: 'Contact: a letter', description: 'A short form on a wide card, with email addresses in a ruled list beside it. For a publication or a writer.', category: 'contact', tags: ['contact', 'form', 'publication', 'writer', 'blog'] }, (b) => [
+    cardAndIndex(b, [letterForm(b, { heading: '{pageTitle}', lead: 'Ask a question, point out a mistake or suggest something to write about.' })], [
+      indexHeading(b, 'addresses', 'Or by email'),
+      b.place('block.facts', { heading: '', items: [
+        { label: 'Letters and questions', value: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } },
+        { label: 'Corrections', value: 'corrections@example.com', link: { type: 'email', target: 'corrections@example.com' } }
+      ] }, { variant: { layout: 'stacked' }, overrides: OPEN_FACTS })
+    ])
+  ]),
+  pageLayout({ id: 'about-letter', name: 'About: a letter', description: 'The page title and a short letter on a wide card, with the people behind it in a ruled list beside it.', category: 'about', tags: ['about', 'publication', 'writer', 'story', 'letter'] }, (b) => [
+    cardAndIndex(b, [
+      b.text('letter-title', 'h1', '{pageTitle}', { styles: { base: { textStyle: tok('text.display') }, tablet: { textStyle: tok('text.h2') } } }),
+      b.rich('letter', ['We started this to share what our work teaches us: the decisions that went well, and the ones we would make differently next time.', 'Each piece covers **one thing at a time**, written by the person who did the work.'], { styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em' } } })
+    ], [
+      indexHeading(b, 'people', 'Who writes'),
+      b.place('block.facts', { heading: '', items: [
+        { label: 'Hannah Wells', value: 'Planning, and the questions worth asking first.' },
+        { label: 'Sofia Alvarez', value: 'Color, materials and cloth.' },
+        { label: 'Marcus Lee', value: 'Building, budgets and dates.' }
+      ] }, { variant: { layout: 'stacked' }, overrides: OPEN_FACTS })
+    ])
   ])
 ];

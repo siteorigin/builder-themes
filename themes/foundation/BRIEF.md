@@ -1,0 +1,94 @@
+# Foundation: design brief
+
+Foundation is the theme every site can start from: a general theme for small service businesses, practices and
+publications. It is MIT-0 and self-contained, and its development fixture adopts its components.
+
+## Intent
+
+- **Audience:** a small business owner, a design practice or a writer who wants a finished, warm, credible site from
+  their own photographs and a few plain sentences.
+- **Mood:** calm, sunlit, well made. Interiors photographed in real daylight, set like framed prints.
+- **Signature: the picture is its side of the page.** Where a page opens with words beside a picture, the picture runs
+  from the header to the section's foot and out to the window's edge. Nothing frames it, and the halves are never equal.
+- **Two views crossing.** Business lifts a second picture of the same room over the edge of the first: the finished
+  kitchen and the card model it began as. It is the one overlap in the theme, belongs to that opening alone, and is
+  gone when either picture is.
+- **The surround.** The other looks may hold a section's main picture in a surround with nested corners: a botanical edge
+  in Night, white card in Harbour, warm paper in Terracotta, concrete in Mono. Foundation's own look has none.
+- **Second move: ledgers.** Facts are ruled lists on the section's own ground (steps, the post index, contact methods,
+  questions), never rows of boxed cards.
+- **Faces:** Fraunces at its display cut for headings and Inter for text. Harbour sets headings in Lora, Mono in Inter.
+- **Ground:** ivory `#f8f3ea`, sand `#efe5d4`, deep sand `#dfc59d`, mineral green `#174f43`, dark bands `#10332b`.
+
+## Tokens of its own
+
+`color.mat`, `color.mat-soft` (on a soft section), `color.mat-strong`, `space.mat`, `space.hero`, `ratio.hero`, `radius.frame`, `radius.picture`, `border.mat` and `shadow.frame` draw the
+surround and size an opening. `color.sheet-rule` and `space.sheet-margin` draw the notebook page: its ruled lines, its margin and how far its
+picture tilts. Components read each with a fallback to a core token, so they render on any theme's site.
+
+## The move in each family
+
+- **Heroes:** split (words in four or five columns, the picture over the rest, out to the window; a sentence-long heading steps down a size),
+  screenshot (title and words on one line over a picture as wide as the page), centred (type alone).
+- **Features:** hairline columns with a small mark; photographs of one shape when the cards carry pictures; alternating
+  rows with one picture in the surround, where the look has one, and one bare.
+- **Content:** picture and words on the page's columns, steps as a numbered ledger, reviews in an accordion whose open
+  step has a fine edge.
+- **Media:** galleries of unequal cells, the wide pictures in the surround where the look has one.
+- **Posts:** a large lead story beside a ruled index with small square pictures. When the list opens a page, the story is
+  a notebook page (the date first, the title, the photograph pasted in a little askew, the words on the rules) and the
+  others are a loose list of words under the page's title.
+- **People:** large portraits from tablet up, a compact directory on a phone.
+- **Contact:** one ruled list of methods beside the heading.
+- **Invitations:** a panel in the brand colour, or the surround's colour from edge to edge with nothing boxed in (Business).
+- **Forms:** one quiet line by the button says when a form cannot send yet.
+- **Shell:** a quiet header with one outlined action, and a footer that sets the name large, as a colophon.
+
+## Kits
+
+Three sites that no one should take for the same one.
+
+| Kit | Look | Dominant colour | First screen | Type and edges | For |
+|---|---|---|---|---|---|
+| Business (default) | Foundation's own | Ivory, sand and deep green | Words in a third, the green kitchen over two thirds, and its card model crossing the line between them | Fraunces 530, pill buttons, square openings | A homeowner choosing a studio |
+| Studio | `night` | Botanical green-black | Title over one panoramic room at dusk | Larger, lighter Fraunces, fine mint edge, tight corners | A client judging the work |
+| Journal | `harbour` | Pale blue and navy | Navy bar, a ruled notebook page with a tilted photograph, a loose list of notes beside it | Lora, italic dates, squared buttons | A reader |
+
+Each kit carries its opening through its own pages:
+
+- **Business, try it small first:** the Home opens on the card model as wide as the window, standing in the kitchen it
+  became, then shows that kitchen finished, and its prices as a large ruled
+  list. About is the table: where it began, what it taught them, and the three at work round the model. Contact turns
+  the opening to sand with the shopfront, the hours and the phone number first, then what to bring and the first questions.
+- **Studio, a dark stage and the hour:** Home opens on one corner twice, at breakfast and after dark, edge to edge. Work is
+  one house through a day, opening on a picture as wide as the page and ending in the dining room at night. Process opens on cloth and timber compared by hand, then its stages are
+  a ledger named by the hour.
+  About is a statement on full mint, then the practice at its table. Contact is the site's question with the phone and
+  email under it and the lit door, beside the form.
+- **Journal, a notebook kept in public:** About is a letter beside its writers, Contact a letter to write beside the
+  addresses. The journal's index is ruled rows of date, words and picture, each row one link, and an article opens as the
+  lead story does. Its footer gives the editors' addresses.
+
+The openings are page layouts too (Contact: visit us, Contact: a letter, About: a letter), for any site.
+
+`terracotta` (plaster pink and fired clay) and `mono` (white, ink, concrete, Inter, square black lines) are offered as further
+looks and are no kit's default.
+
+## Pictures
+
+Original photographs in the public domain (`media/NOTICE.md`). Each kit leads with one nobody else leads with: the card
+model, the breakfast corner at two hours, the cobalt chair. The inner pages have their own: the shopfront for
+Business, the finished green kitchen and the team round the model, the midday bench, the round table, the window seat at four hours and the breakfast corner by day and by night for Studio, the desk for Journal. Business and Studio share no
+picture, and a picture does not repeat within a page.
+
+## Rules
+
+- No invented testimonials, ratings, client names or counts in a kit.
+- A page opens once: where the first section has a good heading, it is the page's title, with no introduction above it.
+- Captions say something about the room, its light or its use, not only its name.
+- A surround is for the main picture of a section. If everything has one, nothing does.
+- A site with its pictures taken out still looks finished. The editor keeps an empty frame to fill; the site leaves it
+  out, and the words take its place: an opening fills with the surround's colour, a gallery becomes a ruled list of what
+  its captions say, a row beside a picture becomes a ruled entry.
+- Example words are a real business's, never instructions to the author, except where only the author can have them (a
+  client's own words, a client's name).

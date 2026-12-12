@@ -45,9 +45,9 @@ const SURFACES = `:where(
 /**
  * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
  * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
- * never taken for a neighbour on the same ground.
+ * never taken for a neighbour on the same ground. Nor is a Hero with image, whose surround ends on a line of its own.
  */
-const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
+const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta, :has(> .hero__inner > .hero__figure), .hero--grounded)`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
@@ -107,6 +107,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
+/* A passage never ends on a word alone, where the browser can help it. */
+:where(p, li, dd, figcaption, blockquote) { text-wrap: pretty; }
 h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
 /* A word too long for its line (a German compound in a display heading) hyphenates where the page's language allows,
    in browsers with a dictionary for it. Only words of 12 letters or more, at least 5 from either end, so a shorter
@@ -166,12 +168,20 @@ ${SURFACES}
 
 /* Moved up by its own height, so it stays out of sight at any text size until it is focused. */
 .so-skip-link { position: absolute; inset-inline-start: 12px; top: 12px; transform: translateY(calc(-100% - 24px)); z-index: 100; padding: 10px 16px; border-radius: var(--so-radius-sm); background: var(--so-color-text); color: var(--so-color-background); text-decoration: none; }
-.so-skip-link:focus { transform: none; }
+.so-skip-link:focus { transform: none; outline-color: var(--so-color-background); outline-offset: -5px; box-shadow: 0 0 0 2px var(--so-color-background), 0 0 0 4px var(--so-color-text); }
+
+/* An article's category and tags are links a word long: their room above and below takes a finger, and moves nothing. */
+:where(article .so-rich:not(.so-article-body)) a { padding-block: 0.9rem; }
 
 .so-rich > * + * { margin-top: 1em; }
 /* Inline links take the surrounding text colour, so they stay readable on every section tone. */
 .so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
+.so-rich h2 { font-size: calc(var(--so-text-h3-size) * 1.2); line-height: 1.2; }
+/* A heading inside an article marks a passage, so it stays well under the title. The site's own rule for an article's
+   headings gives them a section's size; so it is outweighed here. */
+body .so-rich.so-article-body h2 { margin-top: 1.5em; font-size: calc(var(--so-text-h3-size) * 1.16); line-height: 1.2; letter-spacing: var(--so-text-h3-tracking); }
+@media (min-width: 768px) { body .so-rich.so-article-body h2 { font-size: calc(var(--so-text-h3-size) * 1.36); } }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-rich h4 { font-family: var(--so-text-h4-family); font-size: var(--so-text-h4-size); line-height: var(--so-text-h4-line-height); font-weight: var(--so-text-h4-weight); letter-spacing: var(--so-text-h4-tracking); text-transform: var(--so-text-h4-transform); }
 .so-rich blockquote { padding-inline-start: 1em; border-inline-start: 3px solid color-mix(in srgb, currentColor 28%, transparent); }
@@ -197,11 +207,14 @@ ${SURFACES}
 /* A thumbnail that opens full size (a gallery photo): a badge in its corner says so, on touch screens too. */
 .so-action--image { position: relative; cursor: zoom-in; }
 .so-action--image::after {
-  content: ''; position: absolute; inset-block-start: 0.6rem; inset-inline-end: 0.6rem; width: 2.25rem; height: 2.25rem; border-radius: 50%;
-  background: rgb(15 15 18 / 0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 1.05rem no-repeat;
-  pointer-events: none; transition: background-color 160ms ease;
+  content: ''; position: absolute; inset-block-start: 0.875rem; inset-inline-end: 0.875rem; width: 2.125rem; height: 2.125rem; border-radius: 50%;
+  background: rgb(255 253 248 / 0.94) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317332c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 0.95rem no-repeat;
+  pointer-events: none; transition: opacity 160ms ease;
 }
-.so-action--image:hover::after { background-color: rgb(15 15 18 / 0.82); }
+/* With a mouse the picture is left alone until it is pointed at or focused; on a touch screen the badge always shows. */
+@media (hover: hover) and (pointer: fine) {
+  .so-action--image:not(:hover, :focus-visible)::after { opacity: 0; }
+}
 
 /* A component's dialog or drawer (where each one sits is the generated components stylesheet's): the page's own
    colours and type on a raised surface over a dimmed page, whatever section it sits in (see SURFACES). A drawer runs to
@@ -279,7 +292,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   /* None of a secondary button's heavier edge to give, unless it is one: never inherited from a button around it. */
   --so-btn-edge-give: 0px;
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
-  min-height: 46px; padding: 0.7em 1.35em;
+  min-height: 50px; padding: 0.7em 1.35em;
   border: 1px solid transparent; border-radius: var(--so-radius-button);
   /* Site styles > Buttons: the label's type, and with its size the padding, which is in em. */
   font-family: var(--so-text-button-family); font-size: var(--so-text-button-size); font-weight: var(--so-text-button-weight);
@@ -301,7 +314,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { :is(a, button).so-btn:active { transform: none; } }
 .so-btn--primary {
   --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
-  --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong)); box-shadow: var(--so-shadow-sm);
+  --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong));
 }
 :is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
 /* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and
@@ -326,6 +339,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; align-content: center; }
 @media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; } }
 .so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
+@media (hover: hover) { :is(a, button).so-btn--text:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { :is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; } }
 /* Right to left, the arrow points the way the text runs and moves that way. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
@@ -428,8 +442,8 @@ ${ALL_PANELS()}
 /* Rich text's rhythm (from PageSugar's rich-text display, with the Text section): a heading inside the text takes
    more space above than below, so it belongs to what follows it rather than to what came before. Kept apart from the
    shared rules above, which it only adjusts. */
-.so-rich > * + :is(h2, h3, h4) { margin-top: 2em; }
-.so-rich > :is(h2, h3, h4) + * { margin-top: 0.75em; }
+.so-rich > * + :is(h2, h3, h4) { margin-top: 1.6em; }
+.so-rich > :is(h2, h3, h4) + * { margin-top: 0.6em; }
 /* Japanese prose, like its headings, breaks between phrases where the browser can find them. */
 :lang(ja) .so-rich :is(p, li, blockquote) { word-break: auto-phrase; }
 
@@ -465,6 +479,23 @@ ${ALL_PANELS()}
     content: ''; position: absolute; inset-inline: 25%; inset-block-end: 4px; border-block-end: 2px solid ButtonText; pointer-events: none;
   }
 }
+
+/* A missing address is a doorway in a plan: a wall across the page, and a door in it standing open on the way back.
+   The wall is the section's own ground, and the doorway takes it out again in the page's color. */
+.so-not-found.so-not-found.so-not-found {
+  --door: clamp(7rem, 4rem + 12vw, 13rem); --wall: 0.625rem; --sill: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  padding-block-start: var(--sill);
+  background: linear-gradient(currentColor, currentColor) 0 calc(var(--sill) + var(--door)) / 100% var(--wall) no-repeat;
+}
+.so-not-found .so-not-found__inner.so-not-found__inner { max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); }
+.so-not-found .so-not-found__inner::before {
+  content: ''; flex: none; box-sizing: border-box; inline-size: var(--door); block-size: var(--door);
+  margin-block-end: calc(var(--wall) + var(--so-space-lg));
+  border: 2px solid color-mix(in srgb, var(--so-color-brand) 45%, transparent);
+  border-block-end: 0; border-inline-start: 5px solid var(--so-color-brand); border-start-end-radius: 100%;
+  box-shadow: 0 var(--wall) 0 var(--so-color-background);
+}
+.so-not-found .so-not-found__inner > .so-not-found__message { max-inline-size: 34em; text-wrap: pretty; }
 
 /* Two neighbouring sections on the same tone read as one band (from PageSugar's section wrapper, with the Section
    component): the second drops its top padding, so the space between their content is one section's padding rather

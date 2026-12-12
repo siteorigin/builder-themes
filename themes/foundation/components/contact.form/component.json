@@ -157,6 +157,12 @@
 					"default": [],
 					"description": "The answers a visitor picks from. Each is sent as the label it was first given, so renaming it keeps its answers together."
 				},
+				"choiceImage": {
+					"type": "image",
+					"label": "Picture for choices",
+					"default": { "assetId": null, "alt": "" },
+					"description": "A wide picture for a single or multiple choice question. With two to four choices, each takes an equal slice of the picture, in order."
+				},
 				"required": {
 					"type": "boolean",
 					"label": "Required",
@@ -432,6 +438,20 @@
 				"columnGap"
 			]
 		},
+		"pictureGroup": {
+			"nodeId": "pictureGroup",
+			"label": "Picture choices",
+			"styleControls": [
+				"marginInline"
+			]
+		},
+		"fieldRow": {
+			"nodeId": "fieldRow",
+			"label": "Field row",
+			"styleControls": [
+				"marginBlockEnd"
+			]
+		},
 		"label": {
 			"nodeId": "label",
 			"label": "Field labels",
@@ -450,7 +470,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"submit": {

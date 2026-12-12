@@ -125,6 +125,8 @@ const GROUNDS: Record<string, [string, string]> = {
   card: ['surface', 'text'],
   light: ['surface-alt', 'text'],
   muted: ['surface-alt', 'text'],
+  // Foundation's picture surround is a colour of its own; a plain template paints it as the soft ground.
+  mat: ['surface-alt', 'text'],
   inverse: ['inverse', 'on-inverse'],
   brand: ['brand', 'on-brand']
 };
@@ -290,14 +292,25 @@ describe('a new theme', () => {
         const own = new RegExp(`class=\\{\\['([a-z-]+__[a-z-]+)', so_o\\?\\.${id}\\]`).exec(source)?.[1];
         expect(defaults[i], `${v}'s default`).toEqual(`:where(.${own}) { ${v}: ${d.default}; }`);
       });
-      // From tablet up, nothing but the row, as its split sizes it: twelve tracks, each side across its share (`tracks`),
-      // or a flex box, each side its share of what the gap leaves (`space`); and a side reordered.
-      const sizing = new Set((c.handles ?? []).map((h) => (h as { sizing?: string }).sizing));
-      const row = (v: string) =>
-        sizing.has('tracks')
-          ? ['display: grid;', 'grid-template-columns: repeat(12, minmax(0, 1fr));', `grid-column: span var(${v});`, `grid-column: span calc(12 - var(${v}));`]
-          : ['display: flex;', `flex: var(${v}) 1 0;`, `flex: calc(12 - var(${v})) 1 0;`, `flex: 0 0 calc(100% * var(${v}) / 12);`, 'flex: 1 1 0;'];
-      const allowed = new Set(['min-width: 0;', 'order: 1;', ...variables.flatMap(([, v]) => row(v))]);
+      // From tablet up, nothing but the row, as its split sizes it: the grid's tracks, each side across its share
+      // (`tracks`), or a flex box, each side its share of what the gap leaves (`space`); and a side reordered. The share
+      // is of what its handle divides by (`of`): twelve, or ten where Foundation's own proportion is tenths.
+      const handles = new Map((c.handles ?? []).map((h) => [h.variable, h as { sizing?: string; of: number }]));
+      const sizing = new Set([...handles.values()].map((h) => h.sizing));
+      const row = (id: string, v: string) => {
+        const { of } = handles.get(id) ?? { of: 12 };
+        const space = [`flex: var(${v}) 1 0;`, `flex: calc(${of} - var(${v})) 1 0;`, `flex: 0 0 calc(100% * var(${v}) / ${of});`, 'flex: 1 1 0;'];
+        // A share no handle divides (a picture beside its text in every card of a list, which the Builder draws no
+        // divider in): the site owner sets it in the Inspector alone, so it names no `of` to check, and the plain row may
+        // read it as tenths as well. Its ID, custom property, range and default are Foundation's (`contractShape`), and
+        // it is set and read like any other (above and below).
+        const unbound = handles.has(id) ? [] : [`flex: 0 0 calc(100% * var(${v}) / 10);`];
+        return sizing.has('tracks')
+          ? ['display: grid;', 'grid-template-columns: repeat(12, minmax(0, 1fr));', `grid-column: span var(${v});`, `grid-column: span calc(12 - var(${v}));`, ...(handles.has(id) ? [] : ['display: flex;', ...space, ...unbound])]
+          : ['display: flex;', ...space, ...unbound];
+      };
+      const ids = new Map(Object.values(c.parts).flatMap((p) => Object.entries(p.variables ?? {}).map(([id, d]) => [(d as unknown as { css: string }).css, id] as const)));
+      const allowed = new Set(['min-width: 0;', 'order: 1;', ...variables.flatMap(([, v]) => row(ids.get(v)!, v))]);
       // And the row is laid out as its sizing says.
       if (variables.length) expect(split.some((r) => r.includes(sizing.has('tracks') ? 'display: grid;' : 'display: flex;')), 'the row').toBe(true);
       for (const rule of split) for (const decl of rule.slice(rule.indexOf('{') + 1, -1).split(/(?<=;)/).map((d) => d.trim()).filter(Boolean)) expect(allowed.has(decl), `${rule}: ${decl}`).toBe(true);

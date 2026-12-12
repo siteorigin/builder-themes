@@ -481,7 +481,7 @@
 				{#if lead}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="so-form__body">
+		<div class={['so-form__body', so_o?.body]}>
 			<form
 				class="so-form__form"
 				method="POST"
@@ -506,12 +506,13 @@
 						<!-- Disabled while a message sends, as the text fields are read-only: its answers were already taken. -->
 						<!-- Radio buttons are a radio group, so it can say its answer is missing; each button is read with the group's
 						     problem. A group of checkboxes is a group by its legend. -->
-						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+						<fieldset class={['so-form__field', 'so-form__choices', so_o?.fieldRow]} role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
 							<div class="so-form__options">
 								{#each choicesOf(field) as choice, j (choice.key)}
-									<!-- The radio button covers its whole row, so the row is the target; the circle is drawn beside the words. -->
-									<label class="so-form__option">
+									<!-- The radio button covers its whole row, so the row is the target; the circle is drawn beside the words, on their
+									     first line whatever their size. -->
+									<label class={['so-form__option', so_o?.label]}>
 										<!-- A required checkbox would have to be ticked itself, so only a radio button says the group is required. -->
 										<input
 											class="so-form__toggle"
@@ -532,7 +533,7 @@
 												><svg class="so-form__tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 8.25 6.75 11.25 12.25 5" /></svg></span
 											>
 										{/if}
-										<span class={['so-form__option-text', so_o?.label]}>{choice.label}</span>
+										<span class="so-form__option-text">{choice.label}</span>
 									</label>
 								{/each}
 							</div>
@@ -542,8 +543,8 @@
 						<!-- Never shown, so it has no row: its value, else the page it is sent from, as the router has it now. -->
 						<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
 					{:else if field.type === 'checkbox'}
-						<div class="so-form__field">
-							<label class="so-form__option so-form__check">
+						<div class={['so-form__field', so_o?.fieldRow]}>
+							<label class={['so-form__option', 'so-form__check', so_o?.label]}>
 								<input
 									class="so-form__toggle"
 									id={uid + '-' + i}
@@ -561,15 +562,15 @@
 								<span class="so-form__box" aria-hidden="true"
 									><svg class="so-form__tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 8.25 6.75 11.25 12.25 5" /></svg></span
 								>
-								<span class={['so-form__option-text', so_o?.label]}>{field.label}{@render required(field)}</span>
+								<span class="so-form__option-text">{field.label}{@render required(field)}</span>
 							</label>
 							{@render fieldError(i)}
 						</div>
 					{:else}
-						<div class={['so-form__field', paired[i] && 'so-form__field--paired']}>
+						<div class={['so-form__field', so_o?.fieldRow, paired[i] && 'so-form__field--paired']}>
 							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
 							{#if oneRow}
-								<div class="so-form__row">
+								<div class={['so-form__row', so_o?.oneRow]}>
 									{@render control(field, i)}
 									{@render send()}
 								</div>
@@ -635,6 +636,14 @@
 		border: 0;
 		background: var(--so-color-surface-alt);
 	}
+	/* On the picture surround, a deeper ground than the other light ones: quiet words are the text's own ink, let back
+	   a little, and what is wrong is drawn darker, so both still read on it. */
+	.so-form:where(.so-form--tone-mat) {
+		--so-form-muted: color-mix(in srgb, var(--so-color-text) 82%, var(--so-color-mat, var(--so-color-surface-alt)));
+		--so-form-error: color-mix(in srgb, var(--so-color-error) 80%, var(--so-color-text));
+		border: 0;
+		background: var(--so-color-mat, var(--so-color-surface-alt));
+	}
 	/* A dark card: the fields are a step above the ground rather than white holes in it, the browser draws its own
 	   parts of them (the caret, autofill) for a dark page, and a lit top edge stands in for a shadow, which would
 	   vanish on the dark ground. */
@@ -657,6 +666,7 @@
 	/* One column; wide, as in a full-width row of a page, the offer at the start and the form beside it. */
 	.so-form__inner {
 		display: grid;
+		align-content: center;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
 		padding: var(--so-space-lg);
@@ -747,8 +757,16 @@
 		margin-inline-start: 0.2em;
 		font-weight: var(--so-text-body-weight);
 		color: var(--so-form-muted);
+		/* A mark, not a word: in a label set large it keeps to the size of a note. */
+		font-size: min(1em, var(--so-text-h3-size));
 	}
 
+	/* Moved to as the first answer to put right, a field or a choice stops far enough under the site header to keep its
+	   label in view. */
+	.so-form__control,
+	.so-form__toggle {
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
+	}
 	.so-form__control {
 		display: block;
 		width: 100%;
@@ -845,6 +863,17 @@
 	.so-form__control:where(:autofill) {
 		-webkit-text-fill-color: var(--so-form-ink);
 		box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--so-form-tick) 6%, var(--so-form-field));
+	}
+	/* The browser's calendar and clock buttons, drawn in the field's own ink: its own icons follow the page's colour
+	   scheme, not the field's, so they all but vanish on a dark look's field. */
+	.so-form__control::-webkit-calendar-picker-indicator {
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Cpath d='M3 4h18v18H3z'/%3E%3C/svg%3E") center / 1.125em no-repeat;
+		forced-color-adjust: none;
+		cursor: pointer;
+	}
+	.so-form__control:where([type='time'])::-webkit-calendar-picker-indicator {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
 	}
 	/* Email addresses and phone numbers are typed left to right, whichever way the page runs, and start at the side
 	   the page's text does. */
@@ -1171,8 +1200,14 @@
 	.so-form__status:where(:not(:empty)) {
 		margin-block-start: var(--so-space-xs);
 	}
-	/* Why it cannot send yet, and that it is sending: small and quiet. That it sent, or did not: the visitor's next step. */
-	.so-form__status:where(.so-form__status--setup, .so-form__status--sending) {
+	/* Why it cannot send yet: the state of the form, said in one quiet line by its button. */
+	.so-form__status:where(.so-form__status--setup) {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-form-muted);
+	}
+	/* That it is sending: small and quiet. That it sent, or did not: the visitor's next step. */
+	.so-form__status:where(.so-form__status--sending) {
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-form-muted);
@@ -1272,9 +1307,19 @@
 			padding: var(--so-space-2xl);
 		}
 		.so-form__inner:where(.so-form__inner--split) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+			display: flex;
 			align-items: center;
 			column-gap: var(--so-space-2xl);
+		}
+		:where(.so-form__inner--split) .so-form__intro {
+			flex: 1 1 0;
+			min-width: 0;
+		}
+		:where(.so-form__inner--split) .so-form__body {
+			flex: none;
+			width: 26rem;
+			max-width: min(34rem, 100%);
+			margin-inline-start: auto;
 		}
 		/* A block this wide is a band across the page, so its heading takes a section title's size. */
 		.so-form__heading {
