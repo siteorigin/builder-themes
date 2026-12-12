@@ -99,6 +99,30 @@ function researcherSection(b: ContentBuilder): string {
   ]);
 }
 
+/** The newest reports as the questions they answer, run on as one paragraph with a pilcrow before each. */
+function questionsSection(b: ContentBuilder): string {
+  const question = b.el('asked', 'span', { name: 'Question', styles: { base: { customCss: 'display: inline; white-space: nowrap' } } }, [
+    // The mark never ends a line: only the question's own words, and the space after it, may break.
+    b.text('asked-mark', 'span', '\u00b6', { name: 'Paragraph mark', styles: { color: tok('color.brand'), customCss: 'font-weight: 400' } }),
+    b.link('asked-link', { $item: 'entryLink' }, { $item: 'field.question' }, 'plain', { name: 'Question', styles: { customCss: 'display: inline; white-space: normal' } }),
+    b.text('asked-space', 'span', ' ', { name: 'Space', styles: { customCss: 'white-space: normal' } })
+  ]);
+  (b.nodes as Record<string, GraphNode>)['asked-loop'] = {
+    id: 'asked-loop',
+    kind: 'repeat',
+    name: 'The newest questions',
+    list: { $query: { collectionId: REPORTS, where: [{ field: 'field.question', op: 'exists' }], sort: [{ field: 'publishedAt', direction: 'desc' }], limit: 4 }, empty: 'No report has been published yet.' },
+    children: [question]
+  } as GraphNode;
+  return b.el('questions', 'section', { name: 'What the staff has asked', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
+    b.el('questions-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.text('questions-heading', 'h2', 'What we have asked so far', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
+      b.el('questions-run', 'div', { name: 'Questions', styles: { base: { textStyle: tok('text.display'), customCss: 'font-weight: 400; line-height: 1.12; text-wrap: pretty' } } }, ['asked-loop']),
+      b.link('questions-all', collectionLink('reports'), 'Every report and its findings', 'text', { name: 'Link', icon: 'arrow-right', iconPosition: 'end' })
+    ])
+  ]);
+}
+
 /** Where Home's figure comes from: one passage that follows it back to the people who counted and checked it. */
 function traceSection(b: ContentBuilder): string {
   return b.el('trace', 'section', { name: 'Where the figure comes from', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.section'), background: tok('color.surface-alt') } } }, [
@@ -167,8 +191,8 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           chiefLabel: 'a month for a one-bedroom within half a mile of the terminal',
           note: 'Source: median of listings on three rental sites.'
         }, { variant: { layout: 'lead' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl') } } } }),
-        // The index the hero promises: the newest reports with their datelines, none set larger than the heading.
-        b.place('blog.posts', { collection: REPORTS, heading: 'Recently published', lead: '', count: 4, showExcerpt: false }, { variant: { layout: 'standard' } }),
+        // After the one answer, everything else the staff has asked: the newest reports by their questions, in one breath.
+        questionsSection(b),
         // How the work is done, told by the page's own figure: what it is, who counted it, who checked it and who did not pay.
         traceSection(b),
         // A section of its own: it opens with one line, its heading at the level of the page's other sections, centred

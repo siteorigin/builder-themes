@@ -2,8 +2,8 @@
  * The Newsletter kit: a weekly email letter by one writer about gardening and the weather (Fieldnotes in the theme's
  * brief). Home's lead is the sign-up (its title, standfirst and field one opening) beside a sun print from the writer's
  * garden, the picture that can only be this letter's; a letter can have one of its own.
- * Then come the letters as a dated index,
- * which the Archive collection keeps current, so nobody pastes a letter onto Home each week (REVIEW.md D11). About,
+ * Then come the jobs the last four letters gave, whole and ready to do, each with its letter's print let into its first
+ * lines; the Archive collection keeps them current, so nobody pastes a letter onto Home each week (REVIEW.md D11). About,
  * Sponsor and Questions round it off. Every sign-up form waits for the author to connect a mailing service.
  */
 import type { GraphNode, LinkValue } from '@shared/types';
@@ -91,6 +91,35 @@ function slopeSection(b: ContentBuilder): string {
   ]);
 }
 
+/**
+ * The job each of the last four letters gave, as a paragraph a reader can go and do, with the letter's print let into its
+ * first lines. A letter that gave none is left to the Archive.
+ */
+function jobsSection(b: ContentBuilder): string {
+  const words = { base: { textStyle: tok('text.h2'), customCss: 'font-weight: 400; text-wrap: pretty' }, phone: { textStyle: tok('text.story'), customCss: 'font-weight: 400; text-wrap: pretty' } };
+  const job = b.el('job', 'article', { name: 'Letter', styles: { base: { customCss: 'display: flow-root' } } }, [
+    b.image('job-print', { $item: 'featuredImage' }, { name: 'Print', when: { $item: 'featuredImage' }, styles: { base: { aspectRatio: '1/1', objectFit: 'cover', width: '8rem', float: 'left', marginInlineEnd: tok('space.lg'), marginBlockStart: '0.6rem', marginBlockEnd: tok('space.xs') }, phone: { width: '5rem', marginInlineEnd: tok('space.md'), marginBlockStart: '0.35rem' } } }),
+    b.text('job-words', 'p', { $item: 'field.weekend' }, { name: 'This weekend', when: { $item: 'field.weekend' }, styles: words }),
+    b.el('job-letter', 'p', { name: 'Letter and date', styles: { base: { layout: 'row', wrap: true, align: 'baseline', columnGap: tok('space.md'), rowGap: '0', paddingBlockStart: tok('space.sm') } } }, [
+      b.link('job-link', { $item: 'entryLink' }, { $item: 'title' }, 'link', { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'display: inline-block; padding-block: max(0px, calc((44px - 1lh) / 2))' } }),
+      b.text('job-date', 'span', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
+    ])
+  ]);
+  (b.nodes as Record<string, GraphNode>)['jobs-loop'] = {
+    id: 'jobs-loop',
+    kind: 'repeat',
+    name: 'The last four letters',
+    list: { $query: { collectionId: ISSUES, where: [{ field: 'field.weekend', op: 'exists' }], sort: [{ field: 'publishedAt', direction: 'desc' }], limit: 4 }, empty: 'The first letter goes out on Friday.' },
+    children: [job]
+  } as GraphNode;
+  return b.el('jobs', 'section', { name: 'Jobs for the weekend', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
+    b.el('jobs-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.3xl'), width: 'fill', maxWidth: '53rem', marginInline: 'auto' }, phone: { gap: tok('space.2xl') } } }, [
+      b.text('jobs-heading', 'h2', 'The last four weekends', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
+      'jobs-loop'
+    ])
+  ]);
+}
+
 /** The invitation to sponsors, exactly as long as the paragraph they buy: eighty words, on the dark ground their paragraph has in the letter. */
 function eightyWords(b: ContentBuilder): string {
   return b.el('eighty', 'section', { name: 'An invitation in eighty words', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } } }, [
@@ -140,8 +169,8 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             overrides: { root: { base: { paddingBlock: tok('space.xl') } } }
           }
         ),
-        // The letters as a dated index, newest first: the collection keeps it current.
-        b.place('blog.posts', { collection: ISSUES, heading: 'Recent letters', lead: '', count: 4, imageShape: '1/1', showCategories: false, showAuthor: false }, { variant: { layout: 'standard' } })
+        // What the opening promises: the jobs the last four letters gave. The collection keeps them current.
+        jobsSection(b)
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who writes {siteName}, and from where.' }, (b) => [
         // Home's navy again, as the head of a letter: the title on it, then the letter itself beside the garden's facts.
