@@ -117,6 +117,27 @@ function proofSection(b: ContentBuilder): string {
   ]);
 }
 
+/** Under the postcard, what a letter adds after its signature: the three other desks, in one sentence. */
+function postscript(b: ContentBuilder): string {
+  const size = (css: string) => ({ base: { textStyle: tok('text.h2'), customCss: css }, phone: { textStyle: tok('text.h3'), customCss: css } });
+  const say = (id: string, text: string) => b.text(`ps-${id}`, 'span', text, { name: 'Text', styles: size('font-weight: 400; line-height: inherit') });
+  // A row of two with nothing between them, so the full stop stands against its address.
+  const desk = (id: string, address: string, stop = '') => {
+    const link = b.link(`ps-${id}`, { type: 'email', target: address }, address, 'link', { name: 'Address', styles: size('display: inline; font-weight: 400; line-height: inherit') });
+    return stop ? b.el(`ps-${id}-end`, 'span', { name: 'Address and full stop', styles: { base: { customCss: 'display: inline-flex; align-items: baseline' } } }, [link, say(`${id}-stop`, stop)]) : link;
+  };
+  return b.el('postscript', 'section', { name: 'Postscript', ariaLabel: 'Other addresses', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
+    b.el('ps-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.el('ps-sentence', 'p', { name: 'Sentence', styles: { base: { textStyle: tok('text.h2'), maxWidth: '58rem', customCss: 'font-weight: 400; line-height: 1.5; text-wrap: pretty' }, phone: { textStyle: tok('text.h3'), customCss: 'font-weight: 400; line-height: 1.7; text-wrap: pretty' } } }, [
+        b.text('ps-mark', 'span', 'P.S.', { name: 'P.S.', styles: { base: { textStyle: tok('text.h2'), color: tok('color.brand'), customCss: 'font-style: italic; line-height: inherit' }, phone: { textStyle: tok('text.h3'), customCss: 'font-style: italic; line-height: inherit' } } }),
+        say('tip', 'A tip goes to'), desk('tips', 'tips@example.com'),
+        say('ad', 'and an advertisement to'), desk('ads', 'ads@example.com', '.'),
+        say('sub', 'Anything about a subscription goes to'), desk('subs', 'subscriptions@example.com', '.')
+      ])
+    ])
+  ]);
+}
+
 export const REVIEW_KIT: SiteKit = siteKit(
   {
     id: 'review',
@@ -302,14 +323,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: ''
         }, { variant: { layout: 'postcard', tone: 'muted' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } }),
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'For anything else',
-          lead: 'Tips, advertising and subscriptions each have a desk of their own.',
-          items: defaultItems('contact.details', 'items', (item) =>
-            item.label === 'Subscriptions' ? { icon: 'mail', value: 'subscriptions@example.com', link: SUBSCRIPTIONS_DESK } : {}
-          )
-        })
+        postscript(b)
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [

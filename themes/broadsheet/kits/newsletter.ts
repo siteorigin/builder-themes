@@ -140,6 +140,37 @@ function jobsSection(b: ContentBuilder): string {
   ]);
 }
 
+/**
+ * What a sponsor buys, drawn as the days themselves: one Friday is the word once, a month is the word four times and a
+ * fifth, fainter, for the months that have one. The price stands at the end of the same line.
+ */
+function fridaysSection(b: ContentBuilder): string {
+  const day = 'font-weight: 400; font-style: italic; line-height: 1.1; white-space: nowrap';
+  const rate = (id: string, name: string, days: string[], price: string, text: string, maybe = '') =>
+    b.el(id, 'li', { name, styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
+      b.el(`${id}-line`, 'div', { name: 'Days and price', styles: { base: { layout: 'row', align: 'baseline', justify: 'space-between', columnGap: tok('space.xl') }, phone: { columnGap: tok('space.md') } } }, [
+        b.el(`${id}-days`, 'p', { name: 'Days', styles: { base: { layout: 'row', wrap: true, align: 'baseline', columnGap: tok('space.lg'), minWidth: '0', color: tok('color.brand') }, phone: { columnGap: tok('space.sm') } } }, [
+          ...days.map((word, i) => b.text(`${id}-day-${i + 1}`, 'span', word, { name: 'Day', styles: { base: { textStyle: tok('text.display'), customCss: day }, tablet: { textStyle: tok('text.h1'), customCss: day }, phone: { textStyle: tok('text.h1'), customCss: day } } })),
+          ...(maybe ? [b.text(`${id}-maybe`, 'span', maybe, { name: 'The fifth', styles: { base: { textStyle: tok('text.lead'), customCss: 'font-style: italic' } } })] : [])
+        ]),
+        b.text(`${id}-price`, 'p', price, { name: 'Price', styles: { base: { textStyle: tok('text.display'), customCss: 'flex: none; line-height: 1.1; font-variant-numeric: lining-nums' }, tablet: { textStyle: tok('text.h1'), customCss: 'flex: none; line-height: 1.1; font-variant-numeric: lining-nums' }, phone: { textStyle: tok('text.h1'), customCss: 'flex: none; line-height: 1.1; font-variant-numeric: lining-nums' } } })
+      ]),
+      b.text(`${id}-name`, 'h3', name, { name: 'Name', styles: { textStyle: tok('text.h3') } }),
+      b.text(`${id}-text`, 'p', text, { name: 'What it is', styles: { base: { textStyle: tok('text.body'), maxWidth: '36rem', customCss: 'text-wrap: pretty' } } })
+    ]);
+  return b.el('fridays', 'section', { name: 'What a Friday costs', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
+    b.el('fridays-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.text('fridays-heading', 'h2', 'What a Friday costs', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
+      b.el('fridays-rates', 'ul', { name: 'Rates', styles: { base: { layout: 'stack', gap: tok('space.2xl'), customCss: 'list-style: none; margin: 0; padding: 0' } } }, [
+        rate('rate-one', 'One letter', ['Friday'], '$250', 'Your name at the top and a paragraph of up to 80 words near the end, with one link.'),
+        rate('rate-month', 'A month of letters', ['Friday', 'Friday', 'Friday', 'Friday'], '$900', 'One each Friday, four or five in a row, with a different paragraph each week if you like. Book at least four weeks ahead.', 'and a fifth, if there is one'),
+        rate('rate-archive', 'The archive page', ['All month'], '$150', 'A line with your name and link at the top of the archive, for one calendar month.')
+      ]),
+      b.text('fridays-note', 'p', 'Prices are in US dollars. I take sponsors whose work has to do with gardens, weather or the outdoors, and turn down the rest. A sponsor’s products are never reviewed in the letter.', { name: 'Note', styles: { base: { textStyle: tok('text.lead'), maxWidth: '44rem', customCss: 'font-style: italic; text-wrap: pretty' } } })
+    ])
+  ]);
+}
+
 /** The invitation to sponsors, exactly as long as the paragraph they buy: eighty words, on the dark ground their paragraph has in the letter. */
 function eightyWords(b: ContentBuilder): string {
   return b.el('eighty', 'section', { name: 'An invitation in eighty words', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } } }, [
@@ -237,19 +268,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             ]
           }
         }),
-        // Then the rates, one clear line each.
-        b.place('pricing.menu', {
-          eyebrow: '',
-          heading: 'What a Friday costs',
-          headingLevel: 'h2',
-          lead: 'Prices are in US dollars.',
-          items: [
-            { category: 'In the letter', name: 'One Friday', price: '$250', description: 'Your name at the top and a paragraph of up to 80 words near the end, with one link.', tags: '' },
-            { category: 'In the letter', name: 'A month of Fridays', price: '$900', description: 'Four or five letters in a row, with a different paragraph each week if you like.', tags: 'Book at least four weeks ahead' },
-            { category: 'On the site', name: 'The archive page', price: '$150', description: 'A line with your name and link at the top of the archive, for one calendar month.', tags: '' }
-          ],
-          note: 'I take sponsors whose work has to do with gardens, weather or the outdoors, and turn down the rest. A sponsor’s products are never reviewed in the letter.'
-        }, { variant: { layout: 'sheet' } }),
+        fridaysSection(b),
         eightyWords(b)
       ]),
       kitPage({ key: 'faq', title: 'Questions', route: '/questions/', description: 'Questions readers ask about {siteName}.' }, (b) => [

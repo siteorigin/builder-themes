@@ -218,7 +218,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         researcherSection(b),
         b.place('team.grid', {
           eyebrow: '',
-          heading: 'Five people, and what each of them does',
+          heading: 'Nobody checks their own figures',
           headingLevel: 'h2',
           lead: 'Every report has a lead author, and a second reader on the staff who checks the method and the figures.',
           people: [
