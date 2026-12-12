@@ -52,7 +52,7 @@ function namesLeftOut(b: ContentBuilder): string[] {
   const words = (id: string, text: string) => b.text(id, 'span', text, { name: 'Words' });
   /** A solid bar the height of the type. Its words are there to be heard, and are the colour of the bar. */
   const bar = (id: string, text: string) =>
-    b.text(id, 'span', text, { name: 'Left out', styles: { background: tok('color.inverse'), color: tok('color.inverse'), customCss: 'display: inline-block; overflow: hidden; vertical-align: -0.12em; height: 0.92em; white-space: nowrap; line-height: 1' } });
+    b.text(id, 'span', text, { name: 'Left out', styles: { background: tok('color.inverse'), color: tok('color.inverse'), customCss: 'display: inline-block; max-width: 100%; overflow: hidden; vertical-align: -0.12em; height: 0.92em; white-space: nowrap; line-height: 1' } });
   return [
     b.el('message', 'section', { name: 'A first message', styles: { base: { background: tok('color.surface'), color: tok('color.text'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.3xl') } } }, [
       b.el('message-column', 'div', { name: 'A first message', styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [

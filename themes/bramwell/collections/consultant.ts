@@ -2,7 +2,7 @@
 import type { CollectionLayout } from '@catalogue/content';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import { eq, tok } from '@catalogue/dsl';
-import { closingBand, column, each, entryLayout, FIELD_GROUND, OTHERS, QUIET, type B } from './entry';
+import { closingBand, column, each, entryLayout, FIELD_GROUND, OTHERS, QUIET, ENTRY_LINK, entryTitle, RING_INSIDE, type B } from './entry';
 
 const CASE_ROWS = { title: 'title', tag: 'field.sector', description: 'excerpt', link: 'entryLink' };
 const field = (key: string) => ({ $entry: `field.${key}` });
@@ -221,10 +221,10 @@ export const CONSULTANT_SERVICE_ARCHIVE = collectionLayout({
   target: 'archive',
   kind: 'structured'
 }, (b) => {
-  const service = b.el('service', 'div', { name: 'Service', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', minWidth: '0', color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+  const service = b.el('service', 'div', { name: 'Service', ...ENTRY_LINK, styles: { base: { layout: 'stack', minWidth: '0', color: 'inherit', textDecorationLine: 'none' }, ...RING_INSIDE } }, [
     b.image('service-picture', { $item: 'cardImage' } as never, { name: 'Picture', when: { $item: 'cardImage' } as never, styles: { base: { width: 'fill', aspectRatio: '3/4', objectFit: 'cover' }, phone: { aspectRatio: '1/1' } } }),
     b.el('service-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-      b.text('service-title', 'h2', { $item: 'title' } as never, { name: 'Service', styles: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } }),
+      b.text('service-title', 'h2', { $item: 'title' } as never, { name: 'Service', styles: entryTitle({ textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }) }),
       b.text('service-question', 'p', { $item: 'field.question' } as never, { name: 'Question', when: { $item: 'field.question' } as never, styles: { textStyle: tok('text.lead'), fontWeight: '600', customCss: 'text-wrap: balance' } }),
       b.text('service-summary', 'p', { $item: 'excerpt' } as never, { name: 'What the work is', when: { $item: 'excerpt' } as never, styles: { textStyle: tok('text.body'), maxWidth: '30em', customCss: `text-wrap: pretty; ${QUIET}` } })
     ])
@@ -272,11 +272,11 @@ export const CONSULTANT_CASE_ARCHIVE = collectionLayout({
   target: 'archive',
   kind: 'structured'
 }, (b) => {
-  const story = b.el('case', 'div', { name: 'Case study', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+  const story = b.el('case', 'div', { name: 'Case study', ...ENTRY_LINK, styles: { base: { layout: 'stack', color: 'inherit', textDecorationLine: 'none' }, ...RING_INSIDE } }, [
     b.image('case-picture', { $item: 'cardImage' } as never, { name: 'Picture', when: { $item: 'cardImage' } as never, styles: { base: { width: 'fill', aspectRatio: '4/3', objectFit: 'cover' }, tablet: { aspectRatio: '2/1' }, desktop: { aspectRatio: '2/1', maxHeight: '46rem' } } }),
     b.el('case-words', 'div', { name: 'Words', styles: { base: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.3xl') } } }, [
       b.el('case-column', 'div', { name: 'Words', styles: { base: column({ gap: tok('space.sm') }), desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
-        b.text('case-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: { base: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '7' } } }),
+        b.text('case-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: entryTitle({ textStyle: tok('text.h1'), customCss: 'text-wrap: balance' }, { columnSpan: '7' }) }),
         b.text('case-summary', 'p', { $item: 'excerpt' } as never, { name: 'Summary', when: { $item: 'excerpt' } as never, styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '5' } } })
       ])
     ])

@@ -122,6 +122,8 @@
 	// A way to write or call goes somewhere; an address or opening hours are words. On a phone only the first kind comes
 	// before the form, so the fields start sooner, and the rest follows what happens next.
 	const reachable = (item) => !!item?.link?.href;
+	// An address with no space in it (an email) has nowhere to break: it is set small enough for its column instead.
+	const oneWord = (value) => /^\S{12,}$/.test(String(value ?? ''));
 	// While the form cannot send, the ways that do work stand right under its status: the firm's own email and phone.
 	const directRoutes = $derived(shownContacts.filter((item) => /^(mailto:|tel:)/i.test(item?.link?.href ?? '')).slice(0, 2));
 	const later = $derived(shownContacts.filter((item) => !reachable(item)));
@@ -553,7 +555,7 @@
 					{#if has(item.icon)}<span class="so-form__direct-icon" aria-hidden="true"><SoIcon name={item.icon} /></span>{/if}
 					<span data-so-text={so_text?.('contacts.label', item.id)}>{item.label}</span>
 				</dt>
-				<dd class="so-form__direct-value">
+				<dd class={['so-form__direct-value', oneWord(item.value) && 'so-form__direct-value--fit']} style:--so-form-letters={oneWord(item.value) ? item.value.length : undefined}>
 					<SoLink data-so-text={so_text?.('contacts.value', item.id)} link={item.link} appearance="link" class="so-form__direct-link">{item.value}</SoLink>
 				</dd>
 			</div>
@@ -994,6 +996,13 @@
 		font-variant-numeric: tabular-nums;
 		overflow-wrap: break-word;
 		text-wrap: pretty;
+	}
+	/* An email address stays on one line: where its column is too narrow for it, its letters shrink to fit, to a small text's size. */
+	.so-form__direct-value--fit {
+		container-type: inline-size;
+	}
+	:where(.so-form__direct-value--fit) :global(a.so-form__direct-link) {
+		font-size: min(1em, max(var(--so-text-small-size) * 0.87, 100cqi / (var(--so-form-letters) * 0.57)));
 	}
 	/* A link is as tall as a fingertip on a touch screen, its box reaching into the row's padding. */
 	@media (pointer: coarse), (max-width: 1023.98px) {

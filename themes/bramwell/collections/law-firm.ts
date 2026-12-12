@@ -5,7 +5,7 @@
  * through `{ $entry: field }` (an index repeats over `{ $archive: true }`, reading `{ $item: field }`), and a field an
  * entry lacks makes its element disappear, so no empty wrapper or label is left behind.
  */
-import { archiveLayout, closingBand, column, each, entryLayout, INTRO_GROUND, OTHERS, wayBack, type ArchiveOptions, type B, type EntryOptions } from './entry';
+import { archiveLayout, closingBand, column, each, entryLayout, INTRO_GROUND, OTHERS, wayBack, type ArchiveOptions, type B, ENTRY_LINK, entryTitle, type EntryOptions } from './entry';
 import type { CollectionLayout } from '@catalogue/content';
 import { collectionLayout, type ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
@@ -91,9 +91,9 @@ function practiceEntryLayout(o: {
     ];
   };
   const others = (b: B): string[] => {
-    const other = b.el('other', 'div', { name: 'Practice area', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.sm'), color: 'inherit', textDecorationLine: 'none', minWidth: '0' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+    const other = b.el('other', 'div', { name: 'Practice area', ...ENTRY_LINK, styles: { base: { layout: 'stack', gap: tok('space.sm'), color: 'inherit', textDecorationLine: 'none', minWidth: '0' } } }, [
       b.image('other-picture', { $item: 'cardImage' } as never, { name: 'Picture', when: { $item: 'cardImage' } as never, styles: { base: { width: 'fill', aspectRatio: '2/1', objectFit: 'cover', customCss: 'object-position: 70% 50%' } } }),
-      b.text('other-title', 'h3', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } })
+      b.text('other-title', 'h3', { $item: 'title' } as never, { name: 'Title', styles: entryTitle({ textStyle: tok('text.h3'), customCss: 'text-wrap: balance' }) })
     ]);
     return [
       b.el('others', 'section', { name: o.related.heading, styles: { base: { background: tok('color.surface-alt'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [

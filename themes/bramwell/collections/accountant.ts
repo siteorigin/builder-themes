@@ -6,7 +6,7 @@
 import type { CollectionLayout } from '@catalogue/content';
 import { pageLink } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
-import { archiveLayout, column, each, entryLayout, FIELD_GROUND, OTHERS, prose, QUIET, wayBack, type B } from './entry';
+import { archiveLayout, column, each, entryLayout, FIELD_GROUND, OTHERS, prose, QUIET, wayBack, ENTRY_LINK, entryTitle, type B } from './entry';
 
 /** Figures stand under each other, to the penny. */
 const FIGURES = 'font-variant-numeric: tabular-nums; white-space: nowrap; text-align: end';
@@ -74,8 +74,8 @@ function account(b: B): string[] {
 
 /** The other services, each led across to what its own example comes to. */
 function alsoDone(b: B): string[] {
-  const row = b.el('also-link', 'div', { name: 'Service', link: { $item: 'entryLink' } as never, styles: { base: { color: 'inherit', textDecorationLine: 'none', customCss: LINE }, phone: { layout: 'stack', gap: '0', customCss: 'display: flex' }, 'base:hover': { color: tok('color.brand'), textDecorationLine: 'underline' } } }, [
-    b.text('also-title', 'h3', { $item: 'title' } as never, { name: 'Service', styles: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } }),
+  const row = b.el('also-link', 'div', { name: 'Service', ...ENTRY_LINK, styles: { base: { color: 'inherit', textDecorationLine: 'none', customCss: LINE }, phone: { layout: 'stack', gap: '0', customCss: 'display: flex' }, 'base:hover': { color: tok('color.brand') } } }, [
+    b.text('also-title', 'h3', { $item: 'title' } as never, { name: 'Service', styles: entryTitle({ textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }) }),
     b.el('also-dots', 'div', { name: 'Dots', styles: { base: { customCss: DOTS }, phone: { hidden: true } } }, []),
     b.el('also-answer', 'p', { name: 'What its example comes to', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, align: 'baseline', columnGap: tok('space.sm'), textStyle: tok('text.lead') } } }, [
       b.text('also-label', 'span', { $item: 'field.resultLabel' } as never, { name: 'What it comes to', when: { $item: 'field.resultLabel' } as never }),

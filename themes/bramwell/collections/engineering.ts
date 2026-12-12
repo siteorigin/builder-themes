@@ -15,7 +15,7 @@
  */
 import { tok } from '@catalogue/dsl';
 import { pageLink } from '@catalogue/content-dsl';
-import { closingBand, column, each, entryLayout, FIELD_GROUND, inFieldInk, INTRO_GROUND, OTHERS, QUIET, wayBack, type B } from './entry';
+import { closingBand, column, each, entryLayout, FIELD_GROUND, inFieldInk, INTRO_GROUND, OTHERS, QUIET, wayBack, ENTRY_LINK, entryTitle, RING_INSIDE, type B } from './entry';
 import { collectionLayout, type ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
 
@@ -83,10 +83,10 @@ function plateAndText(b: B): string[] {
 
 /** Every capability in the order a part meets them, each by its own picture and instruction. */
 function throughTheShop(b: B): string[] {
-  const stage = b.el('stage', 'div', { name: 'Capability', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0', color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+  const stage = b.el('stage', 'div', { name: 'Capability', ...ENTRY_LINK, styles: { base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0', color: 'inherit', textDecorationLine: 'none' }, ...RING_INSIDE } }, [
     b.image('stage-picture', { $item: 'cardImage' } as never, { name: 'Picture', when: { $item: 'cardImage' } as never, styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover' } } }),
     b.text('stage-instruction', 'p', { $item: 'field.instruction' } as never, { name: 'Instruction', when: { $item: 'field.instruction' } as never, styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' }, phone: { textStyle: tok('text.body'), fontWeight: '600' } } }),
-    b.text('stage-title', 'h3', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
+    b.text('stage-title', 'h3', { $item: 'title' } as never, { name: 'Title', styles: entryTitle({ textStyle: tok('text.small'), color: tok('color.muted') }) })
   ]);
   return [
     b.el('stages', 'section', { name: 'Through the shop', styles: { base: { background: tok('color.surface-alt'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
@@ -157,8 +157,8 @@ function afterStopping(b: B): string[] {
 
 /** The other projects, each by the sentence that stopped it. */
 function otherStops(b: B): string[] {
-  const other = b.el('other', 'div', { name: 'Project', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.xs'), color: 'inherit', textDecorationLine: 'none', minWidth: '0' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
-    b.text('other-title', 'h3', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.body'), color: tok('color.muted'), customCss: 'text-wrap: balance' } }),
+  const other = b.el('other', 'div', { name: 'Project', ...ENTRY_LINK, styles: { base: { layout: 'stack', gap: tok('space.xs'), color: 'inherit', textDecorationLine: 'none', minWidth: '0' } } }, [
+    b.text('other-title', 'h3', { $item: 'title' } as never, { name: 'Title', styles: entryTitle({ textStyle: tok('text.body'), color: tok('color.muted'), customCss: 'text-wrap: balance' }) }),
     b.text('other-stop', 'p', { $item: 'field.stop' } as never, { name: 'Where we stopped', when: { $item: 'field.stop' } as never, styles: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } })
   ]);
   return [
@@ -181,10 +181,10 @@ function projectsArchive(): CollectionLayout {
     target: 'archive',
     kind: 'structured'
   }, (b) => {
-    const project = b.el('project', 'div', { name: 'Project', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.sm'), color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { textDecorationLine: 'underline' }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } }, [
+    const project = b.el('project', 'div', { name: 'Project', ...ENTRY_LINK, styles: { base: { layout: 'stack', gap: tok('space.sm'), color: 'inherit', textDecorationLine: 'none' }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } }, [
       b.text('project-unit', 'p', { $item: 'field.supplied' } as never, { name: 'Supplied', when: { $item: 'field.supplied' } as never, styles: { base: { textStyle: tok('text.display'), color: tok('color.accent'), customCss: 'font-size: clamp(3.25rem, 9.2vw, 7.5rem); line-height: 0.96; letter-spacing: -0.05em' }, desktop: { columnSpan: '8' } } }),
       b.el('project-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.2xs'), minWidth: '0', maxWidth: '30em' }, desktop: { columnSpan: '4', customCss: 'padding-block-end: 0.75rem' } } }, [
-        b.text('project-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } }),
+        b.text('project-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: entryTitle({ textStyle: tok('text.h3'), customCss: 'text-wrap: balance' }) }),
         b.text('project-summary', 'p', { $item: 'field.line' } as never, { name: 'In a sentence', when: { $item: 'field.line' } as never, styles: { textStyle: tok('text.body'), customCss: QUIET } })
       ])
     ]);
@@ -242,9 +242,9 @@ function theRestOfIt(b: B): string[] {
 
 /** A resource as a picture of the part and the words that go with it: on the index, and under the others. */
 function paperwork(b: B, id: string): string {
-  return b.el(id, 'div', { name: 'Resource', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.sm'), color: 'inherit', textDecorationLine: 'none', minWidth: '0' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+  return b.el(id, 'div', { name: 'Resource', ...ENTRY_LINK, styles: { base: { layout: 'stack', gap: tok('space.sm'), color: 'inherit', textDecorationLine: 'none', minWidth: '0' } } }, [
     b.image(`${id}-picture`, { $item: 'cardImage' } as never, { name: 'Picture', when: { $item: 'cardImage' } as never, styles: { base: { width: 'fill', aspectRatio: '4/3', objectFit: 'cover' } } }),
-    b.text(`${id}-title`, 'h3', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } }),
+    b.text(`${id}-title`, 'h3', { $item: 'title' } as never, { name: 'Title', styles: entryTitle({ textStyle: tok('text.h3'), customCss: 'text-wrap: balance' }) }),
     b.text(`${id}-words`, 'p', { $item: 'field.example' } as never, { name: 'What you would write', when: { $item: 'field.example' } as never, styles: { textStyle: tok('text.body'), customCss: `${QUIET}; white-space: pre-line` } })
   ]);
 }
@@ -286,10 +286,10 @@ function resourcesArchive(): CollectionLayout {
 
 /** On the index the pictures run to the window's edges, so the words under each keep the page's margin themselves. */
 function paper(b: B): string {
-  return b.el('paper', 'div', { name: 'Resource', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.md'), color: 'inherit', textDecorationLine: 'none', minWidth: '0' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+  return b.el('paper', 'div', { name: 'Resource', ...ENTRY_LINK, styles: { base: { layout: 'stack', gap: tok('space.md'), color: 'inherit', textDecorationLine: 'none', minWidth: '0' }, ...RING_INSIDE } }, [
     b.image('paper-picture', { $item: 'cardImage' } as never, { name: 'Picture', when: { $item: 'cardImage' } as never, styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover' }, tablet: { aspectRatio: '5/2' }, phone: { aspectRatio: '4/3' } } }),
     b.el('paper-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingInline: tok('container.gutter') } } }, [
-      b.text('paper-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } }),
+      b.text('paper-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: entryTitle({ textStyle: tok('text.h3'), customCss: 'text-wrap: balance' }) }),
       b.text('paper-example', 'p', { $item: 'field.example' } as never, { name: 'What you would write', when: { $item: 'field.example' } as never, styles: { textStyle: tok('text.lead'), color: tok('color.accent'), customCss: 'white-space: pre-line; text-wrap: pretty' } })
     ])
   ]);
@@ -305,10 +305,10 @@ function capabilitiesArchive(): CollectionLayout {
     target: 'archive',
     kind: 'structured'
   }, (b) => {
-    const row = b.el('row', 'div', { name: 'Capability', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', color: 'inherit', textDecorationLine: 'none' }, desktop: { customCss: 'display: grid; grid-template-columns: 62% minmax(0, 1fr); align-items: center' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+    const row = b.el('row', 'div', { name: 'Capability', ...ENTRY_LINK, styles: { base: { layout: 'stack', color: 'inherit', textDecorationLine: 'none' }, desktop: { customCss: 'display: grid; grid-template-columns: 62% minmax(0, 1fr); align-items: center' }, ...RING_INSIDE } }, [
       b.image('row-picture', { $item: 'cardImage' } as never, { name: 'Picture', when: { $item: 'cardImage' } as never, styles: { base: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover' }, desktop: { aspectRatio: '16/9' } } }),
       b.el('row-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0', paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.xl') }, desktop: { customCss: 'grid-column: 2', paddingBlock: tok('space.lg') } } }, [
-        b.text('row-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } }),
+        b.text('row-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: entryTitle({ textStyle: tok('text.h1'), customCss: 'text-wrap: balance' }) }),
         b.text('row-summary', 'p', { $item: 'excerpt' } as never, { name: 'Summary', when: { $item: 'excerpt' } as never, styles: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } }),
         b.text('row-processes', 'p', { $item: 'field.processes' } as never, { name: 'Processes', when: { $item: 'field.processes' } as never, styles: { textStyle: tok('text.body'), maxWidth: '28em', customCss: `text-wrap: pretty; ${QUIET}` } })
       ])

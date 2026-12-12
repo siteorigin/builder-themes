@@ -56,6 +56,28 @@ export function each(b: B, id: string, name: string, list: unknown, row: string)
 /** The collection's other entries, in the order the index lists them. */
 export const OTHERS = (limit: number, extra: Record<string, unknown> = {}) => ({ $query: { collectionId: '$current', sort: [{ field: 'publishedAt', direction: 'asc' }], limit, excludeCurrent: true, ...extra } });
 
+/**
+ * An entry that is one link, its picture, title and summary together: it answers the pointer and the keyboard as a group,
+ * and the title (`entryTitle`) shows it.
+ */
+export const ENTRY_LINK = { link: { $item: 'entryLink' }, interactionGroup: true } as const;
+
+/** The focus ring of a link that reaches the window's edge, drawn inside it, where it is not cut off. */
+export const RING_INSIDE = { 'base:focus': { outlineOffset: '-6px' } } as const;
+
+/**
+ * The title of an entry that is one link: underlined under the pointer and with keyboard focus, and underlined at rest
+ * on tablets and phones, where nothing hovers.
+ */
+export const entryTitle = (base: NonNullable<ResponsiveStyles['base']>, desktop?: ResponsiveStyles['desktop']): ResponsiveStyles => ({
+  base: { ...base, customCss: `${base.customCss ? `${base.customCss}; ` : ''}text-decoration-thickness: max(1px, 0.05em); text-underline-offset: 0.16em` },
+  ...(desktop ? { desktop } : {}),
+  tablet: { textDecorationLine: 'underline' },
+  phone: { textDecorationLine: 'underline' },
+  'base:groupHover': { textDecorationLine: 'underline' },
+  'base:groupFocus': { textDecorationLine: 'underline' }
+});
+
 /** The page's content column, centred at the theme's content width. */
 export const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...extra });
 

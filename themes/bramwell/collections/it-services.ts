@@ -8,7 +8,7 @@
 import type { CollectionLayout } from '@catalogue/content';
 import { collectionLayout, collectionLink, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
-import { closingBand, column, each, entryLayout, OTHERS, wayBack, type EntryClose } from './entry';
+import { closingBand, column, each, entryLayout, OTHERS, wayBack, ENTRY_LINK, entryTitle, RING_INSIDE, type EntryClose } from './entry';
 
 type B = ContentBuilder;
 
@@ -252,9 +252,9 @@ const CABLE = 'clamp(3.25rem, 8vw, 8rem)';
 
 /** One unit of the rack: a service, the day it is needed, and the socket the cable passes through. */
 function unit(b: B): string {
-  return b.el('unit', 'div', { name: 'Service', link: { $item: 'entryLink' } as never, styles: { base: { background: tok('color.surface'), color: tok('color.text'), textDecorationLine: 'none', customCss: `display: grid; grid-template-columns: minmax(0, 1fr) ${CABLE}; ${bolts}` }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+  return b.el('unit', 'div', { name: 'Service', ...ENTRY_LINK, styles: { base: { background: tok('color.surface'), color: tok('color.text'), textDecorationLine: 'none', customCss: `display: grid; grid-template-columns: minmax(0, 1fr) ${CABLE}; ${bolts}` }, ...RING_INSIDE } }, [
     b.el('unit-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', justify: 'center', gap: tok('space.2xs'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'center', paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') } } }, [
-      b.text('unit-title', 'h2', { $item: 'title' } as never, { name: 'Service', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '7', textStyle: tok('text.h1') } } }),
+      b.text('unit-title', 'h2', { $item: 'title' } as never, { name: 'Service', styles: entryTitle({ textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }, { columnSpan: '7', textStyle: tok('text.h1') }) }),
       b.text('unit-event', 'p', { $item: 'field.event' } as never, { name: 'The day it is needed', when: { $item: 'field.event' } as never, styles: { base: { textStyle: tok('text.lead'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '5' } } })
     ]),
     // The cable drops out of the unit above, through this one's socket, and on.

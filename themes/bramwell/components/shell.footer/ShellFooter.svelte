@@ -447,6 +447,15 @@
 	.footer__row:where(.footer__row--bare) {
 		grid-template-columns: minmax(0, 1fr);
 	}
+	/* On the narrowest phones the label gives way and the value is set a little smaller, so an email address stays whole. */
+	@media (max-width: 359.98px) {
+		.footer__row {
+			grid-template-columns: 3.25rem minmax(0, 1fr);
+		}
+		.footer__value {
+			font-size: calc(var(--so-text-small-size) * 0.87);
+		}
+	}
 	.footer__term,
 	.footer__static {
 		display: block;

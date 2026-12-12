@@ -14,7 +14,7 @@
 import type { CollectionLayout } from '@catalogue/content';
 import { eq, tok } from '@catalogue/dsl';
 import { pageLink } from '@catalogue/content-dsl';
-import { archiveLayout, column, each, entryLayout, FIELD_GROUND, inFieldInk, INTRO_GROUND, OTHERS, wayBack, type B, type EntryClose } from './entry';
+import { archiveLayout, column, each, entryLayout, FIELD_GROUND, inFieldInk, INTRO_GROUND, OTHERS, wayBack, type B, ENTRY_LINK, entryTitle, type EntryClose } from './entry';
 
 /** The links the layouts offer: the two enquiry routes on the contact page. */
 const EMPLOYERS_ROUTE = { ...pageLink('contact'), anchor: 'employers' };
@@ -87,9 +87,9 @@ function tellingThemApart(b: B): string[] {
 
 /** The other specialisms, each by the title that hides several jobs there. */
 function otherTitles(b: B): string[] {
-  const other = b.el('other', 'div', { name: 'Specialism', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.2xs'), color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+  const other = b.el('other', 'div', { name: 'Specialism', ...ENTRY_LINK, styles: { base: { layout: 'stack', gap: tok('space.2xs'), color: 'inherit', textDecorationLine: 'none' } } }, [
     b.text('other-job', 'p', { $item: 'field.jobTitle' } as never, { name: 'Job title', when: { $item: 'field.jobTitle' } as never, styles: { textStyle: tok('text.h1'), customCss: 'font-size: clamp(2rem, 3.4vw, 3rem); text-wrap: balance' } }),
-    b.text('other-title', 'h3', { $item: 'title' } as never, { name: 'Specialism', styles: { textStyle: tok('text.lead') } })
+    b.text('other-title', 'h3', { $item: 'title' } as never, { name: 'Specialism', styles: entryTitle({ textStyle: tok('text.lead') }) })
   ]);
   return [
     b.el('others', 'section', { name: 'Other specialisms', styles: { base: { background: tok('color.surface-alt'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
@@ -210,10 +210,10 @@ function theRole(b: B): string[] {
 
 /** The other open roles, each by the question it would ask. */
 function otherRoles(b: B): string[] {
-  const role = b.el('also-role', 'div', { name: 'Role', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.2xs'), color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+  const role = b.el('also-role', 'div', { name: 'Role', ...ENTRY_LINK, styles: { base: { layout: 'stack', gap: tok('space.2xs'), color: 'inherit', textDecorationLine: 'none' } } }, [
     b.text('also-question', 'p', { $item: 'field.question' } as never, { name: 'Question', when: { $item: 'field.question' } as never, styles: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } }),
     b.el('also-name', 'p', { name: 'Role and place', styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.sm'), textStyle: tok('text.lead') } } }, [
-      b.text('also-title', 'span', { $item: 'title' } as never, { name: 'Title', styles: { fontWeight: '600' } }),
+      b.text('also-title', 'span', { $item: 'title' } as never, { name: 'Title', styles: entryTitle({ fontWeight: '600' }) }),
       b.text('also-place', 'span', { $item: 'field.location' } as never, { name: 'Location', when: { $item: 'field.location' } as never })
     ])
   ]);
