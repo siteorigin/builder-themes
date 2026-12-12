@@ -48,7 +48,7 @@ const PROPERTIES = [
       facts: [['Type', 'Terraced cottage'], ['Bedrooms', '2'], ['Bathrooms', '1'], ['Floor area', '82 m²'], ['Tenure', 'Freehold']],
       gallery: ['hh-p1-1', ['hh-p1-2', 'The sitting room, beams and all'], ['hh-p1-3', 'The kitchen is small, and looks over the harbour']],
       extra: { action: 'Request a viewing' },
-      body: ['Quay Cottage is one of a short terrace of fishermen’s houses facing the harbour. The ground floor has a sitting room with a fireplace and a small kitchen. Two bedrooms and a bathroom are upstairs.', 'There is no parking at the house; there is a public car park a two-minute walk away.']
+      body: ['Quay Cottage is one of a short terrace of fishermen’s houses facing the harbour. The ground floor has a sitting room with a fireplace. The kitchen is small, and looks over the harbour. Two bedrooms and a bathroom are upstairs.', 'There is no parking at the house. The public car park is a two-minute walk away.']
     },
     0
   ),
@@ -263,37 +263,38 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
         b.place('booking.panel', { eyebrow: '', heading: 'See a home in person', lead: 'Tell us the property and the times that suit, or what you are looking for. An agent rings or writes to agree a time.', primaryLabel: 'Request a viewing', primaryLink: pageLink('book'), secondaryLabel: '', secondaryLink: NONE, details: [], phone: '', email: '', note: 'A viewing request is not an offer.' }, { variant: { layout: 'line' } })
       ]),
       kitPage({ key: 'sell', title: 'Sell with us', route: '/sell/', description: 'How {siteName} sells a home, in four steps.' }, (b) => [
-        // The seller meets the agent who will visit, beside the title as Home's street is.
-        b.place('hero.panorama', {
-          eyebrow: 'Sell with us', heading: 'Selling, in four steps', headingLevel: 'h1', lead: 'Callum visits, measures and explains the guide price. The first conversation costs nothing.',
-          image: sampleImage('hh-agent-2'), caption: 'Callum Ashdown, valuations',
-          primaryLabel: 'Ask for a valuation', primaryLink: pageLink('book'), secondaryLabel: '', secondaryLink: NONE, note: ''
-        }, { variant: { layout: 'homes' } }),
-        b.place('content.steps', {
-          eyebrow: '',
-          heading: '',
-          headingLevel: 'h2',
-          lead: '',
-          steps: [
-            { id: 's1', icon: 'phone', title: 'A conversation', description: 'We talk about your home and what you hope to do. There is no cost to ask.' },
-            { id: 's2', icon: 'ruler', title: 'A valuation', description: 'An agent visits, measures and gives you a written guide price with the reasons.' },
-            { id: 's3', icon: 'camera', title: 'Marketing', description: 'We photograph the home, draw the floorplan and agree the wording with you.' },
-            { id: 's4', icon: 'key', title: 'Viewings to completion', description: 'We show the home, pass on offers and stay with the sale until it completes.' }
-          ],
-          actionLabel: '',
-          actionLink: NONE
-        }),
-        // What the four steps produce: one home's page, its drawing and its facts.
+        // The pitch to a seller is how the office writes: two lines from a real listing, word for word, the awkward one included.
         b.place('content.media', {
-          eyebrow: 'An example', heading: 'How we present a home', headingLevel: 'h2',
-          body: ['Hillside Villa has a page of its own: the guide price, the facts a buyer asks for, photographs inside and out and a measured floorplan of both floors.'],
-          points: [{ text: 'Photographed in daylight' }, { text: 'Floorplan measured by the agent' }, { text: 'Wording agreed with the owner' }],
-          image: sampleImage('hh-p2-3'), caption: '', actionLabel: 'See Hillside Villa', actionLink: entryLink(ID.hillsideVilla), linkLabel: '', link: NONE
-        }, { variant: { tone: 'muted', layout: 'media-end' } }),
+          eyebrow: '', heading: 'The kitchen is small, and we say so', headingLevel: 'h1',
+          body: ['These lines are from our page for Quay Cottage. If you sell with us, we will write about your home as plainly, and agree every word with you before anyone reads it.'],
+          points: [
+            { text: '“The kitchen is small, and looks over the harbour.”', detail: 'Anyone who visits will see the size for themselves. This way they come for the window.' },
+            { text: '“There is no parking at the house. The public car park is a two-minute walk away.”', detail: 'It is better read at home than found out on the doorstep.' }
+          ],
+          image: sampleImage('hh-p1-3'), caption: '', actionLabel: 'Ask for a valuation', actionLink: pageLink('book'), linkLabel: 'See Quay Cottage', link: entryLink(ID.quayCottage)
+        }, { variant: { layout: 'wording' }, overrides: { container: { base: { 'var:pictureShare': 8 } } } }),
+        // The person who visits, and the sale from that visit on.
+        b.place('content.media', {
+          eyebrow: '', heading: 'Callum comes to see it first', headingLevel: 'h2',
+          body: ['Callum Ashdown values the homes we sell. The first conversation costs nothing.'],
+          points: [
+            { text: 'We talk', detail: 'Tell us about your home and what you hope to do. There is no cost to ask.' },
+            { text: 'He measures', detail: 'Callum visits, and gives you a written guide price with the reasons.' },
+            { text: 'We write it up', detail: 'We photograph the home, draw the floorplan and agree the wording with you.' },
+            { text: 'We stay until it completes', detail: 'We show the home, pass on offers and stay with the sale to the end.' }
+          ],
+          image: sampleImage('hh-agent-2'), caption: '', actionLabel: '', actionLink: NONE, linkLabel: '', link: NONE
+        }, { variant: { tone: 'inverse', layout: 'portrait' }, overrides: { container: { base: { 'var:pictureShare': 4 } } } }),
+        // What he measures: one house's plan, as a buyer sees it.
+        b.place('floorplan.sheet', {
+          eyebrow: '', heading: 'Hillside Villa, as he measured it', headingLevel: 'h2', lead: 'Buyers see the plan beside the photographs.',
+          items: [{ id: 'p1', label: 'Hillside Villa', image: sampleImage('hh-plan-p2'), caption: 'Both floors. Not to scale.', downloadLink: NONE, downloadLabel: '' }],
+          note: '', downloadLabel: ''
+        }),
         b.place(
           'faq.list',
           {
-            eyebrow: 'Common questions',
+            eyebrow: '',
             heading: 'What sellers ask',
             headingLevel: 'h2',
             lead: '',

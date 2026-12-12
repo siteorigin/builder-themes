@@ -1,0 +1,1237 @@
+{
+	"quay-one": {
+		"props": {
+			"heading": "Quay One",
+			"kind": "One-bedroom apartment",
+			"area": "54 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay One, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Plan of Quay One, one floor"
+					},
+					"caption": "The front door opens into the hall. The bedroom is across the hall from the living room, with the bathroom and a store beside it."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 60,
+					"y": 14,
+					"width": 36.5,
+					"height": 40,
+					"title": "A store by the bedroom door",
+					"text": "It is 2.4 m long and sits between the bedroom and the bathroom."
+				}
+			],
+			"status": "Under construction",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-a",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the living space and balcony"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Quay One is the smallest home in the development. Its kitchen runs along one wall of the living room."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r1",
+					"label": "Type",
+					"value": "Apartment"
+				},
+				{
+					"id": "r2",
+					"label": "Bedrooms",
+					"value": "1"
+				},
+				{
+					"id": "r3",
+					"label": "Floor area",
+					"value": "54 m²"
+				},
+				{
+					"id": "r4",
+					"label": "Outdoor space",
+					"value": "Balcony"
+				}
+			]
+		}
+	},
+	"quay-two": {
+		"props": {
+			"heading": "Quay Two",
+			"kind": "Two-bedroom apartment",
+			"area": "76 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Two doors off the main bedroom",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				}
+			],
+			"status": "Under construction",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the living and dining space"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Type",
+					"value": "Apartment"
+				},
+				{
+					"id": "r6",
+					"label": "Bedrooms",
+					"value": "2"
+				},
+				{
+					"id": "r7",
+					"label": "Floor area",
+					"value": "76 m²"
+				},
+				{
+					"id": "r8",
+					"label": "Outdoor space",
+					"value": "Balcony"
+				}
+			]
+		}
+	},
+	"terrace-three": {
+		"props": {
+			"heading": "Terrace Three",
+			"kind": "Three-bedroom townhouse",
+			"area": "104 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Terrace Three, both floors",
+					"image": {
+						"assetId": "@media:sr-plan-c",
+						"alt": "Plan of Terrace Three, both floors"
+					},
+					"caption": "The cloakroom is off the hall and the utility room opens off the kitchen. Upstairs, three bedrooms, a bathroom and a store lead off the landing."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 0.5,
+					"y": 59,
+					"width": 29.5,
+					"height": 40.5,
+					"title": "Kitchen and garden terrace",
+					"text": "From the dining area you can step straight out onto the garden terrace."
+				}
+			],
+			"status": "Under construction",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-c",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the kitchen and garden terrace"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Terrace Three has its own front door. On the ground floor, a wide opening connects the living room to the kitchen and dining area."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r9",
+					"label": "Type",
+					"value": "Townhouse"
+				},
+				{
+					"id": "r10",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "r11",
+					"label": "Floor area",
+					"value": "104 m²"
+				},
+				{
+					"id": "r12",
+					"label": "Floors",
+					"value": "2"
+				},
+				{
+					"id": "r13",
+					"label": "Outdoor space",
+					"value": "Garden terrace"
+				}
+			]
+		}
+	},
+	"roof-four": {
+		"props": {
+			"heading": "Roof Four",
+			"kind": "Three-bedroom penthouse",
+			"area": "117 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Roof Four, top floor",
+					"image": {
+						"assetId": "@media:sr-plan-d",
+						"alt": "Plan of Roof Four, top floor"
+					},
+					"caption": "A gallery leads to three bedrooms and the bathroom. The main bedroom has an en-suite. A utility room and a store open off the entrance hall."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 41,
+					"y": 62,
+					"width": 36,
+					"height": 30,
+					"title": "Living room and roof terrace",
+					"text": "The living room opens onto a terrace facing the water. It measures 7 m by 3 m."
+				}
+			],
+			"status": "Under construction",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-d",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the roof terrace"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Roof Four takes the top floor. The lift opens into its own lobby, and the entrance hall leads through to the living room and kitchen."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r14",
+					"label": "Type",
+					"value": "Penthouse"
+				},
+				{
+					"id": "r15",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "r16",
+					"label": "Floor area",
+					"value": "117 m²"
+				},
+				{
+					"id": "r17",
+					"label": "Outdoor space",
+					"value": "Roof terrace"
+				}
+			]
+		}
+	},
+	"long-name": {
+		"props": {
+			"heading": "Terrace Three, the three-bedroom townhouse with a garden terrace at Stonewater Residences",
+			"kind": "Three-bedroom townhouse",
+			"area": "104 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Terrace Three, both floors",
+					"image": {
+						"assetId": "@media:sr-plan-c",
+						"alt": "Plan of Terrace Three, both floors"
+					},
+					"caption": "The cloakroom is off the hall and the utility room opens off the kitchen. Upstairs, three bedrooms, a bathroom and a store lead off the landing."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 0.5,
+					"y": 59,
+					"width": 29.5,
+					"height": 40.5,
+					"title": "Kitchen and garden terrace",
+					"text": "From the dining area you can step straight out onto the garden terrace."
+				}
+			],
+			"status": "Under construction",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-c",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the kitchen and garden terrace"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Terrace Three has its own front door. On the ground floor, a wide opening connects the living room to the kitchen and dining area."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r9",
+					"label": "Type",
+					"value": "Townhouse"
+				},
+				{
+					"id": "r10",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "r11",
+					"label": "Floor area",
+					"value": "104 m²"
+				},
+				{
+					"id": "r12",
+					"label": "Floors",
+					"value": "2"
+				},
+				{
+					"id": "r13",
+					"label": "Outdoor space",
+					"value": "Garden terrace"
+				}
+			]
+		},
+		"overrides": {
+			"account": {
+				"base": {
+					"var:pictureShare": 6
+				}
+			}
+		}
+	},
+	"two-details": {
+		"props": {
+			"heading": "Quay Two",
+			"kind": "Two-bedroom apartment",
+			"area": "76 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d2",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				}
+			],
+			"status": "Under construction",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the living and dining space"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Type",
+					"value": "Apartment"
+				},
+				{
+					"id": "r6",
+					"label": "Bedrooms",
+					"value": "2"
+				},
+				{
+					"id": "r7",
+					"label": "Floor area",
+					"value": "76 m²"
+				},
+				{
+					"id": "r8",
+					"label": "Outdoor space",
+					"value": "Balcony"
+				}
+			]
+		}
+	},
+	"no-detail": {
+		"props": {
+			"heading": "Terrace Three",
+			"kind": "Three-bedroom townhouse",
+			"area": "104 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Terrace Three, both floors",
+					"image": {
+						"assetId": "@media:sr-plan-c",
+						"alt": "Plan of Terrace Three, both floors"
+					},
+					"caption": "The cloakroom is off the hall and the utility room opens off the kitchen. Upstairs, three bedrooms, a bathroom and a store lead off the landing."
+				}
+			],
+			"details": [],
+			"status": "Under construction",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-c",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the kitchen and garden terrace"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Terrace Three has its own front door. On the ground floor, a wide opening connects the living room to the kitchen and dining area."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r9",
+					"label": "Type",
+					"value": "Townhouse"
+				},
+				{
+					"id": "r10",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "r11",
+					"label": "Floor area",
+					"value": "104 m²"
+				},
+				{
+					"id": "r12",
+					"label": "Floors",
+					"value": "2"
+				},
+				{
+					"id": "r13",
+					"label": "Outdoor space",
+					"value": "Garden terrace"
+				}
+			]
+		}
+	},
+	"one-picture": {
+		"props": {
+			"heading": "Roof Four",
+			"kind": "Three-bedroom penthouse",
+			"area": "117 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Roof Four, top floor",
+					"image": {
+						"assetId": "@media:sr-plan-d",
+						"alt": "Plan of Roof Four, top floor"
+					},
+					"caption": "A gallery leads to three bedrooms and the bathroom. The main bedroom has an en-suite. A utility room and a store open off the entrance hall."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 41,
+					"y": 62,
+					"width": 36,
+					"height": 30,
+					"title": "Living room and roof terrace",
+					"text": "The living room opens onto a terrace facing the water. It measures 7 m by 3 m."
+				}
+			],
+			"status": "Under construction",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-d",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the roof terrace"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Roof Four takes the top floor. The lift opens into its own lobby, and the entrance hall leads through to the living room and kitchen."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r14",
+					"label": "Type",
+					"value": "Penthouse"
+				},
+				{
+					"id": "r15",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "r16",
+					"label": "Floor area",
+					"value": "117 m²"
+				},
+				{
+					"id": "r17",
+					"label": "Outdoor space",
+					"value": "Roof terrace"
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "Access",
+					"title": "Top floor",
+					"description": "The lift opens into a private lobby."
+				}
+			]
+		},
+		"overrides": {
+			"account": {
+				"base": {
+					"var:pictureShare": 9
+				}
+			}
+		}
+	},
+	"no-plan": {
+		"props": {
+			"heading": "Quay One",
+			"kind": "One-bedroom apartment",
+			"area": "54 m²",
+			"plans": [],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 60,
+					"y": 14,
+					"width": 36.5,
+					"height": 40,
+					"title": "A store by the bedroom door",
+					"text": "It is 2.4 m long and sits between the bedroom and the bathroom."
+				}
+			],
+			"status": "Under construction",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-a",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the living space and balcony"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Quay One is the smallest home in the development. Its kitchen runs along one wall of the living room."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r1",
+					"label": "Type",
+					"value": "Apartment"
+				},
+				{
+					"id": "r2",
+					"label": "Bedrooms",
+					"value": "1"
+				},
+				{
+					"id": "r3",
+					"label": "Floor area",
+					"value": "54 m²"
+				},
+				{
+					"id": "r4",
+					"label": "Outdoor space",
+					"value": "Balcony"
+				}
+			]
+		}
+	},
+	"no-pictures": {
+		"props": {
+			"heading": "Quay Two",
+			"kind": "Two-bedroom apartment",
+			"area": "76 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Two doors off the main bedroom",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				}
+			],
+			"status": "Under construction",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Type",
+					"value": "Apartment"
+				},
+				{
+					"id": "r6",
+					"label": "Bedrooms",
+					"value": "2"
+				},
+				{
+					"id": "r7",
+					"label": "Floor area",
+					"value": "76 m²"
+				},
+				{
+					"id": "r8",
+					"label": "Outdoor space",
+					"value": "Balcony"
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "كواي اثنان",
+			"kind": "شقة بغرفتي نوم",
+			"area": "٧٦ م²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "كواي اثنان، طابق واحد",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "تفتح غرفة النوم الثانية والحمام المشترك والمخزن على الممر."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "غرفة النوم الرئيسية",
+					"text": "باب يفتح على الحمام الخاص والآخر على غرفة الملابس."
+				}
+			],
+			"status": "قيد الإنشاء",
+			"price": "السعر عند الطلب",
+			"actionLabel": "استفسر عن هذه الشقة",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "الاستفسار لا يعني الحجز.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "رسم توضيحي لغرفة المعيشة ومنطقة الطعام"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "تفتح غرفة المعيشة على الشرفة. ويفصل ممر قصير غرفتي النوم عن غرفة المعيشة."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "f1",
+					"label": "غرف النوم",
+					"value": "٢"
+				},
+				{
+					"id": "f2",
+					"label": "المساحة",
+					"value": "٧٦ م²"
+				}
+			],
+			"planNote": "المخطط توضيحي وغير مرسوم بمقياس دقيق وقد يتغير.",
+			"downloadLabel": "تنزيل المخطط"
+		}
+	},
+	"picture-width-min": {
+		"props": {
+			"heading": "Quay Two",
+			"kind": "Two-bedroom apartment",
+			"area": "76 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Two doors off the main bedroom",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				}
+			],
+			"status": "Under construction",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the living and dining space"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Type",
+					"value": "Apartment"
+				},
+				{
+					"id": "r6",
+					"label": "Bedrooms",
+					"value": "2"
+				},
+				{
+					"id": "r7",
+					"label": "Floor area",
+					"value": "76 m²"
+				},
+				{
+					"id": "r8",
+					"label": "Outdoor space",
+					"value": "Balcony"
+				}
+			]
+		},
+		"overrides": {
+			"account": {
+				"base": {
+					"var:pictureShare": 6
+				}
+			}
+		}
+	},
+	"picture-width-max": {
+		"props": {
+			"heading": "Quay Two",
+			"kind": "Two-bedroom apartment",
+			"area": "76 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Two doors off the main bedroom",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				}
+			],
+			"status": "Under construction",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the living and dining space"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Type",
+					"value": "Apartment"
+				},
+				{
+					"id": "r6",
+					"label": "Bedrooms",
+					"value": "2"
+				},
+				{
+					"id": "r7",
+					"label": "Floor area",
+					"value": "76 m²"
+				},
+				{
+					"id": "r8",
+					"label": "Outdoor space",
+					"value": "Balcony"
+				}
+			]
+		},
+		"overrides": {
+			"account": {
+				"base": {
+					"var:pictureShare": 9
+				}
+			}
+		}
+	},
+	"all-handles": {
+		"props": {
+			"heading": "Quay Two",
+			"kind": "Two-bedroom apartment",
+			"area": "76 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Two doors off the main bedroom",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				}
+			],
+			"status": "Under construction",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the living and dining space"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Type",
+					"value": "Apartment"
+				},
+				{
+					"id": "r6",
+					"label": "Bedrooms",
+					"value": "2"
+				},
+				{
+					"id": "r7",
+					"label": "Floor area",
+					"value": "76 m²"
+				},
+				{
+					"id": "r8",
+					"label": "Outdoor space",
+					"value": "Balcony"
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "5rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "60rem"
+				}
+			},
+			"title": {
+				"base": {
+					"gap": "3rem"
+				}
+			},
+			"explanation": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			},
+			"planNote": {
+				"base": {
+					"maxWidth": "10rem"
+				}
+			},
+			"download": {
+				"base": {
+					"paddingBlock": "1.5rem",
+					"minHeight": "5rem"
+				}
+			},
+			"decision": {
+				"base": {
+					"gap": "4rem"
+				}
+			},
+			"action": {
+				"base": {
+					"paddingBlock": "1.5rem",
+					"paddingInline": "3rem",
+					"minHeight": "5rem"
+				}
+			},
+			"note": {
+				"base": {
+					"maxWidth": "8rem"
+				}
+			},
+			"account": {
+				"base": {
+					"rowGap": "4rem",
+					"var:pictureShare": 6
+				}
+			},
+			"gallery": {
+				"base": {
+					"gap": "3rem"
+				}
+			},
+			"picture": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "10rem"
+				}
+			},
+			"copy": {
+				"base": {
+					"gap": "3rem"
+				}
+			},
+			"body": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"description": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"facts": {
+				"base": {
+					"gap": "3rem"
+				}
+			}
+		}
+	}
+}

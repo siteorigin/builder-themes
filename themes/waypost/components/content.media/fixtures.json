@@ -700,5 +700,360 @@
 				}
 			}
 		}
+	},
+	"own-words": {
+		"variants": {
+			"layout": "wording"
+		},
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "We talk",
+					"detail": "Tell us about your stay and what you hope to do. There is no cost to ask."
+				},
+				{
+					"id": "item-2",
+					"text": "We hold a room",
+					"detail": "A room is kept for two days while you decide."
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-lounge",
+				"alt": "The lounge with a wood stove"
+			},
+			"caption": "The lounge, with the wood stove lit from October",
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		}
+	},
+	"wording-picture-min": {
+		"variants": {
+			"layout": "wording"
+		},
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "We talk",
+					"detail": "Tell us about your stay and what you hope to do. There is no cost to ask."
+				},
+				{
+					"id": "item-2",
+					"text": "We hold a room",
+					"detail": "A room is kept for two days while you decide."
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-lounge",
+				"alt": "The lounge with a wood stove"
+			},
+			"caption": "The lounge, with the wood stove lit from October",
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"wording-picture-max": {
+		"variants": {
+			"layout": "wording"
+		},
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "We talk",
+					"detail": "Tell us about your stay and what you hope to do. There is no cost to ask."
+				},
+				{
+					"id": "item-2",
+					"text": "We hold a room",
+					"detail": "A room is kept for two days while you decide."
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-lounge",
+				"alt": "The lounge with a wood stove"
+			},
+			"caption": "The lounge, with the wood stove lit from October",
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"person": {
+		"variants": {
+			"layout": "portrait",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "We talk",
+					"detail": "Tell us about your stay and what you hope to do. There is no cost to ask."
+				},
+				{
+					"id": "item-2",
+					"text": "We hold a room",
+					"detail": "A room is kept for two days while you decide."
+				},
+				{
+					"id": "item-3",
+					"text": "You confirm",
+					"detail": "We send the details and the directions in one message."
+				},
+				{
+					"id": "item-4",
+					"text": "We meet you",
+					"detail": "Someone is at the front door from three in the afternoon."
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-lounge",
+				"alt": "The lounge with a wood stove"
+			},
+			"caption": "The lounge, with the wood stove lit from October",
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		}
+	},
+	"portrait-picture-min": {
+		"variants": {
+			"layout": "portrait",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "We talk",
+					"detail": "Tell us about your stay and what you hope to do. There is no cost to ask."
+				},
+				{
+					"id": "item-2",
+					"text": "We hold a room",
+					"detail": "A room is kept for two days while you decide."
+				},
+				{
+					"id": "item-3",
+					"text": "You confirm",
+					"detail": "We send the details and the directions in one message."
+				},
+				{
+					"id": "item-4",
+					"text": "We meet you",
+					"detail": "Someone is at the front door from three in the afternoon."
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-lounge",
+				"alt": "The lounge with a wood stove"
+			},
+			"caption": "The lounge, with the wood stove lit from October",
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"portrait-picture-max": {
+		"variants": {
+			"layout": "portrait",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "We talk",
+					"detail": "Tell us about your stay and what you hope to do. There is no cost to ask."
+				},
+				{
+					"id": "item-2",
+					"text": "We hold a room",
+					"detail": "A room is kept for two days while you decide."
+				},
+				{
+					"id": "item-3",
+					"text": "You confirm",
+					"detail": "We send the details and the directions in one message."
+				},
+				{
+					"id": "item-4",
+					"text": "We meet you",
+					"detail": "Someone is at the front door from three in the afternoon."
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-lounge",
+				"alt": "The lounge with a wood stove"
+			},
+			"caption": "The lounge, with the wood stove lit from October",
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
 	}
 }

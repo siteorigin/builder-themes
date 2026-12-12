@@ -13,6 +13,8 @@
 	"listing.cards",
 	"listing.room",
 	"listing.house",
+	"listing.unit",
+	"stay.beds",
 	"features.bento",
 	"content.media",
 	"features.alternating",

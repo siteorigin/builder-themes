@@ -503,6 +503,12 @@
 				},
 				"programme": {
 					"label": "Words and a programme"
+				},
+				"wording": {
+					"label": "The owner’s wording beside the picture"
+				},
+				"portrait": {
+					"label": "A portrait beside an account"
 				}
 			}
 		}

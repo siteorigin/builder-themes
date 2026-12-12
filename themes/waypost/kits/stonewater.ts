@@ -33,8 +33,16 @@ const HOMES = [
       facts: [['Type', 'Apartment'], ['Bedrooms', '1'], ['Floor area', '54 m²'], ['Outdoor space', 'Balcony']],
       gallery: [['sr-unit-a', `${RENDER}: the living space and balcony`]],
       galleryKeepsImage: true,
-      body: ['Quay One is the smallest home in the development. The living space and kitchen share one room that opens to the balcony.'],
-      extra: { plan: { assetId: sampleRef('sr-plan-a'), alt: 'Plan of Quay One, one floor' }, plans: pictures([['sr-plan-a', 'Quay One, one floor', 'The front door opens into a hall. The open-plan living, kitchen and dining room is to one side, with the balcony off it; the bedroom, the bathroom and a store are on the other.']]) }
+      body: ['Quay One is the smallest home in the development. Its kitchen runs along one wall of the living room.'],
+      extra: {
+        plan: { assetId: sampleRef('sr-plan-a'), alt: 'Plan of Quay One, one floor' },
+        plans: pictures([['sr-plan-a', 'Quay One, one floor', 'The front door opens into the hall. The bedroom is across the hall from the living room, with the bathroom and a store beside it.']]),
+        planDetails: [{
+          id: 'd1', plan: 1, x: 60, y: 14, width: 36.5, height: 40,
+          title: 'A store by the bedroom door',
+          text: 'It is 2.4 m long and sits between the bedroom and the bathroom.'
+        }]
+      }
     },
     0
   ),
@@ -52,8 +60,16 @@ const HOMES = [
       facts: [['Type', 'Apartment'], ['Bedrooms', '2'], ['Floor area', '76 m²'], ['Outdoor space', 'Balcony']],
       gallery: [['sr-unit-b', `${RENDER}: the living and dining space`]],
       galleryKeepsImage: true,
-      body: ['The front door opens into a hall and the living, kitchen and dining room, which leads out to the balcony. A short passage leads to bedroom 1, with its en-suite and wardrobe, bedroom 2 and the bathroom.'],
-      extra: { plan: { assetId: sampleRef('sr-plan-b'), alt: 'Plan of Quay Two, one floor' }, plans: pictures([['sr-plan-b', 'Quay Two, one floor', 'The hall opens into the living, kitchen and dining room, with the balcony off it. A passage leads to bedroom 1, with its en-suite and a walk-in wardrobe, bedroom 2, the bathroom and a store.']]) }
+      body: ['The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space.'],
+      extra: {
+        plan: { assetId: sampleRef('sr-plan-b'), alt: 'Plan of Quay Two, one floor' },
+        plans: pictures([['sr-plan-b', 'Quay Two, one floor', 'The second bedroom, a store and the shared bathroom all open off the passage.']]),
+        planDetails: [{
+          id: 'd1', plan: 1, x: 59, y: 30, width: 37.5, height: 26.5,
+          title: 'Two doors off the main bedroom',
+          text: 'One leads to the en-suite shower room. The other opens into the walk-in wardrobe.'
+        }]
+      }
     },
     1
   ),
@@ -71,8 +87,16 @@ const HOMES = [
       facts: [['Type', 'Townhouse'], ['Bedrooms', '3'], ['Floor area', '104 m²'], ['Floors', '2'], ['Outdoor space', 'Garden terrace']],
       gallery: [['sr-unit-c', `${RENDER}: the kitchen and garden terrace`]],
       galleryKeepsImage: true,
-      body: ['Terrace Three has its own front door, with the kitchen and living space on the ground floor and three bedrooms above.'],
-      extra: { plan: { assetId: sampleRef('sr-plan-c'), alt: 'Plan of Terrace Three, both floors' }, plans: pictures([['sr-plan-c', 'Terrace Three, both floors', 'Ground floor: the hall leads to the living room, the kitchen and dining room with the garden terrace beyond, a cloakroom and a utility room. First floor: three bedrooms, the bathroom and a store off the landing.']]) }
+      body: ['Terrace Three has its own front door. On the ground floor, a wide opening connects the living room to the kitchen and dining area.'],
+      extra: {
+        plan: { assetId: sampleRef('sr-plan-c'), alt: 'Plan of Terrace Three, both floors' },
+        plans: pictures([['sr-plan-c', 'Terrace Three, both floors', 'The cloakroom is off the hall and the utility room opens off the kitchen. Upstairs, three bedrooms, a bathroom and a store lead off the landing.']]),
+        planDetails: [{
+          id: 'd1', plan: 1, x: 0.5, y: 59, width: 29.5, height: 40.5,
+          title: 'Kitchen and garden terrace',
+          text: 'From the dining area you can step straight out onto the garden terrace.'
+        }]
+      }
     },
     2
   ),
@@ -90,8 +114,16 @@ const HOMES = [
       facts: [['Type', 'Penthouse'], ['Bedrooms', '3'], ['Floor area', '117 m²'], ['Outdoor space', 'Roof terrace']],
       gallery: [['sr-unit-d', `${RENDER}: the roof terrace`]],
       galleryKeepsImage: true,
-      body: ['Roof Four takes the top floor, with a lift to its own lobby and a roof terrace that faces the water.'],
-      extra: { plan: { assetId: sampleRef('sr-plan-d'), alt: 'Plan of Roof Four, top floor' }, plans: pictures([['sr-plan-d', 'Roof Four, top floor', 'The entrance hall leads into the living, kitchen and dining room, which opens onto the roof terrace. A gallery serves three bedrooms (the first with an en-suite) and the bathroom; a utility room and a store are off the hall.']]) }
+      body: ['Roof Four takes the top floor. The lift opens into its own lobby, and the entrance hall leads through to the living room and kitchen.'],
+      extra: {
+        plan: { assetId: sampleRef('sr-plan-d'), alt: 'Plan of Roof Four, top floor' },
+        plans: pictures([['sr-plan-d', 'Roof Four, top floor', 'A gallery leads to three bedrooms and the bathroom. The main bedroom has an en-suite. A utility room and a store open off the entrance hall.']]),
+        planDetails: [{
+          id: 'd1', plan: 1, x: 41, y: 62, width: 36, height: 30,
+          title: 'Living room and roof terrace',
+          text: 'The living room opens onto a terrace facing the water. It measures 7 m by 3 m.'
+        }]
+      }
     },
     3
   )
@@ -326,6 +358,24 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           fields: listingFields({
             plan: { type: 'image', label: 'Plan on the card', default: { assetId: null, alt: '' }, description: 'The plan the homes list shows for this home, whole, in place of its picture.' },
             plans: pictureList('Floorplans'),
+            planDetails: {
+              type: 'list',
+              label: 'Enlarged details',
+              itemLabel: 'Detail',
+              titleField: 'title',
+              description: 'Measure from the top left of the whole drawing, including its margins. Give each distance as a percentage of the picture width or height.',
+              fields: {
+                plan: { type: 'number', label: 'Plan number, starting at 1', default: 1, min: 1, max: 24, step: 1 },
+                x: { type: 'number', label: 'From left (%)', default: 0, min: 0, max: 99, step: 0.1 },
+                y: { type: 'number', label: 'From top (%)', default: 0, min: 0, max: 99, step: 0.1 },
+                width: { type: 'number', label: 'Width (%)', default: 30, min: 1, max: 100, step: 0.1 },
+                height: { type: 'number', label: 'Height (%)', default: 30, min: 1, max: 100, step: 0.1 },
+                title: { type: 'string', label: 'Heading', default: '' },
+                text: { type: 'string', label: 'Explanation', default: '', multiline: true }
+              },
+              default: [],
+              max: 24
+            },
             ...contactFields('+44 1632 960518', 'sales@stonewater.example')
           })
         },

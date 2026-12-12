@@ -10,8 +10,7 @@
  *   tour      the landscape and the day's stops on one path, then pace, access, price, kit and the guide's account
  *   property  a walk through the house: its name and price on one line, the outside beside the facts and the request, the
  *             first room across the window, the next beside the description and features, then the floorplans
- *   unit      a ruled title, the facts, the decision line with the build status, then the plan first, the labelled
- *             renderings and the description
+ *   unit      the complete drawing and a room enlarged, then the price and enquiry, a rendering and the particulars
  *
  * The decision line (notice.status, decision emphasis) puts the status with its mark, the price with its basis and the
  * one action together after the facts; links to the previous and next entries follow the content, and the closing band
@@ -51,10 +50,6 @@ function only(b: ContentBuilder, id: string, field: string): string {
   (b.nodes[id] as unknown as { when?: unknown }).when = { $entry: field };
   return id;
 }
-
-/** The facts the entry lists, as a band; `overlap` lifts it onto the panorama above. */
-const facts = (b: ContentBuilder, layout: 'overlap' | 'ruled') =>
-  b.place('facts.band', { label: 'At a glance', items: FACTS, note: '' }, { variant: { layout } });
 
 /**
  * The line the visitor decides on: the entry's status, its price with the basis beside it, and the action with its
@@ -381,29 +376,48 @@ export const PROPERTY_LAYOUT = layout(
 export const UNIT_LAYOUT = layout(
   'unit',
   'Home in a development',
-  'Led by the plan: a ruled title, the facts, the build status and the enquiry together, the floorplan at its natural ratio, the labelled renderings, the description, then an enquiry.',
+  'The whole plan beside an enlarged detail, followed by the build status, price and enquiry. The rendering and particulars sit together below.',
   ['unit', 'apartment', 'home', 'development', 'floorplan'],
   (b) => {
-    const c: Cues = {
-      action: 'Enquire about this home',
-      note: 'An enquiry is not a reservation. Pictures are illustrative renderings.',
-      bookHeading: 'Ask the sales team',
-      bookLead: 'Tell us what you would like to know and we will reply with the current price, the plans and what is still available.',
-      next: [['You send', 'The home and what you would like to know'], ['We reply', 'With the current price and plans'], ['Then', 'A visit to the sales suite, if you would like one']]
-    };
+    const action = 'Enquire about this home';
+    const note = 'An enquiry is not a reservation.';
     return [
-      b.place('intro.page', { eyebrow: e('field.kicker'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), showBreadcrumbs: true }, { variant: { layout: 'sheet' } }),
-      facts(b, 'ruled'),
-      decision(b, c),
-      only(
-        b,
-        b.place('floorplan.sheet', { eyebrow: '', heading: 'The plan', headingLevel: 'h2', lead: '', items: PLANS, note: 'Plans are illustrative, not to scale, and may change.' }, { variant: { tone: 'muted' } }),
-        'field.plans'
-      ),
-      pictures(b, 'Illustrative renderings'),
-      about(b, 'About this home', 'muted'),
-      entryNav(b, 'muted'),
-      closing(b, c, 'default')
+      b.place('listing.unit', {
+        heading: e('title'),
+        headingLevel: 'h1',
+        showBreadcrumbs: true,
+        kind: e('field.kicker'),
+        area: e('field.fact2'),
+        plans: PLANS,
+        details: e('field.planDetails', {
+          plan: 'plan', x: 'x', y: 'y', width: 'width', height: 'height', title: 'title', text: 'text'
+        }),
+        planNote: 'Plans are illustrative, not to scale, and may change.',
+        status: e('field.status'),
+        statusKind: e('field.statusKind'),
+        price: e('field.price'),
+        priceNote: e('field.priceNote'),
+        actionLabel: action,
+        actionLink: pageLink('book'),
+        note,
+        images: PICTURES,
+        body: e('body'),
+        facts: FACTS,
+        items: PARTICULARS
+      }),
+      entryNav(b),
+      b.place('booking.panel', {
+        eyebrow: '',
+        heading: 'Ask the sales team',
+        lead: 'Tell us which home interests you. We’ll send the current price and plans, and can arrange a visit to the sales suite.',
+        primaryLabel: action,
+        primaryLink: pageLink('book'),
+        secondaryLabel: '',
+        details: [],
+        phone: e('field.phone'),
+        email: e('field.email'),
+        note
+      }, { variant: { layout: 'line' } })
     ];
   }
 );
