@@ -307,6 +307,12 @@
 				},
 				"centered": {
 					"label": "Centred"
+				},
+				"ruled": {
+					"label": "No panel, under a rule"
+				},
+				"band": {
+					"label": "Across the window"
 				}
 			}
 		}

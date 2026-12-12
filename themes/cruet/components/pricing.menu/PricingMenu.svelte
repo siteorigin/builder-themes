@@ -403,9 +403,11 @@
 		:where(.menu--layout-default) .menu__columns:where(.menu__columns--two, .menu__columns--flow) {
 			max-inline-size: none;
 		}
-		/* Under two columns the note keeps within the first. */
+		/* Under two columns the note closes both, over one hairline across the menu. */
 		:where(.menu--layout-default .menu__columns--two, .menu--layout-default .menu__columns--flow) ~ .menu__note {
-			--menu-note: min(34em, (100% - var(--so-space-2xl) - var(--so-space-lg)) / 2);
+			--menu-note: none;
+			padding-block-start: var(--so-space-sm);
+			border-block-start: 1px dotted var(--menu-rule);
 		}
 		:where(.menu--layout-default) .menu__columns--two {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -417,7 +419,9 @@
 			max-inline-size: none;
 		}
 		:where(.menu--layout-columns .menu__columns--two, .menu--layout-columns .menu__columns--flow) ~ .menu__note {
-			--menu-note: min(34em, (100% - var(--so-space-2xl)) / 2);
+			--menu-note: none;
+			padding-block-start: var(--so-space-sm);
+			border-block-start: 1px dotted var(--menu-rule);
 		}
 		:where(.menu--layout-columns) .menu__columns--two {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -669,6 +673,15 @@
 		:where(.menu--layout-set) .menu__category::after {
 			flex-basis: 1.25em;
 			min-inline-size: 1.25em;
+		}
+	}
+	/* Side by side set menus stack on a phone, so their dishes close up and the space goes between the menus. */
+	@media (max-width: 767.98px) {
+		.menu__item:where(.menu--layout-spread *) {
+			padding-block: var(--so-space-xs);
+		}
+		.menu__item:where(.menu--layout-spread *):where(:not(:first-child))::before {
+			margin-block-end: var(--so-space-sm);
 		}
 	}
 	:where(.menu--layout-set) .menu__item {

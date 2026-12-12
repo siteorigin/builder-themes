@@ -204,6 +204,15 @@
 		nav.footer__column:where(:last-of-type:nth-of-type(odd)) {
 			grid-column: 1 / -1;
 		}
+		.footer {
+			padding-block: var(--so-space-2xl) var(--so-space-xl);
+		}
+		.footer__columns {
+			row-gap: var(--so-space-lg);
+		}
+		.footer__print {
+			margin-block-start: var(--so-space-lg);
+		}
 	}
 	/* The runtime image is its own element, reached from the about column at one class of weight. */
 	:where(.footer__about) :global(.footer__logo) {
@@ -263,6 +272,14 @@
 	.footer__contact {
 		display: flex;
 		flex-direction: column;
+	}
+	@media (max-width: 767.98px) {
+		/* One list alone sets its links two to a row, so a short site map is a few lines and not a screen. */
+		:where(nav.footer__column:only-of-type) .footer__list {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+		}
 	}
 	.footer__column {
 		min-width: 0;

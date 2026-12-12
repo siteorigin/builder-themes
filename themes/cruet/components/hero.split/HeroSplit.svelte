@@ -57,6 +57,8 @@
 	/** A price in words rather than figures, or a long one, needs a line of its own on a phone. */
 	const wordedPrice = $derived(has(dishPrice) && (String(dishPrice).trim().length > 12 || !/\p{N}/u.test(String(dishPrice))));
 	const worded = $derived(headed || has(lead) || (actioned && !stripped) || has(note) || has(serviceLinks));
+	/** The picture comes before the copy: beside it at the start, above it on a phone. */
+	const pictureFirst = $derived(variant_layout === 'media-start' || variant_layout === 'serving');
 </script>
 
 {#snippet buttons()}
@@ -108,7 +110,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__container', so_o?.container]}>
-		{#if variant_layout === 'media-start'}{@render picture()}{/if}
+		{#if pictureFirst}{@render picture()}{/if}
 		{#if worded}
 			<div class={['hero__content', so_o?.content]}>
 				{@render head()}
@@ -126,7 +128,7 @@
 						{#if has(serviceLinks)}
 							<ul class={['hero__links', so_o?.links]} role="list">
 								{#each serviceLinks as item (item.id)}
-									<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="text" class="hero__link">{item.label}</SoLink></li>
+									<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance={variant_layout === 'serving' ? 'plain' : 'text'} class="hero__link">{item.label}</SoLink></li>
 								{/each}
 							</ul>
 						{/if}
@@ -134,7 +136,7 @@
 				{/if}
 			</div>
 		{/if}
-		{#if variant_layout !== 'media-start'}{@render picture()}{/if}
+		{#if !pictureFirst}{@render picture()}{/if}
 	</div>
 	{#if stripped}
 		<div class="hero__strip">
@@ -702,6 +704,121 @@
 		}
 		:where(.hero--layout-masthead.hero--picture.hero--stripped) .hero__container {
 			padding-block-end: var(--so-space-xl);
+		}
+	}
+
+	/*
+	 * The serving layout: the picture fills the start of the opening from the header down and runs on to the window's
+	 * edge; beside it the heading at the display size and, under the actions, the links as lines of a menu, each in the
+	 * menu's own type on a dotted rule, so the way into the menus is as plain to see as the request.
+	 */
+	.hero:where(.hero--layout-serving.hero--picture) {
+		padding-block-start: 0;
+		overflow-x: clip;
+	}
+	:where(.hero--layout-serving) .hero__content {
+		container-type: inline-size;
+		align-items: stretch;
+	}
+	:where(.hero--layout-serving) .hero__heading {
+		max-width: none;
+		font-family: var(--so-text-display-family);
+		font-size: min(var(--so-text-display-size), 15cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	:where(.hero--layout-serving) .hero__heading::after {
+		content: none;
+	}
+	:where(.hero--layout-serving) .hero__lead {
+		margin-block-start: var(--so-space-lg);
+	}
+	:where(.hero--layout-serving) .hero__service {
+		max-width: none;
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.hero--layout-serving) .hero__links {
+		display: grid;
+		gap: 0;
+		margin-block-start: var(--so-space-xs);
+		border-block-start: 1px solid currentColor;
+	}
+	:where(.hero--layout-serving) .hero__links > :where(li) {
+		border-block-end: 1px dotted color-mix(in srgb, currentColor 45%, transparent);
+	}
+	:where(.hero--layout-serving .hero__links) :global(.hero__link) {
+		display: flex;
+		inline-size: 100%;
+		min-block-size: 52px;
+		padding: var(--so-space-2xs) 0;
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
+		color: inherit;
+		text-decoration: none;
+	}
+	/* The arrow at the line's end, where a menu has its price. */
+	:where(.hero--layout-serving .hero__links) :global(.hero__link)::after {
+		content: '';
+		flex: none;
+		inline-size: 0.45em;
+		block-size: 0.45em;
+		margin-inline: auto var(--so-space-2xs);
+		border-block-start: 2px solid var(--hero-label);
+		border-inline-end: 2px solid var(--hero-label);
+		rotate: 45deg;
+	}
+	:where(.hero--layout-serving .hero__links) :global(:where(.hero__link:dir(rtl)))::after {
+		rotate: -45deg;
+	}
+	@media (hover: hover) {
+		:where(.hero--layout-serving .hero__links) :global(.hero__link:where(:hover)) {
+			color: var(--hero-label);
+		}
+	}
+	:where(.hero--layout-serving) .hero__figure {
+		margin: 0 calc(var(--so-container-gutter) * -1);
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		aspect-ratio: 5 / 4;
+	}
+	:where(.hero--layout-serving .hero__figure) :global(.hero__media) {
+		border-radius: 0;
+		outline: 0;
+	}
+	.hero:where(.hero--layout-serving) {
+		padding-block-end: var(--so-space-xl);
+	}
+	@media (min-width: 1024px) {
+		.hero:where(.hero--layout-serving) {
+			padding-block-end: 0;
+		}
+		:where(.hero--layout-serving.hero--picture) .hero__container {
+			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
+			min-block-size: clamp(34rem, 100svh - 5.6rem, 44rem);
+		}
+		:where(.hero--layout-serving) .hero__content {
+			padding-block: var(--so-space-2xl);
+		}
+		:where(.hero--layout-serving.hero--picture) .hero__content {
+			grid-column: var(--hero-line) / -1;
+			padding-inline: var(--so-space-xl) 0;
+		}
+		:where(.hero--layout-serving) .hero__figure {
+			position: relative;
+			grid-column: 1 / var(--hero-line);
+			aspect-ratio: auto;
+			margin: 0;
+			margin-inline-start: calc((100vw - min(100vw, var(--so-container-content) + 2 * var(--so-container-gutter))) / -2 - var(--so-container-gutter));
+		}
+		:where(.hero--layout-serving .hero__figure) :global(.hero__media) {
+			position: absolute;
+			inset: 0;
 		}
 	}
 </style>

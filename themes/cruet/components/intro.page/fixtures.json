@@ -71,5 +71,454 @@
 				}
 			]
 		}
+	},
+	"title-page": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Menus",
+			"lead": "Written out in full, and changed when the market changes."
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "default"
+		}
+	},
+	"title-page-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Slow dough, short list",
+			"lead": "A bakery that wanted to be the one on the corner.",
+			"image": {
+				"assetId": "@media:oven-loaves",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "muted"
+		}
+	},
+	"beside-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Request a table",
+			"lead": "We reply by email or phone to confirm.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:table-bread",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "default"
+		}
+	},
+	"beside-picture-start": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A short menu and a long table",
+			"lead": "A neighbourhood restaurant.",
+			"image": {
+				"assetId": "@media:table-evening",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "split-start",
+			"tone": "inverse"
+		}
+	},
+	"wide-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "The room at the back, all yours",
+			"lead": "One long table for up to twelve.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "picture",
+			"tone": "default"
+		}
+	},
+	"poster": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Menu",
+			"lead": "Ten things, each cooked to order.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "brand"
+		}
+	},
+	"poster-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Hot flat-top. Short menu.",
+			"lead": "Cooked to order.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:truck-cook",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "inverse"
+		}
+	},
+	"poster-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Slow-braised short rib with horseradish gremolata, charred leeks and the last of the autumn squash",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "page"
+		}
+	},
+	"board": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Location and hours",
+			"lead": "Holiday hours are posted a week ahead.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "board",
+			"tone": "brand"
+		}
+	},
+	"board-no-facts": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Location and hours",
+			"lead": "Holiday hours are posted a week ahead."
+		},
+		"variants": {
+			"layout": "board",
+			"tone": "page"
+		}
+	},
+	"facts-ruled-title": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Find us",
+			"lead": "Where we are and when.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			]
+		}
+	},
+	"poster-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "",
+			"heading": "القائمة",
+			"lead": "قائمة قصيرة تتغير مع السوق.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:street-dish",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "default"
+		}
+	},
+	"stepped-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "The room at the back, all yours",
+			"lead": "One long table for up to twelve.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "step",
+			"tone": "default"
+		}
+	},
+	"stepped-picture-links": {
+		"props": {
+			"eyebrow": "The menus",
+			"heading": "Menus",
+			"lead": "Written out in full, and changed when the market changes.",
+			"links": [
+				{
+					"id": "j1",
+					"label": "Dinner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#dinner"
+					}
+				},
+				{
+					"id": "j2",
+					"label": "Weekend lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#lunch"
+					}
+				},
+				{
+					"id": "j3",
+					"label": "Sunday roast for the table",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#sunday"
+					}
+				},
+				{
+					"id": "j4",
+					"label": "Drinks and the wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#drinks"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long table"
+			}
+		},
+		"variants": {
+			"layout": "step",
+			"tone": "brand"
+		}
 	}
 }

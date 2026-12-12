@@ -1,14 +1,24 @@
 <script>
 	/**
-	 * Page introduction, Cruet's printed title: an inner page's title set like the head of a printed menu (an eyebrow, the
-	 * title, then a double rule: a heavy ink line over a hairline) with the page's one-line description under the rule as
-	 * its standfirst, and with Breadcrumbs on, the trail from Home to the page above them. Under the standfirst an
-	 * optional row of links leads to the page's own parts further down (a Menus page's Dinner and Weekend lunch), set as
-	 * a menu's course links are: a dotted hairline above and below, an olive diamond before each.
+	 * Page introduction: how an inner page opens. Every layout carries the same parts (breadcrumb, eyebrow, title,
+	 * description, links to the page's own parts, up to seven facts, a picture) and arranges them another way:
+	 *
+	 * - Ruled title: the title over a masthead's double rule, the description under it, as on a printed menu.
+	 * - Title page: everything centred between two double rules, like a menu's cover; a picture runs wide beneath instead.
+	 * - Beside a picture: the title on the ground, the picture from the header to the window's edge beside it.
+	 * - Wide picture: the picture across the window, and under it one band with the title at the start and the words
+	 *   and facts at the end.
+	 * - Stepped picture: the same picture, the title's ground stepping up into its lower corner like a card tucked in.
+	 * - Poster: the title as large as its words allow, the facts in the theme's service band under it.
+	 * - Board: the title at the start, the facts ruled off one under another at the end, as a counter board lists them.
+	 *
+	 * Without a picture or facts each layout closes up around what it has. A title is set by its own width, never so
+	 * large that its longest word breaks.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
@@ -19,9 +29,13 @@
 		lead = 'A short menu that changes with the market, written out the way we write it in the kitchen. Tell us about anything you cannot eat and we will plan around it.',
 		showBreadcrumbs = false,
 		links = [],
+		facts = [],
+		image = { assetId: null, alt: '' },
 		variant_tone = 'muted',
+		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
+		so_eager = false,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -34,7 +48,14 @@
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
 	// The links to the page's parts that have both a label and somewhere to go.
 	const jumps = $derived(Array.isArray(links) ? links.filter((item) => has(item?.label) && has(item?.link)) : []);
+	const shown = $derived(Array.isArray(facts) ? facts.filter((item) => has(item?.label) || has(item?.text)) : []);
+	const pictured = $derived(has(image));
 	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || jumps.length > 0);
+	// Where the picture goes: across the window before the title, to the window's edge beside it, or within the page under it.
+	const place = $derived(!pictured ? 'none' : ['picture', 'step'].includes(variant_layout) ? 'first' : ['split', 'split-start', 'poster'].includes(variant_layout) ? 'beside' : 'under');
+	// The letters of the title's longest word, and of half the title: what the large layouts size it by.
+	const word = $derived(Math.max(1, ...String(heading ?? '').split(/\s+/).map((part) => part.length)));
+	const half = $derived(Math.max(word, Math.ceil(String(heading ?? '').trim().length / 2)));
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
 	const textLang = visitorTextLang();
@@ -43,7 +64,31 @@
 	const headingId = `so-intro:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, variant_tone === 'default' && 'intro--spacing-none', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#snippet picture()}
+	<figure class={['intro__figure', so_o?.figure]}>
+		<SoImage {image} eager={so_eager} sizes={place === 'beside' ? '(min-width: 1024px) 50vw, 100vw' : '100vw'} class={['intro__image', so_o?.media]} />
+	</figure>
+{/snippet}
+
+{#snippet details()}
+	<dl class={['intro__facts', so_o?.facts]}>
+		{#each facts as item (item.id)}
+			{#if shown.includes(item)}
+				<div class={['intro__fact', so_o?.fact]}>
+					<dt data-so-text={so_text?.('facts.label', item.id)} class="intro__fact-label">{item.label}</dt>
+					<dd class="intro__fact-text"><SoLink data-so-text={so_text?.('facts.text', item.id)} link={item.link} appearance="plain" class="intro__fact-link">{item.text}</SoLink></dd>
+				</div>
+			{/if}
+		{/each}
+	</dl>
+{/snippet}
+
+<section
+	class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, `intro--picture-${place}`, (variant_tone === 'default' || (variant_layout === 'poster' && shown.length > 0)) && 'intro--spacing-none', so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	style:--intro-word={word} style:--intro-half={half}
+>
+	{#if place === 'first'}{@render picture()}{/if}
 	<div class={['intro__inner', so_o?.container]}>
 		{#if hasContent}
 			<div class={['intro__content', so_o?.content]}>
@@ -81,7 +126,11 @@
 				{/if}
 			</div>
 		{/if}
+		{#if shown.length && variant_layout !== 'poster'}{@render details()}{/if}
+		{#if place === 'under'}{@render picture()}{/if}
 	</div>
+	{#if place === 'beside'}{@render picture()}{/if}
+	{#if shown.length && variant_layout === 'poster'}<div class="intro__strip">{@render details()}</div>{/if}
 </section>
 
 <style>
@@ -89,39 +138,54 @@
 	   begins as its home page does. The title rule is the ground's text colour, its
 	   hairline the same ink at 40% (the share the other masthead rules take), so it holds on the tan band too. */
 	:where(.intro--tone-default) {
+		--intro-ground: var(--so-color-opening, var(--so-color-background));
 		--intro-ink: var(--so-color-on-opening, var(--so-color-text));
 		--intro-quiet: var(--so-color-opening-muted, var(--so-color-muted));
 		--intro-label: var(--so-color-opening-accent, var(--so-color-brand));
 		--intro-mark: var(--so-color-opening-accent, var(--so-color-olive, var(--so-color-muted)));
 		--intro-edge: color-mix(in srgb, var(--intro-ink) 40%, transparent);
-		background-color: var(--so-color-opening, var(--so-color-background));
+		background-color: var(--intro-ground);
 		color: var(--intro-ink);
 	}
-	:where(.intro--tone-muted) {
+	/* No band: the title on the page's own ground, which the first section under it goes on. */
+	:where(.intro--tone-page) {
+		--intro-ground: var(--so-color-background);
 		--intro-ink: var(--so-color-text);
 		--intro-quiet: var(--so-color-muted);
 		--intro-label: var(--so-color-brand);
 		--intro-mark: var(--so-color-olive, var(--so-color-muted));
 		--intro-edge: color-mix(in srgb, var(--so-color-text) 40%, transparent);
-		background-color: var(--so-color-surface-alt);
+		background-color: var(--intro-ground);
+		color: var(--so-color-text);
+	}
+	:where(.intro--tone-muted) {
+		--intro-ground: var(--so-color-surface-alt);
+		--intro-ink: var(--so-color-text);
+		--intro-quiet: var(--so-color-muted);
+		--intro-label: var(--so-color-brand);
+		--intro-mark: var(--so-color-olive, var(--so-color-muted));
+		--intro-edge: color-mix(in srgb, var(--so-color-text) 40%, transparent);
+		background-color: var(--intro-ground);
 		color: var(--so-color-text);
 	}
 	:where(.intro--tone-brand) {
+		--intro-ground: var(--so-color-service, var(--so-color-brand));
 		--intro-ink: var(--so-color-on-service, var(--so-color-on-brand));
 		--intro-quiet: var(--intro-ink);
 		--intro-label: var(--intro-ink);
 		--intro-mark: var(--intro-ink);
 		--intro-edge: color-mix(in srgb, var(--intro-ink) 55%, transparent);
-		background-color: var(--so-color-service, var(--so-color-brand));
+		background-color: var(--intro-ground);
 		color: var(--intro-ink);
 	}
 	:where(.intro--tone-inverse) {
+		--intro-ground: var(--so-color-inverse);
 		--intro-ink: var(--so-color-on-inverse);
 		--intro-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 		--intro-label: var(--so-color-accent);
 		--intro-mark: var(--so-color-accent);
 		--intro-edge: color-mix(in srgb, var(--so-color-on-inverse) 40%, transparent);
-		background-color: var(--so-color-inverse);
+		background-color: var(--intro-ground);
 		color: var(--so-color-on-inverse);
 	}
 
@@ -256,7 +320,408 @@
 		background-color: var(--intro-mark);
 	}
 
+	/* The facts: a ruled row for each, its label at the start and what it says beside it, set as a menu line is. */
+	.intro__facts {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		inline-size: 100%;
+		margin: var(--so-space-lg) 0 0;
+		border-block-end: 1px dotted var(--intro-edge);
+	}
+	.intro__fact {
+		display: grid;
+		grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		align-items: baseline;
+		padding-block: var(--so-space-sm);
+		border-block-start: 1px dotted var(--intro-edge);
+	}
+	.intro__fact-label {
+		color: var(--intro-label);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.intro__fact-text {
+		margin: 0;
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-lead-size);
+		line-height: 1.25;
+		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
+		font-variant-numeric: lining-nums;
+		white-space: pre-line;
+		text-wrap: pretty;
+	}
+	/* A linked fact reaches a 44 px target into its row's own padding. */
+	:where(.intro__fact-text) :global(:where(a).intro__fact-link) {
+		padding-block: var(--so-space-sm);
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.22em;
+		text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+	}
+
+	/* The picture. Under the title it runs the page's width, inside the theme's mat where it has one. */
+	.intro__figure {
+		margin: 0;
+		overflow: clip;
+	}
+	:where(.intro__figure) :global(.intro__image) {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+		border-radius: 0;
+	}
+	:where(.intro--picture-under) .intro__figure {
+		aspect-ratio: 3 / 2;
+		margin-block-start: var(--so-space-xl);
+		padding: var(--so-space-mat, 0px);
+		border: min(1px, var(--so-space-mat, 0px)) solid var(--intro-edge);
+		border-radius: var(--so-radius-sm);
+	}
+	@media (min-width: 768px) {
+		:where(.intro--picture-under) .intro__figure {
+			aspect-ratio: 12 / 5;
+		}
+	}
+
+	/* Every layout but the ruled title sets the title at the display size, without the rule, and no larger than lets
+	   its longest word stand whole in the column it has. */
+	:where(.intro:not(.intro--layout-default)) .intro__content {
+		container-type: inline-size;
+		inline-size: 100%;
+	}
+	:where(.intro:not(.intro--layout-default)) .intro__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(var(--so-text-display-size), 100cqi / (var(--intro-word) * 0.6));
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+		text-wrap: balance;
+	}
+	:where(.intro:not(.intro--layout-default)) .intro__heading::after {
+		content: none;
+	}
+
+	:where(.intro:not(.intro--layout-default)) .intro__lead {
+		margin-block-start: var(--so-space-lg);
+	}
+
+	/* Title page: centred, between a double rule and its mirror, as a menu's cover is set. Over a wide picture the
+	   picture closes it and the rules go. */
+	:where(.intro--layout-centered) .intro__content {
+		align-items: center;
+		text-align: center;
+	}
+	:where(.intro--layout-centered) .intro__crumbs,
+	:where(.intro--layout-centered) .intro__jumps {
+		justify-content: center;
+	}
+	:where(.intro--layout-centered:not(.intro--picture-under)) .intro__inner::before,
+	:where(.intro--layout-centered:not(.intro--picture-under)) .intro__inner::after {
+		content: '';
+		display: block;
+		block-size: 6px;
+		border-block-start: 2px solid var(--intro-ink);
+		border-block-end: 1px solid var(--intro-edge);
+	}
+	:where(.intro--layout-centered:not(.intro--picture-under)) .intro__inner::after {
+		rotate: 180deg;
+	}
+	:where(.intro--layout-centered:not(.intro--picture-under)) .intro__content {
+		padding-block: clamp(var(--so-space-lg), 3.4vw, var(--so-space-2xl)) clamp(var(--so-space-md), 2.4vw, var(--so-space-xl));
+	}
+	:where(.intro--layout-centered:not(.intro--picture-under)) .intro__heading {
+		font-size: min(var(--so-text-display-size) * 1.35, 100cqi / (var(--intro-word) * 0.6));
+	}
+	/* On the same paper as the page, the next section's own rule closes the cover: none of its own, no second margin. */
+	.intro:where(.intro--layout-centered.intro--tone-default:not(.intro--picture-under)) {
+		padding-block: var(--so-space-lg) 0;
+	}
+	:where(.intro--layout-centered.intro--tone-default:not(.intro--picture-under)) .intro__inner::after {
+		display: none;
+	}
+	:where(.intro--layout-centered.intro--tone-default:not(.intro--picture-under)) .intro__content {
+		padding-block-end: 0;
+	}
+	:where(.intro--layout-centered) .intro__contents {
+		align-self: center;
+		border-block-end: 0;
+	}
+	:where(.intro--layout-centered) .intro__jumps {
+		padding-inline: var(--so-space-lg);
+	}
+	/* Between the title page's rules the facts need only the line over them. */
+	:where(.intro--layout-centered:not(.intro--picture-under)) .intro__facts {
+		margin-block-start: 0;
+		border-block-end: 0;
+	}
+	@media (min-width: 768px) {
+		:where(.intro--layout-centered, .intro--layout-default, .intro--layout-step) .intro__facts {
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+			grid-template-columns: none;
+			border-block: 1px dotted var(--intro-edge);
+		}
+		:where(.intro--layout-centered, .intro--layout-default, .intro--layout-step) .intro__fact {
+			grid-template-columns: minmax(0, 1fr);
+			align-content: start;
+			row-gap: var(--so-space-2xs);
+			padding: var(--so-space-md) var(--so-space-lg);
+			border-block-start: 0;
+			border-inline-start: 1px dotted var(--intro-edge);
+		}
+		:where(.intro--layout-default, .intro--layout-step) .intro__fact:where(:first-child) {
+			padding-inline-start: 0;
+		}
+		:where(.intro--layout-centered, .intro--layout-default, .intro--layout-step) .intro__fact:where(:first-child) {
+			border-inline-start: 0;
+		}
+		:where(.intro--layout-centered) .intro__fact {
+			text-align: center;
+		}
+		:where(.intro--layout-centered:not(.intro--picture-under)) .intro__facts {
+			border-block-end: 0;
+		}
+	}
+
+	/* Beside a picture: the picture fills the band from its top to its foot and runs on to the window's edge. */
+	:where(.intro--picture-beside, .intro--picture-first) {
+		position: relative;
+	}
+	.intro:where(.intro--picture-beside:not(.intro--layout-poster)) {
+		padding-block-end: 0;
+	}
+	:where(.intro--picture-beside) .intro__figure {
+		aspect-ratio: 3 / 2;
+		margin-block-start: var(--so-space-xl);
+	}
+	@media (min-width: 1024px) {
+		.intro:where(.intro--picture-beside:not(.intro--layout-poster)) {
+			display: grid;
+			align-items: center;
+			min-block-size: clamp(24rem, 62svh, 34rem);
+			padding-block: var(--so-space-2xl);
+		}
+		:where(.intro--picture-beside) .intro__content,
+		:where(.intro--picture-beside:not(.intro--layout-poster)) .intro__facts {
+			inline-size: calc(50% - var(--so-space-2xl));
+		}
+		:where(.intro--picture-beside) .intro__figure {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-end: 0;
+			inline-size: 50%;
+			aspect-ratio: auto;
+			margin: 0;
+		}
+		:where(.intro--layout-split-start) .intro__content,
+		:where(.intro--layout-split-start) .intro__facts {
+			margin-inline-start: auto;
+		}
+		:where(.intro--layout-split-start) .intro__figure {
+			inset-inline: 0 auto;
+		}
+	}
+
+	/* Picture first: the picture across the window, the ground under the title stepping up into its lower corner. */
+	.intro:where(.intro--picture-first) {
+		padding-block-start: 0;
+		overflow-x: clip;
+	}
+	:where(.intro--picture-first) .intro__figure {
+		block-size: clamp(14rem, 68vw, 30rem);
+	}
+	:where(.intro--picture-first) .intro__content {
+		padding-block-start: var(--so-space-xl);
+	}
+	/* From a tablet there is room for the step: the ground behind the words, carried to the window's start edge. */
+	@media (min-width: 768px) {
+		:where(.intro--picture-first.intro--layout-step) .intro__content {
+			position: relative;
+			isolation: isolate;
+			inline-size: min(80%, 48rem);
+			margin-block-start: calc(var(--so-space-3xl) * -2);
+			padding-inline-end: var(--so-space-xl);
+		}
+		:where(.intro--picture-first.intro--layout-step) .intro__content::before {
+			content: '';
+			position: absolute;
+			z-index: -1;
+			inset-block: 0;
+			inset-inline: -100vw 0;
+			background-color: var(--intro-ground);
+		}
+	}
+
+	/* One band under the wide picture: the title, then what goes with it at the end, on the title's last line. */
+	@media (min-width: 1024px) {
+		:where(.intro--picture-first.intro--layout-picture) .intro__figure {
+			block-size: clamp(20rem, 58svh, 34rem);
+		}
+		:where(.intro--picture-first.intro--layout-picture) .intro__content {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+			column-gap: var(--so-space-2xl);
+			align-items: end;
+		}
+		:where(.intro--picture-first.intro--layout-picture) .intro__content > :where(*) {
+			grid-column: 1;
+		}
+		:where(.intro--picture-first.intro--layout-picture) .intro__lead {
+			grid-column: 2;
+			margin-block: 0 var(--so-space-xs);
+		}
+		:where(.intro--picture-first.intro--layout-picture) .intro__contents {
+			grid-column: 1 / -1;
+		}
+	}
+
+	/* Poster: the title across the page, as large as two lines of it can be. */
+	.intro:where(.intro--layout-poster) {
+		padding-block: var(--so-space-xl);
+	}
+	:where(.intro--layout-poster) .intro__heading {
+		font-size: min(var(--so-text-display-size) * 2.1, 100cqi / (var(--intro-word) * 0.6), max(var(--so-text-display-size), 100cqi / (var(--intro-half) * 0.56)));
+		line-height: 0.9;
+	}
+	:where(.intro--layout-poster) .intro__lead {
+		margin-block-start: var(--so-space-lg);
+	}
+	:where(.intro--layout-poster.intro--picture-beside) .intro__figure {
+		margin-block: var(--so-space-lg) 0;
+	}
+	.intro:where(.intro--layout-poster:has(.intro__strip)) {
+		padding-block-end: 0;
+	}
+	/* The service band closes it, in the colours the theme's homepages use for theirs. */
+	.intro__strip {
+		--intro-edge: color-mix(in srgb, var(--so-color-on-service, var(--so-color-on-brand)) 55%, transparent);
+		--intro-label: var(--so-color-on-service, var(--so-color-on-brand));
+		position: relative;
+		margin-block-start: var(--so-space-xl);
+		background-color: var(--so-color-service, var(--so-color-brand));
+		color: var(--so-color-on-service, var(--so-color-on-brand));
+	}
+	/* On the band's own colour it would vanish, so there it takes the dark ground. */
+	:where(.intro--tone-brand) .intro__strip {
+		--intro-edge: color-mix(in srgb, var(--so-color-on-inverse) 40%, transparent);
+		--intro-label: var(--so-color-accent);
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	:where(.intro__strip) .intro__facts {
+		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin: 0 auto;
+		padding-inline: var(--so-container-gutter);
+		border-block-end: 0;
+	}
+	:where(.intro__strip) .intro__fact:where(:first-child) {
+		border-block-start: 0;
+	}
+	@media (min-width: 768px) {
+		:where(.intro__strip) .intro__facts {
+			grid-auto-flow: column;
+			grid-auto-columns: auto;
+			grid-template-columns: none;
+			justify-content: start;
+			padding-block: var(--so-space-md);
+		}
+		:where(.intro__strip) .intro__fact {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: var(--so-space-2xs);
+			padding: 0 clamp(var(--so-space-md), 2.4vw, var(--so-space-xl));
+			border-block-start: 0;
+			border-inline-start: 1px dotted var(--intro-edge);
+		}
+		:where(.intro__strip) .intro__fact:where(:first-child) {
+			padding-inline-start: 0;
+			border-inline-start: 0;
+		}
+	}
+	@media (min-width: 1024px) {
+		.intro:where(.intro--layout-poster.intro--picture-beside) {
+			display: grid;
+			grid-template-rows: 1fr auto;
+			align-items: center;
+			min-block-size: clamp(26rem, 68svh, 36rem);
+		}
+		/* The picture ends where the band begins. */
+		:where(.intro--layout-poster.intro--picture-beside) .intro__figure {
+			position: relative;
+			grid-area: 1 / 1;
+			align-self: stretch;
+			justify-self: end;
+			inset: auto;
+			inline-size: 44%;
+			margin-block: calc(var(--so-space-xl) * -1) calc(var(--so-space-xl) * -1);
+		}
+		:where(.intro--layout-poster.intro--picture-beside) .intro__inner {
+			grid-area: 1 / 1;
+		}
+		:where(.intro--layout-poster.intro--picture-beside) .intro__content {
+			inline-size: calc(56% - var(--so-space-2xl));
+		}
+	}
+
+	@media (max-width: 1023.98px) {
+		/* In one column the picture runs straight into the band, or ends the opening. */
+		.intro:where(.intro--layout-poster.intro--picture-beside) {
+			padding-block-end: 0;
+		}
+		:where(.intro--layout-poster.intro--picture-beside) .intro__strip {
+			margin-block-start: 0;
+		}
+	}
+
+	/* Board: the title at the start; the facts hang from an ink rule at the end. */
+	@media (min-width: 1024px) {
+		:where(.intro--layout-board) .intro__inner:where(:has(.intro__facts)) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+			column-gap: var(--so-space-3xl);
+			align-items: start;
+		}
+		:where(.intro--layout-board) .intro__figure {
+			grid-column: 1 / -1;
+		}
+		:where(.intro--layout-board) .intro__facts {
+			margin-block-start: var(--so-space-xs);
+		}
+	}
+	:where(.intro--layout-board) .intro__facts {
+		border-block-start: 2px solid var(--intro-ink);
+	}
+	@media (min-width: 768px) {
+		:where(.intro--layout-board, .intro--layout-split, .intro--layout-split-start) .intro__fact {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+		}
+	}
+	:where(.intro--layout-board) .intro__fact:where(:first-child) {
+		border-block-start: 0;
+	}
+	:where(.intro--layout-board) .intro__fact-text {
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+	}
+
+	/* With no band of its own the title leaves the space under it to the first section. */
+	.intro:where(.intro--tone-page:not(:has(.intro__strip), .intro--picture-beside)) {
+		padding-block-end: 0;
+	}
+	.intro:where(.intro--tone-page.intro--layout-poster:not(.intro--picture-beside)) {
+		padding-block-start: var(--so-space-3xl);
+	}
+
 	@media (hover: hover) {
+		:where(.intro__fact-text) :global(.intro__fact-link:where(:hover)) {
+			text-decoration-color: currentColor;
+		}
 		:where(.intro__jump-item) :global(.intro__jump:where(:hover)) {
 			text-decoration-color: currentColor;
 		}

@@ -14,6 +14,7 @@ const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id,
 export const CRUET_MEDIA: PackMediaSource[] = [
   // Restaurant
   photo('dining-room', 'Dining room', 'Wooden tables laid with linen and olive branches beside a tall window in warm afternoon light'),
+  photo('table-evening', 'Evening table', 'A table for two laid with linen, wine glasses, bread and a candle beside a dark window'),
   photo('dish-squash', 'Roasted squash', 'Roasted honeynut squash with browned butter, seeds and sage on a stoneware plate'),
   photo('dish-pasta', 'Hand-rolled pasta', 'Ribbons of hand-rolled pasta with a slow tomato and fennel sauce in a shallow bowl'),
   photo('dish-fish', 'Pan-roasted fish', 'A crisp-skinned white fish fillet on braised greens with a lemon wedge'),
@@ -32,6 +33,8 @@ export const CRUET_MEDIA: PackMediaSource[] = [
   photo('pastry-case', 'Pastry case', 'Fruit tarts, almond croissants and cookies on a wooden shelf'),
   photo('pickup-shelf', 'Pick-up shelf', 'A celebration cake in a kraft box and paper-bagged loaves on a pick-up shelf'),
   photo('crumb-counter', 'Torn bun and sourdough', 'A laminated bun torn open to its layers between thick slices of sourdough and two glazed buns, in low morning light'),
+  photo('oven-loaves', 'Loaves at the oven', 'Dark-crusted sourdough loaves and golden buns in front of a lit oven'),
+  photo('croissant-tray', 'Croissants on a tray', 'Butter croissants on a dark baking tray, one broken open to show its layers'),
   // Caterer
   photo('buffet', 'Buffet table', 'A long buffet of roasted vegetables, grain salads and flatbreads on wooden platters'),
   photo('canapes', 'Passed canapés', 'A slate tray of small tartlets and skewers being passed at an event'),
@@ -40,8 +43,11 @@ export const CRUET_MEDIA: PackMediaSource[] = [
   photo('prep-kitchen', 'Prep kitchen', 'Starters being plated on a stainless steel counter in a prep kitchen'),
   photo('dessert-table', 'Dessert table', 'A tiered stand of small cakes, tarts and macarons with fresh flowers'),
   photo('garden-platters', 'Shared platters', 'Hands passing a platter of roasted vegetables across a garden table with torn bread, salad and a plum tart'),
+  photo('evening-table', 'Garden table at dusk', 'A long table with candles and plum-coloured flowers laid under garden trees at dusk'),
+  photo('tray-service', 'Canapés on a tray', 'A server in a green apron carrying a round tray of canapés at a garden party'),
   // Food truck
   photo('truck-street', 'Truck on the street', 'A rust-red food truck with a cream awning parked beside two picnic tables at dusk'),
+  photo('truck-cook', 'At the flat-top', 'A cook turning charred flatbreads with tongs on a smoking flat-top inside a food truck'),
   photo('truck-window', 'Service window', 'A wrapped flatbread sandwich being passed through a food truck window'),
   photo('truck-grill', 'Flat-top grill', 'Charred vegetables and flatbreads cooking on a flat-top grill'),
   photo('street-dish', 'Flatbread wrap', 'A charred flatbread wrap with pickled onions, crisp potatoes and a lime wedge in a paper tray'),

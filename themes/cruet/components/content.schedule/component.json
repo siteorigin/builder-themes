@@ -464,6 +464,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand color"
 				}
 			}
 		},
@@ -477,6 +480,9 @@
 				},
 				"masthead": {
 					"label": "Page opening (the week as the masthead)"
+				},
+				"poster": {
+					"label": "Poster"
 				}
 			}
 		}

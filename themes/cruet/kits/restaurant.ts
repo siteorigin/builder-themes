@@ -1,14 +1,14 @@
 /**
- * The Juniper Table kit: an independent restaurant. Home runs a masthead across the page (what the kitchen cooks, the
- * way to reserve, the service times and a way in to the hours and the phone, the pass inset beside it), then a few
- * dishes from each menu with their prices and the way into each full menu (the menu routes and signature plates in
- * one), the story, hours and location, private dining, questions and a way to reserve; the menus are text, in categories, and a reservation is
- * a request the restaurant answers. Pages: Home `/`, Menus `/menus/`, About `/about/`, Private dining
+ * The Juniper Table kit: an independent restaurant. Home opens on what the kitchen cooks beside a matted plate, over the
+ * service strip, then a few dishes from each menu with their prices, the story, the private room, questions and the
+ * visit. Past it: the menus open as a centred title page; About beside the room at night; the private room on a wide
+ * picture its title steps into; the visit on the whole week's hours; a table request on the party size, the services
+ * and the private room. The menus are text, in categories, and a reservation is a request the restaurant answers. Pages: Home `/`, Menus `/menus/`, About `/about/`, Private dining
  * `/private-dining/`, Location and hours `/visit/`, Reservations `/reservations/`. Every address is a kit page.
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { choices, dark, faqs, field, hours, inSection, intro, muted, requestNote } from './shared';
+import { choices, dark, faqs, field, hours, inSection, intro, muted } from './shared';
 
 const PHONE = { phone: '+1 555 0142', phoneLink: { type: 'tel', target: '+15550142' } };
 const ADDRESS = '14 Juniper Lane\nHarbour Quarter';
@@ -23,12 +23,12 @@ const DINNER = [
   { category: 'Small plates', name: 'Warm olives with orange peel', price: '$6', description: 'Green and black olives, thyme and a little chilli.', tags: 'Shareable' },
   { category: 'Small plates', name: 'Whipped ricotta on grilled bread', price: '$11', description: 'Local honey, black pepper and lemon zest.', tags: 'Seasonal, Vegetarian' },
   { category: 'Small plates', name: 'Roasted honeynut squash', price: '$13', description: 'Browned butter, toasted seeds and sage.', tags: 'Seasonal, Vegetarian' },
-  { category: 'Mains', name: 'Handmade pappardelle', price: '$22', description: 'Slow-cooked fennel and tomato ragù, parmesan and torn basil.', tags: '' },
-  { category: 'Mains', name: 'Pan-roasted hake', price: '$29', description: 'Crisp skin, braised greens and lemon.', tags: '' },
-  { category: 'Mains', name: 'Slow-roasted heritage pork shoulder with fennel pollen, pickled quince and burnt-honey jus', price: '$32', description: 'Served for two to share when the kitchen has it, with the cooking juices in a jug.', tags: 'Shareable' },
-  { category: 'Mains', name: 'Catch of the day', price: 'Market price', description: 'Whatever came in this morning, grilled with lemon and capers. Ask your server for today’s price.', tags: '' },
   { category: 'Sides', name: 'Charred greens with garlic', price: '$7', description: '', tags: 'Vegetarian' },
   { category: 'Sides', name: 'Crisp potatoes with rosemary', price: '$7', description: '', tags: 'Vegetarian' },
+  { category: 'Mains', name: 'Handmade pappardelle', price: '$22', description: 'Slow-cooked fennel and tomato ragù, parmesan and torn basil.', tags: '' },
+  { category: 'Mains', name: 'Pan-roasted hake', price: '$29', description: 'Crisp skin, braised greens and lemon.', tags: '' },
+  { category: 'Mains', name: 'Slow-roasted pork shoulder', price: '$32', description: 'For two to share: fennel pollen, pickled quince and burnt-honey jus, with the cooking juices in a jug.', tags: 'Shareable' },
+  { category: 'Mains', name: 'Catch of the day', price: 'Market price', description: 'Whatever came in this morning, grilled with lemon and capers. Ask your server for today’s price.', tags: '' },
   { category: 'Sweets', name: 'Plum and almond tart', price: '$10', description: 'Softly whipped cream.', tags: 'Seasonal' },
   { category: 'Sweets', name: 'Olive oil cake', price: '$9', description: 'Candied citrus and a spoon of crème fraîche.', tags: '' },
   { category: 'Sweets', name: 'Dark chocolate pot', price: '$9', description: 'Flaky salt and olive oil.', tags: '' }
@@ -103,9 +103,9 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         // 3. The story, short: the heading in a rail, the text and the way to the rest of it beside it.
         b.place('content.media', {
           eyebrow: 'Our kitchen',
-          heading: 'A small kitchen with a short list',
+          heading: 'The pasta is rolled here each morning',
           note: '',
-          body: ['We cook what the market has and change the menu when it changes. The pasta is rolled here each morning, the pass is open so you can watch, and when something is not good that week it comes off the list.'],
+          body: ['We cook what the market has and change the menu when it changes. The pass is open so you can watch, and when something is not good that week it comes off the list.'],
           points: [],
           image: sampleImage('kitchen-pass', 'Plated dishes on the kitchen pass under a warm lamp as a cook adds herbs'),
           actionLabel: '',
@@ -113,7 +113,35 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           linkLabel: 'Read about the kitchen',
           link: pageLink('about')
         }),
-        // 4. Hours and location, which the masthead's "Hours and directions" jumps to.
+        // 4. Private dining: who it is for and how to ask first, the room beside it (after it on a phone); without the
+        //    picture, the heading in a rail and the text beside it.
+        b.place('content.media', {
+          eyebrow: 'Private dining',
+          heading: 'The room at the back, for up to twelve',
+          note: '',
+          body: ['One long table in its own room, with a door from the side street. We plan the menu with you beforehand, around anyone with an allergy, and cook it in the same kitchen.'],
+          points: [],
+          image: sampleImage('private-room', 'A long wooden table laid for ten in a small private room'),
+          actionLabel: '',
+          actionLink: { type: 'none', target: '' },
+          linkLabel: 'Ask about the private room',
+          link: pageLink('private-dining')
+        }, { variant: { layout: 'rail', tone: 'inverse' } }),
+        // 5. Questions.
+        b.place('faq.list', {
+          eyebrow: 'Before you come',
+          heading: 'Questions guests ask',
+          lead: `If yours is not here, ring us on ${PHONE.phone.replaceAll(' ', '\u00a0')} during opening hours.`,
+          items: faqs(
+            ['Do I need to reserve?', 'Walk-ins are welcome when there is a table. At weekends it is wise to ask for one ahead of time; send a request from the reservations page and we reply to confirm.'],
+            ['Can you cook for allergies and dietary needs?', 'Tell us when you ask for a table and again when you sit down. The kitchen will tell you honestly what it can and cannot do; we will not guess.'],
+            ['Is there step-free access?', 'The entrance on the side street is step-free from the pavement. Tell us if you need anything else.'],
+            ['Do you take large groups?', 'Groups of up to twelve can use the private room. For larger parties, send us the date and numbers and we will see what is possible.'],
+            ['Can children come?', 'Yes. We have two high chairs, and the kitchen will make a small plate of pasta on request.'],
+            ['Do you do takeaway?', 'Not at the moment. Please ask us in the restaurant if that changes.']
+          )
+        }),
+        // 6. Last, as a menu ends: hours and location, which the masthead's "Hours and directions" jumps to.
         b.place('visit.strip', {
           eyebrow: 'Hours and location',
           heading: 'Find us on Juniper Lane',
@@ -128,45 +156,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           ...PHONE,
           primaryLabel: 'Request a table',
           primaryLink: pageLink('reservations')
-        }, { variant: { tone: 'muted' }, anchor: 'hours' }),
-        // 5. Private dining: who it is for and how to ask first, the room beside it (after it on a phone); without the
-        //    picture, the heading in a rail and the text beside it.
-        b.place('content.media', {
-          eyebrow: 'Private dining',
-          heading: 'The room at the back, for up to twelve',
-          note: '',
-          body: ['One long table in its own room, with a door from the side street. We plan the menu with you beforehand, around anyone with an allergy, and cook it in the same kitchen.'],
-          points: [],
-          image: sampleImage('private-room', 'A long wooden table laid for ten in a small private room'),
-          actionLabel: '',
-          actionLink: { type: 'none', target: '' },
-          linkLabel: 'Ask about the private room',
-          link: pageLink('private-dining')
-        }, { variant: { layout: 'rail', tone: 'inverse' } }),
-        // 6. Questions.
-        b.place('faq.list', {
-          eyebrow: 'Before you come',
-          heading: 'Questions guests ask',
-          lead: `If yours is not here, ring us on ${PHONE.phone} during opening hours.`,
-          items: faqs(
-            ['Do I need to reserve?', 'Walk-ins are welcome when there is a table. At weekends it is wise to ask for one ahead of time; send a request from the reservations page and we reply to confirm.'],
-            ['Can you cook for allergies and dietary needs?', 'Tell us when you ask for a table and again when you sit down. The kitchen will tell you honestly what it can and cannot do; we will not guess.'],
-            ['Is there step-free access?', 'The entrance on the side street is step-free from the pavement. Tell us if you need anything else.'],
-            ['Do you take large groups?', 'Groups of up to twelve can use the private room. For larger parties, send us the date and numbers and we will see what is possible.'],
-            ['Can children come?', 'Yes. We have two high chairs, and the kitchen will make a small plate of pasta on request.'],
-            ['Do you do takeaway?', 'Not at the moment. Please ask us in the restaurant if that changes.']
-          )
-        }),
-        // 7. The way to book, on paper with the one rust action, and the phone beside it.
-        b.place('cta.banner', {
-          eyebrow: 'Dinner Tuesday to Sunday, lunch at weekends',
-          heading: 'Ask for a table',
-          lead: 'Tell us the day, the time and how many, and we reply to confirm. Or ring us during opening hours.',
-          primaryLabel: 'Request a table',
-          primaryLink: pageLink('reservations'),
-          secondaryLabel: `Call ${PHONE.phone}`,
-          secondaryLink: PHONE.phoneLink
-        })
+        }, { variant: { tone: 'muted' }, anchor: 'hours' })
       ]),
       kitPage({ key: 'menus', title: 'Menus', route: '/menus/', description: 'The dinner and weekend lunch menus at {siteName}, with prices.' }, (b) => [
         intro(b, {
@@ -175,55 +165,51 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
             { label: 'Dinner', link: { ...pageLink('menus'), anchor: 'dinner' } },
             { label: 'Weekend lunch', link: { ...pageLink('menus'), anchor: 'lunch' } }
           ]
-        }, 'brand'),
-        b.place('pricing.menu', { eyebrow: '', heading: 'Dinner', lead: 'Tuesday to Sunday from 5 pm.', items: DINNER, note: MENU_NOTE }, { anchor: 'dinner' }),
+        }, { layout: 'centered' }),
+        b.place('pricing.menu', { eyebrow: '', heading: 'Dinner', lead: 'Tuesday to Sunday from 5 pm.', showNav: false, items: DINNER, note: MENU_NOTE }, { anchor: 'dinner' }),
         b.place('pricing.menu', { eyebrow: 'Saturday and Sunday', heading: 'Weekend lunch', lead: 'From 12 noon, until 3 pm on Saturday and 8 pm on Sunday.', items: LUNCH, note: 'Please tell your server about any allergy before you order.' }, { ...muted, anchor: 'lunch' }),
         b.place('cta.banner', { eyebrow: '', heading: 'Hungry already?', lead: 'Ask for a table and we will find you one.', primaryLabel: 'Request a table', primaryLink: pageLink('reservations'), secondaryLabel: 'Find us', secondaryLink: pageLink('visit') }, dark)
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The kitchen and the room behind {siteName}.' }, (b) => [
-        intro(b, { lead: 'A neighbourhood restaurant with a short menu and a long table.' }, 'brand'),
-        b.place('content.media', {
+        intro(b, {
+          eyebrow: 'About the restaurant',
+          heading: 'A short menu and a long table',
+          lead: 'We opened to cook the kind of dinner we wanted to eat on a Tuesday: a good plate, a glass of something and no hurry.',
+          image: sampleImage('table-evening', 'A table for two laid with linen, bread and a candle beside a dark window')
+        }, { layout: 'split-start' }),
+        // The kitchen in words alone, then the room in pictures.
+        b.place('content.text', {
           eyebrow: 'The kitchen',
           heading: 'Cooking for the people down the road',
-          note: 'A short menu and a long table.',
-          body: ['We opened to cook the kind of dinner we wanted to eat on a Tuesday: a short menu, a good glass of something and no hurry.', 'The kitchen buys from nearby growers and a fishmonger we can call by first name, and rolls the pasta each morning. When something is not good that week, it comes off the menu.'],
-          points: [{ text: 'A short menu that changes with the market' }, { text: 'Pasta and bread made here' }, { text: 'Open kitchen, so you see the work' }],
-          image: sampleImage('kitchen-pass', 'Plated dishes on the kitchen pass under a warm lamp'),
-          actionLabel: '',
-          linkLabel: ''
-        }, { variant: { layout: 'media-end' } }),
+          body: ['The kitchen buys from nearby growers and a fishmonger we can call by first name, and the pasta is rolled here each morning. When something is not good that week, it comes off the menu, and whatever is good goes on.', 'The pass is open to the room, so you can see the work from most tables. There are no set sittings: come for a plate at the window, or stay for four courses.']
+        }),
         b.place('media.gallery', {
           eyebrow: 'The room',
           heading: 'A look around',
           lead: 'Tables, plates and the kitchen as it is on an ordinary evening.',
           images: [
+            { image: sampleImage('kitchen-pass', 'Plated dishes on the kitchen pass under a warm lamp'), caption: 'The pass, open to the room', action: 'image' },
             { image: sampleImage('dining-room', 'Wooden tables laid with linen beside a tall window'), caption: 'Linen-laid tables by the window', action: 'image' },
-            { image: sampleImage('table-bread', 'Torn bread, olive oil and a glass of red wine'), caption: 'Bread and oil on the table', action: 'image' },
-            { image: sampleImage('dish-tart', 'A plum and almond tart with one slice cut'), caption: 'Plum and almond tart', action: 'image' }
+            { image: sampleImage('table-bread', 'Torn bread, olive oil and a glass of red wine'), caption: 'Bread and oil on the table', action: 'image' }
           ]
         }, { variant: { tone: 'muted', layout: 'lead' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Come and see for yourself', lead: 'Ask for a table online, or ring us during opening hours.', primaryLabel: 'Request a table', primaryLink: pageLink('reservations'), secondaryLabel: `Call ${PHONE.phone}`, secondaryLink: PHONE.phoneLink })
       ]),
       kitPage({ key: 'private-dining', title: 'Private dining', route: '/private-dining/', description: 'The private room at {siteName} for seated dinners and lunches.' }, (b) => [
-        intro(b, { lead: 'A long table in the room at the back, for up to twelve seated.' }, 'brand'),
-        b.place('content.media', {
-          eyebrow: 'The room',
-          heading: 'Your own table, our kitchen',
-          note: 'The menu is agreed in writing before the day.',
-          body: ['The private room has its own door from the side street and a table for up to twelve. We write the menu with you, usually three or four courses served to the table, and plan it around anyone who has allergies or does not eat certain foods.'],
-          points: [],
-          image: sampleImage('private-room', 'A long wooden table laid for ten in a small private room'),
-          actionLabel: '',
-          linkLabel: ''
-        }, { variant: { layout: 'media-end' } }),
+        intro(b, {
+          eyebrow: '{pageTitle}',
+          heading: 'The room at the back, all yours',
+          lead: 'One long table for up to twelve, with a door of its own from the side street.',
+          image: sampleImage('private-room', 'A long wooden table laid for ten in a small private room')
+        }, { layout: 'step' }),
         // What a host needs to know before asking, beside the form.
         inSection(b, b.place('block.facts', {
           headingLevel: 'h2',
-          heading: 'The room at a glance',
+          heading: 'Your own table, our kitchen',
           items: [
             { label: 'Seats', value: 'Up to 12 at one table' },
             { label: 'Service', value: 'A set menu of three or four courses, served to the table' },
-            { label: 'Menu', value: 'Written with you and agreed in writing before the day' },
+            { label: 'Menu', value: 'Written with you, around anyone with an allergy, and agreed before the day' },
             { label: 'Notice', value: 'Two weeks is comfortable; ask if your date is sooner' },
             { label: 'Price', value: 'Quoted per guest after your enquiry; nothing is charged by this form' }
           ]
@@ -231,7 +217,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         b.place('contact.form', {
           eyebrow: 'Ask about the room',
           heading: 'Tell us about your evening',
-          lead: 'This is an enquiry. We reply within two working days to talk it through; nothing is held until we have confirmed it.',
+          lead: 'This is an enquiry. We reply within two working days to talk it through; nothing is held until we have confirmed it. Or ring +1 555 0142 during opening hours.',
           fields: [
             field('Date you have in mind', 'date', 'date', { required: true, minDate: 'today', group: 'Your table' }),
             field('Number of guests', 'guests', 'number', { required: true, minNumber: '2', maxNumber: '12' }),
@@ -248,15 +234,19 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'visit', title: 'Location and hours', route: '/visit/', description: 'Where {siteName} is, when it is open and how to get there.' }, (b) => [
-        intro(b, { lead: 'Where we are, when we are open and how to reach us.' }, 'brand'),
+        // The week itself is the opening: the title, and every day's hours ruled off beside it on the service red.
+        intro(b, {
+          lead: 'Dinner Tuesday to Sunday, lunch at weekends. Times are local, and holiday hours are posted here a week ahead.',
+          facts: WEEK.map(({ days, time }) => ({ label: days, text: time.replace(', ', ',\n'), link: { type: 'none', target: '' } }))
+        }, { tone: 'brand', layout: 'board' }),
         b.place('visit.strip', {
           eyebrow: '',
           heading: '',
           labelLevel: 'h2',
           address: ADDRESS,
           addressNote: 'Entrance on the side street. Step-free from the pavement; ask us if you need anything else.',
-          hours: WEEK,
-          hoursNote: HOURS_NOTE,
+          hours: [],
+          hoursNote: '',
           contactHeading: 'Questions or a table',
           contactText: 'Ring us during opening hours, or ask for a table online.',
           ...PHONE,
@@ -270,11 +260,22 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
       ]),
       // The header's action leads here on every page, so the page stays out of the menus (as Gather's quote page does).
       kitPage({ key: 'reservations', title: 'Reservations', route: '/reservations/', description: 'Ask for a table at {siteName}.', inMenu: false }, (b) => [
-        intro(b, { lead: requestNote }, 'brand'),
+        // The table's terms first (how many, when, and the private room for more), then the form.
+        intro(b, {
+          heading: 'Request a table',
+          lead: 'We reply by email or phone to confirm. Until then nothing is booked.',
+          image: sampleImage('table-bread', 'Torn bread, olive oil and a glass of red wine'),
+          facts: [
+            { label: 'At a table', text: 'One to six', link: { type: 'none', target: '' } },
+            { label: 'Dinner', text: 'Tuesday to Sunday, from 5 pm', link: { type: 'none', target: '' } },
+            { label: 'Lunch', text: 'Saturday and Sunday, from noon', link: { type: 'none', target: '' } },
+            { label: 'Seven to twelve', text: 'The private room', link: pageLink('private-dining') }
+          ]
+        }, { layout: 'split' }),
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Request a table',
-          lead: 'Tell us the day, the time and how many. Lunch is Saturday and Sunday only, dinner Tuesday to Sunday, and we are closed on Mondays. For parties above six, or for the private room, see private dining below.',
+          heading: 'Your evening, or your lunch',
+          lead: 'We are closed on Mondays. If the time you want is full, we will offer the nearest one we have. For tonight, ring +1 555 0142.',
           fields: [
             field('Day', 'date', 'date', { required: true, minDate: 'today', group: 'Your table' }),
             field('Time', 'time', 'select', { required: true, options: choices('12 noon (weekends)', '1 pm (weekends)', '5 pm', '6 pm', '7 pm', '8 pm (Tuesday to Saturday)', '9 pm (Tuesday to Saturday)') }),

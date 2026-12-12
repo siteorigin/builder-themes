@@ -961,10 +961,16 @@
 		border-block: 1px dotted var(--form-rule);
 		color: var(--form-quiet);
 	}
-	/* The note that the form is not connected yet is the owner's to act on: full ink, marked on the form's own mark. */
+	/* The note that the form is not connected yet is the owner's to act on: a slip in menu type inside
+	   a double rule, as clear as the questions beside it. */
 	.so-form__status--setup {
-		padding-inline-start: var(--so-space-sm);
-		border-inline-start: 2px solid var(--form-mark);
+		padding: var(--so-space-md);
+		border: 3px double var(--form-mark);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1.35;
+		text-wrap: pretty;
 		color: inherit;
 	}
 	.so-form__status:where(:empty) {

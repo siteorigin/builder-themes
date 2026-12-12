@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact printed title for the top of inner pages: an eyebrow, the title, a double rule beneath it and a standfirst under that, with an optional breadcrumb that leads back up to Home.",
+	"description": "The opening of an inner page: its title and description, with optional links, facts and a picture. Layouts: a ruled title, a centered title page, beside a picture, a wide picture, a poster and a counter board.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -96,6 +96,47 @@
 			"label": "Show breadcrumb",
 			"default": false,
 			"description": "Links back up to Home above the eyebrow (Home / Menus / Dinner), from the pages this one sits under. Nothing shows on Home."
+		},
+		"facts": {
+			"type": "list",
+			"label": "Facts",
+			"itemLabel": "Fact",
+			"description": "Up to seven practical facts (hours, address, a phone number, how much notice). Board rules them off beside the title, Poster sets them in a colored band, the other layouts set them under the description.",
+			"group": "Facts",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Open"
+				},
+				"text": {
+					"type": "string",
+					"label": "Fact",
+					"default": "Tuesday to Sunday, from 5 pm",
+					"multiline": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 7,
+			"titleField": "label"
+		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "A photograph of the food, the room or the work. The layout says where it goes: beside the title, across the page before it, or under it. Left empty, the title takes the room."
 		}
 	},
 	"copyFields": [
@@ -137,6 +178,52 @@
 					"text": {
 						"$prop": "lead"
 					}
+				},
+				{
+					"kind": "element",
+					"id": "facts",
+					"tag": "dl",
+					"when": {
+						"$prop": "facts"
+					},
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-fact",
+							"list": "facts",
+							"children": [
+								{
+									"kind": "element",
+									"id": "fact",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-fact-label",
+											"tag": "dt",
+											"text": {
+												"$item": "label"
+											},
+											"when": {
+												"$item": "label"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-fact-text",
+											"tag": "dd",
+											"text": {
+												"$item": "text"
+											},
+											"when": {
+												"$item": "text"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -191,6 +278,37 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Facts",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Facts (each)",
+			"styleControls": [
+				"paddingInline"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"radius",
+				"shadow"
+			]
 		}
 	},
 	"variantAxes": {
@@ -202,6 +320,9 @@
 				"default": {
 					"label": "Opening"
 				},
+				"page": {
+					"label": "Page background"
+				},
 				"muted": {
 					"label": "Soft background"
 				},
@@ -210,6 +331,37 @@
 				},
 				"brand": {
 					"label": "Brand color"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Ruled title"
+				},
+				"centered": {
+					"label": "Title page (centered)"
+				},
+				"split": {
+					"label": "Beside a picture"
+				},
+				"split-start": {
+					"label": "Beside a picture (picture first)"
+				},
+				"picture": {
+					"label": "Wide picture, title band under it"
+				},
+				"step": {
+					"label": "Wide picture, title stepped into it"
+				},
+				"poster": {
+					"label": "Poster"
+				},
+				"board": {
+					"label": "Board (facts beside title)"
 				}
 			}
 		}

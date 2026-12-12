@@ -21,8 +21,9 @@ chalkboards, wood, script faces, gold-on-black or filters.
 
 ## The signature: the opening and its strip
 
-Every page opens on a full ground of the look's own colour, from the header down (`color.opening` and its inks), set
-apart from the paper the rest of the page is printed on. A home page stacks a display heading against one large picture
+A home page opens on a full ground of the look's own colour, from the header down (`color.opening` and its inks), set
+apart from the paper the rest of the page is printed on. Past Home, each page opens in the way its subject asks for (see
+Kits), never all of one site on one title band. A home page stacks a display heading against one large picture
 and closes on the **service strip**, a ruled band in the look's second colour (`color.service`) that carries two or
 three facts (hours, address, phone, or guests and distance) and the page's actions. Where the picture is a dish, its
 name runs to its price on a **dotted leader**, as it does in every menu below.
@@ -88,13 +89,16 @@ owner has not supplied.
   the way to the dishes. The action is outlined and marked current on its own page, and its page stays out of the
   menus, so the header never offers the same page twice.
 - **hero**: `hero.split` sets the copy beside a picture; its `masthead` layout is a restaurant's front page, the display
-  heading stacked against a tall dish with the dish's name and price under it. `hero.screenshot` is a wide picture under
+  heading stacked against a tall dish with the dish's name and price under it, and its `serving` layout runs a tall
+  picture to the window's edge with the links as large menu lines beside the words. `hero.screenshot` is a wide picture under
   a centred masthead, or above its words with the `picture-first` layout; `hero.centered` is the name and the day's offer
   between rules. The first two take `facts`, which draw the service strip and move the actions into it. Without a
   picture a hero keeps no empty side.
 - **visit** (new, `visit.strip`): address, hours and the next action in three columns divided by dotted rules, further down
   the page, where the full week belongs; a `stop` layout makes the date and place the headline for a truck.
-- **intro**: a printed title: eyebrow, display title, double rule beneath, breadcrumb above.
+- **intro**: a page title in eight layouts: ruled (eyebrow, title, double rule), a centred title page, beside a picture
+  at either side, a wide picture over a title band or with the title stepped into it, a poster with its facts in the
+  strip, and a counter board with the facts ruled off at the end. Facts are set in menu type.
 - **features / content**: dishes and products as open columns on dotted verticals, no cards (in a pictured set, an
   entry without a picture keeps its place with a paper panel and an olive diamond); alternating rows with 4:3
   pictures on mats, which without a picture become a spread (heading and text at the start, the note, points and
@@ -113,12 +117,14 @@ owner has not supplied.
 - **content.schedule**: dated rows (day, time, place) that turn into date and place cards on a phone; hours as a list.
   Its `masthead` layout is a truck's opening: a display heading with its supporting text beside it, the masthead
   rule, then one line of the timetable per day (day, time, stop, street), with an optional tall picture beside it and
-  the note and actions in the strip; on a phone each day keeps its stop and time on one line, the street under them. Both layouts
-  follow the component's own width.
+  the note and actions in the strip; on a phone each day keeps its time on its line, the stop and street under them. Its
+  `poster` layout is the week as a street poster: giant days and hours, the street at a second level. All follow the
+  component's own width.
 - **faq**: question list on dotted hairlines in a heading rail, under one ink hairline (the double rule is for key
   heads only).
 - **contact**: a plain list of ways to reach us (address, phone, hours) and a one-column grouped form.
-- **cta**: a rust or paper panel with one action, left aligned.
+- **cta**: an invitation with one action: a panel with a keyline (Juniper Table, Morning Crumb), no panel under the
+  masthead rule (Gather Catering), or a band across the window at display size (Rolling Ember).
 - **media**: galleries on one ratio with captions beneath; carousels without autoplay; players in a widescreen mat.
 - **blog / team / testimonials / stats / logos / tabs**: quiet, ruled, never large quotes; proof areas collapse when empty.
 - **block / shop / site / layout**: the same hairlines and rectangles.
@@ -132,11 +138,11 @@ owner has not supplied.
 | `gather-catering` | Gather Catering (caterer) | event and corporate caterers | `/` Home; `/events/` (the event types collection's archive, one detail page each); `/menus/`; `/gallery/`; `/process/`; `/quote/` Request a quote |
 | `rolling-ember` | Rolling Ember (food truck) | mobile food businesses | `/` Home; `/menu/`; `/find-us/`; `/event-catering/`; `/about/`; `/contact/` |
 
-Every kit also seeds: Juniper Table, two menus (a four-category dinner menu and a weekend lunch) of 16 dishes, one with a
-very long name, one at a market price, one signature dish with no picture, 7 opening days and 6 questions; Morning Crumb,
+Every kit also seeds: Juniper Table, two menus (a four-category dinner menu and a weekend lunch) of 16 dishes, one at
+a market price, one signature dish with no picture, 7 opening days and 6 questions; Morning Crumb,
 4 menu categories of 14 items, one location, 2 seasonal notes (a collection at `/notes/` with its own pages) and 5
 questions; Gather Catering, 4 event types (a structured collection listed at `/events/`), 3 sample menus, 3 service
-formats, 3 gallery sets, 4 process steps and 6 questions; Rolling Ember, 10 menu items in 3 categories, 5 stops, 3 event
+formats, 3 gallery sets, a running order of 4 and 6 questions; Rolling Ember, 10 menu items in 3 categories, 5 stops, 3 event
 services, 5 pictures and 5 questions. Rolling Ember's home opens on its week (`content.schedule`, `masthead` layout),
 and `content.schedule` says "Schedule to be announced", with a way to ask, when it has no stops; `visit.strip`'s
 `stop` layout stays for a single next stop.
@@ -145,12 +151,19 @@ The four openings differ in composition as well as colour, so no two read as one
 
 | Kit | Look | First screen | Below it |
 | --- | --- | --- | --- |
-| Juniper Table | Terracotta Kitchen | Cream; a three-line Fraunces heading and a priced dish beside a matted plate; tomato strip | The menu as a paper sheet beside the fish, story, hours, private room |
-| Morning Crumb | Neighbourhood Bakery | Gold; centred header and heading, the facts, then bread across the whole width | Four upright products, a small menu, the story, notes, the visit |
-| Gather Catering | Garden Party | Dark green; a full-width table first, the words under it | A ruled comparison of events, a lead gallery, a set menu on green, the steps |
-| Rolling Ember | Street Corner | Chilli red; the week's timetable beside the hatch; mustard strip | The whole menu on near-black, the grill, private hire, a red call to action |
+| Juniper Table | Terracotta Kitchen | Cream; a three-line Fraunces heading and a priced dish beside a matted plate; tomato strip | The menu as a paper sheet beside the fish, story, private room, questions, the visit |
+| Morning Crumb | Neighbourhood Bakery | Gold; centred header and heading, the facts, then bread across the whole width | Four upright products, a small menu, the story, the visit, orders, notes |
+| Gather Catering | Garden Party | Dark green; a tray being served, to the window's edge, beside the words and three menus to follow | A ruled comparison of events, a lead gallery, a set menu in three columns on green, the area, questions |
+| Rolling Ember | Street Corner | Chilli red; the week's timetable beside the hatch; mustard strip | The flatbreads on near-black, private hire, the grill, a red call to action |
 
-Gather Catering's menus page sets its three sample menus side by side (`pricing.menu`, `spread`).
+Past Home, every kit carries its own composition:
+
+| Kit | How its pages open |
+| --- | --- |
+| Juniper Table | Menus, a centred title page straight into the dishes; About, beside the room at night; Private dining, a wide picture with the title stepped into it; Visit, the week's hours on tomato; Reservations, party size, services and the private room beside the table |
+| Morning Crumb | Menu, a dark board from its first line; Our story, a title page over the oven, then the two days of a loaf; Visit, beside the counter; Orders, the notice and the collection on gold |
+| Gather Catering | Menus, beside the platters, then three menus side by side and three ways to serve them; Gallery, straight into the pictures; Process, the kitchen, then a running order; Quote, a plum title page |
+| Rolling Ember | Menu and Contact, red posters with a mustard strip; Find us, the week as a mustard street poster; Event catering, the truck across the page over a red band; About, a near-black poster beside the grill |
 
 Every route is either a static kit page or a collection route, never both. No kit simulates a booking, order or
 confirmation: reservations and orders go to a real destination the owner connects; the forms are enquiries.
@@ -160,7 +173,7 @@ confirmation: reservations and orders go to a real destination the owner connect
 | Look | Opening and strip | Display face | Pictures |
 | --- | --- | --- | --- |
 | Terracotta Kitchen (default) | cream, tomato strip | Fraunces | paper mat |
-| Evening Service | warm near-black, apricot actions | EB Garamond | dark mat |
+| Evening Service | warm near-black, oxblood strip, apricot actions | EB Garamond | dark mat |
 | Neighbourhood Bakery | gold, dark green actions | Fraunces, heavy | bare |
 | Garden Party | deep garden green, plum labels on paper | EB Garamond | bare, square |
 | Street Corner | chilli red, mustard strip | Bricolage Grotesque | bare |
@@ -177,7 +190,7 @@ one-way overlap contract still win where they conflict.
 | --- | --- | --- |
 | A complete culinary identity (masthead, rules, small marks) across the site | Adopt | The masthead rule, dotted hairlines, paper mats and small olive marks are one system; nothing decorative sits inside editable menu text or prices, and removing a mat or mark leaves a composed page. |
 | An ingredient illustration or stamped label slot | Defer | Needs a new asset type and licensed art; the olive diamonds and rules carry the personality for now. |
-| Text menus as designed content (long names, wrapping prices, owner dietary labels, no image viewer) | Adopt | `pricing.menu` with anchored category links, badges as words, a market-price row and a 90-character dish name in the kit seed and fixtures. |
+| Text menus as designed content (long names, wrapping prices, owner dietary labels, no image viewer) | Adopt | `pricing.menu` with anchored category links, badges as words, a market-price row in the kit seed and a 90-character dish name in the fixtures. |
 | Experience cards with facts that change a decision, booking beside the choice | Adopt | Private dining, advance orders, event types and truck hire each carry a facts list (seats, service, notice, price basis, what we need) beside an honest enquiry; no "Reserve" where no provider flow exists. |
 | A mobile practical action bar | Experiment, in-flow chosen | The visit strip and the header action stay in flow; a fixed bar was not adopted (it would need safe-area, focus-obscured and form-visibility handling, and no provider flow exists). |
 | A culture-specific editorial voice, no invented provenance | Adopt | Kit copy is specific to the food; the assistant guidance asks for the owner's own details and forbids invented awards, histories and sourcing. |
@@ -199,10 +212,11 @@ one-way overlap contract still win where they conflict.
 - `pricing.menu`: a `showNav` property and `nav` part; layouts `default`, `columns`, `single`, `excerpt`; closing
   links `linkLabel`/`link` and `secondaryLinkLabel`/`secondaryLink` (under the head in the excerpt); an `image` shown
   in the excerpt.
-- `hero.split`: a `links` list (practical links under the service note) and a `masthead` layout.
-- `content.media`: a `rail` layout.
+- `hero.split`: a `links` list (practical links under the service note) and `masthead` and `serving` layouts.
+- `intro.page`: `facts` (label, value, link) and an `image`; eight layouts and a `page` tone.
+- `content.media`: a `rail` layout. `cta.banner`: `ruled` and `band` layouts.
 - `content.schedule`: per-stop `actionLabel` and `actionLink`; `emptyText` with its own `emptyActionLabel` and
-  `emptyActionLink`; layouts `default` and `masthead` (the week as a page's opening).
+  `emptyActionLink`; layouts `default`, `masthead` (the week as a page's opening) and `poster`, and a `brand` tone.
 - `contact.form`: a per-field `group` heading.
 - `content.media`: a `note` property. `content.steps`: no icon. `logos.strip`: no ticker.
 - `hero.screenshot`: layouts `centered` and `split`. `layout.section`: a `menu` width.
@@ -234,3 +248,5 @@ one-way overlap contract still win where they conflict.
   a look for each kit (Garden Party and Street Corner are new), Source Sans 3 for reading, four new pictures.
 - Every page and family, 2026-12-12: picture frames follow the look (`space.mat`), galleries lead with one picture,
   set menus side by side, short form fields in pairs, the truck's menu straight after its week.
+- Pages past Home, 2026-12-12: each kit's inner pages open and run in their own way, Gather Catering's home moves to the
+  act of serving, the truck's stops become a street poster, six new pictures.

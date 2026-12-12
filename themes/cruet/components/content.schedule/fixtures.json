@@ -452,5 +452,140 @@
 		"variants": {
 			"layout": "masthead"
 		}
+	},
+	"poster": {
+		"props": {
+			"eyebrow": "Flatbreads from the hatch",
+			"heading": "Where to find the truck each week",
+			"headingLevel": "h1",
+			"lead": "Our usual week. If a stop changes, we post it on the Find us page first.",
+			"items": [
+				{
+					"id": "w0",
+					"day": "Tuesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Dockside lunch",
+					"details": "",
+					"place": "Harbour Street, east gate",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "w1",
+					"day": "Wednesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Hall Square",
+					"details": "",
+					"place": "Hall Square, by the market stalls",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w2",
+					"day": "Thursday",
+					"time": "5 pm to 9 pm",
+					"title": "Pier Market, evening",
+					"details": "",
+					"place": "Pier Market, Quay Street car park",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w3",
+					"day": "Friday",
+					"time": "5 pm to 9:30 pm",
+					"title": "Brewery yard",
+					"details": "",
+					"place": "Brewery yard, Mill Lane",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w4",
+					"day": "Saturday",
+					"time": "11 am to 3 pm",
+					"title": "Saturday market",
+					"details": "Last orders at 2:30 pm.",
+					"place": "Old Market, north end",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Weather and changes",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/find-us"
+			}
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "brand"
+		}
+	},
+	"poster-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "أين تجدنا هذا الأسبوع",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"id": "a",
+					"day": "الخميس 12 يونيو",
+					"time": "11:30–14:00",
+					"title": "سوق الميناء",
+					"details": "وجبة الغداء.",
+					"place": "شارع الرصيف",
+					"actionLabel": "الاتجاهات",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "b",
+					"day": "الخميس 12 يونيو",
+					"time": "17:30–21:00",
+					"title": "ساحة المصنع",
+					"details": "",
+					"place": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "poster"
+		}
+	},
+	"poster-empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"items": [],
+			"actionLabel": ""
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "brand"
+		}
 	}
 }

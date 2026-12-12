@@ -641,6 +641,9 @@
 				},
 				"masthead": {
 					"label": "Large heading beside a full-height picture"
+				},
+				"serving": {
+					"label": "Picture to the edge, links as a menu"
 				}
 			}
 		}

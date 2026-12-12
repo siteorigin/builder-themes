@@ -212,6 +212,60 @@
 		justify-content: center;
 	}
 
+	/* Ruled: no panel. The invitation sits on the page under the masthead rule, in the page's own colours. */
+	:where(.cta--layout-ruled) {
+		--cta-edge: var(--so-color-border);
+		--cta-eyebrow: var(--so-color-brand);
+		--cta-muted: var(--so-color-muted);
+		--cta-ground: transparent;
+		--cta-text: var(--so-color-text);
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+	}
+	.cta__panel:where(.cta--layout-ruled *) {
+		padding: var(--so-space-xl) 0 0;
+		border: 0;
+		border-radius: 0;
+	}
+	.cta__panel:where(.cta--layout-ruled *)::before {
+		inset: 0 0 auto;
+		block-size: 6px;
+		border: 0;
+		border-block-start: 2px solid var(--so-color-text);
+		border-block-end: 1px solid var(--cta-edge);
+		border-radius: 0;
+	}
+
+	/* Band: the panel's ground runs across the window, the heading at a poster's size. */
+	.cta:where(.cta--layout-band) {
+		padding-block: 0;
+	}
+	.cta__inner:where(.cta--layout-band *) {
+		max-width: none;
+		padding-inline: 0;
+	}
+	.cta__panel:where(.cta--layout-band *) {
+		padding-block: var(--so-space-3xl);
+		padding-inline: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
+		border: 0;
+		border-radius: 0;
+	}
+	.cta__panel:where(.cta--layout-band *)::before {
+		content: none;
+	}
+	.cta__heading:where(.cta--layout-band *) {
+		max-width: 11em;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+	}
+
 	@media (max-width: 767.98px) {
 		:where(.cta__actions) :global(.cta__action) {
 			width: 100%;
@@ -222,20 +276,20 @@
 	}
 
 	@media (min-width: 768px) {
-		.cta__panel {
+		.cta__panel:where(.cta--layout-start *, .cta--layout-centered *) {
 			padding: var(--so-space-3xl) var(--so-space-2xl);
 		}
-		/* Start-aligned: the copy at the start edge, the action at the end, on the copy's last line. */
-		:where(.cta--layout-start) .cta__panel {
+		/* Start-aligned: the copy at the start edge, the action at the end, level with the middle of it. */
+		:where(.cta--layout-start, .cta--layout-ruled, .cta--layout-band) .cta__panel {
 			flex-flow: row wrap;
-			align-items: flex-end;
+			align-items: center;
 			justify-content: space-between;
 			gap: var(--so-space-xl);
 		}
-		:where(.cta--layout-start) .cta__copy {
+		:where(.cta--layout-start, .cta--layout-ruled, .cta--layout-band) .cta__copy {
 			flex: 1 1 24em;
 		}
-		:where(.cta--layout-start) .cta__actions {
+		:where(.cta--layout-start, .cta--layout-ruled, .cta--layout-band) .cta__actions {
 			flex: 0 1 auto;
 			min-width: 0;
 			justify-content: flex-end;

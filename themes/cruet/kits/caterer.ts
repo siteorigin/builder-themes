@@ -1,9 +1,10 @@
 /**
- * The Gather Catering kit: an event and corporate caterer. Home opens on a split masthead (who it caters for, how many
- * and how far, and the quote) over a wide picture of an event table, then qualifies the event: the kinds of event
- * compared on guests, service and notice (`services.compare`, with a link to the structured collection at `/events/`,
- * which gives each kind its own page), a sample menu set in full with the way to the other two, a gallery, the process, the
- * service area, questions and an event brief. Pages: Home `/`, Menus `/menus/`, Gallery `/gallery/`, Process
+ * The Gather Catering kit: an event and corporate caterer. Home opens on someone serving, the picture to the window's
+ * edge, with the three sample menus as lines to follow beside it, then qualifies the event: the kinds of event compared
+ * on guests, service and notice (`services.compare`, with a link to the structured collection at `/events/`, which gives
+ * each kind its own page), a gallery, one sample menu in full, the service area, questions and an event brief. Past it:
+ * the three menus side by side and the three ways to serve them in pictures; a gallery with no title band; the process
+ * beside the kitchen and as a running order; the quote as a plum title page. Pages: Home `/`, Menus `/menus/`, Gallery `/gallery/`, Process
  * `/process/`, Request a quote `/quote/` (reached from the header's action and the brief, so it stays out of the
  * menus); the event types are the collection at `/events/` (its index is the "Event types" page and each type has its
  * own page), so no kit page uses that address. */
@@ -85,11 +86,11 @@ const GARDEN_TABLE = [
 ];
 
 /** The four steps, the same on the home page and on Process. */
-const STEPS = [
-  { title: 'Tell us about the day', description: 'Send the brief: the date, the number of guests, where it is and what you have in mind. Say if anyone has allergies.' },
-  { title: 'We reply with a menu and a quote', description: 'A written quote with a menu suggestion, the service, the staff and the price, and a deposit policy you can read first.' },
-  { title: 'We plan it with you', description: 'We confirm the numbers, dietary needs and timings, and offer a tasting for larger events.' },
-  { title: 'We cook, serve and clear', description: 'The team arrives early, serves on time and leaves the room as we found it.' }
+const RUNNING_ORDER = [
+  { day: 'First', time: 'You write to us', title: 'The brief', details: 'The date, the number of guests, where it is and what you have in mind. Say if anyone has allergies.', place: '' },
+  { day: 'In two working days', time: 'We reply', title: 'A menu and a quote', details: 'A menu suggestion, the service, the staff and the price, with a deposit policy you can read first.', place: '' },
+  { day: 'Before the event', time: 'We talk', title: 'Numbers, timings, tastes', details: 'We confirm the numbers, dietary needs and timings, and offer a tasting for larger events.', place: '' },
+  { day: 'On the day', time: 'We cook and serve', title: 'Set up, service, clear-down', details: 'The team arrives early, serves on time and leaves the room as we found it.', place: '' }
 ];
 
 /** The other two samples, on the menus page beside the first. */
@@ -111,31 +112,34 @@ export const CATERER_KIT: SiteKit = siteKit(
   {
     id: 'gather-catering',
     name: 'Gather Catering',
-    description: 'For an event or corporate caterer: opens on who it caters for and a quote request, then the kinds of event compared by guests, service and notice, a sample menu, a gallery, the process, service area and questions. Includes a page for each event type, three sample set menus, service formats and a quote brief form.',
+    description: 'For an event or corporate caterer: opens on who it caters for and a quote request, then the kinds of event compared by guests, service and notice, a gallery, a sample menu, the service area and questions. Includes a page for each event type, three sample set menus side by side, service formats in pictures, the process as a running order and a quote brief form.',
     siteTypes: ['hospitality', 'business'],
     tags: ['catering', 'caterer', 'event catering', 'wedding catering', 'corporate catering', 'office lunches', 'private dinners', 'quote'],
     siteDescription: '{siteName} caters weddings, office lunches and celebrations. See the event types and sample menus, then tell us about your day.',
     variation: 'garden-party',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: catering for weddings, office lunches and celebrations.' }, (b) => [
-        // 1. The brief, then the event table: who we cater for, how many and how far, before any picture.
-        b.place('hero.screenshot', {
+        // 1. The food being carried out, from the header to the window's edge, and beside it who we cook for, the way to
+        //    ask and the three sample menus, set as lines of one.
+        b.place('hero.split', {
           eyebrow: '',
           heading: 'Catering for weddings and working lunches',
-          lead: 'Long tables, good food and no fuss on the day, cooked fresh in our Harbour Quarter kitchen.',
+          dishName: '',
+          dishPrice: '',
+          lead: 'From 8 guests to 300, cooked in our Harbour Quarter kitchen and served where you are.',
           primaryLabel: 'Request a quote',
           primaryLink: pageLink('quote'),
-          secondaryLabel: 'Compare the events',
-          secondaryLink: { ...pageLink('home'), anchor: 'events' },
-          facts: [
-            { label: 'Guests', text: '8 to 300', link: { type: 'none', target: '' } },
-            { label: 'We travel', text: 'Up to 60 miles', link: { type: 'none', target: '' } },
-            { label: 'Quotes', text: 'In two working days', link: { type: 'none', target: '' } }
+          secondaryLabel: '',
+          secondaryLink: { type: 'none', target: '' },
+          note: 'Three menus to start from',
+          links: [
+            { label: 'A summer garden table', link: pageLink('menus') },
+            { label: 'A working lunch', link: pageLink('menus') },
+            { label: 'A standing reception', link: pageLink('menus') }
           ],
-          image: sampleImage('garden-platters', 'Hands passing a platter of roasted vegetables across a garden table with bread, salad and a plum tart'),
-          frameTitle: '',
-          caption: ''
-        }, { variant: { layout: 'picture-first', frame: 'plain' }, overrides: { content: { base: { 'var:headingShare': 8 } } } }),
+          facts: [],
+          image: sampleImage('tray-service', 'A server in a green apron carrying a round tray of canapés at a garden party')
+        }, { variant: { layout: 'serving' }, overrides: { container: { base: { 'var:copyShare': 7 } } } }),
         // 2. Event types, compared: guests, service and notice in aligned columns, each name linking to its own page.
         b.place('services.compare', {
           eyebrow: 'Events we cater',
@@ -175,12 +179,10 @@ export const CATERER_KIT: SiteKit = siteKit(
           note: 'Every menu is rewritten around your season, numbers and guests.',
           linkLabel: 'Read all three sample menus',
           link: pageLink('menus')
-        }, { variant: { layout: 'set', tone: 'inverse' } }),
-        // 5. Process.
-        b.place('content.steps', { eyebrow: 'How it works', heading: 'From first message to the last plate', lead: 'Four steps, with the same person from the first call to the clear-down.', steps: STEPS, actionLabel: 'See the whole process', actionLink: pageLink('process') }),
-        // 6. Service area.
+        }, { variant: { layout: 'spread', tone: 'inverse' } }),
+        // 5. Service area.
         inSection(b, b.place('block.facts', { headingLevel: 'h2', heading: 'Where we cater', items: [{ label: 'Based in', value: 'The Foundry kitchen, Harbour Quarter' }, { label: 'We travel', value: 'Up to 60 miles from the kitchen, with a delivery fee beyond 25 miles' }, { label: 'Venues', value: 'Your venue, a hired hall, an office or a garden: we need access to power and water, or we bring our own' }] })),
-        // 7. Questions.
+        // 6. Questions.
         b.place('faq.list', {
           eyebrow: 'Good to know',
           heading: 'Questions before you ask',
@@ -194,17 +196,20 @@ export const CATERER_KIT: SiteKit = siteKit(
             ['What is the deposit and cancellation policy?', 'It is written in every quote before you agree to anything, so you can read it with the prices.']
           )
         }, muted),
-        // 8. The event brief.
-        b.place('cta.banner', { eyebrow: 'Tell us about your day', heading: 'Send the event brief', lead: 'Date, guest numbers and where. We reply with questions and a first quote within two working days.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: '' }, dark)
+        // 7. The event brief.
+        b.place('cta.banner', { eyebrow: 'Tell us about your day', heading: 'Send the event brief', lead: 'Date, guest numbers and where. We reply with questions and a first quote within two working days.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { layout: 'ruled' } })
       ]),
       kitPage({ key: 'menus', title: 'Menus', route: '/menus/', description: 'Sample menus and service formats from {siteName}.' }, (b) => [
-        intro(b, { lead: 'Three ways to put a meal together. Each one is rewritten around your date, numbers and guests.' }),
+        intro(b, {
+          lead: 'Three samples to start from. Each is rewritten around your date, numbers and guests, and priced per guest in your quote.',
+          image: sampleImage('garden-platters', 'Hands passing a platter of roasted vegetables across a garden table with bread, salad and a plum tart')
+        }, { layout: 'split' }),
         // The three samples side by side on one sheet, so an event is matched to a menu at a glance.
         b.place('pricing.menu', {
           eyebrow: '',
-          heading: 'Three sample menus',
-          lead: 'Served to the table, boxed or passed by hand. Priced per guest; your quote has the number.',
-          showNav: true,
+          heading: '',
+          lead: '',
+          showNav: false,
           items: [
             ...GARDEN_TABLE.map((dish) => ({ ...dish, category: 'A summer garden table' })),
             ...WORKING_LUNCH.map((dish) => ({ ...dish, category: 'A working lunch' })),
@@ -212,71 +217,74 @@ export const CATERER_KIT: SiteKit = siteKit(
           ],
           note: 'These are samples. Menus change with the season and with your guests, and we label every dish at the table.'
         }, { variant: { layout: 'spread', tone: 'muted' } }),
-        b.place('pricing.plans', {
-          eyebrow: 'Service formats',
-          heading: 'How it is served',
-          // Each format's large line says how the food arrives (the price slot): all three are priced per guest in the
-          // quote, so the price is said once, quietly, and the page's one way to ask is the banner under them.
-          lead: 'Three ways to run the day. The quote prices whichever you choose, per guest, and you can mix them.',
-          plans: [
-            { name: 'Drop-off', pricePrefix: '', price: 'Ready to serve', period: '', priceNote: 'Priced per guest', description: 'Food arrives ready to serve, in trays or boxes, with serving spoons and napkins.', badge: '', features: [{ type: 'check', items: [[{ text: 'Delivered at an agreed time' }], [{ text: 'Set out on your tables' }], [{ text: 'Collected the next day, or compostable' }]] }], actionLabel: '' },
-            { name: 'Buffet or family-style', pricePrefix: '', price: 'To share', period: '', priceNote: 'Priced per guest', description: 'Our team sets up, serves and clears, with chafing dishes and platters.', badge: '', features: [{ type: 'check', items: [[{ text: 'A team to set up and serve' }], [{ text: 'Platters, chafing dishes and serving ware' }], [{ text: 'Clear-down at the end' }]] }], actionLabel: '' },
-            { name: 'Plated service', pricePrefix: '', price: 'At the table', period: '', priceNote: 'Priced per guest', description: 'A seated meal in courses, served to the table with front-of-house staff.', badge: '', features: [{ type: 'check', items: [[{ text: 'Courses served to each guest' }], [{ text: 'Front-of-house staff' }], [{ text: 'Crockery, glassware and linen available' }]] }], actionLabel: '' }
+        // The formats as they look on the day, a picture to each; the price basis is said once, in the lead.
+        b.place('features.grid', {
+          eyebrow: '',
+          heading: 'Dropped off, shared or plated',
+          lead: 'Any menu can be served any of three ways, priced per guest in your quote, and you can mix them.',
+          showIcons: false,
+          items: [
+            { image: sampleImage('lunch-boxes', 'Kraft boxes of grain salad, chicken and fruit'), title: 'Drop-off', description: 'Trays or boxes, ready to serve, set out on your tables at an agreed time. We collect the next day, or everything is compostable.', linkLabel: '', link: { type: 'none', target: '' } },
+            { image: sampleImage('buffet', 'A buffet of roasted vegetables and grain salads'), title: 'Buffet or family-style', description: 'Our team sets up platters and chafing dishes, serves your guests and clears down at the end.', linkLabel: '', link: { type: 'none', target: '' } },
+            { image: sampleImage('prep-kitchen', 'Starters being plated on a stainless steel counter'), title: 'Plated service', description: 'A seated meal in courses, with front-of-house staff. Crockery, glassware and linen are available.', linkLabel: '', link: { type: 'none', target: '' } }
           ]
         }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Found a menu and a format?', lead: 'Tell us the date and the numbers, and which you liked.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: '' }, dark)
+        b.place('cta.banner', { eyebrow: '', heading: 'Found a menu and a format?', lead: 'Tell us the date and the numbers, and which you liked.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { layout: 'ruled' } })
       ]),
       kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Examples of the food {siteName} serves, at celebrations and at work.' }, (b) => [
-        intro(b, { lead: 'Examples of two kinds of table, and what each might hold.' }),
+        // No band: the page opens on the pictures themselves, one whole table first and large, the details beside it.
         b.place('media.gallery', {
-          eyebrow: 'Celebrations',
-          heading: 'Weddings and long tables',
-          lead: 'Family-style food at the table and canapés on the lawn.',
+          eyebrow: '',
+          heading: 'Long tables, lawns and lunch at the office',
+          headingLevel: 'h1',
+          lead: 'Family-style food at the table, canapés on the grass and boxes that arrive on time.',
           images: [
-            { image: sampleImage('garden-table', 'A long banquet table laid under trees'), caption: 'A garden table, family-style', action: 'image' },
-            { image: sampleImage('canapes', 'A slate tray of small tartlets and skewers'), caption: 'Passed tartlets and skewers', action: 'image' },
-            { image: sampleImage('dessert-table', 'A tiered stand of small cakes, tarts and macarons'), caption: 'Small cakes, tarts and macarons', action: 'image' }
+            { image: sampleImage('evening-table', 'A long table with candles and plum-coloured flowers laid under garden trees at dusk'), caption: 'One table under the trees, before the guests sit down', action: 'image' },
+            { image: sampleImage('garden-table', 'A long table laid under trees with bread, vegetables and wildflowers'), caption: 'Bread, vegetables and wildflowers for a garden lunch', action: 'image' },
+            { image: sampleImage('canapes', 'A slate tray of small tartlets and skewers'), caption: 'Tartlets and skewers, passed by hand', action: 'image' }
           ]
-        }, { variant: { layout: 'lead' } }),
+        }, { variant: { layout: 'lead' }, overrides: { heading: { base: { textStyle: { token: 'text.display' } } } } }),
         b.place('media.gallery', {
-          eyebrow: 'Corporate',
-          heading: 'Offices and meetings',
-          lead: 'Lunches that arrive on time and look like someone cared.',
+          eyebrow: '',
+          heading: 'From the platters to the cakes',
+          lead: 'What goes down the middle of a table, what arrives in a box and what comes last.',
           images: [
+            { image: sampleImage('garden-platters', 'Hands passing a platter of roasted vegetables across a garden table with bread, salad and a plum tart'), caption: 'Roasted vegetables, passed along the table', action: 'image' },
             { image: sampleImage('lunch-boxes', 'Kraft boxes of grain salad, chicken and fruit'), caption: 'Boxed lunches for a team day', action: 'image' },
-            { image: sampleImage('buffet', 'A buffet of roasted vegetables and grain salads'), caption: 'A buffet for a conference lunch', action: 'image' },
-            { image: sampleImage('prep-kitchen', 'Starters being plated on a stainless steel counter'), caption: 'Plated starters, finished in our kitchen', action: 'image' }
+            { image: sampleImage('dessert-table', 'A tiered stand of small cakes, tarts and macarons'), caption: 'Cakes, tarts and macarons', action: 'image' }
           ]
-        }, { variant: { tone: 'muted', layout: 'lead' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Planning an event?', lead: 'Tell us the date and the numbers.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: '' }, dark)
+        }, { variant: { tone: 'muted', layout: 'even' } }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Planning an event?', lead: 'Tell us the date and the numbers.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { layout: 'ruled' } })
       ]),
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How {siteName} takes an event from the first message to the clear-down.' }, (b) => [
-        intro(b, { lead: 'Four steps, with the same person at each one.' }),
-        b.place('content.steps', {
-          eyebrow: 'From first message to the last plate',
-          heading: 'Four steps',
-          lead: 'You hear from a real person within two working days.',
-          steps: STEPS,
+        intro(b, {
+          eyebrow: '{pageTitle}',
+          heading: 'One person, from first call to last plate',
+          lead: 'Whoever answers your first message writes the menu, and is there to see it served. We prepare in our Harbour Quarter kitchen and finish the food where you are.',
+          image: sampleImage('prep-kitchen', 'Starters being plated on a stainless steel counter')
+        }, { tone: 'page', layout: 'split-start' }),
+        // The job as a running order: when, what happens, what you get from it.
+        b.place('content.schedule', {
+          eyebrow: '',
+          heading: 'The running order',
+          lead: '',
+          items: RUNNING_ORDER,
+          emptyText: '',
           actionLabel: 'Request a quote',
           actionLink: pageLink('quote')
         }),
-        // The people behind the steps, on the dark ground, so the page has the kitchen in it.
-        b.place('content.media', {
-          eyebrow: 'On the day',
-          heading: 'Cooked by the people you planned it with',
-          note: '',
-          body: ['We prepare in our Harbour Quarter kitchen, finish the food where you are and clear the room before we leave. The person who wrote your menu is there to see it served.'],
-          points: [],
-          image: sampleImage('prep-kitchen', 'Starters being plated on a stainless steel counter'),
-          actionLabel: '',
-          actionLink: { type: 'none', target: '' },
-          linkLabel: 'See sample menus',
-          link: pageLink('menus')
-        }, dark),
         b.place('faq.list', { eyebrow: '', heading: 'Questions about the process', lead: 'Anything else, ask in the brief or email us: the same person answers.', items: faqs(['What do you need from me first?', 'The date, a guest number, the place and the kind of event. The more we know, the closer the first quote.'], ['When do I pay?', 'A deposit confirms the date, and the rest is due before the event. The details are in your quote.'], ['Can I change the numbers?', 'Yes, up to a deadline that is written in your quote.']) }, muted)
       ]),
       kitPage({ key: 'quote', title: 'Request a quote', route: '/quote/', description: 'Tell {siteName} about your event.', inMenu: false }, (b) => [
-        intro(b, { lead: 'Start with the event, then how to reach you. This is an enquiry; nothing is booked until we have agreed it with you.' }),
+        // An invitation card: the title between its rules, and the other way to ask under it, for anyone who would rather talk than fill in a form.
+        intro(b, {
+          lead: 'Start with the event, then how to reach you. This is an enquiry; nothing is booked until we have agreed it with you.',
+          facts: [
+            { label: 'Phone', text: '+1 555 0163', link: { type: 'tel', target: '+15550163' } },
+            { label: 'Email', text: 'events@example.com', link: { type: 'email', target: 'events@example.com' } },
+            { label: 'A reply', text: 'Within two working days', link: { type: 'none', target: '' } }
+          ]
+        }, { tone: 'brand', layout: 'centered' }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Your event',
@@ -295,18 +303,7 @@ export const CATERER_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send the brief'
-        }),
-        // A way to ask that does not depend on the form.
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Rather talk it through?',
-          lead: 'Call or email with the date and the numbers; we answer within two working days.',
-          items: [
-            { icon: 'phone', label: 'Phone', value: '+1 555 0163', link: { type: 'tel', target: '+15550163' } },
-            { icon: 'mail', label: 'Email', value: 'events@example.com', link: { type: 'email', target: 'events@example.com' } }
-          ],
-          actionLabel: ''
-        }, muted)
+        })
       ])
     ],
     collections: [
