@@ -14,6 +14,9 @@ name: Sopack
 # `develop` with `production` ticked, after `release-build` has built the releases and their covers in a job of its own;
 # the key reaches only its signing step, which runs no browser. Given a key the pinned Builder does not trust under that
 # ID, it fails.
+#
+# Each theme's release is built in a job of its own (the `themes` job lists them), so a release takes about as long as
+# its slowest theme, however many are published; the signing job gathers them and signs every one together.
 on:
   pull_request:
   push:
@@ -35,11 +38,40 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # The published themes' IDs, for the jobs that build each one's release apart.
+  themes:
+    name: Published themes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      ids: ${{ steps.list.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Check out the builder submodule
+        run: |
+          git submodule update --init --depth 1 --checkout -- builder
+          test "$(git -C builder rev-parse HEAD)" = "$(git rev-parse HEAD:builder)"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - id: list
+        run: echo "ids=$(npx tsx --tsconfig tsconfig.json scripts/published-themes.ts | tail -n 1)" >> "$GITHUB_OUTPUT"
+
   test-key:
-    name: Sopack (test key)
+    name: Sopack (test key, ${{ matrix.theme }})
+    needs: themes
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.production) }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: ${{ fromJSON(needs.themes.outputs.ids) }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -56,21 +88,26 @@ jobs:
       - run: npm ci
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Published themes, built twice and signed with the test key
-        run: npm run sopack -- --reproducible
+      - name: The theme, built twice and signed with the test key
+        run: npm run sopack -- --only "${{ matrix.theme }}" --reproducible
       - uses: actions/upload-artifact@v7
         with:
-          name: sopack-test-key-not-publishable
+          name: sopack-test-key-not-publishable-${{ matrix.theme }}
           path: dist/sopack/
           if-no-files-found: error
 
-  # The release build: the browser work and the theme code run here, in a job that never sees the release key, and
-  # hand the unsigned build to the signing job.
+  # The release build: the browser work and the theme code run here, one theme a job, in jobs that never see the
+  # release key, and hand the unsigned builds to the signing job.
   release-build:
-    name: Sopack (release build)
+    name: Sopack (release build, ${{ matrix.theme }})
+    needs: themes
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.production }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: ${{ fromJSON(needs.themes.outputs.ids) }}
     steps:
       - name: Only develop is signed with the release key
         run: |
@@ -93,11 +130,11 @@ jobs:
       - run: npm ci
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Published themes, built twice, unsigned
-        run: npm run sopack -- --reproducible --build-only --require-production
+      - name: The theme, built twice, unsigned
+        run: npm run sopack -- --only "${{ matrix.theme }}" --reproducible --build-only --require-production
       - uses: actions/upload-artifact@v7
         with:
-          name: sopack-unsigned
+          name: sopack-unsigned-${{ matrix.theme }}
           path: .tmp/sopack/
           include-hidden-files: true
           if-no-files-found: error
@@ -132,9 +169,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Every theme's build, each in its own folder of .tmp/sopack/; signing fails for a published theme with none.
       - uses: actions/download-artifact@v8
         with:
-          name: sopack-unsigned
+          pattern: sopack-unsigned-*
+          merge-multiple: true
           path: .tmp/sopack/
       # The only step that sees the key. It fails rather than fall back to the test key, or to scripts/sopack.ts's
       # default key ID when the environment names none.
