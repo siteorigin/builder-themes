@@ -102,6 +102,45 @@ const CASE_FIELDS = {
 
 const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
 
+const WALL_WORDS = 'grid-column: 1; grid-row: 1; align-self: start; display: grid; gap: 1rem; width: 60vw; padding-block-start: 7vw; padding-inline-start: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
+
+/** What the firm is called in for, in one look: everybody with a quote, waiting at one door. Then the same wall afterwards. */
+function theQueue(b: ContentBuilder): string[] {
+  // Full width, with a child laid over it. Both crops hold the door's end, so the lettering is placed from that end in shares of the window.
+  const wall = (id: string, picture: string, name: string, over: string) =>
+    b.el(id, 'div', { name, styles: { base: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden' } } }, [
+      b.image(`${id}-picture`, sampleImage(picture), { name: 'Picture', styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', objectPosition: '100% 50%', customCss: 'display: block; grid-column: 1; grid-row: 1' }, tablet: { aspectRatio: '12/5' }, desktop: { aspectRatio: '12/5' } } }),
+      over
+    ]);
+  return [
+    b.el('queue', 'section', { name: 'Everybody waits at one door', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse') } } }, [
+      b.el('queue-head', 'div', { name: 'Introduction', styles: { base: { paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter') } } }, [
+        b.el('queue-column', 'div', { name: 'Introduction', styles: { base: { ...COLUMN, gap: tok('space.md') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } }, [
+          b.text('queue-title', 'h1', 'Operations advice for growing businesses', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '8' } } }),
+          b.el('queue-more', 'div', { name: 'Text and action', styles: { base: { layout: 'stack', gap: tok('space.md'), align: 'start' }, desktop: { columnSpan: '4' } } }, [
+            b.text('queue-lead', 'p', 'In a growing firm, every quote ends up waiting for one person. We find out why, and change it.', { name: 'Lead', styles: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } }),
+            b.link('queue-action', pageLink('contact') as never, 'Discuss your needs', 'light', { name: 'Action', styles: { background: tok('color.on-inverse'), color: tok('color.inverse'), borderColor: tok('color.on-inverse') } })
+          ])
+        ])
+      ]),
+      wall('queue-wall', 'queue-door', 'The queue',
+        // Painted on the door, so its colour belongs to the picture and not to the look.
+        b.text('queue-owner', 'p', 'Owner', { name: 'On the door', styles: { base: { fontWeight: '600', customCss: 'grid-column: 1; grid-row: 1; justify-self: end; align-self: start; width: 30vw; margin-inline-end: 2vw; margin-block-start: 23vw; font-size: 8.4vw; line-height: 1; letter-spacing: -0.03em; text-align: center; color: #0D2B2F' }, tablet: { customCss: 'grid-column: 1; grid-row: 1; justify-self: end; align-self: start; width: 12.5vw; margin-inline-end: 0.85vw; margin-block-start: 9.5vw; font-size: 3.5vw; line-height: 1; letter-spacing: -0.03em; text-align: center; color: #0D2B2F' }, desktop: { customCss: 'grid-column: 1; grid-row: 1; justify-self: end; align-self: start; width: 12.5vw; margin-inline-end: 0.85vw; margin-block-start: 9.5vw; font-size: 3.5vw; line-height: 1; letter-spacing: -0.03em; text-align: center; color: #0D2B2F' } } }))
+    ]),
+    b.el('gone', 'section', { name: 'Afterwards', styles: { base: { background: tok('color.inverse') } } }, [
+      wall('gone-wall', 'queue-gone', 'The same wall, afterwards',
+        // On the wall where there is room. On a phone the heading stays there and the rest stands under the picture.
+        b.el('gone-words', 'div', { name: 'What changed', styles: { base: { customCss: WALL_WORDS }, phone: { customCss: 'display: contents' } } }, [
+          b.text('gone-title', 'h2', 'Now only the exceptions wait', { name: 'Heading', styles: { base: { color: '#F4F7F6', fontWeight: '600', customCss: 'font-size: clamp(3rem, 6vw, 5.5rem); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance' }, tablet: { customCss: 'font-size: 6vw; line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance' }, phone: { customCss: 'grid-column: 1; grid-row: 1; align-self: start; width: 49vw; padding-block-start: 9vw; padding-inline-start: var(--so-container-gutter); font-size: 7vw; line-height: 1; letter-spacing: -0.035em; text-wrap: balance' } } }),
+          b.el('gone-more', 'div', { name: 'Example', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start', color: '#F4F7F6' }, phone: { color: tok('color.on-inverse'), paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter'), customCss: 'grid-column: 1; grid-row: 2' } } }, [
+            b.text('gone-text', 'p', 'At a regional installer, estimators now send quotes themselves, within limits the owner set.', { name: 'What happened', styles: { textStyle: tok('text.lead'), maxWidth: '24em', customCss: 'text-wrap: pretty' } }),
+            b.link('gone-link', collectionLink('case-studies') as never, 'See the case studies', 'text', { name: 'Case studies', icon: 'arrow-right', styles: { customCss: 'color: inherit' } })
+          ])
+        ]))
+    ])
+  ];
+}
+
 /** The whole firm in one drawing: two advisers, a line straight down from each, and the client at the end of both. */
 function nobodyInBetween(b: ContentBuilder): string[] {
   const adviser = (id: string, picture: string, name: string, role: string, crop: string) =>
@@ -184,22 +223,8 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
       '{siteName} advises owners and leadership teams of small and mid-sized businesses on operations, planning and process.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} advises owners and leadership teams on how their business runs, what to change and how to make the change stick.' }, (b) => [
-        b.place(
-          'hero.split',
-          {
-            eyebrow: '',
-            heading: 'Operations advice for growing businesses',
-            lead: 'One example: at a regional installer, estimators now send quotes themselves, within limits the owner set.',
-            primaryLabel: 'Discuss your needs',
-            primaryLink: pageLink('contact'),
-            secondaryLabel: 'See the case studies',
-            secondaryLink: collectionLink('case-studies'),
-            // The kit opens on a piece of its work, drawn: every line stopped at one person, then all but one running past.
-            factsHeading: '',
-            facts: [{ label: 'Owner', value: 'Every quote waits', after: 'Now only exceptions do' }]
-          },
-          { variant: { tone: 'inverse', panel: 'holdup', layout: 'foot' } }
-        ),
+        // The kit opens on the problem it is hired for, photographed.
+        ...theQueue(b),
         connected(
           b,
           'features.grid',

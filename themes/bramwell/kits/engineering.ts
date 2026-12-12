@@ -458,22 +458,16 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
 
         return [
           b.place('hero.split', {
-            eyebrow: 'Contract machining and fabrication',
+            eyebrow: '',
             heading: 'Parts made to your drawings',
-            lead: 'We machine, fabricate, assemble and inspect parts for equipment builders, in metal and engineering plastics.',
+            lead: 'We machine, fabricate, assemble and inspect parts for equipment builders, in metal and engineering plastics. A PDF drawing and a quantity are enough for a quotation.',
             primaryLabel: 'Request a quotation',
             primaryLink: pageLink('quote'),
-            secondaryLabel: 'See our capabilities',
-            secondaryLink: collectionLink('capabilities'),
-            image: sampleImage('silver-impeller'),
+            secondaryLabel: '',
+            image: sampleImage('impeller-bore'),
             factsHeading: '',
-            // Facts the owner can edit: what the shop runs, what it runs it in, and what a quotation starts from.
-            facts: [
-              { label: 'Processes', value: 'Milling, turning, laser cutting, welding' },
-              { label: 'Materials', value: 'Aluminum, steels, engineering plastics' },
-              { label: 'We quote from', value: 'A PDF drawing and the quantity' }
-            ]
-          }, { variant: { panel: 'ledger', layout: 'cover' }, overrides: { media: { base: { objectPosition: '100% 50%' } } } }),
+            facts: []
+          }, { variant: { panel: 'ledger', layout: 'cover' }, overrides: { figure: { phone: { aspectRatio: '1/1' } }, media: { base: { objectPosition: '100% 50%' } } } }),
           // The job on its way through the building, each stage with its picture: no other kit shows its process this way.
           b.place('content.steps-media', {
             eyebrow: 'How a job moves',

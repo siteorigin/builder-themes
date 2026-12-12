@@ -229,7 +229,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} provides bookkeeping, payroll, year-end accounts and tax returns for independent and owner-managed businesses.' }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Accounting and bookkeeping',
+          eyebrow: '',
           heading: 'Accounting for independent businesses',
           lead: 'We keep the books, run the payroll, file what is due and explain what the numbers mean. Freelancers are welcome too.',
           primaryLabel: 'Request a consultation',

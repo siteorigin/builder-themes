@@ -92,7 +92,7 @@ function theQueue(b: ContentBuilder): string[] {
   ];
 }
 
-/** Three things a working day waits on, each as large as the page: a clause with two people in it, a name on a waiting-room screen, a dispatch label. */
+/** Three things a working day waits on, each as large as the page: two people writing one clause, a name on a waiting-room screen, a dispatch label. */
 function whatCannotStop(b: ContentBuilder): string[] {
   const words = (id: string, title: string, text: string[], more: Record<string, unknown> = {}) =>
     b.el(`${id}-words`, 'div', { name: title, styles: { base: { layout: 'stack', gap: tok('space.sm'), maxWidth: '40rem' }, ...more } }, [
@@ -101,8 +101,14 @@ function whatCannotStop(b: ContentBuilder): string[] {
     ]);
   const band = (id: string, name: string, styles: Record<string, unknown>, children: string[]) =>
     b.el(id, 'section', { name, styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), ...styles }, desktop: { paddingBlock: tok('space.3xl') } } }, [b.el(`${id}-column`, 'div', { name, styles: { base: { ...COLUMN, gap: tok('space.xl') } } }, children)]);
-  const typing = (id: string, who: string, background: ReturnType<typeof tok>, color: ReturnType<typeof tok>) =>
-    b.el(id, 'span', { name: 'Somebody typing', styles: { base: { background, color, customCss: 'display: inline-block; vertical-align: 0.42em; margin-inline: 0.12em 0.3em; padding: 0.18em 0.5em; font-size: 0.36em; line-height: 1.2; letter-spacing: 0' } } }, [b.text(`${id}-name`, 'span', who, { name: 'Name' })]);
+  // Somebody at work, over a band of the colour that marks the words they are typing.
+  const person = (id: string, picture: string, who: string, background: ReturnType<typeof tok>, color: ReturnType<typeof tok>) =>
+    b.el(id, 'div', { name: who, styles: { base: { layout: 'stack' } } }, [
+      b.image(`${id}-picture`, sampleImage(picture), { name: 'Picture', styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', objectPosition: '50% 40%', customCss: 'display: block' }, desktop: { aspectRatio: '3/2' } } }),
+      b.text(`${id}-name`, 'p', who, { name: 'Who and where', styles: { base: { textStyle: tok('text.body'), fontWeight: '600', background, color, paddingBlock: tok('space.xs'), paddingInline: tok('space.sm'), customCss: 'flex-grow: 1' }, desktop: { textStyle: tok('text.h3'), paddingInline: tok('container.gutter') } } })
+    ]);
+  const theirs = (id: string, text: string, color: 'brand' | 'accent') =>
+    b.text(id, 'span', text, { name: 'Their words', styles: { base: { customCss: `text-decoration-line: underline; text-decoration-color: var(--so-color-${color}); text-decoration-thickness: 0.12em; text-underline-offset: 0.2em` } } });
   const line = (id: string, text: string) => b.text(id, 'span', text, { name: 'Words' });
   return [
     b.el('stop', 'section', { name: 'Introduction', styles: { base: { background: tok('color.intro'), color: tok('color.on-intro'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
@@ -111,15 +117,17 @@ function whatCannotStop(b: ContentBuilder): string[] {
         b.text('stop-lead', 'p', 'One example from each of the three kinds of business we know well.', { name: 'Lead', styles: { textStyle: tok('text.lead') } })
       ])
     ]),
+    b.el('pair', 'section', { name: 'Two people, one document', styles: { base: { customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))' } } }, [
+      person('pair-asha', 'pair-asha', 'Asha, at the office', tok('color.brand'), tok('color.on-brand')),
+      person('pair-tom', 'pair-tom', 'Tom, at his kitchen table', tok('color.accent'), tok('color.inverse'))
+    ]),
     band('clause', 'Professional services', { background: tok('color.surface'), color: tok('color.text') }, [
-      b.el('clause-paper', 'p', { name: 'A clause, with two people in it', styles: { base: { textStyle: tok('text.display'), fontWeight: '400', customCss: 'line-height: 1.12; text-wrap: pretty' }, phone: { textStyle: tok('text.h1'), fontWeight: '400', customCss: 'line-height: 1.2' } } }, [
-        line('clause-1', 'The tenant shall keep the garden in good order'),
-        typing('clause-asha', 'Asha, at the office', tok('color.brand'), tok('color.on-brand')),
-        line('clause-2', 'and shall not cut down the pear tree'),
-        typing('clause-tom', 'Tom, at home', tok('color.accent'), tok('color.inverse')),
-        line('clause-3', 'without asking first.')
+      b.el('clause-paper', 'p', { name: 'The clause they are both writing', styles: { base: { textStyle: tok('text.display'), fontWeight: '400', customCss: 'line-height: 1.3; text-wrap: pretty' }, phone: { textStyle: tok('text.h1'), fontWeight: '400', customCss: 'line-height: 1.4' } } }, [
+        theirs('clause-1', 'The tenant shall keep the garden in good order', 'brand'),
+        line('clause-2', ' '),
+        theirs('clause-3', 'and shall not cut down the pear tree without asking first.', 'accent')
       ]),
-      words('clause-about', 'Professional services', ['Two people in one document, one of them at a kitchen table. We look after who can open what, keep both of them in it, and test the backup that would bring it back.'], { desktop: { maxWidth: '40rem', customCss: 'margin-inline-start: auto' } })
+      words('clause-about', 'Professional services', ['Two people in one document at the same moment. We look after who can open what, keep both of them in it, and test the backup that would bring it back.'], { desktop: { maxWidth: '40rem', customCss: 'margin-inline-start: auto' } })
     ]),
     band('screen', 'Healthcare practices', { background: tok('color.inverse'), color: tok('color.on-inverse') }, [
       b.el('screen-call', 'p', { name: 'The waiting-room screen', styles: { base: { layout: 'stack', fontWeight: '600', customCss: 'font-size: clamp(3.5rem, 15.5vw, 14rem); line-height: 0.94; letter-spacing: -0.045em' } } }, [

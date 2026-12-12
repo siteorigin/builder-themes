@@ -1027,6 +1027,26 @@
 		:where(.hero--layout-column.hero--panel-index.hero--aside-panel) .hero__fact-value {
 			grid-column: 2;
 		}
+		/* The words keep to the rows beside them: the heading opens level with the first, the text starts at the middle
+		   of the field, and the action stands level with the last. */
+		:where(.hero--layout-column.hero--panel-index.hero--aside-panel:not(.hero--size-compact)) .hero__inner {
+			grid-template-rows: minmax(min-content, 1fr) minmax(min-content, 1fr);
+		}
+		:where(.hero--layout-column.hero--panel-index.hero--aside-panel:not(.hero--size-compact)) .hero__masthead {
+			align-self: start;
+		}
+		:where(.hero--layout-column.hero--panel-index.hero--aside-panel:not(.hero--size-compact)) .hero__heading {
+			/* design-lint-allow literal-font-size: the display size, capped by the column's own share of the window */
+			font-size: min(calc(var(--so-text-display-size) * 1.02), calc(var(--hero-tall-split) * 1.16vw));
+		}
+		:where(.hero--layout-column.hero--panel-index.hero--aside-panel:not(.hero--size-compact)) .hero__content {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			justify-content: space-between;
+			align-self: stretch;
+			border-block-start: 0;
+		}
 		:where(.hero--layout-column.hero--panel-index.hero--aside-panel) .hero__fact:where(.hero__fact--linked)::after {
 			/* design-lint-allow literal-font-size: a page heading's size, capped by the field's own share of the window */
 			font-size: min(calc(var(--so-text-h1-size) * 0.84), calc((12 - var(--hero-tall-split)) * 0.75vw));
