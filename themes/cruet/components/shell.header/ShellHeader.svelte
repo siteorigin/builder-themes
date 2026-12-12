@@ -140,7 +140,8 @@
 		const needed = row.getBoundingClientRect().width;
 		el.classList.remove('so-header--measure');
 		if (wasCompact) el.classList.add('so-header--compact');
-		const next = needed <= available - 1;
+		// A few pixels to spare, so a row that only just holds never wraps the name.
+		const next = needed <= available - 8;
 		// A change that would hide the control with focus waits until focus moves on or the menu closes.
 		const active = el.ownerDocument.activeElement;
 		if (next !== !compact && (compact ? menu?.open || active === toggle : !!active && !!nav?.contains(active))) return;
@@ -905,7 +906,9 @@
 			padding: var(--so-space-xs) var(--so-container-gutter) var(--so-space-lg);
 			border-block-end: 1px solid var(--header-edge);
 			background: var(--header-ground);
-			box-shadow: var(--so-shadow-md);
+			/* The page under the open menu is dimmed, so its own words never read as more of the list. */
+			box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--so-color-inverse) 62%, transparent);
+			clip-path: inset(0 -100vmax -100vmax);
 		}
 		:where(.so-header__menu:not([open])) ~ .so-header__nav {
 			display: none;
@@ -1029,6 +1032,10 @@
 			align-items: center;
 			gap: var(--so-space-xs);
 		}
+		/* A long menu (nine links or more) sits closer, so it keeps to the row a little longer before it folds. */
+		:where(.so-header:not(.so-header--compact)) .so-header__list:where(:has(> :nth-child(9))) {
+			gap: 0;
+		}
 		:where(.so-header:not(.so-header--compact)) .so-header__search {
 			order: 2;
 		}
@@ -1091,7 +1098,8 @@
 	@media (min-width: 1024px) {
 		:where(.so-header--centered:not(.so-header--compact)) .so-header__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+			/* Equal sides hold the name in the middle; a longer menu keeps its line and moves the name along. */
+			grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
 			column-gap: var(--so-space-lg);
 		}
 		:where(.so-header--centered:not(.so-header--compact)) .so-header__nav {
@@ -1134,6 +1142,8 @@
 	:where(.so-header--measure) > .so-header__inner {
 		width: max-content;
 		max-width: none;
+		/* The centred header's equal sides would count its longer side twice. */
+		grid-template-columns: max-content auto max-content;
 	}
 	:where(.so-header--measure) .so-header__brand,
 	:where(.so-header--measure) .so-header__name {

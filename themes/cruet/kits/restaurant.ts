@@ -7,6 +7,7 @@
  * `/private-dining/`, Location and hours `/visit/`, Reservations `/reservations/`. Every address is a kit page.
  */
 import type { SiteKit } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import { choices, dark, faqs, field, hours, inSection, intro, muted } from './shared';
 
@@ -14,17 +15,18 @@ const PHONE = { phone: '+1 555 0142', phoneLink: { type: 'tel', target: '+155501
 const ADDRESS = '14 Juniper Lane\nHarbour Quarter';
 
 /** The week at the table, one row to a day, the closed day written out. */
-const WEEK = hours(['Monday', 'Closed'], ['Tuesday', '5 pm to 10 pm'], ['Wednesday', '5 pm to 10 pm'], ['Thursday', '5 pm to 10 pm'], ['Friday', '5 pm to 11 pm'], ['Saturday', '12 noon to 3 pm, 5 pm to 11 pm'], ['Sunday', '12 noon to 8 pm']);
+const WEEK = hours(['Monday', 'Closed'], ['Tuesday', '5 pm to 10 pm'], ['Wednesday', '5 pm to 10 pm'], ['Thursday', '5 pm to 10 pm'], ['Friday', '5 pm to 11 pm'], ['Saturday', '12 noon to 3 pm, 5 pm to 11 pm'], ['Sunday', '12 noon to 3 pm, 5 pm to 8 pm']);
 /** The same week, folded for the home page. */
-const WEEK_SHORT = hours(['Tuesday to Thursday', '5 pm to 10 pm'], ['Friday and Saturday', '5 pm to 11 pm'], ['Saturday lunch', '12 noon to 3 pm'], ['Sunday', '12 noon to 8 pm'], ['Monday', 'Closed']);
+const WEEK_SHORT = hours(['Tuesday to Thursday', '5 pm to 10 pm'], ['Friday and Saturday', '5 pm to 11 pm'], ['Sunday', '5 pm to 8 pm'], ['Weekend lunch', '12 noon to 3 pm'], ['Monday', 'Closed']);
 const HOURS_NOTE = 'Times are local. Holiday hours are posted on this page a week ahead.';
 
 const DINNER = [
   { category: 'Small plates', name: 'Warm olives with orange peel', price: '$6', description: 'Green and black olives, thyme and a little chilli.', tags: 'Shareable' },
   { category: 'Small plates', name: 'Whipped ricotta on grilled bread', price: '$11', description: 'Local honey, black pepper and lemon zest.', tags: 'Seasonal, Vegetarian' },
   { category: 'Small plates', name: 'Roasted honeynut squash', price: '$13', description: 'Browned butter, toasted seeds and sage.', tags: 'Seasonal, Vegetarian' },
-  { category: 'Sides', name: 'Charred greens with garlic', price: '$7', description: '', tags: 'Vegetarian' },
-  { category: 'Sides', name: 'Crisp potatoes with rosemary', price: '$7', description: '', tags: 'Vegetarian' },
+  { category: 'Sides', name: 'Charred greens with garlic', price: '$7', description: 'Lemon and a little chilli oil.', tags: 'Vegetarian' },
+  { category: 'Sides', name: 'Crisp potatoes with rosemary', price: '$7', description: 'Roasted twice, with sea salt.', tags: 'Vegetarian' },
+  { category: 'Sides', name: 'Tomatoes with fennel seed', price: '$8', description: 'Sliced thick, with olive oil and torn basil.', tags: 'Vegan' },
   { category: 'Mains', name: 'Handmade pappardelle', price: '$22', description: 'Slow-cooked fennel and tomato ragù, parmesan and torn basil.', tags: '' },
   { category: 'Mains', name: 'Pan-roasted hake', price: '$29', description: 'Crisp skin, braised greens and lemon.', tags: '' },
   { category: 'Mains', name: 'Slow-roasted pork shoulder', price: '$32', description: 'For two to share: fennel pollen, pickled quince and burnt-honey jus, with the cooking juices in a jug.', tags: 'Shareable' },
@@ -103,9 +105,9 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         // 3. The story, short: the heading in a rail, the text and the way to the rest of it beside it.
         b.place('content.media', {
           eyebrow: 'Our kitchen',
-          heading: 'The pasta is rolled here each morning',
+          heading: 'The pass is open, so you can watch',
           note: '',
-          body: ['We cook what the market has and change the menu when it changes. The pass is open so you can watch, and when something is not good that week it comes off the list.'],
+          body: ['The pasta is rolled here each morning. We cook what the market has and change the menu when it changes, and when something is not good that week it comes off the list.'],
           points: [],
           image: sampleImage('kitchen-pass', 'Plated dishes on the kitchen pass under a warm lamp as a cook adds herbs'),
           actionLabel: '',
@@ -165,9 +167,9 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
             { label: 'Dinner', link: { ...pageLink('menus'), anchor: 'dinner' } },
             { label: 'Weekend lunch', link: { ...pageLink('menus'), anchor: 'lunch' } }
           ]
-        }, { layout: 'centered' }),
-        b.place('pricing.menu', { eyebrow: '', heading: 'Dinner', lead: 'Tuesday to Sunday from 5 pm.', showNav: false, items: DINNER, note: MENU_NOTE }, { anchor: 'dinner' }),
-        b.place('pricing.menu', { eyebrow: 'Saturday and Sunday', heading: 'Weekend lunch', lead: 'From 12 noon, until 3 pm on Saturday and 8 pm on Sunday.', items: LUNCH, note: 'Please tell your server about any allergy before you order.' }, { ...muted, anchor: 'lunch' }),
+        }, { tone: 'page', layout: 'centered' }),
+        b.place('pricing.menu', { eyebrow: '', heading: 'Dinner', lead: 'Tuesday to Sunday, from 5 pm.', showNav: false, items: DINNER, note: MENU_NOTE }, { anchor: 'dinner', overrides: { root: { base: { paddingBlockStart: tok('space.xl') } } } }),
+        b.place('pricing.menu', { eyebrow: 'Saturday and Sunday', heading: 'Weekend lunch', lead: 'From 12 noon to 3 pm, then the dinner menu from 5 pm.', items: LUNCH, note: 'Please tell your server about any allergy before you order.' }, { ...muted, anchor: 'lunch' }),
         b.place('cta.banner', { eyebrow: '', heading: 'Hungry already?', lead: 'Ask for a table and we will find you one.', primaryLabel: 'Request a table', primaryLink: pageLink('reservations'), secondaryLabel: 'Find us', secondaryLink: pageLink('visit') }, dark)
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The kitchen and the room behind {siteName}.' }, (b) => [
@@ -186,11 +188,11 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         b.place('media.gallery', {
           eyebrow: 'The room',
           heading: 'A look around',
-          lead: 'Tables, plates and the kitchen as it is on an ordinary evening.',
+          lead: 'Tables and plates, as they are on an ordinary evening.',
           images: [
-            { image: sampleImage('kitchen-pass', 'Plated dishes on the kitchen pass under a warm lamp'), caption: 'The pass, open to the room', action: 'image' },
             { image: sampleImage('dining-room', 'Wooden tables laid with linen beside a tall window'), caption: 'Linen-laid tables by the window', action: 'image' },
-            { image: sampleImage('table-bread', 'Torn bread, olive oil and a glass of red wine'), caption: 'Bread and oil on the table', action: 'image' }
+            { image: sampleImage('dish-squash', 'Roasted squash with browned butter, toasted seeds and sage'), caption: 'Roasted squash, brown butter and sage', action: 'image' },
+            { image: sampleImage('dish-tart', 'A plum and almond tart with a slice cut out beside a bowl of cream'), caption: 'Plum and almond tart', action: 'image' }
           ]
         }, { variant: { tone: 'muted', layout: 'lead' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Come and see for yourself', lead: 'Ask for a table online, or ring us during opening hours.', primaryLabel: 'Request a table', primaryLink: pageLink('reservations'), secondaryLabel: `Call ${PHONE.phone}`, secondaryLink: PHONE.phoneLink })
@@ -264,11 +266,12 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         intro(b, {
           heading: 'Request a table',
           lead: 'We reply by email or phone to confirm. Until then nothing is booked.',
+          links: [{ label: 'Go to the request form', link: { ...pageLink('reservations'), anchor: 'request' } }],
           image: sampleImage('table-bread', 'Torn bread, olive oil and a glass of red wine'),
           facts: [
             { label: 'At a table', text: 'One to six', link: { type: 'none', target: '' } },
             { label: 'Dinner', text: 'Tuesday to Sunday, from 5 pm', link: { type: 'none', target: '' } },
-            { label: 'Lunch', text: 'Saturday and Sunday, from noon', link: { type: 'none', target: '' } },
+            { label: 'Lunch', text: 'Weekends, 12–3 pm', link: { type: 'none', target: '' } },
             { label: 'Seven to twelve', text: 'The private room', link: pageLink('private-dining') }
           ]
         }, { layout: 'split' }),
@@ -288,7 +291,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send request'
-        }),
+        }, { anchor: 'request' }),
         b.place('contact.details', {
           eyebrow: '',
           heading: 'Prefer to call?',

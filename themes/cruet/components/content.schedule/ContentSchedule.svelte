@@ -282,7 +282,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		color: var(--schedule-quiet);
-		text-wrap: pretty;
+		text-wrap: balance;
 	}
 
 	.schedule__aside {
@@ -430,10 +430,12 @@
 	   time in ink at the end, the note and the place under them. Rust stays the date's. */
 	@container (max-width: 39.99rem) {
 		:where(.schedule--layout-default) .schedule__body {
-			gap: var(--so-space-xl);
+			gap: var(--so-space-lg);
 		}
 		:where(.schedule--layout-default) .schedule__day {
 			gap: var(--so-space-xs);
+			padding-block-start: var(--so-space-md);
+			border-block-start: 1px solid var(--schedule-day-rule);
 		}
 		:where(.schedule--layout-default) .schedule__day-heading {
 			color: var(--schedule-label);
@@ -442,7 +444,7 @@
 			display: none;
 		}
 		:where(.schedule--layout-default) .schedule__item {
-			grid-template-columns: minmax(0, 1fr) fit-content(45%);
+			grid-template-columns: minmax(0, 1fr) fit-content(48%);
 			column-gap: var(--so-space-md);
 			row-gap: 0;
 			align-items: baseline;
@@ -742,7 +744,7 @@
 	   tablet's row keeps its room for the stop's name and note. */
 	@container (min-width: 56rem) {
 		:where(.schedule--layout-masthead) .schedule__day {
-			grid-template-columns: 12rem minmax(0, 1fr);
+			grid-template-columns: 14rem minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 			align-items: baseline;
 		}

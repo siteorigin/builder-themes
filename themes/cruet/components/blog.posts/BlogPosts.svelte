@@ -181,6 +181,7 @@
 		max-inline-size: 34em;
 		margin-block-start: var(--so-space-xs);
 		color: var(--so-color-muted);
+		text-wrap: balance;
 	}
 	:where(.posts--tone-inverse) .posts__lead {
 		color: color-mix(in srgb, currentColor 78%, transparent);

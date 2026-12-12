@@ -157,6 +157,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		color: var(--contact-quiet);
+		text-wrap: balance;
 	}
 
 	/* The list: hung from one ink hairline (the masthead rule is kept for a page's key heads), a row for each way to reach us. */

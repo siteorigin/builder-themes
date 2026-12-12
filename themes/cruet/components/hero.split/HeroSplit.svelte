@@ -306,6 +306,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
+		text-wrap: balance;
 	}
 
 	.hero__actions {
@@ -772,7 +773,7 @@
 		border-inline-end: 2px solid var(--hero-label);
 		rotate: 45deg;
 	}
-	:where(.hero--layout-serving .hero__links) :global(:where(.hero__link:dir(rtl)))::after {
+	:where(.hero--layout-serving .hero__links) :global(.hero__link:where(:dir(rtl)))::after {
 		rotate: -45deg;
 	}
 	@media (hover: hover) {
@@ -819,6 +820,31 @@
 		:where(.hero--layout-serving .hero__figure) :global(.hero__media) {
 			position: absolute;
 			inset: 0;
+		}
+	}
+	/* Serving with no picture: the words at the start and the action with its menu lines at the end, level from the top. */
+	@media (min-width: 1024px) {
+		.hero:where(.hero--layout-serving.hero--bare) {
+			padding-block: var(--so-space-lg);
+		}
+		.hero__content:where(.hero--layout-serving.hero--bare *) {
+			grid-template-rows: auto 1fr auto;
+		}
+		.hero__heading:where(.hero--layout-serving.hero--bare *),
+		.hero__lead:where(.hero--layout-serving.hero--bare *) {
+			grid-column: 1 / var(--hero-bare-line);
+			grid-row: 3;
+		}
+		.hero__heading:where(.hero--layout-serving.hero--bare *) {
+			grid-row: 1 / span 2;
+		}
+		.hero__actions:where(.hero--layout-serving.hero--bare *) {
+			grid-row: 1;
+			margin-block-start: var(--so-space-xs);
+		}
+		.hero__service:where(.hero--layout-serving.hero--bare *) {
+			grid-row: 2 / span 2;
+			margin-block-start: var(--so-space-md);
 		}
 	}
 </style>

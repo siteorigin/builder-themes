@@ -192,6 +192,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
+		text-wrap: balance;
 	}
 	.cta__actions {
 		display: flex;

@@ -238,6 +238,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		color: var(--compare-quiet);
+		text-wrap: balance;
 	}
 
 	/* The scrolling region: it holds still on a wide screen and slides on a narrow one. */

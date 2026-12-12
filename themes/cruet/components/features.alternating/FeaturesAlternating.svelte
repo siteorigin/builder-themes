@@ -2,7 +2,8 @@
 	/**
 	 * Alternating rows like the spreads of a menu: a numeral, an eyebrow, a title and text on one side and a 4:3 picture
 	 * on a paper mat on the other, a dotted rule between rows. The picture comes first in the source so a phone shows
-	 * it above its copy; each row's side puts it at the start or the end from tablet up.
+	 * it above its copy; each row's side puts it at the start or the end from tablet up. A row without a picture has no
+	 * empty frame on the site: its numeral and title stand beside its text instead, as a ruled step.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -18,6 +19,7 @@
 		variant_shape = 'default',
 		so_text,
 		so_oi,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -56,9 +58,11 @@
 			<ul class={['alternating__rows', so_o?.rows]}>
 				{#each items as item (item.id)}
 					<li class={['alternating__row', `alternating__row--side-${item.side === 'start' ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
-						<div class="alternating__figure">
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-						</div>
+						{#if has(item.image) || so_editing}
+							<div class="alternating__figure">
+								<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							</div>
+						{/if}
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
 							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
 							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
@@ -130,6 +134,7 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		color: color-mix(in srgb, currentColor 82%, transparent);
+		text-wrap: balance;
 	}
 	:where(.alternating--tone-default, .alternating--tone-muted) .alternating__lead {
 		color: var(--so-color-muted);
@@ -272,5 +277,29 @@
 		min-block-size: 2.75rem;
 		margin-block-start: var(--so-space-xs);
 		padding-inline: 0;
+	}
+
+	/* No picture: from tablet up the numeral, eyebrow and title keep the start, and the text and link stand beside them. */
+	@media (min-width: 768px) {
+		.alternating__copy:where(:first-child) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-rows: auto auto auto 1fr;
+			column-gap: var(--alternating-gap);
+		}
+		.alternating__copy:where(:first-child)::before,
+		:where(.alternating__copy:first-child) > :is(.alternating__row-eyebrow, .alternating__title) {
+			grid-column: 1;
+		}
+		.alternating__text:where(.alternating__copy:first-child > *) {
+			grid-column: 2;
+			grid-row: 1 / span 3;
+			margin-block-start: 0;
+		}
+		:where(.alternating__copy:first-child) > :global(.alternating__link) {
+			grid-column: 2;
+			grid-row: 4;
+			justify-self: start;
+		}
 	}
 </style>

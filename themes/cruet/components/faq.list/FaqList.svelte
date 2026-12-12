@@ -138,6 +138,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		color: var(--faq-quiet);
+		text-wrap: balance;
 	}
 
 	/* The questions: hung from one ink hairline, each row on a dotted hairline. */

@@ -47,7 +47,7 @@
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
-			"default": "Seasonal plates, a long table and a short wine list, cooked in the open kitchen on Alder Lane.",
+			"default": "Seasonal plates, a long table and a short wine list, cooked in the open kitchen on Juniper Lane.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -147,7 +147,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "14 Alder Lane, Millbrook",
+					"label": "14 Juniper Lane, Harbour Quarter",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -155,7 +155,7 @@
 				},
 				{
 					"id": "item-2",
-					"label": "(555) 0134",
+					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
 						"target": "+15550134"
@@ -163,10 +163,10 @@
 				},
 				{
 					"id": "item-3",
-					"label": "hello@junipertable.example",
+					"label": "hello@example.com",
 					"link": {
 						"type": "email",
-						"target": "hello@junipertable.example"
+						"target": "hello@example.com"
 					}
 				},
 				{

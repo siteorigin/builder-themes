@@ -168,6 +168,7 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		color: color-mix(in srgb, currentColor 82%, transparent);
+		text-wrap: balance;
 	}
 	:where(.features--tone-default, .features--tone-muted) .features__lead {
 		color: var(--so-color-muted);

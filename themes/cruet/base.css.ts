@@ -491,6 +491,36 @@ h1, h2, h3, h4, h5, h6 { font-optical-sizing: auto; }
 }
 .so-rich--bullet li::before { width: 5px; height: 5px; border-radius: 0; top: 0.72em; background: var(--so-surface-ink, var(--so-color-olive, currentColor)); opacity: 1; }
 .so-divider { border-top-style: dotted; border-top-color: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border)); }
+/* A collection's index (its markup and layout are the Builder's) opens as every page does: the title at the display
+   size on the opening ground, out to the window's edges. Classes are doubled to outweigh the index's own scoped ones. */
+.so-archive.so-archive:not(.so-archive ~ .so-archive):has(> .so-archive__inner > .so-archive__header) { padding-block-start: 0; }
+.so-archive__header.so-archive__header.so-archive__header {
+  padding-block: clamp(var(--so-space-xl), 5vw, var(--so-space-3xl)) clamp(var(--so-space-lg), 4vw, var(--so-space-2xl));
+  background: var(--so-color-opening, var(--so-color-background)); color: var(--so-color-on-opening, var(--so-color-text));
+  box-shadow: 0 0 0 100vmax var(--so-color-opening, var(--so-color-background)); clip-path: inset(0 -100vmax);
+}
+.so-archive__header .so-archive__heading.so-archive__heading {
+  font-family: var(--so-text-display-family); font-size: var(--so-text-display-size); line-height: var(--so-text-display-line-height);
+  font-weight: var(--so-text-display-weight); letter-spacing: var(--so-text-display-tracking); text-transform: var(--so-text-display-transform);
+}
+.so-archive__header .so-archive__eyebrow.so-archive__eyebrow { color: var(--so-color-opening-accent, var(--so-color-brand)); }
+.so-archive__header .so-archive__count.so-archive__count { color: var(--so-color-opening-muted, var(--so-color-muted)); }
+/* Each entry's facts as a menu's small lines: the label in capitals, what it says under it. */
+/* One category's, tag's or author's own list says which above its title, so no card repeats it. */
+.so-archive:has(.so-archive__eyebrow) .so-archive__category.so-archive__category { display: none; }
+/* A category's link is 44 px tall; the label is drawn close to the title it belongs to all the same. */
+.so-archive__category.so-archive__category:has(> a) { margin-block: calc((44px - 1lh) / -2); }
+.so-archive__facts.so-archive__facts.so-archive__facts { grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: var(--so-space-sm) var(--so-space-xl); }
+.so-archive__facts.so-archive__facts dt {
+  font-family: var(--so-text-eyebrow-family); font-size: var(--so-text-eyebrow-size); line-height: var(--so-text-eyebrow-line-height);
+  font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform);
+}
+.so-archive__facts.so-archive__facts dd { font-size: var(--so-text-body-size); text-wrap: balance; }
+@media (max-width: 767.98px) {
+  .so-archive__facts.so-archive__facts.so-archive__facts { grid-template-columns: minmax(0, 1fr); gap: 0; border-block-start: 1px dotted var(--so-color-border); }
+  .so-archive__facts.so-archive__facts > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: baseline; gap: var(--so-space-sm); padding-block: var(--so-space-2xs); border-block-end: 1px dotted var(--so-color-border); }
+}
+.so-archive__list .so-archive__card.so-archive__card .so-archive__title { font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); }
 `;
 
 /** Cruet's base stylesheet: reset, document defaults, the shared primitive styles and Cruet's own rules. */

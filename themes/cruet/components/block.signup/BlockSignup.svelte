@@ -614,6 +614,7 @@
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		overflow-wrap: anywhere;
+		text-wrap: balance;
 	}
 	:where(.so-form--tone-default, .so-form--tone-muted) .so-form__lead {
 		color: var(--signup-ink);

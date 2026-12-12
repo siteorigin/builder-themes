@@ -226,6 +226,7 @@
 
 	/* The address and the next step's words are set in the display face, a size up from the body. */
 	.visit__address {
+		text-wrap: balance;
 		font-style: normal;
 		white-space: pre-line;
 		font-family: var(--so-text-menu-category-family, var(--so-text-h3-family));

@@ -279,6 +279,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
+		text-wrap: balance;
 	}
 	.hero__actions {
 		display: flex;
@@ -296,7 +297,7 @@
 	 * printed masthead does rather than on a gap. Centred, a short rule under the heading; split, one rule across both
 	 * columns, under the copy.
 	 */
-	:where(.hero--bare.hero--layout-centered) .hero__title::after {
+	:where(.hero--bare.hero--layout-centered:not(.hero--stripped)) .hero__title::after {
 		content: '';
 		display: block;
 		inline-size: 4.5rem;

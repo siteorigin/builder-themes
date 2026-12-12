@@ -685,6 +685,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		color: var(--form-quiet);
+		text-wrap: balance;
 	}
 	.so-form__form {
 		container-type: inline-size;
@@ -964,6 +965,7 @@
 	/* The note that the form is not connected yet is the owner's to act on: a slip in menu type inside
 	   a double rule, as clear as the questions beside it. */
 	.so-form__status--setup {
+		text-wrap: balance;
 		padding: var(--so-space-md);
 		border: 3px double var(--form-mark);
 		font-family: var(--so-text-h3-family);

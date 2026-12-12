@@ -325,6 +325,7 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		overflow-wrap: anywhere;
+		text-wrap: balance;
 	}
 	.site-search__unavailable {
 		margin: 0;

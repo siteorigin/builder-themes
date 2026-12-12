@@ -15,9 +15,9 @@
 		eyebrow = 'Visit us',
 		heading = 'Find us',
 		headingLevel = 'h2',
-		lead = 'We are on the corner of Orchard Row and Mill Lane, under the green awning, a short walk from the market square.',
+		lead = 'The door is on the side street, opposite the bakery, a short walk from the market square.',
 		provider = 'openstreetmap',
-		address = '28 Orchard Row, Millbrook',
+		address = '14 Juniper Lane, Harbour Quarter',
 		latitude = '51.5',
 		longitude = '-0.12',
 		title = 'Map showing where to find us',
@@ -144,6 +144,7 @@
 		margin: var(--so-space-sm) 0 0;
 		max-inline-size: 26em;
 		color: var(--map-quiet);
+		text-wrap: balance;
 	}
 
 	/* The paper mat: the map and its address sit on a panel with a hairline edge, so the picture has a margin like a print. */
@@ -176,6 +177,9 @@
 	}
 	.map-section__inner :global(.so-map__frame)::before {
 		aspect-ratio: 3 / 2;
+	}
+	.map-section__inner :global(.so-map__title) {
+		text-wrap: balance;
 	}
 	.map-section__inner :global(.so-map__icon) {
 		border-radius: var(--so-radius-sm);

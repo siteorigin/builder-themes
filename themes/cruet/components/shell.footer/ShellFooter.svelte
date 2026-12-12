@@ -24,7 +24,7 @@
 		showLogo = false,
 		logo = null,
 		showSiteName = true,
-		tagline = 'Seasonal plates, a long table and a short wine list, cooked in the open kitchen on Alder Lane.',
+		tagline = 'Seasonal plates, a long table and a short wine list, cooked in the open kitchen on Juniper Lane.',
 		linksHeading = 'Explore',
 		links2Heading = '',
 		links3Heading = '',
@@ -70,11 +70,13 @@
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
 	const contactShown = $derived(has(contact) && !oneRow);
+	// The letters of the name's longest word: a long one is set smaller, so no word of it breaks.
+	const word = $derived(Math.max(1, ...String(siteName ?? '').split(/\s+/).map((part) => part.length)));
 	// How many columns hang beside the name on a wide screen: the link columns and the contact column.
 	const count = $derived(Math.max(1, columns.length + (contactShown ? 1 : 0)));
 </script>
 
-<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore style:--footer-count={count} style:--footer-tablet-count={Math.min(count, 3)}>
+<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore style:--footer-word={word} style:--footer-count={count} style:--footer-tablet-count={Math.min(count, 3)}>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__columns', so_o?.columns]}>
 			<div class="footer__about">
@@ -189,6 +191,7 @@
 		gap: var(--so-space-xl) var(--so-space-lg);
 	}
 	.footer__about {
+		container-type: inline-size;
 		grid-column: 1 / -1;
 		display: flex;
 		flex-direction: column;
@@ -225,7 +228,8 @@
 	}
 	.footer__name {
 		font-family: var(--so-text-display-family);
-		font-size: var(--so-text-display-size);
+		font-size: min(var(--so-text-display-size), 100cqi / (var(--footer-word) * 0.62));
+		text-wrap: balance;
 		line-height: var(--so-text-display-line-height);
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
@@ -284,8 +288,17 @@
 	.footer__column {
 		min-width: 0;
 	}
+	/* A long site map (eight links or more) stands in two columns, so the footer is never mostly a list. */
+	@media (min-width: 1024px) {
+		:where(nav.footer__column) > .footer__list:where(:has(> :nth-child(8))) {
+			display: block;
+			columns: 2;
+			column-gap: var(--so-space-lg);
+		}
+	}
 	/* Each link is a 44 px row; the contact details read as plain lines (a detail without a destination is text). */
 	:where(.footer__column, .footer__legal) :global(.footer__link) {
+		outline-offset: 5px;
 		display: inline-flex;
 		align-items: center;
 		min-width: 44px;
@@ -296,6 +309,7 @@
 	}
 	/* Where and when, with the weight a menu's back page gives them: the display face, a size up from the links. */
 	:where(.footer__contact) :global(.footer__link) {
+		text-wrap: balance;
 		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
 		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
 		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));

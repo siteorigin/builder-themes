@@ -116,10 +116,10 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if jumps.length}
 					<!-- Named by the page's title, in its own language. -->
-					<nav class={['intro__contents', so_o?.links]} aria-labelledby={has(heading) ? headingId : undefined}>
+					<nav class={['intro__contents', jumps.length === 1 && 'intro__contents--one', so_o?.links]} aria-labelledby={has(heading) ? headingId : undefined}>
 						<ul class="intro__jumps" role="list">
 							{#each jumps as item (item.id)}
-								<li class="intro__jump-item"><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" class="intro__jump">{item.label}</SoLink></li>
+								<li class="intro__jump-item"><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance={jumps.length === 1 ? 'text' : 'plain'} class={jumps.length === 1 ? 'intro__go' : 'intro__jump'}>{item.label}</SoLink></li>
 							{/each}
 						</ul>
 					</nav>
@@ -208,7 +208,7 @@
 
 	/* The breadcrumb: the trail in small muted type, parted by slashes, each link a 44 px target. */
 	.intro__breadcrumb {
-		margin-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-sm);
 	}
 	.intro__crumbs {
 		display: flex;
@@ -237,6 +237,17 @@
 	}
 	:where(.intro__crumb) [aria-current='page'] {
 		color: var(--intro-ink);
+	}
+	/* On a phone the page's own name is the title just below, so the trail ends at the page above it. */
+	@media (max-width: 767.98px) {
+		.intro__crumb:where(:has([aria-current='page'])) {
+			position: absolute;
+			inline-size: 1px;
+			block-size: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
 	}
 
 	.intro__eyebrow {
@@ -278,6 +289,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
+		text-wrap: balance;
 	}
 
 	/* The links to the page's parts: a row between dotted hairlines, an olive diamond before each, as a menu sets its
@@ -286,6 +298,19 @@
 		align-self: stretch;
 		margin-block-start: var(--so-space-lg);
 		border-block: 1px dotted var(--intro-edge);
+	}
+	/* One link alone is the page's next step, not a list of its parts: the theme's text action with its arrow, no rules. */
+	.intro__contents:where(.intro__contents--one) {
+		margin-block-start: var(--so-space-sm);
+		border-block: 0;
+	}
+	:where(.intro__jump-item) > :global(.intro__go) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+		padding-inline: 0;
+		color: var(--intro-ink);
+		font-size: var(--so-text-body-size);
 	}
 	.intro__jumps {
 		display: flex;
@@ -336,6 +361,17 @@
 		padding-block: var(--so-space-sm);
 		border-block-start: 1px dotted var(--intro-edge);
 	}
+	/* On a phone the rows share their columns, and the labels give way first, so an email address keeps its line. */
+	@media (max-width: 767.98px) {
+		.intro__facts {
+			grid-template-columns: minmax(auto, 7rem) minmax(min-content, 1fr);
+			column-gap: var(--so-space-md);
+		}
+		.intro__fact {
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+		}
+	}
 	.intro__fact-label {
 		color: var(--intro-label);
 		font-family: var(--so-text-eyebrow-family);
@@ -354,6 +390,7 @@
 		font-variant-numeric: lining-nums;
 		white-space: pre-line;
 		text-wrap: pretty;
+		overflow-wrap: break-word;
 	}
 	/* A linked fact reaches a 44 px target into its row's own padding. */
 	:where(.intro__fact-text) :global(:where(a).intro__fact-link) {
@@ -440,14 +477,14 @@
 	:where(.intro--layout-centered:not(.intro--picture-under)) .intro__heading {
 		font-size: min(var(--so-text-display-size) * 1.35, 100cqi / (var(--intro-word) * 0.6));
 	}
-	/* On the same paper as the page, the next section's own rule closes the cover: none of its own, no second margin. */
-	.intro:where(.intro--layout-centered.intro--tone-default:not(.intro--picture-under)) {
+	/* On the page's own paper (the Page tone), the next section's own rule closes the cover: none of its own, no second margin. */
+	.intro:where(.intro--layout-centered.intro--tone-page:not(.intro--picture-under)) {
 		padding-block: var(--so-space-lg) 0;
 	}
-	:where(.intro--layout-centered.intro--tone-default:not(.intro--picture-under)) .intro__inner::after {
+	:where(.intro--layout-centered.intro--tone-page:not(.intro--picture-under)) .intro__inner::after {
 		display: none;
 	}
-	:where(.intro--layout-centered.intro--tone-default:not(.intro--picture-under)) .intro__content {
+	:where(.intro--layout-centered.intro--tone-page:not(.intro--picture-under)) .intro__content {
 		padding-block-end: 0;
 	}
 	:where(.intro--layout-centered) .intro__contents {
@@ -463,24 +500,24 @@
 		border-block-end: 0;
 	}
 	@media (min-width: 768px) {
-		:where(.intro--layout-centered, .intro--layout-default, .intro--layout-step) .intro__facts {
+		:where(.intro--layout-centered, .intro--layout-default, .intro--layout-step, .intro--layout-picture) .intro__facts {
 			grid-auto-flow: column;
-			grid-auto-columns: minmax(0, 1fr);
+			grid-auto-columns: minmax(min-content, 1fr);
 			grid-template-columns: none;
 			border-block: 1px dotted var(--intro-edge);
 		}
-		:where(.intro--layout-centered, .intro--layout-default, .intro--layout-step) .intro__fact {
-			grid-template-columns: minmax(0, 1fr);
+		:where(.intro--layout-centered, .intro--layout-default, .intro--layout-step, .intro--layout-picture) .intro__fact {
+			grid-template-columns: minmax(min-content, 1fr);
 			align-content: start;
 			row-gap: var(--so-space-2xs);
-			padding: var(--so-space-md) var(--so-space-lg);
+			padding: var(--so-space-md) clamp(var(--so-space-sm), 2.2vw, var(--so-space-lg));
 			border-block-start: 0;
 			border-inline-start: 1px dotted var(--intro-edge);
 		}
-		:where(.intro--layout-default, .intro--layout-step) .intro__fact:where(:first-child) {
+		:where(.intro--layout-default, .intro--layout-step, .intro--layout-picture) .intro__fact:where(:first-child) {
 			padding-inline-start: 0;
 		}
-		:where(.intro--layout-centered, .intro--layout-default, .intro--layout-step) .intro__fact:where(:first-child) {
+		:where(.intro--layout-centered, .intro--layout-default, .intro--layout-step, .intro--layout-picture) .intro__fact:where(:first-child) {
 			border-inline-start: 0;
 		}
 		:where(.intro--layout-centered) .intro__fact {
@@ -546,7 +583,11 @@
 		:where(.intro--picture-first.intro--layout-step) .intro__content {
 			position: relative;
 			isolation: isolate;
-			inline-size: min(80%, 48rem);
+			/* As wide as the words need, and never so short that the picture shows again under it. */
+			inline-size: fit-content;
+			min-inline-size: min(50%, 30rem);
+			max-inline-size: min(80%, 48rem);
+			min-block-size: calc(var(--so-space-3xl) * 2);
 			margin-block-start: calc(var(--so-space-3xl) * -2);
 			padding-inline-end: var(--so-space-xl);
 		}
@@ -558,6 +599,11 @@
 			inset-inline: -100vw 0;
 			background-color: var(--intro-ground);
 		}
+	}
+
+	/* The ruled and the stepped title end on a rule or a short block of words: less room under them than over. */
+	.intro:where(.intro--layout-default, .intro--layout-step) {
+		padding-block-end: var(--so-space-lg);
 	}
 
 	/* One band under the wide picture: the title, then what goes with it at the end, on the title's last line. */
@@ -626,17 +672,17 @@
 		border-block-start: 0;
 	}
 	@media (min-width: 768px) {
+		/* As many facts to a line as fit; the rest start another. */
 		:where(.intro__strip) .intro__facts {
-			grid-auto-flow: column;
-			grid-auto-columns: auto;
-			grid-template-columns: none;
-			justify-content: start;
+			display: flex;
+			flex-wrap: wrap;
+			row-gap: var(--so-space-md);
 			padding-block: var(--so-space-md);
 		}
 		:where(.intro__strip) .intro__fact {
 			grid-template-columns: minmax(0, 1fr);
 			row-gap: var(--so-space-2xs);
-			padding: 0 clamp(var(--so-space-md), 2.4vw, var(--so-space-xl));
+			padding: 0 clamp(var(--so-space-sm), 2.2vw, var(--so-space-xl));
 			border-block-start: 0;
 			border-inline-start: 1px dotted var(--intro-edge);
 		}
@@ -670,6 +716,12 @@
 		}
 	}
 
+	/* On a phone a shallow picture, so what the page lists starts on the first screen. */
+	@media (max-width: 767.98px) {
+		:where(.intro--layout-poster.intro--picture-beside) .intro__figure {
+			aspect-ratio: 2 / 1;
+		}
+	}
 	@media (max-width: 1023.98px) {
 		/* In one column the picture runs straight into the band, or ends the opening. */
 		.intro:where(.intro--layout-poster.intro--picture-beside) {

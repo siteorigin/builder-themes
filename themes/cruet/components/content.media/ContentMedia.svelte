@@ -7,7 +7,8 @@
 	 *
 	 * With no picture there is no mat. From desktop up the copy is set as a spread instead: the eyebrow, heading and
 	 * text in a reading column at the start, and the italic note, the points and the actions beside it, across a dotted
-	 * vertical rule; with no note or points to go beside the text (actions alone included), the copy keeps one reading column. Below desktop it is one column.
+	 * vertical rule. With no note or points the text itself stands beside the heading, as in the rail below. Below
+	 * desktop it is one column.
 	 *
 	 * The `rail` layout is for a short passage set without a picture: the eyebrow and heading in a rail at the start, and
 	 * the text with its note, points and actions beside them across the dotted vertical, like a ruled section of a
@@ -49,7 +50,7 @@
 	const beside = $derived(has(note) || has(points));
 	const headed = $derived(has(eyebrow) || has(heading) || has(body));
 	/** The rail: the head alone at the start, the text going with the detail beside it (only without a picture). */
-	const rail = $derived(variant_layout === 'rail' && !pictured && (has(eyebrow) || has(heading)) && (has(body) || detailed));
+	const rail = $derived(!pictured && (has(eyebrow) || has(heading)) && (variant_layout === 'rail' ? has(body) || detailed : has(body) && !beside));
 	const spread = $derived(rail || (beside && headed));
 	/** The picture after the copy: the media-end layout, and the rail's when it has one. */
 	const pictureLast = $derived(variant_layout === 'media-end' || variant_layout === 'rail');

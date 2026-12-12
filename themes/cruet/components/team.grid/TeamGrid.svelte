@@ -134,6 +134,7 @@
 	.team__lead {
 		max-inline-size: 34em;
 		color: var(--so-color-muted);
+		text-wrap: balance;
 	}
 	:where(.team--tone-inverse) .team__lead {
 		color: color-mix(in srgb, currentColor 78%, transparent);

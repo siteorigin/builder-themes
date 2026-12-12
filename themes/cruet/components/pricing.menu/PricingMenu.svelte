@@ -609,7 +609,7 @@
 	.menu__note {
 		margin: var(--so-space-lg) 0 0;
 		max-inline-size: var(--menu-note, 34em);
-		text-wrap: pretty;
+		text-wrap: balance;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);

@@ -111,6 +111,7 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
+		text-wrap: balance;
 	}
 	:where(.embed-section--tone-inverse) .embed-section__lead {
 		color: color-mix(in srgb, currentColor 82%, transparent);

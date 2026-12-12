@@ -123,6 +123,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		color: var(--so-color-muted);
+		text-wrap: balance;
 	}
 	:where(.stats--tone-inverse) .stats__lead {
 		color: color-mix(in srgb, currentColor 82%, transparent);

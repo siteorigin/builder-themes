@@ -136,6 +136,7 @@
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		color: var(--so-color-muted);
+		text-wrap: balance;
 	}
 	:where(.testimonials--tone-inverse) .testimonials__lead {
 		color: color-mix(in srgb, currentColor 78%, transparent);

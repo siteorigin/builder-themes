@@ -189,6 +189,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		color: var(--billing-quiet);
+		text-wrap: balance;
 	}
 
 	/* The switch: one near-square track holding two choices; the one that is on is filled in the brand colour. */

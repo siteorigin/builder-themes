@@ -38,7 +38,7 @@ export const CRUET_PATTERNS: Pattern[] = [
     b.place('cta.banner', ctaLinks, muted)
   ]),
   pattern({ id: 'story-and-kitchen', name: 'Story beside a picture', description: 'Your story beside a picture, then the questions people ask.', category: 'content', tags: ['story', 'about', 'kitchen'] }, (b) => [
-    b.place('content.media', { image: sampleImage('kitchen-pass', 'Plated dishes on the pass under a warm lamp'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
+    b.place('content.media', { image: sampleImage('dough-hands', 'Hands shaping dough on a floured bench'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
     b.place('faq.list', {}, muted)
   ]),
   pattern({ id: 'process-and-quote', name: 'Process and a request for a quote', description: 'The steps from first message to the last plate, then a banner to ask for a quote.', category: 'content', tags: ['process', 'steps', 'catering', 'cta'] }, (b) => [

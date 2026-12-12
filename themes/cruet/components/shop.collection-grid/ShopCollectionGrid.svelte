@@ -142,6 +142,7 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		overflow-wrap: anywhere;
+		text-wrap: balance;
 	}
 	/* The grid: one column on a phone, two from a small tablet, then the layout's own count. */
 	.collection-grid__grid {

@@ -156,6 +156,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		color: var(--pricing-quiet);
+		text-wrap: balance;
 	}
 
 	/* The plans: columns that share their rows, so every price and action sits level. */

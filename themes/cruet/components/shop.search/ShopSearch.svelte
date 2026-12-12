@@ -211,6 +211,7 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		overflow-wrap: anywhere;
+		text-wrap: balance;
 	}
 	.shop-search__form {
 		display: flex;
