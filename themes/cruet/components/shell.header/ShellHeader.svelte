@@ -137,7 +137,10 @@
 		const wasCompact = el.classList.contains('so-header--compact');
 		el.classList.remove('so-header--compact');
 		el.classList.add('so-header--measure');
+		// A maximum width set on the row holds the space it has, never the space its contents ask for.
+		row.style.setProperty('max-width', 'none', 'important');
 		const needed = row.getBoundingClientRect().width;
+		row.style.removeProperty('max-width');
 		el.classList.remove('so-header--measure');
 		if (wasCompact) el.classList.add('so-header--compact');
 		// A few pixels to spare, so a row that only just holds never wraps the name.
@@ -458,7 +461,7 @@
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
-			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
+			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
 			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', name.length > 28 && 'so-header__name--long', so_o?.brand]}>{name}</span>{/if}
 		</a>
 		{#if searchRoute}
@@ -490,7 +493,7 @@
 			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
 				<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
 				{#if groups.length}
-					<ul class="so-header__list">
+					<ul class={['so-header__list', so_o?.navList]}>
 						{#each groups as { item, children } (item.id)}
 							{#if children.length}
 								<!-- A link with others under it keeps going to its own page; the button beside it shows and hides them. -->

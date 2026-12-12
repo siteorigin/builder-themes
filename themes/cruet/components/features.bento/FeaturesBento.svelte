@@ -53,22 +53,32 @@
 	<div class={['bento__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['bento__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="bento__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['bento__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['bento__lead', so_o?.lead]}>{lead}</p>{/if}
+				<div class={['bento__head', so_o?.introColumns]}>
+					{#if has(eyebrow) || has(heading)}
+						<div class={['bento__title-column', so_o?.titleColumn]}>
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="bento__eyebrow">{eyebrow}</p>{/if}
+							{#if has(heading)}
+								<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['bento__heading', so_o?.heading]}>{heading}</svelte:element>
+							{/if}
+						</div>
+					{/if}
+					{#if has(lead)}
+						<div class={['bento__lead-column', so_o?.leadColumn]}>
+							<p data-so-text={so_text?.('lead')} class={['bento__lead', so_o?.lead]}>{lead}</p>
+						</div>
+					{/if}
+				</div>
 			</div>
 		{/if}
 		<ul class={['bento__grid', so_o?.grid]}>
 			<li class={['bento__featured', so_o?.featured]}>
-				<div class="bento__figure">
+				<div class={['bento__figure', so_o?.featuredFrame]}>
 					<SoImage image={featured?.image} eager={so_eager} sizes="auto, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
 				</div>
 				{#if has(featured?.title) || has(featured?.description) || has(featured?.linkLabel)}
 					<div class={['bento__body', so_o?.featuredBody]}>
 						{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__title">{featured.title}</svelte:element>{/if}
-						{#if has(featured?.description)}<p class="bento__text">{@render prose(featured.description)}</p>{/if}
+						{#if has(featured?.description)}<p class={['bento__text', so_o?.featuredText]}>{@render prose(featured.description)}</p>{/if}
 						{#if has(featured?.linkLabel)}
 							<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
 						{/if}
@@ -79,7 +89,7 @@
 				<li class={['bento__card', has(item.image) && 'bento__card--picture', so_o?.card, so_oi?.[item.id]?.card]}>
 					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
+						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['bento__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
 						{#if has(item.linkLabel)}
 							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
 						{/if}
@@ -122,9 +132,22 @@
 
 	/* The head: the heading and its note, unruled (the masthead rule is kept for a page's key heads). */
 	.bento__intro {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		row-gap: var(--so-space-xs);
 		margin-block-end: var(--so-space-2xl);
+	}
+	/* The heading and its note: one under the other, a share each from desktop up, at the intro's own row gap. */
+	.bento__head {
+		--bento-heading-split: 7;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: inherit;
+	}
+	.bento__title-column {
+		display: flex;
+		flex-direction: column;
+		row-gap: inherit;
 	}
 	.bento__eyebrow {
 		margin: 0;
@@ -157,20 +180,28 @@
 		color: var(--so-color-muted);
 	}
 	@media (min-width: 1024px) {
-		:where(.bento__intro:has(.bento__lead)) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		.bento__head:where(:has(.bento__lead)) {
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--bento-heading-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
-		.bento__lead {
+		.bento__lead-column {
 			grid-column: 2;
-			grid-row: 1 / span 2;
+			grid-row: 1;
 			align-self: end;
+		}
+		/* With no eyebrow over the heading, the note hangs a little below its line. */
+		:where(.bento__intro:not(:has(.bento__eyebrow))) .bento__lead-column {
+			grid-row: 1 / span 2;
+		}
+		.bento__lead {
 			margin-block-start: 0;
 		}
 	}
 
-	/* The spread: the feature and a ruled list on one plane. Stacked on a phone; two pages from desktop up. */
+	/* The spread: the feature and a ruled list on one plane. Stacked on a phone; two pages from desktop up, the feature
+	   taking its share of twelve columns. */
 	.bento__grid {
+		--bento-split: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: 0;
@@ -199,7 +230,7 @@
 	}
 	@media (min-width: 1024px) {
 		.bento__grid {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc(100% * var(--bento-split) / 12) minmax(0, 1fr);
 			grid-auto-flow: row;
 		}
 		.bento__featured {
@@ -214,7 +245,7 @@
 			padding-block: var(--so-space-lg);
 		}
 		:where(.bento--layout-featured-end) .bento__grid {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc(100% * (12 - var(--bento-split)) / 12) minmax(0, 1fr);
 		}
 		:where(.bento--layout-featured-end) .bento__featured {
 			grid-column: 2;

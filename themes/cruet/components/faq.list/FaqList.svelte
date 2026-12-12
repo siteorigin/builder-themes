@@ -107,9 +107,9 @@
 		padding-inline: var(--so-container-gutter);
 	}
 	.faq__intro {
-		display: grid;
-		justify-items: start;
-		align-content: start;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
 	}
 	.faq__eyebrow {
 		margin: 0 0 var(--so-space-xs);

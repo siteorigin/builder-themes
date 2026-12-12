@@ -223,5 +223,102 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"roomy-rows": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Morning",
+					"title": "We shop before we open",
+					"text": "Most of what we cook arrives by hand from two farms and a fish stall within a few miles. If it is not good, it is not on the menu that day.",
+					"image": {
+						"assetId": "@media:dish-pasta",
+						"alt": "A plate of food"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Afternoon",
+					"title": "Bread and stocks take their time",
+					"text": "Dough is shaped the day before and stocks simmer through the afternoon. Nothing here is hurried, and you can taste the difference.",
+					"image": {
+						"assetId": "@media:sourdough",
+						"alt": "A plate of food"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Evening",
+					"title": "Plates leave the pass warm",
+					"text": "Short menu, cooked to order, sent out as soon as it is ready. Ask us anything about what is in a dish.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"gap": "24px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "380px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "300px"
+				}
+			},
+			"row": {
+				"base": {
+					"paddingBlock": "24px"
+				}
+			},
+			"rowCopy": {
+				"base": {
+					"rowGap": "16px"
+				}
+			},
+			"rowTitle": {
+				"base": {
+					"maxWidth": "200px"
+				}
+			},
+			"rowText": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			},
+			"rowFrame": {
+				"base": {
+					"paddingBlock": "32px",
+					"paddingInline": "16px"
+				}
+			}
+		}
 	}
 }

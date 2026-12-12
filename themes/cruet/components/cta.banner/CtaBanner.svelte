@@ -121,6 +121,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
+		justify-content: center;
 		gap: var(--so-space-lg);
 		padding: var(--so-space-xl) var(--so-space-lg);
 		border: 1px solid var(--cta-edge);
@@ -280,11 +281,13 @@
 		.cta__panel:where(.cta--layout-start *, .cta--layout-centered *) {
 			padding: var(--so-space-3xl) var(--so-space-2xl);
 		}
-		/* Start-aligned: the copy at the start edge, the action at the end, level with the middle of it. */
+		/* Start-aligned: the copy at the start edge takes the free width, so the action stands at the end, level with
+		   the middle of it. */
 		:where(.cta--layout-start, .cta--layout-ruled, .cta--layout-band) .cta__panel {
 			flex-flow: row wrap;
+			align-content: center;
 			align-items: center;
-			justify-content: space-between;
+			justify-content: flex-start;
 			gap: var(--so-space-xl);
 		}
 		:where(.cta--layout-start, .cta--layout-ruled, .cta--layout-band) .cta__copy {

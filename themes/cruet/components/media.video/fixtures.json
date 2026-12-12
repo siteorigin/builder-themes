@@ -63,5 +63,34 @@
 			},
 			"eyebrow": ""
 		}
+	},
+	"cinema-shape": {
+		"props": {
+			"eyebrow": "Behind the counter",
+			"heading": "A morning in the kitchen",
+			"lead": "Watch the first bake of the day, from the dough bench to the cooling rack.",
+			"title": "The first bake of the day",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			}
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"aspectRatio": "21 / 9"
+				}
+			},
+			"mat": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "64px"
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "420px"
+				}
+			}
+		}
 	}
 }

@@ -520,5 +520,527 @@
 			"layout": "step",
 			"tone": "brand"
 		}
+	},
+	"beside-narrow-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Request a table",
+			"lead": "We reply by email or phone to confirm.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:table-bread",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "default"
+		},
+		"overrides": {
+			"picturePair": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"beside-wide-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Wholegrain sourdough, marmalades and Wednesday’s farmers’ market",
+			"lead": "We reply by email or phone to confirm.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:table-bread",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "default"
+		},
+		"overrides": {
+			"picturePair": {
+				"base": {
+					"var:pictureShare": 7
+				}
+			}
+		}
+	},
+	"beside-start-narrow-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A short menu and a long table",
+			"lead": "A neighbourhood restaurant.",
+			"image": {
+				"assetId": "@media:table-evening",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "split-start",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"picturePair": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"beside-start-wide-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Wholegrain sourdough, marmalades and Wednesday’s farmers’ market",
+			"lead": "A neighbourhood restaurant.",
+			"image": {
+				"assetId": "@media:table-evening",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "split-start",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"picturePair": {
+				"base": {
+					"var:pictureShare": 7
+				}
+			}
+		}
+	},
+	"beside-sizes": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Request a table",
+			"lead": "We reply by email or phone to confirm.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:table-bread",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "default"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"minHeight": "720px"
+				}
+			},
+			"content": {
+				"base": {
+					"paddingBlock": "32px",
+					"paddingInline": "24px"
+				}
+			},
+			"figure": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "24px"
+				}
+			}
+		}
+	},
+	"board-wide-facts": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Wholegrain sourdough, marmalades and Wednesday’s farmers’ market",
+			"lead": "Holiday hours are posted a week ahead.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "board",
+			"tone": "brand"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"board-wide-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Location and hours",
+			"lead": "Holiday hours are posted a week ahead.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "board",
+			"tone": "brand"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 7
+				}
+			}
+		}
+	},
+	"step-flush": {
+		"props": {
+			"eyebrow": "",
+			"heading": "The room at the back, all yours",
+			"lead": "One long table for up to twelve.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "step",
+			"tone": "default"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:stepDepth": 0
+				}
+			}
+		}
+	},
+	"step-deep": {
+		"props": {
+			"eyebrow": "The menus",
+			"heading": "Menus",
+			"lead": "Written out in full, and changed when the market changes.",
+			"links": [
+				{
+					"id": "j1",
+					"label": "Dinner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#dinner"
+					}
+				},
+				{
+					"id": "j2",
+					"label": "Weekend lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#lunch"
+					}
+				},
+				{
+					"id": "j3",
+					"label": "Sunday roast for the table",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#sunday"
+					}
+				},
+				{
+					"id": "j4",
+					"label": "Drinks and the wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#drinks"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long table"
+			}
+		},
+		"variants": {
+			"layout": "step",
+			"tone": "brand"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:stepDepth": 12
+				}
+			},
+			"jumps": {
+				"base": {
+					"columnGap": "64px"
+				}
+			}
+		}
+	},
+	"poster-narrow-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Hot flat-top. Short menu.",
+			"lead": "Cooked to order.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:truck-cook",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:posterPictureWidth": 34
+				}
+			},
+			"factsStrip": {
+				"base": {
+					"paddingBlock": "40px"
+				}
+			}
+		}
+	},
+	"poster-wide-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Hot flat-top. Short menu.",
+			"lead": "Cooked to order.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:truck-cook",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:posterPictureWidth": 54
+				}
+			}
+		}
 	}
 }

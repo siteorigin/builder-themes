@@ -65,9 +65,9 @@
 
 	/* The head: eyebrow and heading, unruled (the masthead rule is kept for a page's key heads). */
 	.text__intro {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xs);
-		align-content: start;
 	}
 	.text__eyebrow {
 		margin: 0;

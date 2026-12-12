@@ -91,9 +91,9 @@
 
 	/* The section head: eyebrow, heading and lead, unruled (the masthead rule is kept for a page's key heads). */
 	.stats__intro {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xs);
-		align-content: start;
 	}
 	.stats__eyebrow {
 		margin: 0;
@@ -140,7 +140,8 @@
 		--stats-split: 4;
 	}
 	.stats__body {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xl);
 		min-width: 0;
 	}

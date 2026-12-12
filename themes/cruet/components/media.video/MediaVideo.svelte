@@ -49,7 +49,7 @@
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['video__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
 			{/if}
-			<div class={['video__mat', !playable && 'video__mat--bare']}>
+			<div class={['video__mat', !playable && 'video__mat--bare', so_o?.mat]}>
 				<VideoPlayer {url} {title} {poster} {playback} class={['video__player', so_o?.player]} />
 			</div>
 		</div>
@@ -74,7 +74,8 @@
 		padding-block: var(--so-space-section);
 	}
 	.video__inner {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-2xl);
 		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -128,6 +129,19 @@
 	:where(.video--tone-inverse) .video__mat {
 		background: color-mix(in srgb, currentColor 6%, transparent);
 		border-color: color-mix(in srgb, currentColor 22%, transparent);
+	}
+	/* Widescreen unless its shape is set, and taller when a long title needs it: clipping rather than hiding what runs
+	   over keeps the height its words ask for. */
+	/* design-lint-allow selector-weight: outweighs the runtime player's own minimum height */
+	:where(.video__mat) :global(.so-video.so-video.so-video.so-video) {
+		aspect-ratio: 16 / 9;
+		min-block-size: auto;
+		overflow: clip;
+	}
+	/* What holds the frame open keeps the player's own shape. */
+	/* design-lint-allow selector-weight: matches the runtime player's weight */
+	:where(.video__mat) :global(.so-video.so-video.so-video)::before {
+		aspect-ratio: inherit;
 	}
 	/* Nothing to play: the player draws nothing, so there is no empty mat or gap either. */
 	.video__mat--bare {

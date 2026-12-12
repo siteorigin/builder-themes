@@ -82,7 +82,7 @@
 				{#each tabs as tab, i (tab.id)}
 					<!-- data-tab-label names the panel where every panel shows at once (in print). -->
 					<div
-						class={['tabs__panel', !has(tab.image) && 'tabs__panel--plain', open !== tab.id && 'so-state-off']}
+						class={['tabs__panel', !has(tab.image) && 'tabs__panel--plain', open !== tab.id && 'so-state-off', so_o?.panel]}
 						id={panelId(tab)}
 						role="tabpanel"
 						aria-labelledby={tabId(tab)}
@@ -91,9 +91,13 @@
 					>
 						<div class="tabs__content">
 							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
+							{#if has(tab.copy)}
+								<div class="tabs__words">
+									<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class={['tabs__copy', so_o?.panelCopy]} />
+								</div>
+							{/if}
 							{#if has(tab.actionLabel)}
-								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
+								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class={['tabs__action', so_o?.panelAction]}>{tab.actionLabel}</SoLink>
 							{/if}
 						</div>
 						{#if has(tab.image)}
@@ -129,7 +133,8 @@
 
 	/* The section head: eyebrow, heading and lead, unruled (the masthead rule is kept for a page's key heads). */
 	.tabs__intro {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xs);
 		margin-block-end: var(--so-space-2xl);
 	}
@@ -231,6 +236,10 @@
 		line-height: var(--so-text-menu-category-line-height, var(--so-text-h3-line-height));
 		font-weight: var(--so-text-menu-category-weight, var(--so-text-h3-weight));
 		letter-spacing: var(--so-text-menu-category-tracking, var(--so-text-h3-tracking));
+	}
+	/* The copy fills its side, and keeps its own measure inside it. */
+	.tabs__words {
+		justify-self: stretch;
 	}
 	:where(.tabs__content) :global(.tabs__copy) {
 		max-inline-size: 34em;

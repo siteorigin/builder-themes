@@ -157,8 +157,8 @@
 	}
 
 	.billing__intro {
-		display: grid;
-		justify-items: start;
+		display: flex;
+		flex-direction: column;
 		margin-block-end: var(--so-space-2xl);
 	}
 	.billing__eyebrow {

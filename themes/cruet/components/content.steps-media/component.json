@@ -314,7 +314,10 @@
 			"label": "Step title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"stepText": {
@@ -322,7 +325,8 @@
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "steps"
 		},
@@ -330,6 +334,18 @@
 			"nodeId": "stage",
 			"label": "Picture column",
 			"styleControls": []
+		},
+		"pictureMat": {
+			"nodeId": "pictureMat",
+			"label": "Picture mat",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
 		},
 		"picture": {
 			"nodeId": "picture",

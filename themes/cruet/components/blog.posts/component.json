@@ -439,8 +439,63 @@
 			"nodeId": "list",
 			"label": "Entries",
 			"styleControls": [
-				"maxWidth"
-			]
+				"maxWidth",
+				"gap"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--posts-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns each picture takes beside its text, from tablet up, in Image left, Image right, Alternating and the first entry of Featured first; the text takes the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide text"
+						},
+						{
+							"value": 5,
+							"label": "Text a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide picture"
+						}
+					]
+				},
+				"thumbnailScale": {
+					"css": "--posts-thumbnail-scale",
+					"kind": "number",
+					"label": "Thumbnail width",
+					"description": "The width of the small picture beside each entry on a phone, in the Grid layout, as a percentage of its usual width.",
+					"min": 75,
+					"max": 140,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 125,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -510,7 +565,8 @@
 			"label": "Card excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardReadMore": {

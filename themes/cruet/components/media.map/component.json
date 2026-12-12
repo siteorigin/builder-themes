@@ -212,7 +212,11 @@
 			"nodeId": "frame",
 			"label": "Map frame",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"rowGap"
 			]
 		}
 	},

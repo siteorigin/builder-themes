@@ -64,7 +64,7 @@
 {/snippet}
 
 {#snippet stage()}
-		<div class="hero__stage">
+		<div class={['hero__stage', so_o?.stage]}>
 			<figure class={['hero__figure', so_o?.figure]}>
 				<div class={['hero__frame', so_o?.frame]}>
 					{#if variant_frame === 'window' && has(frameTitle)}
@@ -651,6 +651,7 @@
 		.hero:where(.hero--stripped.hero--frame-plain:not(.hero--bare)) {
 			display: flex;
 			flex-direction: column;
+			justify-content: center;
 		}
 		:where(.hero--stripped.hero--frame-plain:not(.hero--bare)) .hero__strip {
 			order: 1;

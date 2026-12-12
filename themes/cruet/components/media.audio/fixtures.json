@@ -183,5 +183,50 @@
 			"transcript": [],
 			"eyebrow": ""
 		}
+	},
+	"narrow-parts": {
+		"props": {
+			"heading": "Listen",
+			"lead": "A short note from the baker.",
+			"title": "The loaf of the week",
+			"artist": "A note from the baker, read aloud",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Add the words of the recording here."
+						}
+					]
+				}
+			],
+			"showDownload": true,
+			"eyebrow": ""
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "320px"
+				}
+			},
+			"title": {
+				"base": {
+					"maxWidth": "120px"
+				}
+			},
+			"caption": {
+				"base": {
+					"rowGap": "32px"
+				}
+			},
+			"player": {
+				"base": {
+					"maxWidth": "360px"
+				}
+			}
+		}
 	}
 }

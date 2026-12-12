@@ -195,7 +195,9 @@
 	}
 
 	/* The list: one column on a phone; the layouts below set the rest from tablet up. */
-	:where(.posts__list) {
+	.posts__list {
+		--posts-split: 5;
+		--posts-thumbnail-scale: 100;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
@@ -207,7 +209,7 @@
 		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		:where(.posts--layout-masonry .posts__list) {
+		:where(.posts--layout-masonry) .posts__list {
 			display: block;
 			columns: 2;
 			column-gap: var(--so-space-xl);
@@ -221,7 +223,7 @@
 		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
 			grid-template-columns: repeat(var(--posts-cols), minmax(0, 1fr));
 		}
-		:where(.posts--layout-masonry .posts__list) {
+		:where(.posts--layout-masonry) .posts__list {
 			columns: var(--posts-cols);
 		}
 	}
@@ -259,7 +261,7 @@
 	   four entries is a list to scan, not four screens of pictures. */
 	@media (max-width: 639.98px) {
 		:where(.posts--layout-grid .posts__card--pictured) {
-			grid-template-columns: 7.5rem minmax(0, 1fr);
+			grid-template-columns: calc(7.5rem * var(--posts-thumbnail-scale) / 100) minmax(0, 1fr);
 			column-gap: var(--so-space-md);
 			align-items: start;
 		}
@@ -268,8 +270,8 @@
 		}
 	}
 
-	/* Rows: the picture takes five of twelve columns beside the text (the first entry of Featured first too), on
-	   either side, or alternating. */
+	/* Rows: the picture takes its share of twelve columns beside the text (the first entry of Featured first too), on
+	   either side, or alternating. Every row takes the same share, which the list sets. */
 	@media (min-width: 768px) {
 		:where(.posts--layout-image-left .posts__card, .posts--layout-image-right .posts__card, .posts--layout-alternating .posts__card, .posts--layout-featured .posts__item:first-child .posts__card) {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -277,7 +279,7 @@
 			align-items: center;
 		}
 		:where(.posts--layout-image-left .posts__card--pictured, .posts--layout-image-right .posts__card--pictured, .posts--layout-alternating .posts__card--pictured, .posts--layout-featured .posts__item:first-child .posts__card--pictured) > .posts__body {
-			grid-column: 6 / -1;
+			grid-column: calc(var(--posts-split) + 1) / -1;
 			grid-row: 1;
 		}
 		:where(.posts--layout-image-left .posts__card, .posts--layout-image-right .posts__card, .posts--layout-alternating .posts__card, .posts--layout-featured .posts__item:first-child .posts__card):not(:where(.posts__card--pictured)) > .posts__body {
@@ -285,23 +287,19 @@
 		}
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) :global(.posts__image),
 		:where(.posts--layout-featured .posts__item:first-child) :global(.posts__image) {
-			grid-column: 1 / span 5;
+			grid-column: 1 / calc(var(--posts-split) + 1);
 			grid-row: 1;
 		}
 		:where(.posts--layout-image-right .posts__card--pictured, .posts--layout-alternating .posts__item:nth-child(even) .posts__card--pictured) > .posts__body {
-			grid-column: 1 / span 7;
+			grid-column: 1 / calc(13 - var(--posts-split));
 		}
 		:where(.posts--layout-image-right, .posts--layout-alternating .posts__item:nth-child(even)) :global(.posts__image) {
-			grid-column: 8 / -1;
+			grid-column: calc(13 - var(--posts-split)) / -1;
 		}
 	}
 
 	/* Text only: a contents list, the date and author in a rail beside category, title and excerpt. */
 	@media (min-width: 768px) {
-		:where(.posts--layout-text .posts__body) {
-			grid-template-columns: 12rem minmax(0, 1fr);
-			column-gap: var(--so-space-xl);
-		}
 		:where(.posts--layout-text) .posts__meta {
 			flex-direction: column;
 			grid-column: 1;
@@ -318,7 +316,7 @@
 			grid-column: 2;
 		}
 	}
-	:where(.posts--layout-text .posts__list) {
+	:where(.posts--layout-text) .posts__list {
 		gap: 0;
 	}
 	:where(.posts--layout-text .posts__card) {
@@ -326,11 +324,19 @@
 	}
 
 	.posts__body {
-		display: grid;
-		justify-items: start;
-		align-content: start;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
 		gap: var(--so-space-xs);
 		min-width: 0;
+	}
+	@media (min-width: 768px) {
+		:where(.posts--layout-text) .posts__body {
+			display: grid;
+			grid-template-columns: 12rem minmax(0, 1fr);
+			justify-items: start;
+			align-items: stretch;
+		}
 	}
 	.posts__category {
 		font-family: var(--so-text-eyebrow-family);

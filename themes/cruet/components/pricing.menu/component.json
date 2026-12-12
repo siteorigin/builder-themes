@@ -265,7 +265,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"paddingBlockStart"
 			]
 		},
 		"container": {
@@ -273,7 +274,9 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"rowGap"
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
 			],
 			"variables": {
 				"menuShare": {
@@ -299,6 +302,78 @@
 							"label": "Wide menu"
 						}
 					]
+				},
+				"folioPriceWidth": {
+					"css": "--menu-folio-price-width",
+					"kind": "number",
+					"label": "Price margin width",
+					"description": "The margin the prices stand in before their dishes, in the Folio layout, in quarters of a rem on a phone and about a third wider from tablet up.",
+					"min": 15,
+					"max": 24,
+					"step": 1,
+					"default": 17,
+					"presets": [
+						{
+							"value": 15,
+							"label": "Narrow"
+						},
+						{
+							"value": 17,
+							"label": "Original"
+						},
+						{
+							"value": 22,
+							"label": "Wide"
+						}
+					]
+				},
+				"boardPriceWidth": {
+					"css": "--menu-board-price-width",
+					"kind": "number",
+					"label": "Price column width",
+					"description": "The solid column of prices at the end of a board, in the Board layout, in quarters of a rem.",
+					"min": 20,
+					"max": 32,
+					"step": 2,
+					"default": 24,
+					"presets": [
+						{
+							"value": 20,
+							"label": "Narrow"
+						},
+						{
+							"value": 24,
+							"label": "Original"
+						},
+						{
+							"value": 30,
+							"label": "Wide"
+						}
+					]
+				},
+				"cabinetGapScale": {
+					"css": "--menu-cabinet-gap-scale",
+					"kind": "number",
+					"label": "Card spacing",
+					"description": "The space between the price cards along a shelf, in the Cabinet layout, in hundredths of the usual space; the cards take the rest.",
+					"min": 50,
+					"max": 200,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Close"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 160,
+							"label": "Open"
+						}
+					]
 				}
 			}
 		},
@@ -307,7 +382,8 @@
 			"label": "Intro",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"gap",
+				"paddingBlock"
 			]
 		},
 		"heading": {
@@ -339,6 +415,62 @@
 			"nodeId": "body",
 			"label": "Menu"
 		},
+		"courseColumns": {
+			"nodeId": "courseColumns",
+			"label": "Two columns",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"firstCourseShare": {
+					"css": "--menu-course-share",
+					"kind": "number",
+					"label": "First column width",
+					"description": "How many of twelve shares the first of two columns of courses takes, in the Default, Two columns and Folio layouts; the second takes the rest.",
+					"min": 5,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide second column"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide first column"
+						}
+					]
+				}
+			}
+		},
+		"firstCourseColumn": {
+			"nodeId": "firstCourseColumn",
+			"label": "First column"
+		},
+		"secondCourseColumn": {
+			"nodeId": "secondCourseColumn",
+			"label": "Second column"
+		},
+		"courseArray": {
+			"nodeId": "courseArray",
+			"label": "Courses",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"courseGroup": {
+			"nodeId": "courseGroup",
+			"label": "Course",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
 		"category": {
 			"nodeId": "category",
 			"label": "Category headings",
@@ -351,7 +483,9 @@
 			"nodeId": "item",
 			"label": "Items",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"name": {
@@ -425,6 +559,18 @@
 				"figure"
 			],
 			"of": 10,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Two columns of courses",
+			"part": "courseColumns",
+			"variable": "firstCourseShare",
+			"between": [
+				"firstCourseColumn",
+				"secondCourseColumn"
+			],
+			"of": 12,
 			"sizing": "space"
 		}
 	],

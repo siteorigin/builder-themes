@@ -59,7 +59,7 @@
 {#snippet pictures()}
 	<div class={['tour__stage', so_o?.stage]}>
 		{#each steps as step (step.id)}
-			<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
+			<figure class={['tour__figure', so_o?.pictureMat, open !== step.id && 'so-state-off']} id={pictureId(step)}>
 				{#if has(step.image) || so_editing}
 					<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
 				{:else}
@@ -138,7 +138,8 @@
 
 	/* The section head: eyebrow, heading and lead, unruled (the masthead rule is kept for a page's key heads). */
 	.tour__intro {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xs);
 		margin-block-end: var(--so-space-2xl);
 	}

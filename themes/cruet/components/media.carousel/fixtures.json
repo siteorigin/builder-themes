@@ -476,5 +476,57 @@
 			"eyebrow": "",
 			"lead": ""
 		}
+	},
+	"close-slides": {
+		"overrides": {
+			"track": {
+				"base": {
+					"var:slideGapScale": 50
+				}
+			}
+		}
+	},
+	"open-slides": {
+		"overrides": {
+			"track": {
+				"base": {
+					"var:slideGapScale": 150
+				}
+			},
+			"slideFigure": {
+				"base": {
+					"rowGap": "32px"
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "320px"
+				}
+			}
+		}
+	},
+	"open-slides-in-pairs": {
+		"variants": {
+			"layout": "two-columns"
+		},
+		"overrides": {
+			"track": {
+				"base": {
+					"var:slideGapScale": 150
+				}
+			}
+		}
+	},
+	"open-slides-one-at-a-time": {
+		"variants": {
+			"layout": "one-column"
+		},
+		"overrides": {
+			"track": {
+				"base": {
+					"var:slideGapScale": 150
+				}
+			}
+		}
 	}
 }

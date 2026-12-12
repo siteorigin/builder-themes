@@ -375,6 +375,13 @@
 				"gap"
 			]
 		},
+		"leadCell": {
+			"nodeId": "leadCell",
+			"label": "Large picture",
+			"styleControls": [
+				"rowSpan"
+			]
+		},
 		"item": {
 			"nodeId": "item",
 			"label": "Item",
@@ -389,7 +396,9 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing",
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			],
 			"list": "images"
 		},

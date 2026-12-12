@@ -1192,5 +1192,745 @@
 			"layout": "folio",
 			"tone": "inverse"
 		}
+	},
+	"folio-narrow-first": {
+		"props": {
+			"eyebrow": "From 5 pm",
+			"heading": "Dinner and late supper",
+			"lead": "Cooked in small batches and changed with the market.",
+			"items": [
+				{
+					"id": "m0",
+					"category": "Small plates",
+					"name": "Warm olives",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m1",
+					"category": "Small plates",
+					"name": "Slow-roasted shoulder of salt-marsh lamb with braised fennel",
+					"price": "$128.50",
+					"description": "For two or three to share, carved at the table with its cooking juices.",
+					"tags": "Seasonal, Shareable, Contains nuts"
+				},
+				{
+					"id": "m2",
+					"category": "Small plates",
+					"name": "Bread",
+					"price": "",
+					"description": "Ask what came out of the oven.",
+					"tags": ""
+				},
+				{
+					"id": "m3",
+					"category": "Mains and everything to share at the long table",
+					"name": "Catch of the day",
+					"price": "Market price, ask your server",
+					"description": "Whatever came in this morning.",
+					"tags": ""
+				},
+				{
+					"id": "m4",
+					"category": "Mains and everything to share at the long table",
+					"name": "Knoblauchkartoffelpüree",
+					"price": "$12–$15",
+					"description": "Mashed potato with a great deal of garlic.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "m5",
+					"category": "Mains and everything to share at the long table",
+					"name": "Hake",
+					"price": "$29",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m6",
+					"category": "Sweets",
+					"name": "Plum tart",
+					"price": "$10",
+					"description": "Softly whipped cream.",
+					"tags": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "folio"
+		},
+		"overrides": {
+			"courseColumns": {
+				"base": {
+					"var:firstCourseShare": 5
+				}
+			},
+			"container": {
+				"base": {
+					"var:folioPriceWidth": 15
+				}
+			}
+		}
+	},
+	"folio-wide-first": {
+		"props": {
+			"eyebrow": "From 5 pm",
+			"heading": "Dinner and late supper",
+			"lead": "Cooked in small batches and changed with the market.",
+			"items": [
+				{
+					"id": "m0",
+					"category": "Small plates",
+					"name": "Warm olives",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m1",
+					"category": "Small plates",
+					"name": "Slow-roasted shoulder of salt-marsh lamb with braised fennel",
+					"price": "$128.50",
+					"description": "For two or three to share, carved at the table with its cooking juices.",
+					"tags": "Seasonal, Shareable, Contains nuts"
+				},
+				{
+					"id": "m2",
+					"category": "Small plates",
+					"name": "Bread",
+					"price": "",
+					"description": "Ask what came out of the oven.",
+					"tags": ""
+				},
+				{
+					"id": "m3",
+					"category": "Mains and everything to share at the long table",
+					"name": "Catch of the day",
+					"price": "Market price, ask your server",
+					"description": "Whatever came in this morning.",
+					"tags": ""
+				},
+				{
+					"id": "m4",
+					"category": "Mains and everything to share at the long table",
+					"name": "Knoblauchkartoffelpüree",
+					"price": "$12–$15",
+					"description": "Mashed potato with a great deal of garlic.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "m5",
+					"category": "Mains and everything to share at the long table",
+					"name": "Hake",
+					"price": "$29",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m6",
+					"category": "Sweets",
+					"name": "Plum tart",
+					"price": "$10",
+					"description": "Softly whipped cream.",
+					"tags": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "folio"
+		},
+		"overrides": {
+			"courseColumns": {
+				"base": {
+					"var:firstCourseShare": 7
+				}
+			},
+			"container": {
+				"base": {
+					"var:folioPriceWidth": 24
+				}
+			}
+		}
+	},
+	"columns-wide-first": {
+		"props": {
+			"heading": "Lunch menu",
+			"items": [
+				{
+					"id": "l1",
+					"category": "Soup",
+					"name": "Tomato and basil",
+					"price": "$8",
+					"description": "Served with a heel of bread.",
+					"tags": ""
+				},
+				{
+					"id": "l2",
+					"category": "Soup",
+					"name": "Soup of the day",
+					"price": "$9",
+					"description": "Ask what is on today.",
+					"tags": "Seasonal"
+				},
+				{
+					"id": "l3",
+					"category": "Sandwiches",
+					"name": "Roast chicken, aioli, watercress",
+					"price": "$13",
+					"description": "On sourdough, with pickles.",
+					"tags": ""
+				},
+				{
+					"id": "l4",
+					"category": "Sandwiches",
+					"name": "Grilled cheese and chutney",
+					"price": "$11",
+					"description": "Two cheeses and our own chutney.",
+					"tags": ""
+				},
+				{
+					"id": "l5",
+					"category": "Sandwiches",
+					"name": "Roasted vegetable and hummus",
+					"price": "$12",
+					"description": "On a seeded roll.",
+					"tags": ""
+				},
+				{
+					"id": "l6",
+					"category": "Salads",
+					"name": "Beet, orange and walnut",
+					"price": "$12",
+					"description": "Dressed with sherry vinegar.",
+					"tags": ""
+				},
+				{
+					"id": "l7",
+					"category": "Salads",
+					"name": "Farro and herb",
+					"price": "$13",
+					"description": "Lemon, olive oil and a boiled egg.",
+					"tags": ""
+				},
+				{
+					"id": "l8",
+					"category": "Sides",
+					"name": "Chips and aioli",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "l9",
+					"category": "Sides",
+					"name": "Dressed leaves",
+					"price": "$5",
+					"description": "",
+					"tags": ""
+				}
+			],
+			"eyebrow": "Served from noon"
+		},
+		"overrides": {
+			"courseColumns": {
+				"base": {
+					"var:firstCourseShare": 7
+				}
+			}
+		}
+	},
+	"columns-wide-second": {
+		"props": {
+			"heading": "Lunch menu",
+			"items": [
+				{
+					"id": "l1",
+					"category": "Soup",
+					"name": "Tomato and basil",
+					"price": "$8",
+					"description": "Served with a heel of bread.",
+					"tags": ""
+				},
+				{
+					"id": "l2",
+					"category": "Soup",
+					"name": "Soup of the day",
+					"price": "$9",
+					"description": "Ask what is on today.",
+					"tags": "Seasonal"
+				},
+				{
+					"id": "l3",
+					"category": "Sandwiches",
+					"name": "Roast chicken, aioli, watercress",
+					"price": "$13",
+					"description": "On sourdough, with pickles.",
+					"tags": ""
+				},
+				{
+					"id": "l4",
+					"category": "Sandwiches",
+					"name": "Grilled cheese and chutney",
+					"price": "$11",
+					"description": "Two cheeses and our own chutney.",
+					"tags": ""
+				},
+				{
+					"id": "l5",
+					"category": "Sandwiches",
+					"name": "Roasted vegetable and hummus",
+					"price": "$12",
+					"description": "On a seeded roll.",
+					"tags": ""
+				},
+				{
+					"id": "l6",
+					"category": "Salads",
+					"name": "Beet, orange and walnut",
+					"price": "$12",
+					"description": "Dressed with sherry vinegar.",
+					"tags": ""
+				},
+				{
+					"id": "l7",
+					"category": "Salads",
+					"name": "Farro and herb",
+					"price": "$13",
+					"description": "Lemon, olive oil and a boiled egg.",
+					"tags": ""
+				},
+				{
+					"id": "l8",
+					"category": "Sides",
+					"name": "Chips and aioli",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "l9",
+					"category": "Sides",
+					"name": "Dressed leaves",
+					"price": "$5",
+					"description": "",
+					"tags": ""
+				}
+			],
+			"eyebrow": "Served from noon"
+		},
+		"overrides": {
+			"courseColumns": {
+				"base": {
+					"var:firstCourseShare": 5
+				}
+			}
+		}
+	},
+	"folio-sizes": {
+		"props": {
+			"eyebrow": "From 5 pm",
+			"heading": "Dinner and late supper",
+			"lead": "Cooked in small batches and changed with the market.",
+			"items": [
+				{
+					"id": "m0",
+					"category": "Small plates",
+					"name": "Warm olives",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m1",
+					"category": "Small plates",
+					"name": "Slow-roasted shoulder of salt-marsh lamb with braised fennel",
+					"price": "$128.50",
+					"description": "For two or three to share, carved at the table with its cooking juices.",
+					"tags": "Seasonal, Shareable, Contains nuts"
+				},
+				{
+					"id": "m2",
+					"category": "Small plates",
+					"name": "Bread",
+					"price": "",
+					"description": "Ask what came out of the oven.",
+					"tags": ""
+				},
+				{
+					"id": "m3",
+					"category": "Mains and everything to share at the long table",
+					"name": "Catch of the day",
+					"price": "Market price, ask your server",
+					"description": "Whatever came in this morning.",
+					"tags": ""
+				},
+				{
+					"id": "m4",
+					"category": "Mains and everything to share at the long table",
+					"name": "Knoblauchkartoffelpüree",
+					"price": "$12–$15",
+					"description": "Mashed potato with a great deal of garlic.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "m5",
+					"category": "Mains and everything to share at the long table",
+					"name": "Hake",
+					"price": "$29",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m6",
+					"category": "Sweets",
+					"name": "Plum tart",
+					"price": "$10",
+					"description": "Softly whipped cream.",
+					"tags": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "folio"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"paddingBlock": "80px",
+					"paddingInline": "32px"
+				}
+			},
+			"intro": {
+				"base": {
+					"paddingBlock": "40px"
+				}
+			},
+			"courseArray": {
+				"base": {
+					"gap": "72px"
+				}
+			},
+			"courseGroup": {
+				"base": {
+					"paddingBlock": "16px",
+					"paddingInline": "16px"
+				}
+			}
+		}
+	},
+	"cabinet-close": {
+		"props": {
+			"eyebrow": "From 5 pm",
+			"heading": "Dinner and late supper",
+			"lead": "Cooked in small batches and changed with the market.",
+			"items": [
+				{
+					"id": "m0",
+					"category": "Small plates",
+					"name": "Warm olives",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m1",
+					"category": "Small plates",
+					"name": "Slow-roasted shoulder of salt-marsh lamb with braised fennel",
+					"price": "$128.50",
+					"description": "For two or three to share, carved at the table with its cooking juices.",
+					"tags": "Seasonal, Shareable, Contains nuts"
+				},
+				{
+					"id": "m2",
+					"category": "Small plates",
+					"name": "Bread",
+					"price": "",
+					"description": "Ask what came out of the oven.",
+					"tags": ""
+				},
+				{
+					"id": "m3",
+					"category": "Mains and everything to share at the long table",
+					"name": "Catch of the day",
+					"price": "Market price, ask your server",
+					"description": "Whatever came in this morning.",
+					"tags": ""
+				},
+				{
+					"id": "m4",
+					"category": "Mains and everything to share at the long table",
+					"name": "Knoblauchkartoffelpüree",
+					"price": "$12–$15",
+					"description": "Mashed potato with a great deal of garlic.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "m5",
+					"category": "Mains and everything to share at the long table",
+					"name": "Hake",
+					"price": "$29",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m6",
+					"category": "Sweets",
+					"name": "Plum tart",
+					"price": "$10",
+					"description": "Softly whipped cream.",
+					"tags": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "cabinet",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:cabinetGapScale": 50
+				}
+			},
+			"item": {
+				"base": {
+					"paddingInline": "6px",
+					"minHeight": "260px"
+				}
+			}
+		}
+	},
+	"cabinet-open": {
+		"props": {
+			"eyebrow": "From 5 pm",
+			"heading": "Dinner and late supper",
+			"lead": "Cooked in small batches and changed with the market.",
+			"items": [
+				{
+					"id": "m0",
+					"category": "Small plates",
+					"name": "Warm olives",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m1",
+					"category": "Small plates",
+					"name": "Slow-roasted shoulder of salt-marsh lamb with braised fennel",
+					"price": "$128.50",
+					"description": "For two or three to share, carved at the table with its cooking juices.",
+					"tags": "Seasonal, Shareable, Contains nuts"
+				},
+				{
+					"id": "m2",
+					"category": "Small plates",
+					"name": "Bread",
+					"price": "",
+					"description": "Ask what came out of the oven.",
+					"tags": ""
+				},
+				{
+					"id": "m3",
+					"category": "Mains and everything to share at the long table",
+					"name": "Catch of the day",
+					"price": "Market price, ask your server",
+					"description": "Whatever came in this morning.",
+					"tags": ""
+				},
+				{
+					"id": "m4",
+					"category": "Mains and everything to share at the long table",
+					"name": "Knoblauchkartoffelpüree",
+					"price": "$12–$15",
+					"description": "Mashed potato with a great deal of garlic.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "m5",
+					"category": "Mains and everything to share at the long table",
+					"name": "Hake",
+					"price": "$29",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m6",
+					"category": "Sweets",
+					"name": "Plum tart",
+					"price": "$10",
+					"description": "Softly whipped cream.",
+					"tags": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "cabinet",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:cabinetGapScale": 200
+				}
+			}
+		}
+	},
+	"board-narrow-prices": {
+		"props": {
+			"eyebrow": "From 5 pm",
+			"heading": "Dinner and late supper",
+			"lead": "Cooked in small batches and changed with the market.",
+			"items": [
+				{
+					"id": "m0",
+					"category": "Small plates",
+					"name": "Warm olives",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m1",
+					"category": "Small plates",
+					"name": "Slow-roasted shoulder of salt-marsh lamb with braised fennel",
+					"price": "$128.50",
+					"description": "For two or three to share, carved at the table with its cooking juices.",
+					"tags": "Seasonal, Shareable, Contains nuts"
+				},
+				{
+					"id": "m2",
+					"category": "Small plates",
+					"name": "Bread",
+					"price": "",
+					"description": "Ask what came out of the oven.",
+					"tags": ""
+				},
+				{
+					"id": "m3",
+					"category": "Mains and everything to share at the long table",
+					"name": "Catch of the day",
+					"price": "Market price, ask your server",
+					"description": "Whatever came in this morning.",
+					"tags": ""
+				},
+				{
+					"id": "m4",
+					"category": "Mains and everything to share at the long table",
+					"name": "Knoblauchkartoffelpüree",
+					"price": "$12–$15",
+					"description": "Mashed potato with a great deal of garlic.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "m5",
+					"category": "Mains and everything to share at the long table",
+					"name": "Hake",
+					"price": "$29",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m6",
+					"category": "Sweets",
+					"name": "Plum tart",
+					"price": "$10",
+					"description": "Softly whipped cream.",
+					"tags": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "board"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:boardPriceWidth": 20
+				}
+			},
+			"item": {
+				"base": {
+					"paddingInline": "32px",
+					"minHeight": "120px"
+				}
+			}
+		}
+	},
+	"board-wide-prices": {
+		"props": {
+			"eyebrow": "From 5 pm",
+			"heading": "Dinner and late supper",
+			"lead": "Cooked in small batches and changed with the market.",
+			"items": [
+				{
+					"id": "m0",
+					"category": "Small plates",
+					"name": "Warm olives",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m1",
+					"category": "Small plates",
+					"name": "Slow-roasted shoulder of salt-marsh lamb with braised fennel",
+					"price": "$128.50",
+					"description": "For two or three to share, carved at the table with its cooking juices.",
+					"tags": "Seasonal, Shareable, Contains nuts"
+				},
+				{
+					"id": "m2",
+					"category": "Small plates",
+					"name": "Bread",
+					"price": "",
+					"description": "Ask what came out of the oven.",
+					"tags": ""
+				},
+				{
+					"id": "m3",
+					"category": "Mains and everything to share at the long table",
+					"name": "Catch of the day",
+					"price": "Market price, ask your server",
+					"description": "Whatever came in this morning.",
+					"tags": ""
+				},
+				{
+					"id": "m4",
+					"category": "Mains and everything to share at the long table",
+					"name": "Knoblauchkartoffelpüree",
+					"price": "$12–$15",
+					"description": "Mashed potato with a great deal of garlic.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "m5",
+					"category": "Mains and everything to share at the long table",
+					"name": "Hake",
+					"price": "$29",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m6",
+					"category": "Sweets",
+					"name": "Plum tart",
+					"price": "$10",
+					"description": "Softly whipped cream.",
+					"tags": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "board"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:boardPriceWidth": 32
+				}
+			}
+		}
 	}
 }

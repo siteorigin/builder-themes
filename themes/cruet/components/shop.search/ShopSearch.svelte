@@ -76,7 +76,7 @@
 			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
-		<form class="shop-search__form" role="search" onsubmit={submit}>
+		<form class={['shop-search__form', so_o?.form]} role="search" onsubmit={submit}>
 			<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
 			<input
 				class={['shop-search__field', so_o?.field]}
@@ -90,7 +90,7 @@
 				aria-controls="{uid}-found"
 			/>
 		</form>
-		<div class="shop-search__found" id="{uid}-found">
+		<div class={['shop-search__found', so_o?.results]} id="{uid}-found">
 			{#if search.query.length >= 2}
 				<ShopNote status={found.status} empty={!total} sampled={found.unreached} retry={found.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 				{#if suggest && total}

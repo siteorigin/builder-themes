@@ -501,15 +501,17 @@
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 				{#if has(heading)}
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
-					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
-					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
-					{/if}
+					<div class={['so-form__title-side', so_o?.titleColumn]}>
+						{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+						{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
+						{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+						{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+						{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+						{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+						{/if}
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}<div class={['so-form__lead-side', so_o?.leadColumn]}><p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p></div>{/if}
 			</div>
 		{/if}
 		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
@@ -664,8 +666,10 @@
 	}
 
 	/* One column on a phone; from desktop the words hang in a rail and the form sits beside them. */
+	/* How many of twelve shares the brief's margin takes beside the answers, from desktop up. */
 	.so-form__inner {
 		--form-split: 4;
+		--form-brief-rail-share: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		inline-size: 100%;
@@ -673,7 +677,9 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
+	/* How many of eleven shares the heading takes beside the supporting text, where they stand side by side. */
 	.so-form__intro {
+		--form-heading-split: 7;
 		display: grid;
 		min-width: 0;
 	}
@@ -1232,6 +1238,7 @@
 		border-block-start: 6px solid var(--form-label);
 		background-color: var(--form-field);
 		gap: var(--so-space-lg) var(--so-space-xl);
+		overflow: clip;
 	}
 	:where(.so-form--layout-brief) .so-form__group {
 		position: relative;
@@ -1246,13 +1253,12 @@
 		text-transform: none;
 		text-wrap: balance;
 	}
-	/* The rule over a part runs the width of the sheet, over the margin and the answers. */
+	/* The rule over a part runs the width of the sheet, over the margin and the answers: the sheet cuts it at its edges. */
 	:where(.so-form--layout-brief) .so-form__group::before {
 		content: '';
 		position: absolute;
 		inset-block-start: 0;
-		inset-inline-start: calc(var(--brief-pad) * -1);
-		inline-size: calc(100cqi + 2 * var(--brief-pad));
+		inset-inline: -100vw;
 		border-block-start: 1px solid var(--form-rule);
 	}
 	/* The sheet's own edge is the first part's rule. */
@@ -1308,9 +1314,9 @@
 		:where(.so-form--layout-brief .so-form__form)::before {
 			content: '';
 			position: absolute;
+			grid-column: 1 / span 2;
 			inset-block: 0;
-			inset-inline-start: 0;
-			inline-size: calc((100cqi - 5 * var(--so-space-xl)) / 3 + var(--so-space-xl) * 1.5 + var(--brief-pad));
+			inset-inline: -100vw calc(var(--so-space-xl) / -2);
 			background-color: color-mix(in srgb, var(--form-label) 9%, transparent);
 		}
 		:where(.so-form--layout-brief .so-form__form) > .so-form__group {
@@ -1343,11 +1349,17 @@
 		}
 	}
 	@media (min-width: 1024px) {
+		/* The margin is the first two of the six columns, whatever its share; the answers divide the rest evenly. */
+		:where(.so-form--layout-brief) .so-form__form {
+			--brief-rail: calc((100% - 2 * var(--so-space-xl)) * var(--form-brief-rail-share) / 12);
+			grid-template-columns: repeat(2, calc((var(--brief-rail) - var(--so-space-xl)) / 2)) repeat(4, minmax(0, 1fr));
+		}
 		:where(.so-form--layout-brief) .so-form__actions {
 			grid-column: 3 / -1;
+			align-self: start;
 		}
 		:where(.so-form--layout-brief) .so-form__messages {
-			margin-inline-start: calc((100% - 2 * var(--so-space-lg) + var(--so-space-xl)) / 3 + var(--so-space-lg));
+			margin-inline-start: calc((100% - 2 * var(--so-space-lg) - 2 * var(--so-space-xl)) * var(--form-brief-rail-share) / 12 + var(--so-space-xl) + var(--so-space-lg));
 		}
 	}
 
@@ -1445,11 +1457,10 @@
 	}
 	@media (min-width: 1024px) {
 		/* The words across the head: the heading at the start and the supporting text level with its last line. */
-		:where(.so-form--layout-brief, .so-form--layout-poster) .so-form__intro:where(:has(> .so-form__lead):has(> .so-form__heading)) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+		:where(.so-form--layout-brief, .so-form--layout-poster) .so-form__intro:where(:has(> .so-form__lead-side):has(> .so-form__title-side)) {
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--form-heading-split) / 11) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: end;
-			justify-content: space-between;
 		}
 		:where(.so-form--layout-brief, .so-form--layout-poster) .so-form__eyebrow {
 			grid-column: 1 / -1;

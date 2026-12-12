@@ -512,6 +512,13 @@
 				"maxWidth"
 			]
 		},
+		"stage": {
+			"nodeId": "stage",
+			"label": "Picture area",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"figure": {
 			"nodeId": "figure",
 			"label": "Picture",
@@ -527,7 +534,9 @@
 				"radius",
 				"shadow",
 				"border",
-				"background"
+				"background",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"media": {

@@ -216,5 +216,76 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"roomy-steps-and-mat": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Mixed the evening before",
+					"description": "The dough is mixed late in the day and left to rise slowly overnight, so the flavour has time to build before the oven is lit.",
+					"image": {
+						"assetId": "@media:dough-hands",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Shaped at first light",
+					"description": "Each loaf is shaped by hand while the oven comes up to heat. No two look exactly alike, which is how you can tell.",
+					"image": {
+						"assetId": "@media:buns",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Out of the oven by seven",
+					"description": "The first loaves reach the counter still warm. The rest follow through the morning until the shelves are bare.",
+					"image": {
+						"assetId": "@media:oven-loaves",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			},
+			"stepTitle": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.lg"
+					},
+					"paddingInline": {
+						"token": "space.md"
+					},
+					"minHeight": "7rem"
+				}
+			},
+			"stepText": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"pictureMat": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.xl"
+					},
+					"paddingInline": {
+						"token": "space.2xl"
+					}
+				}
+			}
+		}
 	}
 }

@@ -587,5 +587,638 @@
 			"layout": "poster",
 			"tone": "brand"
 		}
+	},
+	"picture-wide": {
+		"props": {
+			"eyebrow": "Flatbreads from the hatch",
+			"heading": "Where to find the truck each week",
+			"headingLevel": "h1",
+			"lead": "Our usual week. If a stop changes, we post it on the Find us page first.",
+			"items": [
+				{
+					"id": "w0",
+					"day": "Tuesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Dockside lunch",
+					"details": "",
+					"place": "Harbour Street, east gate",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "w1",
+					"day": "Wednesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Hall Square",
+					"details": "",
+					"place": "Hall Square, by the market stalls",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w2",
+					"day": "Thursday",
+					"time": "5 pm to 9 pm",
+					"title": "Pier Market, evening",
+					"details": "",
+					"place": "Pier Market, Quay Street car park",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w3",
+					"day": "Friday",
+					"time": "5 pm to 9:30 pm",
+					"title": "Brewery yard",
+					"details": "",
+					"place": "Brewery yard, Mill Lane",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w4",
+					"day": "Saturday",
+					"time": "11 am to 3 pm",
+					"title": "Saturday market",
+					"details": "Last orders at 2:30 pm.",
+					"place": "Old Market, north end",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Book the truck",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"image": {
+				"assetId": "@media:table-bread",
+				"alt": "A sample picture"
+			},
+			"linkLabel": "See the menu",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		},
+		"variants": {
+			"layout": "masthead"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:scheduleShare": 5
+				}
+			}
+		}
+	},
+	"picture-narrow": {
+		"props": {
+			"eyebrow": "Food truck and catering van",
+			"heading": "Find us this week, at the markets, the breweries and the weekend festival by the river",
+			"lead": "A longer passage that runs to three or four sentences, to show how the schedule holds more text than its defaults give: the menu is the same at every stop, but the window closes when the food runs out.",
+			"actionLabel": "Book the truck",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"items": [
+				{
+					"id": "a",
+					"day": "Thursday, 12 June, the week of the harbour festival",
+					"time": "11:30–14:00",
+					"title": "Harbour market with a much longer name than the other stops",
+					"details": "Lunch window: tacos, rice bowls and cold brew. A longer passage that runs to three or four sentences, to show how the schedule holds more text than its defaults give: the menu is the same at every stop, but the window closes when the food runs out.",
+					"place": "Quay Street, by the fish stalls on the old pier at the far end of the harbour front",
+					"actionLabel": "Get directions to the harbour market",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "b",
+					"day": "Thursday, 12 June, the week of the harbour festival",
+					"time": "17:30–21:00",
+					"title": "Brewhouse yard",
+					"details": "",
+					"place": "14 Mill Lane",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "c",
+					"day": "Friday, 13 June",
+					"time": "12:00",
+					"title": "Riverside park",
+					"details": "Picnic boxes.",
+					"place": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"headingLevel": "h1",
+			"image": {
+				"assetId": "@media:table-bread",
+				"alt": "A sample picture"
+			},
+			"linkLabel": "See the menu",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		},
+		"variants": {
+			"layout": "masthead"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:scheduleShare": 8
+				}
+			}
+		}
+	},
+	"picture-sizes": {
+		"props": {
+			"eyebrow": "Flatbreads from the hatch",
+			"heading": "Where to find the truck each week",
+			"headingLevel": "h1",
+			"lead": "Our usual week. If a stop changes, we post it on the Find us page first.",
+			"items": [
+				{
+					"id": "w0",
+					"day": "Tuesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Dockside lunch",
+					"details": "",
+					"place": "Harbour Street, east gate",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "w1",
+					"day": "Wednesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Hall Square",
+					"details": "",
+					"place": "Hall Square, by the market stalls",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w2",
+					"day": "Thursday",
+					"time": "5 pm to 9 pm",
+					"title": "Pier Market, evening",
+					"details": "",
+					"place": "Pier Market, Quay Street car park",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w3",
+					"day": "Friday",
+					"time": "5 pm to 9:30 pm",
+					"title": "Brewery yard",
+					"details": "",
+					"place": "Brewery yard, Mill Lane",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w4",
+					"day": "Saturday",
+					"time": "11 am to 3 pm",
+					"title": "Saturday market",
+					"details": "Last orders at 2:30 pm.",
+					"place": "Old Market, north end",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Book the truck",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"image": {
+				"assetId": "@media:table-bread",
+				"alt": "A sample picture"
+			},
+			"linkLabel": "See the menu",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		},
+		"variants": {
+			"layout": "masthead"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"minHeight": "820px"
+				}
+			},
+			"dayGroup": {
+				"base": {
+					"paddingBlock": "24px"
+				}
+			},
+			"strip": {
+				"base": {
+					"paddingBlock": "48px"
+				}
+			},
+			"stripActions": {
+				"base": {
+					"gap": "32px"
+				}
+			},
+			"stripLink": {
+				"base": {
+					"paddingInline": "48px",
+					"minHeight": "64px"
+				}
+			}
+		}
+	},
+	"masthead-narrow-heading": {
+		"props": {
+			"eyebrow": "Food truck and catering van",
+			"heading": "Find us this week, at the markets, the breweries and the weekend festival by the river",
+			"lead": "A longer passage that runs to three or four sentences, to show how the schedule holds more text than its defaults give: the menu is the same at every stop, but the window closes when the food runs out.",
+			"actionLabel": "See every stop this month",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"items": [
+				{
+					"id": "a",
+					"day": "Thursday, 12 June, the week of the harbour festival",
+					"time": "11:30–14:00",
+					"title": "Harbour market with a much longer name than the other stops",
+					"details": "Lunch window: tacos, rice bowls and cold brew. A longer passage that runs to three or four sentences, to show how the schedule holds more text than its defaults give: the menu is the same at every stop, but the window closes when the food runs out.",
+					"place": "Quay Street, by the fish stalls on the old pier at the far end of the harbour front",
+					"actionLabel": "Get directions to the harbour market",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "b",
+					"day": "Thursday, 12 June, the week of the harbour festival",
+					"time": "17:30–21:00",
+					"title": "Brewhouse yard",
+					"details": "",
+					"place": "14 Mill Lane",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "c",
+					"day": "Friday, 13 June",
+					"time": "12:00",
+					"title": "Riverside park",
+					"details": "Picnic boxes.",
+					"place": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "masthead"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"masthead-wide-heading": {
+		"props": {
+			"eyebrow": "Flatbreads from the hatch",
+			"heading": "Where to find the truck each week",
+			"headingLevel": "h1",
+			"lead": "Our usual week. If a stop changes, we post it on the Find us page first.",
+			"items": [
+				{
+					"id": "w0",
+					"day": "Tuesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Dockside lunch",
+					"details": "",
+					"place": "Harbour Street, east gate",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "w1",
+					"day": "Wednesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Hall Square",
+					"details": "",
+					"place": "Hall Square, by the market stalls",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w2",
+					"day": "Thursday",
+					"time": "5 pm to 9 pm",
+					"title": "Pier Market, evening",
+					"details": "",
+					"place": "Pier Market, Quay Street car park",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w3",
+					"day": "Friday",
+					"time": "5 pm to 9:30 pm",
+					"title": "Brewery yard",
+					"details": "",
+					"place": "Brewery yard, Mill Lane",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w4",
+					"day": "Saturday",
+					"time": "11 am to 3 pm",
+					"title": "Saturday market",
+					"details": "Last orders at 2:30 pm.",
+					"place": "Old Market, north end",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Weather and changes",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/find-us"
+			}
+		},
+		"variants": {
+			"layout": "masthead"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"poster-narrow-heading": {
+		"props": {
+			"eyebrow": "Flatbreads from the hatch",
+			"heading": "Where to find the truck each week",
+			"headingLevel": "h1",
+			"lead": "Our usual week. If a stop changes, we post it on the Find us page first.",
+			"items": [
+				{
+					"id": "w0",
+					"day": "Tuesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Dockside lunch",
+					"details": "",
+					"place": "Harbour Street, east gate",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "w1",
+					"day": "Wednesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Hall Square",
+					"details": "",
+					"place": "Hall Square, by the market stalls",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w2",
+					"day": "Thursday",
+					"time": "5 pm to 9 pm",
+					"title": "Pier Market, evening",
+					"details": "",
+					"place": "Pier Market, Quay Street car park",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w3",
+					"day": "Friday",
+					"time": "5 pm to 9:30 pm",
+					"title": "Brewery yard",
+					"details": "",
+					"place": "Brewery yard, Mill Lane",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w4",
+					"day": "Saturday",
+					"time": "11 am to 3 pm",
+					"title": "Saturday market",
+					"details": "Last orders at 2:30 pm.",
+					"place": "Old Market, north end",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Weather and changes",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/find-us"
+			}
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "brand"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"poster-wide-heading": {
+		"props": {
+			"eyebrow": "Flatbreads from the hatch",
+			"heading": "Where to find the truck each week",
+			"headingLevel": "h1",
+			"lead": "Our usual week. If a stop changes, we post it on the Find us page first.",
+			"items": [
+				{
+					"id": "w0",
+					"day": "Tuesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Dockside lunch",
+					"details": "",
+					"place": "Harbour Street, east gate",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "w1",
+					"day": "Wednesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Hall Square",
+					"details": "",
+					"place": "Hall Square, by the market stalls",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w2",
+					"day": "Thursday",
+					"time": "5 pm to 9 pm",
+					"title": "Pier Market, evening",
+					"details": "",
+					"place": "Pier Market, Quay Street car park",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w3",
+					"day": "Friday",
+					"time": "5 pm to 9:30 pm",
+					"title": "Brewery yard",
+					"details": "",
+					"place": "Brewery yard, Mill Lane",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w4",
+					"day": "Saturday",
+					"time": "11 am to 3 pm",
+					"title": "Saturday market",
+					"details": "Last orders at 2:30 pm.",
+					"place": "Old Market, north end",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Weather and changes",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/find-us"
+			}
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "brand"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 8
+				}
+			},
+			"dayGroup": {
+				"base": {
+					"paddingBlock": "32px"
+				}
+			}
+		}
 	}
 }

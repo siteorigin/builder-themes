@@ -94,7 +94,7 @@
 
 {#snippet aside()}
 	{#if has(lead) || linked}
-		<div class="schedule__aside">
+		<div class={['schedule__aside', so_o?.aside]}>
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['schedule__lead', so_o?.lead]}>{lead}</p>{/if}
 			<!-- In the masthead the week is the page's opening, so its link is the page's one filled action; elsewhere a text link. -->
 			{#if linked}<SoLink data-so-text={so_text?.('linkLabel')} link={link} appearance={masthead || variant_layout === 'poster' ? 'primary' : 'text'} class="schedule__link">{linkLabel}</SoLink>{/if}
@@ -106,76 +106,86 @@
 	<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['schedule__action', so_o?.action]}>{actionLabel}</SoLink>
 {/snippet}
 
+{#snippet week()}
+	{#if hasIntro}
+		<div class={['schedule__intro', so_o?.intro]}>
+			{#if has(eyebrow) || has(heading)}
+				<div class={['schedule__title-side', so_o?.headingColumn]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="schedule__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['schedule__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+				</div>
+			{/if}
+			{#if !pictured}{@render aside()}{/if}
+		</div>
+	{/if}
+	{#if !empty || showEmpty || has(actionLabel)}
+		<div class="schedule__body">
+			{#if showEmpty}
+				<div class="schedule__empty">
+					{#if has(emptyText)}<p data-so-text={so_text?.('emptyText')} class="schedule__empty-text">{emptyText}</p>{/if}
+					{#if showEmptyAction}
+						<SoLink data-so-text={so_text?.('emptyActionLabel')} link={emptyActionLink} appearance="text" class="schedule__empty-action">{emptyActionLabel}</SoLink>
+					{/if}
+				</div>
+			{/if}
+			{#each days as day (day.id)}
+				<div class={['schedule__day', !has(day.label) && 'schedule__day--bare', so_o?.dayGroup]}>
+					{#if has(day.label)}
+						<svelte:element this={dayHeading} class={['schedule__day-heading', so_o?.day]}>{day.label}</svelte:element>
+					{/if}
+					<ol class="schedule__items" role="list">
+						{#each day.items as item (item.id)}
+							<li class={['schedule__item', so_o?.item]}>
+								<!-- A time reads in its own direction, so "10:30–11:15" never runs backwards in right-to-left text. -->
+								{#if has(words(item.time))}<p class={['schedule__time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>{/if}
+								{#if has(words(item.title)) || has(words(item.details))}
+									<div class="schedule__what">
+										{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
+										{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class="schedule__details">{item.details}</p>{/if}
+									</div>
+								{/if}
+								{#if has(words(item.place)) || has(item.actionLabel)}
+									<div class="schedule__where">
+										{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class="schedule__place">{item.place}</p>{/if}
+										{#if has(item.actionLabel)}
+											<SoLink link={item.actionLink} appearance="text" class="schedule__directions">{item.actionLabel}</SoLink>
+										{/if}
+									</div>
+								{/if}
+							</li>
+						{/each}
+					</ol>
+				</div>
+			{/each}
+			<!-- A follow-on action, outlined: a page's one filled action is its header's, its masthead's or its closing band's. -->
+			{#if has(actionLabel) && !pictured}{@render action()}{/if}
+		</div>
+	{/if}
+{/snippet}
+
 <section
 	class={['schedule', 'so-section', `schedule--tone-${variant_tone}`, `schedule--layout-${variant_layout}`, undated && 'schedule--undated', pictured && 'schedule--pictured', (masthead || variant_layout === 'poster') && 'schedule--spacing-none', longHeading && 'schedule--long-heading', briefHeading && 'schedule--brief-heading', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['schedule__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['schedule__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="schedule__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['schedule__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if !pictured}{@render aside()}{/if}
-			</div>
-		{/if}
-		{#if !empty || showEmpty || has(actionLabel)}
-			<div class="schedule__body">
-				{#if showEmpty}
-					<div class="schedule__empty">
-						{#if has(emptyText)}<p data-so-text={so_text?.('emptyText')} class="schedule__empty-text">{emptyText}</p>{/if}
-						{#if showEmptyAction}
-							<SoLink data-so-text={so_text?.('emptyActionLabel')} link={emptyActionLink} appearance="text" class="schedule__empty-action">{emptyActionLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
-				{#each days as day (day.id)}
-					<div class={['schedule__day', !has(day.label) && 'schedule__day--bare']}>
-						{#if has(day.label)}
-							<svelte:element this={dayHeading} class={['schedule__day-heading', so_o?.day]}>{day.label}</svelte:element>
-						{/if}
-						<ol class="schedule__items" role="list">
-							{#each day.items as item (item.id)}
-								<li class={['schedule__item', so_o?.item]}>
-									<!-- A time reads in its own direction, so "10:30–11:15" never runs backwards in right-to-left text. -->
-									{#if has(words(item.time))}<p class={['schedule__time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>{/if}
-									{#if has(words(item.title)) || has(words(item.details))}
-										<div class="schedule__what">
-											{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
-											{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class="schedule__details">{item.details}</p>{/if}
-										</div>
-									{/if}
-									{#if has(words(item.place)) || has(item.actionLabel)}
-										<div class="schedule__where">
-											{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class="schedule__place">{item.place}</p>{/if}
-											{#if has(item.actionLabel)}
-												<SoLink link={item.actionLink} appearance="text" class="schedule__directions">{item.actionLabel}</SoLink>
-											{/if}
-										</div>
-									{/if}
-								</li>
-							{/each}
-						</ol>
-					</div>
-				{/each}
-				<!-- A follow-on action, outlined: a page's one filled action is its header's, its masthead's or its closing band's. -->
-				{#if has(actionLabel) && !pictured}{@render action()}{/if}
-			</div>
-		{/if}
 		{#if pictured}
+			<div class={['schedule__side', so_o?.scheduleColumn]}>{@render week()}</div>
 			<figure class={['schedule__figure', so_o?.figure]}>
 				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 40vw, 100vw" class={['schedule__image', so_o?.media]} />
 			</figure>
+		{:else}
+			{@render week()}
 		{/if}
 	</div>
 	{#if pictured && (has(lead) || linked || has(actionLabel))}
 		<div class="schedule__strip">
-			<div class="schedule__strip-inner">
+			<div class={['schedule__strip-inner', so_o?.strip]}>
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['schedule__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if linked || has(actionLabel)}
-					<div class="schedule__strip-actions">
-						{#if linked}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="primary" class="schedule__link">{linkLabel}</SoLink>{/if}
+					<div class={['schedule__strip-actions', so_o?.stripActions]}>
+						{#if linked}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="primary" class={['schedule__link', so_o?.stripLink]}>{linkLabel}</SoLink>{/if}
 						{#if has(actionLabel)}{@render action()}{/if}
 					</div>
 				{/if}
@@ -242,17 +252,24 @@
 	}
 
 	/* The layout below follows this box's width, so the schedule reads the same in a narrow column as on a phone. */
+	/* How many of twelve shares the week takes beside its picture, from desktop up. */
 	.schedule__inner {
+		--schedule-split: 7;
 		container-type: inline-size;
 		inline-size: 100%;
 		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
+	/* How many of eleven shares the heading takes beside its supporting text, where the two sit side by side. */
 	.schedule__intro {
+		--schedule-heading-split: 7;
 		display: grid;
 		justify-items: start;
 		margin-block-end: var(--so-space-2xl);
+	}
+	.schedule__title-side {
+		display: contents;
 	}
 	.schedule__eyebrow {
 		margin: 0 0 var(--so-space-xs);
@@ -682,17 +699,18 @@
 	@container (min-width: 48rem) {
 		:where(.schedule--layout-masthead) .schedule__intro {
 			margin-block-end: var(--so-space-xl);
-			grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter, var(--so-space-xl))) * var(--schedule-heading-split) / 11) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter, var(--so-space-xl));
 			align-items: end;
 		}
-		:where(.schedule--layout-masthead) .schedule__eyebrow,
-		:where(.schedule--layout-masthead) .schedule__heading {
-			grid-column: 1;
+		:where(.schedule--layout-masthead) .schedule__title-side {
+			display: block;
+			justify-self: stretch;
+			min-inline-size: 0;
 		}
 		:where(.schedule--layout-masthead) .schedule__aside {
 			grid-column: 2;
-			grid-row: 1 / span 2;
+			justify-self: stretch;
 			align-self: end;
 		}
 		:where(.schedule--layout-masthead) .schedule__lead {
@@ -795,6 +813,9 @@
 		.schedule:where(.schedule--pictured) {
 			padding-block-start: 0;
 		}
+		.schedule__side {
+			display: contents;
+		}
 		:where(.schedule--pictured) .schedule__inner {
 			display: grid;
 			grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
@@ -881,25 +902,24 @@
 		}
 		:where(.schedule--pictured) .schedule__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-			grid-template-rows: auto minmax(0, 1fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--schedule-split) / 12) minmax(0, 1fr);
 			min-block-size: clamp(30rem, 100svh - 10.4rem, 39.6rem);
 			column-gap: var(--so-space-2xl);
 			padding-block-end: 0;
 		}
+		.schedule__side {
+			min-inline-size: 0;
+		}
 		:where(.schedule--pictured) .schedule__intro {
-			grid-column: 1;
 			margin-block: var(--so-space-lg) var(--so-space-md);
 		}
 		:where(.schedule--pictured) .schedule__body {
-			grid-column: 1;
 			align-content: start;
 			margin-block-end: var(--so-space-lg);
 		}
 		/* The picture runs from the header to the strip and on to the page's own edge. */
 		.schedule__figure {
 			position: relative;
-			grid-row: 1 / span 2;
 			grid-column: 2;
 			margin: 0;
 			margin-inline-end: calc((100vw - min(100vw, var(--so-container-content) + 2 * var(--so-container-gutter))) / -2 - var(--so-container-gutter));
@@ -1062,16 +1082,18 @@
 	}
 	@container (min-width: 40rem) {
 		:where(.schedule--layout-poster) .schedule__intro {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter, var(--so-space-xl))) * var(--schedule-heading-split) / 11) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter, var(--so-space-xl));
 			align-items: end;
 		}
-		:where(.schedule--layout-poster) :is(.schedule__eyebrow, .schedule__heading) {
-			grid-column: 1;
+		:where(.schedule--layout-poster) .schedule__title-side {
+			display: block;
+			justify-self: stretch;
+			min-inline-size: 0;
 		}
 		:where(.schedule--layout-poster) .schedule__aside {
 			grid-column: 2;
-			grid-row: 1 / span 2;
+			justify-self: stretch;
 			padding-block-end: var(--so-space-xs);
 		}
 		:where(.schedule--layout-poster) .schedule__day {

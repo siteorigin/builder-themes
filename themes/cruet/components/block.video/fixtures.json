@@ -54,5 +54,21 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"standard-shape": {
+		"props": {
+			"title": "A morning in the bakery",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			},
+			"caption": "Shaping the first loaves before opening."
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"aspectRatio": "4 / 3"
+				}
+			}
+		}
 	}
 }

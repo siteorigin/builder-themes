@@ -354,8 +354,39 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
-			]
+				"maxWidth",
+				"minHeight"
+			],
+			"variables": {
+				"scheduleShare": {
+					"css": "--schedule-split",
+					"kind": "number",
+					"label": "Schedule width",
+					"description": "How many of twelve shares the week takes beside its picture, in the Masthead layout from desktop up; the picture takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide schedule"
+						}
+					]
+				}
+			}
+		},
+		"scheduleColumn": {
+			"nodeId": "scheduleColumn",
+			"label": "Schedule side"
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -363,6 +394,47 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--schedule-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of eleven shares the heading takes beside its supporting text, where a wide Masthead or Poster sets them side by side.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide text"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"headingColumn": {
+			"nodeId": "headingColumn",
+			"label": "Heading side"
+		},
+		"aside": {
+			"nodeId": "aside",
+			"label": "Supporting text"
+		},
+		"dayGroup": {
+			"nodeId": "dayGroup",
+			"label": "Day row",
+			"styleControls": [
+				"paddingBlock"
 			]
 		},
 		"heading": {
@@ -448,6 +520,29 @@
 				"objectPosition",
 				"radius"
 			]
+		},
+		"strip": {
+			"nodeId": "strip",
+			"label": "Closing band",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"stripActions": {
+			"nodeId": "stripActions",
+			"label": "Band actions",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"stripLink": {
+			"nodeId": "stripLink",
+			"label": "Band button",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
 		}
 	},
 	"variantAxes": {
@@ -486,5 +581,31 @@
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Week and picture",
+			"part": "container",
+			"variable": "scheduleShare",
+			"between": [
+				"scheduleColumn",
+				"figure"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Heading and supporting text",
+			"part": "intro",
+			"variable": "headingShare",
+			"between": [
+				"headingColumn",
+				"aside"
+			],
+			"of": 11,
+			"sizing": "space"
+		}
+	]
 }

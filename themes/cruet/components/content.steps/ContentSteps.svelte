@@ -45,18 +45,20 @@
 >
 	<div class={['steps__inner', 'so-container', so_o?.container]}>
 		{#if hasIntro}
-			<div class={['steps__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+			<div class={['steps__head', so_o?.introColumn]}>
+				<div class={['steps__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
 			</div>
 		{/if}
 		{#if has(steps) || has(actionLabel)}
-			<div class="steps__body">
+			<div class={['steps__body', so_o?.stepsBody]}>
 				{#if has(steps)}
-					<ol class="steps__list">
+					<ol class={['steps__list', so_o?.stepsList]}>
 						{#each steps as step, i (step.id)}
 							<li class="steps__step">
 								<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">
@@ -99,9 +101,18 @@
 		padding-block: var(--so-space-section);
 	}
 
+	/* Heading beside steps: how many of eleven parts the head takes, the steps the rest. */
+	.steps__inner {
+		--steps-heading-split: 4;
+	}
+
 	/* The section head: eyebrow, heading and lead. */
+	.steps__head {
+		min-inline-size: 0;
+	}
 	.steps__intro {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xs);
 		margin-block-end: var(--so-space-2xl);
 	}
@@ -267,7 +278,7 @@
 	@media (min-width: 900px) {
 		:where(.steps--layout-split) .steps__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--steps-heading-split) / 11) minmax(0, 1fr);
 			column-gap: var(--so-space-3xl);
 			align-items: start;
 		}

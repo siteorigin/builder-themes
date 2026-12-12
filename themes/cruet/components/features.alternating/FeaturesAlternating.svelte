@@ -49,9 +49,15 @@
 			<div class={['alternating__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="alternating__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
+					<div class="alternating__heading-box">
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}
+					<div class="alternating__lead-box">
+						<p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p>
+					</div>
+				{/if}
 			</div>
 		{/if}
 		{#if has(items)}
@@ -59,14 +65,20 @@
 				{#each items as item (item.id)}
 					<li class={['alternating__row', `alternating__row--side-${item.side === 'start' ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
 						{#if has(item.image) || so_editing}
-							<div class="alternating__figure">
+							<div class={['alternating__figure', so_o?.rowFrame, so_oi?.[item.id]?.rowFrame]}>
 								<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 							</div>
 						{/if}
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
 							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
-							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
-							{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
+							<div class="alternating__name">
+								<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
+							</div>
+							{#if has(item.text)}
+								<div class="alternating__words">
+									<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>
+								</div>
+							{/if}
 							{#if has(item.linkLabel)}
 								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
 							{/if}
@@ -103,7 +115,7 @@
 		padding-inline: var(--so-container-gutter);
 	}
 
-	/* The section head: the heading and its note, with no rule over them. */
+	/* The section head: the heading and its note, with no rule over them, each keeping its own measure in its column. */
 	.alternating__intro {
 		display: grid;
 		row-gap: var(--so-space-xs);
@@ -144,10 +156,12 @@
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-grid-gutter);
 		}
-		.alternating__lead {
+		.alternating__lead-box {
 			grid-column: 2;
 			grid-row: 2 / span 2;
 			align-self: end;
+		}
+		.alternating__lead {
 			margin-block-start: 0;
 		}
 	}
@@ -244,6 +258,12 @@
 	:where(.alternating--tone-inverse) .alternating__copy::before {
 		color: var(--so-color-accent);
 	}
+	/* The title and the text each fill the copy's width, and keep their own measure inside it. */
+	.alternating__name,
+	.alternating__words {
+		inline-size: 100%;
+		min-inline-size: 0;
+	}
 	.alternating__row-eyebrow {
 		margin: 0 0 var(--so-space-xs);
 		color: var(--so-surface-ink, var(--so-color-brand));
@@ -288,12 +308,14 @@
 			column-gap: var(--alternating-gap);
 		}
 		.alternating__copy:where(:first-child)::before,
-		:where(.alternating__copy:first-child) > :is(.alternating__row-eyebrow, .alternating__title) {
+		:where(.alternating__copy:first-child) > :is(.alternating__row-eyebrow, .alternating__name) {
 			grid-column: 1;
 		}
-		.alternating__text:where(.alternating__copy:first-child > *) {
+		.alternating__words:where(.alternating__copy:first-child > *) {
 			grid-column: 2;
 			grid-row: 1 / span 3;
+		}
+		.alternating__text:where(.alternating__copy:first-child *) {
 			margin-block-start: 0;
 		}
 		:where(.alternating__copy:first-child) > :global(.alternating__link) {

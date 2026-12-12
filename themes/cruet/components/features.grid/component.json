@@ -393,8 +393,35 @@
 				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
-				"gridAutoColumns"
-			]
+				"gridAutoColumns",
+				"rowGap"
+			],
+			"variables": {
+				"gutterScale": {
+					"css": "--features-gap-scale",
+					"kind": "number",
+					"label": "Card column spacing",
+					"description": "The space between the columns, as a percentage of the layout’s own; the dotted rule stays in its middle.",
+					"min": 50,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Close"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 125,
+							"label": "Open"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -411,7 +438,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -430,6 +458,15 @@
 			"styleControls": [
 				"color",
 				"maxWidth"
+			],
+			"list": "items"
+		},
+		"cardFrame": {
+			"nodeId": "cardFrame",
+			"label": "Picture frame",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			],
 			"list": "items"
 		},

@@ -99,7 +99,7 @@
 			{#if showNext}
 			<div class={['visit__col', 'visit__next', so_o?.next]}>
 				{#if has(contactHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('contactHeading')} class="visit__label">{contactHeading}</svelte:element>{/if}
-				{#if has(contactText)}<p data-so-text={so_text?.('contactText')} class="visit__text">{contactText}</p>{/if}
+				{#if has(contactText)}<p data-so-text={so_text?.('contactText')} class={['visit__text', so_o?.contactText]}>{contactText}</p>{/if}
 				{#if has(phoneLink) && has(phone)}
 					<SoLink data-so-text={so_text?.('phone')} link={phoneLink} appearance="link" class="visit__link visit__phone">{phone}</SoLink>
 				{/if}
@@ -169,6 +169,7 @@
 
 	/* The masthead rule over the columns: 2 px ink over a 1 px hairline. */
 	.visit__grid {
+		--visit-stop-address-weight: 14;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		border-block-start: 2px solid currentColor;
@@ -350,7 +351,8 @@
 			border-color: color-mix(in srgb, var(--so-color-on-inverse) 28%, transparent);
 		}
 		:where(.visit--layout-stop.visit--cols-3) .visit__grid {
-			grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+			/* The address takes its weight against ten for each of the others. */
+			grid-template-columns: minmax(0, calc(100% * var(--visit-stop-address-weight) / (var(--visit-stop-address-weight) + 20))) repeat(2, minmax(0, 1fr));
 		}
 	}
 

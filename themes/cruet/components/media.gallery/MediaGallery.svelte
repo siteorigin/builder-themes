@@ -44,6 +44,8 @@
 	/** Whether any entry has a picture, and the entries to show: with no pictures at all, the captions only as it is edited. */
 	const pictured = $derived((Array.isArray(images) ? images : []).some((item) => has(item?.image)));
 	const shown = $derived(pictured || so_editing ? (Array.isArray(images) ? images : []).filter((item) => has(item?.image) || has(item?.caption)) : []);
+	/** The large first picture, where the layout has one: it spans rows of the grid, so its cell can be made taller. */
+	const opener = $derived(variant_layout === 'lead' && pictured && shown.length > 2 ? shown[0] : undefined);
 </script>
 
 {#if shown.length > 0 || so_editing || (hasIntro && headingLevel === 'h1')}
@@ -66,7 +68,7 @@
 					{#each images ?? [] as item (item.id)}
 						{#if shown.includes(item)}
 							{#if has(item.image)}
-								<li class={['gallery__item', item.action !== 'none' && 'gallery__item--live']}>
+								<li class={['gallery__item', item.action !== 'none' && 'gallery__item--live', item === opener && so_o?.leadCell]}>
 									<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 										<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
 											<SoImage
@@ -81,7 +83,7 @@
 									</SoAction>
 								</li>
 							{:else}
-								<li class="gallery__item">
+								<li class={['gallery__item', item === opener && so_o?.leadCell]}>
 									<div class={['gallery__card', so_o?.item, so_oi?.[item.id]?.item]}>
 										<p data-so-text={so_text?.('images.caption', item.id)} class={['gallery__text', so_o?.caption]}>{item.caption}</p>
 										<span class="gallery__ornament" aria-hidden="true"></span>
@@ -114,7 +116,8 @@
 		padding-block: var(--so-space-section);
 	}
 	.gallery__inner {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-2xl);
 		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;

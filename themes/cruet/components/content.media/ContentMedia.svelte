@@ -84,7 +84,7 @@
 	<div class={['media__inner', so_o?.container]}>
 		{#if !pictureLast}{@render picture()}{/if}
 		<div class={['media__content', so_o?.content]}>
-			<div class="media__head">
+			<div class={['media__head', so_o?.head]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -92,7 +92,7 @@
 				{#if !rail}{@render text()}{/if}
 			</div>
 			{#if detailed || rail}
-				<div class="media__detail">
+				<div class={['media__detail', so_o?.detail]}>
 					{#if rail}{@render text()}{/if}
 					{#if has(note)}<p data-so-text={so_text?.('note')} class={['media__note', so_o?.note]}>{note}</p>{/if}
 					{#if has(points)}
@@ -210,6 +210,7 @@
 
 	/* The copy: the eyebrow, heading, text, an italic note and the points. */
 	.media__content {
+		--media-head-share: 5;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -310,8 +311,8 @@
 	}
 	/*
 	 * No picture, from desktop up. A spread: the heading and text in a reading column at the start, the note, points and
-	 * actions beside them across a dotted vertical rule, each column starting at the top. With nothing to set beside the
-	 * text, one reading column.
+	 * actions beside them across a dotted vertical rule, each column starting at the top, the heading's column as wide as
+	 * the Copy column's split sets it. With nothing to set beside the text, one reading column.
 	 */
 	@media (min-width: 1024px) {
 		:where(.media--spread, .media--column) .media__content {
@@ -322,7 +323,7 @@
 			max-inline-size: var(--so-container-reading);
 		}
 		:where(.media--spread) .media__content {
-			--media-head-line: calc(round(var(--media-columns) * 5 / 12, 1) + 1);
+			--media-head-line: calc(round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-head-share) / 12)), 1) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);

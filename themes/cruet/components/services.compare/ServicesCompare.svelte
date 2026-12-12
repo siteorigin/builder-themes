@@ -101,7 +101,7 @@
 											{/if}
 										</svelte:element>
 										{/if}
-										{#if has(item.summary)}<p data-so-text={so_text?.('items.summary', item.id)} class="compare__summary">{item.summary}</p>{/if}
+										{#if has(item.summary)}<p data-so-text={so_text?.('items.summary', item.id)} class={['compare__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>{item.summary}</p>{/if}
 									</div>
 									{#if facts.length}
 										<dl class="compare__facts">
@@ -123,7 +123,11 @@
 			{/if}
 			{#if hasFoot}
 				<div class={['compare__foot', so_o?.foot]}>
-					{#if has(note)}<p data-so-text={so_text?.('note')} class="compare__note">{note}</p>{/if}
+					{#if has(note)}
+						<div class="compare__print">
+							<p data-so-text={so_text?.('note')} class={['compare__note', so_o?.note]}>{note}</p>
+						</div>
+					{/if}
 					{#if hasAction}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['compare__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
 				</div>
 			{/if}
@@ -164,7 +168,6 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: flex-end;
-		justify-content: space-between;
 		gap: var(--so-space-sm) var(--so-space-xl);
 	}
 	.compare__intro {
@@ -398,11 +401,14 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		justify-content: space-between;
 		gap: var(--so-space-md) var(--so-space-xl);
 	}
-	.compare__note {
+	/* The small print takes the room the button leaves, and keeps its own measure inside it. */
+	.compare__print {
 		flex: 1 1 22rem;
+		min-inline-size: 0;
+	}
+	.compare__note {
 		max-width: 52ch;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);

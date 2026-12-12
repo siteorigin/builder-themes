@@ -575,10 +575,14 @@
 	}
 	/* The intro and the form side by side while they fit; stacked, the intro first. */
 	.so-form__inner {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+		display: flex;
+		flex-wrap: wrap;
 		gap: var(--so-space-lg) var(--so-space-xl);
-		align-items: start;
+		align-items: flex-start;
+	}
+	/* Equal halves while each has 19rem; an intro held narrower leaves the form the rest. */
+	:where(.so-form__inner) > :is(.so-form__intro, .so-form__body) {
+		flex: 1 1 min(100%, 19rem);
 	}
 	.so-form__intro {
 		display: flex;

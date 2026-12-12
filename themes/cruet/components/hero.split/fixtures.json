@@ -719,5 +719,243 @@
 		"variants": {
 			"layout": "menu"
 		}
+	},
+	"tablecloth-narrow-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Catering for weddings and working lunches",
+			"lead": "From 8 guests to 300.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"note": "Three menus to start from",
+			"links": [
+				{
+					"id": "l1",
+					"label": "A summer garden table",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "A working lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l3",
+					"label": "A standing reception",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:linen-table",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "tablecloth"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"var:photoReach": 58
+				}
+			}
+		}
+	},
+	"tablecloth-wide-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Catering for weddings and working lunches",
+			"lead": "From 8 guests to 300.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"note": "Three menus to start from",
+			"links": [
+				{
+					"id": "l1",
+					"label": "A summer garden table",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "A working lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l3",
+					"label": "A standing reception",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:linen-table",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "tablecloth"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"var:photoReach": 78
+				}
+			}
+		}
+	},
+	"menu-page-sizes": {
+		"props": {
+			"image": {
+				"assetId": "@media:pasta-finish",
+				"alt": "A bowl of pasta in tomato sauce, finished with basil"
+			},
+			"eyebrow": "",
+			"heading": "Hand-rolled pasta and harbour fish",
+			"dishName": "Handmade pappardelle",
+			"dishPrice": "$22",
+			"lead": "Slow-cooked fennel and tomato ragù.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Call",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"primaryLabel": "Request a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "Menus",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		},
+		"variants": {
+			"layout": "menu"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"minHeight": "760px"
+				}
+			},
+			"content": {
+				"base": {
+					"marginBlockStart": "-96px"
+				}
+			},
+			"figure": {
+				"base": {
+					"paddingBlock": "16px",
+					"paddingInline": "16px"
+				}
+			}
+		}
+	},
+	"serving-sizes": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Catering for weddings and working lunches",
+			"lead": "From 8 guests to 300.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"note": "Three menus to start from",
+			"links": [
+				{
+					"id": "l1",
+					"label": "A summer garden table",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "A working lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l3",
+					"label": "A standing reception",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:tray-service",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "serving"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"minHeight": "820px"
+				}
+			},
+			"figure": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "24px"
+				}
+			}
+		}
 	}
 }

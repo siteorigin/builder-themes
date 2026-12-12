@@ -1973,5 +1973,1179 @@
 				}
 			]
 		}
+	},
+	"letter-narrow-name": {
+		"variants": {
+			"tone": "light",
+			"layout": "letter"
+		},
+		"props": {
+			"linksHeading": "Eat and drink",
+			"links2Heading": "About",
+			"links3Heading": "Visit",
+			"links4Heading": "Good to know",
+			"links": [
+				{
+					"id": "l1",
+					"label": "The menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wine"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Gift cards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l5",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "The kitchen",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/kitchen"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l7",
+					"label": "Journal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l8",
+					"label": "Hours and directions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l9",
+					"label": "Parking and access",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/access"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l10",
+					"label": "Group bookings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/groups"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l11",
+					"label": "Allergen information",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/allergens"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l12",
+					"label": "Jobs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "14 Alder Lane, Millbrook",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"label": "(555) 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "hello@junipertable.example",
+					"link": {
+						"type": "email",
+						"target": "hello@junipertable.example"
+					}
+				},
+				{
+					"id": "c4",
+					"label": "Monday: closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c5",
+					"label": "Tuesday to Thursday: 5 to 10",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c6",
+					"label": "Friday and Saturday: 5 to 11",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c7",
+					"label": "Sunday: 4 to 9",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Juniper Table on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Juniper Table on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:letterBrandShare": 4
+				}
+			}
+		}
+	},
+	"letter-wide-name": {
+		"variants": {
+			"tone": "light",
+			"layout": "letter"
+		},
+		"props": {
+			"linksHeading": "Eat and drink",
+			"links2Heading": "About",
+			"links3Heading": "Visit",
+			"links4Heading": "Good to know",
+			"links": [
+				{
+					"id": "l1",
+					"label": "The menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wine"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Gift cards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l5",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "The kitchen",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/kitchen"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l7",
+					"label": "Journal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l8",
+					"label": "Hours and directions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l9",
+					"label": "Parking and access",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/access"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l10",
+					"label": "Group bookings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/groups"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l11",
+					"label": "Allergen information",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/allergens"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l12",
+					"label": "Jobs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "14 Alder Lane, Millbrook",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"label": "(555) 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "hello@junipertable.example",
+					"link": {
+						"type": "email",
+						"target": "hello@junipertable.example"
+					}
+				},
+				{
+					"id": "c4",
+					"label": "Monday: closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c5",
+					"label": "Tuesday to Thursday: 5 to 10",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c6",
+					"label": "Friday and Saturday: 5 to 11",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c7",
+					"label": "Sunday: 4 to 9",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Juniper Table on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Juniper Table on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:letterBrandShare": 7
+				}
+			}
+		}
+	},
+	"narrow-name": {
+		"props": {
+			"linksHeading": "Eat and drink",
+			"links2Heading": "About",
+			"links3Heading": "Visit",
+			"links4Heading": "Good to know",
+			"links": [
+				{
+					"id": "l1",
+					"label": "The menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wine"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Gift cards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l5",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "The kitchen",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/kitchen"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l7",
+					"label": "Journal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l8",
+					"label": "Hours and directions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l9",
+					"label": "Parking and access",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/access"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l10",
+					"label": "Group bookings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/groups"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l11",
+					"label": "Allergen information",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/allergens"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l12",
+					"label": "Jobs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "14 Alder Lane, Millbrook",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"label": "(555) 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "hello@junipertable.example",
+					"link": {
+						"type": "email",
+						"target": "hello@junipertable.example"
+					}
+				},
+				{
+					"id": "c4",
+					"label": "Monday: closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c5",
+					"label": "Tuesday to Thursday: 5 to 10",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c6",
+					"label": "Friday and Saturday: 5 to 11",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c7",
+					"label": "Sunday: 4 to 9",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Juniper Table on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Juniper Table on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:brandWeight": 12
+				}
+			}
+		}
+	},
+	"wide-name": {
+		"props": {
+			"linksHeading": "Eat and drink",
+			"links2Heading": "About",
+			"links3Heading": "Visit",
+			"links4Heading": "Good to know",
+			"links": [
+				{
+					"id": "l1",
+					"label": "The menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wine"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Gift cards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l5",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "The kitchen",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/kitchen"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l7",
+					"label": "Journal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l8",
+					"label": "Hours and directions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l9",
+					"label": "Parking and access",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/access"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l10",
+					"label": "Group bookings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/groups"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l11",
+					"label": "Allergen information",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/allergens"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l12",
+					"label": "Jobs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "14 Alder Lane, Millbrook",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"label": "(555) 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "hello@junipertable.example",
+					"link": {
+						"type": "email",
+						"target": "hello@junipertable.example"
+					}
+				},
+				{
+					"id": "c4",
+					"label": "Monday: closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c5",
+					"label": "Tuesday to Thursday: 5 to 10",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c6",
+					"label": "Friday and Saturday: 5 to 11",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c7",
+					"label": "Sunday: 4 to 9",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Juniper Table on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Juniper Table on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:brandWeight": 26
+				}
+			}
+		}
+	},
+	"all-sizes": {
+		"props": {
+			"linksHeading": "Eat and drink",
+			"links2Heading": "About",
+			"links3Heading": "Visit",
+			"links4Heading": "Good to know",
+			"links": [
+				{
+					"id": "l1",
+					"label": "The menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wine"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Gift cards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l5",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "The kitchen",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/kitchen"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l7",
+					"label": "Journal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l8",
+					"label": "Hours and directions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l9",
+					"label": "Parking and access",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/access"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l10",
+					"label": "Group bookings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/groups"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l11",
+					"label": "Allergen information",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/allergens"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l12",
+					"label": "Jobs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "14 Alder Lane, Millbrook",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"label": "(555) 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "hello@junipertable.example",
+					"link": {
+						"type": "email",
+						"target": "hello@junipertable.example"
+					}
+				},
+				{
+					"id": "c4",
+					"label": "Monday: closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c5",
+					"label": "Tuesday to Thursday: 5 to 10",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c6",
+					"label": "Friday and Saturday: 5 to 11",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c7",
+					"label": "Sunday: 4 to 9",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Juniper Table on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Juniper Table on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"minHeight": "640px"
+				}
+			},
+			"about": {
+				"base": {
+					"paddingBlock": "32px"
+				}
+			},
+			"tagline": {
+				"base": {
+					"maxWidth": "160px"
+				}
+			},
+			"social": {
+				"base": {
+					"gap": "24px"
+				}
+			},
+			"logo": {
+				"base": {
+					"height": "96px",
+					"maxHeight": "96px"
+				}
+			}
+		}
 	}
 }

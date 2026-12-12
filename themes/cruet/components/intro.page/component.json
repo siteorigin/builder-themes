@@ -236,22 +236,152 @@
 				"paddingBlock",
 				"background",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"posterPictureWidth": {
+					"css": "--intro-poster-picture-width",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How much of the window the picture takes beside the title, in hundredths, in the Poster layout from desktop up.",
+					"min": 34,
+					"max": 54,
+					"step": 1,
+					"default": 44,
+					"presets": [
+						{
+							"value": 36,
+							"label": "Narrow"
+						},
+						{
+							"value": 44,
+							"label": "Original"
+						},
+						{
+							"value": 52,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"container": {
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--intro-heading-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of eleven shares the title takes beside the facts, in the Board layout from desktop up; the facts take the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide facts"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"picturePair": {
+			"nodeId": "picturePair",
+			"label": "Words and picture",
+			"variables": {
+				"pictureShare": {
+					"css": "--intro-picture-share",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve shares of the window the picture takes beside the words, from desktop up; the words take the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide copy"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
+		},
+		"wordsColumn": {
+			"nodeId": "wordsColumn",
+			"label": "Words side"
+		},
+		"pictureColumn": {
+			"nodeId": "pictureColumn",
+			"label": "Picture side"
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Title column"
+		},
+		"factsColumn": {
+			"nodeId": "factsColumn",
+			"label": "Facts column"
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"gap",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"variables": {
+				"stepDepth": {
+					"css": "--intro-step-depth",
+					"kind": "number",
+					"label": "Step depth",
+					"description": "How far the title rises into the foot of the picture, in quarters of the theme's largest space, in the Stepped layout from tablet up.",
+					"min": 0,
+					"max": 12,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 4,
+							"label": "Shallow"
+						},
+						{
+							"value": 8,
+							"label": "Original"
+						},
+						{
+							"value": 12,
+							"label": "Deep"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -279,6 +409,13 @@
 				"maxWidth"
 			]
 		},
+		"jumps": {
+			"nodeId": "jumps",
+			"label": "Links",
+			"styleControls": [
+				"columnGap"
+			]
+		},
 		"facts": {
 			"nodeId": "facts",
 			"label": "Facts",
@@ -293,11 +430,20 @@
 				"paddingInline"
 			]
 		},
+		"factsStrip": {
+			"nodeId": "factsStrip",
+			"label": "Facts band",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
 		"figure": {
 			"nodeId": "figure",
 			"label": "Picture",
 			"styleControls": [
-				"aspectRatio"
+				"aspectRatio",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"media": {
@@ -365,5 +511,31 @@
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and words",
+			"part": "picturePair",
+			"variable": "pictureShare",
+			"between": [
+				"pictureColumn",
+				"wordsColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Title and facts",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"titleColumn",
+				"factsColumn"
+			],
+			"of": 11,
+			"sizing": "space"
+		}
+	]
 }

@@ -172,5 +172,104 @@
 			"layout": "band",
 			"tone": "inverse"
 		}
+	},
+	"tall-roomy-panel": {
+		"props": {
+			"primaryLabel": "Ask about the long table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/private-dining"
+			},
+			"secondaryLabel": "See the sample menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menus"
+			}
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"gap": {
+						"token": "space.4xl"
+					},
+					"minHeight": "34rem"
+				}
+			},
+			"link": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.lg"
+					},
+					"paddingInline": {
+						"token": "space.xl"
+					},
+					"minHeight": "6rem"
+				}
+			}
+		}
+	},
+	"centred-tall-panel": {
+		"variants": {
+			"layout": "centered"
+		},
+		"props": {
+			"primaryLabel": "Ask about the long table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/private-dining"
+			},
+			"secondaryLabel": "See the sample menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menus"
+			}
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"gap": {
+						"token": "space.4xl"
+					},
+					"minHeight": "34rem"
+				}
+			},
+			"link": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.lg"
+					},
+					"paddingInline": {
+						"token": "space.xl"
+					},
+					"minHeight": "6rem"
+				}
+			}
+		}
+	},
+	"ruled-wide-gap": {
+		"variants": {
+			"layout": "ruled"
+		},
+		"props": {
+			"primaryLabel": "Ask about the long table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/private-dining"
+			},
+			"secondaryLabel": "See the sample menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menus"
+			}
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"gap": {
+						"token": "space.4xl"
+					}
+				}
+			}
+		}
 	}
 }

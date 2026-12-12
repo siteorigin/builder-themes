@@ -50,7 +50,7 @@
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['embed-section__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
 			{/if}
-			<div class={['embed-section__mat', !usable && 'embed-section__mat--bare']}>
+			<div class={['embed-section__mat', !usable && 'embed-section__mat--bare', so_o?.mat]}>
 				<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['embed-section__frame', so_o?.frame]} />
 			</div>
 		</div>
@@ -75,7 +75,8 @@
 		padding-block: var(--so-space-section);
 	}
 	.embed-section__inner {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-2xl);
 		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;

@@ -125,7 +125,7 @@
 		</table>
 		</div>
 		<!-- On a phone: the same packages one after another, each with every inclusion, so none sits off the screen. -->
-		<ol class="compare__stack" role="list">
+		<ol class={['compare__stack', so_o?.mobileCards]} role="list">
 			{#each plans as plan (plan.key)}
 				<li class={['compare__card', plan.key === variant_highlight && 'compare__card--lit']}>
 					{#if plan.key === variant_highlight && has(highlightLabel)}<p class="compare__flag">{highlightLabel}</p>{/if}
@@ -206,8 +206,8 @@
 		padding-inline: var(--so-container-gutter);
 	}
 	.compare__intro {
-		display: grid;
-		justify-items: start;
+		display: flex;
+		flex-direction: column;
 		margin-block-end: var(--so-space-2xl);
 	}
 	.compare__eyebrow {

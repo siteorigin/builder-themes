@@ -423,7 +423,9 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"rowGap"
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
 			],
 			"variables": {
 				"introShare": {
@@ -449,12 +451,70 @@
 							"label": "Wide introduction"
 						}
 					]
+				},
+				"briefRailShare": {
+					"css": "--form-brief-rail-share",
+					"kind": "number",
+					"label": "Question margin width",
+					"description": "How many of twelve shares of the sheet the tinted margin with the parts' names takes, in the Brief layout from desktop up; the answers take the rest.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow margin"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 5,
+							"label": "Wide margin"
+						}
+					]
 				}
 			}
 		},
 		"intro": {
 			"nodeId": "intro",
-			"label": "Introduction"
+			"label": "Introduction",
+			"variables": {
+				"headingShare": {
+					"css": "--form-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of eleven shares the heading takes beside the supporting text, in the Brief and Poster layouts from desktop up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide text"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Heading side"
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Supporting text side"
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -486,7 +546,10 @@
 			"nodeId": "form",
 			"label": "Form",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"columnGap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"label": {
@@ -507,7 +570,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"submit": {
@@ -538,6 +602,18 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Heading and supporting text",
+			"part": "intro",
+			"variable": "headingShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
+			],
+			"of": 11,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {

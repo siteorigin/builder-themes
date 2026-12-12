@@ -205,6 +205,13 @@
 				"gap"
 			]
 		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Title and artist",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"title": {
 			"nodeId": "title",
 			"label": "Title",

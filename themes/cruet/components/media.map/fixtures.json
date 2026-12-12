@@ -57,5 +57,27 @@
 				}
 			}
 		}
+	},
+	"tall-frame": {
+		"overrides": {
+			"frame": {
+				"base": {
+					"paddingBlock": "96px",
+					"paddingInline": "80px",
+					"minHeight": "640px",
+					"rowGap": "48px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "120px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "200px"
+				}
+			}
+		}
 	}
 }

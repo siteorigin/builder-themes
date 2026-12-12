@@ -266,5 +266,36 @@
 			"layout": "picture-first",
 			"frame": "plain"
 		}
+	},
+	"picture-area-sizes": {
+		"props": {
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "See the menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"image": {
+				"assetId": "@media:table-bread",
+				"alt": "A sample picture"
+			}
+		},
+		"overrides": {
+			"stage": {
+				"base": {
+					"maxWidth": "960px"
+				}
+			},
+			"frame": {
+				"base": {
+					"paddingBlock": "32px",
+					"paddingInline": "32px"
+				}
+			}
+		}
 	}
 }

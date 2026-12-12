@@ -159,8 +159,9 @@
 	}
 
 	.featured-post__body {
-		display: grid;
-		justify-items: start;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
 		gap: var(--so-space-sm);
 		min-width: 0;
 	}

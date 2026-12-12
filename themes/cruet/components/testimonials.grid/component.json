@@ -468,6 +468,14 @@
 				"aspectRatio"
 			],
 			"list": "items"
+		},
+		"attribution": {
+			"nodeId": "attribution",
+			"label": "Attribution",
+			"styleControls": [
+				"columnGap"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {

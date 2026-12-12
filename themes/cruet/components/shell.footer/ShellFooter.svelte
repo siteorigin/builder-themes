@@ -83,12 +83,12 @@
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore style:--footer-word={word} style:--footer-letters={letters} style:--footer-count={count} style:--footer-tablet-count={Math.min(count, 3)}>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__columns', so_o?.columns]}>
-			<div class="footer__about">
+			<div class={['footer__about', so_o?.about]}>
 				{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
 				<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
-				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 				{#if has(social)}
-					<ul class="footer__social">
+					<ul class={['footer__social', so_o?.social]}>
 						{#each social as item (item.id)}
 							{#if has(item.link)}
 								<li>
@@ -117,7 +117,7 @@
 				</nav>
 			{/each}
 			{#if contactShown}
-				<div class="footer__column footer__column--contact">
+				<div class={['footer__column', 'footer__column--contact', so_o?.contact]}>
 					{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
 					<ul class="footer__contact">
 						{#each contact as item (item.id)}
@@ -185,6 +185,7 @@
 	}
 
 	.footer {
+		align-content: center;
 		padding-block: var(--so-space-3xl);
 	}
 	.footer__inner {
@@ -204,7 +205,11 @@
 	}
 
 	/* The columns: the name and tagline first, then one column for each list of links and one for the contact details. */
+	/* How wide the name's column is beside the others, in tenths of one of them. */
+	/* How many of eleven shares the name takes beside the contact details on the letterhead. */
 	.footer__columns {
+		--footer-brand-weight: 19;
+		--footer-letter-split: 5;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--so-space-xl) var(--so-space-lg);
@@ -428,7 +433,7 @@
 	}
 	@media (min-width: 1024px) {
 		.footer__columns {
-			grid-template-columns: minmax(0, 1.9fr) repeat(calc(var(--footer-count) - 1), minmax(0, 1fr)) minmax(0, 1.5fr);
+			grid-template-columns: calc((100% - max(2, var(--footer-count)) * var(--so-grid-gutter)) * var(--footer-brand-weight) / (var(--footer-brand-weight) + 10 * max(2, var(--footer-count)) + 5)) repeat(calc(var(--footer-count) - 1), minmax(0, 1fr)) minmax(0, 1.5fr);
 			gap: var(--so-space-xl);
 			column-gap: var(--so-grid-gutter);
 		}
@@ -531,8 +536,7 @@
 	}
 	@media (min-width: 1024px) {
 		:where(.footer--layout-letter) .footer__columns {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-			justify-content: space-between;
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--footer-letter-split) / 11) minmax(0, 1fr);
 		}
 		:where(.footer--layout-letter) :is(.footer__about, .footer__column--contact) {
 			grid-column: auto;

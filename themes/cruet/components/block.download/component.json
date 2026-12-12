@@ -272,6 +272,21 @@
 				"gap"
 			]
 		},
+		"fileRow": {
+			"nodeId": "fileRow",
+			"label": "File row",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"fileDetails": {
+			"nodeId": "fileDetails",
+			"label": "File details",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"tile": {
 			"nodeId": "tile",
 			"label": "File tile",

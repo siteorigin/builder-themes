@@ -340,7 +340,9 @@
 	}
 
 	/* The picture on its mat: a paper margin, a hairline, and a second hairline inside the picture's own edge. */
+	/* How much of the opening's width the tablecloth picture reaches across, in hundredths. */
 	.hero__figure {
+		--hero-photo-reach: 72;
 		display: flex;
 		align-self: stretch;
 		justify-self: stretch;
@@ -829,9 +831,10 @@
 			margin: 0;
 			margin-inline-start: calc((100vw - min(100vw, var(--so-container-content) + 2 * var(--so-container-gutter))) / -2 - var(--so-container-gutter));
 		}
+		/* It takes the height the words give the row, and none of its own. */
 		:where(.hero--layout-serving .hero__figure) :global(.hero__media) {
-			position: absolute;
-			inset: 0;
+			block-size: 0;
+			min-block-size: 100%;
 		}
 	}
 	/*
@@ -894,7 +897,7 @@
 			position: absolute;
 			inset-block: 0;
 			inset-inline-end: 0;
-			inline-size: 72%;
+			inline-size: calc(1% * var(--hero-photo-reach));
 			margin: 0;
 			aspect-ratio: auto;
 		}
@@ -1028,8 +1031,8 @@
 			margin-inline-start: calc((100vw - min(100vw, var(--so-container-content) + 2 * var(--so-container-gutter))) / -2 - var(--so-container-gutter));
 		}
 		:where(.hero--layout-menu .hero__figure) :global(.hero__media) {
-			position: absolute;
-			inset: 0;
+			block-size: 0;
+			min-block-size: 100%;
 		}
 	}
 

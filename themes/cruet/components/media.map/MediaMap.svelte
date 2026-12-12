@@ -109,8 +109,9 @@
 		}
 	}
 	.map-section__intro {
-		display: grid;
-		justify-items: start;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
 	}
 	.map-section__eyebrow {
 		margin: 0 0 var(--so-space-xs);
@@ -152,6 +153,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-md) var(--so-space-lg);
+		align-content: center;
 		align-items: center;
 		justify-items: center;
 		padding: clamp(var(--so-space-xl), 6cqi, var(--so-space-3xl)) clamp(var(--so-space-lg), 6cqi, var(--so-space-2xl));

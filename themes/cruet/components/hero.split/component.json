@@ -418,7 +418,8 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap",
-				"align"
+				"align",
+				"minHeight"
 			],
 			"variables": {
 				"copyShare": {
@@ -461,7 +462,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"marginBlockStart"
 			]
 		},
 		"eyebrow": {
@@ -550,8 +552,36 @@
 			"nodeId": "figure",
 			"label": "Picture mat",
 			"styleControls": [
-				"aspectRatio"
-			]
+				"aspectRatio",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"variables": {
+				"photoReach": {
+					"css": "--hero-photo-reach",
+					"kind": "number",
+					"label": "Photo reach",
+					"description": "How much of the opening's width the picture reaches across behind the words, in hundredths, in the Tablecloth layout from desktop up.",
+					"min": 58,
+					"max": 78,
+					"step": 1,
+					"default": 72,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Narrow"
+						},
+						{
+							"value": 72,
+							"label": "Original"
+						},
+						{
+							"value": 78,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"media": {
 			"nodeId": "media",

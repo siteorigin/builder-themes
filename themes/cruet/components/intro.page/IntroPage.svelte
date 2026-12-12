@@ -57,6 +57,10 @@
 	const word = $derived(Math.max(1, ...String(heading ?? '').split(/\s+/).map((part) => part.length)));
 	const half = $derived(Math.max(word, Math.ceil(String(heading ?? '').trim().length / 2)));
 	// The breadcrumb's name and Home's, in the language of the page.
+	/** The two layouts that set the words and the picture in halves of the window. */
+	const paired = $derived(place === 'beside' && variant_layout !== 'poster');
+	/** The board's title and facts, each in a column of its own from desktop up. */
+	const boarded = $derived(variant_layout === 'board' && hasContent && shown.length > 0);
 	const text = visitorText();
 	const textLang = visitorTextLang();
 	const uid = $props.id();
@@ -83,54 +87,72 @@
 	</dl>
 {/snippet}
 
+{#snippet title()}
+	<div class={['intro__content', so_o?.content]}>
+		{#if steps.length}
+			<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
+			<nav class="intro__breadcrumb" aria-labelledby={nameId}>
+				<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
+				<ol class="intro__crumbs">
+					{#each steps as step, i (i)}
+						<li class="intro__crumb">
+							{#if i < steps.length - 1}
+								<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
+							{:else}
+								<span aria-current="page">{step.name}</span>
+							{/if}
+						</li>
+					{/each}
+				</ol>
+			</nav>
+		{/if}
+		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+		{#if has(heading)}
+			<svelte:element this={headingLevel} id={headingId} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+		{/if}
+		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+		{#if jumps.length}
+			<!-- Named by the page's title, in its own language. -->
+			<nav class={['intro__contents', jumps.length === 1 && 'intro__contents--one', so_o?.links]} aria-labelledby={has(heading) ? headingId : undefined}>
+				<ul class={['intro__jumps', so_o?.jumps]} role="list">
+					{#each jumps as item (item.id)}
+						<li class="intro__jump-item"><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance={jumps.length === 1 ? 'text' : 'plain'} class={jumps.length === 1 ? 'intro__go' : 'intro__jump'}>{item.label}</SoLink></li>
+					{/each}
+				</ul>
+			</nav>
+		{/if}
+	</div>
+{/snippet}
+
+{#snippet words()}
+	<div class={['intro__inner', so_o?.container]}>
+		{#if boarded}
+			<div class={['intro__board-title', so_o?.titleColumn]}>{@render title()}</div>
+			<div class={['intro__board-facts', so_o?.factsColumn]}>{@render details()}</div>
+		{:else}
+			{#if hasContent}{@render title()}{/if}
+			{#if shown.length && variant_layout !== 'poster'}{@render details()}{/if}
+		{/if}
+		{#if place === 'under'}{@render picture()}{/if}
+	</div>
+{/snippet}
+
 <section
 	class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, `intro--picture-${place}`, (variant_tone === 'default' || (variant_layout === 'poster' && shown.length > 0)) && 'intro--spacing-none', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	style:--intro-word={word} style:--intro-half={half}
 >
 	{#if place === 'first'}{@render picture()}{/if}
-	<div class={['intro__inner', so_o?.container]}>
-		{#if hasContent}
-			<div class={['intro__content', so_o?.content]}>
-				{#if steps.length}
-					<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
-					<nav class="intro__breadcrumb" aria-labelledby={nameId}>
-						<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
-						<ol class="intro__crumbs">
-							{#each steps as step, i (i)}
-								<li class="intro__crumb">
-									{#if i < steps.length - 1}
-										<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
-									{:else}
-										<span aria-current="page">{step.name}</span>
-									{/if}
-								</li>
-							{/each}
-						</ol>
-					</nav>
-				{/if}
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} id={headingId} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if jumps.length}
-					<!-- Named by the page's title, in its own language. -->
-					<nav class={['intro__contents', jumps.length === 1 && 'intro__contents--one', so_o?.links]} aria-labelledby={has(heading) ? headingId : undefined}>
-						<ul class="intro__jumps" role="list">
-							{#each jumps as item (item.id)}
-								<li class="intro__jump-item"><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance={jumps.length === 1 ? 'text' : 'plain'} class={jumps.length === 1 ? 'intro__go' : 'intro__jump'}>{item.label}</SoLink></li>
-							{/each}
-						</ul>
-					</nav>
-				{/if}
-			</div>
-		{/if}
-		{#if shown.length && variant_layout !== 'poster'}{@render details()}{/if}
-		{#if place === 'under'}{@render picture()}{/if}
-	</div>
-	{#if place === 'beside'}{@render picture()}{/if}
-	{#if shown.length && variant_layout === 'poster'}<div class="intro__strip">{@render details()}</div>{/if}
+	{#if paired}
+		<div class={['intro__pair', so_o?.picturePair]}>
+			<div class={['intro__words', so_o?.wordsColumn]}>{@render words()}</div>
+			<div class={['intro__side', so_o?.pictureColumn]}>{@render picture()}</div>
+		</div>
+	{:else}
+		{@render words()}
+		{#if place === 'beside'}{@render picture()}{/if}
+	{/if}
+	{#if shown.length && variant_layout === 'poster'}<div class={['intro__strip', so_o?.factsStrip]}>{@render details()}</div>{/if}
 </section>
 
 <style>
@@ -190,17 +212,23 @@
 	}
 
 	/* A compact band: a page introduction is the one section that sets less room than the standard (DESIGN 3.3). */
+	/* How much of the window the poster's picture takes beside its title, in hundredths. */
 	.intro {
+		--intro-poster-picture-width: 44;
 		align-content: center;
 		padding-block: var(--so-space-2xl);
 	}
+	/* How many of eleven shares the title takes beside the facts on the board. */
 	.intro__inner {
+		--intro-heading-share: 5;
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
+	/* How far the stepped title rises into the picture, in quarters of the largest space. */
 	.intro__content {
+		--intro-step-depth: 8;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -528,6 +556,10 @@
 		}
 	}
 
+	/* The words and the picture, side by side from desktop up: how many of twelve shares the picture takes. */
+	.intro__pair {
+		--intro-picture-share: 6;
+	}
 	/* Beside a picture: the picture fills the band from its top to its foot and runs on to the window's edge. */
 	:where(.intro--picture-beside, .intro--picture-first) {
 		position: relative;
@@ -542,28 +574,56 @@
 	@media (min-width: 1024px) {
 		.intro:where(.intro--picture-beside:not(.intro--layout-poster)) {
 			display: grid;
-			align-items: center;
+			align-content: stretch;
 			min-block-size: clamp(24rem, 62svh, 34rem);
+			padding-block: 0;
+		}
+		.intro__pair {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) calc(100% * var(--intro-picture-share) / 12);
+		}
+		.intro__words {
+			grid-area: 1 / 1;
+			align-self: center;
+			min-inline-size: 0;
 			padding-block: var(--so-space-2xl);
 		}
-		:where(.intro--picture-beside) .intro__content,
-		:where(.intro--picture-beside:not(.intro--layout-poster)) .intro__facts {
-			inline-size: calc(50% - var(--so-space-2xl));
+		/* The words start at the page's own edge, whatever share of the window they have, and stop short of the picture. */
+		:where(.intro__words) .intro__inner {
+			--intro-inset: max(0px, (100% * 12 / (12 - var(--intro-picture-share)) - var(--so-container-content) - 2 * var(--so-container-gutter)) / 2);
+			inline-size: auto;
+			max-inline-size: none;
+			margin-inline: var(--intro-inset) 0;
+			padding-inline: var(--so-container-gutter) var(--so-space-2xl);
 		}
-		:where(.intro--picture-beside) .intro__figure {
-			position: absolute;
-			inset-block: 0;
-			inset-inline-end: 0;
-			inline-size: 50%;
+		.intro__side {
+			grid-area: 1 / 2;
+			display: grid;
+			min-inline-size: 0;
+		}
+		:where(.intro__pair) .intro__figure {
+			display: flex;
+			min-inline-size: 0;
 			aspect-ratio: auto;
 			margin: 0;
 		}
-		:where(.intro--layout-split-start) .intro__content,
-		:where(.intro--layout-split-start) .intro__facts {
-			margin-inline-start: auto;
+		/* The picture takes the height the opening gives it, and none of its own. */
+		:where(.intro__pair .intro__figure) :global(.intro__image) {
+			block-size: 0;
+			min-block-size: 100%;
 		}
-		:where(.intro--layout-split-start) .intro__figure {
-			inset-inline: 0 auto;
+		:where(.intro--layout-split-start) .intro__pair {
+			grid-template-columns: calc(100% * var(--intro-picture-share) / 12) minmax(0, 1fr);
+		}
+		:where(.intro--layout-split-start) .intro__words {
+			grid-area: 1 / 2;
+		}
+		:where(.intro--layout-split-start .intro__words) .intro__inner {
+			margin-inline: 0 var(--intro-inset);
+			padding-inline: var(--so-space-2xl) var(--so-container-gutter);
+		}
+		:where(.intro--layout-split-start) .intro__side {
+			grid-area: 1 / 1;
 		}
 	}
 
@@ -587,8 +647,8 @@
 			inline-size: fit-content;
 			min-inline-size: min(50%, 30rem);
 			max-inline-size: min(80%, 48rem);
-			min-block-size: calc(var(--so-space-3xl) * 2);
-			margin-block-start: calc(var(--so-space-3xl) * -2);
+			min-block-size: calc(var(--so-space-3xl) * var(--intro-step-depth) / 4);
+			margin-block-start: calc(var(--so-space-3xl) * var(--intro-step-depth) / -4);
 			padding-inline-end: var(--so-space-xl);
 		}
 		:where(.intro--picture-first.intro--layout-step) .intro__content::before {
@@ -704,15 +764,15 @@
 			grid-area: 1 / 1;
 			align-self: stretch;
 			justify-self: end;
-			inset: auto;
-			inline-size: 44%;
+			inline-size: calc(1% * var(--intro-poster-picture-width));
+			aspect-ratio: auto;
 			margin-block: calc(var(--so-space-xl) * -1) calc(var(--so-space-xl) * -1);
 		}
 		:where(.intro--layout-poster.intro--picture-beside) .intro__inner {
 			grid-area: 1 / 1;
 		}
 		:where(.intro--layout-poster.intro--picture-beside) .intro__content {
-			inline-size: calc(56% - var(--so-space-2xl));
+			inline-size: calc(1% * (100 - var(--intro-poster-picture-width)) - var(--so-space-2xl));
 		}
 	}
 
@@ -736,7 +796,7 @@
 	@media (min-width: 1024px) {
 		:where(.intro--layout-board) .intro__inner:where(:has(.intro__facts)) {
 			display: grid;
-			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--intro-heading-share) / 11) minmax(0, 1fr);
 			column-gap: var(--so-space-3xl);
 			align-items: start;
 		}
