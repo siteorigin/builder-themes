@@ -112,7 +112,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
   {
     id: 'stonewater',
     name: 'Stonewater Residences',
-    description: 'For a new-build residential development or property developer: it leads with the building and its masterplan, then plan-led homes with floorplans and labelled renderings, the location, a dated construction progress log and a brochure enquiry page.',
+    description: 'For a new-build residential development or property developer: it leads with the buildings and their masterplan, then plan-led homes with floorplans and labelled renderings, the location, a dated construction progress log and a brochure enquiry page.',
     siteTypes: ['business'],
     tags: ['property developer', 'new build', 'residential development', 'apartments', 'off-plan', 'floorplans', 'real estate', 'construction updates'],
     siteDescription: '{siteName} is a waterfront residential development. See the homes, the location and how building is going.',
@@ -148,9 +148,9 @@ export const STONEWATER_KIT: SiteKit = siteKit(
         // The scheme is told by its drawing, at the drawing's own ratio: the plan's thin lines are this kit's place cue.
         b.place('floorplan.sheet', {
           eyebrow: 'The scheme',
-          heading: 'A building that steps down to the promenade',
+          heading: 'Four gabled buildings on the promenade',
           headingLevel: 'h2',
-          lead: 'Gabled limestone blocks around a courtyard garden. Blocks A and B face the water either side of the garden, which opens onto the promenade; Block C runs along the access road behind it, beside the residents’ cycle store and parking.',
+          lead: 'Blocks A and B are the four limestone buildings on the water, two in each, either side of a courtyard garden that opens onto the promenade. Block C runs along the access road behind them, beside the residents’ cycle store and parking.',
           items: [{ id: 'm1', label: 'The site', image: sampleImage('sr-masterplan'), caption: 'Blocks A and B either side of the courtyard garden, Block C behind it on the access road', downloadLabel: '', downloadLink: NONE }],
           note: 'The masterplan is illustrative, not to scale, and may change.'
         }),
@@ -179,7 +179,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'development', title: 'Development', route: '/development/', description: 'The scheme at {siteName}: the masterplan, the shared spaces and what each home has.' }, (b) => [
         b.place('hero.panorama', {
-          eyebrow: 'Development', heading: 'The scheme', headingLevel: 'h1', lead: 'Three blocks, four types of home, and the garden and spaces they share.',
+          eyebrow: 'Development', heading: 'The scheme', headingLevel: 'h1', lead: 'Four gabled buildings on the water, in Blocks A and B, with Block C behind them and a garden they all share.',
           image: sampleImage('sr-unit-d'), caption: RENDER, primaryLabel: '', secondaryLabel: '', note: '',
           factsLabel: 'The scheme',
           facts: [
@@ -194,7 +194,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           heading: '',
           headingLevel: 'h2',
           lead: '',
-          items: [{ id: 'm1', label: 'Masterplan', image: sampleImage('sr-masterplan'), caption: 'Blocks A and B face the water either side of the courtyard garden; Block C runs along the access road behind. Not to scale', downloadLabel: '', downloadLink: NONE }],
+          items: [{ id: 'm1', label: 'Masterplan', image: sampleImage('sr-masterplan'), caption: 'Blocks A and B, two gabled buildings in each, face the water either side of the courtyard garden; Block C runs along the access road behind. Not to scale', downloadLabel: '', downloadLink: NONE }],
           note: 'The masterplan and the shared spaces are as planned, and may change as the building goes on.'
         }),
         b.place(
@@ -300,7 +300,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           items: [
             { id: 'q1', question: 'When will the homes be ready?', answer: ['The progress log shows where the building has got to. We will give a completion date when we can stand behind it.'] },
             { id: 'q2', question: 'How much do the homes cost?', answer: ['Prices are on request. Enquire and we will reply with the current details.'] },
-            { id: 'q3', question: 'Are the pictures of the finished building?', answer: ['No. They are illustrative renderings of the design.'] },
+            { id: 'q3', question: 'Are the pictures of the finished buildings?', answer: ['No. They are illustrative renderings of the design.'] },
             { id: 'q4', question: 'Can I see a floorplan?', answer: ['Yes. Each home’s page has its floorplan, drawn at its natural ratio.'] },
             { id: 'q6', question: 'Can I get the brochure?', answer: ['Yes. Choose “The brochure” above and we will send it.'] }
           ],
@@ -340,11 +340,11 @@ export const STONEWATER_KIT: SiteKit = siteKit(
         archiveLayout: 'progress-log',
         inMenu: false,
         entries: [
-          update('Groundworks have started', '2026-06-12', 'Excavation is complete and the platform for the building has been levelled.', 'sr-progress-1', [
-            'The site has been cleared and excavated, and the platform for the building has been levelled. The next step is the foundations.',
+          update('Groundworks have started', '2026-06-12', 'The quay has been cleared and levelled, and the foundation trenches are being dug.', 'sr-progress-1', [
+            'The quay has been cleared and levelled for Blocks A and B, the four buildings on the water, and their foundation trenches are being dug. The foundations and then the concrete frames come next.',
             'Dates in this log are illustrative.'
           ]),
-          update('The frame is rising', '2026-09-04', 'The concrete frames of the four buildings are up to their gables.', 'sr-progress-2', [
+          update('The frame is rising', '2026-09-04', 'The concrete frames of Blocks A and B, the four buildings on the water, are up to their gables.', 'sr-progress-2', [
             'Each floor was cast, left to cure and then carried the next. The crane stays until the roofs are on.', 'The stairs and lift shafts follow the frames. After them come the windows, so the rooms can dry out before the plastering starts.',
             'Dates in this log are illustrative.'
           ]),
@@ -373,7 +373,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
-        tagline: 'Homes beside the water. Pictures of the building are illustrative renderings.',
+        tagline: 'Homes beside the water. Pictures of the buildings are illustrative renderings.',
         links: [
           { id: 'f1', label: 'Development', link: pageLink('development'), column: '1' },
           { id: 'f2', label: 'Homes', link: pageLink('homes'), column: '1' },

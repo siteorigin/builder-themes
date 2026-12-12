@@ -87,7 +87,7 @@ export const WAYPOST_MEDIA: PackMediaSource[] = [
   picture('sr-unit-b', 'sr-unit-b.jpg', 'Quay Two living space', 'Illustrative rendering of a two-bedroom apartment living and dining space'),
   picture('sr-unit-c', 'sr-unit-c.jpg', 'Terrace Three kitchen', 'Illustrative rendering of a three-bedroom townhouse kitchen with a garden terrace'),
   picture('sr-unit-d', 'sr-unit-d.jpg', 'Roof Four terrace', 'Illustrative rendering of a penthouse terrace with planting and a view of the water'),
-  picture('sr-progress-1', 'sr-progress-1.jpg', 'Groundworks (illustrative)', 'The site during groundworks with excavators and a levelled platform'),
+  picture('sr-progress-1', 'sr-progress-1.jpg', 'Groundworks (illustrative)', 'An excavator digging foundation trenches on the levelled quay, with calm water along its timber edge'),
   picture('sr-progress-2', 'sr-progress-2.jpg', 'Structure rising (illustrative)', 'The concrete frames of the four gabled buildings rising beside the water, with a tower crane behind them'),
   picture('sr-progress-3', 'sr-progress-3.jpg', 'Facade works (illustrative)', 'Stone cladding being installed on the lower floors of the building'),
   picture('sr-plan-a', 'sr-plan-a.png', 'Quay One floorplan', 'Floorplan of Quay One, not to scale. The front door opens into a hall. The open-plan living, kitchen and dining room is to one side, with the balcony off it; the bedroom, the bathroom and a store are on the other.'),

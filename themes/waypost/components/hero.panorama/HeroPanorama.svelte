@@ -120,7 +120,8 @@
 		<div class={['hero__inner', so_o?.container]}>
 			<figure class={['hero__media', so_o?.media]}>
 				{#if has(image)}
-					<SoImage {image} eager={so_eager} sizes="100vw" class={['hero__image', so_o?.image]} />
+					<!-- A phone's frame is far taller than a panorama, so the cropped picture is drawn wider than the screen. -->
+					<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 100vw, 170vw" class={['hero__image', so_o?.image]} />
 				{:else}
 					{@render art()}
 				{/if}
@@ -128,7 +129,7 @@
 			</figure>
 			{#if pair}
 				<figure class={['hero__media', 'hero__media--second']}>
-					<SoImage image={image2} sizes="(min-width: 1024px) 28vw, 56vw" class={['hero__image', 'hero__image2', so_o?.image2]} />
+					<SoImage image={image2} sizes="(min-width: 1024px) 28vw, 100vw" class={['hero__image', 'hero__image2', so_o?.image2]} />
 				</figure>
 			{/if}
 			{#if hasPanel || routeList.length}
