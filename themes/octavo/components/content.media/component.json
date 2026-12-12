@@ -398,6 +398,30 @@
 							"label": "Wide poster"
 						}
 					]
+				},
+				"spreadPictureShare": {
+					"css": "--media-spread",
+					"kind": "number",
+					"label": "Cut-out width",
+					"description": "In the layout with the heading across the page and a cut-out under it, how many of twelve columns the picture takes.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Large"
+						},
+						{
+							"value": 9,
+							"label": "Largest"
+						}
+					]
 				}
 			}
 		},
@@ -606,6 +630,9 @@
 				},
 				"nameplate": {
 					"label": "Name across the page, picture in the text"
+				},
+				"spread": {
+					"label": "Heading across the page, cut-out under it"
 				}
 			}
 		}

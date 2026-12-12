@@ -139,7 +139,8 @@ const editionHeader = (b: ContentBuilder): string => {
   } }, [
     b.el('header-column', 'div', { name: 'Header column', styles: { base: { layout: 'stack', gap: tok('space.sm'), customCss: `flex: 1 1 0; min-width: 0; max-width: ${MEASURE}` }, phone: { customCss: 'order: 1; min-width: 0' } } }, [
       b.text('kicker', 'p', { $entry: 'field.issue' }, { name: 'Issue', when: { $entry: 'field.issue' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-      b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } }),
+      // Filled line by line rather than balanced, which would break "one-page" at its hyphen to even the lines out.
+      b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), customCss: 'text-wrap: pretty' } }),
       b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Deck', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty; margin-block-end: var(--so-space-xs)' } }),
       metaLine(b, 'meta', 'Facts', [
         { id: 'topic', field: 'categories', name: 'Topic' },

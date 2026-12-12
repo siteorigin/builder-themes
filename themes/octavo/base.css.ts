@@ -755,6 +755,31 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
 }
 .so-archive .so-archive__list--narrow .so-archive__facts > div + div dd { color: var(--so-color-muted); }
 
+/*
+ * People by what they say: records with a portrait at the row's start and two facts or more. The first fact is a sentence
+ * of theirs, set as large as a headline beside the portrait; the name signs it, and the rest is small beneath. Its label
+ * is still there for screen readers.
+ */
+.so-archive:has(.so-archive__list .so-archive__card--side .so-archive__facts > div:nth-child(2)):not(:has(:is(.so-archive__list--narrow, .so-archive__card--flip, .so-archive__facts time))) .so-archive__inner > .so-archive__header { grid-column: 1 / -1; padding-block-start: 0; border-block-start: 0; }
+.so-archive:has(.so-archive__list .so-archive__card--side .so-archive__facts > div:nth-child(2)):not(:has(:is(.so-archive__list--narrow, .so-archive__card--flip, .so-archive__facts time))) .so-archive__inner > .so-archive__header .so-archive__heading { font-family: var(--so-text-display-family); font-size: var(--so-text-display-size); line-height: var(--so-text-display-line-height); font-weight: var(--so-text-display-weight); letter-spacing: var(--so-text-display-tracking); }
+.so-archive:has(.so-archive__list .so-archive__card--side .so-archive__facts > div:nth-child(2)):not(:has(:is(.so-archive__list--narrow, .so-archive__card--flip, .so-archive__facts time))) .so-archive__inner > .so-archive__header ~ * { grid-column: 1 / -1; grid-row: auto; }
+.so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) { border-block: 0; row-gap: var(--so-space-xl); }
+.so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) > li { padding-block: 0; border-block: 0; }
+.so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__card { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto; column-gap: clamp(1rem, 5vw, 5rem); align-items: center; }
+.so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__card > .so-archive__media { grid-area: 1 / 1; }
+.so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__card > .so-archive__text { grid-area: 1 / 2; display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-2xs); }
+.so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__facts { display: contents; }
+.so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__facts dt { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__facts > div:first-child { order: -1; margin-block-end: var(--so-space-sm); }
+.so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__facts > div:first-child dd { font-family: var(--so-text-body-family); font-size: clamp(1.5rem, 0.55rem + 4vw, 4.5rem); font-weight: 400; line-height: 1.06; letter-spacing: -0.02em; color: var(--so-color-text); text-wrap: balance; }
+.so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__excerpt { order: 1; }
+.so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__facts > div ~ div { order: 2; }
+.so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__facts > div ~ div dd { color: var(--so-color-muted); }
+@media (min-width: 768px) {
+  .so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) { row-gap: var(--so-space-2xl); }
+  .so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__card { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+}
+
 /* Dated entries with their pictures at the row's start (episodes, each with its art) are a run of sleeves: the pictures
    stand one on the next in a single strip down the page, and each title is large beside its own. The collection's name
    goes over the whole width. Art is shown whole, so a wide picture among the squares keeps both its ends. */

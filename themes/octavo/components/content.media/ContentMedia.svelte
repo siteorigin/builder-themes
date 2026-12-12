@@ -4,6 +4,8 @@
 	 * The one strong move: a 3:2 picture with its caption and credit set small, muted and in sans directly beneath it,
 	 * opposite a column of serif text (the picture first, or last), like a figure in a magazine feature. With the picture
 	 * last, the kicker and heading hang in the page's start rail and the text starts on the seam every headed band shares.
+	 * In the spread the heading runs the page's whole width and a cut-out picture, whole and uncropped, takes most of it
+	 * beneath, the words small at its foot.
 	 * Without a picture the text stands alone at the reading width. The text comes first in the source, so a screen reader meets
 	 * the heading before the figure; the picture's place is the layout's.
 	 */
@@ -42,6 +44,8 @@
 	const picture = $derived(has(image) || !!so_text);
 	const poster = $derived(variant_layout.startsWith('poster'));
 	const nameplate = $derived(variant_layout === 'nameplate');
+	// The heading comes before the words' column, across the page, in these two.
+	const across = $derived(nameplate || variant_layout === 'spread');
 	const words = $derived(has(body) || has(points) || has(actionLabel) || has(linkLabel));
 </script>
 
@@ -61,9 +65,9 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
-		{#if nameplate}{@render titleBlock()}{/if}
-		{#if words || !nameplate}<div class={['media__content', poster ? so_o?.posterContent : so_o?.content]}>
-			{#if !nameplate}{@render titleBlock()}{/if}
+		{#if across}{@render titleBlock()}{/if}
+		{#if words || !across}<div class={['media__content', poster ? so_o?.posterContent : so_o?.content]}>
+			{#if !across}{@render titleBlock()}{/if}
 			{#if words}
 				<div class={['media__text', so_o?.copyText]}>
 					{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
@@ -92,7 +96,7 @@
 		</div>{/if}
 		{#if picture}
 			<figure class={['media__frame', so_o?.frame]}>
-				<SoImage {image} eager={so_eager} sizes="(min-width: 64rem) 34vw, 100vw" class={['media__image', so_o?.media, poster && so_o?.posterMedia]} />
+				<SoImage {image} eager={so_eager} sizes={variant_layout === 'spread' ? '(min-width: 64rem) 66vw, 100vw' : '(min-width: 64rem) 34vw, 100vw'} class={['media__image', so_o?.media, poster && so_o?.posterMedia]} />
 				{#if has(caption) || has(credit)}
 					<figcaption class={['media__caption', so_o?.caption]}>
 						{#if has(caption)}<span data-so-text={so_text?.('caption')} class="media__note">{caption}</span>{/if}
@@ -128,6 +132,7 @@
 	}
 	.media__inner {
 		--media-split: 4;
+		--media-spread: 8;
 		--media-poster-split: 5;
 		display: flex;
 		flex-direction: column;
@@ -464,6 +469,65 @@
 		.media__text:where(:is(.media--layout-poster, .media--layout-poster-end).media--text-only .media__text) {
 			grid-column: calc(var(--media-rail) + 1) / -1;
 			padding-block-start: 0;
+		}
+	}
+
+	/* Spread: the heading across the page, then the cut-out, nearly as wide, with the words small at its foot. */
+	.media:where(.media--layout-spread) {
+		padding-block: var(--so-space-xl);
+	}
+	.media__inner:where(.media--layout-spread .media__inner) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg);
+	}
+	.media__title:where(.media--layout-spread .media__title) {
+		padding: 0;
+		border: 0;
+	}
+	.media__heading:where(.media--layout-spread .media__heading) {
+		max-width: none;
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.5), 13cqi);
+		line-height: 0.95;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	:is(.media__title, .media__content, .media__frame):where(.media--layout-spread *) {
+		grid-column: 1 / -1;
+		grid-row: auto;
+	}
+	.media__content:where(.media--layout-spread .media__content) {
+		order: 1;
+	}
+	.media__frame:where(.media--layout-spread .media__frame) {
+		width: 100%;
+		max-width: none;
+	}
+	:where(.media--layout-spread .media__frame) :global(.media__image) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: auto;
+		object-fit: contain;
+	}
+	@container (min-width: 56rem) {
+		.media__inner:where(.media--layout-spread .media__inner) {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: end;
+		}
+		.media__title:where(.media--layout-spread .media__title) {
+			grid-column: 1 / -1;
+		}
+		.media__content:where(.media--layout-spread .media__content) {
+			order: 0;
+			grid-column: 1 / span calc(12 - var(--media-spread));
+			grid-row: 2;
+		}
+		.media__frame:where(.media--layout-spread .media__frame) {
+			grid-column: calc(13 - var(--media-spread)) / -1;
+			grid-row: 2;
 		}
 	}
 </style>

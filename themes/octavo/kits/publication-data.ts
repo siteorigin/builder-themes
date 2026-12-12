@@ -217,9 +217,11 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
       kind: 'structured',
       route: '/contributors/',
       pageSize: 12,
-      archivePreset: { layout: 'grid', columns: 3, imageShape: '3/4' },
+      // The directory introduces each writer by a sentence of theirs: the first field, set large (base.css.ts, "People by what they say").
+      archivePreset: { layout: 'image-left', imageShape: '3/4' },
       hasBody: true,
       fields: {
+        line: { type: 'string', label: 'In their words' },
         role: { type: 'string', label: 'Role' }
       }
     },
@@ -232,7 +234,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'Writes about streets and the details that change how a place feels.',
         featuredImage: sampleRef('portrait-nell'),
-        values: { role: 'Contributing writer' },
+        values: { line: 'A stop is a small room with no walls.', role: 'Contributing writer' },
         body: md(
           'From [What the bus shelter taught the town](/articles/what-the-bus-shelter-taught-the-town/)',
           '> A stop is a small room with no walls.'
@@ -244,7 +246,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'Tests ordinary objects the slow way and writes down what he finds.',
         featuredImage: sampleRef('portrait-tomas'),
-        values: { role: 'Contributing writer' },
+        values: { line: 'A bench is the cheapest invitation a street can make.', role: 'Contributing writer' },
         body: md(
           'From [The quiet argument for benches](/articles/the-quiet-argument-for-benches/)',
           '> A bench is the cheapest invitation a street can make.'
@@ -256,7 +258,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'Writes short notes about rooms, drawers and the things households keep.',
         featuredImage: sampleRef('portrait-dara'),
-        values: { role: 'Contributing writer' },
+        values: { line: 'A pen commits; a pencil says you may change your mind.', role: 'Contributing writer' },
         body: md(
           'From [The pencil on the desk](/articles/the-pencil-on-the-desk/)',
           '> A pen commits; a pencil says you may change your mind.'

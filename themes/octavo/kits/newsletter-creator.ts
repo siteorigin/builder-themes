@@ -80,11 +80,26 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'passage' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'What {siteName} is, and who writes it.' }, (b) => [
-        // The page is a letter: what the newsletter is, in the writer's own voice, on the paper it arrives on.
-        b.place('content.text', {
-          eyebrow: 'About the newsletter',
-          heading: 'Hello, I’m Iris',
+        // Her standard, as six objects: the list is the one in "A short list of tools I would buy again" (newsletter-data.ts).
+        b.place('content.media', {
+          eyebrow: '',
+          heading: 'Five of these are still in the drawer',
           headingLevel: 'h1',
+          body: [
+            'The multi-tool went. It is fine at everything, which turns out to be the problem.',
+            'That is how this newsletter works. I live with a thing first, then tell you whether I would buy it again.'
+          ],
+          points: [],
+          image: sampleImage('six-tools', 'A folding ruler, a pencil sharpener, scissors, a torch and a tape measure laid side by side, and a multi-tool apart from them'),
+          caption: '',
+          credit: '',
+          linkLabel: 'Read about everyday tools',
+          link: termLink('editions', 'categories', 'everyday-tools')
+        }, { variant: { layout: 'spread' } }),
+        // Then a letter: what the newsletter is, in the writer's own voice, on the paper it arrives on.
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Hello, I’m Iris',
           body: [
             'Every Friday I send one email about something I have tried: a tool that earned its drawer, a form that was worth reading twice, a bill I argued with.',
             'I write it from a spare room, between other work. Nothing goes in until I have lived with it for a while, and I say so when I change my mind.',

@@ -675,5 +675,16 @@
 				}
 			}
 		}
+	},
+	"spread": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A heading that runs the whole width of the page",
+			"caption": "",
+			"credit": ""
+		},
+		"variants": {
+			"layout": "spread"
+		}
 	}
 }
