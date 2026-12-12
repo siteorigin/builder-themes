@@ -593,7 +593,7 @@
 					"min": 6,
 					"max": 8,
 					"step": 1,
-					"default": 7,
+					"default": 8,
 					"presets": [
 						{
 							"value": 6,

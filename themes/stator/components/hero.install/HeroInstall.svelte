@@ -83,8 +83,8 @@
 		const i = /^[$>] /.test(text[0]) ? 1 : 0;
 		return variant_layout === 'stage' && text[i]?.trim() && text[i + 1]?.trim() === '' ? i : -1;
 	});
-	/** The evidence as a table, when it is one: the columns every line leaves a gap between. On a phone only the first
-	 * and the last show (what each line is about, and what was found), so they are large enough to read. */
+	/** The evidence as a table, when it is one: the columns every line leaves a gap between. A phone shows one column:
+	 * what each line is about, large, and what was found under it. The line that names the columns is left out there. */
 	const table = $derived.by(() => {
 		const text = verdict < 0 ? [] : String(output).split('\n').slice(verdict + 2).filter((line) => line.trim());
 		const width = Math.max(0, ...text.map((line) => line.length));
@@ -92,11 +92,13 @@
 		const starts = Array.from({ length: width }, (_, at) => at).filter((at) => !gap(at) && (at === 0 || gap(at - 1)));
 		if (text.length < 2 || starts.length < 3) return null;
 		const last = starts.at(-1);
-		const first = Math.max(...text.map((line) => line.slice(0, starts[1]).trimEnd().length)) + 2;
-		return text.map((line) => {
+		const rows = text.map((line) => {
 			const name = line.slice(0, starts[1]).trimEnd();
-			return { name: worded(name), gap: ' '.repeat(first - name.length), between: line.slice(name.length, last), last: worded(line.slice(last)) };
+			return { name: worded(name), between: line.slice(name.length, last), last: worded(line.slice(last)) };
 		});
+		// The first line names the columns when it alone holds no figure and no state.
+		const plain = (line, row) => !/\d/.test(line) && row.last.every((part) => !part.state);
+		return rows.map((row, i) => ({ ...row, head: i === 0 && plain(text[0], row) && text.slice(1).every((line, j) => !plain(line, rows[j + 1])) }));
 	});
 	/** The verdict's two halves, cut at its first middle dot. */
 	const halves = $derived.by(() => {
@@ -293,7 +295,7 @@
 						<!-- Output reads left to right whatever the page's direction. A line wider than the panel scrolls inside
 						     it, so the panel is focusable and named for the keyboard. -->
 						<div class="install__screen" dir="ltr" role="region" aria-label={has(frameTitle) ? frameTitle : 'Terminal output'} tabindex="0">
-							<pre class={['install__pre', so_o?.screen]}><code data-so-text={typed ? so_text?.('output') : undefined} class={['install__output', so_o?.output]}>{#if so_editing && typed}{output}{:else}{#if verdict < 0}{@render rows(lines)}{:else}<span class="install__result">{@render rows(lines.slice(0, verdict))}{#if verdict}{'\n'}{/if}<span class="install__verdict">{@render parts(halves[0])}</span>{#if halves[1]}<span class="install__aside"><span class="install__dot">{' · '}</span>{@render parts(halves[1])}</span>{/if}{'\n\n'}</span><span class="install__evidence">{#if table}{#each table as row, i}{#if i}{'\n'}{/if}{@render parts(row.name)}<span class="install__between">{row.between}</span><span class="install__gap" aria-hidden="true">{row.gap}</span>{@render parts(row.last)}{/each}{:else}{@render rows(lines.slice(verdict + 2))}{/if}</span>{/if}{/if}</code></pre>
+							<pre class={['install__pre', so_o?.screen]}><code data-so-text={typed ? so_text?.('output') : undefined} class={['install__output', so_o?.output]}>{#if so_editing && typed}{output}{:else}{#if verdict < 0}{@render rows(lines)}{:else}<span class="install__result">{@render rows(lines.slice(0, verdict))}{#if verdict}{'\n'}{/if}<span class="install__verdict">{@render parts(halves[0])}</span>{#if halves[1]}<span class="install__aside"><span class="install__dot">{' · '}</span>{@render parts(halves[1])}</span>{/if}{'\n\n'}</span><span class="install__evidence">{#if table}{#each table as row, i}<span class={['install__row', row.head && 'install__row--head']}>{@render parts(row.name)}<span class="install__between">{row.between}</span><span class="install__last">{@render parts(row.last)}</span>{#if i < table.length - 1}<span class="install__end">{'\n'}</span>{/if}</span>{/each}{:else}{@render rows(lines.slice(verdict + 2))}{/if}</span>{/if}{/if}</code></pre>
 						</div>
 					{:else}
 						<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['install__media', so_o?.media]} />
@@ -883,9 +885,6 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 	}
 
 	/* The short gap that stands in for the middle columns on a phone. */
-	.install__gap {
-		display: none;
-	}
 	/* On a phone the stage comes straight after the words, so what the tool found is on the first screen; the command and
 	   the actions follow it, sharing a row while their labels fit. */
 	@media (max-width: 767.98px) {
@@ -902,15 +901,27 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 			order: 1;
 			padding-block: var(--so-space-lg);
 		}
-		.install__between {
+		.install__verdict {
+			font-size: 2.4em;
+			line-height: 1.15;
+		}
+		/* One column: a name to a line, as large as a name of 19 characters allows, and its state under it. */
+		.install__between,
+		.install__end,
+		.install__row--head {
 			display: none;
 		}
-		.install__gap {
-			display: inline;
+		.install__row:where(:not(.install__row--head)) {
+			display: block;
 		}
 		.install__evidence:where(:has(.install__between)) {
-			font-size: clamp(var(--so-text-body-size), 100cqi / 16.5, calc(var(--so-text-lead-size) * 1.15));
-			line-height: 1.45;
+			font-size: clamp(var(--so-text-lead-size), 100cqi / 11.5, calc(var(--so-text-h2-size) * 1.15));
+			line-height: 1.15;
+		}
+		.install__last {
+			display: block;
+			margin-block: 0.1em 0.55em;
+			font-size: 0.68em;
 		}
 		.install__try:where(.install--layout-stage.install--has-figure *) {
 			order: 2;

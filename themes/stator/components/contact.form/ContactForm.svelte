@@ -748,7 +748,7 @@
 		color: var(--so-color-text);
 	}
 	.so-form__form {
-		--form-first: 7;
+		--form-first: 8;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg) var(--so-space-md);
@@ -1567,8 +1567,10 @@
 		flex-direction: column;
 		flex: 1 0 auto;
 	}
+	/* The question is what the page is for: room for a paragraph or two before it scrolls. */
 	:where(.so-form__group) .so-form__control:where(textarea) {
 		flex: 1 0 auto;
+		min-block-size: clamp(13rem, 9rem + 12vw, 20rem);
 	}
 	:where(.so-form__group) .so-form__control {
 		min-inline-size: 0;

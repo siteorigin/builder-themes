@@ -83,22 +83,22 @@ function insideThePhone(b: ContentBuilder): string {
 }
 
 /**
- * What's new: each release opens on the part of the app it changed, its own screen brought so close that one control is
- * as wide as the page, with what it brought under it. The rows are the Releases collection, newest first.
+ * What's new: each release is its news, as large as the page allows, with the screen of the app it changed beside it at
+ * a phone's own size, so the words are read first. The rows are the Releases collection, newest first.
  */
 function changedParts(b: ContentBuilder): string {
   const query = { collectionId: 'releases', sort: [{ field: 'publishedAt', direction: 'desc' }] };
   const release = b.el('part', 'li', { name: 'Release' }, [
-    b.el('part-link', 'div', { name: 'Link', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.lg') }, phone: { gap: tok('space.md') } } as never }, [
-      // The middle of a phone's screen, where its controls are.
-      b.image('part-picture', { $item: 'featuredImage' } as never, { name: 'The part that changed', when: { $item: 'featuredImage' }, styles: { base: { width: 'fill', aspectRatio: '19/10', objectFit: 'cover', objectPosition: '50% 44.4%', radius: tok('radius.lg') }, phone: { aspectRatio: '4/3', objectPosition: '50% 44%' } } } as never),
-      b.el('part-words', 'div', { name: 'What it brought', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 7fr) minmax(0, 5fr)', columnGap: tok('space.2xl'), align: 'start' }, tablet: { layout: 'stack', gap: tok('space.sm') } } }, [
-        b.text('part-title', 'h2', { $item: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h2'), customCss: 'overflow-wrap: break-word; text-wrap: balance' } }),
-        b.el('part-notes', 'div', { name: 'Summary and date', styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlockStart: tok('space.2xs') } } }, [
+    b.el('part-link', 'div', { name: 'Link', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 8fr) minmax(0, 4fr)', columnGap: tok('space.2xl'), align: 'start' }, tablet: { columnGap: tok('space.xl') }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.xl') } } as never }, [
+      b.el('part-words', 'div', { name: 'What it brought', styles: { base: { layout: 'stack', gap: tok('space.lg') }, phone: { gap: tok('space.md') } } }, [
+        b.text('part-title', 'h2', { $item: 'title' }, { name: 'Title', styles: { textStyle: tok('text.display'), customCss: 'overflow-wrap: break-word; text-wrap: balance' } }),
+        b.el('part-notes', 'div', { name: 'Summary and date', styles: { base: { layout: 'stack', gap: tok('space.sm'), maxWidth: '34em' } } }, [
           b.text('part-excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.lead') } }),
           b.text('part-date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: { textStyle: tok('text.small') } })
         ])
-      ])
+      ]),
+      // The whole screen, no larger than the phone it is on; on a phone the top of it, which holds the part that changed.
+      b.image('part-picture', { $item: 'featuredImage' } as never, { name: 'The app', when: { $item: 'featuredImage' }, styles: { base: { width: 'fill', maxWidth: '23rem', aspectRatio: '9/16', objectFit: 'cover', objectPosition: '50% 0%', radius: tok('radius.lg') } } } as never)
     ])
   ]);
   const nodes = b.nodes as Record<string, unknown>;
