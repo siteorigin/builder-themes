@@ -106,6 +106,7 @@
 	.menu { --menu-rule: var(--so-color-border); padding-block: var(--so-space-section); align-content: center; }
 	.menu--tone-inverse { --menu-rule: color-mix(in srgb, currentColor 24%, transparent); }
 	.menu__inner {
+		--menu-category-split: 2;
 		display: grid;
 		gap: var(--so-space-xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -122,6 +123,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -132,6 +134,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.menu__lead { font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: var(--so-color-muted); }
@@ -177,6 +181,8 @@
 		font-weight: var(--so-text-stat-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		font-variant-numeric: tabular-nums;
 		text-align: end;
 	}
@@ -192,6 +198,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 	}
 	.menu__note { max-width: 40em; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--so-color-muted); }
@@ -208,12 +215,15 @@
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
-		:where(.menu:not(.menu--layout-columns)) .menu__category { grid-column: 1 / span 4; }
-		:where(.menu:not(.menu--layout-columns)) .menu__items { grid-column: 5 / -1; }
+		/* With no price the badges take its place at the end edge. */
+		.menu__badges:where(.menu:not(.menu--layout-columns) .menu__item:not(:has(.menu__price)) *) { grid-column: 2; grid-row: 1; justify-content: end; }
+		.menu__name:where(.menu:not(.menu--layout-columns) *) { font-size: calc(var(--so-text-body-size) * 1.2); }
+		:where(.menu:not(.menu--layout-columns)) .menu__category { grid-column: 1 / span var(--menu-category-split); }
+		:where(.menu:not(.menu--layout-columns)) .menu__items { grid-column: calc(var(--menu-category-split) + 1) / -1; }
 		:where(.menu:not(.menu--layout-columns)) .menu__items:where(:only-child) { grid-column: 1 / span 9; }
 		/* Beside named groups, the items with no group of their own start on the same line as the others, so the list
 		   keeps one start edge. */
-		:where(.menu:not(.menu--layout-columns) .menu__inner:has(.menu__category)) .menu__items:where(:only-child) { grid-column: 5 / -1; }
+		:where(.menu:not(.menu--layout-columns) .menu__inner:has(.menu__category)) .menu__items:where(:only-child) { grid-column: calc(var(--menu-category-split) + 1) / -1; }
 	}
 	@media (forced-colors: active) { .menu__eyebrow::before, .menu__category::before { background: Highlight; } }
 </style>

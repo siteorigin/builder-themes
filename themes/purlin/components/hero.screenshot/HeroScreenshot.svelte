@@ -84,7 +84,7 @@
 		<figure class={['hero__figure', so_o?.figure]}>
 			<div class={['hero__frame', so_o?.frame]}>
 				{#if variant_frame === 'window' && has(frameTitle)}
-					<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
+					<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.windowTitle]}>{frameTitle}</p>
 				{/if}
 				<SoImage {image} eager={so_eager} sizes="100vw" class={['hero__media', so_o?.media]} />
 			</div>
@@ -124,6 +124,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -134,6 +135,8 @@
 		font-weight: var(--so-text-display-weight);
 		line-height: var(--so-text-display-line-height);
 		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.hero__lead {

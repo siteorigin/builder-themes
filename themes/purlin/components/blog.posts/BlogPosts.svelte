@@ -125,13 +125,24 @@
 		--posts-rule: color-mix(in srgb, currentColor 26%, transparent);
 		--posts-quiet: color-mix(in srgb, currentColor 80%, transparent);
 		--posts-field: color-mix(in srgb, currentColor 8%, transparent);
+	}	/* The opening sign's ground, for a section that opens its page. */
+	:where(.posts--tone-brand) {
+		background-color: var(--so-color-sign, var(--so-color-brand));
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--posts-rule: color-mix(in srgb, currentColor 30%, transparent);
+		--posts-quiet: color-mix(in srgb, currentColor 88%, transparent);
+		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 	}
 
-	:where(.posts) { --posts-cols: minmax(0, 15rem) minmax(0, 1fr); --posts-n: 3; --posts-ratio: 3 / 2; --posts-image-order: 0; }
+
+	:where(.posts) { --posts-n: 3; --posts-ratio: 3 / 2; --posts-image-order: 0; }
 	:where(.posts--columns-2) { --posts-n: 2; }
 	:where(.posts--columns-4) { --posts-n: 4; }
-	:where(.posts--layout-image-right) { --posts-cols: minmax(0, 1fr) minmax(0, 11rem); --posts-image-order: 2; }
-	:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) { --posts-cols: minmax(0, 1fr); }
+	:where(.posts--layout-image-right) { --posts-image-order: 2; }
 	:where(.posts--shape-16-9) { --posts-ratio: 16 / 9; }
 	:where(.posts--shape-3-2) { --posts-ratio: 3 / 2; }
 	:where(.posts--shape-4-3) { --posts-ratio: 4 / 3; }
@@ -154,6 +165,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -164,14 +176,29 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
+	}	/* As a page's title the heading takes the page title's size. */
+	.posts__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
+
 	.posts__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--posts-quiet); text-wrap: pretty; }
 
 	/* Latest notes as ruled rows: a hairline above each, a 3:2 thumbnail at the start edge, then the category, the title,
 	   the date and the excerpt. Grid, Masonry and Featured lay the same entries out in columns, each under its own rule. */
 	.posts__list { display: grid; margin: var(--so-space-lg) 0 0; padding: 0; list-style: none; border-block-end: 1px solid var(--posts-rule); }
 	.posts__item { min-width: 0; border-block-start: 1px solid var(--posts-rule); }
+	/* The small pictures' width is scaled by the list's --posts-thumbnail-scale, so the rows keep one column of them. */
+	.posts__list { --posts-thumbnail-scale: 100; --posts-cols: minmax(0, calc(15rem * var(--posts-thumbnail-scale) / 100)) minmax(0, 1fr); }
+	:where(.posts--layout-image-right) .posts__list { --posts-cols: minmax(0, 1fr) minmax(0, calc(11rem * var(--posts-thumbnail-scale) / 100)); }
+	:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__list { --posts-cols: minmax(0, 1fr); }
 	.posts__card { position: relative; display: grid; align-content: start; gap: var(--so-space-md); padding-block: var(--so-space-lg); }
 	:where(.posts__card) :global(.posts__image) { display: block; width: 100%; aspect-ratio: var(--posts-ratio); object-fit: cover; border-radius: var(--so-radius-sm); order: var(--posts-image-order); }
 	:where(.posts--layout-masonry) :global(.posts__image) { aspect-ratio: auto; }
@@ -185,6 +212,7 @@
 		font-size: var(--so-text-eyebrow-size);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -197,6 +225,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-wrap: balance;
 	}
 	:where(.posts__body) :global(.posts__title) {
@@ -206,6 +236,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		color: inherit;
 		text-decoration: none;
 		text-wrap: balance;
@@ -218,6 +250,9 @@
 	/* Focus rings the whole card, the link's real target, rather than the title's words alone. */
 	:where(.posts__card) :global(.posts__title:where(:focus-visible)) { outline: none; }
 	:where(.posts__card) :global(.posts__title:where(:focus-visible))::after { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 4px; border-radius: var(--so-radius-sm); }
+	/* The job sheet's marker starts a title that has no category over it to carry one. */
+	.posts__name:where(.posts__body > :first-child) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--so-space-sm); }
+	.posts__name:where(.posts__body > :first-child)::before { content: ''; width: 0.5em; height: 0.5em; margin-block-start: calc((1lh - 0.5em) / 2); background: var(--so-eyebrow-mark, var(--so-color-accent)); }
 	.posts__meta { display: flex; flex-wrap: wrap; align-items: center; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--posts-quiet); }
 	.posts__meta > * + *::before { content: ''; display: inline-block; width: 0.3em; height: 0.3em; margin-inline: 0.7em; background: currentColor; vertical-align: middle; }
 
@@ -231,12 +266,19 @@
 	:where(.posts__body) .posts__more { min-height: 0; padding-block: 0; }
 	/* Picture at the end on a phone: a small thumbnail beside the words rather than a full-width picture above them. */
 	@media (max-width: 639.98px) {
-		:where(.posts--layout-image-right) .posts__card:where(.posts__card--pictured) { grid-template-columns: minmax(0, 1fr) 6.5rem; column-gap: var(--so-space-md); padding-block: var(--so-space-md); }
-		:where(.posts--layout-image-right .posts__card--pictured) :global(.posts__image) { aspect-ratio: 1 / 1; }
+		.posts__card:where(.posts--layout-image-right .posts__card--pictured) { --posts-thumb: calc(4.5rem * var(--posts-thumbnail-scale) / 100); padding-block: var(--so-space-md); }
+		/* The words are one grid over the whole row, with a place kept for the thumbnail: the name sits beside it, and what
+		   follows runs the row's whole width underneath. */
+		.posts__body:where(.posts--layout-image-right .posts__card--pictured *) { grid-area: 1 / 1; grid-template-columns: minmax(0, 1fr) var(--posts-thumb); grid-template-rows: auto 1fr; column-gap: var(--so-space-md); }
+		.posts__body:where(.posts--layout-image-right .posts__card--pictured *)::before { content: ''; grid-column: 2; grid-row: 1; height: var(--posts-thumb); }
+		.posts__body:where(.posts--layout-image-right .posts__card--pictured *):where(:has(.posts__category))::before { grid-row: 1 / span 2; }
+		:where(.posts--layout-image-right .posts__card--pictured) :is(.posts__category, .posts__name) { grid-column: 1; }
+		:where(.posts--layout-image-right .posts__card--pictured) :is(.posts__meta, .posts__text, .posts__more) { grid-column: 1 / -1; }
+		:where(.posts--layout-image-right .posts__card--pictured) :global(.posts__image) { grid-area: 1 / 1; place-self: start end; width: var(--posts-thumb); aspect-ratio: 1 / 1; }
 	}
 	@media (min-width: 640px) {
 		.posts__card:where(.posts__card--pictured) { grid-template-columns: var(--posts-cols); column-gap: var(--so-space-lg); align-items: start; }
-		:where(.posts--layout-alternating) .posts__item:where(:nth-child(even)) { --posts-cols: minmax(0, 1fr) minmax(0, 15rem); --posts-image-order: 2; }
+		:where(.posts--layout-alternating) .posts__item:where(:nth-child(even)) { --posts-cols: minmax(0, 1fr) minmax(0, calc(15rem * var(--posts-thumbnail-scale) / 100)); --posts-image-order: 2; }
 		:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-xl); border-block-end: 0; }
 		:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__item { border-block-end: 0; }
 		/* One entry takes the row rather than half of it, so a site with a single example does not look half filled. */
@@ -260,26 +302,37 @@
 	}
 	@media (min-width: 1024px) {
 		.posts__card:where(.posts__card--pictured) { column-gap: var(--so-space-xl); }
-		:where(.posts--layout-standard, .posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) { --posts-cols: minmax(0, 18rem) minmax(0, 1fr); }
+		:where(.posts--layout-standard, .posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__list { --posts-cols: minmax(0, calc(18rem * var(--posts-thumbnail-scale) / 100)) minmax(0, 1fr); }
 		/* A picture at the end edge is a thumbnail: the titles down the start edge are what a visitor scans. */
-		:where(.posts--layout-image-right) { --posts-cols: minmax(0, 1fr) minmax(0, 11rem); }
-		:where(.posts--layout-alternating) .posts__item:where(:nth-child(even)) { --posts-cols: minmax(0, 1fr) minmax(0, 18rem); }
+		:where(.posts--layout-image-right) .posts__list { --posts-cols: minmax(0, 1fr) minmax(0, calc(11rem * var(--posts-thumbnail-scale) / 100)); }
+		/* Alternating rows carry a large picture, so words and picture meet in the middle of the row. */
+		:where(.posts--layout-alternating) .posts__list { --posts-cols: minmax(0, 5fr) minmax(0, 7fr); }
+		:where(.posts--layout-alternating) .posts__item { align-items: center; }
+		:where(.posts--layout-alternating) .posts__item:where(:nth-child(even)) { --posts-cols: minmax(0, 7fr) minmax(0, 5fr); }
 		:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__list { grid-template-columns: repeat(var(--posts-n), minmax(0, 1fr)); }
 		/* Two entries in a grid of three or four share the row as halves rather than leaving an empty slot at the end. */
 		:where(.posts--layout-grid, .posts--layout-masonry) .posts__list:where(:has(> .posts__item:nth-child(2):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		/* Featured: the newest entry runs across the whole width, its picture beside it, the rest below in columns; its
 		   text sits level with the middle of its picture, not stranded at the top of a tall row (set from 640px above). */
-		/* A row with its picture at the end edge uses the middle too: title and details at the start, the excerpt beside them. */
-		:where(.posts--layout-image-right) .posts__card { padding-block: var(--so-space-md); }
-		:where(.posts--layout-image-right) .posts__body { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: repeat(3, auto) 1fr; column-gap: var(--so-space-xl); }
+		/* A row with its picture at the end edge: the name, what it is, and the cue, each on one line down the list. */
+		:where(.posts--layout-image-right) .posts__list { --posts-cols: minmax(0, 1fr) minmax(0, calc(9rem * var(--posts-thumbnail-scale) / 100)); }
+		:where(.posts--layout-image-right) .posts__card { align-items: center; padding-block: var(--so-space-md); }
+		:where(.posts--layout-image-right) .posts__body { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(8rem, auto); column-gap: var(--so-space-lg); }
 		:where(.posts--layout-image-right .posts__body) > :global(*) { grid-column: 1; }
-		:where(.posts--layout-image-right .posts__body) > .posts__text { grid-column: 2; grid-row: 1 / -1; align-self: center; }
+		:where(.posts--layout-image-right .posts__body) > .posts__text { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+		:where(.posts--layout-image-right .posts__body) > .posts__more { grid-column: 3; grid-row: 1 / span 4; align-self: center; justify-self: end; margin: 0; white-space: nowrap; }
+		/* Picture rows are lines of a job sheet: the words beside the picture, level with its middle, and the cue at the end edge. */
+		:where(.posts--layout-standard, .posts--layout-image-left) .posts__card { align-items: center; padding-block: var(--so-space-md); }
+		:where(.posts--layout-standard, .posts--layout-image-left) .posts__body:where(:has(> .posts__more)) { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--so-space-xl); }
+		:where(.posts--layout-standard .posts__body, .posts--layout-image-left .posts__body) > :global(*) { grid-column: 1; }
+		:where(.posts--layout-standard .posts__body, .posts--layout-image-left .posts__body) > .posts__more { grid-column: 2; grid-row: 1 / span 4; align-self: center; justify-self: end; margin: 0; white-space: nowrap; }
+		:where(.posts--layout-standard .posts__body, .posts--layout-image-left .posts__body) :global(.posts__title) { font-size: calc(var(--so-text-h3-size) * 1.2); }
 		/* Text rows use the width: the title and its details at the start, the excerpt beside them, the cue at the end edge. */
 		/* On the site's twelve columns, so the excerpts start on the line the theme's split sections use (column six). */
 		:where(.posts--layout-text) .posts__body { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(3, auto) 1fr; column-gap: var(--so-grid-gutter); align-items: baseline; }
 		:where(.posts--layout-text .posts__body) > :global(*) { grid-column: 1 / span 4; }
-		:where(.posts--layout-text .posts__body) > .posts__text { grid-column: 6 / span 5; grid-row: 1 / -1; align-self: center; }
-		:where(.posts--layout-text .posts__body) > .posts__more { grid-column: 11 / -1; grid-row: 1 / -1; align-self: center; justify-self: end; margin: 0; text-align: end; }
+		:where(.posts--layout-text .posts__body) > .posts__text { grid-column: 6 / span 4; grid-row: 1 / -1; align-self: center; }
+		:where(.posts--layout-text .posts__body) > .posts__more { grid-column: 10 / -1; grid-row: 1 / -1; align-self: center; justify-self: end; margin: 0; text-align: end; white-space: nowrap; }
 	}
-	@media (forced-colors: active) { .posts__eyebrow::before { background: Highlight; } }
+	@media (forced-colors: active) { .posts__eyebrow::before, .posts__name::before { background: Highlight; } }
 </style>

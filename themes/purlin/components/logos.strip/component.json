@@ -206,7 +206,8 @@
 			"label": "Logo row",
 			"styleControls": [
 				"gap",
-				"justify"
+				"justify",
+				"paddingBlock"
 			]
 		},
 		"logo": {

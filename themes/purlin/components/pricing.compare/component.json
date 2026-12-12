@@ -694,7 +694,33 @@
 			"label": "Plans row",
 			"styleControls": [
 				"background"
-			]
+			],
+			"variables": {
+				"labelWidthAdjustment": {
+					"css": "--compare-label-width-adjustment",
+					"kind": "number",
+					"label": "Feature column width adjustment",
+					"description": "How much of the table’s width, in percentage points, the column of features gains from the plans or gives to them.",
+					"min": -5,
+					"max": 8,
+					"step": 1,
+					"default": 0,
+					"presets": [
+						{
+							"value": -5,
+							"label": "Wider plans"
+						},
+						{
+							"value": 0,
+							"label": "Original"
+						},
+						{
+							"value": 5,
+							"label": "Wider labels"
+						}
+					]
+				}
+			}
 		},
 		"plan": {
 			"nodeId": "plan",

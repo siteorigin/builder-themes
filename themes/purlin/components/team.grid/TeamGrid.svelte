@@ -14,6 +14,7 @@
 		headingLevel = 'h2',
 		lead = 'A sentence or two that introduces this section and says who it is for.',
 		people,
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_oi,
@@ -30,7 +31,7 @@
 
 <!-- With nothing to show, a published page leaves the section out rather than a heading over nothing; the editor keeps it. -->
 {#if has(people) || so_text}
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['team', 'so-section', `team--layout-${variant_layout}`, `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['team__intro', so_o?.intro]}>
@@ -56,7 +57,7 @@
 							{/if}
 						</svelte:element>
 						{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
-						{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
+						{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p>{/if}
 					</li>
 				{/each}
 			</ul>
@@ -87,7 +88,19 @@
 		--team-rule: color-mix(in srgb, currentColor 26%, transparent);
 		--team-quiet: color-mix(in srgb, currentColor 80%, transparent);
 		--team-field: color-mix(in srgb, currentColor 8%, transparent);
+	}	/* The opening sign's ground, for a section that opens its page. */
+	:where(.team--tone-brand) {
+		background-color: var(--so-color-sign, var(--so-color-brand));
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--team-rule: color-mix(in srgb, currentColor 30%, transparent);
+		--team-quiet: color-mix(in srgb, currentColor 88%, transparent);
+		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 	}
+
 	.team__inner {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -106,6 +119,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -116,8 +130,19 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
+	}	/* As a page's title the heading takes the page title's size. */
+	.team__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
+
 	.team__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--team-quiet); text-wrap: pretty; }
 
 	/* People as ruled entries: a squared portrait when there is one, then a rule, the name, the role and a short line. */
@@ -134,15 +159,28 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 	}
 	:where(.team__name) :global(.team__link) { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: none; }
 	@media (hover: hover) { :where(.team__name) :global(.team__link:where(:hover)) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; } }
 	.team__role { font-size: var(--so-text-small-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-small-line-height); color: var(--so-surface-ink, var(--so-color-brand)); }
 	.team__bio { max-width: 30em; margin-block-start: var(--so-space-2xs); font-size: var(--so-text-small-size); line-height: var(--so-text-body-line-height); color: var(--team-quiet); text-wrap: pretty; }
 	@media (min-width: 640px) { .team__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	@media (min-width: 640px) and (max-width: 1023.98px) { .team__grid:where(:has(> :nth-child(3):last-child)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--so-space-md); } }
 	@media (min-width: 1024px) { .team__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); } }
 	/* A one-person business is a person at a reading width, not a third of a row; two people share the row. */
 	@media (min-width: 640px) { .team__grid:where(:has(> :only-child)) { grid-template-columns: minmax(0, 36rem); } }
 	@media (min-width: 1024px) { .team__grid:where(:has(> :nth-child(2):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	/* Small portraits: a name and a face on one line, for a page where the people are not the subject. */
+	:where(.team--layout-rows) .team__grid { row-gap: var(--so-space-md); }
+	:where(.team--layout-rows) .team__member:where(:has(:global(.team__portrait, .so-img--placeholder))) { grid-template-columns: 5.5rem minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--so-space-md); }
+	:where(.team--layout-rows .team__member) :global(:is(.team__portrait, .so-img--placeholder)) { grid-row: 1 / span 3; align-self: start; }
+	:where(.team--layout-rows) .team__name { border-block-start: 0; padding-block-start: 0; }
+	/* Three across a tablet leave no room beside a portrait, so it stands over its name there. */
+	@media (min-width: 640px) and (max-width: 1023.98px) {
+		.team__member:where(.team--layout-rows .team__grid:has(> :nth-child(3):last-child) > *) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+		:where(.team--layout-rows .team__grid:has(> :nth-child(3):last-child) .team__member) :global(:is(.team__portrait, .so-img--placeholder)) { grid-row: auto; width: 5.5rem; }
+	}
 	@media (forced-colors: active) { .team__eyebrow::before { background: Highlight; } }
 </style>

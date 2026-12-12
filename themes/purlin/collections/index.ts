@@ -1,5 +1,5 @@
-/** Purlin's collection layouts: what a collection's entries start with (a service, a finished job, a short note) and how a collection of finished jobs is listed. */
+/** Purlin's collection layouts: what a collection's entries start with (a service, a finished job, a short note) and how a collection of finished jobs or of notes is listed. */
 import type { CollectionLayout } from '@catalogue/content';
-import { NOTE_LAYOUT, PROJECT_LAYOUT, SERVICE_LAYOUT, WORK_ARCHIVE_LAYOUT } from './detail';
+import { NOTE_LAYOUT, NOTES_ARCHIVE_LAYOUT, PROJECT_LAYOUT, SERVICE_BOOKING_LAYOUT, SERVICE_CALLOUT_LAYOUT, SERVICE_LAYOUT, WORK_ARCHIVE_LAYOUT } from './detail';
 
-export const PURLIN_COLLECTION_LAYOUTS: CollectionLayout[] = [SERVICE_LAYOUT, PROJECT_LAYOUT, NOTE_LAYOUT, WORK_ARCHIVE_LAYOUT];
+export const PURLIN_COLLECTION_LAYOUTS: CollectionLayout[] = [SERVICE_LAYOUT, SERVICE_CALLOUT_LAYOUT, SERVICE_BOOKING_LAYOUT, PROJECT_LAYOUT, NOTE_LAYOUT, WORK_ARCHIVE_LAYOUT, NOTES_ARCHIVE_LAYOUT];

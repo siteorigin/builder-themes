@@ -90,5 +90,181 @@
 			"note": "We price by the size of the home and how often we come.",
 			"image": { "assetId": "@media:clearday-kitchen", "alt": "A clean kitchen worktop" }
 		}
+	},
+	"narrow-lists": {
+		"props": {
+			"heading": "What the repair covers",
+			"included": [
+				{
+					"id": "in-1",
+					"text": "Finding where the water is coming from"
+				},
+				{
+					"id": "in-2",
+					"text": "Repairing the joint or fitting, or replacing it where that is the better fix"
+				},
+				{
+					"id": "in-3",
+					"text": "Checking the joints around it while the pipe is open"
+				},
+				{
+					"id": "in-4",
+					"text": "Testing for leaks before we leave"
+				}
+			],
+			"excluded": [
+				{
+					"id": "out-1",
+					"text": "Making good plaster or tiles after we open a wall"
+				},
+				{
+					"id": "out-2",
+					"text": "Work we find on the way, until you have agreed it"
+				}
+			],
+			"note": "We quote each job after we have seen it, before any work starts.",
+			"image": {
+				"assetId": "@media:harbour-pipework",
+				"alt": "Copper pipework under a basin"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:scopeShare": 6
+				}
+			}
+		}
+	},
+	"wide-lists": {
+		"props": {
+			"heading": "What the repair covers",
+			"included": [
+				{
+					"id": "in-1",
+					"text": "Finding where the water is coming from"
+				},
+				{
+					"id": "in-2",
+					"text": "Repairing the joint or fitting, or replacing it where that is the better fix"
+				},
+				{
+					"id": "in-3",
+					"text": "Checking the joints around it while the pipe is open"
+				},
+				{
+					"id": "in-4",
+					"text": "Testing for leaks before we leave"
+				}
+			],
+			"excluded": [
+				{
+					"id": "out-1",
+					"text": "Making good plaster or tiles after we open a wall"
+				},
+				{
+					"id": "out-2",
+					"text": "Work we find on the way, until you have agreed it"
+				}
+			],
+			"note": "We quote each job after we have seen it, before any work starts.",
+			"image": {
+				"assetId": "@media:harbour-pipework",
+				"alt": "Copper pipework under a basin"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:scopeShare": 9
+				}
+			}
+		}
+	},
+	"narrow-included": {
+		"props": {
+			"eyebrow": "Scope",
+			"heading": "What a service includes",
+			"lead": "The same checks every time, written up so you know what was done.",
+			"included": [
+				{
+					"id": "in-1",
+					"text": "Oil and filter change"
+				},
+				{
+					"id": "in-2",
+					"text": "Brakes, tyres, lights and wipers checked"
+				},
+				{
+					"id": "in-3",
+					"text": "Fluid levels topped up"
+				},
+				{
+					"id": "in-4",
+					"text": "A written list of what we found"
+				}
+			],
+			"excluded": [
+				{
+					"id": "out-1",
+					"text": "Repairs the checks turn up: we call you with a price first"
+				},
+				{
+					"id": "out-2",
+					"text": "Bodywork and glass"
+				}
+			],
+			"note": ""
+		},
+		"overrides": {
+			"lists": {
+				"base": {
+					"var:includedShare": 4
+				}
+			}
+		}
+	},
+	"wide-included": {
+		"props": {
+			"eyebrow": "Scope",
+			"heading": "What a service includes",
+			"lead": "The same checks every time, written up so you know what was done.",
+			"included": [
+				{
+					"id": "in-1",
+					"text": "Oil and filter change"
+				},
+				{
+					"id": "in-2",
+					"text": "Brakes, tyres, lights and wipers checked"
+				},
+				{
+					"id": "in-3",
+					"text": "Fluid levels topped up"
+				},
+				{
+					"id": "in-4",
+					"text": "A written list of what we found"
+				}
+			],
+			"excluded": [
+				{
+					"id": "out-1",
+					"text": "Repairs the checks turn up: we call you with a price first"
+				},
+				{
+					"id": "out-2",
+					"text": "Bodywork and glass"
+				}
+			],
+			"note": ""
+		},
+		"overrides": {
+			"lists": {
+				"base": {
+					"var:includedShare": 8
+				}
+			}
+		}
 	}
 }

@@ -116,7 +116,7 @@
 							{#if has(route.linkLabel) || has(route.note)}
 								<div class={['routes__action', so_o?.action]}>
 									{#if has(route.linkLabel)}
-										<SoLink data-so-text={so_text?.('routes.linkLabel', route.id)} link={route.link} appearance={isLead(index) || shown.length < 2 ? 'primary' : 'secondary'} class="routes__button">{route.linkLabel}</SoLink>
+										<SoLink data-so-text={so_text?.('routes.linkLabel', route.id)} link={route.link} appearance={isLead(index) || shown.length < 2 ? 'primary' : 'secondary'} class={['routes__button', so_o?.button]}>{route.linkLabel}</SoLink>
 									{/if}
 									{#if has(route.note)}<p data-so-text={so_text?.('routes.note', route.id)} class="routes__note">{route.note}</p>{/if}
 								</div>
@@ -172,6 +172,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--routes-ink);
 	}
@@ -182,6 +183,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.routes__lead { max-inline-size: 36em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--routes-quiet); text-wrap: pretty; }
@@ -210,7 +213,7 @@
 	}
 
 	/* The panels: one under the other on a phone, the first one first. A single route keeps a reading width. */
-	.routes__list { display: grid; gap: var(--so-space-md); margin: 0; padding: 0; list-style: none; }
+	.routes__list { --routes-summary-split: 5; display: grid; gap: var(--so-space-md); margin: 0; padding: 0; list-style: none; }
 	:where(.routes--layout-panels) .routes__list:where(:has(> .routes__route:only-child)) { max-inline-size: 40rem; }
 	.routes__route {
 		--route-rule: var(--so-color-border);
@@ -263,6 +266,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 	}
 	.routes__key {
@@ -275,7 +279,7 @@
 		border-radius: var(--so-radius-sm);
 	}
 	:where(.routes__key) :global(.so-icon) { inline-size: 1.15rem; block-size: 1.15rem; }
-	:where(.routes__route--lead) .routes__key { border-color: var(--so-color-accent); background: var(--so-color-accent); color: var(--so-color-text); }
+	:where(.routes__route--lead) .routes__key { border-color: var(--so-color-accent); background: var(--so-color-accent); color: var(--so-color-on-accent, var(--so-color-text)); }
 
 	.routes__title {
 		font-family: var(--so-text-h3-family);
@@ -283,6 +287,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: 1.15;
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-wrap: balance;
 	}
 	.routes__summary {
@@ -300,6 +306,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--route-quiet);
 	}
@@ -391,11 +398,11 @@
 	   whatever its words. Below that each row reads top to bottom, as on a phone. */
 	@container routes (min-inline-size: 56rem) {
 		:where(.routes--layout-rows) .routes__jump { display: none; }
-		:where(.routes--layout-rows) .routes__list { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; column-gap: var(--so-space-xl); }
+		:where(.routes--layout-rows) .routes__list { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--so-space-xl); }
 		:where(.routes--layout-rows) .routes__route { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; }
 		/* Tag, title and summary down the start; a longer list of signs stretches the row under the summary, never the
 		   space between the title and its summary. */
-		:where(.routes--layout-rows) .routes__body { grid-column: 1 / 3; grid-template-columns: subgrid; grid-template-rows: auto auto auto 1fr; }
+		:where(.routes--layout-rows) .routes__body { grid-column: 1; grid-template-columns: calc((100% - var(--so-space-xl)) * var(--routes-summary-split) / 11) minmax(0, 1fr); column-gap: var(--so-space-xl); grid-template-rows: auto auto auto 1fr; }
 		:where(.routes--layout-rows) .routes__body > * { grid-column: 1; }
 		/* A two-line summary runs on beside the first step rather than pushing it down. */
 		:where(.routes--layout-rows .routes__body) > .routes__tag { grid-row: 1; }
@@ -406,6 +413,12 @@
 		:where(.routes--layout-rows) .routes__action { padding-block-start: 0; justify-items: end; text-align: end; }
 	}
 
+	/* On a tablet each row keeps its signs beside its title rather than under it. */
+	@media (min-width: 640px) and (max-width: 1023.98px) {
+		:where(.routes--layout-rows) .routes__body:where(:has(> .routes__signs)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--so-space-xl); grid-template-rows: auto auto auto 1fr; }
+		:where(.routes--layout-rows .routes__body:has(> .routes__signs)) > * { grid-column: 1; }
+		:where(.routes--layout-rows .routes__body) > .routes__signs { grid-column: 2; grid-row: 1 / span 4; margin-block-start: 0; }
+	}
 	@media (forced-colors: active) {
 		.routes__eyebrow::before { background: Highlight; }
 		:where(.routes--layout-rows) .routes__route::after { background: CanvasText; }

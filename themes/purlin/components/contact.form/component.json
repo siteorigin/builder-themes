@@ -375,14 +375,16 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"rowGap"
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
 			],
 			"variables": {
 				"introShare": {
 					"css": "--form-split",
 					"kind": "number",
 					"label": "Introduction width",
-					"description": "How many twelfths of the available width the introduction takes beside the form.",
+					"description": "How many twelfths of the available width the introduction takes beside the form, on a wide open form. The other frames stand it over the form.",
 					"min": 4,
 					"max": 7,
 					"step": 1,
@@ -446,7 +448,33 @@
 			"label": "Form",
 			"styleControls": [
 				"columnGap"
-			]
+			],
+			"variables": {
+				"drawingShare": {
+					"css": "--form-drawing-share",
+					"kind": "number",
+					"label": "Drawing width",
+					"description": "How much of the form’s width the drawing takes between its choices, in percent, on a wide form drawn as a house. The choices keep the room their names need.",
+					"min": 45,
+					"max": 65,
+					"step": 1,
+					"default": 60,
+					"presets": [
+						{
+							"value": 45,
+							"label": "Small"
+						},
+						{
+							"value": 60,
+							"label": "Original"
+						},
+						{
+							"value": 65,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"label": {
 			"nodeId": "label",
@@ -466,7 +494,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"submit": {
@@ -513,6 +542,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Sign"
 				}
 			}
 		},
@@ -526,6 +558,18 @@
 				},
 				"sheet": {
 					"label": "Request sheet"
+				},
+				"ticket": {
+					"label": "Job card with a tear-off stub"
+				},
+				"board": {
+					"label": "Fuse board, a switch for each choice"
+				},
+				"valves": {
+					"label": "Pipe, a valve for each choice"
+				},
+				"drawing": {
+					"label": "Drawing of a house, a room for each choice"
 				}
 			}
 		}

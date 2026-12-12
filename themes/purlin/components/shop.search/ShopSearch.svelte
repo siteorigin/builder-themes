@@ -76,7 +76,7 @@
 			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
-		<form class="shop-search__form" role="search" onsubmit={submit}>
+		<form class={['shop-search__form', so_o?.form]} role="search" onsubmit={submit}>
 			<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
 			<input
 				class={['shop-search__field', so_o?.field]}
@@ -131,7 +131,7 @@
 <style>
 	/*
 	 * Purlin's product search: a heading and a line of copy, one squared search field at least 48px tall, then the
-	 * results as the product grid draws them (a hairline above each card, prices in Space Grotesk) or, as suggestions,
+	 * results as the product grid draws them (a hairline above each card, prices in Archivo) or, as suggestions,
 	 * plain hairline-ruled links. The runtime draws the cards on the theme's tokens; the ones it reads are set here so a
 	 * card title takes the heading face and a badge is square, not a pill.
 	 */
@@ -171,6 +171,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.shop-search__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: var(--so-color-muted); }
@@ -191,6 +193,7 @@
 	:where(.shop-search__grid) :global(.shop-card__badge) {
 		font-family: var(--so-text-eyebrow-family);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 	}
 	.shop-search__form { max-width: 34rem; margin-block-start: var(--so-space-xs); }

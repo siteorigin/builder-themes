@@ -452,7 +452,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowSpan"
 			]
 		},
 		"featuredBody": {
@@ -460,7 +461,22 @@
 			"label": "Featured card text",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
+			]
+		},
+		"featuredText": {
+			"nodeId": "featuredText",
+			"label": "Featured description",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"featuredFrame": {
+			"nodeId": "featuredFrame",
+			"label": "Featured picture frame",
+			"styleControls": [
+				"aspectRatio"
 			]
 		},
 		"featuredImage": {
@@ -497,7 +513,8 @@
 			"label": "Card text",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -507,6 +524,14 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			],
+			"list": "items"
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Card description",
+			"styleControls": [
+				"maxWidth"
 			],
 			"list": "items"
 		},

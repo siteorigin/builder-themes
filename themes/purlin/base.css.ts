@@ -168,8 +168,8 @@ ${SURFACES}
 .so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 :is(html) .so-rich.so-article-body h2 { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem); line-height: 1.15; }
-.so-rich h2 { font-family: var(--so-text-h2-family); font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem); line-height: 1.15; font-weight: var(--so-text-h2-weight); letter-spacing: var(--so-text-h2-tracking); }
-.so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
+.so-rich h2 { font-family: var(--so-text-h2-family); font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem); line-height: 1.15; font-weight: var(--so-text-h2-weight); letter-spacing: var(--so-text-h2-tracking); text-transform: var(--so-text-h2-transform, none); font-stretch: var(--so-container-display-lettering, normal); }
+.so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); text-transform: var(--so-text-h3-transform, none); font-stretch: var(--so-container-label-lettering, normal); }
 .so-rich h4 { font-family: var(--so-text-h4-family); font-size: var(--so-text-h4-size); line-height: var(--so-text-h4-line-height); font-weight: var(--so-text-h4-weight); letter-spacing: var(--so-text-h4-tracking); text-transform: var(--so-text-h4-transform); }
 .so-rich blockquote { padding-inline-start: 1em; border-inline-start: 3px solid color-mix(in srgb, currentColor 28%, transparent); }
 .so-rich--number { padding-inline-start: 1.5em; list-style: decimal; display: grid; gap: 0.65em; }
@@ -281,6 +281,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   /* Site styles > Buttons: the label's type, and with its size the padding, which is in em. */
   font-family: var(--so-text-button-family); font-size: var(--so-text-button-size); font-weight: var(--so-text-button-weight);
   line-height: var(--so-text-button-line-height); letter-spacing: var(--so-text-button-tracking); text-transform: var(--so-text-button-transform);
+  font-stretch: var(--so-container-label-lettering, normal);
   text-align: center; text-decoration: none; cursor: pointer;
   background: var(--so-btn-bg, transparent); color: var(--so-btn-fg, currentColor);
   /* Tone changes settle quickly and decelerate; a press (below) is quicker still. */
@@ -478,10 +479,10 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
  */
 const PURLIN_RULES = `
 /* Buttons: squared, a little taller and heavier than a soft theme's, with no resting shadow. Hover changes the tone. */
-.so-btn { min-height: 48px; padding: 0.72em 1.4em; letter-spacing: var(--so-text-button-tracking); }
+.so-btn { min-height: 52px; padding: 0.72em 1.5em; letter-spacing: var(--so-text-button-tracking); }
 .so-btn--primary { box-shadow: none; }
-.so-btn--secondary { padding: max(0px, calc(0.72em - var(--so-btn-edge-give))) max(0px, calc(1.4em - var(--so-btn-edge-give))); }
-.so-btn--text { font-weight: 600; }
+.so-btn--secondary { padding: max(0px, calc(0.72em - var(--so-btn-edge-give))) max(0px, calc(1.5em - var(--so-btn-edge-give))); }
+
 :focus-visible { border-radius: var(--so-radius-sm); outline-offset: 2px; }
 
 /* Links in running text: a firmer underline than the quiet default. */
@@ -497,7 +498,7 @@ const PURLIN_RULES = `
 :root { --so-eyebrow-mark: var(--so-color-accent); }
 /* On the brand colour the square is lifted a little towards that ground's text colour, so it holds 3:1 on every palette's
    brand (an ochre on terracotta would sink) and still reads as the same amber as everywhere else. */
-:where(${ends('--tone-brand')}) { --so-eyebrow-mark: color-mix(in srgb, var(--so-color-accent), var(--so-color-on-brand) 20%); }
+:where(${ends('--tone-brand')}) { --so-eyebrow-mark: var(--so-color-brand-mark, color-mix(in srgb, var(--so-color-accent), var(--so-color-on-brand) 20%)); }
 
 /* The shared primitives drawn round elsewhere (the zoom badge on a gallery photo, a carousel's steps, a filter's pills)
    take Purlin's squared corners, so no circle or pill sits among 2-4px rectangles. */
@@ -505,6 +506,56 @@ const PURLIN_RULES = `
 
 /* The placeholder frame for a missing picture: squared, hatched very lightly, so an empty slot reads as a frame to fill. */
 .so-img--placeholder { border-radius: var(--so-radius-md); background-image: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, currentColor 5%, transparent) 14px 15px); }
+
+/* A collection's index opens on the sign's ground, as the theme's other pages do: the Builder draws its title, so the
+   board behind it is drawn here, out to both edges of the screen. */
+.so-archive.so-archive:has(.so-archive__header) { padding-block-start: 0; }
+.so-archive .so-archive__inner > .so-archive__header {
+  gap: var(--so-space-xs); margin-block-end: var(--so-space-xl); padding-block: var(--so-space-xl);
+  background: var(--so-color-sign); color: var(--so-color-on-sign);
+  box-shadow: 0 0 0 100vmax var(--so-color-sign); clip-path: inset(0 -100vmax);
+  --so-surface-ink: currentColor;
+}
+.so-archive.so-archive:has(.so-archive__header:only-child) { padding-block-end: 0; }
+.so-archive .so-archive__inner > .so-archive__header:only-child { margin-block-end: 0; }
+@media (max-width: 767.98px) { .so-archive .so-archive__inner > .so-archive__header:not(:only-child) { margin-block-end: 0; } }
+.so-archive .so-archive__header :is(.so-archive__eyebrow, .so-archive__count) { color: inherit; }
+
+/* Three pictured jobs, two to a row: the first runs across both, its picture beside its words, so no place stands empty. */
+@media (min-width: 768px) {
+  .so-archive + section > ul:has(> li:nth-child(3):last-child) > li:first-child:has(> .so-card-link) { grid-column: 1 / -1; }
+  .so-archive + section > ul:has(> li:nth-child(3):last-child) > li:first-child > .so-card-link { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--so-space-xl); align-items: center; }
+}
+
+/* One pictured job on its own (a category with a single entry) takes the width the same way, its picture beside its words. */
+@media (min-width: 768px) {
+  .so-archive + section > ul > li:only-child:has(> .so-card-link img) { grid-column: 1 / -1; }
+  .so-archive + section > ul > li:only-child > .so-card-link:has(img) { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--so-space-xl); align-items: center; }
+  /* A note on its own is shown larger too. */
+  .so-archive + section > ol > li:only-child > .so-card-link :is(picture, img) { width: min(30rem, 42vw); }
+}
+/* The pictures start on the title's board: the first row rises into it, so the work is on the sign, not under it. Only a
+   row with a picture in every place rises, so no card's words land on the board. */
+.so-archive:has(+ section > ul > li:first-child > .so-card-link img):is(:has(+ section > ul > li:is(:only-child, :first-child:nth-last-child(3))), :has(+ section > ul > li:nth-child(2) img)) .so-archive__header { --so-archive-rise: clamp(3rem, 2rem + 4vw, 6rem); margin-block-end: 0; padding-block-end: calc(var(--so-space-lg) + var(--so-archive-rise)); }
+.so-archive + section:has(> ul > li:first-child > .so-card-link img):is(:has(> ul > li:is(:only-child, :first-child:nth-last-child(3))), :has(> ul > li:nth-child(2) img)) { position: relative; padding-block-start: 0; margin-block-start: calc(-1 * clamp(3rem, 2rem + 4vw, 6rem)); }
+.so-archive + section > ul:is(:has(> li:is(:only-child, :first-child:nth-last-child(3))), :has(> li:nth-child(2) img)) > li:first-child > .so-card-link:has(img) { border-block-start-color: transparent; padding-block-start: 0; }
+@media (min-width: 768px) {
+  .so-archive + section > ul:has(> li:first-child img):not(:has(> li:nth-child(3):last-child)) > li:nth-child(2) > .so-card-link:has(img) { border-block-start-color: transparent; padding-block-start: 0; }
+}
+
+/* Beside its picture a job's words stand at the picture's foot, clear of the board whatever their length. */
+@media (min-width: 768px) {
+  .so-archive + section > ul > li:first-child:is(:only-child, :has(~ li:nth-child(3):last-child)) > .so-card-link:has(img) > :last-child { align-self: end; padding-block-start: clamp(3rem, 2rem + 4vw, 6rem); }
+}
+
+/* The opening fills a laptop's first screen (800 px) under the header: a header of one bar leaves it the height the
+   notice line would take. */
+:root { --so-opening-height: 42.4375rem; }
+:root:has(.so-header--bar, .so-header--plate) { --so-opening-height: 45.4375rem; }
+:root:has(.so-header--stacked) { --so-opening-height: 44.5rem; }
+
+/* Summaries and short paragraphs: no single word left on a last line. */
+p { text-wrap: pretty; }
 
 /* Details (FAQ, disclosures): the toggle glyph stays square-cornered and does not rotate more than a quarter turn. */
 details[open] > summary .so-icon { transform: rotate(45deg); }

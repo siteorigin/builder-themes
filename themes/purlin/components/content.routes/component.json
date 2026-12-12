@@ -509,7 +509,33 @@
 			"label": "Routes",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"summaryShare": {
+					"css": "--routes-summary-split",
+					"kind": "number",
+					"label": "Summary width",
+					"description": "How many of eleven shares of each row the title and summary take beside the signs, from a small desktop up, in the ruled rows.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide signs"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 7,
+							"label": "Wide summary"
+						}
+					]
+				}
+			}
 		},
 		"route": {
 			"nodeId": "route",
@@ -544,7 +570,17 @@
 			"nodeId": "action",
 			"label": "Action",
 			"styleControls": [
-				"gap"
+				"gap",
+				"paddingBlockStart"
+			]
+		},
+		"button": {
+			"nodeId": "button",
+			"label": "Buttons",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"jump": {

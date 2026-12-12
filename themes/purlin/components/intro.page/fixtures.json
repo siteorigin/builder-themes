@@ -9,5 +9,936 @@
 		"props": {
 			"lead": ""
 		}
+	},
+	"default-with-choices": {
+		"props": {
+			"choices": [
+				{
+					"label": "Boilers",
+					"note": "Repairs and yearly checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "(555) 010-0100",
+					"note": "Mon to Fri, 8:00 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100100"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "New systems",
+					"note": "Surveyed, then fitted",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Service areas",
+					"note": "Four towns",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				}
+			],
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:northwind-visit",
+				"alt": "A technician and a homeowner reading a floor plan"
+			}
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"media-start-with-choices": {
+		"props": {
+			"choices": [
+				{
+					"label": "Boilers",
+					"note": "Repairs and yearly checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "(555) 010-0100",
+					"note": "Mon to Fri, 8:00 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100100"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "New systems",
+					"note": "Surveyed, then fitted",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Service areas",
+					"note": "Four towns",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				}
+			],
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:northwind-visit",
+				"alt": "A technician and a homeowner reading a floor plan"
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"stacked-with-choices": {
+		"props": {
+			"choices": [
+				{
+					"label": "Boilers",
+					"note": "Repairs and yearly checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "(555) 010-0100",
+					"note": "Mon to Fri, 8:00 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100100"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "New systems",
+					"note": "Surveyed, then fitted",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Service areas",
+					"note": "Four towns",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				}
+			],
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:northwind-visit",
+				"alt": "A technician and a homeowner reading a floor plan"
+			}
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"photo-first-with-choices": {
+		"props": {
+			"choices": [
+				{
+					"label": "Boilers",
+					"note": "Repairs and yearly checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "(555) 010-0100",
+					"note": "Mon to Fri, 8:00 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100100"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "New systems",
+					"note": "Surveyed, then fitted",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Service areas",
+					"note": "Four towns",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				}
+			],
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:northwind-visit",
+				"alt": "A technician and a homeowner reading a floor plan"
+			}
+		},
+		"variants": {
+			"layout": "photo-first"
+		}
+	},
+	"plate-with-choices": {
+		"props": {
+			"choices": [
+				{
+					"label": "Boilers",
+					"note": "Repairs and yearly checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "(555) 010-0100",
+					"note": "Mon to Fri, 8:00 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100100"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "New systems",
+					"note": "Surveyed, then fitted",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Service areas",
+					"note": "Four towns",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				}
+			],
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:northwind-visit",
+				"alt": "A technician and a homeowner reading a floor plan"
+			}
+		},
+		"variants": {
+			"layout": "plate"
+		}
+	},
+	"framed-with-choices": {
+		"props": {
+			"choices": [
+				{
+					"label": "Boilers",
+					"note": "Repairs and yearly checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "(555) 010-0100",
+					"note": "Mon to Fri, 8:00 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100100"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "New systems",
+					"note": "Surveyed, then fitted",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Service areas",
+					"note": "Four towns",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				}
+			],
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:northwind-visit",
+				"alt": "A technician and a homeowner reading a floor plan"
+			}
+		},
+		"variants": {
+			"layout": "framed"
+		}
+	},
+	"centered-with-choices": {
+		"props": {
+			"choices": [
+				{
+					"label": "Boilers",
+					"note": "Repairs and yearly checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "(555) 010-0100",
+					"note": "Mon to Fri, 8:00 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100100"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "New systems",
+					"note": "Surveyed, then fitted",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Service areas",
+					"note": "Four towns",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				}
+			],
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:northwind-visit",
+				"alt": "A technician and a homeowner reading a floor plan"
+			}
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"board-with-choices": {
+		"props": {
+			"choices": [
+				{
+					"label": "Boilers",
+					"note": "Repairs and yearly checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "(555) 010-0100",
+					"note": "Mon to Fri, 8:00 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100100"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "New systems",
+					"note": "Surveyed, then fitted",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Service areas",
+					"note": "Four towns",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				}
+			],
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:northwind-visit",
+				"alt": "A technician and a homeowner reading a floor plan"
+			}
+		},
+		"variants": {
+			"layout": "board"
+		}
+	},
+	"whole": {
+		"description": "A cutaway shown whole beside the title",
+		"props": {
+			"eyebrow": "Plumbing services",
+			"heading": "Every pipe in the house",
+			"lead": "Repairs, replacements and new pipework, from the taps to the drains.",
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:harbour-house",
+				"alt": "A model house cut open to show its water pipes"
+			}
+		},
+		"variants": {
+			"layout": "whole"
+		}
+	},
+	"across": {
+		"description": "A wide picture shown whole under the title, its stages named",
+		"props": {
+			"eyebrow": "What we build",
+			"heading": "From drawing to front door",
+			"lead": "Each job is planned around the house.",
+			"image": {
+				"assetId": "@media:oakline-stages",
+				"alt": "One house from drawing to finished brick"
+			},
+			"choices": [
+				{
+					"id": "item-1",
+					"label": "Drawn",
+					"note": "Planned around your house",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Framed",
+					"note": "Footings, walls and roof timbers",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Closed in",
+					"note": "Roof and windows",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Finished",
+					"note": "Inside and out",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "across"
+		}
+	},
+	"narrow-copy": {
+		"props": {
+			"choices": [
+				{
+					"label": "Boilers",
+					"note": "Repairs and yearly checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "(555) 010-0100",
+					"note": "Mon to Fri, 8:00 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100100"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "New systems",
+					"note": "Surveyed, then fitted",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Service areas",
+					"note": "Four towns",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				}
+			],
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:northwind-visit",
+				"alt": "A technician and a homeowner reading a floor plan"
+			},
+			"heading": "Residential extensions, refurbishments and rewiring"
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"wide-copy": {
+		"props": {
+			"choices": [
+				{
+					"label": "Boilers",
+					"note": "Repairs and yearly checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "(555) 010-0100",
+					"note": "Mon to Fri, 8:00 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100100"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "New systems",
+					"note": "Surveyed, then fitted",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Service areas",
+					"note": "Four towns",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				}
+			],
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:northwind-visit",
+				"alt": "A technician and a homeowner reading a floor plan"
+			},
+			"heading": "Residential extensions, refurbishments and rewiring"
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"narrow-mirrored-copy": {
+		"props": {
+			"choices": [
+				{
+					"label": "Boilers",
+					"note": "Repairs and yearly checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "(555) 010-0100",
+					"note": "Mon to Fri, 8:00 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100100"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "New systems",
+					"note": "Surveyed, then fitted",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Service areas",
+					"note": "Four towns",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				}
+			],
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:northwind-visit",
+				"alt": "A technician and a homeowner reading a floor plan"
+			},
+			"heading": "Residential extensions, refurbishments and rewiring"
+		},
+		"variants": {
+			"layout": "media-start"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:mirroredCopyShare": 5
+				}
+			}
+		}
+	},
+	"wide-mirrored-copy": {
+		"props": {
+			"choices": [
+				{
+					"label": "Boilers",
+					"note": "Repairs and yearly checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "(555) 010-0100",
+					"note": "Mon to Fri, 8:00 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100100"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "New systems",
+					"note": "Surveyed, then fitted",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Service areas",
+					"note": "Four towns",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				}
+			],
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:northwind-visit",
+				"alt": "A technician and a homeowner reading a floor plan"
+			},
+			"heading": "Residential extensions, refurbishments and rewiring"
+		},
+		"variants": {
+			"layout": "media-start"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:mirroredCopyShare": 8
+				}
+			}
+		}
+	},
+	"narrow-copy-whole": {
+		"description": "A cutaway shown whole beside the title",
+		"props": {
+			"eyebrow": "Plumbing services",
+			"heading": "Residential extensions, refurbishments and rewiring",
+			"lead": "Repairs, replacements and new pipework, from the taps to the drains.",
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:harbour-house",
+				"alt": "A model house cut open to show its water pipes"
+			}
+		},
+		"variants": {
+			"layout": "whole"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:wholeCopyShare": 4
+				}
+			}
+		}
+	},
+	"wide-copy-whole": {
+		"description": "A cutaway shown whole beside the title",
+		"props": {
+			"eyebrow": "Plumbing services",
+			"heading": "Residential extensions, refurbishments and rewiring",
+			"lead": "Repairs, replacements and new pipework, from the taps to the drains.",
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:harbour-house",
+				"alt": "A model house cut open to show its water pipes"
+			}
+		},
+		"variants": {
+			"layout": "whole"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:wholeCopyShare": 7
+				}
+			}
+		}
+	},
+	"narrow-copy-board": {
+		"props": {
+			"choices": [
+				{
+					"label": "Boilers",
+					"note": "Repairs and yearly checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "(555) 010-0100",
+					"note": "Mon to Fri, 8:00 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100100"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "New systems",
+					"note": "Surveyed, then fitted",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Service areas",
+					"note": "Four towns",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				}
+			],
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:northwind-visit",
+				"alt": "A technician and a homeowner reading a floor plan"
+			},
+			"heading": "Residential extensions, refurbishments and rewiring"
+		},
+		"variants": {
+			"layout": "board"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:boardCopyShare": 5
+				}
+			}
+		}
+	},
+	"wide-copy-board": {
+		"props": {
+			"choices": [
+				{
+					"label": "Boilers",
+					"note": "Repairs and yearly checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "(555) 010-0100",
+					"note": "Mon to Fri, 8:00 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100100"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "New systems",
+					"note": "Surveyed, then fitted",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Service areas",
+					"note": "Four towns",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				}
+			],
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:northwind-visit",
+				"alt": "A technician and a homeowner reading a floor plan"
+			},
+			"heading": "Residential extensions, refurbishments and rewiring"
+		},
+		"variants": {
+			"layout": "board"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:boardCopyShare": 7
+				}
+			}
+		}
 	}
 }

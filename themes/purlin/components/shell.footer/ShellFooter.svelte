@@ -77,12 +77,12 @@
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__columns', so_o?.columns]}>
-			<div class="footer__brand">
+			<div class={['footer__brand', so_o?.brandGroup]}>
 			{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
 			<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
 			{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
 			{#if has(social)}
-				<ul class="footer__social">
+				<ul class={['footer__social', so_o?.social]}>
 					{#each social as item (item.id)}
 						{#if has(item.link)}
 							<li>
@@ -95,6 +95,16 @@
 				</ul>
 			{/if}
 			</div>
+			{#if has(contact) && !oneRow}
+				<div class="footer__contact-col">
+				{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
+				<ul class="footer__contact">
+					{#each contact as item (item.id)}
+						<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+					{/each}
+				</ul>
+				</div>
+			{/if}
 			{#each columns as column (column.key)}
 				<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
 					{#if has(column.heading) && !oneRow}
@@ -110,21 +120,11 @@
 					</ul>
 				</nav>
 			{/each}
-			{#if has(contact) && !oneRow}
-				<div class="footer__contact-col">
-				{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
-				<ul class="footer__contact">
-					{#each contact as item (item.id)}
-						<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-					{/each}
-				</ul>
-				</div>
-			{/if}
 		</div>
 		{@render slot_newsletter?.()}
 		<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 		{#if has(legal)}
-			<ul class="footer__legal">
+			<ul class={['footer__legal', so_o?.legal]}>
 				{#each legal as item (item.id)}
 					<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 				{/each}
@@ -135,13 +135,13 @@
 
 <style>
 	/*
-	 * Purlin's footer: practical information first. A strong top rule in the highlight, the business's name and what it
-	 * does at the start, then services, company and contact (hours and phone) in columns, a hairline, and the small
-	 * print. The default tone is the dark ground; the light tone is the soft chalk ground.
+	 * Purlin's footer: practical information first. The business's name as large as a section heading and what it
+	 * does at the start, then how to reach it, the phone number as loud as it is in the header, then the links in
+	 * columns, a hairline, and the small print. The default tone is the dark ground; the light tone is the soft chalk ground.
 	 */
 	.footer {
-		border-block-start: 4px solid var(--so-color-accent);
-		padding-block: var(--so-space-2xl) var(--so-space-lg);
+		align-content: center;
+		padding-block: var(--so-space-section) var(--so-space-lg);
 	}
 	:where(.footer--tone-default) {
 		--so-surface-ink: var(--so-color-on-inverse);
@@ -164,6 +164,7 @@
 		padding-inline: var(--so-container-gutter);
 	}
 	.footer__columns {
+		--footer-brand-share: 12;
 		display: grid;
 		gap: var(--so-space-xl) var(--so-space-lg);
 		grid-template-columns: 1fr;
@@ -172,10 +173,12 @@
 	:global(.footer__logo) { width: auto; max-width: 11rem; height: 2.5rem; object-fit: contain; object-position: start; }
 	.footer__name {
 		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h2-weight);
-		line-height: 1.1;
-		letter-spacing: var(--so-text-h3-tracking);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-display-weight);
+		line-height: 1;
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 	}
 	.footer__tagline { max-width: 26em; color: color-mix(in srgb, currentColor 78%, transparent); text-wrap: pretty; }
 	:where(.footer--tone-light) .footer__tagline { color: var(--so-color-muted); }
@@ -187,6 +190,7 @@
 		font-size: var(--so-text-eyebrow-size);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-color-accent);
 	}
@@ -199,6 +203,17 @@
 		color: inherit;
 		text-decoration: none;
 	}
+	/* The phone number is the footer's loudest line, as it is the header's. */
+	:where(.footer__contact) :global(.footer__link:where([href^='tel:'])) {
+		font-family: var(--so-text-h2-family);
+		font-size: calc(var(--so-text-h3-size) * 1.3);
+		font-weight: var(--so-text-display-weight);
+		font-stretch: var(--so-container-label-lettering, normal);
+		font-variant-numeric: tabular-nums;
+		line-height: 1.1;
+		color: var(--so-color-accent);
+	}
+	:where(.footer--tone-light .footer__contact) :global(.footer__link:where([href^='tel:'])) { color: var(--so-color-brand); }
 	/* A contact row holds its own 44px whether it is a link or plain text (an address, the hours), so the rows keep
 	   one rhythm; a short link (a two-letter state, a short email) is never a target narrower than 44px. */
 	:where(.footer__contact) > li { display: flex; align-items: center; min-height: 44px; }
@@ -218,13 +233,21 @@
 		.footer__brand, .footer__contact-col { grid-column: 1 / -1; }
 		/* A single group of links has no partner: it takes the row. */
 		.footer__column:where(:only-of-type) { grid-column: 1 / -1; }
+		/* Its links run two to a row across it, so the footer stays short. */
+		.footer__list:where(.footer__column:only-of-type > *) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-lg); }
 	}
 	@media (min-width: 640px) {
 		.footer__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		.footer__brand { grid-column: 1 / -1; }
 	}
 	@media (min-width: 1024px) {
-		.footer__columns { grid-template-columns: minmax(0, 1.2fr) repeat(auto-fit, minmax(15rem, 1fr)); }
+		/* The brand's track is a multiple of each of the others: 12 is 1.2 of one. */
+		.footer__columns {
+			--footer-others: 1;
+			grid-template-columns: calc((100% - var(--footer-others) * var(--so-space-lg)) * var(--footer-brand-share) / (var(--footer-brand-share) + 10 * var(--footer-others))) repeat(var(--footer-others), minmax(0, 1fr));
+		}
+		.footer__columns:where(:has(> :nth-child(3))) { --footer-others: 2; }
+		.footer__columns:where(:has(> :nth-child(4))) { --footer-others: 3; }
 		.footer__brand { grid-column: auto; }
 		/* Five columns or more: the brand takes its own row above them, so it is never squeezed and the groups and the
 		   contact column share the next row at widths that keep an address or an email on one line. */

@@ -45,7 +45,7 @@
 <style>
 	/*
 	 * Purlin's figure: a hairline across the top with a short brand tab at its start, the label small above, then one
-	 * large Space Grotesk figure with its unit beside it and a footnote under. Static: no counting up.
+	 * large Archivo figure with its unit beside it and a footnote under. Static: no counting up.
 	 */
 	:where(.stat--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
 	:where(.stat--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
@@ -86,6 +86,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-color-muted);
 	}
@@ -97,6 +98,8 @@
 		font-weight: var(--so-text-stat-weight);
 		line-height: var(--so-text-stat-line-height);
 		letter-spacing: var(--so-text-stat-tracking);
+		text-transform: var(--so-text-stat-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		font-variant-numeric: tabular-nums;
 		overflow-wrap: anywhere;
 	}

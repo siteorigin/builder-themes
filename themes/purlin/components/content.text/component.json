@@ -149,7 +149,7 @@
 					"css": "--text-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the text, from desktop up; the text takes the rest.",
+					"description": "How many of twelve columns the heading takes beside the text, from desktop up; the text takes the rest. In the record layout it sets the width of the subheadings beside their paragraphs.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -233,6 +233,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Sign"
 				}
 			}
 		},

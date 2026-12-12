@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title and description for the top of inner pages, with an optional breadcrumb that leads back up to Home from the pages above it.",
+	"description": "The title of an inner page: a heading and a line of copy on the opening sign's ground, with an optional photograph, button, row of choices and breadcrumb. Its layouts match the opening section's, so an inner page can open the way its Home does.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -65,6 +65,60 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A photograph of the work. The layout says where it stands. Leave it out on a form, questions or a plain list."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
+		"choices": {
+			"type": "list",
+			"label": "Choices or details",
+			"itemLabel": "Choice",
+			"description": "A short row that closes the title: the parts of this page or the pages under it, or practical details such as a phone number and hours. Give one a link and the whole of it leads there.",
+			"maxItems": 6,
+			"group": "Choices",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Name",
+					"default": "Choice",
+					"sampleDefault": true
+				},
+				"note": {
+					"type": "string",
+					"label": "Detail",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": []
+		},
 		"showBreadcrumbs": {
 			"type": "boolean",
 			"label": "Show breadcrumb",
@@ -75,7 +129,11 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"image",
+		"actionLabel",
+		"choices.label",
+		"choices.note"
 	],
 	"outline": {
 		"root": {
@@ -111,6 +169,63 @@
 					"text": {
 						"$prop": "lead"
 					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "primary",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "choices",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-choices",
+							"list": "choices",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-choice",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "link",
+											"id": "choiceName",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "label"
+											},
+											"appearance": "plain",
+											"when": {
+												"$item": "label"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "choiceNote",
+											"tag": "span",
+											"text": {
+												"$item": "note"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -130,15 +245,204 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--intro-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the copy takes beside the picture, from desktop up, in the layouts with the picture at the end; the picture takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				},
+				"mirroredCopyShare": {
+					"css": "--intro-mirrored-split",
+					"kind": "number",
+					"label": "Copy width, picture first",
+					"description": "How many of twelve columns the copy takes beside the picture, from desktop up, in the layout with the picture at the start; the picture takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				},
+				"wholeCopyShare": {
+					"css": "--intro-whole-split",
+					"kind": "number",
+					"label": "Copy width, picture whole",
+					"description": "How many of twelve columns the copy takes beside the picture, from desktop up, in the layout that shows the picture whole; the picture takes the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				},
+				"boardCopyShare": {
+					"css": "--intro-board-split",
+					"kind": "number",
+					"label": "Copy width, choices beside",
+					"description": "How many of twelve columns the copy takes beside the choices, from desktop up, in the layout with the choices beside it; the side with the choices, and the picture over them, takes the rest.",
+					"min": 5,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide board"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				},
+				"plateLift": {
+					"css": "--intro-plate-lift",
+					"kind": "number",
+					"label": "Plate lift",
+					"description": "How far the title’s plate stands above the foot of the picture, in rem, from desktop up, in the layout with the title on a plate. The picture shows under it.",
+					"min": 0,
+					"max": 4,
+					"step": 0.5,
+					"default": 0,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 2,
+							"label": "Raised"
+						},
+						{
+							"value": 4,
+							"label": "High"
+						}
+					]
+				}
+			}
+		},
+		"copyColumn": {
+			"nodeId": "copyColumn",
+			"label": "Copy side",
+			"styleControls": []
+		},
+		"pictureColumn": {
+			"nodeId": "pictureColumn",
+			"label": "Picture side",
+			"styleControls": []
+		},
+		"mirroredCopy": {
+			"nodeId": "mirroredCopy",
+			"label": "Copy side",
+			"styleControls": []
+		},
+		"mirroredPicture": {
+			"nodeId": "mirroredPicture",
+			"label": "Picture side",
+			"styleControls": []
+		},
+		"wholeCopy": {
+			"nodeId": "wholeCopy",
+			"label": "Copy side",
+			"styleControls": []
+		},
+		"wholePicture": {
+			"nodeId": "wholePicture",
+			"label": "Picture side",
+			"styleControls": []
+		},
+		"boardCopy": {
+			"nodeId": "boardCopy",
+			"label": "Copy side",
+			"styleControls": []
+		},
+		"boardColumn": {
+			"nodeId": "boardColumn",
+			"label": "Picture and choices side",
+			"styleControls": []
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
+				"paddingBlock",
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--intro-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the lead, from desktop up, in the layout with the picture over the title.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide lead"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -165,14 +469,170 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Image",
+			"styleControls": [
+				"objectPosition"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"choices": {
+			"nodeId": "choices",
+			"label": "Choices",
+			"styleControls": [
+				"background",
+				"color"
+			]
+		},
+		"choice": {
+			"nodeId": "choice",
+			"label": "Choices",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight"
+			],
+			"list": "choices"
+		},
+		"choiceName": {
+			"nodeId": "choiceName",
+			"label": "Choice name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"choiceNote": {
+			"nodeId": "choiceNote",
+			"label": "Choice detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"copyColumn",
+				"pictureColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "container",
+			"variable": "mirroredCopyShare",
+			"between": [
+				"mirroredCopy",
+				"mirroredPicture"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "container",
+			"variable": "wholeCopyShare",
+			"between": [
+				"wholeCopy",
+				"wholePicture"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Copy and choices",
+			"part": "container",
+			"variable": "boardCopyShare",
+			"between": [
+				"boardCopy",
+				"boardColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Photo at the end"
+				},
+				"media-start": {
+					"label": "Photo at the start"
+				},
+				"stacked": {
+					"label": "Wide photo under"
+				},
+				"photo-first": {
+					"label": "Wide photo over"
+				},
+				"plate": {
+					"label": "Title on the photo"
+				},
+				"framed": {
+					"label": "Framed photo"
+				},
+				"centered": {
+					"label": "Centred, photo under"
+				},
+				"board": {
+					"label": "Choices beside"
+				},
+				"whole": {
+					"label": "Whole picture at the end"
+				},
+				"across": {
+					"label": "Whole picture across, under"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "muted",
+			"default": "brand",
 			"options": {
+				"brand": {
+					"label": "Sign"
+				},
 				"default": {
 					"label": "Default"
 				},

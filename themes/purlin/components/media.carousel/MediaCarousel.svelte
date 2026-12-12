@@ -54,7 +54,7 @@
 					{#if shown.includes(item)}
 						<li class="carousel__slide">
 							<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
-								<figure class="carousel__figure">
+								<figure class={['carousel__figure', so_o?.figure]}>
 									<SoImage image={item.image} fallbackAlt="Slide" sizes="auto, 100vw" class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
 									{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 								</figure>
@@ -90,6 +90,7 @@
 		--carousel-field: color-mix(in srgb, currentColor 8%, transparent);
 	}
 	.carousel__inner {
+		--carousel-gap-scale: 100;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
@@ -107,6 +108,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -117,13 +119,15 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.carousel__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--carousel-quiet); text-wrap: pretty; }
 
 	/* A row that scrolls and stops at each slide: most of one on a phone, two on tablet, three (or two, or one) from
 	   desktop. No autoplay: the visitor moves it, with its square buttons or the keyboard. */
-	:where(.carousel__inner) :global(.carousel__track) { gap: var(--so-space-sm); margin: 0; padding: 0; list-style: none; }
+	:where(.carousel__inner) :global(.carousel__track) { gap: calc(var(--so-space-sm) * var(--carousel-gap-scale) / 100); margin: 0; padding: 0; list-style: none; }
 	.carousel__slide { width: 82%; }
 	:where(.carousel__slide) :global(.carousel__card) { display: block; color: inherit; text-decoration: none; }
 	.carousel__figure { display: grid; gap: var(--so-space-xs); margin: 0; }
@@ -146,10 +150,10 @@
 	@media (hover: hover) {
 		:where(.carousel__inner) :global(.so-carousel__step:where(:not([aria-disabled='true']):hover)) { background: color-mix(in srgb, currentColor 10%, transparent); }
 	}
-	@media (min-width: 768px) { .carousel__slide { width: calc((100% - var(--so-space-sm)) / 2); } }
+	@media (min-width: 768px) { .carousel__slide { width: calc((100% - var(--so-space-sm) * var(--carousel-gap-scale) / 100) / 2); } }
 	@media (min-width: 1024px) {
-		.carousel__slide { width: calc((100% - 2 * var(--so-space-sm)) / 3); }
-		:where(.carousel--layout-two-columns) .carousel__slide { width: calc((100% - var(--so-space-sm)) / 2); }
+		.carousel__slide { width: calc((100% - 2 * var(--so-space-sm) * var(--carousel-gap-scale) / 100) / 3); }
+		:where(.carousel--layout-two-columns) .carousel__slide { width: calc((100% - var(--so-space-sm) * var(--carousel-gap-scale) / 100) / 2); }
 	}
 	@media (min-width: 768px) { :where(.carousel--layout-one-column) .carousel__slide { width: 100%; } }
 	@media (forced-colors: active) { .carousel__eyebrow::before { background: Highlight; } }

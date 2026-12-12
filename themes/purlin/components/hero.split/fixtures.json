@@ -20,5 +20,1408 @@
 			"eyebrow": "",
 			"lead": ""
 		}
+	},
+	"media-start-with-services": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"stacked-with-services": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"photo-first-with-services": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "photo-first"
+		}
+	},
+	"plate-with-services": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "plate"
+		}
+	},
+	"selector-with-services": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "selector"
+		}
+	},
+	"framed-with-services": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "framed"
+		}
+	},
+	"pictures-with-services": {
+		"props": {
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Pipework",
+					"note": "Copper and plastic",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "A finished job"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A finished job"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A finished job"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Kitchens",
+					"note": "Sinks and taps",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": "@media:harbour-kitchen",
+						"alt": "A finished job"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "pictures"
+		}
+	},
+	"one-service": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Open Monday to Friday",
+					"note": "7:30 to 17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"six-services": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Kitchen and laundry appliances",
+					"note": "Sinks, dishwashers and washing machines connected",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Checks",
+					"note": "A look over the pipework",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"no-services": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": []
+		}
+	},
+	"pipes": {
+		"description": "A pipe from the top of the sign to each service",
+		"props": {
+			"eyebrow": "Repairs and new pipework",
+			"heading": "Plumbing repairs in Harbour Bay",
+			"lead": "Leaks, blocked drains, hot water and new pipework for homes around Harbour Bay.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "See our services",
+			"secondaryLink": {
+				"type": "url",
+				"target": "/services/"
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening the trap under a sink"
+			},
+			"services": [
+				{
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-4"
+				}
+			]
+		},
+		"variants": {
+			"layout": "pipes"
+		}
+	},
+	"pipes-long": {
+		"description": "Six services, long words and no picture",
+		"props": {
+			"eyebrow": "Repairs and new pipework",
+			"heading": "Plumbing repairs, bathroom fitting and emergency drain clearance in Harbour Bay",
+			"lead": "Leaks, blocked drains, hot water and new pipework for homes around Harbour Bay.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "See our services",
+			"secondaryLink": {
+				"type": "url",
+				"target": "/services/"
+			},
+			"services": [
+				{
+					"label": "Leaks, taps and stopcocks",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "Blocked drains and gullies",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "Hot water cylinders",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Bathroom refurbishment",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-4"
+				},
+				{
+					"label": "Kitchen and laundry",
+					"note": "Sinks and washing machines",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-5"
+				},
+				{
+					"label": "Yearly maintenance",
+					"note": "Checked in one visit",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-6"
+				}
+			]
+		},
+		"variants": {
+			"layout": "pipes"
+		}
+	},
+	"dial": {
+		"description": "The photograph in a round dial",
+		"props": {
+			"eyebrow": "Heating and cooling",
+			"heading": "Heating and cooling in Northfield",
+			"lead": "Heat pumps, boilers and air conditioning: installed, repaired and serviced.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "See our services",
+			"secondaryLink": {
+				"type": "url",
+				"target": "/services/"
+			},
+			"image": {
+				"assetId": "@media:northwind-hero",
+				"alt": "A technician checking the pressure of an outdoor heat pump"
+			},
+			"services": [
+				{
+					"label": "Install a new system",
+					"note": "Heat pumps, boilers, air conditioning",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "Repair or service",
+					"note": "No heat, a noise, a yearly check",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "Compare systems",
+					"note": "What suits which home",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-3"
+				}
+			]
+		},
+		"variants": {
+			"layout": "dial"
+		}
+	},
+	"portrait": {
+		"description": "One large portrait fading into the sign in its button colour",
+		"props": {
+			"eyebrow": "",
+			"heading": "Dog grooming in Birchfield",
+			"lead": "Baths, trims and tidy-ups, matched to your dog’s size and coat.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:paw-half",
+				"alt": "A cream dog with one half of its coat long and the other freshly trimmed"
+			},
+			"services": [
+				{
+					"label": "Grooming services",
+					"note": "Baths, trims and tidy-ups",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "See the gallery",
+					"note": "The salon and finished grooms",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "First visit",
+					"note": "What people ask before they come",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Packages",
+					"note": "Three ways to groom",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-4"
+				}
+			]
+		},
+		"variants": {
+			"layout": "portrait",
+			"tone": "reversed"
+		}
+	},
+	"breakers": {
+		"description": "A switch for each service and a main switch for the action",
+		"props": {
+			"eyebrow": "",
+			"heading": "Electricians in Fernhill",
+			"lead": "Something has stopped working, or you want something wired in.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:circuit-hero",
+				"alt": "An electrician working at a fuse board"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Emergency fault finding",
+					"note": "Trips, flickers and sockets that have stopped working",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Consumer unit replacement",
+					"note": "Replaced, tested and labelled",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Outdoor and garden lighting",
+					"note": "Paths, walls and patios",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Shops and offices",
+					"note": "Power and data",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "breakers"
+		}
+	},
+	"breakers-long": {
+		"description": "Six switches with long names, no picture",
+		"props": {
+			"eyebrow": "",
+			"heading": "Electrical repairs, rewiring and lighting for homes and businesses around Fernhill",
+			"lead": "Find it on the board.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Emergency fault finding",
+					"note": "Trips, flickers and sockets that have stopped working",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Consumer unit replacement",
+					"note": "Replaced, tested and labelled",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Outdoor and garden lighting",
+					"note": "Paths, walls and patios",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Shops and offices",
+					"note": "Power and data",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Underfloor heating circuits",
+					"note": "New circuits and controls",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Testing",
+					"note": "Reports on old wiring",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "breakers",
+			"tone": "muted"
+		}
+	},
+	"lift": {
+		"description": "A car on a lift with a line to each service",
+		"props": {
+			"eyebrow": "",
+			"heading": "Car servicing in Westside",
+			"lead": "Tell us what you have noticed.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:westside-raised",
+				"alt": "A silver estate car raised on a lift"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Warning lights",
+					"note": "Read, then checked",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Suspension",
+					"note": "Knocks and pulling",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Electrics",
+					"note": "Batteries and bulbs",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "lift"
+		}
+	},
+	"lift-plain": {
+		"description": "The same services with no picture",
+		"props": {
+			"eyebrow": "",
+			"heading": "Car servicing and repairs in Westside",
+			"lead": "Tell us what you have noticed.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Warning lights",
+					"note": "Read, then checked",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Suspension",
+					"note": "Knocks and pulling",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Electrics",
+					"note": "Batteries and bulbs",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "lift",
+			"tone": "inverse"
+		}
+	},
+	"columns": {
+		"description": "A wide picture in four columns, one for each service",
+		"props": {
+			"eyebrow": "",
+			"heading": "Gardens built and kept",
+			"lead": "One garden, all year.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:fieldline-seasons",
+				"alt": "One garden in four seasons"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Upkeep",
+					"note": "Winter",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Lawns",
+					"note": "Spring",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Planting",
+					"note": "Summer",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Patios and walls",
+					"note": "Autumn",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"columns-six": {
+		"description": "Six columns with long names",
+		"props": {
+			"eyebrow": "",
+			"heading": "Gardens built and kept",
+			"lead": "One garden, all year.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:fieldline-seasons",
+				"alt": "One garden in four seasons"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Emergency fault finding",
+					"note": "Trips, flickers and sockets that have stopped working",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Consumer unit replacement",
+					"note": "Replaced, tested and labelled",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Outdoor and garden lighting",
+					"note": "Paths, walls and patios",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Shops and offices",
+					"note": "Power and data",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Underfloor heating circuits",
+					"note": "New circuits and controls",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Testing",
+					"note": "Reports on old wiring",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse"
+		}
+	},
+	"wipe": {
+		"description": "The copy and services in one sweep across a window",
+		"props": {
+			"eyebrow": "Cleaning in Brightwater",
+			"heading": "One clean sweep.",
+			"lead": "A written checklist for every home and workplace we clean.",
+			"primaryLabel": "Get a cleaning quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:clearday-wipe",
+				"alt": "A blue-gloved hand drawing a squeegee across a soapy window"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Home cleaning",
+					"note": "Houses and flats",
+					"link": {
+						"type": "url",
+						"target": "/home-cleaning/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Commercial cleaning",
+					"note": "Offices, shops and studios",
+					"link": {
+						"type": "url",
+						"target": "/commercial-cleaning/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Cleaning options",
+					"note": "One-off, regular or deep",
+					"link": {
+						"type": "url",
+						"target": "/service-options/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "wipe"
+		}
+	},
+	"wipe-long": {
+		"description": "A long heading and six services without a picture",
+		"props": {
+			"eyebrow": "Cleaning in Brightwater",
+			"heading": "Regular and one-off cleaning for homes, shops and offices across Brightwater",
+			"lead": "Tell us which rooms to clean and how often. We’ll send a list and a price.",
+			"primaryLabel": "Get a cleaning quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "See our service areas",
+			"secondaryLink": {
+				"type": "url",
+				"target": "/service-areas/"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Houses and flats",
+					"note": "A one-off or regular clean",
+					"link": {
+						"type": "url",
+						"target": "/home-cleaning/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Moving in or out",
+					"note": "Empty rooms, ready for the next person",
+					"link": {
+						"type": "url",
+						"target": "/home-cleaning/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Offices and studios",
+					"note": "Desks, floors and kitchens",
+					"link": {
+						"type": "url",
+						"target": "/commercial-cleaning/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Shops",
+					"note": "Before or after you open",
+					"link": {
+						"type": "url",
+						"target": "/commercial-cleaning/"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Shared areas",
+					"note": "Stairs, halls and entrances",
+					"link": {
+						"type": "url",
+						"target": "/commercial-cleaning/"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Deep cleaning",
+					"note": "Oven, grout and skirting boards",
+					"link": {
+						"type": "url",
+						"target": "/service-options/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "wipe"
+		}
 	}
 }

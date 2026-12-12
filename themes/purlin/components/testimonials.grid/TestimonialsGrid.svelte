@@ -113,6 +113,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -123,6 +124,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.testimonials__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--testimonials-quiet); text-wrap: pretty; }
@@ -131,12 +134,12 @@
 	   A featured quote takes two of the three columns, larger. */
 	.testimonials__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-xl) var(--so-space-lg); margin: 0; padding: 0; list-style: none; }
 	.testimonials__card { display: grid; align-content: start; gap: 0 var(--so-space-md); min-width: 0; padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--testimonials-rule); }
-	.testimonials__card:where(:has(> :global(.testimonials__portrait))) { grid-template-columns: 3.5rem minmax(0, 1fr); }
+	.testimonials__card:where(:has(> :global(.testimonials__portrait))) { grid-template-columns: fit-content(45%) minmax(0, 1fr); }
 	.testimonials__blockquote { grid-column: 1 / -1; margin: 0 0 var(--so-space-md); padding: 0; border: 0; }
 	.testimonials__blockquote::before { content: ''; display: block; width: 0.8rem; height: 0.8rem; margin-block-end: var(--so-space-sm); background: var(--so-eyebrow-mark, var(--so-color-accent)); }
 	.testimonials__quote { max-width: 34em; margin: 0; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); text-wrap: pretty; }
 	:where(.testimonials__card--featured) .testimonials__quote { max-width: 30em; font-family: var(--so-text-h3-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
-	:where(.testimonials__card) :global(.testimonials__portrait) { grid-row: 2 / span 3; width: 3.5rem; height: 3.5rem; border-radius: var(--so-radius-sm); object-fit: cover; }
+	:where(.testimonials__card) :global(.testimonials__portrait) { grid-row: 2 / span 3; width: 3.5rem; max-width: 100%; aspect-ratio: 1; border-radius: var(--so-radius-sm); object-fit: cover; }
 	.testimonials__name { font-weight: var(--so-text-h2-weight); line-height: 1.3; }
 	.testimonials__role, .testimonials__source { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--testimonials-quiet); }
 	.testimonials__card > :where(.testimonials__name, .testimonials__role, .testimonials__source):where(:first-child) { grid-column: 1 / -1; }

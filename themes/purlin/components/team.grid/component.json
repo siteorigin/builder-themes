@@ -370,9 +370,30 @@
 				"color"
 			],
 			"list": "people"
+		},
+		"bio": {
+			"nodeId": "bio",
+			"label": "Short biography",
+			"styleControls": [
+				"maxWidth"
+			],
+			"list": "people"
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Portraits"
+				},
+				"rows": {
+					"label": "Small portraits"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -386,6 +407,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Sign"
 				}
 			}
 		}
