@@ -349,6 +349,30 @@
 							"label": "Equal"
 						}
 					]
+				},
+				"nameShare": {
+					"css": "--features-name-share",
+					"kind": "number",
+					"label": "Name width",
+					"description": "How many of twelve columns each name takes beside its line in the Louvres of a wall unit layout, from tablet up.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 7,
+							"label": "Wide"
+						}
+					]
 				}
 			}
 		},
@@ -476,6 +500,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Sign"
 				}
 			}
 		},
@@ -496,6 +523,9 @@
 				"sticky-split": {
 					"label": "Heading pinned beside cards",
 					"fullListingOnly": true
+				},
+				"unit": {
+					"label": "Louvres of a wall unit"
 				}
 			}
 		}

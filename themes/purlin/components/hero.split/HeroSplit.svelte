@@ -69,6 +69,21 @@
 	</svg>
 {/snippet}
 
+<!-- The supporting line and the actions. -->
+{#snippet words()}
+	{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+	{#if has(primaryLabel) || has(secondaryLabel)}
+		<div class={['hero__actions', so_o?.actions]}>
+			{#if has(primaryLabel)}
+				<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+			{/if}
+			{#if has(secondaryLabel)}
+				<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+			{/if}
+		</div>
+	{/if}
+{/snippet}
+
 <section
 	class={[
 		'hero',
@@ -109,17 +124,8 @@
 						class={['hero__heading', so_o?.heading]}
 					>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if has(primaryLabel) || has(secondaryLabel)}
-					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
+				<!-- The car on its lift leaves a strip beside it, where these two stand together. -->
+				{#if layout === 'lift'}<div class="hero__aside">{@render words()}</div>{:else}{@render words()}{/if}
 			</div>
 		{/if}
 		<!-- The picture always follows the copy in the document, so a phone reads the proposition first; the layout options
@@ -751,6 +757,7 @@
 	.hero__container:where(.hero--layout-lift .hero__container) { --hero-car: 100cqi; }
 	/* The posts run down into the floor and stop short of the headline. */
 	.hero:where(.hero--layout-lift) { overflow: clip; }
+	.hero__aside { display: contents; }
 	.hero__heading:where(.hero--layout-lift *) { background: var(--hero-ground); }
 	.hero__figure:where(.hero--layout-lift *) { grid-area: 2 / 1; align-self: center; margin-block-end: var(--so-space-lg); aspect-ratio: 1536 / 573; overflow: visible; background: none; }
 	:where(.hero--layout-lift .hero__figure) :global(:is(picture, img, .so-img--placeholder):where(:not(picture > img))) { inset: -35.7% 0 auto; width: 100%; height: auto; aspect-ratio: 3 / 2; }
@@ -798,16 +805,20 @@
 	@media (min-width: 1024px) {
 		.hero__container:where(.hero--layout-lift .hero__container, .hero--layout-lift .hero__container:not(:has(> .hero__figure))) {
 			grid-template-columns: minmax(0, 1fr);
+			position: relative;
 			grid-template-rows: auto auto;
-			--hero-car: calc(0.0086 * var(--hero-car-scale) * (min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter)) - 2 * var(--so-container-gutter)));
+			--hero-car: calc(0.0077 * var(--hero-car-scale) * (min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter)) - 2 * var(--so-container-gutter)));
 		}
-		.hero__content:where(.hero--layout-lift *, .hero--layout-lift :not(:has(~ .hero__figure))) { position: relative; z-index: 1; grid-area: 1 / 1; max-width: none; grid-template-columns: minmax(0, 72fr) minmax(0, 28fr); gap: 0; column-gap: var(--so-space-lg); padding: var(--so-space-lg) 0 var(--so-space-sm); }
-		:where(.hero--layout-lift .hero__content) > .hero__eyebrow { grid-row: 1; grid-column: 1 / -1; align-self: start; }
-		.hero__heading:where(.hero--layout-lift *) { grid-row: 2 / span 2; grid-column: 1; font-size: min(calc(var(--so-text-display-size) * 1.2), 7.4 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); line-height: 0.96; }
-		.hero__lead:where(.hero--layout-lift *) { grid-row: 2; grid-column: 2; align-self: start; font-size: var(--so-text-body-size); }
-		.hero__actions:where(.hero--layout-lift *) { grid-row: 3; grid-column: 2; align-self: end; margin: 0; padding-block-start: var(--so-space-sm); }
+		/* The headline runs across the top, and the words and the button stand at the foot of the space the car leaves beside it. */
+		.hero__content:where(.hero--layout-lift *, .hero--layout-lift :not(:has(~ .hero__figure))) { z-index: 1; grid-area: 1 / 1; max-width: none; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-xs); padding: var(--so-space-lg) 0 var(--so-space-sm); }
+		.hero__heading:where(.hero--layout-lift *) { justify-self: start; font-size: min(calc(var(--so-text-display-size) * 1.2), 6.3 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); line-height: 0.96; }
+		:where(.hero--layout-lift) .hero__aside { position: absolute; inset-block-end: var(--so-space-lg); inset-inline-end: var(--so-container-gutter); display: grid; gap: var(--so-space-sm); width: calc(100% - 2 * var(--so-container-gutter) - var(--hero-car) - var(--so-space-md)); }
+		/* With no car there is no strip: they follow the headline. */
+		:where(.hero--layout-lift .hero__container:not(:has(> .hero__figure))) .hero__aside { position: static; width: auto; max-width: 38em; }
+		.hero__lead:where(.hero--layout-lift *) { font-size: var(--so-text-body-size); }
+		.hero__actions:where(.hero--layout-lift *) { margin: 0; }
 		:where(.hero--layout-lift .hero__actions) :global(.so-btn) { width: 100%; }
-		.hero__figure:where(.hero--layout-lift *) { inline-size: var(--hero-car); margin-inline: 0; aspect-ratio: 1536 / 573; }
+		.hero__figure:where(.hero--layout-lift *) { grid-area: 2 / 1; inline-size: var(--hero-car); margin-inline: 0; aspect-ratio: 1536 / 573; }
 		.hero__services:where(.hero--layout-lift *, .hero--layout-lift :has(> :nth-child(5))) { grid-area: 2 / 1; inline-size: var(--hero-car); margin-inline: 0; padding-inline: 0; grid-template-columns: 33.3% 41.7% 25%; }
 		:where(.hero--layout-lift .hero__service) :global(.hero__service-name) { font-size: clamp(var(--so-text-body-size), 2.2cqi, 1.3 * var(--so-text-h3-size)); }
 	}

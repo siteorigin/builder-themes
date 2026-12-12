@@ -173,23 +173,11 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'repairs', title: 'Repairs and maintenance', route: '/repairs-and-maintenance/', description: 'Heating and cooling repairs and maintenance visits in Northfield, Elm Park, Lakeside and Hartley.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Repairs and maintenance',
-          heading: 'Repairs and servicing for what you have',
-          lead: 'Tell us what it is doing and we will find out why, then explain the options.',
-          choices: [
-            { label: 'No heat', note: 'Boilers, heat pumps and radiators', link: { type: 'none', target: '' } },
-            { label: 'No cooling', note: 'Air conditioning that runs warm', link: { type: 'none', target: '' } },
-            { label: 'Noise or a leak', note: 'Pressure drops, drips and banging', link: { type: 'none', target: '' } },
-            { label: 'Yearly service', note: 'Before winter, or before summer', link: { type: 'none', target: '' } }
-          ],
-          actionLabel: `Call ${PHONE}`,
-          actionLink: PHONE_LINK
-        }, { variant: { layout: 'default' } }),
         b.place('features.grid', {
-          eyebrow: 'Repairs',
-          heading: 'What we repair',
-          lead: 'If yours is not listed, ask. We will tell you if we know the equipment.',
+          eyebrow: '',
+          heading: 'Repairs and servicing for what you have',
+          headingLevel: 'h1',
+          lead: 'Tell us what it is doing and we will find out why, then explain the options. If yours is not listed, ask.',
           items: [
             { icon: 'thermometer', title: 'Heating that does not heat', description: 'Boilers, heat pumps and radiators that stay cold or run out of hot water.', linkLabel: '', link: NO_LINK },
             { icon: 'snowflake', title: 'Cooling that does not cool', description: 'Air conditioning that runs but does not bring the room down.', linkLabel: '', link: NO_LINK },
@@ -198,7 +186,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
             { icon: 'wind', title: 'Ventilation faults', description: 'Extract fans and heat recovery units that are loud, weak or stopped.', linkLabel: '', link: NO_LINK },
             { icon: 'search', title: 'Faults that come and go', description: 'It works, then it does not. We trace the cause instead of guessing.', linkLabel: '', link: NO_LINK }
           ]
-        }),
+        }, { variant: { tone: 'brand', layout: 'unit' } }),
         b.place('pricing.menu', {
           eyebrow: 'Maintenance',
           heading: 'Maintenance options',

@@ -1703,5 +1703,93 @@
 				}
 			}
 		}
+	},
+	"lift-large": {
+		"description": "The car at its largest, with a line and a button beside it",
+		"props": {
+			"eyebrow": "",
+			"heading": "Car servicing in Westside",
+			"lead": "What is the car doing? Tell us what you have noticed. We agree a day, look it over and ring you with the price.",
+			"primaryLabel": "Request a booking",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:westside-raised",
+				"alt": "A silver estate car raised on a lift"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Warning lights",
+					"note": "Read, then checked",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Suspension",
+					"note": "Knocks and pulling",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Electrics",
+					"note": "Batteries and bulbs",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "lift"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:carScale": 110
+				}
+			}
+		}
 	}
 }

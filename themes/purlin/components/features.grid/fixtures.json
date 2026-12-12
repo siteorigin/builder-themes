@@ -204,5 +204,240 @@
 				}
 			]
 		}
+	},
+	"unit": {
+		"description": "Faults on the louvres of a wall unit",
+		"props": {
+			"eyebrow": "",
+			"heading": "What we repair",
+			"lead": "If yours is not listed, ask.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "thermometer",
+					"title": "Heating that does not heat",
+					"description": "Boilers, heat pumps and radiators that stay cold or run out of hot water.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "snowflake",
+					"title": "Cooling that does not cool",
+					"description": "Air conditioning that runs but does not bring the room down.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "activity",
+					"title": "Pressure, leaks and noise",
+					"description": "Pressure that keeps dropping, drips at the unit, banging or whining.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "settings",
+					"title": "Thermostats and controls",
+					"description": "Timers and thermostats that do not do what you set.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "brand",
+			"layout": "unit"
+		}
+	},
+	"unit-long": {
+		"description": "Long names, links and a light ground",
+		"props": {
+			"eyebrow": "",
+			"heading": "Heating, cooling and ventilation equipment we repair and maintain",
+			"lead": "If yours is not listed, ask.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "wind",
+					"title": "Mechanical ventilation and heat recovery units",
+					"description": "Boilers, heat pumps and radiators that stay cold or run out of hot water. Pressure that keeps dropping, drips at the unit, banging or whining.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "thermometer",
+					"title": "Heating that does not heat",
+					"description": "Boilers, heat pumps and radiators that stay cold or run out of hot water.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "snowflake",
+					"title": "Cooling that does not cool",
+					"description": "Air conditioning that runs but does not bring the room down.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "unit"
+		}
+	},
+	"unit-narrow": {
+		"description": "Faults on the louvres of a wall unit, names at their least",
+		"props": {
+			"eyebrow": "",
+			"heading": "What we repair",
+			"lead": "If yours is not listed, ask.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "thermometer",
+					"title": "Heating that does not heat",
+					"description": "Boilers, heat pumps and radiators that stay cold or run out of hot water.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "snowflake",
+					"title": "Cooling that does not cool",
+					"description": "Air conditioning that runs but does not bring the room down.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "activity",
+					"title": "Pressure, leaks and noise",
+					"description": "Pressure that keeps dropping, drips at the unit, banging or whining.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "settings",
+					"title": "Thermostats and controls",
+					"description": "Timers and thermostats that do not do what you set.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "brand",
+			"layout": "unit"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:nameShare": 3
+				}
+			}
+		}
+	},
+	"unit-wide": {
+		"description": "Faults on the louvres of a wall unit, names at their most",
+		"props": {
+			"eyebrow": "",
+			"heading": "What we repair",
+			"lead": "If yours is not listed, ask.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "thermometer",
+					"title": "Heating that does not heat",
+					"description": "Boilers, heat pumps and radiators that stay cold or run out of hot water.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "snowflake",
+					"title": "Cooling that does not cool",
+					"description": "Air conditioning that runs but does not bring the room down.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "activity",
+					"title": "Pressure, leaks and noise",
+					"description": "Pressure that keeps dropping, drips at the unit, banging or whining.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "settings",
+					"title": "Thermostats and controls",
+					"description": "Timers and thermostats that do not do what you set.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "brand",
+			"layout": "unit"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:nameShare": 7
+				}
+			}
+		}
 	}
 }
