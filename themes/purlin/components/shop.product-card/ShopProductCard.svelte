@@ -105,6 +105,7 @@
 	:where(.product-feature__inner) :global(.shop-card__badge) {
 		font-family: var(--so-text-eyebrow-family);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 	}
 </style>

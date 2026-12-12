@@ -171,8 +171,11 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "muted",
+			"default": "brand",
 			"options": {
+				"brand": {
+					"label": "Sign"
+				},
 				"default": {
 					"label": "Default"
 				},

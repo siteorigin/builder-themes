@@ -168,8 +168,8 @@ ${SURFACES}
 .so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 :is(html) .so-rich.so-article-body h2 { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem); line-height: 1.15; }
-.so-rich h2 { font-family: var(--so-text-h2-family); font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem); line-height: 1.15; font-weight: var(--so-text-h2-weight); letter-spacing: var(--so-text-h2-tracking); }
-.so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
+.so-rich h2 { font-family: var(--so-text-h2-family); font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem); line-height: 1.15; font-weight: var(--so-text-h2-weight); letter-spacing: var(--so-text-h2-tracking); text-transform: var(--so-text-h2-transform, none); font-stretch: var(--so-container-display-lettering, normal); }
+.so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); text-transform: var(--so-text-h3-transform, none); font-stretch: var(--so-container-label-lettering, normal); }
 .so-rich h4 { font-family: var(--so-text-h4-family); font-size: var(--so-text-h4-size); line-height: var(--so-text-h4-line-height); font-weight: var(--so-text-h4-weight); letter-spacing: var(--so-text-h4-tracking); text-transform: var(--so-text-h4-transform); }
 .so-rich blockquote { padding-inline-start: 1em; border-inline-start: 3px solid color-mix(in srgb, currentColor 28%, transparent); }
 .so-rich--number { padding-inline-start: 1.5em; list-style: decimal; display: grid; gap: 0.65em; }
@@ -281,6 +281,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   /* Site styles > Buttons: the label's type, and with its size the padding, which is in em. */
   font-family: var(--so-text-button-family); font-size: var(--so-text-button-size); font-weight: var(--so-text-button-weight);
   line-height: var(--so-text-button-line-height); letter-spacing: var(--so-text-button-tracking); text-transform: var(--so-text-button-transform);
+  font-stretch: var(--so-container-label-lettering, normal);
   text-align: center; text-decoration: none; cursor: pointer;
   background: var(--so-btn-bg, transparent); color: var(--so-btn-fg, currentColor);
   /* Tone changes settle quickly and decelerate; a press (below) is quicker still. */
@@ -478,10 +479,10 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
  */
 const PURLIN_RULES = `
 /* Buttons: squared, a little taller and heavier than a soft theme's, with no resting shadow. Hover changes the tone. */
-.so-btn { min-height: 48px; padding: 0.72em 1.4em; letter-spacing: var(--so-text-button-tracking); }
+.so-btn { min-height: 52px; padding: 0.72em 1.5em; letter-spacing: var(--so-text-button-tracking); }
 .so-btn--primary { box-shadow: none; }
-.so-btn--secondary { padding: max(0px, calc(0.72em - var(--so-btn-edge-give))) max(0px, calc(1.4em - var(--so-btn-edge-give))); }
-.so-btn--text { font-weight: 600; }
+.so-btn--secondary { padding: max(0px, calc(0.72em - var(--so-btn-edge-give))) max(0px, calc(1.5em - var(--so-btn-edge-give))); }
+
 :focus-visible { border-radius: var(--so-radius-sm); outline-offset: 2px; }
 
 /* Links in running text: a firmer underline than the quiet default. */
@@ -497,7 +498,7 @@ const PURLIN_RULES = `
 :root { --so-eyebrow-mark: var(--so-color-accent); }
 /* On the brand colour the square is lifted a little towards that ground's text colour, so it holds 3:1 on every palette's
    brand (an ochre on terracotta would sink) and still reads as the same amber as everywhere else. */
-:where(${ends('--tone-brand')}) { --so-eyebrow-mark: color-mix(in srgb, var(--so-color-accent), var(--so-color-on-brand) 20%); }
+:where(${ends('--tone-brand')}) { --so-eyebrow-mark: var(--so-color-brand-mark, color-mix(in srgb, var(--so-color-accent), var(--so-color-on-brand) 20%)); }
 
 /* The shared primitives drawn round elsewhere (the zoom badge on a gallery photo, a carousel's steps, a filter's pills)
    take Purlin's squared corners, so no circle or pill sits among 2-4px rectangles. */

@@ -85,8 +85,14 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: `Call ${PHONE}`,
           secondaryLink: TEL,
-          image: sampleImage('harbour-hero')
-        }),
+          image: sampleImage('harbour-hero'),
+          services: [
+            { label: 'Leaks and taps', note: 'Traced, repaired, tested', link: pageLink('services') },
+            { label: 'Blocked drains', note: 'Cleared, and the cause explained', link: pageLink('services') },
+            { label: 'Hot water', note: 'Repaired or replaced', link: pageLink('services') },
+            { label: 'Bathrooms', note: 'Pipework and fitting', link: pageLink('services') }
+          ]
+        }, { variant: { layout: 'default' } }),
         b.place('content.routes', {
           eyebrow: 'Get started',
           heading: 'Broken, or planned?',

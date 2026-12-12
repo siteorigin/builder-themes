@@ -98,6 +98,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: 1.35;
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-wrap: pretty;
 	}
 	.testimonial:where(.testimonial--size-featured) { padding: var(--so-space-xl); }
@@ -106,6 +108,8 @@
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 	}
 
 	.testimonial__attribution {
@@ -131,6 +135,7 @@
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: uppercase;
 	}
 	:where(.testimonial--tone-inverse) .testimonial__initials { background: var(--so-color-accent); color: var(--so-color-inverse); }

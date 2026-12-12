@@ -39,7 +39,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     tags: ['builder', 'general contractor', 'renovation', 'home extension', 'loft conversion', 'kitchen renovation', 'bathroom renovation', 'portfolio', 'before and after'],
     siteDescription: DESCRIPTION,
-    variation: 'neighbourhood',
+    variation: 'site-board',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: extensions, loft conversions and renovations in Oakline, Stonebridge, Westmere and Kingsford.', inMenu: false }, (b) => [
         b.place('hero.split', {
@@ -50,8 +50,14 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           primaryLink: page('contact'),
           secondaryLabel: 'See our projects',
           secondaryLink: page('projects'),
-          image: sampleImage('oakline-hero')
-        }, { variant: { tone: 'muted', layout: 'stacked' } }),
+          image: sampleImage('oakline-hero'),
+          services: [
+            { label: 'Extensions', note: '', link: page('services') },
+            { label: 'Lofts', note: '', link: page('services') },
+            { label: 'Kitchens', note: '', link: page('services') },
+            { label: 'Bathrooms', note: '', link: page('services') }
+          ]
+        }, { variant: { layout: 'stacked' } }),
         b.place('media.gallery', {
           eyebrow: 'Example: before and after',
           heading: 'A kitchen renovation',
@@ -104,7 +110,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           primaryLink: page('contact'),
           secondaryLabel: `Call ${PHONE}`,
           secondaryLink: PHONE_LINK
-        })
+        }, { variant: { tone: 'accent' } })
       ]),
 
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Extensions, loft conversions, kitchens, bathrooms and refurbishments built by Oakline Build.' }, (b) => [
@@ -146,7 +152,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           primaryLink: page('contact'),
           secondaryLabel: 'See our projects',
           secondaryLink: page('projects')
-        })
+        }, { variant: { tone: 'accent' } })
       ]),
 
       kitPage({ key: 'projects', title: 'Projects', route: '/projects/', description: 'Examples of the building and renovation projects {siteName} takes on, with before and after pictures.' }, (b) => [
@@ -176,7 +182,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           primaryLink: page('contact'),
           secondaryLabel: 'How we work',
           secondaryLink: page('process')
-        })
+        }, { variant: { tone: 'accent' } })
       ]),
 
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How an Oakline Build project runs, from the first conversation to handover.' }, (b) => [
@@ -223,7 +229,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           lead: 'Start with the project form. Include what you can; leave out what you do not know yet.',
           primaryLabel: 'Discuss a project',
           primaryLink: page('contact')
-        })
+        }, { variant: { tone: 'accent' } })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The people behind Oakline Build and where we work.' }, (b) => [
@@ -266,7 +272,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           primaryLink: page('contact'),
           secondaryLabel: `Call ${PHONE}`,
           secondaryLink: PHONE_LINK
-        })
+        }, { variant: { tone: 'accent' } })
       ]),
 
       kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Tell Oakline Build about your project.', inMenu: false }, (b) =>
@@ -481,6 +487,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        surface: 'sign',
         ctaLabel: 'Discuss a project',
         ctaLink: page('contact'),
         ctaStyle: 'home-secondary',

@@ -37,6 +37,8 @@
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 	}
 	:where(.product-price) :global(.shop-price__was) { font-size: var(--so-text-body-size); }
 </style>

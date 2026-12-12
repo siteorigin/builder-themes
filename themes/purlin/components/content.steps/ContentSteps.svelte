@@ -77,7 +77,7 @@
 <style>
 	/*
 	 * Purlin's process steps: numbered along one hairline. Each step sits under its own rule with a brand tab, a big
-	 * Space Grotesk numeral (drawn by a CSS counter, so the list's own numbering is not read twice) and the step's icon
+	 * display numeral (drawn by a CSS counter, so the list's own numbering is not read twice) and the step's icon
 	 * at the end. The split layout pins the heading and stacks the steps as ruled rows beside it; the compact list is the
 	 * same rows a size smaller, in one column, for what happens next under a request form.
 	 */
@@ -104,6 +104,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -114,6 +115,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.steps__lead {
@@ -147,6 +150,8 @@
 		counter-increment: step;
 	}
 	.steps__step::before {
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
 		content: counter(step, decimal-leading-zero);
 		content: counter(step, decimal-leading-zero) / '';
 		grid-column: 1;
@@ -168,6 +173,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		grid-column: 1 / -1;
 		text-wrap: balance;
 	}
@@ -185,8 +192,8 @@
 	/* On a phone the numeral sits beside the title, as a ruled row, instead of a line of its own over it; the icon sits
 	   just before the title, level with its first line, as it does in the split and compact layouts. */
 	@media (max-width: 599.98px) {
-		.steps__step { grid-template-columns: 3rem auto minmax(0, 1fr); column-gap: 0; padding-inline-end: 0; }
-		.steps__step::before { grid-column: 1; grid-row: 1 / span 2; margin-block-end: 0; font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); }
+		.steps__step { grid-template-columns: auto auto minmax(0, 1fr); column-gap: 0; padding-inline-end: 0; }
+		.steps__step::before { grid-column: 1; grid-row: 1 / span 2; margin-block-end: 0; margin-inline-end: var(--so-space-md); font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); }
 		.steps__title { grid-column: 3; grid-row: 1; align-self: start; }
 		.steps__marker { grid-column: 2; grid-row: 1; align-self: start; width: 1.5rem; height: calc(var(--so-text-h3-size) * var(--so-text-h3-line-height)); margin-block-end: 0; margin-inline-end: var(--so-space-xs); }
 		:where(.steps__marker) :global(.so-icon) { width: 1.15rem; height: 1.15rem; }
@@ -211,8 +218,8 @@
 		:where(.steps--layout-split) .steps__inner:where(:not(:has(> .steps__intro))) { --steps-list: 1; }
 		:where(.steps--layout-split .steps__inner:not(:has(> .steps__intro))) > .steps__list { grid-column: 1 / span round(var(--steps-columns) * 8 / 12, 1); }
 		/* The icon sits just before the title it belongs to, not out at the row's far edge. */
-		:where(.steps--layout-split) .steps__step { grid-template-columns: 5.5rem auto minmax(0, 1fr); column-gap: 0; padding-inline-end: 0; }
-		:where(.steps--layout-split) .steps__step::before { grid-column: 1; grid-row: 1 / span 2; margin-block-end: 0; }
+		:where(.steps--layout-split) .steps__step { grid-template-columns: auto auto minmax(0, 1fr); column-gap: 0; padding-inline-end: 0; }
+		:where(.steps--layout-split) .steps__step::before { grid-column: 1; grid-row: 1 / span 2; margin-block-end: 0; margin-inline-end: var(--so-space-md); }
 		:where(.steps--layout-split) .steps__title { grid-column: 3; grid-row: 1; }
 		:where(.steps--layout-split) .steps__marker { grid-column: 2; grid-row: 1; align-self: start; height: calc(var(--so-text-h3-size) * var(--so-text-h3-line-height)); margin-block-end: 0; margin-inline-end: var(--so-space-sm); }
 		:where(.steps--layout-split) .steps__text { grid-column: 2 / -1; grid-row: 2; }
@@ -228,8 +235,8 @@
 	}
 	:where(.steps--layout-list) .steps__lead { font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); }
 	:where(.steps--layout-list) .steps__list { grid-template-columns: minmax(0, 1fr); border-block-end: 1px solid var(--steps-rule, var(--so-color-border)); }
-	:where(.steps--layout-list) .steps__step { grid-template-columns: 2.75rem auto minmax(0, 1fr); column-gap: 0; row-gap: var(--so-space-2xs); padding-block: var(--so-space-md); padding-inline-end: 0; }
-	:where(.steps--layout-list) .steps__step::before { grid-column: 1; grid-row: 1 / span 2; margin-block-end: 0; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h3-line-height); }
+	:where(.steps--layout-list) .steps__step { grid-template-columns: auto auto minmax(0, 1fr); column-gap: 0; row-gap: var(--so-space-2xs); padding-block: var(--so-space-md); padding-inline-end: 0; }
+	:where(.steps--layout-list) .steps__step::before { grid-column: 1; grid-row: 1 / span 2; margin-block-end: 0; margin-inline-end: var(--so-space-md); font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h3-line-height); }
 	:where(.steps--layout-list) .steps__step::after { width: 1.75rem; }
 	/* The icon stands on the title's first line, however many lines a long title takes. */
 	:where(.steps--layout-list) .steps__marker { grid-column: 2; grid-row: 1; align-self: start; width: 1.5rem; height: calc(var(--so-text-body-size) * var(--so-text-body-line-height)); margin-block-end: 0; margin-inline-end: var(--so-space-xs); }

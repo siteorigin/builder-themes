@@ -95,6 +95,16 @@
 				</ul>
 			{/if}
 			</div>
+			{#if has(contact) && !oneRow}
+				<div class="footer__contact-col">
+				{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
+				<ul class="footer__contact">
+					{#each contact as item (item.id)}
+						<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+					{/each}
+				</ul>
+				</div>
+			{/if}
 			{#each columns as column (column.key)}
 				<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
 					{#if has(column.heading) && !oneRow}
@@ -110,16 +120,6 @@
 					</ul>
 				</nav>
 			{/each}
-			{#if has(contact) && !oneRow}
-				<div class="footer__contact-col">
-				{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
-				<ul class="footer__contact">
-					{#each contact as item (item.id)}
-						<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-					{/each}
-				</ul>
-				</div>
-			{/if}
 		</div>
 		{@render slot_newsletter?.()}
 		<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
@@ -135,13 +135,12 @@
 
 <style>
 	/*
-	 * Purlin's footer: practical information first. A strong top rule in the highlight, the business's name and what it
-	 * does at the start, then services, company and contact (hours and phone) in columns, a hairline, and the small
-	 * print. The default tone is the dark ground; the light tone is the soft chalk ground.
+	 * Purlin's footer: practical information first. The business's name as large as a section heading and what it
+	 * does at the start, then how to reach it, the phone number as loud as it is in the header, then the links in
+	 * columns, a hairline, and the small print. The default tone is the dark ground; the light tone is the soft chalk ground.
 	 */
 	.footer {
-		border-block-start: 4px solid var(--so-color-accent);
-		padding-block: var(--so-space-2xl) var(--so-space-lg);
+		padding-block: var(--so-space-section) var(--so-space-lg);
 	}
 	:where(.footer--tone-default) {
 		--so-surface-ink: var(--so-color-on-inverse);
@@ -172,10 +171,12 @@
 	:global(.footer__logo) { width: auto; max-width: 11rem; height: 2.5rem; object-fit: contain; object-position: start; }
 	.footer__name {
 		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h2-weight);
-		line-height: 1.1;
-		letter-spacing: var(--so-text-h3-tracking);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-display-weight);
+		line-height: 1;
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 	}
 	.footer__tagline { max-width: 26em; color: color-mix(in srgb, currentColor 78%, transparent); text-wrap: pretty; }
 	:where(.footer--tone-light) .footer__tagline { color: var(--so-color-muted); }
@@ -187,6 +188,7 @@
 		font-size: var(--so-text-eyebrow-size);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-color-accent);
 	}
@@ -199,6 +201,17 @@
 		color: inherit;
 		text-decoration: none;
 	}
+	/* The phone number is the footer's loudest line, as it is the header's. */
+	:where(.footer__contact) :global(.footer__link:where([href^='tel:'])) {
+		font-family: var(--so-text-h2-family);
+		font-size: calc(var(--so-text-h3-size) * 1.3);
+		font-weight: var(--so-text-display-weight);
+		font-stretch: var(--so-container-label-lettering, normal);
+		font-variant-numeric: tabular-nums;
+		line-height: 1.1;
+		color: var(--so-color-accent);
+	}
+	:where(.footer--tone-light .footer__contact) :global(.footer__link:where([href^='tel:'])) { color: var(--so-color-brand); }
 	/* A contact row holds its own 44px whether it is a link or plain text (an address, the hours), so the rows keep
 	   one rhythm; a short link (a two-letter state, a short email) is never a target narrower than 44px. */
 	:where(.footer__contact) > li { display: flex; align-items: center; min-height: 44px; }

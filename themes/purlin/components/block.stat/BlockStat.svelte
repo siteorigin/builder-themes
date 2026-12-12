@@ -86,6 +86,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-color-muted);
 	}
@@ -97,6 +98,8 @@
 		font-weight: var(--so-text-stat-weight);
 		line-height: var(--so-text-stat-line-height);
 		letter-spacing: var(--so-text-stat-tracking);
+		text-transform: var(--so-text-stat-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		font-variant-numeric: tabular-nums;
 		overflow-wrap: anywhere;
 	}

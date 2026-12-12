@@ -63,14 +63,19 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: heating and cooling installed, repaired and serviced in Northfield, Elm Park, Lakeside and Hartley.', inMenu: false }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Heating and cooling · Northfield',
-          heading: 'Heating and cooling for Northfield homes',
+          heading: 'Heating and cooling in Northfield',
           lead: 'We install, repair and service heat pumps, boilers and air conditioning in Northfield, Elm Park, Lakeside and Hartley.',
           primaryLabel: 'Request an estimate',
           primaryLink: page('contact'),
           secondaryLabel: `Call ${PHONE}`,
           secondaryLink: PHONE_LINK,
-          image: sampleImage('northwind-hero')
-        }, { variant: { tone: 'inverse', layout: 'media-start' } }),
+          image: sampleImage('northwind-hero'),
+          services: [
+            { label: 'Install a new system', note: 'Heat pumps, boilers, air conditioning', link: page('installation') },
+            { label: 'Repair or service', note: 'No heat, a noise, a yearly check', link: page('repairs') },
+            { label: 'Compare systems', note: 'What suits which home', link: page('systems') }
+          ]
+        }, { variant: { layout: 'plate' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
         b.place('content.routes', {
           eyebrow: 'Start here',
           heading: 'New system, or fixing what you have?',

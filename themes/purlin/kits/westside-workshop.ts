@@ -59,6 +59,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
     id: 'westside-workshop',
     name: 'Westside Workshop',
     description: 'An independent garage’s or auto repair shop’s website: it leads with the address, hours and key drop, then a page for each service (servicing, brakes, tyres, faults), the workshop, location and hours, and a booking request form.',
+    variation: 'forecourt',
     siteTypes: ['business'],
     tags: ['garage', 'auto repair', 'mechanic', 'car servicing', 'brakes', 'tyres', 'workshop', 'opening hours', 'booking request'],
     siteDescription: DESCRIPTION,
@@ -80,8 +81,14 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             primaryLink: pageLink('contact'),
             secondaryLabel: 'Location and hours',
             secondaryLink: pageLink('location'),
-            image: sampleImage('westside-hero')
-          }, { variant: { tone: 'inverse', layout: 'stacked' } }),
+            image: sampleImage('westside-hero'),
+            services: [
+              { label: 'Servicing', note: 'Oil, filters and checks', link: pageLink('services') },
+              { label: 'Brakes', note: 'Pads, discs and fluid', link: pageLink('services') },
+              { label: 'Tyres', note: 'Fitting and punctures', link: pageLink('services') },
+              { label: 'Warning lights', note: 'Read, then checked by hand', link: pageLink('services') }
+            ]
+          }, { variant: { layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
           b.place(
             'block.facts',
             {
@@ -615,6 +622,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        surface: 'inverse',
         ctaLabel: 'Request a booking',
         ctaLink: pageLink('contact'),
         ctaStyle: 'home-secondary',

@@ -478,6 +478,17 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	/* The opening sign's ground, so the bar and the sign under it are one board. */
+	.so-header:where(.so-header--surface-sign) {
+		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-sign-action, var(--so-color-on-brand)) 86%, var(--so-color-on-sign, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		border-block-end-color: color-mix(in srgb, currentColor 22%, transparent);
+		background: var(--so-color-sign, var(--so-color-brand));
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+	}
 	.so-header:where(.so-header--sticky) {
 		position: sticky;
 		/* Pinned by the bar: the utility line above it scrolls away with the page (publishOffset measures it). */
@@ -500,32 +511,49 @@
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
-		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-small-weight);
 		line-height: 1.35;
 		letter-spacing: var(--so-text-small-tracking);
 		text-wrap: pretty;
 	}
+	/* The way to reach the business: a tab of the highlight the height of the strip, its number set as large as a name. */
 	:global(.so-header__notice-link) {
-		min-height: 44px;
 		display: inline-flex;
 		align-items: center;
-		color: var(--so-color-accent);
-		font-weight: var(--so-text-button-weight);
+		gap: 0.5em;
+		min-height: 48px;
+		padding-inline: var(--so-space-md);
+		background: var(--so-color-call, var(--so-color-accent));
+		color: var(--so-color-on-call, var(--so-color-text));
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-display-weight);
+		font-stretch: var(--so-container-label-lettering, normal);
+		font-variant-numeric: tabular-nums;
+		line-height: 1.1;
 		text-decoration: none;
+		white-space: nowrap;
 	}
+	:global(.so-header__notice-link:where([href^='tel:']))::before {
+		content: '';
+		flex: none;
+		width: 1em;
+		height: 1em;
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 2.5 9.3 2l2 5.2-2.2 1.9a14 14 0 0 0 5.8 5.8l1.9-2.2 5.2 2-.5 2.7c-.3 2-2 3.500-4 3.400C9.300 20.300 3.700 14.700 3.200 6.500c-.1-2 1.400-3.700 3.400-4z'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+	:global(.so-header__notice-link):where(:focus-visible) { outline-color: currentColor; outline-offset: -5px; }
 	@media (hover: hover) {
-		:global(.so-header__notice-link):where(:hover) { text-decoration: underline; text-underline-offset: 3px; }
+		:global(.so-header__notice-link):where(:hover) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 	}
-	/* On a phone the link wraps under the text, and its own 44px target is the strip's bottom edge. */
+	.so-header__notice:where(:has(:global(.so-header__notice-link))) { flex-wrap: nowrap; justify-content: space-between; padding-block: 0; }
+	/* On a phone the words are one quiet line, and the number is a bar of its own across the screen. */
 	@media (max-width: 767.98px) {
-		.so-header__notice:where(:has(:global(.so-header__notice-link))) { padding-block-end: 0; }
-	}
-	@media (min-width: 768px) {
-		:global(.so-header__notice-link) { margin-inline-start: auto; }
-		/* With the phone link on its row, the link's own 44px target is the strip's height: a taut line, not a second bar. */
-		.so-header__notice:where(:has(:global(.so-header__notice-link))) { padding-block: 0; }
+		.so-header__notice:where(:has(:global(.so-header__notice-link))) { flex-wrap: wrap; padding-inline: 0; font-size: calc(var(--so-text-small-size) * 0.95); }
+		.so-header__notice:where(:has(:global(.so-header__notice-link))) > span { flex: 1 0 100%; padding: 0.45rem var(--so-container-gutter); }
+		.so-header__bar { min-height: 3.75rem; }
+		:global(.so-header__notice-link) { flex: 1 0 100%; font-size: calc(var(--so-text-h3-size) * 0.95); padding-inline: var(--so-container-gutter); }
 	}
 	/* On a dark header the utility line keeps its own band: a faint rule parts it from the bar under it. */
 	:where(.so-header--surface-inverse) .so-header__notice { border-block-end: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent); }
@@ -535,7 +563,7 @@
 		display: flex;
 		align-items: center;
 		gap: var(--so-space-lg);
-		min-height: 4.25rem;
+		min-height: 4.5rem;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
@@ -555,10 +583,12 @@
 	/* The business name is set at the display weight: for a trade the name on the van is the brand. */
 	.so-header__name {
 		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
+		font-size: calc(var(--so-text-h3-size) * 1.3);
 		font-weight: var(--so-text-display-weight);
-		line-height: 1.1;
-		letter-spacing: var(--so-text-h3-tracking);
+		line-height: 1;
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 	}
 	:where(.so-header__brand) :global(.so-header__logo) { width: auto; height: 2.25rem; max-width: 12rem; object-fit: contain; }
 	:where(.so-header__brand--small) :global(.so-header__logo) { height: 1.75rem; }
@@ -638,6 +668,7 @@
 		font-size: var(--so-text-button-size);
 		font-weight: var(--so-text-button-weight);
 		letter-spacing: var(--so-text-button-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		line-height: 1.2;
 		text-decoration: none;
 	}

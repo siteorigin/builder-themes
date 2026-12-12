@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "An opening for a page with a large image: an eyebrow, a heading, supporting copy and up to two actions, the image placed first or last.",
+	"description": "An opening for a page drawn as a sign: an eyebrow, a heavy heading, supporting copy and up to two actions on a solid ground, a photograph of the work run to the screen's edge, and a row of services or practical details closing it.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -125,6 +125,99 @@
 				"alt": ""
 			},
 			"group": "Media"
+		},
+		"services": {
+			"type": "list",
+			"label": "Services or details",
+			"itemLabel": "Service",
+			"description": "A short row under the opening: three or four services to choose from, or practical details such as hours and area. Give one a link and the whole of it leads there.",
+			"maxItems": 6,
+			"group": "Services",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Name",
+					"default": "Service",
+					"sampleDefault": true
+				},
+				"note": {
+					"type": "string",
+					"label": "Detail",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Shown above the name; made for the Services in pictures layout."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Found, fixed and tested",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, with the cause explained",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repairs and replacements",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"sampleDefault": true
 		}
 	},
 	"copyFields": [
@@ -133,7 +226,10 @@
 		"lead",
 		"primaryLabel",
 		"secondaryLabel",
-		"image"
+		"image",
+		"services.label",
+		"services.note",
+		"services.image"
 	],
 	"outline": {
 		"root": {
@@ -216,6 +312,49 @@
 									]
 								}
 							]
+						},
+						{
+							"kind": "element",
+							"id": "services",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-services",
+									"list": "services",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-service",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "link",
+													"id": "serviceName",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "label"
+													},
+													"appearance": "plain",
+													"when": {
+														"$item": "label"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "serviceNote",
+													"tag": "span",
+													"text": {
+														"$item": "note"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
 						}
 					]
 				}
@@ -247,11 +386,15 @@
 					"kind": "number",
 					"label": "Copy width",
 					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest.",
-					"min": 5,
+					"min": 4,
 					"max": 8,
 					"step": 1,
 					"default": 7,
 					"presets": [
+						{
+							"value": 4,
+							"label": "Narrow sign"
+						},
 						{
 							"value": 5,
 							"label": "Wide picture"
@@ -370,6 +513,37 @@
 				"radius",
 				"shadow"
 			]
+		},
+		"services": {
+			"nodeId": "services",
+			"label": "Services row",
+			"styleControls": [
+				"background",
+				"color"
+			]
+		},
+		"serviceName": {
+			"nodeId": "serviceName",
+			"label": "Service name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"serviceNote": {
+			"nodeId": "serviceNote",
+			"label": "Service detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"serviceImage": {
+			"nodeId": "serviceImage",
+			"label": "Service picture",
+			"styleControls": [
+				"objectPosition"
+			]
 		}
 	},
 	"handles": [
@@ -390,10 +564,13 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "brand",
 			"options": {
+				"brand": {
+					"label": "Sign"
+				},
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -409,13 +586,28 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Image last on wide screens"
+					"label": "Photo at the end"
 				},
 				"media-start": {
-					"label": "Image first on wide screens"
+					"label": "Photo at the start"
 				},
 				"stacked": {
-					"label": "Wide photo under the heading"
+					"label": "Wide photo under the sign"
+				},
+				"photo-first": {
+					"label": "Wide photo over the sign"
+				},
+				"plate": {
+					"label": "Sign on the photo"
+				},
+				"selector": {
+					"label": "Services beside the copy"
+				},
+				"framed": {
+					"label": "Framed photo at the end"
+				},
+				"pictures": {
+					"label": "Services in pictures"
 				}
 			}
 		}

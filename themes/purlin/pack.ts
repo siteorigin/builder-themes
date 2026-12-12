@@ -12,7 +12,7 @@ export const PURLIN = createPack({
   name: "Purlin",
   version: '0.1.0',
   license: "MIT-0",
-  description: "A sturdy, utility-first theme for local trades and home services: plumbers, electricians, heating and cooling, builders, landscapers, cleaners, garages and dog groomers. Sans-serif Space Grotesk headings over Inter on light chalk grounds, an evergreen brand colour with small amber hi-vis markers, hairline-ruled rows, squared corners and a dark utility line with the service area, hours and phone.",
+  description: "For local trades and home services: plumbers, electricians, builders, gardeners, cleaners, garages and groomers. Each page opens like a shop sign: a full-width board of color, heavy Archivo lettering and a photograph of the work, closed by a row of services, under a dark line with the area, the hours and a large phone number. Square marks, ruled rows and eight looks from evergreen to signal red.",
   tokens: PURLIN_TOKENS,
   contrastPairs: PURLIN_CONTRAST_PAIRS,
   baseCss: PURLIN_BASE_CSS,
@@ -24,7 +24,7 @@ export const PURLIN = createPack({
     guidance: [
       'Purlin is for local service businesses. A page answers, in order: what you do, where you work, how to reach you, what happens next. Lead with the service and the area, not with a slogan.',
       'Rhythm: the default (chalk) ground for most sections, one muted ground to separate a band, one inverse (dark) section or the brand-coloured call to action near the end. Never two dark sections together.',
-      'Open a home page by how the trade is bought. Reactive work (a leak, a fault): hero.split with a Call action, block.facts of area, hours and quotes, then the jobs as features.grid. Project work (building, gardens, cleaning): the Wide photo or picture-first hero, then the work (media.gallery, blog.posts) before the services. Appointment work (a garage, a groomer): hero.split, then where and when in block.facts, then the services. Then content.steps, faq.list and a closing cta.banner. Inner pages begin with intro.page.',
+      'Open a home page by how the trade is bought. Reactive work (a leak, a fault): hero.split with a Call action and three or four linked services, then the jobs as features.grid. Project work (building, gardens, cleaning): the Wide photo or Photo first hero, then the work before the services. Appointment work (a garage, a groomer): hero.split, then where and when in block.facts, then the services. Then content.steps, faq.list and a closing cta.banner. Inner pages begin with intro.page.',
       'Where customers arrive with two kinds of job (broken or planned, a home or a business, install or repair), put content.routes straight after the hero: a route each, with signs a visitor can match and what happens first. Lead first when one route is urgent or the main job, Equal weight when neither is. One action per route, each saying where it goes.',
       'Copy is short, plain and concrete: headings of three to eight words, one-sentence descriptions, labels that say what happens ("Request a quote", "Call the workshop"). Eyebrows are one to three words (a service name, an area, a step).',
       'Pictures are real work, never decoration: a hero or a project shows the actual job, in 3:2 or 4:3. Leave a picture out rather than use a vague one. Every page works without pictures.',

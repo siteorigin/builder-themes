@@ -48,6 +48,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
     id: 'fieldline-gardens',
     name: 'Fieldline Gardens',
     description: 'A landscaper’s or gardener’s website: it leads with a design-or-maintenance route choice, then garden design and maintenance pages, a portfolio of example projects, a seasonal notes blog, service areas and a site visit request form.',
+    variation: 'hedgerow',
     siteTypes: ['business'],
     tags: ['landscaper', 'landscaping', 'garden design', 'gardener', 'lawn care', 'patios', 'garden maintenance', 'portfolio', 'blog'],
     siteDescription: '{siteName} designs, builds and looks after gardens in Meadowvale, Corbin Heath, Alder Bank and Southfield.',
@@ -61,8 +62,14 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'Garden maintenance',
           secondaryLink: pageLink('maintenance'),
-          image: sampleImage('fieldline-hero')
-        }, { variant: { tone: 'muted', layout: 'media-start' } }),
+          image: sampleImage('fieldline-hero'),
+          services: [
+            { label: 'Patios and walls', note: '', link: pageLink('design-and-installation') },
+            { label: 'Lawns', note: '', link: pageLink('design-and-installation') },
+            { label: 'Planting', note: '', link: pageLink('design-and-installation') },
+            { label: 'Upkeep', note: '', link: pageLink('maintenance') }
+          ]
+        }, { variant: { layout: 'photo-first' } }),
         b.place('blog.posts', { collection: PROJECTS, eyebrow: 'Example work', heading: 'A garden like yours', lead: '', count: 1, columns: '2', imageShape: '3/2', showDate: false, showAuthor: false, showCategories: true, showReadMore: true, readMoreLabel: 'See the garden' }, { variant: { layout: 'featured' } }),
         b.place('content.routes', {
           eyebrow: 'Two ways we work',

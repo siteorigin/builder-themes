@@ -103,9 +103,13 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
             primaryLink: pageLink('contact'),
             secondaryLabel: 'See prices and packages',
             secondaryLink: pageLink('prices'),
-            image: sampleImage('paw-hero')
-            // The dog's head sits high in the picture, so a wide crop (a tablet's 16:9) keeps the top of the frame.
-          }, { variant: { layout: 'media-start' }, overrides: { media: { base: { objectPosition: '50% 20%' } } } }),
+            services: [
+              { label: 'Bath and brush', note: 'Any coat', link: pageLink('services'), image: sampleImage('paw-hero') },
+              { label: 'Long coats', note: 'Bath, dry and full trim', link: pageLink('services'), image: sampleImage('paw-large') },
+              { label: 'Small dogs', note: 'An unhurried first groom', link: pageLink('services'), image: sampleImage('paw-small') },
+              { label: 'Trim and tidy', note: 'Nails, ears and paws', link: pageLink('services'), image: sampleImage('paw-finished') }
+            ]
+          }, { variant: { layout: 'pictures' } }),
           b.place(
             'block.facts',
             {
@@ -578,6 +582,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        surface: 'sign',
         ctaLabel: 'Request an appointment',
         ctaLink: pageLink('contact'),
         ctaStyle: 'home-secondary',

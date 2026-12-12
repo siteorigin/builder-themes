@@ -294,6 +294,9 @@
 				},
 				"inverse": {
 					"label": "Dark panel"
+				},
+				"accent": {
+					"label": "Highlight panel"
 				}
 			}
 		},

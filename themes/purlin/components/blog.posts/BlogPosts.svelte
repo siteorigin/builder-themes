@@ -154,6 +154,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -164,6 +165,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.posts__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--posts-quiet); text-wrap: pretty; }
@@ -185,6 +188,7 @@
 		font-size: var(--so-text-eyebrow-size);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -197,6 +201,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-wrap: balance;
 	}
 	:where(.posts__body) :global(.posts__title) {
@@ -206,6 +212,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		color: inherit;
 		text-decoration: none;
 		text-wrap: balance;
@@ -278,8 +286,8 @@
 		/* On the site's twelve columns, so the excerpts start on the line the theme's split sections use (column six). */
 		:where(.posts--layout-text) .posts__body { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(3, auto) 1fr; column-gap: var(--so-grid-gutter); align-items: baseline; }
 		:where(.posts--layout-text .posts__body) > :global(*) { grid-column: 1 / span 4; }
-		:where(.posts--layout-text .posts__body) > .posts__text { grid-column: 6 / span 5; grid-row: 1 / -1; align-self: center; }
-		:where(.posts--layout-text .posts__body) > .posts__more { grid-column: 11 / -1; grid-row: 1 / -1; align-self: center; justify-self: end; margin: 0; text-align: end; }
+		:where(.posts--layout-text .posts__body) > .posts__text { grid-column: 6 / span 4; grid-row: 1 / -1; align-self: center; }
+		:where(.posts--layout-text .posts__body) > .posts__more { grid-column: 10 / -1; grid-row: 1 / -1; align-self: center; justify-self: end; margin: 0; text-align: end; white-space: nowrap; }
 	}
 	@media (forced-colors: active) { .posts__eyebrow::before { background: Highlight; } }
 </style>

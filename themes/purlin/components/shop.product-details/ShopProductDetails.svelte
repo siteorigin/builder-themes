@@ -127,6 +127,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-color-muted);
 	}
@@ -137,6 +138,8 @@
 		font-weight: var(--so-text-h1-weight);
 		line-height: var(--so-text-h1-line-height);
 		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	:where(.product-details__details) :global(.shop-price) { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); letter-spacing: var(--so-text-h3-tracking); }

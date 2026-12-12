@@ -48,7 +48,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     tags: ['cleaning service', 'house cleaning', 'office cleaning', 'commercial cleaning', 'deep clean', 'move-out cleaning', 'domestic cleaner', 'checklist', 'quote form'],
     siteDescription: '{siteName} cleans homes and small workplaces in Brightwater, Old Mill, Cranmore and Seaview.',
-    variation: 'blue-service',
+    variation: 'daylight',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: home and workplace cleaning in Brightwater, Old Mill, Cranmore and Seaview.', inMenu: false }, (b) => [
         b.place('hero.split', {
@@ -59,8 +59,9 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'Compare cleaning options',
           secondaryLink: pageLink('service-options'),
-          image: sampleImage('clearday-hero')
-        }),
+          image: sampleImage('clearday-hero'),
+          services: []
+        }, { variant: { layout: 'framed' }, overrides: { container: { base: { 'var:copyShare': 6 } }, media: { phone: { objectPosition: '50% 18%' } } } }),
         b.place('content.routes', {
           eyebrow: 'Who we clean for',
           heading: 'Home or workplace?',
@@ -339,6 +340,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        surface: 'sign',
         ctaLabel: 'Get a cleaning quote',
         ctaLink: pageLink('contact'),
         ctaStyle: 'home-secondary',

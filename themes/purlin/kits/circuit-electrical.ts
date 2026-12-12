@@ -38,25 +38,28 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
     id: 'circuit-electrical',
     name: 'Circuit & Co',
     description: 'An electrician’s website for homes and businesses: it leads with a residential or commercial route choice, then a services page for each, example projects, service areas and a quote request form.',
+    variation: 'workshop',
     siteTypes: ['business'],
     tags: ['electrician', 'electrical contractor', 'rewiring', 'lighting', 'consumer unit', 'residential', 'commercial', 'trades', 'quote form'],
     siteDescription: '{siteName}: electrical work for homes and businesses in Fernhill, Ashgrove, Riverside and Marlow.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Electrical work for homes and businesses in Fernhill, Ashgrove, Riverside and Marlow.' }, (b) => [
-        b.place(
-          'hero.centered',
-          {
-            eyebrow: 'Electrical work · Fernhill',
-            heading: 'Electricians for Fernhill homes and businesses',
-            lead: 'Consumer units, lighting, sockets, fault finding and fit-out wiring in Fernhill, Ashgrove, Riverside and Marlow.',
-            primaryLabel: 'Request a quote',
-            primaryLink: pageLink('contact'),
-            secondaryLabel: `Call ${PHONE}`,
-            secondaryLink: TEL,
-            note: 'We quote each job after we have seen it.'
-          },
-          { variant: { tone: 'brand' } }
-        ),
+        b.place('hero.split', {
+          eyebrow: 'Electrical work · Fernhill',
+          heading: 'Electricians for Fernhill homes and businesses',
+          lead: 'Fault finding, lighting, sockets and full rewires in Fernhill, Ashgrove, Riverside and Marlow.',
+          primaryLabel: 'Request a quote',
+          primaryLink: pageLink('contact'),
+          secondaryLabel: `Call ${PHONE}`,
+          secondaryLink: TEL,
+          image: sampleImage('circuit-hero'),
+          services: [
+            { label: 'Fault finding', note: 'Tripping circuits, dead sockets', link: pageLink('residential') },
+            { label: 'Consumer units', note: 'Replaced, tested, labelled', link: pageLink('residential') },
+            { label: 'Lighting', note: 'Indoors and in the garden', link: pageLink('residential') },
+            { label: 'Shops and offices', note: 'Fit-out wiring and data', link: pageLink('commercial') }
+          ]
+        }, { variant: { layout: 'selector' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
         b.place('content.routes', {
           eyebrow: 'Who we work for',
           heading: 'Homes and businesses',
@@ -357,6 +360,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        surface: 'sign',
         links: [
           { label: 'Residential', link: pageLink('residential') },
           { label: 'Commercial', link: pageLink('commercial') },

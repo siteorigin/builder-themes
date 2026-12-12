@@ -126,6 +126,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -136,6 +137,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.contact__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--contact-quiet); text-wrap: pretty; }
@@ -171,6 +174,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--contact-quiet);
 	}
@@ -202,6 +206,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: 1.05;
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 	}
 	/* A linked value is a tap target the size of its whole row. */
 	:where(.contact__method) :global(a.contact__value)::after { content: ''; position: absolute; inset: 0; }
@@ -223,6 +229,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 	}
 	:where(.contact--layout-desk) .contact__lead { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); letter-spacing: 0; }
 	:where(.contact--layout-desk) .contact__method { grid-template-columns: 1.25rem minmax(0, 1fr); column-gap: var(--so-space-sm); row-gap: 0; padding-block: var(--so-space-sm); }
@@ -231,7 +239,7 @@
 	:where(.contact--layout-desk .contact__method) :global(.contact__value) { min-height: 1.75rem; font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); }
 	/* The number is the card's one large thing, on an amber key: the theme's highlight, kept to a small square. */
 	:where(.contact--layout-desk) .contact__method--primary { grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: var(--so-space-md); padding-block: var(--so-space-md); }
-	:where(.contact--layout-desk .contact__method--primary) .contact__icon { width: 2.75rem; height: 2.75rem; margin: 0; background: var(--so-color-accent); color: var(--so-color-text); }
+	:where(.contact--layout-desk .contact__method--primary) .contact__icon { width: 2.75rem; height: 2.75rem; margin: 0; background: var(--so-color-accent); color: var(--so-color-on-accent, var(--so-color-text)); }
 	:where(.contact--layout-desk .contact__method--primary .contact__icon) :global(.so-icon) { width: 1.35rem; height: 1.35rem; }
 	:where(.contact--layout-desk .contact__method--primary) :global(.contact__value) {
 		min-height: 2.75rem;

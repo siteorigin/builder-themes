@@ -168,6 +168,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--areas-ink);
 	}
@@ -178,6 +179,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	/* As a page's title (the Service areas page opens on the board), the heading takes the page title's size. */
@@ -187,6 +190,8 @@
 		font-weight: var(--so-text-h1-weight);
 		line-height: var(--so-text-h1-line-height);
 		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 	}
 	.areas__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--areas-quiet); text-wrap: pretty; }
 
@@ -210,6 +215,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--areas-quiet);
 	}
@@ -239,6 +245,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		font-variant-numeric: tabular-nums;
 	}
 
@@ -262,6 +270,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		/* A long place name breaks between syllables in a narrow track, never at an arbitrary letter. */
 		overflow-wrap: break-word;
 		hyphens: auto;
@@ -292,6 +302,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--areas-ink);
 	}
@@ -314,6 +325,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 	}
 	.areas__edge-text { max-width: 34em; font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); color: var(--areas-quiet); text-wrap: pretty; }
 	/* Flush with the text above it, and a full-size target on any theme's buttons. */
@@ -352,6 +365,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 	}
 	:where(.areas--layout-strip) .areas__note { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); text-wrap: pretty; }
 	:where(.areas--layout-strip) .areas__edge:where(:not(.areas__edge--bare)) { padding-block: var(--so-space-md) 0; }

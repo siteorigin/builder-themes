@@ -172,6 +172,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--routes-ink);
 	}
@@ -182,6 +183,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.routes__lead { max-inline-size: 36em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--routes-quiet); text-wrap: pretty; }
@@ -263,6 +266,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 	}
 	.routes__key {
@@ -275,7 +279,7 @@
 		border-radius: var(--so-radius-sm);
 	}
 	:where(.routes__key) :global(.so-icon) { inline-size: 1.15rem; block-size: 1.15rem; }
-	:where(.routes__route--lead) .routes__key { border-color: var(--so-color-accent); background: var(--so-color-accent); color: var(--so-color-text); }
+	:where(.routes__route--lead) .routes__key { border-color: var(--so-color-accent); background: var(--so-color-accent); color: var(--so-color-on-accent, var(--so-color-text)); }
 
 	.routes__title {
 		font-family: var(--so-text-h3-family);
@@ -283,6 +287,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: 1.15;
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-wrap: balance;
 	}
 	.routes__summary {
@@ -300,6 +306,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--route-quiet);
 	}

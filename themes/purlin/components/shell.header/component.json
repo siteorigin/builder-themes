@@ -181,6 +181,10 @@
 				{
 					"value": "inverse",
 					"label": "Dark"
+				},
+				{
+					"value": "sign",
+					"label": "Opening sign"
 				}
 			]
 		},

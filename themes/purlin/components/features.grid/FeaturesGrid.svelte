@@ -78,9 +78,9 @@
 
 <style>
 	/*
-	 * Purlin's service grid: hairline-ruled cells rather than cards. Each service sits under its own rule with a short
-	 * brand tab at its start, a line icon (or a picture), the title and a line of copy. Sticky split turns it into ruled
-	 * rows beside a pinned heading.
+	 * Purlin's service grid: hairline-ruled cells rather than cards. Each service sits under its own rule with an amber
+	 * key (or a picture), a strong name and a line of copy. Sticky split turns it into ruled rows beside a pinned
+	 * heading: the key at the start edge, the name and its line, the action at the end edge.
 	 */
 	:where(.features--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
 	:where(.features--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
@@ -106,6 +106,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -116,6 +117,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.features__lead {
@@ -143,8 +146,8 @@
 	   own to the section's closing padding. Ruled rows keep their padding, since a rule closes them. */
 	.features__grid:where(:not(.features--layout-sticky-split *)) { row-gap: var(--so-space-lg); }
 	.features__card:where(:not(.features--layout-sticky-split *)) { padding-block-end: 0; }
-	.features__card::before { content: ''; position: absolute; inset-block-start: -1px; inset-inline-start: 0; width: 2.5rem; height: 3px; background: var(--so-surface-ink, var(--so-color-brand)); }
-	:where(.features__card) :global(.features__icon) { width: 1.75rem; height: 1.75rem; margin-block-end: var(--so-space-xs); color: var(--so-surface-ink, var(--so-color-brand)); }
+	/* The start marker: a squared key of the highlight holding the service's icon. */
+	:where(.features__card) :global(.features__icon) { box-sizing: border-box; width: 2.5rem; height: 2.5rem; padding: 0.55rem; margin-block-end: var(--so-space-sm); border-radius: var(--so-radius-sm); background: var(--so-color-accent); color: var(--so-color-on-accent, var(--so-color-text)); }
 	:where(.features__card) :global(.features__image) { width: 100%; aspect-ratio: 3 / 2; margin-block-end: var(--so-space-xs); object-fit: cover; border-radius: var(--so-radius-md); }
 	.features__title {
 		font-family: var(--so-text-h3-family);
@@ -152,6 +155,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-wrap: balance;
 	}
 	.features__text {
@@ -166,7 +171,7 @@
 	/* On a phone an icon card is a ruled row: the icon at the start, the title and text beside it, a third shorter. */
 	@media (max-width: 767.98px) {
 		/* A card with a picture keeps it on top; grid placement below means nothing to its flex column. */
-		.features__card:where(:not(:has(:global(.features__image)))) { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); justify-items: start; column-gap: var(--so-space-sm); }
+		.features__card:where(:not(:has(:global(.features__image)))) { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); justify-items: start; column-gap: var(--so-space-md); }
 		.features__title, .features__text { grid-column: 2; }
 		:where(.features__card) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 3; margin-block-start: var(--so-space-2xs); }
 		:where(.features__card) > :global(.features__link) { grid-column: 2; }
@@ -192,19 +197,21 @@
 		/* With the introduction cleared there is no rail to keep: the rows start at the start edge, at a reading width. */
 		:where(.features--layout-sticky-split .features__inner:not(:has(> .features__intro))) > .features__grid { grid-column: 1 / span round(var(--features-columns) * 8 / 12, 1); }
 		:where(.features--layout-sticky-split) .features__card {
-			padding-block: var(--so-space-md) var(--so-space-lg);
+			padding-block: var(--so-space-md);
 			display: grid;
-			grid-template-columns: 3rem minmax(0, 1fr);
-			align-items: start;
+			grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+			align-items: center;
 			justify-items: start;
 			column-gap: var(--so-space-md);
-			row-gap: var(--so-space-xs);
+			row-gap: var(--so-space-2xs);
 		}
 		:where(.features--layout-sticky-split) .features__title,
 		:where(.features--layout-sticky-split) .features__text { grid-column: 2; }
-		:where(.features--layout-sticky-split .features__card) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 3; margin-block-end: 0; }
+		:where(.features--layout-sticky-split .features__card) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 2; margin-block-end: 0; }
 		:where(.features--layout-sticky-split .features__card) > :global(:is(.features__image, picture)) { grid-column: 1 / -1; max-width: 28rem; }
-		:where(.features--layout-sticky-split .features__card) > :global(.features__link) { grid-column: 2; margin-block-start: 0; }
+		:where(.features--layout-sticky-split .features__card) > :global(.features__link) { grid-column: 3; grid-row: 1 / span 2; margin-block-start: 0; }
+		/* A picture takes the row's start, so its action falls under its words. */
+		:where(.features--layout-sticky-split .features__card:has(.features__image)) > :global(.features__link) { grid-column: 2; grid-row: auto; }
 	}
 	@media (min-width: 1024px) {
 		:where(.features--layout-default) .features__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -214,5 +221,5 @@
 		:where(.features--layout-default, .features--layout-four-columns) .features__grid:where(:has(> .features__card:only-child)) { grid-template-columns: minmax(0, 40rem); }
 		:where(.features--layout-sticky-split) .features__inner { --features-columns: max(2, var(--so-grid-columns)); }
 	}
-	@media (forced-colors: active) { .features__eyebrow::before, .features__card::before { background: Highlight; } }
+	@media (forced-colors: active) { .features__eyebrow::before { background: Highlight; } }
 </style>
