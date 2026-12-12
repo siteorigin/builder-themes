@@ -10,7 +10,7 @@ import { tok } from '@catalogue/dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
 import { archiveLoop, chooseNext, CROSSING, INDEX_SECTION, item, LINKED_TITLE, linkText, WIDTH } from './parts';
 
-const serviceArchive = (look: { id: string; name: string; description: string; compare: boolean }) => collectionLayout(
+const serviceArchive = (look: { id: string; name: string; description: string; compare: boolean; next: Parameters<typeof chooseNext>[1] }) => collectionLayout(
   {
     id: look.id,
     name: look.name,
@@ -44,7 +44,7 @@ const serviceArchive = (look: { id: string; name: string; description: string; c
       // at a glance and everything under the title keeps the full width.
       b.el('row-head', 'div', { name: 'Picture and title', styles: { base: { layout: 'row', align: 'center', gap: tok('space.md') } } }, [
         b.image('row-thumb', item('cardImage'), { name: 'Small picture', when: item('cardImage'), styles: {
-          base: { width: '3.5rem', flexShrink: 0, aspectRatio: '1/1', objectFit: 'cover', radius: tok('radius.sm') },
+          base: { width: '3.5rem', flexShrink: 0, aspectRatio: '1/1', objectFit: 'cover', objectPosition: '50% 15%', radius: tok('radius.sm') },
           tablet: { hidden: true },
           desktop: { hidden: true }
         } }),
@@ -63,7 +63,7 @@ const serviceArchive = (look: { id: string; name: string; description: string; c
       desktop: { layout: 'row', align: 'start', gap: tok('space.xl') }
     } }, [
       b.image('row-picture', item('cardImage'), { name: 'Picture', when: item('cardImage'), styles: {
-        base: { width: '12rem', flexShrink: 0, aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.md') },
+        base: { width: '12rem', flexShrink: 0, aspectRatio: '3/2', objectFit: 'cover', objectPosition: '50% 15%', radius: tok('radius.md') },
         phone: { hidden: true },
         desktop: { width: '14rem' }
       } }),
@@ -72,7 +72,7 @@ const serviceArchive = (look: { id: string; name: string; description: string; c
     const loop = archiveLoop(b, 'loop', [row], 'Services on this page');
     // The loop renders no element of its own: the list around it rules the rows off.
     const list = b.el('list', 'div', { name: 'Services', styles: { base: { layout: 'stack', gap: '0', ...WIDTH, background: tok('color.surface'), border: tok('border.card'), radius: tok('radius.lg'), shadow: tok('shadow.card'), overflow: 'hidden', customCss: CROSSING } } }, [loop]);
-    return [b.el('section', 'section', { name: 'Services list', styles: INDEX_SECTION }, [list, chooseNext(b)])];
+    return [b.el('section', 'section', { name: 'Services list', styles: INDEX_SECTION }, [list]), chooseNext(b, look.next)];
   }
 );
 
@@ -81,12 +81,14 @@ export const SERVICE_ARCHIVE_LAYOUT = serviceArchive({
   id: 'service-archive',
   name: 'Services index',
   description: 'The services on one long visit card, hairlines between: a small picture, the linked title and summary and the facts to compare (how long, format, fee) as aligned pairs, then the next step.',
-  compare: true
+  compare: true,
+  next: { heading: 'Not sure which you need?', text: 'Tell us what you have noticed, in your own words. We will say which appointment to ask for.', label: 'Ask the practice' }
 });
 /** Services that share their arrangements (a counsellor's areas of support): larger titles, and who each one suits beside them. */
 export const SERVICE_LIST_LAYOUT = serviceArchive({
   id: 'service-list',
   name: 'Services index, words first',
   description: 'The services on one long visit card with large titles: a small picture, the title and summary, and who each one suits beside them. For services that share one length, format and fee.',
-  compare: false
+  compare: false,
+  next: { heading: 'None of these quite fits?', text: 'You do not need a name for it. Say a little about what is going on and we can work out the rest together.', label: 'Get in touch' }
 });

@@ -31,7 +31,7 @@ const facts = (b: ContentBuilder, css = '') =>
     fact(b, 'fee', 'field.fee', 'Fee', 'tag')
   ]);
 
-/** Cards two across: the picture, then the words on a visit card that crosses its foot. An odd last one lies across the row. */
+/** Cards two across: the picture, then the words on a visit card that crosses its foot. An odd last one lies across the row, its card beside its picture. */
 export const SERVICE_CARDS_LAYOUT = collectionLayout(
   {
     id: 'service-cards',
@@ -49,11 +49,11 @@ export const SERVICE_CARDS_LAYOUT = collectionLayout(
     } }, [title(b), summary(b), suits(b), facts(b, '; margin-block-start: auto; padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--so-color-border)')]);
     // The card is pulled up over the picture by the picture's own negative end margin, so a service without one starts with its card.
     (b.nodes[picture] as unknown as { styles: { base: Record<string, unknown> } }).styles.base.customCss = 'max-height: 20rem; margin-block-end: calc(-1 * var(--so-space-3xl))';
-    const row = b.el('service', 'article', { name: 'Service', styles: { base: { layout: 'stack', gap: '0', minWidth: '0', customCss: 'flex: 1 1 min(100%, 24rem)' } } }, [picture, card]);
+    const row = b.el('service', 'article', { name: 'Service', styles: { base: { minWidth: '0', customCss: 'flex: 1 1 min(100%, 24rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); grid-template-rows: auto 1fr' } } }, [picture, card]);
     const grid = b.el('grid', 'div', { name: 'Services', styles: {
       base: { layout: 'row', wrap: true, gap: tok('space.xl'), ...WIDTH, customCss: CROSSING }
     } }, [archiveLoop(b, 'loop', [row], 'Services on this page')]);
-    return [b.el('section', 'section', { name: 'Services', styles: INDEX_SECTION }, [grid, chooseNext(b)])];
+    return [b.el('section', 'section', { name: 'Services', styles: INDEX_SECTION }, [grid]), chooseNext(b, { heading: 'Not sure where to start?', text: 'Say where it hurts or what has become difficult. We will suggest the appointment to begin with.', label: 'Ask us' })];
   }
 );
 
@@ -77,7 +77,7 @@ export const SERVICE_CENTERED_LAYOUT = collectionLayout(
     } }, [picture, title(b, '; justify-content: center'), summary(b), facts(b, '; align-items: center')]);
     // A wrapping row rather than a grid, so five classes leave the last two in the middle.
     const list = b.el('list', 'div', { name: 'Classes', styles: { base: { layout: 'row', wrap: true, justify: 'center', customCss: CROSSING + '; gap: var(--so-space-2xl) var(--so-space-xl)', ...WIDTH } } }, [archiveLoop(b, 'loop', [row], 'Classes on this page')]);
-    return [b.el('section', 'div', { name: 'Classes', styles: INDEX_SECTION }, [list, chooseNext(b, 'center')])];
+    return [b.el('section', 'div', { name: 'Classes', styles: INDEX_SECTION }, [list]), chooseNext(b, { heading: 'Which class first?', text: 'Tell us what you have done before and which days suit you. We will suggest one to begin with.', label: 'Ask the studio' }, true)];
   }
 );
 
@@ -108,6 +108,6 @@ export const SERVICE_ROWS_LAYOUT = collectionLayout(
       desktop: { layout: 'row', align: 'center', gap: '0' }
     } }, [picture, words]);
     const list = b.el('list', 'div', { name: 'Programmes', styles: { base: { layout: 'stack', gap: tok('space.xl'), ...WIDTH, customCss: CROSSING } } }, [archiveLoop(b, 'loop', [row], 'Programmes on this page')]);
-    return [b.el('section', 'section', { name: 'Programmes', styles: INDEX_SECTION }, [list, chooseNext(b)])];
+    return [b.el('section', 'section', { name: 'Programmes', styles: INDEX_SECTION }, [list]), chooseNext(b, { heading: 'Two look right?', text: 'Most people are between two of these. Tell me your goal and your week, and I will say which I would pick.', label: 'Ask me' })];
   }
 );

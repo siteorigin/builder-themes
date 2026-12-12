@@ -1,22 +1,20 @@
 <script>
 	/**
-	 * Split hero, Solway's opening for a service: a coloured ground, a picture of a person or a place, and the visit card,
-	 * one sheet of paper holding the practical facts of a visit (where, how long, how) and the appointment actions, which
-	 * always crosses an edge of the picture and the foot of the ground. The closing appointment panel (cta.banner) uses
-	 * the same card, so a page opens and closes on the same object.
+	 * Split hero, Solway's opening for a service: a coloured ground, a picture of a person or a place, the practical facts
+	 * of a visit (where, how long, how) and the appointment actions. Two choices give each practice an opening of its own.
 	 *
-	 * The layout says how the three meet from desktop up. Picture last: the picture hangs from the header beside the
-	 * words and the card crosses onto its foot. Picture first: the mirror of it. Appointment panel: the
-	 * picture fills its half of the opening and the card lies across its lower third. Panorama: centred words, then the picture from edge to edge with the card across its foot.
-	 * Headline: the words run the full width, with the card and the picture beneath. Card over picture: the words move
-	 * into the card, which stands over the side of a wide picture. A landscape picture beside the words runs off the page's edge.
-	 * On a phone and a tablet each is one column, the card overlapping the picture's foot (where the picture leads, the
-	 * words and card follow it). With no picture the card hangs from the foot of the ground.
+	 * The layout says how the words and the picture meet from desktop up. Picture last: the picture hangs from the header
+	 * beside the words; picture first is the mirror of it. Full height: the picture fills its half, out to the page's edge.
+	 * Panorama: centred words, then the picture from edge to edge. Headline: the words run the full width, the picture
+	 * beneath them with a leaning edge. Words on the card: the words move into the card, over the side of a wide picture.
+	 * Curve: the picture leads, its inner edge one large arc. Off centre: the picture stands in from the page's edge, the
+	 * words low beside it. On a phone and a tablet each is one column.
 	 *
-	 * The strip option drops the card for a quieter opening (a second hero): the facts become a ruled line above the
-	 * actions. Facts left empty vanish; with none, the actions sit under the lead on their own. An action waits for both
-	 * its words and its link, and a hero with nothing to show is left out of the page; the editor's Edit (so_editing)
-	 * keeps it, to be filled.
+	 * The facts are set one of six ways. On the visit card: a sheet of paper that also holds the actions and crosses the
+	 * picture's edge. A ruled line above the actions. A ruled list, one to a row. Heavy lines of type. A quiet caption under
+	 * the picture. Plain lines, each with its icon, which step along the edge of a curved picture. Facts left empty vanish; with none, the actions sit under the lead.
+	 * An action waits for both its words and its link, and a hero with nothing to show is left out of the page; the editor's
+	 * Edit (so_editing) keeps it, to be filled.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -60,7 +58,7 @@
 	const acts = $derived(primary || secondary);
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
 	// The card is drawn only around facts: two buttons on their own need no card.
-	const carded = $derived(variant_facts !== 'strip' && shownFacts.length > 0);
+	const carded = $derived(variant_facts === 'card' && shownFacts.length > 0);
 	// Card over picture puts the words on the card itself; it needs both a card and a picture to hang it from.
 	const plated = $derived(variant_layout === 'plate' && carded && pictured);
 	// A full-width headline sets its lead apart, in the column beside the picture.
@@ -792,6 +790,239 @@
 			grid-row: 2;
 			grid-column: 1 / -1;
 			width: 100%;
+		}
+	}
+
+	/* The ways to set the facts without the card, each on the opening's own ground. */
+
+	/* Rows: a ruled list, one fact to a row, like the lines of a record. */
+	.hero__facts:where(.hero--facts-rows .hero__facts) {
+		max-width: 31rem;
+		border-block-start: 2px solid currentColor;
+	}
+	.hero__fact:where(.hero--facts-rows .hero__fact) {
+		padding-block: var(--so-space-sm);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+	}
+
+	/* Plain: an icon and its words to a line, no rules. */
+	.hero__facts:where(.hero--facts-plain .hero__facts) {
+		gap: var(--so-space-md);
+	}
+
+	/* Heavy lines: the facts as type, in the heading face, with no marks. */
+	.hero__facts:where(.hero--facts-heavy .hero__facts) {
+		gap: var(--so-space-sm);
+	}
+	.hero__fact:where(.hero--facts-heavy .hero__fact) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	:where(.hero--facts-heavy, .hero--facts-caption) :global(.hero__fact-icon) {
+		display: none;
+	}
+
+	/* Caption: one quiet line under the picture, a middle dot between the facts; the actions stay with the words. */
+	:where(.hero--facts-caption:not(.hero--bare)) .hero__card {
+		display: contents;
+	}
+	.hero__facts:where(.hero--facts-caption .hero__facts) {
+		flex-flow: row wrap;
+		gap: var(--so-space-2xs) 0;
+		overflow-x: clip;
+	}
+	.hero__fact:where(.hero--facts-caption .hero__fact) {
+		font-size: var(--so-text-small-size);
+		font-weight: inherit;
+		gap: 0;
+		margin-inline: -1.5em 1.5em;
+	}
+	/* The dot stands before each fact, outside the line's start, where it is clipped: no line opens or ends on one. */
+	.hero__fact:where(.hero--facts-caption .hero__fact)::before {
+		content: '\00b7';
+		flex: none;
+		inline-size: 1.5em;
+		text-align: center;
+	}
+
+	@media (max-width: 1023.98px) {
+		/* Without a card nothing crosses the picture, so it opens or closes the column on the ground itself. */
+		.hero__figure:where(.hero--layout-upright:not(.hero--carded) .hero__figure) {
+			aspect-ratio: 4 / 3;
+		}
+		:where(.hero--layout-upright:not(.hero--carded)) :global(.hero__media) {
+			object-position: 50% 22%;
+		}
+		:where(.hero--layout-curve:not(.hero--bare)) .hero__figure {
+			order: -1;
+			clip-path: ellipse(96% 100% at 34% 0);
+		}
+		:where(.hero--layout-curve:not(.hero--bare)) .hero__content {
+			padding-block-start: 0;
+		}
+		:where(.hero--facts-caption:not(.hero--bare)) .hero__facts {
+			order: 1;
+			margin-block-start: calc(var(--so-space-md) - var(--so-space-xl));
+		}
+		:where(.hero--facts-caption:not(.hero--bare)) .hero__figure {
+			order: 1;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		/* With no picture the facts and the actions stand beside the words, level with their foot. */
+		:where(.hero--bare:not(.hero--carded, .hero--plain, .hero--facts-strip)) .hero__container {
+			grid-template-rows: auto;
+		}
+		.hero__content:where(.hero--bare:not(.hero--carded, .hero--plain, .hero--facts-strip) .hero__content) {
+			padding-block: var(--so-space-3xl) var(--so-space-xl);
+		}
+		.hero__card:where(.hero--bare:not(.hero--carded, .hero--plain, .hero--facts-strip) .hero__card) {
+			grid-row: 1;
+			grid-column: min(var(--hero-columns), calc(var(--hero-line) + 1)) / -1;
+			align-self: end;
+			padding-block-end: var(--so-space-xl);
+		}
+
+		/* Full height, the facts with the words: the two stand together in the middle of the picture's height. */
+		.hero:where(.hero--layout-upright:not(.hero--bare, .hero--carded)) {
+			padding-block-end: 0;
+		}
+		:where(.hero--layout-upright:not(.hero--bare, .hero--carded)) .hero__container {
+			grid-template-rows: 1fr auto auto 1fr;
+		}
+		.hero__content:where(.hero--layout-upright:not(.hero--bare, .hero--carded) .hero__content) {
+			grid-row: 2;
+			padding-block: var(--so-space-lg) var(--so-space-md);
+			padding-inline-end: var(--so-space-xl);
+		}
+		.hero__card:where(.hero--layout-upright:not(.hero--bare, .hero--carded) .hero__card) {
+			grid-row: 3;
+			padding-block-end: var(--so-space-lg);
+			padding-inline-end: var(--so-space-xl);
+		}
+		.hero__figure:where(.hero--layout-upright:not(.hero--carded) .hero__figure) {
+			width: calc(100% + var(--hero-edge));
+			aspect-ratio: auto;
+			height: 100%;
+			min-height: clamp(36rem, 48cqw, 46rem);
+			margin-block-end: 0;
+			margin-inline-end: calc(-1 * var(--hero-edge));
+			border-radius: 0;
+		}
+		:where(.hero--layout-upright .hero__figure) :global(.hero__media) {
+			object-position: 50% 12%;
+		}
+
+		/* Headline without the card: the facts keep to their own columns and the picture to the rest, down to the foot. */
+		.hero:where(.hero--layout-headline:not(.hero--bare, .hero--carded)) {
+			padding-block-end: 0;
+		}
+		.hero__card:where(.hero--layout-headline:not(.hero--bare, .hero--carded) .hero__card) {
+			grid-row: 3;
+			grid-column: 1 / span round(max(1, var(--hero-columns) / 3), 1);
+			align-self: end;
+			padding-block-end: var(--so-space-xl);
+		}
+		.hero__figure:where(.hero--layout-headline:not(.hero--carded) .hero__figure) {
+			grid-column: span round(max(1, var(--hero-columns) * 8 / 12), 1) / -1;
+			width: calc(100% + var(--hero-edge));
+			min-height: max(clamp(30rem, 41cqw, 46rem), 100%);
+			margin-inline-start: 0;
+			margin-block-end: 0;
+			border-radius: 0;
+		}
+
+		/* Nothing crosses this picture, so it shows whoever is moving from head to foot. */
+		:where(.hero--layout-headline:not(.hero--carded)) :global(.hero__media) {
+			object-position: 50% 62%;
+		}
+
+		/* Curve: the picture leads from the page's edge, and its inner edge is one large arc; the facts step along it. */
+		.hero:where(.hero--layout-curve:not(.hero--bare)) {
+			padding-block-end: 0;
+		}
+		:where(.hero--layout-curve:not(.hero--bare)) .hero__container {
+			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
+			grid-template-rows: 1fr auto auto 1fr;
+		}
+		.hero__figure:where(.hero--layout-curve .hero__figure) {
+			grid-row: 1 / -1;
+			grid-column: 1 / var(--hero-line);
+			width: calc(100% + var(--hero-edge));
+			aspect-ratio: auto;
+			height: 100%;
+			min-height: clamp(37rem, 50cqw, 48rem);
+			margin-inline: calc(-1 * var(--hero-edge)) 0;
+			margin-block-end: 0;
+			border-radius: 0;
+			clip-path: ellipse(100% 80% at 0 34%);
+		}
+		.hero__figure:where(.hero--layout-curve .hero__figure:dir(rtl)) {
+			clip-path: ellipse(100% 80% at 100% 34%);
+		}
+		.hero__content:where(.hero--layout-curve:not(.hero--bare) .hero__content) {
+			grid-row: 2;
+			grid-column: var(--hero-line) / -1;
+			padding-block: var(--so-space-xl) var(--so-space-lg);
+			padding-inline-start: var(--so-space-xl);
+		}
+		.hero__card:where(.hero--layout-curve:not(.hero--bare, .hero--carded) .hero__card) {
+			grid-row: 3;
+			grid-column: var(--hero-line) / -1;
+			padding-block-end: var(--so-space-xl);
+			padding-inline-start: var(--so-space-xl);
+		}
+		.hero__heading:where(.hero--layout-curve:not(.hero--bare) .hero__heading) {
+			font-size: min(var(--so-text-display-size), 5cqw);
+		}
+		.hero__facts:where(.hero--layout-curve.hero--facts-plain:not(.hero--bare) .hero__facts) {
+			--hero-steps: var(--so-space-xl);
+		}
+		.hero__fact:where(.hero--layout-curve.hero--facts-plain:not(.hero--bare) .hero__fact:nth-child(2)) {
+			margin-inline-start: calc(-1 * var(--hero-steps));
+		}
+		.hero__fact:where(.hero--layout-curve.hero--facts-plain:not(.hero--bare) .hero__fact:nth-child(n + 3)) {
+			margin-inline-start: calc(-2.4 * var(--hero-steps));
+		}
+		:where(.hero--layout-curve) :global(.hero__media) {
+			object-position: 24% 40%;
+		}
+
+		/* Off centre: the picture stands a column in from the page's end and hangs from the header; the words stand low
+		   beside it, the actions under them and the caption under the picture. */
+		:where(.hero--layout-offset:not(.hero--bare)) .hero__container {
+			grid-template-rows: minmax(0, 1fr) auto auto;
+		}
+		.hero__content:where(.hero--layout-offset:not(.hero--bare) .hero__content) {
+			padding-block: var(--so-space-2xl) var(--so-space-lg);
+			padding-inline-end: var(--so-space-lg);
+		}
+		.hero__heading:where(.hero--layout-offset:not(.hero--bare) .hero__heading) {
+			font-size: min(var(--so-text-display-size), 4.4cqw);
+		}
+		.hero__figure:where(.hero--layout-offset .hero__figure) {
+			grid-row: 1 / 3;
+			grid-column: var(--hero-line) / calc(var(--hero-columns) + 1);
+			width: 100%;
+			height: 100%;
+			aspect-ratio: auto;
+			min-height: clamp(34rem, 46cqw, 44rem);
+			margin: 0;
+			border-radius: 0;
+		}
+		.hero__actions:where(.hero--layout-offset:not(.hero--bare) .hero__actions) {
+			grid-row: 2;
+			grid-column: 1 / var(--hero-line);
+			align-self: end;
+		}
+		.hero__facts:where(.hero--facts-caption:not(.hero--bare) .hero__facts) {
+			grid-row: 3;
+			grid-column: var(--hero-line) / -1;
+			padding-block-start: var(--so-space-md);
 		}
 	}
 

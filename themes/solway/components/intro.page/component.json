@@ -401,6 +401,19 @@
 					"label": "Words on the card, over a wide picture"
 				}
 			}
+		},
+		"facts": {
+			"label": "Practical facts",
+			"prop": "variant_facts",
+			"default": "card",
+			"options": {
+				"card": {
+					"label": "On the visit card"
+				},
+				"plain": {
+					"label": "In a line under the sentence"
+				}
+			}
 		}
 	},
 	"examples": [

@@ -36,6 +36,7 @@
 		showBreadcrumbs = false,
 		variant_tone = 'opening',
 		variant_layout = 'default',
+		variant_facts = 'card',
 		so_text,
 		so_editing,
 		so_oi,
@@ -57,9 +58,9 @@
 	// The next step needs both its words and somewhere to go: a label whose link is not set yet is not a next step.
 	const acts = $derived(has(actionLabel) && has(actionLink));
 	// The card gathers facts with somewhere to go: two or more facts, or one with the next step. A lone fact with no
-	// next step is a note under the sentence; a card around it would be a box for one line.
-	const carded = $derived(shownFacts.length > 1 || (shownFacts.length === 1 && acts));
-	const noted = $derived(shownFacts.length === 1 && !acts);
+	// next step is a note under the sentence; a card around it would be a box for one line. Set plainly, the facts are always notes.
+	const carded = $derived(variant_facts === 'card' && (shownFacts.length > 1 || (shownFacts.length === 1 && acts)));
+	const noted = $derived(shownFacts.length > 0 && !carded);
 	const hasTitle = $derived(has(eyebrow) || has(heading));
 	const hasCopy = $derived(has(lead) || noted || (!carded && acts));
 	const pictured = $derived(has(image));
@@ -434,7 +435,20 @@
 	.intro__fact:where(.intro__card .intro__fact + .intro__fact) {
 		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
-	/* A lone fact under the sentence is a note: no rows, no hairlines. */
+	/* A fact under the sentence is a note: no card, no hairlines, several of them in a line that wraps. */
+	.intro__facts:where(.intro__facts--note) {
+		flex-flow: row wrap;
+		gap: var(--so-space-sm) var(--so-space-lg);
+		margin-block: var(--so-space-sm) var(--so-space-2xs);
+	}
+	/* Under centred words they are centred too, and the next step with them. */
+	.intro__facts:where(.intro--layout-centered .intro__facts--note) {
+		justify-content: center;
+	}
+	.intro__copy:where(.intro--layout-centered .intro__copy) {
+		align-items: center;
+		justify-items: center;
+	}
 	:where(.intro__facts--note) .intro__fact {
 		padding-block: 0;
 	}
@@ -450,6 +464,13 @@
 	:where(.intro--tone-inverse .intro__facts--note, .intro--tone-opening .intro__facts--note) :global(.intro__fact-icon) {
 		color: inherit;
 	}
+	/* A full-width headline over a picture with no card: the ground and the picture end together. */
+	@media (min-width: 1024px) {
+		.intro:where(.intro--layout-headline.intro--pictured:not(.intro--carded)) {
+			--intro-hang: 0px;
+		}
+	}
+
 	/* The next step closes the card, a full-width row still 44px tall. */
 	:where(.intro__card) :global(.intro__action--card) {
 		width: 100%;
@@ -739,14 +760,15 @@
 		:where(.intro--layout-centered.intro--pictured) .intro__content {
 			grid-template-rows: auto auto auto;
 		}
+		/* A wide crop of people sitting keeps their faces whole. */
 		:where(.intro--layout-centered .intro__figure) :global(.intro__media) {
-			object-position: 50% 40%;
+			object-position: 50% 18%;
 		}
 		.intro__figure:where(.intro--layout-centered .intro__figure) {
 			grid-row: 2 / -1;
 			grid-column: 1 / -1;
 			width: calc(100% + 2 * var(--intro-edge));
-			height: clamp(19rem, 29cqw, 32rem);
+			height: clamp(22rem, 35cqw, 38rem);
 			min-height: 0;
 			margin-inline: calc(-1 * var(--intro-edge));
 			border-radius: 0;
@@ -796,6 +818,11 @@
 			border-start-start-radius: var(--so-radius-lg);
 			border-end-start-radius: var(--so-radius-lg);
 			clip-path: polygon(var(--so-space-picture-slant, 0px) 0, 100% 0, 100% 100%, 0 100%);
+		}
+		.intro__figure:where(.intro--layout-headline:not(.intro--carded) .intro__figure) {
+			min-height: max(24rem, 100% - var(--so-space-lg));
+			margin-block-end: 0;
+			border-radius: 0;
 		}
 		/* A wide crop of people keeps the tops of their heads. */
 		:where(.intro--layout-headline .intro__figure) :global(.intro__media) {

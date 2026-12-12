@@ -49,8 +49,8 @@
 	const hasAlt = $derived(has(altLabel) && has(altLink));
 	const hasDetails = $derived(shownFacts.length > 0 || hasAlt);
 	const hasMain = $derived(hasCopy || hasActions);
-	// The visit card gathers the details and the action beside the words, or beneath them when they are centred; the start layout keeps them on the panel.
-	const carded = $derived(variant_layout !== 'start' && hasMain && hasDetails);
+	// The visit card gathers the details and the action beside the words; the other layouts keep them on the panel itself.
+	const carded = $derived(variant_layout === 'default' && hasMain && hasDetails);
 	// The alternative's icon says what it does: a call, a message, or just onwards.
 	const altIcon = $derived(String(altLink?.href ?? '').startsWith('tel:') ? 'phone' : String(altLink?.href ?? '').startsWith('mailto:') ? 'mail' : 'arrow-right');
 	/** An email address: a mailto: link, or one word with an @ in it. */

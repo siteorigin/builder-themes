@@ -75,7 +75,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	/* A picture runs to the card's edges at its top, on the theme's 3:2 for spaces and sessions. */
-	:where(.feature) > :global(.feature__image) {
+	:where(.feature) :global(.feature__image) {
 		align-self: stretch;
 		inline-size: calc(100% + 2 * var(--so-space-lg));
 		max-inline-size: none;

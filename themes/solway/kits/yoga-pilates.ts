@@ -219,9 +219,9 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
                 { icon: 'clock', label: '50 to 60 minute classes' },
                 { icon: 'users-round', label: 'Mats provided' }
               ],
-              image: sampleImage('studio-mat')
+              image: sampleImage('studio-figure')
             },
-            { variant: { frame: 'space', layout: 'panorama' } }
+            { variant: { frame: 'space', layout: 'offset', facts: 'caption' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }
           );
           const newHere = b.place(
             'content.media',
@@ -358,7 +358,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'About the classes',
           actionLink: collectionLink(CLASSES)
-        }, { variant: { layout: 'centered' } }),
+        }, { variant: { layout: 'centered', facts: 'plain' } }),
         connect(
           b,
           b.place('content.schedule', {
@@ -464,7 +464,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           actionLabel: 'Ask which option suits you',
           actionLink: pageLink('book'),
           image: sampleImage('studio-detail')
-        }, { variant: { layout: 'centered' } }),
+        }, { variant: { layout: 'centered', facts: 'plain' } }),
         connect(
           b,
           b.place('pricing.plans', {

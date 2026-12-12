@@ -87,15 +87,48 @@ export const CROSSING = 'margin-block-start: calc(-1 * var(--so-space-3xl))';
 /** The section an index layout is. */
 export const INDEX_SECTION = { base: { paddingBlockEnd: tok('space.section'), paddingInline: tok('container.gutter') } } as const;
 
+/** A repeat over this collection's other entries, in its own order, each as `children` (rows read `{ $item: field }`). */
+export function othersLoop(b: ContentBuilder, id: string, children: string[], name: string): string {
+  b.repeat(id, 'entries', children, { name });
+  (b.nodes[id] as unknown as { list: unknown }).list = { $query: { collectionId: '$current', excludeCurrent: true } };
+  return id;
+}
+
 /**
- * The next step under an index, worded for someone still choosing, to the page where the site takes enquiries: Contact,
- * Book or Location and booking, whichever it has (a link to a page the site lacks is left out, and so is the row when
- * none is there).
+ * A fact with no mark of its own: a quiet label over its value (or beside it, `beside`), shown only while the entry has it.
+ * What the pages that set their facts on the page itself use, where `factRow` is the visit card's.
  */
-export function chooseNext(b: ContentBuilder, justify: 'start' | 'center' = 'start'): string {
-  return b.el('next', 'div', { name: 'Next step', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, gap: tok('space.sm'), align: 'center', justify, paddingBlockStart: tok('space.2xl'), ...WIDTH } } }, [
-    b.link('next-contact', pageLink('contact'), 'Ask which is right for you', 'primary', { name: 'Next step: Contact' }),
-    b.link('next-book', pageLink('book'), 'Ask which is right for you', 'primary', { name: 'Next step: Book' }),
-    b.link('next-location', pageLink('location'), 'Ask which is right for you', 'primary', { name: 'Next step: Location and booking' })
+export function plainFact(b: ContentBuilder, id: string, label: string, field: string, opts: { rich?: boolean; gate?: string; beside?: boolean; strong?: boolean; dark?: boolean; rule?: boolean } = {}): string {
+  const value = { minWidth: '0', ...(opts.strong ? { textStyle: tok('text.h3') } : {}) };
+  return b.el(id, 'li', { name: label, when: entry(opts.gate ?? field), styles: { base: {
+    minWidth: '0',
+    ...(opts.beside ? { layout: 'row', align: 'baseline', gap: tok('space.md') } : { layout: 'stack', gap: tok('space.2xs') }),
+    ...(opts.rule ? { paddingBlock: tok('space.sm'), borderBlockEnd: tok('border.default') } : {})
+  } } }, [
+    b.text(`${id}-label`, 'span', label, { name: `${label} label`, styles: { base: { textStyle: tok('text.small'), color: opts.dark ? tok('color.accent') : tok('color.muted'), ...(opts.beside ? { width: '6rem', flexShrink: 0 } : {}) } } }),
+    opts.rich ? b.rich(`${id}-value`, entry(field), { name: label }) : b.text(`${id}-value`, 'span', entry(field), { name: label, styles: { base: value } })
+  ]);
+}
+
+/**
+ * The end of an index: a question for someone still choosing and the way to ask it, on the soft ground across the page,
+ * so a list of one or two still ends as a page. The button leads where the site takes enquiries: Contact, Book or
+ * Location and booking, whichever it has (a link to a page the site lacks is left out).
+ */
+export function chooseNext(b: ContentBuilder, words: { heading: string; text: string; label: string }, centred = false): string {
+  const button = (id: string, page: string, name: string) => b.link(id, pageLink(page), words.label, 'primary', { name: `Next step: ${name}` });
+  return b.el('next', 'section', { name: 'Still choosing', styles: { base: { background: tok('color.surface-alt'), paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter') }, phone: { paddingBlock: tok('space.2xl') } } }, [
+    b.el('next-row', 'div', { name: 'Question and next step', styles: {
+      base: { layout: 'stack', gap: tok('space.lg'), ...(centred ? { align: 'center', textAlign: 'center' } : { align: 'start' }), ...WIDTH },
+      ...(centred ? {} : { desktop: { layout: 'row', align: 'center', justify: 'between', gap: tok('space.2xl') } })
+    } }, [
+      b.el('next-words', 'div', { name: 'Question', styles: { base: { layout: 'stack', gap: tok('space.xs'), maxWidth: '38rem' } } }, [
+        b.text('next-heading', 'h2', words.heading, { name: 'Question', styles: { base: { textStyle: tok('text.h2') } } }),
+        b.text('next-text', 'p', words.text, { name: 'What to send', styles: { base: { color: tok('color.muted') } } })
+      ]),
+      b.el('next-links', 'div', { name: 'Next step', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, gap: tok('space.sm'), flexShrink: 0 } } }, [
+        button('next-contact', 'contact', 'Contact'), button('next-book', 'book', 'Book'), button('next-location', 'location', 'Location and booking')
+      ])
+    ])
   ]);
 }

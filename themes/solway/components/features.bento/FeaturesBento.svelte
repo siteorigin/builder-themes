@@ -62,7 +62,7 @@
 		{#if hasFeatured || has(items)}
 			<div class={['bento__grid', !hasFeatured && 'bento__grid--rows', so_o?.grid]}>
 				{#if hasFeatured}
-					<div class={['bento__featured', 'so-surface', so_o?.featured]}>
+					<div class={['bento__featured', !has(featured?.image) && 'bento__featured--plain', 'so-surface', so_o?.featured]}>
 						{#if has(featured?.image)}
 							<SoImage image={featured.image} eager={so_eager} sizes="auto, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
 						{/if}
@@ -217,6 +217,17 @@
 		gap: var(--so-space-xs);
 		padding: var(--so-space-lg);
 	}
+	/* With no picture the panel is as tall as its words, and they are larger: the one to read first. */
+	.bento__featured:where(.bento__featured--plain) {
+		align-self: start;
+		border-color: transparent;
+		background: var(--so-color-opening, var(--so-color-surface-alt));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	:where(.bento__featured--plain) .bento__featured-body {
+		gap: var(--so-space-sm);
+		padding: var(--so-space-xl);
+	}
 	.bento__featured-title {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -228,6 +239,15 @@
 	.bento__featured-text {
 		max-width: 32em;
 		color: var(--so-color-muted);
+	}
+	.bento__featured-title:where(.bento__featured--plain *) {
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+	}
+	.bento__featured-text:where(.bento__featured--plain *) {
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
 	}
 
 	/* The rows: ruled, with the name and a line, and a small picture at the end when there is one. */

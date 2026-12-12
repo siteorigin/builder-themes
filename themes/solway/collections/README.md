@@ -16,7 +16,7 @@ The entry layouts open with the theme's `intro.page` in one of its layouts, its 
 | Layout id | Target | Use it for |
 | --- | --- | --- |
 | `service-entry` | entry | an area of support, service, treatment, class or programme |
-| `service-entry-framed`, `service-entry-picture-first`, `service-entry-centered`, `service-entry-headline` | entry | the same page with another opening; its practical panel is the visit card, crossing that opening at either side or across the page |
+| `service-entry-framed`, `service-entry-picture-first`, `service-entry-centered`, `service-entry-headline` | entry | the same page with another opening and its own way to set the practical facts: a ruled record beside the words, the visit card crossing the opening, down the middle, or large on a dark band (`service-entry` sets them along one line). Each ends on the collection's other entries |
 | `service-archive` | archive | the index of those, rows on one long card |
 | `service-list` | archive | the same card, words first: large titles and who each suits, for services that share their length and fee |
 | `service-cards`, `service-centered`, `service-rows` | archive | the same index as cards two across, centred cards, or wide rows with a slanted picture |
@@ -64,7 +64,7 @@ Every service index shows `featuredImage`, `title` (the row's one link), `excerp
 | `field.role` | string | the line under the name: "Physiotherapist" |
 | `field.credentials` | string | "Qualifications": owner-supplied, absent by default |
 | `field.specialisms` | string | "Areas of focus" |
-| `field.days` | string | "Days" (archive card only): "Monday to Thursday" |
+| `field.days` | string | "Days": "Monday to Thursday" |
 | `field.languages` | string | "Languages" |
 | `field.location` | string | "Where they work" |
 | `field.bookingLink` / `field.bookingLabel` | link / string | the one next step. Absent: a link to the kit's Contact page |

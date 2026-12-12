@@ -68,7 +68,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               ],
               image: sampleImage('trainer-track')
             },
-            { variant: { frame: 'space', layout: 'headline' } }
+            { variant: { frame: 'space', layout: 'headline', facts: 'heavy' } }
           ),
           b.place(
             'team.grid',
@@ -339,7 +339,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             ],
             actionLabel: 'Request a consultation',
             actionLink: pageLink('contact')
-          }, { variant: { layout: 'headline' } }),
+          }, { variant: { layout: 'headline', facts: 'plain' } }),
           b.place(
             'features.alternating',
             {
@@ -527,7 +527,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               ],
               note: 'Sessions are paid for in advance. Please give 24 hours’ notice to move or cancel a session.'
             },
-            { variant: { tone: 'muted' } }
+            { variant: { tone: 'muted' }, anchor: 'fees' }
           ),
           b.place(
             'layout.split',
@@ -575,7 +575,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             altNote: 'Or ring me',
             altLabel: `Call ${PHONE}`,
             altLink: PHONE_LINK
-          }, { variant: { tone: 'brand' } })
+          }, { variant: { tone: 'brand', layout: 'start' } })
         ]
       ),
       kitPage(
@@ -654,7 +654,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             altNote: 'Or ring me',
             altLabel: `Call ${PHONE}`,
             altLink: PHONE_LINK
-          }, { variant: { tone: 'brand' } })
+          }, { variant: { tone: 'brand', layout: 'start' } })
         ]
       ),
       kitPage(
@@ -757,7 +757,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             altNote: 'Or ring me',
             altLabel: `Call ${PHONE}`,
             altLink: PHONE_LINK
-          }, { variant: { tone: 'brand' } })
+          }, { variant: { tone: 'brand', layout: 'start' } })
         ]
       ),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Answers to the questions people ask before they start training.' }, (b) => [
@@ -840,7 +840,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           altNote: 'Or ring me',
           altLabel: `Call ${PHONE}`,
           altLink: PHONE_LINK
-        }, { variant: { tone: 'brand' } })
+        }, { variant: { tone: 'brand', layout: 'start' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask about a consultation, or call or email {siteName}.' }, (b) => [
         b.place(
@@ -869,7 +869,9 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           { variant: { tone: 'opening', layout: 'large' } }
         ),
         b.place('contact.form', {
-          offlineMessage: 'This site’s enquiry form is not connected yet. Ring or email me with the details above.',
+          offlinePhone: PHONE,
+          offlineEmail: EMAIL,
+          offlineMessage: 'This form is not connected yet, so please ring or write.',
           eyebrow: 'Consultation',
           heading: 'Request a consultation',
           lead: 'A few details are enough. I will reply to suggest a time for a 20-minute call.',
@@ -944,7 +946,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               suits: 'People new to strength training, or coming back after a long break',
               fee: '£42 a session',
               feeNote: 'For a 45-minute session in the studio; £36 for one online. Sessions are paid for in advance.',
-              feeLink: pageLink('coaching'),
+              feeLink: { ...pageLink('coaching'), anchor: 'fees' },
               feeLinkLabel: 'See all fees',
               bookingLink: pageLink('contact'),
               bookingLabel: 'Request a consultation'
@@ -979,7 +981,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               suits: 'People who already train and want a structure to follow',
               fee: '£55 a session',
               feeNote: 'For a 60-minute session in the studio; £42 for a 45-minute one. Sessions are paid for in advance.',
-              feeLink: pageLink('coaching'),
+              feeLink: { ...pageLink('coaching'), anchor: 'fees' },
               feeLinkLabel: 'See all fees',
               bookingLink: pageLink('contact'),
               bookingLabel: 'Request a consultation'
@@ -1014,7 +1016,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               suits: 'People who prefer fresh air and simple equipment',
               fee: '£30 a person',
               feeNote: 'For a 60-minute session outdoors in a pair. Sessions are paid for in advance.',
-              feeLink: pageLink('coaching'),
+              feeLink: { ...pageLink('coaching'), anchor: 'fees' },
               feeLinkLabel: 'See all fees',
               bookingLink: pageLink('contact'),
               bookingLabel: 'Request a consultation'
@@ -1049,7 +1051,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               suits: 'Busy schedules, regular travel, or living out of the area',
               fee: '£95 a month',
               feeNote: 'Paid monthly in advance.',
-              feeLink: pageLink('coaching'),
+              feeLink: { ...pageLink('coaching'), anchor: 'fees' },
               feeLinkLabel: 'See all fees',
               bookingLink: pageLink('contact'),
               bookingLabel: 'Request a consultation'

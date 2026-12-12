@@ -126,12 +126,13 @@ const FEE = { newPatient: '£58', checkup: '£42', child: '£28', hygiene: '£62
 
 /** A treatment priced after an examination: written guidance, not a figure. */
 const ESTIMATE = { fee: 'Written estimate first', feeNote: 'You are given an estimate in writing before any treatment starts.' };
-const feesListed = (fee: string, feeNote: string) => ({ fee, feeNote, feeLink: pageLink('new-patients'), feeLinkLabel: 'See the fees list' });
+const feesListed = (fee: string, feeNote: string) => ({ fee, feeNote, feeLink: { ...pageLink('new-patients'), anchor: 'fees' }, feeLinkLabel: 'See the fees list' });
 
 const TREATMENT_LIST = [
   {
     id: ID.checkup,
     slug: 'check-ups',
+    image: 'dental-welcome',
     title: 'Check-ups and examinations',
     group: 'prevention',
     icon: 'calendar-check',
@@ -156,6 +157,7 @@ const TREATMENT_LIST = [
   {
     id: ID.hygiene,
     slug: 'hygiene',
+    image: 'dental-hygiene',
     title: 'Hygiene and gum care',
     group: 'prevention',
     icon: 'sparkles',
@@ -180,6 +182,7 @@ const TREATMENT_LIST = [
   {
     id: ID.children,
     slug: 'children',
+    image: 'dental-children',
     title: 'Children’s first visits and check-ups',
     group: 'prevention',
     icon: 'users',
@@ -204,6 +207,7 @@ const TREATMENT_LIST = [
   {
     id: ID.fillings,
     slug: 'fillings',
+    image: 'dental-surgery',
     title: 'Fillings',
     group: 'repairs',
     icon: 'clipboard-list',
@@ -228,6 +232,7 @@ const TREATMENT_LIST = [
   {
     id: ID.rootCanal,
     slug: 'root-canal',
+    image: 'dental-consult',
     title: 'Root canal treatment',
     group: 'repairs',
     icon: 'clipboard-check',
@@ -252,6 +257,7 @@ const TREATMENT_LIST = [
   {
     id: ID.crowns,
     slug: 'crowns-bridges-dentures',
+    image: 'dental-models',
     title: 'Crowns, bridges and dentures',
     group: 'replacing',
     icon: 'badge-check',
@@ -355,8 +361,7 @@ const TREATMENTS: KitCollection = {
       slug: t.slug,
       terms: { categories: [t.group] },
       excerpt: t.excerpt,
-      // No picture: the practice has no photograph that tells one treatment from another (the same room down every
-      // row would only push the words aside), so the index reads as a list and each page opens straight on the facts.
+      featuredImage: sampleRef(t.image),
       values: {
         suits: t.suits,
         duration: t.duration,
@@ -384,14 +389,14 @@ export const DENTAL_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is an independent dental practice in Linden Green offering check-ups, hygiene visits and dental care for adults and children.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Check-ups and dental care for adults and children at {siteName}, Linden Green.' }, (b) => [
-        // 1. The practice, who it is for, where, and the one action: a clean, picture-free opening, the visit card
-        //    hanging from the tinted panel. The rooms are shown further down, with the practice.
+        // 1. The practice, who it is for, where, and the one action: the dentist at full height,
+        //    the visit card across the picture's lower third.
         b.place(
           'hero.split',
           {
             eyebrow: 'Independent dental practice',
             heading: 'Dental care for adults and children in Linden Green',
-            lead: 'New patients start with a check-up at {siteName}, a small practice beside Parkside Gardens. Send a request and the team will get back to you to agree a time.',
+            lead: 'A small practice beside Parkside Gardens. New patients start with a check-up, at a time we agree with you.',
             primaryLabel: REQUEST,
             primaryLink: pageLink('location'),
             secondaryLabel: 'What a first visit involves',
@@ -403,7 +408,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
             ]),
             image: sampleImage('dental-welcome')
           },
-          { variant: { layout: 'upright' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }
+          { variant: { layout: 'upright', facts: 'rows' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }
         ),
         // 2. The people who will see you, straight after the opening.
         b.place('team.grid', {
@@ -571,7 +576,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
           actionLabel: REQUEST,
           actionLink: pageLink('location'),
           image: sampleImage('dental-consult')
-        }, { variant: { layout: 'split' } }),
+        }, { variant: { layout: 'split', facts: 'plain' } }),
         b.place('content.steps', {
           heading: 'How your first visit works',
           lead: 'Four steps, from your request to your plan.',
@@ -638,7 +643,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
             { category: 'Treatment', name: 'Crowns, bridges and dentures', description: 'Estimated after your examination.', duration: '', qualifier: '', price: 'Estimate given', tags: '', linkLabel: '', link: NO_LINK }
           ]),
           note: 'Fees are paid at the end of each visit, by card or cash.'
-        }),
+        }, { anchor: 'fees' }),
         // On the page's own ground, so the note reads as part of the fees above rather than a half-empty band of its own.
         section(
           b,
@@ -664,7 +669,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
           altNote: 'Or telephone',
           altLabel: `Call ${PHONE}`,
           altLink: PHONE_LINK
-        })
+        }, { variant: { layout: 'start' } })
       ]),
 
       kitPage({ key: 'location', title: 'Location and booking', route: '/location/', description: 'Where to find {siteName}, how to get here and how to request an appointment.' }, (b) => [
@@ -691,7 +696,9 @@ export const DENTAL_KIT: SiteKit = siteKit(
           { variant: { layout: 'panel' }, anchor: 'contact' }
         ),
         b.place('contact.form', {
-          offlineMessage: 'Online requests are not connected yet. Please telephone or email the practice, using the details above.',
+          offlinePhone: PHONE,
+          offlineEmail: EMAIL,
+          offlineMessage: 'Online requests are not connected yet, so please telephone or write.',
           heading: 'Request an appointment',
           lead: 'Tell us who the appointment is for and how to reach you. Nothing is booked until we have agreed a time with you.',
           fields: [

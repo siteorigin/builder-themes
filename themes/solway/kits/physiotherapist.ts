@@ -491,8 +491,8 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
             { icon: 'clock', label: '45-minute first visit' },
             { icon: 'accessibility', label: 'Step-free access' }
           ],
-          image: sampleImage('physio-conversation')
-        }, { variant: { frame: 'space', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
+          image: sampleImage('physio-movement')
+        }, { variant: { frame: 'space', layout: 'curve', facts: 'plain' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
         b.place('features.grid', {
           eyebrow: 'Services',
           heading: 'Find the kind of help you need',
@@ -567,7 +567,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           altNote: 'Or call reception',
           altLabel: `Call ${PHONE}`,
           altLink: PHONE_LINK
-        })
+        }, { variant: { layout: 'start' } })
         ];
       }),
       kitPage({ key: 'first-appointment', title: 'First appointment', route: '/first-appointment/', description: 'What happens at a first physiotherapy appointment at {siteName}, what to bring and what to wear.' }, (b) => {
@@ -592,7 +592,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           actionLabel: REQUEST,
           actionLink: REQUEST_LINK,
           image: sampleImage('physio-hero')
-        }, { variant: { layout: 'media-start' } }),
+        }, { variant: { layout: 'media-start', facts: 'plain' } }),
         b.place('content.steps', {
           heading: 'Four steps, from asking to a plan',
           lead: 'Nothing is done to you without being explained first, and you can stop at any time.',
@@ -626,7 +626,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           altNote: 'Or call reception',
           altLabel: `Call ${PHONE}`,
           altLink: PHONE_LINK
-        })
+        }, { variant: { layout: 'start' } })
         ];
       }),
       kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'Appointment fees at {siteName}, with cancellation, payment and insurance information.' }, (b) => [
@@ -641,7 +641,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'Cancellations, insurance and receipts',
           actionLink: { ...pageLink('fees'), anchor: 'good-to-know' }
-        }, { variant: { layout: 'media-start' } }),
+        }, { variant: { facts: 'plain' } }),
         b.place('pricing.menu', {
           heading: 'Appointment fees',
           lead: 'The fee is the same whichever physiotherapist you see.',
@@ -672,7 +672,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           altNote: 'Or call reception',
           altLabel: `Call ${PHONE}`,
           altLink: PHONE_LINK
-        })
+        }, { variant: { layout: 'start' } })
       ]),
       kitPage({ key: 'location', title: 'Location and booking', route: '/location/', description: 'Where {siteName} is, how to get here, opening hours, and how to request an appointment.' }, (b) => [
         b.place('intro.page', {
@@ -686,7 +686,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           actionLabel: 'Ask for an appointment',
           actionLink: REQUEST_LINK,
           image: sampleImage('physio-mill')
-        }, { variant: { layout: 'media-start' } }),
+        }, { variant: { layout: 'media-start', facts: 'plain' } }),
         b.place('contact.details', {
           eyebrow: 'Contact',
           heading: 'Phone, email and opening hours',
@@ -717,7 +717,9 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           image: sampleImage('physio-reception')
         }, { variant: { tone: 'muted', layout: 'media-end' } }),
         b.place('contact.form', {
-          offlineMessage: 'Online requests are not connected yet. Call reception or send an email, using the details above.',
+          offlinePhone: PHONE,
+          offlineEmail: EMAIL,
+          offlineMessage: 'Online requests are not connected yet, so please call reception or write.',
           eyebrow: REQUEST,
           heading: 'Ask for an appointment',
           lead: 'Tell us who you would like to see, or what you need help with, and how to reach you. We reply by the next working day to agree a time.',

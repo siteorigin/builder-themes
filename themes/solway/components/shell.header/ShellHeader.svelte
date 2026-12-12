@@ -431,6 +431,8 @@
 		resized.observe(row);
 		const brand = row.querySelector('.so-header__brand');
 		if (brand) resized.observe(brand);
+		// The links too: a face that arrives late can push one onto a second line without changing the row's width.
+		if (nav) resized.observe(nav);
 		const changed = new MutationObserver(later);
 		changed.observe(row, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['src', 'hidden'] });
 		doc.fonts?.addEventListener?.('loadingdone', later);
@@ -767,7 +769,7 @@
 		line-height: 1.15;
 		font-weight: var(--so-text-button-weight);
 		overflow-wrap: anywhere;
-		hyphens: auto;
+		hyphens: manual;
 	}
 	:where(.so-header__brand) :global(.so-header__logo) {
 		display: block;
@@ -1026,6 +1028,11 @@
 			line-height: 1.2;
 			-webkit-line-clamp: 3;
 			line-clamp: 3;
+		}
+		@media (max-width: 359.98px) {
+			.so-header__name:where(.so-header__name--long) {
+				font-size: calc(var(--so-text-small-size) * 0.86);
+			}
 		}
 		/* What the bar leaves the action's words: the width less 5rem kept for the brand, each control the bar holds
 		   and its gap, and the button's own padding and edge. Past it the words end in an ellipsis, so the bar keeps one
