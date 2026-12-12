@@ -76,7 +76,7 @@
 					<li class={['routes__item', has(item.link) && 'routes__item--linked', has(item.link) && has(item.linkLabel) && 'routes__item--labelled']}>
 						<SoLink card="div" link={item.link} class={['routes__route', so_o?.route, so_oi?.[item.id]?.route]}>
 							{#if pictures && item.image?.src}
-								<div class="routes__figure"><SoImage image={item.image} sizes="(min-width: 768px) 34vw, 40vw" fallbackAlt="" class={['routes__image', so_o?.routeImage, so_oi?.[item.id]?.routeImage]} /></div>
+								<div class="routes__figure"><SoImage image={item.image} sizes="(min-width: 768px) 34vw, 110vw" fallbackAlt="" class={['routes__image', so_o?.routeImage, so_oi?.[item.id]?.routeImage]} /></div>
 							{/if}
 							<div class="routes__text">
 								{#if has(item.audience)}<p data-so-text={so_text?.('items.audience', item.id)} class={['routes__audience', so_o?.routeAudience, so_oi?.[item.id]?.routeAudience]}>{item.audience}</p>{/if}

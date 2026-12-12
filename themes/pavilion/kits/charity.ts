@@ -386,7 +386,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: 'Community charity',
           heading: 'Grow food, share meals, fix things',
-          lead: 'Join your neighbours in the garden, the kitchen or the workshop at Millbrook Hall.',
+          lead: 'Join your neighbours in the garden, the kitchen or the workshop at Millbrook Community Hall.',
           primaryLabel: 'See the programmes',
           primaryLink: collectionLink('programmes'),
           secondaryLabel: 'This week’s times',

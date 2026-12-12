@@ -564,7 +564,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             excerpt: 'A lively room for toddlers, with messy play, the garden and a steady daily rhythm.',
             featuredImage: sampleRef('preschool-mud-kitchen'),
             body: [
-              'The Saplings room is for children who are on the move and keen to do things for themselves. There is water, sand and mud to play in, paint to explore and a garden to run around.',
+              'The Sapling room is for children who are on the move and keen to do things for themselves. There is water, sand and mud to play in, paint to explore and a garden to run around.',
               'The day has a steady rhythm, with time to play, eat, rest and listen to stories.'
             ].join('\n\n'),
             values: {
@@ -592,7 +592,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             excerpt: 'The pre-school room, where children get ready for school through play, talk and early mark-making.',
             featuredImage: sampleRef('preschool-art-table'),
             body: [
-              'The Oaks room is for the oldest children. They take part in longer projects, share stories, draw and write their names, and help with small jobs around the room.',
+              'The Oak room is for the oldest children. They take part in longer projects, share stories, draw and write their names, and help with small jobs around the room.',
               'Time outdoors continues every day, and there is a quiet time after lunch.'
             ].join('\n\n'),
             values: {
@@ -692,14 +692,14 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             publishedAt: demoDate(-46),
             draft: false,
             excerpt: 'Sleep for those who need it, and quiet books and games for those who do not.',
-            values: { position: 5, timeLabel: '12:30 to 2:30', dayPart: 'afternoon', place: 'Nap room' }
+            values: { position: 5, timeLabel: '12:30 to 14:30', dayPart: 'afternoon', place: 'Nap room' }
           },
           {
             title: 'Making, then home time',
             publishedAt: demoDate(-45),
             draft: false,
             excerpt: 'Painting, clay and building, a snack and a few words with you at collection.',
-            values: { position: 6, timeLabel: '2:30 to 4:00', dayPart: 'afternoon', place: 'Art table' }
+            values: { position: 6, timeLabel: '14:30 to 18:00', dayPart: 'afternoon', place: 'Art table' }
           }
         ]
       },

@@ -45,7 +45,8 @@ const entryLink = (id: string) => ({ type: 'entry', target: id });
 
 /** Fictional placeholders the owner replaces. */
 const ADDRESS = 'Cedar Hall, 12 Cedar Lane';
-const PHONE = '+1 555 0142';
+/** Held together with non-breaking spaces, so a line of text never ends inside the number. */
+const PHONE = '+1\u00a0555\u00a00142';
 const PHONE_LINK = '+15550142';
 const EMAIL = 'hello@cedarcommunity.example';
 const WELCOME_EMAIL = 'welcome@cedarcommunity.example';
@@ -352,7 +353,7 @@ const events: KitCollection = {
       publishedAt: demoDate(29),
       draft: false,
       terms: { categories: ['volunteering'] },
-      excerpt: 'A morning of tidying and planting in the community garden behind the hall. No experience needed.',
+      excerpt: 'A morning of tidying and planning in the community garden behind the hall. No experience needed.',
       featuredImage: sampleRef('community-faith-garden'),
       values: {
         starts: demoDateTime(29, '10:00'),
@@ -739,7 +740,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
               'Volunteers set up the hall, make tea, tend the garden and welcome newcomers at the door. Tell us what you enjoy and we will match it to a team.',
               'You can give an hour once or a few hours each month. No experience is needed.'
             ],
-            points: [{ text: 'Set up and tidy the hall' }, { text: 'Cook, serve or wash up' }, { text: 'Garden on the first Saturday of the month' }],
+            points: [{ text: 'Set up and tidy the hall' }, { text: 'Cook, serve or wash up' }, { text: 'Garden on a Saturday morning' }],
             image: sampleImage('community-faith-garden'),
             actionLabel: 'Tell us you would like to help',
             actionLink: pageLink('contact')
@@ -813,7 +814,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
             lead: 'Cedar Hall is a short walk from the bus stop on Cedar Lane.',
             items: [
               { label: 'Address', value: ADDRESS, link: NO_LINK },
-              { label: 'Arriving', value: 'Step-free entrance from the car park, with a ramp beside the steps.', link: NO_LINK },
+              { label: 'Arriving', value: 'Step-free entrance from the car park, with a ramp up to the doors.', link: NO_LINK },
               { label: 'Event registration', value: 'Where an event needs registering, its page says how. Most need nothing.', link: NO_LINK }
             ],
             actionLabel: 'See upcoming events',

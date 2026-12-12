@@ -276,7 +276,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
           heading: 'You are part of the plan',
           body: [
             'Parents and carers see the plan, and can ask for a review at any time. Adult learners set their own goals.',
-            'Lessons take place online, or at a venue agreed with you. Times, formats and fees are agreed in the introductory conversation, before anything is booked.'
+            'Lessons take place online, or at 12 Cedar Lane. Times, formats and fees are agreed in the introductory conversation, before anything is booked.'
           ]
         }),
         b.place(

@@ -460,12 +460,17 @@
 		min-height: 4rem;
 		margin: 0;
 		padding-inline: var(--so-space-xl);
+		/* Rounded where it meets the bar's corners: a pixel under its 2px edge, so no ground shows between them. */
 		border-radius: 0;
+		border-start-end-radius: calc(var(--so-radius-md) - 3px);
+		border-end-end-radius: calc(var(--so-radius-md) - 3px);
 	}
 	@media (max-width: 479.98px) {
 		.site-search__button {
 			flex: 1 1 100%;
 			min-height: 3.5rem;
+			border-start-end-radius: 0;
+			border-end-start-radius: calc(var(--so-radius-md) - 3px);
 		}
 	}
 </style>
