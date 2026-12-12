@@ -170,22 +170,34 @@ export const INTERIORS_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'sequence' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The designer behind Stillform Interiors.' }, (b) => [
-        b.place('hero.split', {
-          eyebrow: 'About the studio',
-          heading: 'One designer, one strong colour at a time',
-          lead: 'Stillform is one designer, a circle of makers and a table of samples.',
-          image: sampleImage('in-person', 'The designer in a bright room'),
-          captionTitle: 'In the studio',
+        // The designer arriving, behind this season's colour.
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('in-walking-board', 'A tall cobalt board walking along a wet brick street, only fingers and boots showing of the designer who carries it'),
+          frameTitle: '',
+          captionTitle: '',
           captionLink: NO_LINK,
-          caption: 'With the next set of samples',
-          detail: sampleImage('in-boards', 'Tall painted sample boards in cobalt, oxblood, apricot and bone leaning against a white wall'),
-          detailCaption: 'This season’s boards'
-        }, { variant: { layout: 'default' }, overrides: { detailMedia: { base: { objectPosition: '12% 50%' } } } }),
+          caption: ''
+        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlock: '0px' } }, frame: { base: { aspectRatio: '9/4' }, phone: { aspectRatio: '1/1' } }, media: { base: { objectPosition: '50% 70%' }, phone: { objectPosition: '49% 50%' } } } }),
+        b.place('intro.page', { eyebrow: '', heading: 'One designer, one strong colour at a time', lead: 'Stillform is one designer, a circle of makers and a table of samples.' }, { overrides: { content: { base: { borderBlockEnd: 'none', paddingBlockEnd: '0px' } } } }),
         b.place('content.text', {
           eyebrow: '',
           heading: 'Few things, chosen hard',
           body: ['Stillform works with a few trusted joiners, plasterers and upholsterers, and takes on a handful of projects each year.', 'Every room begins with one colour and the light it will be seen in. The rest is natural material and restraint, so the room is simple to live in and easy to remember.'].join('\n\n')
         }),
+        b.place('media.gallery', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          images: [
+            { id: 'p-1', image: sampleImage('in-person', 'The designer in a bright room'), caption: 'The other side of the board.', action: 'none' },
+            { id: 'p-2', image: sampleImage('in-boards', 'Tall painted sample boards in cobalt, oxblood, apricot and bone leaning against a white wall'), caption: 'Where the board was going: this season’s colours.', action: 'none' }
+          ]
+        }, { variant: { layout: 'sequence' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } }),
         b.place('media.gallery', {
           eyebrow: '',
           heading: 'Two rooms, close to',

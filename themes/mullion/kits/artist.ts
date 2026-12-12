@@ -128,21 +128,20 @@ export const ARTIST_KIT: SiteKit = siteKit(
           captionLink: NO_LINK,
           caption: 'The last layer, over the print'
         }, { variant: { width: 'full' } }),
-        b.place('content.steps', {
+        // The four steps as one print: the empty sheet, the sketch, half printed, done.
+        b.place('features.grid', {
           eyebrow: '',
           heading: '',
-          // No section heading: the page title above is its heading, so each row's title is the next level down.
+          // No section heading: the page title above is its heading, so each step's title is the next level down.
           headingLevel: 'h1',
           lead: '',
-          steps: [
-            { id: 'st-1', title: 'Tell me what you have in mind', description: 'A subject, a size, and where it will hang. A few lines is enough.' },
-            { id: 'st-2', title: 'A sketch and a quote', description: 'I reply with a thumbnail sketch, a price and a time. You decide whether to go on.' },
-            { id: 'st-3', title: 'Making', description: 'The piece is carved, printed and painted, with a photograph sent along the way.' },
-            { id: 'st-4', title: 'Delivery', description: 'Framed or unframed, packed flat and sent with a signed note about the piece.' }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }, { variant: { layout: 'default' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } }),
+          items: [
+            { id: 'st-1', icon: 'compass', image: sampleImage('ac-proof-1', 'A blank sheet of cream printmaking paper on a wooden bench'), title: 'Tell me what you have in mind', description: 'A subject, a size, and where it will hang. A few lines is enough.', linkLabel: '', link: NO_LINK },
+            { id: 'st-2', icon: 'pencil', image: sampleImage('ac-proof-2', 'The same sheet with a pencil sketch of a pear tree over a garden wall and an empty chair'), title: 'A sketch and a quote', description: 'I reply with a thumbnail sketch, a price and a time. You decide whether to go on.', linkLabel: '', link: NO_LINK },
+            { id: 'st-3', icon: 'palette', image: sampleImage('ac-proof-3', 'The same picture as a carved print in two colours, not yet finished'), title: 'Making', description: 'The piece is carved, printed and painted, with a photograph sent along the way.', linkLabel: '', link: NO_LINK },
+            { id: 'st-4', icon: 'package', image: sampleImage('ac-proof-4', 'The finished print of the pear tree and the chair, painted over in ochre, sage and night blue'), title: 'Delivery', description: 'Framed or unframed, packed flat and sent with a signed note about the piece.', linkLabel: '', link: NO_LINK }
+          ]
+        }, { variant: { layout: 'four-columns' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } }, grid: { phone: { columns: 2 } }, imageFrame: { base: { aspectRatio: '1/1' } } } }),
         // What a commission is and what the finished work is, said once, before the questions.
         b.place('content.text', {
           eyebrow: '',

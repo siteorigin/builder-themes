@@ -167,6 +167,8 @@
 		grid-template-columns: minmax(0, 1fr);
 		border-block-start: 1px solid var(--features-rule);
 		min-width: 0;
+		/* Nothing shows it in one column; an owner's two on a phone need it. */
+		column-gap: var(--so-grid-gutter);
 	}
 	.features__card {
 		display: flex;

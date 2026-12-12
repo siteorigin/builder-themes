@@ -105,27 +105,28 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           eyebrow: 'Practice',
           heading: 'Two people, a few houses at a time',
           lead: 'Two drawing boards, one worktable. The people you meet are the people who draw.',
-          image: sampleImage('ar-studio-2', 'A long timber table under a rooflight in a pale plywood room'),
-          captionTitle: 'Workshop Studio',
+          image: sampleImage('ar-through-model', 'Ines Calder and Tomas Wren looking in through the window openings of a card model, a small card table on its floor'),
+          captionTitle: '',
           captionLink: NO_LINK,
-          caption: 'Unbuilt study, 2026'
-        }, { variant: { width: 'full' } }),
+          caption: ''
+        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlockEnd: '0px' } }, frame: { phone: { aspectRatio: '5/4' } } } }),
+        // Who they are, each under the window they look in by.
+        b.place('team.grid', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          people: [
+            { id: 'p-1', portrait: { assetId: null, alt: '' }, name: 'Ines Calder', role: 'Architect, founder', bio: 'Leads design and the first conversation with every client.', link: NO_LINK },
+            { id: 'p-2', portrait: { assetId: null, alt: '' }, name: 'Tomas Wren', role: 'Architect', bio: 'Leads technical design and works with builders on site.', link: NO_LINK }
+          ]
+        }, { overrides: { root: { base: { paddingBlockStart: tok('space.md') } }, container: { base: { maxWidth: '59vw' }, phone: { maxWidth: 'none' } }, grid: { base: { columns: 2 } }, name: { base: { textStyle: tok('text.h3') } } } }),
         // The heading in the margin and the text beside it, so the opening statement sits on the grid rather than
         // leaving most of its band empty.
         b.place('content.text', {
           eyebrow: '',
           heading: 'How we work',
           body: ['Fieldline is a two-person practice. We take on a few projects at a time so each is designed, not processed.', 'We prefer materials that age well: brick, timber, lime and zinc. We prefer plans that make daily life easier before they make a good picture.', 'The projects on this site are concept studies. We use them to test ideas openly, and we label them as unbuilt wherever they appear.'].join('\n\n')
-        }),
-        b.place('team.grid', {
-          eyebrow: '',
-          heading: 'The studio',
-          lead: '',
-          people: [
-            { id: 'p-1', portrait: sampleImage('ar-person-1', 'A woman architect in her forties in a plain shirt, standing in a bright studio'), name: 'Ines Calder', role: 'Architect, founder', bio: 'Leads design and the first conversation with every client.', link: NO_LINK },
-            { id: 'p-2', portrait: sampleImage('ar-person-2', 'A man architect in his fifties at a drawing table'), name: 'Tomas Wren', role: 'Architect', bio: 'Leads technical design and works with builders on site.', link: NO_LINK }
-          ]
-        }, { variant: { tone: 'muted' } })
+        })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'What Fieldline Architecture can do for a house, an extension or a village hall.' }, (b) => [
         // One question the practice settled, drawn: the roof reaches as far as it must to keep the rain off the benches.
