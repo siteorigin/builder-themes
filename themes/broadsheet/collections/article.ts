@@ -202,7 +202,7 @@ export const REPORT_LAYOUT = collectionLayout(
   {
     id: 'report',
     name: 'Report',
-    description: 'The figure to remember, as large as the page allows, with what it means beside it and the title under them; then the findings beside a margin that says who wrote the report, who checked it and where its figures come from. Reads the collection’s Key figure, Checked by, Source and Tables fields, and leaves out those an entry has none of.',
+    description: 'The finding drawn across the page when the entry has a picture, then the figure to remember, as large as the page allows, with what it means beside it and the title under them; then the findings beside a margin that says who wrote the report, who checked it and where its figures come from. Reads the collection’s Key figure, Checked by, Source and Tables fields, and leaves out those an entry has none of.',
     tags: ['report', 'research', 'data', 'findings', 'policy'],
     target: 'entry',
     kind: 'editorial'
@@ -240,9 +240,14 @@ export const REPORT_LAYOUT = collectionLayout(
       b.rich('tags', { $entry: 'tags.links' }, { name: 'Tags', when: { $entry: 'tags.links' }, styles: { textStyle: tok('text.small') } }),
       b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true }, [neighbours(b)])
     ]);
+    // A picture is the finding drawn, so it leads: the width of the page and whole, because what it shows is measured
+    // across it. The figure comes straight after.
+    const drawn = b.el('drawing', 'div', { name: 'Picture of the finding', when: { $entry: 'featuredImage' } }, [
+      b.image('image', { $entry: 'featuredImage' }, { name: 'Featured image', styles: { width: 'fill', maxWidth: '120rem', height: 'auto', maxHeight: '80vh', objectFit: 'cover', marginInline: 'auto' } })
+    ]);
     return [b.el('article', 'article', { name: 'Report' }, [
+      drawn,
       opening,
-      plate(b),
       b.el('findings', 'div', { name: 'Findings', styles: { base: { ...PAGE, paddingBlockEnd: tok('space.section') } } }, [
         b.el('findings-columns', 'div', { name: 'Columns', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 3fr) minmax(0, 9fr)', columnGap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, tablet: { layout: 'stack', gap: tok('space.2xl') }, phone: { layout: 'stack', gap: tok('space.xl') } } }, [margin, main])
       ])

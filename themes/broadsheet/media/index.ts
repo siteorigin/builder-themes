@@ -3,7 +3,8 @@
  * faces, in the public domain (see NOTICE.md). The review kit's sample shop names them as `@media:<id>`, each on the
  * light table a shop shows a product on, and its Home opens on that cover's bridge drawn out and names the current issue's cover alone (REVIEW.md D60); the
  * three covers alone fill the gallery's first review case, which the showcase shows (D62). The Newsletter kit has five
- * sun prints of its own, on its Home, its About page and the letters they were made for. The build makes
+ * sun prints of its own, on its Home, its About page and the letters they were made for. The Institute kit has one
+ * drawing, the night bus over the report its figure is from. The build makes
  * each into `media/<id>.webp`. No other picture ships (BRIEF.md, Imagery).
  */
 import { fileURLToPath } from 'node:url';
@@ -33,5 +34,8 @@ export const BROADSHEET_MEDIA: PackMediaSource[] = [
   picture('print-leaves', 'Sun print: fallen leaves', 'A sun print of oak, maple and other fallen leaves with their veins showing, ivory on navy'),
   picture('print-garlic', 'Sun print: garlic', 'A sun print of a garlic plant with its roots and three loose cloves, ivory on navy'),
   picture('print-sea-holly', 'Sun print: sea holly', 'A sun print of a forked stem of sea holly, two spiny heads and jagged leaves, ivory on navy'),
-  picture('print-tools', 'Sun print: the pocket', 'A sun print of a worn trowel, string, a snapped plant label and a sprig of rosemary, ivory on navy')
+  picture('print-tools', 'Sun print: the pocket', 'A sun print of a worn trowel, string, a snapped plant label and a sprig of rosemary, ivory on navy'),
+  // The Institute's night bus: 69 percent of the glass is lit, the share of the N9's riders going to or from work. Its
+  // ground is Late edition's, so on that look it has no edge.
+  { ...picture('night-bus', 'The N9 night bus', 'A line drawing of the N9 night bus from the side, with 69 percent of its long window lit'), src: fileURLToPath(new URL('./night-bus.png', import.meta.url)) }
 ];

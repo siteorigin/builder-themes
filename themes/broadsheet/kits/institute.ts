@@ -10,7 +10,7 @@
 import type { SiteKit } from '@catalogue/content';
 import type { GraphNode, LinkValue } from '@shared/types';
 import { tok } from '@catalogue/dsl';
-import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
+import { collectionLink, kitPage, pageLink, sampleRef, siteKit } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
 import { signupSection } from '../layouts';
@@ -404,6 +404,8 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             publishedAt: '2026-10-28',
             draft: false,
             authors: [{ credit: 'Ruth Kimani' }],
+            // The finding drawn: 69 percent of the bus's window is lit.
+            featuredImage: sampleRef('night-bus'),
             excerpt: 'Most riders after midnight are going to or from work. A survey on four night routes, and what it says about where the next cuts should not fall.',
             values: { question: 'Who takes the bus after midnight?', figure: '69%', figureUnit: 'of riders', figureMeaning: 'On the N9 night bus are going to or from work', checkedBy: 'Sam Adeyemi', source: 'Our own rider survey on routes N1, N4, N7 and N9, October 2026. Each rider gave one main reason.', tables: pageLink('data') },
             body: [

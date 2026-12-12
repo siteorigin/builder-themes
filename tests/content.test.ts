@@ -283,7 +283,7 @@ describe("Broadsheet's content", () => {
     institute: { routes: ['/', '/people/', '/data/', '/contact/', '/search/'], collection: 'reports', route: '/reports/', entries: 4, menu: ['Reports', 'People', 'Contact'] }
   } as const;
 
-  it('starts new projects from the Review kit and new blogs on the article layout, with no motion, and sample pictures only for its shop, its current issue and the Newsletter’s sun prints', () => {
+  it('starts new projects from the Review kit and new blogs on the article layout, with no motion, and sample pictures only for its shop, its current issue, the Newsletter’s sun prints and the Institute’s night bus', () => {
     expect(BROADSHEET_PACK.defaults).toEqual({ siteKit: 'review', entryLayout: 'article', motion: { entrance: 'none', speed: 'standard' } });
     expect(pack(THEME).switchFamily).toBe('broadsheet');
     expect(BROADSHEET_PACK.siteKits!.map((k) => k.id)).toEqual(['review', 'newsletter', 'institute']);
@@ -302,14 +302,18 @@ describe("Broadsheet's content", () => {
     const prints = (value: unknown) => JSON.stringify(value).match(/@media:[\w-]+/g) ?? [];
     expect(newsletter.pages.map((p) => [p.key, prints(p)]).filter(([, used]) => used.length)).toEqual([['home', ['@media:print-fennel']], ['about', ['@media:print-sea-holly']]]);
     expect(newsletter.collections!.flatMap((c) => c.entries ?? []).map((e) => prints(e))).toEqual([['@media:print-tools'], ['@media:print-leaves'], [], ['@media:print-garlic'], []]);
+    // The Institute's one drawing leads the report it draws the finding of.
+    const institute = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'institute')!;
+    expect(prints(institute)).toEqual(['@media:night-bus']);
+    expect(institute.collections!.flatMap((c) => c.entries ?? []).filter((e) => prints(e).length).map((e) => e.title)).toEqual(['Who rides the night buses']);
     const { pages: _pages, collections: _collections, ...newsletterRest } = newsletter;
     // and the review cases that show a picture component filled in (the gallery's covers, REVIEW.md D62).
     const fixtures = readdirSync('themes/broadsheet/components').flatMap((id) => (existsSync(`themes/broadsheet/components/${id}/fixtures.json`) ? readFileSync(`themes/broadsheet/components/${id}/fixtures.json`, 'utf8').match(/@media:[\w-]+/g) ?? [] : []));
-    expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set([...shop, ...home, ...prints(newsletter), ...fixtures])].sort());
+    expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set([...shop, ...home, ...prints(newsletter), ...prints(institute), ...fixtures])].sort());
     // Every essay ends on the cover of the issue it ran in.
     const { shopSamples: _shop, pages, collections: essays, ...rest } = review;
     expect(essays!.flatMap((c) => c.entries ?? []).map((e) => prints(e))).toEqual(Array(6).fill(['@media:issue-14-cover']));
-    const elsewhere = JSON.stringify([rest, pages.filter((p) => !['home', 'letters', 'subscribe'].includes(p.key)), newsletterRest, BROADSHEET_PACK.siteKits!.filter((k) => k.id !== 'review' && k.id !== 'newsletter'), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
+    const elsewhere = JSON.stringify([rest, pages.filter((p) => !['home', 'letters', 'subscribe'].includes(p.key)), newsletterRest, BROADSHEET_PACK.siteKits!.filter((k) => !['review', 'newsletter', 'institute'].includes(k.id)), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
     expect(elsewhere).not.toContain('@media:');
     expect(startersFor(THEME)[0]).toMatchObject({ id: 'review', kit: true });
     expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['print-letter', 'entry'], ['report', 'entry'], ['index', 'archive'], ['prints', 'archive'], ['contents', 'archive'], ['findings', 'archive']]);
