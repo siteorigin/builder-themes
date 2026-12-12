@@ -12,7 +12,7 @@ const LICENSE = 'CC0-1.0';
 const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.jpg`, import.meta.url)), name, alt, license: LICENSE });
 
 export const BRAMWELL_MEDIA: PackMediaSource[] = [
-  photo("meeting-room", "Meeting room", "A calm meeting room with a long oak table, notebooks, a teapot and a window onto a city street"),
+  photo("meeting-room", "Meeting room", "A calm meeting room with a long oak table, notebooks, a teapot and a window onto city rooftops"),
   photo("production-table", "Production table", "Two planners in blue workwear reviewing trays of metal brackets laid out in stages along a factory table"),
   photo("silver-impeller", "Machined impeller", "A large milled aluminium impeller with curved blades around a bored hub, close up against plain graphite"),
   photo("rack-technician", "Rack technician", "A technician in a blue shirt fitting a patch cable into an orderly network rack"),
@@ -25,7 +25,7 @@ export const BRAMWELL_MEDIA: PackMediaSource[] = [
   photo("process-wall", "Process wall", "Three colleagues with their backs to us moving blank cards into order along a pinboard in a workshop"),
   photo("patch-cables", "Patch cables", "Rows of blue network cables sweeping in one curve into a patch panel, with a single yellow cable among them"),
   photo("workshop-table", "Workshop table", "Colleagues reviewing a printed process diagram on a pale oak table"),
-  photo("strategy-desk", "Strategy desk", "A tidy advisory desk with reports, a pen and a cup of tea"),
+  photo("strategy-desk", "Strategy desk", "A tidy advisory desk with reports, a pen and a cup of coffee"),
   photo("ledger-desk", "Ledger desk", "A bookkeeper's desk with a calculator, an open ledger and a lamp"),
   photo("working-hands", "Working hands", "Hands working on a laptop beside a notebook and a cup of coffee"),
   photo("law-library", "Law library", "A quiet library with oak shelving and a reading table lamp"),

@@ -655,7 +655,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
               contract: 'contract',
               summary: 'A product company needs a platform engineer on a contract to improve how its engineers build, test and release software.',
               status: 'open',
-              apply: { type: 'email', target: 'roles@example.com' }
+              apply: { type: 'email', target: EMAIL }
             },
             body: [
               '## The role',

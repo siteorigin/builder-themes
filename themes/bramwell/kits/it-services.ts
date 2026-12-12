@@ -129,7 +129,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           {
             eyebrow: '',
             heading: 'The people you will deal with',
-            lead: 'Three engineers with your setup on file, so you rarely explain anything twice.',
+            lead: 'Three people with your setup on file, so you rarely explain anything twice.',
             people: [
               { portrait: sampleImage('p-rahul-mehta', 'Rahul Mehta'), name: 'Rahul Mehta', role: 'Technical director', specialism: 'Planning, cloud and infrastructure projects', bio: 'Rahul designs the larger changes and writes the plans.', link: NO_LINK },
               { portrait: sampleImage('p-sofia-lindqvist', 'Sofia Lindqvist'), name: 'Sofia Lindqvist', role: 'Service delivery lead', specialism: 'Managed support', bio: 'Sofia runs the support team and the regular reviews.', link: NO_LINK },

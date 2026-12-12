@@ -349,7 +349,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               heading: 'A pump manifold, reworked for the machine rather than the drawing',
               body: [
                 'An instrument maker needed a fluid manifold block that was taking several set-ups to machine. We read the drawing with their designer, kept every sealing face as drawn, and changed only what did not seal.',
-                'We proposed the change as a new revision for their designer to approve, so the part could be set up once, repeated, and shipped with the same inspection record every batch.'
+                'We proposed the change as a new revision for their designer to approve, so the part could be made in fewer set-ups, repeated, and shipped with the same inspection record every batch.'
               ],
               points: [{ text: 'Machined, inspected and finished in one building' }, { text: 'A prototype batch first, then repeat orders' }, { text: 'One inspection record, the same every batch' }],
               image: sampleImage('precision-parts'),
