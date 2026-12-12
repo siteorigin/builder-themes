@@ -98,6 +98,9 @@
 		text-wrap: balance;
 	}
 	/* The name is the one link, and it reaches over the picture and the label. */
+	:where(.work__heading) :global(.work__name) {
+		color: inherit;
+	}
 	:where(.work) :global(.work__name)::after {
 		content: '';
 		position: absolute;

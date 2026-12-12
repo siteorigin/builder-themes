@@ -83,7 +83,10 @@ export const SHARED_BASE_CSS = `*, *::before, *::after { box-sizing: border-box;
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 /* A placement's styles for a code component are important; ":not(#so-motion)" (an id no element has) gives the
    reduced-motion rule an id's weight, so it still wins over them. */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+/* Under reduced motion every element has a near-instant transition, and an element that names no property to move would
+   move all of them, its type size included, so a page could be drawn with its type at the size it is leaving. Nothing
+   moves unless it says what; the rule has no weight, so whatever names a property still moves it. */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition-property: none; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 body {
   margin: 0;
   background: var(--so-color-background);
@@ -554,6 +557,22 @@ ${ALL_PANELS()}
   .so-choice-group > .so-btn--secondary[aria-pressed='true']::after {
     content: ''; position: absolute; inset-inline: 25%; inset-block-end: 4px; border-block-end: 2px solid ButtonText; pointer-events: none;
   }
+}
+
+/* A journal of things (collections/things.ts): the newest across the page, cut to a band; the rest in unequal pairs, the
+   wide one first and then second. One left over at the end keeps its own width. */
+.so-archive + section > ul { display: flex; flex-direction: column; row-gap: var(--so-space-2xl); }
+@media (min-width: 768px) {
+  .so-archive + section > ul { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--so-space-md) var(--so-grid-gutter); }
+  /* Each essay's picture and words share their neighbour's two rows, so the objects stand on one line and the titles start on one. */
+  .so-archive + section > ul > li { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+  .so-archive + section > ul > li { grid-column: span 5; }
+  .so-archive + section > ul > li .so-img { align-self: end; }
+  .so-archive + section > ul > li:not(:first-of-type) { margin-block-start: var(--so-space-2xl); }
+  .so-archive + section > ul > li:is(:nth-of-type(4n + 2), :nth-of-type(4n + 5)) { grid-column: span 7; }
+  .so-archive + section > ul > li:first-of-type { grid-column: 1 / -1; }
+  .so-archive + section > ul > li:first-of-type .so-img { aspect-ratio: 3 / 1; object-fit: cover; object-position: 50% 50%; }
+  .so-archive + section > ul > li:first-of-type h2 { font-size: var(--so-text-display-size); line-height: var(--so-text-display-line-height); letter-spacing: var(--so-text-display-tracking); }
 }
 
 /* An address the site does not have is the place on the wall where a picture hung: the wall has faded round it, so its

@@ -448,3 +448,42 @@ export const SCALE_INDEX_LAYOUT = collectionLayout(
     ];
   }
 );
+
+/** Rooms as bands of colour from edge to edge: each one's picture, then its main finish, its second and its accent. */
+export const PALETTE_INDEX_LAYOUT = collectionLayout(
+  {
+    id: 'palette-index',
+    name: 'Rooms, by their finishes',
+    description: 'Each room as a band across the window, its picture and then its main finish, its second and its accent side by side, with its name and place under it.',
+    tags: ['rooms', 'interiors', 'interior design', 'materials', 'colour', 'finishes', 'index', 'archive'],
+    target: 'archive',
+    kind: 'structured'
+  },
+  (b) => {
+    const room = b.place('media.room', {
+      image: { $item: 'featuredImage' },
+      mainFinish: { $item: 'field.mainFinish' },
+      secondFinish: { $item: 'field.secondFinish' },
+      accentFinish: { $item: 'field.accentFinish' },
+      heading: { $item: 'title' },
+      note: { $item: 'field.place' },
+      link: { $item: 'entryLink' }
+    }, { name: 'Room' });
+    const loop = b.repeat('entries', 'entries', [room], { name: 'Rooms on this page' });
+    (b.nodes[loop] as { list: unknown }).list = { $archive: true };
+    return [
+      b.el(
+        'section',
+        'section',
+        {
+          name: 'Rooms',
+          styles: {
+            base: { layout: 'stack', gap: tok('space.xl'), paddingBlockStart: '0px', paddingBlockEnd: tok('space.3xl'), customCss: 'margin-block-start: calc(var(--so-space-lg) * -1)' },
+            phone: { paddingBlockEnd: tok('space.2xl'), customCss: 'margin-block-start: 0px' }
+          }
+        },
+        [loop]
+      )
+    ];
+  }
+);

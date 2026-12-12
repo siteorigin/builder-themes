@@ -1,0 +1,243 @@
+{
+	"red-galley": {
+		"props": {
+			"heading": "Red Galley",
+			"image": {
+				"assetId": "@media:in-galley-1",
+				"alt": "A red kitchen"
+			},
+			"note": "Top-floor flat, one long wall",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"mainFinish": {
+				"assetId": "@media:in-finish-lacquer",
+				"alt": ""
+			},
+			"secondFinish": {
+				"assetId": "@media:in-finish-chalk",
+				"alt": ""
+			},
+			"accentFinish": {
+				"assetId": "@media:in-finish-cobalt",
+				"alt": ""
+			}
+		}
+	},
+	"upright-picture": {
+		"props": {
+			"heading": "Blue Landing",
+			"image": {
+				"assetId": "@media:in-landing-1",
+				"alt": "A blue landing"
+			},
+			"note": "Top-floor flat, one long wall",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"mainFinish": {
+				"assetId": "@media:in-finish-lacquer",
+				"alt": ""
+			},
+			"secondFinish": {
+				"assetId": "@media:in-finish-chalk",
+				"alt": ""
+			},
+			"accentFinish": {
+				"assetId": "@media:in-finish-cobalt",
+				"alt": ""
+			}
+		}
+	},
+	"no-finishes": {
+		"props": {
+			"heading": "Red Galley",
+			"image": {
+				"assetId": "@media:in-galley-1",
+				"alt": "A red kitchen"
+			},
+			"note": "Top-floor flat, one long wall",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"no-picture": {
+		"props": {
+			"heading": "Red Galley",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"note": "Top-floor flat, one long wall",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"mainFinish": {
+				"assetId": "@media:in-finish-lacquer",
+				"alt": ""
+			},
+			"secondFinish": {
+				"assetId": "@media:in-finish-chalk",
+				"alt": ""
+			},
+			"accentFinish": {
+				"assetId": "@media:in-finish-cobalt",
+				"alt": ""
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A one-wall kitchen seen from the sofa in a top-floor flat above the harbour office",
+			"image": {
+				"assetId": "@media:in-galley-1",
+				"alt": "A red kitchen"
+			},
+			"note": "Top-floor flat with one long wall, two windows and no hallway to speak of",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"mainFinish": {
+				"assetId": "@media:in-finish-lacquer",
+				"alt": ""
+			},
+			"secondFinish": {
+				"assetId": "@media:in-finish-chalk",
+				"alt": ""
+			},
+			"accentFinish": {
+				"assetId": "@media:in-finish-cobalt",
+				"alt": ""
+			}
+		}
+	},
+	"narrow-picture": {
+		"props": {
+			"heading": "Red Galley",
+			"image": {
+				"assetId": "@media:in-galley-1",
+				"alt": "A red kitchen"
+			},
+			"note": "Top-floor flat, one long wall",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"mainFinish": {
+				"assetId": "@media:in-finish-lacquer",
+				"alt": ""
+			},
+			"secondFinish": {
+				"assetId": "@media:in-finish-chalk",
+				"alt": ""
+			},
+			"accentFinish": {
+				"assetId": "@media:in-finish-cobalt",
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"band": {
+				"base": {
+					"var:pictureShare": 3
+				}
+			}
+		}
+	},
+	"wide-picture": {
+		"props": {
+			"heading": "Red Galley",
+			"image": {
+				"assetId": "@media:in-galley-1",
+				"alt": "A red kitchen"
+			},
+			"note": "Top-floor flat, one long wall",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"mainFinish": {
+				"assetId": "@media:in-finish-lacquer",
+				"alt": ""
+			},
+			"secondFinish": {
+				"assetId": "@media:in-finish-chalk",
+				"alt": ""
+			},
+			"accentFinish": {
+				"assetId": "@media:in-finish-cobalt",
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"band": {
+				"base": {
+					"var:pictureShare": 9
+				}
+			}
+		}
+	},
+	"two-finishes": {
+		"props": {
+			"heading": "Red Galley",
+			"image": {
+				"assetId": "@media:in-galley-1",
+				"alt": "A red kitchen"
+			},
+			"note": "Top-floor flat, one long wall",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"mainFinish": {
+				"assetId": "@media:in-finish-lacquer",
+				"alt": ""
+			},
+			"secondFinish": {
+				"assetId": "@media:in-finish-chalk",
+				"alt": ""
+			}
+		}
+	},
+	"even-finishes": {
+		"props": {
+			"heading": "Red Galley",
+			"image": {
+				"assetId": "@media:in-galley-1",
+				"alt": "A red kitchen"
+			},
+			"note": "Top-floor flat, one long wall",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"mainFinish": {
+				"assetId": "@media:in-finish-lacquer",
+				"alt": ""
+			},
+			"secondFinish": {
+				"assetId": "@media:in-finish-chalk",
+				"alt": ""
+			},
+			"accentFinish": {
+				"assetId": "@media:in-finish-cobalt",
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"band": {
+				"base": {
+					"var:mainShare": 4,
+					"var:secondShare": 4,
+					"var:accentShare": 4
+				}
+			}
+		}
+	}
+}

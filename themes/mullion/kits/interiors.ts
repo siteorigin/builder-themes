@@ -12,6 +12,16 @@ const DESCRIPTION = '{siteName} is an independent interior design studio making 
 
 const CONCEPT = statusValue('Concept interior');
 
+/** One picture of a finish, shown beside the room in the list of projects. */
+const finishField = (label: string) => ({ type: 'image' as const, label, default: { assetId: null, alt: '' } });
+
+/** A room's finishes for that list: the broadest, the next and the one that is noticed. */
+const band = (main: string, second: string, accent: string) => ({
+  mainFinish: sampleImage(`in-finish-${main}`),
+  secondFinish: sampleImage(`in-finish-${second}`),
+  accentFinish: sampleImage(`in-finish-${accent}`)
+});
+
 const NAV: NavLink[] = [['Projects', collectionLink('projects')], ['Services', pageLink('services')], ['Approach', pageLink('approach')], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
 const SHELL = shellFor({ nav: NAV, action: 'Arrange a consultation', actionLink: pageLink('contact'), tagline: 'Interior design for homes and workrooms. Projects shown are concept interiors.', prompt: 'A room that needs rethinking? Tell us about it.', email: 'hello@stillform.example' });
 
@@ -163,55 +173,40 @@ export const INTERIORS_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'staggered' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange a consultation with Stillform Interiors.' }, (b) => [
-        // What a consultation is, step by step beside the table it happens at, then the form.
-        b.place('layout.split', {}, {
-          name: 'The consultation',
-          slots: {
-            primary: [
-              b.place('content.steps', {
-                eyebrow: '',
-                heading: 'Arrange a consultation',
-                headingLevel: 'h1',
-                lead: 'It starts with one room and a table of samples.',
-                steps: [
-                  { id: 'c-1', title: 'Tell us about the room', description: 'How it is used now, and what does not work.' },
-                  { id: 'c-2', title: 'We reply within three working days', description: 'With a time to visit you at home.' },
-                  { id: 'c-3', title: 'We bring the samples', description: 'A morning at your table, and a written note on what to do first.' }
-                ],
-                actionLabel: 'Email the studio',
-                actionLink: { type: 'email', target: 'hello@stillform.example' }
-              }, { variant: { layout: 'split' } })
-            ],
-            secondary: [
-              b.place('media.gallery', {
-                eyebrow: '',
-                heading: '',
-                lead: '',
-                images: [{ id: 'g-1', image: sampleImage('in-table', 'Hands laying a cobalt sample beside an oxblood linen swatch on a pale stone table'), caption: 'A consultation, half an hour in.', action: 'none' }]
-              }, { variant: { layout: 'sequence' }, overrides: { image: { phone: { aspectRatio: '5/4' } } } })
-            ]
-          },
-          variant: { side: 'start', divider: 'none' },
-          overrides: { root: { base: { paddingBlockStart: tok('space.lg') } }, container: { base: { 'var:primaryShare': 7 } } }
-        }),
+        // Every room has one thing in it that is staying. The enquiry starts there.
+        b.place('hero.split', {
+          eyebrow: 'Arrange a consultation',
+          heading: 'What has to stay?',
+          lead: 'Start with one room, and the thing in it you would never part with.',
+          primaryLabel: '',
+          primaryLink: NO_LINK,
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          image: sampleImage('in-chair', 'A battered mustard armchair with a darned seat, alone against a cobalt blue wall'),
+          captionTitle: '',
+          captionLink: NO_LINK,
+          caption: ''
+        }, { variant: { layout: 'cover' }, overrides: { figure: { base: { objectPosition: '50% 100%' }, tablet: { objectPosition: '16% 100%' }, phone: { aspectRatio: '1/1', objectPosition: '24% 50%' } } } }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Tell us about the room',
-          lead: '',
+          lead: 'We reply within three working days with a time to visit, and bring the samples to your table.',
           directNote: 'Or write directly',
           directLabel: 'hello@stillform.example',
           directLink: { type: 'email', target: 'hello@stillform.example' },
           endpoint: '',
           accessKey: '',
           fields: [
+            { id: 'f-room', label: 'Which room, and in which town?', name: 'room', type: 'text', required: true, placeholder: '' },
+            { id: 'f-service', label: 'Which service interests you?', name: 'service', type: 'select', required: true, options: choices('Full interior design\nSingle-room design\nConsultation and sourcing\nNot sure yet'), placeholder: '' },
+            { id: 'f-stay', label: 'What has to stay?', name: 'stays', type: 'textarea', required: true, placeholder: '', hint: 'A chair, a floor, a colour, the piano.' },
+            { id: 'f-go', label: 'What can go?', name: 'goes', type: 'textarea', required: false, placeholder: '', hint: 'And a rough budget, if you have one.' },
             { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
             { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-            { id: 'f-service', label: 'Which service interests you?', name: 'service', type: 'choice', required: true, options: choices('Full interior design\nSingle-room design\nConsultation and sourcing\nNot sure yet'), placeholder: '' },
-            { id: 'f-message', label: 'Which rooms, and what would you like to change?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'The town or area it is in, and a rough budget if you have one, help us suggest the right way to work.' },
             { id: 'f-time', label: 'When would you like to begin?', name: 'timing', type: 'select', required: false, options: choices('Within three months\nIn three to twelve months\nMore than a year away\nJust exploring'), placeholder: '' }
           ],
           submitLabel: 'Send enquiry'
-        }, { variant: { tone: 'muted' } })
+        }, { variant: { layout: 'columns' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } }, heading: { base: { textStyle: tok('text.h2') } } } })
       ])
     ],
     collections: [
@@ -225,14 +220,14 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           route: '/projects/',
           pages: { detail: true, archive: true },
           taxonomies: { categories: { label: 'Room', terms: { living: { label: 'Living' }, kitchens: { label: 'Kitchens' }, working: { label: 'Working' } } } },
-          fields: { finishes: FINISHES, view: { type: 'string', label: 'Caption of the featured picture', default: '' }, ...projectFields('Status', ['Concept interior']) },
+          fields: { finishes: FINISHES, mainFinish: finishField('Main finish, for the list of projects'), secondFinish: finishField('Second finish'), accentFinish: finishField('Accent'), view: { type: 'string', label: 'Caption of the featured picture', default: '' }, ...projectFields('Status', ['Concept interior']) },
           cardFields: ['place', 'status'],
           archivePreset: { layout: 'grid', columns: 3, imageShape: '4/3', show: { categories: true } },
           browse: { search: false, filters: ['terms.categories'] },
           pageSize: 12
         },
         entryLayout: 'palette',
-        archiveLayout: 'room-index',
+        archiveLayout: 'palette-index',
         inMenu: true,
         entries: [
           {
@@ -247,6 +242,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               year: '2026',
               status: CONCEPT,
               finishes: finishes([['lacquer', 'Oxblood lacquer, the doors', 60], ['chalk', 'White plaster, the wall', 24], ['oak', 'Oak, the floor', 9], ['terrazzo', 'Terrazzo, the worktop', 5], ['cobalt', 'Cobalt, one lamp', 2]]),
+              ...band('lacquer', 'chalk', 'cobalt'),
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Kitchen'], ['Role', 'Stillform, interior design']]),
               view: 'The whole kitchen on one wall, in afternoon sun.',
               pictures: shots([
@@ -267,6 +263,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               year: '2026',
               status: CONCEPT,
               finishes: finishes([['cobalt', 'Cobalt limewash, the wall', 48], ['red', 'Oxblood paint, the stair and its rail', 20], ['oak', 'Oak, the treads and the floor', 17], ['chalk', 'White plaster, the side that gets the sun', 15]]),
+              ...band('cobalt', 'red', 'oak'),
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Hall and stair'], ['Role', 'Stillform, interior design']]),
               view: 'The landing in late morning, one chair at the turn of the stair.',
               pictures: shots([
@@ -287,6 +284,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               year: '2026',
               status: CONCEPT,
               finishes: finishes([['chalk', 'Limewash, the walls', 42], ['linen', 'Linen, the sofa and the curtains', 30], ['wool', 'Wool, the rug and the throws', 16], ['oak', 'Oak, the tables', 12]]),
+              ...band('chalk', 'linen', 'wool'),
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Living room'], ['Role', 'Stillform, interior design']]),
               view: 'The living room, looking to the garden doors.',
               pictures: shots([
@@ -307,6 +305,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               year: '2026',
               status: CONCEPT,
               finishes: finishes([['oak', 'Oak, the doors and the table', 58], ['chalk', 'Plaster, the walls', 26], ['stone', 'Honed limestone, the worktop', 14], ['brass', 'Brass, the pulls and the tap', 2]]),
+              ...band('oak', 'chalk', 'brass'),
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Kitchen'], ['Role', 'Stillform, interior design']]),
               view: 'The kitchen in morning light.',
               pictures: shots([
@@ -327,6 +326,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               year: '2026',
               status: CONCEPT,
               finishes: finishes([['oak', 'Oak, the shelves', 64], ['wool', 'Wool, the chair and the rug', 26], ['ceramic', 'Stoneware, the bowls', 10]]),
+              ...band('oak', 'wool', 'ceramic'),
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Role', 'Stillform, interior design']]),
               view: 'The room in the evening.',
               pictures: shots([
@@ -348,6 +348,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               year: '2026',
               status: CONCEPT,
               finishes: finishes([['chalk', 'Plaster, the walls', 55], ['oak', 'Oak, the desk and the floor', 37], ['linen', 'Linen, the curtain', 8]]),
+              ...band('chalk', 'oak', 'linen'),
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Role', 'Stillform, interior design']]),
               view: 'The desk along the wall, beside the window.',
               pictures: shots([
@@ -368,6 +369,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               year: '2026',
               status: CONCEPT,
               finishes: finishes([['chalk', 'Limewash, the walls', 45], ['linen', 'Linen, the bed and the curtains', 32], ['wool', 'Wool, the blanket', 13], ['oak', 'Oak, the bedside table', 10]]),
+              ...band('chalk', 'linen', 'wool'),
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Bedroom'], ['Role', 'Stillform, interior design']]),
               view: 'The bed against the limewashed wall.',
               pictures: shots([

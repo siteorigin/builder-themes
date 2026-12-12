@@ -410,12 +410,16 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           singularName: 'Article',
           kind: 'editorial',
           route: '/journal/',
+          fields: {
+            closing: { type: 'image', label: 'Closing picture', default: { assetId: null, alt: '' } },
+            closingCaption: { type: 'string', label: 'Closing caption', default: '' }
+          },
           taxonomies: { categories: { label: 'Categories', terms: { practice: { label: 'Practice' }, materials: { label: 'Materials' } } } },
           archivePreset: { layout: 'standard', imageShape: '3/2', show: { excerpt: true, date: true, categories: true } },
           pageSize: 10
         },
-        entryLayout: 'article',
-        archiveLayout: 'article-index',
+        entryLayout: 'thing-article',
+        archiveLayout: 'thing-index',
         inMenu: true,
         entries: [
           {
@@ -425,7 +429,8 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Ines Calder' }],
             excerpt: 'A plan is the last thing to settle, not the first.',
-            featuredImage: sampleRef('ar-model'),
+            featuredImage: sampleRef('ar-thing-pin'),
+            values: { closing: sampleImage('ar-plan'), closingCaption: 'The plan, drawn last.' },
             body: [
               'Most people expect an architect to start with a plan. We start with a model, a section and a walk around the site.',
               'A plan shows rooms. A model shows light, mass and the way a building meets the ground: where the morning sun reaches, how far the roof has to reach to keep the rain off a door, what you see from the kitchen sink. Those are the things a household lives with every day, and they are much harder to change once the rooms are drawn.',
@@ -441,7 +446,8 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Tomas Wren' }],
             excerpt: 'What lime plaster is good at, what it is not, and why we keep specifying it.',
-            featuredImage: sampleRef('ar-court-2'),
+            featuredImage: sampleRef('ar-thing-plaster'),
+            values: { closing: sampleImage('ar-court-2'), closingCaption: 'The one wall that catches the light, in the Courtyard Extension study.' },
             body: [
               'Lime plaster breathes, ages gracefully and takes light well. It also marks, needs a skilled plasterer and cannot be rushed.',
               'What it is good at: walls in old buildings that need to let moisture out, and walls that light falls across. A lime finish is never perfectly flat, so a low sun picks out a soft texture that gypsum plaster does not have. It also mends well; a chip can be filled and will blend in within a season.',
@@ -457,7 +463,8 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Ines Calder' }],
             excerpt: 'How the Orchard Pavilion study began with one table for forty under one roof.',
-            featuredImage: sampleRef('ar-orchard-1'),
+            featuredImage: sampleRef('ar-thing-joint'),
+            values: { closing: sampleImage('ar-orchard-1'), closingCaption: 'The table, and only as much roof as it needed.' },
             body: [
               'A table is the smallest building a community needs. The Orchard Pavilion study began as one: a table long enough for forty people at a harvest supper, and the question of what it would take to keep the rain off it.',
               'Starting from the table changes the order of the decisions. The size of the roof comes from the number of people and the room to pull a bench out, not from a floor area on a brief. The columns stand where they will not meet a knee. The open sides face the way people arrive, so nobody walks in behind someone eating.',
