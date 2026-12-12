@@ -117,7 +117,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
             { label: 'Paying', text: 'Card or cash at the hatch', link: { type: 'none', target: '' } }
           ]
         }, { layout: 'poster' }),
-        b.place('pricing.menu', { eyebrow: '', heading: '', lead: '', items: MENU, note: MENU_NOTE }),
+        b.place('pricing.menu', { eyebrow: '', heading: '', lead: '', showNav: false, items: MENU, note: MENU_NOTE }, { variant: { layout: 'board' } }),
         // A text link: the header's action already goes to the week, so the page keeps one filled action.
         b.place('cta.banner', { eyebrow: '', heading: 'Where to find us', lead: 'The week’s stops are on one page.', primaryLabel: '', secondaryLabel: 'See the week’s stops', secondaryLink: pageLink('find-us') }, muted)
       ]),

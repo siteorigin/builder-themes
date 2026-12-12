@@ -26,7 +26,7 @@ apart from the paper the rest of the page is printed on. Past Home, each page op
 Kits), never all of one site on one title band. A home page stacks a display heading against one large picture
 and closes on the **service strip**, a ruled band in the look's second colour (`color.service`) that carries two or
 three facts (hours, address, phone, or guests and distance) and the page's actions. Where the picture is a dish, its
-name runs to its price on a **dotted leader**, as it does in every menu below.
+name runs to its price on a **dotted leader**, as it does in the menus on the home pages below.
 
 ## Materials
 
@@ -114,7 +114,11 @@ owner has not supplied.
   printer's ornament. An entry without a picture opens nothing; a gallery with nothing in it draws nothing.
 - **pricing**: `pricing.menu` is the menu: anchored category chips, category headings with a rule, item name, badges and
   price on one reading line, description beneath, two columns on wide screens; plans become set menus and packages.
-  Its `spread` layout sets several set menus side by side on one sheet, parted by upright rules.
+  Its `spread` layout sets several set menus side by side on one sheet, parted by upright rules. Each kit's own menu
+  page has a layout only that kitchen would print: `folio` (two facing pages, the price large in the margin before its
+  dish) for the restaurant, `cabinet` (price cards on stands along shelves, two abreast on a phone) for the bakery,
+  `suite` (each menu a card on its own stock) for the caterer and `board` (an order board, the prices in one solid
+  column) for the truck.
   Its `excerpt` layout is the menu on a home page, a keylined sheet of paper: a few dishes from each menu as the menu prices them, the links into
   each full menu between dotted hairlines under the head, the dishes at the reading measure and an optional 4:3 plate
   beside them (after them on a phone); without a plate, one centred card-width column.
@@ -167,9 +171,9 @@ Past Home, every kit carries its own composition:
 
 | Kit | How its pages open |
 | --- | --- |
-| Juniper Table | Menus, a centred title page straight into the dishes; About, beside the room at night; Private dining, a wide picture with the title stepped into it; Visit, the week's hours on tomato; Reservations, party size, services and the private room beside the table |
-| Morning Crumb | Menu, a dark board from its first line; Our story, a title page over the oven, then the two days of a loaf; Visit, beside the counter; Orders, the boxed cake and bagged loaves across the window over the notice, collection and delivery in one line |
-| Gather Catering | Menus, beside the platters, then three menus side by side and three ways to serve them, in words; Gallery, one candlelit table across the window, then a garden lunch told in order; Process, the kitchen, then a running order; Quote, a plum title page, then the brief as a sheet with a tinted margin, the kind of event its title line |
+| Juniper Table | Menus, a centred title page over the dinner menu laid open, then lunch on a single leaf; About, beside the room at night; Private dining, a wide picture with the title stepped into it; Visit, the week's hours on tomato; Reservations, party size, services and the private room beside the table |
+| Morning Crumb | Menu, the counter's price cards on their shelves, the bakes first; Our story, a title page over the oven, then the two days of a loaf; Visit, beside the counter; Orders, the boxed cake and bagged loaves across the window over the notice, collection and delivery in one line |
+| Gather Catering | Menus, beside the platters, then three menu cards on three stocks and three ways to serve them, in words; Gallery, one candlelit table across the window, then a garden lunch told in order; Process, the kitchen, then a running order; Quote, a plum title page, then the brief as a sheet with a tinted margin, the kind of event its title line |
 | Rolling Ember | Menu and Contact, red posters with a mustard strip; Find us, the week as a mustard street poster; Event catering, the truck across the page over a red band; About, a near-black poster beside the grill |
 
 Every route is either a static kit page or a collection route, never both. No kit simulates a booking, order or

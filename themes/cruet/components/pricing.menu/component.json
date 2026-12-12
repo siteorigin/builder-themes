@@ -467,6 +467,18 @@
 				},
 				"spread": {
 					"label": "Set menus side by side"
+				},
+				"folio": {
+					"label": "Open menu, prices in the margin"
+				},
+				"cabinet": {
+					"label": "Price cards on shelves"
+				},
+				"suite": {
+					"label": "A card for each menu"
+				},
+				"board": {
+					"label": "Order board"
 				}
 			}
 		}

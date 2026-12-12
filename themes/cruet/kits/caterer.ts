@@ -218,7 +218,7 @@ export const CATERER_KIT: SiteKit = siteKit(
             ...RECEPTION.map((dish) => ({ ...dish, category: 'A standing reception' }))
           ],
           note: 'These are samples. Menus change with the season and with your guests, and we label every dish at the table.'
-        }, { variant: { layout: 'spread', tone: 'muted' } }),
+        }, { variant: { layout: 'suite', tone: 'muted' } }),
         // The formats as they look on the day, a picture to each; the price basis is said once, in the lead.
         b.place('features.grid', {
           eyebrow: '',

@@ -1,7 +1,7 @@
 /**
  * The Morning Crumb kit: a neighbourhood café and bakery. Home opens on a centred headline and the opening facts over
  * bread across the whole width, then the signature bakes, a short menu, the story, the visit, the latest
- * notes and the advance-order invitation. Past it: the menu is a dark board from the first line; the story is a title page
+ * notes and the advance-order invitation. Past it: the menu is the counter's own price cards, shelf by shelf, the bakes first; the story is a title page
  * over the oven; the visit stands beside the counter; orders open on a boxed cake and bagged loaves across the
  * window, with the notice, the collection and the delivery in a line under them. Seasonal notes are an editorial collection with two sample entries. Pages: Home `/`, Menu `/menu/`, Our story `/our-story/`,
  * Location and hours `/visit/`, Catering and orders `/orders/`, and the notes collection at `/notes/` (an index and
@@ -18,15 +18,15 @@ export const CAFE_WEEK = hours(['Monday', 'Closed'], ['Tuesday to Friday', '7 am
 const HOURS_NOTE = 'Times are local. The cabinet fills as we open; order a loaf ahead to be sure of one.';
 
 export const CAFE_MENU = [
-  { category: 'Coffee and tea', name: 'Flat white', price: '$4.50', description: 'Two shots of our house espresso with steamed milk.', tags: '' },
-  { category: 'Coffee and tea', name: 'Filter coffee', price: '$3.50', description: 'Brewed to order; ask what is in the pot.', tags: '' },
-  { category: 'Coffee and tea', name: 'Cardamom latte', price: '$5.50', description: 'Espresso, steamed milk and a pinch of ground cardamom.', tags: 'Seasonal' },
-  { category: 'Coffee and tea', name: 'Loose-leaf tea', price: '$4', description: 'By the pot, with a second water.', tags: '' },
   { category: 'Bakes', name: 'Butter croissant', price: '$4', description: 'Folded over two days. Baked from 6 am.', tags: '' },
   { category: 'Bakes', name: 'Cardamom bun', price: '$4.50', description: 'Glazed and warm from the oven on Saturdays and Sundays.', tags: 'Seasonal' },
   { category: 'Bakes', name: 'Almond croissant', price: '$5', description: 'Filled with almond cream and baked twice.', tags: '' },
   { category: 'Bakes', name: 'Fruit tart', price: '$6', description: 'Seasonal fruit on almond cream, in a crisp case.', tags: '' },
   { category: 'Bakes', name: 'Sourdough loaf', price: '$9', description: 'Our long-fermented house loaf. Order two days ahead for a whole one.', tags: '' },
+  { category: 'Coffee and tea', name: 'Flat white', price: '$4.50', description: 'Two shots of our house espresso with steamed milk.', tags: '' },
+  { category: 'Coffee and tea', name: 'Filter coffee', price: '$3.50', description: 'Brewed to order; ask what is in the pot.', tags: '' },
+  { category: 'Coffee and tea', name: 'Cardamom latte', price: '$5.50', description: 'Espresso, steamed milk and a pinch of ground cardamom.', tags: 'Seasonal' },
+  { category: 'Coffee and tea', name: 'Loose-leaf tea', price: '$4', description: 'By the pot, with a second water.', tags: '' },
   { category: 'Savoury', name: 'Cheese and chive scone', price: '$4.50', description: 'Best eaten warm.', tags: 'Vegetarian' },
   { category: 'Savoury', name: 'Toast with ricotta and honey', price: '$8', description: 'Thick slices of sourdough, whipped ricotta and local honey.', tags: 'Vegetarian' },
   { category: 'Savoury', name: 'Ham and gruyère toastie', price: '$10', description: 'On sourdough, with a small pickle.', tags: '' },
@@ -142,8 +142,8 @@ export const CAFE_KIT: SiteKit = siteKit(
         }, dark)
       ]),
       kitPage({ key: 'menu', title: 'Menu', route: '/menu/', description: 'The menu at {siteName}: coffee, bakes, savoury and cold drinks, with prices.' }, (b) => [
-        // No introduction: the counter board itself, its title over the first prices.
-        b.place('pricing.menu', { eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1', lead: 'Coffee from opening, the cabinet from the oven, and a little lunch until we close.', items: CAFE_MENU, note: 'Please tell us about any allergy before you order. Seasonal items change through the year; order ahead if you need a loaf on a set day.' }, { variant: { tone: 'inverse', layout: 'columns' }, overrides: { heading: { base: { textStyle: { token: 'text.display' } } } } }),
+        // No introduction: the cabinet itself, its title over the first shelf. A card with a badge is in butter yellow.
+        b.place('pricing.menu', { eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1', lead: 'Baked from six. Coffee from opening.', items: CAFE_MENU, note: 'Please tell us about any allergy before you order. Seasonal items change through the year; order ahead if you need a loaf on a set day.' }, { variant: { tone: 'inverse', layout: 'cabinet' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Order a loaf or a cake', lead: 'Two days of notice for loaves and boxes, a week for a celebration cake.', primaryLabel: 'Order ahead', primaryLink: pageLink('orders'), secondaryLabel: 'Read the seasonal notes', secondaryLink: collectionLink('notes') }, muted)
       ]),
       kitPage({ key: 'our-story', title: 'Our story', route: '/our-story/', description: 'How {siteName} bakes and why.' }, (b) => [
