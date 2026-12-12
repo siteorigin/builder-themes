@@ -310,17 +310,12 @@
 	.features__body:where(.features__card:not(.features__card--pictured) > *) {
 		grid-row: 1 / span 2;
 	}
-	/* An icon, when the panel shows one, on the same accent-washed tile as the practical facts. */
+	/* An icon, when the panel shows one, a plain line mark in the brand colour as the practical facts have. */
 	:where(.features__body) :global(.features__icon) {
-		box-sizing: content-box;
-		width: 1.25em;
-		height: 1.25em;
-		padding: 0.5em;
-		margin-block-end: var(--so-space-xs);
-		border-radius: var(--so-radius-sm);
-		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
-		color: var(--so-color-brand-strong);
+		width: 1.75em;
+		height: 1.75em;
+		margin-block-end: var(--so-space-sm);
+		color: var(--so-color-brand);
 	}
 	.features__title {
 		font-family: var(--so-text-h3-family);
@@ -390,18 +385,13 @@
 		min-width: 0;
 	}
 	.features__fact-label {
-		padding-block-start: max(0px, calc((1.85em - 1lh) / 2));
+		min-width: 0;
 	}
 	:where(.features__fact) :global(.features__fact-icon) {
 		flex: none;
-		box-sizing: content-box;
-		width: 1.05em;
-		height: 1.05em;
-		padding: 0.4em;
-		border-radius: var(--so-radius-sm);
-		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
-		color: var(--so-color-brand-strong);
+		width: 1.25em;
+		height: 1lh;
+		color: var(--so-color-brand);
 	}
 	/* The way in: who you would see (a small square portrait, the theme's 1:1 for a small team entry, beside "Usually
 	   with" and a name) at the start, the link at the end, both a fingertip tall; they wrap onto two lines when the
@@ -778,6 +768,26 @@
 		/* Stacked, so a column of rows lines its lengths and formats up. */
 		:where(.features--layout-list) .features__facts {
 			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	/* From desktop a row reads across: the name, what it is and who it suits, the details and the way in. */
+	@media (min-width: 1024px) {
+		:where(.features--layout-list) .features__body:where(:has(> .features__title):has(> :is(.features__text, .features__suits))) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-auto-flow: dense;
+			align-content: start;
+			column-gap: var(--so-space-xl);
+		}
+		:where(.features--layout-list) .features__title {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+		}
+		:where(.features--layout-list) :is(.features__text, .features__suits) {
+			grid-column: 2;
+		}
+		:where(.features--layout-list .features__body) :global(.features__icon) {
+			grid-column: 1;
 		}
 	}
 	@media (max-width: 767.98px) {

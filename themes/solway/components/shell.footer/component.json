@@ -380,7 +380,7 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "inverse",
 			"options": {
 				"default": {
 					"label": "Soft"

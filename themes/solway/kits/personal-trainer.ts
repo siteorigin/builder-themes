@@ -38,7 +38,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
     description:
       'For a solo personal trainer or strength coach: leads with the coach and how sessions work, with in-person, outdoor and online coaching fees, programmes with a page each, an honest client-stories page and a consultation enquiry form.',
     siteTypes: ['business'],
-    variation: 'warm-studio',
+    variation: 'charcoal-room',
     tags: ['personal trainer', 'fitness coach', 'strength training', 'online coaching', 'outdoor training', 'programmes', 'gym', 'fitness'],
     siteDescription:
       '{siteName} is a personal training and coaching practice in Calder Bridge: one-to-one strength coaching in a private studio, outdoors or online, with programmes written around your week.',
@@ -56,7 +56,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             {
               eyebrow: 'Personal training and coaching',
               heading: 'Personal training for adults who want to feel stronger and keep it up',
-              lead: 'One-to-one coaching in a private studio, outdoors or online, built around your week and your starting point. No fixed targets, and no pressure to keep pace with anyone else.',
+              lead: 'One-to-one coaching built around your week and your starting point, with no pressure to keep pace with anyone else.',
               primaryLabel: 'Request a consultation',
               primaryLink: pageLink('contact'),
               secondaryLabel: 'How coaching works',
@@ -66,9 +66,9 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                 { icon: 'clock', label: '45 or 60 minute sessions' },
                 { icon: 'layers', label: 'Studio, outdoors or online' }
               ],
-              image: sampleImage('trainer-strength')
+              image: sampleImage('trainer-coaching')
             },
-            { variant: { frame: 'space', layout: 'default' } }
+            { variant: { frame: 'space', layout: 'headline' } }
           ),
           b.place(
             'team.grid',
@@ -241,7 +241,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                 }
               ]
             },
-            { variant: { layout: 'list' } }
+            { variant: { layout: 'sticky-split' } }
           ),
           b.place(
             'content.media',
@@ -1088,6 +1088,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
   {
     header: (b) => [
       b.place('shell.header', {
+        surface: 'opening',
         siteName: '{siteName}',
         links: [
           { label: 'Coaching', link: pageLink('coaching'), sub: false },

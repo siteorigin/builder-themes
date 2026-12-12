@@ -207,26 +207,21 @@
 		padding-block: var(--so-space-md);
 		border-block-end: 1px solid var(--sx-rule);
 	}
-	/* The icon on the theme's accent-washed tile, as in the practical facts panel: the same mark wherever practical
-	   facts are listed. */
+	/* A line icon in the brand colour, the same mark wherever practical facts are listed. */
 	.contact__icon {
 		grid-row: span 2;
 		display: grid;
 		place-items: center;
-		width: 2.25rem;
-		height: 2.25rem;
-		border-radius: var(--so-radius-sm);
-		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
-		color: var(--so-color-brand-strong);
+		width: 1.5rem;
+		height: 1.5rem;
+		color: var(--so-color-brand);
 	}
 	/* The mark a little over the text's size, sized on its own box rather than the tile's type. */
 	:where(.contact__icon) :global(.contact__glyph) {
-		inline-size: 1.375em;
-		block-size: 1.375em;
+		inline-size: 1.5rem;
+		block-size: 1.5rem;
 	}
 	:where(.contact--tone-inverse) .contact__icon {
-		background: color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent);
 		color: var(--so-color-accent);
 	}
 	.contact__label {

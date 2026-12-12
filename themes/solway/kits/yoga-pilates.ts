@@ -192,7 +192,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
       'For a small yoga and Pilates studio: leads with a beginner’s way in, then classes with their levels in plain words, a weekly timetable, instructor profiles, passes and membership pricing and a class enquiry form (no online booking).',
     siteTypes: ['business'],
     tags: ['yoga', 'pilates', 'yoga studio', 'pilates studio', 'reformer', 'classes', 'timetable', 'beginners', 'memberships', 'instructors'],
-    variation: 'warm-studio',
+    variation: 'first-light',
     siteDescription:
       '{siteName} is a small yoga and Pilates studio at Linton Yard, with beginner classes, mat and reformer sessions and teachers who explain as they go.',
     pages: [
@@ -221,7 +221,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
               ],
               image: sampleImage('studio-hero')
             },
-            { variant: { frame: 'space', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 6 } }, figure: { desktop: { aspectRatio: '4/3' } } } }
+            { variant: { frame: 'space', layout: 'panorama' } }
           );
           const newHere = b.place(
             'content.media',
@@ -806,6 +806,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
   {
     header: (b) => [
       b.place('shell.header', {
+        surface: 'opening',
         siteName: '{siteName}',
         links: [
           { label: 'Classes', link: collectionLink(CLASSES), sub: false },

@@ -48,7 +48,7 @@ export const FAQ_ITEMS: Array<{ question: string; answer: string[] }> = [
     question: 'How many sessions will I need?',
     answer: [
       'There is no set number. Some people come for a few weeks to think through a particular situation; others stay for a year or more. We talk about how it is going every so often, and you can stop whenever you like.',
-      'Most people meet weekly or fortnightly, at the same time each time, so that the hour becomes something they can rely on.'
+      'Most people meet weekly or fortnightly, at the same time each time, so that the session becomes something they can rely on.'
     ]
   },
   {
@@ -112,6 +112,8 @@ export interface Area {
   title: string;
   slug: string;
   excerpt: string;
+  /** The words of the link to the area's page, naming it. */
+  linkLabel: string;
   picture: string;
   icon: string;
   suits: string;
@@ -122,6 +124,7 @@ export interface Area {
 export const AREAS: Area[] = [
   {
     title: 'Anxiety and worry',
+    linkLabel: 'About anxiety and worry',
     slug: 'anxiety-and-worry',
     icon: 'wind',
     excerpt: 'Time to say the worry out loud, to notice when it arrives and to find ways of living with it that feel more manageable.',
@@ -137,6 +140,7 @@ export const AREAS: Area[] = [
   },
   {
     title: 'Low mood and feeling flat',
+    linkLabel: 'About low mood',
     slug: 'low-mood',
     icon: 'cloud',
     excerpt: 'A steady place to talk when everything feels heavy, or when the things you used to enjoy have lost their colour.',
@@ -152,6 +156,7 @@ export const AREAS: Area[] = [
   },
   {
     title: 'Stress, pressure and burnout',
+    linkLabel: 'About stress and burnout',
     slug: 'stress-and-burnout',
     icon: 'hourglass',
     excerpt: 'Space to step out of the rush, look at what is being asked of you and decide what has to change.',
@@ -167,6 +172,7 @@ export const AREAS: Area[] = [
   },
   {
     title: 'Life changes and loss',
+    linkLabel: 'About change and loss',
     slug: 'life-changes-and-loss',
     icon: 'compass',
     excerpt: 'Support through endings and new beginnings, from a move or a separation to the death of someone close.',

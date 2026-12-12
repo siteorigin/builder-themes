@@ -231,11 +231,9 @@
 		place-items: center;
 		width: var(--steps-marker);
 		height: var(--steps-marker);
-		/* The same accent wash as the hero's fact tiles: the steps and the practical strip read as one family. */
-		color: var(--so-color-brand-strong);
-		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
-		border: 1px solid color-mix(in srgb, var(--so-color-brand) 30%, transparent);
+		/* The opening ground again: the numbers and the page's first colour read as one family. */
+		color: var(--so-color-on-opening, var(--so-color-brand-strong));
+		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
 		border-radius: calc(var(--so-radius-lg) * 4);
 		font-size: var(--so-text-lead-size);
 	}

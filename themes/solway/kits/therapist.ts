@@ -50,40 +50,20 @@ export const THERAPIST_KIT: SiteKit = siteKit(
         // 1. A person and a place, and the practical answers, on the first screen.
         b.place('hero.split', {
           eyebrow: 'Counselling in Redland, Bristol',
-          heading: 'One-to-one counselling for adults, with time to think things through',
-          lead: `I’m ${PRACTITIONER}, a counsellor working in Redland and by video. You can start with a short introductory call, with no commitment to anything more.`,
+          heading: 'Counselling for adults, with time to think things through',
+          lead: `I’m ${PRACTITIONER}. We talk one to one, at your pace, and you can start with a short introductory call, which is free.`,
           primaryLabel: 'Request an introductory call',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'How I work',
           secondaryLink: pageLink('approach'),
           facts: [
-            { icon: 'map-pin', label: 'Redland, Bristol' },
-            { icon: 'clock', label: `${SESSION_LENGTH} per session` },
-            { icon: 'layers', label: 'In person or online' }
+            { icon: 'map-pin', label: 'Redland or online' },
+            { icon: 'clock', label: `${SESSION_LENGTH} a session` },
+            { icon: 'banknote', label: `${FEE_ONLINE} to ${FEE_IN_PERSON}` }
           ],
           image: sampleImage('therapist-practitioner')
         }),
-        // 2. What people bring: the service guide, each area a panel with its own page.
-        b.place(
-          'features.grid',
-          {
-            eyebrow: 'Areas of support',
-            heading: 'What people come to counselling for',
-            lead: 'These are some of the things people bring. You do not have to fit one of them, or know exactly what it is you are dealing with.',
-            items: AREAS.map((a) => ({
-              icon: a.icon,
-              title: a.title,
-              description: a.excerpt,
-              suits: a.suits,
-              duration: '',
-              format: '',
-              linkLabel: 'Read about this area',
-              link: { type: 'entry', target: areaEntryId(a) }
-            }))
-          },
-          { variant: { layout: 'sticky-split' } }
-        ),
-        // 3. The practitioner and the way of working, in her own words, beside the room.
+        // 2. The practitioner and the way of working, in her own words, beside the room.
         b.place(
           'content.media',
           {
@@ -103,8 +83,27 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             actionLink: pageLink('about'),
             linkLabel: 'How I work',
             link: pageLink('approach')
+          }
+        ),
+        // 3. What people bring, as a short list: each area in a sentence, with who it suits on its own page.
+        b.place(
+          'features.grid',
+          {
+            eyebrow: 'Areas of support',
+            heading: 'What people come to counselling for',
+            lead: 'These are some of the things people bring. You do not have to fit one of them, or know exactly what it is you are dealing with.',
+            items: AREAS.map((a) => ({
+              icon: a.icon,
+              title: a.title,
+              description: a.excerpt,
+              suits: '',
+              duration: '',
+              format: '',
+              linkLabel: a.linkLabel,
+              link: { type: 'entry', target: areaEntryId(a) }
+            }))
           },
-          { variant: { tone: 'muted' } }
+          { variant: { layout: 'list', tone: 'muted' } }
         ),
         // 4. The first session, step by step.
         b.place(
@@ -116,28 +115,28 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             steps: [
               {
                 icon: 'phone',
-                when: 'After you get in touch',
+                when: '',
                 title: 'A short introductory call',
                 description: `You send an enquiry and I reply to arrange a ${CALL_LENGTH} call. It is a chance to say what you are looking for, ask me anything and see whether it feels right.`,
                 note: 'There is no charge and no obligation to book.'
               },
               {
                 icon: 'calendar',
-                when: 'Before we meet',
+                when: '',
                 title: 'Choose how and when we meet',
                 description: 'We agree whether you would rather come to the room or meet by video, and find a regular time that works for you.',
-                note: 'Online sessions need a private space and a steady connection. In person, arrive a few minutes early.'
+                note: ''
               },
               {
                 icon: 'message-circle',
-                when: 'In the first session',
+                when: '',
                 title: 'The first session',
                 description: `We spend ${SESSION_LENGTH} talking about what brought you here, at whatever level of detail you choose. I explain how confidentiality and notes work and answer any questions.`,
                 note: 'There is nothing to prepare, and you choose how much to say.'
               },
               {
                 icon: 'door-open',
-                when: 'At the end of it',
+                when: '',
                 title: 'Decide what comes next',
                 description: 'At the end we talk about whether and how to carry on. You can book another session, take some time to think, or leave it there.',
                 note: ''
@@ -149,33 +148,6 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'split' } }
         ),
-        // Practical facts straight after the steps: where, how long, how much, how to reach me. Standard spacing, so the
-        // panel joins the steps' band above (the same ground) and keeps a full section's room before the tinted band below.
-        b.place(
-          'layout.section',
-          {},
-          {
-            variant: {},
-            slots: {
-              content: [
-                b.place(
-                  'block.facts',
-                  {
-                    heading: 'The practical details',
-                    items: [
-                      { icon: 'map-pin', label: 'Where', value: `${ADDRESS_ONE_LINE}. A short walk from Redland station; step-free from the street.`, link: NONE },
-                      { icon: 'clock', label: 'Sessions', value: `${SESSION_LENGTH}, usually weekly or fortnightly at a regular time.`, link: NONE },
-                      { icon: 'banknote', label: 'Fees', value: `${FEE_IN_PERSON} in person, ${FEE_ONLINE} online. The introductory call is free.`, link: pageLink('fees') },
-                      { icon: 'phone', label: 'Call', value: PHONE_TEXT, link: PHONE_LINK },
-                      { icon: 'mail', label: 'Email', value: EMAIL_TEXT, link: EMAIL_LINK }
-                    ]
-                  },
-                  { variant: { layout: 'grid', tone: 'muted' } }
-                )
-              ]
-            }
-          }
-        ),
         // 5. Two ways to meet, each keeping its own practical details.
         b.place('features.alternating', {
           eyebrow: 'Where we meet',
@@ -185,7 +157,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             {
               eyebrow: 'In person',
               title: 'A quiet room in Redland',
-              text: 'A calm, daylit room on the ground floor, with two comfortable chairs, a window onto a small garden and no clock in your eyeline. There is a waiting area, and you will not meet other clients.',
+              text: 'A calm, daylit room on the ground floor, with two comfortable chairs and a window onto a small garden. It is a short walk from Redland station and step-free from the street, and you will not meet other clients.',
               suits: 'People who find it easier to talk face to face',
               duration: `${SESSION_LENGTH}, ${FEE_IN_PERSON}`,
               format: 'In the room, Redland',
@@ -216,10 +188,10 @@ export const THERAPIST_KIT: SiteKit = siteKit(
         }),
         // 7. The one action, with the call and email beside it.
         b.place('cta.banner', {
-          eyebrow: 'Introductory call',
-          heading: 'Arrange a short introductory call',
-          lead: `A ${CALL_LENGTH} call to say what you are looking for and ask anything you like. There is no obligation to book a session afterwards.`,
-          primaryLabel: 'Request an introductory call',
+          eyebrow: 'Getting started',
+          heading: 'Shall we talk?',
+          lead: 'Tell me a little about what brings you here, or ask me anything you would like to know first.',
+          primaryLabel: 'Request a call',
           primaryLink: pageLink('contact'),
           facts: [
             { icon: 'clock', label: `A call takes ${CALL_TIME}` },
@@ -245,11 +217,11 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             eyebrow: 'In the room',
             heading: 'Conversation first',
             body: [
-              'Counselling is, above all, a conversation with someone whose only job in that hour is to listen to you. I will not tell you what to do. I will ask questions, reflect back what I hear and sometimes say what I notice, and you can tell me when I have got it wrong.',
+              'Counselling is, above all, a conversation with someone whose only job in that session is to listen to you. I will not tell you what to do. I will ask questions, reflect back what I hear and sometimes say what I notice, and you can tell me when I have got it wrong.',
               'My way of working is integrative: mainly talking and listening, with ideas borrowed from other approaches when they help. If you would like something practical, such as a way of slowing down a racing mind, we can try it. If you would rather simply talk, that is fine too.'
             ],
             points: [
-              { text: 'Unhurried: the hour is yours, and I do not watch the clock' },
+              { text: 'Unhurried: the session is yours, and I do not watch the clock' },
               { text: 'Collaborative: we decide together what to focus on' },
               { text: 'Honest: I will say if I think something is outside what I can help with' }
             ],
@@ -264,7 +236,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             heading: 'What working together looks like',
             body: [
               '### The first few sessions',
-              'We begin by getting to know each other. I will ask what has brought you here and what you hope might be different, and you can say as much or as little as you like. Nobody needs to tell their whole story in the first hour. By the end of the third or fourth session we will both have a sense of whether this is useful, and we can say so if it is not.',
+              'We begin by getting to know each other. I will ask what has brought you here and what you hope might be different, and you can say as much or as little as you like. Nobody needs to tell their whole story in the first session. By the end of the third or fourth session we will both have a sense of whether this is useful, and we can say so if it is not.',
               '### How often, and for how long',
               `Most people meet weekly or fortnightly for ${SESSION_LENGTH}, at the same time each time. Some come for a few weeks to think through one situation; others stay much longer. We agree how it is going every so often, and you can end at any point, with or without a reason.`,
               '### Between sessions',
@@ -391,7 +363,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
               },
               {
                 category: 'Sessions',
-                name: 'Individual session, in person',
+                name: 'In person',
                 description: 'One to one, in the room in Redland.',
                 duration: SESSION_LENGTH,
                 qualifier: '',
@@ -403,13 +375,13 @@ export const THERAPIST_KIT: SiteKit = siteKit(
               },
               {
                 category: 'Sessions',
-                name: 'Individual session, online',
+                name: 'Online',
                 description: 'One to one, by secure video call.',
                 duration: SESSION_LENGTH,
                 qualifier: '',
                 unit: 'per session',
                 price: FEE_ONLINE,
-                tags: 'Online',
+                tags: '',
                 linkLabel: '',
                 link: NONE
               }
@@ -501,7 +473,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           offlinePhone: PHONE_TEXT,
           offlineEmail: EMAIL_TEXT,
           offlineMessage: 'Online enquiries are not switched on yet, so this form cannot send. Please call or email me instead.',
-          heading: 'Send an enquiry',
+          heading: 'Get in touch',
           lead: 'I read every message myself and reply within two working days, by email unless you ask me to call.',
           fields: [
             { label: 'Name', name: 'name', type: 'text', required: true },
@@ -531,7 +503,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
         b.place(
           'contact.details',
           {
-            heading: 'Or contact me directly',
+            heading: 'Call, email or visit',
             lead: 'A call or email is just as welcome. If I do not pick up, leave a message and I will ring you back.',
             items: [
               { icon: 'phone', label: 'Phone', value: PHONE_TEXT, link: PHONE_LINK },

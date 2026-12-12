@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Appointment panel",
-	"description": "The closing step of a page as one calm panel: a heading, a lead, one primary action and a quiet link, with the practical details and a call or email alternative beside them. Soft, tinted, brand and dark tones; the soft panel is the only surface that rests on a shadow.",
+	"description": "The closing step of a page as the appointment invitation: a heading and lead on a panel in the opening ground, and the visit card crossing its foot with the practical details, one primary action, and a call or email alternative. Tinted, white, brand and dark panels; two layouts keep everything on the panel instead.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -452,10 +452,13 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "opening",
 			"options": {
+				"opening": {
+					"label": "Opening ground"
+				},
 				"default": {
-					"label": "Soft panel (white, lifted)"
+					"label": "White panel"
 				},
 				"muted": {
 					"label": "Tinted panel"
@@ -474,7 +477,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Words, then details beside them"
+					"label": "Words, with the visit card across the foot"
 				},
 				"start": {
 					"label": "Words, then details beneath"

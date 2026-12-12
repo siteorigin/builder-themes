@@ -112,20 +112,20 @@
 		padding: var(--so-space-lg);
 		background: var(--so-color-surface);
 		border: 1px solid var(--so-color-border);
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-lg);
 	}
 	.facts:where(.facts--tone-muted) {
 		padding: var(--so-space-lg);
 		background: var(--so-color-surface-alt);
 		border: 1px solid transparent;
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-lg);
 	}
 	.facts:where(.facts--tone-inverse) {
 		padding: var(--so-space-lg);
 		color: var(--so-color-on-inverse);
 		background: var(--so-color-inverse);
 		border: 1px solid transparent;
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-lg);
 	}
 	.facts__heading {
 		font-family: var(--so-text-h3-family);
@@ -157,27 +157,22 @@
 	.facts__row:where(:last-child) {
 		padding-block-end: 0;
 	}
-	/* The icon on the theme's accent-washed tile, as in the hero's practical strip: the same mark wherever practical
-	   facts are listed. */
+	/* A line icon in the brand colour, the same mark wherever practical facts are listed. */
 	.facts__icon {
 		display: flex;
 		flex: none;
 		align-items: center;
 		justify-content: center;
-		width: 2.25rem;
-		height: 2.25rem;
-		border-radius: var(--so-radius-sm);
-		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
-		color: var(--so-color-brand-strong);
+		width: 1.5rem;
+		height: 1.5rem;
+		color: var(--so-color-brand);
 	}
 	/* The mark a little over the text's size, sized on its own box rather than the tile's type. */
 	:where(.facts__icon) :global(.facts__glyph) {
-		inline-size: 1.375em;
-		block-size: 1.375em;
+		inline-size: 1.5rem;
+		block-size: 1.5rem;
 	}
 	:where(.facts--tone-inverse) .facts__icon {
-		background: color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent);
 		color: var(--so-color-accent);
 	}
 	.facts__text {

@@ -193,6 +193,10 @@
 					"label": "Page background"
 				},
 				{
+					"value": "opening",
+					"label": "Opening ground"
+				},
+				{
 					"value": "surface",
 					"label": "Cards and panels"
 				},

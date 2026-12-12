@@ -469,7 +469,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
     description:
       'For an independent physiotherapy clinic: leads with appointment facts and a service guide, with a page for each service and physiotherapist, a first-appointment guide, a fees page and a location and appointment-request page.',
     siteTypes: ['business'],
-    variation: 'clear-clinic',
+    variation: 'morning-light',
     tags: ['physiotherapy', 'physio', 'physiotherapist', 'rehabilitation', 'injury', 'back pain', 'clinic', 'practitioners', 'fees'],
     siteDescription:
       '{siteName} is an independent physiotherapy practice in Brookfield: assessment, treatment and exercise guidance for adults, in the clinic or online.',
@@ -491,8 +491,8 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
             { icon: 'clock', label: '45-minute first appointment' },
             { icon: 'accessibility', label: 'Step-free, ground floor' }
           ],
-          image: sampleImage('physio-hero')
-        }, { variant: { frame: 'space', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 6 } }, figure: { desktop: { aspectRatio: '4/3' } } } }),
+          image: sampleImage('physio-conversation')
+        }, { variant: { frame: 'space', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
         b.place('features.grid', {
           eyebrow: 'Services',
           heading: 'Find the kind of help you need',
@@ -566,7 +566,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           altNote: 'Prefer to talk?',
           altLabel: `Call ${PHONE}`,
           altLink: PHONE_LINK
-        }, { variant: { tone: 'brand' } })
+        })
         ];
       }),
       kitPage({ key: 'first-appointment', title: 'First appointment', route: '/first-appointment/', description: 'What happens at a first physiotherapy appointment at {siteName}, what to bring and what to wear.' }, (b) => {
@@ -726,6 +726,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
   {
     header: (b) => [
       b.place('shell.header', {
+        surface: 'opening',
         siteName: '{siteName}',
         links: [
           { label: 'Services', link: collectionLink('services'), sub: false },

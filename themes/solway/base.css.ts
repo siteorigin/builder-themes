@@ -14,7 +14,7 @@ const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '
  * A Call to action, whose tone paints its panel rather than its band, sets these on its own panel.
  * The ground's colour itself is the fill of a runtime table's pinned row headings (--so-table-pin-fill), which must
  * hide the values scrolling under them: a soft, dark or brand ground's own colour, and the page's elsewhere.
- * All four lists match with no specificity, in this order: light, soft, dark, brand.
+ * All five lists match with no specificity, in this order: light, soft, opening, dark, brand.
  */
 const SURFACES = `:where(
   [class*='--tone-'], .so-surface,
@@ -39,6 +39,14 @@ const SURFACES = `:where(
   --so-table-pin-fill: var(--so-color-brand);
   --so-surface-ink-secondary: currentColor;
   --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+}
+:where(${ends('--tone-opening')}) {
+  --so-surface-ink: var(--so-color-on-opening);
+  --so-surface-ink-text: var(--so-color-opening);
+  --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-opening) 88%, var(--so-color-opening));
+  --so-table-pin-fill: var(--so-color-opening);
+  --so-surface-ink-secondary: currentColor;
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 }`;
 
 

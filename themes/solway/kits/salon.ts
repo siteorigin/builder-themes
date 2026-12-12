@@ -59,14 +59,14 @@ export const SALON_KIT: SiteKit = siteKit(
             secondaryLabel: 'See services and prices',
             secondaryLink: pageLink('services'),
             facts: [
-              { id: 'fact-1', icon: 'map-pin', label: 'Fenwick Yard, Quay Street' },
-              { id: 'fact-2', icon: 'calendar', label: 'Open Tuesday to Saturday' },
-              { id: 'fact-3', icon: 'clock', label: 'A cut and finish takes about an hour' }
+              { id: 'fact-1', icon: 'map-pin', label: 'Fenwick Yard' },
+              { id: 'fact-2', icon: 'calendar', label: 'Tuesday to Saturday' },
+              { id: 'fact-3', icon: 'clock', label: 'An hour for a cut' }
             ],
             image: sampleImage('salon-hero')
           },
-          // Six of twelve columns for the words, so the photograph of the room and the conversation gets the wider half.
-          { variant: { frame: 'space' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }
+          // The photograph of the room and the conversation runs across the page, and the card carries the words.
+          { variant: { frame: 'space', layout: 'plate' } }
         ),
         b.place(
           'features.grid',

@@ -400,10 +400,12 @@ export const DENTAL_KIT: SiteKit = siteKit(
               { icon: 'map-pin', label: '2 Parkside Terrace' },
               { icon: 'clock', label: 'About 40 minutes for a first visit' },
               { icon: 'accessibility', label: 'Step-free entrance' }
-            ])
-          }
+            ]),
+            image: sampleImage('dental-welcome')
+          },
+          { variant: { layout: 'upright' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }
         ),
-        // 2. The people who will see you, straight after the opening: the practice opens without a picture, so the faces come next.
+        // 2. The people who will see you, straight after the opening.
         b.place('team.grid', {
           eyebrow: 'The team',
           heading: 'The people you will see',

@@ -662,6 +662,18 @@
 	.so-header:where(.so-header--surface-subtle) {
 		background: var(--so-color-surface-alt);
 	}
+	.so-header:where(.so-header--surface-opening) {
+		--header-ground: var(--so-color-opening, var(--so-color-surface-alt));
+		--header-ink: var(--so-color-on-opening, var(--so-color-text));
+		--header-quiet: var(--so-color-on-opening-muted, var(--so-color-muted));
+		--header-line: color-mix(in srgb, var(--header-ink) 18%, transparent);
+		--so-surface-ink: var(--header-ink);
+		--so-surface-ink-text: var(--header-ground);
+		--so-surface-ink-hover: color-mix(in srgb, var(--header-ink) 88%, var(--header-ground));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		background: var(--header-ground);
+	}
 	.so-header:where(.so-header--surface-inverse) {
 		--header-ink: var(--so-color-on-inverse);
 		--header-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
@@ -695,6 +707,10 @@
 	}
 	:where(.so-header--surface-subtle) .so-header__notice {
 		background: color-mix(in srgb, var(--so-color-brand) 12%, var(--so-color-surface-alt));
+	}
+	:where(.so-header--surface-opening) .so-header__notice {
+		background: color-mix(in srgb, var(--header-ink) 10%, var(--header-ground));
+		color: var(--header-ink);
 	}
 	:where(.so-header--surface-inverse) .so-header__notice {
 		background: color-mix(in srgb, var(--so-color-on-inverse) 10%, var(--so-color-inverse));
@@ -744,8 +760,8 @@
 	}
 	.so-header__name {
 		font-family: var(--so-font-display);
-		font-size: calc(var(--so-text-body-size) * 1.15);
-		line-height: 1.2;
+		font-size: calc(var(--so-text-body-size) * 1.4);
+		line-height: 1.15;
 		font-weight: var(--so-text-button-weight);
 		overflow-wrap: anywhere;
 		hyphens: auto;

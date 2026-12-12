@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A quiet opening for an inner page, in a soft rounded panel: a modest title with one orienting sentence directly under it, and, when the page has practical facts of its own, a small visit card beside the title holding those facts and the page's next step, hanging from the foot of the panel. One fact on its own is a note under the sentence; with no facts the next step is a text link there. Breadcrumbs are available but off by default.",
+	"description": "A quiet opening for an inner page, on the coloured ground the home page opens on: the title with one orienting sentence directly under it, and, when the page has practical facts of its own, a small visit card beside the title holding those facts and the page's next step, hanging from the foot of the ground. One fact on its own is a note under the sentence; with no facts the next step is a text link there. Breadcrumbs are available but off by default.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -223,7 +223,7 @@
 		},
 		"container": {
 			"nodeId": "container",
-			"label": "Panel",
+			"label": "Container",
 			"styleControls": [
 				"maxWidth",
 				"background",
@@ -331,16 +331,19 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "muted",
+			"default": "opening",
 			"options": {
+				"opening": {
+					"label": "Opening ground"
+				},
 				"default": {
-					"label": "No panel"
+					"label": "Page background"
 				},
 				"muted": {
-					"label": "Soft panel"
+					"label": "Soft background"
 				},
 				"inverse": {
-					"label": "Dark panel"
+					"label": "Dark"
 				}
 			}
 		}

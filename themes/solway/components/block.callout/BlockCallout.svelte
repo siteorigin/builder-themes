@@ -73,19 +73,13 @@
 	.callout__icon {
 		flex: none;
 	}
-	/* The icon on the theme's accent-washed tile, the same mark as the practical facts wherever they are listed. */
+	/* A line icon in the brand colour, the same mark wherever practical facts are listed. */
 	:where(.callout) > :global(.callout__icon) {
-		box-sizing: content-box;
-		width: 1.25rem;
-		height: 1.25rem;
-		padding: 0.5rem;
-		border-radius: var(--so-radius-sm);
-		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
-		color: var(--so-color-brand-strong);
+		width: 1.75rem;
+		height: 1.75rem;
+		color: var(--so-color-brand);
 	}
 	:where(.callout--tone-inverse) > :global(.callout__icon) {
-		background: color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent);
 		color: var(--so-color-accent);
 	}
 	.callout__eyebrow {

@@ -1,14 +1,13 @@
 <script>
 	/**
-	 * Page introduction, Solway's opening for an inner page, the home page's opening at a quieter scale. The title and
-	 * one orienting sentence sit in a soft, rounded panel inset from the page's edges (the panel the home page's hero
-	 * becomes when it has no picture), the sentence directly under the title as one reading block. A page with
-	 * practical facts of its own (what a first appointment costs, how long it lasts, how to pay) gathers them with its
-	 * next step into a small visit card, the white card the home page opens on and every page closes on, which hangs
-	 * from the foot of the panel. A single fact with no next step is a quiet note under the sentence instead, and with
-	 * no facts the next step is a text link there. Breadcrumbs are off unless asked for, and then small and muted. An
-	 * introduction with nothing to show is left out of the page, panel and all; the editor's Edit (so_editing) keeps it,
-	 * to be filled.
+	 * Page introduction, Solway's opening for an inner page, the home page's opening at a quieter scale: the same
+	 * coloured ground under the header, holding the title and one orienting sentence directly under it as one reading
+	 * block. A page with practical facts of its own (what a first appointment costs, how long it lasts, how to pay)
+	 * gathers them with its next step into a small visit card, the paper the home page opens on and every page closes on,
+	 * which hangs from the foot of the ground. A single fact with no next step is a quiet note under the sentence
+	 * instead, and with no facts the next step is a text link there. Breadcrumbs are off unless asked for, and then small
+	 * and quiet. An introduction with nothing to show is left out of the page; the editor's Edit (so_editing) keeps it, to
+	 * be filled.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -26,7 +25,7 @@
 		actionLabel = '',
 		actionLink = null,
 		showBreadcrumbs = false,
-		variant_tone = 'muted',
+		variant_tone = 'opening',
 		so_text,
 		so_editing,
 		so_oi,
@@ -139,50 +138,42 @@
 {/if}
 
 <style>
-	/* The section is the page's own ground; its tone paints the panel inside it (the Container part), as the closing
-	   appointment panel's does, so the opening sits a short step under the header rather than as a band across it. */
+	/* The tone paints the whole band, from the header down to a step above a visit card's foot. */
 	.intro {
-		align-content: center;
-		--intro-panel: transparent;
-		--intro-pad: var(--so-space-lg) var(--so-space-md);
-		--intro-pad-end: var(--so-space-lg);
+		--intro-ground: var(--so-color-background);
 		--intro-hang: 0px;
-		/* A short step under the header and a shorter one after the panel: the next section's own padding does the rest. */
-		padding-block: var(--so-space-md) var(--so-space-xs);
+		--intro-pad: var(--so-space-2xl);
+		align-content: center;
 		padding-inline: var(--so-container-gutter);
-		background: var(--so-color-background);
+		background: linear-gradient(var(--intro-ground), var(--intro-ground)) top / 100% calc(100% - var(--intro-hang)) no-repeat var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	.intro:where(.intro--tone-opening) {
+		--intro-ground: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
 	.intro:where(.intro--tone-muted) {
-		--intro-panel: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface-alt));
+		--intro-ground: var(--so-color-surface-alt);
 	}
 	.intro:where(.intro--tone-inverse) {
-		--intro-panel: var(--so-color-inverse);
+		--intro-ground: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
 	}
 	.intro:where(.intro--carded) {
-		--intro-hang: var(--so-space-md);
+		--intro-hang: var(--so-space-2xl);
 	}
 
-	/* The Container part: the soft panel, rounded like the home page's, its padding the panel's own. With the default
-	   tone there is no panel, only the words on the page. A visit card hangs the hang's depth below its foot, so the
-	   panel keeps that much free beneath it. */
+	/* The Container part. A visit card hangs the hang's depth below the ground, so the section keeps that much room. */
 	.intro__inner {
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
-		padding: var(--intro-pad);
-		padding-block-end: var(--intro-pad-end);
-		margin-block-end: var(--intro-hang);
-		border-radius: var(--so-radius-lg);
-		background: var(--intro-panel);
-		/* The card stands beside the title by the panel's own width, so a panel an owner narrows keeps the stack. */
+		padding-block: var(--intro-pad);
+		/* The card stands beside the title by the container's own width, so one an owner narrows keeps the stack. */
 		container-type: inline-size;
 	}
-	:where(.intro--tone-inverse) .intro__inner {
-		color: var(--so-color-on-inverse);
-	}
-	:where(.intro--tone-default) .intro__inner {
-		padding-inline: 0;
+	.intro__inner:where(.intro--carded .intro__inner) {
+		padding-block-end: 0;
 	}
 	/* The Copy part: one column on a phone and a tablet, the sentence under the title. From desktop the title and the
 	   sentence keep the first seven of twelve columns and the visit card stands in the last four. */
@@ -196,6 +187,9 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-color-muted);
+	}
+	:where(.intro--tone-opening) .intro__breadcrumb {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
 	}
 	:where(.intro--tone-inverse) .intro__breadcrumb {
 		color: color-mix(in srgb, currentColor 82%, transparent);
@@ -242,6 +236,9 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
+	:where(.intro--tone-opening) .intro__eyebrow {
+		color: var(--so-color-opening-label, var(--so-color-brand));
+	}
 	:where(.intro--tone-inverse) .intro__eyebrow {
 		color: var(--so-color-accent);
 	}
@@ -273,6 +270,9 @@
 		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
+	:where(.intro--tone-opening) .intro__lead {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
 	:where(.intro--tone-inverse) .intro__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 86%, transparent);
 	}
@@ -284,22 +284,20 @@
 		min-height: 44px;
 	}
 
-	/* The Card part: the page's facts as rows a hairline apart, then its next step under a hairline of its own. A white
-	   surface with a hairline; it rests flat unless it carries the next step, when it takes the theme's one resting
-	   shadow, as the home page's card does. It hangs below the panel by the hang. */
+	/* The Card part: the page's facts as rows a hairline apart, then its next step. The theme's paper, edge and shadow, as
+	   on the home page. */
 	.intro__card {
 		display: flex;
 		flex-direction: column;
+		gap: var(--so-space-sm);
 		min-width: 0;
-		margin-block-end: calc(-1 * var(--intro-pad-end) - var(--intro-hang));
-		padding: var(--so-space-xs) var(--so-space-md);
-		border: 1px solid color-mix(in srgb, var(--so-color-border) 70%, transparent);
+		margin-block-start: var(--so-space-xs);
+		padding: var(--so-space-card-inset, var(--so-space-lg));
+		border: var(--so-border-card, var(--so-border-default));
 		border-radius: var(--so-radius-lg);
-		background: var(--so-color-surface);
+		background: var(--so-color-card, var(--so-color-surface));
 		color: var(--so-color-text);
-	}
-	.intro__card:where(.intro__card--acts) {
-		box-shadow: var(--so-shadow-md);
+		box-shadow: var(--so-shadow-card, var(--so-shadow-md));
 	}
 	.intro__facts {
 		display: flex;
@@ -311,75 +309,53 @@
 		align-items: start;
 		gap: var(--so-space-sm);
 		min-width: 0;
-		padding-block: var(--so-space-xs);
-		font-size: var(--so-text-small-size);
+		padding-block: var(--so-space-sm);
 		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	.intro__fact:where(.intro__card .intro__fact:first-child) {
+		padding-block-start: 0;
 	}
 	.intro__fact:where(.intro__card .intro__fact + .intro__fact) {
-		border-block-start: 1px solid var(--so-color-border);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	/* A lone fact under the sentence is a note: no rows, no hairlines. */
 	:where(.intro__facts--note) .intro__fact {
 		padding-block: 0;
 	}
-	/* The words' first line sits on the middle of the icon's tile (2.05em tall), however many lines they run to. */
 	.intro__fact-label {
 		min-width: 0;
-		padding-block-start: max(0px, calc((2.05em - 1lh) / 2));
 	}
-	/* Solway's mark: each fact's icon on a small softly squared tile washed with the warm accent. */
 	:where(.intro__fact) :global(.intro__fact-icon) {
 		flex: none;
-		box-sizing: content-box;
-		width: 1.15em;
-		height: 1.15em;
-		padding: 0.45em;
-		border-radius: var(--so-radius-sm);
-		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
-		color: var(--so-color-brand-strong);
+		width: 1.35em;
+		height: 1lh;
+		color: var(--so-color-brand);
 	}
-	:where(.intro--tone-inverse .intro__facts--note) :global(.intro__fact-icon) {
-		background: color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent);
-		color: var(--so-color-accent);
+	:where(.intro--tone-inverse .intro__facts--note, .intro--tone-opening .intro__facts--note) :global(.intro__fact-icon) {
+		color: inherit;
 	}
-	/* The next step closes the card, a full-width row under its own hairline, still 44px tall. */
+	/* The next step closes the card, a full-width row still 44px tall. */
 	:where(.intro__card) :global(.intro__action--card) {
 		width: 100%;
 		padding-block: max(0.2em, calc((44px - 1lh) / 2));
-		border-block-start: 1px solid var(--so-color-border);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 
-	/* A title on its own (the page layouts, an imported page) keeps a compact panel. */
+	/* A title on its own (the page layouts, an imported page) keeps a compact band. */
 	.intro:where(.intro--title-only) {
-		--intro-pad: var(--so-space-lg) var(--so-space-md);
-		--intro-pad-end: var(--so-space-lg);
+		--intro-pad: var(--so-space-xl);
 	}
 
 	@media (min-width: 768px) {
 		.intro {
-			--intro-pad: var(--so-space-xl);
-			--intro-pad-end: var(--so-space-xl);
-			padding-block: var(--so-space-xl) var(--so-space-md);
+			--intro-pad: var(--so-space-3xl);
 		}
-		.intro:where(.intro--carded) {
-			--intro-hang: var(--so-space-xl);
+		.intro:where(.intro--title-only) {
+			--intro-pad: var(--so-space-2xl);
 		}
 		.intro__card {
 			max-width: 32rem;
-			padding-inline: var(--so-space-lg);
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.intro {
-			--intro-pad: var(--so-space-2xl);
-			--intro-pad-end: var(--so-space-2xl);
-		}
-		.intro:where(.intro--title-only) {
-			--intro-pad: var(--so-space-lg) var(--so-space-2xl);
-			--intro-pad-end: var(--so-space-lg);
 		}
 	}
 
@@ -404,6 +380,9 @@
 		}
 		:where(.intro--carded) :is(.intro__title, .intro__copy) {
 			grid-column: 1 / span round(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * 7 / 12)), 1);
+		}
+		:where(.intro--carded) :is(.intro__copy) {
+			padding-block-end: calc(var(--intro-hang) + var(--intro-pad));
 		}
 		.intro__card {
 			grid-row: 1 / span 3;

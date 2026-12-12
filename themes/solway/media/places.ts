@@ -23,4 +23,7 @@ export const SOLWAY_PLACES_MEDIA: PackMediaSource[] = [
   photo('trainer-online', 'trainer-online.jpg', 'Coaching online', 'A trainer seen from behind at a wooden desk coaching a client on a laptop video call, with a resistance band on a hook, a rolled mat and a plant.'),
   photo('trainer-outdoor', 'trainer-outdoor.jpg', 'Training outdoors', 'A trainer and a client chatting and stretching together on a grass path in a park in the early morning, under tall trees.'),
   photo('trainer-space', 'trainer-space.jpg', 'The training studio', 'An empty small training studio in daylight with a wooden floor, a rack of dumbbells, a rolled mat, a window and plants.'),
+  photo('dental-welcome', 'dental-welcome.jpg', 'Dentist greeting a visitor', 'A dentist in a sage green tunic smiling at a patient at the start of an appointment, in a bright surgery with pale oak cupboards.'),
+  photo('trainer-coaching', 'trainer-coaching.jpg', 'Coaching a band pull', 'A personal trainer and an older client smiling at each other while they both pull a resistance band at chest height, in a studio with a warm plaster wall.'),
+  photo('physio-conversation', 'physio-conversation.jpg', 'Physiotherapist listening to a patient', 'A physiotherapist on a stool listening to a patient who sits on a treatment couch and explains something with one hand, beside a window and a rolled exercise mat.'),
 ];

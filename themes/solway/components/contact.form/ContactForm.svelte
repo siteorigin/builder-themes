@@ -820,9 +820,8 @@
 	.so-form__offline {
 		display: grid;
 		gap: var(--so-space-xs);
-		padding: var(--so-space-md) var(--so-space-lg);
+		padding: var(--so-space-md) clamp(var(--so-space-md), 4cqi, var(--so-space-lg));
 		border: 1px solid var(--sx-rule);
-		border-inline-start: 3px solid var(--so-surface-ink, var(--so-color-brand));
 		border-radius: var(--so-radius-md);
 		background-color: var(--sx-panel);
 	}

@@ -41,7 +41,7 @@
 		legal = [],
 		social = [],
 		slot_newsletter = undefined,
-		variant_tone = 'default',
+		variant_tone = 'inverse',
 		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
@@ -166,7 +166,7 @@
 <style>
 	/* The tones. Soft is a tinted ground, Light the page's own with a hairline over it, Dark the site's dark ground. */
 	.footer {
-		padding-block: var(--so-space-3xl) var(--so-space-lg);
+		padding-block: var(--so-space-section) var(--so-space-lg);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
@@ -203,8 +203,8 @@
 	}
 	.footer__name {
 		font-family: var(--so-font-display);
-		font-size: calc(var(--so-text-body-size) * 1.15);
-		line-height: 1.25;
+		font-size: var(--so-text-h2-size);
+		line-height: 1.15;
 		font-weight: var(--so-text-button-weight);
 	}
 	.footer__tagline {

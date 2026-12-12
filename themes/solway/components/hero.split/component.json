@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "The opening for a service: a heading that names the service and who it is for and a lead, then the visit card, the practical facts of a visit (where, how long, how) and the appointment actions gathered in one white card that crosses onto the edge of the portrait or the picture of the space. With no picture the section is one quiet panel with the card beside the copy; the strip option sets the facts as a ruled line above the actions instead.",
+	"description": "The opening for a service: a coloured ground, a heading that names the service and who it is for, a portrait or a picture of the space, and the visit card, one sheet holding the practical facts of a visit (where, how long, how) and the appointment actions, which crosses the picture's edge. Six layouts set the same parts differently: picture last or first, an upright card, a panorama under centred words, a full-width headline, or the words on the card over a wide picture. With no picture the card hangs from the foot of the ground.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -517,10 +517,13 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "opening",
 			"options": {
+				"opening": {
+					"label": "Opening ground"
+				},
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -536,10 +539,22 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Picture last on wide screens"
+					"label": "Picture last"
 				},
 				"media-start": {
-					"label": "Picture first on wide screens"
+					"label": "Picture first"
+				},
+				"upright": {
+					"label": "Upright card over a tall picture"
+				},
+				"panorama": {
+					"label": "Centred words over a wide picture"
+				},
+				"headline": {
+					"label": "Full-width headline"
+				},
+				"plate": {
+					"label": "Words on the card, over a wide picture"
 				}
 			}
 		},
@@ -552,7 +567,7 @@
 					"label": "Portrait (4:5), for a practitioner"
 				},
 				"space": {
-					"label": "Landscape, for a room or a session"
+					"label": "Landscape, off the page's edge"
 				}
 			}
 		},
