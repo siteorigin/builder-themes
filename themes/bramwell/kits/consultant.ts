@@ -106,7 +106,8 @@ const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.conten
 function nobodyInBetween(b: ContentBuilder): string[] {
   const adviser = (id: string, picture: string, name: string, role: string, crop: string) =>
     b.el(id, 'div', { name, styles: { base: { layout: 'stack' } } }, [
-      b.image(`${id}-portrait`, sampleImage(picture), { name: 'Portrait', styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: crop }, tablet: { aspectRatio: '1/1' }, desktop: { aspectRatio: '3/2' } } }),
+      // Decoration to a screen reader: the name is the next thing it reads.
+      b.image(`${id}-portrait`, { ...sampleImage(picture), decorative: true }, { name: 'Portrait', styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: crop }, tablet: { aspectRatio: '1/1' }, desktop: { aspectRatio: '3/2' } } }),
       b.el(`${id}-strip`, 'div', { name: 'Straight to you', styles: { base: { customCss: 'display: grid; grid-template-columns: clamp(1.25rem, 6vw, 7rem) minmax(0, 1fr); flex-grow: 1' } } }, [
         // The line, in the colour of the block it runs into.
         b.el(`${id}-line`, 'div', { name: 'Line', styles: { base: { background: tok('color.accent') } } }, []),

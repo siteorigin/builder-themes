@@ -125,7 +125,8 @@ function whoToAsk(b: ContentBuilder): string[] {
     b.el(id, 'p', { name, styles: { base: { customCss: 'text-wrap: pretty' } } }, [
       b.text(`${id}-ask`, 'span', 'Ask', { name: 'Ask' }),
       b.el(`${id}-who`, 'span', { name, styles: { base: { customCss: 'white-space: nowrap' } } }, [
-        b.image(`${id}-face`, sampleImage(picture), { name: 'Face', styles: { base: { objectFit: 'cover', objectPosition: '50% 18%', customCss: 'display: inline-block; width: 1.5em; height: 1.18em; vertical-align: -0.24em; margin-inline: 0.04em 0' } } }),
+        // The name follows in the same line, so the picture says nothing of its own.
+        b.image(`${id}-face`, { ...sampleImage(picture), decorative: true }, { name: 'Face', styles: { base: { objectFit: 'cover', objectPosition: '50% 18%', customCss: 'display: inline-block; width: 1.5em; height: 1.18em; vertical-align: -0.24em; margin-inline: 0.04em 0' } } }),
         b.text(`${id}-name`, 'span', name, { name: 'Name' })
       ]),
       b.text(`${id}-question`, 'span', question, { name: 'What to ask' })

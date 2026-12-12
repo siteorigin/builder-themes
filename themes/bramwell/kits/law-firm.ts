@@ -58,9 +58,9 @@ function namesLeftOut(b: ContentBuilder): string[] {
       b.el('message-column', 'div', { name: 'A first message', styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
         b.el('message-words', 'p', { name: 'An example', styles: { base: { textStyle: tok('text.display'), customCss: 'font-size: clamp(2.375rem, 7.4vw, 5.9rem); line-height: 1.16; text-wrap: pretty' } } }, [
           words('message-1', 'My landlord'),
-          bar('message-name', '(name left out)'),
+          bar('message-name', '(name withheld)'),
           words('message-2', 'wants me out of'),
-          bar('message-address', '(address left out)'),
+          bar('message-address', '(address withheld)'),
           words('message-3', 'by the end of March. I have lived there nine years.')
         ])
       ])
