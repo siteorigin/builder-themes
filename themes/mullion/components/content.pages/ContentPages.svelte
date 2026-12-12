@@ -28,6 +28,15 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	const text = visitorText();
 	const cards = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
 
@@ -72,7 +81,7 @@
 			</div>
 		{/if}
 		{#if filtering}
-			<div class="page-list__filter so-filter" role="group" aria-label={text().filterLabel} {@attach remember}>
+			<div class={['page-list__filter', 'so-filter', so_o?.filters]} role="group" aria-label={text().filterLabel} {@attach remember}>
 				<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
 				{#each categories as category (category.key)}
 					<button type="button" class="so-filter__pill" aria-pressed={active === category.key} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>
@@ -86,7 +95,7 @@
 					{#if has(item.pageLink) && has(item.title)}
 						<li class={['page-list__card', so_o?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
 							{#if has(item.image)}
-								<SoImage image={item.image} sizes="auto, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								<SoImage image={item.image} sizes={cropped(item.image, 3 / 2, 'auto, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw')} class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 							{/if}
 							<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}</SoLink>
 							{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
@@ -100,8 +109,8 @@
 
 <style>
 	.page-list {
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
 		--page-list-quiet: var(--so-color-muted);

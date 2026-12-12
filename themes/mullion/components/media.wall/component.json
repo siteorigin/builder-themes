@@ -1,0 +1,365 @@
+{
+	"componentId": "media.wall",
+	"contractVersion": 1,
+	"name": "Work on a wall",
+	"description": "One picture hung on a wall at its true size beside a piece of furniture of a known width, so a visitor sees how large it would be at home; its name, its label and one link stand under it. For a print, a painting, a textile or a mirror.",
+	"category": "media",
+	"tags": [
+		"art",
+		"artwork",
+		"print",
+		"painting",
+		"wall",
+		"scale",
+		"size",
+		"room",
+		"picture"
+	],
+	"icon": "image",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "The name of the work",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"facts": {
+			"type": "list",
+			"label": "Label lines",
+			"itemLabel": "Line",
+			"titleField": "value",
+			"max": 8,
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "What it tells",
+					"default": "",
+					"description": "Read out by screen readers, such as Medium or Size. It is not shown."
+				},
+				"value": {
+					"type": "string",
+					"label": "Line",
+					"default": "",
+					"multiline": true
+				}
+			},
+			"default": [],
+			"description": "What it is made of, its size, its year and whether it can be bought, a line each, as a gallery label gives them."
+		},
+		"image": {
+			"type": "image",
+			"label": "Work",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"width": {
+			"type": "number",
+			"label": "Width (cm)",
+			"default": 0,
+			"min": 0,
+			"max": 1000,
+			"description": "The work's own width. With its height, it hangs at its true size beside the furniture. Leave both at 0 when you don't know them."
+		},
+		"height": {
+			"type": "number",
+			"label": "Height (cm)",
+			"default": 0,
+			"min": 0,
+			"max": 1000
+		},
+		"furniture": {
+			"type": "image",
+			"label": "Furniture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Something of a known size that stands under the work: a table, a chair. A picture with no background of its own, cut off at its lower edge, looks best."
+		},
+		"furnitureWidth": {
+			"type": "number",
+			"label": "Furniture width (cm)",
+			"default": 140,
+			"min": 10,
+			"max": 400
+		},
+		"scaleNote": {
+			"type": "string",
+			"label": "Note on the size",
+			"default": "",
+			"description": "A quiet line that says what the furniture measures. It shows only when the work has its sizes."
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": ""
+		},
+		"link": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"copyFields": [
+		"heading",
+		"facts.label",
+		"facts.value",
+		"scaleNote"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "md-facts",
+					"tag": "dl",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-rows",
+							"list": "facts",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-row",
+									"tag": "div",
+									"when": {
+										"$item": "value"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-label",
+											"tag": "dt",
+											"text": {
+												"$item": "label"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "caption",
+											"tag": "dd",
+											"text": {
+												"$item": "value"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "link"
+					},
+					"label": {
+						"$prop": "linkLabel"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "linkLabel"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "scaleNote"
+					},
+					"when": {
+						"$prop": "scaleNote"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"background",
+				"color",
+				"paddingBlock",
+				"minHeight"
+			]
+		},
+		"wall": {
+			"nodeId": "wall",
+			"label": "Wall",
+			"styleControls": [
+				"background"
+			],
+			"variables": {
+				"wallScale": {
+					"css": "--wall-scale",
+					"kind": "number",
+					"label": "Work and furniture size",
+					"description": "How large the work and the furniture are drawn, together and still to one scale, as a percentage of their full size.",
+					"min": 75,
+					"max": 100,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "More wall"
+						},
+						{
+							"value": 90,
+							"label": "A step back"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						}
+					]
+				}
+			}
+		},
+		"work": {
+			"nodeId": "work",
+			"label": "Work",
+			"styleControls": [
+				"border",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"labelBand": {
+			"nodeId": "labelBand",
+			"label": "Label paper",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Label",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Label details",
+			"styleControls": [
+				"rowGap",
+				"width"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Label line",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "facts"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note on the size",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

@@ -362,7 +362,7 @@
 <header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', !live && 'so-header--plain', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<div class="so-header__notice">
-			<p class="so-header__notice-text">
+			<p class={['so-header__notice-text', so_o?.noticeText]}>
 				<span data-so-text={so_text?.('notice')}>{noticeText}</span>
 				{#if noticeLinked}
 					<SoLink data-so-text={so_text?.('noticeLabel')} link={noticeLink} data-siteorigin-event={noticeLink.event} onclick={chose} class="so-header__notice-link">{noticeLabel}</SoLink>
@@ -378,7 +378,7 @@
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
-			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
+			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
 			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
 		</a>
 		{#if searchRoute}
@@ -462,6 +462,9 @@
 
 <style>
 	.so-header {
+		/* Its small pictures are never mounted, whatever the look does with photographs. */
+		--so-space-mount: 0px;
+		--so-color-mount: transparent;
 		/* Its own light ground: the theme's colours for what is drawn straight on it (focus rings, the action). */
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
@@ -473,7 +476,7 @@
 		--header-ground: var(--so-color-background);
 		position: relative;
 		z-index: 50;
-		border-block-end: 1px solid var(--header-rule);
+		/* Nearly invisible: no rule under it, so the picture below is the first edge on the page. */
 		background: var(--header-ground);
 		/* Everything inside takes its colour from here, so one colour change reaches the whole header. */
 		color: var(--so-color-text);
@@ -558,7 +561,7 @@
 		justify-content: space-between;
 		gap: var(--so-space-lg);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
-		min-height: 64px;
+		min-height: 72px;
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}

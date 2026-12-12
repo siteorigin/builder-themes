@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "A short heading in a rail beside a ruled list of expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications.",
+	"description": "Questions and answers, or any list of headed text, in four arrangements: rows that open beside a heading, the same rows beside an upright picture, open answers in columns, or open answers on cards like wall labels. Also a syllabus, an itinerary or specifications.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -26,7 +26,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Before we start",
+			"default": "Questions",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -179,6 +179,21 @@
 			"label": "Include in FAQ structured data",
 			"default": true,
 			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Shown in the Beside a picture layout: an upright picture that stands next to the questions."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Picture caption",
+			"default": "",
+			"description": "Shown under the picture."
 		}
 	},
 	"copyFields": [
@@ -186,7 +201,9 @@
 		"heading",
 		"lead",
 		"items.question",
-		"items.answer"
+		"items.answer",
+		"image",
+		"caption"
 	],
 	"outline": {
 		"root": {
@@ -199,6 +216,21 @@
 					"id": "container",
 					"tag": "div",
 					"children": [
+						{
+							"kind": "element",
+							"id": "picture",
+							"tag": "figure",
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "figcaption",
+									"text": {
+										"$prop": "caption"
+									}
+								}
+							]
+						},
 						{
 							"kind": "element",
 							"id": "intro",
@@ -324,6 +356,30 @@
 							"label": "Questions a little wider"
 						}
 					]
+				},
+				"pictureShare": {
+					"css": "--faq-picture-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the picture takes beside the questions from desktop up, in the Beside a picture layout.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide questions"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
 				}
 			}
 		},
@@ -356,8 +412,34 @@
 			"nodeId": "list",
 			"label": "List",
 			"styleControls": [
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"labelStep": {
+					"css": "--faq-label-step",
+					"kind": "number",
+					"label": "Label step",
+					"description": "How far every second label hangs below its neighbour from desktop up, in the labels layout, as a percentage of the full step.",
+					"min": 0,
+					"max": 150,
+					"step": 25,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Level"
+						},
+						{
+							"value": 50,
+							"label": "Half a step"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"item": {
 			"nodeId": "item",
@@ -375,7 +457,9 @@
 			"nodeId": "summary",
 			"label": "Question row",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			],
 			"list": "items"
 		},
@@ -397,6 +481,30 @@
 				"maxWidth"
 			],
 			"list": "items"
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture block",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectFit",
+				"objectPosition",
+				"radius"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -407,6 +515,18 @@
 			"variable": "headingShare",
 			"between": [
 				"intro",
+				"list"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Picture and questions",
+			"part": "container",
+			"variable": "pictureShare",
+			"between": [
+				"picture",
 				"list"
 			],
 			"of": 12,
@@ -427,6 +547,25 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Rows that open"
+				},
+				"picture": {
+					"label": "Rows beside a picture"
+				},
+				"columns": {
+					"label": "Open answers in columns"
+				},
+				"labels": {
+					"label": "Open answers on cards"
 				}
 			}
 		}

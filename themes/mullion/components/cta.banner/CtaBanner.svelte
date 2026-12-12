@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Call to action, Mullion's ruled band: no panel, no fill, just two hairlines across the page ground with a line, a
+	 * Call to action, Mullion's ruled band: no panel, no fill, just a hairline across the page ground, then a title-size line, a
 	 * short sentence and one action set between them, the way a wall text closes a room. From tablet up the words take
 	 * the first seven columns of the grid and the actions sit at the end of the same row; stacked on a phone, and in the
-	 * stacked layout, everything starts on one edge. The Panel part is the band between the hairlines.
+	 * stacked layout, everything starts on one edge. The Panel part is the band under the hairline.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -87,15 +87,15 @@
 		margin-inline: auto;
 	}
 
-	/* The Panel part: the band between two hairlines, a column on a phone and the site grid from tablet up. */
+	/* The Panel part: the band under a hairline, a column on a phone and the site grid from tablet up. */
 	.cta__panel {
 		--cta-split: 7;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
 		gap: var(--so-space-lg);
-		padding-block: var(--so-space-2xl);
-		border-block: 1px solid var(--cta-rule);
+		padding-block: var(--so-space-xl) var(--so-space-lg);
+		border-block-start: 1px solid var(--cta-rule);
 	}
 	.cta__copy {
 		display: flex;
@@ -114,12 +114,12 @@
 		color: var(--cta-muted);
 	}
 	.cta__heading {
-		max-width: 20em;
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
+		max-width: 16em;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 	}
 	.cta__lead {

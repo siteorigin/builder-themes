@@ -36,7 +36,11 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['logos__inner', so_o?.container]}>
-		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
+		{#if has(heading)}
+			<div class={['logos__label', so_o?.headingRail]}>
+				<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>
+			</div>
+		{/if}
 		{#if has(logos)}
 			<ul class={['logos__row', so_o?.row]}>
 				{#each logos as logo (logo.id)}
@@ -55,6 +59,9 @@
 
 <style>
 	.logos {
+		/* Its small pictures are never mounted, whatever the look does with photographs. */
+		--so-space-mount: 0px;
+		--so-color-mount: transparent;
 		--logos-rule: color-mix(in srgb, currentColor 20%, transparent);
 		--logos-muted: var(--so-color-muted);
 		/* Compact by design: a credit line is a quiet interval between larger sections. */
@@ -74,8 +81,9 @@
 	}
 
 	/* The Container part, hung from a hairline: the label above the names on a phone, in the first columns of the site
-	   grid beside them from desktop up. */
+	   grid beside them from desktop up. The label's share of twelve columns is its split. */
 	.logos__inner {
+		--logos-split: 3;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -84,6 +92,9 @@
 		margin-inline: auto;
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--logos-rule);
+	}
+	.logos__label {
+		min-width: 0;
 	}
 	.logos__heading {
 		font-family: var(--so-text-eyebrow-family);
@@ -100,7 +111,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--so-space-lg) var(--so-space-2xl);
+		gap: var(--so-space-lg) var(--so-space-xl);
 		min-width: 0;
 	}
 	.logos__item {
@@ -118,12 +129,12 @@
 		filter: grayscale(1);
 	}
 	.logos__wordmark {
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
-		color: var(--logos-muted);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		color: inherit;
 		overflow-wrap: anywhere;
 	}
 
@@ -141,20 +152,20 @@
 	@media (min-width: 1024px) {
 		.logos__inner {
 			--logos-columns: max(2, var(--so-grid-columns));
-			--logos-rail: round(max(1, min(var(--logos-columns) - 1, var(--logos-columns) * 3 / 12)), 1);
+			--logos-rail: round(max(1, min(var(--logos-columns) - 1, var(--logos-columns) * var(--logos-split) / 12)), 1);
 			display: grid;
 			grid-template-columns: repeat(var(--logos-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		.logos__heading {
+		.logos__label {
 			grid-column: 1 / span var(--logos-rail);
 		}
 		.logos__row {
 			grid-column: calc(var(--logos-rail) + 1) / -1;
 		}
 		/* A row with no label beside it starts at the first column. */
-		:where(.logos__inner:not(:has(.logos__heading))) .logos__row {
+		:where(.logos__inner:not(:has(.logos__label))) .logos__row {
 			grid-column: 1 / -1;
 		}
 	}

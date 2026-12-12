@@ -107,5 +107,51 @@
 			"lead": "",
 			"note": ""
 		}
+	},
+	"inset-least": {
+		"props": {
+			"primaryLabel": "Start a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See recent work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:statementInset": 0
+				}
+			}
+		}
+	},
+	"inset-most": {
+		"props": {
+			"eyebrow": "A much longer label that runs to a second line on a narrow screen",
+			"heading": "A much longer heading that runs over four or five lines on a phone, to show how the opener holds a headline that goes on and on",
+			"lead": "A longer statement that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a place and a year, and a second clause all wrap as they should.",
+			"note": "A longer note under the actions that runs to two or three lines, such as when the studio is open and how long a reply takes.",
+			"primaryLabel": "Start a conversation about your project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Read about how the studio works with families",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/about"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:statementInset": 4
+				}
+			}
+		}
 	}
 }

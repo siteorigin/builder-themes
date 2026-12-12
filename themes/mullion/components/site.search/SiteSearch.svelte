@@ -230,13 +230,13 @@
 		{#if status === 'done' && found && shown}
 			<ol class="site-search__results" aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
 				{#each found.results as result (result.route)}
-					<li class="site-search__result">
+					<li class={['site-search__result', so_o?.result]}>
 						<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
 						<a class="site-search__link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined}>
 							<span lang={result.lang} dir={result.dir}>{#each result.title as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
 						</a>
 						{#if result.excerpt.length}
-							<p class="site-search__excerpt" lang={result.lang} dir={result.dir}>
+							<p class={['site-search__excerpt', so_o?.excerpt]} lang={result.lang} dir={result.dir}>
 								{#each result.excerpt as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}
 							</p>
 						{/if}
@@ -260,8 +260,8 @@
 		/* The box's edge is not a hairline: 3:1 against the field and the section (WCAG 1.4.11). */
 		--search-edge: color-mix(in srgb, var(--so-color-text) 60%, transparent);
 		--search-edge-hover: color-mix(in srgb, var(--so-color-text) 80%, transparent);
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		align-content: center;
 		background: var(--so-color-background);
 		color: var(--search-ink);

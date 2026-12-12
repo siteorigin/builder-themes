@@ -59,22 +59,26 @@
 		{#if has(title) || has(artist) || src || has(transcript) || download}
 			<figure class={['audio__recording', so_o?.card]}>
 				{#if has(title) || has(artist)}
-					<figcaption class="audio__caption">
+					<figcaption class={['audio__caption', so_o?.recordingLabel]}>
 						{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio__title', so_o?.title]}>{title}</p>{/if}
 						{#if has(artist)}<p data-so-text={so_text?.('artist')} class={['audio__artist', so_o?.artist]}>{artist}</p>{/if}
 					</figcaption>
 				{/if}
-				{#if src}
-					<audio class={['audio__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
-				{/if}
-				{#if has(transcript)}
-					<details class="audio__transcript">
-						<summary data-so-text={so_text?.('transcriptLabel')} class={['audio__summary', so_o?.transcriptLabel]}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
-						<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio__transcript-text', so_o?.transcript]} />
-					</details>
-				{/if}
-				{#if download}
-					<SoLink link={download} class={['audio__download', so_o?.download]}><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
+				{#if src || has(transcript) || download}
+					<div class={['audio__playback', so_o?.playback]}>
+						{#if src}
+							<audio class={['audio__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+						{/if}
+						{#if has(transcript)}
+							<details class="audio__transcript">
+								<summary data-so-text={so_text?.('transcriptLabel')} class={['audio__summary', so_o?.transcriptLabel]}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
+								<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio__transcript-text', so_o?.transcript]} />
+							</details>
+						{/if}
+						{#if download}
+							<SoLink link={download} class={['audio__download', so_o?.download]}><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
+						{/if}
+					</div>
 				{/if}
 			</figure>
 		{/if}
@@ -99,8 +103,8 @@
 	.audio {
 		min-width: 0;
 		max-width: 100%;
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
 		align-content: center;
 	}
@@ -155,8 +159,10 @@
 		opacity: 0.78;
 	}
 
-	/* The recording hangs from a hairline: its title and artist, then the player, the transcript and the download. */
+	/* The recording hangs from a hairline: its title and artist, then the player, the transcript and the download.
+	   The label's share of twelve columns, from desktop up, is its split. */
 	.audio__recording {
+		--audio-recording-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
@@ -172,6 +178,13 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xs);
+		min-width: 0;
+	}
+	/* The player and what goes with it keep the recording's own gap until they are given another. */
+	.audio__playback {
+		display: flex;
+		flex-direction: column;
+		row-gap: inherit;
 		min-width: 0;
 	}
 	.audio__title {
@@ -225,7 +238,7 @@
 		padding-block: var(--so-space-sm);
 		max-width: 62ch;
 	}
-	:where(.audio__recording) :global(.audio__download) {
+	:where(.audio__playback) :global(.audio__download) {
 		align-self: start;
 		font-size: var(--so-text-small-size);
 	}
@@ -255,20 +268,30 @@
 		}
 		/* Title and artist in the first columns, the player and what goes with it across the rest. */
 		.audio__recording {
+			--audio-columns: max(2, var(--so-grid-columns));
+			--audio-span: round(max(1, min(var(--audio-columns) - 1, var(--audio-columns) * var(--audio-recording-split) / 12)), 1);
+			--audio-line: calc(var(--audio-span) + 1);
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-columns: repeat(var(--audio-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-sm);
 			align-items: start;
 		}
 		.audio__caption {
-			grid-column: 1 / span 4;
-			grid-row: 1 / span 3;
+			grid-column: 1 / var(--audio-line);
+			grid-row: 1;
 		}
-		.audio__player,
-		.audio__transcript,
-		:where(.audio__recording) :global(.audio__download) {
-			grid-column: 5 / span 8;
+		.audio__playback {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			align-items: start;
+			align-self: stretch;
+			grid-column: var(--audio-line) / -1;
+			grid-row: 1;
+		}
+		/* Beside its label the column keeps three rows, so a recording with no transcript has the same room under it. */
+		:where(.audio__recording:has(.audio__caption)) .audio__playback {
+			grid-template-rows: repeat(3, auto);
 		}
 	}
 </style>

@@ -467,5 +467,172 @@
 			"heading": "",
 			"logos": []
 		}
+	},
+	"split-least": {
+		"props": {
+			"heading": "A much longer label that runs over two or three lines in the rail",
+			"logos": [
+				{
+					"id": "i0",
+					"name": "A regional newspaper with a rather long name that wraps",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i1",
+					"name": "A design quarterly",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i2",
+					"name": "An independent publisher of architecture books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i3",
+					"name": "A small gallery",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i4",
+					"name": "Another very long name that needs to wrap on a narrow screen to stay inside",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 2
+				}
+			}
+		}
+	},
+	"split-most": {
+		"variants": {
+			"layout": "ruled"
+		},
+		"props": {
+			"heading": "Exhibited and published",
+			"logos": [
+				{
+					"id": "i0",
+					"name": "Name one",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i1",
+					"name": "Name two",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i2",
+					"name": "Name three",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i3",
+					"name": "Name four",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i4",
+					"name": "Name five",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i5",
+					"name": "Name six",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i6",
+					"name": "Name seven",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i7",
+					"name": "Name eight",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i8",
+					"name": "Name nine",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i9",
+					"name": "Name ten",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i10",
+					"name": "Name eleven",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i11",
+					"name": "Name twelve",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
 	}
 }

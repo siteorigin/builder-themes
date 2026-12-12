@@ -305,6 +305,14 @@
 				"transitionEasing"
 			]
 		},
+		"slideFigure": {
+			"nodeId": "slideFigure",
+			"label": "Picture and caption",
+			"styleControls": [
+				"rowGap"
+			],
+			"list": "slides"
+		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
@@ -323,7 +331,8 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

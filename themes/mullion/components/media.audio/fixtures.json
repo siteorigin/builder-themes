@@ -123,5 +123,97 @@
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			}
 		}
+	},
+	"split-least": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"artist": "A longer line about the recording, such as the name of the series it belongs to",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence or two of what is said in the recording."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:labelShare": 3
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "A title for the recording",
+			"artist": "Who made it",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence or two of what is said in the recording."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:labelShare": 6
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "A title for the recording",
+			"artist": "Who made it",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence or two of what is said in the recording."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		},
+		"overrides": {
+			"recordingLabel": {
+				"base": {
+					"rowGap": "28px"
+				}
+			},
+			"playback": {
+				"base": {
+					"rowGap": "48px"
+				}
+			}
+		}
 	}
 }

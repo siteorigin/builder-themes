@@ -318,5 +318,195 @@
 			"heading": "",
 			"items": []
 		}
+	},
+	"label-least": {
+		"props": {
+			"heading": "Everything you need to know before your child’s first swimming lesson at Riverside Community Pool",
+			"items": [
+				{
+					"label": "What to bring on the first day of term",
+					"value": "A swimming costume, a towel, goggles if they like them and a bottle of water. Long hair tied back or under a cap.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Changing",
+					"value": "Family changing rooms by the main entrance; parents of children under eight may come in to help.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Booking reference format",
+					"value": "RCP-2026-AUTUMN-THURSDAY-0471-STAGE3",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:labelShare": 3
+				}
+			}
+		}
+	},
+	"label-most": {
+		"props": {
+			"heading": "Everything you need to know before your child’s first swimming lesson at Riverside Community Pool",
+			"items": [
+				{
+					"label": "What to bring on the first day of term",
+					"value": "A swimming costume, a towel, goggles if they like them and a bottle of water. Long hair tied back or under a cap.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Changing",
+					"value": "Family changing rooms by the main entrance; parents of children under eight may come in to help.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Booking reference format",
+					"value": "RCP-2026-AUTUMN-THURSDAY-0471-STAGE3",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:labelShare": 7
+				}
+			}
+		}
+	},
+	"compact-label-least": {
+		"props": {
+			"heading": "Opening hours",
+			"items": [
+				{
+					"label": "Monday to Thursday",
+					"value": "8am – 8pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Friday",
+					"value": "8am – 5pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Saturday",
+					"value": "9am – 1pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Sunday",
+					"value": "Closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Emergencies",
+					"value": "+1 555 0177",
+					"link": {
+						"type": "tel",
+						"target": "+15550177"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "compact"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:labelShare": 3
+				}
+			}
+		}
+	},
+	"compact-label-most": {
+		"props": {
+			"heading": "Opening hours",
+			"items": [
+				{
+					"label": "Monday to Thursday",
+					"value": "8am – 8pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Friday",
+					"value": "8am – 5pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Saturday",
+					"value": "9am – 1pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Sunday",
+					"value": "Closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Emergencies",
+					"value": "+1 555 0177",
+					"link": {
+						"type": "tel",
+						"target": "+15550177"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "compact"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:labelShare": 7
+				}
+			}
+		}
 	}
 }

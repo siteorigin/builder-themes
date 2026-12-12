@@ -2,7 +2,7 @@
 	"componentId": "media.gallery",
 	"contractVersion": 1,
 	"name": "Gallery",
-	"description": "The pictures of one body of work, each with its caption beneath or beside it. Hang them as a grid, a sequence (one picture on its own row at its own proportions, then pairs) or staggered large and small, cropped to a fixed ratio or shown whole on a quiet ground. Each picture can do nothing when clicked, open full size in a lightbox, or link to a page such as a case study.",
+	"description": "The pictures of one body of work, each with its caption beneath or beside it. Hang them as a grid, a sequence (one picture on its own row at its own proportions, then pairs), staggered large and small, or as a story (the first picture across the window, then each caption set large before its picture), cropped to a fixed ratio or shown whole on a quiet ground. Each picture can do nothing when clicked, open full size in a lightbox, or link to a page such as a case study.",
 	"category": "media",
 	"tags": [
 		"gallery",
@@ -323,7 +323,41 @@
 				"gridAutoRows",
 				"gridAutoColumns",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--gallery-picture-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns an upright picture takes beside its words from tablet up, in the Story layout.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide words"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
+		},
+		"tile": {
+			"nodeId": "tile",
+			"label": "Picture and its space",
+			"styleControls": [
+				"marginBlockEnd"
+			],
+			"list": "images"
 		},
 		"item": {
 			"nodeId": "item",
@@ -361,7 +395,8 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -395,6 +430,9 @@
 				},
 				"sequence": {
 					"label": "Sequence, one then pairs"
+				},
+				"story": {
+					"label": "Story, each caption before its picture"
 				}
 			}
 		},

@@ -17,76 +17,89 @@ Licence: MIT-0.
 - What the owner types in: a handful of projects or series, each with a title, a place and a year, five to twenty
   pictures and a short note; a few services; a profile; a contact address. Nothing long, nothing technical.
 
-## Mood
+## The idea
 
-Quiet, exact, image-led, matte, warm. It sits at the restrained end of DESIGN.md's restrained-to-expressive axis and
-flat on flat-to-layered: Precision structure (hairlines, square corners, a 12-column grid) with an Editorial reading
-voice set in one humanist sans rather than a serif. The page is a gallery wall: wide margins, a few large pictures,
-small captions beneath them, rules where an architect would draw a line.
+A photographic monograph. One large, uncrowded picture opens the page with a caption placed as a museum places a label.
+The title stands level with the picture's top edge, the statement and the one action stand on its foot, and the caption
+begins at the picture's own edge. One axis runs through the theme: three columns of words, nine of picture.
 
-Admired: monograph and gallery-catalogue layouts; the project pages of small architecture practices; the captioning
-of museum websites; tombstone labels; a printed contact sheet. Avoided: the big-serif proposition with a rounded
-framed picture beside it (Foundation), the brochure of professional services with cards and testimonials (Ledger),
-carousel hero sliders, parallax, hover-only information, glass and gradients, uppercase-tracked eyebrows over every
-section.
+**The signature move** is that opening. It exhibits one named work: the caption's first words are the work's title, which an
+owner can link to that work's page, and the page needs a single button. Below it, work is hung by the shape
+of each picture: a panorama takes the whole measure, a lone landscape nine columns with its label in the margin, and an
+upright and a landscape stand as a pair on one line, large and small changing sides down the page.
+
+Mood: quiet, exact, matte, emotionally direct. The interface has almost no colour of its own; the ground and the
+pictures carry it. No frame, no shadow, no text over a picture.
+
+## Four exhibitions
+
+Each kit hangs its work differently, in a look of its own, and keeps that hang on its inner pages.
+
+| Kit | Look | Ground and ink | The hang | Type |
+| --- | --- | --- | --- | --- |
+| Photographer | the theme's own values | warm grey paper `#f3f1ec`, charcoal green | one photograph filling the window under the header, the title on a corner of the page cut out of it | Plus Jakarta Sans 500, display size |
+| Architect | `bright` | pure white `#ffffff`, near-black | one line of large type over a panorama from edge to edge; its index a sequence of plates, left, right, paired and full width | Manrope 550, tight |
+| Interior designer | `clay` | deep umber `#492d26`, ivory, apricot action | a room and a closer view of it, two unequal uprights standing on one line | Plus Jakarta Sans 450 |
+| Artist | `ochre` | painted wall `#dba63f`, midnight ink | one print in a cream mat, centred on the wall, its label to the right on the line the print ends on | Plus Jakarta Sans 600 |
+
+`paper` (mounting-board grey `#e1dbcd`, umber ink, light 400 headings) is a fifth look, for anyone: every picture is set in
+a pale window mount (`space.mount`, `color.mount`), an even margin of board round the photograph, full on the picture a page opens on and a third of that where
+pictures hang many to a page. Ochre keeps its wall for pictures: sections of words stand on a paler sheet (`color.sheet`).
+
+No two pages of a site open alike, and no two Contact pages are one page. The photographer's is a choice of session
+beside the studio where it happens; the architect's a site brief in two columns under one large line, over the empty
+plot; the interior designer's a consultation step by step at the sample table; the artist's a sheet of paper hung on
+the wall with a detail of a print beside it.
 
 ## Materials
 
-- **Faces:** Plus Jakarta Sans for everything (display, headings, body, buttons): a clear humanist sans with enough
-  character at weight 500 to carry headings without a second face. Headings are medium (500), tight (-0.01 to
-  -0.02em), never bold; body is 400 at 17px with 1.65 leading; captions are small (13.5px) in the muted ink. DM Sans,
-  Inter and Lora are bundled for variations and for pages that want a quote in a serif.
-- **Colour:** gallery-wall paper (`#faf9f6`), near-black green ink (`#212321`), a deep olive-black brand (`#383f35`)
-  for the one filled button, a stone accent (`#9b8b70`) used for rules and small marks, never for text, a dark ground
-  (`#1c211c`) for the occasional inverse band. A page is neutral; the pictures carry all the colour.
-- **Surfaces:** space first, then a one-pixel hairline in the border colour. No cards: an item is a picture with a
-  caption under it. The single alternate ground is `surface-alt` (`#f0f0eb`), used for contained artwork and for a
-  quiet band. No shadows on anything but the lightbox and dialogs.
-- **Shape:** 2px radius on buttons, inputs and pictures; pills only for filter chips' focus state. Pictures are
-  cropped to a fixed aspect-ratio slot (`3/2`, `4/5`, `1/1`, `3/1`) with `object-fit: cover`, or shown whole (`contain`
-  on `surface-alt`) for artwork and plans.
-- **Motion:** opacity and a 12px lift on entrance (`defaults.motion: fade`); image hover is a tone change under
-  `@media (hover: hover)`, nothing moves on press; everything honours reduced motion.
-- **Imagery:** original fictional pictures, CC0, generated for this theme (see `media/NOTICE.md`): documentary
-  portraits and still lifes, architectural visualisations, interior photographs, gouache and linocut illustrations.
-  Landscape 3:2 leads; tall 4:5 and panoramic 3:1 are first-class.
-- **Voice:** plain and specific. "Houses and extensions in brick and timber." "Enquire about a session." Captions say
-  what, where, when, in that order, with no adjectives.
+- **Faces:** Plus Jakarta Sans for everything. Display 500 at up to 52px, -0.028em; titles 31 to 44px; body 17px on 1.65;
+  captions and labels 14px, a work's title 15px. Manrope is the Bright look's face. DM Sans, Inter and Lora are offered
+  in Site styles.
+- **Colour:** paper `#f3f1ec`, surface `#fbfaf7`, alternate band `#e8e5dc`, ink `#23271f`, quiet ink `#5b6056`, charcoal
+  green `#3c4338` for the one filled button. `color.mat` is the mat round a contained work.
+- **Space:** 128px between sections on a desktop, 24px from the header to the first picture, 20px between two pictures
+  of a pair. Each look sets its own margins, gutters and mat (`container.gutter`, `grid.gutter`, `space.picture`,
+  `space.mat`, `space.mount`, `space.opening`).
+- **Shape:** pictures are square and unframed (`radius.picture`); buttons and fields 2px, or 0 in Bright and Paper. Bright's fields are
+  single lines to write on (`space.field-edge`).
+- **Pictures:** original, fictional, CC0 (`media/NOTICE.md`). Native proportions are protected: 3:2, 4:5, 3:1 and tall
+  works are all first-class, and an artwork is never cropped.
+- **Motion:** a fade on entrance; a picture's tone lowers under a pointer. Nothing moves.
+- **Voice:** plain and specific. A label says what, then medium or place, then when.
 
 ## Moves by family
 
-- `shell`: a static one-line masthead: a small wordmark at the start, a flat visible list of three to five links, a
-  single plain text link as the call to action; no hamburger on desktop, a clean full-screen menu on phones. The
-  footer is a ruled one-row footer with the studio line, the same few links and one conversion prompt.
-- `hero`: the work opens the page. `hero.split` is a featured-project opener: a dominant picture (about two thirds of
-  the width, `3/2`) with a compact title and a one-line positioning statement set in the margin beside it, with a
-  caption; `hero.centered` is a quiet type-only opener left-aligned on the grid, not centred; `hero.screenshot` places a
-  wide picture under the heading with a caption, with no window chrome.
-- `intro`: a compact page title in the first column with the description in the second, over a hairline; breadcrumb
-  in small muted text.
-- `features` and `content`: lists, not boxes. `features.grid` is ruled rows of a title and one line; `features.bento`
-  becomes an asymmetric picture mosaic; `content.media` is a large picture with a caption and narrow text in the margin;
-  `content.steps` is numbered rows hung from one hairline.
-- `media`: the gallery is the signature. `media.gallery` has two axes: layout (`grid`, `sequence`, `staggered`) and fit
-  (`crop`, `contain`), each picture followed by its caption, with a dialog lightbox. `media.carousel` is a
-  scroll-snapped strip of one ratio with a counter and visible caption.
-- `blog`: `blog.posts` is the work index (and the journal): a grid of captioned pictures, the title as the link, the
-  place and year as the caption, no excerpts unless asked. Its Sequence layout sets a home page's selected work as a
-  monograph spread: a large plate set in from one edge, then an unequal pair, each picture at its own proportions with
-  its caption under it, the title carrying the arrow, and an "All projects" link after them. Its Masonry layout keeps
-  each picture's proportions in rows that read left to right (the order the keyboard follows), the pictures of a row
-  on one line and the captions under them; a row of a few is a contact sheet at one height. Entry titles are headings.
-  `blog.featured` is one large entry with its details beside it.
-- `team`: portraits on one ratio with names and roles in a plain caption; no cards.
-- `pricing`: service rows rather than plan cards: a name, what is included and a price or a "from" line on one rule.
-- `faq` and `data`: a short heading in a start rail beside a hairline list; tables with ruled rows.
-- `stats`, `testimonials`: small by design. Figures are set in the sans at medium weight, in a row with hairlines;
-  a testimonial only exists where the owner supplies one, set plainly with the attribution beneath.
-- `cta`: a ruled band, not a panel: a line, a short sentence and one action, on the page ground.
-- `contact`: a ruled list of ways to get in touch and a one-column enquiry form with labels above and room for the
-  project type, place and timing.
-- `blog`, `site`, `shop`, `layout`, `block`: the same hairlines and square corners; `shop` is product cards without
-  card chrome (a picture, a name, a price).
+- `shell`: one near-invisible line, the name at the start, a short list of links and the enquiry as a text link, no rule
+  under it. The footer is signed like a print: name and discipline in the rail, a one-line prompt and its text link on
+  the picture's axis, then the links and the email, under a single rule.
+- `hero`: `hero.split` is the opening described above, with axes for the side, the wall, the mat and an edge-to-edge
+  plate, a picture that fills the window with the title cut into its corner, and an optional second picture. `hero.screenshot` opens on one wide picture, on the page or edge to edge.
+  `hero.centered` is type alone, set large, its statement beginning on the picture's axis.
+- `intro`: a page title at the start and its line at the end of one row, over a hairline; used where a page has no
+  picture of its own (an index, a contact page, a project's title).
+- `blog`: `blog.posts` is the work index. Sequence hangs pictures by their shape as above; Masonry stands a row of works
+  at one height, uncropped, captions on one line; Text is a ruled index. `blog.featured` is one large entry.
+- `media`: `media.gallery` runs a project's pictures as plates and pairs, staggered, or in a grid, cropped or whole.
+  `media.carousel` is a strip of one height.
+- `content` and `features`: `content.media` sets a picture beside its words, which stand on its foot in a narrow rail and
+  follow the heading in a wide one. Lists are ruled rows, never boxes.
+- `contact`: `contact.form` has four arrangements (a title in a rail; two columns of fields under a large title; beside a
+  picture; a sheet on the wall), each with one line for a visitor who would rather write directly.
+- Proof is hung like work: a featured quote at a title's size across nine columns with its speaker as the label in the
+  other three, figures large under firm rules, names in the ink.
+- `pricing.plans` lists services as ruled rows or hangs each under an upright picture. `features.grid` sets stages along one
+  measured line, ticked like a drawing's dimension. `faq.list` opens row by row, beside a picture or alone, or shows every
+  answer at once, in columns or on cards hung unevenly like wall labels.
+- `data`, `stats`, `testimonials`, `cta`, `team`, `shop`, `block`: rows on hairlines, square
+  corners, no card chrome. Proof appears only where an owner supplies it.
+- **Collections:** a project opens with its title and one line close above its first picture; the notes and the facts
+  come after the pictures. An artwork keeps its note, medium, size and availability beside it as a wall label. Indexes
+  hang the way their work does, and a category of three works or fewer hangs them across the page: photographs large in two columns, buildings in a sequence of plates (at the start, at the end, two unequal ones on a line, one across the page), rooms in three
+  columns, artworks on a line at one height.
+
+Without pictures the theme is set type on hairlines: an opening keeps its full margins and its title, a work index
+becomes a ruled list of titles at a heading's size, an opening's title half as large again, steps take the whole width, and a gallery with nothing in it is not shown.
 
 ## Its own components
 
@@ -99,11 +112,11 @@ All four kits are fictional businesses with fictional work, sample pictures gene
 awards, clients, testimonials, ratings or counts. Each is for the `portfolio` site type.
 
 - `mullion-photographer`: **Mira Field Photography**. Home, Work (the Projects archive), Project detail, Services (with
-  the FAQ), About, Contact. Six projects in three categories; three services; six questions.
+  the FAQ), About, Contact. Seven projects in three categories; three services; six questions.
 - `mullion-architect`: **Fieldline Architecture**. Home, Projects, Project detail, Practice, Services, Process, Journal,
-  Article detail, Contact. Six explicitly fictional concept projects; two people; four process stages; three articles.
+  Article detail, Contact. Seven explicitly fictional concept projects; two people; four process stages; three articles.
 - `mullion-interiors`: **Stillform Interiors**. Home, Projects, Project detail, Services, Service detail, Approach,
-  About, Contact. Five concept interiors in three categories (one with three pictures); three services; a four-step
+  About, Contact. Seven concept interiors in three categories; three services; a four-step
   approach.
 - `mullion-artist`: **Rowan Vale Studio**. Home, Work, Work detail, Commissions, About, Contact. Eight concept works
   in three series; one profile; commission process; the Work index has filters with a recovery state.
@@ -111,54 +124,8 @@ awards, clients, testimonials, ratings or counts. Each is for the `portfolio` si
 ## How it differs
 
 - **Foundation:** Foundation leads with a serif proposition beside a rounded, framed picture, and organises a page as
-  services in cards. Mullion leads with the project's picture at full measure, uses one sans at modest sizes, square
+  services in cards. Mullion leads with one exhibited picture and its label, uses one sans at modest sizes, square
   corners, no frames, and organises by projects in sequence.
 - **Ledger (Bramwell):** Ledger is a professional-services brochure. In Mullion the work is the navigation surface;
   explanation lives on the project and service pages, and the home page is a sequence of pictures with captions, not
   a list of offers.
-
-## Design-trends package: decisions
-
-Input: `.tmp/trends/theme-brief.md` and `cross-theme-trends.md` (research cut-off 2026-12-11). Where it conflicts with
-the specification or the one-way overlap contract, those win. It is directional, not measured.
-
-| Recommendation | Decision | What was done |
-| --- | --- | --- |
-| Editorial rhythm instead of one repeated image size (portrait-led openings, paired spreads, clearer project boundaries) | Adopt | `media.gallery` has `sequence` and `staggered` layouts; the portrait-led project (Chapter Two) opens on its portrait; the gap between projects is larger than between pictures |
-| Quiet material presence; no global colour wash or grain | Adopt restraint; defer material accents | Chrome stays neutral and the pictures carry the colour; no overlay, texture or wash anywhere |
-| Routes by commissioning audience (category links, filters, returning to all work) | Adopt | Each Projects or Work archive is filterable by category (series and availability for the artist); archives with few entries need no filters |
-| Context beside the work (premise, role, credits, discipline facts), visible without hover | Adopt | Every project page has a one-line premise, a ruled facts block (place, type, year, status, role or credits) and a caption under each picture; optional facts collapse when empty; concept work is labelled as concept |
-| Distinct portfolio and sales destinations (commission vs shop) | Adopt | The artist's Commissions page separates a commission from an available work; availability is a field on each work; no commerce primitives were added |
-| Accessible, stable images (alt text, reserved dimensions, responsive sources) | Adopt | Every sample picture has alt text; image slots reserve their ratio; the Builder's responsive pipeline is used |
-| Subtle interaction, optional exhibition moments | Experiment | The dark `inverse` tone on the gallery is the exhibition variation; the quiet default stays. No scroll-jacking, sideways tours or custom pointer |
-| Custom interaction systems (transitions, WebGL, compulsory horizontal tours) | Defer | Recorded, not built |
-| Three-project and single-series states must work | Already satisfied | Interiors has a three-picture project; the artist's Small Weather series has two works |
-
-## Research adopted and rejected
-
-Adopted: a warm-white canvas with a restrained sans hierarchy; two or three signature frames above the fold and one
-primary action; a project page that opens with a context line (title, place, type, status or year, role); a flat
-visible navigation of three to five links; a minimal ruled footer with one prompt; captions under images (never
-hover-only), 13px or larger; fixed-ratio image slots so nothing shifts as pictures load; `contain` for artwork and
-plans; a native dialog lightbox with a labelled close control; enquiry forms that ask for project type, scope and
-timing; for architects, built and unbuilt labelled as such; for interiors, detail shots and a material note; for
-artists, a tombstone caption (title, year, medium, dimensions), series, a commission workflow and an available or
-enquiry-only status.
-
-Rejected: autoplay showreels, parallax and scroll-jacking, hidden desktop hamburger navigation, mega-menus, vague
-taglines, lightbox-only galleries with no context, 100-picture dumps, glass and WebGL, bloated multi-column SEO
-footers, decorative or script display faces, overlay captions without a scrim, centred text over a hero picture.
-
-## Progress
-
-Bar: 8
-
-| Step | Status | Date | Commit |
-| --- | --- | --- | --- |
-| Gate A1: brief | approved (supplied specification) | 2026-12-11 | |
-| Scaffold | done | 2026-12-11 | |
-| Gate A2: foundations | approved (supplied specification) | 2026-12-11 | |
-| Content | done: 4 kits, 12 collection views, 10 patterns, 16 layouts, 3 variations | 2026-12-11 | see git log |
-| Gate B: showcase and kits | captured and reviewed at 1280 and 390; builder:check skipped (no Builder checkout) | 2026-12-11 | see git log |
-| Handover | done: `.tmp/handoff/` report, gaps, THEMES entry | 2026-12-11 | see git log |
-| Audit cleanup (A2) | done: audit findings fixed or declined, finder metadata | 2026-12-11 | see git log |

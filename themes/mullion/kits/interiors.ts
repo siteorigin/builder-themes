@@ -3,47 +3,53 @@
  * with a page for each; Services lists three ways of working, each with a page of its own; Approach, About and
  * Contact finish it. Every project is a concept interior, and nothing claims a before-and-after, a client or an award.
  */
+import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue, OVER_RULED_LIST } from './common';
+import { FINISHES, finishes, NO_LINK, type NavLink, shellFor, choices, facts, projectFields, shots, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is an independent interior design studio making calm, practical rooms. The projects shown are concept interiors.';
 
 const CONCEPT = statusValue('Concept interior');
 
 const NAV: NavLink[] = [['Projects', collectionLink('projects')], ['Services', pageLink('services')], ['Approach', pageLink('approach')], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
-const SHELL = shellFor({ nav: NAV, action: 'Arrange a consultation', actionLink: pageLink('contact'), tagline: 'Interior design for homes and small workplaces. Projects shown are concept interiors.', prompt: 'A room that needs rethinking? Tell us about it.', email: 'hello@stillform.example' });
+const SHELL = shellFor({ nav: NAV, action: 'Arrange a consultation', actionLink: pageLink('contact'), tagline: 'Interior design for homes and workrooms. Projects shown are concept interiors.', prompt: 'A room that needs rethinking? Tell us about it.', email: 'hello@stillform.example' });
 
 export const INTERIORS_KIT: SiteKit = siteKit(
   {
     id: 'mullion-interiors',
     name: 'Interior designer',
-    description: 'For an interior designer or decorator: opens on a room, then a featured interior and three more with a page for each showing the room and its details, the materials up close, services with a page each, the approach in four steps, an about page and an enquiry form.',
+    description: 'For an interior designer or decorator: opens on a room and a closer view of it on a deep umber ground, then selected interiors with a page for each, the materials up close, services with a page each, the approach in four steps, an about page and an enquiry form.',
+    variation: 'clay',
     siteTypes: ['portfolio', 'business'],
     tags: ['interior designer', 'interior design', 'interiors', 'decorator', 'home renovation', 'kitchen design', 'residential', 'portfolio'],
     siteDescription: DESCRIPTION,
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Calm, practical interiors in oak, lime and linen.' }, (b) => [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Interiors built on colour, daylight and a few good materials.' }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Interior design',
-          heading: 'Rooms that are easy to live in',
-          lead: 'Stillform designs homes and small workplaces from the materials up: oak, lime, linen and stone, chosen to be touched every day.',
+          heading: 'Colour, light, a place to sit',
+          lead: 'Rooms for homes and workplaces, built from one strong colour and very few things.',
           primaryLabel: 'Arrange a consultation',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'See projects',
-          secondaryLink: collectionLink('projects'),
-          image: sampleImage('in-flat-2', 'A corner of a living room with a low oak table, a ceramic lamp and a linen-covered sofa against a limewashed wall'),
-          caption: 'Garden Flat, concept interior. A corner of the living room in oak, linen and limewash.'
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          image: sampleImage('in-landing-1', 'A stair landing with a cobalt blue wall, an oxblood red stair and one bentwood chair'),
+          captionTitle: 'Blue Landing',
+          captionLink: NO_LINK,
+          caption: 'Concept interior, 2026',
+          detail: sampleImage('in-landing-2', 'The oxblood red handrail against white plaster and the cobalt wall'),
+          detailCaption: 'Oxblood steel against cobalt limewash'
         }),
-        // The rooms come straight after the opening room: one large, its details in the margin, then three more.
+        // The rooms come straight after the opening room: one large, then two more as a pair.
         b.place('blog.posts', {
           eyebrow: '',
           heading: 'Concept interiors',
           lead: 'Rooms we have designed on paper, each with the materials it is made from.',
           collection: '@collection:projects',
-          count: 4,
+          count: 3,
           columns: '3',
-          imageShape: '4/3',
+          imageShape: 'auto',
           showExcerpt: false,
           showCategories: true,
           showDate: false,
@@ -57,8 +63,8 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           points: [],
           eyebrow: 'Materials first',
           heading: 'We choose what you will touch before we draw what you will see',
-          body: ['Every project starts on a table of samples: timber, plaster, fabric, stone. The room follows from what feels right in the hand.', 'It keeps choices honest, and it keeps the finished room calm.'],
-          image: sampleImage('in-materials', 'Material samples laid flat on plaster: oak veneer, limewash, linen, stone tile and a brass offcut'),
+          body: ['Every project starts on a table of samples: timber, plaster, cloth, stone, and the one colour the room will be known by.', 'It keeps the choices honest. The finished room holds nothing that was not on the table.'],
+          image: sampleImage('in-boards', 'Tall painted sample boards in cobalt, oxblood, apricot and bone leaning against a white wall'),
           actionLabel: '',
           actionLink: NO_LINK,
           linkLabel: 'Our approach',
@@ -79,7 +85,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           showAuthor: false,
           linkLabel: 'Services',
           link: pageLink('services')
-        }, { variant: { layout: 'text' } })
+        }, { variant: { layout: 'text' }, overrides: { cardTitle: { base: { textStyle: tok('text.h1') }, phone: { textStyle: tok('text.h2') } } } })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Full interior design, single-room design and consultations.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Three ways of working, from a single conversation to a whole home.' }),
@@ -102,7 +108,17 @@ export const INTERIORS_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'alternating' } })
       ]),
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How a Stillform project runs, step by step.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Approach', lead: 'Four steps, each ending with something to look at and decide.' }, OVER_RULED_LIST),
+        b.place('hero.split', {
+          eyebrow: 'Approach',
+          heading: 'It starts on the table',
+          lead: 'Four steps, each ending with something to look at and decide.',
+          image: sampleImage('in-materials', 'Material samples laid flat on plaster: oak, cobalt limewash, oxblood linen, stone and a brass offcut'),
+          captionTitle: 'The sample table',
+          captionLink: NO_LINK,
+          caption: 'Limewash, linen, oak, stone',
+          detail: sampleImage('in-limewash', 'A hand brushing cobalt limewash across bare plaster'),
+          detailCaption: 'The first coat'
+        }, { variant: { layout: 'media-start' } }),
         b.place('content.steps', {
           eyebrow: '',
           heading: '',
@@ -118,74 +134,84 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           actionLabel: '',
           actionLink: NO_LINK
         }, { variant: { layout: 'default' } }),
-        // One picture with its words beside it, rather than a gallery of one that leaves half its band empty.
-        b.place('content.media', {
-          points: [],
-          eyebrow: '',
-          heading: 'On the sample table',
-          body: ['Each room is decided on a table like this one: the timber, plaster, fabric and stone laid out together, in the light of the room they are for.'],
-          image: sampleImage('in-materials', 'Material samples laid flat on plaster: oak veneer, limewash, linen, stone tile and a brass offcut'),
-          caption: 'Oak veneer, limewash, linen, stone tile and a brass offcut, for a living room.',
-          actionLabel: '',
-          actionLink: NO_LINK,
-          linkLabel: ''
-        }, { variant: { tone: 'muted', layout: 'media-end' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The designer behind Stillform Interiors.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'About the studio', lead: 'One designer, a small network of makers and a table of samples.' }),
-        b.place('content.media', {
-          points: [],
-          eyebrow: '',
-          heading: 'Quiet rooms, made carefully',
-          body: ['Stillform is a one-person studio, working with a few trusted joiners, plasterers and upholsterers. It takes on a handful of projects each year.', 'The studio’s rooms are neutral and warm, built around natural materials and good light, and kept simple enough to be lived in rather than looked at.'],
+        b.place('hero.split', {
+          eyebrow: 'About the studio',
+          heading: 'One designer, one strong colour at a time',
+          lead: 'Stillform is one designer, a circle of makers and a table of samples.',
           image: sampleImage('in-person', 'The designer in a bright room'),
-          actionLabel: '',
-          actionLink: NO_LINK,
-          linkLabel: ''
-        }, {
-          // A portrait is upright, so it is shown upright and uncut, the picture and the copy in equal halves.
-          overrides: { container: { base: { 'var:pictureShare': 5 } }, media: { base: { aspectRatio: '4/5' } } }
-        }),
-        b.place('blog.posts', {
+          captionTitle: 'In the studio',
+          captionLink: NO_LINK,
+          caption: 'With the next set of samples',
+          detail: sampleImage('in-boards', 'Tall painted sample boards in cobalt, oxblood, apricot and bone leaning against a white wall'),
+          detailCaption: 'This season’s boards'
+        }, { variant: { layout: 'default' }, overrides: { detailMedia: { base: { objectPosition: '12% 50%' } } } }),
+        b.place('content.text', {
           eyebrow: '',
-          heading: 'Recent rooms',
+          heading: 'Few things, chosen hard',
+          body: ['Stillform works with a few trusted joiners, plasterers and upholsterers, and takes on a handful of projects each year.', 'Every room begins with one colour and the light it will be seen in. The rest is natural material and restraint, so the room is simple to live in and easy to remember.'].join('\n\n')
+        }),
+        b.place('media.gallery', {
+          eyebrow: '',
+          heading: 'Two rooms, close to',
           lead: '',
-          collection: '@collection:projects',
-          count: 3,
-          columns: '3',
-          imageShape: 'auto',
-          showExcerpt: false,
-          showCategories: true,
-          showDate: false,
-          showAuthor: false,
-          linkLabel: 'All projects',
-          link: collectionLink('projects')
-        }, { variant: { layout: 'masonry' } })
+          images: [
+            { id: 'g-1', image: sampleImage('in-bedroom-1', 'A guest bedroom with a linen-covered bed, limewashed walls and a wool throw'), caption: 'Guest Bedroom. One wool, one linen, one lamp.', action: 'image' },
+            { id: 'g-2', image: sampleImage('in-kitchen-2', 'An oak cabinet door with a brass pull beside the edge of a stone worktop'), caption: 'The Oak Kitchen. The pull was chosen first.', action: 'image' }
+          ]
+        }, { variant: { layout: 'staggered' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange a consultation with Stillform Interiors.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Arrange a consultation', lead: 'Tell us about the room and what you would like to change. We reply within three working days.' }),
-        enquiry(
-          b,
-          {
-            heading: 'Write directly',
-            items: [
-              { id: 'c-mail', icon: 'mail', label: 'Email', value: 'hello@stillform.example', link: { type: 'email', target: 'hello@stillform.example' } },
-              { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'Consultations at your home or by video', link: NO_LINK }
+        // What a consultation is, step by step beside the table it happens at, then the form.
+        b.place('layout.split', {}, {
+          name: 'The consultation',
+          slots: {
+            primary: [
+              b.place('content.steps', {
+                eyebrow: '',
+                heading: 'Arrange a consultation',
+                headingLevel: 'h1',
+                lead: 'It starts with one room and a table of samples.',
+                steps: [
+                  { id: 'c-1', title: 'Tell us about the room', description: 'How it is used now, and what does not work.' },
+                  { id: 'c-2', title: 'We reply within three working days', description: 'With a time to visit you at home.' },
+                  { id: 'c-3', title: 'We bring the samples', description: 'A morning at your table, and a written note on what to do first.' }
+                ],
+                actionLabel: 'Email the studio',
+                actionLink: { type: 'email', target: 'hello@stillform.example' }
+              }, { variant: { layout: 'split' } })
+            ],
+            secondary: [
+              b.place('media.gallery', {
+                eyebrow: '',
+                heading: '',
+                lead: '',
+                images: [{ id: 'g-1', image: sampleImage('in-table', 'Hands laying a cobalt sample beside an oxblood linen swatch on a pale stone table'), caption: 'A consultation, half an hour in.', action: 'none' }]
+              }, { variant: { layout: 'sequence' }, overrides: { image: { phone: { aspectRatio: '5/4' } } } })
             ]
           },
-          {
-            heading: 'Tell us about the room',
-            fields: [
-              { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-              { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-              { id: 'f-service', label: 'Which service interests you?', name: 'service', type: 'select', required: true, options: choices('Full interior design\nSingle-room design\nConsultation and sourcing\nNot sure yet'), placeholder: '' },
-              { id: 'f-message', label: 'Which rooms, and what would you like to change?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'How the room is used now, what does not work, and the town or area it is in is enough to start.' },
-              { id: 'f-time', label: 'When would you like to begin?', name: 'timing', type: 'select', required: false, options: choices('Within three months\nIn three to twelve months\nMore than a year away\nJust exploring'), placeholder: '' },
-              { id: 'f-budget', label: 'Budget, if you have one in mind', name: 'budget', type: 'text', required: false, placeholder: '', hint: 'A rough range helps us suggest the right way to work.' }
-            ],
-            submitLabel: 'Send enquiry'
-          }
-        )
+          variant: { side: 'start', divider: 'none' },
+          overrides: { root: { base: { paddingBlockStart: tok('space.lg') } }, container: { base: { 'var:primaryShare': 7 } } }
+        }),
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'Tell us about the room',
+          lead: '',
+          directNote: 'Or write directly',
+          directLabel: 'hello@stillform.example',
+          directLink: { type: 'email', target: 'hello@stillform.example' },
+          endpoint: '',
+          accessKey: '',
+          fields: [
+            { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+            { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+            { id: 'f-service', label: 'Which service interests you?', name: 'service', type: 'choice', required: true, options: choices('Full interior design\nSingle-room design\nConsultation and sourcing\nNot sure yet'), placeholder: '' },
+            { id: 'f-message', label: 'Which rooms, and what would you like to change?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'The town or area it is in, and a rough budget if you have one, help us suggest the right way to work.' },
+            { id: 'f-time', label: 'When would you like to begin?', name: 'timing', type: 'select', required: false, options: choices('Within three months\nIn three to twelve months\nMore than a year away\nJust exploring'), placeholder: '' }
+          ],
+          submitLabel: 'Send enquiry'
+        }, { variant: { tone: 'muted' } })
       ])
     ],
     collections: [
@@ -198,17 +224,57 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           hasBody: true,
           route: '/projects/',
           pages: { detail: true, archive: true },
-          taxonomies: { categories: { label: 'Categories', terms: { living: { label: 'Living' }, kitchens: { label: 'Kitchens' }, working: { label: 'Working' } } } },
-          fields: projectFields('Status', ['Concept interior']),
+          taxonomies: { categories: { label: 'Room', terms: { living: { label: 'Living' }, kitchens: { label: 'Kitchens' }, working: { label: 'Working' } } } },
+          fields: { finishes: FINISHES, view: { type: 'string', label: 'Caption of the featured picture', default: '' }, ...projectFields('Status', ['Concept interior']) },
           cardFields: ['place', 'status'],
           archivePreset: { layout: 'grid', columns: 3, imageShape: '4/3', show: { categories: true } },
           browse: { search: false, filters: ['terms.categories'] },
           pageSize: 12
         },
-        entryLayout: 'room',
+        entryLayout: 'palette',
         archiveLayout: 'room-index',
         inMenu: true,
         entries: [
+          {
+            title: 'Red Galley',
+            terms: { categories: ['kitchens'] },
+            publishedAt: '2026-11-04',
+            draft: false,
+            excerpt: 'A one-wall kitchen in oxblood lacquer and terrazzo, with a single cobalt lamp.',
+            featuredImage: sampleRef('in-galley-1'),
+            values: {
+              place: 'Top-floor flat, one long wall',
+              year: '2026',
+              status: CONCEPT,
+              finishes: finishes([['lacquer', 'Oxblood lacquer, the doors', 60], ['chalk', 'White plaster, the wall', 24], ['oak', 'Oak, the floor', 9], ['terrazzo', 'Terrazzo, the worktop', 5], ['cobalt', 'Cobalt, one lamp', 2]]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Kitchen'], ['Role', 'Stillform, interior design']]),
+              view: 'The whole kitchen on one wall, in afternoon sun.',
+              pictures: shots([
+                ['in-galley-2', 'The lamp, over the worktop, in the evening.']
+              ])
+            },
+            body: 'Everything that stores, cooks or washes is behind one colour, so there is one thing to look at from the sofa and nothing to tidy. The lamp is the only blue in the room. It hangs where you stand to cook.'
+          },
+          {
+            title: 'Blue Landing',
+            terms: { categories: ['living'] },
+            publishedAt: '2026-01-30',
+            draft: false,
+            excerpt: 'A stair landing in cobalt limewash, with an oxblood rail and one chair.',
+            featuredImage: sampleRef('in-landing-1'),
+            values: {
+              place: 'Stair landing, town house',
+              year: '2026',
+              status: CONCEPT,
+              finishes: finishes([['cobalt', 'Cobalt limewash, the wall', 48], ['red', 'Oxblood paint, the stair and its rail', 20], ['oak', 'Oak, the treads and the floor', 17], ['chalk', 'White plaster, the side that gets the sun', 15]]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Hall and stair'], ['Role', 'Stillform, interior design']]),
+              view: 'The landing in late morning, one chair at the turn of the stair.',
+              pictures: shots([
+                ['in-landing-2', 'The steel rail against the limewashed wall.']
+              ])
+            },
+            body: 'A study for the part of a house people only pass through. Two colours and the sun do the work, and the chair gives anyone a reason to stop.'
+          },
           {
             title: 'Garden Flat',
             terms: { categories: ['living'] },
@@ -220,14 +286,14 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               place: 'Ground-floor flat, terraced street',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Living room'], ['Materials', 'Limewash, linen, oak, wool'], ['Palette', 'Chalk, oatmeal, oak'], ['Role', 'Interior design: Stillform']]),
+              finishes: finishes([['chalk', 'Limewash, the walls', 42], ['linen', 'Linen, the sofa and the curtains', 30], ['wool', 'Wool, the rug and the throws', 16], ['oak', 'Oak, the tables', 12]]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Living room'], ['Role', 'Stillform, interior design']]),
+              view: 'The living room, looking to the garden doors.',
               pictures: shots([
-                ['in-flat-1', 'The living room, looking to the garden doors.'],
-                ['in-flat-2', 'A low oak table and a ceramic lamp.'],
-                ['in-materials', 'The sample table for the room.']
+                ['in-flat-2', 'A low oak table and a ceramic lamp.']
               ])
             },
-            body: ['A study for a ground-floor flat with tall doors and a narrow garden. The room is kept calm so the garden is the picture.', 'The palette is chalk, oatmeal and oak, with one deeper tone in the rug to hold the floor.'].join('\n\n')
+            body: 'The doors are tall and the garden is narrow, so the room is kept calm and the garden is the picture. The one deep tone is on the floor, where it holds everything else down.'
           },
           {
             title: 'The Oak Kitchen',
@@ -240,33 +306,35 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               place: 'Family house, rear of the ground floor',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Kitchen'], ['Materials', 'Oak, honed limestone, brass'], ['Palette', 'Oak and stone'], ['Role', 'Interior design: Stillform']]),
+              finishes: finishes([['oak', 'Oak, the doors and the table', 58], ['chalk', 'Plaster, the walls', 26], ['stone', 'Honed limestone, the worktop', 14], ['brass', 'Brass, the pulls and the tap', 2]]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Kitchen'], ['Role', 'Stillform, interior design']]),
+              view: 'The kitchen in morning light.',
               pictures: shots([
-                ['in-kitchen-1', 'The kitchen in morning light.'],
                 ['in-kitchen-2', 'An oak door with a brass pull, beside the stone worktop.']
               ])
             },
-            body: 'The cooking happens on one wall, under the window; the other is storage, hidden behind oak doors. A simple plan, made warm by the detail of the handles and the edge of the stone.'
+            body: 'The sink sits under the window and the hob on the wall beside it; everything else is stored behind oak doors. A simple plan, made warm by the detail of the handles and the edge of the stone.'
           },
           {
             title: 'Reading Room',
             terms: { categories: ['living'] },
-            publishedAt: '2026-06-24',
+            publishedAt: '2026-10-20',
             draft: false,
-            excerpt: 'A small room of shelves, an armchair and a lamp.',
+            excerpt: 'Shelves, an armchair and a lamp.',
             featuredImage: sampleRef('in-reading-1'),
             values: {
               place: 'Upstairs box room, terraced house',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Materials', 'Oak, wool, ceramic'], ['Role', 'Interior design: Stillform']]),
+              finishes: finishes([['oak', 'Oak, the shelves', 64], ['wool', 'Wool, the chair and the rug', 26], ['ceramic', 'Stoneware, the bowls', 10]]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Role', 'Stillform, interior design']]),
+              view: 'The room in the evening.',
               pictures: shots([
-                ['in-reading-1', 'The room in the evening.'],
                 ['in-reading-2', 'Books and a ceramic bowl on the shelves.'],
                 ['in-reading-3', 'The chair and a side table by the window.']
               ])
             },
-            body: 'A study for a small room whose only job is to be sat in. The shelves are built in, the lamp is low, and the chair faces the window.'
+            body: 'A study for a room whose only job is to be sat in. The shelves are built in, the lamp is low, and the chair sits beside the window.'
           },
           {
             title: 'Studio Office',
@@ -279,9 +347,10 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               place: 'Garden outbuilding',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Materials', 'Oak, plaster, linen'], ['Role', 'Interior design: Stillform']]),
+              finishes: finishes([['chalk', 'Plaster, the walls', 55], ['oak', 'Oak, the desk and the floor', 37], ['linen', 'Linen, the curtain', 8]]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Role', 'Stillform, interior design']]),
+              view: 'The desk along the wall, beside the window.',
               pictures: shots([
-                ['in-office-1', 'The desk under the window.'],
                 ['in-office-2', 'A lamp, a notebook and a cup.']
               ])
             },
@@ -298,9 +367,10 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               place: 'Second bedroom, cottage',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Bedroom'], ['Materials', 'Limewash, linen, wool, oak'], ['Role', 'Interior design: Stillform']]),
+              finishes: finishes([['chalk', 'Limewash, the walls', 45], ['linen', 'Linen, the bed and the curtains', 32], ['wool', 'Wool, the blanket', 13], ['oak', 'Oak, the bedside table', 10]]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Bedroom'], ['Role', 'Stillform, interior design']]),
+              view: 'The bed against the limewashed wall.',
               pictures: shots([
-                ['in-bedroom-1', 'The bed against the limewashed wall.'],
                 ['in-bedroom-2', 'A bedside table with a lamp.']
               ])
             },
@@ -333,7 +403,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             values: {
               status: statusValue('Whole home'),
               facts: facts([['Suits', 'A whole home or a floor of one'], ['Includes', 'Brief, concept, materials, plans, sourcing, site visits'], ['Fee', 'A fixed fee for each stage']]),
-              pictures: shots([['in-flat-2', 'A corner of a living room from a whole-home project.']])
+              pictures: shots([['in-flat-1', 'Garden Flat: the living room, where a whole-home design would begin.'], ['in-flat-2', 'The table and the lamp, close to.']])
             },
             body: ['For a home that needs rethinking as a whole. We design every room together, so the materials and the light run through the house.', 'You will be asked to decide a little at a time, at the end of each stage.'].join('\n\n')
           },
@@ -342,11 +412,11 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             publishedAt: '2026-03-02',
             draft: false,
             excerpt: 'One living room, kitchen or study: a plan, a palette and a schedule of what to buy, to carry out yourself or with us.',
-            featuredImage: sampleRef('in-reading-1'),
+            featuredImage: sampleRef('in-galley-1'),
             values: {
               status: statusValue('One room'),
               facts: facts([['Suits', 'A single living room, kitchen or study'], ['Includes', 'Brief, materials, plans, sourcing'], ['Fee', 'A fixed fee']]),
-              pictures: shots([['in-reading-3', 'A chair and a side table, from a single-room project.']])
+              pictures: shots([['in-galley-1', 'Red Galley: one wall, one colour.']])
             },
             body: 'For the one room that is not working. You receive a plan, a palette and a schedule of what to buy and what to build, and you can carry it out yourself or ask us to.'
           },
@@ -355,11 +425,11 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             publishedAt: '2026-03-01',
             draft: false,
             excerpt: 'A morning at your home with a table of samples, and a short written note on what to do first.',
-            featuredImage: sampleRef('in-materials'),
+            featuredImage: sampleRef('in-table'),
             values: {
               status: statusValue('Advice'),
               facts: facts([['Suits', 'Deciding what to do, or what to buy'], ['Includes', 'A home visit and a short written note'], ['Fee', 'A fixed fee for the visit']]),
-              pictures: shots([['in-office-2', 'A desk detail, from a consultation.']])
+              pictures: shots([['in-table', 'Samples on the table, at your home.']])
             },
             body: 'A morning at your home with a table of samples. You leave with a short written note on what to do first, what to leave alone and where to find it.'
           }

@@ -66,7 +66,7 @@
 			{#each items as item (item.id)}
 				<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
 					{#if has(item.icon)}<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>{/if}
-					<div class="contact__text">
+					<div class={['contact__text', so_o?.methodText, so_oi?.[item.id]?.methodText]}>
 						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
 						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{@render value(item.value)}</SoLink>
 					</div>
@@ -156,7 +156,9 @@
 	}
 
 	/* One hairline above every way in, and one under the last. */
+	/* The Method label width: how many twelfths of a row's words the label takes beside its value. */
 	.contact__list {
+		--contact-label-split: 4;
 		display: block;
 		min-width: 0;
 		border-block-end: 1px solid var(--contact-rule);
@@ -166,6 +168,8 @@
 		grid-template-columns: auto minmax(0, 1fr);
 		align-items: start;
 		column-gap: var(--so-space-md);
+		/* One row of its own: this is the space between the label and its value, which the words inherit. */
+		row-gap: var(--so-space-2xs);
 		padding-block: var(--so-space-md);
 		border-block-start: 1px solid var(--contact-rule);
 	}
@@ -184,7 +188,7 @@
 	.contact__text {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xs);
+		row-gap: inherit;
 		min-width: 0;
 	}
 	.contact__label {
@@ -230,7 +234,7 @@
 		}
 		.contact__text {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--contact-label-split) / 12) minmax(0, 1fr);
 			align-items: baseline;
 			column-gap: var(--so-grid-gutter);
 		}

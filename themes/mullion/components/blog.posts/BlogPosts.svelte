@@ -5,10 +5,11 @@
 	 * date. No excerpts or author unless asked for, and no card around anything.
 	 *
 	 * Layouts: Grid (two to four across), Masonry (each picture keeps its own shape, in rows set to one height that
-	 * fill the measure, read left to right), Sequence (a monograph's rhythm: a
-	 * large plate, then a pair of unequal width, then a plate on the other side, each picture with its caption under
-	 * it and more room between entries than inside one), Featured first (the first entry large with its details
-	 * beside it, the rest in the grid), Standard (a single journal column), Image left, Image right and Alternating (a
+	 * fill the measure, read left to right), Sequence (a monograph's rhythm, set by the pictures themselves: a landscape
+	 * is a plate nine columns wide with its label standing in the margin beside its foot, an upright hangs in a pair
+	 * with the picture after it, the two on one line, and a panorama runs the whole measure), Featured first (the first
+	 * entry large with its details beside it, the rest in the grid), Standard (a single journal column), Image left,
+	 * Image right and Alternating (a
 	 * row each: picture and details), and Text only (a ruled index of titles). Masonry with no
 	 * more entries than columns is one row, held lower, like a contact sheet. On a phone the pictures stack,
 	 * or, with Compact rows, each entry is a row with its picture small beside its title (more of the work under an
@@ -54,13 +55,24 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 	// A picture's width over its height, for a masonry row that sets its pictures to one height.
 	const ratio = (image) => (Number(image?.width) > 0 && Number(image?.height) > 0 ? Number(image.width) / Number(image.height) : undefined);
 	const pictured = $derived(variant_layout !== 'text');
+	// The layouts whose rows stand apart from one another, by a gap the owner sets: the rest share or solve their rows.
+	const spaced = $derived(!['text', 'sequence', 'masonry'].includes(variant_layout));
 	// Masonry sets each row of entries to one height, as wide as the row: an entry's width is its picture's width over
 	// its height (its share) times the row's height, so a row of shares adding up to S at H high fills the measure when
-	// H = (measure - gutters) / S. A share is held between 2:3 and 3:1, so a panorama fills its place at the row's
+	// H = (measure - gutters) / S. A share is held between 1:2 and 3:1, so a panorama fills its place at the row's
 	// height (it can't take most of a row of three) and a tall work keeps room for its title; a chosen shape gives
 	// every entry that shape's share, and an entry with no picture a square's, as narrow a gap as its caption allows.
 	// A short last row keeps the height of the row above it rather than growing, except that a lone
@@ -68,7 +80,8 @@
 	// where they were counted even when a held-down row leaves room at its end. Rows are counted at the columns set
 	// from desktop up, and at two on a tablet, except that a contact sheet of three stays one row of three.
 	const SHAPES = { '16/9': 16 / 9, '3/2': 3 / 2, '4/3': 4 / 3, '1/1': 1, '3/4': 3 / 4 };
-	const share = (item) => Math.min(3, Math.max(2 / 3, SHAPES[imageShape] ?? ratio(item.image) ?? (has(item.image) ? 1.5 : 1)));
+	// Rounded once, here, so a row's total is exactly what its pictures add up to and never a hair more than the row.
+	const share = (item) => Number(Math.min(3, Math.max(0.5, SHAPES[imageShape] ?? ratio(item.image) ?? (has(item.image) ? 1.5 : 1))).toFixed(3));
 	const rowsOf = (list, size, first = size) => {
 		const out = new Map();
 		let above;
@@ -88,6 +101,37 @@
 		}
 		return out;
 	};
+	// Sequence hangs the entries one after another by the shape of their pictures. Each place is [its kind, its first
+	// column, the line it ends on]; plates change sides, so the label moves from one margin to the other.
+	const hang = (list) => {
+		const out = new Map();
+		const shape = (item) => {
+			const r = SHAPES[imageShape] ?? ratio(item.image) ?? 1.5;
+			return r >= 2 ? 'wide' : r < 1 ? 'tall' : 'land';
+		};
+		let plate = list.length < 2 || shape(list[0]) !== 'tall';
+		let side = 0;
+		for (let i = 0; i < list.length; i++) {
+			const kind = shape(list[i]);
+			const next = list[i + 1];
+			if (kind === 'wide') {
+				out.set(list[i].id, ['wide', 1, 13]);
+				plate = false;
+			} else if (!next || shape(next) === 'wide' || (plate && kind === 'land')) {
+				out.set(list[i].id, kind === 'tall' ? (side ? ['plate', 8, 13] : ['plate', 1, 6]) : side ? ['plate', 4, 13] : ['plate', 1, 10]);
+				side = 1 - side;
+				plate = false;
+			} else {
+				const pair = kind === 'tall' ? (shape(next) === 'tall' ? [1, 6, 8, 13] : [1, 6, 7, 13]) : shape(next) === 'tall' ? [1, 8, 9, 13] : [1, 8, 9, 13];
+				out.set(list[i].id, ['first', pair[0], pair[1]]);
+				out.set(next.id, ['second', pair[2], pair[3]]);
+				i++;
+				plate = true;
+			}
+		}
+		return out;
+	};
+	const hung = $derived(variant_layout === 'sequence' ? hang(entries) : new Map());
 	const masonry = $derived(variant_layout === 'masonry');
 	const wide = $derived(masonry ? rowsOf(entries, Math.max(1, Number(columns) || 3)) : new Map());
 	// A list of no more entries than columns is one row, a contact sheet: a preview, so its height is held lower; a
@@ -116,6 +160,16 @@
 	// visitor can move from work to work by heading.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
+	// The slot's shape (width over height) where a layout cuts its pictures to one; none where each keeps its own.
+	const slot = $derived(
+		imageShape === 'auto'
+			? masonry || variant_layout === 'sequence'
+				? undefined
+				: variant_layout === 'standard'
+					? 16 / 9
+					: 3 / 2
+			: String(imageShape).split('/').reduce((wide, high) => Number(wide) / Number(high))
+	);
 	const sizes = $derived(
 		variant_layout === 'standard'
 			? '(min-width: 768px) 704px, 100vw'
@@ -125,7 +179,7 @@
 				? // A contact sheet's entry can be as wide as 2:1 at 20rem high; a row of columns is narrower.
 					'(min-width: 768px) 40rem, 100vw'
 			: variant_layout === 'grid' || variant_layout === 'featured'
-				? `(min-width: 1024px) ${Math.round(100 / Number(columns))}vw, (min-width: 768px) 50vw, 100vw`
+				? `(min-width: 1024px) ${Math.round(100 / (rest || Number(columns)))}vw, (min-width: 768px) 50vw, 100vw`
 				: '(min-width: 1024px) 58vw, 100vw'
 	);
 </script>
@@ -155,10 +209,12 @@
 			</div>
 		{/if}
 		{#if entries.length > 0}
-			<ul class={['posts__list', sheet && 'posts__list--sheet', pair && 'posts__list--pair', rest > 0 && `posts__list--rest-${rest}`, so_o?.list]}>
+			<ul class={['posts__list', sheet && 'posts__list--sheet', pair && 'posts__list--pair', rest > 0 && `posts__list--rest-${rest}`, so_o?.list, spaced && so_o?.rowGrid]}>
 				{#each entries as item, i (item.id)}
 					<li
-						class="posts__item"
+						class={['posts__item', variant_layout === 'sequence' && 'posts__place', hung.has(item.id) && `posts__item--${hung.get(item.id)[0]}`, hung.get(item.id)?.[0] === 'plate' && hung.get(item.id)[2] === 13 && 'posts__item--plate-end']}
+						style:--posts-from={hung.get(item.id)?.[1]}
+						style:--posts-to={hung.get(item.id)?.[2]}
 						style:--posts-share={masonry ? share(item).toFixed(3) : undefined}
 						style:--posts-n={masonry ? wide.get(item.id).n : undefined}
 						style:--posts-sum={masonry ? wide.get(item.id).sum.toFixed(3) : undefined}
@@ -172,7 +228,7 @@
 						style:--posts-lone2={masonry ? Number(narrow.get(item.id).lone) : undefined}
 					>
 						<article class={['posts__card', so_o?.card]}>
-							{#if pictured && has(item.image)}<SoImage image={item.image} sizes={variant_layout === 'featured' && i === 0 ? '(min-width: 1024px) 66vw, 100vw' : sizes} class={['posts__image', so_o?.cardImage]} />{/if}
+							{#if pictured && has(item.image)}<SoImage image={item.image} sizes={variant_layout === 'featured' && i === 0 ? cropped(item.image, slot ?? 3 / 2, '100vw') : masonry && share(item) > 2 ? '(min-width: 768px) 60rem, 100vw' : slot ? cropped(item.image, slot, sizes) : sizes} class={['posts__image', so_o?.cardImage]} />{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
 								<svelte:element this={itemHeading} class="posts__name"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink></svelte:element>
 								{#if sorted(item)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
@@ -248,8 +304,10 @@
 	}
 
 	.posts {
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		/* Pictures hung many to a page wear a narrower mount than the one a page opens on. */
+		--mount-share: 0.35;
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
 		align-content: center;
 	}
@@ -263,16 +321,11 @@
 		margin-inline: auto;
 	}
 
-	/* The intro hangs from a hairline: the title in the first columns, the lead in the second half of the row. */
+	/* The intro: the title at the start of the measure, the lead on the same line from the second half. */
 	.posts__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		padding-block-start: var(--so-space-lg);
-		border-block-start: 1px solid var(--posts-rule, var(--so-color-border));
-	}
-	:where(.posts--tone-inverse) .posts__intro {
-		border-color: color-mix(in srgb, currentColor 24%, transparent);
 	}
 	.posts__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -302,6 +355,8 @@
 
 	/* The entries: one column on a phone. */
 	.posts__list {
+		--posts-picture-split: 7;
+		--posts-row-height: 0;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-grid-gutter);
@@ -325,7 +380,7 @@
 		aspect-ratio: var(--posts-ratio);
 		object-fit: cover;
 		object-position: 50% 30%;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	.posts__body {
 		display: flex;
@@ -373,6 +428,7 @@
 		flex: 0 0 100%;
 		max-width: 34em;
 		margin-block-start: var(--so-space-xs);
+		text-wrap: pretty;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-body-line-height);
 		color: var(--posts-quiet, var(--so-color-muted));
@@ -396,7 +452,7 @@
 	   project. Entries sit further apart than a picture and its caption, so where one project ends is never in doubt.
 	   An entry without a picture hangs its caption from a hairline instead. */
 	:where(.posts--layout-sequence) .posts__list {
-		row-gap: var(--so-space-2xl);
+		row-gap: clamp(var(--so-space-2xl), 8vw, calc(var(--so-space-2xl) * 2));
 	}
 	:where(.posts--layout-sequence) .posts__card {
 		gap: var(--so-space-sm);
@@ -477,7 +533,7 @@
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 		:where(.posts--layout-masonry) .posts__list {
-			--posts-cap: 24rem;
+			--posts-cap: calc(24rem + var(--posts-row-height) * 1rem);
 			display: flex;
 			flex-wrap: wrap;
 			align-items: start;
@@ -485,10 +541,10 @@
 			container-type: inline-size;
 		}
 		:where(.posts--layout-masonry) .posts__list--sheet {
-			--posts-cap: 20rem;
+			--posts-cap: calc(20rem + var(--posts-row-height) * 1rem);
 		}
 		:where(.posts--layout-masonry) .posts__list--pair {
-			--posts-cap: 28rem;
+			--posts-cap: calc(28rem + var(--posts-row-height) * 1rem);
 		}
 		/* The row's height: the height that fills the measure, held to the cap; a row that would come within a sixth of
 		   filling the measure at the cap fills it instead, so a row ends at the measure or clearly short of it, never
@@ -524,7 +580,8 @@
 			grid-row: 1;
 			align-self: end;
 			justify-self: start;
-			width: auto;
+			/* The width is the row's share, never the size of the file the browser chose, so a row fills its measure. */
+			width: 100%;
 			height: auto;
 			max-width: 100%;
 			max-height: 100%;
@@ -556,34 +613,63 @@
 			font-size: var(--so-text-body-size);
 		}
 		:where(.posts--layout-image-left .posts__card, .posts--layout-image-right .posts__card, .posts--layout-alternating .posts__card) :global(.posts__image) {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span var(--posts-picture-split);
 			grid-row: 1;
 		}
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__body {
-			grid-column: 8 / -1;
+			grid-column: calc(var(--posts-picture-split) + 1) / -1;
 			grid-row: 1;
 			padding-block-start: var(--so-space-xs);
 			border-block-start: 1px solid var(--posts-rule, var(--so-color-border));
 		}
 		:where(.posts--layout-image-right .posts__card, .posts--layout-alternating .posts__item:nth-child(even) .posts__card) :global(.posts__image) {
-			grid-column: 6 / -1;
+			grid-column: calc(13 - var(--posts-picture-split)) / -1;
 		}
 		:where(.posts--layout-image-right) .posts__body,
 		:where(.posts--layout-alternating .posts__item:nth-child(even)) .posts__body {
-			grid-column: 1 / span 5;
+			grid-column: 1 / span calc(12 - var(--posts-picture-split));
 		}
-		/* Sequence on a tablet: the first of every three entries across the width, the next two as an even pair. */
+		/* Sequence: every row is two tracks, the pictures over their captions, so the pictures of a pair stand on one line
+		   and the captions start together. On a tablet plates run the measure and a pair shares it. */
 		:where(.posts--layout-sequence) .posts__list {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
-		:where(.posts--layout-sequence) .posts__item {
+		:where(.posts--layout-sequence) .posts__place {
 			grid-column: 1 / -1;
+			grid-row: span 2;
+			display: grid;
+			grid-template-columns: subgrid;
+			grid-template-rows: subgrid;
+			gap: var(--so-space-sm) var(--so-grid-gutter);
 		}
-		:where(.posts--layout-sequence) .posts__item:where(:nth-child(3n + 2)) {
-			grid-column: 1 / span 6;
+		:where(.posts--layout-sequence) .posts__place:where(.posts__item--first, .posts__item--second) {
+			grid-column: var(--posts-from) / var(--posts-to);
 		}
-		:where(.posts--layout-sequence) .posts__item:where(:nth-child(3n)) {
-			grid-column: 7 / -1;
+		:where(.posts--layout-sequence) .posts__card {
+			grid-column: 1 / -1;
+			grid-row: 1 / -1;
+			display: grid;
+			grid-template-columns: subgrid;
+			grid-template-rows: subgrid;
+			gap: var(--so-space-sm) var(--so-grid-gutter);
+		}
+		/* Placed as a box of its own, with the picture filling it: Firefox sizes shared rows wrongly from a picture whose
+		   wrapper has no box, and opens a gap as tall as the picture. */
+		:where(.posts--layout-sequence) .posts__card > :global(picture) {
+			display: block;
+			min-width: 0;
+			grid-column: 1 / -1;
+			grid-row: 1;
+			align-self: end;
+		}
+		:where(.posts--layout-sequence .posts__card) :global(.posts__image) {
+			grid-column: 1 / -1;
+			grid-row: 1;
+			align-self: end;
+		}
+		:where(.posts--layout-sequence) .posts__body {
+			grid-column: 1 / -1;
+			grid-row: 2;
 		}
 		/* Text only: a ruled index, the title and then its caption on one row. */
 		:where(.posts--layout-text) .posts__body {
@@ -620,14 +706,21 @@
 			grid-column: 1 / span 7;
 			justify-self: start;
 		}
-	}
-	/* Text only on a tablet: a column more for the date, so a long one stays on one line. Sequence on a tablet: the
-	   pair stands further apart than a picture from its caption, so the two read as two projects. */
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:where(.posts--layout-sequence) .posts__list {
-			column-gap: var(--so-space-xl);
+		/* With no category, date or author to show, the one line takes their place on the title's row. */
+		:where(.posts--layout-text .posts__body:not(:has(.posts__category, .posts__meta))) > .posts__text {
+			grid-column: 6 / span 6;
+			grid-row: 1;
+			align-self: start;
+			margin-block-start: 0.15em;
 		}
-		:where(.posts--layout-text) .posts__name {
+		:where(.posts--layout-text .posts__body:not(:has(.posts__category, .posts__meta))) > .posts__name {
+			grid-column: 1 / span 4;
+			align-self: start;
+		}
+	}
+	/* Text only on a tablet: a column more for the date, so a long one stays on one line. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.posts--layout-text .posts__body:has(.posts__category, .posts__meta)) > .posts__name {
 			grid-column: 1 / span 6;
 		}
 		:where(.posts--layout-text) .posts__category {
@@ -693,33 +786,38 @@
 			--posts-row-lone: var(--posts-lone, 0);
 		}
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__body {
-			grid-column: 9 / -1;
+			grid-column: calc(var(--posts-picture-split) + 2) / -1;
 		}
 		:where(.posts--layout-image-right) .posts__body,
 		:where(.posts--layout-alternating .posts__item:nth-child(even)) .posts__body {
-			grid-column: 1 / span 4;
+			grid-column: 1 / span calc(11 - var(--posts-picture-split));
 		}
 
-		/* Sequence from desktop: a plate of ten columns set in from one edge, then a pair of six and five columns with a
-		   column of paper between them; the next plate is set in from the other edge, and its pair is mirrored. The
-		   pictures keep their own proportions, top-aligned, so a pair reads as two plates on one spread. */
-		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n + 1)) {
-			grid-column: 3 / -1;
+		/* Sequence from desktop: a plate is nine columns, its label in the three beside it, standing on the picture's foot. */
+		:where(.posts--layout-sequence .posts__item--plate) .posts__card > :global(picture) {
+			grid-column: var(--posts-from) / var(--posts-to);
+			grid-row: 1 / -1;
 		}
-		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n + 4)) {
-			grid-column: 1 / span 10;
+		:where(.posts--layout-sequence .posts__item--plate .posts__card) :global(.posts__image) {
+			grid-column: var(--posts-from) / var(--posts-to);
+			grid-row: 1 / -1;
 		}
-		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n + 2)) {
-			grid-column: 1 / span 6;
+		:where(.posts--layout-sequence .posts__item--plate) .posts__body {
+			grid-column: var(--posts-to) / span 3;
+			grid-row: 1 / -1;
+			align-self: end;
+			margin-block-end: -0.3em;
 		}
-		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n + 3)) {
-			grid-column: 8 / -1;
+		:where(.posts--layout-sequence .posts__item--plate-end) .posts__body {
+			grid-column: calc(var(--posts-from) - 3) / span 3;
 		}
-		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n + 5)) {
-			grid-column: 1 / span 5;
+		:where(.posts--layout-sequence .posts__item--plate) .posts__body:where(:only-child) {
+			grid-column: 1 / -1;
 		}
-		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n)) {
-			grid-column: 7 / -1;
+		:where(.posts--layout-sequence .posts__item--plate .posts__body) :global(.posts__title) {
+			font-family: var(--so-text-h3-family);
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
 		}
 
 		/* Featured first: the first entry across the whole width, large, with its details in the margin beside it. */
@@ -798,10 +896,10 @@
 			aspect-ratio: auto;
 		}
 	}
-	/* A Sequence, Masonry or Grid with no pictures at all has no plates to set out: its entries become one ruled list
+	/* A layout of pictures with no pictures at all has no plates to set out: its entries become one ruled list
 	   across the measure, each title and caption on its own hairline, as Text only is, rather than captions scattered
 	   in the places pictures would have taken. */
-	:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) .posts__list:where(:not(:has(:global(.posts__image)))) {
+	:where(.posts:not(.posts--layout-text, .posts--layout-standard)) .posts__list:where(:not(:has(:global(.posts__image)))) {
 		display: flex;
 		flex-direction: column;
 		flex-wrap: nowrap;
@@ -809,13 +907,14 @@
 		gap: 0;
 		border-block-end: 1px solid var(--posts-rule, var(--so-color-border));
 	}
-	:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__item {
+	:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__item {
 		width: auto;
 		margin: 0;
 	}
-	:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__card {
+	:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__card {
 		display: flex;
 		flex-direction: column;
+		align-items: stretch;
 		gap: var(--so-space-2xs);
 		padding-block: var(--so-space-md);
 		border-block-start: 1px solid var(--posts-rule, var(--so-color-border));
@@ -823,46 +922,58 @@
 	/* From a tablet up, those ruled entries read across as Text only's do: the title, then its caption at the far side,
 	   so a list without pictures uses the measure rather than stacking every line in its first third. */
 	@media (min-width: 768px) {
-		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__body {
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__body {
 			display: grid;
+			align-self: stretch;
+			margin-block-end: 0;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: baseline;
 			max-width: none;
 		}
-		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__name {
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__name {
 			grid-column: 1 / span 7;
 		}
-		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) :is(.posts__category, .posts__meta) {
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) :is(.posts__category, .posts__meta) {
 			grid-row: 1;
 			grid-column: 8 / -1;
 		}
-		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__category:where(:has(+ .posts__meta)) {
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__category:where(:has(+ .posts__meta)) {
 			grid-column: 8 / span 3;
 		}
-		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__category:where(:has(+ .posts__meta))::after {
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__category:where(:has(+ .posts__meta))::after {
 			content: none;
 		}
-		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__meta:where(.posts__category + .posts__meta) {
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__meta:where(.posts__category + .posts__meta) {
 			grid-column: 11 / -1;
 		}
-		:where(.posts--layout-sequence .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-masonry .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-grid .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-featured .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__more) {
-			grid-column: 1 / span 7;
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard) .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__more) {
+			grid-column: 1 / span 5;
+			grid-row: 3;
 			justify-self: start;
 		}
-		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__text {
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__text {
 			grid-column: 1 / span 6;
 			grid-row: 2;
 		}
-		/* Featured first with no pictures has no opener to set apart: its first entry is a row like the others. */
-		:where(.posts--layout-featured) .posts__body:where(.posts__list:not(:has(:global(.posts__image))) *) {
+		/* With no category, date or author to show, the words take their place on the title's row. */
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard) .posts__list:not(:has(:global(.posts__image))) .posts__body:not(:has(.posts__category, .posts__meta))) > .posts__text {
+			grid-column: 7 / -1;
+			grid-row: 1 / span 3;
+		}
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard) .posts__list:not(:has(:global(.posts__image))) .posts__body:not(:has(.posts__category, .posts__meta))) > .posts__name {
+			grid-column: 1 / span 5;
+		}
+		/* With no pictures there is no opener to set apart, and the row's own rule is the only one. */
+		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) .posts__body:where(.posts__list:not(:has(:global(.posts__image))) *) {
 			padding-block-start: 0;
 			border-block-start: 0;
 		}
-		:where(.posts--layout-featured .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__title) {
-			font-family: var(--so-text-body-family);
-			font-size: var(--so-text-body-size);
-			line-height: var(--so-text-body-line-height);
+		:where(.posts--layout-featured .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-sequence .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-masonry .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__title) {
+			font-family: var(--so-text-h2-family);
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+			letter-spacing: var(--so-text-h2-tracking);
 		}
 		/* An entry with no picture in a Masonry row of pictures keeps its caption on the captions' line, hung from a
 		   hairline with the title's arrow, so it reads as an entry to open rather than a gap where a picture failed. */

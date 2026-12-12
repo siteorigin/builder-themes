@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Wide-picture hero, Mullion's way of opening a page on one image: a hairline, the heading beside a short statement
-	 * and its actions, then a wide picture the full width of the grid with its caption under it. No window, no frame,
-	 * no shadow: the picture is the thing. The Titled frame adds the picture's title as a small line above it, the way
-	 * a drawing carries its title; the stacked layout puts the statement under the heading instead of beside it.
+	 * Wide-picture hero, Mullion's way of opening a page on one panorama: a line of display type with a short statement
+	 * and its actions standing on the same line, then a wide picture with its caption under it. Edge to edge, the picture
+	 * runs to both sides of the window. No window, no frame, no shadow: the picture is the
+	 * thing. The Titled frame adds the picture's title as a small line above it, the way a drawing carries its title; the stacked layout puts the statement under the heading instead of beside it.
 	 * (The ids keep the contract the other themes share: "centered" is the stacked layout, "window" the titled frame.)
 	 */
 	import { has } from '../runtime/util.js';
@@ -22,11 +22,15 @@
 		secondaryLink = null,
 		image = { src: null, alt: '' },
 		frameTitle = '',
+		captionTitle = '',
+		captionLink = null,
 		caption = 'Corner House (concept). The south elevation, drawn at dusk.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'plain',
+		variant_width = 'content',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -35,8 +39,22 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel));
+	/** The owner may set the slot as tall as a square on a phone, and 2:1 from tablet up, whatever shape it starts as. */
+	const sizes = $derived(`${cropped(image, 2, variant_width === 'full' ? '(min-width: 768px) 100vw' : '(min-width: 1320px) 1320px')}, ${cropped(image, 1, '100vw')}`);
+	/** Published with no picture, the opening is its words alone: no empty frame, and no caption under nothing. */
+	const hasFigure = $derived(has(image) || so_editing === true);
 </script>
+{#if hasIntro || hasFigure}
 <section
 	class={[
 		'hero',
@@ -44,6 +62,7 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
+		`hero--width-${variant_width}`,
 		so_o?.root,
 		className
 	]}
@@ -82,23 +101,31 @@
 				{/if}
 			</div>
 		{/if}
+		{#if hasFigure}
 		<figure class={['hero__figure', so_o?.figure]}>
 			{#if variant_frame === 'window' && has(frameTitle)}
-				<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
+				<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.frameTitle]}>{frameTitle}</p>
 			{/if}
 			<div class={['hero__frame', so_o?.frame]}>
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1320px) 1320px, 100vw" class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes={sizes} class={['hero__media', so_o?.media]} />
 			</div>
-			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+			{#if has(captionTitle) || has(caption)}
+				<figcaption class={['hero__caption', so_o?.label]}>
+					{#if has(captionTitle)}<SoLink data-so-text={so_text?.('captionTitle')} link={captionLink} appearance="plain" class={['hero__work', so_o?.captionTitle]}>{captionTitle}</SoLink>{/if}
+					{#if has(caption)}<span data-so-text={so_text?.('caption')} class={['hero__note', so_o?.caption]}>{caption}</span>{/if}
+				</figcaption>
+			{/if}
 		</figure>
+		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.hero {
 		--hero-rule: color-mix(in srgb, currentColor 20%, transparent);
 		--hero-muted: var(--so-color-muted);
-		padding-block: var(--so-space-section);
+		padding-block: var(--so-space-2xl) var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
@@ -118,22 +145,20 @@
 	.hero__container {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
 
-	/* The Introduction part hangs from a hairline across the container. Stacked, the heading group and the copy are one
+	/* The Introduction part. Stacked, the heading group and the copy are one
 	   column; from tablet up, the heading takes its share of twelve columns and the copy the rest, its last line level
 	   with the heading's. The heading's share is its split. */
 	.hero__intro {
-		--hero-split: 7;
+		--hero-split: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
-		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid var(--hero-rule);
 	}
 	.hero__title {
 		display: flex;
@@ -159,12 +184,12 @@
 	}
 	.hero__heading {
 		max-width: 20em;
-		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
-		line-height: var(--so-text-h1-line-height);
-		font-weight: var(--so-text-h1-weight);
-		letter-spacing: var(--so-text-h1-tracking);
-		text-transform: var(--so-text-h1-transform, none);
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
 	}
 	.hero__lead {
 		max-width: 30em;
@@ -190,8 +215,7 @@
 	.hero__figure {
 		min-width: 0;
 	}
-	.hero__frame-title,
-	.hero__caption {
+	.hero__frame-title {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -202,16 +226,58 @@
 	.hero__frame-title {
 		margin-block-end: var(--so-space-sm);
 	}
+	/* The label: the work's name in the page's ink, a link when it leads somewhere, then what it is in the quiet one. */
 	.hero__caption {
-		max-width: 40em;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 var(--so-space-md);
 		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--hero-muted);
+	}
+	:where(.hero__caption) :global(.hero__work) {
+		font-size: 1.0714em;
+		font-weight: var(--so-text-button-weight);
+		color: var(--so-surface-ink, var(--so-color-text));
+	}
+	:where(.hero--tone-inverse .hero__caption) :global(.hero__work) {
+		color: var(--so-color-on-inverse);
+	}
+	/* A link's target is 44px tall without moving the line it stands on. */
+	:where(.hero__caption) :global(.hero__work:where(a)) {
+		padding-block: 0.75rem;
+		margin-block: -0.75rem;
+	}
+	:where(.hero__caption) :global(.hero__work:where(a))::after {
+		content: '→';
+		content: '→' / '';
+		margin-inline-start: 0.4em;
+	}
+	:where(.hero__caption) :global(.hero__work:where(a:dir(rtl)))::after {
+		content: '←';
+		content: '←' / '';
+	}
+	@media (hover: hover) {
+		:where(.hero__caption) :global(.hero__work:where(a:hover)) {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.25em;
+		}
+	}
+	.hero__note {
+		max-width: 40em;
 	}
 	/* The Frame part is the slot the picture fills: 3:2 on a phone, 2:1 from tablet up, so nothing shifts as it loads. */
 	.hero__frame {
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		background: var(--so-color-surface-alt);
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	:where(.hero__frame) :global(.hero__media) {
 		display: block;
@@ -229,9 +295,42 @@
 		color: var(--hero-muted);
 	}
 
+	/* Edge to edge: the picture leaves the container for both sides of the window (the page's own width, so a scroll bar
+	   never pushes it sideways); its caption keeps the container's start edge. */
+	:where(.hero--width-full) .hero__frame {
+		margin-inline: calc((100% - 100cqi) / 2 - var(--so-container-gutter));
+		border-radius: 0;
+	}
+	/* Centred, so a narrower figure narrows its caption and the picture still reaches both sides of the window. */
+	:where(.hero--width-full) .hero__figure {
+		align-self: center;
+		width: 100%;
+	}
+	.hero:where(.hero--width-full) {
+		container-type: inline-size;
+	}
+
+	/* Edge to edge on a phone, the picture opens the page and the words follow it. */
+	@media (max-width: 767.98px) {
+		.hero:where(.hero--width-full:has(.hero__figure)) {
+			padding-block-start: 0;
+		}
+		:where(.hero--width-full) .hero__figure {
+			order: -1;
+		}
+		.hero__intro:where(.hero--width-full *) {
+			gap: var(--so-space-lg);
+		}
+		:where(.hero--width-full) .hero__frame {
+			aspect-ratio: 12 / 5;
+		}
+	}
 	@media (min-width: 768px) {
 		.hero__frame {
 			aspect-ratio: 2 / 1;
+		}
+		:where(.hero--width-full) .hero__frame {
+			aspect-ratio: 13 / 5;
 		}
 		.hero__intro {
 			--hero-columns: max(2, var(--so-grid-columns));
@@ -252,6 +351,31 @@
 		}
 		:where(.hero__intro:not(:has(.hero__title))) .hero__copy {
 			grid-column: 1 / -1;
+		}
+		/* Beside the heading, the statement and its actions share the line the heading ends on. */
+		@media (min-width: 1024px) {
+			:where(.hero:not(.hero--layout-centered)) .hero__copy {
+				flex-direction: row;
+				align-items: end;
+				justify-content: space-between;
+				gap: var(--so-space-xl);
+			}
+			:where(.hero:not(.hero--layout-centered)) .hero__actions {
+				flex: none;
+				row-gap: 0;
+			}
+			:where(.hero:not(.hero--layout-centered)) .hero__lead {
+				margin-block-end: -0.3em;
+			}
+		}
+		/* A line of type alone over a picture from edge to edge: larger, its action at the far end of the same line. */
+		:where(.hero--width-full:not(.hero--layout-centered) .hero__intro:not(:has(.hero__lead, .hero__eyebrow))) .hero__heading {
+			font-size: calc(var(--so-text-display-size) * 1.3);
+			line-height: 1;
+		}
+		:where(.hero--width-full:not(.hero--layout-centered) .hero__intro:not(:has(.hero__lead))) .hero__copy {
+			justify-content: end;
+			align-items: end;
 		}
 		/* The stacked layout keeps everything in one column, the statement under the heading. */
 		:where(.hero--layout-centered) .hero__copy {

@@ -748,5 +748,129 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"handles-set": {
+		"props": {
+			"eyebrow": "Our rooms",
+			"heading": "Pictures in place of icons",
+			"lead": "A card can show its own picture: a wide one runs across the card, any other stands as a mark beside the cards that keep their icons.",
+			"items": [
+				{
+					"id": "c1",
+					"icon": "compass",
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "Material samples on a studio table"
+					},
+					"title": "Design consultation",
+					"description": "A two-hour visit to your home, with a written list of priorities.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "ruler",
+					"image": {
+						"assetId": "@media:in-kitchen-1",
+						"alt": "A kitchen with timber cabinets"
+					},
+					"title": "Kitchens",
+					"description": "Joinery, tiling and fittings drawn to the millimetre.",
+					"linkLabel": "See kitchens",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/kitchens"
+					}
+				},
+				{
+					"id": "c3",
+					"icon": "pen-tool",
+					"title": "Interior design",
+					"description": "Materials, colour and lighting chosen with you over focused reviews.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"rowGap": "80px"
+				}
+			},
+			"card": {
+				"base": {
+					"rowGap": "28px"
+				}
+			},
+			"imageFrame": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
+	},
+	"picture-height": {
+		"props": {
+			"eyebrow": "Our rooms",
+			"heading": "Pictures in place of icons",
+			"lead": "A card can show its own picture: a wide one runs across the card, any other stands as a mark beside the cards that keep their icons.",
+			"items": [
+				{
+					"id": "c1",
+					"icon": "compass",
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "Material samples on a studio table"
+					},
+					"title": "Design consultation",
+					"description": "A two-hour visit to your home, with a written list of priorities.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "ruler",
+					"image": {
+						"assetId": "@media:in-kitchen-1",
+						"alt": "A kitchen with timber cabinets"
+					},
+					"title": "Kitchens",
+					"description": "Joinery, tiling and fittings drawn to the millimetre.",
+					"linkLabel": "See kitchens",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/kitchens"
+					}
+				},
+				{
+					"id": "c3",
+					"icon": "pen-tool",
+					"title": "Interior design",
+					"description": "Materials, colour and lighting chosen with you over focused reviews.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"cardImage": {
+				"base": {
+					"height": "120px"
+				}
+			}
+		}
 	}
 }

@@ -25,6 +25,16 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+	const slot = $derived(variant_shape === 'square' ? 1 : variant_shape === 'wide' ? 2 : 3 / 2);
+
 	/** Each row's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
@@ -55,7 +65,7 @@
 					{@const pictureFirst = item.side === 'start'}
 					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
 						{#if pictureFirst}
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							<SoImage image={item.image} sizes={cropped(item.image, slot, 'auto, (min-width: 768px) 60vw, 100vw')} fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 						{/if}
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
 							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
@@ -66,7 +76,7 @@
 							{/if}
 						</div>
 						{#if !pictureFirst}
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							<SoImage image={item.image} sizes={cropped(item.image, slot, 'auto, (min-width: 768px) 60vw, 100vw')} fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 						{/if}
 					</li>
 				{/each}
@@ -77,8 +87,8 @@
 
 <style>
 	.alternating {
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
 		--alternating-quiet: var(--so-color-muted);
@@ -235,6 +245,26 @@
 		}
 		:where(.alternating__row--side-end) :global(.alternating__picture) {
 			grid-column: calc(var(--alternating-split) + 2) / -1;
+		}
+		/* A row with no picture reads across the measure: its title, then its words where the picture would begin. */
+		:where(.alternating__row:not(:has(:global(.alternating__picture)))) .alternating__copy {
+			display: grid;
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+			align-items: baseline;
+		}
+		:where(.alternating__row:not(:has(:global(.alternating__picture)))) .alternating__row-eyebrow {
+			grid-column: 1 / -1;
+		}
+		:where(.alternating__row:not(:has(:global(.alternating__picture)))) .alternating__title {
+			grid-column: 1 / span 5;
+		}
+		:where(.alternating__row:not(:has(:global(.alternating__picture))) .alternating__copy) > :global(:where(.alternating__text, .alternating__link)) {
+			grid-column: 6 / -1;
+			justify-self: start;
+		}
+		.alternating__rows:where(:not(:has(:global(.alternating__picture)))) {
+			gap: var(--so-space-xl);
 		}
 	}
 </style>

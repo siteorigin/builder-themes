@@ -347,5 +347,110 @@
 				}
 			]
 		}
+	},
+	"heading-least": {
+		"variants": {
+			"layout": "standard"
+		},
+		"props": {
+			"heading": "Newest project",
+			"lead": "The most recent set of pictures, with a note on how they were made.",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt, a bakery at six",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen. Two sentences are enough.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six"
+					},
+					"category": "Documentary"
+				}
+			]
+		},
+		"overrides": {
+			"cardBody": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"heading-most": {
+		"variants": {
+			"layout": "standard"
+		},
+		"props": {
+			"heading": "Newest project",
+			"lead": "The most recent set of pictures, with a note on how they were made.",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt, a bakery at six",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen. Two sentences are enough.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six"
+					},
+					"category": "Documentary"
+				}
+			]
+		},
+		"overrides": {
+			"cardBody": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"variants": {
+			"layout": "standard"
+		},
+		"props": {
+			"heading": "Newest project",
+			"lead": "The most recent set of pictures, with a note on how they were made.",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt, a bakery at six",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen. Two sentences are enough.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six"
+					},
+					"category": "Documentary"
+				}
+			]
+		},
+		"overrides": {
+			"cardText": {
+				"base": {
+					"maxWidth": "24em"
+				}
+			}
+		}
 	}
 }

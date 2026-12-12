@@ -4,22 +4,23 @@
  * questions people ask; About and Contact finish it. Every name, place and project is invented, and no client, award
  * or review is claimed.
  */
+import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue, OVER_RULED_LIST } from './common';
+import { NO_LINK, type NavLink, shellFor, choices, facts, projectFields, shots, statusValue } from './common';
 
-const DESCRIPTION = '{siteName} is an independent portrait and commercial photographer working in natural light, for people and small businesses.';
+const DESCRIPTION = '{siteName} is an independent portrait and commercial photographer working in natural light, for people and the places they work.';
 
 const answer = (text: string) => [{ type: 'p', spans: [{ text }] }];
 
 const NAV: NavLink[] = [['Work', collectionLink('work')], ['Services', pageLink('services')], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
-const SHELL = shellFor({ nav: NAV, action: 'Enquire about a session', actionLink: pageLink('contact'), tagline: 'Portrait and commercial photography, in natural light.', prompt: 'Planning a session? Tell Mira who or what to photograph, and when.', email: 'hello@mirafield.example' });
+const SHELL = shellFor({ nav: NAV, action: 'Enquire about a session', actionLink: pageLink('contact'), tagline: 'Portrait and commercial photography, north coast', prompt: 'Tell Mira who or what to photograph, and when.', email: 'hello@mirafield.example' });
 
 export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
   {
     id: 'mullion-photographer',
     name: 'Photographer',
-    description: 'For a portrait and commercial photographer: opens on a photograph, then a portfolio grid of recent work with a page for each project, priced services with an FAQ, an about page and an enquiry form.',
+    description: 'For a portrait and commercial photographer: opens on one photograph filling the window, its title cut into the corner, then recent work hung by the shape of each picture, with a page for each project, priced services with an FAQ, an about page and an enquiry form.',
     siteTypes: ['portfolio', 'business'],
     tags: ['photographer', 'photography', 'portrait photography', 'family photos', 'commercial photography', 'landscape photography', 'portfolio', 'pricing'],
     siteDescription: DESCRIPTION,
@@ -27,21 +28,27 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Portrait and commercial photography in natural light.' }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Portrait and commercial photography',
-          heading: 'People, places and the things they make',
-          lead: 'Sessions in natural light, made slowly enough that people forget the camera. Based by the coast and happy to travel.',
+          heading: 'Just after the pose',
+          lead: '',
           primaryLabel: 'Enquire about a session',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'See the work',
-          secondaryLink: collectionLink('work'),
-          image: sampleImage('ph-chapter-2', 'Two friends laughing on a sofa in a lived-in living room'),
-          caption: 'Chapter Two, 2026. Two friends at home, afternoon light.'
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          image: sampleImage('ph-swim', 'Three older swimmers in red, white and yellow caps floating with their heads together in dark water, all laughing'),
+          captionTitle: 'Cold Water',
+          captionLink: NO_LINK,
+          caption: 'The harbour swimmers, from the wall, 2025'
+        }, {
+          variant: { layout: 'cover' },
+          // All three caps stay in the frame; a phone keeps two of the three faces whole, rather than the middle of the group.
+          overrides: { figure: { base: { objectPosition: '50% 12%' }, phone: { objectPosition: '24% 50%' } } }
         }),
         b.place('blog.posts', {
           eyebrow: '',
           heading: 'Recent work',
           lead: '',
           collection: '@collection:work',
-          count: 6,
+          count: 5,
           columns: '3',
           imageShape: 'auto',
           showExcerpt: false,
@@ -50,16 +57,16 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           showAuthor: false,
           linkLabel: 'All work',
           link: collectionLink('work')
-        }, { variant: { layout: 'masonry' } }),
+        }, { variant: { layout: 'sequence' } }),
         b.place('content.media', {
           points: [],
-          eyebrow: 'About',
-          heading: 'Photographs made the way people actually are',
+          eyebrow: '',
+          heading: 'An hour of talk before the camera comes out',
           body: [
-            'Mira Field photographs people at work and at home, and the small businesses that make things by hand. She asks for an hour of conversation before the camera comes out, and the pictures are better for it.',
-            'Sessions run in the client’s own space, in the light that is already there.'
+            'Mira Field photographs people at work and at home, and the workshops that make things by hand. The conversation comes first, and the pictures are better for it.',
+            'Most sessions run in the client’s own space, in the light that is already there.'
           ],
-          image: sampleImage('ph-mira', 'Mira Field in her studio doorway, holding a camera low'),
+          image: sampleImage('ph-coffee-2', 'Hands making a pour-over coffee, steam rising from the dripper'),
           actionLabel: '',
           actionLink: NO_LINK,
           linkLabel: 'More about Mira',
@@ -71,7 +78,17 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Portrait sessions, commercial days and photographs for places, with the questions people ask.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Three ways of working: two with a starting price, and longer projects quoted after a first conversation.' }, OVER_RULED_LIST),
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'Services',
+          lead: 'Three ways of working: two with a starting price, and longer projects quoted after a first conversation.',
+          image: sampleImage('ph-chapter-2', 'Two friends in their sixties laughing together on a sofa at home'),
+          captionTitle: 'Chapter Two',
+          captionLink: NO_LINK,
+          caption: 'A portrait session at home, 2026'
+        }, { variant: { width: 'full' },
+          // A low plate, so the prices begin on the first screen.
+          overrides: { figure: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '5/4' } } } }),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: '',
@@ -81,6 +98,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           plans: [
             {
               id: 'service-portrait',
+              image: sampleImage('ph-shore-2', 'One of two friends in an indigo jacket leaning against a weathered sea wall, looking out of the picture'),
               name: 'Portrait session',
               pricePrefix: 'From',
               price: '£320',
@@ -94,6 +112,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             },
             {
               id: 'service-commercial',
+              image: sampleImage('ph-ceramics-2', 'A tall stoneware vase holding a dry branch against a warm grey wall'),
               name: 'Commercial day',
               pricePrefix: 'From',
               price: '£780',
@@ -107,6 +126,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             },
             {
               id: 'service-places',
+              image: sampleImage('ph-estuary-1', 'A wide estuary at low tide at dawn, wet mud reflecting a pale sky'),
               name: 'Places and landscape',
               pricePrefix: '',
               price: 'By commission',
@@ -114,12 +134,12 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               priceNote: '',
               description: 'Long-form projects about a place: a stretch of coast, a street, a building that is about to change.',
               badge: '',
-              features: [{ type: 'ul', items: [[{ text: 'A written proposal and quote' }], [{ text: 'Prints and a small book are possible' }]] }],
+              features: [{ type: 'ul', items: [[{ text: 'A written proposal and quote' }], [{ text: 'Prints and a bound book are possible' }]] }],
               actionLabel: 'Enquire about a project',
               actionLink: pageLink('contact')
             }
           ]
-        }),
+        }, { variant: { layout: 'pictures' } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions',
@@ -132,28 +152,40 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             { id: 'q-5', question: 'Do you retouch?', answer: answer('Colour and tone are refined to match across the set, and distractions such as stray cables are removed. People are never reshaped.') },
             { id: 'q-6', question: 'What if the weather is poor?', answer: answer('Most sessions work in any light. If a particular day matters, a backup date is agreed at booking at no cost.') }
           ],
-          structuredData: true
-        }, { variant: { tone: 'muted' } })
+          structuredData: true,
+          image: sampleImage('ph-roofs-2', 'A narrow alley between tall brick houses with a washing line, low light on the upper walls'),
+          caption: 'Rooftops, October, 2025'
+        }, { variant: { tone: 'muted', layout: 'picture' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About Mira Field and how a session works.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'About Mira', lead: 'A photographer who would rather make a few good pictures than many adequate ones.' }),
-        b.place('content.media', {
-          points: [],
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'About Mira',
+          lead: 'Mira trained as a printmaker before turning to photography, and still thinks of every session as a small edition: a few pictures, made carefully, that hold up on a wall.',
+          image: sampleImage('ph-mira', 'Mira Field in her studio doorway, holding a camera low'),
+          captionTitle: 'Mira Field',
+          captionLink: NO_LINK,
+          caption: 'In the studio doorway'
+        }, {
+          variant: { layout: 'media-start', width: 'full' },
+          // An upright portrait on five columns, whole, at the window's edge, with who she is beside it in a title's size.
+          overrides: { container: { base: { 'var:copyShare': 7 } }, lead: { base: { textStyle: tok('text.h2'), color: tok('color.text'), maxWidth: '24em' }, phone: { textStyle: tok('text.lead') } } }
+        }),
+        b.place('content.text', {
           eyebrow: '',
           heading: 'Slow sessions, honest pictures',
           body: [
-            'Mira trained as a printmaker before turning to photography, and still thinks of every session as a small edition: a few pictures, made carefully, that hold up on a wall.',
-            'She works with natural light and a single camera and lens, which keeps sessions calm and keeps the focus on the person in front of it.',
+            'Mira works with natural light and a single camera and lens, which keeps sessions calm and keeps the focus on the person in front of it.',
             'Outside commissions she photographs the estuary near her studio, a long-running personal project.'
-          ],
-          image: sampleImage('ph-mira', 'Mira Field in her studio doorway, holding a camera low'),
-          actionLabel: '',
-          actionLink: NO_LINK,
-          linkLabel: ''
-        }, {
-          // Her portrait is upright, so it is shown upright and uncut, as on the home page.
-          overrides: { container: { base: { 'var:pictureShare': 5 } }, media: { base: { aspectRatio: '4/5' } } }
+          ].join('\n\n')
         }),
+        // Her own project, the whole width of the page, between who she is and how she works.
+        b.place('media.gallery', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          images: [{ id: 'g-1', image: sampleImage('ph-estuary-pano', 'An estuary at dusk, channels of water shining in the mud'), caption: 'Low Water, a personal series on the estuary, 2025 to now.', action: 'none' }]
+        }, { variant: { layout: 'sequence' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } }),
         b.place('content.steps', {
           eyebrow: '',
           heading: 'How a session works',
@@ -168,29 +200,29 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Enquire about a session with Mira Field Photography.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Enquire about a session', lead: 'A few details are enough. Mira replies within two working days.' }),
-        enquiry(
-          b,
-          {
-            heading: 'Write directly',
-            items: [
-              { id: 'c-mail', icon: 'mail', label: 'Email', value: 'hello@mirafield.example', link: { type: 'email', target: 'hello@mirafield.example' } },
-              { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'By appointment, on the north coast', link: NO_LINK }
-            ]
-          },
-          {
-            heading: 'Tell Mira about the session',
-            fields: [
-              { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-              { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-              { id: 'f-service', label: 'What are you asking about?', name: 'service', type: 'select', required: true, options: choices('Portrait session\nCommercial day\nPlaces and landscape\nSomething else'), placeholder: '' },
-              { id: 'f-message', label: 'Who or what needs photographing?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'A few lines are enough. If a project from the Work page is close to what you want, name it.' },
-              { id: 'f-place', label: 'Where would the session be?', name: 'place', type: 'text', required: false, placeholder: '' },
-              { id: 'f-when', label: 'Roughly when?', name: 'when', type: 'text', required: false, placeholder: '', hint: 'A month or a season is enough.' }
-            ],
-            submitLabel: 'Send enquiry'
-          }
-        )
+        // The room the session happens in, hung as Home hangs its picture, with the enquiry beside it.
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'Choose a session',
+          headingLevel: 'h1',
+          lead: 'A few details are enough. Mira replies within two working days.',
+          directNote: 'Or write to her directly',
+          directLabel: 'hello@mirafield.example',
+          directLink: { type: 'email', target: 'hello@mirafield.example' },
+          image: sampleImage('ph-window', 'An empty chair beside a tall studio window, a camera on a tripod turned towards it'),
+          captionTitle: 'The studio',
+          caption: 'By appointment, on the north coast',
+          endpoint: '',
+          accessKey: '',
+          fields: [
+            { id: 'f-service', label: 'Which session?', name: 'service', type: 'choice', required: true, options: choices('Portrait session, from £320\nCommercial day, from £780\nPlaces and landscape, by commission\nNot sure yet'), placeholder: '' },
+            { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+            { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+            { id: 'f-message', label: 'Who or what needs photographing?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'A few lines are enough. If a project from the Work page is close to what you want, name it.' },
+            { id: 'f-when', label: 'Roughly where and when?', name: 'when', type: 'text', required: false, placeholder: '', hint: 'A town and a month, or a season.' }
+          ],
+          submitLabel: 'Send enquiry'
+        }, { variant: { layout: 'picture' } })
       ])
     ],
     collections: [
@@ -204,7 +236,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           route: '/work/',
           pages: { detail: true, archive: true },
           taxonomies: {
-            categories: { label: 'Categories', terms: { portrait: { label: 'Portrait' }, commercial: { label: 'Commercial' }, landscape: { label: 'Landscape' } } }
+            categories: { label: 'Subject', terms: { portrait: { label: 'Portrait' }, commercial: { label: 'Commercial' }, landscape: { label: 'Landscape' } } }
           },
           fields: projectFields('Status', ['Complete', 'Ongoing']),
           cardFields: ['place', 'year'],
@@ -212,16 +244,36 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           browse: { search: false, filters: ['terms.categories'] },
           pageSize: 12
         },
-        entryLayout: 'project',
+        entryLayout: 'session',
         archiveLayout: 'work-index',
         inMenu: true,
         entries: [
           {
+            title: 'Off Season',
+            terms: { categories: ['portrait'] },
+            publishedAt: '2026-03-14',
+            draft: false,
+            excerpt: 'Two old friends on a harbour wall, after the visitors have gone home.',
+            featuredImage: sampleRef('ph-shore-2'),
+            values: {
+              place: 'Harbour wall, north coast',
+              year: '2026',
+              status: statusValue('Complete'),
+              facts: facts([['Place', 'Harbour wall, north coast'], ['Type', 'Portrait, outdoors'], ['Year', '2026'], ['Credits', 'Photography and editing: Mira Field']]),
+              pictures: shots([
+                ['ph-shore-1', 'Mid-story, out of the wind.'],
+                ['ph-shore-2', 'A minute later, against the wall.'],
+                ['ph-shore-3', 'Then home, the long way, still on the same story.']
+              ])
+            },
+            body: 'I stayed by the wall when they set off. Even at the far end of the pier I could still tell which of them was talking.'
+          },
+          {
             title: 'Salt and Flour',
             terms: { categories: ['portrait'] },
-            publishedAt: '2026-09-18',
+            publishedAt: '2026-04-18',
             draft: false,
-            excerpt: 'A small bakery at five in the morning, and the woman who runs it.',
+            excerpt: 'A bakery at five in the morning, and the woman who runs it.',
             featuredImage: sampleRef('ph-salt-1'),
             values: {
               place: 'North coast',
@@ -230,17 +282,18 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               facts: facts([['Place', 'A bakery on the north coast'], ['Type', 'Portrait, working environment'], ['Year', '2026'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
                 ['ph-salt-1', 'The baker at the shop window, before opening.'],
-                ['ph-salt-2', 'Dough on the bench, shaped by hand.']
+                ['ph-salt-2', 'By six, hands in the dough.'],
+                ['ph-salt-3', 'Half past. The first loaves go in.']
               ])
             },
-            body: ['An illustrative portrait study: the owner of a small bakery and the work she does before anyone arrives.', 'The pictures keep to the light from one east-facing window, as a real session would.'].join('\n\n')
+            body: 'There’s a patch of flour on the bench where the light from the window ends. I spent most of the morning with my camera trained on that spot.'
           },
           {
             title: 'Chapter Two',
             terms: { categories: ['portrait'] },
-            publishedAt: '2026-02-10',
+            publishedAt: '2026-10-20',
             draft: false,
-            excerpt: 'Two portraits of people who moved house late in life, in the rooms they chose.',
+            excerpt: 'Three people who moved house in their sixties, in the rooms they chose.',
             featuredImage: sampleRef('ph-chapter-1'),
             values: {
               place: 'The sitters’ own homes',
@@ -249,17 +302,18 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               facts: facts([['Place', 'The sitters’ own homes'], ['Type', 'Portrait, at home'], ['Year', '2026'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
                 ['ph-chapter-1', 'By the window, mid-morning.'],
-                ['ph-chapter-2', 'Two friends on the sofa, afternoon.']
+                ['ph-chapter-3', 'The one thing that had to come too.'],
+                ['ph-chapter-2', 'Across town the same afternoon, two friends and one sofa.']
               ])
             },
-            body: 'A personal series about starting again. Each sitter chose the room and the hour; the pictures were made in whatever light the day gave.'
+            body: 'I asked each of them which piece of furniture they’d unpacked first. We made the portraits there.'
           },
           {
             title: 'Hand-Thrown',
             terms: { categories: ['commercial'] },
-            publishedAt: '2026-05-12',
+            publishedAt: '2026-09-12',
             draft: false,
-            excerpt: 'A sample product study: stoneware from a small pottery, photographed as still life.',
+            excerpt: 'A morning with a potter, from the finished shelf back to wet clay on the wheel.',
             featuredImage: sampleRef('ph-ceramics-1'),
             values: {
               place: 'The potter’s studio',
@@ -268,17 +322,18 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               facts: facts([['Place', 'The potter’s studio'], ['Type', 'Commercial, product'], ['Year', '2026'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
                 ['ph-ceramics-1', 'Bowls in oatmeal and charcoal glaze.'],
-                ['ph-ceramics-2', 'A single vase against plaster, raking light.']
+                ['ph-ceramics-3', 'Back to the wheel, to see where they start.'],
+                ['ph-ceramics-2', 'And one on its own, when the sun came round.']
               ])
             },
-            body: 'An illustrative product study: one window, a plaster board and a shot list agreed in advance, so the glazes look as they do in the hand rather than under studio lights.'
+            body: 'We took the bowls back to the window by the wheel. In that low light you can follow every turn of the potter’s hands.'
           },
           {
             title: 'Open Early',
             terms: { categories: ['commercial'] },
-            publishedAt: '2026-03-02',
+            publishedAt: '2026-05-02',
             draft: false,
-            excerpt: 'A neighbourhood coffee shop before the first customer.',
+            excerpt: 'A neighbourhood coffee shop waking up on a wet morning.',
             featuredImage: sampleRef('ph-coffee-1'),
             values: {
               place: 'A coffee shop in town',
@@ -286,19 +341,20 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               status: statusValue('Complete'),
               facts: facts([['Place', 'A coffee shop in town'], ['Type', 'Commercial, interior and detail'], ['Year', '2026'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
-                ['ph-coffee-1', 'The counter at opening time.'],
-                ['ph-coffee-2', 'A pour-over, step three.']
+                ['ph-coffee-1', 'The counter, an hour before opening.'],
+                ['ph-coffee-2', 'A practice cup, for nobody in particular.'],
+                ['ph-coffee-3', 'Eight o’clock, and the first customer brings the rain in.']
               ])
             },
-            body: 'An illustrative interior study of the kind a café uses on its menu, website and window: the hour before opening, pendant lights off, daylight doing the work.'
+            body: 'I’d set up for a picture of the counter. In the reflection on the coffee machine I saw the door swing open behind me.'
           },
           {
             title: 'Low Water',
             terms: { categories: ['landscape'] },
-            publishedAt: '2025-11-20',
+            publishedAt: '2026-06-20',
             draft: false,
             excerpt: 'A long-running personal series on an estuary at the turn of the tide.',
-            featuredImage: sampleRef('ph-estuary-1'),
+            featuredImage: sampleRef('ph-estuary-pano'),
             values: {
               place: 'The estuary, north coast',
               year: '2025 to now',
@@ -310,14 +366,34 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
                 ['ph-estuary-pano', 'Dusk, looking out along the channel.']
               ])
             },
-            body: ['Made on foot, usually alone, usually within an hour either side of low water. The series has no deadline; new pictures are added each season.', 'Prints are made to order on a matte cotton paper.'].join('\n\n')
+            body: 'I walk out as far as the mud allows and take a picture looking back. There are days when the whole distance between one season and the next is a few steps.\n\nPrints are made to order on matte cotton paper.'
+          },
+          {
+            title: 'Cold Water',
+            terms: { categories: ['portrait'] },
+            publishedAt: '2025-11-22',
+            draft: false,
+            excerpt: 'Three friends who swim off the harbour steps every morning, whatever the month.',
+            featuredImage: sampleRef('ph-swim'),
+            values: {
+              place: 'Harbour steps, north coast',
+              year: '2025',
+              status: statusValue('Complete'),
+              facts: facts([['Place', 'Harbour steps, north coast'], ['Type', 'Portrait, outdoors'], ['Year', '2025'], ['Credits', 'Photography and editing: Mira Field']]),
+              pictures: shots([
+                ['ph-swim-2', 'Going in.'],
+                ['ph-swim', 'Ten minutes later, a few seconds after the joke.'],
+                ['ph-swim-3', 'And then, at last, tea.']
+              ])
+            },
+            body: 'From the top of the wall I could hear them laughing all the way up the steps. By the time I got down there, nobody could remember the joke.'
           },
           {
             title: 'Rooftops, October',
             terms: { categories: ['landscape'] },
             publishedAt: '2025-10-14',
             draft: false,
-            excerpt: 'An old town from above and from its narrowest streets, in one month’s light.',
+            excerpt: 'An old town seen from the hill, the alley and an upstairs window.',
             featuredImage: sampleRef('ph-roofs-1'),
             values: {
               place: 'An old town',
@@ -325,11 +401,12 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               status: statusValue('Complete'),
               facts: facts([['Place', 'An old town, inland'], ['Type', 'Personal project, place'], ['Year', '2025'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
-                ['ph-roofs-1', 'Chimneys and slate, early autumn haze.'],
-                ['ph-roofs-2', 'An alley between brick houses.']
+                ['ph-roofs-1', 'Chimneys and clay tiles, early autumn haze.'],
+                ['ph-roofs-2', 'Down the steps, the sun gets in only sideways.'],
+                ['ph-roofs-3', 'Four o’clock. The washing comes in.']
               ])
             },
-            body: 'Two weeks of walking the same streets at different hours. The pictures look up more than they look across.'
+            body: 'I followed a line of chimney pots down from the hill. It took me two weeks to find the window that looked out over my favourite stretch of washing.'
           }
         ]
       }

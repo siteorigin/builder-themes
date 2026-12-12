@@ -531,5 +531,63 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"handles-set": {
+		"props": {
+			"items": [
+				{
+					"eyebrow": "First visit",
+					"title": "Two hours in your home, at a fixed fee",
+					"text": "We measure every room, photograph what is there and talk through how you use the space. Within the week you get a written summary and honest budget guidance, for $350.",
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "Fabric and tile samples spread across the studio table"
+					},
+					"side": "end",
+					"linkLabel": "What the visit covers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"eyebrow": "Design",
+					"title": "Drawings any builder can price",
+					"text": "Measured plans, elevations and a schedule of finishes, revised with you until they are right. They are yours to keep, whether or not we manage the build.",
+					"image": {
+						"assetId": "@media:in-kitchen-1",
+						"alt": "A finished kitchen with pale oak units"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"eyebrow": "The build",
+					"title": "Samples at home, and a note every Friday",
+					"text": "Take fabrics, tiles and timber home for a week and choose them in your own light. Once work starts, a short note each Friday says what was done and what comes next.",
+					"image": {
+						"assetId": "@media:in-bedroom-1",
+						"alt": "A bedroom with linen curtains and a low oak bed"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"rowCopy": {
+				"base": {
+					"rowGap": "40px"
+				}
+			}
+		}
 	}
 }

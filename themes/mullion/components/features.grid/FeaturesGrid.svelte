@@ -3,7 +3,8 @@
 	 * Services: ruled rows of a title and one line, not cards. One firm rule at the head, a hairline under each row; from
 	 * desktop the mark, title and line share columns across the rows and the link ends each row. Two and four columns hang
 	 * each item from its own rule; the pinned layout holds the heading in a rail beside the rows while they scroll. A picture
-	 * sits whole in a 3:2 slot, an icon is a small mark in the quiet ink.
+	 * sits whole in a 3:2 slot, an icon is a small mark in the quiet ink. On a line, the items stand along one measured
+	 * line as dimensions do on a drawing, a tick at each, for stages that follow one another.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -27,7 +28,26 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	// What a picture needs to know about the width it is drawn at, by layout.
+	const sizes = $derived(
+		variant_layout === 'four-columns'
+			? 'auto, (min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw'
+			: variant_layout === 'two-columns'
+				? 'auto, (min-width: 768px) 50vw, 100vw'
+				: variant_layout === 'default'
+					? 'auto, (min-width: 1024px) 112px, 100vw'
+					: 'auto, (min-width: 1024px) 60vw, 100vw'
+	);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
@@ -56,7 +76,9 @@
 				{#each items as item (item.id)}
 					<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
 						{#if has(item.image)}
-							<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+							<div class={['features__frame', so_o?.imageFrame, so_oi?.[item.id]?.imageFrame]}>
+								<SoImage image={item.image} sizes={cropped(item.image, 3 / 2, sizes)} class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+							</div>
 						{:else}
 							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 						{/if}
@@ -74,14 +96,15 @@
 
 <style>
 	.features {
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
 		--features-quiet: var(--so-color-muted);
 		--features-line: var(--so-color-border);
 		--features-rule: var(--so-color-text);
-		background: var(--so-color-background);
+		/* Words are read on the look's reading sheet, where it has one (the page's own ground otherwise). */
+		background: var(--nested-ground, var(--so-color-sheet, var(--so-color-background)));
 		color: var(--so-color-text);
 	}
 	.features:where(.features--tone-muted) {
@@ -160,10 +183,17 @@
 		height: 1.5em;
 		color: var(--features-quiet);
 	}
-	:where(.features__card) :global(.features__image) {
+	/* The frame holds the shape and the picture takes it, so a height set on the picture itself still sizes both. */
+	.features__frame {
 		width: 100%;
+		height: max-content;
 		aspect-ratio: 3 / 2;
 		margin-block-end: var(--so-space-xs);
+	}
+	:where(.features__frame) :global(.features__image) {
+		display: block;
+		width: 100%;
+		aspect-ratio: inherit;
 		border-radius: var(--so-radius-sm);
 		object-fit: cover;
 	}
@@ -206,12 +236,12 @@
 			column-gap: 0;
 		}
 		:where(.features--layout-default) :global(.features__icon),
-		:where(.features--layout-default) :global(.features__image) {
+		:where(.features--layout-default) .features__frame {
 			align-self: start;
 			margin-block-end: 0;
 			margin-inline-end: var(--so-grid-gutter);
 		}
-		:where(.features--layout-default) :global(.features__image) {
+		:where(.features--layout-default) .features__frame {
 			width: 7rem;
 		}
 		:where(.features--layout-default) .features__title,
@@ -220,7 +250,8 @@
 		}
 		/* Each part keeps its own column, so a row without a mark, a line or a link leaves that column empty rather
 		   than shifting its other parts into the wrong ones. */
-		:where(.features--layout-default) :global(:is(.features__icon, .features__image)) {
+		:where(.features--layout-default) :global(.features__icon),
+		:where(.features--layout-default) .features__frame {
 			grid-column: 1;
 		}
 		:where(.features--layout-default) .features__title {
@@ -276,6 +307,57 @@
 		:where(.features--layout-sticky-split) .features__grid {
 			grid-row: 1;
 			grid-column: var(--features-line-at) / -1;
+		}
+	}
+
+	/* On a line: one long rule with a tick where each stage begins and where the last one ends, as a drawing is
+	   dimensioned. On a phone the line runs down the page. */
+	.features__grid:where(.features--layout-line *) {
+		gap: 0;
+		border-block-start: 0;
+	}
+	.features__card:where(.features--layout-line *) {
+		position: relative;
+		padding-block: 0 var(--so-space-xl);
+		padding-inline-start: var(--so-space-lg);
+		border-block-end: 0;
+		border-inline-start: 1px solid var(--features-rule);
+	}
+	.features__card:where(.features--layout-line *)::before,
+	.features__card:where(.features--layout-line *):where(:last-child)::after {
+		content: '';
+		position: absolute;
+		inset-inline-start: -0.5rem;
+		inset-block-start: 0;
+		width: 1rem;
+		height: 1px;
+		background: var(--features-rule);
+		rotate: -45deg;
+	}
+	.features__card:where(.features--layout-line *):where(:last-child)::after {
+		inset-block: auto 0;
+	}
+	@media (min-width: 768px) {
+		.features__grid:where(.features--layout-line *) {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+			row-gap: var(--so-space-2xl);
+		}
+		.features__card:where(.features--layout-line *) {
+			padding-block: var(--so-space-xl) 0;
+			padding-inline: 0 var(--so-space-lg);
+			border-inline-start: 0;
+			border-block-start: 1px solid var(--features-rule);
+		}
+		.features__card:where(.features--layout-line *)::before,
+		.features__card:where(.features--layout-line *):where(:last-child)::after {
+			inset-block: -0.75rem auto;
+			inset-inline-start: 0;
+			width: 1px;
+			height: 1.5rem;
+			rotate: 45deg;
+		}
+		.features__card:where(.features--layout-line *):where(:last-child)::after {
+			inset-inline: auto 0;
 		}
 	}
 </style>

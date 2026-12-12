@@ -56,7 +56,8 @@
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
 		--text-quiet: var(--so-color-muted);
-		background: var(--so-color-background);
+		/* Words are read on the look's reading sheet, where it has one (the page's own ground otherwise). */
+		background: var(--nested-ground, var(--so-color-sheet, var(--so-color-background)));
 		color: var(--so-color-text);
 	}
 	.text:where(.text--tone-muted) {
@@ -130,11 +131,14 @@
 			flex-direction: row;
 			column-gap: var(--so-grid-gutter);
 		}
-		:where(.text:not(.text--layout-stacked)) .text__intro {
-			flex: var(--text-split) 1 0;
-		}
+		/* Alone, either side takes the whole width. Together, the heading takes exactly its share and the text what is
+		   left, so padding on the text column never moves the line between them. */
+		:where(.text:not(.text--layout-stacked)) .text__intro,
 		:where(.text:not(.text--layout-stacked)) .text__content {
-			flex: calc(12 - var(--text-split)) 1 0;
+			flex: 1 1 0;
+		}
+		:where(.text:not(.text--layout-stacked)) .text__intro:where(:has(+ .text__content)) {
+			flex: 0 0 calc((100% - var(--so-grid-gutter)) * var(--text-split) / 12);
 		}
 		/* Stacked: the heading above, the text under it, both on the start edge. */
 		:where(.text--layout-stacked) .text__inner {

@@ -37,12 +37,21 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	const hasPlate = $derived(has(image) || so_editing === true);
 </script>
 
 {#snippet picture()}
 	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 70vw, 100vw" class={['media__image', so_o?.media]} />
+		<SoImage {image} eager={so_eager} sizes={cropped(image, 3 / 2, '(min-width: 768px) 70vw, 100vw')} class={['media__image', so_o?.media]} />
 		{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['media__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 	</figure>
 {/snippet}
@@ -100,8 +109,8 @@
 	}
 
 	.media {
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
 		align-content: center;
 	}
@@ -132,7 +141,7 @@
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		object-position: 50% 30%;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	.media__caption {
 		max-width: 60ch;
@@ -148,17 +157,15 @@
 		opacity: 0.78;
 	}
 
-	/* The text, from a hairline at its start that runs the width of its columns; the words keep a reading measure. */
+	/* The text: the heading level with the picture's top edge. Beside a large picture, in a narrow rail, the words stand
+	   on its foot as a label hangs beside a hung work; with more room they follow the heading. Both keep a reading
+	   measure. */
 	.media__content {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
 		min-width: 0;
-		padding-block-start: var(--so-space-lg);
-		border-block-start: 1px solid var(--so-color-border);
-	}
-	:where(.media--tone-inverse) .media__content {
-		border-color: color-mix(in srgb, currentColor 24%, transparent);
 	}
 	.media__content > :global(*) {
 		max-width: 52ch;
@@ -256,6 +263,20 @@
 		}
 		:where(.media--layout-media-end .media__inner > .media__frame) {
 			grid-column: calc(var(--media-columns) - var(--media-span) + 1) / -1;
+		}
+		:where(.media__inner:has(> .media__frame) > .media__content) {
+			align-self: stretch;
+		}
+		:where(.media__inner:has(> .media__frame)) .media__heading {
+			margin-block-start: -0.16em;
+		}
+		:where(.media__inner:has(> .media__frame)) .media__heading:where(:not(:last-child)) {
+			padding-block-end: var(--so-space-md);
+		}
+		@container (max-width: 25rem) {
+			:where(.media__inner:has(> .media__frame)) .media__heading {
+				margin-block-end: auto;
+			}
 		}
 		/* Text with no picture keeps its measure from the start of the grid. */
 		:where(.media__inner:not(:has(> .media__frame)) > .media__content) {

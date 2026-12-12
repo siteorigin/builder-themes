@@ -51,7 +51,7 @@
 									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
 									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
 								</dd>
-								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
+								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context, so_oi?.[item.id]?.context]}>{item.context}</dd>{/if}
 							</div>
 						{/each}
 					</dl>
@@ -64,8 +64,8 @@
 
 <style>
 	.stats {
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
 		--stats-quiet: var(--so-color-muted);
@@ -147,13 +147,13 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xs);
-		padding-block-start: var(--so-space-md);
+		padding-block-start: var(--so-space-lg);
 		border-block-start: 1px solid var(--stats-rule);
 		min-width: 0;
 	}
 	:where(.stats__figure) > dd {
 		order: 1;
-		margin: 0;
+		margin: 0 0 var(--so-space-xs);
 	}
 	.stats__label {
 		order: 2;
@@ -178,8 +178,8 @@
 	.stats__value {
 		font-variant-numeric: tabular-nums;
 		font-family: var(--so-text-stat-family);
-		font-size: var(--so-text-stat-size);
-		line-height: var(--so-text-stat-line-height);
+		font-size: calc(var(--so-text-stat-size) * 1.45);
+		line-height: 1;
 		font-weight: var(--so-text-stat-weight);
 		letter-spacing: var(--so-text-stat-tracking);
 	}
@@ -204,7 +204,8 @@
 
 	@media (min-width: 1024px) {
 		.stats__grid {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			/* Up to four across; fewer share the whole width. */
+			grid-template-columns: repeat(auto-fit, minmax(max(12rem, calc((100% - 3 * var(--so-grid-gutter)) / 4)), 1fr));
 		}
 		:where(.stats--layout-three-columns) .stats__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Type-only hero, Mullion's quiet opener for a page with no picture to lead with: a hairline, a small label, a
+	 * Type-only hero, Mullion's quiet opener for a page with no picture to lead with: a small label, a
 	 * display heading, a short statement, up to two actions and a note, all starting on the grid's first column (never
 	 * centred). The wide layout lets the heading run across ten columns; the narrow one keeps everything in a reading
 	 * column. The component keeps the id it has in every theme; "centered" is only its name.
@@ -71,10 +71,9 @@
 <style>
 	/* The type is the whole picture here, so the opener keeps the air a hero has. */
 	.hero {
-		--hero-rule: color-mix(in srgb, currentColor 20%, transparent);
 		--hero-muted: var(--so-color-muted);
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
 		background: var(--so-color-background);
@@ -104,16 +103,17 @@
 		margin-inline: auto;
 	}
 
-	/* The Copy part hangs from a hairline across the container, as the split hero's copy does. The wide layout runs the
-	   heading across ten columns of twelve; the narrow one holds everything to a reading column. */
+	/* An opening with no picture: the title is the exhibit. The wide layout sets it large across the page, and its
+	   statement begins on the line the pictures of other pages begin on, a quarter of the way in; the narrow one holds
+	   everything to a reading column. */
+	/* How many twelfths in the wide layout's statement, buttons and note begin. */
 	.hero__content {
+		--hero-statement-inset: 3;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
 		gap: var(--so-space-xs);
 		width: 100%;
-		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid var(--hero-rule);
 	}
 	:where(.hero--layout-start) .hero__content {
 		max-width: var(--so-container-reading);
@@ -167,5 +167,21 @@
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--hero-muted);
+	}
+
+	@media (min-width: 1024px) {
+		:where(.hero--layout-default) .hero__heading {
+			max-width: 14em;
+			font-size: calc(var(--so-text-display-size) * 1.3);
+			line-height: 1.02;
+		}
+		.hero__lead:where(.hero--layout-default *),
+		.hero__actions:where(.hero--layout-default *),
+		.hero__note:where(.hero--layout-default *) {
+			margin-inline-start: calc((100% + var(--so-grid-gutter)) * var(--hero-statement-inset) / 12);
+		}
+		.hero__lead:where(.hero--layout-default *) {
+			margin-block-start: var(--so-space-xl);
+		}
 	}
 </style>

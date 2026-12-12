@@ -1,8 +1,8 @@
 <script>
 	/**
 	 * Testimonials: plain quotes, each hanging from a rule with who said it beneath (a small square portrait, the name
-	 * in medium weight, their role and where it was given in the quiet ink). A quote set large takes two thirds of the
-	 * width and two rows, the next two stand beside it, the rest run on three to a row. A quote exists only where the owner
+	 * in medium weight, their role and where it was given in the quiet ink). A quote set large runs across
+	 * the page at a title's size with its label in the columns before it, and the rest run on three to a row. A quote exists only where the owner
 	 * supplies one: the defaults are marked samples with no names, no figures and no praise that claims a real client.
 	 */
 	import { has } from '../runtime/util.js';
@@ -70,8 +70,11 @@
 
 <style>
 	.testimonials {
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		/* Its small pictures are never mounted, whatever the look does with photographs. */
+		--so-space-mount: 0px;
+		--so-color-mount: transparent;
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
 		--testimonials-quiet: var(--so-color-muted);
@@ -145,14 +148,14 @@
 		grid-template-columns: auto minmax(0, 1fr);
 		align-content: start;
 		column-gap: var(--so-space-md);
-		row-gap: var(--so-space-lg);
+		row-gap: 0;
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--testimonials-rule);
 		min-width: 0;
 	}
 	.testimonials__blockquote {
 		grid-column: 1 / -1;
-		margin: 0;
+		margin: 0 0 var(--so-space-lg);
 	}
 	.testimonials__quote {
 		max-width: 28em;
@@ -208,8 +211,8 @@
 			grid-column: 1 / -1;
 		}
 	}
-	/* From desktop a featured quote takes two thirds of the width and the next two stand beside it; the rest run
-	   on, three to a row. */
+	/* From desktop a featured quote is hung like the page's one large picture: the words at a title's size across nine
+	   columns, with who said them in the three before, as a label beside a work. The rest run on, three to a row. */
 	@media (min-width: 1024px) {
 		.testimonials__grid {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -218,12 +221,31 @@
 		.testimonials__card {
 			grid-column: span 4;
 		}
-		.testimonials__card--featured {
-			grid-column: 1 / span 8;
-			grid-row: 1 / span 2;
+		/* Exactly two after a featured one share the row. */
+		.testimonials__card:where(.testimonials__card--featured:first-child ~ :nth-last-child(2):nth-child(2), .testimonials__card--featured:first-child ~ :last-child:nth-child(3)) {
+			grid-column: span 6;
 		}
-		.testimonials__card:where(.testimonials__card--featured + *, .testimonials__card--featured + * + *) {
-			grid-column: 9 / span 4;
+		.testimonials__card--featured {
+			grid-column: 1 / -1;
+			grid-template-columns: auto minmax(0, 1fr) minmax(0, calc((100% - 3 * var(--so-grid-gutter)) * 0.75 + 2 * var(--so-grid-gutter)));
+			grid-template-rows: repeat(3, auto) 1fr;
+			padding-block: var(--so-space-lg) var(--so-space-xl);
+		}
+		:where(.testimonials__card--featured) .testimonials__blockquote {
+			grid-column: 3;
+			grid-row: 1 / -1;
+			margin: 0;
+		}
+		:where(.testimonials__card--featured) .testimonials__quote {
+			max-width: 18em;
+			font-family: var(--so-text-display-family);
+			font-size: var(--so-text-display-size);
+			line-height: var(--so-text-display-line-height);
+			font-weight: var(--so-text-display-weight);
+			letter-spacing: var(--so-text-display-tracking);
+		}
+		.testimonials__card--featured:where(:not(:has(.testimonials__portrait))) > :where(.testimonials__name, .testimonials__role, .testimonials__source) {
+			grid-column: 1 / span 2;
 		}
 	}
 </style>
