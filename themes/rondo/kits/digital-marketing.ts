@@ -405,6 +405,15 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             activity: { type: 'string', label: 'Activity (what was done)', default: '', multiline: true },
             owner: { type: 'string', label: 'Who did what', default: '', multiline: true },
             result: { type: 'string', label: 'Result (only what the client has verified and agreed to publish)', default: '', multiline: true },
+            stopped: {
+              type: 'list',
+              label: 'What we stopped',
+              itemLabel: 'Thing stopped',
+              titleField: 'what',
+              default: [],
+              fields: { what: { type: 'string', label: 'What it was', default: '' } }
+            },
+            kept: { type: 'string', label: 'The one thing we kept (a few words)', default: '' },
             exampleNote: { type: 'string', label: 'Example note (shown beside "Case study"; leave empty for a real case)', default: '' }
           },
           browse: { filters: ['terms.categories'] }
@@ -428,6 +437,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               activity: 'Asked every address for consent again, fixed the opening hours, and put a tracked care-guide link on each plant label.',
               owner: 'Priya Raman ran email and listings. Sasha Brenner set up tracking. The garden centre’s manager approved every message before it went out.',
               result: '',
+              stopped: [{ what: 'The till export' }, { what: 'The paper sign-up sheet' }, { what: 'The manager’s inbox' }],
+              kept: 'One customer list',
               exampleNote: 'Fictional example'
             },
             body: [
@@ -457,6 +468,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               activity: 'Interviewed the partners, ranked the questions by how often they come up, and tracked which guide each enquiry came from.',
               owner: 'Daniel Okafor planned the content. The partners chose which questions to answer first and wrote the first drafts. Sasha Brenner set up the tracking plan and the monthly note.',
               result: '',
+              stopped: [{ what: 'The blog' }, { what: 'The news page' }, { what: 'The calendar of big ideas' }],
+              kept: 'Ten questions, answered',
               exampleNote: 'Fictional example'
             },
             body: [
@@ -486,6 +499,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               activity: 'Closed most of the account, wrote the landing page twice to test one against the other, and set every end date before the start.',
               owner: 'Priya Raman rebuilt and ran the account. Daniel Okafor wrote the landing page briefs and the stop rules. The operations lead at Parcel Union decided which offer to lead with.',
               result: '',
+              stopped: [{ what: 'Dozens of campaigns' }, { what: 'One page for every advert' }, { what: 'The unexplained budget' }],
+              kept: 'One offer, with a stop rule',
               exampleNote: 'Fictional example'
             },
             body: [

@@ -1,133 +1,135 @@
-/**
- * The collection layouts of the Alex Rowan kit: the project page. It opens the way a case study should, with the
- * title set large across the page, the standfirst stepped in beneath it and a ruled row of project facts (client, role,
- * year, scope, collaborators), each of which vanishes when the entry leaves it empty. A tall picture follows,
- * held at the page's start edge beside the narrative, two detail pictures with sentence captions, an enquiry
- * row and the next project as the closing link, the previous one after it.
- */
+/** The Alex Rowan portfolio, from the artwork a client can change to the finished pieces in use. */
 import { tok } from '@catalogue/dsl';
 import type { CollectionLayout } from '@catalogue/content';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
-import { OPENING_RULE, ROW_LINK, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowTitle } from './parts';
+import { ROW_LINK, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowTitle } from './parts';
 
 export const FREELANCE_DESIGNER_CASE_LAYOUT = collectionLayout(
   {
     id: 'freelance-designer-case',
     name: 'Project case study',
     description:
-      'A project page that opens with a large title, a stepped standfirst and a ruled row of facts (client, role, year, scope, collaborators); then a tall picture held beside the narrative, two detail pictures, an enquiry row and the next and previous projects.',
+      'Try the variations of a design in one frame, then see the finished work, read the story and look closely at two details. Project credits, an enquiry and the neighbouring projects close the page.',
     tags: ['project', 'case study', 'portfolio', 'work', 'designer'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => {
-    const wide = (extra: Record<string, unknown> = {}) => ({
-      layout: 'stack',
-      width: 'fill',
-      maxWidth: tok('container.content'),
-      marginInline: 'auto',
-      ...extra
-    });
-
-    /** One labelled fact of the project: gone when its value is empty. A `whole` one takes the line on a phone. */
-    const fact = (id: string, label: string, field: string, whole = false) =>
-      b.el(`fact-${id}`, 'div', { name: label, when: { $entry: field }, styles: { base: { layout: 'stack', gap: tok('space.xs') }, ...(whole ? { phone: { columnSpan: '2' } } : {}) } }, [
-        b.text(`fact-${id}-label`, 'p', label, { name: `${label} label`, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
-        b.text(`fact-${id}-value`, 'p', { $entry: field }, { name: label, styles: { textStyle: tok('text.body') } })
-      ]);
-
-    const opening = b.el(
-      'opening',
-      'header',
+    const opening = b.place(
+      'media.variants',
       {
-        name: 'Opening',
-        styles: {
-          base: { paddingBlockStart: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.background'), color: tok('color.text') }
-        }
+        heading: { $entry: 'title' },
+        headingLevel: 'h1',
+        items: { $entry: 'field.variants' },
+        changes: { $entry: 'field.changes' },
+        stays: { $entry: 'field.stays' }
       },
-      [
-        b.el('opening-column', 'div', { name: 'Opening column', styles: { base: wide({ gap: tok('space.xl') }) } }, [
-          // The disciplines in the label face, as every Rondo index and entry sets an entry's categories.
-          b.text('category', 'p', { $entry: 'categories' }, { name: 'Disciplines', when: { $entry: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-          // The title spans most of the page; the standfirst steps in beneath it from the sixth column.
-          b.el('title-row', 'div', { name: 'Title', styles: { base: { layout: 'grid', columns: 12 }, phone: { columns: 1 } } }, [
-            b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.display'), columnSpan: '11' } })
-          ]),
-          b.el('standfirst-row', 'div', { name: 'Standfirst', collapseEmpty: true, styles: { base: { layout: 'grid', columns: 12 }, phone: { columns: 1 } } }, [
-            b.text('excerpt', 'p', { $entry: 'excerpt' }, {
-              name: 'Summary',
-              when: { $entry: 'excerpt' },
-              styles: { textStyle: tok('text.lead'), color: tok('color.text'), columnStart: '6', columnSpan: '7' }
-            })
-          ]),
-          b.el(
-            'facts',
-            'div',
-            {
-              name: 'Project facts',
-              collapseEmpty: true,
-              // One line of facts on a desktop, a column for each fact there is, sized by its words: a short fact (the
-              // year, the role) keeps its own width and the long ones (client, scope, collaborators) share the rest,
-              // so none is squeezed into a narrow column. On a tablet as many equal columns as fit; two to a line on a
-              // phone, the collaborators, a sentence, across both.
-              styles: {
-                base: {
-                  layout: 'grid',
-                  gridTemplate: 'repeat(auto-fit, minmax(10rem, 1fr))',
-                  gap: tok('space.lg'),
-                  paddingBlockStart: tok('space.lg'),
-                  ...OPENING_RULE
-                },
-                desktop: { columnGap: tok('space.xl'), customCss: 'grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: auto' },
-                phone: { gridTemplate: 'repeat(2, minmax(0, 1fr))' }
-              }
-            },
-            [fact('client', 'Client', 'field.client'), fact('role', 'Role', 'field.role'), fact('year', 'Year', 'field.year'), fact('scope', 'Scope', 'field.scope'), fact('collaborators', 'Collaborators', 'field.collaborators', true)]
-          )
-        ])
-      ]
+      { id: 'opening', name: 'Make another one' }
     );
 
-    // The narrative reads beside the cover, a tall crop that stays in view down the page's start edge while the text
-    // scrolls; with no cover the text keeps its place. On a phone the cover comes first.
-    const story = b.el('story', 'div', { name: 'Narrative', collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el('story-grid', 'div', { name: 'Narrative grid', collapseEmpty: true, styles: { base: wide({ layout: 'grid', columns: 12, gap: tok('space.xl') }), phone: { columns: 1, rowGap: tok('space.xl') } } }, [
-        b.el('picture', 'div', { name: 'Cover', when: { $entry: 'featuredImage' }, styles: { base: { columnStart: '1', columnSpan: '6', position: 'sticky', top: 'calc(var(--so-header-offset, 4.5rem) + 1.5rem)', alignSelf: 'start', customCss: 'margin-inline-start: calc(-1 * var(--so-container-gutter))' }, phone: { columnSpan: '1', position: 'static', customCss: 'margin-inline-start: 0' } } }, [
-          b.image('cover', { $entry: 'featuredImage' }, { name: 'Cover picture', styles: { base: { width: 'fill', aspectRatio: '4 / 5', objectFit: 'cover', customCss: 'max-height: calc(100svh - 8rem)' }, phone: { aspectRatio: '4 / 3' } } })
-        ]),
-        b.el('story-column', 'div', { name: 'Reading column', when: { $entry: 'body' }, styles: { base: { layout: 'stack', gap: tok('space.xl'), maxWidth: tok('container.reading'), columnStart: '7', columnSpan: '6' }, phone: { columnStart: '1', columnSpan: '1' } } }, [
-          b.rich('body', { $entry: 'body' }, { name: 'Text' })
-        ])
-      ])
+    // The whole photograph shows how the flat artwork looks out in the world.
+    const cover = b.image('cover', { $entry: 'featuredImage' }, {
+      name: 'Finished work',
+      when: { $entry: 'featuredImage' },
+      styles: { width: 'fill' }
+    });
+
+    const story = b.el('story', 'div', {
+      name: 'Narrative',
+      collapseEmpty: true,
+      styles: {
+        base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 6fr)', columnGap: tok('space.3xl'), align: 'start' },
+        tablet: { gridTemplate: 'minmax(0, 4fr) minmax(0, 7fr)', columnGap: tok('space.xl') },
+        phone: { gridTemplate: '1fr', rowGap: tok('space.xl') }
+      }
+    }, [
+      b.text('excerpt', 'p', { $entry: 'excerpt' }, {
+        name: 'Summary',
+        when: { $entry: 'excerpt' },
+        styles: { base: { textStyle: tok('text.subhead'), maxWidth: '16em', customCss: 'text-wrap: balance' }, tablet: { textStyle: tok('text.h3') } }
+      }),
+      b.rich('body', { $entry: 'body' }, {
+        name: 'Text',
+        when: { $entry: 'body' },
+        styles: { base: { maxWidth: tok('container.reading'), columnStart: '2' }, phone: { columnStart: '1' } }
+      })
     ]);
 
-    // Two detail pictures with sentence captions, the second stepped down; each figure is gone with its picture.
-    const figure = (id: string, field: string, span: string, start: string, offset: boolean) =>
-      b.el(
-        `${id}`,
-        'figure',
-        {
-          name: id === 'detail-one' ? 'First detail' : 'Second detail',
-          when: { $entry: `field.${field}` },
-          // The step down is a desktop move; stacked on a phone, the grid's gap alone parts the two.
-          styles: { base: { layout: 'stack', gap: tok('space.sm'), columnSpan: span, columnStart: start, ...(offset ? { marginBlockStart: tok('space.3xl') } : {}) }, ...(offset ? { phone: { customCss: 'margin-block-start: 0' } } : {}) }
+    // The details take turns at the two page edges. Each keeps its own caption directly underneath.
+    const detail = (id: string, field: string, name: string, edge: 'start' | 'end') =>
+      b.el(id, 'figure', {
+        name,
+        when: { $entry: `field.${field}` },
+        styles: {
+          base: { layout: 'stack', gap: tok('space.sm'), width: '75%', alignSelf: edge },
+          phone: { width: 'fill' }
+        }
+      }, [
+        b.image(`${id}-image`, { $entry: `field.${field}` }, { name: 'Picture', styles: { width: 'fill' } }),
+        b.text(`${id}-caption`, 'figcaption', { $entry: `field.${field}Caption` }, {
+          name: 'Caption',
+          when: { $entry: `field.${field}Caption` },
+          styles: { textStyle: tok('text.small'), color: tok('color.muted'), maxWidth: tok('container.reading') }
+        })
+      ]);
+
+    const fact = (id: string, label: string, field: string) =>
+      b.el(`fact-${id}`, 'div', {
+        name: label,
+        when: { $entry: field },
+        styles: {
+          base: { layout: 'stack', gap: tok('space.xs') },
+          phone: { layout: 'grid', gridTemplate: 'minmax(0, 2fr) minmax(0, 3fr)', gap: tok('space.sm') }
+        }
+      }, [
+        b.text(`fact-${id}-label`, 'dt', label, { name: `${label} label`, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
+        b.text(`fact-${id}-value`, 'dd', { $entry: field }, { name: label, styles: { textStyle: tok('text.body'), marginInline: '0' } })
+      ]);
+
+    const credits = b.el('facts', 'dl', {
+      name: 'Project credits',
+      collapseEmpty: true,
+      styles: {
+        base: { layout: 'grid', columns: 3, gap: tok('space.xl') },
+        tablet: { columns: 2 },
+        phone: { columns: 1, gap: tok('space.md') }
+      }
+    }, [
+      fact('client', 'Client', 'field.client'),
+      fact('category', 'Disciplines', 'categories'),
+      fact('year', 'Year', 'field.year'),
+      fact('role', 'Role', 'field.role'),
+      fact('scope', 'Scope', 'field.scope'),
+      fact('collaborators', 'Collaborators', 'field.collaborators')
+    ]);
+
+    const work = b.el('work', 'div', {
+      name: 'Project in use',
+      collapseEmpty: true,
+      styles: {
+        base: {
+          layout: 'stack',
+          width: 'fill',
+          maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))',
+          marginInline: 'auto',
+          paddingInline: tok('container.gutter'),
+          paddingBlockStart: tok('space.3xl'),
+          gap: tok('space.3xl')
         },
-        [
-          b.image(`${id}-image`, { $entry: `field.${field}` }, { name: 'Picture', styles: { width: 'fill' } }),
-          b.text(`${id}-caption`, 'figcaption', { $entry: `field.${field}Caption` }, { name: 'Caption', when: { $entry: `field.${field}Caption` }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
-        ]
-      );
-    const details = b.el('details', 'div', { name: 'Details', collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.3xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el('details-grid', 'div', { name: 'Details grid', collapseEmpty: true, styles: { base: wide({ layout: 'grid', columns: 12, gap: tok('space.xl') }), phone: { columns: 1 } } }, [
-        figure('detail-one', 'detailOne', '7', '1', false),
-        figure('detail-two', 'detailTwo', '5', '8', true)
-      ])
+        phone: { paddingBlockStart: tok('space.xl'), gap: tok('space.2xl') }
+      }
+    }, [
+      cover,
+      story,
+      detail('detail-one', 'detailOne', 'First detail', 'start'),
+      detail('detail-two', 'detailTwo', 'Second detail', 'end'),
+      credits
     ]);
 
     const enquiry = enquiryRow(b, 'What are you putting into the world? Tell me about it.', 'Write to me', pageLink('contact'), 'letter');
     const nav = entryNav(b, 'Next project', 'Previous project', { label: 'All work', link: collectionLink('projects') }, 'pair');
 
-    return [b.el('case', 'article', { name: 'Project' }, [opening, story, details, enquiry, nav])];
+    return [b.el('case', 'article', { name: 'Project' }, [opening, work, enquiry, nav])];
   }
 );
 

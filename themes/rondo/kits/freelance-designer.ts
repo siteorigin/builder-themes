@@ -332,6 +332,20 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             }
           },
           fields: {
+            variants: {
+              type: 'list',
+              label: 'Artwork variants',
+              itemLabel: 'Variant',
+              titleField: 'label',
+              max: 6,
+              default: [],
+              fields: {
+                label: { type: 'string', label: 'Name', default: '' },
+                image: { type: 'image', label: 'Artwork', default: { assetId: null, alt: '' } }
+              }
+            },
+            changes: { type: 'string', label: 'What changes', default: '', multiline: true },
+            stays: { type: 'string', label: 'What stays', default: '', multiline: true },
             client: { type: 'string', label: 'Client (fictional demo)', default: '' },
             role: { type: 'string', label: 'Role', default: '' },
             collaborators: { type: 'string', label: 'Collaborators', default: '' },
@@ -360,6 +374,13 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             excerpt: 'A cover and interior system for a coastal press that publishes short books about the coast, built so each new title slots in without a new brief.',
             featuredImage: sampleRef('ar-saltmarsh-cover'),
             values: {
+              variants: [
+                { label: 'Essays', image: sampleImage('ar-saltmarsh-essays') },
+                { label: 'Field notes', image: sampleImage('ar-saltmarsh-notes') },
+                { label: 'The memoir', image: sampleImage('ar-saltmarsh-memoir') }
+              ],
+              changes: 'Change one letter and the colour behind it.',
+              stays: 'Keep the cobalt, the lime and the trim size.',
               client: 'Saltmarsh Press (fictional demo client)',
               role: 'Lead designer',
               collaborators: 'The press’s editor, who proofed every proof; a small offset printer',
@@ -390,6 +411,13 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             excerpt: 'A bird mark, tins, pouches and inserts for a tea blender that sells at markets and through a few shops, designed to reproduce cheaply in short runs.',
             featuredImage: sampleRef('ar-tern-cover'),
             values: {
+              variants: [
+                { label: 'Blue tin', image: sampleImage('ar-tern-blue') },
+                { label: 'Cream tin', image: sampleImage('ar-tern-cream') },
+                { label: 'Red tin', image: sampleImage('ar-tern-red') }
+              ],
+              changes: 'Change an ink and a word.',
+              stays: 'Keep the bird, the name and the slant.',
               client: 'Tern & Co. (fictional demo client)',
               role: 'Brand and packaging designer',
               collaborators: 'A tin supplier for the lids; a small print shop for the cards and wrap',
@@ -420,6 +448,13 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             excerpt: 'Flows, wireframes and screens for an app that helps volunteers share watering rotas and plots, drawn so one volunteer developer could build it.',
             featuredImage: sampleRef('ar-commonground-cover'),
             values: {
+              variants: [
+                { label: 'Mill Lane', image: sampleImage('ar-commonground-mill') },
+                { label: 'Station Yard', image: sampleImage('ar-commonground-station') },
+                { label: 'Chapel Field', image: sampleImage('ar-commonground-chapel') }
+              ],
+              changes: 'Change the garden’s name and colour.',
+              stays: 'Keep the rota first and everything else one tap away.',
               client: 'Common Ground (fictional demo client)',
               role: 'Product designer',
               collaborators: 'A volunteer developer; two garden coordinators and a handful of members, interviewed at the gardens',

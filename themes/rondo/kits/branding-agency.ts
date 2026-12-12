@@ -333,6 +333,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               multiline: true,
               description: 'What the work came to, in your own words. Leave it empty and the section is left out. Add only what you can stand behind.'
             },
+            mark: { type: 'image', label: 'The mark (optional)', default: { assetId: null, alt: '' }, description: 'The mark alone on the client’s own colour, as a square. It is shown at three sizes beside the approach.' },
             detail: { type: 'image', label: 'Detail picture', default: { assetId: null, alt: '' }, description: 'A second picture of the work in use, shown wide after the approach.' },
             detailCaption: { type: 'string', label: 'Detail caption', default: '' },
             process: { type: 'image', label: 'Process picture (optional)', default: { assetId: null, alt: '' }, description: 'Sketches, studies or working shown beside the finished piece.' },
@@ -364,6 +365,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               brief: 'A neighbourhood bakery with a loyal queue and a sign nobody could read from across the street. It wanted something as warm as the bread smelled, and something a baker could use on a Sunday without calling us.',
               approach: 'We took the fold of the paper bag as the mark: one geometric shape that can be stamped, printed or cut from card. The violet is the bilberry in Friday’s tart and the lime is the peel in its glaze: two loud colours on plain brown paper.',
               outcome: 'One shape, stamped by hand or printed on a box. The shop’s bags, cards and boxes now come from one short set of files.',
+              mark: sampleImage('fs-kettle-mark'),
               detail: sampleImage('fs-kettle-detail'),
               detailCaption: 'The double fold that closes the bag, and the mark drawn from it.'
             },
@@ -393,6 +395,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               year: '2026',
               brief: 'A new health co-operative, owned by its members, opening in a converted shop. It needed a look that did not feel like a clinic, and signs that work for people reading in a second language or in a hurry.',
               approach: 'Three short sessions with staff and members came before any drawing, and every one ended in the same answer: stop shouting. A clear name on the door, a few pictograms drawn to be understood in half a second, a few flat colours.',
+              mark: sampleImage('fs-marrow-mark'),
               detail: sampleImage('fs-marrow-detail'),
               detailCaption: 'Pictogram wayfinding signs along a corridor wall.'
             },
@@ -422,6 +425,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               brief: 'A bicycle repair collective working out of a lock-up near the water, with more regulars than shelf space. It needed a mark that could go on a shutter, an apron and a repair tag, and survive all three.',
               approach: 'Everything at Lowtide is cut, stencilled or stamped, so the identity is too. The mark is half a wheel standing on the tide, cut as one stencil and painted in an orange sold by the can. The tags are the cheap part and the way word gets round.',
               outcome: 'One stencil, cut once, paints the shutter and prints the tags. The collective can make new tags and aprons itself without calling a designer.',
+              mark: sampleImage('fs-lowtide-mark'),
               detail: sampleImage('fs-lowtide-detail'),
               detailCaption: 'The same stencil at full size on the workshop shutter.'
             },
@@ -450,6 +454,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               year: '2025',
               brief: 'A housing association with a good local reputation and an annual report nobody finished reading. It wanted its letters, door plates and newsletter to feel as though they came from one organisation.',
               approach: 'We began with the thing every resident touches: the door number. A calm green, a row of three houses, a plain numeral and a direct way of explaining things then carried through to the letters, the newsletter and the annual report.',
+              mark: sampleImage('fs-orchard-mark'),
               detail: sampleImage('fs-orchard-detail'),
               detailCaption: 'Enamel door-number plates on a painted green door.'
             },
