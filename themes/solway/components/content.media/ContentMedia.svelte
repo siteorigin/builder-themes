@@ -42,7 +42,8 @@
 
 {#snippet picture()}
 	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes="auto, 100vw" class={['media__image', so_o?.media]} />
+		<!-- Beside the words the frame is as tall as they are, so a wide picture is cropped and drawn wider than the frame. -->
+		<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 70vw, 100vw" class={['media__image', so_o?.media]} />
 	</figure>
 {/snippet}
 

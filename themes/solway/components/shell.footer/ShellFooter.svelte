@@ -83,7 +83,12 @@
 	const named = $derived(has(siteName));
 	// A name with a word too long for its column at full size is set smaller.
 	const nameLong = $derived(named && siteName.split(/[\s-]+/).some((word) => word.length > 12));
+	/** An email address: a mailto: link, or one word with an @ in it. */
+	const emailish = (value, link) => String(link?.href ?? '').startsWith('mailto:') || /^[^\s@]+@[^\s@]+$/.test(String(value ?? '').trim());
 </script>
+
+<!-- An email address may break after its @ and nowhere else; the text stays the same to copy or hear. -->
+{#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)/) as part, i (i)}{#if i}<wbr />{/if}<span class={[part.length < 28 && 'footer__whole']}>{part}</span>{/each}{:else}{value}{/if}{/snippet}
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, !groupCount && 'footer--plain', so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
@@ -129,7 +134,7 @@
 						{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
 						<ul class="footer__contact">
 							{#each contactShown as item (item.id)}
-								<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', 'footer__detail', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}><bdi>{item.label}</bdi></SoLink></li>
+								<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', 'footer__detail', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}><bdi>{@render address(item.label, item.link)}</bdi></SoLink></li>
 							{/each}
 						</ul>
 					</div>
@@ -283,6 +288,10 @@
 		white-space: pre-line;
 		overflow-wrap: anywhere;
 	}
+	/* Not at a hyphen either, unless the part is too long for any column. */
+	.footer__whole {
+		white-space: nowrap;
+	}
 	:where(.footer__contact) :global(a.footer__detail) {
 		min-height: 44px;
 		padding-block: 0;
@@ -384,12 +393,10 @@
 			grid-column: 1;
 			text-align: start;
 		}
+		/* The lists side by side under the identity: five columns would be too narrow for an email address. */
 		.footer__columns {
-			grid-template-columns: minmax(0, 1.3fr) repeat(var(--footer-groups, 1), minmax(0, 1fr));
+			grid-template-columns: repeat(var(--footer-groups, 1), minmax(0, 1fr));
 			column-gap: var(--so-space-xl);
-		}
-		.footer__identity {
-			grid-column: auto;
 		}
 		/* One row: the identity and the one list of links, side by side. */
 		:where(.footer--layout-minimal) .footer__columns {
@@ -400,6 +407,22 @@
 			flex-direction: row;
 			flex-wrap: wrap;
 			column-gap: var(--so-space-md);
+		}
+	}
+	@media (min-width: 1280px) {
+		:where(.footer:not(.footer--layout-minimal)) .footer__columns {
+			grid-template-columns: minmax(0, 1.3fr) repeat(var(--footer-groups, 1), minmax(0, 1fr));
+		}
+	}
+	/* Beside the lists, or in a one-row footer beside its links, the identity takes one column. */
+	@media (min-width: 1024px) {
+		.footer__identity:where(.footer--layout-minimal .footer__identity) {
+			grid-column: auto;
+		}
+	}
+	@media (min-width: 1280px) {
+		.footer__identity {
+			grid-column: auto;
 		}
 	}
 	/* A one-row footer on a tablet: the links wrap in a row, too. */
