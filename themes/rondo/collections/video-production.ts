@@ -154,7 +154,7 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
     // The stills: the entry's gallery, each still whole as it was framed, nothing at all for a film without any.
     const stills = b.place(
       'media.gallery',
-      { eyebrow: 'Stills', heading: 'Frames from the film', images: { $entry: 'field.stills' } },
+      { eyebrow: 'Stills', heading: 'From the film', images: { $entry: 'field.stills' } },
       { id: 'stills', name: 'Stills', variant: { tone: 'muted', shape: 'natural' } }
     );
     (b.nodes[stills] as { when?: unknown }).when = present('field.stills');

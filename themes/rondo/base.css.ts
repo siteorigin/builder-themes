@@ -180,6 +180,7 @@ ${SURFACES}
    own headings, with room above it and its paragraph close beneath. */
 .so-rich h2 { font-family: var(--so-text-h3-family); font-size: calc(var(--so-text-h3-size) * 1.3); line-height: 1.1; font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h2-tracking); }
 .so-rich :is(h2, h3, h4) { break-after: avoid; }
+.so-rich p { orphans: 4; widows: 4; }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-rich h4 { font-family: var(--so-text-h4-family); font-size: var(--so-text-h4-size); line-height: var(--so-text-h4-line-height); font-weight: var(--so-text-h4-weight); letter-spacing: var(--so-text-h4-tracking); text-transform: var(--so-text-h4-transform); }
 .so-rich blockquote { padding-inline-start: 1em; border-inline-start: 2px solid currentColor; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: 1.25; letter-spacing: var(--so-text-h3-tracking); }

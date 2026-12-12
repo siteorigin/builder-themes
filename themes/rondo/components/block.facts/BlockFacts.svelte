@@ -2,7 +2,8 @@
 	/**
 	 * Key facts: label and value pairs (hours, fees, what to bring) as a description list under a heavy ink rule, with
 	 * no card on paper. Each pair is a hairline row with a label, beside its value once the block is wide enough;
-	 * stacked puts every label above its value, and grid sets the pairs out in columns. A value can link somewhere,
+	 * stacked puts every label above its value, grid sets the pairs out in columns, and credits sets them as a film's
+	 * closing roll, the labels and the larger values meeting on a centre line. A value can link somewhere,
 	 * such as an email or a map. The muted and dark tones are solid fields.
 	 */
 	import { has } from '../runtime/util.js';
@@ -131,6 +132,38 @@
 		}
 	}
 
+	/* Credits: no rules; each role runs up to the centre line and its name away from it. */
+	.facts:where(.facts--layout-credits) {
+		gap: var(--so-space-md);
+		border-block-start: 0;
+	}
+	/* The heading stands over the names, on their line. */
+	.facts__heading:where(.facts--layout-credits *) {
+		margin-inline-start: calc(40% + var(--so-space-lg) * 0.6);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+	}
+	:where(.facts--layout-credits) .facts__list {
+		gap: var(--so-space-md);
+		border-block-end: 0;
+	}
+	:where(.facts--layout-credits) .facts__row {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		align-items: baseline;
+		gap: 0 var(--so-space-lg);
+		padding-block: 0;
+		border-block-start: 0;
+	}
+	@container (min-width: 720px) {
+		:where(.facts--layout-credits) .facts__row {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+		.facts__heading:where(.facts--layout-credits *) {
+			margin-inline-start: calc(50% + var(--so-space-lg) / 2);
+		}
+	}
+
 	.facts__label {
 		min-width: 0;
 		color: var(--so-color-muted);
@@ -174,6 +207,16 @@
 		font-variant-numeric: tabular-nums;
 		white-space: pre-line;
 		unicode-bidi: plaintext;
+	}
+	.facts__label:where(.facts--layout-credits *) {
+		text-align: end;
+	}
+	.facts__value:where(.facts--layout-credits *) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
 	}
 	.facts__empty {
 		color: var(--so-color-muted);

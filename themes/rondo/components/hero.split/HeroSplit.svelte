@@ -556,14 +556,14 @@
 		.hero__copy:where(.hero--layout-cover:not(.hero--bare) *) {
 			grid-row: 1;
 			margin-block: 0 var(--hero-step);
-			padding-block: var(--so-space-2xl);
+			padding-block: var(--so-space-xl);
 		}
 		.hero__figure:where(.hero--layout-cover *) {
 			grid-row: 1;
 			align-self: stretch;
 			margin-block-start: 0;
 			aspect-ratio: auto;
-			min-height: 26rem;
+			min-height: 22rem;
 		}
 		:where(.hero--layout-cover .hero__figure) :global(.hero__media) {
 			position: absolute;
@@ -577,7 +577,7 @@
 		}
 		.hero__eyebrow:where(.hero--layout-cover:not(.hero--bare) *) {
 			grid-row: 2;
-			margin-block-start: var(--so-space-xl);
+			margin-block-start: var(--so-space-lg);
 		}
 		.hero__heading:where(.hero--layout-cover:not(.hero--bare) *) {
 			grid-row: 3;
@@ -634,7 +634,7 @@
 			align-self: stretch;
 			margin-block-start: var(--so-space-xl);
 			aspect-ratio: auto;
-			min-height: 22rem;
+			min-height: 31rem;
 		}
 		:where(.hero--tone-brand:not(.hero--layout-cover, .hero--layout-column) .hero__figure) :global(.hero__media) {
 			position: absolute;
@@ -648,6 +648,10 @@
 		}
 		.hero__figure:where(.hero--tone-brand *)::before {
 			display: none;
+		}
+
+		.hero__heading:where(.hero--tone-brand:not(.hero--bare, .hero--layout-cover, .hero--layout-column) *) {
+			grid-column: 1 / -1;
 		}
 
 		/* No picture: the field steps in from the half-way column and runs off the page. */

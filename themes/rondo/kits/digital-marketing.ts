@@ -54,7 +54,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           secondaryLabel: 'See the services',
           secondaryLink: collectionLink('services'),
           image: sampleImage('gm-placements')
-        }, { variant: { tone: 'brand' }, overrides: { container: { base: { 'var:copyShare': 6 } }, media: { base: { objectPosition: '50% 50%' } } } }),
+        }, { variant: { tone: 'brand' }, overrides: { heading: { base: { textStyle: tok('text.h1') } }, container: { base: { 'var:copyShare': 4 } }, media: { base: { objectPosition: '50% 45%' } } } }),
         // 2. The four channels, stepping down the page in colour.
         b.place('features.grid', {
           eyebrow: 'Services',
@@ -122,12 +122,12 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
         b.place('cta.banner', {
           eyebrow: 'Discovery call',
           heading: 'Thirty minutes on what is and is not working',
-          lead: 'Thirty minutes, by video or phone. You describe the business and the problem, we say whether we can help and what we would look at first. No deck, no obligation.',
+          lead: 'By video or phone. You describe the problem, we say what we would look at first. No deck, no obligation.',
           primaryLabel: 'Request a discovery call',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'Email us instead',
-          secondaryLink: EMAIL
-        }, { variant: { layout: 'band' } })
+          secondaryLabel: '',
+          secondaryLink: NO_LINK
+        }, { variant: { layout: 'strip' } })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'How {siteName} works, and the three people who do it.' }, (b) => [
@@ -190,13 +190,13 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           'features.grid',
           {
             eyebrow: 'What we will not do',
-            heading: 'Ask us for these and we will decline',
+            heading: 'Four things we turn down',
             lead: '',
             items: [
-              { icon: 'x', title: 'No promised results', description: 'Nobody can honestly promise one. We promise a baseline, a plan and honest reporting.', linkLabel: '', link: NO_LINK },
-              { icon: 'x', title: 'No holding your accounts', description: 'Your analytics, ad and email accounts stay in your name from the first day.', linkLabel: '', link: NO_LINK },
-              { icon: 'x', title: 'No mark-up on ad spend', description: 'You pay the platforms directly. Our fee is for the work, not a cut of the budget.', linkLabel: '', link: NO_LINK },
-              { icon: 'x', title: 'No flattering reports', description: 'The monthly note includes what did not work, and what we are doing about it.', linkLabel: '', link: NO_LINK }
+              { icon: 'x', title: 'Promising a result', description: 'Nobody can honestly do it. We offer a baseline, a plan and honest reporting.', linkLabel: '', link: NO_LINK },
+              { icon: 'x', title: 'Holding your accounts', description: 'Your analytics, ad and email accounts stay in your name from the first day.', linkLabel: '', link: NO_LINK },
+              { icon: 'x', title: 'Marking up ad spend', description: 'You pay the platforms directly. Our fee is for the work, not a cut of the budget.', linkLabel: '', link: NO_LINK },
+              { icon: 'x', title: 'Flattering reports', description: 'The monthly note includes what did not work, and what we are doing about it.', linkLabel: '', link: NO_LINK }
             ]
           },
           { variant: { layout: 'large' } }
@@ -204,11 +204,11 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
         b.place('cta.banner', {
           eyebrow: 'Say hello',
           heading: 'Talk first, propose second',
-          lead: 'Tell us about the business and what is not working. We will say what we would look at first, even if the answer is that you do not need us.',
+          lead: 'We will say what we would look at first, even if the answer is that you do not need us.',
           primaryLabel: 'Request a discovery call',
           primaryLink: pageLink('contact'),
           secondaryLabel: ''
-        }, { variant: { layout: 'line' } })
+        }, { variant: { layout: 'strip' } })
       ]),
 
       // Not in the menu: the header's action is the way here, so the row is not two routes to one page.
@@ -228,10 +228,12 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           ],
           endpoint: '',
           accessKey: '',
-          directHeading: 'Rather write directly?',
+          directHeading: 'How the thirty minutes go',
           details: [
-            { label: 'Email', value: 'hello@example.com', link: EMAIL },
-            { label: 'The call', value: 'Thirty minutes, by video or phone, at a time you pick from our reply', link: NO_LINK }
+            { label: 'First ten', value: 'You describe the business, and what you spend on marketing now', link: NO_LINK },
+            { label: 'Next ten', value: 'We ask what you have tried and look at last month’s numbers together', link: NO_LINK },
+            { label: 'Last ten', value: 'We say what we would look at first, or that you do not need us', link: NO_LINK },
+            { label: 'Rather write?', value: 'hello@example.com', link: EMAIL }
           ],
           actionNote: 'We reply within two working days with a few times for a call.',
           submitLabel: 'Send my enquiry',
@@ -294,14 +296,10 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               nextStep: 'A discovery call, then a written audit scope you can say yes or no to.'
             },
             body: [
-              '## Who it suits',
-              'Businesses with a real offer and a website that nobody finds. Often the site was built once and never looked at again.',
               '## What you get',
               'An audit that says what is blocking you, a plan listing pages to fix, pages to write and pages to retire, and a brief for each piece of writing. We can write it, or edit what you or your team writes.',
               '## How we work',
-              'Start with the pages that already almost work. Fix those, then write new ones in the order that matches how your customers buy. Every change goes in a log with the reason beside it.',
-              '## Next step',
-              'Request a discovery call. If search looks like the right place to start, we scope the audit before you spend anything.'
+              'Start with the pages that already almost work. Fix those, then write new ones in the order that matches how your customers buy. Every change goes in a log with the reason beside it.'
             ].join('\n\n')
           },
           {
@@ -309,7 +307,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             publishedAt: '2026-08-21',
             draft: false,
             excerpt: 'Search and social adverts with a budget you control, a reason for every campaign and a stop rule agreed in advance.',
-            featuredImage: sampleRef('gm-case-parcelunion'),
+            featuredImage: sampleRef('gm-campaign'),
             values: {
               channel: 'Paid search and paid social',
               audience: 'Teams with something to sell now and a budget they would like to stop guessing about.',
@@ -317,14 +315,10 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               nextStep: 'A discovery call, then a review of any existing accounts with you in the room.'
             },
             body: [
-              '## Who it suits',
-              'Businesses that can already take an order and want more of them, or a new offer that needs its first audience.',
               '## What you get',
               'Campaigns built around a stated aim, adverts and landing page briefs, and a short note each week on what changed. You hold the ad accounts and the card; we hold a user seat.',
               '## How we work',
-              'We agree a stop rule before launch: the point at which a campaign is paused rather than defended. Tests are written down before they run, so a result cannot be explained after the fact.',
-              '## Next step',
-              'Request a discovery call. If you already run adverts, bring a screen share and we will look at the account together.'
+              'We agree a stop rule before launch: the point at which a campaign is paused rather than defended. Tests are written down before they run, so a result cannot be explained after the fact.'
             ].join('\n\n')
           },
           {
@@ -332,7 +326,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             publishedAt: '2026-08-07',
             draft: false,
             excerpt: 'A customer list that is yours, consent that is recorded, and a small number of messages worth opening.',
-            featuredImage: sampleRef('gm-case-fieldstone'),
+            featuredImage: sampleRef('gm-letters'),
             values: {
               channel: 'Email, newsletter and automation',
               audience: 'Businesses with customers they could be writing to and a list kept in more than one place.',
@@ -340,14 +334,10 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               nextStep: 'A discovery call, then a look at the lists and tools you already have.'
             },
             body: [
-              '## Who it suits',
-              'Shops, venues and services with repeat customers, and anyone sending a newsletter whenever someone remembers.',
               '## What you get',
               'One list with a clear record of who agreed to hear from you, a calendar your team can keep to, and a set of templates that look like the business. A welcome sequence for new customers, written plainly.',
               '## How we work',
-              'We begin with the list, because everything else depends on it. Then a calendar of fewer, better messages. We write the first campaigns beside you so your team learns the rhythm, then hand over or carry on, as you prefer.',
-              '## Next step',
-              'Request a discovery call. Bring whatever lists and tools you have; we will tell you what is worth keeping.'
+              'We begin with the list, because everything else depends on it. Then a calendar of fewer, better messages. We write the first campaigns beside you so your team learns the rhythm, then hand over or carry on, as you prefer.'
             ].join('\n\n')
           },
           {
@@ -363,14 +353,10 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               nextStep: 'A discovery call, then an account walk-through in which you stay logged in and we look over your shoulder.'
             },
             body: [
-              '## Who it suits',
-              'Businesses that installed analytics once, never trusted it, and have been deciding by instinct since.',
               '## What you get',
               'A tracking plan that names what is measured and why, a clean, consent-aware set-up, and one reporting page built from the three or four questions you actually need answered. No dashboard for its own sake.',
               '## How we work',
-              'We start from the decisions, not the tools: what would you do differently if you knew this? Then we measure only what feeds a decision. Everything is documented, and the accounts are yours throughout.',
-              '## Next step',
-              'Request a discovery call. You do not need to share logins; we can look at your set-up together on a screen.'
+              'We start from the decisions, not the tools: what would you do differently if you knew this? Then we measure only what feeds a decision. Everything is documented, and the accounts are yours throughout.'
             ].join('\n\n')
           }
         ]

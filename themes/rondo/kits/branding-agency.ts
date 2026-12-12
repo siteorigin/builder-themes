@@ -124,7 +124,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             showReadMore: false,
             readMoreLabel: 'See what is included'
           },
-          { variant: { layout: 'text', opening: 'inset' } }
+          { variant: { layout: 'text', opening: 'split' } }
         ),
         // 5. The process, each round shown by the work it makes.
         b.place(
@@ -257,7 +257,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
                 name: 'budget',
                 type: 'select',
                 required: false,
-                hint: 'In your own currency. Leave it blank if you would rather talk first.',
+                hint: 'Blank is fine.',
                 options: [
                   { id: 'budget-1', label: 'Under 10,000', value: 'Under 10,000' },
                   { id: 'budget-2', label: '10,000 to 25,000', value: '10,000 to 25,000' },
@@ -271,10 +271,12 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             endpoint: '',
             accessKey: '',
             formName: 'brief',
-            directHeading: 'Rather write directly?',
+            directHeading: 'Stuck on the brief? Answer these three',
             details: [
-              { label: 'Email', value: 'hello@example.com', link: EMAIL },
-              { label: 'Worth including', value: 'The sentence you are tired of explaining, and a link to what you have now', link: NO_LINK }
+              { label: 'One', value: 'What do people get wrong about you?', link: NO_LINK },
+              { label: 'Two', value: 'What should they say instead?', link: NO_LINK },
+              { label: 'Three', value: 'What forces the date?', link: NO_LINK },
+              { label: 'Or write directly', value: 'hello@example.com', link: EMAIL }
             ],
             actionNote: 'Maya or Tomas reads every brief and replies within three working days.',
             submitLabel: 'Send the brief',
@@ -283,18 +285,6 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'panel' } }
         ),
-        b.place('content.steps', {
-          eyebrow: 'Stuck on the brief?',
-          heading: 'Three questions, one step at a time',
-          lead: 'Answer them in order and you have written it.',
-          steps: [
-            { icon: 'eye', title: 'What do people get wrong about you?', description: 'The customer who thought you were something else. The sign nobody reads. Start with the annoyance.' },
-            { icon: 'target', title: 'What should they say instead?', description: 'One sentence, in the words your best customer would use to a friend.' },
-            { icon: 'calendar', title: 'What forces the date?', description: 'An opening, a print run, a funding round. If nothing does, say that too.' }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }, { variant: { tone: 'muted' } }),
         b.place('faq.list', {
           eyebrow: 'Before you send it',
           heading: 'Questions we are usually asked.',
@@ -375,7 +365,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               approach: 'We took the fold of the paper bag as the mark: one geometric shape that can be stamped, printed or cut from card. The violet is the bilberry in Friday’s tart and the lime is the peel in its glaze: two loud colours on plain brown paper.',
               outcome: 'One shape, stamped by hand or printed on a box. The shop’s bags, cards and boxes now come from one short set of files.',
               detail: sampleImage('fs-kettle-detail'),
-              detailCaption: 'The fold closes the bag. The croissant is stamped by hand, and the price card brushed each morning.'
+              detailCaption: 'The fold closes the bag. The croissant is stamped by hand, and the counter card is brushed by whoever opens up.'
             },
             body: [
               '## What the shop had',
@@ -403,8 +393,6 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               year: '2026',
               brief: 'A new health co-operative, owned by its members, opening in a converted shop. It needed a look that did not feel like a clinic, and signs that work for people reading in a second language or in a hurry.',
               approach: 'Three short sessions with staff and members came before any drawing, and every one ended in the same answer: stop shouting. A clear name on the door, a few pictograms drawn to be understood in half a second, one calm colour.',
-              process: sampleImage('fs-process'),
-              processCaption: 'Sketches, colour chips and tracing paper from the pictogram stage.',
               detail: sampleImage('fs-marrow-detail'),
               detailCaption: 'Pictogram wayfinding signs along a corridor wall.'
             },
@@ -432,21 +420,19 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               sector: 'Retail and repair',
               year: '2025',
               brief: 'A bicycle repair collective working out of a lock-up near the water, with more regulars than shelf space. It needed a mark that could go on a shutter, an apron and a repair tag, and survive all three.',
-              approach: 'Everything at Lowtide is cut, stencilled or stamped, so the identity is too. The mark is built from three stencil cuts and one orange that can be bought as spray paint. The stickers are the cheap part and the way word gets round.',
-              outcome: 'One stencil, cut once, paints the shutter and prints the tags. The collective can make new stickers and aprons itself without calling a designer.',
-              process: sampleImage('fs-wall'),
-              processCaption: 'Stencil and mark studies pinned up in the studio.',
+              approach: 'Everything at Lowtide is cut, stencilled or stamped, so the identity is too. The mark is half a wheel standing on the tide, cut as one stencil and painted in an orange sold by the can. The tags are the cheap part and the way word gets round.',
+              outcome: 'One stencil, cut once, paints the shutter and prints the tags. The collective can make new tags and aprons itself without calling a designer.',
               detail: sampleImage('fs-lowtide-detail'),
-              detailCaption: 'The orange stencil mark on the workshop shutter.'
+              detailCaption: 'The same stencil at full size on the workshop shutter.'
             },
             body: [
               '## A shutter first',
               'The most important surface at Lowtide is the shutter. It is the shop front when the lock-up is closed, and when it is open it frames the workshop. We started there, with a ladder and a roll of lining paper, working out how big the mark had to be to be read from the far side of the road.',
               '## Cut, not drawn',
-              'The answer was a mark built from three stencil cuts, a wheel, a spanner head and a gap that does the work of a spoke. Because it is a stencil it has bridges, the little connecting strips, and we kept them. They are what make it look made rather than designed, and they mean the same file can be cut in vinyl, card or plywood.',
+              'The answer was half a spoked wheel with two lines of water under it: a bicycle workshop, by the sea, without a word. Because it is a stencil it has bridges, the little connecting strips, and we kept them. They are what make it look made rather than designed, and they mean the same file can be cut in vinyl, card or plywood.',
               'Orange is the only colour. It is a standard spray-paint orange, so repainting the shutter every other winter is an afternoon, not a brief.',
               '## Things people take home',
-              'Repair tags, apron badges and stickers came next. The tags are a simple two-column form so a mechanic can fill one in with a pen in thirty seconds, and the stickers are three sizes of the same stencil. We left the collective the stencil files, the colour reference and a one-page guide to adding new products.'
+              'Repair tags, aprons and a sign came next. The tags are a simple two-column form so a mechanic can fill one in with a pen in thirty seconds, and the enamel sign by the door is the same stencil again, at the size of a dinner plate. We left the collective the stencil files, the colour reference and a one-page guide to adding new products.'
             ].join('\n\n')
           },
           {
@@ -463,16 +449,16 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               sector: 'Housing',
               year: '2025',
               brief: 'A housing association with a good local reputation and an annual report nobody finished reading. It wanted its letters, door plates and newsletter to feel as though they came from one organisation.',
-              approach: 'We began with the thing every resident touches: the door number. A calm green, an embossed numeral and a direct way of explaining things then carried through to the letters, the newsletter and the annual report.',
+              approach: 'We began with the thing every resident touches: the door number. A calm green, a row of three houses, a plain numeral and a direct way of explaining things then carried through to the letters, the newsletter and the annual report.',
               detail: sampleImage('fs-orchard-detail'),
-              detailCaption: 'Embossed door-number plates on a painted green door.'
+              detailCaption: 'Enamel door-number plates on a painted green door.'
             },
             body: [
               '## Starting at the door',
               'Residents of Orchard Row meet the association in two places: the door of their home and the letters that arrive through it. Both had grown by accident. The door plates came from three different suppliers, and the letters from at least four different templates, each with its own idea of what a heading was.',
               '## One voice',
               'Tomas rewrote a sample of letters with the housing officers who sent them. The rule was simple: say what is being done, when, and who to call. Maya drew the typography around that rule, so the structure of a letter is the same whether it is about a repair or a rent review.',
-              'The door plate came last and set everything else. An embossed numeral on a green plate, in the same grotesque as the letters, so the home and the post it receives clearly belong together.',
+              'The door plate came last and set everything else. The row of houses and the number on a cream plate, in the same grotesque as the letters, so the home and the post it receives clearly belong together.',
               '## What we handed over',
               'The association has a short guidelines booklet, letter and newsletter templates its own team can edit, and a specification for the plates that any supplier can quote against. The annual report is laid out on the same grid, in the same two colours, and is considerably shorter than the one before.'
             ].join('\n\n')

@@ -1,11 +1,15 @@
 <script>
 	/**
 	 * Call to action: the page's closing invitation, a large heading, a line of copy, one button and an optional text
-	 * link. Four compositions:
+	 * link. Its compositions:
 	 * - Stepped: the theme's solid field edge to edge, its first step cut from the top corner; the heading runs across it
 	 *   and the lead and the actions share the line beneath.
 	 * - Block: the field fills the end of the page only and runs off its edge, the copy stacked on it.
 	 * - Line: no field; the heading and the actions share a line under a rule, on the page's own ground.
+	 * - Strip: a compact band of the field, the heading, the lead and the action side by side, the action a solid block that
+	 *   fills the band's end.
+	 * - Letter: the field edge to edge, and the action itself, an address or a few words, at display size.
+	 * - Still: a picture across the whole page with the field standing on its foot (with none chosen, the stepped field).
 	 * - Picture: a picture runs off the end edge beside the field and a step above it (with none chosen, the stepped field).
 	 * The tone paints the field: the theme's solid colour by default, soft or dark.
 	 */
@@ -35,7 +39,7 @@
 	} = $props();
 
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
-	const layout = $derived(variant_layout === 'picture' && !has(image) ? 'default' : variant_layout);
+	const layout = $derived(['picture', 'still'].includes(variant_layout) && !has(image) ? 'default' : variant_layout);
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 </script>
 
@@ -66,7 +70,7 @@
 				</div>
 			{/if}
 		</div>
-		{#if layout === 'picture'}
+		{#if layout === 'picture' || layout === 'still'}
 			<figure class={['cta__figure', so_o?.figure]}>
 				<SoImage {image} sizes="(min-width: 1024px) 50vw, 100vw" frame={so_px?.media} class={['cta__media', so_o?.media]} />
 			</figure>
@@ -293,11 +297,11 @@
 	/* ---- Layouts ---- */
 
 	/* Block: the field at the page's end, whole-cornered. */
-	.cta__panel:where(.cta--layout-block *, .cta--layout-picture *) {
+	.cta__panel:where(.cta--layout-block *, .cta--layout-picture *, .cta--layout-still *) {
 		padding-block: var(--so-space-2xl);
 		clip-path: none;
 	}
-	.cta__heading:where(.cta--layout-block *, .cta--layout-band *, .cta--layout-line *, .cta--layout-picture *) {
+	.cta__heading:where(.cta--layout-block *, .cta--layout-band *, .cta--layout-line *, .cta--layout-picture *, .cta--layout-still *) {
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
 		line-height: var(--so-text-h1-line-height);
@@ -358,8 +362,54 @@
 		--so-btn-fg: var(--so-color-text);
 	}
 
-	/* Picture: over the field on a phone, beside it from desktop. */
-	.cta__inner:where(.cta--layout-picture *) {
+	/* Strip and Letter: the heading a step down, so the action carries the close. */
+	.cta__panel:where(.cta--layout-strip *, .cta--layout-letter *) {
+		padding-block: var(--so-space-2xl);
+		clip-path: none;
+	}
+	.cta__heading:where(.cta--layout-strip *, .cta--layout-letter *) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.cta__inner:where(.cta--layout-letter *) {
+		container-type: inline-size;
+	}
+	.cta__actions:where(.cta--layout-letter *) {
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-sm);
+	}
+	/* The address runs the page's width, shrinking before it would break. */
+	:where(.cta--layout-letter .cta__actions) :global(.cta__primary) {
+		justify-content: start;
+		width: auto;
+		max-width: 100%;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font-family: var(--so-text-display-family);
+		font-size: min(var(--so-text-display-size), 9.2cqi);
+		line-height: 1.15;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-align: start;
+		text-decoration: underline;
+		text-decoration-thickness: max(2px, 0.035em);
+		text-underline-offset: 0.14em;
+		overflow-wrap: anywhere;
+	}
+	@media (hover: hover) {
+		:where(.cta--layout-letter .cta__actions) :global(.cta__primary:where(:hover)) {
+			text-decoration-thickness: max(4px, 0.07em);
+		}
+	}
+
+	/* Picture and Still: over the field on a phone. */
+	.cta__inner:where(.cta--layout-picture *, .cta--layout-still *) {
 		display: flex;
 		flex-direction: column-reverse;
 	}
@@ -378,18 +428,18 @@
 	}
 
 	@media (min-width: 1024px) {
-		.cta__panel:where(.cta--layout-block *, .cta--layout-picture *) {
+		.cta__panel:where(.cta--layout-block *, .cta--layout-picture *, .cta--layout-letter *, .cta--layout-still *) {
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-rows: none;
 			align-content: end;
 			padding-block: var(--so-space-3xl);
 		}
-		.cta__copy:where(.cta--layout-block *, .cta--layout-picture *) {
+		.cta__copy:where(.cta--layout-block *, .cta--layout-picture *, .cta--layout-letter *, .cta--layout-still *) {
 			display: flex;
 			grid-area: auto;
 			gap: var(--so-space-xs);
 		}
-		.cta__actions:where(.cta--layout-block *, .cta--layout-picture *) {
+		.cta__actions:where(.cta--layout-block *, .cta--layout-picture *, .cta--layout-letter *, .cta--layout-still *) {
 			grid-area: auto;
 			justify-content: start;
 		}
@@ -418,6 +468,91 @@
 		}
 		.cta__panel:where(.cta--layout-line *) {
 			padding: var(--so-space-lg) 0 0;
+		}
+		/* Strip: three columns, the last a solid block off the page's end edge. */
+		.cta__panel:where(.cta--layout-strip *) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr);
+			grid-template-rows: auto auto;
+			column-gap: var(--so-space-2xl);
+			padding-block: 0;
+			padding-inline-end: 0;
+		}
+		.cta__copy:where(.cta--layout-strip *) {
+			grid-column: 1 / span 2;
+			padding-block: var(--so-space-2xl);
+		}
+		.cta__eyebrow:where(.cta--layout-strip *),
+		.cta__heading:where(.cta--layout-strip *) {
+			grid-column: 1;
+		}
+		.cta__lead:where(.cta--layout-strip *) {
+			grid-column: 2;
+			grid-row: 1 / -1;
+			align-self: end;
+			margin-block-start: 0;
+		}
+		.cta__actions:where(.cta--layout-strip *) {
+			grid-column: 3;
+			grid-row: 1 / -1;
+			flex-flow: column nowrap;
+			align-items: stretch;
+			align-self: stretch;
+			gap: 0;
+			margin-block-start: 0;
+		}
+		:where(.cta--layout-strip .cta__actions) :global(.cta__primary) {
+			flex: 1;
+			align-items: end;
+			justify-content: start;
+			width: 100%;
+			padding: var(--so-space-xl);
+			border-radius: 0;
+			font-family: var(--so-text-subhead-family, var(--so-text-h3-family));
+			font-size: var(--so-text-subhead-size, var(--so-text-h3-size));
+			line-height: var(--so-text-subhead-line-height, var(--so-text-h3-line-height));
+			font-weight: var(--so-text-subhead-weight, var(--so-text-h3-weight));
+			letter-spacing: var(--so-text-subhead-tracking, var(--so-text-h3-tracking));
+			text-align: start;
+			white-space: normal;
+		}
+		:where(.cta--layout-strip .cta__actions) :global(.cta__secondary) {
+			padding-inline: var(--so-space-xl);
+		}
+		.cta__copy:where(.cta--layout-letter *) {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-rows: none;
+			column-gap: var(--so-space-2xl);
+			align-items: end;
+		}
+		.cta__heading:where(.cta--layout-letter *) {
+			grid-column: 1;
+		}
+		.cta__lead:where(.cta--layout-letter *) {
+			grid-column: 2;
+			grid-row: auto;
+			margin-block-start: 0;
+		}
+		.cta__actions:where(.cta--layout-letter *) {
+			margin-block-start: var(--so-space-2xl);
+		}
+		/* Still: the picture across the page, the field climbing one step into its foot at the start, so the picture is
+		   seen whole. */
+		.cta__inner:where(.cta--layout-still *) {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		}
+		.cta__figure:where(.cta--layout-still *) {
+			grid-area: 1 / 1 / 2 / -1;
+			align-self: stretch;
+			min-height: max(34rem, 46vw);
+		}
+		.cta__panel:where(.cta--layout-still *) {
+			z-index: 1;
+			grid-area: 2 / 1 / 3 / 2;
+			margin-block-start: calc(-1 * var(--so-space-2xl));
+			padding-inline: max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2) var(--so-space-2xl);
+			padding-block: var(--so-space-2xl);
 		}
 	}
 </style>

@@ -394,6 +394,80 @@
 		}
 	}
 
+	/* Plates: pages of a specimen book. Each row opens under a rule with its number large in the margin, and its picture
+	   stands on a sheet of the field colour that shows at its top and start and runs off the page. */
+	.alternating__row:where(.alternating--shape-plates *) {
+		align-items: start;
+		padding-block-start: var(--so-space-md);
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
+	}
+	/* Straight after another section's rule the first plate needs no second one. */
+	.alternating:where(.alternating--shape-plates:has(> .alternating__inner > .alternating__rows:first-child)) {
+		padding-block-start: 0;
+	}
+	.alternating__row:where(.alternating--shape-plates .alternating__rows:first-child > *):where(:first-child) {
+		border-block-start: 0;
+	}
+	.alternating__row:where(.alternating--shape-plates *)::before {
+		content: counter(alternating);
+		grid-row: 1;
+		grid-column: 1;
+		justify-self: end;
+		display: block;
+		min-width: 0;
+		min-height: 0;
+		margin: 0;
+		background: none;
+		color: var(--so-color-brand);
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-h1-size);
+		line-height: 0.86;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.alternating__copy:where(.alternating--shape-plates *) {
+		padding-inline-end: var(--so-space-3xl);
+	}
+	.alternating__frame:where(.alternating--shape-plates *) {
+		margin-inline-end: calc(-1 * var(--so-container-gutter));
+		padding-block-start: var(--so-space-lg);
+		padding-inline-start: var(--so-space-lg);
+		background: var(--so-color-field, var(--so-color-brand));
+	}
+	:where(.alternating--shape-plates .alternating__row .alternating__frame) :global(.alternating__picture) {
+		aspect-ratio: 3 / 2;
+	}
+	@media (min-width: 1024px) {
+		.alternating__row:where(.alternating--shape-plates .alternating__row) {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 6fr);
+			column-gap: var(--so-space-xl);
+			align-items: stretch;
+		}
+		.alternating__row:where(.alternating--shape-plates .alternating__row)::before {
+			grid-row: 1;
+			grid-column: 1;
+			justify-self: start;
+			font-size: calc(var(--so-text-display-size) * 2);
+		}
+		.alternating__copy:where(.alternating--shape-plates .alternating__row > *) {
+			grid-row: 1;
+			grid-column: 2;
+			padding-inline-end: 0;
+		}
+		.alternating__text:where(.alternating--shape-plates *) {
+			margin-block-start: auto;
+			padding-block-start: var(--so-space-xl);
+		}
+		.alternating__frame:where(.alternating--shape-plates .alternating__row > *) {
+			grid-row: 1;
+			grid-column: 3;
+			margin-block-start: calc(-1 * var(--so-space-md));
+			margin-inline-end: calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
+			padding-block-start: var(--so-space-2xl);
+			padding-inline-start: var(--so-space-2xl);
+		}
+	}
+
 	/* A row with no picture: its words alone under a rule, the title at the start and the rest from the half-way column. */
 	.alternating__row:where(.alternating__row--bare) {
 		padding-block-start: var(--so-space-lg);

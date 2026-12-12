@@ -150,7 +150,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             secondaryLabel: 'Email the studio',
             secondaryLink: EMAIL,
             image: sampleImage('fc-reel')
-          }, { variant: { layout: 'picture' } })
+          }, { variant: { layout: 'still' } })
         ]
       ),
       kitPage(
@@ -180,7 +180,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
           }, { variant: { shape: 'natural' } }),
           b.place('content.text', {
             eyebrow: 'Captions and transcripts',
-            heading: 'Every film is readable without sound or picture',
+            heading: 'Every film can be read as well as watched',
             body: [
               'Every film we deliver ships with captions, and films with speech come with a transcript. On a project page the transcript is a link beside the film, shown when the film has one.',
               'If you need a film in another form, say so in your brief: an audio description, a shorter cut, a version without music.'
@@ -356,7 +356,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             primaryLabel: 'Send a production brief',
             primaryLink: pageLink('contact'),
             image: sampleImage('fc-tidewater')
-          }, { variant: { layout: 'picture' } })
+          }, { variant: { layout: 'still' } })
         ]
       ),
       kitPage(
@@ -375,30 +375,41 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             lead: '',
             people: PEOPLE
           }),
-          b.place(
-            'content.media',
-            {
-              eyebrow: 'How we crew a project',
-              heading: 'Who is on a shoot, and who is not',
-              body: [
-                'Most shoots run with the three of us and one specialist: a sound recordist, a gaffer or a second camera, whichever the film needs. We say who in the quote.',
-                'Colour grade, sound mix and music are done by people we book per project. They are credited on the project page with their role, and listed in the delivery notes if they are one of the licences you hold.',
-                'You will have one point of contact, Kofi, from the first reply to the last file.'
-              ],
-              points: [],
-              image: sampleImage('fc-set'),
-              actionLabel: '',
-              actionLink: NO_LINK
-            },
-            { variant: { tone: 'muted', layout: 'media-end' } }
-          ),
+          // Then the credits, as a film ends on them: the three who are always there, and who is booked for the film.
+          b.place('layout.section', {}, {
+            variant: { tone: 'muted' },
+            slots: {
+              content: [
+                b.place('block.facts', {
+                  heading: 'On every shoot',
+                  headingLevel: 'h2',
+                  items: [
+                    { label: 'Direction, edit', value: 'Ines Duarte', link: NO_LINK },
+                    { label: 'Production', value: 'Kofi Mensah', link: NO_LINK },
+                    { label: 'Photography', value: 'Lena Voss', link: NO_LINK }
+                  ]
+                }, { variant: { layout: 'credits' } }),
+                b.place('block.facts', {
+                  heading: 'Booked for the film',
+                  headingLevel: 'h2',
+                  items: [
+                    { label: 'Sound', value: 'A recordist, when anyone speaks', link: NO_LINK },
+                    { label: 'Light', value: 'A gaffer, when it is dark', link: NO_LINK },
+                    { label: 'Second camera', value: 'For anything that happens once', link: NO_LINK },
+                    { label: 'Grade, mix, music', value: 'Booked per project, named in the quote', link: NO_LINK }
+                  ]
+                }, { variant: { layout: 'credits' } })
+              ]
+            }
+          }),
           b.place('cta.banner', {
             eyebrow: 'Production brief',
             heading: 'Start with the brief.',
             lead: 'It goes to all three of us. Kofi replies within three working days.',
             primaryLabel: 'Send a production brief',
-            primaryLink: pageLink('contact')
-          }, { variant: { layout: 'line' } })
+            primaryLink: pageLink('contact'),
+            image: sampleImage('fc-crew')
+          }, { variant: { layout: 'still' } })
         ]
       ),
       kitPage(
@@ -561,7 +572,8 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
-            title: 'Tidewater Co-op',
+            title: 'Tidewater Co‑op',
+            slug: 'tidewater-co-op',
             terms: { categories: ['commercial'] },
             publishedAt: '2026-06-24',
             draft: false,

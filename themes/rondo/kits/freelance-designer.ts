@@ -76,7 +76,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           showCategories: true,
           showReadMore: true,
           readMoreLabel: 'View project'
-        }, { variant: { layout: 'grid' } }),
+        }, { variant: { layout: 'prints' } }),
         b.place('features.grid', {
           eyebrow: 'What I do',
           heading: 'Printed, packed or tapped',
@@ -136,12 +136,12 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Start a conversation',
             heading: 'Tell me what you are making',
-            lead: 'A few lines about the project is plenty. Or write straight to hello@example.com.',
-            primaryLabel: 'Discuss a project',
-            primaryLink: pageLink('contact'),
-            secondaryLabel: 'Email hello@example.com',
-            secondaryLink: EMAIL
-          }, { variant: { layout: 'line' } })
+            lead: 'A few lines is plenty. I read every one myself and write back within three working days.',
+            primaryLabel: 'hello@example.com',
+            primaryLink: EMAIL,
+            secondaryLabel: 'Or use the short form',
+            secondaryLink: pageLink('contact')
+          }, { variant: { layout: 'letter' } })
       ]),
 
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Identity, editorial and product design from {siteName}: what each service suits and what you receive.' }, (b) => [
@@ -169,7 +169,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
               title: 'The same name on a tin, a stall and a site',
               text: 'For food and drink brands that need to look like one thing wherever they turn up. You receive the mark, colour and type, print artwork and a usage guide; the fee follows how many items are packed or printed.',
               image: sampleImage('ar-tern-cover'),
-              side: 'start',
+              side: 'end',
               linkLabel: 'Ask about identity',
               link: pageLink('contact')
             },
@@ -183,7 +183,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
               link: pageLink('contact')
             }
           ]
-        }),
+        }, { variant: { shape: 'plates' } }),
         b.place('faq.list', {
           eyebrow: 'Before you write',
           heading: 'Questions people ask first',
@@ -202,11 +202,11 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             eyebrow: 'Next step',
             heading: 'Not sure which one you need?',
             lead: 'Describe the project in a few lines and I will tell you which service fits, or whether I am the right designer at all.',
-            primaryLabel: 'Discuss a project',
-            primaryLink: pageLink('contact'),
-            secondaryLabel: 'Email hello@example.com',
-            secondaryLink: EMAIL
-          }, { variant: { layout: 'line' } })
+            primaryLabel: 'hello@example.com',
+            primaryLink: EMAIL,
+            secondaryLabel: 'Or use the short form',
+            secondaryLink: pageLink('contact')
+          }, { variant: { layout: 'letter' } })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: an independent designer working with independent publishers, food and drink brands and community projects.' }, (b) => [
@@ -215,7 +215,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           heading: 'I grew up above a newsagent.',
           lead: 'I’m Alex. Those first years probably explain why I like things that are printed, folded and handed across a counter.',
           image: sampleImage('ar-portrait')
-        }, { variant: { tone: 'default', layout: 'side' }, overrides: { media: { base: { objectPosition: '50% 20%' } } } }),
+        }, { variant: { tone: 'default', layout: 'side' }, overrides: { media: { base: { objectPosition: '14% 50%' } } } }),
         b.place('content.text', {
           eyebrow: 'Biography',
           heading: 'Guidebooks, tide tables, then everything else',
@@ -225,35 +225,6 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             'Away from the screen I walk, read slowly and collect printers’ offcuts, which end up pinned above my desk. I am happy to work in English or Portuguese.'
           ]
         }, { overrides: SECONDARY_HEAD }),
-        // Plain profile facts, set as a ruled list beside one honest sentence about fit.
-        b.place('layout.split', {}, {
-          variant: { tone: 'muted' },
-          slots: {
-            primary: [
-              b.place('block.facts', {
-                heading: 'At a glance',
-                items: [
-                  { label: 'Practice', value: 'Independent designer, one person', link: NO_LINK },
-                  { label: 'Disciplines', value: 'Identity, editorial and product design', link: NO_LINK },
-                  { label: 'Works with', value: 'Small publishers, food and drink brands, community projects', link: NO_LINK },
-                  { label: 'Languages', value: 'English and Portuguese', link: NO_LINK },
-                  { label: 'Working pattern', value: 'A few projects at a time, one designer throughout', link: NO_LINK },
-                  { label: 'Email', value: 'hello@example.com', link: EMAIL }
-                ]
-              })
-            ],
-            secondary: [
-              b.place('block.callout', {
-                icon: 'compass',
-                eyebrow: 'Fit',
-                heading: 'Not sure it is a fit?',
-                text: 'Send a few lines about what you are making. If I am not the right designer, I will say so and, where I can, suggest someone who is.',
-                actionLabel: 'Discuss a project',
-                actionLink: pageLink('contact')
-              })
-            ]
-          }
-        }),
         b.place('content.steps', {
           eyebrow: 'Working together',
           heading: 'Sketch, argue, make, post',
@@ -267,17 +238,35 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           actionLabel: '',
           actionLink: NO_LINK
         }, { variant: { layout: 'split', tone: 'inverse' } }),
+        // The colophon, as a book ends on one: the plain facts in a row.
+        b.place('layout.section', {}, {
+          slots: {
+            content: [
+              b.place('block.facts', {
+                heading: 'Colophon',
+                headingLevel: 'h2',
+                items: [
+                  { label: 'Practice', value: 'Alex Rowan, one person throughout', link: NO_LINK },
+                  { label: 'Disciplines', value: 'Identity, editorial and product design', link: NO_LINK },
+                  { label: 'Works with', value: 'Small publishers, food and drink brands, community projects', link: NO_LINK },
+                  { label: 'Languages', value: 'English and Portuguese', link: NO_LINK },
+                  { label: 'Working pattern', value: 'A few projects at a time', link: NO_LINK }
+                ]
+              }, { variant: { layout: 'grid' } })
+            ]
+          }
+        }),
         b.place(
           'cta.banner',
           {
             eyebrow: 'Say hello',
             heading: 'Tell me what needs printing, packing or building.',
-            lead: 'A few lines is enough. I read every enquiry myself.',
-            primaryLabel: 'Discuss a project',
-            primaryLink: pageLink('contact'),
-            secondaryLabel: '',
-            secondaryLink: NO_LINK
-          }, { variant: { layout: 'band' } })
+            lead: 'If I am not the right designer I will say so and, where I can, suggest someone who is.',
+            primaryLabel: 'hello@example.com',
+            primaryLink: EMAIL,
+            secondaryLabel: 'Or use the short form',
+            secondaryLink: pageLink('contact')
+          }, { variant: { layout: 'letter' } })
       ]),
 
       // Not in the menu: the header's action is the way here.
@@ -287,7 +276,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           eyebrow: 'Contact',
           heading: 'Write me a letter.',
           headingLevel: 'h1',
-          lead: 'Tell me what you are making, who will hold it and when it has to exist. I read everything myself, usually over the first coffee, and I write back. Alex',
+          lead: 'Tell me what you are making, who will hold it and when it has to exist. I read everything myself, usually over the first coffee, and I write back.',
           fields: [
             { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
@@ -296,7 +285,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           ],
           endpoint: '',
           accessKey: '',
-          directHeading: 'Post it here',
+          directHeading: 'Yours, Alex',
           details: [
             { label: 'Email', value: 'hello@example.com', link: EMAIL },
             { label: 'Where', value: 'Working remotely, and meeting in person by arrangement', link: NO_LINK }
@@ -397,7 +386,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
               'Tern & Co. blends and sells tea a few kilos at a time, mostly at markets and to a handful of independent shops. The packaging had been bought off the shelf and labelled by hand. They needed something that could be reproduced cheaply in short runs, that felt like one brand across tins, pouches and inserts, and that left room for new blends without a redesign.',
               '## Decisions',
               'The mark is a stylised tern drawn from a few straight cuts, so it can be debossed, stamped or printed in one colour with no loss. Each blend gets its own colour on the same pale stock, with the name set in the same place every time, so a new flavour means changing an ink and a word.',
-              'I limited the print to two colours because short runs get expensive quickly, and I tested the mark at stamp size before anything else. The tissue and card inserts carry short, plain instructions for brewing rather than copy about the leaf.',
+              'I kept each item to a few flat colours because short runs get expensive quickly, and I tested the mark at stamp size before anything else. The tissue and card inserts carry short, plain instructions for brewing rather than copy about the leaf.',
               '## What was made',
               'The bird mark and wordmark, deboss artwork for the tin lids, pouch labels, card inserts and tissue wrap for the first blends, a one-sheet colour and type guide, and print-ready files prepared to each supplier’s specification.'
             ].join('\n\n')

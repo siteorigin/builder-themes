@@ -198,7 +198,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           secondaryLink: collectionLink('celebrations'),
           image: sampleImage('gd-celebration')
         // The celebration itself first, then the statement beneath it.
-        }, { variant: { layout: 'cover' }, overrides: { container: { base: { 'var:copyShare': 4 } } } }),
+        }, { variant: { layout: 'cover' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
         b.place('blog.posts', {
           eyebrow: 'Selected celebrations',
           heading: 'An orchard, a town hall, a headland',
@@ -437,13 +437,13 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Enquire',
           heading: 'Enquire about your date',
-          lead: 'Tell us when and where, or tell us you do not know yet. A date here is a request, not a booking, and we do not hold dates until a package is agreed.',
+          lead: 'A date here is a request, not a booking. We do not hold dates until a package is agreed.',
           image: sampleImage('gd-coast')
-        }, { variant: { layout: 'above' } }),
+        }, { variant: { tone: 'brand', layout: 'side' }, overrides: { media: { base: { objectPosition: '32% 50%' } } } }),
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Your enquiry',
-          lead: 'Only your names and email are needed. Leave the rest open, or answer “we do not know yet”.',
+          heading: 'Two answers are enough',
+          lead: 'Your names and an email. Leave the rest open, or answer “we do not know yet”.',
           fields: [
             { label: 'Your names', name: 'names', type: 'text', required: true, placeholder: '' },
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },

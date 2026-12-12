@@ -107,7 +107,7 @@
 			"label": "Image",
 			"default": null,
 			"group": "Media",
-			"description": "Shown by the layout with a picture beside the field."
+			"description": "Shown by the two layouts with a picture: beside the field, or under it across the page."
 		}
 	},
 	"copyFields": [
@@ -360,6 +360,15 @@
 				},
 				"picture": {
 					"label": "Picture beside the field"
+				},
+				"strip": {
+					"label": "Compact strip, the button a solid block"
+				},
+				"letter": {
+					"label": "Button as a display-size address"
+				},
+				"still": {
+					"label": "Field standing on a wide picture"
 				}
 			}
 		}

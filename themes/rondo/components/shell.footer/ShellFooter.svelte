@@ -488,16 +488,25 @@
 		:where(.footer--layout-minimal .footer__list) :global(.footer__link) {
 			justify-content: start;
 		}
+		.footer {
+			padding-block-start: var(--so-space-2xl);
+		}
+		/* The groups stand two to a row, the contact details beside the links, so the foot is a glance long. */
 		.footer__top {
+			grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+			gap: var(--so-space-md);
+		}
+		:where(.footer--groups-1, .footer--groups-0) .footer__top {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		/* Several columns of links pair up on a phone; the contact details keep a row of their own. */
 		:where(.footer--columns) .footer__top {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			column-gap: var(--so-space-lg);
 		}
-		:where(.footer--columns) .footer__contact {
-			grid-column: 1 / -1;
+		.footer__group {
+			gap: var(--so-space-2xs);
+		}
+		.footer__name {
+			margin-block-start: var(--so-space-xl);
 		}
 		:where(.footer--layout-minimal) .footer__top {
 			flex-direction: column;

@@ -124,7 +124,7 @@ export const FREELANCE_DESIGNER_CASE_LAYOUT = collectionLayout(
       ])
     ]);
 
-    const enquiry = enquiryRow(b, 'What are you putting into the world?', 'Discuss a project', pageLink('contact'), 'line');
+    const enquiry = enquiryRow(b, 'What are you putting into the world? Tell me about it.', 'Write to me', pageLink('contact'), 'letter');
     const nav = entryNav(b, 'Next project', 'Previous project', { label: 'All work', link: collectionLink('projects') }, 'pair');
 
     return [b.el('case', 'article', { name: 'Project' }, [opening, story, details, enquiry, nav])];
@@ -171,7 +171,7 @@ export const FREELANCE_DESIGNER_WORK_LAYOUT = collectionLayout(
     return [
       archiveLead(b, 'Each project told the way it happened, for a fictional client.', { filters: true, flush: true }),
       archiveList(b, 'Projects on this page', row),
-      archiveClose(b, 'Tell me about the book, the tin or the screen.', 'Discuss a project', pageLink('contact'), 'line')
+      archiveClose(b, 'Your book, tin or screen could be the fourth.', 'Write to me', pageLink('contact'), 'letter')
     ];
   }
 );

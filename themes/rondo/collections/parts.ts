@@ -118,17 +118,34 @@ export function archiveList(b: ContentBuilder, name: string, row: string, listSt
 
 /**
  * How a kit closes its index and entry pages: `field` is the solid field across the whole page, `corner` the field in the
- * page's end half, running off its edge, and `line` a heavy rule with large words on the page's own ground.
+ * page's end half, running off its edge, and `line` a heavy rule with large words on the page's own ground. `strip` is a
+ * compact band of the field: the sentence, a note, and the action a solid block filling its end. `letter` is the field with
+ * the action itself at display size.
  */
-export type CloseShape = 'field' | 'corner' | 'line';
+export type CloseShape = 'field' | 'corner' | 'line' | 'strip' | 'letter';
 
 /**
  * The enquiry an index or an entry ends on: a sentence and one action to the kit's enquiry page, in the kit's shape. It is
  * also what an index shows when its collection has no published entries (the Builder's archive loop has no empty
  * message), so an owner who clears the samples still publishes a page that leads somewhere.
  */
-function close(b: ContentBuilder, id: string, text: string, label: string, link: LinkValue, shape: CloseShape): string {
-  const words = b.text(`${id}-text`, 'p', text, { name: 'Enquire text', styles: { textStyle: tok('text.h1'), maxWidth: '14ch', customCss: 'text-wrap: balance' } });
+function close(b: ContentBuilder, id: string, text: string, label: string, link: LinkValue, shape: CloseShape, note?: string, quiet = false): string {
+  if (shape === 'strip') {
+    return b.el(id, 'div', { name: 'Enquire', styles: { base: { layout: 'grid', gridTemplate: '5fr 4fr 4fr', columnGap: tok('space.2xl'), marginBlockStart: tok('space.3xl'), paddingInlineStart: 'max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2)', background: tok('color.field'), color: tok('color.on-field') }, tablet: { gridTemplate: '1fr 1fr', rowGap: '0', marginBlockStart: tok('space.2xl') }, phone: { gridTemplate: '1fr', rowGap: '0', marginBlockStart: tok('space.2xl') } } }, [
+      b.text(`${id}-text`, 'p', text, { name: 'Enquire text', styles: { base: { textStyle: tok('text.h2'), paddingBlock: tok('space.2xl'), customCss: 'text-wrap: balance' }, tablet: { columnSpan: '2', paddingBlock: 'var(--so-space-xl) 0', paddingInlineEnd: tok('container.gutter') }, phone: { columnSpan: '1', paddingBlock: 'var(--so-space-xl) 0', paddingInlineEnd: tok('container.gutter') } } }),
+      b.text(`${id}-note`, 'p', note ?? '', { name: 'Enquire note', styles: { base: { textStyle: tok('text.lead'), alignSelf: 'end', paddingBlock: tok('space.2xl') }, tablet: { paddingBlock: tok('space.xl') }, phone: { paddingBlock: 'var(--so-space-sm) var(--so-space-xl)', paddingInlineEnd: tok('container.gutter') } } }),
+      b.link(`${id}-link`, link, label, 'plain', { name: label, styles: { base: { layout: 'row', align: 'end', gap: tok('space.md'), minHeight: '5rem', paddingBlock: tok('space.xl'), paddingInline: tok('space.xl'), background: tok('color.field-action'), color: tok('color.on-field-action'), textStyle: tok('text.subhead') }, phone: { align: 'center', justify: 'center', minHeight: '3.25rem', paddingInline: tok('space.lg'), paddingBlock: tok('space.sm'), textStyle: tok('text.small'), customCss: 'margin-inline-end: var(--so-container-gutter); margin-block-end: var(--so-space-2xl); text-align: center; font-weight: 600' } } })
+    ]);
+  }
+  if (shape === 'letter') {
+    return b.el(id, 'div', { name: 'Enquire', styles: { base: { marginBlockStart: tok('space.3xl'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), background: tok('color.field'), color: tok('color.on-field') } } }, [
+      b.el(`${id}-row`, 'div', { name: 'Enquire words', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.xl'), ...WIDTH } } }, [
+        b.text(`${id}-text`, 'p', text, { name: 'Enquire text', styles: { textStyle: tok('text.h3'), maxWidth: '24em', customCss: 'text-wrap: balance' } }),
+        b.link(`${id}-link`, link, label, 'plain', { name: label, styles: { textStyle: tok('text.display'), customCss: 'text-decoration: underline; text-decoration-thickness: max(2px, 0.035em); text-underline-offset: 0.14em; text-align: start' } })
+      ])
+    ]);
+  }
+  const words = b.text(`${id}-text`, 'p', text, { name: 'Enquire text', styles: quiet ? { textStyle: tok('text.subhead'), maxWidth: '24ch', customCss: 'text-wrap: balance' } : { textStyle: tok('text.h1'), maxWidth: '14ch', customCss: 'text-wrap: balance' } });
   const action = b.link(`${id}-link`, link, label, shape === 'line' ? 'primary' : 'light', { name: label, icon: 'arrow-right', iconPosition: 'end' });
   if (shape === 'corner') {
     return b.el(id, 'div', { name: 'Enquire', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingInlineStart: '42%' }, phone: { paddingInlineStart: '0', paddingBlockStart: tok('space.2xl') } } }, [
@@ -142,10 +159,10 @@ function close(b: ContentBuilder, id: string, text: string, label: string, link:
 }
 
 /** The close of an index page. */
-export const archiveClose = (b: ContentBuilder, text: string, label: string, link: LinkValue, shape: CloseShape) => close(b, 'close', text, label, link, shape);
+export const archiveClose = (b: ContentBuilder, text: string, label: string, link: LinkValue, shape: CloseShape, note?: string) => close(b, 'close', text, label, link, shape, note);
 
-/** The enquiry an entry page closes on, before its way to the next entry. */
-export const enquiryRow = (b: ContentBuilder, text: string, label: string, link: LinkValue, shape: CloseShape) => close(b, 'enquire', text, label, link, shape);
+/** The enquiry an entry page closes on, before its way to the next entry. On a line it keeps its voice down, so the next entry is the large move. */
+export const enquiryRow = (b: ContentBuilder, text: string, label: string, link: LinkValue, shape: CloseShape, note?: string) => close(b, 'enquire', text, label, link, shape, note, shape === 'line');
 
 /**
  * The previous and next entries under the 2px ink rule, then a way back to the whole index. The next entry is the

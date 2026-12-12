@@ -181,9 +181,7 @@
 		return out;
 	});
 
-	// The line under the form: why it cannot send yet, or how sending went.
-	// Why it cannot send yet comes before the first field, so nobody writes a whole enquiry first. The line under the
-	// button says how sending went.
+	// The lines under the button: why the form cannot send yet, and how sending went.
 	const setup = $derived(!connected ? text().formNotConnected : ambiguous ? text().formDuplicateNames : unchoosable ? text().formNoChoices : '');
 	const notice = $derived(!ready ? '' : status === 'sending' ? text().formSendingStatus : status === 'sent' ? successMessage || text().formSent : '');
 	const noticeKind = $derived(!ready ? 'setup' : status);
@@ -613,7 +611,6 @@
 			</div>
 		{/if}
 		<div class={['so-form__body', so_o?.body]}>
-			{#if setup}{@render setupNotice()}{/if}
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -720,6 +717,7 @@
 				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 				<div class="so-form__actions">{@render instead()}{@render send()}{#if has(actionNote) && !(setup && direct)}<p data-so-text={so_text?.('actionNote')} class={['so-form__note', so_o?.note]}>{actionNote}</p>{/if}</div>
+				{#if setup}{@render setupNotice()}{/if}
 			</form>
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced. Empty, they take no room. -->
 			<div class="so-form__messages" bind:this={messages}>
@@ -901,7 +899,14 @@
 		line-height: var(--so-text-body-line-height);
 		overflow-wrap: anywhere;
 	}
-	:where(.so-form__route:first-child) :global(.so-form__route-value) {
+	.so-form__route:where(.so-form--layout-panel *, .so-form--layout-form-first *) > :global(*) {
+		max-width: 26em;
+	}
+	:where(.so-form--layout-panel .so-form__route, .so-form--layout-form-first .so-form__route) :global(.so-form__route-value) {
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+	}
+	:where(.so-form__route:first-child, .so-form--layout-panel .so-form__route:last-child, .so-form--layout-form-first .so-form__route:last-child) :global(a.so-form__route-value) {
 		font-family: var(--so-text-h3-family);
 		/* A narrow rail shrinks an address before it would break one. */
 		font-size: min(var(--so-text-h3-size), 10cqi);
@@ -928,18 +933,17 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
-	/* The form cannot send yet: said before the first field, on a strip of the accent. */
+	/* The form cannot send yet: a small line under the buttons, where the way that can send stands first. */
 	.so-form__setup {
 		display: flex;
 		align-items: flex-start;
 		gap: var(--so-space-xs);
 		margin: 0;
-		margin-block-end: var(--so-space-md);
-		padding: var(--so-space-sm) var(--so-space-md);
-		background: var(--so-color-accent);
+		grid-column: 1 / -1;
+		margin-block: var(--so-space-sm);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		color: var(--so-color-text);
+		opacity: 0.78;
 	}
 	:where(.so-form__actions) :global(.so-form__instead) {
 		max-width: 100%;
@@ -1052,6 +1056,32 @@
 		row-gap: var(--so-space-xs);
 		min-width: 0;
 		margin-block-end: var(--so-space-md);
+	}
+	/* Panel and Form first: short answers pair up once the form is wide enough, so it stands about as tall as its rail. */
+	@media (min-width: 1024px) {
+		.so-form__form:where(.so-form--layout-panel *, .so-form--layout-form-first *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+		}
+		.so-form__field:where(.so-form__field--paired):where(.so-form--layout-panel *, .so-form--layout-form-first *) {
+			grid-row: span 4;
+			grid-column: auto;
+		}
+		/* Four lines each (label, hint, control, error), so two controls stay level when one has a hint. */
+		:where(.so-form--layout-panel, .so-form--layout-form-first) :where(.so-form__field--paired) > * {
+			grid-row: 3;
+		}
+		.so-form__hinted:where(.so-form--layout-panel .so-form__field--paired > *, .so-form--layout-form-first .so-form__field--paired > *) {
+			display: grid;
+			grid-template-rows: subgrid;
+			grid-row: 2 / 4;
+		}
+		.so-form__label:where(.so-form--layout-panel .so-form__field--paired > *, .so-form--layout-form-first .so-form__field--paired > *) {
+			grid-row: 1;
+		}
+		.so-form__error:where(.so-form--layout-panel .so-form__field--paired > *, .so-form--layout-form-first .so-form__field--paired > *) {
+			grid-row: 4;
+		}
 	}
 	/* A checkbox's row carries its own padding too, so its field keeps the same 24px to what follows as a text field. */
 	.so-form__field:where(:has(> .so-form__check)) {

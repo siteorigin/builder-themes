@@ -52,7 +52,7 @@
 	} = $props();
 
 	/** The shape each layout crops its pictures to unless told otherwise. Masonry keeps each picture's own; Text only shows none. */
-	const SHAPES = { standard: '16/9', 'image-left': '3/2', 'image-right': '3/2', alternating: '3/2', grid: '4/3', featured: '4/3' };
+	const SHAPES = { standard: '16/9', 'image-left': '3/2', 'image-right': '3/2', alternating: '3/2', grid: '4/3', featured: '4/3', prints: '3/2' };
 	const SHAPE_CHOICES = ['16/9', '3/2', '4/3', '1/1', '3/4'];
 	/** The layouts in columns, and those that set the picture beside the text. */
 	const IN_COLUMNS = ['grid', 'masonry', 'featured'];
@@ -92,7 +92,7 @@
 	);
 	const shape = $derived(Object.hasOwn(SHAPES, layout) ? (SHAPE_CHOICES.includes(imageShape) ? imageShape : SHAPES[layout]) : '');
 	const more = $derived(showReadMore && has(readMoreLabel));
-	const sizes = (first) => (first ? SIZES.lead : beside ? SIZES.side : layout === 'standard' ? SIZES.column : SIZES[across]);
+	const sizes = (first) => (first || layout === 'prints' ? SIZES.lead : beside ? SIZES.side : layout === 'standard' ? SIZES.column : SIZES[across]);
 	/** The tile's index, in the label face: 01, 02 … */
 	const ordinal = (index) => String(index + 1).padStart(2, '0');
 </script>
@@ -188,6 +188,10 @@
 		/* With a minimum height taller than the content, the content sits in the middle. */
 		align-content: center;
 	}
+	/* The prints run to the page's edges and stop there. */
+	.posts:where(.posts--layout-prints) {
+		overflow-x: clip;
+	}
 	.posts:where(.posts--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}
@@ -269,7 +273,7 @@
 	:where(.posts--layout-standard) .posts__list {
 		max-width: var(--so-container-reading);
 	}
-	:where(.posts--layout-standard, .posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__item:where(:not(:first-child)) {
+	:where(.posts--layout-standard, .posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating, .posts--layout-prints) .posts__item:where(:not(:first-child)) {
 		padding-block-start: var(--so-space-xl);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 	}
@@ -828,6 +832,62 @@
 			inset-inline: 0 50%;
 		}
 		:where(.posts--layout-alternating .posts__card) :global(.posts__title) {
+			font-size: var(--so-text-h2-size);
+		}
+		/*
+		 * Prints is a designer's portfolio laid out on a table: one print across nine columns and off the page's edge, its
+		 * words in the margin at its foot, then two smaller ones at different sizes and heights, the second on a sheet of
+		 * the field's colour that runs off the page. Then again, for as many as there are.
+		 */
+		.posts__list:where(.posts--layout-prints *) {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			gap: var(--so-space-section) var(--so-grid-gutter);
+		}
+		.posts__item:where(.posts--layout-prints *) {
+			grid-column: 1 / span 5;
+			align-self: end;
+		}
+		.posts__item:where(.posts--layout-prints *):where(:not(:first-child)) {
+			padding-block-start: 0;
+			border-block-start: 0;
+		}
+		.posts__item:where(.posts--layout-prints *):where(:nth-child(3n + 1)) {
+			grid-column: 1 / -1;
+		}
+		.posts__item:where(.posts--layout-prints *):where(:nth-child(3n + 3)) {
+			grid-column: 7 / -1;
+			margin-block-start: var(--so-space-2xl);
+		}
+		.posts__card:where(.posts--layout-prints .posts__item:not(:nth-child(3n + 1)) > *) {
+			flex-direction: column-reverse;
+		}
+		.posts__card:where(.posts--layout-prints .posts__item:nth-child(3n + 1):not(.posts__item--bare) > *) {
+			display: grid;
+			grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+			align-items: end;
+			gap: var(--so-space-xl);
+		}
+		/* The margin holds the labels and the arrow on one line; the cue's words would not fit beside them. */
+		.posts__more:where(.posts--layout-prints .posts__item:nth-child(3n + 1) .posts__head *) {
+			display: none;
+		}
+		.posts__media:where(.posts--layout-prints .posts__item:nth-child(3n + 1) *) {
+			margin-inline-end: calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
+		}
+		.posts__media:where(.posts--layout-prints .posts__item:nth-child(3n + 3) *) {
+			position: relative;
+			isolation: isolate;
+		}
+		.posts__media:where(.posts--layout-prints .posts__item:nth-child(3n + 3) *)::before {
+			content: '';
+			position: absolute;
+			z-index: -1;
+			inset-block: calc(-1 * var(--so-space-xl)) var(--so-space-2xl);
+			inset-inline: 50% calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
+			background: var(--so-color-field, var(--so-color-brand));
+		}
+		:where(.posts--layout-prints .posts__card) :global(.posts__title) {
 			font-size: var(--so-text-h2-size);
 		}
 		/* Featured first: the picture takes seven columns of twelve and the words start level with its top, one step in. */

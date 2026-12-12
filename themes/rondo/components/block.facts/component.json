@@ -328,6 +328,9 @@
 				},
 				"grid": {
 					"label": "Grid of pairs"
+				},
+				"credits": {
+					"label": "Film credits"
 				}
 			}
 		}

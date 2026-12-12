@@ -479,6 +479,9 @@
 				},
 				"mixed": {
 					"label": "A different shape each"
+				},
+				"plates": {
+					"label": "Plates with large numbers"
 				}
 			}
 		}

@@ -572,6 +572,9 @@
 				"alternating": {
 					"label": "Alternating"
 				},
+				"prints": {
+					"label": "One wide, two beside"
+				},
 				"grid": {
 					"label": "Grid"
 				},
