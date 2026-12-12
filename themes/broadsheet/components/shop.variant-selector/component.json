@@ -55,7 +55,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"swatch": {

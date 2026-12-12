@@ -327,7 +327,8 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"body": {
@@ -377,11 +378,49 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Button"
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
 		},
 		"link": {
 			"nodeId": "link",
-			"label": "Text link"
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Copy",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap"
+			]
 		}
 	},
 	"handles": [

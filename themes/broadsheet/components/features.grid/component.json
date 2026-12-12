@@ -376,7 +376,8 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"grid": {
@@ -413,9 +414,47 @@
 			"label": "Card title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"cardImage": {
+			"nodeId": "cardImage",
+			"label": "Card image",
+			"list": "items",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition",
+				"radius"
+			]
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Card text",
+			"list": "items",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {

@@ -45,18 +45,18 @@
 	<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
 		{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
 		{#if hasHead}
-			<div class="cta__head">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="cta__eyebrow">{eyebrow}</p>{/if}
+			<div class={['cta__head', so_o?.head]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['cta__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 			</div>
 		{/if}
 		{#if hasAside}
-			<div class="cta__aside">
+			<div class={['cta__aside', so_o?.aside]}>
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if has(primaryLabel) || has(secondaryLabel)}
-					<div class="cta__actions">
+					<div class={['cta__actions', so_o?.actions]}>
 						{#if has(primaryLabel)}
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
@@ -91,6 +91,7 @@
 
 	/* The panel is only the measure: no ground, no edge and no corners of its own (an author may still give it some). */
 	.cta__panel {
+		--cta-split: 7;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -235,7 +236,7 @@
 	@media (min-width: 1024px) {
 		.cta__panel:where(.cta--layout-start *) {
 			display: grid;
-			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--cta-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}

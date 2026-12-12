@@ -55,14 +55,14 @@
 		<div class={['media__content', so_o?.content]}>
 			{#if has(eyebrow) || has(heading)}
 				<div class="media__head">
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['media__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
 				</div>
 			{/if}
 			{#if has(body) || has(points) || has(actionLabel) || has(linkLabel)}
-				<div class="media__copy">
+				<div class={['media__copy', so_o?.copy]}>
 					{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
 					{#if has(points)}
 						<ul class={['media__points', so_o?.points]}>
@@ -75,7 +75,7 @@
 						</ul>
 					{/if}
 					{#if has(actionLabel) || has(linkLabel)}
-						<div class="media__actions">
+						<div class={['media__actions', so_o?.actions]}>
 							{#if has(actionLabel)}
 								<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
 							{/if}

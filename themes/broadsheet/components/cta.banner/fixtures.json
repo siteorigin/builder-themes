@@ -90,5 +90,23 @@
 		"variants": {
 			"layout": "default"
 		}
+	},
+	"narrow-heading": {
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"wide-heading": {
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
 	}
 }

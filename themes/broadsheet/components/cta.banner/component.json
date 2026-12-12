@@ -204,15 +204,43 @@
 				"color",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
-			]
+				"paddingInline",
+				"maxWidth"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--cta-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many twelfths of the available width the heading takes beside the call to action.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide call to action"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"lead": {
@@ -220,7 +248,8 @@
 			"label": "Supporting text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"action": {
@@ -253,8 +282,45 @@
 				"textTransform",
 				"color"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"head": {
+			"nodeId": "head",
+			"label": "Heading group"
+		},
+		"aside": {
+			"nodeId": "aside",
+			"label": "Call to action"
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap"
+			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and call to action",
+			"part": "panel",
+			"variable": "headingShare",
+			"between": [
+				"head",
+				"aside"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

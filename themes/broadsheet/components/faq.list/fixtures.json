@@ -366,5 +366,27 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"roomy-questions": {
+		"overrides": {
+			"list": {
+				"base": {
+					"maxWidth": "38rem",
+					"rowGap": {
+						"token": "space.sm"
+					}
+				}
+			},
+			"summary": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.lg"
+					},
+					"paddingInline": {
+						"token": "space.sm"
+					}
+				}
+			}
+		}
 	}
 }
