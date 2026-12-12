@@ -1,10 +1,10 @@
 <script>
 	/**
-	 * Split hero: a framed editorial spread. A display heading, copy and buttons beside one picture held in a wide
-	 * coloured surround, as a framer mats a print, from desktop up, each across whole
-	 * columns of the site's grid (five and seven of twelve by default, or the split the owner drags), so its edges meet
-	 * the sections around it; stacked on smaller screens with the picture last. The media-start layout puts the picture
-	 * first.
+	 * Split hero: a display heading, copy and buttons beside one picture that is its whole side of the page, from the
+	 * section's top edge to its bottom and out to the window's. From desktop up the line between them is one of the
+	 * site grid's (five and seven columns of twelve by default, or the split the owner drags), so it meets the sections
+	 * around it; stacked on smaller screens with the picture last, as wide as the screen. The media-start layout puts the
+	 * picture first.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -84,10 +84,10 @@
 		{#if pictured}
 			<figure class={['hero__figure', so_o?.figure]}>
 				<!-- How wide the picture shows, for the browser to pick its size: seven of the grid's twelve columns from desktop
-				     up (the default split), capped by the 1200px container, and the whole width below. Written out as it
+				     up (the default split), out to the window's edge, and the whole width below. Written out as it
 				     is, so the page's head can ask for the same picture first (the Builder preloads it only from plain sizes);
 				     another split and a picture with no copy beside it show within a column or two of it. -->
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 640px, (min-width: 1024px) 58vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
 			</figure>
 		{/if}
 	</div>
@@ -95,17 +95,27 @@
 
 <style>
 	.hero {
-		/* The spread is tall, so the page shows as an even margin round it rather than a section's whole interval. */
-		padding-block: var(--so-space-hero, clamp(2rem, 1rem + 3.9vw, 4.25rem));
+		--hero-room: var(--so-space-hero, clamp(2rem, 1rem + 3.9vw, 4.25rem));
+		/* From the content's edge out to the window's, which the picture runs to. */
+		--hero-bleed: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
+		padding-block: var(--hero-room) 0;
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
-		/* The surround runs past the section's edges and is cut off there. */
-		overflow: clip;
+		/* The picture runs a scrollbar's width past the window and is cut off there. */
+		overflow-x: clip;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	/* The soft hero turns the frame round: the section takes the surround's colour and the surround the brand's. */
+	/* Two of these in a row, for a placement that lays one's picture over the other's: each knows whether its neighbour
+	   has a picture, so nothing overlaps, and no room is kept, where one of them is missing. */
+	.hero:where(:global(.hero:has(.hero__figure) + .hero)) {
+		--hero-after-picture: 1;
+	}
+	.hero:where(:global(:has(+ .hero .hero__figure))) {
+		--hero-before-picture: 1;
+	}
+	/* The soft hero stands on the surround's deeper colour. */
 	.hero:where(.hero--tone-muted) {
 		background: var(--so-color-mat, var(--so-color-surface-alt));
 	}
@@ -117,6 +127,10 @@
 	/* The Container part: the copy and the picture, a column on a phone. Its row gap spaces them stacked at every size;
 	   from tablet up its column gap is the site grid's gutter. Its split is how many of twelve columns the copy takes
 	   beside the picture from desktop up: the owner drags it between the two. */
+	.hero__inner:where(:has(> .hero__figure)) {
+		/* For a placement that leaves room only where there is a picture. */
+		--hero-pictured: 1;
+	}
 	.hero__inner {
 		--hero-split: 5;
 		display: flex;
@@ -205,31 +219,16 @@
 		border-color: color-mix(in srgb, currentColor 62%, transparent);
 	}
 
-	/* The Image container part stands on the coloured surround, which is part of the page rather than a card on it: from
-	   the picture's side of the section out to its edges, so the hero is two grounds meeting on a line. The surround
-	   takes no width from the picture on a phone, where it is the lower ground of the two. */
+	/* The Image container part: the picture's side of the page. Stacked, it is as wide as the screen and ends the section. */
 	.hero__figure {
 		display: grid;
 		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-		width: 100%;
-		max-width: 100%;
+		width: calc(100% + 2 * var(--hero-bleed));
+		max-width: none;
 		aspect-ratio: 8 / 7;
+		margin-inline: calc(-1 * var(--hero-bleed));
 		object-fit: cover;
 		position: relative;
-		isolation: isolate;
-		padding-block-start: var(--so-space-xl);
-	}
-	.hero__figure::before {
-		content: '';
-		position: absolute;
-		z-index: -1;
-		inset-block: 0 -100vh;
-		inset-inline: -100vw;
-		border: var(--so-border-mat, 0 solid transparent);
-		background: var(--so-color-mat, var(--so-color-surface-alt));
-	}
-	:where(.hero--tone-muted) .hero__figure::before {
-		background: var(--so-color-mat-strong, var(--so-color-brand));
 	}
 
 	/* A faint tint shows until the picture loads. An unset one keeps its own ground and ink. It takes its container's
@@ -242,7 +241,6 @@
 		aspect-ratio: auto;
 		object-fit: inherit;
 		object-position: inherit;
-		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	:where(.hero__figure) :global(.hero__media:where(:not(.so-img--placeholder))) {
 		background: color-mix(in srgb, currentColor 4%, transparent);
@@ -306,37 +304,36 @@
 		:where(.hero--layout-media-start) .hero__figure {
 			grid-column: 1 / var(--hero-line);
 		}
-		.hero__figure {
-			aspect-ratio: var(--so-ratio-hero, 8 / 7);
-			padding-block-start: 0;
-			padding-inline-start: var(--so-space-2xl);
+		/* The section's room above and below is the words' alone: the picture fills the height they leave, or sets it. */
+		.hero {
+			padding-block: 0;
 		}
-		.hero__figure::before {
-			inset-block: -100vh;
-			inset-inline: 0 -100vw;
+		.hero__inner {
+			row-gap: 0;
+		}
+		.hero__figure {
+			align-self: stretch;
+			aspect-ratio: var(--so-ratio-hero, 8 / 7);
+			width: calc(100% + var(--hero-bleed));
+			min-height: 100%;
+			margin-inline: 0 calc(-1 * var(--hero-bleed));
 		}
 		:where(.hero--layout-media-start) .hero__figure {
-			padding-inline: 0 var(--so-space-2xl);
+			margin-inline: calc(-1 * var(--hero-bleed)) 0;
 		}
-		:where(.hero--layout-media-start) .hero__figure::before {
-			inset-inline: -100vw 0;
-		}
-		/* The surround is heavy: the words stand a step further off it than a grid gutter. */
 		.hero__content {
-			padding-inline-end: var(--so-space-sm);
+			padding-block: var(--hero-room);
+			padding-inline-end: var(--so-space-lg);
 		}
 		:where(.hero--layout-media-start) .hero__content {
-			padding-inline: var(--so-space-lg) 0;
+			padding-inline: var(--so-space-2xl) 0;
 		}
-		/* With no copy, the picture alone spans the frame at a reading width rather than leaving a column empty. */
+		/* With no copy, the picture alone spans the page. */
 		.hero__figure:where(:only-child) {
 			grid-column: 1 / -1;
-			justify-self: center;
-			width: min(100%, var(--so-container-reading));
-			padding-inline: 0;
-		}
-		.hero__figure:where(:only-child)::before {
-			inset-inline: -100vw;
+			width: calc(100% + 2 * var(--hero-bleed));
+			margin-inline: calc(-1 * var(--hero-bleed));
+			aspect-ratio: 2 / 1;
 		}
 		.hero__lead {
 			margin-block-start: var(--so-space-sm);
@@ -355,7 +352,7 @@
 		}
 	}
 
-	/* With no picture the surround's ground is the whole opening's, and from desktop the words spread across it: the
+	/* With no picture the surround's colour is the whole opening's ground, and from desktop the words spread across it: the
 	   title to the start, what follows it to the end, both resting on one line. */
 	.hero:where(.hero--grounded) {
 		padding-block: var(--so-space-section);
@@ -375,7 +372,7 @@
 		}
 		:where(.hero--grounded) .hero__content {
 			grid-column: 1 / -1;
-			padding-inline: 0;
+			padding: 0;
 		}
 		.hero__content:where(.hero--grounded *):where(:has(> .hero__heading):has(> .hero__lead, > .hero__actions)) {
 			display: grid;

@@ -127,6 +127,7 @@
 		text-transform: var(--so-text-h2-transform, none);
 	}
 	.steps__lead {
+		text-wrap: pretty;
 		margin-block-start: var(--so-space-xs);
 		max-width: 620px;
 		font-family: var(--so-text-lead-family);

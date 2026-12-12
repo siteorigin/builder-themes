@@ -30,14 +30,11 @@ export const JOURNAL_KIT: SiteKit = siteKit(
           { variant: { layout: 'featured' }, overrides: { root: { base: { paddingBlockEnd: tok('space.lg') } } } }
         ),
         // The way on from the four newest, for a reader who wants the rest.
-        b.el('more-notes', 'div', { name: 'More notes', styles: { base: { paddingInline: tok('container.gutter') } } }, [
-          b.el('more-notes-row', 'div', { name: 'Row', styles: { base: { layout: 'row', justify: 'end', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', paddingBlockStart: tok('space.xs'), borderBlockStart: '1px solid color-mix(in srgb, currentColor 22%, transparent)' }, phone: { justify: 'start' } } }, [
+        b.el('more-notes', 'div', { name: 'More notes', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.xl') } } }, [
+          b.el('more-notes-row', 'div', { name: 'Row', styles: { base: { layout: 'row', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
             b.link('all-notes', collectionLink('journal'), 'All notes', 'text', { icon: 'arrow-right', iconPosition: 'end', styles: { base: { minHeight: '44px' } } })
           ])
         ]),
-        // A block, so it goes in a section of its own, which gives it the page's gutters and room like its neighbours.
-        // Not connected to any form service until the author connects it.
-        b.place('layout.section', {}, { slots: { content: [b.place('block.signup', { headingLevel: 'h2', heading: 'A new note, now and then', lead: 'We write when a project teaches us something. No spam, and you can leave at any time.', endpoint: '', accessKey: '' })] } }),
         b.place('content.media', {
           eyebrow: 'Who writes this',
           heading: 'Written at the table, not from the showroom',
@@ -47,7 +44,10 @@ export const JOURNAL_KIT: SiteKit = siteKit(
           actionLabel: '',
           linkLabel: 'About us',
           link: pageLink('about')
-        }, { variant: { layout: 'media-end', tone: 'muted' } })
+        }, { variant: { layout: 'media-end', tone: 'muted' } }),
+        // A block, so it goes in a section of its own, which gives it the page's gutters and room like its neighbours.
+        // Not connected to any form service until the author connects it.
+        b.place('layout.section', {}, { slots: { content: [b.place('block.signup', { headingLevel: 'h2', heading: 'A new note, now and then', lead: 'We write when a project teaches us something. No spam, and you can leave at any time.', endpoint: '', accessKey: '' })] }, overrides: { root: { base: { paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } } } })
       ]),
       // A publication's About: what it is for and who writes it, with no pictures of rooms to sell.
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who writes {siteName}.' }, (b) => [

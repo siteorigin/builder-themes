@@ -13,8 +13,8 @@ import { componentOf } from './helpers/contract';
 /** Every class any theme's base stylesheet names: a component relying on one outside the core would break elsewhere. */
 const themeClasses = new Set(THEMES.flatMap((t) => [...classesIn(t.baseCss)]));
 
-/** What Foundation sets round its pictures, beyond the core tokens. */
-const SURROUND = ['color.mat', 'color.mat-soft', 'color.mat-strong', 'border.mat', 'space.mat', 'radius.frame', 'radius.picture', 'shadow.frame', 'space.hero', 'ratio.hero'];
+/** What Foundation sets round its pictures and on its notebook page, beyond the core tokens. */
+const SURROUND = ['color.mat', 'color.mat-soft', 'color.mat-strong', 'border.mat', 'space.mat', 'radius.frame', 'radius.picture', 'shadow.frame', 'space.hero', 'ratio.hero', 'color.sheet-rule', 'space.sheet-margin'];
 
 describe('the theme contract', () => {
   it('is taken from Foundation: its tokens are the core tokens, its own Heading 4, secondary button and picture surrounds, and its stylesheet styles every core class', () => {

@@ -28,6 +28,9 @@ export const FOUNDATION_MEDIA: PackMediaSource[] = [
   photo('door', 'door.jpg', 'Open door', 'A dark green front door standing ajar at dusk, warm light on the steps'),
   photo('desk', 'desk.jpg', 'Writing desk', 'An open notebook and a blue pen on a white desk by a window'),
   photo('letters', 'letters.jpg', 'Letters', 'Opened envelopes and a navy pencil on pale blue linen'),
+  photo('model', 'model.jpg', 'Card model', 'A hand setting a tiny stool into a card model of a kitchen with a green island'),
+  photo('midday', 'midday.jpg', 'Garden room at noon', 'A low plaster bench under an arched window, with a sharp patch of sun on the floor'),
+  photo('team', 'team.jpg', 'Three at the table', 'Three designers at a messy oak table, working on a card model of a kitchen'),
   photo('person-1', 'person-1.jpg', 'Portrait 1', 'Portrait of Hannah Wells'),
   photo('person-2', 'person-2.jpg', 'Portrait 2', 'Portrait of Marcus Lee'),
   photo('person-3', 'person-3.jpg', 'Portrait 3', 'Portrait of Sofia Alvarez')

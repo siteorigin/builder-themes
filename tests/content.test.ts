@@ -87,6 +87,9 @@ describe("Foundation's content", () => {
       ['door', 'Open door', 'A dark green front door standing ajar at dusk, warm light on the steps', 'CC0-1.0'],
       ['desk', 'Writing desk', 'An open notebook and a blue pen on a white desk by a window', 'CC0-1.0'],
       ['letters', 'Letters', 'Opened envelopes and a navy pencil on pale blue linen', 'CC0-1.0'],
+      ['model', 'Card model', 'A hand setting a tiny stool into a card model of a kitchen with a green island', 'CC0-1.0'],
+      ['midday', 'Garden room at noon', 'A low plaster bench under an arched window, with a sharp patch of sun on the floor', 'CC0-1.0'],
+      ['team', 'Three at the table', 'Three designers at a messy oak table, working on a card model of a kitchen', 'CC0-1.0'],
       ['person-1', 'Portrait 1', 'Portrait of Hannah Wells', 'CC0-1.0'],
       ['person-2', 'Portrait 2', 'Portrait of Marcus Lee', 'CC0-1.0'],
       ['person-3', 'Portrait 3', 'Portrait of Sofia Alvarez', 'CC0-1.0']
@@ -184,47 +187,54 @@ describe('the Business kit', () => {
     expect(contact.seo.description).toBe('Contact Harbor Studio.');
     const sections = (pageId: string) => instances(s, pageId).filter((n) => s.pages[pageId].rootIds.includes(n.id));
     const ids = (pageId: string) => sections(pageId).map((n) => n.definitionId.replace(/^foundation\./, ''));
-    expect(ids(home.id)).toEqual(['hero.split', 'features.grid', 'media.gallery', 'content.steps', 'content.media', 'cta.banner']);
-    expect(ids(about.id)).toEqual(['hero.split', 'team.grid', 'cta.banner']);
+    expect(ids(home.id)).toEqual(['hero.split', 'hero.split', 'media.gallery', 'pricing.menu', 'cta.banner']);
+    expect(ids(about.id)).toEqual(['hero.split', 'content.steps', 'hero.screenshot', 'team.grid', 'cta.banner']);
     expect(ids(contact.id)).toEqual(['hero.split', 'contact.details', 'faq.list']);
 
-    const [hero, features, gallery, steps, media, cta] = sections(home.id);
+    const [hero, model, gallery, prices, cta] = sections(home.id);
     expect(hero.props).toMatchObject({
-      eyebrow: 'Interior design studio',
-      heading: 'Calm rooms for busy lives',
-      lead: 'We design homes and small workplaces in Millbrook, from the first floor plan to the furniture, fabrics and lighting.',
+      eyebrow: '',
+      heading: 'Try the room before we build it',
+      lead: 'We design homes in Millbrook, and make every one in card first.',
       primaryLabel: 'Start a project',
       primaryLink: { type: 'page', target: contact.id },
-      secondaryLabel: 'See our work',
-      secondaryLink: { type: 'page', target: home.id, anchor: 'work' }
+      secondaryLabel: ''
     });
     expect((hero.props.image as ImageValue).assetId).toBe(picture('green-kitchen'));
-    expect(features.variants).toEqual({ tone: 'muted' });
-    expect((features.props.items as Array<{ title: string; icon: string }>).map((i) => [i.icon, i.title])).toEqual([
-      ['compass', 'Planning and layout'],
-      ['palette', 'Materials and color'],
-      ['hammer', 'Project delivery']
-    ]);
-    // Where the opening's second button goes.
+    // The same room as the card model it began as.
+    expect(model.variants).toEqual({ layout: 'media-start', tone: 'inverse' });
+    expect(model.props).toMatchObject({ heading: 'First, in card', headingLevel: 'h2' });
+    expect((model.props.image as ImageValue).assetId).toBe(picture('model'));
     expect(gallery.anchor).toBe('work');
     expect((gallery.props.images as Array<{ image: ImageValue; caption: string }>).map((i) => [i.image.assetId, i.caption])).toEqual([
       [picture('hero'), 'Millbrook living room. The seating faces the window, so the view leads and the screen stays out of sight.'],
-      [picture('bedroom'), 'Ashford bedroom. A wall light keeps the oak bedside table clear.'],
       [picture('reading'), 'Old Mill reading room. A deep chair and a low lamp make a corner of the fitted shelves.']
     ]);
-    expect(steps.variants).toEqual({ tone: 'muted', layout: 'split' });
-    expect(media.props).toMatchObject({ heading: 'Choosing materials together', linkLabel: 'Meet the team', link: { type: 'page', target: about.id } });
-    expect((media.props.image as ImageValue).assetId).toBe(picture('samples'));
-    expect(cta.variants).toEqual({ layout: 'start' });
-    expect(cta.props).toMatchObject({ heading: 'Tell us about your room', primaryLabel: 'Get in touch', primaryLink: { type: 'page', target: contact.id }, secondaryLabel: '' });
+    expect(prices.variants).toEqual({ tone: 'muted' });
+    expect((prices.props.items as Array<{ name: string; price: string }>).map((i) => [i.name, i.price])).toEqual([
+      ['A first call', 'Free'],
+      ['A visit at home', '$350'],
+      ['One room', 'From $1,900'],
+      ['The whole house', 'By quote']
+    ]);
+    expect(cta.variants).toEqual({ layout: 'start', tone: 'muted' });
+    expect(cta.props).toMatchObject({ heading: 'Bring a sketch. A napkin will do.', primaryLabel: 'Tell us about it', primaryLink: { type: 'page', target: contact.id }, secondaryLabel: '' });
 
-    const [opening, team, invitation] = sections(about.id);
+    const [opening, rules, table, team, invitation] = sections(about.id);
     expect(opening.variants).toEqual({ layout: 'media-start' });
     expect((opening.props.image as ImageValue).assetId).toBe(picture('workroom'));
-    expect((team.props.people as Array<{ name: string; role: string; portrait: ImageValue }>).map((p) => [p.name, p.role, p.portrait.assetId])).toEqual([
-      ['Hannah Wells', 'Founder & lead designer', picture('person-1')],
-      ['Marcus Lee', 'Project manager', picture('person-2')],
-      ['Sofia Alvarez', 'Interior designer', picture('person-3')]
+    expect(rules.variants).toEqual({ tone: 'inverse', layout: 'split' });
+    expect((rules.props.steps as Array<{ icon: string; title: string }>).map((i) => [i.icon, i.title])).toEqual([
+      ['ruler', 'Cut it out of card'],
+      ['users', 'Seat the builder early'],
+      ['heart', 'Keep one old thing']
+    ]);
+    // The three of them are pictured together at work, so the list under it is names and roles alone.
+    expect((table.props.image as ImageValue).assetId).toBe(picture('team'));
+    expect((team.props.people as Array<{ name: string; role: string; portrait: ImageValue | null }>).map((p) => [p.name, p.role, p.portrait?.assetId ?? null])).toEqual([
+      ['Hannah Wells', 'Founder & lead designer', null],
+      ['Marcus Lee', 'Project manager', null],
+      ['Sofia Alvarez', 'Interior designer', null]
     ]);
     expect(invitation.props).toMatchObject({ primaryLabel: 'Arrange a call', primaryLink: { type: 'page', target: contact.id }, secondaryLabel: '' });
     const visit = sections(contact.id)[0];

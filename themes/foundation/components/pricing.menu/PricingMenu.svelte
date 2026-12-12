@@ -320,6 +320,27 @@
 		}
 	}
 
+	/* From desktop a list in one part stands beside its introduction rather than under it at half the page's width, each
+	   item under a rule, so a short list is a ledger. */
+	@media screen and (min-width: 1024px) {
+		.menu__inner:where(.menu--layout-default *):where(:has(> .menu__intro + .menu__groups--single > .menu__group > .menu__items:only-child)) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			align-items: start;
+			column-gap: var(--so-space-3xl);
+		}
+		:where(.menu--layout-default .menu__intro + .menu__groups--single) .menu__group:where(:has(> .menu__items:only-child)) {
+			max-width: none;
+		}
+		:where(.menu--layout-default .menu__intro + .menu__groups--single) .menu__item:where(.menu__items:only-child > *) {
+			padding-block: var(--so-space-md) var(--so-space-lg);
+			border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		}
+		:where(.menu--layout-default .menu__intro + .menu__groups--single + *) {
+			grid-column: 2;
+		}
+	}
+
 	/* Printed, a menu is one column, whichever its layout on screen. */
 	@media print {
 		.menu__category {

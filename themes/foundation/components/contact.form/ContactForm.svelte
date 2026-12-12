@@ -1190,15 +1190,11 @@
 	.so-form__status:where(:not(:empty)) {
 		margin-block-start: var(--so-space-md);
 	}
-	/* Why it cannot send yet, set as a note beside a rule in the form's ink: it is the
-	   state of the form, so it is read with it. */
+	/* Why it cannot send yet: the state of the form, said in one quiet line by its button. */
 	.so-form__status:where(.so-form__status--setup) {
-		padding: var(--so-space-sm) var(--so-space-md);
-		border-inline-start: 3px solid currentColor;
-		background: color-mix(in srgb, var(--so-form-ink) 6%, transparent);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		color: var(--so-form-ink);
+		color: var(--so-form-muted);
 	}
 	/* That it is sending: small and quiet. That it sent, or did not: the visitor's next step. */
 	.so-form__status:where(.so-form__status--sending) {

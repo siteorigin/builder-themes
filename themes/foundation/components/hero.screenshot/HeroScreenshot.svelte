@@ -316,6 +316,7 @@
 	}
 
 	.hero__caption {
+		text-wrap: pretty;
 		flex: none;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);

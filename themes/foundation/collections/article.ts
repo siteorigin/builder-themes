@@ -1,7 +1,7 @@
 /**
  * Foundation's layout for a collection's entries: an opening spread with the category, the title, the excerpt and
- * a line of date, author and reading time beside the featured image; the text in one reading column; and links to the previous
- * and next entries. Every element reads the entry it is shown for through `{ $entry: field }`, so a new collection
+ * a line of date, author and reading time beside the featured image; the text in one reading column; links to the previous
+ * and next entries; and three others with their pictures. Every element reads the entry it is shown for through `{ $entry: field }`, so a new collection
  * starts with a clean article page that the author then edits like any page.
  */
 import { tok } from '@catalogue/dsl';
@@ -14,12 +14,14 @@ export const ARTICLE_LAYOUT = collectionLayout(
   {
     id: 'article',
     name: 'Article',
-    description: 'An opening spread with the category, title, excerpt, date, author and reading time beside the featured image; the text in one reading column; and links to the previous and next entries.',
+    description: 'An opening spread with the category, title, excerpt, date, author and reading time beside the featured image; the text in one reading column; links to the previous and next entries; and three others with their pictures.',
     tags: ['blog', 'post', 'news', 'article', 'journal'],
     target: 'entry',
     kind: 'editorial'
   },
   (b) => {
+    // The notebook's margin line runs down the text, where the site's look has one.
+    const MARGIN_LINE = { paddingInlineStart: tok('space.sheet-margin'), borderInlineStart: '2px solid var(--so-color-sheet-rule)' };
     const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', ...extra });
     // The opening spread: the picture in the theme's surround beside the words, as a page's hero is. With no picture the
     // words keep their column and the surround is gone.
@@ -58,8 +60,8 @@ export const ARTICLE_LAYOUT = collectionLayout(
         )
       ]
     );
-    const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.sm'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt') }, phone: { paddingBlockStart: tok('space.2xl') } } }, [
-      b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, [
+    const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: '0px', paddingInline: tok('container.gutter'), background: tok('color.surface-alt') }, phone: { paddingBlockStart: tok('space.2xl') } } }, [
+      b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl'), paddingBlockEnd: tok('space.sm'), ...MARGIN_LINE }) } }, [
         b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
         // The post's tags, each linking to its archive while there is one; nothing for a post without tags.
         b.el('filed', 'div', { name: 'Tags', when: { $entry: 'tags.links' }, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.xs'), textStyle: tok('text.small'), color: tok('color.muted'), customCss: 'line-height: 44px' } } }, [
@@ -72,15 +74,23 @@ export const ARTICLE_LAYOUT = collectionLayout(
       b.el(
         'more-row',
         'div',
-        { name: 'Links', collapseEmpty: true, styles: { base: column({ layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: '1px solid color-mix(in srgb, currentColor 22%, transparent)' }) } },
+        { name: 'Links', collapseEmpty: true, styles: { base: column({ layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: '1px solid color-mix(in srgb, currentColor 22%, transparent)', ...MARGIN_LINE }) } },
         [
           // Two links of one kind: their labels already say which way each goes ("Previous: …", "Next: …"). Each is a
           // full fingertip tall, its label centred, so a phone's tap-target check passes on a new collection's page.
-          b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous entry', when: { $entry: 'prevEntry' }, styles: { textStyle: tok('text.h3'), customCss: TAP_TARGET } }),
-          b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' }, styles: { textStyle: tok('text.h3'), customCss: TAP_TARGET } })
+          b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous entry', when: { $entry: 'prevEntry' }, styles: { textStyle: tok('text.body'), customCss: TAP_TARGET } }),
+          b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' }, styles: { textStyle: tok('text.body'), customCss: TAP_TARGET } })
         ]
       )
     ]);
-    return [b.el('article', 'article', { name: 'Article' }, [band, content, nav])];
+    // Three others with their pictures, so the last line of one leads somewhere. The list leaves out the entry it is on;
+    // a collection of one has neither neighbours nor others, and shows neither.
+    const others = b.place(
+      'blog.posts',
+      { eyebrow: '', heading: 'More to read', headingLevel: 'h2', lead: '', collection: '', count: 3, columns: '3', showExcerpt: false },
+      { name: 'More to read', variant: { layout: 'grid' }, overrides: { root: { base: { paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } } } }
+    );
+    (b.nodes[others] as { when?: unknown }).when = { $entry: 'entryNavLabel' };
+    return [b.el('article', 'article', { name: 'Article' }, [band, content, nav]), others];
   }
 );

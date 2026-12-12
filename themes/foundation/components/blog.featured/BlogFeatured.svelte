@@ -153,6 +153,8 @@
 		flex-direction: column;
 		gap: var(--so-space-md);
 		width: 100%;
+		/* Where the surround is narrow or gone the words keep a margin of their own. */
+		padding: 0 max(0px, calc(var(--so-space-lg) - var(--so-space-mat, 100vw))) max(0px, calc(var(--so-space-lg) - var(--so-space-mat, 100vw)));
 	}
 	.featured-post__category {
 		font-family: var(--so-text-eyebrow-family);
@@ -228,7 +230,7 @@
 		:where(.featured-post--layout-image-left) .featured-post__body {
 			flex: 1 1 0;
 			min-width: 0;
-			padding-block: var(--so-space-xs);
+			padding-block: max(var(--so-space-xs), calc(var(--so-space-xl) - var(--so-space-mat, 100vw)));
 		}
 		/* The words end at the picture's foot. */
 		:where(.featured-post--layout-image-left) .featured-post__text {

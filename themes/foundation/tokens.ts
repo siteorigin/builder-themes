@@ -61,6 +61,16 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
     description: 'The surround of a hero picture on a soft background, where the section itself takes the Picture surround color. Follows Brand until it is given a color of its own.'
   },
 
+  // The notebook page a featured post is written on: the rules under its words and the margin they start from, which the
+  // picture is pasted across a little askew. A site without them has a plain card.
+  {
+    id: 'color.sheet-rule',
+    label: 'Notebook rules',
+    group: 'color',
+    value: 'transparent',
+    description: 'The ruled lines and the margin line of a featured post that opens a page. None show until they are given a color.'
+  },
+
   // Font families
   { id: 'font.body', label: 'Body font', group: 'font', value: "'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif" },
   { id: 'font.display', label: 'Display font', group: 'font', value: "'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif" },
@@ -105,8 +115,15 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
     id: 'space.mat',
     label: 'Picture surround width',
     group: 'space',
-    value: 'clamp(0.875rem, 0.4rem + 2vw, 2rem)',
+    value: '0px',
     description: 'How much of the surround shows on each side of a featured picture.'
+  },
+  {
+    id: 'space.sheet-margin',
+    label: 'Notebook margin',
+    group: 'space',
+    value: '0px',
+    description: 'How far the words of a featured post that opens a page stand in from its margin line. The wider it is, the more its picture tilts.'
   },
   {
     id: 'space.hero',
@@ -155,7 +172,7 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
     id: 'radius.frame',
     label: 'Picture surround corners',
     group: 'radius',
-    value: '28px',
+    value: '10px',
     description: 'The outer corners of the surround of a featured picture, a featured post and the closing invitation.'
   },
   { id: 'radius.picture', label: 'Picture corners', group: 'radius', value: '10px', description: 'The corners of a picture inside its surround, and of the pictures in a gallery.' },
@@ -179,7 +196,7 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
   { id: 'border.default', label: 'Standard border', group: 'border', value: '1px solid var(--so-color-border)' },
   { id: 'border.strong', label: 'Strong border', group: 'border', value: '1px solid var(--so-color-text)' },
   { id: 'border.mat', label: 'Picture surround edge', group: 'border', value: '1px solid transparent', description: 'The line round the surround of a featured picture. None shows until it is given a color.' },
-  { id: 'shadow.frame', label: 'Picture surround', group: 'shadow', value: '0 2px 4px rgb(74 52 22 / 0.03), 0 18px 40px -24px rgb(74 52 22 / 0.2)', description: 'The one soft shadow under a featured picture.' },
+  { id: 'shadow.frame', label: 'Picture surround', group: 'shadow', value: 'none', description: 'The one soft shadow under a featured picture.' },
   { id: 'shadow.sm', label: 'Small', group: 'shadow', value: '0 1px 2px rgb(20 24 22 / 0.06), 0 1px 1px rgb(20 24 22 / 0.04)' },
   { id: 'shadow.md', label: 'Medium', group: 'shadow', value: '0 10px 30px -12px rgb(20 24 22 / 0.18), 0 2px 6px rgb(20 24 22 / 0.05)' },
   { id: 'shadow.lg', label: 'Large', group: 'shadow', value: '0 30px 60px -20px rgb(20 24 22 / 0.28), 0 8px 20px -8px rgb(20 24 22 / 0.12)' }

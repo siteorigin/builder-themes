@@ -5,73 +5,110 @@
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
+import type { ContentBuilder } from '@catalogue/content-dsl';
 
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} is an independent interior design studio creating calm, practical homes and small workplaces.';
+
+/** How far the model rises into the opening, where both have their pictures, and the line of the page's own ground that parts the two pictures. */
+const LIFT = 'clamp(14rem, 27vw, 27rem)';
+const KEYLINE = `10px solid var(--so-color-background)`;
+
+/** On a phone and a tablet the model keeps to the start of the page and climbs into the picture above it. */
+const STACKED_MODEL = { aspectRatio: '4/3', width: '82%', alignSelf: 'start', marginBlockStart: 'calc(-1 * var(--hero-room) - var(--hero-after-picture, 0) * clamp(4.5rem, 18vw, 9rem))', marginInlineStart: 'calc(-1 * var(--hero-bleed))', marginInlineEnd: '0px' };
+
+/** The price list set large, as a shop window would letter it: the name and the price in the display face. */
+const PRICE_LEDGER = {
+  name: { base: { textStyle: tok('text.h2'), customCss: 'font-size: calc(var(--so-text-h2-size) * 0.72)' }, phone: { textStyle: tok('text.h3'), customCss: 'font-size: var(--so-text-h3-size)' } },
+  price: { base: { textStyle: tok('text.h2'), color: tok('color.brand'), customCss: 'font-size: calc(var(--so-text-h2-size) * 0.8)' }, phone: { textStyle: tok('text.h3'), customCss: 'font-size: var(--so-text-h3-size)' } }
+};
+
+/** The way out of a page: the surround's color from edge to edge, with nothing boxed in. */
+const closing = (b: ContentBuilder, heading: string, lead: string, label: string) =>
+  b.place('cta.banner', { eyebrow: '', heading, lead, primaryLabel: label, primaryLink: pageLink('contact'), secondaryLabel: '' }, {
+    variant: { layout: 'start', tone: 'muted' },
+    overrides: {
+      root: { base: { background: tok('color.mat-soft') } },
+      panel: { base: { background: 'transparent', border: '0px solid transparent', radius: '0px', paddingBlock: '0px', paddingInline: '0px' } },
+      heading: { base: { textStyle: tok('text.display') } },
+      lead: { base: { color: tok('color.text') } }
+    }
+  });
 
 export const BUSINESS_KIT: SiteKit = siteKit(
   {
     id: 'business',
     name: 'Business',
     description:
-      'For a small service business, written as an interior design studio: Home leads with a framed picture, services, a wall of recent projects and how a project runs, About introduces the team, and Contact gives contact details and an FAQ.',
+      'For a small service business, written as an interior design studio: Home opens on a finished room, shows the card model it began as, then recent rooms and a price list, About tells how the studio works and introduces the team, and Contact gives the address, what to bring and an FAQ.',
     siteTypes: ['business'],
     tags: ['small business', 'services', 'interior design', 'architect', 'home renovation', 'decorator', 'consultancy', 'local business', 'agency', 'team'],
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
+        // One room seen twice: finished, over two thirds of the page, and as the card model it began as, which the next
+        // section lifts into the opening across the line between the words and the picture.
         b.place('hero.split', {
-          eyebrow: 'Interior design studio',
-          heading: 'Calm rooms for busy lives',
-          lead: 'We design homes and small workplaces in Millbrook, from the first floor plan to the furniture, fabrics and lighting.',
+          eyebrow: '',
+          heading: 'Try the room before we build it',
+          lead: 'We design homes in Millbrook, and make every one in card first.',
           primaryLabel: 'Start a project',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'See our work',
-          secondaryLink: { ...pageLink('home'), anchor: 'work' },
+          secondaryLabel: '',
           image: sampleImage('green-kitchen')
-        }, { overrides: { media: { base: { objectPosition: '82% 50%' }, tablet: { objectPosition: '50% 50%' }, phone: { objectPosition: '50% 50%' } } } }),
-        b.place('features.grid', {
-          eyebrow: 'Services',
-          heading: 'One room, or the whole house',
-          lead: 'Choose a single stage, or let us guide the project from first sketch to final styling.',
-          items: [
-            { icon: 'compass', title: 'Planning and layout', description: 'Room-by-room plans that make the most of light, flow and storage before anything is built.', linkLabel: '', link: NO_LINK },
-            { icon: 'palette', title: 'Materials and color', description: 'Finishes, colors and lighting chosen to work together and to last for years.', linkLabel: '', link: NO_LINK },
-            { icon: 'hammer', title: 'Project delivery', description: 'We coordinate trusted trades and keep you informed until the final handover.', linkLabel: '', link: NO_LINK }
-          ]
-        }, { variant: { tone: 'muted' } }),
+        }, {
+          overrides: {
+            container: { base: { 'var:copyShare': 4 } },
+            content: { base: { align: 'start', alignSelf: 'start', paddingBlockStart: tok('space.xl'), paddingBlockEnd: `calc(var(--hero-room) - var(--hero-pictured, 0) * var(--hero-before-picture, 0) * (var(--hero-room) - ${LIFT} - 1.25rem))` }, tablet: { paddingBlockStart: '0px', paddingBlockEnd: '0px' }, phone: { paddingBlockStart: '0px', paddingBlockEnd: '0px' } },
+            heading: { base: { textStyle: tok('text.h1') } },
+            actions: { base: { marginBlockStart: tok('space.xs') } },
+            media: { base: { objectPosition: '88% 50%' }, tablet: { objectPosition: '50% 50%' }, phone: { objectPosition: '50% 50%' } }
+          }
+        }),
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'First, in card',
+          headingLevel: 'h2',
+          lead: 'A week in, your room stands on your own table at one twentieth of its size. Move the stools. Cut a wider window. Nothing has been ordered yet, so it costs a sheet of card.',
+          image: sampleImage('model')
+        }, {
+          variant: { layout: 'media-start', tone: 'inverse' },
+          overrides: {
+            // The model keeps its own shape, lifted into the finished room above, and its words cross the band under it.
+            root: { base: { paddingBlockEnd: tok('space.3xl') }, tablet: { paddingBlockEnd: tok('space.2xl') }, phone: { paddingBlockEnd: tok('space.xl') } },
+            container: { base: { layout: 'stack', customCss: 'flex-direction: column-reverse' } },
+            content: {
+              base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: '0px', paddingInline: '0px', customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-2xl); align-items: baseline' },
+              tablet: { paddingBlock: '0px', customCss: 'display: flex' },
+              phone: { paddingBlock: '0px', customCss: 'display: flex' }
+            },
+            heading: { base: { textStyle: tok('text.h2') } },
+            figure: { base: { width: 'calc(43% + var(--hero-bleed))', aspectRatio: '3/2', minHeight: '0px', alignSelf: 'start', marginBlockStart: `calc(-1 * var(--hero-after-picture, 0) * ${LIFT})`, marginInlineStart: 'calc(-1 * var(--hero-bleed))', marginInlineEnd: '0px', borderBlockStart: KEYLINE, borderInlineEnd: KEYLINE }, tablet: STACKED_MODEL, phone: STACKED_MODEL }
+          }
+        }),
         b.place('media.gallery', {
-          eyebrow: 'Selected work',
-          heading: 'Rooms designed around daily life',
+          eyebrow: '',
+          heading: 'Then, at full size',
+          lead: '',
           images: [
             { image: sampleImage('hero'), caption: 'Millbrook living room. The seating faces the window, so the view leads and the screen stays out of sight.', action: 'image' },
-            { image: sampleImage('bedroom'), caption: 'Ashford bedroom. A wall light keeps the oak bedside table clear.', action: 'image' },
             { image: sampleImage('reading'), caption: 'Old Mill reading room. A deep chair and a low lamp make a corner of the fitted shelves.', action: 'image' }
           ]
         }, { anchor: 'work' }),
-        // What a project involves, rather than numbers or quotes a new site has no source for.
-        b.place('content.steps', { eyebrow: 'How it works', heading: 'From a first call to a finished room', lead: '' }, { variant: { tone: 'muted', layout: 'split' } }),
-        b.place('content.media', {
-          eyebrow: 'Our approach',
-          heading: 'Choosing materials together',
-          body: [
-            'A green that looks soft beside a window can turn almost black across the room. So we bring the timber, fabric and finishes to you, and look at them together in your own light.',
-            'The designer who lays them out on your table is the one who sees the project through to handover.'
-          ],
-          points: [],
-          image: sampleImage('samples'),
-          actionLabel: '',
-          linkLabel: 'Meet the team',
-          link: pageLink('about')
-        }),
-        b.place('cta.banner', {
+        // What can be bought, in the order a project takes it, each with its price.
+        b.place('pricing.menu', {
           eyebrow: '',
-          heading: 'Tell us about your room',
-          lead: 'Send us a little about the space and what you would like to change. We reply within two working days to arrange a free first call.',
-          primaryLabel: 'Get in touch',
-          primaryLink: pageLink('contact'),
-          secondaryLabel: ''
-        }, { variant: { layout: 'start' } })
+          heading: 'One room, or the whole house',
+          lead: 'Stop after any line. What you have paid for is yours to keep.',
+          items: [
+            { category: '', name: 'A first call', price: 'Free', description: 'Fifteen minutes on your rooms, your dates and a rough budget.', tags: '' },
+            { category: '', name: 'A visit at home', price: '$350', description: 'Two hours. We measure, listen and leave you a written list of priorities.', tags: '' },
+            { category: '', name: 'One room', price: 'From $1,900', description: 'Three weeks, for the model, the drawings, and every color and fabric chosen.', tags: '' },
+            { category: '', name: 'The whole house', price: 'By quote', description: 'Six to ten weeks to draw every room, then we run the trades until the keys come back.', tags: '' }
+          ],
+          note: ''
+        }, { variant: { tone: 'muted' }, overrides: PRICE_LEDGER }),
+        closing(b, 'Bring a sketch. A napkin will do.', 'Tell us a little about the room. We reply within two working days to arrange the free call.', 'Tell us about it')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Meet the team behind {siteName}.' }, (b) => [
         // The Home's spread the other way round: the room the work is done in, then who does it.
@@ -81,19 +118,42 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           lead: 'Today we are three, in a bright workroom on Harbor Lane, still drawing every plan ourselves.',
           image: sampleImage('workroom')
         }, { variant: { layout: 'media-start' }, overrides: { figure: { base: { aspectRatio: '5/4' } } } }),
+        // The house rules, on the deep ground of the green door.
+        b.place('content.steps', {
+          eyebrow: '',
+          heading: 'What the table taught us',
+          lead: 'It was four feet wide, and everyone had to fit round it. We still work that way.',
+          steps: [
+            { icon: 'ruler', title: 'Cut it out of card', description: 'A plan fools people. A model does not, so every room is cut out before anything is ordered.' },
+            { icon: 'users', title: 'Seat the builder early', description: 'The person who will make it sees the model while the hard parts are still easy to move.' },
+            { icon: 'heart', title: 'Keep one old thing', description: 'A chair, a lamp, a door. Something you already love goes in first, and the room is drawn round it.' }
+          ],
+          actionLabel: ''
+        }, { variant: { tone: 'inverse', layout: 'split' } }),
+        // The people at the table, at work, then who each of them is.
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: 'A wet Tuesday at the table',
+          headingLevel: 'h2',
+          lead: '',
+          image: sampleImage('team'),
+          caption: 'Hannah looks in at the kitchen window. Marcus has the next strip of wall. Sofia has just cut something too short.'
+        }, { variant: { frame: 'plain' }, overrides: { root: { base: { paddingBlockEnd: tok('space.xl') } }, heading: { base: { textStyle: tok('text.h2') } }, container: { base: { rowGap: tok('space.lg') } }, media: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '3/2' } } } }),
         b.place(
           'team.grid',
           {
-            lead: 'One designer leads each project, from the first visit to the final handover.',
+            eyebrow: '',
+            heading: '',
+            lead: '',
             people: [
-              { portrait: sampleImage('person-1'), name: 'Hannah Wells', role: 'Founder & lead designer', bio: 'Designs homes and small workplaces, and leads each first visit.' },
-              { portrait: sampleImage('person-2'), name: 'Marcus Lee', role: 'Project manager', bio: 'Keeps every schedule, budget and contractor on track.' },
-              { portrait: sampleImage('person-3'), name: 'Sofia Alvarez', role: 'Interior designer', bio: 'Specializes in materials, color and lighting.' }
+              { portrait: null, name: 'Hannah Wells', role: 'Founder & lead designer', bio: 'Designs homes and small workplaces, and leads each first visit.' },
+              { portrait: null, name: 'Marcus Lee', role: 'Project manager', bio: 'Keeps every schedule, budget and contractor on track.' },
+              { portrait: null, name: 'Sofia Alvarez', role: 'Interior designer', bio: 'Specializes in materials, color and lighting.' }
             ]
           },
-          { variant: { tone: 'muted' } }
+          { overrides: { root: { base: { paddingBlockStart: '0px' } } } }
         ),
-        b.place('cta.banner', { eyebrow: '', heading: 'Start with a free call', lead: 'If it suits us both, a two-hour home visit with written recommendations is a fixed $350.', primaryLabel: 'Arrange a call', primaryLink: pageLink('contact'), secondaryLabel: '' })
+        closing(b, 'There is a chair free', 'The first call takes fifteen minutes and costs nothing. A two-hour visit is a fixed $350.', 'Arrange a call')
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         // Where to come, with the place itself in the frame, then every other way to reach it.
@@ -106,7 +166,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           secondaryLabel: 'Email us',
           secondaryLink: { type: 'email', target: 'hello@example.com' },
           image: sampleImage('shopfront')
-        }, { variant: { tone: 'muted' }, overrides: { root: { base: { paddingBlock: tok('space.2xl') }, phone: { paddingBlock: tok('space.xl') } }, figure: { base: { aspectRatio: '4/3' } } } }),
+        }, { variant: { tone: 'muted' }, overrides: { figure: { base: { aspectRatio: '5/4' } } } }),
         b.place('contact.details', {
           eyebrow: '',
           heading: 'Before you come',

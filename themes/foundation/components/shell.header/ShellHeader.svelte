@@ -117,6 +117,8 @@
 	const crowded = $derived(estimate > 1200);
 	// Wider than a small tablet's row, which is known only there: styles show the menu button first (see the styles).
 	const tight = $derived(estimate > 700);
+	// Longer than a large tablet's row holds, which the styles allow for in the same way.
+	const long = $derived(estimate > 940);
 	// What the row measured as, once the script has measured it: null until then.
 	let fits = $state(null);
 	const compact = $derived(fits === null ? crowded : !fits);
@@ -544,7 +546,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} onfocusout={onFocusout} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', fits === null && !compact && 'so-header--unmeasured', fits === null && !compact && tight && 'so-header--tight', !live && 'so-header--plain', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', fits === null && !compact && 'so-header--unmeasured', fits === null && !compact && tight && 'so-header--tight', fits === null && !compact && long && 'so-header--long', !live && 'so-header--plain', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<div class="so-header__notice">
 			<div class="so-header__notice-inner">
@@ -1201,9 +1203,9 @@
 		}
 	}
 
-	/* On a tablet, where a long menu may not fit, the row keeps to one line until the script has measured it, rather than
-	   wrapping for a moment. Where no script runs it wraps, so every link stays in reach. */
-	@media (min-width: 768px) and (max-width: 1023.98px) and (scripting: enabled) {
+	/* Where a long menu may not fit, the row keeps to one line until the script has measured it, rather than wrapping
+	   for a moment. Where no script runs it wraps, so every link stays in reach. */
+	@media (min-width: 768px) and (max-width: 1199.98px) and (scripting: enabled) {
 		:where(.so-header--unmeasured:not(.so-header--measure)) .so-header__nav {
 			min-width: 0;
 			overflow: clip;
@@ -1231,6 +1233,26 @@
 			flex-wrap: wrap;
 		}
 		:where(.so-header--tight:not(.so-header--measure) .so-header__menu[open] ~ .so-header__nav) .so-header__list {
+			flex-wrap: wrap;
+		}
+	}
+
+	/* A longer row still (a long name beside a long action) does the same up to the width that would hold it. */
+	@media (min-width: 900px) and (max-width: 1199.98px) and (scripting: enabled) {
+		:where(.so-header--long:not(.so-header--measure)) .so-header__menu {
+			display: block;
+		}
+		:where(.so-header--long:not(.so-header--measure)) .so-header__nav {
+			display: none;
+		}
+		:where(.so-header--long:not(.so-header--measure) .so-header__menu[open]) ~ .so-header__nav {
+			display: flex;
+			flex-basis: 100%;
+		}
+		:where(.so-header--long:not(.so-header--measure)) .so-header__inner {
+			flex-wrap: wrap;
+		}
+		:where(.so-header--long:not(.so-header--measure) .so-header__menu[open] ~ .so-header__nav) .so-header__list {
 			flex-wrap: wrap;
 		}
 	}

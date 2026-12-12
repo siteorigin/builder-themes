@@ -63,6 +63,8 @@
 	const shape = $derived(Object.hasOwn(SHAPES, variant_layout) ? (SHAPE_CHOICES.includes(imageShape) ? imageShape : SHAPES[variant_layout]) : '');
 	// Opening a page with a lead story and its index, the introduction heads the index and the story has the full height.
 	const spread = $derived(variant_layout === 'featured' && headingLevel === 'h1' && hasIntro && entries.length > 1 && entries.length < 5);
+	// The entry itself is a notebook page whether or not others stand beside it yet.
+	const notebook = $derived(spread || (variant_layout === 'featured' && headingLevel === 'h1' && entries.length === 1));
 	const more = $derived(showReadMore && has(readMoreLabel));
 	const sizes = (first) => (first ? SIZES.lead : beside ? SIZES.side : variant_layout === 'standard' ? SIZES.column : SIZES[across]);
 </script>
@@ -70,7 +72,8 @@
 {#snippet card(item, index)}
 	{@const first = variant_layout === 'featured' && index === 0}
 	{@const indexed = variant_layout === 'featured' && index > 0 && index < 4}
-	{@const image = pictured && has(item.image)}
+	<!-- Beside a page's opening entry the others are a list of words, so nothing competes with its picture. -->
+	{@const image = pictured && has(item.image) && !(spread && indexed)}
 	<article
 		class={[
 			'posts__card',
@@ -106,7 +109,7 @@
 {/snippet}
 
 <section
-	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, headingLevel === 'h1' && 'posts--opening', spread && 'posts--spread', so_o?.root, className]}
+	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, headingLevel === 'h1' && 'posts--opening', spread && 'posts--spread', notebook && 'posts--notebook', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -329,6 +332,8 @@
 	}
 	:where(.posts__card--lead) .posts__body {
 		gap: var(--so-space-md);
+		/* Where the surround is narrow or gone the words keep a margin of their own. */
+		padding: 0 max(0px, calc(var(--so-space-lg) - var(--so-space-mat, 100vw))) max(0px, calc(var(--so-space-lg) - var(--so-space-mat, 100vw)));
 	}
 
 	.posts__category {
@@ -533,37 +538,25 @@
 			contain: size;
 		}
 		:where(.posts--spread) .posts__intro {
-			grid-area: 1 / 8 / 2 / -1;
+			grid-area: 1 / 9 / 2 / -1;
+			padding-block-start: var(--so-space-lg);
 		}
 		:where(.posts--spread) .posts__item--lead {
-			grid-area: 1 / 1 / 3 / 8;
+			grid-area: 1 / 1 / 3 / 9;
 		}
 		:where(.posts--spread) .posts__list {
-			grid-area: 2 / 8 / 3 / -1;
+			grid-area: 2 / 9 / 3 / -1;
 			grid-template-columns: minmax(0, 1fr);
 			align-content: start;
 			align-self: start;
 			row-gap: var(--so-space-lg);
 		}
-		/* A last rule closes the index where the story beside it runs on. */
-		:where(.posts--spread) .posts__list:where(:has(> :nth-child(2))) {
-			padding-block-end: var(--so-space-lg);
-			border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-		}
 		:where(.posts--spread .posts__list) .posts__item:where(:has(> .posts__card--index)) {
 			grid-column: 1 / -1;
-		}
-		:where(.posts--spread) .posts__card--index:where(:has(.posts__media)) {
-			grid-template-columns: minmax(0, 1fr) 7.5rem;
-			padding-block-start: var(--so-space-md);
 		}
 		:where(.posts--spread) .posts__card--lead {
 			padding: var(--so-space-mat, var(--so-space-xl));
 			padding-block-end: var(--so-space-lg);
-		}
-		/* The words keep a reading margin of their own where the surround is narrow. */
-		:where(.posts--spread .posts__card--lead) .posts__body {
-			padding-inline: max(0px, calc(var(--so-space-lg) - var(--so-space-mat, var(--so-space-xl))));
 		}
 		/* With no picture the story stands in the middle of its frame, which stays as tall as the index beside it. */
 		.posts__card--lead:where(.posts--spread *):where(:not(:has(.posts__media))) {
@@ -588,6 +581,96 @@
 		:where(.posts--layout-masonry) .posts__list:where(.posts__list--columns-4) {
 			column-count: 4;
 		}
+	}
+
+	/*
+	 * Opening a page, the newest entry is a page of a notebook: its date first, the title, the picture pasted in a little
+	 * askew, then the first lines on the rules. The rules, the margin and the tilt are the theme's own, and a site whose
+	 * look sets none has the same page plain.
+	 */
+	:where(.posts--notebook) .posts__card--lead {
+		--sheet-margin: var(--so-space-sheet-margin, 0px);
+		--sheet-rule: var(--so-color-sheet-rule, transparent);
+		--sheet-line-color: color-mix(in srgb, var(--sheet-rule) 60%, transparent);
+		--sheet-edge: calc(var(--so-space-mat, var(--so-space-lg)) + var(--sheet-margin) - var(--so-space-md));
+		background-image: linear-gradient(to right, var(--sheet-rule) 2px, transparent 2px);
+		background-position: var(--sheet-edge) 0;
+		background-size: 100% 100%;
+		background-repeat: no-repeat;
+		gap: 0;
+		/* However narrow the surround, the date keeps clear of the top of the page and the last line of its foot. */
+		padding-block: max(var(--so-space-mat, 0px), var(--so-space-lg));
+	}
+	:where(.posts--notebook) .posts__card--lead:where(:dir(rtl)) {
+		background-image: linear-gradient(to left, var(--sheet-rule) 2px, transparent 2px);
+		background-position: calc(-1 * var(--sheet-edge)) 0;
+	}
+	:where(.posts--notebook .posts__card--lead) .posts__body {
+		display: contents;
+	}
+	:where(.posts--notebook .posts__card--lead) .posts__meta {
+		order: -3;
+		padding-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-sm);
+		border-block-end: 1px solid var(--sheet-line-color);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-style: italic;
+		line-height: var(--so-text-h3-line-height);
+	}
+	:where(.posts--notebook .posts__card--lead) .posts__category {
+		order: -4;
+	}
+	:where(.posts--notebook .posts__card--lead) .posts__title-heading {
+		order: -2;
+		padding-block-end: var(--so-space-lg);
+	}
+	/* The picture is pasted across the margin, a degree or so off true. */
+	:where(.posts--notebook .posts__card--lead) .posts__media {
+		order: -1;
+		rotate: calc(-1 * atan2(var(--sheet-margin), 170rem));
+	}
+	:where(.posts--notebook .posts__card--lead) .posts__text {
+		--sheet-line: 2.125rem;
+		margin-block-start: var(--so-space-lg);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--sheet-line);
+		background-image: linear-gradient(to top, var(--sheet-line-color) 1px, transparent 1px);
+		background-size: 100% var(--sheet-line);
+	}
+	/* With no picture the rules run on down the page. */
+	:where(.posts--notebook .posts__card--lead:not(:has(.posts__media))) .posts__text {
+		flex: 1 1 auto;
+	}
+	:where(.posts--notebook .posts__card--lead) .posts__meta,
+	:where(.posts--notebook .posts__card--lead) .posts__category,
+	:where(.posts--notebook .posts__card--lead) .posts__title-heading,
+	:where(.posts--notebook .posts__card--lead) .posts__text {
+		margin-inline: max(var(--sheet-margin), calc(var(--so-space-lg) - var(--so-space-mat, 100vw))) max(0px, calc(var(--so-space-lg) - var(--so-space-mat, 100vw)));
+	}
+	@media (max-width: 479.98px) {
+		:where(.posts--notebook .posts__card--lead) .posts__meta {
+			column-gap: var(--so-space-sm);
+			font-size: var(--so-text-body-size);
+			line-height: 1.3;
+		}
+	}
+	/* On its own it keeps to a page's width. */
+	:where(.posts--notebook:not(.posts--spread)) .posts__list {
+		max-width: 800px;
+	}
+	/* The entries beside it are a loose list, parted by room alone. */
+	:where(.posts--spread) .posts__card--index {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.posts--spread .posts__card--index) .posts__body {
+		gap: var(--so-space-2xs);
+	}
+	:where(.posts--spread .posts__card--index) :global(.posts__title) {
+		font-size: calc(var(--so-text-h3-size) * 1.27);
+		line-height: 1.18;
 	}
 
 	/* At phone width the title is a fingertip tall however short it is (WCAG 2.5.5's 44 px). */

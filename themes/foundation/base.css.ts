@@ -168,7 +168,7 @@ ${SURFACES}
 
 /* Moved up by its own height, so it stays out of sight at any text size until it is focused. */
 .so-skip-link { position: absolute; inset-inline-start: 12px; top: 12px; transform: translateY(calc(-100% - 24px)); z-index: 100; padding: 10px 16px; border-radius: var(--so-radius-sm); background: var(--so-color-text); color: var(--so-color-background); text-decoration: none; }
-.so-skip-link:focus { transform: none; }
+.so-skip-link:focus { transform: none; outline-color: var(--so-color-background); outline-offset: -5px; box-shadow: 0 0 0 2px var(--so-color-background), 0 0 0 4px var(--so-color-text); }
 
 /* An article's category and tags are links a word long: their room above and below takes a finger, and moves nothing. */
 :where(article .so-rich:not(.so-article-body)) a { padding-block: 0.9rem; }
@@ -339,6 +339,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; align-content: center; }
 @media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; } }
 .so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
+@media (hover: hover) { :is(a, button).so-btn--text:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { :is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; } }
 /* Right to left, the arrow points the way the text runs and moves that way. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }

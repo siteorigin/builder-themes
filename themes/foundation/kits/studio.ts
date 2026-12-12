@@ -8,6 +8,12 @@ import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl'
 import { REVIEWS } from '../layouts';
 import { OPEN_FACTS, OPEN_FORM } from '../layouts/parts';
 
+/** An invitation with nothing round it, its button under its words: the Home alone has the lit panel. */
+const OPEN_INVITATION = {
+  root: { base: { paddingBlock: tok('space.3xl'), background: tok('color.background') } },
+  panel: { base: { layout: 'stack', align: 'start', customCss: 'flex-wrap: nowrap', gap: tok('space.lg'), background: 'transparent', border: '0px solid transparent', radius: '0px', paddingBlock: '0px', paddingInline: '0px' } }
+};
+
 export const STUDIO_KIT: SiteKit = siteKit(
   {
     id: 'studio',
@@ -52,9 +58,9 @@ export const STUDIO_KIT: SiteKit = siteKit(
           lead: '',
           tabIcons: false,
           tabs: [
-            { label: 'Light', heading: 'Where the day comes in', copy: 'We sit in the empty room at the hour you will use it, and mark where the light falls and where it leaves. The plan starts from those marks.', actionLabel: 'How we read a room', actionLink: pageLink('process'), image: sampleImage('workroom') },
+            { label: 'Light', heading: 'Where the day comes in', copy: 'We sit in the empty room at the hour you will use it, and mark where the light falls and where it leaves. The plan starts from those marks.', actionLabel: 'How we read a room', actionLink: pageLink('process'), image: sampleImage('staircase') },
             { label: 'Touch', heading: 'What the hand finds first', copy: 'Walnut, oak and forest wool for a house in Millbrook, laid side by side on the table before anything is ordered.', actionLabel: 'How we test materials', actionLink: pageLink('process'), image: sampleImage('samples') },
-            { label: 'Dark', heading: 'What is left at night', copy: 'Every room has an evening. We choose one lamp for it and let the corners go.', actionLabel: 'How we finish one', actionLink: pageLink('process'), image: sampleImage('door') }
+            { label: 'Dark', heading: 'What is left at night', copy: 'Every room has an evening. We choose one lamp for it and let the corners go.', actionLabel: 'How we finish one', actionLink: pageLink('process'), image: sampleImage('practice') }
           ]
         }, { variant: { tone: 'muted' } }),
         b.place('cta.banner', {
@@ -67,7 +73,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'start' } })
       ]),
       kitPage({ key: 'work', title: 'Work', route: '/work/', description: 'Selected projects by {siteName}.' }, (b) => [
-        // One house told through a day: the stair at seven, then three rooms in full.
+        // One house told through a day: the stair at seven, then a room at noon and the front door at dusk.
         b.place('media.carousel', {
           eyebrow: '',
           heading: 'Ashford, from first light',
@@ -82,9 +88,8 @@ export const STUDIO_KIT: SiteKit = siteKit(
           heading: '',
           lead: '',
           items: [
-            { image: sampleImage('green-kitchen'), eyebrow: 'Nine', title: 'Breakfast at the bright end', text: 'The island is turned toward the sun, with its round end left clear for three stools. The cooking happens further back, out of the glare.', linkLabel: '', link: { type: 'none', target: '' } },
-            { image: sampleImage('hero'), side: 'start', eyebrow: 'Midday', title: 'Arranged around the window', text: 'The sofa faces the light rather than the wall, and linen curtains soften the sun without shutting it out. Oak and wool keep the room warm once it has gone.', linkLabel: '', link: { type: 'none', target: '' } },
-            { image: sampleImage('reading'), eyebrow: 'Late afternoon', title: 'A chair at the warm end', text: 'The shelves stop short of the window to leave room for one deep chair. The lamp beside it takes over when the sun leaves.', linkLabel: '', link: { type: 'none', target: '' } }
+            { image: sampleImage('midday'), eyebrow: 'Midday', title: 'A bench for the hard light', text: 'At noon the sun comes straight down and nobody wants to face it. So the seat runs along the wall beneath the window, and the bright patch is left on the floor.', linkLabel: '', link: { type: 'none', target: '' } },
+            { image: sampleImage('door'), side: 'start', eyebrow: 'Dusk', title: 'The hall light goes on first', text: 'It is on a timer, ten minutes before the family gets home. You see the step before you see the door.', linkLabel: '', link: { type: 'none', target: '' } }
           ]
         }, { variant: { tone: 'muted' } }),
         // The day ends in the room that opened the site.
@@ -96,21 +101,30 @@ export const STUDIO_KIT: SiteKit = siteKit(
           image: sampleImage('dining-dusk'),
           caption: ''
         }, { variant: { frame: 'plain' }, overrides: { heading: { base: { textStyle: tok('text.h2') } }, container: { base: { rowGap: tok('space.xl') } }, media: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '4/3' } } } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Show us your room', lead: 'Tell us where it is and when you use it. We reply within two working days.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Show us your room', lead: 'Tell us where it is and when you use it. We reply within two working days.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' }, overrides: OPEN_INVITATION })
       ]),
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How {siteName} takes a project from the first conversation to handover.' }, (b) => [
+        // The judgement somebody pays for: cloth and timber compared by hand. Then the four stages, each named by its time.
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'We begin with the clock',
+          lead: 'North light turns this green gray by four. So we choose nothing until we know when you will be in the room.',
+          primaryLabel: 'Book a home visit',
+          primaryLink: pageLink('contact'),
+          secondaryLabel: '',
+          image: sampleImage('samples')
+        }, { overrides: { heading: { base: { textStyle: tok('text.h1') } }, figure: { base: { aspectRatio: '5/4' } } } }),
         b.place('content.steps', {
           eyebrow: '',
-          headingLevel: 'h1',
-          heading: 'We begin with the clock',
-          lead: 'Each stage has a fixed fee, agreed before it starts. The first call is free.',
+          heading: 'Four stages, each with its own hour',
+          lead: 'Every stage has a fixed fee, agreed before it starts. The first call is free.',
           steps: [
-            { icon: 'clock', title: 'Choose the hour', description: 'On a fifteen-minute call you tell us which room matters most, and when you are usually in it. That hour becomes the brief.' },
-            { icon: 'sun', title: 'Read the room', description: 'We visit at that time of day, measure everything, and mark on the floor where the light lands and where it gives out.' },
-            { icon: 'palette', title: 'Test it in your light', description: 'Plans come with timber, cloth and paint to leave in the room for a week. You live with them, and we redraw whatever is wrong.' },
-            { icon: 'lamp', title: 'Return after dark', description: 'Once the trades have gone we come back in the evening, set every lamp with you and list anything still to put right.' }
-          ], actionLabel: 'Book a home visit', actionLink: pageLink('contact') }, { variant: { layout: 'split' } }),
-        b.place('content.steps-media', { eyebrow: '', heading: 'Things to hold along the way', lead: 'Three stages end with something to mark up, handle or walk through.', steps: REVIEWS }, { variant: { tone: 'muted' } }),
+            { icon: 'clock', title: 'The first fifteen minutes', description: 'On a short call you tell us which room matters most, and when you are usually in it. That hour becomes the brief.' },
+            { icon: 'sun', title: 'At your hour', description: 'We visit at that time of day, measure everything, and mark on the floor where the light lands and where it gives out.' },
+            { icon: 'palette', title: 'A week in your light', description: 'Plans come with timber, cloth and paint to leave in the room. You live with them, and we redraw whatever is wrong.' },
+            { icon: 'lamp', title: 'After dark', description: 'Once the trades have gone we come back in the evening, set every lamp with you and list anything still to put right.' }
+          ], actionLabel: '' }, { variant: { layout: 'split', tone: 'muted' } }),
+        b.place('content.steps-media', { eyebrow: '', heading: 'Things to hold along the way', lead: 'One stage ends with a plan to mark up, the last with a walk through every room.', steps: [REVIEWS[0], { ...REVIEWS[2], image: sampleImage('dining-dusk') }] }),
         b.place('cta.banner', { eyebrow: '', heading: 'Start with two hours at your table', lead: 'The first visit is a fixed $350, and the notes are yours to keep.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' } })
       ]),
       // The About layout, telling the studio's own story: who does what on a project.
@@ -139,7 +153,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
             '**Sofia Alvarez, interior designer.** Chooses and orders every material, lamp and piece of furniture.'
           ]
         }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Meet your designer', lead: 'Tell us about the room and when you use it. We reply within two working days.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Meet your designer', lead: 'Tell us about the room and when you use it. We reply within two working days.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' }, overrides: OPEN_INVITATION })
       ]),
       // The Contact layout, opening on the visit every other page's button offers.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Start a project with {siteName}.' }, (b) => [
@@ -149,6 +163,10 @@ export const STUDIO_KIT: SiteKit = siteKit(
             primary: [
               b.text('question', 'h1', 'Which hour is yours?', { styles: { base: { textStyle: tok('text.h1') } } }),
               b.text('question-lead', 'p', 'Tell us about the room and when you use it most, or just ask.', { styles: { base: { textStyle: tok('text.lead'), color: tok('color.muted') } } }),
+              // The door, with nothing round it, which is simply not there on a site without its picture.
+              b.place('media.gallery', { eyebrow: '', heading: '', lead: '', images: [{ image: sampleImage('door'), caption: '', action: 'none' }] }, {
+                overrides: { root: { base: { paddingBlock: '0px', paddingInline: '0px', background: 'transparent' } }, grid: { base: { gridTemplate: 'minmax(0, 1fr)' } }, image: { base: { aspectRatio: '4/3' }, phone: { aspectRatio: '3/2' } } }
+              }),
               b.place('block.facts', {
                 heading: '',
                 items: [
@@ -179,15 +197,10 @@ export const STUDIO_KIT: SiteKit = siteKit(
             primary: { base: { gap: tok('space.lg') } }
           }
         }),
-        b.place('content.media', {
+        b.place('content.text', {
           eyebrow: '',
           heading: 'Then we come to you',
-          body: ['The first visit is two hours in your home, for a fixed $350. We come at the hour you named.'],
-          points: [{ text: 'We measure and photograph every room' }, { text: 'The notes are yours, whoever you hire' }, { text: 'A drawing date is in your diary before we leave' }],
-          image: sampleImage('door'),
-          actionLabel: '',
-          linkLabel: 'How we work',
-          link: pageLink('process')
+          body: ['The first visit is two hours in your home, for a fixed $350. We come at the hour you named, measure and photograph every room, and put a drawing date in your diary before we leave. The notes are yours, whoever you hire.']
         }, { variant: { tone: 'muted' } })
       ])
     ]
