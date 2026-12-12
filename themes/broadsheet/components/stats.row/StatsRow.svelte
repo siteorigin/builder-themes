@@ -30,6 +30,7 @@
 		variant_layout = 'default',
 		so_text,
 		so_oi,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -48,6 +49,8 @@
 	const units = $derived(Boolean(items?.some((item) => has(item.unit) && !isSign(item.unit))));
 </script>
 
+<!-- With no figure and no note the visitor sees no section, not a heading over nothing, unless its heading is the page's title. -->
+{#if has(items) || has(note) || so_editing || headingLevel === 'h1'}
 <section
 	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, across > 0 && `stats--across stats--across-${across}`, units && 'stats--units', long && 'stats--long', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -89,6 +92,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* A taller section than its content (the Section part's minimum height) holds the content on its middle. */

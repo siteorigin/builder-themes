@@ -42,6 +42,8 @@
 
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 	const hasNote = $derived(has(heading) || has(lead));
+	// With no story yet, a front page whose story was its h1 keeps one: the note's heading takes the level.
+	const noteLevel = $derived(entries.length === 0 && titleLevel === 'h1' ? 'h1' : headingLevel);
 	// A wide first letter, or one behind an opening quotation mark, is set less deep, so it leaves the note its lines.
 	const wideInitial = $derived(/^\s*(?:\p{P}|[WMÆŒЖШЩЮ])/iu.test(String(lead ?? '')));
 	const pictured = $derived(entries.some((item) => has(item.image)));
@@ -99,7 +101,7 @@
 		{#if hasNote}
 			<div class="featured__note">
 				{#if has(heading)}
-					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['featured__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={noteLevel} class={['featured__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="featured__lead">{lead}</p>{/if}
 			</div>

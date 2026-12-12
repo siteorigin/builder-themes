@@ -11,8 +11,9 @@
 	 * Masonry lets the columns run to their own heights under the same rules; Image left, Image right and Alternating set
 	 * a 3:2 picture beside each entry's text. Pictures are optional everywhere: an entry without one reads complete.
 	 *
-	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
-	 * nothing when there are none. The Read more cue is words only: the entry's one link is its headline, which stretches
+	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them. With
+	 * none the visitor sees no section at all, not a heading over nothing, unless its heading is the page's title; the
+	 * editor keeps it in view. The Read more cue is words only: the entry's one link is its headline, which stretches
 	 * over the entry wherever a finger can tap, and under a mouse while the cue shows.
 	 */
 	import { has, isDate } from '../runtime/util.js';
@@ -37,6 +38,7 @@
 		showReadMore = false,
 		readMoreLabel = 'Continue reading',
 		items = [],
+		so_editing = false,
 		variant_tone = 'default',
 		variant_layout = 'grid',
 		so_text,
@@ -79,6 +81,7 @@
 	const sizes = (first) => (first ? SIZES.lead : indexed ? SIZES.index : beside ? SIZES.side : SIZES[across]);
 </script>
 
+{#if entries.length > 0 || so_editing || headingLevel === 'h1'}
 <section
 	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, compact && 'posts--compact', undated && 'posts--undated', so_o?.root, className]}
 	id={so_id}
@@ -143,6 +146,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.posts {

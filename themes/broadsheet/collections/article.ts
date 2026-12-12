@@ -170,7 +170,17 @@ const indexLayout = (card: { id: string; name: string; description: string; tags
     // archive's heading over them takes the same start edge (base.css, .so-archive__header).
     // The loop draws no element of its own: the column around it sets the rows one under another, parted by space.
     (b.nodes as Record<string, GraphNode>).loop = { id: 'loop', kind: 'repeat', name: 'Entries on this page', list: { $archive: true }, children: [row] } as GraphNode;
-    const column = b.el('index-column', 'div', { name: 'Column', styles: { base: { ...COLUMN, maxWidth: 'calc(52rem + var(--so-space-xl))', gap: tok('space.2xl') } } }, ['loop']);
+    // An index with no entries yet says so under its title. Only a query's loop can carry such a message, so this one
+    // looks for a single entry and draws nothing when it finds one.
+    const blank = b.el('blank', 'span', { name: 'Nothing', unless: { $item: 'entryLink' } }, []);
+    (b.nodes as Record<string, GraphNode>).none = {
+      id: 'none',
+      kind: 'repeat',
+      name: 'When there are no entries',
+      list: { $query: { collectionId: '$current', limit: 1 }, empty: 'Nothing has been published here yet. The first piece will appear on this page.' },
+      children: [blank]
+    } as GraphNode;
+    const column = b.el('index-column', 'div', { name: 'Column', styles: { base: { ...COLUMN, maxWidth: 'calc(52rem + var(--so-space-xl))', gap: tok('space.2xl') } } }, ['loop', 'none']);
     // The archive's heading over it already ends with a section's gap, so the rows start straight under that.
     return [b.el('index', 'section', { name: 'Index', styles: { base: { ...PAGE, paddingBlockEnd: tok('space.section') } } }, [column])];
   }
