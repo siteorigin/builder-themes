@@ -5,6 +5,8 @@
 	 * The default layout puts the picture at the end and media-start at the start. Cover turns the poster over: the
 	 * copy's field and the picture fill the top and the statement runs beneath them. Column stands the picture the
 	 * hero's whole height at the page's end edge, the statement and the copy's field beside it.
+	 * Advert shows the picture whole and first, off the page's start edge, and sets everything said beside it on the
+	 * hero's own ground, as one advertisement next to another; on a phone the picture still comes first.
 	 * The brand tone floods the hero with the field's colour: the copy stands on a block of the dark ground, and the
 	 * picture runs off the page beside it and drops one step out of the flood.
 	 * With no picture the copy's field steps in from the half-way column and runs off the page. The editor still shows
@@ -51,6 +53,8 @@
 	 * word split across lines.
 	 */
 	const longHeading = $derived([...String(heading ?? '')].length > 90 || String(heading ?? '').split(/\s+/).some((part) => [...part].length > 16));
+	/** A word too long for the advert's narrow column at its full size. */
+	const wideWord = $derived(String(heading ?? '').split(/\s+/).some((part) => [...part].length > 10));
 </script>
 
 <section
@@ -60,6 +64,8 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		!showFigure && 'hero--bare',
+		// Its picture runs to its foot, so what follows keeps its own space above it.
+		showFigure && variant_layout === 'advert' && 'hero--spacing-none',
 		so_o?.root,
 		className
 	]}
@@ -73,7 +79,7 @@
 					<svelte:element
 						data-so-text={so_text?.('heading')}
 						this={headingLevel}
-						class={['hero__heading', longHeading && 'hero__heading--long', so_o?.heading]}
+						class={['hero__heading', longHeading && 'hero__heading--long', wideWord && 'hero__heading--wide', so_o?.heading]}
 						data-appear={headingEntrance === 'words' ? 'words' : undefined}
 					>{heading}</svelte:element>
 				{/if}
@@ -706,6 +712,129 @@
 			grid-row: 1 / -1;
 			grid-column: 1 / -1;
 			margin-block-start: 0;
+		}
+	}
+
+	/* Advert: the picture whole and first, and the statement and the copy on the hero's ground beside it, with no field.
+	   The heading is measured against its own column, so its longest word always fits. */
+	.hero:where(.hero--layout-advert:not(.hero--bare)) {
+		padding-block: 0;
+		background: var(--hero-ground);
+	}
+	.hero__content:where(.hero--layout-advert:not(.hero--bare) *) {
+		display: flex;
+		flex-direction: column;
+		order: 2;
+		container-type: inline-size;
+		padding-block: var(--so-space-lg) var(--so-space-xl);
+	}
+	.hero__heading:where(.hero--layout-advert:not(.hero--bare) *) {
+		margin-block-start: 0;
+		font-size: min(var(--so-text-display-size), 18cqi);
+		line-height: 0.96;
+	}
+	.hero__eyebrow:where(.hero--layout-advert:not(.hero--bare) *) {
+		margin-block-end: var(--so-space-sm);
+	}
+	.hero__heading:where(.hero--layout-advert:not(.hero--bare) .hero__heading--wide) {
+		font-size: min(var(--so-text-h1-size), 11cqi);
+		line-height: 1.02;
+	}
+	.hero__heading:where(.hero--layout-advert:not(.hero--bare) .hero__heading--long) {
+		font-size: min(var(--so-text-h2-size), 8cqi);
+		line-height: var(--so-text-h2-line-height);
+	}
+	.hero__copy:where(.hero--layout-advert:not(.hero--bare) *) {
+		margin-block: 0;
+		padding: var(--so-space-lg) 0 0;
+		color: inherit;
+	}
+	.hero__copy:where(.hero--layout-advert:not(.hero--bare) *)::before,
+	.hero__copy:where(.hero--layout-advert:not(.hero--bare) *)::after {
+		content: none;
+	}
+	/* The ground is the field's own colour on the brand tone, and the page's on the others. */
+	.hero__copy:where(.hero--layout-advert.hero--tone-brand:not(.hero--bare) *) {
+		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-field, var(--so-color-brand));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-field, var(--so-color-on-brand)) 88%, var(--so-color-field, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	.hero__copy:where(.hero--layout-advert:is(.hero--tone-default, .hero--tone-muted):not(.hero--bare) *) {
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		--so-surface-action: initial;
+		--so-surface-action-text: initial;
+		--so-surface-action-hover: initial;
+	}
+	.hero__copy:where(.hero--layout-advert.hero--tone-inverse:not(.hero--bare) *) {
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-action: initial;
+		--so-surface-action-text: initial;
+		--so-surface-action-hover: initial;
+	}
+	.hero__figure:where(.hero--layout-advert *) {
+		order: 1;
+		width: calc(100% + 2 * var(--so-container-gutter));
+		max-width: none;
+		margin: 0 calc(-1 * var(--so-container-gutter));
+		padding: 0;
+		aspect-ratio: 3 / 2;
+	}
+	.hero__figure:where(.hero--layout-advert *)::before {
+		content: none;
+	}
+	@media (min-width: 1024px) {
+		.hero__inner:where(.hero--layout-advert *) {
+			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
+			--hero-edge: max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2);
+		}
+		.hero__content:where(.hero--layout-advert:not(.hero--bare) *) {
+			grid-column: var(--hero-line) / -1;
+			grid-row: 1 / -1;
+			padding-block: var(--so-space-lg);
+			padding-inline-start: var(--so-space-sm);
+		}
+		/* What is asked stands at the foot, level with the bottom of the picture. */
+		.hero__copy:where(.hero--layout-advert:not(.hero--bare) *) {
+			flex: 1;
+			justify-content: end;
+		}
+		.hero__figure:where(.hero--layout-advert *) {
+			grid-column: 1 / var(--hero-line);
+			grid-row: 1 / -1;
+			align-self: stretch;
+			width: auto;
+			min-height: 0;
+			aspect-ratio: auto;
+			margin: 0;
+			margin-inline-start: calc(-1 * var(--hero-edge));
+		}
+		/* Holds three by two at the width it has; a longer panel makes the picture taller, never wider. */
+		.hero__figure:where(.hero--layout-advert *)::before {
+			content: '';
+			display: block;
+			position: static;
+			aspect-ratio: 3 / 2;
+			--hero-field: transparent;
+		}
+		:where(.hero--layout-advert .hero__figure) :global(.hero__media) {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			max-width: none;
+		}
+		.hero__figure:where(.hero--layout-advert *):where(:only-child) {
+			grid-column: 1 / -1;
+			margin-inline-end: calc(-1 * var(--hero-edge));
 		}
 	}
 

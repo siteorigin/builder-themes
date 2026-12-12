@@ -3,7 +3,7 @@
  * thinking as much as its work.
  *
  * Route plan
- *   /                   Home (page): graphic statement, three selected projects, positioning (dark band), three
+ *   /                   Home (page): the clients' marks climbing to the newest in use, three selected projects, positioning (dark band), three
  *                       services, the four-stage process beside its picture, invitation
  *   /studio/            Studio (page): the two people, what leaves with the client (dark band), four house rules
  *                       down a stair, invitation
@@ -21,7 +21,7 @@
  * the four projects.
  */
 import type { SiteKit } from '@catalogue/content';
-import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { type ContentBuilder, collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
 
 /** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
@@ -53,6 +53,19 @@ const people = (full: boolean) => [
   }
 ];
 
+/** Fills the stair with the projects' marks, the newest last and largest, each leading to its project. */
+const stair = (id: string, b: ContentBuilder) => {
+  Object.assign(b.nodes[id], {
+    listSources: {
+      marks: {
+        query: { collectionId: 'projects', limit: 4, sort: [{ field: 'publishedAt', direction: 'asc' }] },
+        fields: { label: 'title', image: 'field.mark', link: 'entryLink' }
+      }
+    }
+  });
+  return id;
+};
+
 export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
   {
     id: 'branding-agency',
@@ -64,17 +77,14 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is a brand strategy and identity studio. See the work, the thinking behind it, and how to start a project.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: brand strategy and identity for organisations with something to say.' }, (b) => [
-        // 1. The graphic statement.
-        b.place('hero.split', {
-          eyebrow: 'Brand strategy and identity',
+        // 1. The clients' own marks, climbing to the largest of them in use.
+        stair(b.place('hero.marks', {
           heading: 'Brands that look like who they are.',
-          lead: 'First the argument about what you stand for. Then the mark, the voice and the system that win it.',
-          primaryLabel: 'Start a project',
-          primaryLink: pageLink('start'),
-          secondaryLabel: 'See the work',
-          secondaryLink: collectionLink('projects'),
-          image: sampleImage('fs-wall')
-        }, { variant: { layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
+          image: sampleImage('fs-kettle-detail'),
+          note: 'Brand strategy and identity',
+          actionLabel: 'See the work',
+          actionLink: collectionLink('projects')
+        }), b),
         // 2. Three selected projects, from the collection.
         b.place(
           'blog.posts',
@@ -92,7 +102,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             showCategories: true,
             showReadMore: false
           },
-          { variant: { layout: 'alternating' } }
+          { variant: { layout: 'prints' } }
         ),
         // 3. The positioning statement.
         b.place(
@@ -136,7 +146,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             steps: [
               { title: 'Listen', description: 'Interviews, a look at what exists and a day with your team. You get back what we heard, and correct it.', image: sampleImage('fs-orchard-detail') },
               { title: 'Position', description: 'One page that says who you are for, what you offer and how you sound.', image: sampleImage('fs-orchard-cover') },
-              { title: 'Design', description: 'Marks, type and colour, drawn straight onto real things: a door, a bag, a leaflet, a screen.', image: sampleImage('fs-kettle-detail') },
+              { title: 'Design', description: 'Marks, type and colour, drawn straight onto real things: a door, a bag, a leaflet, a screen.', image: sampleImage('fs-marrow-detail') },
               { title: 'Hand over', description: 'Guidelines, files named for whoever inherits them, and a session to get your team using both.', image: sampleImage('fs-lowtide-detail') }
             ]
           },

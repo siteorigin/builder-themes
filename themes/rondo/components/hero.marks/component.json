@@ -1,0 +1,467 @@
+{
+	"componentId": "hero.marks",
+	"contractVersion": 1,
+	"name": "Marks and picture",
+	"description": "Open a page with flat artwork climbing like a stair, each square larger than the last, up to one very large picture. Use for client marks, labels or patterns beside the largest of them in use. Works best with three to five square pictures in one strong colour each, and a closing picture that shows the last one at work.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"opening",
+		"marks",
+		"logos",
+		"identity",
+		"portfolio",
+		"stair",
+		"artwork",
+		"clients",
+		"work"
+	],
+	"icon": "layout-dashboard",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Brands that look like who they are.",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"group": "Text"
+		},
+		"marks": {
+			"type": "list",
+			"label": "Marks",
+			"itemLabel": "Mark",
+			"titleField": "label",
+			"max": 5,
+			"description": "From the smallest to the largest. Square artwork on a ground of its own colour joins best.",
+			"group": "Pictures",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Name",
+					"default": "New mark",
+					"description": "Read out as the name of the link.",
+					"sampleDefault": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Artwork",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "one",
+					"label": "First mark",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "two",
+					"label": "Second mark",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "three",
+					"label": "Third mark",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "four",
+					"label": "Fourth mark",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"sampleDefault": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "The last mark in use, large.",
+			"group": "Pictures"
+		},
+		"note": {
+			"type": "string",
+			"label": "Line in the strip",
+			"default": "Brand strategy and identity",
+			"group": "Strip",
+			"sampleDefault": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "Strip"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Strip"
+		}
+	},
+	"copyFields": [
+		"heading",
+		"marks.label",
+		"marks.image",
+		"image",
+		"note",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "words",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "figure",
+							"tag": "div",
+							"when": {
+								"$prop": "image"
+							},
+							"children": []
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "strip",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight",
+				"background",
+				"color"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Opening",
+			"styleControls": [],
+			"variables": {
+				"pictureShare": {
+					"css": "--marks-picture-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the picture takes beside the heading and the marks, from tablet up; they take the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Heading and marks",
+			"styleControls": [
+				"paddingBlock",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingInline"
+			]
+		},
+		"stair": {
+			"nodeId": "stair",
+			"label": "Stair",
+			"styleControls": [
+				"columnGap"
+			]
+		},
+		"mark": {
+			"nodeId": "mark",
+			"label": "Mark",
+			"list": "marks",
+			"styleControls": [
+				"borderRadius",
+				"objectFit",
+				"objectPosition"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture frame",
+			"styleControls": [
+				"minHeight"
+			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"objectFit",
+				"objectPosition"
+			]
+		},
+		"strip": {
+			"nodeId": "strip",
+			"label": "Strip",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Line",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Marks and picture",
+			"part": "container",
+			"variable": "pictureShare",
+			"between": [
+				"words",
+				"figure"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A branding studio and four of its clients’ marks",
+			"props": {
+				"heading": "Brands that look like who they are.",
+				"marks": [
+					{
+						"id": "orchard",
+						"label": "Orchard Row",
+						"image": {
+							"assetId": "@media:fs-orchard-mark",
+							"alt": "Three houses in a row, cream on green"
+						},
+						"link": {
+							"type": "url",
+							"target": "https://example.com/work"
+						}
+					},
+					{
+						"id": "marrow",
+						"label": "Marrow Health Co-op",
+						"image": {
+							"assetId": "@media:fs-marrow-mark",
+							"alt": "Three overlapping circles on navy"
+						},
+						"link": {
+							"type": "url",
+							"target": "https://example.com/work"
+						}
+					},
+					{
+						"id": "lowtide",
+						"label": "Lowtide Cycles",
+						"image": {
+							"assetId": "@media:fs-lowtide-mark",
+							"alt": "Half a spoked wheel over two waves, orange on navy"
+						},
+						"link": {
+							"type": "url",
+							"target": "https://example.com/work"
+						}
+					},
+					{
+						"id": "kettle",
+						"label": "Kettle & Fold",
+						"image": {
+							"assetId": "@media:fs-kettle-mark",
+							"alt": "An upright and two leaves forming a K, brown on kraft"
+						},
+						"link": {
+							"type": "url",
+							"target": "https://example.com/work"
+						}
+					}
+				],
+				"image": {
+					"assetId": "@media:fs-kettle-detail",
+					"alt": "A folded kraft bag printed with a brown K"
+				},
+				"note": "Brand strategy and identity",
+				"actionLabel": "See the work",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/work"
+				}
+			}
+		}
+	]
+}

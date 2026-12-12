@@ -1,0 +1,638 @@
+{
+	"four": {
+		"props": {
+			"heading": "Brands that look like who they are.",
+			"marks": [
+				{
+					"id": "orchard",
+					"label": "Orchard Row",
+					"image": {
+						"assetId": "@media:fs-orchard-mark",
+						"alt": "Three houses in a row, cream on green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "marrow",
+					"label": "Marrow Health Co-op",
+					"image": {
+						"assetId": "@media:fs-marrow-mark",
+						"alt": "Three overlapping circles on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "lowtide",
+					"label": "Lowtide Cycles",
+					"image": {
+						"assetId": "@media:fs-lowtide-mark",
+						"alt": "Half a spoked wheel over two waves, orange on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "kettle",
+					"label": "Kettle & Fold",
+					"image": {
+						"assetId": "@media:fs-kettle-mark",
+						"alt": "An upright and two leaves forming a K, brown on kraft"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:fs-kettle-detail",
+				"alt": "A folded kraft bag printed with a brown K"
+			},
+			"note": "Brand strategy and identity",
+			"actionLabel": "See the work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"two": {
+		"props": {
+			"heading": "Brands that look like who they are.",
+			"marks": [
+				{
+					"id": "orchard",
+					"label": "Orchard Row",
+					"image": {
+						"assetId": "@media:fs-orchard-mark",
+						"alt": "Three houses in a row, cream on green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "marrow",
+					"label": "Marrow Health Co-op",
+					"image": {
+						"assetId": "@media:fs-marrow-mark",
+						"alt": "Three overlapping circles on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:fs-kettle-detail",
+				"alt": "A folded kraft bag printed with a brown K"
+			},
+			"note": "Brand strategy and identity",
+			"actionLabel": "See the work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"five-dark": {
+		"props": {
+			"heading": "Brands that look like who they are.",
+			"marks": [
+				{
+					"id": "x",
+					"label": "Lowtide Cycles",
+					"image": {
+						"assetId": "@media:fs-lowtide-mark",
+						"alt": "Half a spoked wheel over two waves, orange on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "orchard",
+					"label": "Orchard Row",
+					"image": {
+						"assetId": "@media:fs-orchard-mark",
+						"alt": "Three houses in a row, cream on green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "marrow",
+					"label": "Marrow Health Co-op",
+					"image": {
+						"assetId": "@media:fs-marrow-mark",
+						"alt": "Three overlapping circles on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "lowtide",
+					"label": "Lowtide Cycles",
+					"image": {
+						"assetId": "@media:fs-lowtide-mark",
+						"alt": "Half a spoked wheel over two waves, orange on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "kettle",
+					"label": "Kettle & Fold",
+					"image": {
+						"assetId": "@media:fs-kettle-mark",
+						"alt": "An upright and two leaves forming a K, brown on kraft"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:fs-kettle-detail",
+				"alt": "A folded kraft bag printed with a brown K"
+			},
+			"note": "Brand strategy and identity",
+			"actionLabel": "See the work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-picture": {
+		"props": {
+			"heading": "Brands that look like who they are.",
+			"marks": [
+				{
+					"id": "orchard",
+					"label": "Orchard Row",
+					"image": {
+						"assetId": "@media:fs-orchard-mark",
+						"alt": "Three houses in a row, cream on green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "marrow",
+					"label": "Marrow Health Co-op",
+					"image": {
+						"assetId": "@media:fs-marrow-mark",
+						"alt": "Three overlapping circles on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "lowtide",
+					"label": "Lowtide Cycles",
+					"image": {
+						"assetId": "@media:fs-lowtide-mark",
+						"alt": "Half a spoked wheel over two waves, orange on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "kettle",
+					"label": "Kettle & Fold",
+					"image": {
+						"assetId": "@media:fs-kettle-mark",
+						"alt": "An upright and two leaves forming a K, brown on kraft"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"note": "Brand strategy and identity",
+			"actionLabel": "See the work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"no-marks": {
+		"props": {
+			"heading": "Brands that look like who they are.",
+			"marks": [],
+			"image": {
+				"assetId": "@media:fs-kettle-detail",
+				"alt": "A folded kraft bag printed with a brown K"
+			},
+			"note": "Brand strategy and identity",
+			"actionLabel": "See the work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "Identities for neighbourhood organisations that have outgrown their first logotype",
+			"marks": [
+				{
+					"id": "orchard",
+					"label": "Orchard Row",
+					"image": {
+						"assetId": "@media:fs-orchard-mark",
+						"alt": "Three houses in a row, cream on green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "marrow",
+					"label": "Marrow Health Co-op",
+					"image": {
+						"assetId": "@media:fs-marrow-mark",
+						"alt": "Three overlapping circles on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "lowtide",
+					"label": "Lowtide Cycles",
+					"image": {
+						"assetId": "@media:fs-lowtide-mark",
+						"alt": "Half a spoked wheel over two waves, orange on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "kettle",
+					"label": "Kettle & Fold",
+					"image": {
+						"assetId": "@media:fs-kettle-mark",
+						"alt": "An upright and two leaves forming a K, brown on kraft"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:fs-kettle-detail",
+				"alt": "A folded kraft bag printed with a brown K"
+			},
+			"note": "Brand strategy, naming, identity systems and signs for public organisations",
+			"actionLabel": "Read about every project we have finished",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "علامات تشبه أصحابها",
+			"marks": [
+				{
+					"id": "orchard",
+					"label": "Orchard Row",
+					"image": {
+						"assetId": "@media:fs-orchard-mark",
+						"alt": "Three houses in a row, cream on green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "marrow",
+					"label": "Marrow Health Co-op",
+					"image": {
+						"assetId": "@media:fs-marrow-mark",
+						"alt": "Three overlapping circles on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "lowtide",
+					"label": "Lowtide Cycles",
+					"image": {
+						"assetId": "@media:fs-lowtide-mark",
+						"alt": "Half a spoked wheel over two waves, orange on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "kettle",
+					"label": "Kettle & Fold",
+					"image": {
+						"assetId": "@media:fs-kettle-mark",
+						"alt": "An upright and two leaves forming a K, brown on kraft"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:fs-kettle-detail",
+				"alt": "A folded kraft bag printed with a brown K"
+			},
+			"note": "استراتيجية وهوية",
+			"actionLabel": "شاهد الأعمال",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		},
+		"lang": "ar"
+	},
+	"split-least": {
+		"props": {
+			"heading": "Brands that look like who they are.",
+			"marks": [
+				{
+					"id": "orchard",
+					"label": "Orchard Row",
+					"image": {
+						"assetId": "@media:fs-orchard-mark",
+						"alt": "Three houses in a row, cream on green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "marrow",
+					"label": "Marrow Health Co-op",
+					"image": {
+						"assetId": "@media:fs-marrow-mark",
+						"alt": "Three overlapping circles on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "lowtide",
+					"label": "Lowtide Cycles",
+					"image": {
+						"assetId": "@media:fs-lowtide-mark",
+						"alt": "Half a spoked wheel over two waves, orange on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "kettle",
+					"label": "Kettle & Fold",
+					"image": {
+						"assetId": "@media:fs-kettle-mark",
+						"alt": "An upright and two leaves forming a K, brown on kraft"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:fs-kettle-detail",
+				"alt": "A folded kraft bag printed with a brown K"
+			},
+			"note": "Brand strategy and identity",
+			"actionLabel": "See the work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 5
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"heading": "Brands that look like who they are.",
+			"marks": [
+				{
+					"id": "orchard",
+					"label": "Orchard Row",
+					"image": {
+						"assetId": "@media:fs-orchard-mark",
+						"alt": "Three houses in a row, cream on green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "marrow",
+					"label": "Marrow Health Co-op",
+					"image": {
+						"assetId": "@media:fs-marrow-mark",
+						"alt": "Three overlapping circles on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "lowtide",
+					"label": "Lowtide Cycles",
+					"image": {
+						"assetId": "@media:fs-lowtide-mark",
+						"alt": "Half a spoked wheel over two waves, orange on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "kettle",
+					"label": "Kettle & Fold",
+					"image": {
+						"assetId": "@media:fs-kettle-mark",
+						"alt": "An upright and two leaves forming a K, brown on kraft"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:fs-kettle-detail",
+				"alt": "A folded kraft bag printed with a brown K"
+			},
+			"note": "Brand strategy and identity",
+			"actionLabel": "See the work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"every-spacing": {
+		"props": {
+			"heading": "Brands that look like who they are.",
+			"marks": [
+				{
+					"id": "orchard",
+					"label": "Orchard Row",
+					"image": {
+						"assetId": "@media:fs-orchard-mark",
+						"alt": "Three houses in a row, cream on green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "marrow",
+					"label": "Marrow Health Co-op",
+					"image": {
+						"assetId": "@media:fs-marrow-mark",
+						"alt": "Three overlapping circles on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "lowtide",
+					"label": "Lowtide Cycles",
+					"image": {
+						"assetId": "@media:fs-lowtide-mark",
+						"alt": "Half a spoked wheel over two waves, orange on navy"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "kettle",
+					"label": "Kettle & Fold",
+					"image": {
+						"assetId": "@media:fs-kettle-mark",
+						"alt": "An upright and two leaves forming a K, brown on kraft"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:fs-kettle-detail",
+				"alt": "A folded kraft bag printed with a brown K"
+			},
+			"note": "Brand strategy and identity",
+			"actionLabel": "See the work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		},
+		"overrides": {
+			"words": {
+				"base": {
+					"paddingBlock": "3rem",
+					"rowGap": "2rem"
+				}
+			},
+			"heading": {
+				"base": {
+					"paddingInline": "2rem"
+				}
+			},
+			"stair": {
+				"base": {
+					"columnGap": "8px"
+				}
+			},
+			"figure": {
+				"base": {
+					"minHeight": "50rem"
+				}
+			},
+			"strip": {
+				"base": {
+					"paddingBlock": "2rem",
+					"paddingInline": "2rem"
+				}
+			}
+		}
+	}
+}

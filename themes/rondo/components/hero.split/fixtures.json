@@ -363,5 +363,198 @@
         }
       }
     }
-  }
+  },
+	"advert": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Marketing your finance team can follow",
+			"lead": "We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/about"
+			},
+			"image": {
+				"assetId": "@media:fs-kettle-cover",
+				"alt": "Bakery packaging, stationery and a business card laid out together"
+			}
+		},
+		"variants": {
+			"layout": "advert",
+			"tone": "brand"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"advert-default": {
+		"props": {
+			"eyebrow": "Brand and web studio",
+			"heading": "Marketing your finance team can follow",
+			"lead": "We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "About the studio",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/about"
+			},
+			"image": {
+				"assetId": "@media:fs-kettle-cover",
+				"alt": "Bakery packaging, stationery and a business card laid out together"
+			}
+		},
+		"variants": {
+			"layout": "advert",
+			"tone": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"advert-long-words": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Telecommunications and neighbourhood publishing",
+			"lead": "We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/about"
+			},
+			"image": {
+				"assetId": "@media:fs-kettle-cover",
+				"alt": "Bakery packaging, stationery and a business card laid out together"
+			}
+		},
+		"variants": {
+			"layout": "advert",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"advert-widest-copy": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Identity, packaging and a website that all look related",
+			"lead": "We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/about"
+			},
+			"image": {
+				"assetId": "@media:fs-kettle-cover",
+				"alt": "Bakery packaging, stationery and a business card laid out together"
+			}
+		},
+		"variants": {
+			"layout": "advert",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"advert-rtl": {
+		"props": {
+			"eyebrow": "استوديو علامات ومواقع",
+			"heading": "هوية وتغليف وموقع يبدون كأنهم من عائلة واحدة",
+			"lead": "نصمّم العلامة الصغيرة كاملةً، من أول رسم للشعار إلى آخر صفحة في الموقع، ونسلّمها جاهزة للاستخدام.",
+			"primaryLabel": "ابدأ مشروعاً",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "عن الاستوديو",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/about"
+			},
+			"image": {
+				"assetId": "@media:fs-kettle-cover",
+				"alt": "Bakery packaging, stationery and a business card laid out together"
+			}
+		},
+		"variants": {
+			"layout": "advert",
+			"tone": "brand"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		},
+		"lang": "ar"
+	},
+	"advert-no-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Marketing your finance team can follow",
+			"lead": "We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/about"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "advert",
+			"tone": "brand"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	}
 }

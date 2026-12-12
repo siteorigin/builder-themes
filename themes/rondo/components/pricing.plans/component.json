@@ -69,6 +69,15 @@
 			"label": "Plans",
 			"itemLabel": "Plan",
 			"fields": {
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Optional. With a picture on any plan, the plans open on their pictures instead of a rule and a number."
+				},
 				"name": {
 					"type": "string",
 					"label": "Name",
@@ -276,6 +285,7 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"plans.image",
 		"plans.name",
 		"plans.pricePrefix",
 		"plans.price",
@@ -347,6 +357,15 @@
 											"id": "plan",
 											"tag": "li",
 											"children": [
+												{
+													"kind": "element",
+													"id": "planImage",
+													"tag": "div",
+													"when": {
+														"$item": "image"
+													},
+													"children": []
+												},
 												{
 													"kind": "text",
 													"id": "md-name",
@@ -517,6 +536,17 @@
 				"transitionEasing"
 			],
 			"list": "plans"
+		},
+		"planImage": {
+			"nodeId": "planImage",
+			"label": "Picture",
+			"list": "plans",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"objectFit",
+				"objectPosition"
+			]
 		},
 		"price": {
 			"nodeId": "price",

@@ -7,6 +7,7 @@
 	 * shadows. From desktop the columns share their rows, so prices, lists and buttons line up across them.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
@@ -20,6 +21,7 @@
 		variant_opening = 'stepped',
 		so_text,
 		so_oi,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -27,6 +29,8 @@
 		class: className = ''
 	} = $props();
 
+	/** One plan's picture opens them all on theirs. The editor then keeps an empty picture's place, to be filled. */
+	const pictured = $derived(plans.some((plan) => has(plan.image)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/**
 	 * Each plan's name sits one level below the section's heading (Heading 6 at most); with no heading shown, they
@@ -52,10 +56,13 @@
 			</div>
 		{/if}
 		{#if has(plans)}
-			<ul class={['pricing__grid', so_o?.grid]}>
+			<ul class={['pricing__grid', pictured && 'pricing__grid--pictured', so_o?.grid]}>
 				{#each plans as plan (plan.id)}
 					{@const featured = has(plan.badge)}
-					<li class={['pricing__plan', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+					<li class={['pricing__plan', featured && 'pricing__plan--featured', pictured && has(plan.image) && 'pricing__plan--pictured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+						{#if pictured && (so_editing === true || has(plan.image))}
+							<SoImage image={plan.image} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" class={['pricing__image', so_o?.planImage, so_oi?.[plan.id]?.planImage]} />
+						{/if}
 						<div class="pricing__plan-head">
 							<div class="pricing__title-row">
 								<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
@@ -361,6 +368,37 @@
 		}
 	}
 
+	/* Opened on pictures: no rule and no number over them, and the rows after the picture still line up. */
+	.pricing__plan:where(.pricing__grid--pictured > *) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	.pricing__plan:where(.pricing__grid--pictured > .pricing__plan--featured) {
+		padding-block-start: var(--so-space-xl);
+	}
+	.pricing__title-row:where(.pricing__grid--pictured *)::before {
+		content: none;
+	}
+	:where(.pricing__plan) :global(.pricing__image) {
+		display: block;
+		inline-size: 100%;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+	}
+
+	/* On a tablet, two to a row, an odd last plan takes the whole row and stands beside its picture. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.pricing__plan:where(.pricing__plan--pictured:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: repeat(3, auto) 1fr;
+		}
+		:where(.pricing__plan--pictured:last-child:nth-child(odd)) :global(.pricing__image) {
+			grid-row: 1 / span 4;
+			align-self: start;
+		}
+	}
+
 	/* From desktop each plan is four rows of the grid (head, price, features, button), shared across the row. */
 	@media (min-width: 1024px) {
 		.pricing__grid {
@@ -387,6 +425,21 @@
 		}
 		.pricing__actions {
 			grid-row: 4;
+		}
+		.pricing__plan:where(.pricing__grid--pictured > *) {
+			grid-row: span 5;
+		}
+		.pricing__plan-head:where(.pricing__grid--pictured *) {
+			grid-row: 2;
+		}
+		.pricing__price-row:where(.pricing__grid--pictured *) {
+			grid-row: 3;
+		}
+		:where(.pricing__grid--pictured .pricing__plan) :global(.pricing__features) {
+			grid-row: 4;
+		}
+		.pricing__actions:where(.pricing__grid--pictured *) {
+			grid-row: 5;
 		}
 	}
 	/* The opening (BRIEF.md, stepping). From a tablet the eyebrow, heading and standfirst sit on the site's columns and

@@ -44,17 +44,16 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is a small digital marketing agency: search and content, paid media, email and lifecycle, and the reporting that ties them together.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: search, paid media, email and measurement, planned together and on one page a month.' }, (b) => [
-        // 1. The proposition on the flood, the ask on a cobalt block, and a campaign of the agency's own running off the page.
+        // 1. The same pear on a phone, a shelter and a bus, shown whole, and the agency's own advertisement beside them.
         b.place('hero.split', {
-          eyebrow: 'Digital marketing agency',
+          eyebrow: '',
           heading: 'Marketing your finance team can follow',
-          lead: '{siteName} plans and runs search, paid media and email, and sends one page a month that says what each of them earned.',
+          lead: 'Search, paid media and email. One page a month that says what each of them earned.',
           primaryLabel: 'Request a discovery call',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'See the services',
-          secondaryLink: collectionLink('services'),
+          secondaryLabel: '',
           image: sampleImage('gm-placements')
-        }, { variant: { tone: 'brand' }, overrides: { heading: { base: { textStyle: tok('text.h1') } }, container: { base: { 'var:copyShare': 4 } }, media: { base: { objectPosition: '50% 45%' } } } }),
+        }, { variant: { tone: 'brand', layout: 'advert' }, overrides: { container: { base: { 'var:copyShare': 4 } }, media: { base: { objectPosition: '50% 45%' } } } }),
         // 2. The four channels, stepping down the page in colour.
         b.place('features.grid', {
           eyebrow: 'Services',

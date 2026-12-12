@@ -210,21 +210,27 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: an independent designer working with independent publishers, food and drink brands and community projects.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'About',
+        // Alex and a print, whole, with the sentence the rest of the page follows from beside them.
+        b.place('hero.split', {
+          eyebrow: '',
           heading: 'I grew up above a newsagent.',
           lead: 'I’m Alex. Those first years probably explain why I like things that are printed, folded and handed across a counter.',
+          primaryLabel: '',
+          secondaryLabel: '',
           image: sampleImage('ar-portrait')
-        }, { variant: { tone: 'default', layout: 'side' }, overrides: { media: { base: { objectPosition: '14% 50%' } } } }),
-        b.place('content.text', {
-          eyebrow: 'Biography',
+        }, { variant: { tone: 'default', layout: 'advert' }, overrides: { container: { base: { 'var:copyShare': 4 } }, figure: { phone: { minHeight: '24rem' } }, media: { base: { objectPosition: '30% 50%' } } } }),
+        b.place('content.media', {
+          eyebrow: '',
           heading: 'Guidebooks, tide tables, then everything else',
           body: [
             'I trained in-house at a regional publisher, where I learned guidebooks, tide tables and proofreading, then in a branding studio, which taught me how to run a project from first call to final files, and how much of the job is listening.',
             'I design everything myself instead of passing it down a chain. When a project needs an illustrator, a developer or a printer, I bring in people I have worked with before and tell you who they are.',
             'Away from the screen I walk, read slowly and collect printers’ offcuts, which end up pinned above my desk. I am happy to work in English or Portuguese.'
-          ]
-        }, { overrides: SECONDARY_HEAD }),
+          ],
+          points: [],
+          image: sampleImage('ar-saltmarsh-spread'),
+          actionLabel: ''
+        }, { variant: { layout: 'media-end' } }),
         b.place('content.steps', {
           eyebrow: 'Working together',
           heading: 'Sketch, argue, make, post',

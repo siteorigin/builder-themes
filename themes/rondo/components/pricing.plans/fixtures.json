@@ -617,5 +617,160 @@
         }
       ]
     }
-  }
+  },
+	"pictures": {
+		"props": {
+			"eyebrow": "Packages",
+			"heading": "Three ways to start, one fee for each",
+			"lead": "Sample prices. Every fee is agreed in writing before work begins, and nothing is added without your say-so.",
+			"plans": [
+				{
+					"name": "Identity sprint",
+					"price": "$4,000",
+					"period": "fixed fee",
+					"description": "A name, a mark and a palette, drawn and tested on real signage before you commit.",
+					"badge": "",
+					"features": [
+						"Half-day brand workshop",
+						"Three logo routes",
+						"Colour and type palette",
+						"One-page usage notes"
+					],
+					"actionLabel": "Book a call",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/a"
+					},
+					"pricePrefix": "From",
+					"image": {
+						"assetId": "@media:gd-townhall-detail",
+						"alt": ""
+					}
+				},
+				{
+					"name": "Brand system",
+					"price": "$9,500",
+					"period": "fixed fee",
+					"description": "The whole identity, written down so a printer or a new hire can use it.",
+					"badge": "Recommended",
+					"features": [
+						"Everything in Identity sprint",
+						"Guidelines for print and screen",
+						"Templates for documents and social",
+						"Two review rounds"
+					],
+					"actionLabel": "Start a project",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/b"
+					},
+					"image": {
+						"assetId": "@media:gd-townhall",
+						"alt": ""
+					}
+				},
+				{
+					"name": "Brand and site",
+					"price": "By quote",
+					"period": "fixed after a call",
+					"description": "The identity, then a website built on it, through to launch.",
+					"badge": "",
+					"features": [
+						"Everything in Brand system",
+						"Design for up to ten pages",
+						"Built in SiteOrigin Builder",
+						"Handover and a walkthrough"
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/c"
+					},
+					"image": {
+						"assetId": "@media:gd-townhall-portrait",
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"pictures-one-missing": {
+		"props": {
+			"eyebrow": "Packages",
+			"heading": "Three ways to start, one fee for each",
+			"lead": "Sample prices. Every fee is agreed in writing before work begins, and nothing is added without your say-so.",
+			"plans": [
+				{
+					"name": "Identity sprint",
+					"price": "$4,000",
+					"period": "fixed fee",
+					"description": "A name, a mark and a palette, drawn and tested on real signage before you commit.",
+					"badge": "",
+					"features": [
+						"Half-day brand workshop",
+						"Three logo routes",
+						"Colour and type palette",
+						"One-page usage notes"
+					],
+					"actionLabel": "Book a call",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/a"
+					},
+					"pricePrefix": "From",
+					"image": {
+						"assetId": "@media:gd-townhall-detail",
+						"alt": ""
+					}
+				},
+				{
+					"name": "Brand system",
+					"price": "$9,500",
+					"period": "fixed fee",
+					"description": "The whole identity, written down so a printer or a new hire can use it.",
+					"badge": "Recommended",
+					"features": [
+						"Everything in Identity sprint",
+						"Guidelines for print and screen",
+						"Templates for documents and social",
+						"Two review rounds"
+					],
+					"actionLabel": "Start a project",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/b"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"name": "Brand and site",
+					"price": "By quote",
+					"period": "fixed after a call",
+					"description": "The identity, then a website built on it, through to launch.",
+					"badge": "",
+					"features": [
+						"Everything in Brand system",
+						"Design for up to ten pages",
+						"Built in SiteOrigin Builder",
+						"Handover and a walkthrough"
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/c"
+					},
+					"image": {
+						"assetId": "@media:gd-townhall-portrait",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
 }

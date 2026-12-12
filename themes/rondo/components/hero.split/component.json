@@ -454,6 +454,9 @@
 				},
 				"column": {
 					"label": "Image down the side"
+				},
+				"advert": {
+					"label": "Image first, words on one panel"
 				}
 			}
 		}

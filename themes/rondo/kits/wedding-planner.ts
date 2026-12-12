@@ -77,6 +77,7 @@ const FAQ = [
 /** The three packages, as sample prices: each says who it is for and what moves its price. */
 const PLANS = [
   {
+    image: sampleImage('gd-townhall-detail'),
     name: 'Day Coordination',
     pricePrefix: 'From',
     price: '£1,400',
@@ -99,6 +100,7 @@ const PLANS = [
     actionLink: pageLink('enquire')
   },
   {
+    image: sampleImage('gd-townhall'),
     name: 'Partial Planning',
     pricePrefix: 'From',
     price: '£3,800',
@@ -122,6 +124,7 @@ const PLANS = [
     actionLink: pageLink('enquire')
   },
   {
+    image: sampleImage('gd-townhall-portrait'),
     name: 'Full Planning',
     pricePrefix: 'From',
     price: '£7,500',
@@ -282,13 +285,12 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
       kitPage({ key: 'services', title: 'Packages', route: '/services/', description: 'The packages {siteName} offers, what each includes, what moves the price and how pricing works.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Packages',
-          heading: 'Three packages, priced after we talk',
-          lead: 'The prices are samples, shown as “from” amounts. Yours is worked out for your guests, your venue and your date.',
-          image: sampleImage('gd-courtyard')
-        }, { variant: { tone: 'brand', layout: 'above' } }),
+          heading: 'How much shall we take on?',
+          lead: 'Three packages, shown on one wedding and priced after we talk. The amounts are samples; yours is worked out for your guests, your venue and your date.'
+        }, { variant: { tone: 'brand', layout: 'split' } }),
         b.place('pricing.plans', {
-          eyebrow: 'What is included',
-          heading: 'Choose how much of the day we hold',
+          eyebrow: '',
+          heading: '',
           lead: '',
           plans: PLANS
         }, { anchor: 'packages' }),
