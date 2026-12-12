@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "The opening for a service: a coloured ground, a heading that names the service and who it is for, a portrait or a picture of the space, the practical facts of a visit (where, how long, how) and the appointment actions. The layouts set the words and the picture differently: picture last or first, full height, a panorama under centred words, a full-width headline, cut to a curve, off centre, or the words on a card over a wide picture. The facts go on a visit card that crosses the picture, or straight on the ground: a ruled line, a ruled list, heavy type or a caption.",
+	"description": "The opening for a service: a coloured ground, a heading that names the service and who it is for, a portrait or a picture of the space, the practical facts of a visit (where, how long, how) and the appointment actions. The layouts set the words and the picture differently: picture last or first, full height, a panorama under centred words, a full-width headline, cut to a curve, off centre, a picture with no edge that the ground runs into, or the words on a card over a wide picture. The facts go on a visit card that crosses the picture, or straight on the ground: a ruled line, a ruled list, heavy type or a caption.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -561,6 +561,9 @@
 				},
 				"offset": {
 					"label": "Picture off centre"
+				},
+				"scene": {
+					"label": "Picture without an edge, fading into the ground (suits a picture with a plain side)"
 				}
 			}
 		},

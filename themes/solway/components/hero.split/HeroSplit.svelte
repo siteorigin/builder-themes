@@ -8,7 +8,8 @@
 	 * Panorama: centred words, then the picture from edge to edge. Headline: the words run the full width, the picture
 	 * beneath them with a leaning edge. Words on the card: the words move into the card, over the side of a wide picture.
 	 * Curve: the picture leads, its inner edge one large arc. Off centre: the picture stands in from the page's edge, the
-	 * words low beside it. On a phone and a tablet each is one column.
+	 * words low beside it. Scene: the picture has no edge; it fades into the ground on the words' side, so the person in
+	 * it stands in the opening itself. On a phone and a tablet each is one column.
 	 *
 	 * The facts are set one of six ways. On the visit card: a sheet of paper that also holds the actions and crosses the
 	 * picture's edge. A ruled line above the actions. A ruled list, one to a row. Heavy lines of type. A quiet caption under
@@ -59,6 +60,8 @@
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
 	// The card is drawn only around facts: two buttons on their own need no card.
 	const carded = $derived(variant_facts === 'card' && shownFacts.length > 0);
+	// On the card, and over a picture with no edge, the second action is a quiet text link beside the one button.
+	const quiet = $derived(carded || variant_layout === 'scene');
 	// Card over picture puts the words on the card itself; it needs both a card and a picture to hang it from.
 	const plated = $derived(variant_layout === 'plate' && carded && pictured);
 	// A full-width headline sets its lead apart, in the column beside the picture.
@@ -106,7 +109,7 @@
 		{#if pictured}
 			<figure class={['hero__figure', so_o?.figure]}>
 				<!-- Beside the words the picture takes up to about half the screen from desktop up; below, and in the wide layouts, all of it. -->
-				<SoImage {image} eager={so_eager} sizes={['panorama', 'plate'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes={['panorama', 'plate'].includes(variant_layout) ? '100vw' : variant_layout === 'scene' ? '(min-width: 1024px) 75vw, 100vw' : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 			</figure>
 		{/if}
 		{#if shownFacts.length || acts}
@@ -131,7 +134,7 @@
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
 						{#if secondary}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={carded ? 'text' : 'secondary'} class={['hero__action', carded && 'hero__action--quiet', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={quiet ? 'text' : 'secondary'} class={['hero__action', quiet && 'hero__action--quiet', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 						{/if}
 					</div>
 				{/if}
@@ -1023,6 +1026,82 @@
 			grid-row: 3;
 			grid-column: var(--hero-line) / -1;
 			padding-block-start: var(--so-space-md);
+		}
+	}
+
+	/* Scene: a picture with no edge. It takes three quarters of the opening, from the header to the foot and off the page,
+	   and fades into the ground where the words stand, so a person photographed against a plain wall of the ground's own
+	   colour is simply in the room with the heading. On a phone it comes after the words and fades in from above. */
+	.hero:where(.hero--layout-scene:not(.hero--bare)) {
+		--hero-tail: 0px;
+		position: relative;
+		padding-block-end: var(--so-space-xl);
+	}
+	.hero__figure:where(.hero--layout-scene .hero__figure) {
+		border-radius: 0;
+		background: none;
+	}
+	.hero__lead:where(.hero--layout-scene *) {
+		text-wrap: balance;
+	}
+	.hero__actions:where(.hero--layout-scene *) {
+		column-gap: var(--so-space-lg);
+	}
+	@media (max-width: 1023.98px) {
+		.hero__container:where(.hero--layout-scene:not(.hero--bare) *) {
+			row-gap: var(--so-space-lg);
+		}
+		.hero__figure:where(.hero--layout-scene .hero__figure) {
+			aspect-ratio: 4 / 3;
+			margin-block-start: calc(-1 * var(--so-space-lg));
+			mask-image: linear-gradient(to bottom, transparent, black 14%);
+		}
+		:where(.hero--layout-scene) :global(.hero__media) {
+			object-position: 50% 50%;
+		}
+	}
+	@media (min-width: 1024px) {
+		.hero:where(.hero--layout-scene:not(.hero--bare)) {
+			padding-block-end: 0;
+		}
+		.hero__container:where(.hero--layout-scene:not(.hero--bare) *) {
+			/* Where the words end, from the page's edge, and how far before it the picture starts to come through. */
+			--hero-words: calc(var(--hero-edge) + (100cqw - 2 * var(--hero-edge)) * var(--hero-span) / var(--hero-columns));
+			--hero-fade: 22cqw;
+			grid-template-rows: 1fr auto auto 1fr;
+			min-height: clamp(36rem, 50cqw, 52rem);
+		}
+		.hero__figure:where(.hero--layout-scene .hero__figure) {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-end: 0;
+			width: calc(100% - var(--hero-words) + var(--hero-fade));
+			height: 100%;
+			aspect-ratio: auto;
+			min-height: 0;
+			margin: 0;
+			mask-image: linear-gradient(to right, transparent calc(0.2 * var(--hero-fade)), black calc(1.35 * var(--hero-fade)));
+		}
+		.hero__figure:where(.hero--layout-scene .hero__figure:dir(rtl)) {
+			mask-image: linear-gradient(to left, transparent calc(0.2 * var(--hero-fade)), black calc(1.35 * var(--hero-fade)));
+		}
+		:where(.hero--layout-scene) :global(.hero__media) {
+			object-position: 60% 50%;
+		}
+		.hero__content:where(.hero--layout-scene:not(.hero--bare) .hero__content) {
+			position: relative;
+			z-index: 1;
+			grid-row: 2;
+			padding-block: var(--so-space-xl) var(--so-space-lg);
+		}
+		.hero__heading:where(.hero--layout-scene:not(.hero--bare) .hero__heading) {
+			font-size: min(var(--so-text-display-size), 4.4cqw);
+		}
+		.hero__card:where(.hero--layout-scene:not(.hero--bare) .hero__card) {
+			position: relative;
+			z-index: 1;
+			grid-row: 3;
+			padding-block-end: var(--so-space-xl);
 		}
 	}
 

@@ -219,9 +219,9 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
                 { icon: 'clock', label: '50 to 60 minute classes' },
                 { icon: 'users-round', label: 'Mats provided' }
               ],
-              image: sampleImage('studio-figure')
+              image: sampleImage('studio-reach')
             },
-            { variant: { frame: 'space', layout: 'offset', facts: 'caption' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }
+            { variant: { tone: 'inverse', frame: 'space', layout: 'scene', facts: 'plain' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }
           );
           const newHere = b.place(
             'content.media',
@@ -348,30 +348,20 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
       ),
 
       kitPage({ key: 'timetable', title: 'Timetable', route: '/timetable/', description: 'The weekly yoga and Pilates timetable at {siteName}, with each class’s level and format.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: '',
-          heading: 'The weekly timetable',
-          lead: 'Find a day and a time that suits you, then check the level written beside it.',
-          facts: [
-            { icon: 'clock', label: '50 to 60 minute classes' },
-            { icon: 'layers', label: 'Three levels, from complete beginner' }
-          ],
-          actionLabel: 'About the classes',
-          actionLink: collectionLink(CLASSES)
-        }, { variant: { layout: 'centered', facts: 'plain' } }),
         connect(
           b,
           b.place('content.schedule', {
             eyebrow: '',
-            heading: 'Every class, every week',
-            lead: 'Monday to Saturday, in the main studio and the reformer room. Beginner classes are tinted.',
+            heading: 'The weekly timetable',
+            headingLevel: 'h1',
+            lead: 'Find a day and a time that suits you. Classes last 50 to 60 minutes, and those for complete beginners are tinted.',
             items: sessionRows(),
             markedLevel: 'Beginner',
             note: 'This timetable is for information and does not show whether a class has space. To book a place, enquire through the studio and we will confirm it with you.',
             actionLabel: 'Enquire about classes',
             actionStyle: 'primary',
             actionLink: pageLink('book')
-          }),
+          }, { variant: { layout: 'board' } }),
           'items',
           { query: { collectionId: SESSIONS, sort: sessionSort }, fields: sessionFields }
         ),

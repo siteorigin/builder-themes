@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Timetable",
-	"description": "A weekly timetable of sessions grouped by day, each with a time, title, details, place, level and format as plain words, and an optional link. A week layout sets each day as a column from desktop and a day-by-day list on phones; a list layout hangs the days in a rail. It shows only what the owner writes, never live capacity.",
+	"description": "A weekly timetable of sessions grouped by day, each with a time, title, details, place, level and format as plain words, and an optional link. A week layout sets each day as a column from desktop and a day-by-day list on phones; a list layout hangs the days in a rail; a board sets each session as a full-width line led by its starting time in large type. It shows only what the owner writes, never live capacity.",
 	"category": "content",
 	"tags": [
 		"timetable",
@@ -547,6 +547,9 @@
 				},
 				"list": {
 					"label": "List: days in a rail beside their sessions"
+				},
+				"board": {
+					"label": "Board: a wide line for each session, its time in large type"
 				}
 			}
 		}

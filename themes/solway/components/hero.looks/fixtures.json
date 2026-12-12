@@ -1,0 +1,191 @@
+{
+	"four-looks": {
+		"props": {
+			"eyebrow": "Hair salon in Little Harbour",
+			"heading": "Hair cut and coloured by people who listen first",
+			"looks": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop"
+					},
+					"title": "Crop",
+					"detail": "£34",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob"
+					},
+					"title": "Bob",
+					"detail": "£56",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:salon-work-6",
+						"alt": "Waves with a soft balayage"
+					},
+					"title": "Balayage",
+					"detail": "from £130",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "look-4",
+					"image": {
+						"assetId": "@media:salon-work-5",
+						"alt": "A long French braid"
+					},
+					"title": "Braid",
+					"detail": "£48",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See prices",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/prices"
+			}
+		}
+	},
+	"two-looks": {
+		"props": {
+			"looks": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop"
+					},
+					"title": "Crop",
+					"detail": "£34",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob"
+					},
+					"title": "Bob",
+					"detail": "£56",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See prices",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/prices"
+			}
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"three-dark-long": {
+		"props": {
+			"heading": "An unusually long opening heading that has to find room beneath the shortest pictures",
+			"looks": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop"
+					},
+					"title": "Crop",
+					"detail": "£34",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob"
+					},
+					"title": "Bob",
+					"detail": "£56",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:salon-work-6",
+						"alt": "Waves with a soft balayage"
+					},
+					"title": "Balayage",
+					"detail": "from £130",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See prices",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/prices"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-pictures": {
+		"props": {
+			"looks": [],
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See prices",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/prices"
+			}
+		}
+	}
+}

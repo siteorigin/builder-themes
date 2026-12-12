@@ -406,9 +406,9 @@ export const DENTAL_KIT: SiteKit = siteKit(
               { icon: 'clock', label: '40-minute first visit, 20 for children' },
               { icon: 'accessibility', label: 'Step-free entrance' }
             ]),
-            image: sampleImage('dental-welcome')
+            image: sampleImage('dental-mirror')
           },
-          { variant: { layout: 'upright', facts: 'rows' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }
+          { variant: { tone: 'default', layout: 'scene', facts: 'plain' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }
         ),
         // 2. The people who will see you, straight after the opening.
         b.place('team.grid', {
@@ -781,7 +781,6 @@ export const DENTAL_KIT: SiteKit = siteKit(
   {
     header: (b) => [
       b.place('shell.header', {
-        arrangement: 'below',
         siteName: '{siteName}',
         links: rows('nav', [
           { label: 'Treatments', link: collectionLink('treatments'), sub: false },

@@ -711,5 +711,174 @@
 				}
 			}
 		}
+	},
+	"figures-opening": {
+		"props": {
+			"heading": "Services and prices",
+			"lead": "Prices start at the amount shown and depend on hair length and thickness.",
+			"items": [
+				{
+					"id": "s1",
+					"category": "Cutting",
+					"name": "Cut and finish",
+					"description": "Wash, cut and blow-dry.",
+					"duration": "60 min",
+					"qualifier": "from",
+					"price": "$62",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "s2",
+					"category": "Cutting",
+					"name": "Children’s cut (under 12)",
+					"description": "",
+					"duration": "30 min",
+					"qualifier": "",
+					"price": "$28",
+					"unit": "",
+					"tags": "Under 12",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"category": "Cutting",
+					"name": "Fringe trim",
+					"description": "",
+					"duration": "15 min",
+					"qualifier": "",
+					"price": "$15",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"category": "Colour",
+					"name": "Root colour",
+					"description": "Cover or refresh your roots.",
+					"duration": "90 min",
+					"qualifier": "from",
+					"price": "$78",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "s5",
+					"category": "Colour",
+					"name": "Full head of highlights, including toner and a blow-dry finish",
+					"description": "Priced by the amount of hair and the time it takes; we confirm the cost at your consultation before we begin.",
+					"duration": "2 hr 30 min",
+					"qualifier": "from",
+					"price": "$185",
+					"unit": "",
+					"tags": "By consultation, Patch test needed",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "s6",
+					"category": "Treatments",
+					"name": "Conditioning treatment",
+					"description": "Added to any cut or colour.",
+					"duration": "20 min",
+					"qualifier": "add",
+					"price": "$18",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "A patch test is needed 48 hours before a first colour appointment.",
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "figures",
+			"tone": "opening"
+		}
+	},
+	"figures-long": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"items": [
+				{
+					"id": "l1",
+					"category": "A category with a much longer name than the others",
+					"name": "Extended initial assessment and treatment plan including a written summary of our findings",
+					"description": "A longer sentence about the first service that runs past a single line on a phone so the row has to hold its terms together as it wraps.",
+					"duration": "1 hr 15 min",
+					"qualifier": "from",
+					"price": "$1,250.00",
+					"unit": "per course",
+					"tags": "In person, Online, Concessions",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "l2",
+					"category": "A category with a much longer name than the others",
+					"name": "Follow-up",
+					"description": "",
+					"duration": "45 min",
+					"qualifier": "from, depending on hair length and thickness",
+					"price": "$70–$90",
+					"unit": "per session",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "l3",
+					"category": "Second",
+					"name": "Supercalifragilisticexpialidocious-length-service-name-without-spaces",
+					"description": "",
+					"duration": "30 min",
+					"qualifier": "",
+					"price": "$55",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "figures",
+			"tone": "inverse"
+		}
 	}
 }

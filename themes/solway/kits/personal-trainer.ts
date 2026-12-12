@@ -70,6 +70,24 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             },
             { variant: { frame: 'space', layout: 'headline', facts: 'heavy' } }
           ),
+          // What a coach sells is a plan that builds, so the plan is drawn: Strength Block, a column a week.
+          b.place(
+            'content.progress',
+            {
+              eyebrow: 'Strength Block, week by week',
+              heading: 'Twelve weeks with a clear shape',
+              lead: 'You can see where you are and what comes next, and the plan is written down before you start.',
+              stages: [
+                { id: 'stage-1', when: 'Weeks 1 to 4', title: 'Settle in', description: 'We set your working loads and practise the main lifts until they feel familiar.', weeks: 4, level: 4, easier: false },
+                { id: 'stage-2', when: 'Weeks 5 to 10', title: 'Build', description: 'Gradual, written increases, with an easier week built in when you need it.', weeks: 6, level: 10, easier: true },
+                { id: 'stage-3', when: 'Weeks 11 and 12', title: 'Review', description: 'We hold steady, look back and choose the next block.', weeks: 2, level: 10, easier: false }
+              ],
+              note: 'A taller column is a harder week. This is the shape of the plan, not a promise of results: yours is written around you.',
+              actionLabel: 'Read about Strength Block',
+              actionLink: { type: 'entry', target: 'en_progstrengthblock' }
+            },
+            { variant: { tone: 'inverse' } }
+          ),
           b.place(
             'team.grid',
             {
@@ -137,52 +155,6 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               ]
             },
             { variant: { tone: 'default' } }
-          ),
-          b.place(
-            'content.steps',
-            {
-              eyebrow: 'How training works',
-              heading: 'From your first message to your first session',
-              lead: 'Most people are a little nervous before they start. This is what happens, in order, so there are no surprises.',
-              steps: [
-                {
-                  icon: 'phone',
-                  when: 'Before you start',
-                  title: 'A short call or message',
-                  description:
-                    'Tell me what you would like to do, what you have tried and anything I should know about. We work out together whether this suits you.',
-                  note: 'About 20 minutes, with no obligation.'
-                },
-                {
-                  icon: 'footprints',
-                  when: 'Your first session',
-                  title: 'A first session to find your starting point',
-                  description:
-                    'We try some basic movements, talk through any injuries or worries and choose the first few exercises. You leave with a plan for the week.',
-                  note: 'Wear what you normally move in. Allow an hour.'
-                },
-                {
-                  icon: 'clipboard-list',
-                  when: 'From week one',
-                  title: 'A programme written for you',
-                  description:
-                    'Your plan fits your week, the equipment you have and what you enjoy, and it sits in a simple shared document you can open on your phone.',
-                  note: 'Sessions are weekly or twice weekly, as you choose.'
-                },
-                {
-                  icon: 'refresh-cw',
-                  when: 'Every four to six weeks',
-                  title: 'Regular check-ins',
-                  description:
-                    'We look back over what has been working, and change the plan if it needs it.',
-                  note: 'You can pause or change format at any time.'
-                }
-              ],
-              actionLabel: 'Request a consultation',
-              actionLink: pageLink('contact'),
-              actionStyle: 'primary'
-            },
-            { variant: { layout: 'split', tone: 'muted' }, anchor: 'how-it-works' }
           ),
           b.place(
             'features.grid',
@@ -672,24 +644,24 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             actionLabel: 'Request a consultation',
             actionLink: pageLink('contact')
           }, { variant: { layout: 'headline' } }),
-          b.place('data.table', {
-            eyebrow: 'An example, not a client',
-            heading: 'From a sit-to-stand to a loaded squat',
-            lead: 'Two studio sessions a week for someone new to strength training. Yours would start wherever you are.',
-            caption: 'Example progression for one movement',
-            table: {
-              columns: [
-                { id: 'col_0', label: 'Weeks' },
-                { id: 'col_1', label: 'What we do' }
+          b.place(
+            'content.progress',
+            {
+              eyebrow: 'An example, not a client',
+              heading: 'From a sit-to-stand to a loaded squat',
+              lead: 'Two studio sessions a week for someone new to strength training. Yours would start wherever you are.',
+              stages: [
+                { id: 'stage-1', when: 'Weeks 1 and 2', title: 'Sit to stand', description: 'From a bench, 2 sets of 8.', weeks: 2, level: 2, easier: false },
+                { id: 'stage-2', when: 'Weeks 3 to 5', title: 'Squat to the bench', description: 'Holding a light kettlebell, 3 sets of 8.', weeks: 3, level: 4, easier: false },
+                { id: 'stage-3', when: 'Weeks 6 to 9', title: 'Squat without the bench', description: 'A heavier kettlebell, 3 sets of 6.', weeks: 4, level: 8, easier: false },
+                { id: 'stage-4', when: 'Weeks 10 to 12', title: 'The same squat, slower', description: 'Slower on the way down, 3 sets of 8.', weeks: 3, level: 10, easier: false }
               ],
-              rows: [
-                row('row_1', '1 and 2', 'Sit to stand from a bench, 2 sets of 8'),
-                row('row_2', '3 to 5', 'Squat to the bench, holding a light kettlebell, 3 sets of 8'),
-                row('row_3', '6 to 9', 'Squat without the bench, a heavier kettlebell, 3 sets of 6'),
-                row('row_4', '10 to 12', 'The same squat, slower on the way down, 3 sets of 8')
-              ]
-            }
-          }, { variant: { tone: 'default' } }),
+              note: 'A taller column is a harder week.',
+              actionLabel: '',
+              actionLink: NO_LINK
+            },
+            { variant: { tone: 'inverse' } }
+          ),
           b.place('content.text', {
             eyebrow: 'From my side of the session',
             heading: 'How coaching goes in practice',
@@ -897,6 +869,49 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           submitLabel: 'Send enquiry',
           note: 'Please do not include health history or other sensitive details here. We can talk about them on the call.'
         }),
+        b.place(
+          'content.steps',
+          {
+            eyebrow: 'How training works',
+            heading: 'From your first message to your first session',
+            lead: 'Most people are a little nervous before they start. This is what happens, in order, so there are no surprises.',
+            steps: [
+              {
+                icon: 'phone',
+                when: 'Before you start',
+                title: 'A short call or message',
+                description:
+                  'Tell me what you would like to do, what you have tried and anything I should know about. We work out together whether this suits you.',
+                note: 'About 20 minutes, with no obligation.'
+              },
+              {
+                icon: 'footprints',
+                when: 'Your first session',
+                title: 'A first session to find your starting point',
+                description:
+                  'We try some basic movements, talk through any injuries or worries and choose the first few exercises. You leave with a plan for the week.',
+                note: 'Wear what you normally move in. Allow an hour.'
+              },
+              {
+                icon: 'clipboard-list',
+                when: 'From week one',
+                title: 'A programme written for you',
+                description:
+                  'Your plan fits your week, the equipment you have and what you enjoy, and it sits in a simple shared document you can open on your phone.',
+                note: 'Sessions are weekly or twice weekly, as you choose.'
+              },
+              {
+                icon: 'refresh-cw',
+                when: 'Every four to six weeks',
+                title: 'Regular check-ins',
+                description:
+                  'We look back over what has been working, and change the plan if it needs it.',
+                note: 'You can pause or change format at any time.'
+              }
+            ]
+          },
+          { variant: { layout: 'split', tone: 'muted' }, anchor: 'how-it-works' }
+        ),
       ])
     ],
     collections: [

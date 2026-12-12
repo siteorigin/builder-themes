@@ -630,24 +630,14 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         ];
       }),
       kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'Appointment fees at {siteName}, with cancellation, payment and insurance information.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Fees',
-          heading: 'Fees and practical information',
-          lead: 'What each appointment costs and how long it lasts. You are told the fee before you book.',
-          facts: [
-            { icon: 'pound-sterling', label: `${FEE_ROWS[0].name} ${FEE_ROWS[0].price}, ${FEE_ROWS[0].duration}` },
-            { icon: 'credit-card', label: 'Paid on the day, by card or cash' },
-            { icon: 'calendar', label: '24 hours’ notice to change a time' }
-          ],
-          actionLabel: 'Cancellations, insurance and receipts',
-          actionLink: { ...pageLink('fees'), anchor: 'good-to-know' }
-        }, { variant: { facts: 'plain' } }),
+        // The fees are the page's opening: each price in large figures on the kit's own gold.
         b.place('pricing.menu', {
-          heading: 'Appointment fees',
-          lead: 'The fee is the same whichever physiotherapist you see.',
+          heading: 'What an appointment costs',
+          headingLevel: 'h1',
+          lead: 'The fee is the same whichever physiotherapist you see, and you are told it before you book.',
           items: FEE_ROWS.map(fee),
-          note: 'Fees are per appointment and payable on the day by card or cash.'
-        }),
+          note: 'Paid on the day, by card or cash. Please give 24 hours’ notice to change a time.'
+        }, { variant: { tone: 'opening', layout: 'figures' } }),
         b.place('content.text', {
           eyebrow: 'Good to know',
           heading: 'Cancellations, insurance and receipts',

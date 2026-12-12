@@ -1,12 +1,15 @@
 <script>
 	/**
 	 * The timetable: an eyebrow, a heading and supporting copy, then sessions grouped under their day, each with a time,
-	 * a title, details, a place, level and format as plain words, and an optional link. Two layouts read the same markup,
+	 * a title, details, a place, level and format as plain words, and an optional link. Three layouts read the same markup,
 	 * which is always day by day, each day a heading over a list of sessions in the author's order:
 	 *   week: from desktop each day is a column of session cards (as many columns as there are days, up to seven); with
 	 *         room for two (a tablet) the days run two across in rows, and on a phone they stack as a day-by-day list.
 	 *         Never a table, so nothing scrolls sideways.
 	 *   list: each day a heading in a start rail beside its rows, a time column and the session beside it.
+	 *   board: a departures board. Each session is a line across the page, led by its starting time in the largest type,
+	 *          the class beside it, then who and where, then its level and link; the days head their lines. On a phone
+	 *          the time keeps its size and its place at the start, the rest stacked beside it.
 	 * It shows only what the owner wrote: no live capacity, and a note under the timetable says where to book.
 	 *
 	 * Each run of items that name the same day is listed under it, in the author's order; items that name none run under
@@ -327,7 +330,7 @@
 	.schedule__item--marked {
 		padding-inline: var(--so-space-sm);
 		border-radius: var(--so-radius-sm);
-		background: color-mix(in srgb, var(--so-color-opening, var(--so-color-accent)) 45%, transparent);
+		background: color-mix(in srgb, var(--schedule-time) 11%, transparent);
 	}
 	.schedule__tag--marked {
 		color: inherit;
@@ -361,6 +364,9 @@
 
 	/* A tablet and up: the list's rows take a time column, and each day's heading sits in a rail beside its rows. */
 	@media (min-width: 768px) {
+		.schedule__item:where(.schedule--layout-board *) {
+			grid-template-columns: 10.5rem minmax(0, 1fr);
+		}
 		:where(.schedule--layout-list .schedule__items) .schedule__item {
 			grid-template-columns: 9rem minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
@@ -379,6 +385,88 @@
 			grid-column: auto;
 		}
 	}
+	/* The board: each session a line across the page, its starting time the largest thing on it. The time's column is
+	   the same width on every line, so the starts read down the page as one list of figures. */
+	.schedule__intro:where(.schedule--layout-board *) {
+		gap: var(--so-space-sm);
+		max-width: 52rem;
+	}
+	.schedule__heading:where(.schedule--layout-board *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+	}
+	.schedule__day-heading:where(.schedule--layout-board *) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.schedule__items:where(.schedule--layout-board *) {
+		display: grid;
+		gap: var(--so-space-2xs);
+		border-block-start: 2px solid currentColor;
+		padding-block-start: var(--so-space-2xs);
+	}
+	.schedule__item:where(.schedule--layout-board *) {
+		grid-template-columns: 6.75rem minmax(0, 1fr);
+		align-items: start;
+		column-gap: var(--so-space-md);
+		padding: var(--so-space-md) var(--so-space-sm);
+		border-block-end: 0;
+		border-radius: var(--so-radius-sm);
+	}
+	.schedule__item:where(.schedule--layout-board .schedule__item:not(.schedule__item--marked) + .schedule__item:not(.schedule__item--marked)) {
+		border-block-start: 1px solid var(--schedule-rule);
+		border-radius: 0;
+	}
+	/* The start in the heading face and large; "–8:30 am" goes on under it at the small size. */
+	.schedule__time:where(.schedule--layout-board *) time:where(:first-child) {
+		display: block;
+		/* "10:00 am" wraps between its words, never inside the figures. */
+		overflow-wrap: normal;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: 1;
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	:where(.schedule--layout-board) .schedule__body {
+		display: grid;
+		align-content: start;
+		gap: var(--so-space-2xs);
+		min-width: 0;
+	}
+	.schedule__title:where(.schedule--layout-board *) {
+		grid-column: auto;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform);
+	}
+	:is(.schedule__meta, .schedule__tag):where(.schedule--layout-board *) {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	/* Who and where on a line each: the column is narrow on a phone and on a wide screen alike. */
+	.schedule__meta:where(.schedule--layout-board *) {
+		display: grid;
+	}
+	.schedule__place:where(.schedule--layout-board *)::before {
+		content: none;
+	}
+	/* With no time the words take the whole line. */
+	.schedule__body:where(.schedule--layout-board .schedule__body:only-child) {
+		grid-column: 1 / -1;
+	}
+
 	/* The week with room for two (a tablet, or a wide placement below desktop): the days two across, in rows, so Monday
 	   and Tuesday sit side by side and the week reads on as text does, and a later day is a short scroll away. From
 	   desktop the week's seven columns below take over. */
@@ -400,6 +488,53 @@
 		}
 		:where(.schedule--layout-list) .schedule__empty {
 			margin-block-start: 0;
+		}
+
+		/* The board has room for the whole line: the day in the first columns, then time, class, who and where, level. */
+		:where(.schedule--layout-board) .schedule__day {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.schedule__day:where(.schedule--layout-board .schedule__day:not(:has(> .schedule__day-heading))) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.schedule__day-heading:where(.schedule--layout-board *) {
+			padding-block-start: var(--so-space-md);
+			font-size: var(--so-text-h3-size);
+		}
+		.schedule__item:where(.schedule--layout-board *) {
+			grid-template-columns: 12.5rem minmax(0, 1fr);
+			align-items: center;
+			padding: var(--so-space-md);
+		}
+		.schedule__time:where(.schedule--layout-board *) time:where(:first-child) {
+			font-size: var(--so-text-display-size);
+		}
+		.schedule__body:where(.schedule--layout-board *) {
+			grid-template-columns: minmax(0, 7fr) minmax(10.5rem, 5fr) auto;
+			align-content: center;
+			align-items: center;
+			row-gap: 0;
+			column-gap: var(--so-space-lg);
+		}
+		.schedule__title:where(.schedule--layout-board *) {
+			grid-column: 1;
+			grid-row: 1 / 3;
+			font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
+			line-height: var(--so-text-h2-line-height);
+		}
+		.schedule__meta:where(.schedule--layout-board *) {
+			grid-column: 2;
+			grid-row: 1;
+		}
+		.schedule__tags:where(.schedule--layout-board *) {
+			grid-column: 2;
+			grid-row: 2;
+		}
+		:where(.schedule--layout-board) :global(.schedule__link) {
+			grid-column: 3;
+			grid-row: 1 / 3;
 		}
 
 		/* The week: one column for each day, its sessions under the day's name. */

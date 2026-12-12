@@ -48,26 +48,22 @@ export const SALON_KIT: SiteKit = siteKit(
     variation: 'warm-studio',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'A small hair salon in Little Harbour: cuts, colour and styling, with a consultation at the start of every appointment.' }, (b) => [
-        b.place(
-          'hero.split',
-          {
-            eyebrow: 'Hair salon in Little Harbour',
-            heading: 'Hair cut and coloured by people who listen first',
-            lead: 'Cuts, colour and styling in a small daylit salon on Quay Street. Every appointment starts with a conversation about your hair, and we agree the price before we begin.',
-            primaryLabel: REQUEST,
-            primaryLink: pageLink('book'),
-            secondaryLabel: 'See services and prices',
-            secondaryLink: pageLink('services'),
-            facts: [
-              { id: 'fact-1', icon: 'map-pin', label: 'Fenwick Yard' },
-              { id: 'fact-2', icon: 'calendar', label: 'Tuesday to Saturday' },
-              { id: 'fact-3', icon: 'clock', label: 'An hour for a cut' }
-            ],
-            image: sampleImage('salon-hero')
-          },
-          // The photograph of the room and the conversation runs across the page, and the card carries the words.
-          { variant: { frame: 'space', layout: 'plate' } }
-        ),
+        // The finished hair itself, hung from the top of the page by its length, from a crop to a braid, each at its price.
+        b.place('hero.looks', {
+          eyebrow: 'Hair salon in Little Harbour',
+          heading: 'Hair cut and coloured by people who listen first',
+          lead: 'Cuts, colour and styling in a small daylit salon on Quay Street. We talk about your hair first, and agree the price before we begin.',
+          looks: [
+            { id: 'look-1', image: sampleImage('salon-work-3'), title: 'Crop', detail: '£34', link: menuLink },
+            { id: 'look-2', image: sampleImage('salon-work-1'), title: 'Bob', detail: 'from £56', link: menuLink },
+            { id: 'look-3', image: sampleImage('salon-work-6'), title: 'Balayage', detail: 'from £130', link: menuLink },
+            { id: 'look-4', image: sampleImage('salon-work-5'), title: 'Braid', detail: 'from £48', link: menuLink }
+          ],
+          primaryLabel: REQUEST,
+          primaryLink: pageLink('book'),
+          secondaryLabel: 'See services and prices',
+          secondaryLink: pageLink('services')
+        }),
         b.place(
           'features.grid',
           {
@@ -79,7 +75,7 @@ export const SALON_KIT: SiteKit = siteKit(
               {
                 id: 'cat-1',
                 icon: 'scissors',
-                image: sampleImage('salon-work-3'),
+                image: sampleImage('salon-hero'),
                 title: CATEGORY_CUTTING,
                 description: 'Cuts for every length and texture, from a tidy-up to a whole new shape, and short crops, tapers and children’s cuts.',
                 suits: 'A fresh shape, a tidy-up or a change you have been thinking about.',
@@ -103,7 +99,7 @@ export const SALON_KIT: SiteKit = siteKit(
               {
                 id: 'cat-3',
                 icon: 'wind',
-                image: sampleImage('salon-work-5'),
+                image: sampleImage('salon-detail'),
                 title: CATEGORY_OCCASION,
                 description: 'A good blow-dry for no reason at all, or plaits and pinned-up styles for a wedding, a party or a photograph.',
                 suits: 'An event, a photograph or a day you just want to feel put together.',
@@ -179,9 +175,9 @@ export const SALON_KIT: SiteKit = siteKit(
           heading: 'Cuts and colour',
           lead: 'Different lengths, textures and tones, each with a caption saying what was done.',
           images: [
-            { image: sampleImage('salon-work-1'), caption: 'A shoulder-length bob with soft layers', action: 'image' },
+            { image: sampleImage('salon-work-2'), caption: 'Long layers with soft caramel tones', action: 'image' },
             { image: sampleImage('salon-work-4'), caption: 'Natural curls, cut to keep their shape', action: 'image' },
-            { image: sampleImage('salon-work-6'), caption: 'Soft balayage from brown roots to honey ends', action: 'image' },
+            { image: sampleImage('salon-work-8'), caption: 'A tidy short cut with a soft taper', action: 'image' },
             { image: sampleImage('salon-work-7'), caption: 'A polished silver-grey cut below the chin', action: 'image' }
           ]
         }),
