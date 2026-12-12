@@ -27,7 +27,7 @@ export const OCTAVO_TOKENS: TokenDef[] = [
   { id: 'color.on-cover', label: 'Text on cover ink 1', group: 'color', value: '#fff9eb' },
   { id: 'color.cover-2', label: 'Cover ink 2', group: 'color', value: '#12454b', description: 'The field behind a book, and the second of the three cover inks.' },
   { id: 'color.on-cover-2', label: 'Text on cover ink 2', group: 'color', value: '#fff9eb' },
-  { id: 'color.cover-3', label: 'Cover ink 3', group: 'color', value: '#f2ab32', description: 'The field behind a newsletter’s promise, and the third of the three cover inks.' },
+  { id: 'color.cover-3', label: 'Cover ink 3', group: 'color', value: '#f2ab32', description: 'The third of the three cover inks, for any section set to it.' },
   { id: 'color.on-cover-3', label: 'Text on cover ink 3', group: 'color', value: '#1d1b1a' },
   // The secondary (outlined) button: its text follows the text around it, and its edge is a softer shade of that text,
   // until a site gives them colours of their own. On dark and brand grounds it always follows the text there.

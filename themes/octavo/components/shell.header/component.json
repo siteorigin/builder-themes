@@ -27,7 +27,7 @@
 			"label": "Strapline",
 			"default": "",
 			"maxLength": 120,
-			"description": "What the publication is, in a line: shown under the name, beside the routes. Leave it empty for none."
+			"description": "What the publication is, in a line. On wide screens it stands beside the name, or under a long one. On smaller screens it shows only with a name over 14 characters. Leave it empty for none."
 		},
 		"logo": {
 			"type": "image",

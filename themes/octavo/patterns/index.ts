@@ -45,7 +45,7 @@ export const OCTAVO_PATTERNS: Pattern[] = [
   pattern({ id: 'appearance-list', name: 'Appearances', description: 'A dated list of readings, talks and appearances.', category: 'content', tags: ['events', 'appearances', 'readings', 'talks'] }, (b) => [b.place('content.schedule')]),
 
   // Episodes.
-  pattern({ id: 'episode-header', name: 'Episode header', description: 'The episode’s title and summary, with its player and transcript beside the notes.', category: 'media', tags: ['podcast', 'episode', 'player', 'transcript'] }, (b) => [
+  pattern({ id: 'episode-header', name: 'Episode header', description: 'The episode’s title, then its player, with room for a transcript.', category: 'media', tags: ['podcast', 'episode', 'player', 'transcript'] }, (b) => [
     b.place('intro.page', { eyebrow: 'Episode', heading: '{pageTitle}', lead: '' }),
     b.place('media.audio', { eyebrow: '' })
   ]),

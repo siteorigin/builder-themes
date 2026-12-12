@@ -53,8 +53,8 @@ export const OCTAVO_LAYOUTS: PageLayout[] = [
     b.place('team.grid', {}),
     signupSection(b, { endpoint: '', accessKey: '' }, 'inverse')
   ]),
-  pageLayout({ id: 'archive', name: 'Archive', description: 'An introduction, the topics to browse by and every story in dated rows.', category: 'blog', tags: ['archive', 'articles', 'all stories', 'editions', 'blog'] }, (b) => [
-    intro(b, { heading: 'Archive', lead: 'Every story, newest first.' }),
+  pageLayout({ id: 'archive', name: 'Archive', description: 'An introduction, the topics to browse by and the newest stories in dated rows.', category: 'blog', tags: ['archive', 'articles', 'all stories', 'editions', 'blog'] }, (b) => [
+    intro(b, { heading: 'Archive', lead: 'The latest stories, newest first.' }),
     b.place('nav.topics'),
     b.place('blog.posts', { heading: '', eyebrow: '', count: 12 }, { variant: { layout: 'ledger' } })
   ]),
@@ -73,7 +73,7 @@ export const OCTAVO_LAYOUTS: PageLayout[] = [
     intro(b, { heading: 'Appearances', lead: 'Readings, talks and workshops.' }),
     b.place('content.schedule', { eyebrow: '' })
   ]),
-  pageLayout({ id: 'episode', name: 'Episode', description: 'A show page: the player and notes, the transcript and the guest.', category: 'other', tags: ['podcast', 'episode', 'show notes', 'transcript'] }, (b) => [
+  pageLayout({ id: 'episode', name: 'Episode', description: 'A show page: the title, the player, with room for a transcript, and the show notes.', category: 'other', tags: ['podcast', 'episode', 'show notes', 'transcript'] }, (b) => [
     intro(b),
     b.place('media.audio', { eyebrow: '' }),
     b.place('content.text', { eyebrow: 'Show notes' }, muted)
@@ -82,7 +82,7 @@ export const OCTAVO_LAYOUTS: PageLayout[] = [
     intro(b, { heading: 'Contributors' }),
     b.place('team.grid', { eyebrow: '', heading: '' })
   ]),
-  pageLayout({ id: 'long-read', name: 'Long read', description: 'An introduction and a long article in one reading column, with a pull quote and subheadings.', category: 'blog', tags: ['article', 'essay', 'long read', 'story'] }, (b) => [
+  pageLayout({ id: 'long-read', name: 'Long read', description: 'An introduction and a long article in one reading column, with a subheading and a list.', category: 'blog', tags: ['article', 'essay', 'long read', 'story'] }, (b) => [
     intro(b),
     b.place('content.text')
   ])
