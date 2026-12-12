@@ -41,6 +41,7 @@ export const OCTAVO_MEDIA: PackMediaSource[] = [
   picture('guest-suri', 'guest-suri.jpg', 'Portrait of Suri Hale', 'Portrait of Suri Hale, a woman with long straight dark hair, printed in aubergine and apricot'),
   picture('portrait-mara', 'portrait-mara.jpg', 'Portrait of Mara Linden', 'Portrait of Mara Linden, a woman with silver-streaked hair beside a bookshelf, printed in burgundy and salmon'),
   picture('mara-writing', 'mara-writing.jpg', 'Mara Linden writing', 'Mara Linden, a woman with silver-streaked hair, at a table writing a letter, printed in burgundy and salmon'),
+  picture('long-pencil', 'long-pencil.png', 'Long pencil', 'An illustration of one very long red pencil sharpened with a knife, lying flat, cut out to lie on any colour'),
   picture('six-tools', 'six-tools.png', 'Six tools, one apart', 'An illustration of a folding ruler, a pencil sharpener, a tape measure, scissors and a torch side by side, and a multi-tool apart from them, cut out to lie on any colour'),
   picture('host-table', 'host-table.png', 'Ellis Marlow across the table', 'An illustration of Ellis Marlow leaning on his folded arms behind a microphone, a notebook and a mug beside him, cut out along the table’s edge to stand on any colour'),
   picture('portrait-host', 'portrait-host.jpg', 'Portrait of Ellis Marlow', 'Portrait of Ellis Marlow, a man with short black hair beside a microphone, printed in aubergine and apricot'),

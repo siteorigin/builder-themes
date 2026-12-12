@@ -6,7 +6,8 @@
 	 * readable column; short answers pair up two to a row, long ones and choices take the whole width. Letter sets the
 	 * form as a sheet of writing paper: the heading is the salutation and every field a ruled line to write on. Across the
 	 * table sits the visitor opposite somebody: a cut-out picture stands on the far edge of a table of cover ink, and
-	 * the form is laid on it.
+	 * the form is laid on it. A question to answer puts the heading across the page as a question and gives the first
+	 * field, set large on a single line, the place under it, with a long thin picture lying between the two.
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -474,7 +475,7 @@
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 		</div>
 		{/if}
-		{#if variant_layout === 'table' && has(picture)}<div class={['so-form__picture', so_o?.picture]}><SoImage image={picture} sizes="(min-width: 900px) 55vw, 100vw" eager={so_eager} class="so-form__cut-out" /></div>{/if}
+		{#if (variant_layout === 'table' || variant_layout === 'question') && has(picture)}<div class={['so-form__picture', so_o?.picture]}><SoImage image={picture} sizes={variant_layout === 'question' ? '100vw' : '(min-width: 900px) 55vw, 100vw'} eager={so_eager} class="so-form__cut-out" /></div>{/if}
 		<div class={['so-form__main', so_o?.body]}>
 		<form
 			class={['so-form__form', so_o?.form]}
@@ -962,7 +963,7 @@
 	 * kicker under the rail's rule.
 	 */
 	@container (min-width: 56rem) {
-		.so-form__inner:where(.so-form__inner--rail:not(:is(.so-form--layout-letter, .so-form--layout-table) *)) {
+		.so-form__inner:where(.so-form__inner--rail:not(:is(.so-form--layout-letter, .so-form--layout-table, .so-form--layout-question) *)) {
 			--form-columns: max(2, var(--so-grid-columns));
 			--form-rail: round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-split) / 12)), 1);
 			display: grid;
@@ -1191,6 +1192,7 @@
 	}
 	.so-form__picture {
 		--form-picture: 100;
+		--form-reach: 100;
 		align-self: end;
 		justify-self: center;
 		width: calc(100% * var(--form-picture) / 100);
@@ -1245,5 +1247,67 @@
 			grid-column: 1 / -1;
 			padding-block-start: var(--so-space-lg);
 		}
+	}
+
+	/*
+	 * A question to answer: the question across the page, a long thin picture lying under it and off the page's end, and
+	 * the first field, large, on the line the picture points at.
+	 */
+	.so-form__inner:where(.so-form--layout-question .so-form__inner) {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+	}
+	.so-form__intro:where(.so-form--layout-question .so-form__intro) {
+		max-width: none;
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	.so-form__heading:where(.so-form--layout-question .so-form__heading) {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.7), 14cqi);
+		line-height: 0.94;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+		text-wrap: balance;
+	}
+	.so-form__lead:where(.so-form--layout-question .so-form__lead) {
+		max-width: 30em;
+	}
+	.so-form:where(.so-form--layout-question) {
+		overflow-x: clip;
+	}
+	/* To the page's end; on a phone it keeps its thickness and is cut by the edge. */
+	.so-form__picture:where(.so-form--layout-question .so-form__picture) {
+		--form-room: calc(100cqi + var(--so-container-gutter) - max(0px, (100cqi - var(--so-container-content)) / 2));
+		align-self: start;
+		width: max(calc(var(--form-room) * var(--form-reach) / 100), 44rem);
+		max-width: none;
+		margin-block: var(--so-space-lg) var(--so-space-sm);
+		margin-inline-start: calc(var(--form-room) * (100 - var(--form-reach)) / 100);
+	}
+	:where(.so-form--layout-question .so-form__picture):dir(rtl) {
+		scale: -1 1;
+	}
+	.so-form__main:where(.so-form--layout-question .so-form__main) {
+		padding-block-start: 0;
+	}
+	:where(.so-form--layout-question) :is(.so-form__form, .so-form__messages) {
+		max-width: none;
+	}
+	.so-form__control:where(.so-form--layout-question .so-form__control) {
+		padding-inline: 0;
+		border-width: 0 0 2px;
+		border-radius: 0;
+		background-color: transparent;
+		color: inherit;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-lead-size);
+	}
+	.so-form__control:where(.so-form--layout-question textarea) {
+		min-height: 3.6em;
+		font-size: max(var(--so-text-lead-size), var(--so-text-h2-size));
+		line-height: 1.2;
 	}
 </style>

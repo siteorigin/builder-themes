@@ -119,6 +119,24 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"printed": {
+			"type": "list",
+			"label": "Printed on the other side",
+			"itemLabel": "Printed line",
+			"fields": {
+				"text": {
+					"type": "string",
+					"label": "Line",
+					"default": "Received by",
+					"sampleDefault": true
+				}
+			},
+			"default": [],
+			"max": 14,
+			"titleField": "text",
+			"group": "Text",
+			"description": "Used by the Back of a printed form layout: what shows through the paper, reversed. The first line is the form’s title, the last its instruction at the foot, and each between them is the name of a box."
+		},
 		"image": {
 			"type": "image",
 			"label": "Image",
@@ -184,6 +202,7 @@
 		"caption",
 		"credit",
 		"points.text",
+		"printed.text",
 		"actionLabel",
 		"linkLabel"
 	],
@@ -193,6 +212,28 @@
 			"id": "root",
 			"tag": "section",
 			"children": [
+				{
+					"kind": "element",
+					"id": "print",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-printed",
+							"list": "printed",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-printed-text",
+									"tag": "span",
+									"text": {
+										"$item": "text"
+									}
+								}
+							]
+						}
+					]
+				},
 				{
 					"kind": "element",
 					"id": "content",
@@ -325,6 +366,39 @@
 		}
 	},
 	"parts": {
+		"print": {
+			"nodeId": "print",
+			"label": "Print showing through",
+			"styleControls": [
+				"color"
+			],
+			"variables": {
+				"printStrength": {
+					"css": "--media-print",
+					"kind": "number",
+					"label": "Print strength",
+					"description": "In the Back of a printed form layout, how strongly the other side shows through the paper, as a percentage of the text’s colour.",
+					"min": 4,
+					"max": 30,
+					"step": 2,
+					"default": 14,
+					"presets": [
+						{
+							"value": 8,
+							"label": "Faint"
+						},
+						{
+							"value": 14,
+							"label": "Standard"
+						},
+						{
+							"value": 22,
+							"label": "Strong"
+						}
+					]
+				}
+			}
+		},
 		"root": {
 			"nodeId": "root",
 			"label": "Section",
@@ -633,6 +707,9 @@
 				},
 				"spread": {
 					"label": "Heading across the page, cut-out under it"
+				},
+				"verso": {
+					"label": "Back of a printed form"
 				}
 			}
 		}

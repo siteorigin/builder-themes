@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Contact form",
-	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page. In the Cover ink layout the heading stands large on one half of the page, printed on a cover ink, and the form fills the other. In the letter layout the form is a sheet of writing paper: the heading is its greeting and each field a ruled line.",
+	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page. In the Cover ink layout the heading stands large on one half of the page, printed on a cover ink, and the form fills the other. In the letter layout the form is a sheet of writing paper: the heading is its greeting and each field a ruled line. In the question layout the heading is a question across the page and the first field, set in large type, is where it is answered.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -73,13 +73,13 @@
 		},
 		"picture": {
 			"type": "image",
-			"label": "Picture across the table",
+			"label": "Picture",
 			"default": {
 				"assetId": null,
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "Used by the Across the table layout: a cut-out with a straight foot that stands on the table’s far edge. Leave it empty and the heading stands there alone."
+			"description": "Used by two layouts. Across the table: a cut-out with a straight foot that stands on the table’s far edge. A question to answer: something long and thin, lying across the page over the first answer. Leave it empty and the heading stands alone."
 		},
 		"fields": {
 			"type": "list",
@@ -475,7 +475,7 @@
 		},
 		"picture": {
 			"nodeId": "picture",
-			"label": "Picture across the table",
+			"label": "Picture",
 			"styleControls": [
 				"maxWidth"
 			],
@@ -501,6 +501,30 @@
 						{
 							"value": 120,
 							"label": "Large"
+						}
+					]
+				},
+				"pictureReach": {
+					"css": "--form-reach",
+					"kind": "number",
+					"label": "Picture length",
+					"description": "In the A question to answer layout, how much of the page’s width the picture crosses, as a percentage, measured from the edge it runs off.",
+					"min": 50,
+					"max": 100,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Short"
+						},
+						{
+							"value": 80,
+							"label": "Long"
+						},
+						{
+							"value": 100,
+							"label": "Whole page"
 						}
 					]
 				}
@@ -612,6 +636,9 @@
 				},
 				"table": {
 					"label": "Across the table"
+				},
+				"question": {
+					"label": "A question to answer"
 				}
 			}
 		},

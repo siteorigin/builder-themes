@@ -100,17 +100,28 @@ export const AUTHOR_KIT: SiteKit = siteKit(
         signupSection(b, { eyebrow: 'News', heading: 'New books and readings', lead: 'Occasional news of a new book or a reading: a few emails a year.', ...signup }, 'cover-2')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}.' }, (b) => [
-        // The profile: her name across the page as on a title page, her portrait at the text's shoulder.
+        // The page is the back of a records office form, the paper her first book was written on.
         b.place('content.media', {
-          eyebrow: 'Novelist and essayist',
-          heading: 'Mara Linden',
+          eyebrow: '',
+          heading: 'Her first book was written on the backs of these',
           headingLevel: 'h1',
+          printed: [
+            { id: 'f1', text: 'Notice of a missing record' },
+            { id: 'f2', text: 'Name of vessel' },
+            { id: 'f3', text: 'Port' },
+            { id: 'f4', text: 'Date last seen' },
+            { id: 'f5', text: 'Shelf' },
+            { id: 'f6', text: 'Received by' },
+            { id: 'f8', text: 'Reason for delay' },
+            { id: 'f9', text: 'Remarks' },
+            { id: 'f10', text: 'Do not write on the reverse' }
+          ],
           image: sampleImage('portrait-mara', 'Portrait of Mara Linden'),
           caption: '',
           credit: '',
-          body: ['Mara writes novels and essays about places most maps leave out and the people who keep them going: tide tables, stairwells, waiting rooms.', 'She grew up above a chandlery, worked for nine years in a records office, and wrote her first book on the backs of its old forms. She lives near the sea.'],
+          body: ['Mara Linden worked for nine years in a records office. When a form went out of date she took the old ones home.', 'She writes novels and essays about places most maps leave out and the people who keep them going: tide tables, stairwells, waiting rooms. She grew up above a chandlery and lives near the sea.'],
           points: []
-        }, { variant: { layout: 'nameplate', tone: 'muted' } }),
+        }, { variant: { layout: 'verso', tone: 'muted' } }),
         // Three books, whole: the same catalogue the Books page lists.
         b.place('blog.posts', { collection: '@collection:books', heading: 'The books', eyebrow: '', columns: '3', count: 3, hideWhenEmpty: true, showExcerpt: false, showDate: true, showAuthor: false, actionLabel: 'Browse the books', actionLink: collectionLink('books') }, { variant: { layout: 'grid', thumbnail: 'portrait' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Ask Mara to read', lead: 'Bookshops, libraries and festivals: send a date and a place.', primaryLabel: 'Write to Mara', primaryLink: pageLink('contact'), secondaryLabel: 'See where she is reading', secondaryLink: collectionLink('events') }, { variant: { tone: 'cover' } })

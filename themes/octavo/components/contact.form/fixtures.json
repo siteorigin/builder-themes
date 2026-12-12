@@ -670,5 +670,40 @@
 		"variants": {
 			"layout": "table"
 		}
+	},
+	"question": {
+		"props": {
+			"heading": "What would you like to ask about?",
+			"lead": "Anything at all.",
+			"fields": [
+				{
+					"id": "m",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "n",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "e",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "question"
+		}
 	}
 }

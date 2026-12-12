@@ -686,5 +686,43 @@
 		"variants": {
 			"layout": "spread"
 		}
+	},
+	"verso": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Written on the back of one of these",
+			"caption": "",
+			"credit": "",
+			"points": [],
+			"printed": [
+				{
+					"id": "t0",
+					"text": "Request for a form"
+				},
+				{
+					"id": "t1",
+					"text": "Name"
+				},
+				{
+					"id": "t2",
+					"text": "Address"
+				},
+				{
+					"id": "t3",
+					"text": "Date"
+				},
+				{
+					"id": "t4",
+					"text": "Received by"
+				},
+				{
+					"id": "t5",
+					"text": "Do not write on the reverse"
+				}
+			]
+		},
+		"variants": {
+			"layout": "verso"
+		}
 	}
 }

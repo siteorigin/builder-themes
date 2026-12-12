@@ -101,7 +101,21 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
           ]
         }, { variant: { layout: 'desks' } }),
         // Not connected to any form service until its owner connects one; the desks above take email meanwhile.
-        b.place('contact.form', { eyebrow: '', heading: 'Anything else', lead: 'A letter to the editors, or a street we ought to walk down.', endpoint: '', accessKey: '' }, { variant: { tone: 'muted' } })
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'What did you notice today?',
+          lead: 'A drawer that sticks, a good door handle, a street we ought to walk down.',
+          picture: sampleImage('long-pencil', 'A very long red pencil, sharpened with a knife'),
+          // The noticing first; who noticed it after.
+          fields: [
+            { id: 'noticed', label: 'Tell the editors', name: 'message', type: 'textarea', required: true, placeholder: '' },
+            { id: 'name', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
+            { id: 'email', label: 'Your email', name: 'email', type: 'email', required: true, placeholder: '' }
+          ],
+          submitLabel: 'Send it to the editors',
+          endpoint: '',
+          accessKey: ''
+        }, { variant: { tone: 'muted', layout: 'question' } })
       ]),
       // A reader remembers a story as "something about a bench", so the search is that line, with the rest left to write.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Find a story in {siteName}.' }, (b) => [

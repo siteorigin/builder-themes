@@ -6,6 +6,8 @@
 	 * last, the kicker and heading hang in the page's start rail and the text starts on the seam every headed band shares.
 	 * In the spread the heading runs the page's whole width and a cut-out picture, whole and uncropped, takes most of it
 	 * beneath, the words small at its foot.
+	 * Back of a printed form is that: the section is a sheet, the other side's boxes and instruction show faintly through
+	 * it in reverse, and the heading and the text are written over them.
 	 * Without a picture the text stands alone at the reading width. The text comes first in the source, so a screen reader meets
 	 * the heading before the figure; the picture's place is the layout's.
 	 */
@@ -21,6 +23,7 @@
 		headingLevel = 'h2',
 		body = [],
 		points,
+		printed = [],
 		image = { src: null, alt: '' },
 		caption = 'The stop on Mill Road, a little before eight on a Friday morning.',
 		credit = 'Photograph: Field Notes Quarterly',
@@ -44,8 +47,8 @@
 	const picture = $derived(has(image) || !!so_text);
 	const poster = $derived(variant_layout.startsWith('poster'));
 	const nameplate = $derived(variant_layout === 'nameplate');
-	// The heading comes before the words' column, across the page, in these two.
-	const across = $derived(nameplate || variant_layout === 'spread');
+	// The heading comes before the words' column, across the page, in these three.
+	const across = $derived(nameplate || variant_layout === 'spread' || variant_layout === 'verso');
 	const words = $derived(has(body) || has(points) || has(actionLabel) || has(linkLabel));
 </script>
 
@@ -65,6 +68,12 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
+		<!-- What is printed on the other side: part of the paper, so it is drawn and never read out. -->
+		{#if variant_layout === 'verso' && has(printed)}
+			<div class={['media__print', so_o?.print]} aria-hidden="true">
+				{#each printed as line (line.id)}<span class="media__printed" data-line={line.text}></span>{/each}
+			</div>
+		{/if}
 		{#if across}{@render titleBlock()}{/if}
 		{#if words || !across}<div class={['media__content', poster ? so_o?.posterContent : so_o?.content]}>
 			{#if !across}{@render titleBlock()}{/if}
@@ -528,6 +537,126 @@
 		.media__frame:where(.media--layout-spread .media__frame) {
 			grid-column: calc(13 - var(--media-spread)) / -1;
 			grid-row: 2;
+		}
+	}
+
+	/*
+	 * Back of a printed form: the section is the sheet. Its other side shows through in reverse behind the words: a title,
+	 * a box for each line, and the last line large along the foot.
+	 */
+	.media:where(.media--layout-verso) {
+		position: relative;
+		isolation: isolate;
+		overflow: clip;
+		padding-block: 0;
+	}
+	.media__print {
+		--media-print: 14;
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		grid-auto-rows: minmax(0, 1fr);
+		padding-block: calc(var(--media-band) + var(--so-space-sm));
+		padding-inline: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
+		color: color-mix(in srgb, currentColor calc(var(--media-print) * 1%), transparent);
+		font-family: var(--so-text-button-family);
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1;
+		transform: scaleX(-1);
+		user-select: none;
+	}
+	.media__printed {
+		grid-column: span 3;
+		margin-block-end: -2px;
+		margin-inline-end: -2px;
+		padding: var(--so-space-xs);
+		/* Fainter than its words, so a line never competes with the text written across it. */
+		border: 2px solid color-mix(in srgb, currentColor 60%, transparent);
+		font-size: var(--so-text-small-size);
+	}
+	.media__printed::before {
+		content: attr(data-line);
+	}
+	.media__printed:where(:nth-child(3n + 2)) {
+		grid-column: span 6;
+	}
+	.media__printed:where(:first-child, :last-child) {
+		position: absolute;
+		inset-inline: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
+		inset-block-start: 0;
+		display: grid;
+		align-items: center;
+		height: calc(var(--media-band) + var(--so-space-sm));
+		margin: 0;
+		padding: 0;
+		border: 0;
+		font-size: min(calc(var(--media-band) * 0.62), 6.6cqi);
+		white-space: nowrap;
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.media__printed:where(:last-child) {
+		inset-block: auto 0;
+	}
+	.media__inner:where(.media--layout-verso .media__inner) {
+		/* The band the form's title has above the writing, and its instruction below. */
+		--media-band: clamp(4rem, 10cqi, 8.5rem);
+		display: grid;
+		padding-block: calc(var(--media-band) + var(--so-space-lg));
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl) var(--so-grid-gutter);
+	}
+	:is(.media__title, .media__content, .media__frame):where(.media--layout-verso *) {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		order: 0;
+	}
+	.media__title:where(.media--layout-verso .media__title) {
+		padding: 0;
+		border: 0;
+	}
+	.media__heading:where(.media--layout-verso .media__heading) {
+		max-width: none;
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 2.1), 14.5cqi);
+		line-height: 0.96;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	:where(.media--layout-verso .media__text) :global(.media__body) {
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	.media__frame:where(.media--layout-verso .media__frame) {
+		width: 62%;
+		max-width: 22rem;
+		justify-self: end;
+	}
+	:where(.media--layout-verso .media__frame) :global(.media__image) {
+		aspect-ratio: 4 / 5;
+	}
+	@container (min-width: 56rem) {
+		.media__inner:where(.media--layout-verso .media__inner) {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			align-items: end;
+		}
+		.media__content:where(.media--layout-verso .media__content) {
+			grid-column: 1 / span 6;
+			grid-row: 2;
+		}
+		.media__frame:where(.media--layout-verso .media__frame) {
+			grid-column: 9 / -1;
+			grid-row: 2;
+			width: 100%;
+			max-width: none;
+		}
+		.media__printed:where(:not(:first-child, :last-child)) {
+			grid-column: span 2;
+		}
+		.media__printed:where(:nth-child(5n + 2), :nth-child(5n + 3)) {
+			grid-column: span 3;
 		}
 	}
 </style>
