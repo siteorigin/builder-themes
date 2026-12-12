@@ -542,6 +542,8 @@
 	/* Poster: the name as wide as the page lets it be, and everything else in a line under a heavy rule. */
 	.footer:where(.footer--layout-poster) {
 		padding-block: var(--so-space-xl) var(--so-space-lg);
+		/* Its own edge: in some looks the band above it is the same colour. */
+		border-block-start: 4px solid currentColor;
 	}
 	:where(.footer--layout-poster) .footer__inner::before {
 		content: none;

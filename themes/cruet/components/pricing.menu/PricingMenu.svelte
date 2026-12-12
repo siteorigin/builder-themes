@@ -18,7 +18,8 @@
 	 *   parted by fine upright rules, so they are compared at a glance. Below 1024 px they follow one another as set menus.
 	 * - Excerpt: a few dishes from a longer menu, as a home page shows them: the menu as a sheet of paper laid on the page,
 	 *   its title centred over the double rule, the courses side by side and the links to the full menus at its foot. With
-	 *   the optional plate picture, the dishes take one side of the sheet and the plate fills the other.
+	 *   the optional plate picture, the dishes take one side of the sheet and the plate fills the other from 1280 px;
+	 *   on a narrower screen the plate lies across the foot of the sheet.
 	 * On phones everything is one column, in the same order.
 	 *
 	 * Items that name the same category are listed together under it, in the order each is first named; items that name
@@ -216,7 +217,7 @@
 			{#if !pictured}{@render routeLinks()}{/if}
 			{#if pictured}
 				<figure class={['menu__figure', so_o?.figure]}>
-					<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 40vw, 100vw" class={['menu__image', so_o?.media]} />
+					<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 90rem, 100vw" class={['menu__image', so_o?.media]} />
 				</figure>
 			{/if}
 		</div>
@@ -925,7 +926,18 @@
 			column-gap: var(--so-space-2xl);
 		}
 	}
-	@media (min-width: 1024px) {
+	/* Too narrow for the plate beside the menu, where it would be a thin strip: the courses side by side over it. */
+	@media (min-width: 1024px) and (max-width: 1279.98px) {
+		:where(.menu--pictured) .menu__column {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+			column-gap: var(--so-space-2xl);
+		}
+		:where(.menu--pictured .menu__figure) :global(.menu__image) {
+			aspect-ratio: 16 / 9;
+		}
+	}
+	/* The plate beside the menu is cropped to the menu's height, so it loads by that height, not by its own width. */
+	@media (min-width: 1280px) {
 		:where(.menu--pictured) {
 			--sheet-pad: var(--so-space-xl);
 		}

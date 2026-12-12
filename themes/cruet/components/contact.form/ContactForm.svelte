@@ -841,7 +841,7 @@
 	/* The browser's calendar and clock buttons, drawn in the field's own ink: the browser's icon stays black, which
 	   all but vanishes on a dark field (the Evening Service variation, an inverse form). */
 	.so-form__control::-webkit-calendar-picker-indicator {
-		background-color: currentColor;
+		background: currentColor;
 		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3C/svg%3E") center / 1.125em no-repeat;
 		forced-color-adjust: none;
 		cursor: pointer;
@@ -913,10 +913,50 @@
 		inline-size: 1.25rem;
 		block-size: 1.25rem;
 		margin: max(0px, calc((1lh - 1.25rem) / 2)) 0 0;
-		accent-color: var(--so-color-brand);
+		/* Drawn in the form's own ink, not by the browser: its empty circle is solid white on a dark look, as if chosen. */
+		--toggle-set: var(--so-color-brand);
+		--toggle-mark: var(--so-color-on-brand);
+		appearance: none;
+		display: grid;
+		place-items: center;
+		border: 1px solid color-mix(in srgb, currentColor 70%, transparent);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--form-field);
+		color: inherit;
+		cursor: pointer;
 	}
 	:where(.so-form--tone-inverse) .so-form__toggle {
-		accent-color: var(--so-color-accent);
+		--toggle-set: var(--so-color-on-inverse);
+		--toggle-mark: var(--so-color-inverse);
+	}
+	.so-form__toggle:where([type='radio']) {
+		border-radius: var(--so-radius-pill);
+	}
+	.so-form__toggle:where(:checked) {
+		border-color: var(--toggle-set);
+		background-color: var(--toggle-set);
+	}
+	.so-form__toggle:where(:checked)::before {
+		content: '';
+		inline-size: 1rem;
+		block-size: 1rem;
+		background-color: var(--toggle-mark);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+	.so-form__toggle:where([type='radio']:checked)::before {
+		inline-size: 0.5rem;
+		block-size: 0.5rem;
+		border-radius: var(--so-radius-pill);
+		mask: none;
+	}
+	/* Forced colours drop these grounds, so the browser draws its own there. */
+	@media (forced-colors: active) {
+		.so-form__toggle {
+			appearance: auto;
+		}
+		.so-form__toggle:where(:checked)::before {
+			content: none;
+		}
 	}
 
 	:where(.so-form__form) :global(.so-form__privacy) {
@@ -1314,6 +1354,11 @@
 	:where(.so-form--layout-poster .so-form__choices) > .so-form__option:where(:has(:checked)) {
 		background-color: var(--so-color-accent);
 		color: var(--so-color-inverse);
+	}
+	/* On its filled tile the mark takes the tile's ink: the brand colour is close to the accent in some looks. */
+	:where(.so-form--layout-poster .so-form__choices) .so-form__toggle:where(:checked) {
+		--toggle-set: currentColor;
+		--toggle-mark: var(--so-color-accent);
 	}
 	:where(.so-form--layout-poster) .so-form__send {
 		inline-size: 100%;
