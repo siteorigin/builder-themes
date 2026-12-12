@@ -286,8 +286,7 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap",
-				"align",
-				"columnSpan"
+				"align"
 			],
 			"variables": {
 				"headingShare": {

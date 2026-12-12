@@ -337,7 +337,6 @@
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
-				"aspectRatio",
 				"radius",
 				"scale",
 				"transition",
@@ -353,6 +352,18 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"mat": {
+			"nodeId": "mat",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio",
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"radius"
+			],
+			"list": "images"
 		}
 	},
 	"variantAxes": {

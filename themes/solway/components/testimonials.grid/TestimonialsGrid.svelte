@@ -241,7 +241,9 @@
 	:where(.testimonials__caption) :global(.testimonials__portrait) {
 		flex: none;
 		width: 3.5rem;
-		height: 3.5rem;
+		height: auto;
+		min-height: 0;
+		aspect-ratio: 1;
 		object-fit: cover;
 		border-radius: var(--so-radius-md);
 	}

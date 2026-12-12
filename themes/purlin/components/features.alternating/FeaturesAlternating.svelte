@@ -158,7 +158,7 @@
 		max-width: 32em;
 	}
 	:where(.alternating__copy) :global(.alternating__link) { padding-block: var(--so-space-sm); padding-inline: 0; }
-	:where(.alternating__row) :global(.alternating__picture) { width: 100%; max-height: 26rem; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--so-radius-lg); }
+	:where(.alternating__row) :global(.alternating__picture) { width: 100%; min-height: 0; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--so-radius-lg); }
 	:where(.alternating--shape-square) :global(.alternating__picture) { aspect-ratio: 1; }
 	:where(.alternating--shape-wide) :global(.alternating__picture) { aspect-ratio: 16 / 9; }
 

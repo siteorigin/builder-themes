@@ -262,17 +262,14 @@
 			align-items: stretch;
 		}
 		.tabs__content {
-			flex: var(--tabs-split) 1 0;
+			flex: 0 0 calc(100% * var(--tabs-split) / 12);
 			padding: var(--so-space-xl);
 			gap: var(--so-space-md);
 		}
 		.tabs__frame {
 			order: 1;
-			flex: calc(12 - var(--tabs-split)) 1 0;
-		}
-		:where(.tabs__panel .tabs__frame) :global(.tabs__image) {
-			height: 100%;
-			aspect-ratio: 3 / 2;
+			flex: 1 1 0;
+			align-self: center;
 		}
 		/* No picture: the plate alone, the heading at its start and the text beside it. */
 		:where(.tabs__panel--bare) .tabs__content {

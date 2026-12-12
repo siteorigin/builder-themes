@@ -287,8 +287,7 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap",
-				"align",
-				"columnSpan"
+				"align"
 			],
 			"variables": {
 				"headingShare": {
@@ -410,9 +409,7 @@
 			"label": "Screenshot",
 			"styleControls": [
 				"width",
-				"maxWidth",
-				"aspectRatio",
-				"columnSpan"
+				"maxWidth"
 			]
 		},
 		"frame": {

@@ -44,6 +44,9 @@
 		const at = address.indexOf('@') + 1;
 		return [address.slice(0, at), ...address.slice(at).split(/(?=\.)/)];
 	}
+
+	// The canvas also supplies a class for picking an unstyled part.
+	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 </script>
 
 <!-- An email address too long for its line breaks after its "@" or before a dot, never inside a part. The breaks add
@@ -69,7 +72,7 @@
 		</div>
 	{/if}
 	{#if listed.length}
-		<ul class={['contact__list', so_o?.list && 'contact__list--styled', so_o?.list]}>
+		<ul class={['contact__list', styled(so_o?.list) && 'contact__list--styled', so_o?.list]}>
 			{#each items ?? [] as item (item.id)}
 				{#if so_editing || shownOf(item)}
 					{@const shown = shownOf(item)}

@@ -149,6 +149,7 @@
 	}
 	:where(.gallery__figure) :global(.gallery__image) {
 		width: 100%;
+		min-height: 0;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		border-radius: var(--so-radius-md);

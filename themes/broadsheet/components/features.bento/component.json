@@ -445,7 +445,6 @@
 			"nodeId": "card",
 			"label": "Card",
 			"styleControls": [
-				"columnSpan",
 				"rowSpan",
 				"background",
 				"border",

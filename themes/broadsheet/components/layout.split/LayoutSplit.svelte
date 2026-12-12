@@ -16,6 +16,9 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	// The canvas also supplies a class for picking an unstyled part.
+	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 </script>
 
 <section
@@ -31,13 +34,13 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['split__container', so_o?.container]}>
-		<div class={['split__primary', so_o?.primary && 'split__primary--styled', so_o?.primary]}>
+		<div class={['split__primary', styled(so_o?.primary) && 'split__primary--styled', so_o?.primary]}>
 			{@render slot_primary?.()}
 		</div>
 		<!-- The rail holds Secondary: no box of its own, except pinned beside a rule, where it is what stays in view and
 		     carries the rule in the gutter, so Secondary's own border and fill stay inside its column. -->
 		<div class="split__rail">
-			<div class={['split__secondary', so_o?.secondary && 'split__secondary--styled', so_o?.secondary]}>
+			<div class={['split__secondary', styled(so_o?.secondary) && 'split__secondary--styled', so_o?.secondary]}>
 				{@render slot_secondary?.()}
 			</div>
 		</div>

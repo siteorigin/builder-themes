@@ -51,6 +51,9 @@
 		...Array.from({ length: 9 }, (_, k) => ring(240, 300, 40 + k * 34, 34 + k * 29, k * 0.55)),
 		...Array.from({ length: 6 }, (_, k) => ring(540, 130, 26 + k * 26, 20 + k * 19, 1.3 + k * 0.6))
 	];
+
+	// The canvas also supplies a class for picking an unstyled part.
+	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 </script>
 
 <section
@@ -82,7 +85,7 @@
 				{/if}
 			</div>
 		{/if}
-		<figure class={['hero__figure', !has(image) && 'hero__figure--empty', so_o?.figure]}>
+		<figure class={['hero__figure', !has(image) && 'hero__figure--empty', styled(so_o?.figure) && 'hero__figure--sized', so_o?.figure]}>
 			{#if has(image)}
 				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
 			{:else}
@@ -193,9 +196,11 @@
 		position: relative;
 		margin: 0;
 		margin-inline: calc(var(--so-container-gutter) * -1);
+		width: calc(100% + 2 * var(--so-container-gutter));
 		aspect-ratio: 4 / 3;
 		overflow: clip;
 		min-width: 0;
+		min-height: 0;
 	}
 	:where(.hero__figure) :global(.hero__media) {
 		display: block;
@@ -208,6 +213,8 @@
 		background: var(--hero-ground);
 	}
 	.hero__art {
+		position: absolute;
+		inset: 0;
 		display: block;
 		width: 100%;
 		height: 100%;
@@ -248,8 +255,10 @@
 			   is set, not left to stretch, so the height limit cannot narrow the picture off the page's edge. */
 			width: calc(100% + var(--hero-edge));
 			aspect-ratio: 3 / 2;
-			max-height: min(40rem, 52svh);
 			align-self: start;
+		}
+		.hero__figure:where(:not(.hero__figure--sized)) {
+			max-height: min(40rem, 52svh);
 		}
 		/* The picture first: the copy keeps its columns, at the end, and the picture runs out to the start edge. */
 		:where(.hero--layout-media-start) .hero__container {

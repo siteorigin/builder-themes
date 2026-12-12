@@ -44,6 +44,9 @@
 	const hasBody = $derived(hasPanel || showMedia || has(mapNote));
 	/** A label longer than a couple of short words would stack into a column of capitals beside its directions: it takes its own line above them. */
 	const longLabel = (label) => has(label) && label.trim().length > 20;
+
+	// The canvas also supplies a class for picking an unstyled part.
+	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 </script>
 
 {#if hasIntro || hasBody || so_editing}
@@ -87,7 +90,7 @@
 						<div class="arrival__aside">
 							{#if showMedia}
 								<figure class="arrival__figure">
-									<div class={['arrival__media', so_o?.media]}>
+									<div class={['arrival__media', styled(so_o?.media) && 'arrival__media--sized', so_o?.media]}>
 										<SoImage {image} sizes="(min-width: 1280px) 500px, (min-width: 768px) 45vw, 100vw" class={['arrival__image', so_o?.image]} />
 									</div>
 									{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['arrival__caption', so_o?.caption]}>{caption}</figcaption>{/if}
@@ -303,7 +306,7 @@
 			align-items: stretch;
 		}
 		:where(.arrival--layout-split) .arrival__figure,
-		:where(.arrival--layout-split) .arrival__media {
+		:where(.arrival--layout-split) .arrival__media:where(:not(.arrival__media--sized)) {
 			flex: 1 1 auto;
 		}
 		/* With no picture beside it the panel takes the band, the map note under it. */
