@@ -1,0 +1,449 @@
+{
+	"square": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 40,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "",
+					"value": "Gouache and linocut on paper"
+				},
+				{
+					"id": "f1",
+					"label": "",
+					"value": "42 × 40 cm"
+				},
+				{
+					"id": "f2",
+					"label": "",
+					"value": "2026"
+				},
+				{
+					"id": "f3",
+					"label": "",
+					"value": "Available"
+				}
+			]
+		}
+	},
+	"upright": {
+		"props": {
+			"heading": "Strata",
+			"image": {
+				"assetId": "@media:ac-tide-2",
+				"alt": "A sea cliff"
+			},
+			"width": 28,
+			"height": 60,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "",
+					"value": "Gouache and linocut on paper"
+				},
+				{
+					"id": "f1",
+					"label": "",
+					"value": "28 × 60 cm"
+				},
+				{
+					"id": "f2",
+					"label": "",
+					"value": "2026"
+				},
+				{
+					"id": "f3",
+					"label": "",
+					"value": "Available"
+				}
+			]
+		}
+	},
+	"panorama": {
+		"props": {
+			"heading": "Long Shore",
+			"image": {
+				"assetId": "@media:ac-tide-3",
+				"alt": "A long shoreline"
+			},
+			"width": 90,
+			"height": 30,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "",
+					"value": "Gouache and linocut on paper"
+				},
+				{
+					"id": "f1",
+					"label": "",
+					"value": "90 × 30 cm"
+				},
+				{
+					"id": "f2",
+					"label": "",
+					"value": "2026"
+				},
+				{
+					"id": "f3",
+					"label": "",
+					"value": "Available"
+				}
+			]
+		}
+	},
+	"small": {
+		"props": {
+			"heading": "Small Cloud, Field",
+			"image": {
+				"assetId": "@media:ac-weather-1",
+				"alt": "A cloud"
+			},
+			"width": 25,
+			"height": 25,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "",
+					"value": "Gouache and linocut on paper"
+				},
+				{
+					"id": "f1",
+					"label": "",
+					"value": "25 × 25 cm"
+				},
+				{
+					"id": "f2",
+					"label": "",
+					"value": "2025"
+				},
+				{
+					"id": "f3",
+					"label": "",
+					"value": "Available"
+				}
+			]
+		}
+	},
+	"very-large": {
+		"props": {
+			"heading": "A piece wider than the table",
+			"image": {
+				"assetId": "@media:ac-tide-3",
+				"alt": "A long shoreline"
+			},
+			"width": 240,
+			"height": 80,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "",
+					"value": "Gouache on canvas"
+				},
+				{
+					"id": "f1",
+					"label": "",
+					"value": "240 × 80 cm"
+				},
+				{
+					"id": "f2",
+					"label": "",
+					"value": "2025"
+				},
+				{
+					"id": "f3",
+					"label": "",
+					"value": "Available"
+				}
+			]
+		}
+	},
+	"no-sizes": {
+		"props": {
+			"heading": "A work with no sizes yet",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 0,
+			"height": 0,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "",
+					"value": "Gouache on paper"
+				},
+				{
+					"id": "f1",
+					"label": "",
+					"value": "Available"
+				}
+			]
+		}
+	},
+	"no-furniture": {
+		"props": {
+			"heading": "Lantern Moths",
+			"image": {
+				"assetId": "@media:ac-garden-2",
+				"alt": "Moths"
+			},
+			"width": 35,
+			"height": 35,
+			"furniture": {
+				"assetId": null,
+				"alt": ""
+			},
+			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "",
+					"value": "35 × 35 cm"
+				},
+				{
+					"id": "f1",
+					"label": "",
+					"value": "Available"
+				}
+			]
+		}
+	},
+	"dark": {
+		"props": {
+			"heading": "Night Garden I",
+			"image": {
+				"assetId": "@media:ac-garden-1",
+				"alt": "A garden"
+			},
+			"width": 40,
+			"height": 42,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "",
+					"value": "40 × 42 cm"
+				},
+				{
+					"id": "f1",
+					"label": "",
+					"value": "Available"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer name for a work, which runs over two or three lines on a phone and still reads as one title",
+			"image": {
+				"assetId": "@media:ac-weather-2",
+				"alt": "Grass"
+			},
+			"width": 29,
+			"height": 40,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "",
+					"value": "Gouache"
+				},
+				{
+					"id": "f1",
+					"label": "",
+					"value": "linocut"
+				},
+				{
+					"id": "f2",
+					"label": "",
+					"value": "pencil and two kinds of gold leaf on handmade paper"
+				},
+				{
+					"id": "f3",
+					"label": "",
+					"value": "float-mounted"
+				},
+				{
+					"id": "f4",
+					"label": "",
+					"value": "29 × 40 cm"
+				},
+				{
+					"id": "f5",
+					"label": "",
+					"value": "2024 to 2026"
+				},
+				{
+					"id": "f6",
+					"label": "",
+					"value": "Available"
+				}
+			]
+		}
+	},
+	"missing-image": {
+		"props": {
+			"heading": "A work not yet photographed",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"width": 42,
+			"height": 40,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "",
+					"value": "42 × 40 cm"
+				},
+				{
+					"id": "f1",
+					"label": "",
+					"value": "Available"
+				}
+			]
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "طبقات",
+			"image": {
+				"assetId": "@media:ac-tide-2",
+				"alt": "منحدر بحري"
+			},
+			"width": 28,
+			"height": 60,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "",
+					"value": "غواش على ورق"
+				},
+				{
+					"id": "f1",
+					"label": "",
+					"value": "28 × 60 سم"
+				},
+				{
+					"id": "f2",
+					"label": "",
+					"value": "متاح"
+				}
+			]
+		},
+		"lang": "ar"
+	}
+}

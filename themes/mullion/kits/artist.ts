@@ -27,6 +27,8 @@ const ARTWORK_FIELDS = {
     ],
     default: AVAILABLE
   },
+  width: { type: 'number' as const, label: 'Width (cm)', default: 0, min: 0, max: 1000 },
+  height: { type: 'number' as const, label: 'Height (cm)', default: 0, min: 0, max: 1000 },
   pictures: PICTURES,
   facts: {
     type: 'list' as const,
@@ -250,6 +252,8 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2026',
               availability: AVAILABLE,
+              width: 42,
+              height: 40,
               facts: tombstone('Gouache and linocut on paper', '42 × 40 cm', '2026', 'Available'),
               pictures: shots([['ac-tide-1', 'Wading Birds, Low Tide, 2026.']])
             },
@@ -265,6 +269,8 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2026',
               availability: ENQUIRY,
+              width: 28,
+              height: 60,
               facts: tombstone('Gouache and linocut on paper', '28 × 60 cm', '2026', 'Enquiry only'),
               pictures: shots([['ac-tide-2', 'Strata, 2026.']])
             },
@@ -280,6 +286,8 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2026',
               availability: AVAILABLE,
+              width: 90,
+              height: 30,
               facts: tombstone('Gouache and linocut on paper', '90 × 30 cm', '2026', 'Available'),
               pictures: shots([['ac-tide-3', 'Long Shore, 2026.']])
             },
@@ -295,6 +303,8 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2026',
               availability: AVAILABLE,
+              width: 40,
+              height: 42,
               facts: tombstone('Gouache and linocut on paper', '40 × 42 cm', '2026', 'Available'),
               pictures: shots([['ac-garden-1', 'Night Garden I, 2026.']])
             },
@@ -310,6 +320,8 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2026',
               availability: ENQUIRY,
+              width: 35,
+              height: 35,
               facts: tombstone('Gouache and linocut on paper', '35 × 35 cm', '2026', 'Enquiry only'),
               pictures: shots([['ac-garden-2', 'Lantern Moths, 2026.']])
             },
@@ -325,6 +337,8 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2025',
               availability: AVAILABLE,
+              width: 40,
+              height: 40,
               facts: tombstone('Gouache and linocut on paper', '40 × 40 cm', '2025', 'Available'),
               pictures: shots([['ac-garden-3', 'The Greenhouse at Night, 2025.']])
             },
@@ -340,6 +354,8 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2025',
               availability: AVAILABLE,
+              width: 25,
+              height: 25,
               facts: tombstone('Gouache and linocut on paper', '25 × 25 cm', '2025', 'Available'),
               pictures: shots([['ac-weather-1', 'Small Cloud, Field, 2025.']])
             },
@@ -355,6 +371,8 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2025',
               availability: AVAILABLE,
+              width: 29,
+              height: 40,
               facts: tombstone('Gouache and linocut on paper', '29 × 40 cm', '2025', 'Available'),
               pictures: shots([['ac-weather-2', 'Wind in the Grass, 2025.']])
             },

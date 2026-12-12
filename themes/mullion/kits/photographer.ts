@@ -244,7 +244,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           browse: { search: false, filters: ['terms.categories'] },
           pageSize: 12
         },
-        entryLayout: 'project',
+        entryLayout: 'session',
         archiveLayout: 'work-index',
         inMenu: true,
         entries: [
@@ -262,10 +262,11 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               facts: facts([['Place', 'Harbour wall, north coast'], ['Type', 'Portrait, outdoors'], ['Year', '2026'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
                 ['ph-shore-1', 'Mid-story, out of the wind.'],
-                ['ph-shore-2', 'A minute later, against the wall.']
+                ['ph-shore-2', 'A minute later, against the wall.'],
+                ['ph-shore-3', 'Then home, the long way, still on the same story.']
               ])
             },
-            body: 'An illustrative portrait study in open shade: no lights, no posing, and one long conversation that the camera was allowed to overhear.'
+            body: 'I stayed by the wall when they set off. Even at the far end of the pier I could still tell which of them was talking.'
           },
           {
             title: 'Salt and Flour',
@@ -281,17 +282,18 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               facts: facts([['Place', 'A bakery on the north coast'], ['Type', 'Portrait, working environment'], ['Year', '2026'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
                 ['ph-salt-1', 'The baker at the shop window, before opening.'],
-                ['ph-salt-2', 'Dough on the bench, shaped by hand.']
+                ['ph-salt-2', 'By six, hands in the dough.'],
+                ['ph-salt-3', 'Half past. The first loaves go in.']
               ])
             },
-            body: ['An illustrative portrait study: the owner of a bakery and the work she does before anyone arrives.', 'The pictures keep to the light from one east-facing window, as a real session would.'].join('\n\n')
+            body: 'There’s a patch of flour on the bench where the light from the window ends. I spent most of the morning with my camera trained on that spot.'
           },
           {
             title: 'Chapter Two',
             terms: { categories: ['portrait'] },
             publishedAt: '2026-10-20',
             draft: false,
-            excerpt: 'Two portraits of people who moved house late in life, in the rooms they chose.',
+            excerpt: 'Three people who moved house in their sixties, in the rooms they chose.',
             featuredImage: sampleRef('ph-chapter-1'),
             values: {
               place: 'The sitters’ own homes',
@@ -300,17 +302,18 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               facts: facts([['Place', 'The sitters’ own homes'], ['Type', 'Portrait, at home'], ['Year', '2026'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
                 ['ph-chapter-1', 'By the window, mid-morning.'],
-                ['ph-chapter-2', 'Two friends on the sofa, afternoon.']
+                ['ph-chapter-3', 'The one thing that had to come too.'],
+                ['ph-chapter-2', 'Across town the same afternoon, two friends and one sofa.']
               ])
             },
-            body: 'A personal series about starting again. Each sitter chose the room and the hour; the pictures were made in whatever light the day gave.'
+            body: 'I asked each of them which piece of furniture they’d unpacked first. We made the portraits there.'
           },
           {
             title: 'Hand-Thrown',
             terms: { categories: ['commercial'] },
             publishedAt: '2026-09-12',
             draft: false,
-            excerpt: 'A sample product study: stoneware from one kiln, photographed as still life.',
+            excerpt: 'A morning with a potter, from the finished shelf back to wet clay on the wheel.',
             featuredImage: sampleRef('ph-ceramics-1'),
             values: {
               place: 'The potter’s studio',
@@ -319,17 +322,18 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               facts: facts([['Place', 'The potter’s studio'], ['Type', 'Commercial, product'], ['Year', '2026'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
                 ['ph-ceramics-1', 'Bowls in oatmeal and charcoal glaze.'],
-                ['ph-ceramics-2', 'A single vase against plaster, raking light.']
+                ['ph-ceramics-3', 'Back to the wheel, to see where they start.'],
+                ['ph-ceramics-2', 'And one on its own, when the sun came round.']
               ])
             },
-            body: 'An illustrative product study: one window, a plaster board and a shot list agreed in advance, so the glazes look as they do in the hand rather than under studio lights.'
+            body: 'We took the bowls back to the window by the wheel. In that low light you can follow every turn of the potter’s hands.'
           },
           {
             title: 'Open Early',
             terms: { categories: ['commercial'] },
             publishedAt: '2026-05-02',
             draft: false,
-            excerpt: 'A neighbourhood coffee shop before the first customer.',
+            excerpt: 'A neighbourhood coffee shop waking up on a wet morning.',
             featuredImage: sampleRef('ph-coffee-1'),
             values: {
               place: 'A coffee shop in town',
@@ -338,10 +342,11 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               facts: facts([['Place', 'A coffee shop in town'], ['Type', 'Commercial, interior and detail'], ['Year', '2026'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
                 ['ph-coffee-1', 'The counter, an hour before opening.'],
-                ['ph-coffee-2', 'A pour-over, step three.']
+                ['ph-coffee-2', 'A practice cup, for nobody in particular.'],
+                ['ph-coffee-3', 'Eight o’clock, and the first customer brings the rain in.']
               ])
             },
-            body: 'An illustrative interior study of the kind a café uses on its menu, website and window: the hour before opening, pendant lights low, daylight doing the work.'
+            body: 'I’d set up for a picture of the counter. In the reflection on the coffee machine I saw the door swing open behind me.'
           },
           {
             title: 'Low Water',
@@ -361,7 +366,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
                 ['ph-estuary-pano', 'Dusk, looking out along the channel.']
               ])
             },
-            body: ['Made on foot, usually alone, usually within an hour either side of low water. The series has no deadline; new pictures are added each season.', 'Prints are made to order on a matte cotton paper.'].join('\n\n')
+            body: 'I walk out as far as the mud allows and take a picture looking back. There are days when the whole distance between one season and the next is a few steps.\n\nPrints are made to order on matte cotton paper.'
           },
           {
             title: 'Cold Water',
@@ -375,16 +380,20 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               year: '2025',
               status: statusValue('Complete'),
               facts: facts([['Place', 'Harbour steps, north coast'], ['Type', 'Portrait, outdoors'], ['Year', '2025'], ['Credits', 'Photography and editing: Mira Field']]),
-              pictures: shots([['ph-swim', 'From the harbour wall, a few seconds after the joke.']])
+              pictures: shots([
+                ['ph-swim-2', 'Going in.'],
+                ['ph-swim', 'Ten minutes later, a few seconds after the joke.'],
+                ['ph-swim-3', 'And then, at last, tea.']
+              ])
             },
-            body: 'An illustrative study made from the top of the wall, looking straight down. They had been in for ten minutes and nobody remembers who started it.'
+            body: 'From the top of the wall I could hear them laughing all the way up the steps. By the time I got down there, nobody could remember the joke.'
           },
           {
             title: 'Rooftops, October',
             terms: { categories: ['landscape'] },
             publishedAt: '2025-10-14',
             draft: false,
-            excerpt: 'An old town from above and from its narrowest streets, in one month’s light.',
+            excerpt: 'An old town seen from the hill, the alley and an upstairs window.',
             featuredImage: sampleRef('ph-roofs-1'),
             values: {
               place: 'An old town',
@@ -393,10 +402,11 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               facts: facts([['Place', 'An old town, inland'], ['Type', 'Personal project, place'], ['Year', '2025'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
                 ['ph-roofs-1', 'Chimneys and clay tiles, early autumn haze.'],
-                ['ph-roofs-2', 'An alley between brick houses.']
+                ['ph-roofs-2', 'Down the steps, the sun gets in only sideways.'],
+                ['ph-roofs-3', 'Four o’clock. The washing comes in.']
               ])
             },
-            body: 'Two weeks of walking the same streets at different hours. The pictures look down on the roofs, then up from the alleys.'
+            body: 'I followed a line of chimney pots down from the hill. It took me two weeks to find the window that looked out over my favourite stretch of washing.'
           }
         ]
       }

@@ -9,7 +9,7 @@ import type { PackMediaSource } from '@catalogue/pack';
 /** Public domain (NOTICE.md): the only licence the Builder accepts for a first-party theme's sample picture. */
 const LICENSE = 'CC0-1.0';
 
-const pic = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.jpg`, import.meta.url)), name, alt, license: LICENSE });
+const pic = (id: string, name: string, alt: string, type: 'jpg' | 'webp' = 'jpg'): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.${type}`, import.meta.url)), name, alt, license: LICENSE });
 
 /** Buildings and rooms first: a new section takes its sample pictures in this order, and its sample words are about houses. */
 export const MULLION_MEDIA: PackMediaSource[] = [
@@ -83,5 +83,14 @@ export const MULLION_MEDIA: PackMediaSource[] = [
   pic('ac-tide-2', 'Artwork: Tide 2', 'A tall illustration of a sea cliff in stacked horizontal strata with gulls, in ink blue and cream'),
   pic('ac-tide-3', 'Artwork: Tide 3', 'A very wide illustration of a long shoreline with rhythmic wave lines in ink blue and warm grey'),
   pic('ac-weather-1', 'Artwork: Weather 1', 'A square illustration of a small cloud over a field with a single umbrella-shaped tree in warm grey and ochre'),
-  pic('ac-weather-2', 'Artwork: Weather 2', 'An illustration of wind moving through tall grass in sage and cream')
+  pic('ac-weather-2', 'Artwork: Weather 2', 'An illustration of wind moving through tall grass in sage and cream'),
+  pic('ac-table', 'Artwork: Table', 'The top of an old oak table with a drawer, three worn books, a brown jug of dry grass and a pair of spectacles on it', 'webp'),
+  pic('ph-swim-2', 'Photography: Swim 2', 'Three older women in swimsuits and bright caps going down weedy stone steps into dark green water'),
+  pic('ph-swim-3', 'Photography: Swim 3', 'A woman with wet grey hair laughing, wrapped in a striped towel, both hands round an enamel mug of tea'),
+  pic('ph-shore-3', 'Photography: Shore 3', 'Two people in work jackets walking away along a wet harbour wall beside a grey sea'),
+  pic('ph-salt-3', 'Photography: Salt 3', 'A baker in a linen apron sliding two round loaves into a deck oven on a long wooden peel'),
+  pic('ph-chapter-3', 'Photography: Chapter 3', 'A window sill with a small brass clock, folded glasses, a potted geranium and a mug, rain on the glass'),
+  pic('ph-ceramics-3', 'Photography: Ceramics 3', 'A potter’s wet hands opening a bowl on the wheel'),
+  pic('ph-coffee-3', 'Photography: Coffee 3', 'A man in a wet raincoat shaking the rain from his cap inside a coffee shop door, seen across the counter'),
+  pic('ph-roofs-3', 'Photography: Roofs 3', 'A woman leaning from an upper window to take in white washing strung between brick houses')
 ];

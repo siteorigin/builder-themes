@@ -9,6 +9,9 @@
  * too unlike its neighbour to share a height, becomes a plate. Fit is how a picture sits in the grid and staggered
  * layouts' fixed slots: cropped to the slot, or contained so artwork and plans show whole on a quiet ground; in a
  * sequence, an upright plate stands in the middle of its row, as a work hangs in its bay.
+ * A story tells one session in order: the title comes first in the page, and the opener is drawn above it, across the
+ * window, and every later caption is set large and read before the frame it belongs to; an upright frame stands to one
+ * side with its words beside it, the next one to the other.
  * Every picture keeps its ratio, so nothing moves as files load.
  *
  * What a click does is the runtime Action's: open the picture in the page's image viewer (a native dialog with a
@@ -91,11 +94,15 @@
 		return out;
 	});
 	const sequence = $derived(variant_layout === 'sequence');
+	const story = $derived(variant_layout === 'story');
+	// A story's uprights take turns at the two sides.
+	const uprights = $derived(shown.slice(1).filter((item) => tall(item.image)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	// With a title and a lead, the lead takes the second half of the row; alone it starts the row.
 	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
 	// What the picture needs to know about the width it is drawn at, by layout.
 	const sizesOf = (image, index) => {
+		if (story) return index ? (tall(image) ? '(min-width: 1320px) 728px, (min-width: 768px) 57vw, 100vw' : '(min-width: 1320px) 1256px, 100vw') : cropped(image, 2, '100vw');
 		if (variant_layout === 'sequence' || variant_fit === 'contain') return sizes;
 		// Staggered, every other picture is smaller and may be cut to an upright slot.
 		if (variant_layout === 'staggered' && index % 2) return cropped(image, 4 / 5, '(min-width: 768px) 50vw, 72vw');
@@ -148,7 +155,7 @@
 						{@const row = sequence ? rows.get(item.id) : undefined}
 						<!-- In a sequence each picture is a plate or one of a pair; a pair's share of the row and shown ratio ride along. -->
 						<li
-							class={['gallery__item', tall(item.image) && 'gallery__item--tall', row && (row.pair ? 'gallery__item--pair' : 'gallery__item--plate'), row?.opens && 'gallery__item--opens']}
+							class={['gallery__item', tall(item.image) && 'gallery__item--tall', row && (row.pair ? 'gallery__item--pair' : 'gallery__item--plate'), row?.opens && 'gallery__item--opens', story && uprights.indexOf(item) % 2 === 1 && 'gallery__item--far']}
 							style:--gallery-own={ratio(item.image)}
 							style:--gallery-share={row?.pair ? row.share : undefined}
 						>
@@ -311,6 +318,13 @@
 		background: color-mix(in srgb, currentColor 8%, transparent);
 	}
 
+	/* Work shown whole is never larger than the screen can hold: a square one keeps to the height an upright does. */
+	:where(.gallery--layout-sequence.gallery--fit-contain .gallery__item--plate:not(.gallery__item--tall)) .gallery__figure,
+	:where(.gallery--layout-sequence.gallery--fit-contain .gallery__item--plate:not(.gallery__item--tall)) > :global(.so-action--image) {
+		width: min(100%, calc(min(80vh, 52rem) * var(--gallery-own, 10)));
+		margin-inline: auto;
+	}
+
 	.gallery__caption {
 		max-width: 60ch;
 		font-family: var(--so-text-small-family);
@@ -468,6 +482,102 @@
 		:where(.gallery--layout-sequence .gallery__item--opens) .gallery__figure,
 		:where(.gallery--layout-sequence .gallery__item--opens) > :global(.so-action--image) {
 			margin-inline-start: auto;
+		}
+	}
+
+	/* A story. The opener runs to the window's edges, close under the header and no taller than the screen can hold with the
+	   title under it; a set that opens on an upright keeps it whole, in the middle. */
+	.gallery:where(.gallery--layout-story) {
+		padding-block-start: 0;
+		container-type: inline-size;
+	}
+	.gallery__inner:where(.gallery--layout-story *) {
+		gap: var(--so-space-xl);
+	}
+	.gallery__intro:where(.gallery--layout-story *) {
+		padding-block-start: 0;
+		/* The story starts after a breath: the title is not the first caption's heading. */
+		margin-block-end: var(--so-space-3xl);
+		border-block-start: 0;
+	}
+	.gallery__heading:where(.gallery--layout-story *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	/* The list's pictures and the title share one column, so the opener can stand over the title. */
+	.gallery__grid:where(.gallery--layout-story *) {
+		display: contents;
+	}
+	:where(.gallery--layout-story) .gallery__item:where(:first-child) {
+		order: -1;
+	}
+	:where(.gallery--layout-story) .gallery__item:where(:not(:first-child):not(:last-child)) {
+		margin-block-end: calc(var(--so-space-section) - var(--so-space-xl));
+	}
+	:where(.gallery--layout-story) .gallery__item:where(:first-child:not(.gallery__item--tall)) {
+		margin-inline: calc(-1 * (var(--nested-band, var(--so-container-gutter)) + max(0px, (100cqi - var(--so-container-content)) / 2)));
+	}
+	:where(.gallery--layout-story .gallery__figure) :global(.gallery__image) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: var(--gallery-own, auto);
+	}
+	:where(.gallery--layout-story .gallery__item:first-child:not(.gallery__item--tall)) :global(.gallery__image) {
+		max-height: max(22rem, calc(100svh - 12rem));
+		object-position: 50% 12%;
+		border-radius: 0;
+	}
+	:where(.gallery--layout-story .gallery__item:first-child:not(.gallery__item--tall)) .gallery__caption {
+		padding-inline: var(--so-container-gutter);
+	}
+	:where(.gallery--layout-story .gallery__item--tall:first-child) .gallery__figure {
+		width: min(100%, calc(min(80vh, 52rem) * var(--gallery-own, 1)));
+		margin-inline: auto;
+		padding-block-start: var(--so-space-lg);
+	}
+	/* Every later caption comes before its frame, at a heading's size: the line that takes you from one to the next. */
+	:where(.gallery--layout-story .gallery__item:not(:first-child)) .gallery__figure {
+		gap: var(--so-space-lg);
+	}
+	.gallery__caption:where(.gallery--layout-story .gallery__item:not(:first-child) *) {
+		order: -1;
+		max-width: 20em;
+		padding-inline-end: 0;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-wrap: balance;
+		color: inherit;
+	}
+	/* The large words leave no room at their end for the mark that a picture opens, so it stands on the picture's corner. */
+	:where(.gallery--layout-story .gallery__grid .gallery__item) > :global(.so-action--image:has(figcaption))::after {
+		content: none;
+	}
+	@media (min-width: 768px) {
+		:where(.gallery--layout-story .gallery__item--tall:not(:first-child)) .gallery__figure {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+			align-items: end;
+		}
+		:where(.gallery--layout-story .gallery__item--tall:not(:first-child) .gallery__figure) > :global(*) {
+			grid-row: 1;
+			grid-column: 6 / -1;
+		}
+		.gallery__caption:where(.gallery--layout-story .gallery__item--tall:not(:first-child) *) {
+			grid-row: 1;
+			grid-column: 1 / span 5;
+		}
+		:where(.gallery--layout-story .gallery__item--far .gallery__figure) > :global(*) {
+			grid-column: 1 / span 7;
+		}
+		.gallery__caption:where(.gallery--layout-story .gallery__item--far.gallery__item--tall *) {
+			grid-column: 8 / -1;
 		}
 	}
 </style>

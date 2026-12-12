@@ -4,19 +4,16 @@
  * and more of the work. Every section reads the entry it is shown for through `{ $entry: field }`, so a new entry only
  * needs its words and pictures.
  *
- * A project's, a room's and a service's pictures run as a sequence of plates and pairs; an artwork is shown whole with
- * its label beside it, because cropping a painting changes it. All read the same custom fields: `pictures` (the
+ * A project's, a room's and a service's pictures run as a sequence of plates and pairs; a photographer's session is told
+ * frame by frame; an artwork hangs at its true size on a wall, then is shown whole, because cropping a painting changes it. All read the same custom fields: `pictures` (the
  * pictures and their captions) and `facts` (rows of a label and a value).
  */
 import { tok } from '@catalogue/dsl';
-import { collectionLayout, pageLink } from '@catalogue/content-dsl';
+import { collectionLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 
 /** A link that fills a 44px tap target (WCAG 2.5.5), its words centred in it. */
 const TAP_TARGET = 'display: inline-flex; align-items: center; min-height: 44px; min-width: 44px';
-
-/** The share an artwork takes beside its note. */
-const WORK_SHARE = 8;
 
 /** The previous and next links: the entry's last line, ruled off, before more of the work. */
 function neighbours(b: ContentBuilder): string {
@@ -146,24 +143,87 @@ function entry(b: ContentBuilder, words: Wording): string[] {
 }
 
 /**
- * An artwork: the work shown whole, and beside it, as a label hangs beside a picture on a wall, its note and its
- * medium, size and availability, and the way to ask about it; the other works follow at their own proportions. A work with no picture yet shows its
- * note and facts alone.
+ * An artwork: hung on a wall at its true size over a table of a known width, its name and label under it; then the
+ * same work as large as the screen allows, the artist's note, the previous and next works and more of them.
  */
 function artwork(b: ContentBuilder): string[] {
-  const work = pictures(b, 'contain');
-  const note = b.place('content.text', { eyebrow: '', heading: '', body: { $entry: 'body' } }, { name: 'Note', variant: { layout: 'stacked' } });
-  const pair = b.place('layout.split', {}, {
-    name: 'Work and label',
-    slots: { primary: [work], secondary: [note, factRows(b), b.link('ask', pageLink('contact'), 'Ask about this work', 'text', { name: 'Enquiry' })] },
-    variant: { side: 'start', divider: 'none' },
-    // On a tablet the work takes seven columns, so its label keeps a reading measure beside it.
-    overrides: { root: { base: { paddingBlockStart: '0px' } }, container: { base: { 'var:primaryShare': WORK_SHARE }, tablet: { 'var:primaryShare': 7 } }, secondary: { base: { gap: tok('space.xl') } } }
-  });
-  (b.nodes[pair] as { when?: unknown }).when = { $entry: 'field.pictures' };
-  const alone = notes(b, '');
-  (b.nodes[alone] as { unless?: unknown }).unless = { $entry: 'field.pictures' };
-  return [header(b), pair, alone, ...more(b, WORK.more)];
+  const wall = b.place(
+    'media.wall',
+    {
+      heading: { $entry: 'title' },
+      headingLevel: 'h1',
+      facts: { $entry: 'field.facts' },
+      image: { $entry: 'featuredImage' },
+      width: { $entry: 'field.width' },
+      height: { $entry: 'field.height' },
+      furniture: sampleImage('ac-table'),
+      furnitureWidth: 140,
+      scaleNote: 'Shown to scale, over a table 140 cm wide.',
+      linkLabel: 'Ask about this work',
+      link: pageLink('contact')
+    },
+    { name: 'On the wall' }
+  );
+  const close = b.place(
+    'media.gallery',
+    { eyebrow: '', heading: '', lead: '', images: { $entry: 'field.pictures' } },
+    { variant: { layout: 'sequence', fit: 'contain' }, name: 'Close to', overrides: { root: { base: { background: tok('color.surface'), paddingBlockStart: '0px', paddingBlockEnd: tok('space.3xl') } } } }
+  );
+  (b.nodes[close] as { when?: unknown }).when = { $entry: 'field.pictures' };
+  const note = b.place('content.text', { eyebrow: '', heading: { $entry: 'excerpt' }, body: { $entry: 'body' } }, { name: 'Note', variant: { layout: 'default' }, overrides: { container: { base: { 'var:headingShare': 6 } } } });
+  (b.nodes[note] as { when?: unknown }).when = { $entry: 'body' };
+  return [wall, close, note, ...more(b, WORK.more)];
+}
+
+/** The photographer's own note after the last frame, large, with the place and the year under it. */
+function afterword(b: ContentBuilder): string {
+  const imprint = b.el(
+    'imprint',
+    'div',
+    { name: 'Place and year', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), rowGap: '0px', textStyle: tok('text.small'), color: tok('color.muted') } } },
+    [b.text('place', 'span', { $entry: 'field.place' }, { name: 'Place', when: { $entry: 'field.place' } }), b.text('year', 'span', { $entry: 'field.year' }, { name: 'Year', when: { $entry: 'field.year' } })]
+  );
+  const inner = b.el(
+    'afterword-inner',
+    'div',
+    { name: 'Note and imprint', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } },
+    [b.rich('note', { $entry: 'body' }, { name: 'Note', when: { $entry: 'body' }, styles: { base: { textStyle: tok('text.h2'), maxWidth: '26em', customCss: 'text-wrap: pretty' }, phone: { textStyle: tok('text.lead') } } }), imprint]
+  );
+  return b.el('afterword', 'div', { name: 'Photographer’s note', collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.2xl') } } }, [inner]);
+}
+
+/** The sessions before and after, by name, as large as a headline: the next story is the way on. */
+function onward(b: ContentBuilder): string {
+  const step = (side: 'prev' | 'next', name: string) =>
+    b.link(side, { $entry: `${side}Entry` }, { $entry: `${side}Entry.title` }, 'plain', {
+      name,
+      when: { $entry: `${side}Entry` },
+      ariaLabel: { $entry: `${side}Entry.label` },
+      icon: side === 'prev' ? 'arrow-left' : 'arrow-right',
+      iconPosition: side === 'prev' ? 'start' : 'end',
+      styles: { base: { textStyle: tok('text.h1'), customCss: `${TAP_TARGET}${side === 'next' ? '; margin-inline-start: auto; text-align: end' : ''}` }, phone: { textStyle: tok('text.h3') } }
+    });
+  const row = b.el(
+    'onward-row',
+    'div',
+    { name: 'Links', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, justify: 'space-between', columnGap: tok('space.lg'), rowGap: tok('space.xs'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') } } },
+    [step('prev', 'Previous session'), step('next', 'Next session')]
+  );
+  return b.el('onward', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, when: { $entry: 'entryNavLabel' }, styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.2xl') } } }, [row]);
+}
+
+/**
+ * A photographer's session, told in the order it happened: the first frame across the window, the title and its line after
+ * it, then each later frame after the words that lead to it. The photographer's note closes it, with the sessions either
+ * side named large.
+ */
+function session(b: ContentBuilder): string[] {
+  const story = b.place(
+    'media.gallery',
+    { eyebrow: '', heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, images: { $entry: 'field.pictures' } },
+    { variant: { layout: 'story' }, name: 'The session' }
+  );
+  return [story, afterword(b), onward(b)];
 }
 
 export const PROJECT_LAYOUT = collectionLayout(
@@ -176,6 +236,18 @@ export const PROJECT_LAYOUT = collectionLayout(
     kind: 'structured'
   },
   (b) => entry(b, WORK)
+);
+
+export const SESSION_LAYOUT = collectionLayout(
+  {
+    id: 'session',
+    name: 'Session',
+    description: 'The first picture across the window with the title after it, then every later picture after its caption, set large, as the session went; then the photographer’s note with the place and year, and the sessions before and after by name.',
+    tags: ['photography', 'session', 'story', 'portrait', 'project', 'portfolio'],
+    target: 'entry',
+    kind: 'structured'
+  },
+  (b) => session(b)
 );
 
 export const SERVICE_LAYOUT = collectionLayout(
@@ -194,7 +266,7 @@ export const ARTWORK_LAYOUT = collectionLayout(
   {
     id: 'artwork',
     name: 'Artwork',
-    description: 'The title and series above the work, shown whole, with its note and its medium, size and availability beside it like a wall label; then the previous and next works, and more.',
+    description: 'The work on a wall at its true size, over a table of a known width, with its name and label; then the work as large as the screen allows, its note, the previous and next works, and more.',
     tags: ['artwork', 'artist', 'illustration', 'painting', 'print', 'series', 'work'],
     target: 'entry',
     kind: 'structured'

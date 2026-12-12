@@ -2,10 +2,11 @@
 import type { CollectionLayout } from '@catalogue/content';
 import { ARTICLE_LAYOUT } from './article';
 import { ARTICLE_INDEX_LAYOUT, ARTWORK_INDEX_LAYOUT, PROJECT_INDEX_LAYOUT, ROOM_INDEX_LAYOUT, WORK_INDEX_LAYOUT } from './index-layouts';
-import { ARTWORK_LAYOUT, PROJECT_LAYOUT, ROOM_LAYOUT, SERVICE_LAYOUT } from './project';
+import { ARTWORK_LAYOUT, PROJECT_LAYOUT, ROOM_LAYOUT, SERVICE_LAYOUT, SESSION_LAYOUT } from './project';
 
 export const MULLION_COLLECTION_LAYOUTS: CollectionLayout[] = [
   PROJECT_LAYOUT,
+  SESSION_LAYOUT,
   ARTWORK_LAYOUT,
   ROOM_LAYOUT,
   SERVICE_LAYOUT,
