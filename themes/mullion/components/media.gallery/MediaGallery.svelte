@@ -101,6 +101,13 @@
 		if (variant_layout === 'staggered' && index % 2) return cropped(image, 4 / 5, '(min-width: 768px) 50vw, 72vw');
 		return cropped(image, 3 / 2, sizes);
 	};
+	// The copy shown in the page of a picture that opens full size. One whose copies all stop short of 960px would be
+	// enlarged to fill its place, so it is drawn from the original.
+	const shownCopy = (image) => {
+		const small = thumbnail(image);
+		const widest = Math.max(0, ...(small?.srcset ?? '').split(', ').map((candidate) => parseInt(candidate.split(' ')[1], 10) || 0));
+		return widest < 960 ? image : small;
+	};
 	const sizes = $derived(
 		variant_layout === 'sequence'
 			? '100vw'
@@ -147,9 +154,9 @@
 						>
 							<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 								<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
-									<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
+									<!-- A picture that opens full size shows a smaller copy here where it has one large enough, so the full one loads only when opened. -->
 									<SoImage
-										image={item.action === 'image' ? thumbnail(item.image) : item.image}
+										image={item.action === 'image' ? shownCopy(item.image) : item.image}
 										sizes={sizesOf(item.image, shown.indexOf(item))}
 										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
 										data-appear={settle ? 'settle' : undefined}
