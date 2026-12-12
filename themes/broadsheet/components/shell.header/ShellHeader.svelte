@@ -687,6 +687,7 @@
 	 * grows past its longest word, so the action's label wraps before the name does, and neither column is ever
 	 * narrower than its longest word. */
 	.so-header__inner {
+		position: relative;
 		display: grid;
 		grid-template-columns: minmax(min-content, max-content) minmax(min-content, 1fr) max-content;
 		grid-template-areas: 'brand end menu' 'nav nav nav';
@@ -701,8 +702,11 @@
 	.so-header__inner::after {
 		content: '';
 		grid-column: 1 / -1;
+		position: absolute;
+		inset-block-start: 100%;
+		/* From the grid's own edges, which already stand inside the gutters. */
+		inset-inline: 0;
 		border-block-end: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 22%, transparent));
-		margin-block-end: -1px;
 	}
 
 	/* The nameplate: the site's name in the headline face, as large as a page title on a wide screen. */

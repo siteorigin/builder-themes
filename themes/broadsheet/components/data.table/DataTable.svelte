@@ -287,6 +287,26 @@
 	:where(.data-table--stress-last.data-table--tone-inverse .data-table__body) :global(:where(tbody > tr) > .so-table__cell:where(:last-child:not(:first-child))) {
 		color: var(--so-color-accent);
 	}
+	/* First row stressed: the row the table is about, its name and its figures in the headline face; the rest stay small.
+	 * A group's label is not such a row and keeps its small capitals. */
+	:where(.data-table--stress-first .data-table__body) :global(:where(tbody > tr:first-child:has(> :not(:first-child):not(:empty))) > .so-table__cell) {
+		--so-table-cell-padding-block: var(--so-space-md);
+		--data-table-cell-family: var(--so-text-h3-family);
+		--data-table-cell-size: var(--so-text-story-size, var(--so-text-h3-size));
+		--data-table-cell-line-height: 1.1;
+		--data-table-cell-weight: var(--so-text-h3-weight);
+		--data-table-cell-tracking: var(--so-text-h3-tracking);
+		vertical-align: baseline;
+		color: var(--so-color-brand);
+	}
+	/* The runtime's least width is in the cell's own em: in the large face it would force every column wide. */
+	/* design-lint-allow selector-weight: the runtime Table gives every column a least width at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
+	:where(.data-table--stress-first .data-table__body) :global(:where(tbody > tr:first-child:has(> :not(:first-child):not(:empty))) > .so-table__cell.so-table__cell.so-table__cell:not(:first-child)) {
+		min-width: 0;
+	}
+	:where(.data-table--stress-first.data-table--tone-inverse .data-table__body) :global(:where(tbody > tr:first-child:has(> :not(:first-child):not(:empty))) > .so-table__cell) {
+		color: var(--so-color-accent);
+	}
 	/* The first row stands under the column names' own line. */
 	:where(.data-table__body) :global(:where(tbody > tr:first-child) > .so-table__cell) {
 		--data-table-line: 0;

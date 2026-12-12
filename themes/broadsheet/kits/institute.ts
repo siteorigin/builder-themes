@@ -229,7 +229,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           caption: 'The main reason riders gave for traveling after midnight, by route',
           table: table(RIDERS_HEAD, RIDERS),
           rowHeaders: true
-        }, { variant: { layout: 'margin' } }),
+        }, { variant: { layout: 'margin', stress: 'first' } }),
         b.place('content.text', {
           eyebrow: '',
           heading: 'How the figures were counted',

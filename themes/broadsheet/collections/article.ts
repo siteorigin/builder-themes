@@ -188,7 +188,7 @@ export const PRINT_LETTER_LAYOUT = collectionLayout(
       b.text('signature', 'p', { $entry: 'author' }, { name: 'Signature', when: { $entry: 'author' }, styles: { base: { textStyle: tok('text.h1'), customCss: italic } } }),
       b.text('postscript', 'p', { $entry: 'field.postscript' }, { name: 'Postscript', when: { $entry: 'field.postscript' }, styles: { base: { textStyle: tok('text.body'), customCss: 'font-style: italic' } } })
     ]);
-    const sheet = b.el('sheet', 'article', { name: 'Letter', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: 'calc(var(--so-container-reading) + 12rem)', marginInline: 'auto', background: tok('color.background'), color: tok('color.text'), paddingBlock: tok('space.2xl'), paddingInline: '6rem' }, tablet: { paddingInline: tok('space.2xl') }, phone: { gap: tok('space.xl'), paddingInline: tok('space.md'), paddingBlock: tok('space.lg') } } }, [
+    const sheet = b.el('sheet', 'article', { name: 'Letter', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: 'calc(var(--so-container-reading) + 12rem)', marginInline: 'auto', background: tok('color.surface'), color: tok('color.text'), paddingBlock: tok('space.2xl'), paddingInline: '6rem' }, tablet: { paddingInline: tok('space.2xl') }, phone: { gap: tok('space.xl'), paddingInline: tok('space.md'), paddingBlock: tok('space.lg') } } }, [
       head,
       b.el('writing', 'div', { name: 'Greeting and text', styles: { base: { layout: 'stack', gap: tok('space.md') } } }, [greeting, text]),
       job, sign

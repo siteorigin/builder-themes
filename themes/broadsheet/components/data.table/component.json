@@ -406,6 +406,9 @@
 				},
 				"last": {
 					"label": "Last column large, in the brand color"
+				},
+				"first": {
+					"label": "First row large, in the brand color"
 				}
 			}
 		}

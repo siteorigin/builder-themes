@@ -24,12 +24,12 @@ const ISSUE_14: LinkValue = { ...collectionLink('essays'), term: { taxonomy: 'ta
 /** The subjects the issue's index lists, each a tag of the essays. */
 const SUBJECTS: Array<[id: string, label: string]> = [['books', 'Books'], ['bridges', 'Bridges'], ['libraries', 'Libraries'], ['night-work', 'Night work'], ['rivers', 'Rivers']];
 
-/** The index at the back of the issue: each subject with the pieces filed under it, and the page each starts on. */
+/** The index at the back of the issue, set as large as its headlines: each subject with the pieces filed under it, and
+ *  the page each starts on. */
 const indexSection = (b: ContentBuilder) => {
   const nodes = b.nodes as Record<string, GraphNode>;
-  // Each subject is one inline box, so no column breaks inside it.
   const subjects = SUBJECTS.map(([id, label]) => {
-    const line = b.el(`${id}-line`, 'p', { name: 'Piece', styles: { base: { layout: 'row', gap: tok('space.md'), justify: 'space-between', align: 'baseline', textStyle: tok('text.body') } } }, [
+    const line = b.el(`${id}-line`, 'p', { name: 'Piece', styles: { base: { layout: 'row', gap: tok('space.md'), justify: 'space-between', align: 'baseline', textStyle: tok('text.lead') } } }, [
       b.link(`${id}-title`, { $item: 'entryLink' }, { $item: 'title' }, 'plain', { name: 'Title', styles: { customCss: 'display: inline-block; padding-block: max(0px, calc((44px - 1lh) / 2)); text-wrap: pretty' } }),
       b.text(`${id}-page`, 'span', { $item: 'field.startPage' }, { name: 'Page', when: { $item: 'field.startPage' }, styles: { color: tok('color.brand'), customCss: 'flex: none; font-variant-numeric: lining-nums tabular-nums; word-break: keep-all; white-space: nowrap' } })
     ]);
@@ -40,15 +40,15 @@ const indexSection = (b: ContentBuilder) => {
       list: { $query: { collectionId: ESSAYS, where: [{ field: 'terms.tags', op: 'contains', value: id }], sort: [{ field: 'title' }] }, empty: 'Nothing yet.' },
       children: [line]
     } as GraphNode;
-    return b.el(`${id}-subject`, 'div', { name: label, styles: { base: { layout: 'stack', gap: '0', paddingBlockEnd: tok('space.xl'), customCss: 'display: inline-flex; width: 100%' } } }, [
-      b.text(`${id}-heading`, 'h3', label, { name: 'Subject', styles: { textStyle: tok('text.story'), customCss: 'font-style: italic; font-weight: 400' } }),
-      `${id}-loop`
+    return b.el(`${id}-subject`, 'div', { name: label, styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 7fr) minmax(0, 5fr)', columnGap: tok('space.xl'), align: 'baseline' }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.xs') } } }, [
+      b.text(`${id}-heading`, 'h3', label, { name: 'Subject', styles: { base: { textStyle: tok('text.display'), customCss: 'font-style: italic; font-weight: 400; font-size: calc(var(--so-text-display-size) * 1.5); line-height: 1; margin-inline-start: -0.04em' }, tablet: { customCss: 'font-size: var(--so-text-display-size); line-height: 1' }, phone: { customCss: 'font-size: calc(var(--so-text-display-size) * 1.25); line-height: 1' } } }),
+      b.el(`${id}-pieces`, 'div', { name: 'Pieces', styles: { base: { layout: 'stack', gap: '0' } } }, [`${id}-loop`])
     ]);
   });
-  return b.el('index', 'section', { name: 'Index', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.2xl') } } }, [
-    b.el('index-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') } } }, [
-      b.text('index-heading', 'h2', 'Index to Issue 14', { name: 'Heading', styles: { textStyle: tok('text.h2') } }),
-      b.el('index-subjects', 'div', { name: 'Subjects', styles: { base: { customCss: 'columns: 3 16rem; column-gap: var(--so-space-2xl)' } } }, subjects)
+  return b.el('index', 'section', { name: 'Index', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } } }, [
+    b.el('index-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.text('index-heading', 'h2', 'Index to Issue 14', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
+      b.el('index-subjects', 'div', { name: 'Subjects', styles: { base: { layout: 'stack', gap: tok('space.xl') }, phone: { gap: tok('space.2xl') } } }, subjects)
     ])
   ]);
 };
@@ -312,7 +312,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
-        b.place('site.search', { eyebrow: '', heading: 'Search the Review', headingLevel: 'h1', lead: 'Every essay, dispatch and review the magazine has published. Search by title, by a writer or by a line you remember.', placeholder: 'A title, a writer or a line' }),
+        b.place('site.search', { eyebrow: '', heading: 'Search the Review', headingLevel: 'h1', lead: '', placeholder: 'A title, a writer or a line' }, { overrides: { root: { base: { paddingBlock: tok('space.2xl') } }, heading: { base: { textStyle: tok('text.h3') } }, form: { base: { maxWidth: 'none' } } } }),
         indexSection(b)
       ])
     ],
