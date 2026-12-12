@@ -550,6 +550,54 @@
 							"label": "Equal"
 						}
 					]
+				},
+				"routeShare": {
+					"css": "--form-route-split",
+					"kind": "number",
+					"label": "Form width",
+					"description": "How many of twelve columns the lines and the form take beside the steps, from desktop up, in the Lines in, one line out layout.",
+					"min": 6,
+					"max": 8,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Narrower form"
+						},
+						{
+							"value": 8,
+							"label": "Two thirds"
+						}
+					]
+				},
+				"cableShare": {
+					"css": "--form-cable-split",
+					"kind": "number",
+					"label": "Cable width",
+					"description": "How many of twelve columns the bundle of cables takes, from desktop up, in the A cable to the last step layout.",
+					"min": 1,
+					"max": 4,
+					"step": 1,
+					"default": 2,
+					"presets": [
+						{
+							"value": 1,
+							"label": "Narrow"
+						},
+						{
+							"value": 2,
+							"label": "Standard"
+						},
+						{
+							"value": 4,
+							"label": "Wide"
+						}
+					]
 				}
 			}
 		},
@@ -696,6 +744,26 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"routeForm": {
+			"nodeId": "routeForm",
+			"label": "Lines and form",
+			"styleControls": []
+		},
+		"routeSteps": {
+			"nodeId": "routeSteps",
+			"label": "Steps after the form",
+			"styleControls": []
+		},
+		"cableColumn": {
+			"nodeId": "cableColumn",
+			"label": "Cables",
+			"styleControls": []
+		},
+		"cableForm": {
+			"nodeId": "cableForm",
+			"label": "Form beside the cables",
+			"styleControls": []
 		}
 	},
 	"examples": [
@@ -863,6 +931,30 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Form and steps",
+			"part": "container",
+			"variable": "routeShare",
+			"between": [
+				"routeForm",
+				"routeSteps"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Cables and form",
+			"part": "container",
+			"variable": "cableShare",
+			"between": [
+				"cableColumn",
+				"cableForm"
+			],
+			"of": 12,
+			"sizing": "tracks"
 		}
 	],
 	"variantAxes": {
@@ -904,6 +996,12 @@
 				},
 				"sheet": {
 					"label": "Specification sheet"
+				},
+				"through": {
+					"label": "Lines in, one line out"
+				},
+				"cable": {
+					"label": "A cable to the last step"
 				}
 			}
 		}

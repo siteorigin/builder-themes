@@ -343,11 +343,12 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           heading: 'Discuss your business needs',
           headingLevel: 'h1',
           lead: 'A few lines is enough. We will ask for more if we need it.',
-          stepsHeading: 'From your message to a quote',
+          stepsHeading: '',
           steps: [
             { title: 'We read your request', text: 'With the service you chose, and anything you said about the business.' },
             { title: 'We reply by email', text: 'Usually with a question or two about the business and the systems you use now.' },
-            { title: 'A call, if it would help', text: 'Then a quote, or a proposal for a project.' }
+            { title: 'We call, if it would help', text: 'Some things are quicker to explain out loud.' },
+            { title: 'You have a quote', text: 'Or a written proposal, if it is a project.' }
           ],
           contacts: [
             { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
@@ -367,7 +368,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             { label: 'Service of interest', name: 'service', type: 'select', required: true, placeholder: 'Choose a service', options: choices('Managed IT support', 'Network and infrastructure', 'Cloud and workplace migration', 'Backup and recovery planning', 'Technology planning', 'Not sure yet') },
             { label: 'What is happening?', name: 'message', type: 'textarea', required: true, hint: 'What you are dealing with and what you would like to be different.' }
           ]
-        }, { variant: { layout: 'direct' } })
+        }, { variant: { layout: 'cable' } })
       ]),
 
       kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details sent through its form.', inMenu: false }, (b) => [

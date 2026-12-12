@@ -1262,5 +1262,683 @@
 				}
 			}
 		}
+	},
+	"layout-through-page": {
+		"variants": {
+			"layout": "through"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Talk to the person who does the work",
+			"lead": "Call, write, or send the form. Whichever is easier.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We reply by email",
+					"text": "Usually to arrange a first call."
+				},
+				{
+					"id": "s2",
+					"title": "First conversation",
+					"text": "You say what has happened; we say what we would do."
+				}
+			],
+			"stepsHeading": ""
+		}
+	},
+	"layout-through-two-steps": {
+		"variants": {
+			"layout": "through"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Talk to the person who does the work",
+			"lead": "Call, write, or send the form. Whichever is easier.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We read it",
+					"text": "The same person replies."
+				},
+				{
+					"id": "s2",
+					"title": "You have an answer",
+					"text": "By email."
+				}
+			],
+			"stepsHeading": ""
+		}
+	},
+	"layout-through-five-steps": {
+		"variants": {
+			"layout": "through"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Talk to the person who does the work",
+			"lead": "Call, write, or send the form. Whichever is easier.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "One person reads the whole of it",
+					"text": "The person who would do the work, not a shared inbox."
+				},
+				{
+					"id": "s2",
+					"title": "They write back with whatever they still need to know",
+					"text": "Usually a question or two."
+				},
+				{
+					"id": "s3",
+					"title": "A conversation, if it would help",
+					"text": ""
+				},
+				{
+					"id": "s4",
+					"title": "A proposal set out in writing",
+					"text": "What is included, what is not, and what we would need from you."
+				},
+				{
+					"id": "s5",
+					"title": "You decide whether to go ahead",
+					"text": "Nothing starts until you have said so."
+				}
+			],
+			"stepsHeading": "What happens next"
+		}
+	},
+	"layout-cable-page": {
+		"variants": {
+			"layout": "cable"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Talk to the person who does the work",
+			"lead": "Call, write, or send the form. Whichever is easier.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We reply by email",
+					"text": "Usually to arrange a first call."
+				},
+				{
+					"id": "s2",
+					"title": "First conversation",
+					"text": "You say what has happened; we say what we would do."
+				}
+			],
+			"stepsHeading": ""
+		}
+	},
+	"layout-cable-two-steps": {
+		"variants": {
+			"layout": "cable"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Talk to the person who does the work",
+			"lead": "Call, write, or send the form. Whichever is easier.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We read it",
+					"text": "The same person replies."
+				},
+				{
+					"id": "s2",
+					"title": "You have an answer",
+					"text": "By email."
+				}
+			],
+			"stepsHeading": ""
+		}
+	},
+	"layout-cable-five-steps": {
+		"variants": {
+			"layout": "cable"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Talk to the person who does the work",
+			"lead": "Call, write, or send the form. Whichever is easier.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "One person reads the whole of it",
+					"text": "The person who would do the work, not a shared inbox."
+				},
+				{
+					"id": "s2",
+					"title": "They write back with whatever they still need to know",
+					"text": "Usually a question or two."
+				},
+				{
+					"id": "s3",
+					"title": "A conversation, if it would help",
+					"text": ""
+				},
+				{
+					"id": "s4",
+					"title": "A proposal set out in writing",
+					"text": "What is included, what is not, and what we would need from you."
+				},
+				{
+					"id": "s5",
+					"title": "You decide whether to go ahead",
+					"text": "Nothing starts until you have said so."
+				}
+			],
+			"stepsHeading": "What happens next"
+		}
+	},
+	"narrow-through-form": {
+		"variants": {
+			"layout": "through"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Talk to the person who does the work",
+			"lead": "Call, write, or send the form. Whichever is easier.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We reply by email",
+					"text": "Usually to arrange a first call."
+				},
+				{
+					"id": "s2",
+					"title": "First conversation",
+					"text": "You say what has happened; we say what we would do."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:routeShare": 6
+				}
+			}
+		}
+	},
+	"narrow-cables": {
+		"variants": {
+			"layout": "cable"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Talk to the person who does the work",
+			"lead": "Call, write, or send the form. Whichever is easier.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We reply by email",
+					"text": "Usually to arrange a first call."
+				},
+				{
+					"id": "s2",
+					"title": "First conversation",
+					"text": "You say what has happened; we say what we would do."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:cableShare": 1
+				}
+			}
+		}
+	},
+	"wide-cables": {
+		"variants": {
+			"layout": "cable"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Talk to the person who does the work",
+			"lead": "Call, write, or send the form. Whichever is easier.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We reply by email",
+					"text": "Usually to arrange a first call."
+				},
+				{
+					"id": "s2",
+					"title": "First conversation",
+					"text": "You say what has happened; we say what we would do."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:cableShare": 4
+				}
+			}
+		}
+	},
+	"rtl-through": {
+		"props": {
+			"provider": "endpoint",
+			"endpoint": "https://forms.example.com/f/abc123",
+			"eyebrow": "اتصل بنا",
+			"heading": "أرسل لنا رسالة",
+			"lead": "أخبرنا باختصار عن عملك وما تحتاج إليه، وسيرد عليك أحد الشركاء خلال يوم عمل واحد.",
+			"submitLabel": "إرسال",
+			"whatNext": "سيرد عليك أحد الشركاء خلال يوم عمل واحد.",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "الاسم",
+					"name": "الاسم",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f2",
+					"label": "البريد الإلكتروني",
+					"name": "البريد",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f3",
+					"label": "الهاتف",
+					"name": "الهاتف",
+					"type": "tel",
+					"required": false,
+					"placeholder": "",
+					"hint": "اختياري."
+				},
+				{
+					"id": "f4",
+					"label": "كيف يمكننا مساعدتك؟",
+					"name": "كيف",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "نقرأ رسالتك",
+					"text": "الشخص نفسه يرد عليك."
+				},
+				{
+					"id": "s2",
+					"title": "لديك إجابة",
+					"text": "بالبريد الإلكتروني."
+				}
+			]
+		},
+		"variants": {
+			"layout": "through"
+		}
+	},
+	"rtl-cable": {
+		"props": {
+			"provider": "endpoint",
+			"endpoint": "https://forms.example.com/f/abc123",
+			"eyebrow": "اتصل بنا",
+			"heading": "أرسل لنا رسالة",
+			"lead": "أخبرنا باختصار عن عملك وما تحتاج إليه، وسيرد عليك أحد الشركاء خلال يوم عمل واحد.",
+			"submitLabel": "إرسال",
+			"whatNext": "سيرد عليك أحد الشركاء خلال يوم عمل واحد.",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "الاسم",
+					"name": "الاسم",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f2",
+					"label": "البريد الإلكتروني",
+					"name": "البريد",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f3",
+					"label": "الهاتف",
+					"name": "الهاتف",
+					"type": "tel",
+					"required": false,
+					"placeholder": "",
+					"hint": "اختياري."
+				},
+				{
+					"id": "f4",
+					"label": "كيف يمكننا مساعدتك؟",
+					"name": "كيف",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "نقرأ رسالتك",
+					"text": "الشخص نفسه يرد عليك."
+				},
+				{
+					"id": "s2",
+					"title": "لديك إجابة",
+					"text": "بالبريد الإلكتروني."
+				}
+			]
+		},
+		"variants": {
+			"layout": "cable"
+		}
+	},
+	"layout-through-dark": {
+		"variants": {
+			"layout": "through",
+			"tone": "inverse"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Talk to the person who does the work",
+			"lead": "Call, write, or send the form. Whichever is easier.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We reply by email",
+					"text": "Usually to arrange a first call."
+				},
+				{
+					"id": "s2",
+					"title": "First conversation",
+					"text": "You say what has happened; we say what we would do."
+				}
+			],
+			"stepsHeading": ""
+		}
+	},
+	"layout-cable-dark": {
+		"variants": {
+			"layout": "cable",
+			"tone": "inverse"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Talk to the person who does the work",
+			"lead": "Call, write, or send the form. Whichever is easier.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We reply by email",
+					"text": "Usually to arrange a first call."
+				},
+				{
+					"id": "s2",
+					"title": "First conversation",
+					"text": "You say what has happened; we say what we would do."
+				}
+			],
+			"stepsHeading": ""
+		}
 	}
 }
