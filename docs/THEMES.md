@@ -254,23 +254,26 @@ Published, MIT-0. Brief: `themes/bramwell/BRIEF.md`.
   no resting shadow. Evergreen softens its corners.
 - **Motion:** a fade on entrance; colour and underline changes after that.
 - **Kits:**
-  - Consultant (the default; the theme's own look): a before and after record along the foot of the opening.
+  - Consultant (the default; the theme's own look): one piece of work, before and after, along the foot of the
+    opening.
   - Accountant (Ledger): services as a full-height yellow index.
   - Law firm (Paper): three principals with their practices.
   - Recruitment (Signal): two doors that fill the opening, one for each side of a hire.
-  - Engineering (Charcoal): machined metal over a specification record.
+  - Engineering (Charcoal): a machined impeller behind the words, over a short specification record.
   - Financial adviser (Evergreen): an example plan in stepped stages.
-  - IT services (Slate): a picture standing in the rail beside a numbered index.
-- **Looks:** its own; Paper (stone and walnut); Slate (ice blue and navy); Charcoal (graphite and brass); Ledger
+  - IT services (Slate): a wall of cables running into a numbered index.
+- **Looks:** its own; Paper (stone and walnut); Slate (ice blue and navy); Charcoal (graphite and silver); Ledger
   (white and legal-pad yellow); Signal (persimmon and near-black); Evergreen (bottle green to mint).
-- **Layouts worth knowing:** thirty collection layouts, an entry and an archive for each kit's services, cases,
-  people, vacancies, capabilities, projects and resources.
+- **Layouts worth knowing:** thirty-one collection layouts: an article, and an entry and an archive for each kit's
+  services, cases, people, vacancies, capabilities, projects and resources.
 - **Moves by family:**
   - `shell`: a compact bar with one square enquiry button; a dark footer hung from a strong rule.
-  - `hero`, `intro`: the evidence field, its full height, along the foot, under a panorama or beside a picture; an
-    inner page opens as a title band, a statement, a plate over a picture or beside an upright one.
+  - `hero`, `intro`: the evidence field, its full height, along the foot, under a panorama, beside a picture, over one
+    or joined to it; an inner page opens as a title band, a statement, a plate over a picture or beside an upright
+    one.
   - `features`: numbered service rows, the whole row a link, hung from the rail.
-  - `content`: numbered steps in the rail, side by side with large numerals, or as full-width stages.
+  - `content`: numbered steps in the rail, side by side with large numerals, or as full-width stages; long text set in
+    ruled rows, columns, stages or under large headings.
   - `team`, `faq`: portraits beside the heading, across the page or one to a row; questions as a ruled list or large
     on the strong field.
   - `data`, `pricing`: ruled tables that read whole on a phone; one featured plan on the dark ground.
@@ -414,8 +417,8 @@ Published, MIT-0. Brief: `themes/mullion/BRIEF.md`.
   picture; rows on hairlines, never boxes. Paper and Ochre give the work a mount or a mat.
 - **Motion:** a fade on entrance; a picture's tone lowers under a pointer.
 - **Kits:**
-  - Photographer (the default; the theme's own look): a photograph running out to the window's edge, words in the
-    rail.
+  - Photographer (the default; the theme's own look): one photograph filling the window, the title on a corner of the
+    page cut out of it.
   - Architect (Bright): one line of large type over a house from edge to edge; projects as a sequence of plates.
   - Interior designer (Clay): a room and a closer view of it, two unequal uprights on one line.
   - Artist or illustrator (Ochre): one print in a cream mat, centred on the wall, its label beside it.
@@ -425,14 +428,17 @@ Published, MIT-0. Brief: `themes/mullion/BRIEF.md`.
   article, and an index for each but the service that hangs the way its work does.
 - **Moves by family:**
   - `shell`: one near-invisible line with the enquiry as a text link; a footer signed like a print.
-  - `hero`: the opening, at either side, centred on the wall or to the window's edge, with an optional second picture;
-    one wide picture; type alone.
+  - `hero`: the opening, at either side, centred on the wall, to the window's edge or filling the window, with an
+    optional second picture; one wide picture; type alone.
   - `blog`: the work index: Sequence hangs pictures by shape, Masonry stands a row at one height, Text is a ruled
     list.
   - `media`: a project's pictures as plates and pairs, staggered or in a grid, cropped or whole; a strip at one
     height.
-  - `content`, `features`: a picture with its words standing on its foot; lists as ruled rows.
+  - `content`, `features`: a picture with its words standing on its foot; lists as ruled rows; stages along one
+    measured line.
   - `testimonials`, `stats`: proof hung like work, with its speaker as the label.
+  - `pricing`, `faq`: services as ruled rows or hung under upright pictures; questions that open row by row, or open
+    answers in columns or on cards like wall labels.
   - `contact`: a title in a rail, two columns of fields, beside a picture, or a sheet on the wall.
 
 ## Solway (`solway`)
