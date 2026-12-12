@@ -483,4 +483,34 @@
 			max-width: none;
 		}
 	}
+	/* A chevron at the end of each row says it opens: down while it is closed, up on the open one. */
+	.tour__step {
+		grid-template-columns: auto minmax(0, 1fr) auto;
+	}
+	.tour__step::after {
+		content: '';
+		grid-column: 3;
+		grid-row: 1;
+		align-self: start;
+		width: 0.5em;
+		height: 0.5em;
+		margin-block-start: calc(var(--so-space-md) + 0.35em);
+		margin-inline-end: var(--so-space-2xs);
+		border-block-end: 2px solid var(--tour-muted);
+		border-inline-end: 2px solid var(--tour-muted);
+		rotate: 45deg;
+	}
+	.tour__step:where(:dir(rtl))::after {
+		rotate: -45deg;
+	}
+	.tour__step:where(:has(:global([aria-expanded='true'])))::after {
+		margin-block-start: calc(var(--so-space-md) + 0.6em);
+		border-color: var(--tour-mark);
+		scale: -1;
+	}
+	@media print {
+		.tour__step::after {
+			display: none;
+		}
+	}
 </style>

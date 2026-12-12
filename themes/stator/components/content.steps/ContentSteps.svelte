@@ -255,7 +255,7 @@
 			row-gap: var(--so-space-2xl);
 		}
 		.steps__step:where(:nth-child(2n + 1):not(:last-child))::after {
-			width: calc(100% + var(--so-space-xl));
+			width: calc(100% + var(--so-space-xl) - var(--so-space-md));
 		}
 	}
 	/* Desktop: every step on one rail, up to four; from five, three to a row (a rail per row, as on a tablet), so a step's
@@ -267,7 +267,7 @@
 			grid-auto-columns: minmax(0, 1fr);
 		}
 		:where(.steps--layout-default) .steps__step:where(:not(:last-child))::after {
-			width: calc(100% + var(--so-space-xl));
+			width: calc(100% + var(--so-space-xl) - var(--so-space-md));
 		}
 		:where(.steps--layout-default) .steps__list:where(:has(> :nth-child(5))) {
 			grid-auto-flow: row;
@@ -309,7 +309,7 @@
 			column-gap: var(--so-space-lg);
 		}
 		.steps__step:where(.steps__list:has(> :nth-child(3):last-child) > :not(:last-child))::after {
-			width: calc(100% + var(--so-space-lg));
+			width: calc(100% + var(--so-space-lg) - var(--so-space-md));
 		}
 	}
 </style>

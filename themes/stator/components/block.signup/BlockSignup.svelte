@@ -846,9 +846,12 @@
 		border-radius: var(--so-radius-md);
 		background-color: color-mix(in srgb, currentColor 6%, transparent);
 	}
+	/* Not connected yet: a quiet line under the button, with no panel of its own. */
 	.so-form__status--setup:where(:not(:empty)) {
-		border-style: dashed;
-		border-color: var(--form-edge);
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--form-muted);
 	}
 	.so-form__status--sent:where(:not(:empty)) {
 		font-weight: var(--so-text-h3-weight);

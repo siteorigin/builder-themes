@@ -327,22 +327,8 @@
 		}
 	}
 
-	/* Above: the whole opening is the stage, the words centred at the top of it and the picture a sheet the width of the
-	   container, standing on the opening's foot. */
-	:where(.hero--layout-above) {
-		background-color: var(--so-color-stage, var(--so-color-brand));
-		background-image: repeating-radial-gradient(
-			circle at 50% 120%,
-			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
-			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
-		);
-		color: var(--so-color-on-stage, var(--so-color-on-brand));
-		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
-		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
-		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
-		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
-	}
+	/* Above: the words centred over a sheet the width of the container, which stands on the opening's foot. No stage here:
+	   the opening keeps its tone's own ground, so the only colour on it is what the picture marks. */
 	.hero:where(.hero--layout-above) {
 		padding-block: var(--so-space-2xl) 0;
 	}
@@ -355,10 +341,6 @@
 		grid-column: 1 / -1;
 		grid-row: auto;
 		padding: 0;
-	}
-	.hero__lead:where(.hero--layout-above *),
-	.hero__eyebrow:where(.hero--layout-above *) {
-		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
 	}
 	.hero__figure:where(.hero--layout-above *) {
 		grid-column: 1 / -1;

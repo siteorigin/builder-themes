@@ -84,7 +84,7 @@
 				{#each entries as item (item.id)}
 					<li class="posts__item">
 						<article class={['posts__card', !(pictured && has(item.image)) && 'posts__card--bare', so_o?.card]}>
-							{#if pictured && has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
+							{#if pictured && has(item.image)}<SoImage image={item.image} sizes={variant_layout === 'masonry' ? '(min-width: 768px) 50vw, 100vw' : 'auto, 100vw'} class={['posts__image', so_o?.cardImage]} />{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
 								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
 								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
@@ -539,6 +539,12 @@
 		}
 		:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare) :global(.posts__more) {
 			grid-area: 3 / 2;
+		}
+	}
+	/* Exactly four in a grid are two rows of two, never three and a lonely fourth. */
+	@media (min-width: 1024px) {
+		.posts__list:where(.posts--layout-grid:not(.posts--columns-4) *):where(:has(> :nth-child(4):last-child)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 </style>

@@ -112,7 +112,7 @@
 							<SoRichText dir="auto" data-so-text={so_text?.('output')} value={output} class={['example__output-text', so_o?.output]} />
 						</div>
 					</div>
-					{#if has(moreLabel)}
+					{#if has(moreLabel) && !checks}
 						<SoLink data-so-text={so_text?.('moreLabel')} link={moreLink} appearance="text" class={['example__more', so_o?.more]}>{moreLabel}</SoLink>
 					{/if}
 				</div>
@@ -121,6 +121,7 @@
 						{#if has(checkLabel)}<p data-so-text={so_text?.('checkLabel')} class="example__label">{checkLabel}</p>{/if}
 						{#if has(checkQuote)}<p class="example__quote"><mark dir="auto" data-so-text={so_text?.('checkQuote')} class="example__mark">{checkQuote}</mark></p>{/if}
 						{#if has(check)}<p data-so-text={so_text?.('check')} class="example__advice">{check}</p>{/if}
+						{#if has(moreLabel)}<SoLink data-so-text={so_text?.('moreLabel')} link={moreLink} appearance="text" class={['example__more', so_o?.more]}>{moreLabel}</SoLink>{/if}
 					</div>
 				{/if}
 			</div>
@@ -365,7 +366,7 @@
 	}
 
 	/* A 44px target: the text button has no height of its own, so its padding gives it one. */
-	:where(.example__output) :global(.example__more) {
+	:where(.example__output, .example__check) :global(.example__more) {
 		padding-block: var(--so-space-sm);
 	}
 
@@ -481,5 +482,11 @@
 		background-color: var(--so-color-highlight, var(--so-color-surface-alt));
 		-webkit-box-decoration-break: clone;
 		box-decoration-break: clone;
+	}
+	/* A written document is read, not skimmed: from desktop its text takes a step up from the notes around it. */
+	@media (min-width: 1024px) {
+		:where(.example:not(.example--format-code) .example__inner) :global(.example__output-text) {
+			font-size: calc(var(--so-text-body-size) * 1.15);
+		}
 	}
 </style>

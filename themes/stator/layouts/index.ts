@@ -23,15 +23,22 @@ const dark = { variant: { tone: 'inverse' } };
 const plans = (componentId: 'pricing.plans' | 'pricing.toggle') => ({ plans: defaultItems(componentId, 'plans', () => ({ actionLink: pageLink('contact') })) });
 
 /** What the install hero's own example command (`example-cli`, as its defaults and the code block's) prints. */
-const INSTALL_OUTPUT = ['$ example-cli list --assigned-to me', 'id  task                          due', '12  Review the launch checklist   Fri', '14  Update the pricing page       Mon', '15  Answer the support queue      Tue', '', '3 tasks assigned to you'].join('\n');
+export const INSTALL_OUTPUT = ['$ example-cli list --assigned-to me', 'id  task                          due', '12  Review the launch checklist   Fri', '14  Update the pricing page       Mon', '15  Answer the support queue      Tue', '', '3 tasks assigned to you'].join('\n');
 
 /** The documentation page's example: three commands and what the last one prints, which its steps then explain. */
 const DOCS_CODE = ['example-cli init my-team', 'example-cli add "Fix nav" --due fri', 'example-cli list --assigned-to me'].join('\n');
 const DOCS_OUTPUT = ['id  task      due', '1   Fix nav   Fri', '', '1 task assigned to you'].join('\n');
 
+/** Each command of that example on its own: its name, what it does and the line to copy. */
+const DOCS_COMMANDS = [
+  ['init', 'Creates a team and its first, empty list in the folder you run it from.', 'example-cli init my-team'],
+  ['add', 'Adds a task. Put the title in quotes; the due date takes a day or a date.', 'example-cli add "Fix nav" --due fri'],
+  ['list', 'Prints the open tasks, soonest first. Narrow it to one person’s.', 'example-cli list --assigned-to me']
+] as const;
+
 /** The sample product's screens for a layout's rows, tabs and steps, so a page made from it opens complete. */
 const ROW_SCREENS = [['taskline-task', 'taskline-board-focus'], ['taskline-review-focus', 'taskline-review-phone'], ['taskline-weekly-focus', 'taskline-weekly-focus']] as const;
-const rows = () => ({ items: defaultItems('features.alternating', 'items', (_item, i) => ({ image: sampleImage(ROW_SCREENS[i % 3][0]), ...(ROW_SCREENS[i % 3][1] ? { imagePhone: sampleImage(ROW_SCREENS[i % 3][1]) } : {}) })) });
+export const rows = () => ({ items: defaultItems('features.alternating', 'items', (_item, i) => ({ image: sampleImage(ROW_SCREENS[i % 3][0]), ...(ROW_SCREENS[i % 3][1] ? { imagePhone: sampleImage(ROW_SCREENS[i % 3][1]) } : {}) })) });
 const PHONE_SCREENS = ['trailnote-walks', 'trailnote-offline', 'trailnote-share'];
 const phoneRows = () => ({
   items: [
@@ -40,10 +47,20 @@ const phoneRows = () => ({
     { eyebrow: 'Sharing', title: 'Send a walk as a link or a file', text: 'Choose a link, a PDF or a route file for another map app.' }
   ].map((item, i) => ({ ...item, image: sampleImage(PHONE_SCREENS[i]), imagePhone: { assetId: null, alt: '' }, code: '', side: 'end', phoneCrop: 'start', linkLabel: '', link: { type: 'none', target: '' } }))
 });
-const TAB_SCREENS = [['taskline-board-tab', 'taskline-board-focus'], ['taskline-review-tab', 'taskline-review-phone'], ['taskline-timeline-tab', 'taskline-timeline-phone'], ['taskline-weekly-tab', 'taskline-weekly-focus']] as const;
+const TAB_SCREENS = [['taskline-board-tab', 'taskline-board-phone'], ['taskline-review-tab', 'taskline-review-phone'], ['taskline-timeline-tab', 'taskline-timeline-phone'], ['taskline-weekly-tab', 'taskline-weekly-focus']] as const;
 const tabs = () => ({ tabs: defaultItems('tabs.showcase', 'tabs', (_item, i) => ({ ...(i === 3 ? { label: 'Summary', summary: 'How the week went', icon: 'chart-bar', heading: 'The week, counted for you', copy: paragraphs('Finished, under way and blocked, by project, and what carries over to next week.') } : {}), image: sampleImage(TAB_SCREENS[i % 4][0]), ...(TAB_SCREENS[i % 4][1] ? { imagePhone: sampleImage(TAB_SCREENS[i % 4][1]) } : {}) })) });
 const STEP_SCREENS = ['taskline-task', 'taskline-timeline', 'taskline-review', 'taskline-weekly'];
 const steps = () => ({ steps: defaultItems('content.steps-media', 'steps', (_item, i) => ({ ...(i === 3 ? { title: 'Read the week', description: 'The weekly summary counts what finished and names what carries over, so the next plan starts from it.' } : {}), image: sampleImage(STEP_SCREENS[i % 4]) })) });
+
+/** Work a software company does around its product, for the Services page. */
+const SERVICES = [
+  ['download', 'Moving your data', 'Your projects, tasks and dates brought across from a spreadsheet or another tool, checked with you before you switch.'],
+  ['list-checks', 'Setting up', 'Your stages, templates and permissions put in place around the way your team already works.'],
+  ['users', 'Training', 'One session for the people who plan and a shorter one for everybody else, on your own projects.'],
+  ['calendar', 'A first month alongside you', 'A weekly call while the first project runs, to change what is not working.'],
+  ['link', 'Connections', 'Your calendar, chat and sign-in joined to your workspace, and tested.'],
+  ['life-buoy', 'Support', 'Questions answered by email on working days by the people who set it up.']
+].map(([icon, title, description]) => ({ icon, image: { assetId: null, alt: '' }, title, description, linkLabel: '', link: { type: 'none', target: '' } }));
 
 const NO_LINK = { type: 'none', target: '' };
 /** The app stores, at example addresses until the owner sets their own. */
@@ -57,15 +74,15 @@ const ctaLinks = { primaryLabel: 'Talk to us', primaryLink: pageLink('contact'),
 export const STATOR_LAYOUTS: PageLayout[] = [
   // The page starters every theme offers: the same sections, in the same order.
   pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title on its own, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
-  pageLayout({ id: 'services', name: 'Services', description: 'An introduction, a grid of what the product does and a passage of text on a soft background.', category: 'services', tags: ['services', 'features', 'what we do', 'capabilities'] }, (b) => [
+  pageLayout({ id: 'services', name: 'Services', description: 'An introduction, a grid of the services you offer around the product and a passage of text on a soft background.', category: 'services', tags: ['services', 'features', 'what we do', 'capabilities'] }, (b) => [
     intro(b),
-    b.place('features.grid'),
-    b.place('content.text', {}, muted)
+    b.place('features.grid', { eyebrow: '', heading: 'Help with getting started', lead: 'The plan you choose is yours to run. These are for the weeks when you would rather not do it alone.', items: SERVICES }),
+    b.place('content.text', { eyebrow: '', heading: 'How a piece of work starts', body: paragraphs('Write and say what you are moving from, how many people will use it and when you want to be working in it. A person replies with what is worth doing and what it costs.', 'If you can do it yourself in an afternoon, the reply says so.') }, muted)
   ]),
   pageLayout({ id: 'about', name: 'About', description: 'An introduction, the story beside a picture of the product, and the facts about the company.', category: 'about', tags: ['about', 'story', 'company', 'who we are'] }, (b) => [
     intro(b),
     b.place('content.media', { eyebrow: 'Our story', image: sampleImage('taskline-weekly'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
-    b.place('block.facts', {}, muted)
+    inSection(b, [b.place('block.facts', {}, muted)], 'muted')
   ]),
   pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, the ways to get in touch and a contact form.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'support', 'sales'] }, (b) => [
     intro(b),
@@ -91,7 +108,7 @@ export const STATOR_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'home-install', name: 'Home: developer tool', description: 'An install command hero beside what the tool prints, what the tool does, a worked example, how to start and a call to action.', category: 'home', tags: ['home', 'developer', 'cli', 'open source', 'tool'] }, (b) => [
     b.place('hero.install', { note: 'Example commands, for macOS, Linux and Windows.', frameTitle: 'Sample output · ~/website', output: INSTALL_OUTPUT }),
     b.place('features.grid', {}, muted),
-    b.place('demo.example', { heading: 'Add a task, get its number', lead: 'One worked example, so you can see what a command prints before you install anything.', provenance: 'Written by hand to show the format. Not a live run.', inputLabel: 'Command', input: 'example-cli add "Check links" --due fri', output: paragraphs('Added task 16: Check links', 'Due Fri, assigned to you') }, { variant: { format: 'code' } }),
+    b.place('demo.example', { heading: 'Add a task, get its number', lead: 'One worked example, so you can see what a command prints before you install anything.', provenance: 'Written by hand to show the format. Not a live run.', inputLabel: 'Command', input: 'example-cli add "Check links"', output: paragraphs('Added task 16: Check links', 'Assigned to you, no due date') }, { variant: { format: 'code' } }),
     b.place('content.steps', {}, muted),
     b.place('cta.banner', ctaLinks, dark)
   ]),
@@ -128,14 +145,29 @@ export const STATOR_LAYOUTS: PageLayout[] = [
     b.place('blog.featured', { eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1' }, { variant: { tone: 'stage' } }),
     b.place('blog.posts', { heading: 'Earlier releases', count: 12, skipNewest: true }, { variant: { layout: 'text' } })
   ]),
-  pageLayout({ id: 'documentation', name: 'Documentation overview', description: 'An introduction, a command to start with, what each command does, and where to ask.', category: 'other', tags: ['documentation', 'docs', 'guides', 'api reference', 'developer'] }, (b) => [
-    intro(b, { eyebrow: 'Documentation' }),
-    inSection(b, [b.place('code.block', { code: DOCS_CODE, output: DOCS_OUTPUT })]),
-    b.place('content.steps', { eyebrow: '', heading: 'What the three commands do', lead: '', steps: [
-      { icon: 'users', label: '', title: 'Create a team', description: 'Run init with a name. It needs no account and no settings to start.' },
-      { icon: 'plus', label: '', title: 'Add a task', description: 'Put its title in quotes and give it a due date. It gets a number of its own.' },
-      { icon: 'list', label: '', title: 'List your work', description: 'See what is assigned to you and when it is due, as in the output above.' }
-    ] }, muted),
+  pageLayout({ id: 'documentation', name: 'Documentation overview', description: 'A command reference: each command with what it does and the line to copy, beside one whole session and what it prints, which stays in view.', category: 'other', tags: ['documentation', 'docs', 'guides', 'api reference', 'developer'] }, (b) => [
+    b.place('layout.split', {}, {
+      variant: { sticky: 'pin-secondary' },
+      overrides: { container: { base: { 'var:primaryShare': 6 } } },
+      slots: {
+        primary: [
+          b.text('docs-title', 'h1', '{pageTitle}', { name: 'Title', styles: { textStyle: tok('text.h1') } }),
+          b.text('docs-lead', 'p', 'Create a list, add a task and see what is due. None of it needs an account.', { name: 'Lead', styles: { textStyle: tok('text.lead'), color: tok('color.muted'), marginBlockEnd: tok('space.lg') } }),
+          ...DOCS_COMMANDS.map(([name, text, code]) => b.el(`docs-${name}`, 'section', { name, styles: { base: { layout: 'stack', gap: tok('space.sm'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default') } } }, [
+            b.text(`docs-${name}-title`, 'h2', name, { name: 'Command', styles: { textStyle: tok('text.h3'), fontFamily: tok('font.mono') } }),
+            b.text(`docs-${name}-text`, 'p', text, { name: 'What it does', styles: { textStyle: tok('text.body'), color: tok('color.muted') } }),
+            b.place('code.block', { title: '', code, output: '', caption: '', wrap: true })
+          ]))
+        ],
+        secondary: [
+          b.place('code.block', { title: 'A first session', code: DOCS_CODE, output: DOCS_OUTPUT, caption: 'A sample, with example commands.' }),
+          b.place('block.facts', { heading: 'Before you start', items: [
+            { label: 'Runs on', value: 'macOS, Linux and Windows', link: NO_LINK },
+            { label: 'Help', value: 'example-cli help', link: NO_LINK }
+          ] })
+        ]
+      }
+    }),
     b.place('cta.banner', { eyebrow: '', heading: 'Not covered here?', lead: 'Write to us and a person will answer.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' })
   ]),
   pageLayout({ id: 'landing', name: 'Waitlist page', description: 'A focused page for one offer: the product, how it works, a short list of questions and a waitlist signup. No shared menu.', category: 'landing', tags: ['landing', 'waitlist', 'launch', 'signup', 'early access'], showHeader: false }, (b) => [

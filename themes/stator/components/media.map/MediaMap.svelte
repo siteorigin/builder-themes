@@ -22,6 +22,7 @@
 		title = '',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -31,6 +32,8 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
+<!-- With no place to show the section leaves a published page, unless its heading is the page’s title. -->
+{#if so_editing || headingLevel === 'h1' || has(address) || (has(latitude) && has(longitude))}
 <section
 	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -50,6 +53,7 @@
 		</div>
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.map-section--tone-default) {

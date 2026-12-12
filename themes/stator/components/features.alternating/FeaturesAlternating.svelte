@@ -80,7 +80,10 @@
 						{:else}
 							<div class="alternating__field">
 							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', has(item.imagePhone) && 'alternating__picture--wide', item.phoneCrop && item.phoneCrop !== 'start' && `alternating__picture--crop-${item.phoneCrop}`, so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-							{#if has(item.imagePhone)}<SoImage image={item.imagePhone} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', 'alternating__picture--phone', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />{/if}
+							{#if has(item.imagePhone)}
+								<!-- A plain width, not `auto`: a lazy picture sized `auto` has no natural shape to be shown whole at. -->
+								<SoImage image={item.imagePhone} sizes="100vw" fallbackAlt="" class={['alternating__picture', 'alternating__picture--phone', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							{/if}
 							</div>
 						{/if}
 					</li>

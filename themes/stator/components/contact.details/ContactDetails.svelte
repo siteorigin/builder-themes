@@ -294,4 +294,10 @@
 			max-width: var(--so-container-reading);
 		}
 	}
+	/* Every linked address is a finger tall. */
+	:where(.contact__method) :global(a.contact__value) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
 </style>

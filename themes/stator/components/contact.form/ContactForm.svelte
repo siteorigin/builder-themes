@@ -929,11 +929,6 @@
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
-	/* Setup: the provider is missing or the fields clash; the dashed edge reads as "not live yet". */
-	.so-form__status--setup:where(:not(:empty)) {
-		border-style: dashed;
-		border-color: var(--form-edge);
-	}
 	.so-form__status--sent:where(:not(:empty)) {
 		border-color: color-mix(in srgb, var(--so-color-brand) 45%, var(--so-color-border));
 		background-color: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface));
@@ -1165,36 +1160,33 @@
 		}
 	}
 
-	/* Not connected yet: the reason and the address to use meanwhile come first, above the fields, as one notice. */
-	.so-form__panel:where(:has(.so-form__messages--setup)) {
-		display: flex;
-		flex-direction: column;
-	}
+	/* Not connected yet: said quietly under the button, with the address to use meanwhile on the line after it. */
 	.so-form__messages:where(.so-form__messages--setup) {
-		order: -1;
-		margin-block-end: var(--so-space-lg);
-		padding: var(--so-space-md);
-		border-inline-start: 3px solid var(--so-color-brand);
-		background-color: var(--so-color-surface-alt);
+		gap: 0;
+		margin-block-start: var(--so-space-md);
 	}
 	.so-form__status:where(.so-form__messages--setup *):where(:not(:empty)) {
 		margin: 0;
 		padding: 0;
 		border: 0;
 		background: none;
+		color: var(--so-color-muted);
 	}
 	.so-form__instead {
-		margin-block-start: var(--so-space-2xs);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
 		overflow-wrap: anywhere;
 	}
-
-	/* A phone: the fallback address in the notice's own size, so a long one stays whole. */
-	@media (max-width: 479.98px) {
-		.so-form__instead {
-			font-size: var(--so-text-small-size);
-			line-height: var(--so-text-small-line-height);
-		}
+	/* A finger's height for the address, its line taking the room back. */
+	:where(.so-form__instead) :global(.so-form__instead-link) {
+		display: inline-block;
+		padding-block: max(0px, calc((44px - 1lh) / 2));
+		margin-block: min(0px, calc((1lh - 44px) / 2));
+	}
+	:where(.so-form__contact) :global(a.so-form__contact-value) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 	}
 </style>

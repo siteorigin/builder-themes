@@ -49,7 +49,7 @@
 			</div>
 		{/if}
 		{#each entries as item (item.id)}
-			<article class={['featured-post__card', so_o?.card]}>
+			<article class={['featured-post__card', !has(item.image) && 'featured-post__card--words', so_o?.card]}>
 				{#if has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['featured-post__image', so_o?.cardImage]} />{/if}
 				<div class={['featured-post__body', so_o?.cardBody]}>
 					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
@@ -334,5 +334,28 @@
 		font-size: var(--so-text-h2-size);
 		line-height: 1;
 		color: currentColor;
+	}
+	/* No picture: the title takes the start of the row, larger, and what the entry says takes the end. */
+	@media (min-width: 768px) {
+		.featured-post__body:where(.featured-post__card--words *) {
+			flex: 1;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-rows: auto auto auto 1fr;
+			align-content: start;
+			column-gap: var(--so-space-2xl);
+		}
+		.featured-post__body:where(.featured-post__card--words *) > :where(:not(:global(.featured-post__title))) {
+			grid-column: 2;
+		}
+		:where(.featured-post__card--words) :global(.featured-post__title) {
+			grid-column: 1;
+			grid-row: 1 / span 4;
+			align-self: start;
+			font-size: var(--so-text-h1-size);
+			line-height: var(--so-text-h1-line-height);
+		}
+		.featured-post__body:where(.featured-post__card--words *)::after {
+			grid-column: 2;
+		}
 	}
 </style>

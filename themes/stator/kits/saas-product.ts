@@ -74,7 +74,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           imagePhone: sampleImage('taskline-hero-phone'),
           frameTitle: '',
           caption: 'Sample project: Website relaunch'
-        }, { variant: { tone: 'stage' } }),
+        }, { variant: { frame: 'plain' } }),
         b.place('features.alternating', {
           eyebrow: 'What it does',
           heading: 'From plan to review',
@@ -135,7 +135,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           headingLevel: 'h1',
           lead: 'Plan, track, review and report in one place. Choose a part to see what it does.',
           tabs: [
-            { label: 'Board', icon: 'layout-grid', heading: 'Where the week lives', copy: paragraphs('Columns for each stage, cards for each task with its owner and date. A blocked card says who it waits on.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-board-tab'), imagePhone: sampleImage('taskline-board-focus') },
+            { label: 'Board', icon: 'layout-grid', heading: 'Where the week lives', copy: paragraphs('Columns for each stage, cards for each task with its owner and date. A blocked card says who it waits on.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-board-tab'), imagePhone: sampleImage('taskline-board-phone') },
             { label: 'Timeline', icon: 'calendar-days', heading: 'Where the plan lives', copy: paragraphs('Bars for each task across the weeks, with dependencies drawn between them.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-timeline-tab'), imagePhone: sampleImage('taskline-timeline-phone') },
             { label: 'Review', icon: 'clipboard-check', heading: 'Where work gets approved', copy: paragraphs('Everything waiting on you in one queue, with the note and the decision side by side.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-review-tab'), imagePhone: sampleImage('taskline-review-phone') },
             { label: 'Summary', icon: 'chart-bar', heading: 'Where the week ends', copy: paragraphs('Finished, in progress and blocked, by project, ready to read or email.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-weekly-tab'), imagePhone: sampleImage('taskline-weekly-focus') }
@@ -328,8 +328,6 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
-        // The bar continues the stage the board descends from.
-        surface: 'stage',
         links: [
           { label: 'Features', link: pageLink('features'), sub: false },
           { label: 'Pricing', link: pageLink('pricing'), sub: false },

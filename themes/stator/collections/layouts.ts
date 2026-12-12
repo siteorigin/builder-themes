@@ -9,7 +9,8 @@
  *   feature is available (`availability`), or what the guide needs (`requires`). A layout shows only fields its
  *   collection has, since the Builder reports any other as a problem;
  * - `release`: a release note, with the kind of change in mono over a title that names the version, then the date and version;
- * - `example`: a hand-written example, labelled as static and with where it comes from before its text, undated.
+ * - `example`: a hand-written example, labelled as static and with where it comes from before its text, undated;
+ * - `list`: the collection's own address, every entry in one ruled, dated list.
  *
  * Every entry shares one header band (muted, its facts in mono), one picture treatment (the interface frame, at one
  * figure width, never taller than the screen can take, so a phone screenshot stands at phone size instead of filling
@@ -20,6 +21,7 @@ import { tok } from '@catalogue/dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
+import type { GraphNode } from '@shared/types';
 
 /** The width every entry's picture shares: wider than the reading column, so interface text stays legible, and the
  * same on every layout, so the frame's edge never jumps between a feature, a guide, a release and an example. */
@@ -77,8 +79,8 @@ const body = (b: ContentBuilder) => b.rich('body', { $entry: 'body' }, { name: '
  * a crop would cut through: on a phone at 18rem wide at most, its height its own. */
 const WIDE_ON_PHONE = { aspectRatio: '3/2', objectPosition: '0% 0%' };
 const WHOLE_ON_PHONE = null;
-const figure = (b: ContentBuilder, after = false, phoneCrop: Record<string, string> | null = { aspectRatio: '4/5', objectPosition: '38% 0%' }) =>
-  b.el('picture-band', 'div', { name: 'Picture', collapseEmpty: true, styles: { base: after ? { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } : { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+const figure = (b: ContentBuilder, after = false, phoneCrop: Record<string, string> | null = { aspectRatio: '4/5', objectPosition: '38% 0%' }, gap: 'space.2xl' | 'space.lg' = 'space.2xl') =>
+  b.el('picture-band', 'div', { name: 'Picture', collapseEmpty: true, styles: { base: after ? { paddingBlockEnd: tok(gap), paddingInline: tok('container.gutter') } : { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
     b.el('picture-column', 'div', { name: 'Picture column', collapseEmpty: true, styles: { base: { layout: 'stack', align: 'center', width: 'fill', maxWidth: FIGURE_WIDTH, marginInline: 'auto' } } }, [
       b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { width: 'auto', maxWidth: '100%', maxHeight: FIGURE_HEIGHT, radius: tok('radius.lg'), border: tok('border.default'), ...(phoneCrop ? { shadow: tok('shadow.md') } : {}), background: tok('color.surface') }, phone: phoneCrop ? { width: 'fill', objectFit: 'cover', ...phoneCrop } : { maxWidth: '18rem', maxHeight: '48rem' } } })
     ])
@@ -155,11 +157,35 @@ export const EXAMPLE_LAYOUT = collectionLayout(
         ])
       ], 'provenance-', 'space.lg'),
       // The example as a picture first, then the same one as text to read and copy.
-      figure(b, true, WIDE_ON_PHONE),
-      content(b, [body(b)]),
+      figure(b, true, WIDE_ON_PHONE, 'space.lg'),
+      content(b, [body(b)], '', 'space.lg'),
       more(b)
     ])
   ]
 );
 
-export const STATOR_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, DETAIL_LAYOUT, FEATURE_LAYOUT, GUIDE_LAYOUT, RELEASE_LAYOUT, EXAMPLE_LAYOUT];
+/** The list a collection's own address shows: the date in mono at the start, the title and summary beside it and the
+ * entry's picture, when it has one, at the end, on hairlines, as the theme's own lists of posts are. */
+export const LIST_LAYOUT = collectionLayout(
+  { id: 'list', name: 'Dated list', description: 'Every entry in one ruled list: its date in mono, its title and summary, and its picture in a small frame at the end.', tags: ['archive', 'blog', 'changelog', 'list', 'index'], target: 'archive', kind: 'editorial' },
+  (b) => {
+    const row = b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'grid', gridTemplate: '9rem minmax(0, 1fr) auto', columnGap: tok('space.xl'), rowGap: tok('space.sm'), align: 'start', paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default') }, phone: { layout: 'stack' } } }, [
+      b.text('date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: { textStyle: tok('text.small'), fontFamily: tok('font.mono'), color: tok('color.muted') } }),
+      b.el('words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0', maxWidth: '38rem' } } }, [
+        b.el('entry-heading', 'div', { name: 'Title', styles: { base: { textStyle: tok('text.h3') } } }, [
+          // A finger tall however short the title, its line taking the room back.
+          b.link('title', { $item: 'entryLink' }, { $item: 'title' }, 'plain', { name: 'Title link', styles: { customCss: 'display: inline-block; padding-block: max(0px, calc((44px - 1lh) / 2)); margin-block: min(0px, calc((1lh - 44px) / 2))' } })
+        ]),
+        b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body'), color: tok('color.muted') } })
+      ]),
+      b.image('image', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { width: '13rem', aspectRatio: '3/2', objectFit: 'cover', objectPosition: '0% 0%', radius: tok('radius.md'), border: tok('border.default'), background: tok('color.surface') }, phone: { width: '100%' } } })
+    ]);
+    // The loop draws no element of its own: the column around it sets the rows one under another.
+    (b.nodes as Record<string, GraphNode>).loop = { id: 'loop', kind: 'repeat', name: 'Entries on this page', list: { $archive: true }, children: [row] } as GraphNode;
+    return [b.el('list', 'section', { name: 'List', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } } }, [
+      b.el('list-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, ['loop'])
+    ])];
+  }
+);
+
+export const STATOR_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, DETAIL_LAYOUT, FEATURE_LAYOUT, GUIDE_LAYOUT, RELEASE_LAYOUT, EXAMPLE_LAYOUT, LIST_LAYOUT];

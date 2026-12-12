@@ -19,8 +19,8 @@ const USE_CASES = '@collection:use-cases';
 const EXAMPLES = '@collection:examples';
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} turns a short brief into a structured first draft that you review, edit and make your own.';
-const onStage = { variant: { tone: 'stage' } };
 const muted = { variant: { tone: 'muted' } };
+const dark = { variant: { tone: 'inverse' } };
 const stage = { variant: { tone: 'default' } };
 
 /** Where every Start free trial action goes: the product's own sign-up. A placeholder on a reserved example domain until
@@ -114,7 +114,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           b.place('block.callout', { icon: 'shield-check', heading: 'A draft can be wrong', text: 'Check every fact, name and date, and make sure it says what you mean, before it goes out.', actionLabel: '', actionLink: NO_LINK }, { overrides: { root: { base: { marginBlockStart: tok('space.xl') }, phone: { marginBlockEnd: tok('space.lg') } } } })
         ], 'default', 'default', { join: true }),
         b.place('pricing.plans', { eyebrow: 'Pricing', heading: 'Try every feature free for 7 days', lead: 'Both plans start with the same trial; you choose one when it ends. Prices are samples.', plans: PLANS, linkLabel: 'Pricing and plan questions', link: pageLink('pricing') }, muted),
-        b.place('cta.banner', { eyebrow: '', heading: 'Try it on a document you need this week', lead: 'The free trial includes every feature. You choose a plan when it ends.', primaryLabel: 'Start free trial', primaryLink: TRIAL, secondaryLabel: 'Read the examples', secondaryLink: pageLink('examples') }, stage)
+        b.place('cta.banner', { eyebrow: '', heading: 'Try it on a document you need this week', lead: 'The free trial includes every feature. You choose a plan when it ends.', primaryLabel: 'Start free trial', primaryLink: TRIAL, secondaryLabel: 'Read the examples', secondaryLink: pageLink('examples') }, dark)
       ]),
       kitPage({ key: 'use-cases', title: 'Use cases', route: '/use-cases/', description: 'The documents {siteName} helps with, and what each draft includes.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Use cases', heading: 'The documents it helps with', lead: 'Each use case has a template, and a short page on what a draft includes and what you still check.' }, { variant: { tone: 'default', layout: 'marked' } }),
@@ -143,7 +143,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
             { title: 'Get a first draft', description: 'The draft comes back beside your brief, each paragraph under the section it fills, in the tone you chose.', image: sampleImage('draftwise-draft') },
             { title: 'Review and edit', description: 'The checklist marks what matches your brief and flags a line it did not ask for. Keep it or take it out; once nothing is waiting, mark the draft reviewed, then copy or export it.', image: sampleImage('draftwise-review') }
           ]
-        }, { variant: { layout: 'stage' } }),
+        }, { variant: { layout: 'stage' }, overrides: { picture: { base: { aspectRatio: '5/4' }, phone: { aspectRatio: '4/5' } } } }),
         // The limits and the note that qualifies them, one group, as on Home.
         inSection(b, [
           b.place('block.facts', { heading: 'Limits to know about', items: LIMITS }, { variant: { layout: 'grid' } }),
@@ -177,7 +177,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           checkQuote: 'Please reply by Wednesday.',
           check: 'Nobody asked for a reply by a day. Keep the line if it helps, or take it out.',
           note: ''
-        }, onStage),
+        }),
         b.place('demo.example', {
           eyebrow: '',
           heading: 'A long policy, in brief',

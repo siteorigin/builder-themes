@@ -830,4 +830,33 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 			padding-block-start: var(--so-space-xl);
 		}
 	}
+
+	/* On a phone the stage comes straight after the words, so what the tool found is on the first screen; the command and
+	   the actions follow it, sharing a row while their labels fit. */
+	@media (max-width: 767.98px) {
+		.install:where(.install--layout-stage.install--has-figure) {
+			padding-block-end: var(--so-space-section);
+		}
+		.install__content:where(.install--layout-stage.install--has-figure *) {
+			display: contents;
+		}
+		.install__container:where(.install--layout-stage.install--has-figure *) {
+			row-gap: var(--so-space-lg);
+		}
+		.install__figure:where(.install--layout-stage *) {
+			order: 1;
+			padding-block: var(--so-space-lg);
+		}
+		.install__try:where(.install--layout-stage.install--has-figure *) {
+			order: 2;
+		}
+		.install__actions:where(.install--layout-stage.install--has-figure *) {
+			order: 3;
+			flex-flow: row wrap;
+		}
+		:where(.install--layout-stage.install--has-figure .install__actions) :global(.install__action) {
+			flex: 1 1 auto;
+			width: auto;
+		}
+	}
 </style>

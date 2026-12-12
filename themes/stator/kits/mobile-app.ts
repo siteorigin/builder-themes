@@ -97,8 +97,8 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           heading: 'One walk, start to finish',
           images: [
             { image: sampleImage('trailnote-walks'), caption: 'Choose a walk', action: 'image' },
-            { image: sampleImage('trailnote-map'), caption: 'Follow it on the map', action: 'image' },
-            { image: sampleImage('trailnote-note'), caption: 'Pin what you find', action: 'image' },
+            { image: sampleImage('trailnote-walking'), caption: 'Follow it on the map', action: 'image' },
+            { image: sampleImage('trailnote-new'), caption: 'Pin what you find', action: 'image' },
             { image: sampleImage('trailnote-share'), caption: 'Share it', action: 'image' },
             { image: sampleImage('trailnote-pdf'), caption: 'Or print it', action: 'image' }
           ]
@@ -127,6 +127,8 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           lead: 'One walk, from the map to sharing it. The walks and notes in them are samples.',
           images: [
             { image: sampleImage('trailnote-map'), caption: 'A walk on the map', action: 'image' },
+            { image: sampleImage('trailnote-walking'), caption: 'On the way round', action: 'image' },
+            { image: sampleImage('trailnote-new'), caption: 'Writing a note', action: 'image' },
             { image: sampleImage('trailnote-note'), caption: 'A pinned note', action: 'image' },
             { image: sampleImage('trailnote-walks'), caption: 'Your walks', action: 'image' },
             { image: sampleImage('trailnote-offline'), caption: 'Offline maps', action: 'image' },
@@ -134,6 +136,20 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
             { image: sampleImage('trailnote-pdf'), caption: 'Exporting a PDF', action: 'image' }
           ]
         }, { variant: { tone: 'stage', shape: 'screen', arrangement: 'strip' } }),
+        // What each screen is for, in words: the page still says something to a reader who cannot see the pictures, and on
+        // a site that starts without them.
+        b.place('content.steps', {
+          eyebrow: '',
+          heading: 'What each screen is for',
+          lead: '',
+          steps: [
+            { icon: 'map-pin', label: '', title: 'Map and notes', description: 'The walk with its numbered notes. Tap a number to read the note, or the green button to pin a new one where you stand.' },
+            { icon: 'download', label: '', title: 'Offline maps', description: 'The areas saved on your phone, how much room each takes, and whether to wait for Wi-Fi.' },
+            { icon: 'route', label: '', title: 'Sharing', description: 'One walk as a link, a three-page PDF or a route file. Turn sharing off and the link stops.' }
+          ],
+          actionLabel: '',
+          actionLink: NO_LINK
+        }, muted),
         downloadBand(b, 'screenshots-download', 'default')
       ]),
       kitPage({ key: 'support', title: 'Support', route: '/support/', description: 'Help with {siteName}: common problems and how to reach us.' }, (b) => [
