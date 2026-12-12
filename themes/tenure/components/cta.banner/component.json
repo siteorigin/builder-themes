@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "Start with a conversation: a closing band on linen, deep or the brand colour with a heading, what happens next and the actions, and a contact ledger beside it whose telephone number and email address are set large. Use to close a page.",
+	"description": "Start with a conversation: a closing band on linen, deep or the brand colour with a heading, what happens next and the actions, and a contact ledger beside it whose telephone number and email address are set large. Or a signed letter on the firm’s own paper. Use to close a page.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -172,12 +172,27 @@
 			},
 			"group": "Media",
 			"description": "The person a visitor would speak to, shown down the side of the panel. Leave it empty for a panel of words."
+		},
+		"signName": {
+			"type": "string",
+			"label": "Signed by",
+			"default": "",
+			"group": "Text",
+			"description": "The person this invitation comes from, under the words as a letter is signed."
+		},
+		"signRole": {
+			"type": "string",
+			"label": "Their role",
+			"default": "",
+			"group": "Text"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"signName",
+		"signRole",
 		"primaryLabel",
 		"secondaryLabel",
 		"contacts.label",
@@ -247,6 +262,35 @@
 											"when": {
 												"$prop": "lead"
 											}
+										},
+										{
+											"kind": "element",
+											"id": "sign",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "signName",
+													"tag": "p",
+													"text": {
+														"$prop": "signName"
+													},
+													"when": {
+														"$prop": "signName"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "signRole",
+													"tag": "p",
+													"text": {
+														"$prop": "signRole"
+													},
+													"when": {
+														"$prop": "signRole"
+													}
+												}
+											]
 										},
 										{
 											"kind": "element",
@@ -512,6 +556,21 @@
 			"nodeId": "portrait",
 			"label": "Portrait",
 			"styleControls": []
+		},
+		"sign": {
+			"nodeId": "sign",
+			"label": "Signature",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"signName": {
+			"nodeId": "signName",
+			"label": "Signed by",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -542,6 +601,9 @@
 				},
 				"inverse": {
 					"label": "Deep plaque"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
 		},
@@ -558,6 +620,9 @@
 				},
 				"compact": {
 					"label": "Compact, for a short page"
+				},
+				"letter": {
+					"label": "A signed letter"
 				}
 			}
 		}

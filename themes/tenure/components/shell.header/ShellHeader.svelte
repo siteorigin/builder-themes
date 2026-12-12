@@ -891,6 +891,8 @@
 		}
 		:where(.so-header__nav) :global(.so-header__cta) {
 			padding-inline: var(--so-space-md);
+	/* The name folds to two lines before the action ever breaks. */
+			white-space: nowrap;
 		}
 	}
 

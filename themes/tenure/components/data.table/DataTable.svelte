@@ -393,6 +393,20 @@
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 
+	/* From tablets up the column of names keeps room for a short name on one line, and a long one on two. */
+	@media (min-width: 768px) {
+		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
+		:where(.data-table__body) :global(.so-table__scroll th.so-table__row-head) {
+			min-inline-size: 11.5rem;
+		}
+	}
+	@media (min-width: 1024px) {
+		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
+		:where(.data-table--measure-full .data-table__body) :global(.so-table__scroll th.so-table__row-head) {
+			min-inline-size: 20rem;
+		}
+	}
+
 	/*
 	 * The level column: the word marked by its step, set back to plain type, with that many filled bars before it (one
 	 * class per column the level can be in, since a selector cannot count from a value).

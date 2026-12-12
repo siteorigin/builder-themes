@@ -862,18 +862,17 @@
 	.so-form__status:where(.so-form__status--error) {
 		color: var(--form-error);
 	}
-	/* A form that cannot send yet says so before its fields, as a notice set apart from them: a faint panel of the
-	   text colour behind it (so it reads on paper, linen and the dark ground alike), the brand's bar at its start. */
+	/* A form that cannot send yet says so before its fields, in one quiet line with no panel round it, so
+	   the form is still what the section is about. */
 	.so-form__messages:where(.so-form__messages--setup) {
 		margin-block-end: var(--so-space-lg);
 	}
 	/* Stacked, it stands where the form would start, and the fields follow it closely. */
 	.so-form__status:where(.so-form__status--setup) {
 		margin-block-start: var(--so-space-2xl);
-		padding: var(--so-space-sm) var(--so-space-md);
-		border-block-start: 0;
-		border-inline-start: 2px solid var(--form-mark);
-		background-color: color-mix(in srgb, currentColor 6%, transparent);
+		padding: 0;
+		border: 0;
+		color: var(--form-quiet);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-small-weight);
@@ -921,6 +920,7 @@
 		}
 		.so-form__messages {
 			grid-column: 2;
+			max-width: none;
 		}
 		.so-form__messages:where(.so-form__messages--setup) {
 			grid-row: 1;
@@ -992,7 +992,7 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		outline: var(--so-border-plaque, 0 solid transparent);
-		outline-offset: calc(-1 * var(--so-space-sm));
+		outline-offset: calc(-1 * var(--so-space-xs));
 	}
 	:where(.so-form--layout-plaque .so-form__intro, .so-form--layout-plaque-end .so-form__intro) :global(.so-form__picture) {
 		width: calc(100% + 2 * var(--so-space-plaque, var(--so-space-2xl)));
@@ -1004,6 +1004,9 @@
 			margin-inline: 0;
 		}
 		/* Wide: short answers stand two to a row. */
+		.so-form__messages:where(.so-form--layout-wide .so-form__messages) {
+			max-width: none;
+		}
 		.so-form__form:where(.so-form--layout-wide .so-form__form) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -1044,42 +1047,29 @@
 		}
 	}
 
-	/* Not connected: the notice stands as a panel of its own, with the direct ways through set large in it. */
+	/* Not connected, with another way through: the number and the address stand beside the words. */
 	.so-form__messages:where(.so-form__messages--setup:has(.so-form__instead)) {
-		padding: var(--so-space-lg);
-		border: 1px solid var(--form-edge);
-		background-color: var(--form-field);
-	}
-	.so-form__status--setup:where(.so-form__messages:has(.so-form__instead) .so-form__status--setup) {
-		padding: 0;
-		border: 0;
-		background: none;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-lg);
+		color: var(--form-quiet);
 	}
 	.so-form__instead {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0 var(--so-space-xl);
-		margin-block-start: var(--so-space-xs);
+		gap: 0 var(--so-space-lg);
 	}
 	:where(.so-form__instead) :global(.so-form__instead-link) {
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
-		color: var(--form-mark);
-		font-family: var(--so-text-h3-family);
-		font-size: calc(var(--so-text-h3-size) * 0.9);
-		font-weight: var(--so-text-h3-weight);
+		color: var(--form-ink);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-button-weight);
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
-	}
-	/* An address is one long word: on a phone it is set in the reading face, where it fits its line whole. */
-	@media (max-width: 479.98px) {
-		:where(.so-form__instead) :global(.so-form__instead-link:where([href^='mailto:'])) {
-			font-family: var(--so-font-body);
-			font-size: var(--so-text-body-size);
-			letter-spacing: 0;
-		}
 	}
 	@media (min-width: 1024px) {
 		.so-form__intro:where(.so-form--layout-wide .so-form__intro:has(.so-form__contacts)) {

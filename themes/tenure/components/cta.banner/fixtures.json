@@ -150,5 +150,65 @@
 			"tone": "inverse",
 			"layout": "compact"
 		}
+	},
+	"portrait-ledger": {
+		"props": {
+			"eyebrow": "Who you would speak to",
+			"heading": "Talk to Samuel about your business",
+			"lead": "Samuel works with owners approaching a sale or planning when to stop.",
+			"portrait": {
+				"assetId": "@media:p-samuel-lane",
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"letter": {
+		"props": {
+			"eyebrow": "An introduction",
+			"heading": "Start with a conversation",
+			"lead": "Most families come to us through someone they trust. Call the office, or ask for an introduction and a principal will reply. The first meeting carries no charge.",
+			"signName": "Fiona Calder",
+			"signRole": "Founding principal",
+			"portrait": {
+				"assetId": "@media:p-fiona-calder",
+				"alt": ""
+			},
+			"primaryLabel": "Request an introduction",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "letter"
+		}
+	},
+	"letter-plain": {
+		"props": {
+			"eyebrow": "An introduction",
+			"heading": "Start with a conversation",
+			"lead": "Most families come to us through someone they trust. Call the office, or ask for an introduction and a principal will reply. The first meeting carries no charge.",
+			"signName": "",
+			"signRole": "",
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"primaryLabel": "Request an introduction",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "letter"
+		}
 	}
 }

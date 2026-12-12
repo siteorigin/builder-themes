@@ -62,11 +62,13 @@ const EMAIL = 'office@calderprivate.example';
 const OFFICE = '3 Wharf Lane, Port Elstow';
 const ACTION = 'Request an introduction';
 const muted = { variant: { tone: 'muted' } };
-/** How this practice opens its inner pages, and the plaque every page closes on, standing on the footer. */
+/** How this practice opens its inner pages, and the signed letter every page closes on. */
 const opening = { variant: { tone: 'inverse' } };
 /** The bright leaves of a dark site: what there is to read is on the light sheet. */
 const sheet = { variant: { tone: 'sheet' } };
-const closing = { variant: { tone: 'inverse' } };
+const closing = { variant: { tone: 'sheet', layout: 'letter' } };
+/** Few questions, and their answers in view: nobody here is asked to press anything to be told. */
+const answered = { variant: { layout: 'open' } };
 const tel = { type: 'tel', target: PHONE.replace(/[^\d+]/g, '') };
 /** The ledger beside each closing banner (its own default is the flagship's). */
 const CONTACTS = [
@@ -129,8 +131,13 @@ const FIT = [
   { title: 'Who else should be in the room?', description: 'We like to meet a husband, a wife or grown children early, and to know your accountant and solicitor. You decide how much each of them hears. It is hard to look after a family through one person, and harder for them if that person dies first.', advisers: 'Inès Moreau', portrait: sampleImage('p-ines-moreau'), advisersLink: personLink('ines-moreau'), linkLabel: '', link: null }
 ];
 
+/** Who signs the office's letters: the principal whose page it closes. */
+const SIGNED = { name: 'Fiona Calder', role: 'Founding principal', portrait: 'p-fiona-calder' };
+const HUGO = { name: 'Hugo Ferreira', role: 'Principal, investments', portrait: 'p-hugo-ferreira' };
+const INES = { name: 'Inès Moreau', role: 'Principal, family and succession', portrait: 'p-ines-moreau' };
+
 /** The office's ending on most pages: an introduction, never a sale. */
-const introduction = (heading: string, lead: string) => ({ eyebrow: '', heading, lead, primaryLabel: ACTION, primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null, contacts: CONTACTS });
+const introduction = (heading: string, lead: string, by = SIGNED) => ({ eyebrow: '', heading, lead, primaryLabel: ACTION, primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null, contacts: CONTACTS, portrait: sampleImage(by.portrait), signName: by.name, signRole: by.role });
 
 export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
   {
@@ -173,7 +180,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           'content.media',
           {
             eyebrow: 'Philosophy',
-            heading: 'Four people, so that nobody has to pass you on',
+            heading: 'Who knows your affairs when your principal is away?',
             body: [
               'Every household we look after has a principal who knows its affairs end to end: the portfolio, the pensions, the trusts and the people involved.',
               'Before a new family joins, we make sure its principal has the time to do the work properly.'
@@ -234,9 +241,12 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
             secondaryLink: null,
-            contacts: CONTACTS
+            contacts: CONTACTS,
+            portrait: sampleImage(SIGNED.portrait),
+            signName: SIGNED.name,
+            signRole: SIGNED.role
           },
-          { variant: { tone: 'inverse' } }
+          closing
         );
         // The office's own order: who it is for, the people who would look after them, why it stays small, then the year
         // they would have and the facts behind it. The services are in the menu.
@@ -318,18 +328,35 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               { question: 'Do you only manage investments?', answer: 'No. Most families use us for planning and their family affairs as well. You may begin with one and add the others later.' },
               { question: 'Who will we deal with day to day?', answer: 'Your principal, by name, with one colleague who knows your affairs as well as they do.' }
             ]
-          }),
-          b.place('cta.banner', introduction('Request an introduction', 'Tell us a little about your family and we will arrange a first meeting with a principal.'), closing)
+          }, answered),
+          b.place('cta.banner', introduction('Request an introduction', 'Tell us a little about your family and we will arrange a first meeting with a principal.', INES), closing)
         ];
       }),
 
       kitPage({ key: 'investments', title: 'Investment approach', route: '/investments/', description: 'How {siteName} invests: a few mandates, chosen by what the money is for and the risk you can live with.' }, (b) => {
         return [
           b.place('intro.page', { eyebrow: '', heading: 'A portfolio built for what the money is for', lead: 'We manage each family’s portfolio ourselves, within a mandate agreed in writing: what it is for, how much it may move, and what we may and may not do.' }, opening),
+          b.place(
+            'content.media',
+            {
+              eyebrow: 'Our approach',
+              heading: 'Few holdings, held for a long time',
+              body: [
+                'We invest in a considered number of funds and securities across the world, chosen for their cost and their part in the whole, and we trade rarely.',
+                'Every change we make is explained in the next quarterly letter, with the reason for it.'
+              ],
+              points: [{ text: 'Held in your name by an independent custodian' }, { text: 'A written mandate you can change at any review' }, { text: 'Costs shown as amounts, not only percentages' }],
+              image: sampleImage('records-room'),
+              actionLabel: '',
+              linkLabel: 'What we report, and when',
+              link: pageLink('reporting')
+            },
+            { variant: { layout: 'plaque-end' } }
+          ),
           b.place('data.table', {
             eyebrow: 'Mandates',
-            heading: 'Four mandates, one way of thinking',
-            lead: 'Each is the same set of building blocks in different proportions. Your principal will help you choose, and you can hold more than one.',
+            heading: 'Where each part of the family’s money belongs',
+            lead: 'Most families hold more than one mandate: what they need soon in the first, what is for the children in the last.',
             caption: 'Our mandates, by what they are for and how much they can move',
             levelColumn: 'Risk',
             levelWords: 'Lower, Medium, Higher',
@@ -344,22 +371,6 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             ),
             note: 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns.'
           }, { variant: { tone: 'sheet', narrow: 'rows' } }),
-          b.place(
-            'content.media',
-            {
-              eyebrow: 'Our approach',
-              heading: 'Few holdings, held for a long time',
-              body: [
-                'We invest in a considered number of funds and securities across the world, chosen for their cost and their part in the whole, and we trade rarely.',
-                'Every change we make is explained in the next quarterly letter, with the reason for it.'
-              ],
-              points: [{ text: 'Held in your name by an independent custodian' }, { text: 'A written mandate you can change at any review' }, { text: 'Costs shown as amounts, not only percentages' }],
-              image: sampleImage('records-room'),
-              actionLabel: '',
-              linkLabel: ''
-            },
-            { variant: { layout: 'plaque-end' } }
-          ),
           b.place('faq.list', {
             eyebrow: 'Questions',
             heading: 'About investing with us',
@@ -369,8 +380,8 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               { question: 'What if markets fall sharply?', answer: 'They will, from time to time. Your principal will write to you to explain what has happened and whether anything should change, and you can call at any time.' },
               { question: 'Can we exclude certain investments?', answer: 'Yes. Your mandate can set out anything you would rather not own, and we will hold to it.' }
             ]
-          }),
-          b.place('cta.banner', introduction('Talk it through with a principal', 'We will explain the mandates, the costs and the risks, and answer whatever you ask.'), closing)
+          }, answered),
+          b.place('cta.banner', introduction('Talk it through with a principal', 'We will explain the mandates, the costs and the risks, and answer whatever you ask.', HUGO), closing)
         ];
       }),
 
@@ -406,13 +417,13 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               ['Valuation and letter', 'Every quarter', 'Printed or by secure message'],
               ['Review meeting', 'Twice a year, and whenever life changes', 'At our office, at home or by video'],
               ['Tax-year summary', 'Every year, for your accountant', 'Secure message'],
-              ['Costs and charges, as amounts', 'Every year', 'With the spring review'],
+              ['Costs and charges, as amounts', 'Every quarter', 'In the report'],
               ['An up-to-date valuation', 'Whenever you ask', 'By telephone or secure message']
             ]
           ),
           note: ''
         }, { variant: { narrow: 'rows' } }),
-        b.place('cta.banner', { ...introduction('See a sample report', 'Ask at your introductory meeting and we will walk you through one, with the names taken out.') }, closing)
+        b.place('cta.banner', { ...introduction('See a sample report', 'Ask at your introductory meeting and we will walk you through one, with the names taken out.', HUGO) }, closing)
       ]),
 
       kitPage({ key: 'fees', title: 'How we are paid', route: '/fees/', description: 'How {siteName} is paid: by you alone, on a schedule agreed at the outset.' }, (b) => [
@@ -440,7 +451,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             totals: true,
             note: 'Until the three parts add up to more than the minimum, the fee is the minimum. Above it, each rate applies only to the part of the portfolio in its band, so as the portfolio grows the fee as an amount rises while the overall rate falls.'
           },
-          { variant: { tone: 'sheet', narrow: 'rows', measure: 'reading' } }
+          { variant: { tone: 'sheet', narrow: 'rows' } }
         ),
         b.place('pricing.plans', {
           eyebrow: '',
@@ -463,7 +474,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             { question: 'Do you take commission?', answer: 'No. We are paid only by you, so nothing we recommend changes what we earn.' },
             { question: 'Can the fee be taken from the portfolio?', answer: 'Yes, if you prefer, or invoiced to you. We will show you the cost either way.' }
           ]
-        }),
+        }, answered),
         b.place('cta.banner', introduction('Ask for a proposal', 'After the introductory meetings we set out in writing what we would do and what it would cost, within two weeks. Nothing is charged until you agree it.'), closing)
       ]),
 
@@ -573,7 +584,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               inviteLabel: 'Write to Hugo',
               inviteLink: { type: 'email', target: 'hugo@calderprivate.example' },
               adviserLink: personLink('hugo-ferreira'),
-              facts: [row('Held with', 'an independent custodian, in your name'), row('Reports', 'Every quarter'), row('Fee', 'A yearly percentage, shown as an amount')]
+              facts: [row('Held with', 'An independent custodian, in your name'), row('Reports', 'Every quarter'), row('Fee', 'A yearly percentage, shown as an amount')]
             },
             body: [
               'We manage the portfolio ourselves, within a mandate agreed in writing: what the money is for, how much it may move, and anything you would rather not own.',

@@ -317,5 +317,11 @@
 				}
 			}
 		}
+	},
+	"open": {
+		"props": {},
+		"variants": {
+			"layout": "open"
+		}
 	}
 }

@@ -422,7 +422,7 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		outline: var(--so-border-plaque, 0 solid transparent);
-		outline-offset: calc(-1 * var(--so-space-sm));
+		outline-offset: calc(-1 * var(--so-space-xs));
 	}
 	.steps__title:where(.steps--layout-first .steps__step:first-child .steps__title) {
 		font-family: var(--so-text-h2-family);

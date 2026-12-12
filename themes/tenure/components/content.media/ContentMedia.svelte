@@ -361,7 +361,7 @@
 			padding: var(--so-space-plaque, var(--so-space-2xl));
 			background-color: var(--media-plaque);
 			outline: var(--so-border-plaque, 0 solid transparent);
-			outline-offset: calc(-1 * var(--so-space-sm));
+			outline-offset: calc(-1 * var(--so-space-xs));
 		}
 		.media__content:where(.media--layout-plaque-end:not(.media--bare) .media__content) {
 			justify-self: end;

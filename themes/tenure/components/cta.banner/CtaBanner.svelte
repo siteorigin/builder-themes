@@ -7,7 +7,8 @@
 	 *
 	 * The tone paints the band; the panel carries the tone's class too, so its buttons and links take that ground's
 	 * colours from the theme. The layout sets the ledger beside the words, or under them;
-	 * compact is a lower plaque for a short page.
+	 * compact is a lower plaque for a short page; letter is a sheet of the firm's paper, the ledger its letterhead and
+	 * the portrait small in the margin, beside the name of whoever signs it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -24,6 +25,8 @@
 		secondaryLink = null,
 		contacts,
 		portrait = null,
+		signName = '',
+		signRole = '',
 		variant_tone = 'muted',
 		variant_layout = 'default',
 		so_text,
@@ -36,9 +39,10 @@
 		class: className = ''
 	} = $props();
 
-	const tone = $derived(variant_tone === 'default' ? 'brand' : variant_tone === 'inverse' ? 'inverse' : 'muted');
+	const tone = $derived(variant_tone === 'default' ? 'brand' : variant_tone === 'inverse' || variant_tone === 'sheet' ? variant_tone : 'muted');
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const hasSign = $derived(has(signName) || has(signRole));
 	const rows = $derived((Array.isArray(contacts) ? contacts : []).filter((row) => has(row?.value)));
 </script>
 
@@ -54,13 +58,19 @@
 					<SoImage image={portrait} sizes="(min-width: 768px) 33vw, 100vw" class="cta__portrait-image" />
 				</figure>
 			{/if}
-			{#if hasCopy || hasActions}
+			{#if hasCopy || hasSign || hasActions}
 				<div class={['cta__copy', so_o?.content]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="cta__eyebrow">{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if hasSign}
+						<div class={['cta__sign', so_o?.sign]}>
+							{#if has(signName)}<p data-so-text={so_text?.('signName')} class={['cta__sign-name', so_o?.signName]}>{signName}</p>{/if}
+							{#if has(signRole)}<p data-so-text={so_text?.('signRole')} class="cta__sign-role">{signRole}</p>{/if}
+						</div>
+					{/if}
 					{#if hasActions}
 						<div class={['cta__actions', so_o?.actions]}>
 							{#if has(primaryLabel)}
@@ -118,6 +128,25 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The light sheet: the plaque's two colours exchanged. It lies on the page's tinted ground, clear of the footer, and
+	   everything drawn on it follows its colours. */
+	:where(.cta--tone-sheet) {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	:where(.cta__panel--tone-sheet) {
+		--so-color-background: var(--so-color-on-inverse);
+		--so-color-surface: var(--so-color-on-inverse);
+		--so-color-surface-alt: color-mix(in srgb, var(--so-color-inverse) 8%, var(--so-color-on-inverse));
+		--so-color-text: var(--so-color-inverse);
+		--so-color-muted: color-mix(in srgb, var(--so-color-inverse) 80%, var(--so-color-on-inverse));
+		--so-color-brand: var(--so-color-inverse);
+		--so-color-brand-strong: color-mix(in srgb, var(--so-color-inverse) 86%, var(--so-color-on-inverse));
+		--so-color-on-brand: var(--so-color-on-inverse);
+		--so-color-border: color-mix(in srgb, var(--so-color-inverse) 26%, var(--so-color-on-inverse));
+		--so-color-focus: var(--so-color-inverse);
+	}
+
 	.cta__inner {
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -146,15 +175,20 @@
 		--cta-rule: color-mix(in srgb, currentColor 22%, transparent);
 	}
 
-	.cta__panel:where(.cta__panel--tone-inverse) {
+	.cta__panel:where(.cta__panel--tone-inverse, .cta__panel--tone-sheet) {
 		margin-inline: calc(-1 * (var(--so-container-gutter) - var(--so-space-sm)));
 		padding: var(--so-space-plaque, var(--so-space-2xl));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		border-block-end: 1px solid var(--cta-rule);
 	}
+	.cta__panel:where(.cta__panel--tone-sheet) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+		border-block-end: 0;
+	}
 	@media (min-width: 768px) {
-		.cta__panel:where(.cta__panel--tone-inverse) {
+		.cta__panel:where(.cta__panel--tone-inverse, .cta__panel--tone-sheet) {
 			margin-inline: 0;
 			padding-block: var(--so-space-3xl);
 		}
@@ -195,6 +229,27 @@
 		line-height: var(--so-text-lead-line-height);
 		letter-spacing: var(--so-text-lead-tracking);
 	}
+	/* Who signs it: the name in the serif, the role small under it. */
+	.cta__sign {
+		display: flex;
+		flex-direction: column;
+		margin-block-start: var(--so-space-lg);
+	}
+	.cta__sign-name {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.cta__sign-role {
+		color: var(--cta-mark);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
 	.cta__actions {
 		display: flex;
 		flex-wrap: wrap;
@@ -213,6 +268,7 @@
 	}
 	.cta__row {
 		display: grid;
+		align-content: start;
 		gap: var(--so-space-xs);
 		padding-block: var(--so-space-md);
 		border-block-end: 1px solid var(--cta-rule);
@@ -278,18 +334,18 @@
 
 	/* The ledger beside the words: the words start at seven of twelve columns, the ledger takes the rest. */
 	@media (min-width: 1024px) {
-		:where(.cta--layout-default) .cta__panel--ledger {
+		:where(.cta--layout-default) .cta__panel--ledger:where(:not(.cta__panel--portrait)) {
 			--cta-columns: max(2, var(--so-grid-columns));
 			--cta-span: round(max(1, min(var(--cta-columns) - 1, var(--cta-columns) * var(--cta-split) / 12)), 1);
 			grid-template-columns: repeat(var(--cta-columns), minmax(0, 1fr));
 		}
-		:where(.cta--layout-default .cta__panel--ledger) .cta__copy {
+		:where(.cta--layout-default .cta__panel--ledger:not(.cta__panel--portrait)) .cta__copy {
 			grid-column: 1 / span var(--cta-span);
 			/* Leave the last track clear inside the wider rail, keeping the divider on the gutter. */
 			--cta-inset: clamp(0, var(--cta-span) - 3, 1);
 			padding-inline-end: calc((100% + var(--so-grid-gutter)) * var(--cta-inset) / var(--cta-span));
 		}
-		:where(.cta--layout-default .cta__panel--ledger) .cta__ledger {
+		:where(.cta--layout-default .cta__panel--ledger:not(.cta__panel--portrait)) .cta__ledger {
 			grid-column: calc(var(--cta-span) + 1) / -1;
 		}
 	}
@@ -346,7 +402,7 @@
 		object-fit: cover;
 		object-position: 50% 22%;
 	}
-	.cta__portrait:where(.cta__panel--tone-inverse .cta__portrait) {
+	.cta__portrait:where(.cta__panel:is(.cta__panel--tone-inverse, .cta__panel--tone-sheet) .cta__portrait) {
 		margin: calc(-1 * var(--so-space-plaque, var(--so-space-2xl)));
 		margin-block-end: 0;
 	}
@@ -360,9 +416,117 @@
 			aspect-ratio: auto;
 			min-height: 20rem;
 		}
-		.cta__portrait:where(.cta__panel--tone-inverse .cta__portrait) {
+		.cta__portrait:where(.cta__panel:is(.cta__panel--tone-inverse, .cta__panel--tone-sheet) .cta__portrait) {
 			margin-block: calc(-1 * var(--so-space-3xl));
 			margin-inline: calc(-1 * var(--so-space-plaque, var(--so-space-2xl))) 0;
+		}
+		/* A ledger as well: it runs under the words, beside the picture, its rows side by side. */
+		.cta__portrait:where(.cta__panel--ledger .cta__portrait) {
+			grid-row: 1 / span 2;
+		}
+		.cta__ledger:where(.cta__panel--portrait .cta__ledger) {
+			display: flex;
+			flex-wrap: wrap;
+			column-gap: var(--so-grid-gutter);
+		}
+		/* Each fact takes the width its words need, so an address is never broken to make three equal columns. */
+		.cta__row:where(.cta__panel--portrait .cta__row) {
+			flex: 1 1 auto;
+			max-width: 100%;
+		}
+		:where(.cta__panel--portrait .cta__value) :global(.cta__value-link:where([href^='mailto:'])) {
+			font-family: var(--so-font-body);
+			font-size: var(--so-text-body-size);
+			letter-spacing: 0;
+		}
+	}
+
+	/* On a tablet the picture keeps a portrait's proportion beside the words, and the ledger runs under both. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.cta__portrait:where(.cta__panel--ledger .cta__portrait) {
+			grid-row: 1;
+			align-self: start;
+			min-height: 0;
+			margin-block-end: 0;
+			aspect-ratio: 4 / 5;
+		}
+		.cta__ledger:where(.cta__panel--portrait .cta__ledger) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	/* The letter: the ledger is the letterhead, in a line across the top of the sheet; the words stand in from the
+	   margin, where a small portrait shows who is writing. */
+	.cta__panel:where(.cta--layout-letter .cta__panel) {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-xl);
+		align-items: start;
+	}
+	.cta__ledger:where(.cta--layout-letter .cta__ledger) {
+		order: -1;
+		grid-template-columns: minmax(0, 1fr);
+		border-block-start: 0;
+		border-block-end: 1px solid currentColor;
+		padding-block-end: var(--so-space-md);
+	}
+	.cta__row:where(.cta--layout-letter .cta__row) {
+		gap: 0;
+		padding-block: var(--so-space-xs);
+		border-block-end: 0;
+	}
+	.cta__value:where(.cta--layout-letter .cta__value) {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	.cta__portrait:where(.cta--layout-letter .cta__portrait) {
+		grid-row: auto;
+		align-self: start;
+		width: 7rem;
+		min-height: 0;
+		margin: 0;
+		aspect-ratio: 4 / 5;
+	}
+	@media (min-width: 768px) {
+		.cta__panel:where(.cta--layout-letter .cta__panel) {
+			grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+			row-gap: var(--so-space-2xl);
+		}
+		.cta__panel:where(.cta--layout-letter .cta__panel--tone-sheet) {
+			padding-block: var(--so-space-xl) var(--so-space-3xl);
+		}
+		.cta__ledger:where(.cta--layout-letter .cta__ledger) {
+			display: grid;
+			grid-column: 1 / -1;
+			grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		.cta__copy:where(.cta--layout-letter .cta__panel--portrait .cta__copy) {
+			grid-column: 2;
+		}
+		/* With nobody's picture in the margin the words start at the sheet's own edge. */
+		.cta__copy:where(.cta--layout-letter .cta__panel:not(.cta__panel--portrait) .cta__copy) {
+			grid-column: 1 / -1;
+		}
+		.cta__portrait:where(.cta--layout-letter .cta__portrait) {
+			width: min(100%, 11rem);
+		}
+	}
+	/* On a tablet each fact in the letterhead takes the width its words need, so an address keeps to one line. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.cta__ledger:where(.cta--layout-letter .cta__ledger) {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			column-gap: var(--so-space-md);
+		}
+		.cta__row:where(.cta--layout-letter .cta__row) {
+			flex: 0 1 auto;
+		}
+		.cta__portrait:where(.cta--layout-letter .cta__portrait) {
+			grid-row: auto;
 		}
 	}
 </style>

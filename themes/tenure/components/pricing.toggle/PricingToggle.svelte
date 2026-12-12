@@ -263,9 +263,9 @@
 	}
 	.billing__price {
 		color: var(--billing-ink);
-		font-family: var(--so-text-body-family);
+		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-body-weight);
+		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 	}

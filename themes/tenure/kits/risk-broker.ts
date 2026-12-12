@@ -275,7 +275,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             { question: 'Can you work with our solicitor?', answer: 'Yes. Shareholder protection only works with a sound agreement between the owners, so we work alongside them from the start.' }
           ]
         }),
-        b.place('cta.banner', { ...review('Talk to Luis about your business', 'An hour with the owners is usually enough to see what is needed and what you already have.'), primaryLabel: 'Review our business cover' }, closing)
+        b.place('cta.banner', { ...review('Talk to Luis about your business', 'An hour with the owners is usually enough to see what is needed and what you already have.'), primaryLabel: 'Write to Luis', primaryLink: { type: 'email', target: 'luis@fairwater.example' }, secondaryLabel: 'Review our business cover', secondaryLink: REVIEW }, closing)
       ]),
 
       kitPage({ key: 'claims', title: 'When you claim', route: '/claims/', description: 'What happens when you claim through {siteName}: who does what, the documents usually needed, and reviewing your cover afterwards.' }, (b) => {

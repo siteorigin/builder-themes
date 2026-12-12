@@ -314,7 +314,7 @@
 		color: var(--hero-ink);
 		/* The line engraved just inside the plaque's edge, where the theme's look has one. */
 		outline: var(--so-border-plaque, 0 solid transparent);
-		outline-offset: calc(-1 * var(--so-space-sm));
+		outline-offset: calc(-1 * var(--so-space-xs));
 	}
 	:where(.hero__panel--tone-inverse) {
 		--hero-ground: var(--so-color-inverse);
@@ -572,6 +572,12 @@
 	}
 
 	/* Tablet up: the photograph fills the stage and the plaque stands on its foot, a share of twelve columns wide. */
+	/* On a phone the framed column keeps the same clear margin between its line and its words. */
+	@media (max-width: 767.98px) {
+		.hero__panel:where(.hero--photo.hero--stance-column .hero__panel) {
+			padding: calc(var(--so-space-lg) + var(--so-space-xs)) calc(var(--so-space-lg) + var(--so-space-2xs));
+		}
+	}
 	@media (min-width: 768px) {
 		.hero__container {
 			display: grid;
@@ -628,6 +634,28 @@
 		}
 		.hero__top:where(.hero--stance-column .hero__top) {
 			margin-block-end: var(--so-space-2xl);
+		}
+		/* The engraved line is drawn as a frame of its own, level with the page's edge, well inside the column's head and
+		   foot and clear of the picture, with room between it and the words. */
+		.hero__panel:where(.hero--photo.hero--stance-column .hero__panel) {
+			outline: 0;
+			padding-block: calc(var(--so-space-xl) + var(--so-space-2xl));
+			padding-inline: var(--so-space-xl) calc(var(--so-space-xl) + var(--so-space-lg));
+		}
+		.hero__panel:where(.hero--photo.hero--stance-column.hero--layout-plaque-end .hero__panel) {
+			padding-inline: calc(var(--so-space-xl) + var(--so-space-lg)) var(--so-space-xl);
+		}
+		.hero__panel:where(.hero--photo.hero--stance-column .hero__panel)::after {
+			content: '';
+			position: absolute;
+			inset-block: var(--so-space-xl);
+			inset-inline: 0 var(--so-space-lg);
+			outline: var(--so-border-plaque, 0 solid transparent);
+			outline-offset: -1px;
+			pointer-events: none;
+		}
+		.hero__panel:where(.hero--photo.hero--stance-column.hero--layout-plaque-end .hero__panel)::after {
+			inset-inline: var(--so-space-lg) 0;
 		}
 		/* The band: a low plaque along the whole foot, the picture clear above it. */
 		.hero__panel:where(.hero--stance-band .hero__panel) {
@@ -918,10 +946,29 @@
 			border-block-start: 0;
 		}
 	}
+	/* On a phone both doors and the head of the picture stand near the first screen. */
+	@media (max-width: 767.98px) {
+		.hero__route:where(.hero--stance-doors .hero__route) {
+			padding: calc(var(--so-space-md) + var(--so-space-2xs)) var(--so-space-lg);
+		}
+		:where(.hero--stance-doors .hero__route) :global(.hero__route-link) {
+			font-size: calc(var(--so-text-h3-size) * 1.25);
+		}
+		.hero__route-text:where(.hero--stance-doors .hero__route-text) {
+			margin-block-start: var(--so-space-xs);
+		}
+	}
 	/* Side by side on a tablet, the doors' words are set to the door, never broken in one. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		.hero__route:where(.hero--stance-doors .hero__route) {
+			justify-content: center;
+			min-height: clamp(10rem, 20svh, 13rem);
 			padding: var(--so-space-lg);
+		}
+		.hero__route-text:where(.hero--stance-doors .hero__route-text) {
+			margin-block-start: var(--so-space-sm);
+			padding-block-start: 0;
+			border-block-start: 0;
 		}
 		:where(.hero--stance-doors .hero__route) :global(.hero__route-link) {
 			font-size: calc(var(--so-text-h3-size) * 1.15);

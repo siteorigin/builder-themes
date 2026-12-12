@@ -7,6 +7,9 @@
 	 * Each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
 	 * without any script. Whether the rows are offered to search engines as questions and answers (`structuredData`) is
 	 * the placement's choice, which the Builder reads from it: the markup is the same either way.
+	 *
+	 * Open, nothing folds: the heading takes the width of the page and the answers stand under their questions in
+	 * columns, for a page with a handful of them that a visitor should read without pressing anything.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
@@ -19,6 +22,7 @@
 		items,
 		structuredData = true,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -30,13 +34,14 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const open = $derived(variant_layout === 'open');
 	/** Emptied of every heading and item, the published section is not drawn at all, rather than a blank band; the
 	   editor keeps it to fill. */
 	const unseen = $derived(!hasIntro && !has(items) && !so_editing);
 </script>
 
 <section
-	class={['faq', !unseen && 'so-section', !unseen && `faq--tone-${variant_tone}`, so_o?.root, className]}
+	class={['faq', !unseen && 'so-section', !unseen && `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	hidden={unseen}
 >
@@ -51,19 +56,19 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<div class={['faq__list', so_o?.list]}>
+			<svelte:element this={open ? 'dl' : 'div'} class={['faq__list', so_o?.list]}>
 				{#each items as item (item.id)}
-					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+					<svelte:element this={open ? 'div' : 'details'} class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+						<svelte:element this={open ? 'dt' : 'summary'} class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
 							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
-							<span class="faq__toggle-icon" aria-hidden="true"></span>
-						</summary>
-						<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+							{#if !open}<span class="faq__toggle-icon" aria-hidden="true"></span>{/if}
+						</svelte:element>
+						<svelte:element this={open ? 'dd' : 'div'} class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
 							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
-						</div>
-					</details>
+						</svelte:element>
+					</svelte:element>
 				{/each}
-			</div>
+			</svelte:element>
 		{/if}
 	</div>
 </section>
@@ -216,7 +221,7 @@
 		}
 	}
 	@media (hover: hover) {
-		:where(.faq__summary:hover) .faq__question {
+		:where(summary.faq__summary:hover) .faq__question {
 			color: var(--faq-mark);
 		}
 	}
@@ -248,6 +253,39 @@
 		}
 		.faq__list {
 			flex: calc(12 - var(--faq-split)) 1 0;
+		}
+	}
+
+	/* Open: every answer in view, in as many columns as the questions fill, each under the list's one ink rule. */
+	.faq__inner:where(.faq--layout-open .faq__inner) {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.faq__intro:where(.faq--layout-open .faq__intro) {
+		position: static;
+		flex: none;
+	}
+	.faq__list:where(.faq--layout-open .faq__list) {
+		flex: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		column-gap: calc(2 * var(--so-grid-gutter));
+		margin: 0;
+	}
+	.faq__item:where(.faq--layout-open .faq__item) {
+		border-block-end: 0;
+	}
+	.faq__summary:where(.faq--layout-open .faq__summary) {
+		min-height: 0;
+		padding-block: var(--so-space-lg) var(--so-space-sm);
+		cursor: auto;
+	}
+	.faq__answer:where(.faq--layout-open .faq__answer) {
+		margin: 0;
+	}
+	@media (max-width: 767.98px) {
+		.faq__item:where(.faq--layout-open .faq__item + .faq__item) {
+			border-block-start: 1px solid var(--faq-rule);
 		}
 	}
 </style>

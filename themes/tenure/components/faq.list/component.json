@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "Questions in a ledger: the heading in a rail beside questions hung from an ink rule, each a serif question with a thin plus that opens to its answer. For questions and answers, or any rows that open to their text.",
+	"description": "Questions in a ledger: the heading in a rail beside questions hung from an ink rule, each a serif question with a thin plus that opens to its answer, or every answer in view, in columns. For questions and answers, or any rows that open to their text.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -440,6 +440,19 @@
 				},
 				"sheet": {
 					"label": "Light sheet"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Questions that open"
+				},
+				"open": {
+					"label": "Answers in view"
 				}
 			}
 		}

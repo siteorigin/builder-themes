@@ -94,6 +94,9 @@ function person(o: { name: string; slug: string; date: string; principal?: boole
   };
 }
 
+/** The estate administration half of the Fixed fees page. */
+const ESTATE_FEES = { ...pageLink('fees'), anchor: 'estate-fees' };
+
 const consult = (heading: string, lead: string) => ({ eyebrow: '', heading, lead, primaryLabel: ACTION, primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null, contacts: CONTACTS });
 
 export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
@@ -122,21 +125,6 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           secondaryLabel: '',
           secondaryLink: null
         }, { variant: { stance: 'doors' }, overrides: { media: { base: { objectPosition: '24% 60%' } } } });
-        const figures = b.place(
-          'stats.row',
-          {
-            eyebrow: '',
-            heading: '',
-            lead: '',
-            items: [
-              { value: '1', unit: 'person', label: 'looks after your matter from start to finish', context: '', link: collectionLink('people'), linkLabel: 'Meet the practice' },
-              { value: '2', unit: 'meetings', label: 'for most wills: one to listen, one to sign', context: '', link: pageLink('fees'), linkLabel: 'Will fees and meetings' },
-              { value: '3', unit: 'ways', label: 'to help executors, from guidance to the whole estate', context: '', link: pageLink('executors'), linkLabel: 'Help for executors' }
-            ],
-            note: ''
-          },
-          { variant: { tone: 'muted', layout: 'three-columns' } }
-        );
         const doors = b.place(
           'content.pages',
           {
@@ -209,7 +197,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           { variant: { tone: 'inverse' } }
         );
         // After the two routes, who will help; then how a will is made, and what is worth reading before a meeting.
-        return [hero, people, will, services, doors, fees, figures, begin];
+        return [hero, people, will, services, doors, fees, begin];
       }),
 
       kitPage({ key: 'after-a-death', title: 'When someone has died', route: '/after-a-death/', description: 'What to do in the first days after a death, what can wait, and how {siteName} helps families settle an estate.' }, (b) => [
@@ -277,9 +265,9 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           lead: 'Guidance is charged by the hour. We agree a fixed fee for the grant or for full administration, in writing, once we understand the estate.',
           advisedByLabel: 'Led by',
           items: [
-            { title: 'Guidance', description: 'You do the work; we meet when you need us and answer your questions as they come.', advisers: 'Hannah Lowe', advisersLink: personLink('hannah-lowe'), linkLabel: '', link: null },
-            { title: 'The grant only', description: 'We value the estate, prepare any tax account and apply for the grant. You do the rest.', advisers: 'Hannah Lowe', advisersLink: personLink('hannah-lowe'), linkLabel: '', link: null },
-            { title: 'Full administration', description: 'We do everything from the first letters to the final accounts, and keep you told at every stage.', advisers: 'Catherine Ashby and Hannah Lowe', linkLabel: 'See the fees', link: pageLink('fees') }
+            { title: 'Guidance', description: 'You do the work; we meet when you need us and answer your questions as they come.', advisers: 'Hannah Lowe', advisersLink: personLink('hannah-lowe'), linkLabel: 'The fee for guidance', link: ESTATE_FEES },
+            { title: 'The grant only', description: 'We value the estate, prepare any tax account and apply for the grant. You do the rest.', advisers: 'Hannah Lowe', advisersLink: personLink('hannah-lowe'), linkLabel: 'The fee for the grant', link: ESTATE_FEES },
+            { title: 'Full administration', description: 'We do everything from the first letters to the final accounts, and keep you told at every stage.', advisers: 'Catherine Ashby and Hannah Lowe', linkLabel: 'Full administration fees', link: ESTATE_FEES }
           ]
         }, { variant: { layout: 'default' } }),
         b.place(
@@ -343,7 +331,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             actionLabel: '',
             actionLink: null
           },
-          { variant: { tone: 'muted', layout: 'split', numbering: 'plain' }, anchor: 'planning-ahead' }
+          { variant: { tone: 'muted', numbering: 'plain' }, anchor: 'planning-ahead' }
         ),
         b.place('content.steps', {
           eyebrow: 'After a death',
@@ -357,7 +345,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           ],
           actionLabel: '',
           actionLink: null
-        }, { variant: { layout: 'split', numbering: 'plain' }, anchor: 'after-a-death' }),
+        }, { variant: { tone: 'inverse', layout: 'split', numbering: 'plain' }, anchor: 'after-a-death' }),
         // The checklists sit in a linen section, which gives them the page's edges and the linen ending.
         b.place('cta.banner', consult('Cannot find something?', 'Come anyway. We can write to the bank, the insurer or the land register for most of it.'), closing)
       ]),
@@ -378,12 +366,12 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             noteLabel: 'Not included',
             note: 'The fee to register a lasting power of attorney, example £90 each, is paid to the office that registers it, not to us.'
           },
-          muted
+          { ...muted, anchor: 'planning-fees' }
         ),
         b.place('pricing.compare', {
           eyebrow: 'Estate administration',
           heading: 'Helping executors: what each level includes',
-          lead: 'The fee for an estate is fixed once we understand it, and confirmed in writing. Guidance is charged by the hour, only for the time you ask for.',
+          lead: 'The fee for an estate is fixed once we understand it, and confirmed in writing. Guidance is charged by the hour, only for the time you ask for. The amounts are examples.',
           planOne: { name: 'Guidance', price: '£220', period: 'an hour', actionLabel: '', actionLink: null },
           planTwo: { name: 'The grant only', price: '£2,200', period: 'fixed', actionLabel: '', actionLink: null },
           planThree: { name: 'Full administration', price: 'From £6,500', period: 'fixed', actionLabel: '', actionLink: null },
@@ -400,7 +388,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           includedLabel: 'Included',
           excludedLabel: 'Not included',
           note: 'Our fees at every level are shown before tax, which we add when we invoice the estate.\nPaid to others from the estate, at cost: the probate application fee, copies of the grant, searches, and a surveyor’s valuation of a home if one is needed. Valuing the estate, where a level includes it, is our work gathering values from banks and others. Each charge is listed in your engagement letter.\nHow long it takes: a grant usually takes a few months; a full administration, six months to a year.'
-        }, { variant: { highlight: 'none' } }),
+        }, { variant: { highlight: 'none' }, anchor: 'estate-fees' }),
         b.place(
           'data.table',
           {
@@ -441,17 +429,28 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'How we are regulated, and how to raise a concern', lead: 'You should know this before you instruct us, and be able to find it again afterwards.' }, muted),
-        b.place('content.text', { eyebrow: 'Raising a concern', heading: 'Tell us, and we will put it in writing', body: ['Speak to the person looking after your matter, or to either of the others. We acknowledge a complaint within five working days, look into it and answer in writing.', 'If our answer does not settle it, you can take your complaint to the independent service for our profession. That costs you nothing, and does not hold up the work on your matter.'] }),
+        b.place('intro.page', { eyebrow: '', heading: 'How we are regulated, and how to raise a concern', lead: 'You should know this before you instruct us, and be able to find it again afterwards.' }, opening),
+        // What a visitor comes here for: who to tell, on the deep panel, and what follows beside it.
+        b.place('content.steps', {
+          eyebrow: 'Raising a concern',
+          heading: 'Tell us, and we will put it in writing',
+          lead: '',
+          steps: [
+            step('Tell one of us', 'Speak to the person looking after your matter, or to either of the others. By telephone, in person or in a letter.', 'Whenever you are ready'),
+            step('We answer in writing', 'We acknowledge what you have said, look into it and write to you with our answer.', 'We acknowledge it within five working days'),
+            step('Someone independent decides', 'You can take it to the independent service for our profession. That costs you nothing, and does not hold up the work on your matter.', 'If our answer does not settle it')
+          ],
+          actionLabel: '',
+          actionLink: null
+        }, { variant: { tone: 'muted', layout: 'first', numbering: 'plain' } }),
         b.place('layout.split', {}, {
-          ...muted,
           slots: {
             primary: [b.place('block.disclosure', { label: 'What we are regulated for', text: 'Example: wills, probate and lasting powers of attorney are regulated work, and our insurance covers all of it. We tell you in writing if something you ask for falls outside it.' })],
             secondary: [registrationBlock(b, 'Example: the practice’s legal name, and the regulator that authorises it.')]
           },
           name: 'Regulation'
         }),
-        b.place('layout.section', {}, { variant: { tone: 'default' }, slots: { content: [b.place('block.download', { heading: 'What we send before any work begins', headingLevel: 'h2', files: [
+        b.place('layout.section', {}, { variant: { tone: 'muted' }, slots: { content: [b.place('block.download', { heading: 'What we send before any work begins', headingLevel: 'h2', files: [
             clientDocument('Client care letter', 'Who is responsible for your matter, what we will do, what it costs and how to raise a concern.'),
             clientDocument('Guide to our fixed fees', 'What each fixed fee includes, and the charges paid to others that are not ours.'),
             clientDocument('Privacy notice', 'What we keep about you and your family, why we keep it and for how long.')

@@ -124,12 +124,12 @@ export const PLANNER_KIT: SiteKit = siteKit(
           eyebrow: 'Independent financial planning',
           heading: 'Advice from people you will know by name',
           lead: 'We help families and business owners plan for retirement, protect what they own and pass it on.',
-          image: sampleImage('two-chairs'),
+          image: sampleImage('planner-welcome'),
           primaryLabel: 'Arrange a first conversation',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'How we work',
           secondaryLink: pageLink('approach')
-        });
+        }, { overrides: { media: { base: { objectPosition: '68% 8%' } } } });
         const figures = b.place(
           'stats.row',
           {
@@ -155,7 +155,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
               'We are not tied to any provider, so we can recommend whatever suits you from across the market, or recommend doing nothing at all.',
               'You will know our fee to the pound, and who else is paid what.'
             ],
-            points: [{ text: 'A written plan, with the reasoning for every recommendation' }, { text: 'Fees agreed in advance, never taken from a product' }, { text: 'The same planner at every review' }],
+            points: [{ text: 'A written plan, with the reasoning for every recommendation' }, { text: 'Fees agreed in advance, and no commission from a provider' }, { text: 'The same planner at every review' }],
             image: sampleImage('morning-street'),
             actionLabel: '',
             linkLabel: 'Read about our fees',
@@ -309,7 +309,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
           ],
           noteLabel: 'Not included in our fees',
           note: 'Platform and fund charges are paid to those providers, not to us. We show them as amounts, not only percentages, in your plan and in every review.'
-        }),
+        }, { variant: { layout: 'across' } }),
         b.place(
           'data.table',
           {
@@ -333,7 +333,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
             totals: true,
             note: 'Platform and fund charges are on top of these, paid to those providers, and shown as amounts before you agree to anything.'
           },
-          { variant: { tone: 'muted', narrow: 'rows', measure: 'reading' } }
+          { variant: { tone: 'inverse', narrow: 'rows', measure: 'reading' } }
         ),
         b.place('faq.list', {
           eyebrow: '',
@@ -504,6 +504,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
           {
             title: 'Five questions to ask any financial planner, including us',
             slug: 'questions-to-ask-a-planner',
+            featuredImage: sampleRef('meeting-table'),
             terms: { categories: ['advice'] },
             publishedAt: '2026-11-18',
             draft: false,
@@ -526,6 +527,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
           {
             title: 'Drawing a retirement income: the order matters',
             slug: 'order-of-drawing-income',
+            featuredImage: sampleRef('harbour-dawn'),
             terms: { categories: ['retirement'] },
             publishedAt: '2026-10-21',
             draft: false,
@@ -541,6 +543,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
           {
             title: 'Taking money out of your company: a plain guide',
             slug: 'taking-money-out-of-your-company',
+            featuredImage: sampleRef('records-room'),
             terms: { categories: ['business'] },
             publishedAt: '2026-09-30',
             draft: false,

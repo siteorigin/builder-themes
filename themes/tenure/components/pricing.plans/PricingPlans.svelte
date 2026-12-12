@@ -5,7 +5,8 @@
 	 * between rows. From desktop the row reads across in three columns (the service, the fee, what it includes); on
 	 * phones it stacks. The plan with a badge is the recommended one: its badge stands over its name, its fee takes the
 	 * link colour and its action is the primary button. A note under the last hairline says what the fees do not include
-	 * (third-party charges, tax), beside the fees it qualifies.
+	 * (third-party charges, tax), beside the fees it qualifies. Across, the stages stand side by side instead, each led by
+	 * its fee set large, for a few stages that follow one another.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -20,6 +21,7 @@
 		noteLabel = '',
 		note = '',
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -41,7 +43,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]}
+	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, `pricing--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -350,6 +352,37 @@
 		.pricing__detail {
 			grid-column: auto;
 		}
+	}
 
+	/* Across: one column to a stage from tablet up, the fee first and large, every part on one line with its neighbours'. */
+	.pricing__price-row:where(.pricing--layout-across .pricing__price-row) {
+		order: -1;
+	}
+	.pricing__price:where(.pricing--layout-across .pricing__price) {
+		font-size: calc(var(--so-text-h2-size) * 1.1);
+		line-height: 1.1;
+	}
+	.pricing__fee:where(.pricing--layout-across .pricing__fee) {
+		flex-basis: 100%;
+	}
+	@media (min-width: 768px) {
+		.pricing__plans:where(.pricing--layout-across .pricing__plans) {
+			grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+			column-gap: var(--so-space-xl);
+		}
+		.pricing__plan:where(.pricing--layout-across .pricing__plan) {
+			grid-row: span 3;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: subgrid;
+			row-gap: var(--so-space-lg);
+			border-block-start: 0;
+		}
+		.pricing__detail:where(.pricing--layout-across .pricing__detail) {
+			grid-column: auto;
+		}
+		/* A word before one fee keeps the fees beside it on its line. */
+		.pricing__price-row:where(.pricing--layout-across .pricing__plans:has(.pricing__prefix) .pricing__price-row:not(:has(.pricing__prefix))) {
+			padding-block-start: calc(var(--so-text-small-size) * var(--so-text-small-line-height));
+		}
 	}
 </style>

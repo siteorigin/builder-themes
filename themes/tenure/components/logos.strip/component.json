@@ -31,7 +31,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "[Professional body]",
+					"default": "Professional body",
 					"sampleDefault": true,
 					"description": "The body's name as it asks to be written. Shown when there is no mark."
 				},
@@ -47,7 +47,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "[Professional body]",
+					"name": "Professional body",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -55,7 +55,7 @@
 				},
 				{
 					"id": "item-2",
-					"name": "[Chartered membership]",
+					"name": "Chartered membership",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -63,7 +63,7 @@
 				},
 				{
 					"id": "item-3",
-					"name": "[Regulator and register number]",
+					"name": "Regulator and register number",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -71,7 +71,7 @@
 				},
 				{
 					"id": "item-4",
-					"name": "[Trade association]",
+					"name": "Trade association",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -79,7 +79,7 @@
 				},
 				{
 					"id": "item-5",
-					"name": "[Accreditation]",
+					"name": "Accreditation",
 					"logo": {
 						"assetId": null,
 						"alt": ""

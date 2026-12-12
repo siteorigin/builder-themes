@@ -372,6 +372,10 @@
 			flex-direction: column;
 			grid-row: 1 / span 3;
 		}
+		/* A step smaller, so a price of four or five characters keeps to one line of its column. */
+		.stats__value:where(.stats--three .stats__value) {
+			font-size: calc(var(--so-text-stat-size) * 0.8);
+		}
 		.stats__more:where(.stats--three .stats__more) {
 			margin: 0;
 			padding-block-start: var(--so-space-xs);

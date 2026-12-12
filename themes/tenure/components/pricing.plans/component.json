@@ -581,6 +581,19 @@
 					"label": "Light sheet"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "A row to each fee"
+				},
+				"across": {
+					"label": "Side by side, fee first"
+				}
+			}
 		}
 	}
 }

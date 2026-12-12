@@ -81,7 +81,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "[Client name]",
+					"default": "Client’s name",
 					"sampleDefault": true
 				},
 				"role": {
@@ -115,8 +115,8 @@
 				{
 					"id": "item-1",
 					"quote": "We came in worried about whether we could afford to stop work. We left with a plan we both understood, and someone we could ring.",
-					"name": "[Client name]",
-					"role": "[Who they are, with their permission]",
+					"name": "Client’s name",
+					"role": "Who they are, with their permission",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -127,8 +127,8 @@
 				{
 					"id": "item-2",
 					"quote": "They explained how they are paid before we had thought to ask.",
-					"name": "[Client name]",
-					"role": "[Who they are, with their permission]",
+					"name": "Client’s name",
+					"role": "Who they are, with their permission",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -139,8 +139,8 @@
 				{
 					"id": "item-3",
 					"quote": "Every review starts with what has changed for us, not with the markets.",
-					"name": "[Client name]",
-					"role": "[Who they are, with their permission]",
+					"name": "Client’s name",
+					"role": "Who they are, with their permission",
 					"source": "",
 					"portrait": {
 						"assetId": null,

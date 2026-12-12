@@ -273,7 +273,7 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		outline: var(--so-border-plaque, 0 solid transparent);
-		outline-offset: calc(-1 * var(--so-space-sm));
+		outline-offset: calc(-1 * var(--so-space-xs));
 	}
 	.intro__heading:where(.intro--layout-statement .intro__heading) {
 		max-width: 20em;
@@ -433,7 +433,7 @@
 		background-color: var(--intro-panel);
 		color: var(--intro-panel-ink);
 		outline: var(--so-border-plaque, 0 solid transparent);
-		outline-offset: calc(-1 * var(--so-space-sm));
+		outline-offset: calc(-1 * var(--so-space-xs));
 	}
 	.intro__breadcrumb:where(.intro--pictured:not(.intro--layout-split, .intro--layout-split-start, .intro--layout-panorama) .intro__breadcrumb) {
 		margin-block-end: calc(var(--so-space-lg) - 0.5rem);
@@ -515,6 +515,10 @@
 		.intro__content:where(.intro--layout-photo .intro__content, .intro--layout-photo-end .intro__content) {
 			width: calc(50% + var(--so-grid-gutter));
 			margin: 0;
+		}
+		/* At the start the panel stops short of the middle, where the picture's subject begins. */
+		.intro__content:where(.intro--layout-photo .intro__content) {
+			width: 46%;
 		}
 		.intro__content:where(.intro--layout-photo-end .intro__content) {
 			margin-inline-start: auto;
