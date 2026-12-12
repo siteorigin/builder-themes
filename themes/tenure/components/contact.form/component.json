@@ -346,13 +346,54 @@
 			},
 			"description": "A page of the site or a web address visitors go to once their message is sent, such as a thank-you page. It opens in the same tab. None: they stay and read the sent message.",
 			"group": "Messages"
+		},
+		"contacts": {
+			"type": "list",
+			"label": "Other ways to get in touch",
+			"itemLabel": "Contact method",
+			"description": "A telephone number, an address or the office hours, shown with the introduction beside the form. Leave empty for none.",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Email"
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "",
+					"description": "For an address, each line on a line of its own."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 6,
+			"titleField": "label"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "An optional picture over the introduction: the office door, the street, the room people will sit in."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
-		"nextSteps"
+		"nextSteps",
+		"contacts.label",
+		"contacts.value"
 	],
 	"parts": {
 		"root": {
@@ -432,7 +473,7 @@
 			"nodeId": "form",
 			"label": "Form",
 			"styleControls": [
-				"columnGap"
+				"rowGap"
 			]
 		},
 		"label": {
@@ -509,6 +550,28 @@
 				},
 				"inverse": {
 					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Introduction beside the form"
+				},
+				"plaque": {
+					"label": "Deep panel beside the form"
+				},
+				"plaque-end": {
+					"label": "Deep panel after the form"
+				},
+				"wide": {
+					"label": "Form across the page"
 				}
 			}
 		}

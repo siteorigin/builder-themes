@@ -4,7 +4,8 @@
 	 * over an engraved line, the heading, supporting text, an optional ledger of routes, one primary action and an arrow
 	 * link. The panel's words never depend on the picture: never text over a darkened photograph, never a split.
 	 *
-	 * Four stances. Standing: the panel stands on the photograph's foot, with the picture above and beside it. Column:
+	 * Five stances. Doors: on the deep ground, the heading over the routes, each route a tall panel of its own with the
+	 * photograph standing beside them as a third. Standing: the panel stands on the photograph's foot, with the picture above and beside it. Column:
 	 * it runs the photograph's whole height, the words in the middle of its height. Statement: the heading
 	 * crosses the page above the photograph, and the panel below it holds the rest. Band: a low panel the width of the page's
 	 * content lies along the photograph's foot, the heading at its start and the rest beside it, so the picture shows whole. On phones the photograph is a band
@@ -56,7 +57,9 @@
 	/** How long a photograph takes to fade in (the transition below). */
 	const FADE = 2000;
 	const tone = $derived(['inverse', 'muted', 'default'].includes(variant_tone) ? variant_tone : 'inverse');
-	const stance = $derived(['standing', 'column', 'band', 'statement'].includes(variant_stance) ? variant_stance : 'standing');
+	const stance = $derived(['standing', 'column', 'band', 'statement', 'doors'].includes(variant_stance) ? variant_stance : 'standing');
+	/** The heading crosses the page above the stage rather than standing in the panel. */
+	const headed = $derived(stance === 'statement' || stance === 'doors');
 	const ways = $derived((Array.isArray(routes) ? routes : []).filter((route) => has(route?.label)));
 	const hasPhoto = $derived(has(image));
 	/** The photographs that take turns: the first, then the others that have a picture. */
@@ -148,7 +151,7 @@
 	data-appear-stagger={so_stagger}
 	onfocusin={onFocusIn}
 >
-	{#if stance === 'statement' && (has(eyebrow) || has(heading))}
+	{#if headed && (has(eyebrow) || has(heading))}
 		<div class="hero__statement">
 			{@render words()}
 			{@render title()}
@@ -177,9 +180,9 @@
 		{/if}
 		<div class={['hero__container', so_o?.container]}>
 			<div class={['hero__panel', `hero__panel--tone-${tone}`, so_o?.content]}>
-				{#if (stance !== 'statement' && has(eyebrow)) || gallery}
+				{#if (!headed && has(eyebrow)) || gallery}
 					<div class={['hero__top', gallery && 'hero__top--gallery', rotates && 'hero__top--control']}>
-						{#if stance !== 'statement'}{@render words()}{/if}
+						{#if !headed}{@render words()}{/if}
 						{#if rotates}
 							<button
 								type="button"
@@ -197,7 +200,7 @@
 						{/if}
 					</div>
 				{/if}
-				{#if stance !== 'statement'}{@render title()}{/if}
+				{#if !headed}{@render title()}{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if ways.length}
 					<ul role="list" class={['hero__routes', so_o?.routes]}>
@@ -566,7 +569,7 @@
 		   makes it taller still, never tighter. */
 		.hero__stage:where(.hero--photo .hero__stage) {
 			min-height: clamp(42.75rem, 100svh - 13.5rem, 54rem);
-			padding-block-start: var(--so-space-3xl);
+			padding-block-start: var(--so-space-2xl);
 		}
 		.hero__figure {
 			position: absolute;
@@ -686,6 +689,14 @@
 			font-size: calc(var(--so-text-display-size) * 0.87);
 			line-height: 1.04;
 		}
+		/* Beside a tall column the picture keeps half the page, clear of the faces in it. */
+		.hero__panel:where(.hero--photo.hero--stance-column .hero__panel) {
+			--so-space-plaque: var(--so-space-lg);
+			grid-column-end: span 6;
+		}
+		.hero__stage:where(.hero--photo.hero--stance-column .hero__stage) {
+			min-height: 35rem;
+		}
 		.hero:where(.hero--photo.hero--stance-statement) {
 			grid-template-rows: none;
 			min-height: 0;
@@ -718,5 +729,152 @@
 		:where(.hero--layout-plaque-end) .hero__panel {
 			grid-column: calc(13 - var(--hero-split)) / -1;
 		}
+	}
+
+	/* Doors: the theme's deep ground, the heading across it, and each route a tall panel: the choice is the page. */
+	.hero:where(.hero--stance-doors) {
+		padding-block-end: var(--so-space-2xl);
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	:where(.hero--stance-doors) .hero__statement {
+		--hero-mark: var(--so-color-accent);
+		padding-block: var(--so-space-xl) var(--so-space-lg);
+	}
+	.hero__heading:where(.hero--stance-doors .hero__statement .hero__heading) {
+		color: inherit;
+	}
+	.hero__panel:where(.hero--stance-doors .hero__panel) {
+		margin-block-start: 0;
+		padding: 0;
+		outline: 0;
+		background: none;
+		color: inherit;
+	}
+	.hero__container:where(.hero--stance-doors .hero__container) {
+		padding-inline: var(--so-container-gutter);
+	}
+	.hero__routes:where(.hero--stance-doors .hero__routes) {
+		display: grid;
+		gap: var(--so-space-sm);
+		margin-block-start: 0;
+		border-block-start: 0;
+	}
+	.hero__route:where(.hero--stance-doors .hero__route) {
+		--so-surface-ink: var(--so-color-text);
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		--hero-mark: var(--so-color-brand);
+		display: flex;
+		flex-direction: column;
+		padding: var(--so-space-lg);
+		border-block-end: 0;
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.hero__route:where(.hero--stance-doors .hero__route:nth-child(even)) {
+		background-color: var(--so-color-surface-alt);
+	}
+	:where(.hero--stance-doors .hero__route) :global(.hero__route-link) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	/* The ring stands inside the door, on the door's own ground: outside it the deep hero would swallow it. */
+	.hero__route:where(.hero--stance-doors .hero__route:has(:global(:focus-visible))) {
+		outline: 3px solid var(--so-color-text);
+		outline-offset: calc(-1 * var(--so-space-xs));
+	}
+	.hero__route-text:where(.hero--stance-doors .hero__route-text) {
+		margin-block-start: var(--so-space-sm);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	.hero__figure:where(.hero--stance-doors .hero__figure) {
+		order: 1;
+		margin: var(--so-space-sm) var(--so-container-gutter) 0;
+	}
+	@media (hover: hover) {
+		.hero__route:where(.hero--stance-doors .hero__route:hover) {
+			background-color: var(--so-color-surface);
+		}
+	}
+	@media (min-width: 768px) {
+		.hero:where(.hero--stance-doors) {
+			padding-block-end: var(--so-space-3xl);
+		}
+		:where(.hero--stance-doors) .hero__statement {
+			padding-block: var(--so-space-2xl) var(--so-space-xl);
+		}
+		.hero__stage:where(.hero--stance-doors .hero__stage) {
+			min-height: 0;
+			padding-block-start: 0;
+		}
+		.hero__panel:where(.hero--stance-doors .hero__panel) {
+			grid-column: 1 / -1;
+			align-self: stretch;
+		}
+		.hero__routes:where(.hero--stance-doors .hero__routes) {
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
+		}
+		.hero__route:where(.hero--stance-doors .hero__route) {
+			min-height: clamp(16rem, 37svh, 21rem);
+			padding: var(--so-space-xl);
+		}
+		.hero__route-text:where(.hero--stance-doors .hero__route-text) {
+			margin-block-start: auto;
+			padding-block-start: var(--so-space-md);
+			border-block-start: 1px solid currentColor;
+		}
+		.hero__figure:where(.hero--stance-doors .hero__figure) {
+			position: relative;
+			inset: auto;
+			aspect-ratio: 5 / 2;
+			margin-block-start: var(--so-grid-gutter);
+		}
+	}
+	@media (min-width: 1024px) {
+		.hero__stage:where(.hero--photo.hero--stance-doors .hero__stage) {
+			grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+			column-gap: var(--so-grid-gutter);
+			width: 100%;
+			max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+			margin-inline: auto;
+			padding-inline: var(--so-container-gutter);
+		}
+		.hero__container:where(.hero--photo.hero--stance-doors .hero__container) {
+			display: block;
+			padding-inline: 0;
+		}
+		.hero__figure:where(.hero--stance-doors .hero__figure) {
+			margin: 0;
+			height: clamp(16rem, 37svh, 21rem);
+			aspect-ratio: auto;
+		}
+		:where(.hero--stance-doors .hero__figure) :global(.hero__media) {
+			object-position: 50% 30%;
+		}
+	}
+	/* Standing on a photograph, the heading stays a size the panel can carry, with the action still on the first screen. */
+	@media (min-width: 1024px) {
+		.hero__heading:where(.hero--photo:is(.hero--stance-standing, .hero--stance-column) .hero__panel .hero__heading) {
+			/* design-lint-allow literal-font-size: the style's own size, held to what a panel of five or seven columns can carry */
+			font-size: min(var(--so-text-display-size), 4.25rem);
+		}
+	}
+	/* Pale on a photograph, the plaque wears a deep head that carries its eyebrow, so its shape holds against a bright
+	   picture and at the size of a card. */
+	.hero__top:where(.hero--photo.hero--tone-default.hero--stance-standing .hero__top) {
+		--hero-mark: var(--so-color-accent);
+		margin: calc(-1 * var(--so-space-plaque, var(--so-space-2xl))) calc(-1 * var(--so-space-plaque, var(--so-space-2xl))) var(--so-space-lg);
+		padding: var(--so-space-md) var(--so-space-plaque, var(--so-space-2xl));
+		border-block-end: 0;
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
 	}
 </style>

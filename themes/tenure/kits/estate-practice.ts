@@ -33,9 +33,9 @@
 import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, PRIVACY_LINE } from './shared';
+import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, exampleRegistration, registrationBlock, PRIVACY_LINE } from './shared';
 import { table } from '../defaults';
-import { clientDocument, disclosures } from '../layouts/index';
+import { clientDocument } from '../layouts/index';
 
 const PHONE = '+44 20 7946 0735';
 const EMAIL = 'enquiries@ashbyestates.example';
@@ -59,8 +59,8 @@ const step = (title: string, description: string, timing = '') => ({ icon: 'circ
 /** A person at the practice, as a People entry. */
 /** Where each person's own work is explained, beside the button on their profile. */
 const WORK: Record<string, [string, LinkValue]> = {
-  'catherine-ashby': ['Wills, trusts and estates', collectionLink('services')],
-  'benedict-oyelaran': ['Wills, trusts and estates', collectionLink('services')],
+  'catherine-ashby': ['What to bring for a will', pageLink('documents')],
+  'benedict-oyelaran': ['What it costs', pageLink('fees')],
   'hannah-lowe': ['Executor services', pageLink('executors')],
 };
 
@@ -83,11 +83,11 @@ function person(o: { name: string; slug: string; date: string; principal?: boole
       areas: o.areas,
       details: personDetails({ email: o.email, phone: PHONE, first }),
       invite: `Request a consultation with ${first}`,
-      inviteLink: { ...pageLink('contact'), anchor: 'enquiry' },
+      inviteLink: { type: 'email', target: o.email },
       workLabel: WORK[o.slug]?.[0] ?? '',
       workLink: WORK[o.slug]?.[1] ?? NO_LINK,
-      qualifications: '[Professional qualifications]',
-      registration: o.registered === false ? underFirm(first) : `${o.name} is [authorised or registered] by [regulator]. Reference [number].`,
+      qualifications: 'Example: a practising certificate, renewed every year',
+      registration: o.registered === false ? underFirm(first) : exampleRegistration(o.name, 'to practise'),
       registerLink: NO_LINK
     },
     body: o.bio.join('\n\n')
@@ -112,7 +112,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           eyebrow: 'Wills, trusts and estates',
           heading: 'Your wishes, set\u00a0down clearly',
           lead: '',
-          image: sampleImage('family-photographs'),
+          image: sampleImage('wisteria-door'),
           routes: [
             { label: 'I want to plan ahead', text: 'Wills, lasting powers of attorney and trusts', link: collectionLink('services') },
             { label: 'Someone has died', text: 'What needs doing first, and what can wait', link: pageLink('after-a-death') }
@@ -121,7 +121,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: '',
           secondaryLink: null
-        }, { variant: { stance: 'statement', layout: 'plaque-end' } });
+        }, { variant: { stance: 'doors' }, overrides: { media: { base: { objectPosition: '24% 60%' } } } });
         const figures = b.place(
           'stats.row',
           {
@@ -144,8 +144,8 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             heading: 'Two things worth reading first',
             lead: '',
             items: [
-              { pageLink: pageLink('documents'), title: 'What to bring', description: 'The papers that help for a will, a power of attorney or an estate, and what to do if you cannot find them.', image: sampleImage('valley-oak'), group: '' },
-              { pageLink: pageLink('executors'), title: 'How much help an executor needs', description: 'Guidance by the hour, the grant alone, or the whole estate: what each covers and who it suits.', image: sampleImage('coastal-path'), group: '' }
+              { pageLink: pageLink('documents'), title: 'What to bring', description: 'The papers that help for a will, a power of attorney or an estate, and what to do if you cannot find them.', image: sampleImage('records-room'), group: '' },
+              { pageLink: pageLink('executors'), title: 'How much help an executor needs', description: 'Guidance by the hour, the grant alone, or the whole estate: what each covers and who it suits.', image: sampleImage('kitchen-table'), group: '' }
             ]
           },
           { variant: { layout: 'two-columns', tone: 'muted' } }
@@ -165,12 +165,12 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           steps: [
             step('A first conversation', 'By phone, with no charge: what you have in mind, and the fixed fee for it.', 'The first call'),
             step('Listening', 'A meeting at our office or your home about your family, what you own and what you want to happen.', 'The first meeting'),
-            step('Your draft', 'We send the will in plain language with a letter explaining each part. Take as long as you need.', 'A few weeks later'),
+            step('Your draft', 'We send the will with a letter that goes through it clause by clause. Take as long as you need.', 'A few weeks later'),
             step('Signing', 'We meet again to sign it properly, with witnesses, and keep the original safe for you.', 'The second meeting')
           ],
           actionLabel: 'What to bring',
           actionLink: pageLink('documents')
-        }, muted);
+        }, { variant: { tone: 'muted', layout: 'split', numbering: 'plain' } });
         const people = connect(
           b,
           b.place('team.grid', { eyebrow: 'The practice', heading: 'The people who will help you', lead: 'You will deal with one of us throughout, and meet the others if you need them.' }),
@@ -182,12 +182,12 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           'content.media',
           {
             eyebrow: 'Fixed fees',
-            heading: 'You will know the cost before we begin',
+            heading: 'The fee is settled at the first call',
             body: [
-              'Wills and lasting powers of attorney are at fixed fees. For an estate, we agree a fixed fee for the work once we know its shape, and set out in writing what it includes and what it does not.'
+              'Wills and lasting powers of attorney are at fixed fees. For an estate, we agree a fixed fee for the work once we know its shape, and list what it covers and what it does not.'
             ],
-            points: [{ text: 'The fee in writing before any work starts' }, { text: 'What is included, and what is not, set out plainly' }, { text: 'No charge for a first call' }],
-            image: sampleImage('records-room'),
+            points: [{ text: 'A letter confirming the fee' }, { text: 'What is included, and what is not, itemised' }, { text: 'No charge for a first call' }],
+            image: sampleImage('valley-oak'),
             actionLabel: '',
             linkLabel: 'See our fees',
             link: pageLink('fees')
@@ -208,12 +208,12 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'inverse' } }
         );
-        // Who will help is the first answer after the two routes in the hero; then what to read before a meeting.
-        return [hero, figures, people, doors, services, will, fees, begin];
+        // After the two routes, who will help; then how a will is made, and what is worth reading before a meeting.
+        return [hero, people, will, services, doors, fees, figures, begin];
       }),
 
       kitPage({ key: 'after-a-death', title: 'When someone has died', route: '/after-a-death/', description: 'What to do in the first days after a death, what can wait, and how {siteName} helps families settle an estate.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'When someone has died', heading: 'There is no need to do everything at once', lead: 'This page sets out the few things that matter in the first days, and what can wait until you are ready. Call us whenever you would like to talk it through.' }, opening),
+        b.place('intro.page', { eyebrow: 'When someone has died', heading: 'There is no need to do everything at once', lead: 'This page sets out the few things that matter in the first days, and what can wait until you are ready. Call us whenever you would like to talk it through.', image: sampleImage('valley-oak') }, { variant: { layout: 'panorama' } }),
         b.place(
           'content.steps',
           {
@@ -229,7 +229,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             actionLabel: '',
             actionLink: null
           },
-          { variant: { tone: 'muted', numbering: 'plain' } }
+          { variant: { tone: 'muted', layout: 'first', numbering: 'plain' } }
         ),
         b.place('content.text', {
           eyebrow: 'What can wait',
@@ -254,7 +254,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             actionLabel: 'Executor services',
             actionLink: pageLink('executors')
           },
-          { variant: { tone: 'muted', layout: 'split' } }
+          { variant: { tone: 'muted', layout: 'split', numbering: 'plain' } }
         ),
         b.place('faq.list', {
           eyebrow: 'Questions',
@@ -263,30 +263,14 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           items: [
             { question: 'What if there is no will?', answer: 'The law decides who inherits and who can deal with the estate. We will explain who that is in your family and what they need to do.' },
             { question: 'Can we use the money for the funeral?', answer: 'Usually, yes. Most banks will pay a funeral director’s bill from the person’s account before the grant.' },
-            { question: 'Do we need a solicitor at all?', answer: 'Not always. A small, simple estate can often be settled by the family. We will say so if we think you can manage without us.' }
+            { question: 'Do we need a solicitor at all?', answer: 'Not always. A simple estate can often be settled by the family. We will say so if we think you can manage without us.' }
           ]
         }),
         b.place('cta.banner', { ...consult('Talk to someone', 'Call or write when you are ready. The first conversation carries no charge, and nothing is decided in it.'), primaryLabel: `Call ${PHONE}`, primaryLink: tel, secondaryLabel: 'Write to us', secondaryLink: pageLink('contact') }, closing)
       ]),
 
       kitPage({ key: 'executors', title: 'Executor services', route: '/executors/', description: 'Help for executors from {siteName}: guidance, the grant alone, or the whole administration of the estate.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Executor services', heading: 'If you have been named as an executor', lead: 'Being an executor means settling someone’s affairs as their will asks. You can do it yourself, with our help, or ask us to do it for you.' }, opening),
-        b.place(
-          'content.media',
-          {
-            eyebrow: 'What an executor does',
-            heading: 'A responsibility, not a rush',
-            body: [
-              'An executor finds out what the person owned and owed, obtains the grant, pays debts and tax, and passes on what is left. It is a legal responsibility, and it takes months.',
-              'Many executors are family members doing this for the first time, while grieving. It is entirely reasonable to ask for help.'
-            ],
-            points: [{ text: 'Act yourself, with us to ask' }, { text: 'Ask us to obtain the grant' }, { text: 'Or ask us to handle everything' }],
-            image: sampleImage('records-room'),
-            actionLabel: '',
-            linkLabel: ''
-          },
-          { variant: { tone: 'muted', layout: 'media-end' } }
-        ),
+        b.place('intro.page', { eyebrow: 'Executor services', heading: 'If you have been named as an executor', lead: 'Being an executor means settling someone’s affairs as their will asks. You can do it yourself, with our help, or ask us to do it for you.', image: sampleImage('records-room') }, { variant: { tone: 'muted', layout: 'split' } }),
         b.place('features.grid', {
           eyebrow: 'How we can help',
           heading: 'Three ways to work with us',
@@ -298,6 +282,22 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             { title: 'Full administration', description: 'We do everything from the first letters to the final accounts, and keep you told at every stage.', advisers: 'Catherine Ashby and Hannah Lowe', linkLabel: 'See the fees', link: pageLink('fees') }
           ]
         }, { variant: { layout: 'default' } }),
+        b.place(
+          'content.media',
+          {
+            eyebrow: 'What an executor does',
+            heading: 'A responsibility, not a rush',
+            body: [
+              'An executor finds out what the person owned and owed, obtains the grant, pays debts and tax, and passes on what is left. It is a legal responsibility, and it takes months.',
+              'Many executors are family members doing this for the first time, while grieving. It is entirely reasonable to ask for help.'
+            ],
+            points: [{ text: 'Act yourself, with us to ask' }, { text: 'Ask us to obtain the grant' }, { text: 'Or ask us to handle everything' }],
+            image: sampleImage('morning-street'),
+            actionLabel: '',
+            linkLabel: ''
+          },
+          { variant: { layout: 'plaque-end' } }
+        ),
         b.place(
           'faq.list',
           {
@@ -324,7 +324,10 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'documents', title: 'Documents to gather', route: '/documents/', description: 'The documents to bring to {siteName} when planning a will, and those an executor will need after a death.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Documents to gather', heading: 'What to bring, and what can follow later', lead: 'You do not need everything before we meet. These lists show what helps most, so nothing is forgotten.' }, opening),
+        b.place('intro.page', { eyebrow: 'Documents to gather', heading: 'What to bring, and what can follow later', lead: 'You do not need everything before we meet. These lists show what helps most, so nothing is forgotten.', routes: [
+          { label: 'Planning ahead', text: 'For a will or a lasting power of attorney', link: { type: 'anchor', target: 'planning-ahead' } },
+          { label: 'After a death', text: 'What an executor will need', link: { type: 'anchor', target: 'after-a-death' } }
+        ] }),
         b.place(
           'content.steps',
           {
@@ -340,7 +343,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             actionLabel: '',
             actionLink: null
           },
-          { variant: { tone: 'muted', numbering: 'plain' } }
+          { variant: { tone: 'muted', layout: 'split', numbering: 'plain' }, anchor: 'planning-ahead' }
         ),
         b.place('content.steps', {
           eyebrow: 'After a death',
@@ -354,41 +357,26 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           ],
           actionLabel: '',
           actionLink: null
-        }, { variant: { numbering: 'plain' } }),
+        }, { variant: { layout: 'split', numbering: 'plain' }, anchor: 'after-a-death' }),
         // The checklists sit in a linen section, which gives them the page's edges and the linen ending.
-        b.place('layout.section', {}, {
-          variant: { tone: 'muted' },
-          slots: {
-            content: [
-              b.place('block.download', {
-                heading: 'Checklists to print',
-                headingLevel: 'h2',
-                files: [
-                  clientDocument('Planning-ahead checklist', 'What to bring to your first meeting about a will or lasting power of attorney.'),
-                  clientDocument('Executor’s checklist', 'The documents to look for after a death, and who to tell.')
-                ]
-              })
-            ]
-          },
-          name: 'Checklists'
-        })
+        b.place('cta.banner', consult('Cannot find something?', 'Come anyway. We can write to the bank, the insurer or the land register for most of it.'), closing)
       ]),
 
       kitPage({ key: 'fees', title: 'Fixed fees', route: '/fees/', description: 'The fixed fees of {siteName} for wills, lasting powers of attorney and estate administration, with what each includes.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Fees', heading: 'Fixed fees, agreed before we begin', lead: 'For a will or a power of attorney, you pay us. For an estate, our fee is paid from the estate, not by the executors themselves. Either way you will know the cost, and what it does not include, in writing before any work starts.' }, opening),
+        b.place('intro.page', { eyebrow: 'Fees', heading: 'Fixed fees, for wills and for estates', lead: 'For a will or a power of attorney, you pay us. For an estate, our fee is paid from the estate, not by the executors themselves. Either way you will know the cost, and what it does not include, in writing before any work starts.' }, { variant: { tone: 'inverse', layout: 'statement' } }),
         b.place(
           'pricing.plans',
           {
             eyebrow: 'Planning ahead',
             heading: 'Wills and lasting powers of attorney',
-            lead: '',
+            lead: 'The amounts on this page are examples.',
             plans: [
-              { name: 'A will', pricePrefix: '', price: '[amount]', period: '', priceNote: 'A fixed fee', description: 'A will for one person, drafted, explained and signed with us.', badge: '', features: ['Two meetings: one to listen, one to sign', 'A plain-language letter explaining it', 'The original kept safely'], actionLabel: '', actionLink: null },
-              { name: 'Wills for a couple', pricePrefix: '', price: '[amount]', period: '', priceNote: 'A fixed fee for both', description: 'Matching wills for two people, each with their own wishes.', badge: '', features: ['Two meetings together', 'Both originals kept safely'], actionLabel: '', actionLink: null },
-              { name: 'Lasting power of attorney', pricePrefix: '', price: '[amount]', period: 'each', priceNote: 'Plus the registration fee', description: 'Choosing who can decide for you, if one day you cannot.', badge: '', features: ['Property and finance, or health and welfare', 'Registration handled for you'], actionLabel: '', actionLink: null }
+              { name: 'A will', pricePrefix: '', price: '£450', period: '', priceNote: 'A fixed fee', description: 'A will for one person, drafted, explained and signed with us.', badge: '', features: ['Two meetings: one to listen, one to sign', 'A letter that goes through it with you', 'The original kept safely'], actionLabel: '', actionLink: null },
+              { name: 'Wills for a couple', pricePrefix: '', price: '£700', period: '', priceNote: 'A fixed fee for both', description: 'Matching wills for two people, each with their own wishes.', badge: '', features: ['Two meetings together', 'Both originals kept safely'], actionLabel: '', actionLink: null },
+              { name: 'Lasting power of attorney', pricePrefix: '', price: '£400', period: 'each', priceNote: 'Plus the registration fee', description: 'Choosing who can decide for you, if one day you cannot.', badge: '', features: ['Property and finance, or health and welfare', 'Registration handled for you'], actionLabel: '', actionLink: null }
             ],
             noteLabel: 'Not included',
-            note: 'The fee to register a lasting power of attorney, [amount] each, is paid to [the registering office], not to us. [Tax treatment of these fees.]'
+            note: 'The fee to register a lasting power of attorney, example £90 each, is paid to the office that registers it, not to us.'
           },
           muted
         ),
@@ -396,9 +384,9 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           eyebrow: 'Estate administration',
           heading: 'Helping executors: what each level includes',
           lead: 'The fee for an estate is fixed once we understand it, and confirmed in writing. Guidance is charged by the hour, only for the time you ask for.',
-          planOne: { name: 'Guidance', price: '[amount]', period: 'an hour', actionLabel: '', actionLink: null },
-          planTwo: { name: 'The grant only', price: '[amount]', period: 'fixed', actionLabel: '', actionLink: null },
-          planThree: { name: 'Full administration', price: 'From [amount]', period: 'fixed', actionLabel: '', actionLink: null },
+          planOne: { name: 'Guidance', price: '£220', period: 'an hour', actionLabel: '', actionLink: null },
+          planTwo: { name: 'The grant only', price: '£2,200', period: 'fixed', actionLabel: '', actionLink: null },
+          planThree: { name: 'Full administration', price: 'From £6,500', period: 'fixed', actionLabel: '', actionLink: null },
           planFour: { name: '', price: '', period: '', actionLabel: '', actionLink: null },
           highlightLabel: '',
           features: [
@@ -411,7 +399,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           ],
           includedLabel: 'Included',
           excludedLabel: 'Not included',
-          note: '[VAT]: our fees at every level are shown before [VAT], which is added at [rate].\nPaid to others from the estate, at cost, with no [VAT] from us: the probate application fee, [amount]; copies of the grant, [amount] each; searches, usually [amount]; and a surveyor’s valuation of a home, if one is needed, usually [amount] plus any [VAT] the surveyor charges. Valuing the estate, where a level includes it, is our work gathering values from banks and others. Each charge is listed in your engagement letter.\nHow long it takes: a grant usually takes [number] weeks; a full administration, [number] months.'
+          note: 'Our fees at every level are shown before tax, which we add when we invoice the estate.\nPaid to others from the estate, at cost: the probate application fee, copies of the grant, searches, and a surveyor’s valuation of a home if one is needed. Valuing the estate, where a level includes it, is our work gathering values from banks and others. Each charge is listed in your engagement letter.\nHow long it takes: a grant usually takes a few months; a full administration, six months to a year.'
         }, { variant: { highlight: 'none' } }),
         b.place(
           'data.table',
@@ -423,13 +411,13 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             table: table(
               [{ label: 'Charge' }, { label: 'Paid to' }, { label: 'Amount', align: 'end' }],
               [
-                ['Our fixed fee, before [VAT]', 'Us', '[amount]'],
-                ['[VAT] on our fee, at [rate]', 'Us, passed on to [the tax authority]', '[amount]'],
-                ['Probate application fee', 'The court', '[amount]'],
-                ['Copies of the grant, [number] at [amount] each', 'The court', '[amount]'],
-                ['A surveyor’s valuation of the home', 'The surveyor, at cost, with any [VAT] they charge', '[amount]'],
+                ['Our fixed fee, before tax', 'Us', '£2,200'],
+                ['Tax on our fee, at 20%', 'Us, passed on to the tax office', '£440'],
+                ['Probate application fee', 'The court', '£300'],
+                ['Copies of the grant, six at £10 each', 'The court', '£60'],
+                ['A surveyor’s valuation of the home', 'The surveyor, at cost, with any tax they charge', '£350'],
                 { group: 'In all' },
-                ['Paid from the estate', '', '[amount]']
+                ['Paid from the estate', '', '£3,350']
               ]
             ),
             levelColumn: '',
@@ -443,34 +431,41 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           heading: 'Questions about fees',
           lead: 'If yours is not here, call us. We are glad to answer it.',
           items: [
-            { question: 'What if we stop dealing with an estate part way?', answer: 'Guidance stops whenever you like: you pay only for the hours you have used. If you stop a fixed-fee job part way, the estate pays for the work done up to then, at [hourly rate] and never more than the fixed fee, plus any court fees already paid, and we hand over every paper.' },
-            { question: 'What if I change my mind about a will or power of attorney?', answer: 'You can stop at any time before signing. Example: nothing is charged before the first draft, and [amount] after it.' },
+            { question: 'What if we stop dealing with an estate part way?', answer: 'Guidance stops whenever you like: you pay only for the hours you have used. If you stop a fixed-fee job part way, the estate pays for the work done up to then, at our hourly rate and never more than the fixed fee, plus any court fees already paid, and we hand over every paper.' },
+            { question: 'What if I change my mind about a will or power of attorney?', answer: 'You can stop at any time before signing. Example: nothing is charged before the first draft, and half the fee after it.' },
             { question: 'What if the estate turns out to be more complicated?', answer: 'We will tell you before doing any work outside the agreed fee, explain why, and agree a new fee in writing first.' },
             { question: 'Is the first conversation really free?', answer: 'Yes. A first call to understand what you need, and to tell you the fee, carries no charge.' }
           ]
         }),
-        b.place('cta.banner', consult('Ask for a fixed quote', 'Tell us what you need. We confirm the fee in writing within [number] working days, and nothing is charged until you agree it.'), closing)
+        b.place('cta.banner', consult('Ask for a fixed quote', 'Tell us what you need. We confirm the fee in writing within a week, and nothing is charged until you agree it.'), closing)
       ]),
 
-      kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) =>
-      disclosures(b, {
-        notice: { label: 'What we are regulated for', text: 'Example: our regulator covers [services]. It does not cover [other services]. The protection you have for each is [protection].' },
-        documents: [
-          clientDocument('Client care letter', 'Who is responsible for your matter, what we will do, what it costs and how to raise a concern.'),
-          clientDocument('Guide to our fixed fees', 'What each fixed fee includes, and the charges paid to others that are not ours.'),
-          clientDocument('Privacy notice', 'What we keep about you and your family, why we keep it and for how long.')
-        ]
-      })
-      ),
+      kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Disclosures', heading: 'How we are regulated, and how to raise a concern', lead: 'You should know this before you instruct us, and be able to find it again afterwards.' }, muted),
+        b.place('content.text', { eyebrow: 'Raising a concern', heading: 'Tell us, and we will put it in writing', body: ['Speak to the person looking after your matter, or to either of the others. We acknowledge a complaint within five working days, look into it and answer in writing.', 'If our answer does not settle it, you can take your complaint to the independent service for our profession. That costs you nothing, and does not hold up the work on your matter.'] }),
+        b.place('layout.split', {}, {
+          ...muted,
+          slots: {
+            primary: [b.place('block.disclosure', { label: 'What we are regulated for', text: 'Example: wills, probate and lasting powers of attorney are regulated work, and our insurance covers all of it. We tell you in writing if something you ask for falls outside it.' })],
+            secondary: [registrationBlock(b, 'Example: the practice’s legal name, and the regulator that authorises it.')]
+          },
+          name: 'Regulation'
+        }),
+        b.place('layout.section', {}, { variant: { tone: 'default' }, slots: { content: [b.place('block.download', { heading: 'What we send before any work begins', headingLevel: 'h2', files: [
+            clientDocument('Client care letter', 'Who is responsible for your matter, what we will do, what it costs and how to raise a concern.'),
+            clientDocument('Guide to our fixed fees', 'What each fixed fee includes, and the charges paid to others that are not ours.'),
+            clientDocument('Privacy notice', 'What we keep about you and your family, why we keep it and for how long.')
+          ] })] }, name: 'Documents' })
+      ]),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Book a consultation with {siteName}, or call to talk through what you need.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'Contact', heading: 'Book a consultation', lead: 'Call, write or use the form, whenever you are ready. We will reply within one working day.' }, opening),
-          b.place('contact.details', { eyebrow: '', heading: 'Ways to reach us', lead: '', items: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 9am to 5pm; home visits by arrangement' }), actionLabel: '', actionLink: null }),
+          b.place('intro.page', { eyebrow: 'Contact', heading: 'Come and see us, or we will come to you', lead: 'A consultation can be at our office, by telephone or at your own kitchen table. We reply within one working day.', image: sampleImage('family-photographs') }, { variant: { tone: 'muted', layout: 'panorama' } }),
           b.place('contact.form', {
             eyebrow: '',
             heading: 'Tell us how we can help',
-            lead: 'A sentence or two is plenty. We will call to arrange a time. Sending this form does not make you a client, and we cannot advise you until we have agreed terms in writing. Please do not include confidential details about an estate or a family member here.',
+            contacts: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 9am to 5pm; home visits by arrangement' }).map(({ icon: _icon, ...item }) => item),
+            lead: 'A sentence or two is plenty. We will call to arrange a time.',
             endpoint: '',
             accessKey: '',
             fields: [
@@ -479,20 +474,32 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
               { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
               { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '' },
               { label: 'What is it about?', name: 'topic', type: 'select', required: false, placeholder: '', options: ['A will', 'A lasting power of attorney', 'A trust', 'Someone has died', 'Something else'] },
-              { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '' }
+              { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Please leave out confidential details about an estate or a family member. Sending this does not make you a client, and we cannot advise you until we have agreed terms.' }
             ],
             submitLabel: 'Send',
             nextSteps: 'We reply within one working day to arrange a consultation, at our office, by telephone or at your home.',
             privacyNotice: PRIVACY_LINE
-          }, { ...muted, anchor: 'enquiry', name: 'Enquiry form' })
+          }, { variant: { layout: 'plaque-end' }, anchor: 'enquiry', name: 'Enquiry form' })
         ];
       })
     ],
     collections: [
       {
+        key: 'people',
+        settings: peopleSettings('The people of {siteName}.'),
+        entryLayout: 'tenure-person-entry',
+        archiveLayout: 'tenure-people-practice',
+        inMenu: true,
+        entries: [
+          person({ name: 'Catherine Ashby', principal: true, slug: 'catherine-ashby', date: '2026-08-03', role: 'Founding principal', focus: 'Wills for families with more than one household, and complex estates', motto: 'A good will is one your family never has to argue about.', areas: 'Wills, Estate administration', email: 'catherine@ashbyestates.example', photo: 'p-catherine-ashby', bio: ['Catherine founded the practice to give people time: time to think about their wishes, and time for families after a death.', 'She writes wills for families where a second marriage, a business or property abroad needs careful thought.'] }),
+          person({ name: 'Benedict Oyelaran', principal: true, slug: 'benedict-oyelaran', date: '2026-08-02', role: 'Principal, trusts', focus: 'Trusts for children, grandchildren and vulnerable relatives', motto: 'Every trust should be easy to explain to the person it is for.', areas: 'Trusts, Wills', email: 'benedict@ashbyestates.example', photo: 'p-benedict-oyelaran', bio: ['Benedict sets up and looks after trusts, working closely with clients’ accountants and financial advisers.', 'He is often a trustee himself, alongside family members, for trusts the practice has written.'] }),
+          person({ name: 'Hannah Lowe', principal: true, slug: 'hannah-lowe', date: '2026-08-01', role: 'Principal, estate administration', focus: 'Helping executors settle estates, at whatever level of help they need', motto: 'Nobody has to know how to do this before they start.', areas: 'Estate administration, Lasting powers of attorney', email: 'hannah@ashbyestates.example', photo: 'p-hannah-lowe', bio: ['Hannah works with executors from the first weeks after a death to the final accounts.', 'She writes to the family at each stage to say what has happened, what comes next, and what does not need to worry them yet.'] })
+        ]
+      },
+      {
         key: 'services',
         settings: servicesSettings('What {siteName} does: wills, lasting powers of attorney, trusts and estate administration.'),
-        entryLayout: 'tenure-service-entry',
+        entryLayout: 'tenure-service-statement',
         archiveLayout: 'tenure-service-index',
         inMenu: true,
         entries: [
@@ -501,10 +508,16 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             slug: 'wills',
             draft: false,
             publishedAt: '2026-09-01',
-            excerpt: 'A will written in plain language, so the people you leave know exactly what you wanted.',
+            excerpt: 'A will drafted so clearly that the people you leave know exactly what you wanted.',
             values: {
               suitedTo: 'Anyone with people or things they care about',
               advisedBy: 'Catherine Ashby',
+              invitation: 'Make your will with Catherine',
+              invitationText: 'Catherine listens first and drafts afterwards, and she will be there when you sign.',
+              adviserPortrait: sampleRef('p-catherine-ashby'),
+              inviteLabel: 'Write to Catherine',
+              inviteLink: { type: 'email', target: 'catherine@ashbyestates.example' },
+              adviserLink: personLink('catherine-ashby'),
               facts: [row('Usually takes', 'Two meetings over a few weeks'), row('You receive', 'Your will and a letter explaining it'), row('Fee', 'Fixed, agreed first')]
             },
             body: [
@@ -524,6 +537,11 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             values: {
               suitedTo: 'Adults of any age, best done early',
               advisedBy: 'Hannah Lowe and Catherine Ashby',
+              invitation: 'Talk to Hannah about who would decide for you',
+              invitationText: 'Hannah explains both kinds of power, and who can witness them.',
+              adviserPortrait: sampleRef('p-hannah-lowe'),
+              inviteLabel: 'Write to Hannah',
+              inviteLink: { type: 'email', target: 'hannah@ashbyestates.example' },
               facts: [row('Two kinds', 'Property and finance; health and welfare'), row('Registration', 'Handled for you'), row('Fee', 'Fixed, for each one')]
             },
             body: [
@@ -540,6 +558,12 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             values: {
               suitedTo: 'Families providing for children, grandchildren or someone vulnerable',
               advisedBy: 'Benedict Oyelaran',
+              invitation: 'Ask Benedict whether a trust would help',
+              invitationText: 'Benedict sets up trusts and looks after them, and will tell you when a will is enough.',
+              adviserPortrait: sampleRef('p-benedict-oyelaran'),
+              inviteLabel: 'Write to Benedict',
+              inviteLink: { type: 'email', target: 'benedict@ashbyestates.example' },
+              adviserLink: personLink('benedict-oyelaran'),
               facts: [row('Covers', 'Setting up, running and closing trusts'), row('Works with', 'Your accountant and financial adviser'), row('Fee', 'Fixed for setting up; agreed for running')]
             },
             body: [
@@ -556,6 +580,11 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             values: {
               suitedTo: 'Executors and families after a death',
               advisedBy: 'Hannah Lowe and Catherine Ashby',
+              invitation: 'Settle it with Hannah',
+              invitationText: 'Hannah deals with estates every day. She can guide you through it, or take it on.',
+              adviserPortrait: sampleRef('p-hannah-lowe'),
+              inviteLabel: 'Write to Hannah',
+              inviteLink: { type: 'email', target: 'hannah@ashbyestates.example' },
               facts: [row('Usually takes', 'Six months to a year'), row('Levels', 'Guidance, the grant only, or everything'), row('Fee', 'Fixed once we understand the estate')]
             },
             body: [
@@ -563,18 +592,6 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
               'We can guide executors who want to do it themselves, obtain the grant for them, or do all of it, keeping the family told at every stage.'
             ].join('\n\n')
           }
-        ]
-      },
-      {
-        key: 'people',
-        settings: peopleSettings('The people of {siteName}.'),
-        entryLayout: 'tenure-person-entry',
-        archiveLayout: 'tenure-people-directory',
-        inMenu: true,
-        entries: [
-          person({ name: 'Catherine Ashby', principal: true, slug: 'catherine-ashby', date: '2026-08-03', role: 'Founding principal', focus: 'Wills for families with more than one household, and complex estates', motto: 'A good will is one your family never has to argue about.', areas: 'Wills, Estate administration', email: 'catherine@ashbyestates.example', photo: 'p-catherine-ashby', bio: ['Catherine founded the practice to give people time: time to think about their wishes, and time for families after a death.', 'She writes wills for families where a second marriage, a business or property abroad needs careful thought.'] }),
-          person({ name: 'Benedict Oyelaran', principal: true, slug: 'benedict-oyelaran', date: '2026-08-02', role: 'Principal, trusts', focus: 'Trusts for children, grandchildren and vulnerable relatives', motto: 'Every trust should be easy to explain to the person it is for.', areas: 'Trusts, Wills', email: 'benedict@ashbyestates.example', photo: 'p-benedict-oyelaran', bio: ['Benedict sets up and looks after trusts, working closely with clients’ accountants and financial advisers.', 'He is often a trustee himself, alongside family members, for trusts the practice has written.'] }),
-          person({ name: 'Hannah Lowe', principal: true, slug: 'hannah-lowe', date: '2026-08-01', role: 'Principal, estate administration', focus: 'Helping executors settle estates, at whatever level of help they need', motto: 'Nobody has to know how to do this before they start.', areas: 'Estate administration, Lasting powers of attorney', email: 'hannah@ashbyestates.example', photo: 'p-hannah-lowe', bio: ['Hannah works with executors from the first weeks after a death to the final accounts.', 'She writes to the family at each stage to say what has happened, what comes next, and what does not need to worry them yet.'] })
         ]
       }
     ]
@@ -597,7 +614,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
       }),
     footer: (b) =>
       footer(b, {
-        tagline: 'Wills, lasting powers of attorney, trusts and estate administration, with the fee agreed before we begin.',
+        tagline: 'Wills, lasting powers of attorney, trusts and estate administration, at fixed fees.',
         disclosure: `${EXAMPLE_NOTICE} The information on this site is general information, not legal advice.`,
         columns: [
           ['Planning ahead', [{ label: 'Services', link: collectionLink('services') }, { label: 'Documents to gather', link: pageLink('documents') }, { label: 'Fixed fees', link: pageLink('fees') }]],

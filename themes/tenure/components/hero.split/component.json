@@ -485,6 +485,9 @@
 				},
 				"statement": {
 					"label": "Heading above the photograph"
+				},
+				"doors": {
+					"label": "Routes as tall panels"
 				}
 			}
 		}

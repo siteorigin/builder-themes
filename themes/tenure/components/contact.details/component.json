@@ -379,7 +379,7 @@
 			"nodeId": "list",
 			"label": "Contact list",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"columns",
 				"gridTemplateRows",
 				"gridAutoFlow",
@@ -440,6 +440,22 @@
 				},
 				"inverse": {
 					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Ledger beside the introduction"
+				},
+				"columns": {
+					"label": "Columns across the page"
 				}
 			}
 		}

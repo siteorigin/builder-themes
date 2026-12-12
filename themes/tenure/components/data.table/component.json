@@ -329,6 +329,9 @@
 				},
 				"inverse": {
 					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
 		},

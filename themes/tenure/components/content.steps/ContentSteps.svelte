@@ -110,6 +110,23 @@
 		color: var(--so-color-text);
 	}
 	/* The paper hairline all but vanishes on linen: here it is mixed from the ink, as across the theme. */
+	/* The light sheet: the plaque's two colours exchanged, so a page in a dark look has a bright leaf to read from. The
+	   section's own colours are set again here, and everything drawn in it follows. */
+	:where(.steps--tone-sheet) {
+		--so-color-background: var(--so-color-on-inverse);
+		--so-color-surface: var(--so-color-on-inverse);
+		--so-color-surface-alt: color-mix(in srgb, var(--so-color-inverse) 8%, var(--so-color-on-inverse));
+		--so-color-text: var(--so-color-inverse);
+		--so-color-muted: color-mix(in srgb, var(--so-color-inverse) 80%, var(--so-color-on-inverse));
+		--so-color-brand: var(--so-color-inverse);
+		--so-color-brand-strong: color-mix(in srgb, var(--so-color-inverse) 86%, var(--so-color-on-inverse));
+		--so-color-on-brand: var(--so-color-on-inverse);
+		--so-color-border: color-mix(in srgb, var(--so-color-inverse) 26%, var(--so-color-on-inverse));
+		--so-color-focus: var(--so-color-inverse);
+		--so-color-error: var(--so-color-inverse);
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
 	:where(.steps--tone-muted) {
 		--steps-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
@@ -379,6 +396,77 @@
 		}
 		.steps__lead:where(.steps__intro:has(.steps__heading):not(.steps--layout-split .steps__intro) .steps__lead) {
 			margin-block-start: 0.5em;
+		}
+	}
+
+	/* The first step on a plaque: what the visitor does now stands on the deep panel, and the rest follows beside it, each
+	   led by when it happens. No numerals: the order is the page's own. */
+	.steps__marker:where(.steps--layout-first .steps__marker) {
+		display: none;
+	}
+	.steps__list:where(.steps--layout-first .steps__list) {
+		border-block-start: 0;
+	}
+	.steps__step:where(.steps--layout-first .steps__step) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.steps__timing:where(.steps--layout-first .steps__timing) {
+		order: -1;
+		color: var(--steps-mark);
+	}
+	.steps__step:where(.steps--layout-first .steps__step:first-child) {
+		--steps-mark: var(--so-color-accent);
+		margin-inline: calc(var(--so-space-sm) - var(--so-container-gutter));
+		padding: var(--so-space-plaque, var(--so-space-2xl));
+		border-block-end: 0;
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		outline: var(--so-border-plaque, 0 solid transparent);
+		outline-offset: calc(-1 * var(--so-space-sm));
+	}
+	.steps__title:where(.steps--layout-first .steps__step:first-child .steps__title) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	@media (min-width: 768px) {
+		.steps__step:where(.steps--layout-first .steps__step:first-child) {
+			margin-inline: 0;
+		}
+	}
+	@media (min-width: 1024px) {
+		.steps__list:where(.steps--layout-first .steps__list:has(> :nth-child(2))) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: calc(2 * var(--so-grid-gutter));
+		}
+		.steps__step:where(.steps--layout-first .steps__list:has(> :nth-child(2)) .steps__step:first-child) {
+			grid-row: 1 / span 6;
+			align-self: start;
+			align-content: center;
+			min-height: 19rem;
+		}
+		.steps__step:where(.steps--layout-first .steps__step:not(:first-child)) {
+			grid-column: 2;
+		}
+		.steps__words:where(.steps--layout-first .steps__step:not(:first-child) .steps__words) {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: baseline;
+		}
+		:is(.steps__title, .steps__text):where(.steps--layout-first .steps__step:not(:first-child) *) {
+			grid-column: 2;
+		}
+		.steps__timing:where(.steps--layout-first .steps__step:not(:first-child) .steps__timing) {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+		}
+		/* Nothing says when: no column is kept for it. */
+		.steps__words:where(.steps--layout-first .steps__list:not(.steps__list--timed) .steps__step:not(:first-child) .steps__words) {
+			display: grid;
+			grid-template-columns: 0 minmax(0, 1fr);
+			column-gap: 0;
 		}
 	}
 </style>

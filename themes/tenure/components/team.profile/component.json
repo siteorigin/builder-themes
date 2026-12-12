@@ -207,7 +207,7 @@
 		"qualifications": {
 			"type": "string",
 			"label": "Qualifications",
-			"default": "[Professional qualifications]",
+			"default": "Example: a diploma in financial planning, kept up to date every year",
 			"description": "Their professional qualifications, in a line.",
 			"group": "Registration",
 			"sampleDefault": true
@@ -215,7 +215,7 @@
 		"registration": {
 			"type": "string",
 			"label": "Registration",
-			"default": "[Name] is registered with [regulator]. Individual reference [number].",
+			"default": "Example: registered with the firm’s regulator as a financial adviser, with an individual reference number.",
 			"multiline": true,
 			"description": "Their regulatory status in the regulator's words. Leave it empty for someone who is not individually registered.",
 			"group": "Registration",

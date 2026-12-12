@@ -52,7 +52,7 @@ const SURFACES = `:where(
  * neighbour like any section. A plaque on a photograph shows the picture, not its tone's ground, so it is nobody's
  * neighbour either.
  */
-const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta:not(.cta--tone-muted), .hero--photo, [class*='--layout-plaque'])`;
+const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta:not(.cta--tone-muted), .hero--photo, .intro--pictured, [class*='--layout-plaque'])`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
@@ -61,7 +61,7 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta:not(.cta--to
  * choice is the one a reader of the inspector sees, so it is the one that holds.
  */
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
-const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
+const SAME_TONE = ['default', 'muted', 'inverse', 'brand', 'sheet']
   .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
 
@@ -185,6 +185,9 @@ ${SURFACES}
 @media (max-width: 767.98px), (any-pointer: coarse) {
   :where(article > h2) > a:not([class]):where(:only-child) { display: inline-block; min-height: 44px; min-width: 44px; align-content: center; margin-block: clamp(calc(-1 * var(--so-space-xs)), calc((1lh - 44px) / 2), 0px); }
 }
+
+/* An article's topics above its title are links on their own, each a full target. */
+:where(article, nav) > :is(p, div, span).so-rich :is(a):where(:only-child, p > a) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
 .so-plain-link:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -474,7 +477,7 @@ ${ALL_PANELS()}
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 /* An archive's title (the Builder's own header, which keeps its own padding below) and the list under it are one block:
    the list adds no room of its own above. */
-.so-archive + section.so-section:not(${EXPLICIT_SPACING}) { padding-block-start: 0; }
+.so-archive + section.so-section:not(${EXPLICIT_SPACING}):not(${['muted', 'inverse', 'brand', 'sheet'].map((tone) => ends(`--tone-${tone}`)).join(', ')}) { padding-block-start: 0; }
 `;
 
 /**

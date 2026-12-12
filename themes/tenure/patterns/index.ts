@@ -46,12 +46,12 @@ export const TENURE_PATTERNS: Pattern[] = [
     (b) => [b.place('data.table', { levelColumn: 'Risk' }, muted)]
   ),
   pattern(
-    { id: 'tenure-registration', name: 'Registration and complaints', description: 'The firm’s registration as a ledger beside how to complain, every detail a placeholder for the owner.', category: 'content', tags: ['registration', 'regulatory', 'complaints', 'disclosures'] },
+    { id: 'tenure-registration', name: 'Registration and complaints', description: 'The firm’s registration as a ledger beside how to complain, every detail an example for the owner to replace.', category: 'content', tags: ['registration', 'regulatory', 'complaints', 'disclosures'] },
     (b) => [
       b.place('layout.split', {}, {
         slots: {
           primary: [b.place('block.registration')],
-          secondary: [b.place('block.disclosure', { label: 'How to complain', text: 'If you are unhappy with our service, tell us first and we will respond in writing. If you are still unhappy you can refer your complaint to [the independent complaints service]. [Replace with your complaints procedure.]' })]
+          secondary: [b.place('block.disclosure', { label: 'How to complain', text: 'If you are unhappy with our service, tell us first and we will respond in writing. If you are still unhappy you can refer your complaint to the independent complaints service for our profession.' })]
         }
       })
     ]

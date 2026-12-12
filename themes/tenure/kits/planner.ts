@@ -31,8 +31,9 @@ import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { investmentTable, table } from '../defaults';
-import { clientDocument, disclosures } from '../layouts/index';
+import { clientDocument } from '../layouts/index';
 import { personId,
+  personLink,
   EXAMPLE_NOTICE,
   connect,
   contactItems,
@@ -49,6 +50,8 @@ import { personId,
   personDetails,
   underFirm,
   adviserQuestion,
+  exampleRegistration,
+  registrationBlock,
   PRIVACY_LINE
 } from './shared';
 
@@ -58,15 +61,17 @@ const OFFICE = '14 Kestrel Row, Ambridge';
 const muted = { variant: { tone: 'muted' } };
 /** How this practice opens its inner pages, and the plaque every page closes on, standing on the footer. */
 const opening = { variant: { layout: 'plaque' } };
+/** The plaque on a photograph, as on Home, for the pages about meeting and living. */
+const onPhoto = { variant: { tone: 'inverse', layout: 'photo' } };
 const closing = { variant: { tone: 'inverse' } };
 
 /** Where each person's own work is explained, beside the button on their profile. */
 const WORK: Record<string, [string, LinkValue]> = {
-  'eleanor-harrow': ['Retirement planning, among our services', collectionLink('services')],
-  'samuel-lane': ['Advice for business owners, among our services', collectionLink('services')],
-  'mira-desai': ['Families and protection, among our services', collectionLink('services')],
+  'eleanor-harrow': ['How retirement savings are invested', pageLink('investments')],
+  'samuel-lane': ['How a plan is made', pageLink('approach')],
+  'mira-desai': ['What the first meeting covers', pageLink('approach')],
   'owen-price': ['How we work', pageLink('approach')],
-  'grace-adeyemi': ['Families and protection, among our services', collectionLink('services')],
+  'grace-adeyemi': ['What each stage costs', pageLink('fees')],
   'tomasz-nowak': ['How we prepare your plan', pageLink('approach')],
 };
 
@@ -89,11 +94,11 @@ function person(o: { name: string; slug: string; date: string; role: string; foc
       areas: o.areas,
       details: personDetails({ email: o.email, phone: PHONE, first }),
       invite: `Arrange a conversation with ${first}`,
-      inviteLink: { ...pageLink('contact'), anchor: 'enquiry' },
+      inviteLink: { type: 'email', target: o.email },
       workLabel: WORK[o.slug]?.[0] ?? '',
       workLink: WORK[o.slug]?.[1] ?? NO_LINK,
-      qualifications: '[Professional qualifications]',
-      registration: o.registered === false ? underFirm(first) : `${o.name} is registered with [regulator] as a financial adviser. Individual reference [number].`,
+      qualifications: 'Example: a diploma in financial planning, kept up to date every year',
+      registration: o.registered === false ? underFirm(first) : exampleRegistration(o.name, 'as a financial adviser'),
       registerLink: NO_LINK
     },
     body: o.bio.join('\n\n')
@@ -117,7 +122,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: independent financial planning, from a named planner who stays with you.' }, (b) => {
         const hero = b.place('hero.split', {
           eyebrow: 'Independent financial planning',
-          heading: 'Advice for the decades ahead, from people you will know by name',
+          heading: 'Advice from people you will know by name',
           lead: 'We help families and business owners plan for retirement, protect what they own and pass it on.',
           image: sampleImage('two-chairs'),
           primaryLabel: 'Arrange a first conversation',
@@ -135,7 +140,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
               { value: '1', unit: 'planner', label: 'by name, from the first meeting to every review', context: '', link: collectionLink('people'), linkLabel: 'Our planners' },
               { value: '2', unit: 'meetings', label: 'from the first conversation to your written plan', context: '', link: pageLink('approach'), linkLabel: 'How we work' },
               { value: '5', unit: 'portfolios', label: 'chosen by the risk you can live with', context: '', link: pageLink('investments'), linkLabel: 'How we invest' },
-              { value: '0', unit: 'commission', label: 'we are paid by you, at a fee agreed in writing first', context: '', link: pageLink('fees'), linkLabel: 'How we are paid' }
+              { value: '0', unit: 'commission', label: 'you pay us, and no product does', context: '', link: pageLink('fees'), linkLabel: 'How we are paid' }
             ],
             note: ''
           },
@@ -148,7 +153,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
             heading: 'Advice that answers to you, not to a product',
             body: [
               'We are not tied to any provider, so we can recommend whatever suits you from across the market, or recommend doing nothing at all.',
-              'You will always know how we are paid, in writing, before we begin.'
+              'You will know our fee to the pound, and who else is paid what.'
             ],
             points: [{ text: 'A written plan, with the reasoning for every recommendation' }, { text: 'Fees agreed in advance, never taken from a product' }, { text: 'The same planner at every review' }],
             image: sampleImage('morning-street'),
@@ -161,7 +166,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
         // The people come straight after the figures: who the visitor would sit with is the first answer.
         const people = connect(
           b,
-          b.place('team.grid', { eyebrow: 'Our people', heading: 'The people you will sit with', lead: 'A small team, so you will meet everyone who works on your plan. Your planner leads the first meeting and every review after it.' }),
+          b.place('team.grid', { eyebrow: 'Our people', heading: 'The people you will sit with', lead: 'You will meet everyone who works on your plan. Your planner leads the first meeting and every review after it.' }),
           'people',
           'people',
           PEOPLE_GRID_FIELDS
@@ -178,7 +183,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
         const firstHour = b.place('cta.banner', {
           eyebrow: 'The first conversation',
           heading: 'What happens in the first hour',
-          lead: 'We ask what matters to you, explain how we work and how we are paid, and say plainly whether we can help. Nothing is decided in it.',
+          lead: 'We ask what matters to you, explain how we work and how we are paid, and say whether we can help. Nothing is decided in it.',
           primaryLabel: 'Arrange a first conversation',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'How we work',
@@ -188,10 +193,10 @@ export const PLANNER_KIT: SiteKit = siteKit(
             { label: 'Where we meet', value: 'At our office, or by video', link: NO_LINK },
             { label: 'What it costs', value: 'No charge', link: NO_LINK }
           ]
-        }, { name: 'The first conversation', variant: { tone: 'default' } });
+        }, { name: 'The first conversation', variant: { tone: 'inverse' } });
         const insights = b.place(
           'blog.posts',
-          { eyebrow: 'Insights', heading: 'Plain answers to the questions people ask first', lead: '', collection: '@collection:insights', count: 3, showExcerpt: true, showReadMore: false },
+          { eyebrow: 'Insights', heading: 'The questions people bring to a first meeting', lead: '', collection: '@collection:insights', count: 3, showExcerpt: true, showReadMore: false },
           { variant: { layout: 'text' } }
         );
         const begin = b.place(
@@ -211,7 +216,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'approach', title: 'How we work', route: '/approach/', description: 'How {siteName} works: a first conversation with no charge, a written plan at the second meeting, and a review at least once a year.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'How we work', heading: 'Slowly at first, then for as long as you need us', lead: 'Good advice starts with listening. We write down what we heard so you can correct it, and we present our recommendation at the second meeting.' }, opening),
+        b.place('intro.page', { eyebrow: 'How we work', heading: 'Slowly at first, then for as long as you need us', lead: 'Good advice starts with listening. We write down what we heard so you can correct it, and we present our recommendation at the second meeting.', image: sampleImage('plan-meeting') }, onPhoto),
         b.place('content.steps', {
           eyebrow: 'Getting started',
           heading: 'From the first conversation to putting your plan in place',
@@ -219,19 +224,19 @@ export const PLANNER_KIT: SiteKit = siteKit(
           steps: [
             { title: 'A first conversation', timing: 'The first meeting', description: 'An hour, at our office or by video, with no charge. We ask what matters to you and explain how we work and how we are paid.' },
             { title: 'Gathering the details', timing: 'If you ask us to prepare a plan', description: 'We collect your pensions, savings, policies and plans, and draw them together in one place for the first time.' },
-            { title: 'Your plan, in writing', timing: 'The second meeting', description: 'We present a written plan with the reasoning behind every recommendation, and the fee for putting it in place.' },
+            { title: 'Your plan, on paper', timing: 'The second meeting', description: 'We present a written plan with the reasoning behind every recommendation, and the fee for putting it in place.' },
             { title: 'Putting it in place', timing: 'When you say you are ready', description: 'We do the paperwork and tell you as each step is done.' }
           ],
           actionLabel: '',
           actionLink: null
-        }),
+        }, { variant: { layout: 'first' } }),
         b.place('content.cycle', {
           eyebrow: 'After that',
           heading: 'A review every year, and when life changes',
           lead: 'Once the plan is in place we come back to it, so it keeps fitting the life it is for.',
           stages: [
             { title: 'Review', timing: 'At least once a year', description: 'We meet to see what has changed in your life, your finances and the world.' },
-            { title: 'Adjust', timing: 'Where something has changed', description: 'We change the plan where it needs changing, in writing, with the reasons.' },
+            { title: 'Adjust', timing: 'Where something has changed', description: 'We redraft the parts that no longer fit, and give you the reasons.' },
             { title: 'Put it in place', timing: 'Once you agree', description: 'We arrange any change and tell you as each part is done.' }
           ],
           returnLabel: 'Then we meet again at the next review'
@@ -251,7 +256,8 @@ export const PLANNER_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'investments', title: 'Investment management', route: '/investments/', description: 'How {siteName} invests for clients: five portfolios, chosen by the risk you can live with, reviewed every year.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'Service', heading: 'Investment management', lead: 'Money invested for a purpose, in a portfolio you understand, at a level of risk you have chosen with your planner.' }, opening),
+          b.place('intro.page', { eyebrow: 'Service', heading: 'Investment management', lead: 'Money invested for a purpose, in a portfolio you understand, at a level of risk you have chosen with your planner.', image: sampleImage('coastal-path') }, { variant: { layout: 'split' } }),
+          b.place('data.table', { eyebrow: 'Portfolios', heading: 'Five portfolios, one way of thinking', lead: 'Each is a mix of the same building blocks in different proportions. Your planner will help you choose.', caption: 'Our portfolios, by what they are for and how much they can move', table: investmentTable(), levelColumn: 'Level of risk', levelWords: 'Lower, Medium, Higher', note: RISK }, { variant: { narrow: 'rows' } }),
           b.place(
             'content.media',
             {
@@ -259,13 +265,12 @@ export const PLANNER_KIT: SiteKit = siteKit(
               heading: 'Fewer decisions, made carefully',
               body: ['We build portfolios from low-cost funds spread across the world, and we change them rarely. Time in the market, a sensible mix and low charges do most of the work.', 'Your portfolio is chosen for what the money is for, not for what the markets did last year.'],
               points: [],
-              image: sampleImage('reading-corner'),
+              image: sampleImage('kitchen-table'),
               actionLabel: '',
               linkLabel: ''
             },
-            { variant: { layout: 'media-end' } }
+            { variant: { tone: 'muted', layout: 'plaque-end' } }
           ),
-          b.place('data.table', { eyebrow: 'Portfolios', heading: 'Five portfolios, one way of thinking', lead: 'Each is a mix of the same building blocks in different proportions. Your planner will help you choose.', caption: 'Our portfolios, by what they are for and how much they can move', table: investmentTable(), levelColumn: 'Level of risk', levelWords: 'Lower, Medium, Higher', note: RISK }, { variant: { tone: 'muted', narrow: 'rows' } }),
           b.place('content.cycle', {
             eyebrow: 'Reviews',
             heading: 'How your portfolio is looked after',
@@ -276,34 +281,34 @@ export const PLANNER_KIT: SiteKit = siteKit(
               { title: 'Review', timing: 'Every year', description: 'We meet to check the portfolio still matches the plan and the life it is for.' }
             ],
             returnLabel: 'Then the cycle begins again'
-          }),
+          }, { variant: { tone: 'inverse' } }),
           b.place('faq.list', {
             eyebrow: 'Questions',
             heading: 'About investing with us',
             items: [
-              { question: 'Who looks after my money day to day?', answer: 'Your investments are held by [custodian or platform], in your name, not ours. We manage the portfolio; we never hold your money ourselves.' },
+              { question: 'Who looks after my money day to day?', answer: 'Your investments are held by an independent custodian, in your name, not ours. We manage the portfolio; we never hold your money ourselves.' },
               { question: 'What if markets fall?', answer: 'They will, sometimes sharply. Your plan is built expecting it, and we will be in touch to explain what has happened and whether anything should change.' },
-              { question: 'Can I see how my portfolio is doing?', answer: 'Yes. You receive a report every six months, and [you can see your holdings at any time through the client login, if you offer one].' }
+              { question: 'Can I see how my portfolio is doing?', answer: 'Yes. You receive a report every six months, and you can ask your planner for an up-to-date valuation whenever you want one.' }
             ]
           }, muted),
-          b.place('cta.banner', { heading: 'Talk it through with a planner', lead: 'We will explain the portfolios, the charges and the risks in plain language before anything is agreed.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, closing)
+          b.place('cta.banner', { heading: 'Talk it through with a planner', lead: 'We will explain the portfolios, the charges and the risks across a table, with your own figures in front of us.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, closing)
         ];
       }),
 
       kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'How {siteName} is paid: by you alone, at fixed fees agreed in writing before any work begins.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Fees', heading: 'How we are paid', lead: 'By you, and by no one else. Every fee is fixed and agreed in writing before we begin, and no product provider pays us anything, so nothing we recommend changes what we earn.' }, opening),
+        b.place('intro.page', { eyebrow: 'Fees', heading: 'How we are paid', lead: 'By you, and by no one else. Every fee is fixed, and you see it ahead of any work. No product provider pays us anything, so nothing we recommend changes what we earn.' }, opening),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'What each stage costs',
-          lead: '',
+          lead: 'The amounts on this page are examples.',
           plans: [
             { name: 'First conversation', pricePrefix: '', price: 'No charge', period: '', priceNote: '', description: 'An hour to understand what you need and whether we can help.', badge: '', features: ['At our office or by video', 'No obligation'], actionLabel: '', actionLink: null },
-            { name: 'Financial plan', pricePrefix: 'From', price: '[amount]', period: 'once', priceNote: 'Fixed in writing before we start', description: 'Your plan in writing, with the reasoning behind every recommendation.', badge: '', features: ['Two meetings', 'Cash-flow modelling', 'A written report'], actionLabel: '', actionLink: null },
-            { name: 'Putting the plan in place', pricePrefix: '', price: '[amount]', period: 'each', priceNote: 'For each recommendation you choose to take up', description: 'Opening, moving or changing the accounts the plan recommends, and the paperwork with each provider.', badge: '', features: ['Only if you go ahead', 'Applications and transfers handled'], actionLabel: '', actionLink: null },
-            { name: 'Ongoing advice', pricePrefix: '', price: '[amount]', period: 'a year', priceNote: 'Shown in every review; stop at any time', description: 'A full review at least once a year, and your planner when you need them.', badge: '', features: ['Yearly review meeting', 'Six-monthly reports', '[Client login, if you offer one]'], actionLabel: '', actionLink: null }
+            { name: 'Financial plan', pricePrefix: 'From', price: '£1,800', period: 'once', priceNote: 'Quoted after the first conversation', description: 'Your plan in writing, with the reasoning behind every recommendation.', badge: '', features: ['Two meetings', 'Cash-flow modelling', 'A written report'], actionLabel: '', actionLink: null },
+            { name: 'Putting the plan in place', pricePrefix: '', price: '£400', period: 'each', priceNote: 'For each recommendation you choose to take up', description: 'Opening, moving or changing the accounts the plan recommends, and the paperwork with each provider.', badge: '', features: ['Only if you go ahead', 'Applications and transfers handled'], actionLabel: '', actionLink: null },
+            { name: 'Ongoing advice', pricePrefix: '', price: '£1,200', period: 'a year', priceNote: 'Shown in every review; stop at any time', description: 'A full review at least once a year, and your planner when you need them.', badge: '', features: ['Yearly review meeting', 'Six-monthly reports', 'Your planner by telephone'], actionLabel: '', actionLink: null }
           ],
           noteLabel: 'Not included in our fees',
-          note: 'Platform and fund charges are paid to those providers, not to us. We show them as amounts, not only percentages, in your plan and in every review. [Tax treatment of your fees.]'
+          note: 'Platform and fund charges are paid to those providers, not to us. We show them as amounts, not only percentages, in your plan and in every review.'
         }),
         b.place(
           'data.table',
@@ -316,12 +321,12 @@ export const PLANNER_KIT: SiteKit = siteKit(
               [{ label: 'Stage' }, { label: 'When it is paid' }, { label: 'Fee', align: 'end' }],
               [
                 ['First conversation', 'Before anything is agreed', 'No charge'],
-                ['Financial plan', 'Once, when the plan is delivered', '[amount]'],
-                ['Putting the plan in place', 'Once for each of two recommendations: 2 × [amount]', '[amount]'],
-                ['Ongoing advice', 'Each year, while they want it', '[amount]'],
+                ['Financial plan', 'Once, when the plan is delivered', '£1,800'],
+                ['Putting the plan in place', 'Once for each of two recommendations: 2\u00a0×\u00a0£400', '£800'],
+                ['Ongoing advice', 'Each year, while they want it', '£1,200'],
                 { group: 'In all' },
-                ['The first year', 'The plan, two recommendations and a year of advice', '[amount]'],
-                ['Each year after', 'Ongoing advice alone', '[amount]']
+                ['The first year', 'The plan, two recommendations and a year of advice', '£3,800'],
+                ['Each year after', 'Ongoing advice alone', '£1,200']
               ]
             ),
             levelColumn: '',
@@ -335,33 +340,48 @@ export const PLANNER_KIT: SiteKit = siteKit(
           heading: 'Questions about fees',
           lead: 'If yours is not here, ring us. A partner will answer it, usually the same day.',
           items: [
-            { question: 'What if I stop ongoing advice?', answer: 'You can stop at any time with [notice period]. You pay for advice up to that date and nothing after it. Your investments stay in your name, and we will help you move them if you wish.' },
+            { question: 'What if I stop ongoing advice?', answer: 'You can stop at any time: a message to your planner is enough. You pay for advice up to that date and nothing after it. Your investments stay in your name, and we will help you move them if you wish.' },
             { question: 'Can I pay from my investments?', answer: 'You can, if you prefer, but it is your choice, and we will show you what it would cost either way.' },
-            { question: 'Is [VAT] added?', answer: 'Example: the amounts on this page are before [VAT], which is added at [rate] when we invoice you.' }
+            { question: 'Is tax added to these fees?', answer: 'Example: no. Where tax is due on our fee, it is already in the amount we quote you.' }
           ]
         }),
-        b.place('cta.banner', { eyebrow: 'Start with a conversation', heading: 'Ask us for a quote', lead: 'After a first conversation we send you the fee for your plan in writing within [number] working days. Nothing is charged until you agree it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, closing)
+        b.place('cta.banner', { eyebrow: 'Start with a conversation', heading: 'Ask us for a quote', lead: 'After a first conversation we send you the fee for your plan in writing within a week. Nothing is charged until you agree it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, closing)
       ]),
 
-      kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) =>
-      disclosures(b, {
-        notice: { label: 'Investment risk', text: 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns.' },
-        documents: [
-          clientDocument('Client agreement', 'How we work together, what we charge and how either of us can end the arrangement.'),
-          clientDocument('Guide to our fees', 'Every fee we charge, with a worked example from first meeting to second year.'),
-          clientDocument('Privacy notice', 'What we keep about you, why we keep it and for how long.')
-        ]
-      })
-      ),
+      kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Disclosures',
+          heading: 'What our regulator asks us to publish',
+          lead: 'All in one place. Please ask if anything here is unclear.',
+          routes: [
+            { label: 'Documents to read first', text: 'The client agreement, our fees and our privacy notice', link: { type: 'anchor', target: 'documents' } },
+            { label: 'If something goes wrong', text: 'How to complain, and what we do about it', link: { type: 'anchor', target: 'complaints' } }
+          ]
+        }),
+        b.place('layout.section', {}, { variant: { tone: 'muted' }, slots: { content: [b.place('block.download', { heading: 'Documents to read before we meet', headingLevel: 'h2', files: [
+            clientDocument('Client agreement', 'How we work together, what we charge and how either of us can end the arrangement.'),
+            clientDocument('Guide to our fees', 'Every fee we charge, with a worked example from first meeting to second year.'),
+            clientDocument('Privacy notice', 'What we keep about you, why we keep it and for how long.')
+          ] })] }, anchor: 'documents', name: 'Documents' }),
+        b.place('layout.split', {}, {
+          anchor: 'complaints',
+          slots: {
+            primary: [b.place('block.disclosure', { label: 'How to complain', text: 'Tell your planner, or write to the office. We reply in writing within five working days to say who is looking into it, and send you our answer when they have finished. If you are still unhappy, you can take your complaint to the independent complaints service for our profession at no charge.' }), b.place('block.disclosure', { label: 'Investment risk', text: RISK })],
+            secondary: [registrationBlock(b, 'Example: the firm’s legal name, and the regulator that authorises it to give financial advice.')]
+          },
+          name: 'Complaints and registration'
+        })
+      ]),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange a first conversation with {siteName}.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'Contact', heading: 'Arrange a first conversation', lead: 'Call, write or use the form. We reply within one working day, and the first meeting carries no charge.' }, opening),
-          b.place('contact.details', { eyebrow: '', heading: 'Ways to reach us', lead: '', items: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 9am to 5.30pm' }), actionLabel: '', actionLink: null }),
           b.place('contact.form', {
-            eyebrow: '',
-            heading: 'Tell us a little about yourself',
-            lead: 'A sentence or two is plenty. Sending it does not make you a client, and we cannot advise until we have agreed terms, so please leave out account numbers and other confidential details.',
+            eyebrow: 'Contact',
+            heading: 'Arrange a first conversation',
+            headingLevel: 'h1',
+            contacts: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 9am to 5.30pm' }).map(({ icon: _icon, ...item }) => item),
+            image: sampleImage('two-chairs'),
+            lead: 'An hour, with no charge. A sentence or two is plenty, and we reply within one working day.',
             endpoint: '',
             accessKey: '',
             fields: [
@@ -370,20 +390,35 @@ export const PLANNER_KIT: SiteKit = siteKit(
               { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
               { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '' },
               { label: 'What would you like to talk about?', name: 'topic', type: 'select', required: false, placeholder: '', options: ['Retirement', 'Investments', 'Family and protection', 'My business', 'Something else'] },
-              { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '' }
+              { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Please leave out account numbers and other confidential details. Sending this does not make you a client, and we cannot advise you until we have agreed terms.' }
             ],
             submitLabel: 'Send',
             privacyNotice: PRIVACY_LINE
-          }, { ...muted, anchor: 'enquiry', name: 'Enquiry form' })
+          }, { variant: { tone: 'muted', layout: 'plaque' }, anchor: 'enquiry', name: 'Enquiry form' })
         ];
       })
     ],
     collections: [
       {
+        key: 'people',
+        settings: peopleSettings('The planners and colleagues of {siteName}.'),
+        entryLayout: 'tenure-person-entry',
+        archiveLayout: 'tenure-people-directory',
+        inMenu: true,
+        entries: [
+          person({ name: 'Eleanor Harrow', slug: 'eleanor-harrow', date: '2026-08-06', role: 'Founding principal', principal: true, focus: 'Retirement income and later-life planning', motto: 'A plan you understand is a plan you will keep.', areas: 'Retirement, Later life', email: 'eleanor@harrowlane.example', photo: 'p-eleanor-harrow', bio: ['Eleanor founded the firm to give the kind of advice she would want for her own parents: patient, plain and written down.', 'She works with people in the years either side of retiring, on when they can stop, how much they can spend and what they want to leave.'] }),
+          person({ name: 'Samuel Lane', slug: 'samuel-lane', date: '2026-08-05', role: 'Principal', principal: true, focus: 'Business owners, succession and exit', motto: 'Your business should fund your life, not the other way round.', areas: 'Business owners, Retirement', email: 'samuel@harrowlane.example', photo: 'p-samuel-lane', bio: ['Samuel advises owners and directors on the point where the company and the family finances meet.', 'He works closely with clients’ accountants and solicitors, and is happiest planning the long road to a sale or a handover.'] }),
+          person({ name: 'Mira Desai', slug: 'mira-desai', date: '2026-08-04', role: 'Senior planner', principal: true, focus: 'Families, education costs and protection', motto: 'Start with what would worry you most.', areas: 'Families, Protection', email: 'mira@harrowlane.example', photo: 'p-mira-desai', bio: ['Mira works with families at every stage, from a first child to children leaving home.', 'She reviews the cover people already have before suggesting anything new.'] }),
+          person({ name: 'Owen Price', slug: 'owen-price', date: '2026-08-03', role: 'Planner', focus: 'First plans and pensions for people in their thirties and forties', motto: '', areas: 'Retirement, Families', email: 'owen@harrowlane.example', photo: 'p-owen-price', bio: ['Owen helps people make their first proper plan, often when a new job, a home or a child has made the future feel closer.'] }),
+          person({ name: 'Grace Adeyemi', slug: 'grace-adeyemi', date: '2026-08-02', role: 'Planner', focus: 'Protection for young families and the self-employed', motto: '', areas: 'Protection, Families', email: 'grace@harrowlane.example', photo: 'p-grace-adeyemi', bio: ['Grace looks after clients’ protection: life, illness and income cover, and making sure it is written in the right way.'] }),
+          person({ name: 'Tomasz Nowak', slug: 'tomasz-nowak', registered: false, date: '2026-08-01', role: 'Paraplanner', focus: 'The research and reports behind every recommendation', motto: '', areas: 'Retirement, Business owners', email: 'tomasz@harrowlane.example', photo: 'p-tomasz-nowak', bio: ['Tomasz prepares the research, cash-flow models and written reports that sit behind each plan, and checks every recommendation before it reaches a client.'] })
+        ]
+      },
+      {
         key: 'services',
         settings: servicesSettings('How {siteName} helps: planning for retirement, for families, and for business owners.'),
-        entryLayout: 'tenure-service-entry',
-        archiveLayout: 'tenure-service-index',
+        entryLayout: 'tenure-service-photo',
+        archiveLayout: 'tenure-service-ledger',
         inMenu: true,
         entries: [
           {
@@ -392,10 +427,16 @@ export const PLANNER_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-09-01',
             excerpt: 'Knowing when you can stop, what you can spend, and how to draw on what you have saved without running short.',
+            featuredImage: sampleRef('garden-bench'),
             values: {
               suitedTo: 'People within fifteen years of retiring',
               advisedBy: 'Eleanor Harrow and Owen Price',
-              facts: [row('Usually begins', 'Ten to fifteen years before retiring'), row('You receive', 'A written plan and a yearly cash-flow review'), row('Fee', 'Fixed, agreed in writing')]
+              invitation: 'Talk to Eleanor about retiring',
+              invitationText: 'Eleanor plans the years either side of stopping work. Owen prepares the figures with her.',
+              adviserPortrait: sampleRef('p-eleanor-harrow'),
+              inviteLabel: 'Write to Eleanor',
+              inviteLink: { type: 'email', target: 'eleanor@harrowlane.example' },
+              facts: [row('Usually begins', 'Ten to fifteen years before retiring'), row('You receive', 'A written plan and a yearly cash-flow review'), row('Fee', 'Fixed, and quoted first')]
             },
             body: [
               'Retirement is a long stretch of life to pay for, and most of the important decisions are made in the few years before it begins.',
@@ -411,10 +452,16 @@ export const PLANNER_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-09-02',
             excerpt: 'Making sure the people who depend on you would be looked after, and that what you leave goes where you mean it to.',
+            featuredImage: sampleRef('family-porch'),
             values: {
               suitedTo: 'Parents and couples at any stage',
               advisedBy: 'Mira Desai and Grace Adeyemi',
-              facts: [row('Covers', 'Life and income protection, wills and gifts, education costs'), row('You receive', 'A written review of your cover and your plans'), row('Fee', 'Fixed, agreed in writing')]
+              invitation: 'Talk to Mira about your family',
+              invitationText: 'Mira looks after families with children at home and parents to help. Grace arranges the protection.',
+              adviserPortrait: sampleRef('p-mira-desai'),
+              inviteLabel: 'Write to Mira',
+              inviteLink: { type: 'email', target: 'mira@harrowlane.example' },
+              facts: [row('Covers', 'Life and income protection, wills and gifts, education costs'), row('You receive', 'A written review of your cover and your plans'), row('Fee', 'Fixed, and quoted first')]
             },
             body: [
               'Planning for a family is planning for things that might never happen and things that certainly will: school, a first home, the gap if one income stopped.',
@@ -427,10 +474,17 @@ export const PLANNER_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-09-03',
             excerpt: 'Where your company and your own finances meet: how you take money out, pensions for directors, and the day you step back.',
+            featuredImage: sampleRef('joinery-workshop'),
             values: {
               suitedTo: 'Owners and directors of companies and partnerships',
               advisedBy: 'Samuel Lane',
-              facts: [row('Covers', 'Profit extraction, director pensions, succession and sale'), row('Works with', 'Your accountant and solicitor'), row('Fee', 'Fixed, agreed in writing')]
+              invitation: 'Talk to Samuel about your business',
+              invitationText: 'Samuel works with owners who are planning to sell, hand over or simply work less.',
+              adviserPortrait: sampleRef('p-samuel-lane'),
+              inviteLabel: 'Write to Samuel',
+              inviteLink: { type: 'email', target: 'samuel@harrowlane.example' },
+              adviserLink: personLink('samuel-lane'),
+              facts: [row('Covers', 'Profit extraction, director pensions, succession and sale'), row('Works with', 'Your accountant and solicitor'), row('Fee', 'Fixed, and quoted first')]
             },
             body: [
               'For most owners, the business is both their income and their largest asset. We help you plan for both, alongside your accountant.',
@@ -438,21 +492,6 @@ export const PLANNER_KIT: SiteKit = siteKit(
               'Selling, passing the business on or simply working less all take years to plan well. The earlier we start, the more choices you keep.'
             ].join('\n\n')
           }
-        ]
-      },
-      {
-        key: 'people',
-        settings: peopleSettings('The planners and colleagues of {siteName}.'),
-        entryLayout: 'tenure-person-entry',
-        archiveLayout: 'tenure-people-directory',
-        inMenu: true,
-        entries: [
-          person({ name: 'Eleanor Harrow', slug: 'eleanor-harrow', date: '2026-08-06', role: 'Founding principal', principal: true, focus: 'Retirement income and later-life planning', motto: 'A plan you understand is a plan you will keep.', areas: 'Retirement, Later life', email: 'eleanor@harrowlane.example', photo: 'p-eleanor-harrow', bio: ['Eleanor founded the firm to give the kind of advice she would want for her own parents: patient, plain and written down.', 'She works with people in the years either side of retiring, on when they can stop, how much they can spend and what they want to leave.'] }),
-          person({ name: 'Samuel Lane', slug: 'samuel-lane', date: '2026-08-05', role: 'Principal', principal: true, focus: 'Business owners, succession and exit', motto: 'Your business should fund your life, not the other way round.', areas: 'Business owners, Retirement', email: 'samuel@harrowlane.example', photo: 'p-samuel-lane', bio: ['Samuel advises owners and directors on the point where the company and the family finances meet.', 'He works closely with clients’ accountants and solicitors, and is happiest planning the long road to a sale or a handover.'] }),
-          person({ name: 'Mira Desai', slug: 'mira-desai', date: '2026-08-04', role: 'Senior planner', principal: true, focus: 'Families, education costs and protection', motto: 'Start with what would worry you most.', areas: 'Families, Protection', email: 'mira@harrowlane.example', photo: 'p-mira-desai', bio: ['Mira works with families at every stage, from a first child to children leaving home.', 'She reviews the cover people already have before suggesting anything new.'] }),
-          person({ name: 'Owen Price', slug: 'owen-price', date: '2026-08-03', role: 'Planner', focus: 'First plans and pensions for people in their thirties and forties', motto: '', areas: 'Retirement, Families', email: 'owen@harrowlane.example', photo: 'p-owen-price', bio: ['Owen helps people make their first proper plan, often when a new job, a home or a child has made the future feel closer.'] }),
-          person({ name: 'Grace Adeyemi', slug: 'grace-adeyemi', date: '2026-08-02', role: 'Planner', focus: 'Protection for young families and the self-employed', motto: '', areas: 'Protection, Families', email: 'grace@harrowlane.example', photo: 'p-grace-adeyemi', bio: ['Grace looks after clients’ protection: life, illness and income cover, and making sure it is written in the right way.'] }),
-          person({ name: 'Tomasz Nowak', slug: 'tomasz-nowak', registered: false, date: '2026-08-01', role: 'Paraplanner', focus: 'The research and reports behind every recommendation', motto: '', areas: 'Retirement, Business owners', email: 'tomasz@harrowlane.example', photo: 'p-tomasz-nowak', bio: ['Tomasz prepares the research, cash-flow models and written reports that sit behind each plan, and checks every recommendation before it reaches a client.'] })
         ]
       },
       {

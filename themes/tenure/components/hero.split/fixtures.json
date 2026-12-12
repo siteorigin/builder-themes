@@ -2,46 +2,129 @@
 	"photograph": {
 		"props": {
 			"primaryLabel": "Arrange a first conversation",
-			"primaryLink": { "type": "url", "target": "https://example.com/contact" },
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
 			"secondaryLabel": "How we work",
-			"secondaryLink": { "type": "url", "target": "https://example.com/approach" },
-			"image": { "assetId": "@media:private-office", "alt": "" }
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"image": {
+				"assetId": "@media:private-office",
+				"alt": ""
+			}
 		}
 	},
 	"three-photographs": {
 		"props": {
 			"primaryLabel": "Arrange a first conversation",
-			"primaryLink": { "type": "url", "target": "https://example.com/contact" },
-			"image": { "assetId": "@media:morning-street", "alt": "" },
-			"moreImages": [{ "image": { "assetId": "@media:coastal-path", "alt": "" } }, { "image": { "assetId": "@media:valley-oak", "alt": "" } }]
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:morning-street",
+				"alt": ""
+			},
+			"moreImages": [
+				{
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": ""
+					}
+				},
+				{
+					"image": {
+						"assetId": "@media:valley-oak",
+						"alt": ""
+					}
+				}
+			]
 		},
-		"variants": { "layout": "plaque-end" }
+		"variants": {
+			"layout": "plaque-end"
+		}
 	},
 	"linen": {
 		"props": {
 			"primaryLabel": "Review my cover",
-			"primaryLink": { "type": "url", "target": "https://example.com/review" },
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/review"
+			},
 			"secondaryLabel": "What happens when you claim",
-			"secondaryLink": { "type": "url", "target": "https://example.com/claims" },
-			"image": { "assetId": "@media:family-porch", "alt": "" }
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/claims"
+			},
+			"image": {
+				"assetId": "@media:family-porch",
+				"alt": ""
+			}
 		},
-		"variants": { "tone": "muted" }
+		"variants": {
+			"tone": "muted"
+		}
 	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"primaryLabel": "An action",
-			"primaryLink": { "type": "url", "target": "https://example.com/primary" },
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
 			"secondaryLabel": "A secondary action",
-			"secondaryLink": { "type": "url", "target": "https://example.com/secondary" },
-			"image": { "assetId": "@media:harbour-dawn", "alt": "" }
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			},
+			"image": {
+				"assetId": "@media:harbour-dawn",
+				"alt": ""
+			}
 		}
 	},
 	"empty": {
 		"props": {
 			"eyebrow": "",
 			"lead": ""
+		}
+	},
+	"doors": {
+		"props": {
+			"heading": "Where would you like to begin?",
+			"lead": "",
+			"image": {
+				"assetId": "@media:family-photographs",
+				"alt": ""
+			},
+			"routes": [
+				{
+					"id": "r1",
+					"label": "I want to plan ahead",
+					"text": "Wills and powers of attorney",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "Someone has died",
+					"text": "What matters first",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"stance": "doors"
 		}
 	}
 }

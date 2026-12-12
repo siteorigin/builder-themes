@@ -97,5 +97,58 @@
 				}
 			}
 		}
+	},
+	"portrait": {
+		"props": {
+			"eyebrow": "Who you would speak to",
+			"heading": "Talk to Samuel about your business",
+			"lead": "Samuel works with owners approaching a sale or planning when to stop.",
+			"portrait": {
+				"assetId": "@media:p-samuel-lane",
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"compact": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Not sure who to speak to?",
+			"lead": "Tell us a little about what is on your mind and we will introduce you to the person best placed to help.",
+			"primaryLabel": "Arrange a first conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"contacts": [
+				{
+					"label": "Your time",
+					"value": "One hour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "What it costs",
+					"value": "No charge",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variant": {
+			"tone": "inverse",
+			"layout": "compact"
+		}
 	}
 }

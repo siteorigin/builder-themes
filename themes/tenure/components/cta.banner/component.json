@@ -162,6 +162,16 @@
 			"max": 5,
 			"titleField": "label",
 			"sampleDefault": true
+		},
+		"portrait": {
+			"type": "image",
+			"label": "Portrait",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "The person a visitor would speak to, shown down the side of the panel. Leave it empty for a panel of words."
 		}
 	},
 	"copyFields": [
@@ -189,6 +199,15 @@
 							"id": "panel",
 							"tag": "div",
 							"children": [
+								{
+									"kind": "element",
+									"id": "portrait",
+									"tag": "figure",
+									"when": {
+										"$prop": "portrait"
+									},
+									"children": []
+								},
 								{
 									"kind": "element",
 									"id": "content",
@@ -488,6 +507,11 @@
 				"color"
 			],
 			"list": "contacts"
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait",
+			"styleControls": []
 		}
 	},
 	"handles": [
@@ -531,6 +555,9 @@
 				},
 				"start": {
 					"label": "Ledger under the words"
+				},
+				"compact": {
+					"label": "Compact, for a short page"
 				}
 			}
 		}

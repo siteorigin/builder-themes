@@ -41,19 +41,19 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "[number]"
+					"default": "Example: 000000"
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
 					"label": "Register",
-					"value": "[Name of the public register]"
+					"value": "Example: your regulator’s public register"
 				},
 				{
 					"id": "item-2",
 					"label": "Registration number",
-					"value": "[number]"
+					"value": "Example: 000000"
 				}
 			],
 			"max": 6,

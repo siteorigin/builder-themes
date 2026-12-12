@@ -175,9 +175,9 @@
 					"name": "Annual review",
 					"description": "One full review a year, with your plan brought up to date.",
 					"badge": "",
-					"monthlyPrice": "[amount]",
+					"monthlyPrice": "£50",
 					"monthlyNote": "a month",
-					"annualPrice": "[amount]",
+					"annualPrice": "£600",
 					"annualNote": "a year",
 					"features": [
 						{
@@ -207,9 +207,9 @@
 					"name": "Ongoing advice",
 					"description": "A full review every year, a check-in at six months, and a planner you can call in between.",
 					"badge": "Most complete",
-					"monthlyPrice": "[amount]",
+					"monthlyPrice": "£100",
 					"monthlyNote": "a month",
-					"annualPrice": "[amount]",
+					"annualPrice": "£1,200",
 					"annualNote": "a year",
 					"features": [
 						{
@@ -244,9 +244,9 @@
 					"name": "Private office",
 					"description": "For families with several generations, businesses or trusts to plan around together.",
 					"badge": "",
-					"monthlyPrice": "From [amount]",
+					"monthlyPrice": "From £400",
 					"monthlyNote": "a month",
-					"annualPrice": "From [amount]",
+					"annualPrice": "From £4,800",
 					"annualNote": "a year",
 					"features": [
 						{

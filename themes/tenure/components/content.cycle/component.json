@@ -2,7 +2,7 @@
 	"componentId": "content.cycle",
 	"contractVersion": 1,
 	"name": "Cycle",
-	"description": "Stages that come round again, such as plan, put in place and review: the steps' ledger (a numeral, the title, when it happens, a sentence) closed by a line that says the sequence returns to the start. Use it only for a sequence that repeats; one that ends is the steps.",
+	"description": "Stages that come round again, such as plan, put in place and review: a ruled row for each, led by when it happens in the display face, then its name and a sentence, closed by the words that say the sequence returns.",
 	"category": "content",
 	"tags": [
 		"process",
@@ -214,14 +214,6 @@
 				"paddingBlock"
 			]
 		},
-		"marker": {
-			"nodeId": "marker",
-			"label": "Stage number",
-			"styleControls": [
-				"color",
-				"fontFamily"
-			]
-		},
 		"stageTiming": {
 			"nodeId": "stageTiming",
 			"label": "Stage timing",
@@ -287,6 +279,9 @@
 				},
 				"inverse": {
 					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
 		}

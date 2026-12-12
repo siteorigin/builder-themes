@@ -4,13 +4,19 @@
 	 * the page's title large in the serif and a line on what the page covers. Start-aligned on the page's edge, with
 	 * less air above than a section takes, so the title is the first thing read.
 	 *
-	 * Three layouts. Standard: the words on the section's own ground. Plaque: the theme's deep panel stands on the
-	 * section's foot, under the trail, as it does on Home. Statement: the title at display size in the brand colour, with
-	 * the line on what the page covers beside it.
+	 * Type-led layouts. Standard: the words on the section's own ground. Plaque: the theme's deep panel stands on the
+	 * section's foot, under the trail. Statement: the title at display size in the brand colour.
+	 *
+	 * Picture-led layouts, each the standard one until it has a picture. Photo: a panel in the section's tone stands on
+	 * the photograph's foot, at either side. Band: the photograph whole, the panel low and wide across its foot. Split:
+	 * the words on the page, the photograph to the page's edge beside them. Panorama: a statement over a wide picture.
+	 *
+	 * A page can also open on a short ruled list of routes: beside the words, or inside the panel.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
@@ -22,13 +28,17 @@
 		showBreadcrumbs = true,
 		actionLabel = '',
 		actionLink = null,
+		image = { src: null, alt: '' },
+		routes = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
+		so_px = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_eager = false,
 		class: className = ''
 	} = $props();
 
@@ -36,7 +46,12 @@
 	// search engines. Nothing on Home, or where no page hands one down.
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
-	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
+	/** The layouts that hold a picture; without one they are the standard opening. */
+	const PICTURED = ['photo', 'photo-end', 'band', 'split', 'split-start', 'panorama'];
+	const pictured = $derived(PICTURED.includes(variant_layout) && has(image));
+	const layout = $derived(PICTURED.includes(variant_layout) && !pictured ? 'default' : variant_layout);
+	const ways = $derived((Array.isArray(routes) ? routes : []).filter((route) => has(route?.label)));
+	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || has(actionLabel) || ways.length > 0);
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
 	const textLang = visitorTextLang();
@@ -44,7 +59,7 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${layout}`, pictured && 'intro--pictured', ways.length > 0 && 'intro--routed', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', so_o?.container]}>
 		{#if hasContent}
 			<div class={['intro__content', so_o?.content]}>
@@ -65,7 +80,7 @@
 						</ol>
 					</nav>
 				{/if}
-				<div class={['intro__words', variant_layout === 'plaque' && 'intro__words--tone-inverse']}>
+				<div class={['intro__words', layout === 'plaque' && 'intro__words--tone-inverse']}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -73,9 +88,24 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if has(actionLabel)}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['intro__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
 				</div>
+				{#if ways.length}
+					<ul role="list" class={['intro__routes', so_o?.routes]}>
+						{#each ways as route (route.id)}
+							<li class="intro__route">
+								<SoLink link={route.link} appearance="plain" class="intro__route-link"><span data-so-text={so_text?.('routes.label', route.id)}>{route.label}</span></SoLink>
+								{#if has(route.text)}<p data-so-text={so_text?.('routes.text', route.id)} class="intro__route-text">{route.text}</p>{/if}
+							</li>
+						{/each}
+					</ul>
+				{/if}
 			</div>
 		{/if}
 	</div>
+	{#if pictured}
+		<figure class={['intro__figure', so_o?.figure]}>
+			<SoImage {image} eager={so_eager} sizes={layout.startsWith('split') ? '(min-width: 1024px) 50vw, 100vw' : '100vw'} frame={so_px?.media} class={['intro__media', so_o?.media]} />
+		</figure>
+	{/if}
 </section>
 
 <style>
@@ -97,6 +127,23 @@
 		color: var(--so-color-text);
 	}
 	/* The paper hairline all but vanishes on linen: here it is mixed from the ink, as across the theme. */
+	/* The light sheet: the plaque's two colours exchanged, so a page in a dark look has a bright leaf to read from. The
+	   section's own colours are set again here, and everything drawn in it follows. */
+	:where(.intro--tone-sheet) {
+		--so-color-background: var(--so-color-on-inverse);
+		--so-color-surface: var(--so-color-on-inverse);
+		--so-color-surface-alt: color-mix(in srgb, var(--so-color-inverse) 8%, var(--so-color-on-inverse));
+		--so-color-text: var(--so-color-inverse);
+		--so-color-muted: color-mix(in srgb, var(--so-color-inverse) 80%, var(--so-color-on-inverse));
+		--so-color-brand: var(--so-color-inverse);
+		--so-color-brand-strong: color-mix(in srgb, var(--so-color-inverse) 86%, var(--so-color-on-inverse));
+		--so-color-on-brand: var(--so-color-on-inverse);
+		--so-color-border: color-mix(in srgb, var(--so-color-inverse) 26%, var(--so-color-on-inverse));
+		--so-color-focus: var(--so-color-inverse);
+		--so-color-error: var(--so-color-inverse);
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
 	:where(.intro--tone-muted) {
 		--intro-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
@@ -263,6 +310,265 @@
 		}
 		:where(.intro--layout-plaque .intro__words) :global(.intro__action) {
 			grid-column: 1 / -1;
+		}
+	}
+
+	/* Routes: a ruled list of the ways on from here, each a serif line whose whole row is the target. */
+	.intro__routes {
+		align-self: stretch;
+		margin: var(--so-space-xl) 0 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid currentColor;
+	}
+	.intro__route {
+		position: relative;
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+	}
+	:where(.intro__route) :global(.intro__route-link) {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--so-space-md);
+		color: inherit;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-decoration: none;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
+	}
+	:where(.intro__route) :global(.intro__route-link::before) {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	:where(.intro__route) :global(a.intro__route-link::after) {
+		content: '\2192';
+		content: '\2192' / '';
+		flex: none;
+		color: var(--intro-mark);
+		font-family: var(--so-font-body);
+		font-size: 0.8em;
+	}
+	:where(.intro__route:dir(rtl)) :global(a.intro__route-link::after) {
+		content: '\2190';
+		content: '\2190' / '';
+	}
+	:where(.intro__route) :global(.intro__route-link:where(:focus-visible)) {
+		outline: none;
+	}
+	.intro__route:where(:has(:global(:focus-visible))) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: var(--so-space-2xs);
+		border-radius: var(--so-radius-sm);
+	}
+	@media (hover: hover) {
+		:where(.intro__route:hover) :global(a.intro__route-link) {
+			text-decoration-line: underline;
+		}
+	}
+	.intro__route-text {
+		max-width: 38em;
+		margin-block-start: var(--so-space-2xs);
+		padding-inline-end: var(--so-space-xl);
+		color: var(--intro-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+
+	/* The photograph: a band above the words on phones, its place in each layout from there up. */
+	.intro__figure {
+		position: relative;
+		min-width: 0;
+		margin: 0;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+	}
+	:where(.intro__figure) :global(.intro__media) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 50%;
+	}
+	:where(.intro--layout-photo .intro__figure) :global(.intro__media) {
+		object-position: 85% 50%;
+	}
+	:where(.intro--layout-photo-end .intro__figure) :global(.intro__media) {
+		object-position: 15% 50%;
+	}
+	.intro:where(.intro--pictured) {
+		padding-block: 0;
+	}
+	.intro__figure:where(.intro:not(.intro--layout-panorama) .intro__figure) {
+		order: -1;
+	}
+
+	/* A panel on a photograph: the words in the section's own tone, standing on the picture with the page's linen under it. */
+	.intro:where(.intro--layout-photo, .intro--layout-photo-end, .intro--layout-band) {
+		--intro-panel: var(--so-color-background);
+		--intro-panel-ink: var(--so-color-text);
+		background-color: var(--so-color-surface-alt);
+	}
+	.intro:where(.intro--tone-muted):where(.intro--layout-photo, .intro--layout-photo-end, .intro--layout-band) {
+		--intro-panel: var(--so-color-surface-alt);
+		background-color: var(--so-color-background);
+	}
+	.intro:where(.intro--tone-inverse):where(.intro--layout-photo, .intro--layout-photo-end, .intro--layout-band) {
+		--intro-panel: var(--so-color-inverse);
+		--intro-panel-ink: var(--so-color-on-inverse);
+	}
+	.intro__content:where(.intro--layout-photo .intro__content, .intro--layout-photo-end .intro__content, .intro--layout-band .intro__content) {
+		position: relative;
+		z-index: 1;
+		margin-block-start: calc(-1 * var(--so-space-xl));
+		margin-inline: calc(var(--so-space-sm) - var(--so-container-gutter));
+		padding: var(--so-space-plaque, var(--so-space-2xl));
+		background-color: var(--intro-panel);
+		color: var(--intro-panel-ink);
+		outline: var(--so-border-plaque, 0 solid transparent);
+		outline-offset: calc(-1 * var(--so-space-sm));
+	}
+	.intro__breadcrumb:where(.intro--pictured:not(.intro--layout-split, .intro--layout-split-start, .intro--layout-panorama) .intro__breadcrumb) {
+		margin-block-end: calc(var(--so-space-lg) - 0.5rem);
+	}
+	.intro__inner:where(.intro--layout-split .intro__inner, .intro--layout-split-start .intro__inner) {
+		padding-block: var(--so-space-xl) var(--so-space-2xl);
+	}
+	.intro__inner:where(.intro--layout-panorama .intro__inner) {
+		padding-block: var(--so-space-xl);
+	}
+	.intro__heading:where(.intro--layout-panorama .intro__heading) {
+		max-width: 20em;
+		color: var(--intro-title, var(--so-color-brand));
+		font-size: calc(var(--so-text-display-size) * 1.08);
+		line-height: var(--so-text-display-line-height);
+	}
+	:where(.intro--layout-panorama.intro--tone-inverse) {
+		--intro-title: var(--so-color-on-inverse);
+	}
+
+	@media (min-width: 768px) {
+		.intro__figure {
+			aspect-ratio: 21 / 9;
+		}
+		.intro__inner:where(.intro--layout-panorama .intro__inner) {
+			padding-block: var(--so-space-2xl);
+		}
+		.intro__content:where(.intro--layout-photo .intro__content, .intro--layout-photo-end .intro__content, .intro--layout-band .intro__content) {
+			margin-block-start: calc(-1 * var(--so-space-3xl));
+			margin-inline: 0;
+		}
+		.intro__content:where(.intro--layout-photo .intro__content) {
+			margin-inline-end: 16%;
+		}
+		.intro__content:where(.intro--layout-photo-end .intro__content) {
+			margin-inline-start: 16%;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		/* Type-led pages with routes: the words, and the ways on beside them. */
+		.intro__content:where(.intro--routed.intro--layout-default .intro__content) {
+			display: grid;
+			grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+			column-gap: calc(2 * var(--so-grid-gutter));
+			align-items: end;
+		}
+		.intro__breadcrumb:where(.intro--routed.intro--layout-default .intro__breadcrumb) {
+			grid-column: 1 / -1;
+		}
+		.intro__routes:where(.intro--routed.intro--layout-default .intro__routes) {
+			margin-block-start: 0;
+		}
+		/* Under a statement or a panorama's title the routes run across the page. */
+		.intro__routes:where(.intro--layout-statement .intro__routes, .intro--layout-panorama .intro__routes, .intro--layout-plaque .intro__routes) {
+			display: grid;
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
+			border-block-start: 0;
+		}
+		.intro__route:where(.intro--layout-statement .intro__route, .intro--layout-panorama .intro__route, .intro--layout-plaque .intro__route) {
+			border-block: 1px solid currentColor;
+			border-block-end: 0;
+		}
+
+		/* Photo: the picture is the whole section, and the panel stands on its foot. */
+		.intro:where(.intro--layout-photo, .intro--layout-photo-end) {
+			position: relative;
+			align-content: end;
+			min-height: clamp(31rem, 66svh, 42rem);
+			padding-block-start: var(--so-space-3xl);
+		}
+		.intro__figure:where(.intro--layout-photo .intro__figure, .intro--layout-photo-end .intro__figure, .intro--layout-split .intro__figure, .intro--layout-split-start .intro__figure) {
+			position: absolute;
+			inset: 0;
+			aspect-ratio: auto;
+		}
+		.intro__content:where(.intro--layout-photo .intro__content, .intro--layout-photo-end .intro__content) {
+			width: calc(50% + var(--so-grid-gutter));
+			margin: 0;
+		}
+		.intro__content:where(.intro--layout-photo-end .intro__content) {
+			margin-inline-start: auto;
+		}
+
+		/* Band: the picture whole, the panel low across its foot, the title beside what the page covers. */
+		.intro__figure:where(.intro--layout-band .intro__figure) {
+			height: clamp(20rem, 48svh, 31rem);
+			aspect-ratio: auto;
+		}
+		.intro__words:where(.intro--layout-band .intro__words:has(.intro__heading):has(.intro__lead)) {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: calc(2 * var(--so-grid-gutter));
+			align-items: end;
+			align-self: stretch;
+			justify-items: start;
+		}
+		.intro__eyebrow:where(.intro--layout-band .intro__eyebrow) {
+			grid-column: 1 / -1;
+		}
+		.intro__lead:where(.intro--layout-band .intro__lead) {
+			margin-block: 0 0.4em;
+		}
+		:where(.intro--layout-band .intro__words) :global(.intro__action) {
+			grid-column: 2;
+		}
+
+		/* Split: the words on the page, the picture to the page's edge. */
+		.intro:where(.intro--layout-split, .intro--layout-split-start) {
+			position: relative;
+			align-content: center;
+			min-height: clamp(30rem, 64svh, 40rem);
+		}
+		.intro__figure:where(.intro--layout-split .intro__figure) {
+			inset-inline-start: calc(50% + var(--so-grid-gutter));
+		}
+		.intro__figure:where(.intro--layout-split-start .intro__figure) {
+			inset-inline-end: calc(50% + var(--so-grid-gutter));
+		}
+		.intro__content:where(.intro--layout-split .intro__content, .intro--layout-split-start .intro__content) {
+			width: calc(50% - var(--so-grid-gutter));
+		}
+		.intro__content:where(.intro--layout-split-start .intro__content) {
+			margin-inline-start: auto;
+		}
+		.intro__inner:where(.intro--layout-split .intro__inner, .intro--layout-split-start .intro__inner) {
+			padding-block: var(--so-space-2xl);
+		}
+
+		/* Panorama: the statement, then the widest cut of the picture. */
+		.intro__figure:where(.intro--layout-panorama .intro__figure) {
+			aspect-ratio: auto;
+			height: clamp(18rem, 44svh, 30rem);
 		}
 	}
 </style>

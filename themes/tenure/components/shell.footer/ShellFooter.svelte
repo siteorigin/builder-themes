@@ -239,16 +239,17 @@
 	/* Phones: two groups of links side by side, and the contact details across both. */
 	@media (max-width: 599.98px) {
 		.footer {
-			padding-block-start: var(--so-space-2xl);
+			padding-block: var(--so-space-xl) var(--so-space-lg);
 		}
 		.footer__lead {
-			padding-block-end: var(--so-space-xl);
+			gap: var(--so-space-md);
+			padding-block-end: var(--so-space-lg);
 		}
 		.footer__columns {
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: var(--so-space-lg) var(--so-space-md);
-			padding-block: var(--so-space-lg) var(--so-space-xl);
+			padding-block: var(--so-space-md);
 		}
 		.footer__column:where(.footer__column--contact) {
 			grid-column: 1 / -1;

@@ -427,6 +427,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
 		},
@@ -440,6 +443,9 @@
 				},
 				"split": {
 					"label": "Heading beside steps"
+				},
+				"first": {
+					"label": "First step on a deep panel"
 				}
 			}
 		},

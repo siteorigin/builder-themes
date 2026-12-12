@@ -30,8 +30,8 @@ import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
-import { clientDocument, disclosures } from '../layouts/index';
-import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, PRIVACY_LINE } from './shared';
+import { clientDocument } from '../layouts/index';
+import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, exampleRegistration, registrationBlock, PRIVACY_LINE } from './shared';
 
 const PHONE = '+44 20 7946 0587';
 const EMAIL = 'cover@fairwater.example';
@@ -55,8 +55,8 @@ const step = (title: string, description: string, timing = '') => ({ icon: 'circ
 /** A person at the brokerage, as a People entry. */
 /** Where each person's own work is explained, beside the button on their profile. */
 const WORK: Record<string, [string, LinkValue]> = {
-  'kwame-mensah': ['Kinds of cover', collectionLink('cover')],
-  'joanna-wright': ['Kinds of cover', collectionLink('cover')],
+  'kwame-mensah': ['What happens when you claim', pageLink('claims')],
+  'joanna-wright': ['Why use a broker', pageLink('broker-or-insurer')],
   'luis-ortega': ['Business protection', pageLink('business-protection')],
 };
 
@@ -79,18 +79,20 @@ function person(o: { name: string; slug: string; date: string; principal?: boole
       areas: o.areas,
       details: personDetails({ email: o.email, phone: PHONE, first }),
       invite: `Speak to ${first} about your cover`,
-      inviteLink: { ...pageLink('contact'), anchor: 'enquiry' },
+      inviteLink: { type: 'email', target: o.email },
       workLabel: WORK[o.slug]?.[0] ?? '',
       workLink: WORK[o.slug]?.[1] ?? NO_LINK,
-      qualifications: '[Professional qualifications]',
-      registration: o.registered === false ? underFirm(first) : `${o.name} is registered with [regulator] as an insurance broker. Individual reference [number].`,
+      qualifications: 'Example: a diploma in insurance, kept up to date every year',
+      registration: o.registered === false ? underFirm(first) : exampleRegistration(o.name, 'as an insurance broker'),
       registerLink: NO_LINK
     },
     body: o.bio.join('\n\n')
   };
 }
 
-const review = (heading: string, lead: string) => ({ eyebrow: '', heading, lead, primaryLabel: ACTION, primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null, contacts: CONTACTS });
+/** Everyone who asks for a review goes to the form itself; the Contact page opens on a claim. */
+const REVIEW = { ...pageLink('contact'), anchor: 'enquiry' };
+const review = (heading: string, lead: string) => ({ eyebrow: '', heading, lead, primaryLabel: ACTION, primaryLink: REVIEW, secondaryLabel: '', secondaryLink: null, contacts: CONTACTS });
 
 export const RISK_BROKER_KIT: SiteKit = siteKit(
   {
@@ -115,7 +117,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           ],
           image: sampleImage('family-hallway'),
           primaryLabel: ACTION,
-          primaryLink: pageLink('contact'),
+          primaryLink: REVIEW,
           secondaryLabel: '',
           secondaryLink: null
         }, { variant: { tone: 'default', layout: 'plaque-end' } });
@@ -132,7 +134,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             ],
             note: ''
           },
-          { variant: { tone: 'muted', layout: 'three-columns' } }
+          { variant: { layout: 'three-columns' } }
         );
         const stages = b.place('features.grid', {
           eyebrow: 'Where you are now',
@@ -145,29 +147,24 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             { title: 'Running a business', description: 'What happens to the business if a key person or an owner dies or is seriously ill.', advisers: 'Luis Ortega', advisersLink: personLink('luis-ortega'), linkLabel: 'Business protection', link: pageLink('business-protection') },
             { title: 'Later life', description: 'Looking again at old policies: what is still needed, what can stop, and how cover fits your will.', advisers: 'Kwame Mensah', advisersLink: personLink('kwame-mensah'), linkLabel: '', link: null }
           ]
-        }, { anchor: 'stages' });
-        // A claim ends: the last stage is the review of the cover afterwards, not a return to the first.
-        const claims = b.place(
-          'content.steps',
-          {
-            eyebrow: 'When you claim',
-            heading: 'We stay with you through a claim',
-            lead: 'A policy is only as good as the claim. You call us first; we deal with the insurer.',
-            steps: [
-              step('Call us', 'Tell us what has happened. We check the policy and explain what it should pay.', 'As soon as you can'),
-              step('Gather', 'We tell you which documents the insurer needs and help you fill in the forms.', 'The first weeks'),
-              step('Submit', 'We send the claim and answer the insurer’s questions where we can.', 'Once it is complete'),
-              step('Follow up', 'We follow up with the insurer and tell you what happens next.', 'Until it is decided'),
-              step('Review your cover', 'We look at the cover you still have, which may need to change after a claim.', 'Once it is settled')
-            ],
-            actionLabel: 'What happens when you claim',
-            actionLink: pageLink('claims')
-          },
-          { variant: { tone: 'inverse', layout: 'split' } }
-        );
+        }, { variant: { tone: 'muted' }, anchor: 'stages' });
+        // The claim is what a broker is for, so it is the first thing under the hero: one call, and the page that explains it.
+        const claims = b.place('cta.banner', {
+          eyebrow: 'When you claim',
+          heading: 'One call, and we deal with the insurer',
+          lead: 'A policy is only as good as the claim. Ring us first, and the broker who arranged your cover will see it through.',
+          primaryLabel: `Call ${PHONE}`,
+          primaryLink: tel,
+          secondaryLabel: 'How a claim runs',
+          secondaryLink: pageLink('claims'),
+          contacts: [
+            { label: 'What to have ready', value: 'Nothing but your name', link: NO_LINK },
+            { label: 'Office hours', value: 'Monday to Friday, 9am to 5.30pm', link: NO_LINK }
+          ]
+        }, { variant: { tone: 'inverse' }, name: 'Making a claim' });
         const cover = connect(
           b,
-          b.place('features.grid', { eyebrow: 'Cover we arrange', heading: 'The kinds of cover, explained one at a time', lead: '' }, { variant: { tone: 'muted', layout: 'ledger' } }),
+          b.place('features.grid', { eyebrow: 'Cover we arrange', heading: 'The kinds of cover, explained one at a time', lead: '' }, { variant: { layout: 'ledger' } }),
           'items',
           'cover',
           SERVICE_FIELDS,
@@ -175,7 +172,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
         );
         const people = connect(
           b,
-          b.place('team.grid', { eyebrow: 'Our brokers', heading: 'Three brokers, one of them yours', lead: 'You will deal with the same person when you take out cover, when you review it and if you ever claim.' }, muted),
+          b.place('team.grid', { eyebrow: 'Our brokers', heading: 'Three brokers, one of them yours', lead: 'You will deal with the same person when you take out cover, when you review it and if you ever claim.' }),
           'people',
           'people',
           PEOPLE_GRID_FIELDS
@@ -204,34 +201,30 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             heading: 'Bring the policies you already have',
             lead: 'We will read them with you, tell you what they cover and what they do not, and only then suggest anything new. The review carries no charge.',
             primaryLabel: ACTION,
-            primaryLink: pageLink('contact'),
+            primaryLink: REVIEW,
             secondaryLabel: '',
             secondaryLink: null,
             contacts: CONTACTS
           },
           { variant: { tone: 'inverse' } }
         );
-        // The stages the hero's list leads to, then the claim, which is what a broker is for; the people who handle it next.
-        return [hero, figures, stages, people, claims, cover, broker, begin];
+        // The claim, then the brokers who handle it; only then the stages of life, the cover for them and the case for a broker.
+        return [hero, claims, people, stages, cover, broker, figures, begin];
       }),
 
       kitPage({ key: 'business-protection', title: 'Business protection', route: '/business-protection/', description: 'Key person cover and shareholder protection, explained separately: what each protects, who owns it and who it pays.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Business protection', heading: 'Two different questions, two different kinds of cover', lead: 'What would happen to the business if someone it depends on could not work? And what would happen to their share of it? Each has its own answer.' }, opening),
+        b.place('intro.page', { eyebrow: 'Business protection', heading: 'Two different questions, two different kinds of cover', lead: 'What would happen to the business if someone it depends on could not work? And what would happen to their share of it? Each has its own answer.', image: sampleImage('joinery-workshop') }, { variant: { tone: 'inverse', layout: 'split-start' } }),
         b.place(
-          'content.media',
+          'content.text',
           {
             eyebrow: 'Key person cover',
             heading: 'Protecting the business from losing someone it relies on',
             body: [
               'If a director who wins the work, or the one person who knows how everything runs, died or fell seriously ill, the business could lose income while it finds or trains a replacement.',
-              'Key person cover pays the business a sum to bridge that gap. The business owns the policy and pays for it.'
-            ],
-            points: [{ text: 'Owned by the business, paid to the business' }, { text: 'Sized to the profit or cost of replacing the person' }, { text: 'Tax treatment depends on how it is set up: ask your accountant' }],
-            image: sampleImage('joinery-workshop'),
-            actionLabel: '',
-            linkLabel: ''
+              'Key person cover pays the business a sum to bridge that gap. The business owns the policy and pays for it. How it is taxed depends on how it is set up, so ask your accountant.'
+            ]
           },
-          muted
+          { variant: { tone: 'muted' } }
         ),
         b.place(
           'content.media',
@@ -243,11 +236,11 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               'It needs an agreement between the owners as well as the policies, which your solicitor draws up.'
             ],
             points: [{ text: 'Usually one policy on each owner' }, { text: 'Pays the owners who remain, or a trust for them' }, { text: 'Works alongside a written agreement between the owners' }],
-            image: sampleImage('meeting-table'),
+            image: sampleImage('kitchen-table'),
             actionLabel: '',
             linkLabel: ''
           },
-          { variant: { layout: 'media-end' } }
+          { variant: { layout: 'default' } }
         ),
         b.place(
           'data.table',
@@ -287,7 +280,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'claims', title: 'When you claim', route: '/claims/', description: 'What happens when you claim through {siteName}: who does what, the documents usually needed, and reviewing your cover afterwards.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'When you claim', heading: 'Call us first. We will take it from there.', lead: 'A claim usually comes at a hard time. You tell us what has happened once, and we deal with the insurer, the forms and the waiting.', actionLabel: `Call ${PHONE}`, actionLink: tel }, opening),
+          b.place('intro.page', { eyebrow: 'When you claim', heading: 'Call us first. We will take it from there.', lead: 'A claim usually comes at a hard time. You tell us what has happened once, and we deal with the insurer, the forms and the waiting.', image: sampleImage('rainy-window'), actionLabel: `Call ${PHONE}`, actionLink: tel }, { variant: { layout: 'photo-end' } }),
           b.place(
             'content.steps',
             {
@@ -306,7 +299,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               actionLabel: '',
               actionLink: null
             },
-            muted
+            { variant: { tone: 'muted', layout: 'first' } }
           ),
           b.place('content.steps', {
             eyebrow: 'Documents',
@@ -320,7 +313,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             ],
             actionLabel: '',
             actionLink: null
-          }, { variant: { numbering: 'plain' } }),
+          }, { variant: { layout: 'split', numbering: 'plain' } }),
           b.place(
             'faq.list',
             {
@@ -329,7 +322,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               lead: 'If yours is not here, call us and a broker will answer it.',
               items: [
                 { question: 'How long does a claim take?', answer: 'It depends on the cover and the evidence needed: some are settled in weeks, others take longer while medical reports are gathered. We will tell you what to expect at the start.' },
-                { question: 'What if the insurer turns the claim down?', answer: 'We will ask for the reasons in writing and explain them. If you disagree, we help you complain to the insurer, and then to [the independent complaints service] if needed.' },
+                { question: 'What if the insurer turns the claim down?', answer: 'We will ask for the reasons in writing and explain them. If you disagree, we help you complain to the insurer, and then to the independent complaints service if needed.' },
                 { question: 'Is there a charge for helping with a claim?', answer: 'Example: no. Help with a claim is part of looking after the policy.' }
               ]
             },
@@ -342,12 +335,12 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
       kitPage({ key: 'broker-or-insurer', title: 'Broker or insurer?', route: '/broker-or-insurer/', description: 'The difference between buying cover through a broker and going straight to an insurer, and how {siteName} is paid.' }, (b) => {
         const paid = b.place('block.disclosure', {
           label: 'How we are paid',
-          text: 'We confirm how we are paid, and how much, in writing before you take out any policy. Example: [commission from the insurer, a fee from you, or both].',
+          text: 'We confirm how we are paid, and how much, in writing before you take out any policy. Example: the insurer pays us a commission, and we charge you no fee.',
           linkLabel: 'Read our disclosures',
           link: pageLink('disclosures')
         });
         return [
-          b.place('intro.page', { eyebrow: 'Broker or insurer?', heading: 'Why use a broker at all?', lead: 'You can buy most cover straight from an insurer. Here is what a broker does differently, and what it costs you.' }, opening),
+          b.place('intro.page', { eyebrow: 'Broker or insurer?', heading: 'Why use a broker at all?', lead: 'You can buy most cover straight from an insurer. Here is what a broker does differently, and what it costs you.' }, { variant: { layout: 'statement' } }),
           b.place(
             'content.text',
             {
@@ -392,7 +385,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               lead: 'If yours is not here, call us and a broker will answer it.',
               items: [
                 { question: 'Will it cost me more?', answer: 'Example: the insurer’s price already includes what it pays us, and we show you that amount before you decide.' },
-                { question: 'Do you look at every insurer?', answer: 'Example: we compare [scope of the market]. We name every insurer we looked at in our written recommendation.' },
+                { question: 'Do you look at every insurer?', answer: 'Example: we compare policies from a wide range of insurers, but not every one. We name every insurer we looked at in our written recommendation.' },
                 { question: 'Can you look at cover I already have?', answer: 'Yes, and that is where we usually start. Sometimes the best advice is to keep what you have.' }
               ]
             },
@@ -402,25 +395,55 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
         ];
       }),
 
-      kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) =>
-      disclosures(b, {
-        notice: { label: 'About the cover we arrange', text: 'Every policy has its own terms, conditions and exclusions, and an insurer pays a claim only within them. We explain them before you agree to anything. Who we act for: [capacity]. Insurers we can place cover with: [scope of the market].' },
-        documents: [
-          clientDocument('Terms of business', 'What we do for you, who we act for, how we are paid and how either of us can end the arrangement.'),
-          clientDocument('How we are paid', 'The fees and commission we receive, and when we tell you about each.'),
-          clientDocument('Privacy notice', 'What we keep about you, why we keep it, who we share it with to arrange cover and for how long.')
-        ]
-      })
-      ),
+      kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Disclosures', heading: 'Who we act for, and who we answer to', lead: 'We act for you, not for an insurer. This page says how we are regulated, and what to do if we let you down.' }, muted),
+        // What a client of a broker most often needs here is the way to complain, so it is the page's main thing, as steps.
+        b.place('content.steps', {
+          eyebrow: 'Complaints',
+          heading: 'If we have let you down',
+          lead: 'It does not affect any claim or any cover you have with us.',
+          steps: [
+            step('Tell us', 'Call or write, to your broker or to anyone else here.', 'Whenever you like'),
+            step('We look into it', 'Someone who was not involved reads the file and replies to you in writing.', 'Example: within five working days'),
+            step('Take it further', 'If you disagree with our answer, the independent complaints service for insurance can look at it, at no charge to you.', 'If you are not satisfied')
+          ],
+          actionLabel: '',
+          actionLink: null
+        }, { variant: { layout: 'split', numbering: 'plain' } }),
+        b.place('layout.split', {}, {
+          variant: { tone: 'muted' },
+          slots: {
+            primary: [registrationBlock(b, 'Example: the firm’s legal name, and the regulator that authorises it to arrange insurance.')],
+            secondary: [b.place('block.disclosure', { label: 'About the cover we arrange', text: 'Every policy has its own terms, conditions and exclusions, and an insurer pays a claim only within them. We explain them before you agree to anything.' })]
+          },
+          name: 'Registration and cover'
+        }),
+        b.place('layout.section', {}, { variant: { tone: 'default' }, slots: { content: [b.place('block.download', { heading: 'Documents we will give you', headingLevel: 'h2', files: [
+            clientDocument('Terms of business', 'What we do for you, who we act for, how we are paid and how either of us can end the arrangement.'),
+            clientDocument('How we are paid', 'The fees and commission we receive, and when we tell you about each.'),
+            clientDocument('Privacy notice', 'What we keep about you, why we keep it, who we share it with to arrange cover and for how long.')
+          ] })] }, name: 'Documents' })
+      ]),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask {siteName} to review your cover, or call about a claim.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'Contact', heading: 'Review my cover', lead: 'Call, write or use the form. A broker will reply within one working day. If you need to make a claim, please call.' }, opening),
-          b.place('contact.details', { eyebrow: '', heading: 'Ways to reach us', lead: '', items: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 9am to 5.30pm' }), actionLabel: '', actionLink: null }),
+          // Someone with a claim should ring, so the numbers and the two reasons to come open the page, before any form.
+          b.place('intro.page', {
+            eyebrow: 'Making a claim',
+            heading: 'Something has happened? Ring us now.',
+            lead: 'A broker picks up, Monday to Friday, 9am to 5.30pm. You do not need the policy to hand.',
+            actionLabel: `Call ${PHONE}`,
+            actionLink: tel,
+            routes: [
+              { label: 'How a claim runs', text: 'Who does what, from the first call to the decision', link: pageLink('claims') },
+              { label: 'Not a claim? A cover review', text: 'Tell us what you have, and we will ring you', link: { type: 'anchor', target: 'enquiry' } }
+            ]
+          }, { variant: { tone: 'inverse', layout: 'statement' } }),
           b.place('contact.form', {
-            eyebrow: '',
-            heading: 'Tell us what you would like reviewed',
-            lead: 'A line or two is enough. Your broker will call to arrange a time. Sending this form does not put any cover in place, and we cannot advise you until we have agreed terms. Please do not include medical details or policy numbers here; we will ask for them securely.',
+            eyebrow: 'A review of your cover',
+            heading: 'What cover do you have now?',
+            contacts: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 9am to 5.30pm' }).map(({ icon: _icon, ...item }) => item),
+            lead: 'A line or two is enough. Your broker will call to arrange a time.',
             endpoint: '',
             accessKey: '',
             fields: [
@@ -429,21 +452,33 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
               { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '' },
               { label: 'What is it about?', name: 'topic', type: 'select', required: false, placeholder: '', options: ['Life cover', 'Income protection', 'Critical illness cover', 'Business protection', 'A claim', 'Something else'] },
-              { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '' }
+              { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Please leave out medical details and policy numbers; we will ask for them securely. Sending this does not put any cover in place.' }
             ],
             submitLabel: 'Send',
             nextSteps: 'A broker replies within one working day to arrange a time to go through your cover, by telephone or at our office.',
             privacyNotice: PRIVACY_LINE
-          }, { ...muted, anchor: 'enquiry', name: 'Enquiry form' })
+          }, { anchor: 'enquiry', name: 'Enquiry form' })
         ];
       })
     ],
     collections: [
       {
+        key: 'people',
+        settings: peopleSettings('The brokers of {siteName}.'),
+        entryLayout: 'tenure-person-entry',
+        archiveLayout: 'tenure-people-brokers',
+        inMenu: true,
+        entries: [
+          person({ name: 'Kwame Mensah', principal: true, slug: 'kwame-mensah', date: '2026-08-03', role: 'Principal broker', focus: 'Family protection and reviews of cover in later life', motto: 'The best time to read a policy is before you need it.', areas: 'Life cover, Critical illness, Later life', email: 'kwame@fairwater.example', photo: 'p-kwame-mensah', bio: ['Kwame founded the brokerage to give families someone to call when they need their cover most, not only when they buy it.', 'He reviews old policies with people approaching retirement, and leads the firm’s claims support.'] }),
+          person({ name: 'Joanna Wright', principal: true, slug: 'joanna-wright', date: '2026-08-02', role: 'Principal, family protection', focus: 'Young families, new homes and the self-employed', motto: 'Start with what would happen if your income stopped.', areas: 'Life cover, Income protection, Families', email: 'joanna@fairwater.example', photo: 'p-joanna-wright', bio: ['Joanna works with couples and young families, often when a new home or a first child has made the question of cover feel real.', 'She reads what an employer already provides first, so clients pay only for the cover they lack.'] }),
+          person({ name: 'Luis Ortega', principal: true, slug: 'luis-ortega', date: '2026-08-01', role: 'Principal, business protection', focus: 'Key person and shareholder protection for owner-managed businesses', motto: 'Plan for the day the business has to carry on without you.', areas: 'Business protection, Claims', email: 'luis@fairwater.example', photo: 'p-luis-ortega', bio: ['Luis advises owners and directors on protecting the business from the loss of a key person or an owner.', 'He works alongside clients’ accountants and solicitors, so the policies and the agreements behind them fit together.'] })
+        ]
+      },
+      {
         key: 'cover',
         settings: { ...servicesSettings('The kinds of cover {siteName} arranges, each explained.'), name: 'Cover', singularName: 'Cover type', route: '/cover/' },
-        entryLayout: 'tenure-service-entry',
-        archiveLayout: 'tenure-service-index',
+        entryLayout: 'tenure-service-split',
+        archiveLayout: 'tenure-service-pictures',
         inMenu: true,
         entries: [
           {
@@ -452,9 +487,15 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-09-01',
             excerpt: 'A sum paid if you die during the policy, to clear a mortgage or keep the household going.',
+            featuredImage: sampleRef('family-porch'),
             values: {
               suitedTo: 'Anyone with people who depend on them',
               advisedBy: 'Joanna Wright and Kwame Mensah',
+              invitation: 'Go through life cover with Joanna',
+              invitationText: 'Joanna arranges cover for young households. Kwame reviews the policies you took out years ago.',
+              adviserPortrait: sampleRef('p-joanna-wright'),
+              inviteLabel: 'Write to Joanna',
+              inviteLink: { type: 'email', target: 'joanna@fairwater.example' },
               facts: [row('Pays', 'A lump sum, or an income for the family'), row('Usually written', 'In trust, so it is paid quickly'), row('Review', 'When you move, marry or have a child')]
             },
             body: [
@@ -471,9 +512,16 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-09-02',
             excerpt: 'A monthly income if illness or injury stops you working, until you recover or retire.',
+            featuredImage: sampleRef('kitchen-table'),
             values: {
               suitedTo: 'The employed and the self-employed',
               advisedBy: 'Joanna Wright',
+              invitation: 'Ask Joanna what your income would need',
+              invitationText: 'Joanna works with families and the self-employed, and starts from what you spend each month.',
+              adviserPortrait: sampleRef('p-joanna-wright'),
+              inviteLabel: 'Write to Joanna',
+              inviteLink: { type: 'email', target: 'joanna@fairwater.example' },
+              adviserLink: personLink('joanna-wright'),
               facts: [row('Pays', 'Part of your income, monthly'), row('Starts', 'After a waiting period you choose'), row('Review', 'When your income changes')]
             },
             body: [
@@ -487,9 +535,16 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-09-03',
             excerpt: 'A lump sum if you are diagnosed with a serious illness the policy names, to give you room to recover.',
+            featuredImage: sampleRef('garden-bench'),
             values: {
               suitedTo: 'Households that could not absorb a long illness',
               advisedBy: 'Kwame Mensah',
+              invitation: 'Read the definitions with Kwame',
+              invitationText: 'Kwame goes through the illnesses a policy names, line by line, and says where it stops.',
+              adviserPortrait: sampleRef('p-kwame-mensah'),
+              inviteLabel: 'Write to Kwame',
+              inviteLink: { type: 'email', target: 'kwame@fairwater.example' },
+              adviserLink: personLink('kwame-mensah'),
               facts: [row('Pays', 'A lump sum on diagnosis'), row('Covers', 'The illnesses the policy defines'), row('Read with', 'Your broker, line by line')]
             },
             body: [
@@ -497,18 +552,6 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               'We read the definitions with you, so you know what is and is not covered before you choose.'
             ].join('\n\n')
           }
-        ]
-      },
-      {
-        key: 'people',
-        settings: peopleSettings('The brokers of {siteName}.'),
-        entryLayout: 'tenure-person-entry',
-        archiveLayout: 'tenure-people-directory',
-        inMenu: true,
-        entries: [
-          person({ name: 'Kwame Mensah', principal: true, slug: 'kwame-mensah', date: '2026-08-03', role: 'Principal broker', focus: 'Family protection and reviews of cover in later life', motto: 'The best time to read a policy is before you need it.', areas: 'Life cover, Critical illness, Later life', email: 'kwame@fairwater.example', photo: 'p-kwame-mensah', bio: ['Kwame founded the brokerage to give families someone to call when they need their cover most, not only when they buy it.', 'He reviews old policies with people approaching retirement, and leads the firm’s claims support.'] }),
-          person({ name: 'Joanna Wright', principal: true, slug: 'joanna-wright', date: '2026-08-02', role: 'Principal, family protection', focus: 'Young families, new homes and the self-employed', motto: 'Start with what would happen if your income stopped.', areas: 'Life cover, Income protection, Families', email: 'joanna@fairwater.example', photo: 'p-joanna-wright', bio: ['Joanna works with couples and young families, often when a new home or a first child has made the question of cover feel real.', 'She reads what an employer already provides first, so clients pay only for the cover they lack.'] }),
-          person({ name: 'Luis Ortega', principal: true, slug: 'luis-ortega', date: '2026-08-01', role: 'Principal, business protection', focus: 'Key person and shareholder protection for owner-managed businesses', motto: 'Plan for the day the business has to carry on without you.', areas: 'Business protection, Claims', email: 'luis@fairwater.example', photo: 'p-luis-ortega', bio: ['Luis advises owners and directors on protecting the business from the loss of a key person or an owner.', 'He works alongside clients’ accountants and solicitors, so the policies and the agreements behind them fit together.'] })
         ]
       }
     ]
@@ -524,6 +567,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           { label: 'People', link: collectionLink('people') }
         ],
         ctaLabel: ACTION,
+        ctaLink: REVIEW,
         phone: PHONE,
         email: EMAIL,
         info: `${OFFICE}. Monday to Friday, 9am to 5.30pm`,

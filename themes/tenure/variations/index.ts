@@ -59,7 +59,8 @@ const VARIATIONS: StyleVariation[] = [
       'color.focus': '#2d1519',
       'color.error-on-inverse': '#ffd0c6',
       ...display(550, '-0.02em', GARAMOND),
-      'space.plaque': 'clamp(1.375rem, 1rem + 1.6vw, 2.25rem)'
+      'space.plaque': 'clamp(1.375rem, 1rem + 1.6vw, 2.25rem)',
+      'space.section': 'clamp(3.5rem, 2.6rem + 4vw, 6.25rem)'
     }
   }),
   styleVariation({
@@ -129,17 +130,17 @@ const VARIATIONS: StyleVariation[] = [
       'color.surface-alt': '#e6dcea',
       'color.text': '#241a2a',
       'color.muted': '#5f5266',
-      'color.brand': '#4d2c5a',
-      'color.brand-strong': '#392342',
+      'color.brand': '#43204f',
+      'color.brand-strong': '#2c1636',
       'color.on-brand': '#f8ecfb',
       'color.accent': '#dfc0e8',
-      'color.inverse': '#392342',
+      'color.inverse': '#2c1636',
       'color.on-inverse': '#f7ebfa',
       'color.border': '#d3c5d8',
       'color.focus': '#241a2a',
       'font.display': EB_GARAMOND.stack!,
       ...display(400, '-0.008em', { ...GARAMOND, display: 'clamp(2.5rem, 1.6rem + 4vw, 5rem)', h2: 'clamp(2.25rem, 1.6rem + 2.5vw, 3.75rem)' }),
-      'space.plaque': 'clamp(1.5rem, 0.8rem + 3.2vw, 3.5rem)'
+      'space.plaque': 'clamp(1.5rem, 0.8rem + 2.6vw, 2.75rem)'
     }
   })
 ];

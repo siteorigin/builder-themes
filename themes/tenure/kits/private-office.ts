@@ -37,7 +37,7 @@ import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
-import { clientDocument, disclosures } from '../layouts/index';
+import { clientDocument } from '../layouts/index';
 import { personId, personLink, EXAMPLE_NOTICE,
   connect,
   contactItems,
@@ -52,6 +52,8 @@ import { personId, personLink, EXAMPLE_NOTICE,
   personDetails,
   underFirm,
   adviserQuestion,
+  exampleRegistration,
+  registrationBlock,
   PRIVACY_LINE
 } from './shared';
 
@@ -62,6 +64,8 @@ const ACTION = 'Request an introduction';
 const muted = { variant: { tone: 'muted' } };
 /** How this practice opens its inner pages, and the plaque every page closes on, standing on the footer. */
 const opening = { variant: { tone: 'inverse' } };
+/** The bright leaves of a dark site: what there is to read is on the light sheet. */
+const sheet = { variant: { tone: 'sheet' } };
 const closing = { variant: { tone: 'inverse' } };
 const tel = { type: 'tel', target: PHONE.replace(/[^\d+]/g, '') };
 /** The ledger beside each closing banner (its own default is the flagship's). */
@@ -76,7 +80,7 @@ const CONTACTS = [
 const WORK: Record<string, [string, LinkValue]> = {
   'fiona-calder': ['Who we are right for', pageLink('who-we-serve')],
   'hugo-ferreira': ['Our investment approach', pageLink('investments')],
-  'ines-moreau': ['What we do for families', collectionLink('services')],
+  'ines-moreau': ['How we think about family wealth', pageLink('philosophy')],
   'david-chen': ['Reporting and reviews', pageLink('reporting')],
 };
 
@@ -99,23 +103,30 @@ function person(o: { name: string; slug: string; date: string; principal: boolea
       areas: o.areas,
       details: personDetails({ email: o.email, phone: PHONE, first }),
       invite: `Request an introduction to ${first}`,
-      inviteLink: { ...pageLink('contact'), anchor: 'enquiry' },
+      inviteLink: { type: 'email', target: o.email },
       workLabel: WORK[o.slug]?.[0] ?? '',
       workLink: WORK[o.slug]?.[1] ?? NO_LINK,
-      qualifications: '[Professional qualifications]',
-      registration: o.registered === false ? underFirm(first) : `${o.name} is registered with [regulator]. Individual reference [number].`,
+      qualifications: 'Example: a professional qualification in investment or tax, kept up to date every year',
+      registration: o.registered === false ? underFirm(first) : exampleRegistration(o.name, 'as an investment adviser'),
       registerLink: NO_LINK
     },
     body: o.bio.join('\n\n')
   };
 }
 
-/** The families the office works with, each with the principal they usually start with: on Home and Who we are right for. */
+/** The families the office works with, each with the principal they usually start with. */
 const FAMILIES = [
-  { title: 'After the sale of a business', description: 'A lifetime’s work turned into money in a single day, and the decisions that follow it.', advisers: 'Fiona Calder', advisersLink: personLink('fiona-calder'), linkLabel: '', link: null },
-  { title: 'Wealth across generations', description: 'Parents who want to help children and grandchildren without taking away their own security.', advisers: 'Inès Moreau', advisersLink: personLink('ines-moreau'), linkLabel: '', link: null },
-  { title: 'Professionals near retirement', description: 'Several pensions, a portfolio and property to be turned into an income that lasts.', advisers: 'Hugo Ferreira', advisersLink: personLink('hugo-ferreira'), linkLabel: '', link: null },
-  { title: 'Trustees', description: 'Family trusts that need their investments looked after and their decisions recorded.', advisers: 'Inès Moreau', advisersLink: personLink('ines-moreau'), linkLabel: '', link: null }
+  { title: 'After the sale of a business', description: 'A lifetime’s work turned into money in a single day, and the decisions that follow it.', advisers: 'Fiona Calder', portrait: sampleImage('p-fiona-calder'), advisersLink: personLink('fiona-calder'), linkLabel: '', link: null },
+  { title: 'Wealth across generations', description: 'Parents who want to help children and grandchildren without taking away their own security.', advisers: 'Inès Moreau', portrait: sampleImage('p-ines-moreau'), advisersLink: personLink('ines-moreau'), linkLabel: '', link: null },
+  { title: 'Professionals near retirement', description: 'Several pensions, a portfolio and property to be turned into an income that lasts.', advisers: 'Hugo Ferreira', portrait: sampleImage('p-hugo-ferreira'), advisersLink: personLink('hugo-ferreira'), linkLabel: '', link: null },
+  { title: 'Trustees', description: 'Family trusts that need their investments looked after and their decisions recorded.', advisers: 'Inès Moreau', portrait: sampleImage('p-ines-moreau'), advisersLink: personLink('ines-moreau'), linkLabel: '', link: null }
+];
+
+/** What the office and a family ask of each other before they begin: on Who we are right for. */
+const FIT = [
+  { title: 'Is there one thing to decide, or many?', description: 'If it is one, a planner on a fixed fee will serve you better, and we will say so. We earn our fee where the decisions touch each other: a sale that changes the tax, a gift that changes the income, a trust that outlives both.', advisers: 'Fiona Calder', portrait: sampleImage('p-fiona-calder'), advisersLink: personLink('fiona-calder'), linkLabel: '', link: null },
+  { title: 'Will you leave the portfolio to us?', description: 'We manage within limits you agree, and make the decisions inside them without ringing first. If you would enjoy choosing the investments yourself, you would find that frustrating, and an adviser who recommends and waits would suit you more.', advisers: 'Hugo Ferreira', portrait: sampleImage('p-hugo-ferreira'), advisersLink: personLink('hugo-ferreira'), linkLabel: '', link: null },
+  { title: 'Who else should be in the room?', description: 'We like to meet a husband, a wife or grown children early, and to know your accountant and solicitor. You decide how much each of them hears. It is hard to look after a family through one person, and harder for them if that person dies first.', advisers: 'Inès Moreau', portrait: sampleImage('p-ines-moreau'), advisersLink: personLink('ines-moreau'), linkLabel: '', link: null }
 ];
 
 /** The office's ending on most pages: an introduction, never a sale. */
@@ -137,12 +148,12 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           eyebrow: 'Private wealth management',
           heading: 'One office for your family’s wealth',
           lead: 'One principal looks after your investments, pensions and family plans together.',
-          image: sampleImage('inlet-house'),
+          image: sampleImage('office-at-work'),
           primaryLabel: ACTION,
           primaryLink: pageLink('contact'),
           secondaryLabel: 'Our philosophy',
           secondaryLink: pageLink('philosophy')
-        }, { variant: { stance: 'band' } });
+        }, { variant: { stance: 'column' }, overrides: { container: { base: { 'var:copyShare': 5 } } } });
         const figures = b.place(
           'stats.row',
           {
@@ -152,7 +163,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             items: [
               { value: '1', unit: 'principal', label: 'who knows your family’s affairs end to end', context: '', link: collectionLink('people'), linkLabel: 'Meet the office' },
               { value: '4', unit: 'reports', label: 'a year, plus two review meetings', context: '', link: pageLink('reporting'), linkLabel: 'Reporting and reviews' },
-              { value: '0', unit: 'commission', label: 'we agree our fee with you in writing', context: '', link: pageLink('fees'), linkLabel: 'How we are paid' }
+              { value: '0', unit: 'commission', label: 'our only income is the fee you agree', context: '', link: pageLink('fees'), linkLabel: 'How we are paid' }
             ],
             note: ''
           },
@@ -162,12 +173,12 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           'content.media',
           {
             eyebrow: 'Philosophy',
-            heading: 'We keep the office small on purpose',
+            heading: 'Four people, so that nobody has to pass you on',
             body: [
               'Every household we look after has a principal who knows its affairs end to end: the portfolio, the pensions, the trusts and the people involved.',
               'Before a new family joins, we make sure its principal has the time to do the work properly.'
             ],
-            points: [{ text: 'One principal, and a colleague who knows your affairs as well' }, { text: 'Decisions explained in writing before they are made' }, { text: 'A fee you can see, never a commission' }],
+            points: [{ text: 'One principal, and a colleague who knows your affairs as well' }, { text: 'The reasons for a decision, in a letter, ahead of it' }, { text: 'A fee you can see, never a commission' }],
             image: sampleImage('reading-corner'),
             actionLabel: '',
             linkLabel: 'Read our philosophy',
@@ -218,7 +229,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           {
             eyebrow: 'An introduction',
             heading: 'Start with a conversation',
-            lead: 'Most families come to us through someone they trust. Call the office, or ask for an introduction and a principal will call you. The first meeting carries no charge, and we will tell you plainly whether we are the right office for you.',
+            lead: 'Most families come to us through someone they trust. Call the office, or ask for an introduction and a principal will call you. The first meeting carries no charge, and if another office would serve you better we will name it.',
             primaryLabel: ACTION,
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
@@ -232,8 +243,8 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         return [hero, families, people, philosophy, cycle, figures, insights, begin];
       }),
 
-      kitPage({ key: 'philosophy', title: 'Philosophy', route: '/philosophy/', description: 'What {siteName} believes about looking after a family’s money: patience, plain words and a fee you can see.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Philosophy', heading: 'Looking after money is mostly looking after people', lead: 'The decisions that matter most are rarely about markets. They are about what the money is for, who it is for, and how much worry it is worth.' }, opening),
+      kitPage({ key: 'philosophy', title: 'Philosophy', route: '/philosophy/', description: 'What {siteName} believes about looking after a family’s money: patience, letters you can follow and a fee you can see.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Philosophy', heading: 'Looking after money is mostly looking after people', lead: 'The decisions that matter most are rarely about markets. They are about what the money is for, who it is for, and how much worry it is worth.', image: sampleImage('principal-at-window') }, { variant: { tone: 'inverse', layout: 'band' }, overrides: { media: { base: { objectPosition: '50% 12%' } } } }),
         b.place(
           'content.text',
           {
@@ -244,7 +255,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               'We think those questions deserve one person who knows the whole picture, time to think them through, and answers written down so the family can come back to them.'
             ]
           },
-          muted
+          sheet
         ),
         b.place('features.grid', {
           eyebrow: 'Four convictions',
@@ -253,11 +264,21 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           advisedByLabel: '',
           items: [
             { title: 'Patience', description: 'We change portfolios rarely and deliberately. Most of the value we add is in the mistakes we help families avoid.', advisers: '', linkLabel: '', link: null },
-            { title: 'Plain words', description: 'Every report and every recommendation is written to be read by you, not by another professional.', advisers: '', linkLabel: '', link: null },
+            { title: 'Letters, not jargon', description: 'Every report and every recommendation is written to be read by you, not by another professional.', advisers: '', linkLabel: '', link: null },
             { title: 'Proportion', description: 'We look after a limited number of families, so each one has the time it needs from the person responsible.', advisers: '', linkLabel: '', link: null },
-            { title: 'A fee you can see', description: 'We are paid by you alone, on a schedule you agree before we begin. Nothing we recommend changes what we earn.', advisers: '', linkLabel: 'How we are paid', link: pageLink('fees') }
+            { title: 'A fee you can see', description: 'We are paid by you alone, on a schedule you have agreed. Nothing we recommend changes what we earn.', advisers: '', linkLabel: 'How we are paid', link: pageLink('fees') }
           ]
-        }),
+        }, { variant: { layout: 'two-columns' } }),
+        b.place('content.media', {
+          eyebrow: 'Why four of us',
+          heading: 'One room, four people, and your papers on the table',
+          body: ['We could look after more families with a larger office and more layers between you and the person responsible. We would rather know each one well.', 'You will be let in by someone who knows you, and sit down with the person who makes the decisions.'],
+          points: [],
+          image: sampleImage('private-office'),
+          actionLabel: '',
+          linkLabel: 'Meet the office',
+          link: collectionLink('people')
+        }, { variant: { layout: 'plaque' } }),
         b.place('cta.banner', introduction('If this sounds like the office you want', 'An introductory meeting carries no charge, and we will say honestly whether we are the right fit.'), closing)
       ]),
 
@@ -265,10 +286,10 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         const minimums = b.place('block.facts', {
           heading: 'Before we begin',
           items: [
-            { label: 'Investable assets', value: '[minimum]', link: null },
-            { label: 'Ongoing fee', value: 'From [amount] a year', link: null },
+            { label: 'Investable assets', value: 'Example: from £1 million', link: null },
+            { label: 'Ongoing fee', value: 'Example: from £12,000 a year', link: null },
             { label: 'Introductory meeting', value: 'No charge', link: null },
-            { label: 'New families each year', value: '[number]', link: null }
+            { label: 'New families each year', value: 'Only as many as our principals have time for', link: null }
           ]
         });
         const fit = b.place('block.disclosure', {
@@ -278,16 +299,16 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           link: null
         });
         return [
-          b.place('intro.page', { eyebrow: 'Who we are right for', heading: 'A small number of families, looked after closely', lead: 'We are not the right office for everyone. Here is who we work with best, and what we ask before we take on a new family.' }, opening),
-          b.place('features.grid', {
-            eyebrow: '',
-            heading: 'The families we work with',
-            lead: '',
-            advisedByLabel: 'Usually with',
-            items: FAMILIES
-          }, muted),
+          b.place('intro.page', { eyebrow: 'Who we are right for', heading: 'Few enough families to know every one', lead: 'We are not the right office for everyone. Here is what we ask of a new family, and what they should ask of us.', image: sampleImage('family-photographs') }, { overrides: { media: { base: { objectPosition: '12% 42%' } } }, variant: { layout: 'split' } }),
           // On paper, the facts and the note ruled on it like every other ledger in the theme, with no boxes.
           b.place('layout.split', {}, { slots: { primary: [minimums], secondary: [fit] }, name: 'Minimums' }),
+          b.place('features.grid', {
+            eyebrow: '',
+            heading: 'Three questions that tell us both',
+            lead: '',
+            advisedByLabel: 'Ask',
+            items: FIT
+          }, { variant: { tone: 'sheet', layout: 'ledger' } }),
           b.place('faq.list', {
             eyebrow: 'Questions',
             heading: 'What families ask before an introduction',
@@ -305,22 +326,6 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
       kitPage({ key: 'investments', title: 'Investment approach', route: '/investments/', description: 'How {siteName} invests: a few mandates, chosen by what the money is for and the risk you can live with.' }, (b) => {
         return [
           b.place('intro.page', { eyebrow: 'Investment approach', heading: 'A portfolio built for what the money is for', lead: 'We manage each family’s portfolio ourselves, within a mandate agreed in writing: what it is for, how much it may move, and what we may and may not do.' }, opening),
-          b.place(
-            'content.media',
-            {
-              eyebrow: 'Our approach',
-              heading: 'Few holdings, held for a long time',
-              body: [
-                'We invest in a considered number of funds and securities across the world, chosen for their cost and their part in the whole, and we trade rarely.',
-                'Every change we make is explained in the next quarterly letter, with the reason for it.'
-              ],
-              points: [{ text: 'Held in your name with [custodian], never with us' }, { text: 'A written mandate you can change at any review' }, { text: 'Costs shown as amounts, not only percentages' }],
-              image: sampleImage('private-office'),
-              actionLabel: '',
-              linkLabel: ''
-            },
-            { variant: { layout: 'media-end', tone: 'muted' } }
-          ),
           b.place('data.table', {
             eyebrow: 'Mandates',
             heading: 'Four mandates, one way of thinking',
@@ -338,23 +343,39 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               ]
             ),
             note: 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns.'
-          }, { variant: { narrow: 'rows' } }),
+          }, { variant: { tone: 'sheet', narrow: 'rows' } }),
+          b.place(
+            'content.media',
+            {
+              eyebrow: 'Our approach',
+              heading: 'Few holdings, held for a long time',
+              body: [
+                'We invest in a considered number of funds and securities across the world, chosen for their cost and their part in the whole, and we trade rarely.',
+                'Every change we make is explained in the next quarterly letter, with the reason for it.'
+              ],
+              points: [{ text: 'Held in your name by an independent custodian' }, { text: 'A written mandate you can change at any review' }, { text: 'Costs shown as amounts, not only percentages' }],
+              image: sampleImage('records-room'),
+              actionLabel: '',
+              linkLabel: ''
+            },
+            { variant: { layout: 'plaque-end' } }
+          ),
           b.place('faq.list', {
             eyebrow: 'Questions',
             heading: 'About investing with us',
             lead: 'If yours is not here, call the office and a principal will answer it.',
             items: [
-              { question: 'Where is our money held?', answer: 'With [custodian], in your name. We manage the portfolio under your mandate; we never hold your money ourselves.' },
+              { question: 'Where is our money held?', answer: 'With an independent custodian, in your name. We manage the portfolio under your mandate; we never hold your money ourselves.' },
               { question: 'What if markets fall sharply?', answer: 'They will, from time to time. Your principal will write to you to explain what has happened and whether anything should change, and you can call at any time.' },
               { question: 'Can we exclude certain investments?', answer: 'Yes. Your mandate can set out anything you would rather not own, and we will hold to it.' }
             ]
           }),
-          b.place('cta.banner', introduction('Talk it through with a principal', 'We will explain the mandates, the costs and the risks in plain words before anything is agreed.'), closing)
+          b.place('cta.banner', introduction('Talk it through with a principal', 'We will explain the mandates, the costs and the risks, and answer whatever you ask.'), closing)
         ];
       }),
 
       kitPage({ key: 'reporting', title: 'Reporting and reviews', route: '/reporting/', description: 'What {siteName} sends you and when: quarterly reports and two review meetings a year.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Reporting and reviews', heading: 'You will always know where things stand', lead: 'A written report every quarter, two meetings a year, and a principal you can ring in between.' }, opening),
+        b.place('intro.page', { eyebrow: 'Reporting and reviews', heading: 'You will always know where things stand', lead: 'A written report every quarter, two meetings a year, and a principal you can ring in between.', image: sampleImage('quarterly-letter') }, { variant: { tone: 'inverse', layout: 'photo' } }),
         b.place(
           'content.cycle',
           {
@@ -371,7 +392,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             actionLabel: '',
             actionLink: null
           },
-          muted
+          sheet
         ),
         b.place('data.table', {
           eyebrow: 'What you receive',
@@ -386,7 +407,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               ['Review meeting', 'Twice a year, and whenever life changes', 'At our office, at home or by video'],
               ['Tax-year summary', 'Every year, for your accountant', 'Secure message'],
               ['Costs and charges, as amounts', 'Every year', 'With the spring review'],
-              ['Your holdings', '[At any time, if you offer a client login]', '[The client login]']
+              ['An up-to-date valuation', 'Whenever you ask', 'By telephone or secure message']
             ]
           ),
           note: ''
@@ -394,77 +415,86 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         b.place('cta.banner', { ...introduction('See a sample report', 'Ask at your introductory meeting and we will walk you through one, with the names taken out.') }, closing)
       ]),
 
-      kitPage({ key: 'fees', title: 'How we are paid', route: '/fees/', description: 'How {siteName} is paid: by you alone, on a schedule agreed in writing before we begin.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Fees', heading: 'How we are paid', lead: 'By you, and by no one else. We agree the fee in writing before we begin, and show it as an amount in every report.' }, opening),
-        b.place('pricing.plans', {
-          eyebrow: '',
-          heading: 'What each stage costs',
-          lead: '',
-          plans: [
-            { name: 'Introductory meetings', pricePrefix: '', price: 'No charge', period: '', priceNote: '', description: 'Two meetings to understand your family’s affairs and decide whether we should work together.', badge: '', features: ['At our office or at your home', 'No obligation'], actionLabel: '', actionLink: null },
-            { name: 'Setting up', pricePrefix: '', price: '[amount]', period: 'once', priceNote: 'A fixed fee, agreed before we start', description: 'Gathering your affairs together, the written plan and the mandate, and moving what needs moving.', badge: '', features: ['Your written plan', 'Your investment mandate', 'Transfers handled for you'], actionLabel: '', actionLink: null },
-            { name: 'Ongoing service', pricePrefix: '', price: '[percentage] to [percentage]', period: 'a year', priceNote: 'Of the portfolio we manage, in bands: the larger the portfolio, the lower the rate on each further part. At least [amount] a year.', description: 'Management, planning, reports and reviews, with your principal when you need them.', badge: '', features: ['Quarterly reports', 'Two review meetings', '[Client login, if you offer one]'], actionLabel: '', actionLink: null }
-          ],
-          noteLabel: 'Not included in our fee',
-          note: 'Fund, custody and dealing costs are paid to those providers, not to us, and shown as amounts in every report. [Tax treatment of your fees.]'
-        }),
+      kitPage({ key: 'fees', title: 'How we are paid', route: '/fees/', description: 'How {siteName} is paid: by you alone, on a schedule agreed at the outset.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Fees', heading: 'How we are paid', lead: 'By you, and by no one else. Your fee is settled at the outset and shown as an amount in every report.' }, { variant: { layout: 'statement' } }),
         b.place(
           'data.table',
           {
             eyebrow: 'A worked example',
-            heading: 'What that means as an amount',
-            lead: 'One family’s portfolio, with each rate applied to the part of it that falls in its band.',
-            caption: 'The fee on a portfolio of [portfolio value]',
+            heading: 'What a family with £3 million would pay',
+            lead: 'An example first, then the schedule it comes from. Each rate applies to the part of the portfolio in its band.',
+            caption: 'The fee on a portfolio of £3 million',
             table: table(
               [{ label: 'Part of the portfolio' }, { label: 'How it is worked out' }, { label: 'Fee', align: 'end' }],
               [
-                ['The first [amount]', '[percentage] of this part', '[amount]'],
-                ['The next [amount]', '[percentage] of this part', '[amount]'],
-                ['The remaining [amount]', '[percentage] of this part', '[amount]'],
+                ['The first £1 million', '1% of this part', '£10,000'],
+                ['The next £1 million', '0.75% of this part', '£7,500'],
+                ['The remaining £1 million', '0.5% of this part', '£5,000'],
                 { group: 'In all' },
-                ['The three parts together', 'Added up, before the minimum', '[amount]'],
-                ['Each year', 'The larger of that and our [amount] minimum: [percentage] of the portfolio overall', '[amount]'],
-                ['The first year', 'Each year’s fee, plus [amount] for setting up', '[amount]']
+                ['The three parts together', 'Added up, before the minimum', '£22,500'],
+                ['Each year', 'The larger of that and our £12,000 minimum: 0.75% of the portfolio overall', '£22,500'],
+                ['The first year', 'Each year’s fee, plus £6,000 for setting up', '£28,500']
               ]
             ),
             levelColumn: '',
             totals: true,
             note: 'Until the three parts add up to more than the minimum, the fee is the minimum. Above it, each rate applies only to the part of the portfolio in its band, so as the portfolio grows the fee as an amount rises while the overall rate falls.'
           },
-          { variant: { tone: 'muted', narrow: 'rows', measure: 'reading' } }
+          { variant: { tone: 'sheet', narrow: 'rows', measure: 'reading' } }
         ),
+        b.place('pricing.plans', {
+          eyebrow: '',
+          heading: 'What each stage costs',
+          lead: 'The amounts and rates on this page are examples.',
+          plans: [
+            { name: 'Introductory meetings', pricePrefix: '', price: 'No charge', period: '', priceNote: '', description: 'Two meetings to understand your family’s affairs and decide whether we should work together.', badge: '', features: ['At our office or at your home', 'No obligation'], actionLabel: '', actionLink: null },
+            { name: 'Setting up', pricePrefix: '', price: '£6,000', period: 'once', priceNote: 'One fixed fee', description: 'Gathering your affairs together, the written plan and the mandate, and moving what needs moving.', badge: '', features: ['Your written plan', 'Your investment mandate', 'Transfers handled for you'], actionLabel: '', actionLink: null },
+            { name: 'Ongoing service', pricePrefix: '', price: '1% to 0.5%', period: 'a year', priceNote: 'Of the portfolio we manage, in bands: the larger the portfolio, the lower the rate on each further part. At least £12,000 a year.', description: 'Management, planning, reports and reviews, with your principal when you need them.', badge: '', features: ['Quarterly reports', 'Two review meetings', 'A valuation whenever you ask'], actionLabel: '', actionLink: null }
+          ],
+          noteLabel: 'Not included in our fee',
+          note: 'Fund, custody and dealing costs are paid to those providers, not to us, and shown as amounts in every report.'
+        }, muted),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions about fees',
           lead: 'If yours is not here, call the office and a principal will answer it.',
           items: [
-            { question: 'What if we leave?', answer: 'You can end the arrangement with [notice period]. The fee stops at that date. Your investments are held in your name, and we will help move them.' },
+            { question: 'What if we leave?', answer: 'You can end the arrangement at any time, in writing. The fee stops at the end of that month. Your investments are held in your name, and we will help move them.' },
             { question: 'Do you take commission?', answer: 'No. We are paid only by you, so nothing we recommend changes what we earn.' },
             { question: 'Can the fee be taken from the portfolio?', answer: 'Yes, if you prefer, or invoiced to you. We will show you the cost either way.' }
           ]
         }),
-        b.place('cta.banner', introduction('Ask for a proposal', 'After the introductory meetings we set out in writing what we would do and what it would cost, within [number] working days. Nothing is charged until you agree it.'), closing)
+        b.place('cta.banner', introduction('Ask for a proposal', 'After the introductory meetings we set out in writing what we would do and what it would cost, within two weeks. Nothing is charged until you agree it.'), closing)
       ]),
 
-      kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) =>
-      disclosures(b, {
-        notice: { label: 'Investment risk', text: 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns.' },
-        documents: [
-          clientDocument('Investment management agreement', 'The mandate we manage your portfolio under, what we charge and how either of us can end it.'),
-          clientDocument('Costs and charges', 'Every fee and charge, ours and others’, with the minimum fee worked through.'),
-          clientDocument('Privacy notice', 'What we keep about your family, why we keep it and for how long.')
-        ]
-      })
-      ),
+      kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Disclosures', heading: 'For the record', lead: 'Who regulates the office, the risk in what we do, and what to do if we fall short.' }, { variant: { layout: 'statement' } }),
+        b.place('layout.split', {}, {
+          ...sheet,
+          slots: {
+            primary: [registrationBlock(b, 'Example: the office’s legal name, and the regulator that authorises it to manage investments.')],
+            secondary: [
+              b.place('block.disclosure', { label: 'Investment risk', text: 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns.' }),
+              b.place('block.disclosure', { label: 'If you are unhappy', text: 'Speak to your principal, or to another if you prefer. We acknowledge every complaint in writing within five working days and explain our decision. If we cannot agree, you can ask the independent complaints service for our profession to decide.' })
+            ]
+          },
+          name: 'Registration, risk and complaints'
+        }),
+        b.place('layout.section', {}, { variant: { tone: 'default' }, slots: { content: [b.place('block.download', { heading: 'What we will ask you to read', headingLevel: 'h2', files: [
+            clientDocument('Investment management agreement', 'The mandate we manage your portfolio under, what we charge and how either of us can end it.'),
+            clientDocument('Costs and charges', 'Every fee and charge, ours and others’, with the minimum fee worked through.'),
+            clientDocument('Privacy notice', 'What we keep about your family, why we keep it and for how long.')
+          ] })] }, name: 'Documents' })
+      ]),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Request an introduction to {siteName}.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'Contact', heading: 'Request an introduction', lead: 'Call, write or use the form. A principal will reply within one working day to arrange a first meeting.' }, opening),
-          b.place('contact.details', { eyebrow: '', heading: 'The office', lead: '', items: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 8.30am to 6pm' }), actionLabel: '', actionLink: null }),
+          b.place('intro.page', { eyebrow: 'Contact', heading: 'Request an introduction', lead: 'Call, write or use the form. A principal will reply within one working day to arrange a first meeting.', image: sampleImage('meeting-table') }, { variant: { layout: 'split' } }),
           b.place('contact.form', {
             eyebrow: '',
             heading: 'Tell us a little about your family',
-            lead: 'A few lines is plenty. If someone referred you, you are welcome to say who. Sending this form does not make you a client, and we cannot give advice until we have agreed terms with you. Please do not include account numbers or other confidential details.',
+            contacts: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 8.30am to 6pm' }).map(({ icon: _icon, ...item }) => item),
+            lead: 'A few lines is plenty. If someone referred you, you are welcome to say who.',
             endpoint: '',
             accessKey: '',
             fields: [
@@ -473,21 +503,35 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
               { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '' },
               { label: 'What would you like to talk about?', name: 'topic', type: 'select', required: false, placeholder: '', options: ['Investments', 'Planning for the family', 'After a business sale', 'A family trust', 'Something else'] },
-              { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '' }
+              { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Please leave out account numbers and other confidential details. Sending this does not make you a client, and we cannot advise you until we have agreed terms.' }
             ],
             submitLabel: 'Send',
             nextSteps: 'A principal replies within one working day to arrange an introductory meeting, at our office or at your home.',
             privacyNotice: PRIVACY_LINE
-          }, { ...muted, anchor: 'enquiry', name: 'Enquiry form' })
+          }, { variant: { tone: 'sheet', layout: 'wide' }, anchor: 'enquiry', name: 'Enquiry form' }),
+          connect(b, b.place('team.grid', { eyebrow: 'Who will reply', heading: 'Ask for a principal by name', rosterLabel: '', lead: '' }, { variant: { layout: 'roster' } }), 'people', 'people', PEOPLE_GRID_FIELDS)
         ];
       })
     ],
     collections: [
       {
+        key: 'people',
+        settings: peopleSettings('The principals and colleagues of {siteName}.'),
+        entryLayout: 'tenure-person-entry',
+        archiveLayout: 'tenure-people-principals',
+        inMenu: true,
+        entries: [
+          person({ name: 'Fiona Calder', slug: 'fiona-calder', date: '2026-08-04', principal: true, role: 'Founding principal', focus: 'Families after the sale of a business, and the whole picture', motto: 'The money should serve the family, not the other way round.', areas: 'Wealth planning, Business sale', email: 'fiona@calderprivate.example', photo: 'p-fiona-calder', bio: ['Fiona founded the office to give a small number of families the attention she felt they rarely got elsewhere.', 'She leads the work with families who have sold a business, and chairs every spring review she is responsible for.'] }),
+          person({ name: 'Hugo Ferreira', slug: 'hugo-ferreira', date: '2026-08-03', principal: true, role: 'Principal, investments', focus: 'Manages each family’s investments and writes the quarterly letters', motto: 'Most of investing is deciding what not to do.', areas: 'Investments, Retirement income', email: 'hugo@calderprivate.example', photo: 'p-hugo-ferreira', bio: ['Hugo is responsible for the office’s investment approach and manages the portfolios within each family’s mandate.', 'He writes the quarterly letters, and believes a decision you cannot explain in a paragraph is one you should not make.'] }),
+          person({ name: 'Inès Moreau', slug: 'ines-moreau', date: '2026-08-02', principal: true, role: 'Principal, family and succession', focus: 'Gifts, trusts and the next generation', motto: 'The best gift is one the whole family understands.', areas: 'Family and succession, Trusts', email: 'ines@calderprivate.example', photo: 'p-ines-moreau', bio: ['Inès works with parents and grandparents on what to pass on and when, and with trustees on looking after family trusts.', 'She often meets the children of the families she advises, so the next generation knows the office before they need it.'] }),
+          person({ name: 'David Chen', slug: 'david-chen', registered: false, date: '2026-08-01', principal: false, role: 'Investment analyst', focus: 'Research, reporting and the detail behind every report', motto: '', areas: 'Investments, Trusts', email: 'david@calderprivate.example', photo: 'p-david-chen', bio: ['David researches the funds and securities the office holds and prepares the quarterly reports, checking every figure before it reaches a family.'] })
+        ]
+      },
+      {
         key: 'services',
         settings: servicesSettings('What {siteName} does: wealth planning, investment management, and family and succession.'),
-        entryLayout: 'tenure-service-entry',
-        archiveLayout: 'tenure-service-index',
+        entryLayout: 'tenure-service-sheet',
+        archiveLayout: 'tenure-service-sheet-index',
         inMenu: true,
         entries: [
           {
@@ -499,6 +543,11 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             values: {
               suitedTo: 'Families with affairs in several places',
               advisedBy: 'Fiona Calder and Hugo Ferreira',
+              invitation: 'Meet Fiona, who would lead your plan',
+              invitationText: 'Fiona would be your principal, with Hugo looking after the portfolio beside her.',
+              adviserPortrait: sampleRef('p-fiona-calder'),
+              inviteLabel: 'Write to Fiona',
+              inviteLink: { type: 'email', target: 'fiona@calderprivate.example' },
               facts: [row('Begins with', 'Two introductory meetings'), row('You receive', 'A written plan, renewed each spring'), row('Fee', 'Part of the ongoing service')]
             },
             body: [
@@ -518,7 +567,13 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             values: {
               suitedTo: 'For portfolios above the office’s minimum',
               advisedBy: 'Hugo Ferreira',
-              facts: [row('Held with', '[custodian], in your name'), row('Reports', 'Every quarter'), row('Fee', 'A yearly percentage, shown as an amount')]
+              invitation: 'Meet Hugo, who runs the portfolios',
+              invitationText: 'Hugo manages every mandate himself, and signs the letter that explains it.',
+              adviserPortrait: sampleRef('p-hugo-ferreira'),
+              inviteLabel: 'Write to Hugo',
+              inviteLink: { type: 'email', target: 'hugo@calderprivate.example' },
+              adviserLink: personLink('hugo-ferreira'),
+              facts: [row('Held with', 'an independent custodian, in your name'), row('Reports', 'Every quarter'), row('Fee', 'A yearly percentage, shown as an amount')]
             },
             body: [
               'We manage the portfolio ourselves, within a mandate agreed in writing: what the money is for, how much it may move, and anything you would rather not own.',
@@ -535,6 +590,12 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             values: {
               suitedTo: 'Parents and grandparents',
               advisedBy: 'Inès Moreau',
+              invitation: 'Meet Inès, who works across generations',
+              invitationText: 'Inès sits down with parents and children together, and keeps the trustees’ records.',
+              adviserPortrait: sampleRef('p-ines-moreau'),
+              inviteLabel: 'Write to Inès',
+              inviteLink: { type: 'email', target: 'ines@calderprivate.example' },
+              adviserLink: personLink('ines-moreau'),
               facts: [row('Covers', 'Gifts, trusts, family meetings, wills alongside your solicitor'), row('Works with', 'Your solicitor and accountant'), row('Fee', 'Part of the ongoing service')]
             },
             body: [
@@ -546,23 +607,10 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         ]
       },
       {
-        key: 'people',
-        settings: peopleSettings('The principals and colleagues of {siteName}.'),
-        entryLayout: 'tenure-person-entry',
-        archiveLayout: 'tenure-people-directory',
-        inMenu: true,
-        entries: [
-          person({ name: 'Fiona Calder', slug: 'fiona-calder', date: '2026-08-04', principal: true, role: 'Founding principal', focus: 'Families after the sale of a business, and the whole picture', motto: 'The money should serve the family, not the other way round.', areas: 'Wealth planning, Business sale', email: 'fiona@calderprivate.example', photo: 'p-fiona-calder', bio: ['Fiona founded the office to give a small number of families the attention she felt they rarely got elsewhere.', 'She leads the work with families who have sold a business, and chairs every spring review she is responsible for.'] }),
-          person({ name: 'Hugo Ferreira', slug: 'hugo-ferreira', date: '2026-08-03', principal: true, role: 'Principal, investments', focus: 'Manages each family’s investments and writes the quarterly letters', motto: 'Most of investing is deciding what not to do.', areas: 'Investments, Retirement income', email: 'hugo@calderprivate.example', photo: 'p-hugo-ferreira', bio: ['Hugo is responsible for the office’s investment approach and manages the portfolios within each family’s mandate.', 'He writes the quarterly letters, and believes a decision you cannot explain in a paragraph is one you should not make.'] }),
-          person({ name: 'Inès Moreau', slug: 'ines-moreau', date: '2026-08-02', principal: true, role: 'Principal, family and succession', focus: 'Gifts, trusts and the next generation', motto: 'The best gift is one the whole family understands.', areas: 'Family and succession, Trusts', email: 'ines@calderprivate.example', photo: 'p-ines-moreau', bio: ['Inès works with parents and grandparents on what to pass on and when, and with trustees on looking after family trusts.', 'She often meets the children of the families she advises, so the next generation knows the office before they need it.'] }),
-          person({ name: 'David Chen', slug: 'david-chen', registered: false, date: '2026-08-01', principal: false, role: 'Investment analyst', focus: 'Research, reporting and the detail behind every report', motto: '', areas: 'Investments, Trusts', email: 'david@calderprivate.example', photo: 'p-david-chen', bio: ['David researches the funds and securities the office holds and prepares the quarterly reports, checking every figure before it reaches a family.'] })
-        ]
-      },
-      {
         key: 'insights',
         settings: insightsSettings('Notes from {siteName}. General information, not personal advice.', { investing: 'Investing', family: 'Family', reporting: 'Reporting' }),
-        entryLayout: 'tenure-insight-entry',
-        archiveLayout: 'tenure-insights-index',
+        entryLayout: 'tenure-insight-letter',
+        archiveLayout: 'tenure-insights-dated',
         inMenu: true,
         entries: [
           {

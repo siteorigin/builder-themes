@@ -114,7 +114,7 @@
 					"id": "item-1",
 					"category": "Retirement",
 					"name": "Pension transfer review",
-					"price": "[amount]",
+					"price": "£650",
 					"description": "Whether moving a workplace pension is in your interest, with our reasons in writing.",
 					"tags": "Fixed fee"
 				},
@@ -122,7 +122,7 @@
 					"id": "item-2",
 					"category": "Retirement",
 					"name": "Retirement income plan",
-					"price": "[amount]",
+					"price": "£900",
 					"description": "How much you can draw each year, from which pots, and in what order.",
 					"tags": "Fixed fee"
 				},
@@ -130,7 +130,7 @@
 					"id": "item-3",
 					"category": "Family and estate",
 					"name": "Inheritance tax review",
-					"price": "[amount]",
+					"price": "£750",
 					"description": "What your estate might owe, and the simplest ways to reduce it.",
 					"tags": "Fixed fee"
 				},
@@ -138,7 +138,7 @@
 					"id": "item-4",
 					"category": "Family and estate",
 					"name": "Lasting power of attorney",
-					"price": "[amount]",
+					"price": "£400",
 					"description": "Prepared with you and registered, for each person.",
 					"tags": "Per person"
 				}

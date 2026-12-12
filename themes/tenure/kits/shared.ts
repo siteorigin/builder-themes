@@ -32,6 +32,17 @@ export function connect(b: ContentBuilder, id: string, prop: string, collectionI
   return id;
 }
 
+/** A firm's entry on its regulator's register: an example, said to be one, with a number no register issues. */
+export const registrationBlock = (b: ContentBuilder, statement: string) =>
+  b.place('block.registration', {
+    statement,
+    details: [{ label: 'Register', value: 'Example: your regulator’s public register' }, { label: 'Registration number', value: 'Example: 000000' }],
+    links: []
+  });
+
+/** What an adviser's own registration says until the owner gives it. */
+export const exampleRegistration = (name: string, as: string) => `Example: ${name} is registered with the firm’s regulator ${as}, with an individual reference number.`;
+
 /** A label and value row for a ledger (block.facts, a collection's `details` or `facts` field). */
 export const row = (label: string, value: string) => ({ label, value });
 
@@ -58,14 +69,14 @@ export const adviserQuestion = (names: string[]) => ({
   options: [...names, 'Whoever is free first']
 });
 
-/** The line under the contact form, its privacy notice linked to the Disclosures page that lists it. */
+/** The line under the contact form: what becomes of the details, and the page that says what the privacy notice covers. */
 export const PRIVACY_LINE = [
   {
     type: 'p',
     spans: [
-      { text: 'We use your details only to reply to you. Our ' },
-      { text: 'privacy notice', link: pageLink('disclosures') },
-      { text: ' says more.' }
+      { text: 'We use your details only to reply to you. Ask us for our privacy notice, or see what it covers under ' },
+      { text: 'Disclosures', link: pageLink('disclosures') },
+      { text: '.' }
     ]
   }
 ];
@@ -106,7 +117,7 @@ export function peopleSettings(description: string): CollectionSettings {
         }
       },
       invite: { type: 'string', label: 'Next step', description: 'The button on their profile, in words that name them, such as Arrange a conversation with Eleanor.' },
-      inviteLink: { type: 'link', label: 'Next step link', default: NO_LINK, description: 'Where the button goes: the Contact page, whose form asks who to speak to, or their own booking page if they have one.' },
+      inviteLink: { type: 'link', label: 'Next step link', default: NO_LINK, description: 'Where the button goes: their own email address, or their booking page if they have one.' },
       workLabel: { type: 'string', label: 'Their work', description: 'The words of a link beside the button to the page about what they do, such as Retirement planning.' },
       workLink: { type: 'link', label: 'Their work link', default: NO_LINK, description: 'Where those words go.' },
       qualifications: { type: 'string', label: 'Qualifications', description: 'Their professional qualifications, in a line.' },
@@ -128,6 +139,12 @@ export function servicesSettings(description: string): CollectionSettings {
     fields: {
       suitedTo: { type: 'string', label: 'Who it suits' },
       advisedBy: { type: 'string', label: 'Advised by' },
+      adviserPortrait: { type: 'image', label: 'Adviser’s portrait', description: 'A small portrait of the person named first, beside their name in the list of services.' },
+      adviserLink: { type: 'link', label: 'Adviser link', default: NO_LINK, description: 'The adviser’s own page, when one person does this work. Left empty, the names go to everyone’s page in a list.' },
+      invitation: { type: 'string', label: 'Invitation', description: 'The heading that closes the page, naming who the visitor would speak to, such as Talk to Samuel about your business.' },
+      inviteLabel: { type: 'string', label: 'Invitation button', description: 'Words that name the person, such as Write to Samuel.' },
+      inviteLink: { type: 'link', label: 'Invitation link', default: NO_LINK, description: 'That person’s own email address, or their booking page.' },
+      invitationText: { type: 'string', label: 'Invitation text', description: 'A sentence about that person and this work.' },
       facts: { ...LIST, label: 'At a glance', itemLabel: 'Fact' }
     },
     cardFields: ['suitedTo']
@@ -150,7 +167,7 @@ export function insightsSettings(description: string, topics: Record<string, str
 export const PEOPLE_DIRECTORY_FIELDS = { name: 'title', role: 'field.role', focus: 'field.focus', areas: 'field.areas', portrait: 'featuredImage', link: 'entryLink' };
 export const PEOPLE_GRID_FIELDS = { name: 'title', role: 'field.role', principal: 'field.principal', motto: 'field.motto', bio: 'field.focus', portrait: 'featuredImage', link: 'entryLink' };
 /** The fields a service list reads from a Services collection. */
-export const SERVICE_FIELDS = { title: 'title', description: 'excerpt', advisers: 'field.advisedBy', link: 'entryLink' };
+export const SERVICE_FIELDS = { title: 'title', description: 'excerpt', advisers: 'field.advisedBy', advisersLink: 'field.adviserLink', portrait: 'field.adviserPortrait', link: 'entryLink' };
 
 type Link = { label: string; link: unknown; sub?: boolean };
 

@@ -6,10 +6,12 @@
 	 * address, the hours), hairlines between. A visitor who would rather call sees the number at once.
 	 *
 	 * The tone paints the band; the panel carries the tone's class too, so its buttons and links take that ground's
-	 * colours from the theme. The layout sets the ledger beside the words, or under them.
+	 * colours from the theme. The layout sets the ledger beside the words, or under them;
+	 * compact is a lower plaque for a short page.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
+	import SoImage from '../runtime/Image.svelte';
 
 	let {
 		eyebrow = 'Start with a conversation',
@@ -21,6 +23,7 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		contacts,
+		portrait = null,
 		variant_tone = 'muted',
 		variant_layout = 'default',
 		so_text,
@@ -44,8 +47,13 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['cta__inner', so_o?.container]}>
-		<div class={['cta__panel', `cta__panel--tone-${tone}`, has(rows) && 'cta__panel--ledger', so_px?.panel && 'so-px', so_o?.panel]}>
+		<div class={['cta__panel', `cta__panel--tone-${tone}`, has(rows) && 'cta__panel--ledger', has(portrait) && 'cta__panel--portrait', so_px?.panel && 'so-px', so_o?.panel]}>
 			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
+			{#if has(portrait)}
+				<figure class={['cta__portrait', so_o?.portrait]}>
+					<SoImage image={portrait} sizes="(min-width: 768px) 33vw, 100vw" class="cta__portrait-image" />
+				</figure>
+			{/if}
 			{#if hasCopy || hasActions}
 				<div class={['cta__copy', so_o?.content]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="cta__eyebrow">{eyebrow}</p>{/if}
@@ -289,6 +297,71 @@
 		:where(.cta--layout-start) .cta__ledger {
 			grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
 			column-gap: var(--so-grid-gutter);
+		}
+	}
+	/* Compact: the same plaque, lower, for a page that is short itself. Its facts stand two to a row on a phone. */
+	.cta:where(.cta--layout-compact) {
+		padding-block-start: var(--so-space-3xl);
+	}
+	.cta__panel:where(.cta--layout-compact .cta__panel) {
+		row-gap: var(--so-space-lg);
+	}
+	.cta__actions:where(.cta--layout-compact .cta__actions) {
+		margin-block-start: var(--so-space-lg);
+	}
+	.cta__ledger:where(.cta--layout-compact .cta__ledger) {
+		grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+		column-gap: var(--so-grid-gutter);
+	}
+	.cta__row:where(.cta--layout-compact .cta__row) {
+		border-block-end: 0;
+	}
+	@media (min-width: 768px) {
+		.cta__panel:where(.cta--layout-compact .cta__panel--tone-inverse) {
+			padding-block: var(--so-space-2xl);
+		}
+	}
+	@media (min-width: 1024px) {
+		.cta__panel:where(.cta--layout-compact .cta__panel--ledger) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		}
+		.cta__ledger:where(.cta--layout-compact .cta__ledger) {
+			align-self: center;
+		}
+	}
+	/* With a portrait, the person the visitor would speak to fills the panel's start, edge to edge, and the words stand
+	   beside them: the invitation comes from somebody. */
+	.cta__portrait {
+		position: relative;
+		margin: 0;
+		aspect-ratio: 5 / 4;
+		overflow: hidden;
+	}
+	:where(.cta__portrait) :global(.cta__portrait-image) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 22%;
+	}
+	.cta__portrait:where(.cta__panel--tone-inverse .cta__portrait) {
+		margin: calc(-1 * var(--so-space-plaque, var(--so-space-2xl)));
+		margin-block-end: 0;
+	}
+	@media (min-width: 768px) {
+		.cta__panel:where(.cta__panel--portrait) {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			align-items: center;
+		}
+		.cta__portrait {
+			align-self: stretch;
+			aspect-ratio: auto;
+			min-height: 20rem;
+		}
+		.cta__portrait:where(.cta__panel--tone-inverse .cta__portrait) {
+			margin-block: calc(-1 * var(--so-space-3xl));
+			margin-inline: calc(-1 * var(--so-space-plaque, var(--so-space-2xl))) 0;
 		}
 	}
 </style>

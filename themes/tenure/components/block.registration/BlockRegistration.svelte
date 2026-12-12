@@ -12,8 +12,8 @@
 		label = 'Regulatory information',
 		statement = 'Example: your firm’s legal name, who authorises and regulates it, and for what.',
 		details = [
-			{ id: 'item-1', label: 'Register', value: '[Name of the public register]' },
-			{ id: 'item-2', label: 'Registration number', value: '[number]' }
+			{ id: 'item-1', label: 'Register', value: 'Example: your regulator’s public register' },
+			{ id: 'item-2', label: 'Registration number', value: 'Example: 000000' }
 		],
 		links = [],
 		placeholderNote = 'Replace every bracketed detail with your own before you publish.',

@@ -86,7 +86,8 @@
 						</svelte:element>
 						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
 						{#if has(item.advisers)}
-							<p class="features__advisers">
+							<p class={['features__advisers', variant_layout === 'ledger' && has(item.portrait) && 'features__advisers--portrait']}>
+								{#if variant_layout === 'ledger' && has(item.portrait)}<SoImage image={item.portrait} sizes="72px" class="features__portrait" />{/if}
 								{#if has(advisedByLabel)}<span data-so-text={so_text?.('advisedByLabel')} class="features__advisers-label">{advisedByLabel}</span>{/if}
 								{#if advisersTo(item)}
 									<SoLink data-so-text={so_text?.('items.advisers', item.id)} link={advisersTo(item)} appearance="plain" class="features__advisers-names features__advisers-link">{item.advisers}</SoLink>
@@ -126,6 +127,23 @@
 		color: var(--so-color-text);
 	}
 	/* The paper hairline all but vanishes on linen: here it is mixed from the ink, as the figures strip's is. */
+	/* The light sheet: the plaque's two colours exchanged, so a page in a dark look has a bright leaf to read from. The
+	   section's own colours are set again here, and everything drawn in it follows. */
+	:where(.features--tone-sheet) {
+		--so-color-background: var(--so-color-on-inverse);
+		--so-color-surface: var(--so-color-on-inverse);
+		--so-color-surface-alt: color-mix(in srgb, var(--so-color-inverse) 8%, var(--so-color-on-inverse));
+		--so-color-text: var(--so-color-inverse);
+		--so-color-muted: color-mix(in srgb, var(--so-color-inverse) 80%, var(--so-color-on-inverse));
+		--so-color-brand: var(--so-color-inverse);
+		--so-color-brand-strong: color-mix(in srgb, var(--so-color-inverse) 86%, var(--so-color-on-inverse));
+		--so-color-on-brand: var(--so-color-on-inverse);
+		--so-color-border: color-mix(in srgb, var(--so-color-inverse) 26%, var(--so-color-on-inverse));
+		--so-color-focus: var(--so-color-inverse);
+		--so-color-error: var(--so-color-inverse);
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
 	:where(.features--tone-muted) {
 		--features-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
@@ -489,5 +507,41 @@
 		font-size: calc(var(--so-text-h3-size) * 0.8);
 		font-weight: var(--so-text-h3-weight);
 		line-height: 1.25;
+	}
+	/* With a portrait the adviser stands in the row as a person: a small plate beside the label and the name. */
+	.features__advisers:where(.features__advisers--portrait) {
+		display: grid;
+		grid-template-columns: 3.25rem minmax(0, 1fr);
+		grid-template-rows: 1fr auto auto 1fr;
+		column-gap: var(--so-space-md);
+		row-gap: 0;
+	}
+	:where(.features__advisers--portrait) :global(.features__portrait) {
+		grid-row: 1 / -1;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		object-position: 50% 20%;
+	}
+	.features__advisers-label:where(.features__advisers--portrait .features__advisers-label) {
+		grid-column: 2;
+		grid-row: 2;
+	}
+	:where(.features__advisers--portrait) :global(.features__advisers-names) {
+		grid-column: 2;
+		grid-row: 3;
+	}
+	@media (min-width: 1024px) {
+		.features__advisers:where(.features--layout-ledger .features__advisers--portrait) {
+			display: grid;
+			grid-template-columns: 4.5rem minmax(0, 1fr);
+			align-self: center;
+		}
+		.features__card:where(.features--layout-ledger .features__card:has(.features__advisers--portrait)) {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);
+			align-items: center;
+			padding-block: var(--so-space-lg);
+		}
 	}
 </style>
