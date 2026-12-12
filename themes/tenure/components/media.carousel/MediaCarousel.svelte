@@ -2,7 +2,7 @@
 	/**
 	 * Carousel: a row of photographs that scrolls sideways, three, two or one at a time on a desktop, the next one
 	 * showing at the edge on phones so the row reads as more. Each picture has 2px corners and its caption in small
-	 * Inter under it; a slide with a link turns its caption claret under the pointer. The Previous and Next buttons
+	 * Inter under it; a slide with a link turns its caption the brand colour under the pointer. The Previous and Next buttons
 	 * are quiet 2px squares at the end of a hairline, with the count of the slides showing at its start.
 	 *
 	 * The site's runtime Carousel draws the list that scrolls sideways, its Previous and Next buttons, the count of the

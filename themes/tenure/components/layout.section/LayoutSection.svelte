@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Section: an empty band with one content area for an author's own headings, text, pictures and components, on
-	 * paper, sand, the deep ground or claret, with the section's usual air (or less, more or none), the content or
+	 * paper, linen, the deep ground or the brand colour, with the section's usual air (or less, more or none), the content or
 	 * reading width or the full width, and a height that leaves the content at the top, middle or bottom.
 	 */
 	let {

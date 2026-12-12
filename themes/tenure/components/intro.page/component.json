@@ -236,10 +236,26 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"plaque": {
+					"label": "Deep plaque"
+				},
+				"statement": {
+					"label": "Large statement"
 				}
 			}
 		}

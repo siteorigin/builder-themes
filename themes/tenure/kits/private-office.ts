@@ -4,9 +4,9 @@
  * think about. Fewer services than the planner, each with more depth; set in the Graphite style.
  *
  * Route plan
- *   /                          Home                         static page (key `home`): plaque, figures, the
- *                                                           families the office is for, the people, the year,
- *                                                           the philosophy, insights, an introduction
+ *   /                          Home                         static page (key `home`): plaque, the families
+ *                                                           the office is for, the people, the philosophy, the
+ *                                                           year, figures, insights, an introduction
  *   /philosophy/               Philosophy                   static page: what we believe, four convictions, a way in
  *   /who-we-serve/             Who we are right for         static page: the families we work with, the minimums
  *                                                           (owner placeholders), when we are not the right fit
@@ -60,6 +60,9 @@ const EMAIL = 'office@calderprivate.example';
 const OFFICE = '3 Wharf Lane, Port Elstow';
 const ACTION = 'Request an introduction';
 const muted = { variant: { tone: 'muted' } };
+/** How this practice opens its inner pages, and the plaque every page closes on, standing on the footer. */
+const opening = { variant: { tone: 'inverse' } };
+const closing = { variant: { tone: 'inverse' } };
 const tel = { type: 'tel', target: PHONE.replace(/[^\d+]/g, '') };
 /** The ledger beside each closing banner (its own default is the flagship's). */
 const CONTACTS = [
@@ -123,7 +126,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
     id: 'private-office',
     name: 'Private office',
     description:
-      'A small wealth manager, private office or family office looking after a few households. Leads with who the office is for (after a business sale, wealth across generations, trustees) and its principals, then the reporting year; with a philosophy page, minimums, an investment approach with mandates and a risk notice, quarterly reporting, a banded fee schedule, people profiles, an insights blog and an introduction form.',
+      'A small wealth manager, private office or family office looking after a few households. Leads with who the office is for (after a business sale, wealth across generations, trustees) and its principals, then why it stays small and the reporting year; with a philosophy page, minimums, an investment approach with mandates and a risk notice, quarterly reporting, a banded fee schedule, people profiles, an insights blog and an introduction form.',
     siteTypes: ['business'],
     tags: ['wealth manager', 'wealth management', 'private office', 'family office', 'investment manager', 'portfolio management', 'trustees', 'private client', 'blog'],
     variation: 'graphite',
@@ -131,15 +134,15 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: a private office for families whose affairs have grown more than one person can keep track of.' }, (b) => {
         const hero = b.place('hero.split', {
-          eyebrow: 'A private office',
-          heading: 'For families whose affairs have outgrown a single adviser',
-          lead: 'Investments, planning and the paperwork in between, with one principal who knows the whole picture.',
+          eyebrow: 'Private wealth management',
+          heading: 'One office for your family’s wealth',
+          lead: 'One principal looks after your investments, pensions and family plans together.',
           image: sampleImage('inlet-house'),
           primaryLabel: ACTION,
           primaryLink: pageLink('contact'),
           secondaryLabel: 'Our philosophy',
           secondaryLink: pageLink('philosophy')
-        }, { variant: { stance: 'column' }, overrides: { container: { base: { 'var:copyShare': 5 } } } });
+        }, { variant: { stance: 'band' } });
         const figures = b.place(
           'stats.row',
           {
@@ -170,7 +173,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             linkLabel: 'Read our philosophy',
             link: pageLink('philosophy')
           },
-          { variant: { layout: 'media-end', tone: 'muted' } }
+          { variant: { layout: 'plaque-end' } }
         );
         // Who the office is for, before anything about what it does: a family recognises itself, and the principal it
         // would start with.
@@ -180,7 +183,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           lead: 'We work best with families after one large change. Each starts with the principal who knows that change best.',
           advisedByLabel: 'Usually with',
           items: FAMILIES
-        });
+        }, { variant: { layout: 'ledger' } });
         const people = connect(
           b,
           b.place('team.grid', { eyebrow: 'The office', heading: 'Four people, and you will meet them all', rosterLabel: '', lead: 'Your principal leads; the others know your affairs well enough to help when they are away.' }, muted),
@@ -224,13 +227,13 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'inverse' } }
         );
-        // The office's own order: who it is for, the people who would look after them, the year they would have, then why
-        // it works this way. The services are in the menu; the families are what the office is built around.
-        return [hero, figures, families, people, cycle, philosophy, insights, begin];
+        // The office's own order: who it is for, the people who would look after them, why it stays small, then the year
+        // they would have and the facts behind it. The services are in the menu.
+        return [hero, families, people, philosophy, cycle, figures, insights, begin];
       }),
 
       kitPage({ key: 'philosophy', title: 'Philosophy', route: '/philosophy/', description: 'What {siteName} believes about looking after a family’s money: patience, plain words and a fee you can see.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Philosophy', heading: 'Looking after money is mostly looking after people', lead: 'The decisions that matter most are rarely about markets. They are about what the money is for, who it is for, and how much worry it is worth.' }),
+        b.place('intro.page', { eyebrow: 'Philosophy', heading: 'Looking after money is mostly looking after people', lead: 'The decisions that matter most are rarely about markets. They are about what the money is for, who it is for, and how much worry it is worth.' }, opening),
         b.place(
           'content.text',
           {
@@ -255,7 +258,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             { title: 'A fee you can see', description: 'We are paid by you alone, on a schedule you agree before we begin. Nothing we recommend changes what we earn.', advisers: '', linkLabel: 'How we are paid', link: pageLink('fees') }
           ]
         }),
-        b.place('cta.banner', introduction('If this sounds like the office you want', 'An introductory meeting carries no charge, and we will say honestly whether we are the right fit.'), muted)
+        b.place('cta.banner', introduction('If this sounds like the office you want', 'An introductory meeting carries no charge, and we will say honestly whether we are the right fit.'), closing)
       ]),
 
       kitPage({ key: 'who-we-serve', title: 'Who we are right for', route: '/who-we-serve/', description: 'The families {siteName} works with, the minimums for ongoing service, and when another firm would suit you better.' }, (b) => {
@@ -275,7 +278,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           link: null
         });
         return [
-          b.place('intro.page', { eyebrow: 'Who we are right for', heading: 'A small number of families, looked after closely', lead: 'We are not the right office for everyone. Here is who we work with best, and what we ask before we take on a new family.' }),
+          b.place('intro.page', { eyebrow: 'Who we are right for', heading: 'A small number of families, looked after closely', lead: 'We are not the right office for everyone. Here is who we work with best, and what we ask before we take on a new family.' }, opening),
           b.place('features.grid', {
             eyebrow: '',
             heading: 'The families we work with',
@@ -290,18 +293,18 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             heading: 'What families ask before an introduction',
             lead: 'If yours is not here, call the office and a principal will answer it.',
             items: [
-              { question: 'Is the minimum fixed?', answer: '[Say whether you make exceptions, for example for the children of families you already look after.]' },
+              { question: 'Is the minimum fixed?', answer: 'Example: not always. We make exceptions for the children of families we already look after.' },
               { question: 'Do you only manage investments?', answer: 'No. Most families use us for planning and their family affairs as well. You may begin with one and add the others later.' },
               { question: 'Who will we deal with day to day?', answer: 'Your principal, by name, with one colleague who knows your affairs as well as they do.' }
             ]
           }),
-          b.place('cta.banner', introduction('Request an introduction', 'Tell us a little about your family and we will arrange a first meeting with a principal.'), muted)
+          b.place('cta.banner', introduction('Request an introduction', 'Tell us a little about your family and we will arrange a first meeting with a principal.'), closing)
         ];
       }),
 
       kitPage({ key: 'investments', title: 'Investment approach', route: '/investments/', description: 'How {siteName} invests: a few mandates, chosen by what the money is for and the risk you can live with.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'Investment approach', heading: 'A portfolio built for what the money is for', lead: 'We manage each family’s portfolio ourselves, within a mandate agreed in writing: what it is for, how much it may move, and what we may and may not do.' }),
+          b.place('intro.page', { eyebrow: 'Investment approach', heading: 'A portfolio built for what the money is for', lead: 'We manage each family’s portfolio ourselves, within a mandate agreed in writing: what it is for, how much it may move, and what we may and may not do.' }, opening),
           b.place(
             'content.media',
             {
@@ -334,7 +337,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
                 ['Generations', 'Money that may not be needed in your lifetime', 'Shares, worldwide', 'Higher']
               ]
             ),
-            note: 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns. [Replace with the wording your regulator requires.]'
+            note: 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns.'
           }, { variant: { narrow: 'rows' } }),
           b.place('faq.list', {
             eyebrow: 'Questions',
@@ -346,12 +349,12 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               { question: 'Can we exclude certain investments?', answer: 'Yes. Your mandate can set out anything you would rather not own, and we will hold to it.' }
             ]
           }),
-          b.place('cta.banner', introduction('Talk it through with a principal', 'We will explain the mandates, the costs and the risks in plain words before anything is agreed.'), muted)
+          b.place('cta.banner', introduction('Talk it through with a principal', 'We will explain the mandates, the costs and the risks in plain words before anything is agreed.'), closing)
         ];
       }),
 
       kitPage({ key: 'reporting', title: 'Reporting and reviews', route: '/reporting/', description: 'What {siteName} sends you and when: quarterly reports and two review meetings a year.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Reporting and reviews', heading: 'You will always know where things stand', lead: 'A written report every quarter, two meetings a year, and [your holdings online whenever you want to see them, if you offer a client login].' }),
+        b.place('intro.page', { eyebrow: 'Reporting and reviews', heading: 'You will always know where things stand', lead: 'A written report every quarter, two meetings a year, and a principal you can ring in between.' }, opening),
         b.place(
           'content.cycle',
           {
@@ -388,11 +391,11 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           ),
           note: ''
         }, { variant: { narrow: 'rows' } }),
-        b.place('cta.banner', { ...introduction('See a sample report', 'Ask at your introductory meeting and we will walk you through one, with the names taken out.') }, muted)
+        b.place('cta.banner', { ...introduction('See a sample report', 'Ask at your introductory meeting and we will walk you through one, with the names taken out.') }, closing)
       ]),
 
       kitPage({ key: 'fees', title: 'How we are paid', route: '/fees/', description: 'How {siteName} is paid: by you alone, on a schedule agreed in writing before we begin.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Fees', heading: 'How we are paid', lead: 'By you, and by no one else. We agree the fee in writing before we begin, and show it as an amount in every report.' }),
+        b.place('intro.page', { eyebrow: 'Fees', heading: 'How we are paid', lead: 'By you, and by no one else. We agree the fee in writing before we begin, and show it as an amount in every report.' }, opening),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'What each stage costs',
@@ -403,14 +406,14 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             { name: 'Ongoing service', pricePrefix: '', price: '[percentage] to [percentage]', period: 'a year', priceNote: 'Of the portfolio we manage, in bands: the larger the portfolio, the lower the rate on each further part. At least [amount] a year.', description: 'Management, planning, reports and reviews, with your principal when you need them.', badge: '', features: ['Quarterly reports', 'Two review meetings', '[Client login, if you offer one]'], actionLabel: '', actionLink: null }
           ],
           noteLabel: 'Not included in our fee',
-          note: 'Fund, custody and dealing costs are paid to those providers, not to us, and shown as amounts in every report. [Say whether VAT is added to your fees.]'
+          note: 'Fund, custody and dealing costs are paid to those providers, not to us, and shown as amounts in every report. [Tax treatment of your fees.]'
         }),
         b.place(
           'data.table',
           {
             eyebrow: 'A worked example',
             heading: 'What that means as an amount',
-            lead: 'One family’s portfolio, with each rate applied to the part of it that falls in its band. [Replace the rates and amounts with your own schedule.]',
+            lead: 'One family’s portfolio, with each rate applied to the part of it that falls in its band.',
             caption: 'The fee on a portfolio of [portfolio value]',
             table: table(
               [{ label: 'Part of the portfolio' }, { label: 'How it is worked out' }, { label: 'Fee', align: 'end' }],
@@ -440,12 +443,12 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             { question: 'Can the fee be taken from the portfolio?', answer: 'Yes, if you prefer, or invoiced to you. We will show you the cost either way.' }
           ]
         }),
-        b.place('cta.banner', introduction('Ask for a proposal', 'After the introductory meetings we set out in writing what we would do and what it would cost, within [number] working days. Nothing is charged until you agree it.'), muted)
+        b.place('cta.banner', introduction('Ask for a proposal', 'After the introductory meetings we set out in writing what we would do and what it would cost, within [number] working days. Nothing is charged until you agree it.'), closing)
       ]),
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) =>
       disclosures(b, {
-        notice: { label: 'Investment risk', text: 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns. [Replace with the wording your regulator requires.]' },
+        notice: { label: 'Investment risk', text: 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns.' },
         documents: [
           clientDocument('Investment management agreement', 'The mandate we manage your portfolio under, what we charge and how either of us can end it.'),
           clientDocument('Costs and charges', 'Every fee and charge, ours and others’, with the minimum fee worked through.'),
@@ -456,7 +459,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Request an introduction to {siteName}.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'Contact', heading: 'Request an introduction', lead: 'Call, write or use the form. A principal will reply within one working day to arrange a first meeting.' }),
+          b.place('intro.page', { eyebrow: 'Contact', heading: 'Request an introduction', lead: 'Call, write or use the form. A principal will reply within one working day to arrange a first meeting.' }, opening),
           b.place('contact.details', { eyebrow: '', heading: 'The office', lead: '', items: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 8.30am to 6pm' }), actionLabel: '', actionLink: null }),
           b.place('contact.form', {
             eyebrow: '',

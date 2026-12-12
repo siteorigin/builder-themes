@@ -17,7 +17,7 @@
 		},
 		"variants": { "layout": "plaque-end" }
 	},
-	"sand": {
+	"linen": {
 		"props": {
 			"primaryLabel": "Review my cover",
 			"primaryLink": { "type": "url", "target": "https://example.com/review" },

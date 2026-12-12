@@ -91,7 +91,7 @@ export const TENURE_TOKENS: TokenDef[] = [
   { id: 'space.2xl', label: '2XL', group: 'space', value: '48px' },
   { id: 'space.3xl', label: '3XL', group: 'space', value: '72px' },
   // 80px on phones to 112px wide: unhurried, never cramped.
-  { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(5rem, 3.6rem + 4.2vw, 7.5rem)' },
+  { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(3.75rem, 2.5rem + 5.5vw, 7.5rem)' },
 
   // The plaque's own material: how far its words stand from its edge, and the line engraved just inside it. A variation
   // sets both, so each look cuts its plaque differently. Components read them with a fallback.

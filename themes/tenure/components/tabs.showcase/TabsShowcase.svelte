@@ -2,7 +2,7 @@
 	/**
 	 * A ruled index of tabs: the labels sit on one hairline like the tabs of a ledger's dividers, the chosen one carried
 	 * by a short bar in the brand colour, and under them the open panel: a serif heading, text and a link beside a
-	 * picture mounted in a sand mat, its corners square. Marks before the labels are off unless asked for.
+	 * picture mounted in a linen mat, its corners square. Marks before the labels are off unless asked for.
 	 *
 	 * The tabs follow the WAI-ARIA tabs pattern: the first is open until the visitor chooses another, the arrow keys,
 	 * Home and End move between them, and a closed panel takes so-state-off rather than leaving the page, so it still
@@ -229,7 +229,7 @@
 		line-height: var(--so-text-body-line-height);
 	}
 
-	/* The mount: a sand mat inside a hairline, the picture square-cornered within it. */
+	/* The mount: a linen mat inside a hairline, the picture square-cornered within it. */
 	.tabs__frame {
 		min-width: 0;
 		margin: 0;

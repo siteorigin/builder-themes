@@ -28,7 +28,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Advice for the decades ahead, from people you will know by name",
+			"default": "Advice for your family, now and in the years ahead",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -85,7 +85,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "We help families and business owners plan for retirement, protect what they have built and pass it on, with a planner who stays with them from the first conversation onwards.",
+			"default": "We plan for retirement, protect what you have built and help you pass it on, one step at a time.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -337,7 +337,7 @@
 			"nodeId": "content",
 			"label": "Panel",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"align",
 				"background",
 				"color",
@@ -479,6 +479,9 @@
 				},
 				"column": {
 					"label": "Full-height column"
+				},
+				"band": {
+					"label": "Low and wide, along the foot"
 				},
 				"statement": {
 					"label": "Heading above the photograph"

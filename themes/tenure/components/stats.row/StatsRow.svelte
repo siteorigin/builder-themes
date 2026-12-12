@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * The figures strip: three or four serif figures, each standing on its own hairline above a short caption, on sand.
+	 * The figures strip: three or four serif figures, each standing on its own hairline above a short caption, on linen.
 	 * A figure reads as a term of the firm's service: its value with a unit beside it ("2 meetings"), then the caption
 	 * that finishes the sentence. A figure given a link and the words for it closes on a line naming where it leads
 	 * ("How we work →"), so the strip under the plaque doubles as the page's contents; the whole figure is the target,
@@ -136,7 +136,7 @@
 		color: var(--so-color-text);
 	}
 	:where(.stats--tone-muted) {
-		/* The paper hairline all but vanishes on sand: the rule here is mixed from the ink. */
+		/* The paper hairline all but vanishes on linen: the rule here is mixed from the ink. */
 		--stats-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
@@ -356,6 +356,26 @@
 	/* One figure keeps a reading width rather than a quarter of the strip or the whole of it. */
 	.stats__grid:where(.stats--one .stats__grid) {
 		grid-template-columns: minmax(0, 32rem);
+	}
+	/* Three facts on a phone: three ruled rows of one weight, the figure in a column of its own beside its words. */
+	@media (max-width: 479.98px) {
+		.stats__grid:where(.stats--three .stats__grid) {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: var(--so-space-lg);
+		}
+		.stats__figure:where(.stats--three .stats__figure) {
+			display: grid;
+			grid-template-columns: minmax(7rem, 36%) minmax(0, 1fr);
+			column-gap: var(--so-space-sm);
+		}
+		.stats__amount:where(.stats--three .stats__amount) {
+			flex-direction: column;
+			grid-row: 1 / span 3;
+		}
+		.stats__more:where(.stats--three .stats__more) {
+			margin: 0;
+			padding-block-start: var(--so-space-xs);
+		}
 	}
 	/* Beside a heading (the split) the figures keep two columns at every width, an odd last one taking the row. */
 	@media (min-width: 768px) {

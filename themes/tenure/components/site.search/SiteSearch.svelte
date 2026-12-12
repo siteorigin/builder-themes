@@ -4,7 +4,7 @@
 	 * above, a square white box with the submit button set into its end, 2px corners; the box is a light surface of
 	 * its own, so on the deep ground its button keeps the light ground's colours), a status line in small Inter,
 	 * and the pages found as a ruled list under an ink rule, each a serif title over a passage with the searched words
-	 * marked on a faint claret wash.
+	 * marked on a faint wash of the brand colour.
 	 *
 	 * It searches through the runtime: the site's pages that are not hidden from site search, indexed each time the site
 	 * is generated, or the search service the site's settings name. It runs a search a link sends in the address (?q=),

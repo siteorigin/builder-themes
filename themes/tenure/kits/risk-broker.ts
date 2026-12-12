@@ -5,7 +5,7 @@
  *
  * Route plan
  *   /                          Home                         static page (key `home`): plaque, figures, needs by life
- *                                                           stage, the claims cycle, the kinds of cover, the people,
+ *                                                           stage, the people, a claim step by step, the cover,
  *                                                           broker or insurer, a way to begin
  *   /cover/                    Cover index                  collection `cover` (structured), archive layout
  *   /cover/<slug>/             Cover type (3 entries)       collection `cover`, entry layout
@@ -38,6 +38,9 @@ const EMAIL = 'cover@fairwater.example';
 const OFFICE = '22 Tanner’s Yard, Elmsford';
 const ACTION = 'Review my cover';
 const muted = { variant: { tone: 'muted' } };
+/** How this practice opens its inner pages, and the plaque every page closes on, standing on the footer. */
+const opening = { variant: { tone: 'inverse' } };
+const closing = { variant: { tone: 'inverse' } };
 const tel = { type: 'tel', target: PHONE.replace(/[^\d+]/g, '') };
 /** The ledger beside each closing banner (its own default is the flagship's). */
 const CONTACTS = [
@@ -94,7 +97,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
     id: 'risk-broker',
     name: 'Insurance broker',
     description:
-      'An insurance broker for life cover, income protection, critical illness and business protection. Leads with cover by life stage and the broker who handles each, then what happens when you claim as timed steps; with a page each for life cover, income protection and critical illness cover, a business protection guide to key person and shareholder cover, broker or insurer explained, how the broker is paid, broker profiles and a cover review form.',
+      'An insurance broker for life cover, income protection, critical illness and business protection. Leads with the situations people arrive with, cover by life stage and the brokers who handle it, then what happens when you claim as timed steps; with a page each for life cover, income protection and critical illness cover, a business protection guide to key person and shareholder cover, broker or insurer explained, how the broker is paid, broker profiles and a cover review form.',
     siteTypes: ['business'],
     tags: ['insurance broker', 'life insurance', 'income protection', 'critical illness', 'business protection', 'key person insurance', 'mortgage protection', 'claims', 'insurance'],
     variation: 'spruce',
@@ -106,7 +109,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           heading: 'Cover for the life you have now',
           lead: '',
           routes: [
-            { label: 'Starting a family', text: '', link: collectionLink('cover') },
+            { label: 'Starting a family', text: '', link: { type: 'anchor', target: 'stages' } },
             { label: 'Running a business', text: '', link: pageLink('business-protection') },
             { label: 'Making a claim', text: '', link: pageLink('claims') }
           ],
@@ -142,7 +145,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             { title: 'Running a business', description: 'What happens to the business if a key person or an owner dies or is seriously ill.', advisers: 'Luis Ortega', advisersLink: personLink('luis-ortega'), linkLabel: 'Business protection', link: pageLink('business-protection') },
             { title: 'Later life', description: 'Looking again at old policies: what is still needed, what can stop, and how cover fits your will.', advisers: 'Kwame Mensah', advisersLink: personLink('kwame-mensah'), linkLabel: '', link: null }
           ]
-        });
+        }, { anchor: 'stages' });
         // A claim ends: the last stage is the review of the cover afterwards, not a return to the first.
         const claims = b.place(
           'content.steps',
@@ -154,17 +157,17 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               step('Call us', 'Tell us what has happened. We check the policy and explain what it should pay.', 'As soon as you can'),
               step('Gather', 'We tell you which documents the insurer needs and help you fill in the forms.', 'The first weeks'),
               step('Submit', 'We send the claim and answer the insurer’s questions where we can.', 'Once it is complete'),
-              step('Follow up', 'We chase the insurer and keep you told, so you do not have to.', 'Until it is decided'),
+              step('Follow up', 'We follow up with the insurer and tell you what happens next.', 'Until it is decided'),
               step('Review your cover', 'We look at the cover you still have, which may need to change after a claim.', 'Once it is settled')
             ],
             actionLabel: 'What happens when you claim',
             actionLink: pageLink('claims')
           },
-          muted
+          { variant: { tone: 'inverse', layout: 'split' } }
         );
         const cover = connect(
           b,
-          b.place('features.grid', { eyebrow: 'Cover we arrange', heading: 'The kinds of cover, explained one at a time', lead: '' }, { variant: { layout: 'default' } }),
+          b.place('features.grid', { eyebrow: 'Cover we arrange', heading: 'The kinds of cover, explained one at a time', lead: '' }, { variant: { tone: 'muted', layout: 'ledger' } }),
           'items',
           'cover',
           SERVICE_FIELDS,
@@ -192,7 +195,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             linkLabel: 'Broker or insurer?',
             link: pageLink('broker-or-insurer')
           },
-          { variant: { layout: 'media-end' } }
+          { variant: { layout: 'plaque' } }
         );
         const begin = b.place(
           'cta.banner',
@@ -208,12 +211,12 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'inverse' } }
         );
-        // The brokers named in the life stages come next, so the visitor meets them before the detail.
-        return [hero, figures, stages, people, cover, claims, broker, begin];
+        // The stages the hero's list leads to, then the claim, which is what a broker is for; the people who handle it next.
+        return [hero, figures, stages, people, claims, cover, broker, begin];
       }),
 
       kitPage({ key: 'business-protection', title: 'Business protection', route: '/business-protection/', description: 'Key person cover and shareholder protection, explained separately: what each protects, who owns it and who it pays.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Business protection', heading: 'Two different questions, two different kinds of cover', lead: 'What would happen to the business if someone it depends on could not work? And what would happen to their share of it? Each has its own answer.' }),
+        b.place('intro.page', { eyebrow: 'Business protection', heading: 'Two different questions, two different kinds of cover', lead: 'What would happen to the business if someone it depends on could not work? And what would happen to their share of it? Each has its own answer.' }, opening),
         b.place(
           'content.media',
           {
@@ -279,12 +282,12 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             { question: 'Can you work with our solicitor?', answer: 'Yes. Shareholder protection only works with a sound agreement between the owners, so we work alongside them from the start.' }
           ]
         }),
-        b.place('cta.banner', { ...review('Talk to Luis about your business', 'An hour with the owners is usually enough to see what is needed and what you already have.'), primaryLabel: 'Review our business cover' }, muted)
+        b.place('cta.banner', { ...review('Talk to Luis about your business', 'An hour with the owners is usually enough to see what is needed and what you already have.'), primaryLabel: 'Review our business cover' }, closing)
       ]),
 
       kitPage({ key: 'claims', title: 'When you claim', route: '/claims/', description: 'What happens when you claim through {siteName}: who does what, the documents usually needed, and reviewing your cover afterwards.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'When you claim', heading: 'Call us first. We will take it from there.', lead: 'A claim usually comes at a hard time. You tell us what has happened once, and we deal with the insurer, the forms and the waiting.', actionLabel: `Call ${PHONE}`, actionLink: tel }),
+          b.place('intro.page', { eyebrow: 'When you claim', heading: 'Call us first. We will take it from there.', lead: 'A claim usually comes at a hard time. You tell us what has happened once, and we deal with the insurer, the forms and the waiting.', actionLabel: `Call ${PHONE}`, actionLink: tel }, opening),
           b.place(
             'content.steps',
             {
@@ -327,24 +330,24 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               items: [
                 { question: 'How long does a claim take?', answer: 'It depends on the cover and the evidence needed: some are settled in weeks, others take longer while medical reports are gathered. We will tell you what to expect at the start.' },
                 { question: 'What if the insurer turns the claim down?', answer: 'We will ask for the reasons in writing and explain them. If you disagree, we help you complain to the insurer, and then to [the independent complaints service] if needed.' },
-                { question: 'Is there a charge for helping with a claim?', answer: '[Say whether you charge for claims help. Many brokers include it in how they are paid for the policy.]' }
+                { question: 'Is there a charge for helping with a claim?', answer: 'Example: no. Help with a claim is part of looking after the policy.' }
               ]
             },
             muted
           ),
-          b.place('cta.banner', { ...review('Need to make a claim?', 'Call your broker, or the office if you are not sure who that is. You do not need any papers to hand to begin.'), primaryLabel: `Call ${PHONE}`, primaryLink: tel }, muted)
+          b.place('cta.banner', { ...review('Need to make a claim?', 'Call your broker, or the office if you are not sure who that is. You do not need any papers to hand to begin.'), primaryLabel: `Call ${PHONE}`, primaryLink: tel }, closing)
         ];
       }),
 
       kitPage({ key: 'broker-or-insurer', title: 'Broker or insurer?', route: '/broker-or-insurer/', description: 'The difference between buying cover through a broker and going straight to an insurer, and how {siteName} is paid.' }, (b) => {
         const paid = b.place('block.disclosure', {
           label: 'How we are paid',
-          text: '[Say how you are paid: commission from the insurer, a fee from you, or both, and how much where you can.] We will confirm it in writing before you take out any policy.',
+          text: 'We confirm how we are paid, and how much, in writing before you take out any policy. Example: [commission from the insurer, a fee from you, or both].',
           linkLabel: 'Read our disclosures',
           link: pageLink('disclosures')
         });
         return [
-          b.place('intro.page', { eyebrow: 'Broker or insurer?', heading: 'Why use a broker at all?', lead: 'You can buy most cover straight from an insurer. Here is what a broker does differently, and what it costs you.' }),
+          b.place('intro.page', { eyebrow: 'Broker or insurer?', heading: 'Why use a broker at all?', lead: 'You can buy most cover straight from an insurer. Here is what a broker does differently, and what it costs you.' }, opening),
           b.place(
             'content.text',
             {
@@ -388,20 +391,20 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               heading: 'About using a broker',
               lead: 'If yours is not here, call us and a broker will answer it.',
               items: [
-                { question: 'Will it cost me more?', answer: 'Not usually. [Explain how your commission or fee affects the premium, if at all.]' },
-                { question: 'Do you look at every insurer?', answer: '[Say which part of the market you compare, as your regulator requires.]' },
+                { question: 'Will it cost me more?', answer: 'Example: the insurer’s price already includes what it pays us, and we show you that amount before you decide.' },
+                { question: 'Do you look at every insurer?', answer: 'Example: we compare [scope of the market]. We name every insurer we looked at in our written recommendation.' },
                 { question: 'Can you look at cover I already have?', answer: 'Yes, and that is where we usually start. Sometimes the best advice is to keep what you have.' }
               ]
             },
             muted
           ),
-          b.place('cta.banner', review('See what your cover really does', 'Bring the policies you have. We will read them with you before suggesting anything.'), muted)
+          b.place('cta.banner', review('See what your cover really does', 'Bring the policies you have. We will read them with you before suggesting anything.'), closing)
         ];
       }),
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) =>
       disclosures(b, {
-        notice: { label: 'About the cover we arrange', text: 'Every policy has its own terms, conditions and exclusions, and an insurer pays a claim only within them. We explain them before you agree to anything. [Say whether you act for your clients or for insurers, which insurers you can place cover with, and how you are paid.]' },
+        notice: { label: 'About the cover we arrange', text: 'Every policy has its own terms, conditions and exclusions, and an insurer pays a claim only within them. We explain them before you agree to anything. Who we act for: [capacity]. Insurers we can place cover with: [scope of the market].' },
         documents: [
           clientDocument('Terms of business', 'What we do for you, who we act for, how we are paid and how either of us can end the arrangement.'),
           clientDocument('How we are paid', 'The fees and commission we receive, and when we tell you about each.'),
@@ -412,7 +415,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask {siteName} to review your cover, or call about a claim.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'Contact', heading: 'Review my cover', lead: 'Call, write or use the form. A broker will reply within one working day. If you need to make a claim, please call.' }),
+          b.place('intro.page', { eyebrow: 'Contact', heading: 'Review my cover', lead: 'Call, write or use the form. A broker will reply within one working day. If you need to make a claim, please call.' }, opening),
           b.place('contact.details', { eyebrow: '', heading: 'Ways to reach us', lead: '', items: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 9am to 5.30pm' }), actionLabel: '', actionLink: null }),
           b.place('contact.form', {
             eyebrow: '',

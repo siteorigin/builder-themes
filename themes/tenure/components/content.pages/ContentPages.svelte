@@ -4,7 +4,7 @@
 	 * description beside it on wide screens and a quiet arrow at the end. A page with a picture shows it as a small
 	 * thumbnail at the row's start. Two columns sets the same rows in two ruled columns as doors, the arrow closing the
 	 * title itself rather than waiting at the column's far edge. The whole row is the title's link, so hover lands
-	 * anywhere on it and turns the title and arrow claret, as keyboard focus does. No cards.
+	 * anywhere on it and turns the title and arrow the brand colour, as keyboard focus does. No cards.
 	 *
 	 * A row shows once it links somewhere and has a title. Once the rows name two categories or more, a row of filter
 	 * buttons above them shows one category at a time: the rows of the others stay in the page with `so-state-off`,
@@ -260,7 +260,7 @@
 			transition: color 150ms cubic-bezier(0.2, 0, 0, 1), translate 150ms cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
-	/* Keyboard focus on the row's link turns the title and arrow claret, as the pointer does. */
+	/* Keyboard focus on the row's link turns the title and arrow the brand colour, as the pointer does. */
 	:where(.page-list__card) :global(.page-list__title:where(:focus-visible)) {
 		color: var(--page-list-hover);
 	}

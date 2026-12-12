@@ -586,7 +586,7 @@
 	}
 
 	.so-header__notice {
-		/* On sand whatever the bar's ground, so a deep header's light focus ring does not reach it. */
+		/* On linen whatever the bar's ground, so a deep header's light focus ring does not reach it. */
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;

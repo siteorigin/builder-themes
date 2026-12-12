@@ -19,62 +19,63 @@ the firm is paid, what happens first, and whether it is properly licensed. On a 
 ## Mood
 
 Established, warm and unhurried, like a well-kept private office. "Confident without arrogance; warm without casual."
-Not a bank, not fintech, not navy, not a law-firm gavel. Editorial mood at regular weight, flat Precision surfaces
+Not a bank, not fintech, not navy, not a law-firm gavel. Stately display serif, flat Precision surfaces
 (2px corners, hairlines), no Soft or Material.
 
 ## Materials
 
-- **Faces.** **Newsreader** (variable, with italic) for every heading, figure, name and quotation, always at regular
-  weight (400), sentence case; **Inter** for reading, labels and buttons (400 and 600). Body 17px, lead 18 to 20px,
-  small 15px (ledgers, captions and disclosures never go below it), eyebrow 13px 600 tracked capitals. Card and row
-  titles (`text.h3`) are serif too, which neither Foundation nor Bramwell does. Newsreader is bundled from
-  `@fontsource-variable/newsreader` (the one dependency this theme adds). Fraunces, Lora and Playfair are not offered:
-  other themes own them, and the research found Playfair reads as a template.
+- **Faces.** **EB Garamond** (variable, with italic, about 470) for every heading, figure, name and quotation, large
+  and in sentence case: 72px at display size on a wide screen, 38 to 42px on a phone; **Source Sans 3** for reading,
+  labels and buttons. Body 18px, lead to 21px, small 16px (disclosures never go below 15px), eyebrow 17px 600 in
+  sentence case. Spruce speaks in **Newsreader** at 400 and Graphite in **Source Serif 4** at 500.
 - **Italic is a voice.** Serif italic appears only when someone is speaking: a quotation, an adviser's motto, the
   focus line on a profile. Never for emphasis, never for a whole subheading.
 - **Figures.** Proportional figures in prose; tabular figures where numbers stack (tables, fee schedules). Isolated
-  figures (the figures strip, a ledger's phone number) are serif; numbers compared in a table are Inter tabular.
-- **Colour: Claret (default).** Paper `#fafaf9`, sand `#f3eee8` (the one alternate ground), ink `#2b2322`, stone
-  `#6d5b5a`, hairline `#ddd5ce`, claret `#5f2426` (actions, links, eyebrows, figures), deep claret `#4a1b1d` (hover,
-  the plaque, the footer, the inverse tone), text on claret `#faf8f5`, accent `#dcc9c3` (small marks on the deep
-  ground only), focus in ink, errors `#a4261d` (`#ffb8ad` on deep). One warm neutral family; claret is the only hue.
-  No gradients, no navy.
-- **Surfaces: paper and sand, no boxes.** Sections alternate paper and sand. Separation is by ground and hairline,
-  never a card or a resting shadow. Shadows exist only for what floats (a menu, a dialog). Every page ends on sand
-  before the deep footer.
+  figures (the figures strip, a ledger's phone number) are serif; numbers compared in a table are Source Sans tabular.
+- **Colour: Oxblood (the theme's own values).** Ivory `#fbf7f0`, linen `#efe5d8` (the one alternate ground), ink
+  `#2a1c1a`, muted `#695650`, oxblood `#6a222c` for actions, links, eyebrows and figures, and `#511c24` for the
+  plaque, the footer and every deep ground, with `#fbf1e7` on it. No gradients, no navy. Each kit ships in a style
+  variation of its own (below).
+- **Surfaces: paper and linen, no boxes.** Sections alternate paper and linen. Separation is by ground and hairline,
+  never a card or a resting shadow. Shadows exist only for what floats (a menu, a dialog). Every page closes
+  on the deep plaque, which stands on the footer of the same colour.
 - **The ledger.** Facts, contact details and provider details are a `<dl>` with a 1px **ink** top rule
   (`border.strong`), label above value (beside it on wide screens), hairlines between rows. Ink is the one other rule
   colour, and only as that top edge.
 - **Shape.** 2px corners on everything (`radius.sm` = `radius.md` = 2px, `radius.lg` 4px for the one floating
-  surface). No pills except the avatar circle a theme needs for runtime. Buttons are 48px tall, flat, 2px.
-- **Space.** Sections 80px on phones to 112px wide (`space.section`); container 1200, reading 700; grid gutter 32px.
-- **Motion.** Colour changes at 150ms. One optional slow 2s crossfade of up to three photographs in the plaque hero,
+  surface). Portraits are square-cornered at every size. Buttons are 50px tall,
+  flat, 2px.
+- **Space.** Sections 60px on phones to 120px wide (`space.section`); the room inside a plaque is `space.plaque`, and a
+  look may engrave a line inside its edge (`border.plaque`); container 1200, reading 700; grid gutter 32px.
+- **Motion.** Colour changes at 150ms. One optional slow 2s crossfade of up to three photographs in the plaque hero (no kit uses it),
   with a visible pause button (WCAG 2.2.2), still in the editor, off under reduced motion. Nothing else moves.
 - **Imagery.** Places and moments, not handshakes: a quiet office, a street, a landscape, a kitchen table with papers,
   hands on a document. Portraits 4:5, natural light, warm grade, focal point high (50% 20%). Every kit works with no
-  pictures: the plaque stands alone on the deep ground, portraits fall back to initials on sand.
+  pictures: the plaque stands alone on the deep ground, portraits fall back to initials on linen.
 - **Voice.** Plain, specific, unhurried. Say how the firm is paid and what happens first. Jargon is translated
   ("fiduciary duty" becomes "a legal obligation to put your interests first"). No superlatives.
 
 ## The signature (what survives greyscale and a palette swap)
 
-1. **The plaque.** The first screen is a photograph of a place or a moment, with a solid deep panel standing on it
-   that carries the eyebrow, heading, lede, one primary action and an arrow link. On phones the photograph becomes a
-   short band above the panel. With no photograph the plaque stands alone on the deep ground. Never a centred headline
-   over a darkened photo, never a split.
-2. **Figures under hairlines.** Directly under the plaque, a strip of three or four serif figures on sand, each above
+1. **The plaque.** The first screen is a photograph of a place or a moment, with a solid panel standing on its foot that
+   carries the eyebrow over an engraved line, the heading, and either a lede or a list of routes, one primary action
+   and an arrow link. It has four stances: *standing* beside the subject, a full-height *column*, a low *band* along
+   the whole foot of a picture that is seen whole above it, and a *statement*, where the heading crosses the page above a panorama and the panel
+   holds the rest. The same material returns down the page: the **nameplate** on each principal's portrait, a pale
+   plaque on a wide photograph, the opening of an inner page, and the **closing panel**, which rises out of the footer.
+   On phones the photograph is a short band and the panel overlaps its foot. Never text over a darkened photo.
+2. **Figures under hairlines.** Directly under the plaque, a strip of three or four serif figures on linen, each above
    its caption on its own hairline. A figure is a term of the service with its unit beside it ("2 meetings"), and
    closes on a line naming the page that explains it ("How we work →"), so the strip is the opening's hand-off to
    the people, the process and the fees. Every figure is owner-supplied; the strip disappears when empty.
-3. **People as the proposition.** Principals large (three across, 4:5) from 1024px when every principal has a
-   portrait; on phones and tablets, and whenever one is missing, each principal is a ruled entry with a small 4:5
-   plate (portrait or serif initials) beside the name, so every name reads within a screen or two and a firm with no
-   photographs never shows empty frames. Each reads name, role, area of work, then their own line in italic.
-   Colleagues follow as a ruled roster with round faces under a small label. Services name the people who advise on
-   them ("Advised by …"). The directory filters people by area of focus, kept in the address.
+3. **People as the proposition.** Principals large at every width (one under another on phones, three across from a
+   tablet up) when every principal has a portrait, the name and role on a nameplate at the portrait's foot; whenever one
+   is missing, each is a ruled entry with a small plate or serif initials, so a firm with no photographs never shows
+   empty frames. Colleagues follow as a ruled roster with small square portraits. Services name the people who advise
+   on them ("Advised by …"); a single name links to that person. The directory filters people by area of focus.
 4. **Italic is a voice** (above).
-5. **Paper and sand, no boxes**, ending on sand before a deep footer whose **first line is the firm's regulatory
-   disclosure**, set as a serif standfirst rather than small print.
+5. **Paper and linen, no boxes**, closing on the plaque and a deep footer whose first line beside the practice's name is
+   the firm's disclosure, in plain reading text.
 
 The rail and numbered rows (Bramwell's move) may appear inside sections; they are never the signature.
 
@@ -82,18 +83,18 @@ The rail and numbered rows (Bramwell's move) may appear inside sections; they ar
 
 | Family | Tenure's move |
 | --- | --- |
-| `shell.header` | A **regulatory bar** above the bar (legal name, licence wording and registration number at the start; phone and email at the end; desktop only, folded into the menu on phones), then a quiet paper header: serif wordmark, four or five links, one outlined action, an optional quiet "Client login" link. |
-| `shell.footer` | Deep claret ground. The disclosure as a serif standfirst beside the wordmark; contact and links in columns; a bottom row with copyright and registration number; a row for required regulatory links. |
-| `hero.split` | **The plaque** (signature 1): photograph full-bleed, the deep panel standing on it at the start (or end); optional crossfade of up to three photographs with a pause button. |
+| `shell.header` | An **information row** on the header's own ground (the office and its hours, or a regulator's wording where it is required on every page; phone and email at the end; desktop only, folded into the menu on phones), then the practice's name large in the serif, four or five links and one outlined action. Light, or deep (Graphite and Spruce kits). |
+| `shell.footer` | The deep ground. The practice's name large, the disclosure beside it in reading text, saying it is an example until the owner writes theirs; links and contact in columns; a bottom row with copyright and registration. |
+| `hero.split` | **The plaque** (signature 1): four stances, at the start or end, deep, linen or ivory, with an optional list of routes. |
 | `hero.centered` | The type-only plaque: the panel alone on the deep ground, start-aligned, with a hairline under the eyebrow. |
-| `hero.screenshot` | A paper-ground heading over a framed picture of a document or place, the frame a hairline with a sand mat. |
-| `intro.page` | Eyebrow, serif page title, lede, breadcrumb; opens on paper close under the header. |
+| `hero.screenshot` | A paper-ground heading over a framed picture of a document or place, the frame a hairline with a linen mat. |
+| `intro.page` | Eyebrow, serif page title, lede, breadcrumb, close under the header; standard, on a deep plaque, or as a large statement in the brand colour. Each kit opens all its pages one way. |
 | `stats.row` | **The figures strip** (signature 2): serif figures with their units over captions, each on its own hairline; a linked figure closes on a named destination line and is one target. A link with no words for it is not drawn. |
-| `features.grid` | A ruled two-column service list: serif title (turns claret on hover where linked), one sentence, and an **"Advised by"** line naming people. |
-| `features.alternating`, `content.media` | A sticky rail heading beside numbered ledger rows; a standfirst beside an evidence column; pictures framed by a sand mat, never rounded. |
+| `features.grid` | A ruled two-column service list, or a ledger with one service to a full-width row (title, sentence, people): serif title (turns the brand colour on hover where linked), one sentence, and an **"Advised by"** line naming people. |
+| `features.alternating`, `content.media` | A sticky rail heading beside numbered ledger rows; a standfirst beside an evidence column; pictures framed by a linen mat, never rounded; or a wide photograph with the words on a pale plaque standing on it. |
 | `content.steps` | A numbered ledger of a sequence that ends: an ink rule over each stage (ruled rows on phones), a serif tabular numeral, serif title, **when it happens** under the title (optional), a sentence; no icons. Six stand three across, five three across until 1240px. An optional note under the list holds what qualifies the whole sequence (who decides). |
-| `content.cycle` (new) | **The cycle**: the steps' own ledger for a sequence that comes round again, closed by one line that says so: a flat arrow pointing back and the return words in the serif ("Then we begin again…"), with a hairline running on to the end edge; on phones the arrow stands in the numeral column pointing up. No loop, box or tinted track; recurrence is said in words. Use it only where the stages really repeat; a sequence that ends (a claim, a will) is the steps. |
-| `team.grid` | Principals large (three across, 4:5 portraits, serif name, role, area of work, an italic motto) when all are pictured from 1024; otherwise, and below 1024, ruled entries with a small 4:5 plate beside the name. Others as a ruled roster with round faces under "Also on the team". An empty list is not published. |
+| `content.cycle` (new) | **The cycle**: the steps' own ledger for a sequence that comes round again, closed by one plain sentence that says so ("Then we begin again…"), under a hairline. No loop, box or tinted track; recurrence is said in words. Use it only where the stages really repeat; a sequence that ends (a claim, a will) is the steps. |
+| `team.grid` | Principals as portraits with a nameplate standing on the foot, then area of work and an italic motto, at every width when all are pictured; otherwise ruled entries with a small plate. Others as a ruled roster under "Also on the team"; one colleague alone takes the whole row. An empty list is not published. |
 | `team.directory` (new) | **Adviser directory**: segmented focus filter (a select on phones), the chosen focus in the address (`?focus=`), principals first, each person's areas shown; without scripts every adviser is listed. Reads a People collection. |
 | `team.profile` (new) | **Adviser profile**: the opening of one person's page. The 4:5 portrait at the start with their qualifications and registration under it; beside it role, name (the page's title), works-on line, their italic motto, a contact ledger whose phone and email are set in the serif and open a call or a message, a button that names them, and a link to their work; then their background. On phones and without a portrait the picture becomes a small plate (or an initials monogram) beside the name, so the number and the button are on the first screen. |
 | `testimonials.grid` | One quotation large in serif italic, two smaller beside, each with name and context, and a **required disclosure line** under the set. Kits ship it unused. |
@@ -104,7 +105,7 @@ The rail and numbered rows (Bramwell's move) may appear inside sections; they ar
 | `contact.form` | Labels above, square fields, "what happens next" line and a privacy line under the button. |
 | `block.disclosure` (new) | A placeable **notice**: general-advice, risk, past-performance, not-a-client-relationship. A label and 15px text under a hairline, adjacent to what it qualifies. |
 | `block.registration` (new) | A **registration line**: firm registration wording and number with up to three verification links; placeable on home and on profiles; placeholders flagged for the owner. |
-| `cta.banner` | "Start with a conversation": section title, lede, actions, and a contact ledger beside it on sand or deep claret. |
+| `cta.banner` | **The closing plaque**: section title, lede, actions and a contact ledger on a deep panel that stands on the section's foot and meets the footer. In the brand colour it is a full band (the planner's first hour), and on linen a quiet one. |
 | `pricing.*` | A ruled fee schedule (how the firm is paid), never plan cards; what the fees leave out is a note under the schedule's closing hairline, never a section away. The compare stays ruled; on phones each level is a ruled entry (its checks, what is quoted separately, a short list of what is not included). A fee page reads: who pays, the schedule, a worked bill that adds up from it, the questions (how to stop first), a quote. |
 | `blog.*` | Insights: the newest large with a serif headline, then a ruled list with topic, date and author. |
 | `logos.strip` | An owner-filled ruled list of providers or memberships as words or marks, never on by default in kits. |
@@ -125,7 +126,7 @@ them) is a question for the coordinator; they are built here as Tenure's.
   filter), focus line, motto, contact details (office phone and email, each a link), the profile's button (words
   naming them, and where it goes), a link to their work, qualifications, registration and a public-register link,
   portrait (featured image); body is the biography. Entry: `team.profile` (portrait, contact ledger, a button that
-  names them, credentials), then their colleagues on sand. Each kit's Contact form asks who the visitor would like to
+  names them, credentials), then their colleagues on linen. Each kit's Contact form asks who the visitor would like to
   speak to. Archive: `team.directory`.
 - **Services** (structured, where a kit has them): who it suits, what it covers, how it begins, advised by.
 - **Insights** (editorial): articles with an author. Archive: a ruled list looped over the page's own entries, so a topic's archive lists that topic alone; each article links back to every article and to its topic.
@@ -136,24 +137,26 @@ them) is a question for the coordinator; they are built here as Tenure's.
 Four fictional firms, international formats, no regulator numbers (visible `[placeholders]`), no testimonials,
 provider logos or counts. Route plans are written at the top of each kit file.
 
-| Kit | Firm | Distinct structure | Primary action |
-| --- | --- | --- | --- |
-| `planner` (flagship, default) | Harrow & Lane Planning | Plaque, figures, why-independent rail, principals and roster, services with Advised by, process, contact ledger; adviser directory and profiles; an investment page with a level table and the cycle; fees; disclosures | Arrange a first conversation |
-| `private-office` | Calder Private Office | Its home leads with who the office is for (the families, each with the principal they start with), then the people, the year and the philosophy; fewer services, more depth: philosophy, how we are paid (fee schedule), who we are right for (minimums owner-supplied), reporting and review cadence, a client login the owner adds | Request an introduction |
-| `risk-broker` | Fairwater Cover | Needs by life stage, cover types, what happens when you claim (a timed sequence that ends on reviewing the cover), business assurance (key person, buy-and-sell), broker versus a single insurer | Review my cover |
-| `estate-practice` | Ashby Estates & Trusts | Two doors (plan ahead / someone has died), wills, trusts and administration as steps, executor services, documents to gather, a gentle after-a-death page, fixed fees, a not-a-client-relationship notice on the form | Book a consultation |
+| Kit | Firm | Look and first screen | Distinct structure | Primary action |
+| --- | --- | --- | --- | --- |
+| `planner` (flagship, default) | Harrow & Lane Planning | **Claret**: a garnet plaque standing at the start of a sunlit room with two chairs; light header; pages open on a plaque | Figures, principals and roster, a service ledger, why independent on a street photograph, the first hour; portfolios with a level table, fees with a worked bill | Arrange a first conversation |
+| `private-office` | Calder Private Office | **Graphite**, dark: a low band with a brass line along the foot of a house on an inlet at dusk; dark header and pages | Who the office is for, the people, why it stays small, the year and its figures; minimums, reporting, fees | Request an introduction |
+| `risk-broker` | Fairwater Cover | **Spruce**: a pale plaque at the end, listing situations, over a green family hallway; deep green header and page openings | Life stages, the brokers, the claim on a deep ground, kinds of cover; business protection; broker or insurer | Review my cover |
+| `estate-practice` | Ashby Estates & Trusts | **Oxford ink**: one sentence across lilac paper above a panorama of two generations, the plaque below with two ways in; pages open on a statement | The people, what to read first, wills, trusts and administration, a gentle after-a-death page, executor services, documents, fees | Book a consultation |
+
+No two kits share a look, a ground, a stance or an order of sections.
 
 ## Style variations
 
-| Variation | Brand | Grounds | Use |
-| --- | --- | --- | --- |
-| **Claret** (default) | `#5f2426` | paper / sand | the theme as designed |
-| **Spruce** | deep green-black `#1f3a32` | paper / grey-green sand | firms that want green; checked away from Bramwell's `#174E46` (darker, greyer, on warm grounds) |
-| **Graphite** | warm charcoal `#2e2b29`, brass accent for marks on the deep ground | white / stone grey | wealth managers who want neutral |
-| **Oxford ink** | deep plum-ink `#3b2a3f` | paper / lilac-stone | an alternative to claret that is still not navy |
+| Variation | Plaque | Grounds | Display face | Use |
+| --- | --- | --- | --- | --- |
+| Tenure's own values | oxblood `#511c24` | ivory / linen | EB Garamond 470 | a new site started without a kit |
+| **Claret** | garnet `#7a182e` | cream / rose linen | EB Garamond 550 | `planner` |
+| **Spruce** | `#173a31` | pale grey-green / sage | Newsreader 400, the widest inset and section air | `risk-broker` |
+| **Graphite** | `#171719`, a brass line and brass buttons `#f2d396` | dark: `#232325` / `#303034` | Source Serif 4 500 | `private-office` |
+| **Oxford ink** | aubergine `#392342` | lilac-white / lilac | EB Garamond 400, larger statements | `estate-practice` |
 
-No navy default. A dark variation is deferred: the plaque already carries the deep ground, and every component would
-need its own dark review.
+No navy.
 
 ## How Tenure differs from its three fixed references
 
@@ -161,15 +164,15 @@ Tenure owns this differentiation (one-way): Foundation, Bramwell and Cruet do no
 
 | | Foundation | Bramwell | Cruet | **Tenure** |
 | --- | --- | --- | --- | --- |
-| Headline face | Fraunces ~480 | DM Sans 600 | Fraunces 560–600 | **Newsreader 400**, card titles serif too |
+| Headline face | Fraunces ~480 | DM Sans 600 | Fraunces 560–600 | **EB Garamond 470, large**, card titles serif too |
 | First screen | editorial split, framed picture | 7:5 text split with a facts panel | masthead and visit strip | **a solid deep panel standing on a full-bleed photograph** |
-| Under the hero | content sections | situations split | menu | **serif figures strip on sand, each on a hairline** |
+| Under the hero | content sections | situations split | menu | **serif figures strip on linen, each on a hairline** |
 | People | portrait grid | small team grid | none | **principals large, roster ruled, Advised by on services, filtered directory** |
-| Ground | paper, white cards, soft/dark/brand tones | paper + white panels, navy band | cream paper, tan bands, masthead rule | **paper and sand only, no cards; deep claret plaque and footer** |
+| Ground | paper, white cards, soft/dark/brand tones | paper + white panels, navy band | cream paper, tan bands, masthead rule | **paper and linen only, no cards; deep plaque and footer** |
 | Corners | 6/12/22, pill buttons | 4/6/10 | 2–6, 3px buttons | **2px everywhere** |
-| Colour | deep green + amber | navy ink, deep green, gold | rust on cream | **claret on paper and sand** |
+| Colour | deep green + amber | navy ink, deep green, gold | rust on cream | **oxblood on ivory and linen** |
 | Italic | none in particular | none | food notes | **only when a person speaks** |
-| Footer | ruled columns, small print | navy | warm brown | **deep claret, disclosure as a serif standfirst first** |
+| Footer | ruled columns, small print | navy | warm brown | **the plaque's own colour, the disclosure first beside the practice's name** |
 
 Rejection tests: if a greyscale capture of the flagship's first three sections reads as "Bramwell in a serif"
 (text-first split with a facts panel, ruled rail as the main device), "Cruet without the menu" (cream ground, rust
@@ -185,11 +188,11 @@ presentation, disclosure typesetting.
 Adopted:
 - Four or five nav links; one next step per screen; a hero that names who the firm is for; no handshakes,
   skylines, gavels, headset operators or couples with tablets.
-- Regular-weight editorial serif headings with a sturdy sans for reading; warm off-white with a sand second ground;
+- Regular-weight editorial serif headings with a sturdy sans for reading; warm off-white with a linen second ground;
   oxblood or deep green replacing heritage blue; hairlines instead of cards and shadows; brand colour kept to actions.
-- Serif for isolated figures, sans tabular numerals for tables (so `data.table` and fee schedules are Inter tabular).
-- Regulatory information as visible structured elements (the regulatory bar, the footer standfirst, the registration
-  block), disclosures at 15px and 4.5:1 next to what they qualify.
+- Serif for isolated figures, sans tabular numerals for tables (so `data.table` and fee schedules are Source Sans tabular).
+- Regulatory information as visible structured elements (the header's information row, the footer's
+  disclosure, the registration block), disclosures at 15px and 4.5:1 next to what they qualify.
 - Fee transparency: a ruled fee schedule with what is and is not included.
 - A process map with meeting counts and review cadence, each stage with when it happens; the cycle as the same ledger
   closed by a return line (a flat arrow and words), and a sequence that ends as the steps.
@@ -213,12 +216,12 @@ callouts with a thick start-edge bar (DESIGN.md anti-pattern 11; disclosures use
 | Recommendation | Decision |
 | --- | --- |
 | Specific subject matter and authorship (3.1) | **Adopt**: people as the proposition, places not stock clichés |
-| Typographic identity with a clear reading hierarchy (3.2) | **Adopt**: Newsreader at 400 over Inter, roles not sizes |
+| Typographic identity with a clear reading hierarchy (3.2) | **Adopt**: a large display serif over a plain sans, roles not sizes |
 | An overview leading into useful depth (3.3) | **Adopt**: figures link to their pages; services to profiles |
-| Palettes chosen by meaning (3.4) | **Adopt**: one claret, variations as coherent palettes |
+| Palettes chosen by meaning (3.4) | **Adopt**: one deep colour to a look, variations as coherent palettes |
 | Motion as a chosen part (3.5) | **Experiment**: the one pausable crossfade; nothing else |
 | Rich detail where the visitor verifies (3.6) | **Adopt**: profiles, fee schedule, documents, registration |
-| Bounded expressive variation | **Defer**: no dark variation at launch |
+| Bounded expressive variation | **Adopt**: Graphite is dark; each look has its own face, inset and air |
 | Chat agents, simulated booking, 3D, scroll manipulation | **Reject for this theme** |
 | WCAG contrast, reflow, targets, pause | **Already satisfied** by the tokens and components |
 
@@ -237,7 +240,7 @@ callouts with a thick start-edge bar (DESIGN.md anti-pattern 11; disclosures use
   default, Claret), `private-office` (Calder Private Office, Graphite), `risk-broker` (Fairwater Cover, Spruce) and
   `estate-practice` (Ashby Estates & Trusts, Oxford ink). Collection layouts for people (profile and directory),
   services (entry and index) and insights (entry and index); Tenure's page layouts beside the six every theme offers;
-  patterns; assistant examples; 28 original CC0 sample pictures (12 places, 16 portraits, `media/NOTICE.md`). Every
+  patterns; assistant examples; 32 original CC0 sample pictures (16 places, 16 portraits, `media/NOTICE.md`). Every
   regulated fact, fee and registration is a bracketed placeholder for the owner.
 - **Distinctness:** passes, in greyscale and palette-swapped, against Bramwell `financial-adviser`, Cruet's restaurant
   kit and Foundation `business`: the plaque, the figures strip and the absence of boxes survive both.

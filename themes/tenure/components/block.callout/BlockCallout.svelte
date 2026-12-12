@@ -2,7 +2,7 @@
 	/**
 	 * A quiet notice: a one-pixel hairline above, a small label (the icon and the eyebrow, in the link colour), a serif
 	 * heading, a sentence or two and an optional arrow link. Never a tinted box with a thick bar down its edge: on the
-	 * page's own ground it is set apart by the rule alone; the sand and deep tones give it a ground of its own instead.
+	 * page's own ground it is set apart by the rule alone; the linen and deep tones give it a ground of its own instead.
 	 * A block: it goes inside a column, a grid cell or a component's slot.
 	 */
 	import { has } from '../runtime/util.js';
@@ -67,7 +67,7 @@
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--callout-rule);
 	}
-	/* Sand and deep give the notice a ground of its own, so it keeps its words off the ground's edges. */
+	/* Linen and deep give the notice a ground of its own, so it keeps its words off the ground's edges. */
 	/* Paper paints the page's own ground under the block, so its links keep the page's colours inside a darker section. */
 	:where(.callout--tone-default) {
 		background-color: var(--so-color-background);

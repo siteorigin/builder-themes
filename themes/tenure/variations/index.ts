@@ -84,7 +84,7 @@ const VARIATIONS: StyleVariation[] = [
       'font.display': NEWSREADER.stack!,
       ...display(400, '-0.022em', TALL, ['1.08', '1.1', '1.12']),
       'space.plaque': 'clamp(1.5rem, 0.8rem + 3.1vw, 3.25rem)',
-      'space.section': 'clamp(5.25rem, 3.7rem + 4.6vw, 8rem)'
+      'space.section': 'clamp(4rem, 2.7rem + 5.9vw, 8rem)'
     }
   }),
   styleVariation({
@@ -95,7 +95,7 @@ const VARIATIONS: StyleVariation[] = [
     tokens: {
       'color.background': '#232325',
       'color.surface': '#2d2d30',
-      'color.surface-alt': '#2b2b2e',
+      'color.surface-alt': '#303034',
       'color.text': '#f2ede2',
       'color.muted': '#b9b2a5',
       'color.brand': '#f2d396',
@@ -104,7 +104,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.accent': '#f2d396',
       'color.inverse': '#171719',
       'color.on-inverse': '#f4efe4',
-      'color.border': '#45444a',
+      'color.border': '#504f55',
       'color.focus': '#f2d396',
       'color.error': '#ffb4a6',
       'color.error-on-inverse': '#ffb4a6',
@@ -115,7 +115,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.button-inverse': '#f2d396',
       'color.on-button-inverse': '#222224',
       'color.button-inverse-hover': '#f9e4b8',
-      'border.plaque': '1px solid color-mix(in srgb, var(--so-color-accent) 46%, transparent)'
+      'border.plaque': '1px solid color-mix(in srgb, var(--so-color-accent) 60%, transparent)'
     }
   }),
   styleVariation({

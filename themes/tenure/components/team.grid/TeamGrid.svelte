@@ -8,7 +8,7 @@
 	 * and at any width when a principal has no portrait, each principal is a ruled entry: a small 4:5 plate (the
 	 * portrait, or the person's initials on a quiet mat) beside the name and role, with the rest beneath. So a phone
 	 * reads every name within a screen or two, and a firm with no photographs yet reads as finished, never as a row of
-	 * empty frames. Large, a principal's name and role stand on the foot of the portrait on a nameplate, the theme's
+	 * empty frames. A principal's name and role stand on the foot of the portrait on a nameplate, the theme's
 	 * plaque at a person's scale.
 	 *
 	 * Who is a principal is each person's own switch. With nobody marked, everyone is a principal, as a plain team.
@@ -111,7 +111,7 @@
 							{#if has(person.portrait)}
 								<SoImage
 									image={decorative(person.portrait)}
-									sizes={pictured ? '(min-width: 1024px) 400px, (min-width: 768px) 120px, 88px' : '(min-width: 768px) 120px, 88px'}
+									sizes={pictured ? (principals.length === 1 ? '(min-width: 768px) 50vw, 90vw' : '(min-width: 1280px) 400px, (min-width: 768px) 46vw, 90vw') : '(min-width: 768px) 120px, 88px'}
 									class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]}
 								/>
 							{:else}
@@ -190,7 +190,7 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as the figures strip's is. */
+	/* The paper hairline all but vanishes on linen: here it is mixed from the ink, as the figures strip's is. */
 	:where(.team--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
@@ -523,16 +523,110 @@
 		:where(.team__roster) .team__row:where(:last-child:nth-child(odd)) {
 			grid-column: 1 / -1;
 		}
-		:where(.team__roster .team__row:last-child:nth-child(odd)) .team__row-text {
+		.team__row-text:where(.team__roster:not(.team__roster--one) .team__row:last-child:nth-child(odd) .team__row-text) {
 			max-width: 28rem;
 		}
-		/* One colleague keeps a column's width, rule and all, so nothing stretches to an empty line. */
 		.team__roster:where(.team__roster--one) {
 			grid-template-columns: minmax(0, 1fr);
-			max-width: 28rem;
+		}
+		.team__row-text:where(.team__roster--one .team__row-text) {
+			max-width: none;
+		}
+	}
+	/* With a portrait for every principal, each stands large at every width with its nameplate, over the words: one under another on a phone,
+	   three across from a tablet up. */
+	.team__grid:where(.team__grid--pictured) {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-2xl);
+		border-block-start: 0;
+	}
+	/* Each person takes three rows of the list (portrait and nameplate, area, own line), shared across the row of
+	   principals, so their own lines start level however long the area above them runs. */
+	:where(.team__grid--pictured) .team__member {
+		grid-row: span 3;
+		grid-template-rows: subgrid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			'plate'
+			'bio'
+			'motto';
+		row-gap: var(--so-space-sm);
+		padding-block: 0;
+		border-block-end: 0;
+	}
+	:where(.team__grid--pictured) .team__more {
+		display: contents;
+	}
+	:where(.team__grid--pictured) .team__bio {
+		grid-area: bio;
+	}
+	:where(.team__grid--pictured) .team__motto {
+		grid-area: motto;
+	}
+	/* The nameplate: the plaque again, standing on the foot of each portrait with the person's name and role. */
+	.team__head:where(.team__grid--pictured .team__head) {
+		--team-mark: var(--so-color-accent);
+		z-index: 1;
+		grid-area: plate;
+		align-self: end;
+		justify-self: start;
+		width: calc(100% - var(--so-space-2xl));
+		margin: 0;
+		padding: var(--so-space-md) var(--so-space-lg);
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		outline: var(--so-border-plaque, 0 solid transparent);
+		outline-offset: calc(-1 * var(--so-space-2xs) - 1px);
+	}
+	:where(.team__grid--pictured) .team__bio {
+		margin-block-start: var(--so-space-2xs);
+	}
+	@media (max-width: 767.98px) {
+		:where(.team__grid--pictured .team__member) :global(.team__portrait) {
+			aspect-ratio: 1;
+		}
+	}
+	@media (min-width: 768px) {
+		.team__grid:where(.team__grid--pictured) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.team__grid:where(.team__grid--pictured.team__grid--four) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		/* One principal: the portrait a third of the width, the words beside it. */
+		.team__grid:where(.team__grid--pictured.team__grid--one) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.team__grid--pictured.team__grid--one) .team__member {
+			grid-row: auto;
+			grid-template-rows: none;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-areas:
+				'plate more';
+			column-gap: calc(2 * var(--so-grid-gutter));
+			align-items: end;
+		}
+		:where(.team__grid--pictured.team__grid--one) .team__more {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.team__grid--pictured.team__grid--one) :is(.team__bio, .team__motto) {
+			grid-area: auto;
+		}
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.team__grid:where(.team__grid--pictured) {
+			column-gap: var(--so-space-md);
+		}
+		.team__head:where(.team__grid--pictured:not(.team__grid--one) .team__head) {
+			width: calc(100% - var(--so-space-sm));
+			padding: var(--so-space-sm) var(--so-space-md);
 		}
 	}
 	@media (min-width: 1024px) {
+		.team__grid:where(.team__grid--pictured.team__grid--four) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
 		/* Without a portrait for every principal, the ruled entries stand three across, the plate beside the name. */
 		.team__grid:where(.team__grid--plates) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -557,76 +651,6 @@
 		}
 		:where(.team__grid--plates) .team__more {
 			grid-template-columns: minmax(0, 1fr);
-		}
-		/* With a portrait for every principal: the brief's signature, three across, each 4:5 portrait with its nameplate, over the words. */
-		.team__grid:where(.team__grid--pictured) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			row-gap: var(--so-space-2xl);
-			border-block-start: 0;
-		}
-		.team__grid:where(.team__grid--pictured.team__grid--four) {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-		/* Each person takes three rows of the list (portrait and nameplate, area, own line), shared across the row of
-		   principals, so their own lines start level however long the area above them runs. */
-		:where(.team__grid--pictured) .team__member {
-			grid-row: span 3;
-			grid-template-rows: subgrid;
-			grid-template-columns: minmax(0, 1fr);
-			grid-template-areas:
-				'plate'
-				'bio'
-				'motto';
-			row-gap: var(--so-space-sm);
-			padding-block: 0;
-			border-block-end: 0;
-		}
-		:where(.team__grid--pictured) .team__more {
-			display: contents;
-		}
-		:where(.team__grid--pictured) .team__bio {
-			grid-area: bio;
-		}
-		:where(.team__grid--pictured) .team__motto {
-			grid-area: motto;
-		}
-		/* The nameplate: the plaque again, standing on the foot of each portrait with the person's name and role. */
-		.team__head:where(.team__grid--pictured .team__head) {
-			--team-mark: var(--so-color-accent);
-			z-index: 1;
-			grid-area: plate;
-			align-self: end;
-			justify-self: start;
-			width: calc(100% - var(--so-space-2xl));
-			margin: 0;
-			padding: var(--so-space-md) var(--so-space-lg);
-			background-color: var(--so-color-inverse);
-			color: var(--so-color-on-inverse);
-			outline: var(--so-border-plaque, 0 solid transparent);
-			outline-offset: calc(-1 * var(--so-space-2xs) - 1px);
-		}
-		:where(.team__grid--pictured) .team__bio {
-			margin-block-start: var(--so-space-2xs);
-		}
-		/* One principal: the portrait a third of the width, the words beside it. */
-		.team__grid:where(.team__grid--pictured.team__grid--one) {
-			grid-template-columns: minmax(0, 1fr);
-		}
-		:where(.team__grid--pictured.team__grid--one) .team__member {
-			grid-row: auto;
-			grid-template-rows: none;
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-			grid-template-areas:
-				'plate more';
-			column-gap: calc(2 * var(--so-grid-gutter));
-			align-items: end;
-		}
-		:where(.team__grid--pictured.team__grid--one) .team__more {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr);
-		}
-		:where(.team__grid--pictured.team__grid--one) :is(.team__bio, .team__motto) {
-			grid-area: auto;
 		}
 		/* The roster keeps the principals' three columns, so the two lists share one grid. */
 		.team__roster {

@@ -2,7 +2,7 @@
 	/**
 	 * A ruled comparison of the levels of service: a real table, its plan headings (serif name, fee in tabular figures,
 	 * period) over an ink rule, a hairline under each feature, each cell a check, a dash or a short note. The
-	 * recommended plan's column stands on the other ground (sand on paper, paper on sand) with its label over its name,
+	 * recommended plan's column stands on the other ground (linen on paper, paper on linen) with its label over its name,
 	 * and its action is the primary button. On a phone the levels are ruled entries instead, one after another: each
 	 * one's name and fee, what it includes (a check and the feature, with its note) and, in a line, what it does not, so
 	 * no level is hidden past the edge of the screen. Only one of the two is shown at a time, so a screen reader meets the

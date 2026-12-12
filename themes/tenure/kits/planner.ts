@@ -56,6 +56,9 @@ const PHONE = '+44 20 7946 0321';
 const EMAIL = 'hello@harrowlane.example';
 const OFFICE = '14 Kestrel Row, Ambridge';
 const muted = { variant: { tone: 'muted' } };
+/** How this practice opens its inner pages, and the plaque every page closes on, standing on the footer. */
+const opening = { variant: { layout: 'plaque' } };
+const closing = { variant: { tone: 'inverse' } };
 
 /** Where each person's own work is explained, beside the button on their profile. */
 const WORK: Record<string, [string, LinkValue]> = {
@@ -98,7 +101,7 @@ function person(o: { name: string; slug: string; date: string; role: string; foc
 }
 
 /** The risk warning under the portfolios, for the owner to replace with their regulator's wording. */
-const RISK = 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns. [Replace with the wording your regulator requires.]';
+const RISK = 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns.';
 
 export const PLANNER_KIT: SiteKit = siteKit(
   {
@@ -208,7 +211,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'approach', title: 'How we work', route: '/approach/', description: 'How {siteName} works: a first conversation with no charge, a written plan at the second meeting, and a review at least once a year.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'How we work', heading: 'Slowly at first, then for as long as you need us', lead: 'Good advice starts with listening. We write down what we heard so you can correct it, and we present our recommendation at the second meeting.' }),
+        b.place('intro.page', { eyebrow: 'How we work', heading: 'Slowly at first, then for as long as you need us', lead: 'Good advice starts with listening. We write down what we heard so you can correct it, and we present our recommendation at the second meeting.' }, opening),
         b.place('content.steps', {
           eyebrow: 'Getting started',
           heading: 'From the first conversation to putting your plan in place',
@@ -243,12 +246,12 @@ export const PLANNER_KIT: SiteKit = siteKit(
             { question: 'Can you advise on my business as well?', answer: 'Yes, where your business and your own finances meet: extracting profits, pensions for directors, and planning for the day you step back.' }
           ]
         }),
-        b.place('cta.banner', { heading: 'Ready for a first conversation?', lead: 'It carries no charge, and nothing is decided in it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, muted)
+        b.place('cta.banner', { heading: 'Ready for a first conversation?', lead: 'It carries no charge, and nothing is decided in it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, closing)
       ]),
 
       kitPage({ key: 'investments', title: 'Investment management', route: '/investments/', description: 'How {siteName} invests for clients: five portfolios, chosen by the risk you can live with, reviewed every year.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'Service', heading: 'Investment management', lead: 'Money invested for a purpose, in a portfolio you understand, at a level of risk you have chosen with your planner.' }),
+          b.place('intro.page', { eyebrow: 'Service', heading: 'Investment management', lead: 'Money invested for a purpose, in a portfolio you understand, at a level of risk you have chosen with your planner.' }, opening),
           b.place(
             'content.media',
             {
@@ -283,12 +286,12 @@ export const PLANNER_KIT: SiteKit = siteKit(
               { question: 'Can I see how my portfolio is doing?', answer: 'Yes. You receive a report every six months, and [you can see your holdings at any time through the client login, if you offer one].' }
             ]
           }, muted),
-          b.place('cta.banner', { heading: 'Talk it through with a planner', lead: 'We will explain the portfolios, the charges and the risks in plain language before anything is agreed.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, muted)
+          b.place('cta.banner', { heading: 'Talk it through with a planner', lead: 'We will explain the portfolios, the charges and the risks in plain language before anything is agreed.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, closing)
         ];
       }),
 
       kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'How {siteName} is paid: by you alone, at fixed fees agreed in writing before any work begins.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Fees', heading: 'How we are paid', lead: 'By you, and by no one else. Every fee is fixed and agreed in writing before we begin, and no product provider pays us anything, so nothing we recommend changes what we earn.' }),
+        b.place('intro.page', { eyebrow: 'Fees', heading: 'How we are paid', lead: 'By you, and by no one else. Every fee is fixed and agreed in writing before we begin, and no product provider pays us anything, so nothing we recommend changes what we earn.' }, opening),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'What each stage costs',
@@ -300,14 +303,14 @@ export const PLANNER_KIT: SiteKit = siteKit(
             { name: 'Ongoing advice', pricePrefix: '', price: '[amount]', period: 'a year', priceNote: 'Shown in every review; stop at any time', description: 'A full review at least once a year, and your planner when you need them.', badge: '', features: ['Yearly review meeting', 'Six-monthly reports', '[Client login, if you offer one]'], actionLabel: '', actionLink: null }
           ],
           noteLabel: 'Not included in our fees',
-          note: 'Platform and fund charges are paid to those providers, not to us. We show them as amounts, not only percentages, in your plan and in every review. [Say whether VAT is added to your fees.]'
+          note: 'Platform and fund charges are paid to those providers, not to us. We show them as amounts, not only percentages, in your plan and in every review. [Tax treatment of your fees.]'
         }),
         b.place(
           'data.table',
           {
             eyebrow: 'A worked example',
             heading: 'What a couple might pay',
-            lead: 'A couple asks for a plan, takes up two of its recommendations, and stays with us for ongoing advice. [Replace the amounts with your own.]',
+            lead: 'A couple asks for a plan, takes up two of its recommendations, and stays with us for ongoing advice.',
             caption: 'One couple’s fees, stage by stage',
             table: table(
               [{ label: 'Stage' }, { label: 'When it is paid' }, { label: 'Fee', align: 'end' }],
@@ -334,15 +337,15 @@ export const PLANNER_KIT: SiteKit = siteKit(
           items: [
             { question: 'What if I stop ongoing advice?', answer: 'You can stop at any time with [notice period]. You pay for advice up to that date and nothing after it. Your investments stay in your name, and we will help you move them if you wish.' },
             { question: 'Can I pay from my investments?', answer: 'You can, if you prefer, but it is your choice, and we will show you what it would cost either way.' },
-            { question: 'Is [VAT] added?', answer: '[Say whether VAT or another tax is added to your fees, and when.]' }
+            { question: 'Is [VAT] added?', answer: 'Example: the amounts on this page are before [VAT], which is added at [rate] when we invoice you.' }
           ]
         }),
-        b.place('cta.banner', { eyebrow: 'Start with a conversation', heading: 'Ask us for a quote', lead: 'After a first conversation we send you the fee for your plan in writing within [number] working days. Nothing is charged until you agree it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, muted)
+        b.place('cta.banner', { eyebrow: 'Start with a conversation', heading: 'Ask us for a quote', lead: 'After a first conversation we send you the fee for your plan in writing within [number] working days. Nothing is charged until you agree it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, closing)
       ]),
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) =>
       disclosures(b, {
-        notice: { label: 'Investment risk', text: 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns. [Replace with the wording your regulator requires.]' },
+        notice: { label: 'Investment risk', text: 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns.' },
         documents: [
           clientDocument('Client agreement', 'How we work together, what we charge and how either of us can end the arrangement.'),
           clientDocument('Guide to our fees', 'Every fee we charge, with a worked example from first meeting to second year.'),
@@ -353,7 +356,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange a first conversation with {siteName}.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'Contact', heading: 'Arrange a first conversation', lead: 'Call, write or use the form. We reply within one working day, and the first meeting carries no charge.' }),
+          b.place('intro.page', { eyebrow: 'Contact', heading: 'Arrange a first conversation', lead: 'Call, write or use the form. We reply within one working day, and the first meeting carries no charge.' }, opening),
           b.place('contact.details', { eyebrow: '', heading: 'Ways to reach us', lead: '', items: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 9am to 5.30pm' }), actionLabel: '', actionLink: null }),
           b.place('contact.form', {
             eyebrow: '',

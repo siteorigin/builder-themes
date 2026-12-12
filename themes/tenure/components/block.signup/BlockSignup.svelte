@@ -3,7 +3,7 @@
 	 * Signup form: a block for a column, a grid cell or a slot, under a hairline: an eyebrow, a serif heading and a
 	 * sentence, then labels above square fields (an email address to start with), the send button and, under it, the
 	 * privacy notice, small and quiet, with the form's own messages below. On paper it is set apart by the rule alone;
-	 * sand and deep give it a ground of its own. It is the contact form's code in a block.
+	 * linen and deep give it a ground of its own. It is the contact form's code in a block.
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form

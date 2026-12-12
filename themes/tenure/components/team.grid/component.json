@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "The people a client would sit with: principals first, each with a 4:5 portrait, a role, what they work on and a line in their own words, and colleagues as a ruled roster with small round faces under a label. Principals stand large from 1024px when every one has a portrait; otherwise, and on phones and tablets, each is a ruled entry with a small portrait or initials plate beside the name.",
+	"description": "The people a client would sit with: principals first, each with a portrait, a role, what they work on and a line in their own words, and colleagues as a ruled roster with small square portraits under a label. Principals are large portraits with a nameplate at the foot, at every width, when every one has a picture; otherwise each is a ruled entry with a small portrait or initials plate beside the name.",
 	"category": "social-proof",
 	"tags": [
 		"team",

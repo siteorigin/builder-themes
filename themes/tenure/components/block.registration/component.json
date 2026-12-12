@@ -23,7 +23,7 @@
 		"statement": {
 			"type": "string",
 			"label": "Statement",
-			"default": "[Firm legal name] is authorised and regulated by [regulator].",
+			"default": "Example: your firm’s legal name, who authorises and regulates it, and for what.",
 			"multiline": true,
 			"sampleDefault": true,
 			"description": "Who regulates the firm or adviser, as the regulator requires it to be described."
@@ -153,7 +153,7 @@
 					"label": "Under a rule"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"

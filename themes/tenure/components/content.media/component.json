@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Content with image",
-	"description": "A standfirst beside its evidence: a picture mounted in a sand mat, and beside it a heading, text and a short ruled ledger of points, then the actions.",
+	"description": "A standfirst beside its evidence: a picture mounted in a linen mat, and beside it a heading, text and a short ruled ledger of points, then the actions.",
 	"category": "content",
 	"tags": [
 		"image",
@@ -441,7 +441,7 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"

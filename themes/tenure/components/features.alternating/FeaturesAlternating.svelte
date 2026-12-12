@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Numbered rows, each hung from an ink rule: a serif numeral and the row's eyebrow on the rule, the title, a few
-	 * sentences and a link on one side, and the picture on the other, mounted in a sand mat inside a hairline with its
+	 * sentences and a link on one side, and the picture on the other, mounted in a linen mat inside a hairline with its
 	 * corners square, the way a print is framed. Rows alternate their picture's side as each one asks; on phones the
 	 * picture follows the words. The shape option sets every picture's proportions.
 	 */
@@ -211,7 +211,7 @@
 		margin-block-start: var(--so-space-lg);
 	}
 
-	/* The mount: a sand mat inside a hairline, the picture square-cornered within it. */
+	/* The mount: a linen mat inside a hairline, the picture square-cornered within it. */
 	.alternating__mount {
 		min-width: 0;
 		padding: var(--so-space-md);

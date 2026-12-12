@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Tabbed showcase",
-	"description": "A ruled index of tabs over the open panel: a serif heading, text and a link beside a picture mounted in a sand mat. Use for audiences, stages or services a visitor chooses between.",
+	"description": "A ruled index of tabs over the open panel: a serif heading, text and a link beside a picture mounted in a linen mat. Use for audiences, stages or services a visitor chooses between.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -470,7 +470,7 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"

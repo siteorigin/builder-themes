@@ -199,7 +199,7 @@
 	.dir:where([hidden]) {
 		display: none;
 	}
-	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as across the theme. */
+	/* The paper hairline all but vanishes on linen: here it is mixed from the ink, as across the theme. */
 	.dir--tone-muted {
 		--dir-rule: color-mix(in srgb, currentColor 22%, transparent);
 		--dir-ground: var(--so-color-surface-alt);
@@ -351,7 +351,7 @@
 		}
 	}
 
-	/* The people: portraits on a sand mat, names in the serif under each. */
+	/* The people: portraits on a linen mat, names in the serif under each. */
 	.dir__people {
 		display: grid;
 		/* Two across from the phone up (a filtered list stays on screen), three from desktop, like the principals. */

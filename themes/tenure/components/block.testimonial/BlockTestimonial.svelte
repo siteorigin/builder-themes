@@ -3,7 +3,7 @@
 	 * Quotation: a person speaking, so the quote is in serif italic, under a hairline; then who said it (a small round
 	 * portrait, or their initials when there is none, their name in serif and what we did together), an optional link
 	 * to where the quote first appeared and the disclosure, small and quiet. Featured, the quote is set large. On paper
-	 * it is set apart by the rule alone; sand and deep give it a ground of its own. A block: it goes inside a column, a
+	 * it is set apart by the rule alone; linen and deep give it a ground of its own. A block: it goes inside a column, a
 	 * grid cell or a component's slot.
 	 */
 	import { has } from '../runtime/util.js';

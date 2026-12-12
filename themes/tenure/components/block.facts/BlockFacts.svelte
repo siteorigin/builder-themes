@@ -3,7 +3,7 @@
 	 * Key facts as a ledger: a serif heading, then a definition list hung from a one-pixel ink rule, a hairline between
 	 * rows, each label small and quiet with its value beside it (above it in a narrow column, or in the stacked layout),
 	 * or as a grid of pairs. A telephone number or an email address is set larger in the serif; an empty value shows a
-	 * dash. A block: it takes the ground it is placed on, and paints one of its own only in the sand or deep tone.
+	 * dash. A block: it takes the ground it is placed on, and paints one of its own only in the linen or deep tone.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -66,7 +66,7 @@
 		gap: var(--so-space-md);
 		min-width: 0;
 	}
-	/* Sand and deep are grounds of their own, so they keep their contents off their edges. */
+	/* Linen and deep are grounds of their own, so they keep their contents off their edges. */
 	/* Paper paints the page's own ground under the block, so its links keep the page's colours inside a darker section. */
 	:where(.facts--tone-default) {
 		background-color: var(--so-color-background);

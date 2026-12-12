@@ -223,7 +223,7 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as across the theme. */
+	/* The paper hairline all but vanishes on linen: here it is mixed from the ink, as across the theme. */
 	:where(.data-table--tone-muted) {
 		--data-table-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
@@ -439,6 +439,24 @@
 	/* The reading width: a short table keeps each amount a glance from its row's name. */
 	:where(.data-table--measure-reading) .data-table__body {
 		max-width: var(--so-container-reading);
+	}
+	/* Wide screens: what the example shows at the start, the bill itself beside it, so the pair fills the page. */
+	@media (min-width: 1024px) {
+		.data-table__inner:where(.data-table--measure-reading .data-table__inner:has(.data-table__intro)) {
+			display: grid;
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			column-gap: calc(2 * var(--so-grid-gutter));
+			align-items: start;
+		}
+		:where(.data-table--measure-reading .data-table__intro) + .data-table__body {
+			max-width: none;
+		}
+		/* The bill's lines have room to keep their names to a line or two. */
+		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
+		:where(.data-table--measure-reading .data-table__intro + .data-table__body) :global(.so-table__scroll th.so-table__row-head) {
+			min-width: 15rem;
+			font-size: calc(var(--so-text-h3-size) * 0.8);
+		}
 	}
 
 	/* The table's own box, so the whole of it (the runtime's scrolling region included) can step aside on phones. */

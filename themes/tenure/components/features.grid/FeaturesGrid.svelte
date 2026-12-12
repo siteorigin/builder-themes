@@ -125,7 +125,7 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as the figures strip's is. */
+	/* The paper hairline all but vanishes on linen: here it is mixed from the ink, as the figures strip's is. */
 	:where(.features--tone-muted) {
 		--features-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
@@ -475,12 +475,19 @@
 	}
 	@media (min-width: 1024px) {
 		.features__card:where(.features--layout-ledger .features__card:has(.features__advisers)) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+			grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
 		}
 		.features__advisers:where(.features--layout-ledger .features__advisers) {
 			grid-column: 3;
 			flex-direction: column;
 			margin-block-start: 0;
 		}
+	}
+	/* The person is a reason to choose the service, so a ledger sets the name in the display face. */
+	:where(.features--layout-ledger .features__advisers) :global(.features__advisers-names) {
+		font-family: var(--so-font-display);
+		font-size: calc(var(--so-text-h3-size) * 0.8);
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1.25;
 	}
 </style>

@@ -129,7 +129,7 @@
 		--cta-mark: var(--so-color-brand);
 		--cta-rule: var(--so-color-border);
 	}
-	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as the figures strip's is. */
+	/* The paper hairline all but vanishes on linen: here it is mixed from the ink, as the figures strip's is. */
 	:where(.cta__panel--tone-muted) {
 		--cta-rule: color-mix(in srgb, currentColor 22%, transparent);
 	}
@@ -246,6 +246,14 @@
 		}
 		:where(.cta__actions) :global(.cta__action) {
 			width: 100%;
+		}
+	}
+	/* An email address is one long word: on a phone it is set in the reading face, where it fits its line whole. */
+	@media (max-width: 479.98px) {
+		:where(.cta__value) :global(.cta__value-link:where([href^='mailto:'])) {
+			font-family: var(--so-font-body);
+			font-size: var(--so-text-body-size);
+			letter-spacing: 0;
 		}
 	}
 	/* A fingertip-tall row for each number or address that can be tapped, on a phone or on any touch screen. */

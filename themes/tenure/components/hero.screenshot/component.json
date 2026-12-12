@@ -2,7 +2,7 @@
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
 	"name": "Framed picture hero",
-	"description": "A heading on paper over a picture of a document or a place mounted in a sand mat inside a hairline, with a caption under it. For a sample plan, a report page, an office or a view.",
+	"description": "A heading on paper over a picture of a document or a place mounted in a linen mat inside a hairline, with a caption under it. For a sample plan, a report page, an office or a view.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -22,14 +22,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Your plan, on paper",
+			"default": "Your home",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A written plan you can read in an evening, and keep",
+			"default": "Planning for the home you want to keep",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -86,7 +86,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Every client receives the plan in plain English: where you are, what we recommend and why, what it costs, and what we would leave alone.",
+			"default": "Where you live is the first thing most plans protect. We look at what it costs to stay, what might change, and what to do if it does.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -134,7 +134,7 @@
 		"frameTitle": {
 			"type": "string",
 			"label": "Picture label",
-			"default": "Sample plan, section 2: Retirement income",
+			"default": "Retirement planning",
 			"description": "A short label on the mat above the picture when the frame is labelled, such as what the document is. Leave it empty for none.",
 			"group": "Picture",
 			"sampleDefault": true
@@ -142,10 +142,9 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "A sample page. The names and figures in it are illustrations, not a client’s.",
+			"default": "",
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
-			"group": "Picture",
-			"sampleDefault": true
+			"group": "Picture"
 		}
 	},
 	"copyFields": [
@@ -462,7 +461,7 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"

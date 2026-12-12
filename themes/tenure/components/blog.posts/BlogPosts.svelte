@@ -6,7 +6,7 @@
 	 * right and Alternating put a small picture in each row; Standard is a single reading column with a picture above
 	 * each entry; Grid and Masonry set the entries in columns with no boxes, the picture carrying each one.
 	 *
-	 * Every row is one link (the title's, stretched over it), so hover lands anywhere on it and turns the title claret.
+	 * Every row is one link (the title's, stretched over it), so hover lands anywhere on it and turns the title the brand colour.
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
 	 * nothing when there are none. The Read more cue follows the title's link too, but is left out of the Tab order and
 	 * hidden from screen readers, which hear the title's link once.

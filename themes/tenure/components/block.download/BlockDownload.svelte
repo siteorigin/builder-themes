@@ -6,7 +6,7 @@
 	 * hover; a row with none is a plain ruled row of words, its format and size under its title rather than in the
 	 * download column at the end edge, so nothing in it asks to be clicked. A narrow column puts the format and size
 	 * under the title too. A block:
-	 * it takes the ground it is placed on, and paints one of its own only in the sand or deep tone.
+	 * it takes the ground it is placed on, and paints one of its own only in the linen or deep tone.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -64,13 +64,13 @@
 		gap: var(--so-space-md);
 		min-width: 0;
 	}
-	/* Sand and deep are grounds of their own, so they keep their contents off their edges. */
+	/* Linen and deep are grounds of their own, so they keep their contents off their edges. */
 	/* Paper paints the page's own ground under the block, so its links keep the page's colours inside a darker section. */
 	:where(.download--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	/* In a sand section the list lies on the sand itself, flush with the section's edges: no paper panel on it. */
+	/* In a linen section the list lies on the linen itself, flush with the section's edges: no paper panel on it. */
 	:global(:where(.so-section[class*='--tone-muted'])) :where(.download--tone-default) {
 		background-color: transparent;
 	}

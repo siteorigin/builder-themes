@@ -49,9 +49,10 @@ const SURFACES = `:where(
  * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
  * own styles (which could give it another ground). A Call to action's brand or dark tone colours an inset panel, not
  * its band, so it is never taken for a neighbour on the same ground; on the soft tone it has no panel, and joins a soft
- * neighbour like any section.
+ * neighbour like any section. A plaque on a photograph shows the picture, not its tone's ground, so it is nobody's
+ * neighbour either.
  */
-const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta:not(.cta--tone-muted))`;
+const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta:not(.cta--tone-muted), .hero--photo, [class*='--layout-plaque'])`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
@@ -167,7 +168,7 @@ ${SURFACES}
 
 .so-rich > * + * { margin-top: 1em; }
 /* Inline links take the surrounding text colour, so they stay readable on every section tone; the underline is mixed at
-   80% of it, so the cue alone keeps 3:1 against paper and sand in every variation, muted text included. */
+   80% of it, so the cue alone keeps 3:1 against paper and linen in every variation, muted text included. */
 .so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 80%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
@@ -478,7 +479,7 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
 
 /**
  * Tenure's own primitives, after the shared ones: flat buttons (no resting shadow, 2px corners, a little taller for an
- * older audience), square filter chips, proportional figures in the serif (Newsreader's default figures are tabular,
+ * older audience), square filter chips, proportional figures in the serif (some display faces' default figures are tabular,
  * which leaves a hole beside each "1" in a date or a phone number; components that stack numbers ask for tabular ones
  * back), quotations in rich text set in the serif's italic (italic is a person speaking), and a warm selection tint.
  */

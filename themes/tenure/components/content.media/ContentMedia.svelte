@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * A standfirst beside its evidence: the picture mounted in a sand mat inside a hairline, square-cornered, and beside
+	 * A standfirst beside its evidence: the picture mounted in a linen mat inside a hairline, square-cornered, and beside
 	 * it the eyebrow, the heading, the text and a short ledger of points (an ink rule at its head, hairlines between,
 	 * each point marked with a small check in the brand colour), then the actions. The picture comes first or last, or runs
 	 * the width of the page with the words standing on its foot on a plaque of the section's ground.
@@ -41,7 +41,7 @@
 
 {#snippet picture()}
 	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 60vw, 100vw" class={['media__image', so_o?.media]} />
+		<SoImage {image} eager={so_eager} sizes={variant_layout.startsWith('plaque') ? '100vw' : '(min-width: 768px) 60vw, 100vw'} class={['media__image', so_o?.media]} />
 	</figure>
 {/snippet}
 
@@ -128,8 +128,8 @@
 		padding-inline: var(--so-container-gutter);
 	}
 
-	/* The mount: a sand mat inside a hairline, the picture square-cornered within it. */
-	/* The picture on a sand mat, like a print in a mount: a ground, never a ruled box. */
+	/* The mount: a linen mat inside a hairline, the picture square-cornered within it. */
+	/* The picture on a linen mat, like a print in a mount: a ground, never a ruled box. */
 	.media__frame {
 		min-width: 0;
 		margin: 0;
@@ -281,7 +281,7 @@
 		}
 	}
 	/* The plaque: the picture runs the width of the page and the words stand on its foot, on a panel of the section's
-	   own ground. On phones the panel stands forward of the picture. */
+	   own ground. */
 	.media:where(.media--layout-plaque, .media--layout-plaque-end) {
 		padding-block: 0;
 	}
@@ -299,9 +299,28 @@
 	}
 	.media__content:where(:is(.media--layout-plaque, .media--layout-plaque-end) .media__content) {
 		position: relative;
-		padding: var(--so-space-plaque, var(--so-space-2xl)) 0 var(--so-space-section);
+		padding-block: var(--so-space-section);
 	}
-	@media (min-width: 768px) {
+	/* Until a laptop's width the picture keeps a field of its own and the panel stands across its foot. */
+	@media (max-width: 1023.98px) {
+		.media__content:where(:is(.media--layout-plaque, .media--layout-plaque-end):not(.media--bare) .media__content) {
+			margin-block-start: calc(-1 * var(--so-space-lg));
+			margin-inline: calc(var(--so-space-sm) - var(--so-container-gutter));
+			padding: var(--so-space-xl) calc(var(--so-container-gutter) - var(--so-space-sm)) var(--so-space-section);
+			background-color: var(--media-plaque);
+		}
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(:is(.media--layout-plaque, .media--layout-plaque-end) .media__frame) :global(.media__image) {
+			aspect-ratio: 2 / 1;
+		}
+		.media__content:where(:is(.media--layout-plaque, .media--layout-plaque-end):not(.media--bare) .media__content) {
+			margin-block-start: calc(-1 * var(--so-space-2xl));
+			margin-inline: 0;
+			padding: var(--so-space-2xl) var(--so-space-2xl) var(--so-space-section);
+		}
+	}
+	@media (min-width: 1024px) {
 		.media:where(:is(.media--layout-plaque, .media--layout-plaque-end):not(.media--bare)) {
 			position: relative;
 			isolation: isolate;
@@ -322,7 +341,6 @@
 			aspect-ratio: auto;
 		}
 		.media__content:where(:is(.media--layout-plaque, .media--layout-plaque-end):not(.media--bare) .media__content) {
-			width: min(100%, 38rem);
 			padding: var(--so-space-plaque, var(--so-space-2xl));
 			background-color: var(--media-plaque);
 			outline: var(--so-border-plaque, 0 solid transparent);

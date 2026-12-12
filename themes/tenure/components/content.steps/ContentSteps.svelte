@@ -109,7 +109,7 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as across the theme. */
+	/* The paper hairline all but vanishes on linen: here it is mixed from the ink, as across the theme. */
 	:where(.steps--tone-muted) {
 		--steps-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
@@ -367,17 +367,17 @@
 
 	/* Wide screens: the heading leads from the start edge and the paragraph answers it from the end, level with its first line. */
 	@media (min-width: 1024px) {
-		.steps__intro:where(:has(.steps__heading):has(.steps__lead)) {
+		.steps__intro:where(:has(.steps__heading):has(.steps__lead):not(.steps--layout-split .steps__intro)) {
 			display: grid;
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 			max-width: none;
 		}
-		.steps__eyebrow:where(.steps__intro:has(.steps__heading):has(.steps__lead) .steps__eyebrow) {
+		.steps__eyebrow:where(.steps__intro:has(.steps__heading):has(.steps__lead):not(.steps--layout-split .steps__intro) .steps__eyebrow) {
 			grid-column: 1 / -1;
 		}
-		.steps__lead:where(.steps__intro:has(.steps__heading) .steps__lead) {
+		.steps__lead:where(.steps__intro:has(.steps__heading):not(.steps--layout-split .steps__intro) .steps__lead) {
 			margin-block-start: 0.5em;
 		}
 	}

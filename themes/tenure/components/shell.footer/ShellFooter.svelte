@@ -12,7 +12,7 @@
 	 * the name, decorative beside it; with Show site name off the name is still there for screen readers.
 	 *
 	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore). Its Dark
-	 * tone (the default) is the theme's deep ground and sets the colours links and buttons take on it; Light is sand.
+	 * tone (the default) is the theme's deep ground and sets the colours links and buttons take on it; Light is linen.
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
@@ -146,7 +146,7 @@
 </footer>
 
 <style>
-	/* Dark is the theme's deep ground; Light is sand. Each sets the colours its links and rules take. */
+	/* Dark is the theme's deep ground; Light is linen. Each sets the colours its links and rules take. */
 	.footer {
 		--footer-quiet: color-mix(in srgb, currentColor 76%, transparent);
 		--footer-rule: color-mix(in srgb, currentColor 20%, transparent);
@@ -235,6 +235,24 @@
 	}
 	.footer__column:where(.footer__column--contact) {
 		flex-basis: auto;
+	}
+	/* Phones: two groups of links side by side, and the contact details across both. */
+	@media (max-width: 599.98px) {
+		.footer {
+			padding-block-start: var(--so-space-2xl);
+		}
+		.footer__lead {
+			padding-block-end: var(--so-space-xl);
+		}
+		.footer__columns {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--so-space-lg) var(--so-space-md);
+			padding-block: var(--so-space-lg) var(--so-space-xl);
+		}
+		.footer__column:where(.footer__column--contact) {
+			grid-column: 1 / -1;
+		}
 	}
 	.footer__heading {
 		margin-block-end: var(--so-space-sm);

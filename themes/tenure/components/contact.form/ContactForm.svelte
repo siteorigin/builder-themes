@@ -583,7 +583,7 @@
 <style>
 	:where(.so-form) {
 		--form-quiet: var(--so-color-muted);
-		/* 62% of the ink keeps a field's edge at 3:1 or more on paper and on sand, in every palette (WCAG 1.4.11). */
+		/* 62% of the ink keeps a field's edge at 3:1 or more on paper and on linen, in every palette (WCAG 1.4.11). */
 		--form-edge: color-mix(in srgb, var(--so-color-text) 62%, transparent);
 		--form-field: var(--so-color-surface);
 		--form-ink: var(--so-color-text);
@@ -823,7 +823,7 @@
 		color: var(--form-error);
 	}
 	/* A form that cannot send yet says so before its fields, as a notice set apart from them: a faint panel of the
-	   text colour behind it (so it reads on paper, sand and the dark ground alike), the brand's bar at its start. */
+	   text colour behind it (so it reads on paper, linen and the dark ground alike), the brand's bar at its start. */
 	.so-form__messages:where(.so-form__messages--setup) {
 		margin-block-end: var(--so-space-lg);
 	}

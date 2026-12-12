@@ -31,8 +31,8 @@ export const TENURE_EXAMPLES: AiExample[] = [
   {
     id: 'hero-split-architect',
     componentId: 'hero.split',
-    keywords: ['hero', 'architect', 'architecture', 'studio', 'practice', 'photograph', 'sand'],
-    description: 'Opening for a small architecture practice: a photograph of a finished room with a sand plaque at the end',
+    keywords: ['hero', 'architect', 'architecture', 'studio', 'practice', 'photograph', 'linen'],
+    description: 'Opening for a small architecture practice: a photograph of a finished room with a linen plaque at the end',
     variants: { tone: 'muted', layout: 'plaque-end' },
     props: {
       eyebrow: 'Architects',

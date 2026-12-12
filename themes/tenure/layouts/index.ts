@@ -5,7 +5,7 @@
  * or no link when there is none.
  *
  * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name.
- * The rest are Tenure's own recipes. Every page alternates paper and sand, ends on sand before the deep footer, and
+ * The rest are Tenure's own recipes. Every page alternates paper and linen, ends on the deep plaque that stands on the footer, and
  * works without pictures; nothing here states a figure, a client, a credential or a regulator's number, and every
  * regulated fact is a bracketed placeholder for the owner.
  */
@@ -19,9 +19,9 @@ const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.plac
 
 const muted = { variant: { tone: 'muted' } };
 
-/** The quiet ending every page has: a conversation on sand, never a sale. */
+/** The quiet ending every page has: a conversation on the deep plaque, never a sale. */
 const conversation = (b: ContentBuilder, props: Record<string, unknown> = {}) =>
-  b.place('cta.banner', { primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null, contacts: [], ...props }, muted);
+  b.place('cta.banner', { primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null, contacts: [], ...props }, { variant: { tone: 'inverse' } });
 
 /** A document a firm gives its clients, listed until the owner adds the file: its size a placeholder, no link. */
 export const clientDocument = (title: string, description: string) => ({ title, format: 'PDF', size: '[size]', description, file: null });
@@ -46,7 +46,7 @@ export function disclosures(
       },
       name: 'Registration, complaints and notices'
     }),
-    // The block sits flush in the sand section, which gives it its ground and its edges.
+    // The block sits flush in the linen section, which gives it its ground and its edges.
     b.place('layout.section', {}, {
       variant: { tone: 'muted' },
       slots: {

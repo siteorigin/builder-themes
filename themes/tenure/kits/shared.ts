@@ -1,6 +1,6 @@
 /**
  * What Tenure's four kits share: connecting a list to a collection, the collections' settings (people, services,
- * insights), the header with its regulatory bar and the footer with its disclosure, and the placeholders every
+ * insights), the header with its information row and the footer with its disclosure, and the placeholders every
  * regulated fact starts as. Each kit gives its own firm's words.
  *
  * Every firm is fictional, every phone number and address is a reserved example, and every regulated fact (licence

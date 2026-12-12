@@ -42,12 +42,12 @@ const TO_PEOPLE = { advisersLink: collectionLink('people') };
 
 const PEOPLE_FIELDS = { name: 'title', role: 'field.role', focus: 'field.focus', areas: 'field.areas', portrait: 'featuredImage', link: 'entryLink' };
 
-/** The way every page of these ends: a conversation, never a sale, on sand before the footer. */
+/** The way every page of these ends: a conversation, never a sale, on the plaque that stands on the footer. */
 const conversation = (b: ContentBuilder, heading: string, lead: string) =>
   b.place(
     'cta.banner',
     { eyebrow: '', heading, lead, primaryLabel: 'Arrange a conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null, contacts: [] },
-    { variant: { tone: 'muted' }, name: 'Next step' }
+    { variant: { tone: 'inverse' }, name: 'Next step' }
   );
 
 /** Text whose words link somewhere: a heading to its entry, names to the people they belong to. */
@@ -94,7 +94,7 @@ export const TENURE_PERSON_ENTRY = collectionLayout(
       },
       { name: 'Profile' }
     ),
-    // The colleagues close the page on sand, before the footer: who else the visitor would meet.
+    // The colleagues close the page on linen, before the footer: who else the visitor would meet.
     put(
       b,
       'team.grid',
@@ -152,7 +152,7 @@ export const TENURE_SERVICE_ENTRY = collectionLayout(
     return [
       put(b, 'intro.page', { eyebrow: { $entry: 'field.suitedTo' }, heading: { $entry: 'title' }, lead: { $entry: 'excerpt' }, showBreadcrumbs: true }, { name: 'Title' }),
       b.place('layout.split', {}, { slots: { primary: [body], secondary: [side] }, name: 'Description and facts' }),
-      // On paper, so the conversation that closes the page stands alone on sand before the footer.
+      // On paper, so the conversation that closes the page stands alone on linen before the footer.
       put(
         b,
         'features.grid',
@@ -184,7 +184,7 @@ export const TENURE_INSIGHT_ENTRY = collectionLayout(
   {
     id: 'tenure-insight-entry',
     name: 'Insight',
-    description: 'An article: a way back to every article and its topic, a serif title, the standfirst and a line of date, author and reading time under a hairline; the text in one reading column; a general-information notice that offers a conversation; the previous and next articles; then a conversation on sand.',
+    description: 'An article: a way back to every article and its topic, a serif title, the standfirst and a line of date, author and reading time under a hairline; the text in one reading column; a general-information notice that offers a conversation; the previous and next articles; then a conversation on linen.',
     tags: ['article', 'insight', 'blog', 'guide', 'news'],
     target: 'entry',
     kind: 'editorial'

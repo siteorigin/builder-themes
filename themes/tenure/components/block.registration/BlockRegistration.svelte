@@ -10,7 +10,7 @@
 
 	let {
 		label = 'Regulatory information',
-		statement = '[Firm legal name] is authorised and regulated by [regulator].',
+		statement = 'Example: your firm’s legal name, who authorises and regulates it, and for what.',
 		details = [
 			{ id: 'item-1', label: 'Register', value: '[Name of the public register]' },
 			{ id: 'item-2', label: 'Registration number', value: '[number]' }

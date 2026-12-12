@@ -4,9 +4,10 @@
 	 * over an engraved line, the heading, supporting text, an optional ledger of routes, one primary action and an arrow
 	 * link. The panel's words never depend on the picture: never text over a darkened photograph, never a split.
 	 *
-	 * Three stances. Standing: the panel stands on the photograph's foot, with the picture above and beside it. Column:
+	 * Four stances. Standing: the panel stands on the photograph's foot, with the picture above and beside it. Column:
 	 * it runs the photograph's whole height, the words in the middle of its height. Statement: the heading
-	 * crosses the page above the photograph, and the panel below it holds the rest. On phones the photograph is a band
+	 * crosses the page above the photograph, and the panel below it holds the rest. Band: a low panel the width of the page's
+	 * content lies along the photograph's foot, the heading at its start and the rest beside it, so the picture shows whole. On phones the photograph is a band
 	 * and the panel stands forward of its foot; with no photograph the panel's words stand alone on its own ground.
 	 *
 	 * Up to two more photographs can crossfade slowly behind the panel (one every ten seconds, over two). They wait
@@ -24,10 +25,10 @@
 
 	let {
 		eyebrow = 'Independent financial planning',
-		heading = 'Advice for the decades ahead, from people you will know by name',
+		heading = 'Advice for your family, now and in the years ahead',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'We help families and business owners plan for retirement, protect what they have built and pass it on, with a planner who stays with them from the first conversation onwards.',
+		lead = 'We plan for retirement, protect what you have built and help you pass it on, one step at a time.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
@@ -55,7 +56,7 @@
 	/** How long a photograph takes to fade in (the transition below). */
 	const FADE = 2000;
 	const tone = $derived(['inverse', 'muted', 'default'].includes(variant_tone) ? variant_tone : 'inverse');
-	const stance = $derived(['standing', 'column', 'statement'].includes(variant_stance) ? variant_stance : 'standing');
+	const stance = $derived(['standing', 'column', 'band', 'statement'].includes(variant_stance) ? variant_stance : 'standing');
 	const ways = $derived((Array.isArray(routes) ? routes : []).filter((route) => has(route?.label)));
 	const hasPhoto = $derived(has(image));
 	/** The photographs that take turns: the first, then the others that have a picture. */
@@ -536,6 +537,15 @@
 		.hero__figure:where(.hero:not(.hero--stance-statement) .hero__figure) {
 			aspect-ratio: 16 / 9;
 		}
+		.hero__statement {
+			padding-block: var(--so-space-xl) var(--so-space-lg);
+		}
+		.hero__heading:where(.hero__statement .hero__heading) {
+			font-size: calc(var(--so-text-display-size) * 1.08);
+		}
+		.hero__figure:where(.hero--stance-statement .hero__figure) {
+			aspect-ratio: 5 / 3;
+		}
 	}
 
 	/* Tablet up: the photograph fills the stage and the plaque stands on its foot, a share of twelve columns wide. */
@@ -596,6 +606,49 @@
 		.hero__top:where(.hero--stance-column .hero__top) {
 			margin-block-end: var(--so-space-2xl);
 		}
+		/* The band: a low plaque along the whole foot, the picture clear above it. */
+		.hero__panel:where(.hero--stance-band .hero__panel) {
+			display: grid;
+			grid-column: 1 / -1;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-rows: auto auto 1fr;
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		:where(.hero--stance-band) .hero__top {
+			grid-column: 1 / -1;
+		}
+		:where(.hero--stance-band) .hero__heading {
+			grid-column: 1;
+			grid-row: 2 / span 3;
+		}
+		:where(.hero--stance-band) :is(.hero__lead, .hero__routes, .hero__actions) {
+			grid-column: 2;
+		}
+		.hero__lead:where(.hero--stance-band .hero__lead),
+		.hero__routes:where(.hero--stance-band .hero__routes:first-of-type) {
+			margin-block-start: 0.35em;
+		}
+		.hero__actions:where(.hero--stance-band .hero__actions) {
+			margin-block-start: var(--so-space-lg);
+		}
+		/* Its photograph is a field of its own, seen whole above the plaque, which stands across the picture's foot with
+		   the rest of it on the page. */
+		.hero__stage:where(.hero--photo.hero--stance-band .hero__stage) {
+			min-height: 0;
+			padding-block-start: 0;
+		}
+		.hero__figure:where(.hero--stance-band .hero__figure) {
+			position: relative;
+			inset: auto;
+			height: clamp(27.5rem, 100svh - 28.75rem, 38rem);
+		}
+		.hero__panel:where(.hero--photo.hero--stance-band .hero__panel) {
+			margin-block-start: calc(-1 * var(--so-space-3xl));
+		}
+		:where(.hero--photo.hero--stance-band .hero__figure) :global(.hero__media) {
+			object-position: 50% 66%;
+		}
 		/* Under a statement the stage is a panorama, and the plaque a narrower one. */
 		.hero__statement {
 			padding-block: var(--so-space-3xl) var(--so-space-2xl);
@@ -628,6 +681,11 @@
 	/* A tablet is too narrow to stand a plaque beside a panorama's faces: the picture keeps a band of its own, and the
 	   plaque overlaps its foot. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
+		/* Half the page's width is a narrow column for display type: a little smaller, so a line holds its words. */
+		.hero__heading:where(.hero--stance-standing .hero__heading, .hero--stance-column .hero__heading) {
+			font-size: calc(var(--so-text-display-size) * 0.87);
+			line-height: 1.04;
+		}
 		.hero:where(.hero--photo.hero--stance-statement) {
 			grid-template-rows: none;
 			min-height: 0;
@@ -648,6 +706,14 @@
 	@media (min-width: 1024px) {
 		.hero__panel {
 			grid-column: 1 / calc(var(--hero-split) + 1);
+		}
+		.hero__panel:where(.hero--stance-band .hero__panel) {
+			grid-column: 1 / -1;
+			column-gap: calc(1.5 * var(--so-grid-gutter));
+		}
+		/* A low plaque has the width for larger words, and its photograph asks for them. */
+		.hero__heading:where(.hero--stance-band .hero__heading) {
+			font-size: calc(var(--so-text-display-size) * 1.14);
 		}
 		:where(.hero--layout-plaque-end) .hero__panel {
 			grid-column: calc(13 - var(--hero-split)) / -1;
