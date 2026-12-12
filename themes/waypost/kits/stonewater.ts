@@ -52,8 +52,8 @@ const HOMES = [
       facts: [['Type', 'Apartment'], ['Bedrooms', '2'], ['Floor area', '76 m²'], ['Outdoor space', 'Balcony']],
       gallery: [['sr-unit-b', `${RENDER}: the living and dining space`]],
       galleryKeepsImage: true,
-      body: ['The front door opens into a hall and the living, kitchen and dining room, which leads out to the balcony. Bedroom 1, with its en-suite and wardrobe, is off the hall; a short passage leads to bedroom 2 and the bathroom.'],
-      extra: { plan: { assetId: sampleRef('sr-plan-b'), alt: 'Plan of Quay Two, one floor' }, plans: pictures([['sr-plan-b', 'Quay Two, one floor', 'The hall opens into the living, kitchen and dining room, with the balcony off it. Bedroom 1, with its en-suite and a walk-in wardrobe, is off the hall; a passage leads to bedroom 2, the bathroom and a store.']]) }
+      body: ['The front door opens into a hall and the living, kitchen and dining room, which leads out to the balcony. A short passage leads to bedroom 1, with its en-suite and wardrobe, bedroom 2 and the bathroom.'],
+      extra: { plan: { assetId: sampleRef('sr-plan-b'), alt: 'Plan of Quay Two, one floor' }, plans: pictures([['sr-plan-b', 'Quay Two, one floor', 'The hall opens into the living, kitchen and dining room, with the balcony off it. A passage leads to bedroom 1, with its en-suite and a walk-in wardrobe, bedroom 2, the bathroom and a store.']]) }
     },
     1
   ),
@@ -72,7 +72,7 @@ const HOMES = [
       gallery: [['sr-unit-c', `${RENDER}: the kitchen and garden terrace`]],
       galleryKeepsImage: true,
       body: ['Terrace Three has its own front door, with the kitchen and living space on the ground floor and three bedrooms above.'],
-      extra: { plan: { assetId: sampleRef('sr-plan-c'), alt: 'Plan of Terrace Three, both floors' }, plans: pictures([['sr-plan-c', 'Terrace Three, both floors', 'Ground floor: the hall leads to the kitchen and dining room, the living room with the garden terrace beyond, a cloakroom and a utility room. First floor: three bedrooms, the bathroom and a store off the landing.']]) }
+      extra: { plan: { assetId: sampleRef('sr-plan-c'), alt: 'Plan of Terrace Three, both floors' }, plans: pictures([['sr-plan-c', 'Terrace Three, both floors', 'Ground floor: the hall leads to the living room, the kitchen and dining room with the garden terrace beyond, a cloakroom and a utility room. First floor: three bedrooms, the bathroom and a store off the landing.']]) }
     },
     2
   ),
@@ -83,11 +83,11 @@ const HOMES = [
       kicker: 'Three-bedroom penthouse',
       excerpt: 'A top-floor penthouse; the living room opens onto the roof terrace, and the main bedroom has an en-suite.',
       image: 'sr-unit-d',
-      card: ['3', '128 m²', 'Roof terrace'],
+      card: ['3', '117 m²', 'Roof terrace'],
       price: 'Price on request',
       priceNote: '',
       status: 'Under construction',
-      facts: [['Type', 'Penthouse'], ['Bedrooms', '3'], ['Floor area', '128 m²'], ['Outdoor space', 'Roof terrace']],
+      facts: [['Type', 'Penthouse'], ['Bedrooms', '3'], ['Floor area', '117 m²'], ['Outdoor space', 'Roof terrace']],
       gallery: [['sr-unit-d', `${RENDER}: the roof terrace`]],
       galleryKeepsImage: true,
       body: ['Roof Four takes the top floor, with a lift to its own lobby and a roof terrace that faces the water.'],
@@ -135,7 +135,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           facts: [
             { id: 'a1', label: 'Stage', value: 'Under construction' },
             { id: 'a2', label: 'Bedrooms', value: '1 to 3' },
-            { id: 'a3', label: 'Sizes', value: '54 to 128 m²' },
+            { id: 'a3', label: 'Sizes', value: '54 to 117 m²' },
             { id: 'a4', label: 'Prices', value: 'On request' }
           ]
         // A drawing sheet: the stage and sizes ruled down the start of the rendering, the title block across its foot.
@@ -155,7 +155,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           note: 'The masterplan is illustrative, not to scale, and may change.'
         }),
         b.place('area.guide', {
-          eyebrow: 'Where it is', heading: 'A street back from the harbour', headingLevel: 'h2', lead: 'On the promenade, with the station, the shops and the school on foot.',
+          eyebrow: 'Where it is', heading: 'Across from the old harbour', headingLevel: 'h2', lead: 'On the promenade, with the station, the shops and the school on foot.',
           items: [
             { id: 'n1', name: 'The railway station', kind: 'Travel', distance: '8 min walk', text: 'Trains to the city.', link: NONE },
             { id: 'n2', name: 'The high street', kind: 'Shops', distance: '5 min walk', text: 'Shops, cafés and a surgery.', link: NONE },
@@ -186,7 +186,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
             { id: 'a1', label: 'Stage', value: 'Under construction' },
             { id: 'a2', label: 'Blocks', value: 'A, B and C' },
             { id: 'a3', label: 'Garden', value: 'Shared courtyard' },
-            { id: 'a4', label: 'Access', value: 'Lift to every floor' }
+            { id: 'a4', label: 'Access', value: 'Lifts to every apartment' }
           ]
         }, { variant: { layout: 'sheet' } }),
         b.place('floorplan.sheet', {
@@ -210,7 +210,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
               { id: 'f3', icon: 'users', image: { assetId: null, alt: '' }, group: '', title: 'Residents’ room', description: 'A small room for meetings and gatherings.', linkLabel: '', link: NONE },
               { id: 'f4', icon: 'car', image: { assetId: null, alt: '' }, group: '', title: 'Parking', description: 'Spaces off the access road, some with charging points for electric cars.', linkLabel: '', link: NONE },
               { id: 'f5', icon: 'waves', image: { assetId: null, alt: '' }, group: '', title: 'Promenade', description: 'A public path along the water, open to everyone.', linkLabel: '', link: NONE },
-              { id: 'f6', icon: 'accessibility', image: { assetId: null, alt: '' }, group: '', title: 'Step-free access', description: 'Lifts serve every floor, and the entrance is level with the street.', linkLabel: '', link: NONE }
+              { id: 'f6', icon: 'accessibility', image: { assetId: null, alt: '' }, group: '', title: 'Step-free access', description: 'Lifts serve every apartment floor, and the entrance is level with the street.', linkLabel: '', link: NONE }
             ]
           },
           { variant: { tone: 'muted' } }
@@ -237,7 +237,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'sheet' } }),
         b.place('place.arrival', {
           eyebrow: 'Where it is',
-          heading: 'On the promenade, a street back from the harbour',
+          heading: 'On the waterside promenade',
           headingLevel: 'h2',
           lead: '',
           address: 'Stonewater Residences\nThe Promenade',
@@ -340,11 +340,11 @@ export const STONEWATER_KIT: SiteKit = siteKit(
         archiveLayout: 'progress-log',
         inMenu: false,
         entries: [
-          update('Groundworks have started', '2026-06-12', 'The quay has been cleared and levelled, and the foundation trenches are being dug.', 'sr-progress-1', [
+          update('Groundworks have started', '2025-11-21', 'The quay has been cleared and levelled, and the foundation trenches are being dug.', 'sr-progress-1', [
             'The quay has been cleared and levelled for Blocks A and B, the four buildings on the water, and their foundation trenches are being dug. The foundations and then the concrete frames come next.',
             'Dates in this log are illustrative.'
           ]),
-          update('The frame is rising', '2026-09-04', 'The concrete frames of Blocks A and B, the four buildings on the water, are up to their gables.', 'sr-progress-2', [
+          update('The frame is rising', '2026-03-27', 'The concrete frames of Blocks A and B, the four buildings on the water, are up to their gables.', 'sr-progress-2', [
             'Each floor was cast, left to cure and then carried the next. The crane stays until the roofs are on.', 'The stairs and lift shafts follow the frames. After them come the windows, so the rooms can dry out before the plastering starts.',
             'Dates in this log are illustrative.'
           ]),

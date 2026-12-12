@@ -84,11 +84,11 @@ const PROPERTIES = [
       slug: 'harbour-apartment',
       particulars: [
         ['', 'Open-plan living room'],
-        ['', 'Balcony over the harbour roofs'],
+        ['', 'Balcony over the harbour'],
         ['', 'Lift and secure entry']
       ],
       kicker: 'Harbour, apartment',
-      excerpt: 'A modern two-bedroom apartment with a balcony over the harbour roofs.',
+      excerpt: 'A modern two-bedroom apartment with a balcony over the harbour.',
       image: 'hh-p3-1',
       card: ['2', '1', '74 m²', 'Leasehold'],
       price: 'Guide price £340,000',
@@ -287,7 +287,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
         // What the four steps produce: one home's page, its drawing and its facts.
         b.place('content.media', {
           eyebrow: 'An example', heading: 'How we present a home', headingLevel: 'h2',
-          body: ['Hillside Villa has a page of its own: the guide price, the facts a buyer asks for, photographs of each main room and a measured floorplan of both floors.'],
+          body: ['Hillside Villa has a page of its own: the guide price, the facts a buyer asks for, photographs inside and out and a measured floorplan of both floors.'],
           points: [{ text: 'Photographed in daylight' }, { text: 'Floorplan measured by the agent' }, { text: 'Wording agreed with the owner' }],
           image: sampleImage('hh-p2-3'), caption: '', actionLabel: 'See Hillside Villa', actionLink: entryLink(ID.hillsideVilla), linkLabel: '', link: NONE
         }, { variant: { tone: 'muted', layout: 'media-end' } }),

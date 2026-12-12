@@ -525,13 +525,13 @@
 			"default": "split",
 			"options": {
 				"split": {
-					"label": "Copy beside the details"
+					"label": "Heading beside the text and button"
 				},
 				"stacked": {
-					"label": "Details under the copy"
+					"label": "Heading above the text and button"
 				},
 				"line": {
-					"label": "One line, joined to the footer"
+					"label": "Smaller, joined to the footer (best in Dark)"
 				}
 			}
 		}

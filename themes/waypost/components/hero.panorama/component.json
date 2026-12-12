@@ -128,7 +128,7 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A smaller picture beside the first, shown by the Sequence layout only."
+			"description": "A smaller picture beside the first. Shown only in Two pictures over the title."
 		},
 		"caption": {
 			"type": "string",
@@ -220,7 +220,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "Optional. Shown over the route's name, tall in the Homes layout."
+					"description": "Optional. Shown over the route's name. In One home large beside an index of the others, the first home uses the Panorama picture instead."
 				}
 			},
 			"default": [],
@@ -228,7 +228,7 @@
 			"max": 6,
 			"titleField": "label",
 			"group": "Routes",
-			"description": "A few ways in, each with a label, a line of detail and an optional link and picture: the tours on offer, or homes for sale. With none, nothing is drawn. In the homes layout the first is the home in the picture, and the rest are the index beside it."
+			"description": "A few ways in, each with a label, a line of detail and an optional link and picture: the tours on offer, or homes for sale. With none, nothing is drawn. In One home large beside an index of the others, the first is the home in the picture, and the rest are the index beside it."
 		}
 	},
 	"copyFields": [

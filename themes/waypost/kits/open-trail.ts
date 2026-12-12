@@ -53,7 +53,7 @@ const TOURS = [
           ['09:30', 'Meet at the harbour car park', 'Harbour car park', 'A short welcome and a check of boots and weather.'],
           ['10:00', 'Up onto the headland', 'South headland', 'A steady climb, then the path runs level along the cliff.'],
           ['12:30', 'Lunch in the sheltered bay', 'Pebble bay', 'A long stop out of the wind.'],
-          ['15:30', 'Back by the inland track', 'Farm track', 'The path returns through fields to the harbour.']
+          ['14:30', 'Back by the inland track', 'Farm track', 'The path returns through fields to the harbour.']
         ]),
       },
       particulars: [
@@ -122,7 +122,7 @@ const TOURS = [
           ['09:30', 'The climb', 'The ridge path', 'The steepest section is first, at a steady pace.'],
           ['12:30', 'Lunch below the summit', 'Summit shelter', 'Out of the wind, with the view.'],
           ['14:00', 'Along the ridge', 'The ridge', 'A level walk with long views.'],
-          ['16:00', 'Down to the village', 'Village', 'An easy descent by the valley track.']
+          ['15:00', 'Down to the village', 'Village', 'An easy descent by the valley track.']
         ]),
       },
       particulars: [
@@ -262,7 +262,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
             { id: 'h1', time: '09:30', title: 'Meet at the harbour car park', place: 'Harbour car park', text: 'A short welcome and a check of boots and weather.' },
             { id: 'h2', time: '10:00', title: 'Up onto the headland', place: 'South headland', text: 'A steady climb, then the path runs level along the cliff.' },
             { id: 'h3', time: '12:30', title: 'Lunch in the sheltered bay', place: 'Pebble bay', text: 'A long stop out of the wind.' },
-            { id: 'h4', time: '15:30', title: 'Back by the inland track', place: 'Farm track', text: 'The path returns through fields to the harbour.' }
+            { id: 'h4', time: '14:30', title: 'Back by the inland track', place: 'Farm track', text: 'The path returns through fields to the harbour.' }
           ],
           note: 'Times are a guide and change with the weather and the group.'
         }, { variant: { tone: 'muted' } }),

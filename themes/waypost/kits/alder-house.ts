@@ -30,8 +30,8 @@ const ROOMS = [
       facts: [['Sleeps', '2 adults'], ['Bed', 'King, 180 cm'], ['Size', '28 m²'], ['Outlook', 'River valley']],
       gallery: ['alder-valley-1', 'alder-valley-2', 'alder-valley-3'],
       body: [
-        'The Valley Room is the quietest on the first floor. The bed faces the window, and the window seat is deep enough to read in with a cup of tea.',
-        'The bathroom has a walk-in shower and a deep bath. Breakfast is served in the dining room downstairs from half past seven.'
+        'The Valley Room is the quietest on the first floor. The bed is beside the window, and the window seat is deep enough to read in with a cup of tea.',
+        'The bathroom has a walk-in shower and a deep bath. Breakfast is served downstairs from half past seven.'
       ],
       particulars: [
         [ROOM, 'King bed', 'With linen from a local mill'],
@@ -39,7 +39,7 @@ const ROOMS = [
         [ROOM, 'Bath and walk-in shower'],
         [ROOM, 'Tea tray and a small kettle'],
         [HOUSE, 'First floor, valley side', 'The quietest room on the floor'],
-        [HOUSE, 'Breakfast in the dining room', 'From half past seven'],
+        [HOUSE, 'Breakfast downstairs', 'From half past seven'],
         [HOUSE, 'Wi-Fi', 'Throughout the house']
       ]
     },
@@ -58,13 +58,13 @@ const ROOMS = [
       facts: [['Sleeps', '2 adults and 1 child'], ['Beds', 'King and a single'], ['Size', '42 m²'], ['Access', 'Steep stairs, no lift']],
       gallery: ['alder-loft-1', 'alder-loft-2', 'alder-loft-3'],
       body: [
-        'The Loft Suite is the largest room in the house. The bedroom and the sitting area sit under original timber beams, with a roof window above the bed.',
+        'The Loft Suite is the largest room in the house. The bedroom and the sitting area sit under original timber beams, with roof windows beside the bed.',
         'The stairs to the top floor are steep, so the suite is not suitable for guests who cannot manage a flight of stairs. Please ask if you need a different room.'
       ],
       particulars: [
         [ROOM, 'King bed and a single day bed'],
         [ROOM, 'Separate sitting area', 'Under the original beams'],
-        [ROOM, 'Roof window above the bed'],
+        [ROOM, 'Roof windows beside the bed'],
         [ROOM, 'Walk-in rain shower', 'And a stone basin'],
         [HOUSE, 'Top floor, stairs only', 'The stairs are steep and there is no lift'],
         [HOUSE, 'Another room if stairs are hard', 'Please ask when you request dates']
@@ -238,7 +238,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
         b.place('booking.panel', { eyebrow: '', heading: 'Ask about experiences', lead: 'Tell us which you would like and when you are staying. We will say what runs on your dates.', primaryLabel: 'Ask about experiences', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'A request is not a confirmed booking.' })
       ]),
       kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Pictures of the house, the garden and the rooms at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Gallery', heading: 'The house and its garden', headingLevel: 'h1', lead: 'The house from the valley, the walled garden, the lounge, the breakfast room and two of the rooms.', showBreadcrumbs: false }),
+        b.place('intro.page', { eyebrow: 'Gallery', heading: 'The house and its garden', headingLevel: 'h1', lead: 'The front of the house, the walled garden, the lounge, the breakfast room and two of the rooms.', showBreadcrumbs: false }),
         b.place('media.gallery', {
           eyebrow: '', heading: '', lead: '',
           images: [

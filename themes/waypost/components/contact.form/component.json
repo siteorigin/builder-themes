@@ -76,7 +76,7 @@
 			"type": "string",
 			"label": "Routes label",
 			"default": "",
-			"description": "The small label over the direct ways to reach the place. Desk layout only.",
+			"description": "The small label over the direct ways to reach the place. Shown in every layout except Heading beside the form.",
 			"group": "Reach us"
 		},
 		"routes": {
@@ -113,13 +113,13 @@
 			"max": 4,
 			"titleField": "label",
 			"group": "Reach us",
-			"description": "A call, an email or an address that works whether or not the form is connected. Desk layout only."
+			"description": "A call, an email or an address that works whether or not the form is connected. Shown in every layout except Heading beside the form."
 		},
 		"nextHeading": {
 			"type": "string",
 			"label": "Next steps label",
 			"default": "",
-			"description": "The small label over what happens after the form is sent. Desk layout only.",
+			"description": "The small label over what happens after the form is sent. Shown in every layout except Heading beside the form.",
 			"group": "Reach us"
 		},
 		"next": {
@@ -143,7 +143,7 @@
 			"max": 4,
 			"titleField": "title",
 			"group": "Reach us",
-			"description": "A few numbered lines on what follows the enquiry. Desk layout only."
+			"description": "A few numbered lines on what follows the enquiry. Shown in every layout except Heading beside the form."
 		},
 		"optionalLabel": {
 			"type": "string",
@@ -156,7 +156,7 @@
 			"type": "string",
 			"label": "Not connected note",
 			"default": "",
-			"description": "A short line added after the 'not connected' notice at the top of the form panel, such as pointing to the phone and email beside it. Desk layout only.",
+			"description": "A short line added after the 'not connected' notice at the top of the form panel, such as pointing to the phone and email beside it. Shown in every layout except Heading beside the form.",
 			"group": "Messages"
 		},
 		"formLabel": {
