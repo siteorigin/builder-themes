@@ -2,7 +2,7 @@
 	/**
 	 * Contact form: the eyebrow, a serif heading and a sentence in a start rail beside the form from desktop (above it on
 	 * smaller screens); labels above square fields with a firm edge, one field to a row; the send button, then a line on
-	 * what happens next and the privacy notice under it, and the form's own messages below.
+	 * the form's own messages straight under it, then what happens next and the privacy notice.
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -590,16 +590,19 @@
 					{status === 'sending' ? text().formSending : submitLabel || text().formSubmit}
 				</button>
 			</div>
+		</form>
+		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
+		     yet or how sending goes, and an error. Empty, they show nothing. -->
+		<!-- How sending went stands straight under the button that sent it, before what happens next. -->
+		<div class="so-form__foot">
+			{#if ready}{@render messages()}{/if}
 			{#if (ready && has(nextSteps)) || has(privacyNotice)}
 				<div class="so-form__after">
 					{#if ready && has(nextSteps)}<p data-so-text={so_text?.('nextSteps')} class={['so-form__next', so_o?.nextSteps]}>{nextSteps}</p>{/if}
 					{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
 				</div>
 			{/if}
-		</form>
-		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
-		     yet or how sending goes, and an error. Empty, they show nothing. -->
-		{#if ready}{@render messages()}{/if}
+		</div>
 	</div>
 </section>
 
@@ -720,6 +723,8 @@
 
 	/* Square fields with a firm edge (stronger than a hairline), the ink's edge on focus. */
 	.so-form__control {
+		/* Moved to from below, a field stops far enough under the site header to keep its label in view. */
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 		width: 100%;
 		min-height: 3rem;
 		padding: var(--so-space-sm) var(--so-space-md);
@@ -830,6 +835,7 @@
 	/* Under the button: what happens next, then how the answers are used, both small and quiet. */
 	.so-form__after {
 		display: grid;
+		margin-block-start: var(--so-space-md);
 		gap: var(--so-space-xs);
 		max-width: 34em;
 		color: var(--form-quiet);
@@ -855,7 +861,7 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 	.so-form__status:where(:not(:empty)) {
-		margin-block-start: var(--so-space-lg);
+		margin-block-start: var(--so-space-md);
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px solid var(--form-ink);
 	}
@@ -918,6 +924,10 @@
 			grid-row: 1 / 3;
 			margin-block-start: 0;
 		}
+		.so-form__foot {
+			grid-column: 2;
+			grid-row: 3;
+		}
 		.so-form__messages {
 			grid-column: 2;
 			max-width: none;
@@ -929,7 +939,7 @@
 			margin-block-start: 0;
 		}
 		:where(.so-form__inner:has(.so-form__messages--setup)) .so-form__form {
-			grid-row: 2 / -1;
+			grid-row: 2;
 		}
 	}
 
@@ -1030,7 +1040,7 @@
 		.so-form__intro:where(.so-form--layout-plaque-end .so-form__intro) {
 			grid-column: 2;
 		}
-		:is(.so-form__form, .so-form__messages):where(.so-form--layout-plaque-end *) {
+		:is(.so-form__form, .so-form__messages, .so-form__foot):where(.so-form--layout-plaque-end *) {
 			grid-column: 1;
 		}
 		.so-form__inner:where(.so-form--layout-wide .so-form__inner) {
@@ -1038,9 +1048,13 @@
 			grid-template-rows: none;
 			row-gap: var(--so-space-xl);
 		}
-		:is(.so-form__intro, .so-form__form, .so-form__messages):where(.so-form--layout-wide *) {
+		:is(.so-form__intro, .so-form__form, .so-form__messages, .so-form__foot):where(.so-form--layout-wide *) {
 			grid-column: 1;
 			grid-row: auto;
+		}
+		/* The row gap parts the introduction from the form; what is under the button stays with it. */
+		.so-form__foot:where(.so-form--layout-wide .so-form__foot) {
+			margin-block-start: calc(-1 * var(--so-space-xl));
 		}
 		.so-form__intro:where(.so-form--layout-wide .so-form__intro) {
 			max-width: 48rem;

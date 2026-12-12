@@ -296,8 +296,10 @@
 			color: var(--dir-mark);
 		}
 	}
+	/* On a phone the choice has a row to itself, so a long area reads whole; its label and the count share the one above. */
 	.dir__select-wrap {
-		flex: 1 1 12rem;
+		flex: 1 0 100%;
+		order: 1;
 	}
 	.dir__select {
 		width: 100%;
@@ -336,6 +338,7 @@
 	}
 	.dir__count {
 		color: var(--dir-quiet);
+		margin-inline-start: auto;
 		font-size: var(--so-text-small-size);
 		font-variant-numeric: tabular-nums;
 	}
@@ -345,9 +348,6 @@
 		}
 		.dir__select-wrap {
 			display: none;
-		}
-		.dir__count {
-			margin-inline-start: auto;
 		}
 	}
 
