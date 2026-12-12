@@ -42,12 +42,12 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
     description: 'For an independent email newsletter writer: Home states the weekly promise and shows a page of a recent edition before the signup. Includes an archive of editions by topic, a page for every edition, About with how to leave and write back, and a Subscribe page with questions answered.',
     siteTypes: ['publication', 'personal'],
     tags: ['newsletter', 'email newsletter', 'writer', 'weekly', 'archive', 'creator', 'subscribe'],
-    // The newsletter's own look: cobalt, Sora, and its letter in white.
+    // The newsletter's own look: cream letter paper, one cobalt ink and Sora.
     variation: 'modern',
     siteDescription: '{siteName}: a weekly email about everyday tools and household money.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        // The promise across the cobalt field, the envelope lying on it, and a page of the letter beside it.
+        // The promise printed in cobalt across the letter paper, the post lying open on it, and a page of the letter beside it.
         b.place('edition.preview', {
           promiseKicker: 'A free weekly email',
           promise: 'Useful things, sent on Fridays',
@@ -55,7 +55,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           promiseLabel: 'Get the Friday email',
           promiseLink: { type: 'anchor', target: 'signup' },
           promiseNote: '',
-          promiseImage: sampleImage('envelope', 'An open envelope, a folded map and two keys, drawn to lie on the page'),
+          promiseImage: sampleImage('airmail', 'A large open airmail envelope with red scissors, a tape measure, two keys and a folded letter spilling out of it'),
           eyebrow: 'From the archive',
           issue: 'No. 6',
           date: 'December 4, 2026',
@@ -67,8 +67,8 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'Browse every edition',
           actionLink: collectionLink('editions')
-        }, { anchor: 'sample', variant: { layout: 'opening' } }),
-        signupSection(b, { eyebrow: 'Fridays', heading: 'Get the next edition', lead: 'One email a week: one piece, and nothing you have to click. Each edition is also kept in the archive.', ...signup }, 'default', 'signup'),
+        }, { anchor: 'sample', variant: { layout: 'opening', ink: 'third' }, overrides: { container: { base: { 'var:pictureShare': 9 } }, promiseImage: { base: { aspectRatio: '4 / 3' } } } }),
+        signupSection(b, { eyebrow: 'Fridays', heading: 'Get the next edition', lead: 'One email a week: one piece, and nothing you have to click. Each edition is also kept in the archive.', ...signup }, 'cover', 'signup'),
         // The editions before the one above, each with the object it is about.
         b.place('blog.posts', { collection: EDITIONS, skip: 1, heading: 'Earlier Fridays', eyebrow: '', columns: '3', count: 4, hideWhenEmpty: true, showExcerpt: true, showAuthor: false, showCategories: false, actionLabel: 'Every edition', actionLink: collectionLink('editions') }, { variant: { layout: 'grid', tone: 'muted', thumbnail: 'square' }, overrides: { cardImage: { base: { aspectRatio: '4 / 3' } } } }),
         b.place('content.text', {
@@ -128,8 +128,8 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
       ctaLabel: 'Subscribe',
       ctaLink: pageLink('subscribe'),
       ctaStyle: 'secondary',
-      // On the same cobalt as the opening under it, on every page.
-      surface: 'cover'
+      // The letterhead: the page's own paper, on every page.
+      surface: 'background'
     }),
     footer: (b) => colophon(b, { tagline: 'Everyday tools and household money, by Iris Vane.', linksHeading: 'Editions', links2Heading: 'The newsletter', links: [
       { id: 'f1', label: 'Every edition', link: collectionLink('editions'), column: '1' },

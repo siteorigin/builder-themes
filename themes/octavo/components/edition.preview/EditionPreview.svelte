@@ -435,8 +435,8 @@
 			min-block-size: 100svh;
 		}
 		.edition__promise-heading:where(.edition--illustrated .edition__promise-heading) {
-			font-size: min(calc(var(--so-text-display-size) * 1.9), 8.7cqi);
-			line-height: 0.96;
+			font-size: min(calc(var(--so-text-display-size) * 2.2), 10.2cqi);
+			line-height: 0.92;
 		}
 		.edition__sheet:where(.edition--illustrated .edition__sheet) {
 			margin-block-start: var(--so-space-lg);

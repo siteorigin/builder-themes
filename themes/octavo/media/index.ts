@@ -18,6 +18,7 @@ export const OCTAVO_MEDIA: PackMediaSource[] = [
   picture('door-keys', 'door-keys.jpg', 'Two house keys', 'An illustration of a red key and a yellow key on one steel ring, beside an envelope on deep blue'),
   picture('pencil', 'pencil.jpg', 'Pencil', 'An illustration of a wooden pencil lying across an open notebook with a torn yellow slip'),
   picture('evening-street', 'evening-street.jpg', 'Street at evening', 'An illustration of one round tree over dark rooftops under a deep red sky, with a pale bicycle below it'),
+  picture('airmail', 'airmail.png', 'Airmail envelope of useful things', 'An illustration of a large open airmail envelope with red scissors, a tape measure, two keys and a folded letter spilling out of it, cut out to lie on any colour'),
   picture('envelope', 'envelope.png', 'Envelope, map and keys', 'An illustration of an open envelope, a folded map and two house keys, cut out to lie on any colour'),
   picture('letters', 'letters.png', 'Bundle of letters', 'An illustration of a bundle of letters tied with red string, with a yellow folding ruler and a red torch, cut out to lie on any colour'),
   picture('reading-room', 'reading-room.jpg', 'Reading room at evening', 'An illustration of rows of empty chairs facing a lectern with a lit green lamp, one early reader in a beret, and a harbour through three tall windows'),
