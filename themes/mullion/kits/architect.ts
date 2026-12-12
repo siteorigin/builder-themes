@@ -21,7 +21,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
   {
     id: 'mullion-architect',
     name: 'Architect',
-    description: 'For an architecture practice: opens on one house across the whole window, then selected projects as a monograph sequence, each with a page of pictures and facts, plus the practice, services with an FAQ, a four-stage process, a journal (blog) and an enquiry form.',
+    description: 'For an architecture practice: opens on one house across the whole window, then selected projects as a monograph sequence, each opening on an ink drawing of the weather at its site, plus the practice, services with an FAQ, a four-stage process, a journal (blog) and an enquiry form.',
     variation: 'bright',
     siteTypes: ['portfolio', 'business'],
     tags: ['architect', 'architecture', 'architecture practice', 'residential architect', 'house extension', 'new build', 'journal', 'portfolio'],
@@ -256,13 +256,19 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           route: '/projects/',
           pages: { detail: true, archive: true },
           taxonomies: { categories: { label: 'Building type', terms: { residential: { label: 'Residential' }, commercial: { label: 'Commercial' }, community: { label: 'Community' } } } },
-          fields: projectFields('Status', ['Concept study']),
+          fields: {
+            drawing: { type: 'image', label: 'Weather drawing', default: { assetId: null, alt: '' } },
+            plate: { type: 'string', label: 'Study number and subject', default: '' },
+            weather: { type: 'string', label: 'Weather note', default: '' },
+            view: { type: 'string', label: 'Featured picture caption', default: '' },
+            ...projectFields('Status', ['Concept study'])
+          },
           cardFields: ['place', 'status'],
           archivePreset: { layout: 'grid', columns: 3, imageShape: '3/2', show: { categories: true } },
           browse: { search: false, filters: ['terms.categories'] },
           pageSize: 12
         },
-        entryLayout: 'project',
+        entryLayout: 'study',
         archiveLayout: 'project-index',
         inMenu: true,
         entries: [
@@ -274,16 +280,17 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             excerpt: 'A long brick house under one flat roof, low enough to sit out the wind.',
             featuredImage: sampleRef('ar-moor-1'),
             values: {
+              drawing: sampleImage('ar-weather-moor'),
+              plate: 'Study 06, wind',
+              weather: 'The wind clears the chimney and curls back on itself, leaving a patch of still air at the end of the house.',
+              view: 'The house from the track, first snow.',
               place: 'Open moorland',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'New house'], ['Site', 'Open moorland'], ['Materials', 'Black brick, steel windows, lime plaster'], ['Role', 'Architect, concept design: Fieldline']]),
-              pictures: shots([
-                ['ar-moor-1', 'The house from the track, first snow.'],
-                ['ar-moor-2', 'The door, cut into the wall at the foot of the chimney.']
-              ])
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'New house'], ['Site', 'Open moorland'], ['Materials', 'Black brick, steel windows, lime plaster'], ['Role', 'Fieldline, concept design']]),
+              pictures: shots([['ar-moor-2', 'The door, cut into the wall at the foot of the chimney.']])
             },
-            body: ['A study for a house that has to stand up to weather and still look at it. The plan is a single line of rooms, so every one of them faces the moor.', 'It is a concept: the site and the household are invented, and the house has not been built.'].join('\n\n')
+            body: 'We pulled the door back into the thickness of the brickwork. There is room to stand out of the wind while you look for a key. Inside, a single line of rooms faces the moor through a long slot in the wall.'
           },
           {
             title: 'Meadow House',
@@ -293,16 +300,17 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             excerpt: 'Long, low and narrow, with light on two sides of every room.',
             featuredImage: sampleRef('ar-long-1'),
             values: {
+              drawing: sampleImage('ar-weather-long'),
+              plate: 'Study 01, low sun',
+              weather: 'Low sun reaches under the eaves from one side of the meadow in the morning and the other in the evening.',
+              view: 'The house from the meadow at dusk.',
               place: 'Sloping meadow, edge of a village',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'New house'], ['Site', 'A sloping meadow'], ['Materials', 'Larch cladding, timber frame, zinc roof'], ['Area', 'About 180 square metres'], ['Role', 'Architect, concept design: Fieldline']]),
-              pictures: shots([
-                ['ar-long-1', 'The house from the meadow at dusk.'],
-                ['ar-long-2', 'The main room, looking out across the meadow.']
-              ])
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'New house'], ['Site', 'A sloping meadow'], ['Materials', 'Larch cladding, timber frame, zinc roof'], ['Area', 'About 180 square metres'], ['Role', 'Fieldline, concept design']]),
+              pictures: shots([['ar-long-2', 'The main room, looking out across the meadow.']])
             },
-            body: ['A study for a family of four who want to be outside as much as in. The house is one room deep and thirty metres long, so the garden is never more than a few steps away.', 'It is a concept: the site, the household and the brief are invented, and the building has not been built.'].join('\n\n')
+            body: 'We kept the house one room deep so the family can follow the light across it. The roof runs well past the glass, shading the long room when the sun is high.'
           },
           {
             title: 'Courtyard Extension',
@@ -312,16 +320,17 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             excerpt: 'A glazed room turns the end of a brick terrace into a courtyard.',
             featuredImage: sampleRef('ar-court-1'),
             values: {
+              drawing: sampleImage('ar-weather-court'),
+              plate: 'Study 02, rain',
+              weather: 'Rain falls between the old brick wall and the new glass, straight into the crown of the tree.',
+              view: 'The extension from the garden.',
               place: 'End-of-terrace brick house',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'Extension'], ['Materials', 'Brick, lime plaster, steel-framed glazing'], ['Area', 'About 28 square metres'], ['Role', 'Architect, concept design: Fieldline']]),
-              pictures: shots([
-                ['ar-court-1', 'The extension from the garden.'],
-                ['ar-court-2', 'Inside the courtyard room.']
-              ])
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'Extension'], ['Materials', 'Brick, lime plaster, steel-framed glazing'], ['Area', 'About 28 square metres'], ['Role', 'Fieldline, concept design']]),
+              pictures: shots([['ar-court-2', 'Inside the courtyard room.']])
             },
-            body: 'A study for a family who needed a kitchen and a place to eat without losing the garden. A glazed room and a tree make a courtyard at the back of the house, and the plan hangs on it.'
+            body: 'We left a piece of the garden open to the sky and wrapped the kitchen and dining room around it. From the table in the old house you can watch a shower darken the leaves.'
           },
           {
             title: 'Terrace House',
@@ -331,16 +340,17 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             excerpt: 'The house steps down the hill, and each room opens onto a terrace of its own.',
             featuredImage: sampleRef('ar-terrace-1'),
             values: {
+              drawing: sampleImage('ar-weather-terrace'),
+              plate: 'Study 03, runoff',
+              weather: 'Rain collects in the planted roofs and spills over each lip in turn on its way down the hill.',
+              view: 'The house stepping down the slope.',
               place: 'Steep south-facing slope',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'New house'], ['Site', 'A steep south-facing slope'], ['Materials', 'Board-formed concrete, timber, planted roofs'], ['Role', 'Architect, concept design: Fieldline']]),
-              pictures: shots([
-                ['ar-terrace-1', 'The house stepping down the slope.'],
-                ['ar-terrace-2', 'The main stair and terrace, late afternoon.']
-              ])
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'New house'], ['Site', 'A steep south-facing slope'], ['Materials', 'Board-formed concrete, timber, planted roofs'], ['Role', 'Fieldline, concept design']]),
+              pictures: shots([['ar-terrace-2', 'The main stair and terrace, late afternoon.']])
             },
-            body: 'The slope sets the section. Each level steps back so the roof below becomes the garden above, and the stair doubles as the way into the valley.'
+            body: 'We set each room back from the edge of the roof below. The planting takes the first of the rain, leaving space next to the glass for a sheltered walk from the room to the stair.'
           },
           {
             title: 'Corner Bakery',
@@ -350,16 +360,17 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             excerpt: 'A shopfront that is mostly window, with a lime plaster counter behind it.',
             featuredImage: sampleRef('ar-corner-1'),
             values: {
+              drawing: sampleImage('ar-weather-corner'),
+              plate: 'Study 04, breeze',
+              weather: 'When the door opens, a draught carries the smell of warm bread around the corner.',
+              view: 'The corner shopfront at dusk.',
               place: 'High street corner',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'Shopfront and interior'], ['Materials', 'Oak, lime plaster, brass'], ['Role', 'Architect, concept design: Fieldline']]),
-              pictures: shots([
-                ['ar-corner-1', 'The corner shopfront at dusk.'],
-                ['ar-corner-2', 'The counter and shelves.']
-              ])
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'Shopfront and interior'], ['Materials', 'Oak, lime plaster, brass'], ['Role', 'Fieldline, concept design']]),
+              pictures: shots([['ar-corner-2', 'The counter and shelves.']])
             },
-            body: 'A study for a neighbourhood bakery. Everything the shop sells is on show from the pavement, and the counter is placed so the oven can be seen from the door.'
+            body: 'We set the counter back from the window and left a clear path between the oven and the door. A passer-by can look along it and see the next batch coming out.'
           },
           {
             title: 'Workshop Studio',
@@ -369,16 +380,17 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             excerpt: 'A studio lifted clear of a working yard, under a single zinc roof.',
             featuredImage: sampleRef('ar-studio-1'),
             values: {
+              drawing: sampleImage('ar-weather-studio'),
+              plate: 'Study 05, roof light',
+              weather: 'Sunlight slips through a slit in the ridge and spreads across the worktable.',
+              view: 'The studio above the yard.',
               place: 'Former joinery yard',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'Studio building'], ['Materials', 'Timber frame, plywood lining, zinc roof'], ['Role', 'Architect, concept design: Fieldline']]),
-              pictures: shots([
-                ['ar-studio-1', 'The studio above the yard.'],
-                ['ar-studio-2', 'The long worktable under the rooflight.']
-              ])
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'Studio building'], ['Materials', 'Timber frame, plywood lining, zinc roof'], ['Role', 'Fieldline, concept design']]),
+              pictures: shots([['ar-studio-2', 'The long worktable under the rooflight.']])
             },
-            body: 'A study for a makers’ studio. The workshop stays at ground level; the drawing and meeting room above is lit mainly from the roof.'
+            body: 'The yard has to stay clear for the joiners. We lifted the drawing room above it and put the table directly under the rooflight so that people on either side can work without casting a shadow over the drawings.'
           },
           {
             title: 'Orchard Pavilion',
@@ -388,16 +400,17 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             excerpt: 'An oak roof, a long table and no walls, in a village orchard.',
             featuredImage: sampleRef('ar-orchard-1'),
             values: {
+              drawing: sampleImage('ar-weather-orchard'),
+              plate: 'Study 07, driving rain',
+              weather: 'Rain blows in under the roof but stops short of the people at the ends of the table.',
+              view: 'The pavilion in the orchard, evening.',
               place: 'Edge of a village, among fruit trees',
               year: '2025',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2025'], ['Type', 'Community pavilion'], ['Materials', 'Oak frame, timber roof, gravel floor'], ['Role', 'Architect, concept design: Fieldline']]),
-              pictures: shots([
-                ['ar-orchard-1', 'The pavilion in the orchard, evening.'],
-                ['ar-orchard-2', 'A pegged joint at the top of a column.']
-              ])
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2025'], ['Type', 'Community pavilion'], ['Materials', 'Oak frame, timber roof, gravel floor'], ['Role', 'Fieldline, concept design']]),
+              pictures: shots([['ar-orchard-2', 'A pegged joint at the top of a column.']])
             },
-            body: 'A shelter for harvest suppers and work parties. The frame is pegged oak, cut so it can be built by a small crew and repaired by anyone.'
+            body: 'We drew the table first, then the benches pulled out as far as they would go. That gave us the dry ground we needed for a harvest supper and told us how far to carry the roof past the last oak posts.'
           }
         ]
       },

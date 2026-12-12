@@ -6,7 +6,7 @@
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, choices, facts, projectFields, shots, statusValue } from './common';
+import { FINISHES, finishes, NO_LINK, type NavLink, shellFor, choices, facts, projectFields, shots, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is an independent interior design studio making calm, practical rooms. The projects shown are concept interiors.';
 
@@ -225,13 +225,13 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           route: '/projects/',
           pages: { detail: true, archive: true },
           taxonomies: { categories: { label: 'Room', terms: { living: { label: 'Living' }, kitchens: { label: 'Kitchens' }, working: { label: 'Working' } } } },
-          fields: projectFields('Status', ['Concept interior']),
+          fields: { finishes: FINISHES, view: { type: 'string', label: 'Caption of the featured picture', default: '' }, ...projectFields('Status', ['Concept interior']) },
           cardFields: ['place', 'status'],
           archivePreset: { layout: 'grid', columns: 3, imageShape: '4/3', show: { categories: true } },
           browse: { search: false, filters: ['terms.categories'] },
           pageSize: 12
         },
-        entryLayout: 'room',
+        entryLayout: 'palette',
         archiveLayout: 'room-index',
         inMenu: true,
         entries: [
@@ -246,13 +246,14 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               place: 'Top-floor flat, one long wall',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Kitchen'], ['Materials', 'Lacquered doors, terrazzo, oak floor'], ['Palette', 'Oxblood, white, cobalt'], ['Role', 'Interior design: Stillform']]),
+              finishes: finishes([['lacquer', 'Oxblood lacquer, the doors', 60], ['chalk', 'White plaster, the wall', 24], ['oak', 'Oak, the floor', 9], ['terrazzo', 'Terrazzo, the worktop', 5], ['cobalt', 'Cobalt, one lamp', 2]]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Kitchen'], ['Role', 'Stillform, interior design']]),
+              view: 'The whole kitchen on one wall, in afternoon sun.',
               pictures: shots([
-                ['in-galley-1', 'The whole kitchen on one wall, in afternoon sun.'],
-                ['in-materials', 'The first samples, for the colours: oxblood, cobalt and oak.']
+                ['in-galley-2', 'The lamp, over the worktop, in the evening.']
               ])
             },
-            body: 'A study for a kitchen seen from the sofa. Everything that stores, cooks or washes is behind one colour, so the room has one thing to look at and nothing to tidy.'
+            body: 'Everything that stores, cooks or washes is behind one colour, so there is one thing to look at from the sofa and nothing to tidy. The lamp is the only blue in the room. It hangs where you stand to cook.'
           },
           {
             title: 'Blue Landing',
@@ -265,9 +266,10 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               place: 'Stair landing, town house',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Hall and stair'], ['Materials', 'Limewash, painted steel, oak'], ['Palette', 'Cobalt, oxblood, chalk'], ['Role', 'Interior design: Stillform']]),
+              finishes: finishes([['cobalt', 'Cobalt limewash, the wall', 48], ['red', 'Oxblood paint, the stair and its rail', 20], ['oak', 'Oak, the treads and the floor', 17], ['chalk', 'White plaster, the side that gets the sun', 15]]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Hall and stair'], ['Role', 'Stillform, interior design']]),
+              view: 'The landing in late morning, one chair at the turn of the stair.',
               pictures: shots([
-                ['in-landing-1', 'The landing in late morning, one chair at the turn of the stair.'],
                 ['in-landing-2', 'The steel rail against the limewashed wall.']
               ])
             },
@@ -284,13 +286,14 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               place: 'Ground-floor flat, terraced street',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Living room'], ['Materials', 'Limewash, linen, oak, wool'], ['Palette', 'Chalk, oatmeal, oak'], ['Role', 'Interior design: Stillform']]),
+              finishes: finishes([['chalk', 'Limewash, the walls', 42], ['linen', 'Linen, the sofa and the curtains', 30], ['wool', 'Wool, the rug and the throws', 16], ['oak', 'Oak, the tables', 12]]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Living room'], ['Role', 'Stillform, interior design']]),
+              view: 'The living room, looking to the garden doors.',
               pictures: shots([
-                ['in-flat-1', 'The living room, looking to the garden doors.'],
                 ['in-flat-2', 'A low oak table and a ceramic lamp.']
               ])
             },
-            body: ['A study for a ground-floor flat with tall doors and a narrow garden. The room is kept calm so the garden is the picture.', 'The palette is chalk, oatmeal and oak, with one deeper tone in the rug to hold the floor.'].join('\n\n')
+            body: 'The doors are tall and the garden is narrow, so the room is kept calm and the garden is the picture. The one deep tone is on the floor, where it holds everything else down.'
           },
           {
             title: 'The Oak Kitchen',
@@ -303,9 +306,10 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               place: 'Family house, rear of the ground floor',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Kitchen'], ['Materials', 'Oak, honed limestone, brass'], ['Palette', 'Oak and stone'], ['Role', 'Interior design: Stillform']]),
+              finishes: finishes([['oak', 'Oak, the doors and the table', 58], ['chalk', 'Plaster, the walls', 26], ['stone', 'Honed limestone, the worktop', 14], ['brass', 'Brass, the pulls and the tap', 2]]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Kitchen'], ['Role', 'Stillform, interior design']]),
+              view: 'The kitchen in morning light.',
               pictures: shots([
-                ['in-kitchen-1', 'The kitchen in morning light.'],
                 ['in-kitchen-2', 'An oak door with a brass pull, beside the stone worktop.']
               ])
             },
@@ -322,9 +326,10 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               place: 'Upstairs box room, terraced house',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Materials', 'Oak, wool, ceramic'], ['Role', 'Interior design: Stillform']]),
+              finishes: finishes([['oak', 'Oak, the shelves', 64], ['wool', 'Wool, the chair and the rug', 26], ['ceramic', 'Stoneware, the bowls', 10]]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Role', 'Stillform, interior design']]),
+              view: 'The room in the evening.',
               pictures: shots([
-                ['in-reading-1', 'The room in the evening.'],
                 ['in-reading-2', 'Books and a ceramic bowl on the shelves.'],
                 ['in-reading-3', 'The chair and a side table by the window.']
               ])
@@ -342,9 +347,10 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               place: 'Garden outbuilding',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Materials', 'Oak, plaster, linen'], ['Role', 'Interior design: Stillform']]),
+              finishes: finishes([['chalk', 'Plaster, the walls', 55], ['oak', 'Oak, the desk and the floor', 37], ['linen', 'Linen, the curtain', 8]]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Role', 'Stillform, interior design']]),
+              view: 'The desk along the wall, beside the window.',
               pictures: shots([
-                ['in-office-1', 'The desk along the wall, beside the window.'],
                 ['in-office-2', 'A lamp, a notebook and a cup.']
               ])
             },
@@ -361,9 +367,10 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               place: 'Second bedroom, cottage',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Bedroom'], ['Materials', 'Limewash, linen, wool, oak'], ['Role', 'Interior design: Stillform']]),
+              finishes: finishes([['chalk', 'Limewash, the walls', 45], ['linen', 'Linen, the bed and the curtains', 32], ['wool', 'Wool, the blanket', 13], ['oak', 'Oak, the bedside table', 10]]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Bedroom'], ['Role', 'Stillform, interior design']]),
+              view: 'The bed against the limewashed wall.',
               pictures: shots([
-                ['in-bedroom-1', 'The bed against the limewashed wall.'],
                 ['in-bedroom-2', 'A bedside table with a lamp.']
               ])
             },

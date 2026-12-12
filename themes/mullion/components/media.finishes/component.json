@@ -1,0 +1,372 @@
+{
+	"componentId": "media.finishes",
+	"contractVersion": 1,
+	"name": "Finishes in their amounts",
+	"description": "The finishes of a room laid edge to edge, each taking as much of the board as it takes of the room, with the room's name and the finishes named under it. For an interior, a kitchen, a garment or anything made of a few materials.",
+	"category": "media",
+	"tags": [
+		"materials",
+		"finishes",
+		"colours",
+		"palette",
+		"samples",
+		"interior",
+		"room",
+		"texture",
+		"swatches"
+	],
+	"icon": "palette",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "The name of the room",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"finishes": {
+			"type": "list",
+			"label": "Finishes",
+			"itemLabel": "Finish",
+			"titleField": "name",
+			"max": 6,
+			"fields": {
+				"image": {
+					"type": "image",
+					"label": "Picture of the finish",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": ""
+				},
+				"share": {
+					"type": "number",
+					"label": "Parts of the room",
+					"default": 1,
+					"min": 0.5,
+					"max": 100,
+					"description": "How much of the room it covers, next to the others. The first is the main one."
+				}
+			},
+			"default": [
+				{
+					"id": "finish-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "The main finish",
+					"share": 60
+				},
+				{
+					"id": "finish-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "The second finish",
+					"share": 30
+				},
+				{
+					"id": "finish-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "The accent",
+					"share": 10
+				}
+			],
+			"description": "The one the room has most of first, then the others, each with the parts of the room it covers.",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"description": "A quiet line under the finishes, such as the place, the year and who designed it."
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"background",
+				"color",
+				"paddingBlock",
+				"minHeight"
+			]
+		},
+		"board": {
+			"nodeId": "board",
+			"label": "Board",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"piece": {
+			"nodeId": "piece",
+			"label": "Finish",
+			"styleControls": [
+				"objectPosition"
+			],
+			"list": "finishes"
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Title and finishes",
+			"styleControls": [
+				"maxWidth",
+				"rowGap",
+				"paddingBlock"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--finishes-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the name takes beside the finishes from tablet up.",
+					"min": 4,
+					"max": 9,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide finishes"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 9,
+							"label": "Wide name"
+						}
+					]
+				}
+			}
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Name side",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"key": {
+			"nodeId": "key",
+			"label": "Finishes side",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"names": {
+			"nodeId": "names",
+			"label": "Names of the finishes",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"finish": {
+			"nodeId": "finish",
+			"label": "Name of a finish",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "finishes"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Name and finishes",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"titleColumn",
+				"key"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"copyFields": [
+		"heading",
+		"lead",
+		"finishes.name",
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "titleColumn",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "names",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-finishes",
+							"list": "finishes",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-finish",
+									"tag": "li",
+									"when": {
+										"$item": "name"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "finish",
+											"tag": "span",
+											"text": {
+												"$item": "name"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

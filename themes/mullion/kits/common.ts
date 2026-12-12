@@ -32,6 +32,23 @@ export const PICTURES = {
   default: []
 };
 
+/** A room's finishes, the one it has most of first, each with the parts of the room it covers. */
+export const FINISHES = {
+  type: 'list' as const,
+  label: 'Finishes',
+  itemLabel: 'Finish',
+  titleField: 'name',
+  fields: {
+    image: { type: 'image' as const, label: 'Picture of the finish', default: { assetId: null, alt: '' } },
+    name: text('Name'),
+    share: { type: 'number' as const, label: 'Parts of the room', default: 1 }
+  },
+  default: []
+};
+
+/** A room's finishes as an entry stores them: the picture's ID after `in-finish-`, the name, the parts of the room. */
+export const finishes = (rows: Array<[id: string, name: string, share: number]>) => rows.map(([id, name, share], i) => ({ id: `finish-${i + 1}`, image: sampleImage(`in-finish-${id}`), name, share }));
+
 /**
  * The custom fields of a collection of projects, works or services: where and when, a status the kit names, the
  * pictures with their captions, and a list of facts. `status` takes the kit's own words.

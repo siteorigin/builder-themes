@@ -285,3 +285,47 @@ export const ROOM_LAYOUT = collectionLayout(
   },
   (b) => entry(b, WORK)
 );
+
+/**
+ * A room: its finishes edge to edge in the amounts it uses them, with its name under them; then the room itself, why
+ * each finish went where it did, the previous and next projects and more rooms.
+ */
+function palette(b: ContentBuilder): string[] {
+  const board = b.place(
+    'media.finishes',
+    { heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, finishes: { $entry: 'field.finishes' }, note: { $entry: 'field.place' } },
+    { name: 'Finishes' }
+  );
+  const gutter = { paddingInline: tok('container.gutter') };
+  const room = b.el('room', 'div', { name: 'The room', when: { $entry: 'featuredImage' }, styles: { base: { ...gutter, width: 'fill' } } }, [
+    b.el('room-inner', 'figure', { name: 'Picture and caption', styles: { base: { layout: 'stack', gap: tok('space.sm'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      // An upright picture is cut to its lower part, where the furniture stands; a phone shows it whole.
+      b.image('room-picture', { $entry: 'featuredImage' }, { name: 'The room', styles: { base: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', objectPosition: '50% 78%' }, phone: { aspectRatio: 'auto' } } }),
+      b.text('room-caption', 'figcaption', { $entry: 'field.view' }, { name: 'Caption', when: { $entry: 'field.view' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') } } })
+    ])
+  ]);
+  const why = b.rich('why', { $entry: 'body' }, { name: 'Why', when: { $entry: 'body' }, styles: { base: { textStyle: tok('text.h3'), maxWidth: '24em', customCss: 'text-wrap: pretty' }, phone: { textStyle: tok('text.lead') } } });
+  const closer = b.place('layout.split', {}, {
+    name: 'Detail and reasons',
+    slots: { primary: [pictures(b, 'crop')], secondary: [why, factRows(b)] },
+    variant: { side: 'start', divider: 'none' },
+    overrides: {
+      root: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingBlockEnd: tok('space.2xl') } },
+      container: { base: { 'var:primaryShare': 5 }, phone: { rowGap: tok('space.xl') } },
+      secondary: { base: { gap: tok('space.2xl') }, phone: { gap: tok('space.xl') } }
+    }
+  });
+  return [board, room, closer, ...more(b, 'More rooms')];
+}
+
+export const PALETTE_LAYOUT = collectionLayout(
+  {
+    id: 'palette',
+    name: 'Room and its finishes',
+    description: 'The room’s finishes laid edge to edge, each as large as its share of the room, with its name and theirs under them; then the room in pictures, the notes beside the facts, the previous and next projects, and more rooms.',
+    tags: ['interior', 'interiors', 'room', 'materials', 'finishes', 'colour', 'palette', 'project', 'portfolio'],
+    target: 'entry',
+    kind: 'structured'
+  },
+  (b) => palette(b)
+);
