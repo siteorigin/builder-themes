@@ -5,8 +5,8 @@
  * Route plan (a static page and a collection never claim the same path):
  *
  *   /                          Home                       hero.split, routes.audience (programmes, with their times),
- *                                                         blog.featured (compact), routes.audience (rows: volunteer,
- *                                                         donate), info.panel, cta.banner (closing band)
+ *                                                         blog.featured (inverse), routes.audience (rows: volunteer,
+ *                                                         donate), info.panel, cta.banner (joined board)
  *   /mission/                  Mission                    intro.page, content.media, info.panel (organisation profile),
  *                                                         team.grid, faq.list, cta.banner
  *   /programmes/               Programmes (archive)       collection `programmes`, layout charity-programmes-index
@@ -384,7 +384,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: 'Community charity',
           heading: 'Practical help, shared between neighbours',
-          lead: 'A garden, a weekly meal and a repair workshop, run from the community hall. Come along, or lend a hand.',
+          lead: 'Join a garden day, share a meal or mend something at the hall.',
           primaryLabel: 'See the programmes',
           primaryLink: collectionLink('programmes'),
           secondaryLabel: 'Get involved',

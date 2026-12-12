@@ -219,7 +219,7 @@
 	.footer__columns {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-xl);
 	}
 	.footer__lead {
 		display: flex;
@@ -324,10 +324,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-accent);
-	}
-	:where(.footer--tone-light) .footer__heading {
-		color: var(--so-color-brand);
+		color: inherit;
 	}
 	:where(.footer__column) > .footer__heading {
 		margin-block-end: var(--so-space-xs);
@@ -337,6 +334,14 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
+	}
+	/* On a phone the page lists stand two side by side. */
+	@media (min-width: 360px) and (max-width: 767.98px) {
+		.footer__nav {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--so-space-lg) var(--so-space-md);
+		}
 	}
 	.footer__list {
 		display: flex;
@@ -552,22 +557,25 @@
 		}
 		:where(.footer--layout-default .footer__columns:not(.footer__columns--few)) .footer__lead:where(:has(> .footer__contact-panel)) {
 			display: grid;
-			grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, 3fr) minmax(0, 6fr);
 			grid-template-rows: auto 1fr;
 			column-gap: var(--so-grid-gutter);
-			grid-column: 1 / span 8;
+			grid-column: 1 / span 9;
 		}
 		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__lead) > .footer__contact-panel {
 			grid-area: 1 / 2 / span 2;
 			margin-block-start: 0;
 		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__contact--facts) > .footer__contact-row {
+			padding: var(--so-space-md);
+		}
 		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__contact--facts) :global(.footer__link) {
 			font-size: var(--so-text-body-size);
 		}
 		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__lead:has(> .footer__contact-panel)) + .footer__nav {
-			grid-column: 9 / -1;
+			grid-column: 10 / -1;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			padding-inline-start: var(--so-space-lg);
+			column-gap: var(--so-space-md);
 		}
 	}
 </style>

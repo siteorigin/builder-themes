@@ -37,6 +37,12 @@ export const PAVILION_TOKENS: TokenDef[] = [
   { id: 'color.on-strip', label: 'Text on board details', group: 'color', value: '#ffffff' },
   { id: 'color.on-strip-muted', label: 'Labels on board details', group: 'color', value: '#cfe2ea' },
   { id: 'color.strip-rule', label: 'Rules in board details', group: 'color', value: '#4a7c96' },
+  // The closing band of a page (cta.banner's Closing band).
+  { id: 'color.closing', label: 'Closing band ground', group: 'color', value: '#175576' },
+  { id: 'color.on-closing', label: 'Text on the closing band', group: 'color', value: '#ffffff' },
+  { id: 'color.on-closing-muted', label: 'Muted text on the closing band', group: 'color', value: '#d4e4ec' },
+  { id: 'color.closing-action', label: 'Button on the closing band', group: 'color', value: '#ffffff' },
+  { id: 'color.on-closing-action', label: 'Button label on the closing band', group: 'color', value: '#0f3f5a' },
   // The header, in its default surface: a look can stand it on the opening's own ground.
   { id: 'color.header', label: 'Header ground', group: 'color', value: '#ffffff' },
   { id: 'color.on-header', label: 'Text on the header', group: 'color', value: '#12303f' },
@@ -104,6 +110,7 @@ export const PAVILION_TOKENS: TokenDef[] = [
   { id: 'space.3xl', label: '3XL', group: 'space', value: '72px' },
   { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(3rem, 1.75rem + 5vw, 5.75rem)' },
 
+  { id: 'space.after-intro', label: 'After a page introduction', group: 'space', value: 'clamp(0.5rem, -0.25rem + 3vw, 2.5rem)', description: 'The room above the first section when it stands on the same ground as the page introduction.' },
   { id: 'space.board', label: 'Board cells', group: 'space', value: 'clamp(1.25rem, 0.75rem + 2vw, 2.5rem)', description: 'The room inside each cell of the board.' },
 
   // Containers

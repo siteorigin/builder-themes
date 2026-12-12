@@ -501,6 +501,11 @@
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 
+	/* Wide picture below: the date is the largest thing in the opening at every width. */
+	.hero__day:where(.hero--layout-stage *) {
+		font-size: calc(1.4 * var(--so-text-date-size, var(--so-text-stat-size)));
+	}
+
 	/* Wide picture below: stacked too, the date follows the title before the picture. */
 	.hero__figure:where(.hero--layout-stage *) {
 		order: 1;
@@ -592,6 +597,7 @@
 		}
 		:where(.hero--layout-wide) .hero__figure {
 			grid-area: 1 / 1 / auto / -1;
+			object-position: 50% 30%;
 		}
 		:where(.hero--layout-wide.hero--pictured) .hero__content {
 			grid-area: 2 / 1;
@@ -639,7 +645,7 @@
 			inset: 0;
 			min-height: 0;
 			/* The panel covers the picture's foot, so the picture keeps its top: heads and faces stay above the panel. */
-			object-position: 50% 12%;
+			object-position: 50% 18%;
 		}
 		:where(.hero--layout-bleed.hero--pictured) .hero__content {
 			border-start-start-radius: var(--so-radius-board, var(--so-radius-lg));
@@ -649,30 +655,34 @@
 			border-start-end-radius: var(--so-radius-board, var(--so-radius-lg));
 			overflow: hidden;
 		}
-		/* Ledger: no panel. The title stands on the opening ground over its details as a ruled list, and the picture
-		   runs tall beside the two. */
+		/* Ledger: the title stands on the opening ground over its details, a ruled list that runs into the picture's side
+		   as one surface, and the picture is as tall as the two. */
 		:where(.hero--layout-ledger.hero--pictured) .hero__board {
 			grid-template-rows: auto minmax(0, 1fr);
 		}
 		:where(.hero--layout-ledger) .hero__figure {
 			grid-area: 1 / 2 / span 2;
 			margin: 0;
-			margin-inline-start: var(--so-space-2xl);
+			border-end-start-radius: 0;
 		}
 		:where(.hero--layout-ledger.hero--pictured) .hero__details {
 			grid-area: 2 / 1;
-			align-self: end;
+			border-start-end-radius: 0;
+			border-end-end-radius: 0;
 		}
 		:where(.hero--layout-ledger) .hero__details {
 			flex-direction: column;
 		}
 		:where(.hero--layout-ledger) .hero__content {
 			padding: 0 0 var(--so-space-xl);
+			padding-inline-end: var(--so-space-xl);
 		}
 		:where(.hero--layout-ledger) .hero__fact {
+			flex: 1 0 auto;
 			display: grid;
 			grid-template-columns: minmax(8rem, 34%) minmax(0, 1fr);
-			align-items: baseline;
+			align-items: center;
+			min-height: 4.5rem;
 			padding: var(--so-space-md) var(--so-space-lg);
 			border-inline-start: 0;
 		}
@@ -696,7 +706,7 @@
 		:where(.hero--pictured) .hero__board {
 			min-height: 37rem;
 		}
-		:where(.hero--pictured:is(.hero--layout-wide, .hero--layout-stage)) .hero__board {
+		:where(.hero--pictured:is(.hero--layout-wide, .hero--layout-stage, .hero--layout-ledger)) .hero__board {
 			min-height: 40.5rem;
 		}
 		:where(.hero--pictured.hero--layout-bleed) .hero__board {
@@ -728,7 +738,8 @@
 
 	/*
 	 * On a phone the date comes straight after a short band of the picture, before the title, so the day and time are on
-	 * the first screen; the other facts follow the title. Ledger puts its list before the picture for the same reason.
+	 * the first screen; the other facts follow the title. In Ledger a band of
+	 * the picture heads the list, as one surface with it.
 	 */
 	@media (max-width: 767.98px) {
 		:where(.hero--pictured) .hero__figure {
@@ -749,8 +760,16 @@
 		}
 		:where(.hero--layout-ledger) .hero__figure {
 			order: 1;
-			min-height: 22rem;
-			margin-block: var(--so-space-lg) 0;
+			min-height: clamp(10rem, 48vw, 18rem);
+			margin: 0;
+			border-end-start-radius: 0;
+			border-end-end-radius: 0;
+			object-position: 50% 40%;
+		}
+		:where(.hero--layout-ledger.hero--pictured) .hero__details {
+			order: 2;
+			border-start-start-radius: 0;
+			border-start-end-radius: 0;
 		}
 	}
 	/* On a tablet two columns would cut the picture to a tall sliver: it runs across the board, over the title and its
@@ -765,18 +784,20 @@
 		/* Ledger: the picture keeps beside the title alone, and the list runs across under both. */
 		:where(.hero--layout-ledger.hero--pictured) .hero__figure {
 			grid-area: 1 / 2;
-			margin-block-end: var(--so-space-lg);
-			margin-inline-start: var(--so-space-lg);
+			border-end-end-radius: 0;
 		}
 		:where(.hero--layout-ledger.hero--pictured) .hero__details {
 			grid-area: 2 / 1 / auto / -1;
+			border-end-end-radius: var(--so-radius-board, var(--so-radius-lg));
 		}
 		:where(.hero--pictured:is(.hero--layout-default, .hero--layout-media-start)) .hero__board {
 			grid-template-columns: calc(100% * 7 / 12) minmax(0, 1fr);
-			grid-template-rows: 20rem auto;
+			grid-template-rows: clamp(21rem, 45vw, 25rem) auto;
 		}
 		:where(.hero--pictured:is(.hero--layout-default, .hero--layout-media-start)) .hero__figure {
 			grid-area: 1 / 1 / auto / -1;
+			/* Heads and faces stay inside a band this wide. */
+			object-position: 50% 20%;
 		}
 		:where(.hero--pictured:is(.hero--layout-default, .hero--layout-media-start)) .hero__content {
 			grid-area: 2 / 1;

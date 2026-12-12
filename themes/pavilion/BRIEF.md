@@ -1,12 +1,10 @@
 # Pavilion — brief
 
-Pavilion is the theme for organisations that explain what they do, point several kinds of visitor to the right place,
-and ask them to take part: charities, community and faith groups, tutors and coaches, preschools and daycares, small
-conferences and forums. Its protected signature is **approachable civic typography, modular programme and date
-information, and explicit routes for several audiences.**
-
-Approved as supplied: the specification package's theme brief (working name "Commons") is the approved brief, and gates
-A1 (brief), A2 (foundations) and B (showcase and kits) are pre-authorised by the author for this run.
+Pavilion is the theme for organisations that run things people come to: charities, community and faith groups, tutors
+and coaches, preschools and daycares, small conferences and forums. Its signature is **one joined board**: a page opens
+on a single composition whose cells hold the title and its actions, a photograph of people taking part, the next date
+and the practical details, edge against edge inside one outline. The same board carries a week of programmes, a visit's
+details, a schedule's days and the steps of taking part.
 
 ## Audience
 
@@ -20,90 +18,60 @@ donations or ticketing: those are connected services when configured, never some
 
 ## Mood
 
-Warm, orderly, plain-spoken. A well-run community hall, not a brand campaign. Warmth comes from typography, people,
-space and useful language, never from confetti, mascots or bounce. Pages work at different densities: a preschool
-home page is spacious, a conference programme or an events list is compact.
+Warm, direct and confident: a well-run hall on a busy Saturday. Warmth comes from people, colour and plain language,
+never from confetti, mascots or bounce. Colour is used in whole cells and whole grounds, and each holds real
+information. A preschool page is spacious, a conference programme is compact.
 
 ## Materials
 
-- **Faces.** DM Sans for headings (weights 650 to 680, tracking −0.012 to −0.025 em) over Inter for reading, at **18 px**
-  with 1.65 leading. DM Sans over Inter is the specification's own bundled fallback for Nunito Sans over Source Sans 3
-  (neither is bundled). The Learning variation swaps the heading face for Plus Jakarta Sans, the one rounder face the
-  theme ships. Headings stay in sentence case. The eyebrow is a 15 px, 650 weight label in the brand colour with no
-  capitals and no tracking: a label, not a banner. Dates and times use tabular numerals.
-- **Colour.** Soft neutral ground `#f7f7f2`, white information surfaces, ink `#24394b`, muted `#4f6272` (the
-  specification's `#536574` darkened one step so it clears 4.5:1 on the alternate ground too), deep blue action
-  `#245e80` with `#1a4863` hover, one **lime highlight** `#c5d975` (always with dark text, or as a small mark on the
-  dark ground), border `#d7dfdc`, inverse `#203746`, focus `#b34700` (a deep orange: it can never be mistaken for the
-  blue brand, and clears 3:1 on every light ground). The highlight is a cue: a date chip, a category tag, a status
-  mark. It is never a card ground and never the only signal of a date, category or status.
-- **Shape.** 6, 10 and 14 px radii; buttons are 8 px rounded rectangles (not pills). Cards are a white surface on a
-  hairline with no shadow; the only shadow is the open menu or dialog.
-- **Rhythm.** Section padding 44 px (phone) to 88 px (desktop); gutter 20 / 32 / 45 px; content 1200 px, reading
-  720 px. List and agenda views tighten inside their rows without shrinking the labels.
-- **Motion.** 140 to 200 ms colour and underline feedback only. No carousels that move on their own, no bounce. Reduced
-  motion and the editor's `so_editing` are honoured.
-- **Imagery.** 4:3 programme images, 3:2 activity and venue images, 1:1 portraits. Original generated sample pictures
-  (CC0, `media/NOTICE.md`) in soft natural light with a cool-warm grade, no text in the picture, no close faces of
-  children; the preschool kit uses gouache-style illustration of rooms and activities instead of photographs. Every kit
-  works with the pictures omitted: a missing picture leaves a typographic panel, never an empty box.
-- **Voice.** Plain, concrete, sentence case. Action labels say what happens: View the programme, Arrange a visit,
-  Volunteer, Register. Acronyms are explained. Practical detail (where, when, who for, what it takes) is never replaced
-  by warmth.
+- **Faces.** Nunito Sans for headings (760 in the theme's own look, sentence case, slightly tight) over Source Sans 3
+  for reading at 18 px. The opening statement runs 36 to 64 px, a page title 34 to 56, a section title to 44. Labels are
+  15 to 16 px in sentence case. Learning sets headings in Plus Jakarta Sans, and Quiet in Source Sans 3.
+- **Colour.** The theme's own look: mist `#e6efec`, white cells, ink `#12303f`, marine `#175576`, deep navy `#0e2f40`,
+  and lime `#d3ec6a` for dates alone. The opening, its board, the strip of detail cells, the header and the closing band
+  each have tokens of their own (`color.opening`, `color.board`, `color.strip`, `color.header`, `color.closing` and
+  their inks), so a look can colour whole areas of the first screen and every pair is checked in `contrast.ts`. A
+  component reads them with a core fallback, so it draws in full on another theme's site.
+- **Shape.** 14 px outer corners on a board (`radius.board`), hairlines between its cells, 8 px buttons, no shadows but
+  an open menu's. Pictures fill their cell to the edge.
+- **Rhythm.** Up to 92 px between sections, 20 to 32 px inside a board.
+- **Motion.** Colour and underline feedback only, 140 to 200 ms.
+- **Imagery.** Documentary photographs from inside the group: people doing the thing the page is about. The preschool
+  kit uses gouache illustration of its rooms. All original, fictional and CC0 (`media/NOTICE.md`), with no words in the
+  picture. Every component works with no picture.
+- **Voice.** Plain, concrete, sentence case. A button says what happens. Where, when and what it takes stay beside it.
 
 ## The strong moves
 
-Foundation's move is a warm serif editorial page; Pavilion's is a **civic, modular page built from ruled information
-panels**. Three devices recur, and each has a job:
-
-1. **The ruled panel.** A white surface on one hairline, divided into columns or rows by hairlines. It carries a set of
-   related facts or routes (audience routes, practical information, a day's sessions) and is how the theme groups what
-   Foundation leaves as open space.
-2. **The date chip.** A small lime chip (month in letters over a day number at body-plus size, never a display
-   numeral) beside a programme or event title, always with the full readable date in the row's text and a `<time>`
-   element. It appears only where a date is content: event rows, sessions, story dates. Past rows lose the lime.
-3. **The route row.** A labelled link ("For families", "Volunteer") with a one-sentence explanation and an arrow,
-   used for audiences and next steps. On a phone routes stack in a clear order with the explanation kept.
+1. **The board** (`hero.split`): six layouts of the same cells. Default, the title beside the picture with the date and
+   details along the foot; Picture first, its mirror; Wide picture below, under a large date; Wide picture above;
+   Full-width picture, the board rising from its foot; Ledger, the title over a list of routes beside a tall picture.
+   On a phone the date comes straight after a band of the picture, and Ledger's picture heads its list of routes.
+2. **The date cell.** The highlight colour, with the day set large. It appears only for a real date; an empty day hides it.
+3. **Open ground between boards.** Route rows, questions, a featured story and the participation copy stand on the
+   section's own ground on hairlines, so a page alternates one board with one open section, never a run of white boxes.
 
 ### Moves by family
 
-- `shell`: a quiet bar: identity, the key routes, one primary action; the header notice carries one practical line
-  (the next gathering, the registration deadline); a footer that puts **contact, location and hours first**, then
-  navigation and policy links, on the inverse ground.
-- `hero`: a restrained statement and one relevant picture (`hero.split`, 3:2, 10 px radius), or a type-only
-  statement with the primary routes beneath it (`hero.centered`, start-aligned); `hero.screenshot` is a framed
-  programme or form view. Headlines stay at 46 to 60 px; the picture is not full screen.
-- `routes.audience` (own component): two to four routes as one ruled panel, a label, a title, one sentence, an arrow.
-- `info.panel` (own component): the practical-information panel: label and value rows (where, when, fees, access,
-  contact) in one ruled panel, an optional action beside it; empty rows hide.
-- `features`: `features.grid` is a ruled panel of columns, not three cards; `features.bento` mixes one image cell with
-  ruled text cells; `features.alternating` keeps rows of picture and text.
-- `content`: `content.media` is a framed picture beside copy; `content.steps` is a numbered participation process on
-  one rule; `content.schedule` is the agenda (time column, title, room, details) grouped under day headings;
-  `content.pages` is a ruled list of linked pages with their summaries; `content.text` is a 720 px reading column with
-  an optional heading rail.
-- `blog` (collection feeds, used for programmes, events, sessions, stories and news): the grid layout draws
-  **programme cards** (4:3 picture, category as a plain label, title, short detail, arrow); the text-only layout draws
-  **date rows** (date chip, title, category, excerpt, whole row a link); featured-first leads with one larger card.
-  The feed fills title, date, category, excerpt, picture and link, so those fields carry a programme's name, date,
-  audience or place and one practical detail.
-- `team`: one portrait ratio (1:1), name and role flush below, a missing portrait becomes a monogram panel.
-- `faq`: a heading rail beside a hairline list, questions at 44 px or more.
-- `cta`: a calm ruled panel with one primary action (Get involved, Register); a page ends on the Closing band layout,
-  the action set right after its copy on a white band under one hairline, never a dark block stacked on the dark footer;
-  never a fake progress meter.
-- `contact`: a ruled list of methods; one-column forms with labels above and a plain statement of what happens next.
-- `stats`, `testimonials`, `logos`: kept quiet and optional. Their defaults make no claim; the kits do not place them
-  unless supplied by the owner, and a logo strip hides when empty.
-- `pricing`, `data`, `tabs`, `media`, `site`, `layout`, `block`, `shop`: on the same panels and tokens; none invents
-  proof.
+- `shell`: the header stands on its look's own ground with the name large and one action; its notice is optional and
+  carries one dated line. The footer leads with the name and a panel of contact facts, the page lists beside it.
+- `hero`, `intro`: `hero.split` is the board; `intro.page` opens an inner page on the same ground with a large title.
+- `routes.audience`: Panel (cells side by side), Rows (open ruled rows beside the heading), Week (a board led by a brand
+  cell, each row led by its day; with five or more rows the brand cell runs across the top).
+- `info.panel`: Beside is a board of the title cell and the ruled facts; Stacked is the list alone under its heading.
+- `content`: `content.steps` is a board of numbered cells (or a rail beside the heading); `content.schedule` heads each
+  day with a brand bar and joins days side by side; `content.media` sets a large picture beside open copy.
+- `blog`: cards with the picture to their edges, date rows with a chip, and a featured story with no box.
+- `features`: cells in one board, pictures to the edge.
+- `cta`: Default is a board of the copy and its action; Closing band fills the page's width in the look's closing colour.
+- `team`, `faq`, `contact`, `pricing`, `data`, `tabs`, `media`, `site`, `block`, `shop`: hairlines and white cells on the
+  same tokens. `stats`, `testimonials` and `logos` make no claim until the owner supplies one.
 
 ## How Pavilion differs
 
-- **Foundation.** Serif editorial, hairlines and open space, pill buttons, green. Pavilion is sans, ruled-panel
-  modular, rectangular buttons, deep blue with lime cues, and puts dates, routes and practical facts in structured
-  panels on the first screen.
-- **Studio (Rondo).** Expressive scale and graphic asymmetry. Pavilion's headline tops out at 60 px, its grid is
+- **Foundation.** Serif editorial, hairlines and open space, pill buttons, green. Pavilion is sans, joined
+  boards and whole cells of colour, and puts dates, routes and practical facts on the first screen.
+- **Studio (Rondo).** Expressive scale and graphic asymmetry. Pavilion's headline tops out at 64 px, its grid is
   stable, and a date or access detail is never overpowered by decoration.
 - **Haven (Solway).** Practitioner-led reassurance and appointments. Pavilion is organisation, programme and group
   led, with several routes and shared information; swapping "treatment" for "programme" would still leave Haven's
@@ -116,12 +84,12 @@ Research (Ask Google, December 2026) that shaped the choices, and what was adopt
 | Finding | Decision |
 | --- | --- |
 | Charity sites: plain mission statement and next action within three seconds; direct-to-form donation links; real documentary imagery; WCAG 2.2 AA and visible focus; reduced motion | Adopted: concrete hero statement, one primary action, donation as a link to the provider, orange 2 px focus, no autoplay. Rejected: impact counters, donation amount pickers without a real provider. |
-| Conference sites: date, place and registration in the first view; type-forward heroes; agenda by time and track; single-column chronological schedule on phones; speakers linked to their sessions | Adopted: facts strip with the hero, agenda grouped by day with track and room labels, speaker and session relations through collection references. Rejected: multi-track time matrix on phones, starred itineraries, countdowns. |
+| Conference sites: date, place and registration in the first view; type-led heroes; agenda by time and track; single-column chronological schedule on phones; speakers linked to their sessions | Adopted: the date as the largest cell of the opening, agenda grouped by day with track and room labels, speaker and session relations through collection references. Rejected: multi-track time matrix on phones, starred itineraries, countdowns. |
 | Childcare sites: age groups, daily rhythm, admissions steps and a visit action above all else; warm neutrals with sage, ochre and terracotta rather than primary colours; real or illustrative rooms | Adopted: Learning variation (cream, teal action, warm yellow cue), gouache-style scenes, typical-day sequence, "Arrange a visit". Rejected: published ratios, inspection ratings and places (owner-supplied). |
 | Community and faith sites: "Plan your visit" above the fold, literal navigation (Visit, About, Events, Groups, Give), list-style events rather than empty monthly grids, separate leaders from content | Adopted: newcomer information near the top, event date rows, group pages. Rejected: sliders, building-first photography, a calendar grid. |
 | Tutors: subjects and levels routed up front, a named educator, diagnostic first lesson, formats stated, no guarantees, an enquiry form that qualifies the learner | Adopted: programme routes by level, teaching approach steps, delivery formats, a form asking subject, level and format only. Rejected: results claims, review stars. |
-| Event lists: dates inline with spelled-out months and "to" for ranges, `<time datetime>`, past events separated, small date chips rather than giant numerals | Adopted: date chip beside inline text, past state dropped to muted ink. |
-| Typography: humanist sans headings at 600 to 700, slightly tight tracking, body 18 px at 1.6 to 1.65; rounded sans reads childish | Adopted: DM Sans 650 to 680 over Inter 18 px. Plus Jakarta Sans only in the Learning variation. |
+| Event lists: dates inline with spelled-out months and "to" for ranges, `<time datetime>`, past events separated, one clear date per event | Adopted: a large date cell for the one next date, small chips beside inline text in lists, past dates in muted ink. |
+| Typography: humanist sans headings with slightly tight tracking; body 18 px at 1.6 to 1.65 | Adopted: Nunito Sans over Source Sans 3. Plus Jakarta Sans only in the Learning look. |
 | Imagery: consistent grade, fixed aspect ratios, 8 to 12 px corners, typography-first fallbacks when pictures are missing | Adopted throughout. |
 | Audience routing: task-based labels with verbs, two to four blocks stacked on phones, no mega-menus | Adopted as `routes.audience`; headers stay at five to seven items. |
 
@@ -134,15 +102,15 @@ prevalence, and no outcome claim is used as a reason.
 | Recommendation | Class | What Pavilion does |
 | --- | --- | --- |
 | Distinct routes for distinct reasons to visit (COM-01, COM-02) | Adopt | `routes.audience` after the first statement on every kit's home; labels are plain destinations (For families, Volunteer); a solo tutor routes by level, not by persona. |
-| A small modular vocabulary: date labels, programme tags, framed image areas (COM-03) | Adopt | The lime date chip and category label are the only coloured marks; each carries information; no patch, badge or per-card colour. |
+| A small modular vocabulary: date labels, programme tags, framed image areas (COM-03) | Adopt | The date cell or chip and the category label carry information; no patch, badge or per-card colour. |
 | Accessibility and content simplification as design; a concise "Before you start" block (COM-01, COM-07) | Adopt | `info.panel` ("Before you start", "Plan your visit", "At a glance") on programme, group, session, age-group and role detail pages and on every kit home: who it is for, format, place, when, cost, what to bring; empty rows hide. |
 | Programme and schedule information as the main content (COM-05) | Adopt | Programme cards carry audience, format, place and date in the feed excerpt; detail pages expand to participation steps; news stays a secondary strip. Available places stay owner-supplied or absent. |
 | Reliable event structure: session and speaker relations, compact agenda and phone list mode, day, time zone, track, room not by colour alone (COM-06) | Adopt | Sessions and speakers are collections with references; the agenda is a ruled day list with the time first; track and room are text labels. Date refresh plan in `kits/dates.ts`. |
 | Design the whole mobile participation path (COM-04) | Adopt | Header primary action per kit (Get involved, Plan your visit, Ask about lessons, Arrange a visit, Register); detail pages keep the facts beside the action; no unconnected amount selector or payment form; forms say honestly when not connected. |
 | Dignity and verifiable detail; no invented evidence (COM-01, COM-02) | Adopt | No impact numbers, logos, testimonials or ratings; each kit is complete without proof; sample pictures are fictional, described as illustrative. |
 | Three density modes (welcome, browsing, practical detail) | Adopt | Spacious home intros, compact ruled lists for browsing, panels for practical detail. |
-| Expressive illustration or highlight variations for preschool and conference | Experiment | The preschool kit uses gouache-style illustration and the Learning variation; the conference kit stays type-led with the lime cue. |
-| Oversized display type, scene-based motion, animated identity | Reject for this theme | Studio's territory; essential dates and times stay at reading size and nothing moves on its own. |
+| Expressive illustration or highlight variations for preschool and conference | Experiment | The preschool kit uses gouache-style illustration and the Learning variation; the conference kit is the Civic look with its date as the largest thing on the page. |
+| Oversized display type, scene-based motion, animated identity | Reject for this theme | Studio's territory; a date is large only where it is the point of the page, and nothing moves on its own. |
 | Disclosure for secondary detail only | Already satisfied | FAQ accordions only; fees, hours, venue and routes are always visible. |
 | Payment wallets, recurring giving, account, LMS, membership, live availability | Defer | Provider features: kits link to a setup state, never imitate the provider. |
 | Real impact evidence, accessibility conformance badges | Defer | Owner-supplied only. |
@@ -152,31 +120,29 @@ prevalence, and no outcome claim is used as a reason.
 `routes.audience` (audience route group) and `info.panel` (practical-information panel). Programme cards, date rows and
 session rows are layouts of the collection feeds (`blog.posts`, `blog.featured`); the agenda is `content.schedule`.
 
-## Variations
+## Looks
 
-1. **Civic** (default): soft neutral, deep blue, lime highlight.
-2. **Learning**: warm cream, teal-blue action, warm-yellow highlight, Plus Jakarta Sans headings.
-3. **Quiet**: nearly white and ink, one subdued slate action, a pale grey highlight.
+The tokens are the theme's own look, and four variations stand beside it. Each changes the opening's ground, the board's
+cells, the header, the closing band, the heading voice and the corners. Every look maps every token any other sets.
 
-Every variation maps every core token and keeps every contrast pair in `contrast.ts`.
+| Look | Ground of the first screen | Board and date | Headings and shape |
+| --- | --- | --- | --- |
+| The theme's own | mist, white header | white title, marine details, lime date | Nunito Sans 760, 14 px |
+| `gather` | cream and a wide photograph | cream title, brick details, apricot date, pill buttons | Nunito Sans 640, larger, 26 px |
+| `quiet` | lavender, header and opening | white ruled list, indigo action | Source Sans 3 650, 4 px |
+| `learning` | golden yellow, header and opening | cream title, deep teal details and action | Plus Jakarta Sans 720, 28 px |
+| `civic` | deep civic blue, header and opening | lime date and action, white details | Nunito Sans 860, compact, 8 px |
 
 ## Kits
 
-| Kit | Name | Audience | Collections |
-| --- | --- | --- | --- |
-| `charity` | Open Hands Initiative | volunteers and donors | programmes, stories, volunteer roles |
-| `community-faith` | Cedar Community | newcomers and members | gatherings, events, groups, contacts, faqs |
-| `tutor-coach` | Clear Path Learning | parents and learners | programmes, faqs |
-| `preschool-daycare` | Little Oaks Early Learning | parents | age groups, team, routine, faqs |
-| `conference` | Common Ground Forum | delegates | sessions, speakers, faqs |
+Each kit ships in a look of its own, with an opening composed for its purpose.
 
-Route plans are in each kit file's header comment and in the handoff report.
+| Kit | Name | Look | Opening | Collections |
+| --- | --- | --- | --- | --- |
+| `charity` | Open Hands Initiative | the theme's own | the board: next garden day beside people sharing the harvest | programmes, stories, volunteer roles |
+| `community-faith` | Cedar Community | `gather` | full-width picture of the lunch table, the Sunday invitation rising from it | gatherings, events, groups, contacts, faqs |
+| `tutor-coach` | Clear Path Learning | `quiet` | a directory of learner levels joined to a photograph of a lesson | programmes, faqs |
+| `preschool-daycare` | Little Oaks Early Learning | `learning` | the illustrated room across the top, admissions facts under it | age groups, team, routine, faqs |
+| `conference` | Common Ground Forum | `civic` | the two dates set very large over the hall in session, then the programme | sessions, speakers, faqs |
 
-## Progress
-
-- Gate A1 (brief): approved as supplied by the specification package.
-- Gate A2 (foundations): approved as supplied; sheet drawn from the committed tokens, every contrast pair passes.
-- Gate B (showcase and kits): approved as supplied; reviewers should look at the first three sections of each kit.
-- Built: 64 components, 19 layouts, 20 patterns, 3 variations, 5 kits (38 sample pictures), generic detail and listing layouts, AI examples.
-- Verified: build:fast, typecheck, Pavilion-scoped content, portability, sample-defaults, style-controls, compile, site-grid and design-lint tests; all kits captured at 360 and 1280 with no overflow; showcase and mix built. `builder:check` skipped (no Builder checkout).
-- Open: Builder gaps in `.tmp/handoff/builder-gaps.md` (feed ordering by date field, reverse relations, kit entry IDs); demo dates anchor in `kits/dates.ts` to refresh before release.
+Route plans are in each kit file's header comment. Demo dates anchor in `kits/dates.ts`; refresh them before a release.

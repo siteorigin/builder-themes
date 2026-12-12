@@ -499,11 +499,11 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: a weekly gathering, small groups and events. Everyone is welcome.' }, (b) => [
-        // The opening is Sunday: when, where and that nothing needs booking, beside people at tea after a gathering.
+        // The opening is Sunday: when, where and that nothing needs booking, over neighbours laying a shared table.
         // The header holds the one filled action (Plan your visit); the hero's link goes to what happens on arrival.
         b.place('hero.split', {
           eyebrow: 'Everyone welcome',
-          heading: 'Join us on a Sunday morning',
+          heading: 'Come and meet your neighbours',
           lead: 'Come on your own or bring someone along. Nobody expects you to know anyone.',
           primaryLabel: '',
           secondaryLabel: 'What happens on a first visit',
@@ -556,7 +556,6 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'week' } }
         ),
-        comingUp(b),
         connectContacts(b, b.place('team.grid', {
           eyebrow: 'People to ask',
           heading: 'Who to talk to before you come',
@@ -566,6 +565,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
             { portrait: sampleImage('community-faith-portrait-2'), name: 'David Cole', role: 'Groups coordinator', bio: 'Coordinates the groups and helps new people find one that suits them.', link: email(GROUPS_EMAIL) }
           ]
         })),
+        comingUp(b),
         b.place(
           'cta.banner',
           {

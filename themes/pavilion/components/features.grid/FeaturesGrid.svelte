@@ -172,8 +172,9 @@
 		flex-direction: column;
 		align-items: flex-start;
 		gap: var(--so-space-sm);
+		--features-pad: var(--so-space-lg);
 		min-width: 0;
-		padding: var(--so-space-lg);
+		padding: var(--features-pad);
 		background: var(--features-cell);
 	}
 	:where(.features__card) :global(.features__icon) {
@@ -181,10 +182,14 @@
 		color: var(--features-label);
 	}
 	:where(.features__card) :global(.features__image) {
-		width: 100%;
+		/* Out to the cell's edges, as in the theme's boards. */
+		width: calc(100% + 2 * var(--features-pad));
+		max-width: none;
+		margin-block: calc(-1 * var(--features-pad)) var(--so-space-sm);
+		margin-inline: calc(-1 * var(--features-pad));
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
-		border-radius: var(--so-radius-sm);
+		border-radius: 0;
 	}
 	/* No picture chosen: a quiet frame, not an empty box. */
 	:where(.features__card) :global(.features__image:where(.so-img--placeholder)) {
@@ -229,7 +234,7 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.features__card {
-			padding: var(--so-space-xl);
+			--features-pad: var(--so-space-xl);
 		}
 		:where(.features--layout-two-columns, .features--layout-sticky-split) .features__card:where(:last-child:nth-child(odd)) {
 			grid-column: span 2;
@@ -332,5 +337,9 @@
 	}
 	:where(.features__grid--single) .features__card {
 		grid-column: auto;
+	}
+
+	.features__grid {
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
 	}
 </style>

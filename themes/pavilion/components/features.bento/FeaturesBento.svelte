@@ -383,6 +383,11 @@
 			height: 0;
 			min-height: 18rem;
 		}
+		/* Beside a picture the words take their own height, so the picture has all the rest of the cell. */
+		:where(.bento__featured:not(.bento__featured--type)) .bento__body {
+			flex: 0 0 auto;
+			padding: var(--so-space-xl);
+		}
 		:where(.bento__featured--type) .bento__body {
 			padding: var(--so-space-2xl);
 		}

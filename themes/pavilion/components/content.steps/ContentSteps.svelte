@@ -288,4 +288,59 @@
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 		}
 	}
+
+	/* Titles at the title size and text at reading size: the steps are the section's content, not its caption. */
+	.steps__title {
+		font-size: var(--so-text-h3-size);
+	}
+	.steps__text {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	/*
+	 * Default, desktop: one joined board, a cell for each step, its number large at the head of the cell.
+	 */
+	@media (min-width: 1024px) {
+		:where(.steps--layout-default) .steps__list {
+			--steps-gap: 1px;
+			gap: 1px;
+			overflow: hidden;
+			border: 1px solid var(--so-color-border);
+			border-radius: var(--so-radius-board, var(--so-radius-lg));
+			background: var(--so-color-border);
+		}
+		:where(.steps--layout-default) .steps__list:where(.steps__list--fours, .steps__list--threes) {
+			row-gap: 1px;
+		}
+		:where(.steps--layout-default) .steps__step {
+			padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-xl);
+			row-gap: var(--so-space-lg);
+			background: var(--so-color-surface);
+			color: var(--so-color-text);
+		}
+		:where(.steps--layout-default) .steps__step:where(:not(:last-child))::before {
+			content: none;
+		}
+		:where(.steps--layout-default) .steps__marker {
+			place-items: center start;
+			width: auto;
+			background: none;
+			color: var(--so-color-brand);
+			font-family: var(--so-text-date-family, var(--so-text-stat-family));
+			font-size: var(--so-text-date-size, var(--so-text-stat-size));
+			font-weight: var(--so-text-date-weight, var(--so-text-stat-weight));
+			letter-spacing: var(--so-text-date-tracking, var(--so-text-stat-tracking));
+		}
+		:where(.steps--layout-default.steps--tone-inverse) .steps__list {
+			border-color: transparent;
+			background: color-mix(in srgb, var(--so-color-on-inverse) 24%, var(--so-color-inverse));
+		}
+		:where(.steps--layout-default.steps--tone-inverse) .steps__step {
+			background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
+			color: var(--so-color-on-inverse);
+		}
+		:where(.steps--layout-default.steps--tone-inverse) .steps__marker {
+			color: var(--so-color-accent);
+		}
+	}
 </style>

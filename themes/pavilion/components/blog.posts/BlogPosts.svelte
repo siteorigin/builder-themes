@@ -875,4 +875,28 @@
 			gap: var(--so-space-lg);
 		}
 	}
+
+	/* A card with a picture is a board: the picture fills it to the edge and the words sit in the cell beside or under it. */
+	.posts__card:where(:has(.posts__media)) {
+		gap: 0;
+		padding: 0;
+		overflow: hidden;
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
+	}
+	:where(.posts__card:has(.posts__media)) .posts__media {
+		display: grid;
+		align-self: stretch;
+	}
+	:where(.posts__card:has(.posts__media)) :global(.posts__image) {
+		min-height: 100%;
+		border-radius: 0;
+	}
+	:where(.posts__card:has(.posts__media)) .posts__body {
+		padding: var(--so-space-lg);
+	}
+	@media (min-width: 768px) {
+		:where(.posts__card--lead:has(.posts__media), .posts__card--side:has(.posts__media)) .posts__body {
+			padding: var(--so-space-xl);
+		}
+	}
 </style>

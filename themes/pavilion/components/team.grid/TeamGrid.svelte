@@ -454,4 +454,13 @@
 			grid-template-columns: minmax(0, var(--so-container-reading));
 		}
 	}
+
+	/* One person, on a desktop: the introduction and the profile share the row, so neither stands alone. */
+	@media (min-width: 1024px) {
+		.team__inner:where(:has(> .team__intro + .team__grid--one)) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			align-items: start;
+		}
+	}
 </style>

@@ -146,7 +146,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           heading: 'The people your child will know',
           lead: 'Every child has a key adult from this team. You can meet them when you visit.',
           people: []
-        });
+        }, { variant: { tone: 'inverse' } });
         connect(b, team, 'people', ORDERED('staff', 'order'), TEAM_FIELDS);
         const steps = b.place(
           'content.steps',
@@ -581,9 +581,9 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           }
         },
         entries: [
-          { title: 'Alex Sample', publishedAt: demoDate(-60), draft: false, excerpt: 'A placeholder profile.', values: { role: 'Setting manager', credentials: '', order: 1 } },
-          { title: 'Sam Example', publishedAt: demoDate(-59), draft: false, excerpt: 'A placeholder profile.', values: { role: 'Room leader', credentials: '', order: 2 } },
-          { title: 'Jo Placeholder', publishedAt: demoDate(-58), draft: false, excerpt: 'A placeholder profile.', values: { role: 'Early years practitioner', credentials: '', order: 3 } }
+          { title: 'Helen Marlow', publishedAt: demoDate(-60), draft: false, excerpt: '', values: { role: 'Setting manager', credentials: '', order: 1 } },
+          { title: 'Amina Yusuf', publishedAt: demoDate(-59), draft: false, excerpt: '', values: { role: 'Room leader', credentials: '', order: 2 } },
+          { title: 'Tom Ashby', publishedAt: demoDate(-58), draft: false, excerpt: '', values: { role: 'Early years practitioner', credentials: '', order: 3 } }
         ]
       },
       {

@@ -61,6 +61,7 @@ const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-defaul
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}:not(.hero, .intro)${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
+const AFTER_INTRO = `${SECTION_ROOT}:where(.intro)${ends('--tone-muted')} + ${SECTION_ROOT}${ends('--tone-default')}:not(${EXPLICIT_SPACING})`;
 
 /**
  * Every tab's panel shown at once, each under its tab's label, without the row of tabs: in print, and on screen inside
@@ -471,6 +472,9 @@ ${ALL_PANELS()}
    than two. A jump to the second stops a little further below the sticky header, since its heading now sits at its
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
+/* A page introduction on the opening ground (its standard tone) and a section on the page's own after it: where a look
+   gives the two one colour the section stands closer, so the page reaches its content sooner. */
+${AFTER_INTRO} { padding-block-start: var(--so-space-after-intro, var(--so-space-section)); }
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 `;
 

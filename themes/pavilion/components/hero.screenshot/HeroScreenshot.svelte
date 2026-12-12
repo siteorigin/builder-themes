@@ -114,11 +114,20 @@
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
-		background: var(--so-color-background);
-		color: var(--so-color-text);
+		/* The opening ground of the look, as under the board. */
+		background: var(--so-color-opening, var(--so-color-background));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.hero:where(.hero--tone-default) {
+		--so-surface-ink: var(--so-color-board-action, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-on-board-action, var(--so-color-on-brand));
+		--so-surface-ink-hover: var(--so-color-board-action-hover, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
 	}
 	.hero:where(.hero--tone-muted) {
 		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	.hero:where(.hero--tone-inverse) {
 		background: var(--so-color-inverse);
@@ -360,5 +369,14 @@
 		:where(.hero:not(.hero--layout-centered)) .hero__title:where(:only-child) {
 			grid-column: 1 / -1;
 		}
+	}
+
+	/* The words that stand on the opening ground take its inks. */
+	:where(.hero--tone-default) .hero__eyebrow {
+		color: var(--so-color-board-link, var(--so-color-brand));
+	}
+	:where(.hero--tone-default) .hero__caption,
+	:where(.hero--tone-default) .hero__lead {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
 	}
 </style>

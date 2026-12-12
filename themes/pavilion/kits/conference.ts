@@ -335,7 +335,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             eyebrow: DATE_RANGE,
             heading: 'Plan your two days',
             lead: 'See the sessions, then check the Register page for when booking opens.',
-            primaryLabel: 'Register',
+            primaryLabel: 'Registration details',
             primaryLink: pageLink('register'),
             secondaryLabel: 'View the programme',
             secondaryLink: collectionLink('sessions')
@@ -352,10 +352,10 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         b.place('layout.section', {}, { variant: { width: 'default', spacing: 'compact' }, slots: { content: [b.place('block.callout', {
           icon: 'info',
           eyebrow: 'Registration',
-          heading: 'The ticketing link has not been added yet',
+          heading: 'Registration opens soon',
           // The callout sits straight under the page's h1, so its heading is the next level down.
           headingLevel: 'h2',
-          text: 'We will add our ticketing provider’s link to this page once it is confirmed. The programme, speakers, venue and contact details are here now, and you can write to us to hear when registration opens.',
+          text: 'Ticket options and prices will appear here when booking opens. Until then, explore the programme or write to the organisers with a question.',
           actionLabel: 'Contact the organisers',
           actionLink: pageLink('contact')
         })] } }),
@@ -381,7 +381,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         b.place('content.steps', {
           eyebrow: 'When registration opens',
           heading: 'How it will work',
-          lead: 'The steps once the ticketing link is added.',
+          lead: 'Three steps, from choosing your days to arriving.',
           steps: [
             { icon: 'calendar', title: 'Choose your days', description: 'Pick the ticket that fits, from the options the organisers list here.' },
             { icon: 'external-link', title: 'Book with the provider', description: 'Registration and any payment happen on the ticketing provider’s own page, not on this site.' },
@@ -640,7 +640,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           { label: 'Venue', link: pageLink('venue') },
           { label: 'Contact', link: pageLink('contact') }
         ],
-        ctaLabel: 'Register',
+        ctaLabel: 'Registration',
         ctaLink: pageLink('register'),
       })
     ],

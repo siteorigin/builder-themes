@@ -270,4 +270,14 @@
 			aspect-ratio: 16 / 9;
 		}
 	}
+
+	/* The copy keeps clear of the picture beyond the columns' own gutter. */
+	@media (min-width: 1024px) {
+		:where(.media:not(.media--type)) .media__content {
+			padding-inline-start: var(--so-space-xl);
+		}
+		:where(.media--layout-media-end:not(.media--type)) .media__content {
+			padding-inline: 0 var(--so-space-xl);
+		}
+	}
 </style>

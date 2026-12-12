@@ -713,4 +713,15 @@
 			column-gap: var(--so-space-lg);
 		}
 	}
+
+	/* In a week the activity leads its row: who it is for and how to join are said in the reading weight. */
+	:where(.routes--layout-week) .routes__audience,
+	:where(.routes--layout-week) .routes__joining {
+		font-weight: var(--so-text-small-weight);
+	}
+	@media (max-width: 899.98px) {
+		:where(.routes--layout-week) .routes__title {
+			margin-block-start: var(--so-space-xs);
+		}
+	}
 </style>

@@ -202,8 +202,16 @@
 	.cta:where(.cta--layout-band) {
 		border-block-start: var(--so-border-default);
 	}
+	/* In the default tone the band is the page's closing colour, which each look chooses, with its own button. */
 	.cta:where(.cta--layout-band.cta--tone-default) {
-		background: var(--so-color-surface);
+		--so-surface-ink: var(--so-color-closing-action, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-on-closing-action, var(--so-color-on-brand));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-color-closing, var(--so-color-surface)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+		border-block-start-color: transparent;
+		background: var(--so-color-closing, var(--so-color-surface));
+		color: var(--so-color-on-closing, var(--so-color-text));
 	}
 	.cta:where(.cta--layout-band.cta--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -328,5 +336,12 @@
 		:where(.cta--layout-default .cta__panel:not(.cta__panel--link-only)) > .cta__copy:where(:has(+ .cta__actions)) {
 			min-height: 17rem;
 		}
+	}
+
+	.cta__eyebrow:where(.cta--layout-band.cta--tone-default *) {
+		color: inherit;
+	}
+	.cta__lead:where(.cta--layout-band.cta--tone-default *) {
+		color: var(--so-color-on-closing-muted, var(--so-color-muted));
 	}
 </style>

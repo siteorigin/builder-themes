@@ -1,18 +1,18 @@
 /**
  * The Clear Path Learning kit: a small, independent tutor's website. It explains who the lessons are for (routes by
- * learner level), how a first conversation and the lessons work, what the formats are, and how to ask. It makes no
+ * learner level, in the opening), how a first conversation and the lessons work, what the formats are, and how to ask. It makes no
  * promise about grades or exam results, and states no qualifications: those are the tutor's to add.
  *
  * Route plan
- *   /                         Home            hero.split, routes.audience, content.steps, content.media (tutor),
- *                                             info.panel, faq.list, cta.banner (inverse)
+ *   /                         Home            hero.split (the learner levels), content.media (tutor), content.steps,
+ *                                             info.panel, faq.list, cta.banner
  *   /programmes/              Programmes      the `programmes` collection's index (collection archive, layout
  *                                             tutor-coach-programmes)
  *   /programmes/<slug>/       Programme       one entry of `programmes` (layout tutor-coach-programme)
  *   /approach/                Approach        intro.page, content.text, features.alternating, content.steps, cta.banner
  *   /about/                   About           intro.page, content.media (portrait), info.panel, content.text, cta.banner
  *   /faqs/                    FAQs            intro.page, faq.list, cta.banner
- *   /contact/                 Contact         intro.page, contact.form (not connected), contact.details
+ *   /contact/                 Contact         intro.page, contact.details, contact.form (not connected)
  *
  * Collections: `programmes` (4, entry and index pages), `instructors` (1, data only: the tutor's profile), `faqs` (6,
  * data only: the questions the Home and FAQs pages show). The process steps (4) are the content.steps placements'
@@ -104,9 +104,9 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
           b.place(
             'hero.split',
             {
-              eyebrow: 'Independent tutor · Nadia Brennan',
-              heading: 'Lessons that start from where the learner is',
-              lead: 'Maths, reading and writing, and study skills, with one tutor.',
+              eyebrow: 'Independent tutor',
+              heading: 'Maths and English with Nadia Brennan',
+              lead: 'One-to-one and small-group lessons, online or in person.',
               primaryLabel: 'Ask about lessons',
               primaryLink: pageLink('contact'),
               secondaryLabel: 'See the programmes',
@@ -116,7 +116,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
               dateTime: '',
               // The levels are the opening: each row leads to the programmes written for it.
               facts: [
-                { label: 'Primary school', value: 'Reading, writing and number', link: level('primary') },
+                { label: 'Primary school', value: 'Reading and writing', link: level('primary') },
                 { label: 'Secondary school', value: 'Maths and study skills', link: level('secondary') },
                 { label: 'Sixth form', value: 'Study routines', link: level('post-16') },
                 { label: 'Adults', value: 'Back to maths and English', link: level('adult') }
@@ -126,29 +126,6 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             },
             { variant: { layout: 'ledger' }, overrides: { container: { base: { 'var:copyShare': 7 } } } }
           ),
-          b.place(
-            'routes.audience',
-            {
-              eyebrow: 'Where to start',
-              heading: 'Find lessons for your learner',
-              lead: 'Choose the level that fits best. Each link shows the programmes written for it.',
-              items: [
-                { audience: 'Primary school', title: 'Reading, writing and number', description: 'Small-group lessons that build the basics and the habit of practising.', linkLabel: 'Primary programmes', link: level('primary') },
-                { audience: 'Secondary school', title: 'Maths and study skills', description: 'One-to-one and online lessons for rebuilding confidence and working more steadily.', linkLabel: 'Secondary programmes', link: level('secondary') },
-                { audience: 'Sixth form and college', title: 'Study routines', description: 'Planning, note-taking and revision habits, held online around a busy week.', linkLabel: 'Post-16 programmes', link: level('post-16') },
-                { audience: 'Adult learners', title: 'Back to maths and English', description: 'Patient one-to-one lessons for adults returning to study or needing a refresher.', linkLabel: 'Adult programmes', link: level('adult') }
-              ]
-            },
-            { variant: { tone: 'muted', layout: 'rows' } }
-          ),
-          b.place('content.steps', {
-            eyebrow: 'How we work',
-            heading: 'Four steps from first message to lessons',
-            lead: 'There is no pressure to book. The first conversation is how we both find out whether lessons are a good fit.',
-            steps: stepItems(),
-            actionLabel: 'Read about the approach',
-            actionLink: pageLink('approach')
-          }),
           b.place(
             'content.media',
             {
@@ -165,8 +142,16 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
               linkLabel: 'About the tutor',
               link: pageLink('about')
             },
-            { variant: { tone: 'muted', layout: 'media-end' } }
+            { variant: { layout: 'media-end' } }
           ),
+          b.place('content.steps', {
+            eyebrow: 'How we work',
+            heading: 'Four steps from first message to lessons',
+            lead: 'There is no pressure to book. The first conversation is how we both find out whether lessons are a good fit.',
+            steps: stepItems(),
+            actionLabel: 'Read about the approach',
+            actionLink: pageLink('approach')
+          }, { variant: { tone: 'muted' } }),
           b.place('info.panel', {
             eyebrow: 'Practical details',
             heading: 'Formats, places and times',
@@ -180,7 +165,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             ],
             actionLabel: 'Ask about lessons',
             actionLink: pageLink('contact')
-          }, { variant: { layout: 'beside' } }),
+          }, { variant: { tone: 'inverse', layout: 'beside' } }),
           b.place(
             'faq.list',
             { eyebrow: 'Questions', heading: 'What parents and learners ask first', lead: 'More answers are on the FAQs page.', items: faqItems(4) },
@@ -292,6 +277,17 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask about lessons with {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Contact', heading: 'Ask about lessons', lead: 'Tell us who the learner is and what you would like lessons to help with.' }),
+        b.place('contact.details', {
+          eyebrow: 'Write or call',
+          heading: 'Contact details',
+          lead: 'Write or call: whichever suits you.',
+          items: [
+            { icon: 'mail', label: 'Email', value: 'lessons@example.com', link: { type: 'email', target: 'lessons@example.com' } },
+            { icon: 'phone', label: 'Phone', value: '+1 555 0142', link: { type: 'tel', target: '+15550142' } },
+            { icon: 'map-pin', label: 'Where', value: '12 Cedar Lane, or online', link: NO_LINK },
+            { icon: 'clock', label: 'Hours', value: 'After school and weekends, by arrangement', link: NO_LINK }
+          ]
+        }),
         b.place(
           'contact.form',
           {
@@ -305,18 +301,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             privacyNotice: []
           },
           { variant: { tone: 'muted' } }
-        ),
-        b.place('contact.details', {
-          eyebrow: 'Other ways to reach us',
-          heading: 'Contact details',
-          lead: 'Write or call: whichever suits you.',
-          items: [
-            { icon: 'mail', label: 'Email', value: 'lessons@example.com', link: { type: 'email', target: 'lessons@example.com' } },
-            { icon: 'phone', label: 'Phone', value: '+1 555 0142', link: { type: 'tel', target: '+15550142' } },
-            { icon: 'map-pin', label: 'Where', value: '12 Cedar Lane, or online', link: NO_LINK },
-            { icon: 'clock', label: 'Hours', value: 'After school and weekends, by arrangement', link: NO_LINK }
-          ]
-        })
+        )
       ])
     ],
     collections: [
