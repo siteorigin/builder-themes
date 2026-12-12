@@ -213,7 +213,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'business-protection', title: 'Business protection', route: '/business-protection/', description: 'Key person cover and shareholder protection, explained separately: what each protects, who owns it and who it pays.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Business protection', heading: 'Two different questions, two different kinds of cover', lead: 'What would happen to the business if someone it depends on could not work? And what would happen to their share of it? Each has its own answer.', image: sampleImage('joinery-workshop') }, { variant: { tone: 'inverse', layout: 'split-start' } }),
+        b.place('intro.page', { eyebrow: '', heading: 'Two different questions, two different kinds of cover', lead: 'What would happen to the business if someone it depends on could not work? And what would happen to their share of it? Each has its own answer.', image: sampleImage('joinery-workshop') }, { variant: { tone: 'inverse', layout: 'split-start' } }),
         b.place(
           'content.text',
           {
@@ -280,7 +280,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'claims', title: 'When you claim', route: '/claims/', description: 'What happens when you claim through {siteName}: who does what, the documents usually needed, and reviewing your cover afterwards.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'When you claim', heading: 'Call us first. We will take it from there.', lead: 'A claim usually comes at a hard time. You tell us what has happened once, and we deal with the insurer, the forms and the waiting.', image: sampleImage('rainy-window'), actionLabel: `Call ${PHONE}`, actionLink: tel }, { variant: { layout: 'photo-end' } }),
+          b.place('intro.page', { eyebrow: '', heading: 'Call us first. We will take it from there.', lead: 'A claim usually comes at a hard time. You tell us what has happened once, and we deal with the insurer, the forms and the waiting.', image: sampleImage('rainy-window'), actionLabel: `Call ${PHONE}`, actionLink: tel }, { variant: { layout: 'photo-end' } }),
           b.place(
             'content.steps',
             {
@@ -340,7 +340,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           link: pageLink('disclosures')
         });
         return [
-          b.place('intro.page', { eyebrow: 'Broker or insurer?', heading: 'Why use a broker at all?', lead: 'You can buy most cover straight from an insurer. Here is what a broker does differently, and what it costs you.' }, { variant: { layout: 'statement' } }),
+          b.place('intro.page', { eyebrow: '', heading: 'Why use a broker at all?', lead: 'You can buy most cover straight from an insurer. Here is what a broker does differently, and what it costs you.' }, { variant: { layout: 'statement' } }),
           b.place(
             'content.text',
             {
@@ -396,7 +396,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Disclosures', heading: 'Who we act for, and who we answer to', lead: 'We act for you, not for an insurer. This page says how we are regulated, and what to do if we let you down.' }, muted),
+        b.place('intro.page', { eyebrow: '', heading: 'Who we act for, and who we answer to', lead: 'We act for you, not for an insurer. This page says how we are regulated, and what to do if we let you down.' }, muted),
         // What a client of a broker most often needs here is the way to complain, so it is the page's main thing, as steps.
         b.place('content.steps', {
           eyebrow: 'Complaints',
@@ -436,14 +436,14 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             actionLink: tel,
             routes: [
               { label: 'How a claim runs', text: 'Who does what, from the first call to the decision', link: pageLink('claims') },
-              { label: 'Not a claim? A cover review', text: 'Tell us what you have, and we will ring you', link: { type: 'anchor', target: 'enquiry' } }
+              { label: 'Not a claim? A cover review', text: 'Tell us what you have, and we will arrange a time', link: { type: 'anchor', target: 'enquiry' } }
             ]
           }, { variant: { tone: 'inverse', layout: 'statement' } }),
           b.place('contact.form', {
             eyebrow: 'A review of your cover',
             heading: 'What cover do you have now?',
             contacts: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 9am to 5.30pm' }).map(({ icon: _icon, ...item }) => item),
-            lead: 'A line or two is enough. Your broker will call to arrange a time.',
+            lead: 'A line or two is enough. Your broker will reply within one working day to arrange a time.',
             endpoint: '',
             accessKey: '',
             fields: [

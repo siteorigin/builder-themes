@@ -17,7 +17,7 @@
 		headingLevel = 'h2',
 		lead = 'Sample quotes: replace them with your clients’ own words, used with their permission.',
 		items,
-		disclosure = 'Client views are their own and are not a guide to the advice you will receive. [Replace with your required wording.]',
+		disclosure = 'Client views are their own and are not a guide to the advice you will receive.',
 		variant_tone = 'muted',
 		so_text,
 		so_oi,

@@ -471,7 +471,7 @@
 		/* The bill's lines have room to keep their names to a line or two. */
 		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
 		:where(.data-table--measure-reading .data-table__intro + .data-table__body) :global(.so-table__scroll th.so-table__row-head) {
-			min-width: 15rem;
+			min-width: clamp(10.5rem, 28vw - 7.4rem, 15rem);
 			font-size: calc(var(--so-text-h3-size) * 0.8);
 		}
 	}
@@ -557,6 +557,7 @@
 	}
 	.data-table__value {
 		margin: 0;
+		text-wrap: pretty;
 	}
 	/* The level, as in the table: the word after that many filled bars. */
 	.data-table__level {

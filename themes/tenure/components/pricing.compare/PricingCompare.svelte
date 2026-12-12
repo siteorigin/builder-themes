@@ -307,6 +307,14 @@
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
+	/* On a tablet three or four levels share the row: their names are set to the column, never broken in a word. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.compare__plan-name {
+			font-size: var(--so-text-body-size);
+			line-height: 1.25;
+			overflow-wrap: normal;
+		}
+	}
 	/* A level's fee in the serif, tabular, as the schedule and every other figure in the theme. */
 	.compare__price {
 		margin-block-start: var(--so-space-xs);

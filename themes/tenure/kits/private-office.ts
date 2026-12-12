@@ -229,7 +229,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           {
             eyebrow: 'An introduction',
             heading: 'Start with a conversation',
-            lead: 'Most families come to us through someone they trust. Call the office, or ask for an introduction and a principal will call you. The first meeting carries no charge, and if another office would serve you better we will name it.',
+            lead: 'Most families come to us through someone they trust. Call the office, or ask for an introduction and a principal will reply. The first meeting carries no charge, and if another office would serve you better we will name it.',
             primaryLabel: ACTION,
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
@@ -244,7 +244,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'philosophy', title: 'Philosophy', route: '/philosophy/', description: 'What {siteName} believes about looking after a family’s money: patience, letters you can follow and a fee you can see.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Philosophy', heading: 'Looking after money is mostly looking after people', lead: 'The decisions that matter most are rarely about markets. They are about what the money is for, who it is for, and how much worry it is worth.', image: sampleImage('principal-at-window') }, { variant: { tone: 'inverse', layout: 'band' }, overrides: { media: { base: { objectPosition: '50% 12%' } } } }),
+        b.place('intro.page', { eyebrow: '', heading: 'Looking after money is mostly looking after people', lead: 'The decisions that matter most are rarely about markets. They are about what the money is for, who it is for, and how much worry it is worth.', image: sampleImage('principal-at-window') }, { variant: { tone: 'inverse', layout: 'band' }, overrides: { media: { base: { objectPosition: '50% 12%' } } } }),
         b.place(
           'content.text',
           {
@@ -299,7 +299,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           link: null
         });
         return [
-          b.place('intro.page', { eyebrow: 'Who we are right for', heading: 'Few enough families to know every one', lead: 'We are not the right office for everyone. Here is what we ask of a new family, and what they should ask of us.', image: sampleImage('family-photographs') }, { overrides: { media: { base: { objectPosition: '12% 42%' } } }, variant: { layout: 'split' } }),
+          b.place('intro.page', { eyebrow: '', heading: 'Few enough families to know every one', lead: 'We are not the right office for everyone. Here is what we ask of a new family, and what they should ask of us.', image: sampleImage('family-photographs') }, { overrides: { media: { base: { objectPosition: '12% 42%' } } }, variant: { layout: 'split' } }),
           // On paper, the facts and the note ruled on it like every other ledger in the theme, with no boxes.
           b.place('layout.split', {}, { slots: { primary: [minimums], secondary: [fit] }, name: 'Minimums' }),
           b.place('features.grid', {
@@ -325,7 +325,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'investments', title: 'Investment approach', route: '/investments/', description: 'How {siteName} invests: a few mandates, chosen by what the money is for and the risk you can live with.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'Investment approach', heading: 'A portfolio built for what the money is for', lead: 'We manage each family’s portfolio ourselves, within a mandate agreed in writing: what it is for, how much it may move, and what we may and may not do.' }, opening),
+          b.place('intro.page', { eyebrow: '', heading: 'A portfolio built for what the money is for', lead: 'We manage each family’s portfolio ourselves, within a mandate agreed in writing: what it is for, how much it may move, and what we may and may not do.' }, opening),
           b.place('data.table', {
             eyebrow: 'Mandates',
             heading: 'Four mandates, one way of thinking',
@@ -375,7 +375,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'reporting', title: 'Reporting and reviews', route: '/reporting/', description: 'What {siteName} sends you and when: quarterly reports and two review meetings a year.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Reporting and reviews', heading: 'You will always know where things stand', lead: 'A written report every quarter, two meetings a year, and a principal you can ring in between.', image: sampleImage('quarterly-letter') }, { variant: { tone: 'inverse', layout: 'photo' } }),
+        b.place('intro.page', { eyebrow: '', heading: 'You will always know where things stand', lead: 'A written report every quarter, two meetings a year, and a principal you can ring in between.', image: sampleImage('quarterly-letter') }, { variant: { tone: 'inverse', layout: 'photo' } }),
         b.place(
           'content.cycle',
           {
@@ -468,7 +468,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Disclosures', heading: 'For the record', lead: 'Who regulates the office, the risk in what we do, and what to do if we fall short.' }, { variant: { layout: 'statement' } }),
+        b.place('intro.page', { eyebrow: '', heading: 'For the record', lead: 'Who regulates the office, the risk in what we do, and what to do if we fall short.' }, { variant: { layout: 'statement' } }),
         b.place('layout.split', {}, {
           ...sheet,
           slots: {
@@ -489,7 +489,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Request an introduction to {siteName}.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'Contact', heading: 'Request an introduction', lead: 'Call, write or use the form. A principal will reply within one working day to arrange a first meeting.', image: sampleImage('meeting-table') }, { variant: { layout: 'split' } }),
+          b.place('intro.page', { eyebrow: '', heading: 'Request an introduction', lead: 'Call, write or use the form. A principal will reply within one working day to arrange a first meeting.', image: sampleImage('meeting-table') }, { variant: { layout: 'split' } }),
           b.place('contact.form', {
             eyebrow: '',
             heading: 'Tell us a little about your family',
@@ -509,7 +509,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             nextSteps: 'A principal replies within one working day to arrange an introductory meeting, at our office or at your home.',
             privacyNotice: PRIVACY_LINE
           }, { variant: { tone: 'sheet', layout: 'wide' }, anchor: 'enquiry', name: 'Enquiry form' }),
-          connect(b, b.place('team.grid', { eyebrow: 'Who will reply', heading: 'Ask for a principal by name', rosterLabel: '', lead: '' }, { variant: { layout: 'roster' } }), 'people', 'people', PEOPLE_GRID_FIELDS)
+          connect(b, b.place('team.grid', { eyebrow: 'Who will reply', heading: 'Ask for someone by name', rosterLabel: '', lead: '' }, { variant: { layout: 'roster' } }), 'people', 'people', PEOPLE_GRID_FIELDS)
         ];
       })
     ],

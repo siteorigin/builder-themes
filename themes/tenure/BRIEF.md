@@ -61,7 +61,7 @@ Not a bank, not fintech, not navy, not a law-firm gavel. Stately display serif, 
    carries the eyebrow over an engraved line, the heading, and either a lede or a list of routes, one primary action
    and an arrow link. It has five stances: *standing* beside the subject, a full-height *column*, a low *band* along
    the whole foot of a picture that is seen whole above it, a *statement*, where the heading crosses the page above a panorama and the panel
-   holds the rest, and *doors*, where two routes are the plaques themselves, as tall panels on the deep ground. The same material returns down the page: the **nameplate** on each principal's portrait, a pale
+   holds the rest, and *doors*, where two routes are the plaques themselves, one over the other beside a tall photograph on the deep ground. The same material returns down the page: the **nameplate** on each principal's portrait, a pale
    plaque on a wide photograph, the opening of an inner page, and the **closing panel**, which rises out of the footer.
    On phones the photograph is a short band and the panel overlaps its foot. Never text over a darkened photo.
 2. **Figures under hairlines.** Directly under the plaque, a strip of three or four serif figures on linen, each above
@@ -145,7 +145,7 @@ provider logos or counts. Route plans are written at the top of each kit file.
 | `planner` (flagship, default) | Harrow & Lane Planning | **Claret**: a garnet plaque standing at the start of a sunlit room with two chairs; light header; pages open on a plaque | Figures, principals and roster, a service ledger, why independent on a street photograph, the first hour; portfolios with a level table, fees with a worked bill | Arrange a first conversation |
 | `private-office` | Calder Private Office | **Graphite**, dark: a tall column with an engraved brass line beside two principals at work; dark header; pages open in split, band and type, then read on a light sheet | Who the office is for, the people, why it stays small, the year by its seasons; three questions of fit, reporting, fees that begin with an example | Request an introduction |
 | `risk-broker` | Fairwater Cover | **Spruce**: a pale plaque at the end, listing situations, over a green family hallway; deep green header | The claim call straight under the opening, the brokers, life stages, kinds of cover; business protection; broker or insurer; Contact opens on the claim line | Review my cover |
-| `estate-practice` | Ashby Estates & Trusts | **Oxford ink**: one sentence over two tall doors on the deep aubergine, beside a wisteria-hung door; pages open on statements, panoramas and lists of what to do | The people, how a will is made, wills, trusts and administration, what to read first; a gentle after-a-death page, executor services, documents, fees | Book a consultation |
+| `estate-practice` | Ashby Estates & Trusts | **Oxford ink**: one sentence over two broad routes on the deep aubergine, beside a wisteria-hung door; pages open on statements, panoramas and lists of what to do | The people, how a will is made, wills, trusts and administration, what to read first; a gentle after-a-death page, executor services, documents, fees | Book a consultation |
 
 No two kits share a look, a ground, a stance or an order of sections.
 

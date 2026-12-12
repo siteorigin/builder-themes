@@ -200,7 +200,7 @@
 
 	/* The return: a sentence that closes the ledger, in the ink. */
 	.cycle__return {
-		padding-block-start: var(--so-space-md);
+		padding-block-start: var(--so-space-lg);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 	}
@@ -216,6 +216,10 @@
 	.cycle__actions {
 		margin-block-start: var(--so-space-xl);
 	}
+	/* Straight after the ledger's closing sentence, the link is the next line of it. */
+	.cycle__actions:where(.cycle__loop:has(.cycle__return) + .cycle__actions) {
+		margin-block-start: var(--so-space-xs);
+	}
 
 	@media (min-width: 768px) {
 		.cycle__intro {
@@ -230,9 +234,6 @@
 		}
 		.cycle__words:where(.cycle__stages:not(.cycle__stages--timed) .cycle__words) {
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-		}
-		.cycle__return {
-			padding-inline-start: calc((100% - 2 * var(--so-grid-gutter)) * 5 / 12 + var(--so-grid-gutter));
 		}
 	}
 

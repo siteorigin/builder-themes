@@ -187,7 +187,7 @@ ${SURFACES}
 }
 
 /* An article's topics above its title are links on their own, each a full target. */
-:where(article, nav) > :is(p, div, span).so-rich :is(a):where(:only-child, p > a) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+:where(article > div, nav) > .so-rich > p > a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
 .so-plain-link:hover { text-decoration: underline; text-underline-offset: 3px; }

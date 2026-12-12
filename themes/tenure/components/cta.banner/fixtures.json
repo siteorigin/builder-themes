@@ -146,7 +146,7 @@
 				}
 			]
 		},
-		"variant": {
+		"variants": {
 			"tone": "inverse",
 			"layout": "compact"
 		}

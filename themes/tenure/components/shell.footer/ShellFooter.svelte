@@ -150,7 +150,7 @@
 	.footer {
 		--footer-quiet: color-mix(in srgb, currentColor 76%, transparent);
 		--footer-rule: color-mix(in srgb, currentColor 20%, transparent);
-		padding-block: var(--so-space-3xl) var(--so-space-xl);
+		padding-block: var(--so-space-2xl) var(--so-space-xl);
 		font-family: var(--so-font-body);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -180,7 +180,7 @@
 	.footer__lead {
 		display: grid;
 		gap: var(--so-space-lg);
-		padding-block-end: var(--so-space-2xl);
+		padding-block-end: var(--so-space-xl);
 	}
 	/* Stacked, the disclosure still opens the footer, as it does beside the wordmark on a wide screen. */
 	@media (max-width: 899.98px) {

@@ -231,6 +231,7 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
 	}
 	:where(.cta__value) :global(.cta__value-link) {
 		color: inherit;
@@ -301,7 +302,7 @@
 	}
 	/* Compact: the same plaque, lower, for a page that is short itself. Its facts stand two to a row on a phone. */
 	.cta:where(.cta--layout-compact) {
-		padding-block-start: var(--so-space-3xl);
+		padding-block-start: var(--so-space-2xl);
 	}
 	.cta__panel:where(.cta--layout-compact .cta__panel) {
 		row-gap: var(--so-space-lg);
@@ -318,7 +319,7 @@
 	}
 	@media (min-width: 768px) {
 		.cta__panel:where(.cta--layout-compact .cta__panel--tone-inverse) {
-			padding-block: var(--so-space-2xl);
+			padding-block: var(--so-space-xl);
 		}
 	}
 	@media (min-width: 1024px) {

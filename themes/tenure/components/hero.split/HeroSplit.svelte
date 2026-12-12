@@ -480,8 +480,15 @@
 		border-radius: var(--so-radius-sm);
 	}
 	@media (hover: hover) {
-		:where(.hero__route:hover) :global(.hero__route-link) {
+		/* design-lint-allow selector-weight: the theme's plain link underlines itself whole on hover, the arrow at the row's end with it */
+		.hero__route :global(.hero__route-link:hover) {
+			text-decoration: none;
+		}
+		/* Under the words alone, never the arrow at the row's end. */
+		:where(.hero__route:hover) :global(.hero__route-link > span) {
 			text-decoration-line: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.18em;
 		}
 	}
 	.hero__route-text {
@@ -525,6 +532,11 @@
 		.hero__container:where(.hero:not(.hero--photo, .hero--stance-statement) .hero__container) {
 			padding-inline: 0;
 		}
+		/* With no photograph the panel is the whole opening: the section's own air above and below, and no engraved line. */
+		.hero__panel:where(.hero:not(.hero--photo, .hero--stance-statement, .hero--stance-doors) .hero__panel) {
+			padding: var(--so-space-3xl) var(--so-container-gutter);
+			outline: 0;
+		}
 		.hero__actions {
 			align-self: stretch;
 			flex-direction: column;
@@ -539,6 +551,14 @@
 		/* A shallower band on the narrowest phones, so the first action is on the first screen. */
 		.hero__figure:where(.hero:not(.hero--stance-statement) .hero__figure) {
 			aspect-ratio: 16 / 9;
+		}
+		/* A column's photograph has its people on the far side: drawn closer, so they fill a phone's band. */
+		:where(.hero--stance-column .hero__figure) :global(.hero__media) {
+			transform: scale(1.3);
+			transform-origin: 100% 35%;
+		}
+		:where(.hero--stance-column.hero--layout-plaque-end .hero__figure) :global(.hero__media) {
+			transform-origin: 0% 35%;
 		}
 		.hero__statement {
 			padding-block: var(--so-space-xl) var(--so-space-lg);
@@ -731,7 +751,30 @@
 		}
 	}
 
-	/* Doors: the theme's deep ground, the heading across it, and each route a tall panel: the choice is the page. */
+	/* Nothing stands beside the words now, so they start at the page's edge whichever side the plaque was on, and any
+	   routes take the other half. */
+	@media (min-width: 768px) {
+		.hero__panel:where(.hero:not(.hero--photo, .hero--stance-statement, .hero--stance-doors) .hero__panel) {
+			grid-column: 1 / span 7;
+		}
+		.hero__panel:where(.hero:not(.hero--photo, .hero--stance-statement, .hero--stance-doors) .hero__panel:has(.hero__routes)) {
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: calc(2 * var(--so-grid-gutter));
+			/* The last row takes what the routes need beyond the words, so the words keep their own spacing. */
+			grid-template-rows: repeat(4, auto) 1fr;
+		}
+		.hero__routes:where(.hero:not(.hero--photo, .hero--stance-statement, .hero--stance-doors) .hero__routes) {
+			grid-column: 2;
+			grid-row: 1 / span 5;
+			align-self: start;
+			justify-self: stretch;
+			margin-block-start: 0;
+		}
+	}
+
+	/* Doors: the theme's deep ground, the heading across it, and each route a panel of its own: the choice is the page. */
 	.hero:where(.hero--stance-doors) {
 		padding-block-end: var(--so-space-2xl);
 		background-color: var(--so-color-inverse);
@@ -840,7 +883,7 @@
 	}
 	@media (min-width: 1024px) {
 		.hero__stage:where(.hero--photo.hero--stance-doors .hero__stage) {
-			grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-grid-gutter);
 			width: 100%;
 			max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -853,11 +896,36 @@
 		}
 		.hero__figure:where(.hero--stance-doors .hero__figure) {
 			margin: 0;
-			height: clamp(16rem, 37svh, 21rem);
+			height: 100%;
 			aspect-ratio: auto;
 		}
 		:where(.hero--stance-doors .hero__figure) :global(.hero__media) {
 			object-position: 50% 30%;
+		}
+		/* Beside the photograph the doors stand one over the other, each read in one sweep to its arrow. */
+		.hero__routes:where(.hero--photo.hero--stance-doors .hero__routes) {
+			grid-auto-flow: row;
+			gap: var(--so-space-md);
+		}
+		.hero__route:where(.hero--photo.hero--stance-doors .hero__route) {
+			justify-content: center;
+			min-height: clamp(9.5rem, 20svh, 11.5rem);
+			padding: var(--so-space-lg) var(--so-space-xl);
+		}
+		.hero__route-text:where(.hero--photo.hero--stance-doors .hero__route-text) {
+			margin-block-start: var(--so-space-xs);
+			padding-block-start: 0;
+			border-block-start: 0;
+		}
+	}
+	/* Side by side on a tablet, the doors' words are set to the door, never broken in one. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.hero__route:where(.hero--stance-doors .hero__route) {
+			padding: var(--so-space-lg);
+		}
+		:where(.hero--stance-doors .hero__route) :global(.hero__route-link) {
+			font-size: calc(var(--so-text-h3-size) * 1.15);
+			overflow-wrap: normal;
 		}
 	}
 	/* Standing on a photograph, the heading stays a size the panel can carry, with the action still on the first screen. */

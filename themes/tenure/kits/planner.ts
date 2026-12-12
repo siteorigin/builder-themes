@@ -216,7 +216,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'approach', title: 'How we work', route: '/approach/', description: 'How {siteName} works: a first conversation with no charge, a written plan at the second meeting, and a review at least once a year.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'How we work', heading: 'Slowly at first, then for as long as you need us', lead: 'Good advice starts with listening. We write down what we heard so you can correct it, and we present our recommendation at the second meeting.', image: sampleImage('plan-meeting') }, onPhoto),
+        b.place('intro.page', { eyebrow: '', heading: 'Slowly at first, then for as long as you need us', lead: 'Good advice starts with listening. We write down what we heard so you can correct it, and we present our recommendation at the second meeting.', image: sampleImage('plan-meeting') }, onPhoto),
         b.place('content.steps', {
           eyebrow: 'Getting started',
           heading: 'From the first conversation to putting your plan in place',
@@ -296,7 +296,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'How {siteName} is paid: by you alone, at fixed fees agreed in writing before any work begins.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Fees', heading: 'How we are paid', lead: 'By you, and by no one else. Every fee is fixed, and you see it ahead of any work. No product provider pays us anything, so nothing we recommend changes what we earn.' }, opening),
+        b.place('intro.page', { eyebrow: '', heading: 'How we are paid', lead: 'By you, and by no one else. Every fee is fixed, and you see it ahead of any work. No product provider pays us anything, so nothing we recommend changes what we earn.' }, opening),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'What each stage costs',
@@ -322,10 +322,10 @@ export const PLANNER_KIT: SiteKit = siteKit(
               [
                 ['First conversation', 'Before anything is agreed', 'No charge'],
                 ['Financial plan', 'Once, when the plan is delivered', '£1,800'],
-                ['Putting the plan in place', 'Once for each of two recommendations: 2\u00a0×\u00a0£400', '£800'],
+                ['Putting the plan in place', 'Once for each of the two: 2\u00a0×\u00a0£400', '£800'],
                 ['Ongoing advice', 'Each year, while they want it', '£1,200'],
                 { group: 'In all' },
-                ['The first year', 'The plan, two recommendations and a year of advice', '£3,800'],
+                ['The first year', 'The plan, putting it in place and a year of advice', '£3,800'],
                 ['Each year after', 'Ongoing advice alone', '£1,200']
               ]
             ),
@@ -350,7 +350,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => [
         b.place('intro.page', {
-          eyebrow: 'Disclosures',
+          eyebrow: '',
           heading: 'What our regulator asks us to publish',
           lead: 'All in one place. Please ask if anything here is unclear.',
           routes: [

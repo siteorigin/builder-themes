@@ -951,6 +951,7 @@
 	.so-form__contact-value {
 		margin: 0;
 		white-space: pre-line;
+		text-wrap: pretty;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -1011,6 +1012,10 @@
 		.so-form__form:where(.so-form--layout-wide .so-form__form) > :where(:not(.so-form__field), :has(textarea), .so-form__choices) {
 			grid-column: 1 / -1;
 		}
+		/* A short answer left without a partner above the message takes the row. */
+		.so-form__field:where(.so-form--layout-wide .so-form__field:nth-child(odd of .so-form__field):has(+ .so-form__field textarea)) {
+			grid-column: 1 / -1;
+		}
 	}
 	@media (min-width: 1024px) {
 		.so-form__inner:where(.so-form--layout-plaque .so-form__inner, .so-form--layout-plaque-end .so-form__inner) {
@@ -1067,6 +1072,14 @@
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
+	}
+	/* An address is one long word: on a phone it is set in the reading face, where it fits its line whole. */
+	@media (max-width: 479.98px) {
+		:where(.so-form__instead) :global(.so-form__instead-link:where([href^='mailto:'])) {
+			font-family: var(--so-font-body);
+			font-size: var(--so-text-body-size);
+			letter-spacing: 0;
+		}
 	}
 	@media (min-width: 1024px) {
 		.so-form__intro:where(.so-form--layout-wide .so-form__intro:has(.so-form__contacts)) {

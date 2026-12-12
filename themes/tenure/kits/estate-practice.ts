@@ -182,9 +182,9 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           'content.media',
           {
             eyebrow: 'Fixed fees',
-            heading: 'The fee is settled at the first call',
+            heading: 'What you will pay, agreed before we begin',
             body: [
-              'Wills and lasting powers of attorney are at fixed fees. For an estate, we agree a fixed fee for the work once we know its shape, and list what it covers and what it does not.'
+              'Wills and lasting powers of attorney are at fixed fees. For an estate, you can have guidance by the hour, or a fixed fee once we know its shape, with a list of what it covers.'
             ],
             points: [{ text: 'A letter confirming the fee' }, { text: 'What is included, and what is not, itemised' }, { text: 'No charge for a first call' }],
             image: sampleImage('valley-oak'),
@@ -213,7 +213,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'after-a-death', title: 'When someone has died', route: '/after-a-death/', description: 'What to do in the first days after a death, what can wait, and how {siteName} helps families settle an estate.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'When someone has died', heading: 'There is no need to do everything at once', lead: 'This page sets out the few things that matter in the first days, and what can wait until you are ready. Call us whenever you would like to talk it through.', image: sampleImage('valley-oak') }, { variant: { layout: 'panorama' } }),
+        b.place('intro.page', { eyebrow: '', heading: 'There is no need to do everything at once', lead: 'This page sets out the few things that matter in the first days, and what can wait until you are ready. Call us whenever you would like to talk it through.', image: sampleImage('valley-oak') }, { variant: { layout: 'panorama' } }),
         b.place(
           'content.steps',
           {
@@ -270,7 +270,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'executors', title: 'Executor services', route: '/executors/', description: 'Help for executors from {siteName}: guidance, the grant alone, or the whole administration of the estate.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Executor services', heading: 'If you have been named as an executor', lead: 'Being an executor means settling someone’s affairs as their will asks. You can do it yourself, with our help, or ask us to do it for you.', image: sampleImage('records-room') }, { variant: { tone: 'muted', layout: 'split' } }),
+        b.place('intro.page', { eyebrow: '', heading: 'If you have been named as an executor', lead: 'Being an executor means settling someone’s affairs as their will asks. You can do it yourself, with our help, or ask us to do it for you.', image: sampleImage('records-room') }, { variant: { tone: 'muted', layout: 'split' } }),
         b.place('features.grid', {
           eyebrow: 'How we can help',
           heading: 'Three ways to work with us',
@@ -324,7 +324,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'documents', title: 'Documents to gather', route: '/documents/', description: 'The documents to bring to {siteName} when planning a will, and those an executor will need after a death.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Documents to gather', heading: 'What to bring, and what can follow later', lead: 'You do not need everything before we meet. These lists show what helps most, so nothing is forgotten.', routes: [
+        b.place('intro.page', { eyebrow: '', heading: 'What to bring, and what can follow later', lead: 'You do not need everything before we meet. These lists show what helps most, so nothing is forgotten.', routes: [
           { label: 'Planning ahead', text: 'For a will or a lasting power of attorney', link: { type: 'anchor', target: 'planning-ahead' } },
           { label: 'After a death', text: 'What an executor will need', link: { type: 'anchor', target: 'after-a-death' } }
         ] }),
@@ -363,7 +363,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'fees', title: 'Fixed fees', route: '/fees/', description: 'The fixed fees of {siteName} for wills, lasting powers of attorney and estate administration, with what each includes.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Fees', heading: 'Fixed fees, for wills and for estates', lead: 'For a will or a power of attorney, you pay us. For an estate, our fee is paid from the estate, not by the executors themselves. Either way you will know the cost, and what it does not include, in writing before any work starts.' }, { variant: { tone: 'inverse', layout: 'statement' } }),
+        b.place('intro.page', { eyebrow: '', heading: 'Fixed fees, for wills and for estates', lead: 'For a will or a power of attorney, you pay us. For an estate, our fee is paid from the estate, not by the executors themselves. Either way you will know the cost, and what it does not include, in writing before any work starts.' }, { variant: { tone: 'inverse', layout: 'statement' } }),
         b.place(
           'pricing.plans',
           {
@@ -437,11 +437,11 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             { question: 'Is the first conversation really free?', answer: 'Yes. A first call to understand what you need, and to tell you the fee, carries no charge.' }
           ]
         }),
-        b.place('cta.banner', consult('Ask for a fixed quote', 'Tell us what you need. We confirm the fee in writing within a week, and nothing is charged until you agree it.'), closing)
+        b.place('cta.banner', consult('Ask for a fixed quote', 'Tell us what you need. We confirm the fee in writing, and nothing is charged until you agree it.'), closing)
       ]),
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Disclosures', heading: 'How we are regulated, and how to raise a concern', lead: 'You should know this before you instruct us, and be able to find it again afterwards.' }, muted),
+        b.place('intro.page', { eyebrow: '', heading: 'How we are regulated, and how to raise a concern', lead: 'You should know this before you instruct us, and be able to find it again afterwards.' }, muted),
         b.place('content.text', { eyebrow: 'Raising a concern', heading: 'Tell us, and we will put it in writing', body: ['Speak to the person looking after your matter, or to either of the others. We acknowledge a complaint within five working days, look into it and answer in writing.', 'If our answer does not settle it, you can take your complaint to the independent service for our profession. That costs you nothing, and does not hold up the work on your matter.'] }),
         b.place('layout.split', {}, {
           ...muted,
@@ -460,12 +460,12 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Book a consultation with {siteName}, or call to talk through what you need.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'Contact', heading: 'Come and see us, or we will come to you', lead: 'A consultation can be at our office, by telephone or at your own kitchen table. We reply within one working day.', image: sampleImage('family-photographs') }, { variant: { tone: 'muted', layout: 'panorama' } }),
+          b.place('intro.page', { eyebrow: '', heading: 'Come and see us, or we will come to you', lead: 'A consultation can be at our office, by telephone or at your own kitchen table. We reply within one working day.', image: sampleImage('family-photographs') }, { variant: { tone: 'muted', layout: 'panorama' } }),
           b.place('contact.form', {
             eyebrow: '',
             heading: 'Tell us how we can help',
             contacts: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 9am to 5pm; home visits by arrangement' }).map(({ icon: _icon, ...item }) => item),
-            lead: 'A sentence or two is plenty. We will call to arrange a time.',
+            lead: 'A sentence or two is plenty. We will reply within one working day to arrange a time.',
             endpoint: '',
             accessKey: '',
             fields: [
@@ -585,7 +585,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
               adviserPortrait: sampleRef('p-hannah-lowe'),
               inviteLabel: 'Write to Hannah',
               inviteLink: { type: 'email', target: 'hannah@ashbyestates.example' },
-              facts: [row('Usually takes', 'Six months to a year'), row('Levels', 'Guidance, the grant only, or everything'), row('Fee', 'Fixed once we understand the estate')]
+              facts: [row('Usually takes', 'Six months to a year'), row('Levels', 'Guidance, the grant only, or everything'), row('Fee', 'By the hour for guidance, or an agreed fixed fee')]
             },
             body: [
               'Settling an estate means finding out what there is, obtaining the grant, paying debts and tax, and passing on what is left.',
@@ -614,7 +614,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
       }),
     footer: (b) =>
       footer(b, {
-        tagline: 'Wills, lasting powers of attorney, trusts and estate administration, at fixed fees.',
+        tagline: 'Wills, lasting powers of attorney, trusts and estate administration, with fees agreed in advance.',
         disclosure: `${EXAMPLE_NOTICE} The information on this site is general information, not legal advice.`,
         columns: [
           ['Planning ahead', [{ label: 'Services', link: collectionLink('services') }, { label: 'Documents to gather', link: pageLink('documents') }, { label: 'Fixed fees', link: pageLink('fees') }]],

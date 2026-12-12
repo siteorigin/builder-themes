@@ -230,14 +230,22 @@ export const TENURE_SERVICE_INDEX = collectionLayout(
   },
   (b) => [
     put(b, 'features.grid', { eyebrow: '', heading: '', lead: '', ...TO_PEOPLE }, { name: 'Services' }, { listSources: fromCollection('items', SERVICE_LIST_FIELDS, { direction: 'asc' }) }),
-    conversation(b, 'Not sure which you need?', 'Most people start with one question. Tell us yours and we will suggest a sensible place to begin.', 'estate')
+    conversation(b, 'Planning ahead, or settling an estate?', 'Tell us which, and we will suggest who to speak to and what to bring.', 'estate')
   ]
 );
+
+/** Each practice's own question at the end of its services. */
+const SERVICES_CLOSE: Record<Ask, [heading: string, lead: string]> = {
+  planner: ['Where would you like to start?', 'Most clients bring one question. Tell us yours and we will suggest a sensible place to begin.'],
+  office: ['Would one principal suit your family?', 'Tell us a little about your affairs and we will say honestly whether we are the right office.'],
+  broker: ['Have policies already?', 'Tell us what you have and we will read it with you before suggesting anything new.'],
+  estate: ['Planning ahead, or settling an estate?', 'Tell us which, and we will suggest who to speak to and what to bring.']
+};
 
 const serviceIndex = (about: { id: string; name: string; description: string }, variant: Record<string, string>, ask: Ask = 'planner', fields: Record<string, string> = SERVICE_LIST_FIELDS) =>
   collectionLayout({ ...about, tags: ['services', 'index'], target: 'archive', kind: 'structured' }, (b) => [
     put(b, 'features.grid', { eyebrow: '', heading: '', lead: '', ...TO_PEOPLE }, { variant, name: 'Services' }, { listSources: fromCollection('items', fields, { direction: 'asc' }) }),
-    conversation(b, 'Not sure which you need?', 'Most clients start with one question. Tell us yours and we will suggest a sensible place to begin.', ask)
+    conversation(b, ...SERVICES_CLOSE[ask], ask)
   ]);
 
 export const TENURE_SERVICE_LEDGER = serviceIndex({ id: 'tenure-service-ledger', name: 'Services ledger', description: 'The services one to a row the width of the page, each with a portrait of who advises on it, then a way to begin.' }, { tone: 'muted', layout: 'ledger' });

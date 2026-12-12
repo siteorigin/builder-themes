@@ -382,12 +382,12 @@
 		max-width: 34em;
 	}
 	.profile__lead {
+		text-wrap: balance;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		font-weight: var(--so-text-lead-weight);
 		line-height: var(--so-text-lead-line-height);
 		letter-spacing: var(--so-text-lead-tracking);
-		text-wrap: pretty;
 	}
 	/* Their own words: the one italic on the page, in the serif, in ink like the roster's mottos. */
 	.profile__quote {

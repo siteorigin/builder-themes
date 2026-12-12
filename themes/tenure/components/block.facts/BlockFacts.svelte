@@ -121,6 +121,7 @@
 		min-width: 0;
 		margin: 0;
 		white-space: pre-line;
+		text-wrap: pretty;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		font-weight: var(--so-text-body-weight);

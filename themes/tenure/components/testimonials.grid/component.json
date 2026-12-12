@@ -156,7 +156,7 @@
 		"disclosure": {
 			"type": "string",
 			"label": "Disclosure",
-			"default": "Client views are their own and are not a guide to the advice you will receive. [Replace with your required wording.]",
+			"default": "Client views are their own and are not a guide to the advice you will receive.",
 			"multiline": true,
 			"required": true,
 			"sampleDefault": true,

@@ -385,7 +385,7 @@
 	<div class={['so-header__inner', so_o?.container]}>
 		<!-- Without a visible name or a logo's own words, the link is still named for screen readers. -->
 		<a
-			class={['so-header__brand', `so-header__brand--${logoSize}`]}
+			class={['so-header__brand', `so-header__brand--${logoSize}`, name.length > 18 && 'so-header__brand--long']}
 			href={resolve(home())}
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
@@ -632,9 +632,12 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--so-space-sm);
-		min-width: 0;
+		/* The name gives way long before the links do, and neither is ever broken inside a word. */
+		flex-shrink: 1000000;
+		min-width: min-content;
 		min-height: 2.75rem;
 		margin-inline-end: auto;
+		overflow-wrap: normal;
 		color: inherit;
 		text-decoration: none;
 	}
@@ -646,6 +649,17 @@
 		line-height: 1;
 		letter-spacing: var(--so-text-h3-tracking);
 		text-wrap: balance;
+	}
+	/* A long name is set a step smaller, so it holds two lines on a phone and one or two beside the links. */
+	.so-header__name:where(.so-header__brand--long .so-header__name) {
+		font-size: var(--so-text-h4-size, var(--so-text-lead-size));
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1.1;
+	}
+	@media (min-width: 768px) {
+		.so-header__name:where(.so-header__brand--long .so-header__name) {
+			font-size: calc(var(--so-text-h3-size) * 1.05);
+		}
 	}
 	:where(.so-header__brand) :global(.so-header__logo) {
 		width: auto;
@@ -674,6 +688,13 @@
 		display: flex;
 		align-items: center;
 		gap: var(--so-space-lg);
+		overflow-wrap: normal;
+	}
+	@media (max-width: 1023.98px) {
+		/* In the menu a word longer than the phone still folds. */
+		.so-header__nav {
+			overflow-wrap: break-word;
+		}
 	}
 	.so-header__list {
 		display: flex;
@@ -854,6 +875,22 @@
 		:global(.hdr__login) {
 			padding-inline-start: var(--so-space-lg);
 			border-inline-start: 1px solid var(--so-color-border);
+		}
+	}
+
+	/* A small laptop: the row draws in, so a long name and five links still stand on it without wrapping a link. */
+	@media (min-width: 1024px) and (max-width: 1199.98px) {
+		.so-header__nav {
+			gap: var(--so-space-md);
+		}
+		.so-header__list {
+			gap: 0;
+		}
+		.so-header__name:where(.so-header__brand--long .so-header__name) {
+			font-size: var(--so-text-h4-size, var(--so-text-lead-size));
+		}
+		:where(.so-header__nav) :global(.so-header__cta) {
+			padding-inline: var(--so-space-md);
 		}
 	}
 
