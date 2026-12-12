@@ -160,7 +160,7 @@
 					"css": "--product-split",
 					"kind": "number",
 					"label": "Gallery width",
-					"description": "How many of twelve columns the gallery takes beside the details in the split layout, from tablet up; the details take the rest.",
+					"description": "How many of twelve columns the gallery takes beside the details in the Side by side layout, from tablet up; the details take the rest.",
 					"min": 4,
 					"max": 8,
 					"step": 1,

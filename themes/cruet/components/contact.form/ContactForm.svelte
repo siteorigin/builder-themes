@@ -632,12 +632,17 @@
 		--form-mark: var(--so-color-olive, var(--so-color-muted));
 		--form-field: var(--so-color-surface);
 		--form-error: var(--so-color-error);
+		--form-ground: var(--so-color-background);
+		--form-ink: var(--so-color-text);
+		/* What lies behind a field's words: its own fill, or the form's ground where a layout gives it none. */
+		--form-fill: var(--form-field);
 	}
 	:where(.so-form--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.so-form--tone-muted) {
+		--form-ground: var(--so-color-surface-alt);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
@@ -647,6 +652,8 @@
 		--form-mark: var(--so-color-accent);
 		--form-field: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
 		--form-error: var(--so-color-error-on-inverse);
+		--form-ground: var(--so-color-inverse);
+		--form-ink: var(--so-color-on-inverse);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		/* The browser's own parts (the date picker's popup, autofill, the caret) drawn for a dark ground. */
@@ -806,6 +813,21 @@
 		font: inherit;
 		line-height: var(--so-text-body-line-height);
 	}
+	/* A form sent too soon jumps to its first wrong field: clear of a header that stays, with the field's label in view. */
+	.so-form__control {
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
+	}
+	.so-form__toggle {
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 5rem);
+	}
+	/* The browser's autofill keeps the field's own fill, ink and edge; its tint is clipped from under the edge. */
+	.so-form__control:where(:autofill) {
+		-webkit-text-fill-color: var(--form-ink);
+		caret-color: var(--form-ink);
+		border-color: color-mix(in srgb, var(--form-ink) 62%, transparent);
+		background-clip: padding-box;
+		box-shadow: inset 0 0 0 100vmax var(--form-fill);
+	}
 	textarea.so-form__control {
 		min-block-size: 9rem;
 		resize: vertical;
@@ -856,17 +878,15 @@
 	.so-form__control:where(:read-only:not(select)) {
 		color: var(--form-quiet);
 	}
-	.so-form__control:where([aria-invalid='true']),
-	.so-form__choices:where([aria-invalid='true']) {
+	.so-form__control:where([aria-invalid='true']) {
 		border-color: var(--form-error);
 		box-shadow: inset 0 0 0 1px var(--form-error);
 	}
+	/* Round the question and its answers together: a fieldset's border would be drawn through its question. */
 	.so-form__choices:where([aria-invalid='true']) {
-		padding-inline: var(--so-space-sm);
-		padding-block-end: var(--so-space-sm);
 		border-radius: var(--so-radius-md);
-		border-style: solid;
-		border-width: 1px;
+		outline: 2px solid var(--form-error);
+		outline-offset: var(--so-space-xs);
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.so-form__control {
@@ -1234,6 +1254,7 @@
 		padding-block-start: var(--so-space-lg);
 	}
 	:where(.so-form--layout-brief) .so-form__control {
+		--form-fill: var(--form-ground);
 		padding-inline: 0;
 		border-width: 0 0 1px;
 		border-radius: 0;
@@ -1332,6 +1353,12 @@
 		min-block-size: 60px;
 		border: 2px solid currentColor;
 		font-size: var(--so-text-lead-size);
+	}
+	.so-form__control:where(.so-form--layout-poster *):where(:autofill) {
+		border-color: var(--form-ink);
+	}
+	.so-form__control:where(.so-form--layout-poster *):where([aria-invalid='true']) {
+		border-color: var(--form-error);
 	}
 	/* Answers to pick from are tiles, side by side where they fit; the one picked is filled. */
 	:where(.so-form--layout-poster) .so-form__choices {

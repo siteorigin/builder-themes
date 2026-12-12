@@ -2,7 +2,7 @@
 	"componentId": "layout.section",
 	"contractVersion": 1,
 	"name": "Section",
-	"description": "A flexible empty section with a content area, set as a band of paper. Add headings, text, images, buttons and components inside it. Choose its tone (the page's cream, the tan alternate, dark brown or rust), its spacing (standard, compact, spacious or none), its width (content, reading, menu or full), its height (its content, medium, tall or the screen) and where the content sits in a band taller than it (the top, the middle or the bottom), which a Min height in its styles also makes room for. Give it a background picture with a scrim in its styles.",
+	"description": "A flexible empty section with a content area, set as a band of paper. Add headings, text, images, buttons and components inside it. Choose its tone (the page's cream, the tan alternate, dark or the brand color), its spacing (standard, compact, spacious or none), its width (content, reading, menu or full), its height (its content, medium, tall or the screen) and where the content sits in a band taller than it (the top, the middle or the bottom), which a Min height in its styles also makes room for. Give it a background picture with a scrim in its styles.",
 	"category": "layout",
 	"tags": [
 		"section",
