@@ -83,7 +83,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Plumbing repairs and installations in Harbour Bay, Millbrook, Eastside and North Quay.' }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Repairs and new pipework',
+          eyebrow: '',
           heading: 'Plumbing repairs in Harbour Bay',
           lead: 'Leaks, blocked drains, hot water and new pipework for homes around Harbour Bay.',
           primaryLabel: `Call ${PHONE}`,

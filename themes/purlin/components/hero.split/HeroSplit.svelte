@@ -33,6 +33,8 @@
 		class: className = ''
 	} = $props();
 
+	const uid = $props.id();
+
 	/** The lift and the columns hold six services: more than that are listed under a wide picture instead. */
 	const layout = $derived(['lift', 'columns'].includes(variant_layout) && services?.length > 6 ? 'stacked' : variant_layout);
 	// Four columns are too thin on a phone, so there each service carries its own quarter of the picture, two by two.
@@ -53,6 +55,20 @@
 	{/if}
 {/snippet}
 
+<!-- A breaker on the board, its lever up, or down in the one that has tripped. -->
+{#snippet breaker(on)}
+	<svg class={['hero__breaker', on && 'hero__breaker--on']} aria-hidden="true" viewBox="0 0 72 176">
+		<use href={'#' + uid + '-breaker'} />
+		<path class="hero__breaker-light" d="M19 124H61V129H19Z" />
+		<g class="hero__lever">
+			<path fill="var(--breaker-lever)" d="M21 84H59V118H21Z" />
+			<path fill="var(--breaker-lever-back)" d="M21 84H59V92H21Z" />
+			<path fill="var(--breaker-lever-front)" d="M18 109H62V118H18Z" />
+			<path stroke="var(--breaker-lever-back)" stroke-width="2.500" d="M27 97H53M27 103H53" />
+		</g>
+	</svg>
+{/snippet}
+
 <section
 	class={[
 		'hero',
@@ -65,6 +81,22 @@
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
+	{#if layout === 'breakers' && has(services)}
+		<!-- One moulded breaker: its terminals' screws top and bottom, the raised face with I and O, and the slot its lever moves in. -->
+		<svg class="hero__breaker-parts" aria-hidden="true" width="0" height="0">
+			<symbol id={uid + '-breaker'} viewBox="0 0 72 176">
+				<path fill="var(--breaker-body)" d="M3 0H69Q72 0 72 3V173Q72 176 69 176H3Q0 176 0 173V3Q0 0 3 0Z" />
+				<path fill="var(--breaker-edge)" d="M67 0H69Q72 0 72 3V173Q72 176 69 176H67ZM0 141H72V145H0Z" />
+				<path fill="var(--breaker-slot)" d="M25 7H47Q50 7 50 10V28Q50 31 47 31H25Q22 31 22 28V10Q22 7 25 7ZM25 150H47Q50 150 50 153V168Q50 171 47 171H25Q22 171 22 168V153Q22 150 25 150Z" />
+				<path fill="var(--breaker-screw)" d="M45 19A9 9 0 1 1 27 19A9 9 0 1 1 45 19ZM45 160A9 9 0 1 1 27 160A9 9 0 1 1 45 160Z" />
+				<path stroke="var(--breaker-slot)" stroke-width="3" d="M30 13.500 42 24.500M42 13.500 30 24.500M30 154.500 42 165.500M42 154.500 30 165.500" />
+				<path fill="var(--breaker-face)" d="M0 38H72V135H0Z" />
+				<path fill="var(--breaker-edge)" d="M0 135H72V141H0ZM67 41H72V135H67Z" />
+				<path fill="none" stroke="var(--breaker-slot)" stroke-width="2.500" d="M9 56V66M9 106A5 5 0 1 0 9 116A5 5 0 1 0 9 106Z" />
+				<path fill="var(--breaker-slot)" d="M22 46H58Q61 46 61 49V117Q61 120 58 120H22Q19 120 19 117V49Q19 46 22 46Z" />
+			</symbol>
+		</svg>
+	{/if}
 	<div class={['hero__container', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
 			<div class={['hero__content', so_o?.content]}>
@@ -95,10 +127,11 @@
 		{@render picture()}
 		{#if has(services)}
 			<ul class={['hero__services', so_o?.services]} style:--hero-count={services.length}>
-				{#each services as item (item.id)}
+				{#each services as item, n (item.id)}
 					<li class={['hero__service', has(item.image) && 'hero__service--pictured', tiled && so_o?.service, tiled && so_oi?.[item.id]?.service]}>
 						{#if quartered}<span class="hero__service-quarter" aria-hidden="true"><SoImage image={{ ...image, alt: '' }} eager={so_eager} sizes="200vw" /></span>{/if}
 						{#if has(item.image)}<span class={['hero__service-picture', so_o?.servicePicture, so_oi?.[item.id]?.servicePicture]}><SoImage image={item.image} eager={so_eager} sizes="(min-width: 1024px) 25vw, 50vw" class={['hero__service-image', so_o?.serviceImage]} /></span>{/if}
+						{#if layout === 'breakers'}{@render breaker(n > 0)}{/if}
 						<span class="hero__service-copy">
 							<SoLink data-so-text={so_text?.('services.label', item.id)} link={item.link} appearance="plain" class={['hero__service-name', so_o?.serviceName]}>{item.label}</SoLink>
 							{#if has(item.note)}<span data-so-text={so_text?.('services.note', item.id)} class={['hero__service-note', so_o?.serviceNote]}>{item.note}</span>{/if}
@@ -151,6 +184,7 @@
 		--hero-car-scale: 100;
 		--hero-wipe-clearance: 0;
 		--hero-portrait-scale: 100;
+		--hero-pipe-scale: 100;
 		/* From the content's edge to the screen's: the page gutter, and whatever is left over on a wide screen. */
 		--hero-edge: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
 		display: grid;
@@ -198,7 +232,7 @@
 
 	/* The job sheet: a light strip across the screen. Each row or cell is a square marker, a strong name, a line of detail
 	   and an arrow at the end edge when it goes somewhere; the whole of it is the link's target. */
-	.hero__services {
+	.hero__services { --hero-breaker-scale: 100;
 		--hero-sheet-rule: color-mix(in srgb, currentColor 20%, transparent);
 		display: grid;
 		align-content: stretch;
@@ -437,7 +471,7 @@
 	   under the services, so the run seems to carry on into it. */
 	.hero__container:where(.hero--layout-pipes *) {
 		/* Whole pixels, so the pieces of the run meet without a step. */
-		--hero-pipe: round(clamp(1.1rem, 2.3cqi, 2.1rem), 2px);
+		--hero-pipe: round(clamp(1.1rem, 2.3cqi, 2.1rem) * var(--hero-pipe-scale) / 100, 2px);
 		--hero-bend: round(2.6 * var(--hero-pipe), 1px);
 		--hero-drop: round(clamp(2.75rem, 4.6cqi, 4.25rem), 1px);
 		--hero-pipe-ink: var(--so-surface-ink, var(--so-color-brand));
@@ -452,13 +486,31 @@
 	.hero__service-note:where(.hero--layout-pipes *) { grid-column: 1; }
 	:where(.hero--layout-pipes) .hero__service::before, :where(.hero--layout-pipes) .hero__service::after { content: ''; position: absolute; }
 	@media (max-width: 1023.98px) {
-		/* Narrow, the run comes in from the end edge under the photograph, turns down the start edge and feeds each service in turn. */
-		.hero__services:where(.hero--layout-pipes *) { position: relative; grid-template-columns: minmax(0, 1fr); padding-block: calc(var(--hero-pipe) + var(--so-space-sm)) var(--so-space-md); }
+		/* Narrow, the same run stands upright: down the end edge beside the words, back across under them, and down the start
+		   edge to each service in turn. The photograph follows it. */
+		.hero__figure:where(.hero--layout-pipes *) { order: 1; }
+		.hero__content:where(.hero--layout-pipes:has(.hero__services) *) { position: relative; gap: var(--so-space-sm); padding-block: var(--so-space-md) calc(var(--hero-pipe) + var(--so-space-md)); padding-inline-end: calc(var(--hero-pipe) + var(--so-space-sm)); }
+		.hero__content:where(.hero--layout-pipes:has(.hero__services) *)::before {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline: var(--hero-bend) 0;
+			border: solid var(--hero-pipe-ink);
+			border-block-width: 0 var(--hero-pipe);
+			border-inline-width: 0 var(--hero-pipe);
+			border-end-end-radius: var(--hero-bend);
+			pointer-events: none;
+		}
+		.hero__content:where(.hero--layout-pipes:has(.hero__services) *)::after { content: ''; position: absolute; inset-block-start: var(--so-space-md); inset-inline-end: -0.25rem; width: calc(var(--hero-pipe) + 0.5rem); height: 0.5rem; background: var(--hero-collar); }
+		.hero__heading:where(.hero--layout-pipes *) { font-size: min(var(--so-text-display-size), 10.6cqi); }
+		/* One button: the other action is a quiet line under it. */
+		:where(.hero--layout-pipes .hero__actions) :global(.so-btn--secondary) { min-height: 2.75rem; padding-block: 0; border-color: transparent; background: none; color: inherit; text-decoration: underline; text-underline-offset: 0.3em; }
+		.hero__services:where(.hero--layout-pipes *) { position: relative; grid-template-columns: minmax(0, 1fr); padding-block: var(--hero-bend) var(--so-space-md); margin-block-start: calc(-1 * var(--hero-pipe)); }
 		.hero__services:where(.hero--layout-pipes *)::before {
 			content: '';
 			position: absolute;
 			inset-block: 0 calc(var(--so-space-md) + 2.1rem);
-			inset-inline: var(--hero-edge) 0;
+			inset-inline: var(--hero-edge) calc(var(--hero-edge) + var(--hero-bend));
 			border: solid var(--hero-pipe-ink);
 			border-block-width: var(--hero-pipe) 0;
 			border-inline-width: var(--hero-pipe) 0;
@@ -604,53 +656,68 @@
 	:where(:is(.hero--layout-breakers, .hero--layout-lift).hero--tone-muted) { --hero-ground: var(--so-color-surface-alt); }
 	:where(:is(.hero--layout-breakers, .hero--layout-lift).hero--tone-inverse) { --hero-ground: var(--so-color-inverse); }
 	:where(:is(.hero--layout-breakers, .hero--layout-lift).hero--tone-reversed) { --hero-ground: var(--so-color-sign-action, var(--so-color-brand-strong)); }
-	.hero__services:where(.hero--layout-breakers *) { position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; padding-block: var(--so-space-sm) var(--so-space-lg); background: none; color: inherit; }
-	/* The rail the switches clip to, out to both edges of the screen. */
-	.hero__services:where(.hero--layout-breakers *)::before { content: ''; position: absolute; inset-inline: 0; inset-block: calc(var(--so-space-sm) + 1.25rem) calc(var(--so-space-lg) + 1.25rem); border-block: 0.5rem solid color-mix(in srgb, currentColor 26%, var(--hero-ground)); }
+	/* One board for all of them: a pale cover with a window across it, the breakers and blank modules side by side in it,
+	   and each way's name printed underneath. */
+	.hero__services:where(.hero--layout-breakers *) {
+		/* Always a pale board with dark slots, whatever the ground: the dark sections' two colours, and the accent for the levers. */
+		--breaker-ink: var(--so-color-inverse);
+		--breaker-face: color-mix(in srgb, var(--so-color-on-inverse) 60%, white);
+		--breaker-body: color-mix(in srgb, var(--breaker-ink) 13%, var(--breaker-face));
+		--breaker-edge: color-mix(in srgb, var(--breaker-ink) 32%, var(--breaker-face));
+		--breaker-screw: color-mix(in srgb, var(--breaker-ink) 46%, var(--breaker-face));
+		--breaker-slot: color-mix(in srgb, var(--breaker-ink) 90%, var(--breaker-face));
+		--breaker-lever: var(--so-color-accent);
+		--breaker-lever-back: color-mix(in srgb, var(--breaker-lever) 66%, var(--breaker-ink));
+		--breaker-lever-front: color-mix(in srgb, var(--breaker-lever) 52%, var(--breaker-face));
+		--breaker-cover: color-mix(in srgb, var(--breaker-ink) 7%, var(--breaker-face));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-sm) 0;
+		margin-inline: 0;
+		margin-block-end: var(--so-space-lg);
+		padding: var(--so-space-sm) var(--so-space-sm) calc(var(--so-space-sm) + 0.5rem);
+		border-radius: 0.5rem;
+		background: var(--breaker-cover);
+		box-shadow: inset 0 0 0 2px var(--breaker-face), inset 0 -0.5rem 0 var(--breaker-edge), 0 0 0 1px var(--breaker-edge);
+		color: inherit;
+	}
 	.hero__service:where(.hero--layout-breakers *, .hero--layout-breakers :not(:first-child)) {
-		--hero-slot: 5.5rem;
+		--breaker-height: calc(8rem * var(--hero-breaker-scale) / 100);
+		--breaker-blanks: 2;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
 		min-height: 0;
 		margin: 0;
-		padding: calc(var(--hero-slot) + 2 * var(--so-space-sm)) var(--so-space-sm) var(--so-space-sm);
+		padding-block: calc(var(--breaker-height) + 1rem + var(--so-space-xs)) 0;
+		padding-inline: 0 var(--so-space-xs);
 		border: 0;
-		border-radius: 0.375rem;
-		background: linear-gradient(color-mix(in srgb, var(--hero-ground) 22%, currentColor) 0 0) no-repeat 0 100% / 100% 0.375rem, currentColor;
+		background: none;
 	}
-	.hero__service-copy:where(.hero--layout-breakers *) { grid-template-columns: minmax(0, 1fr); color: var(--hero-ground); }
+	.hero__service-copy:where(.hero--layout-breakers *) { grid-template-columns: minmax(0, 1fr); color: var(--breaker-ink); }
 	.hero__service-copy:where(.hero--layout-breakers *)::before { display: none; }
 	.hero__service-note:where(.hero--layout-breakers *) { grid-column: 1; }
 	:where(.hero--layout-breakers .hero__service) :global(.hero__service-arrow) { display: none; }
-	/* The slot, and the lever standing up in it. */
-	:where(.hero--layout-breakers) .hero__service::before, :where(.hero--layout-breakers) .hero__service::after { content: ''; position: absolute; inset-inline: 0; width: 58%; margin-inline: auto; }
-	:where(.hero--layout-breakers) .hero__service::before { inset-block-start: var(--so-space-sm); height: var(--hero-slot); border-radius: 0.25rem; background: var(--hero-ground); }
-	:where(.hero--layout-breakers) .hero__service::after {
-		inset-block-start: calc(var(--so-space-sm) + 0.3rem);
-		width: calc(58% - 0.6rem);
-		height: calc(var(--hero-slot) * 0.56);
-		border-radius: 0.2rem;
-		background: linear-gradient(color-mix(in srgb, var(--hero-lever) 78%, currentColor) 18%, var(--hero-lever) 18% 84%, color-mix(in srgb, var(--hero-lever) 70%, var(--hero-ground)) 84%);
-		pointer-events: none;
-	}
-	:where(.hero--layout-breakers) .hero__service:where(:first-child)::after { translate: 0 calc(var(--hero-slot) * 0.44 - 0.6rem); scale: 1 -1; }
-	:where(.hero--layout-breakers .hero__service) :global(a.hero__service-name:where(:focus-visible))::after { outline: 3px solid var(--hero-lever); outline-offset: 2px; }
+	.hero__breaker-parts { position: absolute; }
+	.hero__breaker { position: absolute; inset-block-start: 0.5rem; inset-inline-start: 0; height: var(--breaker-height); width: calc(var(--breaker-height) * 72 / 176); pointer-events: none; }
+	.hero__breaker-light { fill: var(--breaker-screw); }
+	:where(.hero__breaker--on) .hero__breaker-light { fill: var(--breaker-lever); }
+	/* Up is on: the same lever the other way round. */
+	.hero__lever { transform-origin: 50% 47.2%; }
+	:where(.hero__breaker--on) .hero__lever { transform: scaleY(-1); }
+	/* The window, dark behind the modules, then the blank ones that fill the rest of each way. */
+	:where(.hero--layout-breakers) .hero__service::before, :where(.hero--layout-breakers) .hero__service::after { content: ''; position: absolute; inset-inline: 0; pointer-events: none; }
+	:where(.hero--layout-breakers) .hero__service::before { inset-block-start: 0; height: calc(var(--breaker-height) + 1rem); background: var(--breaker-slot); }
+	:where(.hero--layout-breakers) .hero__service::after { inset-block-start: 0.5rem; inset-inline-start: calc(var(--breaker-height) * 72 / 176 + 2px); height: var(--breaker-height); background: repeating-linear-gradient(to right, var(--breaker-body) 0 calc(100% / var(--breaker-blanks) - 5px), var(--breaker-edge) 0 calc(100% / var(--breaker-blanks) - 2px), var(--breaker-slot) 0 calc(100% / var(--breaker-blanks))); }
+	:where(.hero--layout-breakers .hero__service) :global(a.hero__service-name:where(:focus-visible))::after { outline: 3px solid var(--breaker-ink); outline-offset: 2px; }
 	@media (hover: hover) {
-		:where(.hero--layout-breakers) .hero__service:where(:first-child:has(a:hover))::after { translate: 0; scale: 1; }
-		:where(.hero--layout-breakers) .hero__service:where(:not(:first-child):has(a:hover))::after { filter: brightness(1.08); }
+		/* Pointing at the tripped one puts it back up. */
+		:where(.hero--layout-breakers .hero__service:has(a:hover) .hero__breaker:not(.hero__breaker--on)) .hero__lever { transform: scaleY(-1); }
+		:where(.hero--layout-breakers .hero__service:has(a:hover)) .hero__breaker-light { fill: var(--breaker-lever); }
 	}
-	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		:where(.hero--layout-breakers) .hero__service::after { transition: translate 120ms cubic-bezier(0.2, 0, 0, 1); }
-	}
+	@media (forced-colors: active) { .hero__breaker { forced-color-adjust: none; } .hero__services:where(.hero--layout-breakers *) { border: 1px solid CanvasText; } }
 	@media (max-width: 1023.98px) {
 		.hero__figure:where(.hero--layout-breakers *) { order: 1; }
 		:where(.hero--layout-breakers .hero__service) :global(.hero__service-name) { font-size: clamp(var(--so-text-body-size), 5.1cqi, var(--so-text-h3-size)); }
 	}
-	/* The main switch: the first action as a wide block with its own lever. */
-	.hero__actions:where(.hero--layout-breakers *) { align-items: center; column-gap: var(--so-space-lg); }
-	:where(.hero--layout-breakers .hero__actions) :global(.so-btn--primary) { position: relative; justify-content: flex-start; min-height: 5rem; padding-inline: 5.5rem var(--so-space-lg); border-radius: 0.375rem; font-size: var(--so-text-h3-size); text-align: start; }
-	:where(.hero--layout-breakers .hero__actions) :global(.so-btn--primary)::before { content: ''; position: absolute; inset-block: 0.75rem; inset-inline-start: 0.75rem; width: 3.5rem; border-radius: 0.25rem; background: linear-gradient(currentColor 0 0) no-repeat 50% 0.25rem / calc(100% - 0.5rem) 52%, color-mix(in srgb, currentColor 30%, transparent); }
-	:where(.hero--layout-breakers .hero__actions) :global(.so-btn--secondary) { padding-inline: 0; border-color: transparent; background: none; color: inherit; text-decoration: underline; text-underline-offset: 0.3em; }
 	@media (min-width: 600px) and (max-width: 1023.98px) {
 		.hero__services:where(.hero--layout-breakers :has(> :nth-child(4):last-child)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 	}
@@ -668,15 +735,10 @@
 		:where(.hero--layout-breakers .hero__content) > * { grid-column: 1; }
 		.hero__heading:where(.hero--layout-breakers *) { font-size: min(calc(var(--so-text-display-size) * 1.3), 7.6 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); line-height: 0.96; }
 		.hero__lead:where(.hero--layout-breakers *) { max-width: 38em; }
-		/* The main switch stands over the last switch of the row, as tall as the words beside it. */
-		:where(.hero--layout-breakers .hero__content) > .hero__actions { grid-column: 2; grid-row: 1 / span 3; display: grid; grid-template-rows: minmax(0, 1fr) auto; align-self: stretch; justify-items: stretch; gap: var(--so-space-xs); margin: 0; }
-		:where(.hero--layout-breakers .hero__actions) :global(.so-btn--primary) { align-items: flex-end; width: 100%; min-height: 12rem; padding: 7rem var(--so-space-md) var(--so-space-md); }
-		:where(.hero--layout-breakers .hero__actions) :global(.so-btn--primary)::before { inset-block: var(--so-space-md) auto; inset-inline: var(--so-space-md); width: auto; height: calc(100% - var(--so-space-md) - 4rem); min-height: 5rem; }
-		.hero__services:where(.hero--layout-breakers *, .hero--layout-breakers :has(> :nth-child(5))) { grid-row: 2; grid-template-columns: repeat(var(--hero-count), minmax(0, 1fr)); gap: 0.75rem; padding-block: 0 var(--so-space-xl); }
-		.hero__services:where(.hero--layout-breakers *)::before { inset-block: 1.75rem calc(var(--so-space-xl) + 1.75rem); border-block-width: 0.75rem; }
-		.hero__service:where(.hero--layout-breakers *, .hero--layout-breakers :not(:first-child)) { --hero-slot: 10.5rem; min-height: 18rem; padding: calc(var(--hero-slot) + 2 * var(--so-space-md)) var(--so-space-md) var(--so-space-md); }
-		:where(.hero--layout-breakers) .hero__service::before { inset-block-start: var(--so-space-md); }
-		:where(.hero--layout-breakers) .hero__service::after { inset-block-start: calc(var(--so-space-md) + 0.3rem); }
+		:where(.hero--layout-breakers .hero__content) > .hero__actions { grid-column: 2; grid-row: 1 / span 3; align-self: end; justify-self: end; margin: 0; }
+		.hero__services:where(.hero--layout-breakers *, .hero--layout-breakers :has(> :nth-child(5))) { grid-row: 2; grid-template-columns: repeat(var(--hero-count), minmax(0, 1fr)); margin-block-end: var(--so-space-xl); padding: var(--so-space-md) var(--so-space-md) calc(var(--so-space-md) + 0.5rem); }
+		.hero__service:where(.hero--layout-breakers *, .hero--layout-breakers :not(:first-child)) { --breaker-height: calc(13rem * var(--hero-breaker-scale) / 100); --breaker-blanks: 3; padding-block-start: calc(var(--breaker-height) + 1rem + var(--so-space-sm)); }
+		.hero__service:where(.hero--layout-breakers :has(> :nth-child(6)) > *) { --breaker-blanks: 1; }
 		:where(.hero--layout-breakers .hero__service) :global(.hero__service-name) { font-size: clamp(var(--so-text-body-size), 2.1cqi, 1.25 * var(--so-text-h3-size)); }
 		.hero__figure:where(.hero--layout-breakers *) { grid-row: 3; grid-column: 1 / -1; margin-inline: calc(-1 * var(--hero-edge)); aspect-ratio: 5 / 2; }
 	}

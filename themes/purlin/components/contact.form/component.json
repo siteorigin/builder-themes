@@ -522,7 +522,7 @@
 					"css": "--form-object-scale",
 					"kind": "number",
 					"label": "Object size",
-					"description": "How large the wall control, the rota’s rows or the dogs are drawn, in percent. Only those three frames have it.",
+					"description": "How large the breakers, the wall control, the rota’s rows or the dogs are drawn, in percent. Only those frames have it.",
 					"min": 80,
 					"max": 110,
 					"step": 5,
@@ -618,7 +618,7 @@
 					"label": "Job card with a tear-off stub"
 				},
 				"board": {
-					"label": "Fuse board, a switch for each choice"
+					"label": "Breaker board, a breaker for each choice"
 				},
 				"valves": {
 					"label": "Pipe, a valve for each choice"

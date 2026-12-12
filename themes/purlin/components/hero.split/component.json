@@ -485,6 +485,30 @@
 							"label": "Original"
 						}
 					]
+				},
+				"pipeScale": {
+					"css": "--hero-pipe-scale",
+					"kind": "number",
+					"label": "Pipe width",
+					"description": "How thick the pipe is drawn, in percent. Only the pipe layout has it.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Slim"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 125,
+							"label": "Heavy"
+						}
+					]
 				}
 			}
 		},
@@ -595,7 +619,33 @@
 			"styleControls": [
 				"background",
 				"color"
-			]
+			],
+			"variables": {
+				"breakerScale": {
+					"css": "--hero-breaker-scale",
+					"kind": "number",
+					"label": "Breaker size",
+					"description": "How large the breakers on the board are drawn, in percent. Only the breaker board layout has them.",
+					"min": 80,
+					"max": 120,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 120,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"service": {
 			"nodeId": "service",

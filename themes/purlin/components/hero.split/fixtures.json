@@ -1423,5 +1423,285 @@
 		"variants": {
 			"layout": "wipe"
 		}
+	},
+	"breakers-small": {
+		"description": "A switch for each service and a main switch for the action, breaker size at its least",
+		"props": {
+			"eyebrow": "",
+			"heading": "Electricians in Fernhill",
+			"lead": "Something has stopped working, or you want something wired in.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:circuit-hero",
+				"alt": "An electrician working at a fuse board"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Emergency fault finding",
+					"note": "Trips, flickers and sockets that have stopped working",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Consumer unit replacement",
+					"note": "Replaced, tested and labelled",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Outdoor and garden lighting",
+					"note": "Paths, walls and patios",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Shops and offices",
+					"note": "Power and data",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "breakers"
+		},
+		"overrides": {
+			"services": {
+				"base": {
+					"var:breakerScale": 80
+				}
+			}
+		}
+	},
+	"breakers-large": {
+		"description": "A switch for each service and a main switch for the action, breaker size at its most",
+		"props": {
+			"eyebrow": "",
+			"heading": "Electricians in Fernhill",
+			"lead": "Something has stopped working, or you want something wired in.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:circuit-hero",
+				"alt": "An electrician working at a fuse board"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Emergency fault finding",
+					"note": "Trips, flickers and sockets that have stopped working",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Consumer unit replacement",
+					"note": "Replaced, tested and labelled",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Outdoor and garden lighting",
+					"note": "Paths, walls and patios",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Shops and offices",
+					"note": "Power and data",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "breakers"
+		},
+		"overrides": {
+			"services": {
+				"base": {
+					"var:breakerScale": 120
+				}
+			}
+		}
+	},
+	"pipes-small": {
+		"description": "A pipe from the top of the sign to each service, pipe width at its least",
+		"props": {
+			"eyebrow": "Repairs and new pipework",
+			"heading": "Plumbing repairs in Harbour Bay",
+			"lead": "Leaks, blocked drains, hot water and new pipework for homes around Harbour Bay.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "See our services",
+			"secondaryLink": {
+				"type": "url",
+				"target": "/services/"
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening the trap under a sink"
+			},
+			"services": [
+				{
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-4"
+				}
+			]
+		},
+		"variants": {
+			"layout": "pipes"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pipeScale": 75
+				}
+			}
+		}
+	},
+	"pipes-large": {
+		"description": "A pipe from the top of the sign to each service, pipe width at its most",
+		"props": {
+			"eyebrow": "Repairs and new pipework",
+			"heading": "Plumbing repairs in Harbour Bay",
+			"lead": "Leaks, blocked drains, hot water and new pipework for homes around Harbour Bay.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "See our services",
+			"secondaryLink": {
+				"type": "url",
+				"target": "/services/"
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening the trap under a sink"
+			},
+			"services": [
+				{
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-4"
+				}
+			]
+		},
+		"variants": {
+			"layout": "pipes"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pipeScale": 125
+				}
+			}
+		}
 	}
 }

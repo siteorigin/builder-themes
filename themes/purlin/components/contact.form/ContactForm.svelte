@@ -114,7 +114,7 @@
 	// details (the name, telephone and email that end the form) in a part of their own.
 	const isOwn = (i) => ['tel', 'email'].includes(fields[i]?.type) || names[i] === 'name';
 	// Only a frame whose object can be sized or divided offers it for that.
-	const sized = $derived(['control', 'rota', 'dogs', 'plan'].includes(variant_frame));
+	const sized = $derived(['board', 'control', 'rota', 'dogs', 'plan'].includes(variant_frame));
 	const mainChoice = $derived((fields ?? []).findIndex((field) => field?.type === 'choice'));
 	const ownFrom = $derived.by(() => {
 		let from = fields?.length ?? 0;
@@ -481,6 +481,20 @@
 	</svg>
 {/snippet}
 
+<!-- A breaker for a choice: its lever goes up when the choice is made. -->
+{#snippet breaker()}
+	<svg class="so-form__breaker" aria-hidden="true" viewBox="0 0 72 176">
+		<use href={'#' + uid + '-breaker'} />
+		<path class="so-form__breaker-light" d="M19 124H61V129H19Z" />
+		<g class="so-form__lever">
+			<path fill="var(--breaker-lever)" d="M21 84H59V118H21Z" />
+			<path fill="var(--breaker-lever-back)" d="M21 84H59V92H21Z" />
+			<path fill="var(--breaker-lever-front)" d="M18 109H62V118H18Z" />
+			<path stroke="var(--breaker-lever-back)" stroke-width="2.500" d="M27 97H53M27 103H53" />
+		</g>
+	</svg>
+{/snippet}
+
 <!-- The first single choice follows the section in this order: rear extension, loft, kitchen,
      bathroom, whole house, then something else (leave the drawing unmarked). -->
 {#snippet drawing()}
@@ -761,6 +775,22 @@
 {/snippet}
 
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--frame-${variant_frame}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	{#if variant_frame === 'board'}
+		<!-- One moulded breaker: its terminals' screws top and bottom, the raised face with I and O, and the slot its lever moves in. -->
+		<svg class="so-form__breaker-parts" aria-hidden="true" width="0" height="0">
+			<symbol id={uid + '-breaker'} viewBox="0 0 72 176">
+				<path fill="var(--breaker-body)" d="M3 0H69Q72 0 72 3V173Q72 176 69 176H3Q0 176 0 173V3Q0 0 3 0Z" />
+				<path fill="var(--breaker-edge)" d="M67 0H69Q72 0 72 3V173Q72 176 69 176H67ZM0 141H72V145H0Z" />
+				<path fill="var(--breaker-slot)" d="M25 7H47Q50 7 50 10V28Q50 31 47 31H25Q22 31 22 28V10Q22 7 25 7ZM25 150H47Q50 150 50 153V168Q50 171 47 171H25Q22 171 22 168V153Q22 150 25 150Z" />
+				<path fill="var(--breaker-screw)" d="M45 19A9 9 0 1 1 27 19A9 9 0 1 1 45 19ZM45 160A9 9 0 1 1 27 160A9 9 0 1 1 45 160Z" />
+				<path stroke="var(--breaker-slot)" stroke-width="3" d="M30 13.500 42 24.500M42 13.500 30 24.500M30 154.500 42 165.500M42 154.500 30 165.500" />
+				<path fill="var(--breaker-face)" d="M0 38H72V135H0Z" />
+				<path fill="var(--breaker-edge)" d="M0 135H72V141H0ZM67 41H72V135H67Z" />
+				<path fill="none" stroke="var(--breaker-slot)" stroke-width="2.500" d="M9 56V66M9 106A5 5 0 1 0 9 116A5 5 0 1 0 9 106Z" />
+				<path fill="var(--breaker-slot)" d="M22 46H58Q61 46 61 49V117Q61 120 58 120H22Q19 120 19 117V49Q19 46 22 46Z" />
+			</symbol>
+		</svg>
+	{/if}
 	<div class={['so-form__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 		<div class={['so-form__intro', so_o?.intro]}>
@@ -823,6 +853,7 @@
 								/>
 								<span class={['so-form__box', field.type === 'choice' ? 'so-form__box--radio' : 'so-form__box--check']} aria-hidden="true"></span>
 								<span class={['so-form__option-text', so_o?.label]}>{choice.label}</span>
+								{#if variant_frame === 'board' && field.type === 'choice'}{@render breaker()}{/if}
 								{#if variant_frame === 'dogs' && i === mainChoice && j < 4}{@render dog(j)}{/if}
 							</label>
 						{/each}
@@ -1333,79 +1364,70 @@
 	:where(.so-form--frame-ticket .so-form__form) > .so-form__field--long { grid-column: 1 / -1; grid-row: auto; }
 
 	/*
-	 * The fuse board: one switch to each kind of job, on the rails the opening's switches clip to. They are all down
-	 * until one is put up, and that one is lit. Any other single choice is a pair of smaller switches.
+	 * The distribution board: a breaker to each kind of job, side by side under one cover. They are all down until one is
+	 * put up, and that one's lamp and name are lit. Any other single choice is a smaller board.
 	 */
 	:where(.so-form--frame-board, .so-form--frame-valves) { --so-form-ground: var(--so-color-sign, var(--so-color-brand)); --so-form-lit: var(--so-color-sign-action, var(--so-color-accent)); }
 	:where(:is(.so-form--frame-board, .so-form--frame-valves).so-form--tone-default) { --so-form-ground: var(--so-color-background); --so-form-lit: var(--so-color-brand); }
 	:where(:is(.so-form--frame-board, .so-form--frame-valves).so-form--tone-muted) { --so-form-ground: var(--so-color-surface-alt); --so-form-lit: var(--so-color-brand); }
 	:where(:is(.so-form--frame-board, .so-form--frame-valves).so-form--tone-inverse) { --so-form-ground: var(--so-color-inverse); --so-form-lit: var(--so-color-accent); }
 	.so-form:where(.so-form--frame-board, .so-form--frame-valves) { overflow-x: clip; padding-block: clamp(var(--so-space-lg), 4cqi, var(--so-space-2xl)); }
-	:where(.so-form--frame-board) .so-form__choices { display: grid; }
-	:where(.so-form--frame-board .so-form__choices) > .so-form__label { float: none; margin: 0; padding-block-end: var(--so-space-xs); font-size: var(--so-text-h3-size); }
-	:where(.so-form--frame-board) .so-form__choices:where(:not(.so-form__field--main)) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.5rem; align-self: start; }
-	:where(.so-form--frame-board .so-form__choices) > :is(.so-form__hint, .so-form__error, .so-form__label) { grid-column: 1 / -1; }
-	:where(.so-form--frame-board) .so-form__field--main { position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
-	:where(.so-form--frame-board .so-form__choices) > .so-form__option {
-		z-index: 1;
-		flex-direction: column;
-		gap: var(--so-space-xs);
-		padding: var(--so-space-sm);
-		border-radius: 0.375rem;
-		background: var(--so-form-ink);
-		color: var(--so-form-ground);
-		font-weight: var(--so-text-h3-weight);
-		box-shadow: inset 0 -0.25rem 0 color-mix(in srgb, var(--so-form-ground) 22%, var(--so-form-ink));
+	.so-form__breaker-parts { position: absolute; }
+	.so-form__choices:where(.so-form--frame-board *) { display: grid; }
+	.so-form__choices:where(.so-form--frame-board [role='radiogroup']) {
+		/* Always a pale board with dark slots, whatever the ground: the dark sections' two colours, and the accent for the levers. */
+		--breaker-ink: var(--so-color-inverse);
+		--breaker-face: color-mix(in srgb, var(--so-color-on-inverse) 60%, white);
+		--breaker-body: color-mix(in srgb, var(--breaker-ink) 13%, var(--breaker-face));
+		--breaker-edge: color-mix(in srgb, var(--breaker-ink) 32%, var(--breaker-face));
+		--breaker-screw: color-mix(in srgb, var(--breaker-ink) 46%, var(--breaker-face));
+		--breaker-slot: color-mix(in srgb, var(--breaker-ink) 90%, var(--breaker-face));
+		--breaker-lever: var(--so-color-accent);
+		--breaker-lever-back: color-mix(in srgb, var(--breaker-lever) 66%, var(--breaker-ink));
+		--breaker-lever-front: color-mix(in srgb, var(--breaker-lever) 52%, var(--breaker-face));
+		--breaker-cover: color-mix(in srgb, var(--breaker-ink) 7%, var(--breaker-face));
+		--breaker-height: calc(6.5rem * var(--form-object-scale) / 100);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-self: start;
+		gap: var(--so-space-sm);
+		padding: var(--so-space-sm) var(--so-space-sm) calc(var(--so-space-sm) + 0.5rem);
+		border-radius: 0.5rem;
+		background: var(--breaker-cover);
+		box-shadow: inset 0 0 0 2px var(--breaker-face), inset 0 -0.5rem 0 var(--breaker-edge), 0 0 0 1px var(--breaker-edge);
+		color: var(--breaker-ink);
 	}
-	:where(.so-form--frame-board .so-form__choices) .so-form__option-text { color: inherit; font-size: clamp(0.9 * var(--so-text-body-size), 4cqi, 1.1 * var(--so-text-body-size)); line-height: 1.25; text-wrap: balance; }
-	/* The switch: a slot with a lever in it, down and dim, or up and lit. */
-	:where(.so-form--frame-board .so-form__choices) .so-form__box {
-		--so-form-slot: 4.5rem;
-		width: 100%;
-		height: var(--so-form-slot);
-		margin: 0;
-		border: 0;
-		border-radius: 0.25rem;
-		background: var(--so-form-ground);
-		box-shadow: none;
-	}
-	:where(.so-form--frame-board .so-form__choices) .so-form__box::after {
-		content: '';
-		position: absolute;
-		inset: auto 0.3rem 0.3rem;
-		height: calc(0.54 * var(--so-form-slot));
-		border-radius: 0.2rem;
-		background: linear-gradient(color-mix(in srgb, var(--so-form-ink) 62%, var(--so-form-ground)) 84%, color-mix(in srgb, var(--so-form-ink) 46%, var(--so-form-ground)) 84%);
-	}
-	:where(.so-form--frame-board .so-form__choices .so-form__toggle:checked) + .so-form__box::after {
-		translate: 0 calc(-0.46 * var(--so-form-slot) + 0.6rem);
-		background: linear-gradient(color-mix(in srgb, var(--so-form-lit) 70%, var(--so-form-ink)) 14%, var(--so-form-lit) 14% 86%, color-mix(in srgb, var(--so-form-lit) 70%, var(--so-form-ground)) 86%);
-	}
-	:where(.so-form--frame-board .so-form__choices) > .so-form__option:where(:has(:checked)) { outline: 3px solid var(--so-form-lit); outline-offset: 2px; }
-	:where(.so-form--frame-board .so-form__choices) > .so-form__option:where(:has(:focus-visible)) { outline: 3px solid var(--so-form-ink); outline-offset: 4px; }
-	:where(.so-form--frame-board .so-form__choices .so-form__toggle:focus-visible) + .so-form__box { outline: 0; }
-	:where(.so-form--frame-board .so-form__choices[aria-invalid='true']) > .so-form__option { box-shadow: inset 0 0 0 3px var(--so-form-error), inset 0 0 0 5px var(--so-form-ground); }
-	:where(.so-form--frame-board .so-form__choices:not(.so-form__field--main)) .so-form__box { --so-form-slot: 3rem; }
-	@media (hover: hover) {
-		:where(.so-form--frame-board .so-form__option:hover .so-form__toggle:not(:checked, :disabled)) + .so-form__box::after { background: linear-gradient(var(--so-form-ink) 84%, color-mix(in srgb, var(--so-form-ink) 60%, var(--so-form-ground)) 84%); }
-	}
+	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) > .so-form__label { margin: 0; color: inherit; font-size: var(--so-text-h3-size); }
+	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) > :is(.so-form__hint, .so-form__error, .so-form__label) { grid-column: 1 / -1; color: inherit; }
+	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) .so-form__required { color: inherit; }
+	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) > .so-form__option { align-items: center; gap: var(--so-space-xs); min-height: var(--breaker-height); padding: 0; color: inherit; font-weight: var(--so-text-h3-weight); line-height: 1.25; }
+	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) .so-form__option-text { color: inherit; font-size: clamp(0.9 * var(--so-text-body-size), 4cqi, 1.1 * var(--so-text-body-size)); line-height: 1.25; text-wrap: balance; }
+	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) .so-form__box { display: none; }
+	.so-form__breaker { order: -1; flex: none; box-sizing: content-box; height: var(--breaker-height); width: calc(var(--breaker-height) * 72 / 176); border-block: 0.35rem solid var(--breaker-slot); background: var(--breaker-slot); }
+	.so-form__breaker-light { fill: var(--breaker-screw); }
+	.so-form__lever { transform-origin: 50% 47.2%; }
+	:where(.so-form__toggle:checked ~ .so-form__breaker) .so-form__lever { transform: scaleY(-1); }
+	:where(.so-form__toggle:checked ~ .so-form__breaker) .so-form__breaker-light { fill: var(--breaker-lever); }
+	:where(.so-form--frame-board .so-form__choices[role='radiogroup'] .so-form__toggle:checked) ~ .so-form__option-text { text-decoration: underline; text-decoration-color: var(--breaker-lever); text-decoration-thickness: 0.3em; text-underline-offset: 0.15em; text-decoration-skip-ink: none; }
+	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) > .so-form__option:where(:has(:focus-visible)) { outline: 3px solid var(--breaker-ink); outline-offset: 3px; }
+	.so-form__choices:where(.so-form--frame-board [role='radiogroup'][aria-invalid='true']) { outline: 3px solid var(--so-form-error); outline-offset: 3px; }
+	@media (hover: hover) { :where(.so-form__option:hover > .so-form__breaker) .so-form__breaker-light { fill: var(--breaker-lever); } }
+	/* On the narrowest phones one to a line, so no name is broken. */
+	@container (max-width: 21rem) { .so-form__choices:where(.so-form--frame-board [role='radiogroup']) { --breaker-height: calc(5rem * var(--form-object-scale) / 100); grid-template-columns: minmax(0, 1fr); } }
 	@container (min-width: 46rem) {
-		:where(.so-form--frame-board) .so-form__field--main { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
-		:where(.so-form--frame-board .so-form__field--main) .so-form__box { --so-form-slot: 5.5rem; }
-		/* Two rails behind the switches, out to both edges of the screen. */
-		:where(.so-form--frame-board .so-form__field--main) > .so-form__label::after { content: ''; position: absolute; inset-inline-start: calc(50% - 50cqi); width: 100cqi; inset-block: 5.5rem 4.5rem; border-block: 0.75rem solid color-mix(in srgb, var(--so-form-ink) 26%, var(--so-form-ground)); pointer-events: none; }
+		.so-form__field--main:where(.so-form--frame-board [role='radiogroup']) { --breaker-height: calc(9rem * var(--form-object-scale) / 100); --breaker-blanks: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; padding-inline: var(--so-space-md); }
+		/* From here the names are printed under the breakers, and blank modules fill each way. */
+		:where(.so-form--frame-board .so-form__field--main) > .so-form__option { display: block; padding-block-start: calc(var(--breaker-height) + 1rem + var(--so-space-xs)); padding-inline-end: var(--so-space-xs); }
+		:where(.so-form--frame-board .so-form__field--main) .so-form__breaker { position: absolute; inset-block-start: 0.5rem; inset-inline-start: 0; border: 0; pointer-events: none; }
+		:where(.so-form--frame-board .so-form__field--main) > .so-form__option::before, :where(.so-form--frame-board .so-form__field--main) > .so-form__option::after { content: ''; position: absolute; inset-inline: 0; pointer-events: none; }
+		:where(.so-form--frame-board .so-form__field--main) > .so-form__option::before { inset-block-start: 0; height: calc(var(--breaker-height) + 1rem); background: var(--breaker-slot); }
+		:where(.so-form--frame-board .so-form__field--main) > .so-form__option::after { inset-block-start: 0.5rem; inset-inline-start: calc(var(--breaker-height) * 72 / 176 + 2px); height: var(--breaker-height); background: repeating-linear-gradient(to right, var(--breaker-body) 0 calc(100% / var(--breaker-blanks) - 5px), var(--breaker-edge) 0 calc(100% / var(--breaker-blanks) - 2px), var(--breaker-slot) 0 calc(100% / var(--breaker-blanks))); }
 	}
 	@container (min-width: 64rem) {
-		:where(.so-form--frame-board) .so-form__field--main { grid-template-columns: repeat(min(var(--so-form-count), 8), minmax(0, 1fr)); }
-		.so-form__field--main:where(.so-form--frame-board *):where(:has(> :nth-child(9 of .so-form__option))) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-		:where(.so-form--frame-board .so-form__field--main) > .so-form__option { min-height: 13rem; }
-		:where(.so-form--frame-board .so-form__field--main) .so-form__box { --so-form-slot: 7.5rem; }
+		.so-form__field--main:where(.so-form--frame-board [role='radiogroup']) { --breaker-height: calc(11rem * var(--form-object-scale) / 100); --breaker-blanks: 1; grid-template-columns: repeat(min(var(--so-form-count), 8), minmax(0, 1fr)); }
+		.so-form__field--main:where(.so-form--frame-board [role='radiogroup']):where(:has(> :nth-child(9 of .so-form__option))) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 		:where(.so-form--frame-board .so-form__field--main) .so-form__option-text { font-size: clamp(0.8 * var(--so-text-body-size), 1.22cqi, 1.1 * var(--so-text-body-size)); }
 	}
-	@media (prefers-reduced-motion: no-preference) {
-		:where(.so-form--frame-board .so-form__choices) .so-form__box::after { transition: translate 120ms cubic-bezier(0.2, 0, 0, 1); }
-	}
-	@media (forced-colors: active) { :where(.so-form--frame-board .so-form__choices) .so-form__box::after { background: ButtonText; } :where(.so-form--frame-board .so-form__choices .so-form__toggle:checked) + .so-form__box::after { background: Highlight; } }
+	@media (forced-colors: active) { .so-form__breaker { forced-color-adjust: none; } .so-form__choices:where(.so-form--frame-board [role='radiogroup']) { border: 1px solid CanvasText; } }
 
 	/*
 	 * A run of pipe with a valve to each kind of job. The pipe is full up to the valves; opening one turns its handle in
