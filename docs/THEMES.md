@@ -510,20 +510,22 @@ Published, MIT-0. Brief: `themes/pavilion/BRIEF.md`.
 - **Kits:**
   - Open Hands Initiative (charity, the default; the theme's own look): the next garden day on the board, beside its
     people.
-  - Cedar Community (community and faith; Gather): the Sunday invitation rising from a full-width picture.
-  - Clear Path Learning (tutor; Quiet): a ruled directory of lessons joined to a tall photograph.
+  - Cedar Community (community and faith; Gather): the Sunday invitation on brick, beside two people under a tall arch
+    with the weekly date over its foot.
+  - Clear Path Learning (tutor; Quiet): a learner's sentence and a sum, set very large and corrected by hand.
   - Little Oaks Early Learning (preschool; Learning): painted blocks and toys across the top, the details under it.
   - Common Ground Forum (conference; Civic): the dates set very large over a wide picture of the hall.
 - **Looks:** its own; Civic (deep blue and lime); Gather (cream, brick and apricot, pill buttons); Learning (golden
   yellow and teal, the roundest corners); Quiet (lavender and indigo, ruled lists in place of panels).
-- **Its own components:** `routes.audience` (routes for different visitors, as cells, rows or a week), `info.panel`
-  (who, where, when, cost and what to bring).
+- **Its own components:** `routes.audience` (routes for different visitors, as cells, rows, pictures or a week),
+  `info.panel` (who, where, when, cost and what to bring), `hero.marked` (a piece of work with its correction).
 - **Layouts worth knowing:** twenty-one collection layouts, entries and indexes for programmes, stories, roles,
   gatherings, groups, events, age groups, sessions and speakers.
 - **Moves by family:**
   - `shell`: full-height link cells and a filled action that closes the bar; a footer led by the name and contact
     facts.
-  - `hero`: seven arrangements of the board, and a smaller size for inner pages.
+  - `hero`: eight arrangements of the board, one with its picture under an arch, and a smaller size for inner pages;
+    or marked work in place of a picture.
   - `content`: a staircase of joined steps; a schedule with a brand bar to each day, days side by side.
   - `blog`: cards with pictures to their edges, date rows with a chip, and a featured story with no box.
   - The steps, schedule, questions, people, routes, posts and contact sections can each open a page themselves, with
