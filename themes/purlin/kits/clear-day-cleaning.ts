@@ -6,7 +6,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { areasPage, areasStrip } from './areas-page';
+import { areasStrip } from './areas-page';
 import { requestPage } from './request-page';
 import { signs } from './routes';
 
@@ -20,7 +20,7 @@ const NO_LINK = { type: 'none', target: '' };
 const choices = (labels: string[]) => labels.map((label, i) => ({ id: `choice-${i + 1}`, label, value: label }));
 const points = (...texts: string[]) => texts.map((text) => ({ text }));
 
-/** A service page's own facts under its title (the utility line already carries the area and hours), and the phone. */
+/** A service page's own facts under its title (the footer carries the area and hours), and the phone. */
 const FACTS = (b: any, items: Array<{ label: string; value: string }>) =>
   b.place(
     'block.facts',
@@ -242,23 +242,29 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'service-areas', title: 'Service areas', route: '/service-areas/', description: 'The four areas {siteName} cleans in: Brightwater, Old Mill, Cranmore and Seaview.' }, (b) =>
-        areasPage(b, {
-          look: { tone: 'default', layout: 'board' },
-          image: sampleImage('clearday-living'),
-          opening: 'framed',
-          intro: { eyebrow: 'Service areas', heading: 'Where we clean', lead: 'Homes and small workplaces in four areas around Brightwater. Just outside them? Call and we will check.' },
-          facts: [
-            { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
-            { id: 'fact-2', icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK }
-          ],
-          action: { label: 'Get a cleaning quote', link: pageLink('contact') },
-          areas: PLACES,
-          close: { heading: 'What needs cleaning?', lead: 'Tell us the rooms, how often and which area you are in.' },
-          edge: {
-            heading: 'Not on the list?',
-            text: 'If you are close to one of these areas, ask. We will let you know if we can come, and what it would change.'
-          }
-        })
+        [
+          b.place('intro.page', {
+            eyebrow: 'Service areas',
+            heading: 'Where we clean',
+            lead: 'Homes and small workplaces in four areas around Brightwater.',
+            image: sampleImage('clearday-living')
+          }, { variant: { layout: 'framed' } }),
+          b.place('features.grid', {
+            eyebrow: '',
+            heading: 'The areas we cover',
+            lead: 'Houses, flats, offices and shops in each of them.',
+            items: PLACES.map(({ name, note, base }) => ({ icon: base ? 'house' : 'map-pin', title: name, description: note, linkLabel: '', link: NO_LINK }))
+          }, { variant: { tone: 'inverse', layout: 'four-columns' } }),
+          b.place('cta.banner', {
+            eyebrow: 'Not on the list?',
+            heading: 'Ask us anyway',
+            lead: 'If you are close to one of these areas, call or send the details. We will let you know if we can come, and what it would change.',
+            primaryLabel: 'Get a cleaning quote',
+            primaryLink: pageLink('contact'),
+            secondaryLabel: `Call ${PHONE}`,
+            secondaryLink: PHONE_LINK
+          }, { variant: { tone: 'accent' } })
+        ]
       ),
 
       kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Request a cleaning quote from {siteName}: property, size, how often and where.', inMenu: false }, (b) =>
@@ -307,11 +313,17 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        arrangement: 'bar',
         surface: 'sign',
+        links: [
+          { label: 'Homes', link: pageLink('home-cleaning') },
+          { label: 'Workplaces', link: pageLink('commercial-cleaning') },
+          { label: 'Options', link: pageLink('service-options') },
+          { label: 'Service areas', link: pageLink('service-areas') }
+        ],
         ctaLabel: 'Get a cleaning quote',
         ctaLink: pageLink('contact'),
         ctaStyle: 'home-secondary',
-        notice: `Brightwater and nearby · ${HOURS}`,
         noticeLabel: `Call ${PHONE}`,
         noticeLink: PHONE_LINK
       })

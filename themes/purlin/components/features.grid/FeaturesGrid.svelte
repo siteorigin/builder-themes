@@ -186,6 +186,13 @@
 		/* One card is one ruled row on a reading measure, not a narrow column beside empty ones. */
 		.features__grid:where(:has(> .features__card:only-child)) { grid-template-columns: minmax(0, 40rem); }
 	}
+	/* On a tablet the other layouts are two columns, so an odd last card takes its row whole there too: the icon beside the words. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.features--layout-default, .features--layout-four-columns, .features--layout-sticky-split) .features__card:where(:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) { grid-column: 1 / -1; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; justify-items: start; column-gap: var(--so-space-md); }
+		:where(:is(.features--layout-default, .features--layout-four-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+		:where(:is(.features--layout-default, .features--layout-four-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :is(.features__title, .features__text) { grid-column: 2; }
+		:where(:is(.features--layout-default, .features--layout-four-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :global(.features__link) { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
+	}
 	/* The sticky split from a laptop's width, as the theme's other heading-beside-list sections: on a tablet the intro
 	   would be squeezed beside the rows, so the rows stack under it there. */
 	@media (min-width: 1024px) {

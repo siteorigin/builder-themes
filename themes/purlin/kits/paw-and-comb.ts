@@ -393,6 +393,16 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
             },
             { variant: { tone: 'muted', layout: 'media-end' } }
           ),
+          b.place('features.grid', {
+            eyebrow: 'Around the salon',
+            heading: 'What your dog will meet',
+            lead: 'One dog on the table at a time, from the door to the finishing brush.',
+            items: [
+              card('droplet', 'The bath', 'Waist-high, with a hand shower and warm water.', '', NO_LINK),
+              card('scissors', 'The table', 'A steady, non-slip table where the brushing and trimming happen.', '', NO_LINK),
+              card('wind', 'The dryer', 'Used by hand. Tell us if your dog dislikes it.', '', NO_LINK)
+            ]
+          }),
           b.place('cta.banner', {
             eyebrow: '',
             heading: 'Book a groom for your dog',
@@ -565,11 +575,11 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        arrangement: 'centered',
         surface: 'sign',
         ctaLabel: 'Request an appointment',
         ctaLink: pageLink('contact'),
         ctaStyle: 'home-secondary',
-        notice: 'Birchfield · Tue to Sat 9:00 to 17:00',
         noticeLabel: 'Call ' + PHONE,
         noticeLink: PHONE_LINK
       })

@@ -524,8 +524,35 @@ const PURLIN_RULES = `
 /* Three pictured jobs, two to a row: the first runs across both, its picture beside its words, so no place stands empty. */
 @media (min-width: 768px) {
   .so-archive + section > ul:has(> li:nth-child(3):last-child) > li:first-child:has(> .so-card-link) { grid-column: 1 / -1; }
-  .so-archive + section > ul:has(> li:nth-child(3):last-child) > li:first-child > .so-card-link { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+  .so-archive + section > ul:has(> li:nth-child(3):last-child) > li:first-child > .so-card-link { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--so-space-xl); align-items: center; }
 }
+
+/* One pictured job on its own (a category with a single entry) takes the width the same way, its picture beside its words. */
+@media (min-width: 768px) {
+  .so-archive + section > ul > li:only-child:has(> .so-card-link img) { grid-column: 1 / -1; }
+  .so-archive + section > ul > li:only-child > .so-card-link:has(img) { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--so-space-xl); align-items: center; }
+  /* A note on its own is shown larger too. */
+  .so-archive + section > ol > li:only-child > .so-card-link :is(picture, img) { width: min(30rem, 42vw); }
+}
+/* The pictures start on the title's board: the first row rises into it, so the work is on the sign, not under it. Only a
+   row with a picture in every place rises, so no card's words land on the board. */
+.so-archive:has(+ section > ul > li:first-child > .so-card-link img):is(:has(+ section > ul > li:is(:only-child, :first-child:nth-last-child(3))), :has(+ section > ul > li:nth-child(2) img)) .so-archive__header { --so-archive-rise: clamp(3rem, 2rem + 4vw, 6rem); margin-block-end: 0; padding-block-end: calc(var(--so-space-lg) + var(--so-archive-rise)); }
+.so-archive + section:has(> ul > li:first-child > .so-card-link img):is(:has(> ul > li:is(:only-child, :first-child:nth-last-child(3))), :has(> ul > li:nth-child(2) img)) { position: relative; padding-block-start: 0; margin-block-start: calc(-1 * clamp(3rem, 2rem + 4vw, 6rem)); }
+.so-archive + section > ul:is(:has(> li:is(:only-child, :first-child:nth-last-child(3))), :has(> li:nth-child(2) img)) > li:first-child > .so-card-link:has(img) { border-block-start-color: transparent; padding-block-start: 0; }
+@media (min-width: 768px) {
+  .so-archive + section > ul:has(> li:first-child img):not(:has(> li:nth-child(3):last-child)) > li:nth-child(2) > .so-card-link:has(img) { border-block-start-color: transparent; padding-block-start: 0; }
+}
+
+/* Beside its picture a job's words stand at the picture's foot, clear of the board whatever their length. */
+@media (min-width: 768px) {
+  .so-archive + section > ul > li:first-child:is(:only-child, :has(~ li:nth-child(3):last-child)) > .so-card-link:has(img) > :last-child { align-self: end; padding-block-start: clamp(3rem, 2rem + 4vw, 6rem); }
+}
+
+/* The opening fills a laptop's first screen (800 px) under the header: a header of one bar leaves it the height the
+   notice line would take. */
+:root { --so-opening-height: 42.4375rem; }
+:root:has(.so-header--bar, .so-header--plate) { --so-opening-height: 45.4375rem; }
+:root:has(.so-header--stacked) { --so-opening-height: 44.5rem; }
 
 /* Summaries and short paragraphs: no single word left on a last line. */
 p { text-wrap: pretty; }

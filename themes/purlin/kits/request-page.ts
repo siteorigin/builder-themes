@@ -30,7 +30,7 @@ export interface RequestPage {
 /**
  * - `phone`: the number as a sign across the page, then the form with the steps beside it (people who ring).
  * - `desk`: the title and the form together at the start, the call card on the highlight at the end.
- * - `visit`: a pictured title closed by the phone, hours and area, the steps in a row, then an open form.
+ * - `visit`: a pictured title closed by the phone, hours and area, then a wide sheet for the request and the steps in a row.
  * - `brief`: the title in large type, a wide sheet for the brief, then the details and the steps.
  * - `garden`: a wide photograph, then the form with the visit explained beside it.
  * - `ground`: everything on the sign's ground in one screen: the title and the phone, and the form beside them.
@@ -73,8 +73,8 @@ export function requestPage(b: ContentBuilder, page: RequestPage, arrangement: R
     case 'visit':
       return [
         intro({ variant: { layout: 'default' }, anchor: CALL }, pictured),
-        form({ variant: { tone: 'muted', frame: 'open' } }),
-        steps({ variant: { tone: 'default' } })
+        form({ variant: { tone: 'default', frame: 'sheet' }, overrides: { container: { base: { maxWidth: tok('container.content') } } } }),
+        steps({ variant: { tone: 'muted' } })
       ];
     case 'brief':
       return [

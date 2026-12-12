@@ -236,6 +236,11 @@
 		.intro__choice-copy:where(.intro__choices:has(> :nth-child(3):last-child) *)::before { margin-block-start: 0.3em; }
 		:where(.intro__choices:has(> :nth-child(3):last-child)) :global(.intro__choice-name) { font-size: calc(var(--so-text-body-size) * 1.1); }
 	}
+	/* Three across would break an address or an email, so on a large phone they are rows. */
+	@media (min-width: 600px) and (max-width: 767.98px) {
+		.intro__choices:where(:has(> :nth-child(3):last-child)) { grid-template-columns: minmax(0, 1fr); }
+		.intro__choice:where(:not(:first-child)) { border-block-start: 1px solid var(--intro-sheet-rule); }
+	}
 	@media (min-width: 1024px) {
 		.intro__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
 		.intro__content { grid-column: 1 / -1; row-gap: var(--so-space-md); padding-block: var(--so-space-2xl); }

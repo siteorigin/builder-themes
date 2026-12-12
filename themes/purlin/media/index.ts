@@ -8,7 +8,7 @@ const LICENSE = 'CC0-1.0';
 const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.jpg`, import.meta.url)), name, alt, license: LICENSE });
 
 export const PURLIN_MEDIA: PackMediaSource[] = [
-  photo('harbour-hero', 'Harbour hero', 'A plumber’s hands turning a wrench on a dripping brass valve under a sink, a red bucket below'),
+  photo('harbour-hero', 'Harbour hero', 'A plumber kneeling at an open kitchen cupboard, hand-tightening the trap under the sink with a red bucket below'),
   photo('harbour-visit', 'Arriving for a job', 'A plumber lifting a length of copper pipe and a canvas tool bag from the side of a plain white van'),
   photo('harbour-pipework', 'Pipework', 'Tidy copper and white plastic pipework along a plastered utility room wall, clips evenly spaced'),
   photo('harbour-team', 'Plumbing van', 'A plain unmarked white work van parked on a quiet residential street beside a hedge, open rear doors showing neat shelves of fittings'),

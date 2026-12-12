@@ -541,7 +541,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             }
           }
         },
-        entryLayout: 'service',
+        entryLayout: 'service-booking',
         entries: [
           {
             entryId: 'en_wwservice',
@@ -641,11 +641,12 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        arrangement: 'below',
         surface: 'inverse',
         ctaLabel: 'Request a booking',
         ctaLink: pageLink('contact'),
         ctaStyle: 'home-secondary',
-        notice: 'Westside · Open Monday to Saturday',
+        notice: 'Open Monday to Saturday',
         noticeLabel: 'Call ' + PHONE,
         noticeLink: PHONE_LINK
       })

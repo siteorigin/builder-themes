@@ -40,6 +40,7 @@
 		noticeLink = null,
 		// A reminder for the author (Project health reads it); the header shows the notice until it is cleared.
 		noticeEndDate: _noticeEndDate = '',
+		arrangement = 'strip',
 		surface = 'background',
 		sticky = true,
 		so_text,
@@ -90,9 +91,13 @@
 	const nameShown = $derived(!!name && (showSiteName || !logo?.src));
 	const logoAlt = $derived(logo?.src && !logo.decorative && typeof logo.alt === 'string' ? logo.alt.trim() : '');
 
-	// The notice's words show it, so clearing them removes it; its link follows once it has a label and somewhere to go.
+	// The notice's words show its line, so clearing them removes it. Its link stands on that line in the two arrangements
+	// that have one for it, and in the bar itself in the others, where it needs no words beside it.
 	const noticeText = $derived(typeof notice === 'string' ? notice.trim() : '');
-	const noticeLinked = $derived(!!noticeText && has(noticeLabel) && !!noticeLink?.href);
+	const callInBar = $derived(!['strip', 'below'].includes(arrangement));
+	const linkReady = $derived(has(noticeLabel) && !!noticeLink?.href);
+	const noticeLinked = $derived(!!noticeText && linkReady && !callInBar);
+	const callShown = $derived(callInBar && linkReady);
 	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href);
 	// "Outlined on the home page" leaves the home page's hero the one filled button on its first screen, and quietens the
 	// action on the page it leads to; every other page keeps the filled header action.
@@ -214,7 +219,7 @@
 	 * a sticky header can be pinned that far above the window's top edge and let the notice scroll away.
 	 */
 	function publishOffset(el) {
-		const notice = el.querySelector('.so-header__notice');
+		const notice = el.querySelector(':scope > .so-header__notice:first-child');
 		const noticeHeight = notice ? notice.getBoundingClientRect().bottom - el.getBoundingClientRect().top + 'px' : '';
 		if (el.style.getPropertyValue('--so-header-notice') !== noticeHeight) {
 			if (noticeHeight) el.style.setProperty('--so-header-notice', noticeHeight);
@@ -348,15 +353,8 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
-	{#if noticeText}
-		<p class="so-header__notice">
-			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
-			{#if noticeLinked}
-				<SoLink data-so-text={so_text?.('noticeLabel')} link={noticeLink} data-siteorigin-event={noticeLink.event} onclick={chose} class="so-header__notice-link">{noticeLabel}</SoLink>
-			{/if}
-		</p>
-	{/if}
+<header class={['so-header', `so-header--surface-${surface}`, `so-header--${arrangement}`, sticky && 'so-header--sticky', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+	{#if noticeText && arrangement !== 'below'}{@render noticeLine()}{/if}
 	<div class={['so-header__inner', so_o?.container]}>
 		<!-- Without a visible name or a logo's own words, the link is still named for screen readers. -->
 		<a
@@ -368,6 +366,7 @@
 			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
 			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
 		</a>
+		{#if callShown && ['stacked', 'plate'].includes(arrangement)}{@render callLink()}{/if}
 		{#if searchRoute}
 			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
 				<span lang={textLang('searchLink')}>{text().searchLink}</span>
@@ -427,8 +426,25 @@
 				{/if}
 			</nav>
 		{/if}
+		{#if callShown && ['bar', 'centered'].includes(arrangement)}{@render callLink()}{/if}
 	</div>
+	{#if noticeText && arrangement === 'below'}{@render noticeLine()}{/if}
 </header>
+
+<!-- The notice on a line of its own, its link at the end. -->
+{#snippet noticeLine()}
+	<p class="so-header__notice">
+		<span data-so-text={so_text?.('notice')}>{noticeText}</span>
+		{#if noticeLinked}
+			<SoLink data-so-text={so_text?.('noticeLabel')} link={noticeLink} data-siteorigin-event={noticeLink.event} onclick={chose} class="so-header__notice-link">{noticeLabel}</SoLink>
+		{/if}
+	</p>
+{/snippet}
+
+<!-- The notice's link in the bar itself: where there is no room for the number a phone keeps its handset, named in full. -->
+{#snippet callLink()}
+	<SoLink link={noticeLink} appearance="plain" data-siteorigin-event={noticeLink.event} onclick={chose} class="so-header__call"><span class="so-header__call-text" data-so-text={so_text?.('noticeLabel')}>{noticeLabel}</span></SoLink>
+{/snippet}
 
 <!-- A link with nowhere to go yet shows its words alone, and a submenu under it still opens from its button. -->
 {#snippet menuLink(item)}
@@ -454,6 +470,7 @@
 	 */
 	.so-header {
 		--so-header-sub-toggle: 28px;
+		--so-header-handset: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 2.5 9.3 2l2 5.2-2.2 1.9a14 14 0 0 0 5.8 5.8l1.9-2.2 5.2 2-.5 2.7c-.3 2-2 3.500-4 3.400C9.300 20.300 3.700 14.700 3.200 6.500c-.1-2 1.400-3.700 3.400-4z'/%3E%3C/svg%3E");
 		/* Its own light ground: the theme's colours for what is drawn straight on it. */
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
@@ -541,7 +558,7 @@
 		width: 1em;
 		height: 1em;
 		background: currentColor;
-		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 2.5 9.3 2l2 5.2-2.2 1.9a14 14 0 0 0 5.8 5.8l1.9-2.2 5.2 2-.5 2.7c-.3 2-2 3.500-4 3.400C9.300 20.300 3.700 14.700 3.200 6.500c-.1-2 1.400-3.700 3.400-4z'/%3E%3C/svg%3E") center / contain no-repeat;
+		mask: var(--so-header-handset) center / contain no-repeat;
 	}
 	:global(.so-header__notice-link):where(:focus-visible) { outline-color: currentColor; outline-offset: -5px; }
 	@media (hover: hover) {
@@ -557,6 +574,45 @@
 	}
 	/* On a dark header the utility line keeps its own band: a faint rule parts it from the bar under it. */
 	:where(.so-header--surface-inverse) .so-header__notice { border-block-end: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent); }
+
+	/* Under the bar the line is the header's foot: on a phone it stays one row, the words beside the number. */
+	:where(.so-header--below) .so-header__notice { border-block-end: 0; border-block-start: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent); }
+	@media (max-width: 767.98px) {
+		/* Two rows are too much of a phone to keep in view: this header scrolls away with the page. */
+		.so-header:where(.so-header--below) { position: relative; inset-block-start: auto; }
+		.so-header__notice:where(.so-header--below .so-header__notice:has(:global(.so-header__notice-link))) { flex-wrap: nowrap; column-gap: var(--so-space-sm); line-height: 1.25; }
+		.so-header__notice:where(.so-header--below .so-header__notice:has(:global(.so-header__notice-link))) > span { flex: 1 1 0; min-width: 0; padding: 0.35rem 0; padding-inline-start: var(--so-container-gutter); text-wrap: balance; }
+		:where(.so-header--below) :global(.so-header__notice-link) { flex: none; padding-inline: var(--so-space-sm) var(--so-container-gutter); }
+	}
+
+	/* The number in the bar itself. */
+	:global(.so-header__call) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5em;
+		flex: none;
+		min-height: 44px;
+		color: inherit;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-display-weight);
+		font-stretch: var(--so-container-label-lettering, normal);
+		font-variant-numeric: tabular-nums;
+		line-height: 1.1;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	:global(.so-header__call:where([href^='tel:']))::before {
+		content: '';
+		flex: none;
+		width: 1em;
+		height: 1em;
+		background: currentColor;
+		mask: var(--so-header-handset) center / contain no-repeat;
+	}
+	@media (hover: hover) {
+		:global(.so-header__call):where(:hover) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+	}
 
 	.so-header__inner {
 		position: relative;
@@ -813,9 +869,10 @@
 			gap: var(--so-space-lg);
 			/* Open, the panel reaches the foot of the screen: the page behind it, and its own actions, are covered, so the
 			   panel's filled action is the only one in view. */
-			height: calc(100dvh - 100% - var(--so-header-notice, 0px));
+			height: calc(100dvh - 100%);
 			overflow-y: auto;
-			padding-block: var(--so-space-sm) var(--so-space-lg);
+			/* With the line above the bar in view the panel runs that much past the screen, so its last row keeps clear. */
+			padding-block: var(--so-space-sm) calc(var(--so-space-lg) + var(--so-header-notice, 0px));
 			padding-inline: var(--so-container-gutter);
 			border-block-start: 1px solid var(--so-color-border);
 			/* A firm brand rule closes the panel, so it reads as a layer over the page rather than the page itself. */
@@ -876,6 +933,76 @@
 			border-color: var(--so-btn-bg);
 			background: var(--so-btn-bg);
 		}
+	}
+	/* One bar: the number is a block of the highlight at the end of the row, the full height of the bar and out to the
+	   edge of the screen. Where space is short only its handset shows. */
+	:where(.so-header--bar) .so-header__inner { align-items: stretch; padding-block: 0; }
+	.so-header__inner:where(.so-header--bar .so-header__inner:has(> :global(.so-header__call))) { max-width: none; padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2)) 0; }
+	:where(.so-header--bar .so-header__inner) > * { align-self: center; }
+	:where(.so-header--bar) :global(.so-header__call) { align-self: stretch; padding-inline: var(--so-space-lg); background: var(--so-color-call, var(--so-color-accent)); color: var(--so-color-on-call, var(--so-color-text)); }
+	:where(.so-header--bar) :global(.so-header__call):where(:focus-visible) { outline-color: currentColor; outline-offset: -5px; }
+
+	/* The number under the name, as on the side of a van. */
+	:where(.so-header--stacked) .so-header__inner { display: grid; grid-template-columns: fit-content(19rem) minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; row-gap: 0; padding-block: 0; }
+	:where(.so-header--stacked) .so-header__brand { grid-area: 1 / 1; align-items: flex-end; min-height: 44px; padding-block: var(--so-space-sm) 0; }
+	:where(.so-header--stacked) :global(.so-header__call) { grid-area: 2 / 1; justify-self: start; font-size: calc(var(--so-text-h3-size) * 0.9); }
+	:where(.so-header--stacked .so-header__inner) > :is(.so-header__menu, .so-header__nav, .so-header__search) { grid-column: 2; grid-row: 1 / -1; align-self: center; }
+	/* With a search link, it stands before the links or the Menu button in a column of its own. */
+	.so-header__inner:where(.so-header--stacked .so-header__inner:has(> .so-header__search)) { grid-template-columns: fit-content(19rem) minmax(0, 1fr) auto; }
+	:where(.so-header--stacked .so-header__inner:has(> .so-header__search)) > .so-header__search { justify-self: end; }
+	:where(.so-header--stacked .so-header__inner:has(> .so-header__search)) > :is(.so-header__menu, .so-header__nav) { grid-column: 3; }
+	/* Folded, the panel hangs from the whole bar, not from its column. */
+	@media (max-width: 1023.98px) {
+		:where(.so-header--stacked) .so-header__inner { grid-template-columns: minmax(0, 1fr) auto; }
+		.so-header__inner:where(.so-header--stacked .so-header__inner:has(> .so-header__search)) { grid-template-columns: minmax(0, 1fr) auto auto; }
+		/* Beside two controls the number has no room on a phone, so its line runs the whole width under them. */
+		:where(.so-header--stacked .so-header__inner:has(> .so-header__search)) > :global(.so-header__call) { grid-column: 1 / -1; }
+		:where(.so-header--stacked .so-header__inner:has(> .so-header__search)) > :is(.so-header__menu, .so-header__search) { grid-row: 1; margin-block-start: var(--so-space-xs); }
+		:where(.so-header--stacked) .so-header__nav { grid-area: auto; align-self: auto; }
+	}
+	:where(.so-header--stacked .so-header__inner:not(:has(> :global(.so-header__call)))) > * { grid-row: 1 / -1; }
+
+	/* The name on a plate of the highlight, the height of the bar; the number stands beside it as words. */
+	:where(.so-header--plate) .so-header__inner { align-items: stretch; padding-block: 0; }
+	:where(.so-header--plate .so-header__inner) > * { align-self: center; }
+	:where(.so-header--plate) :global(.so-header__call) { align-self: center; }
+	:where(.so-header--plate) .so-header__brand { align-self: stretch; padding-inline: var(--so-space-md); background: var(--so-color-call, var(--so-color-accent)); color: var(--so-color-on-call, var(--so-color-text)); }
+	:where(.so-header--plate) .so-header__brand:where(:focus-visible) { outline-color: currentColor; outline-offset: -5px; }
+
+	/* The name centred over its links, as over a shop's door. */
+	@media (min-width: 1024px) {
+		:where(.so-header--centered) .so-header__inner { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); align-content: center; row-gap: 0; padding-block: var(--so-space-sm) var(--so-space-xs); }
+		:where(.so-header--centered) .so-header__brand { grid-area: 1 / 2; text-align: center; }
+		:where(.so-header--centered) .so-header__name { font-size: calc(var(--so-text-h3-size) * 1.6); }
+		:where(.so-header--centered) .so-header__search { grid-area: 1 / 1; justify-self: start; margin: 0; }
+		:where(.so-header--centered) :global(.so-header__call) { grid-area: 1 / 3; justify-self: end; }
+		:where(.so-header--centered) .so-header__nav { grid-area: 2 / 1 / auto / -1; justify-content: center; }
+	}
+	@media (max-width: 1023.98px) {
+		/* The panel hangs from the line under the bar, which stays in view and in reach above it. */
+		:where(.so-header--below) .so-header__inner { position: static; }
+		:where(.so-header--bar) .so-header__inner { column-gap: var(--so-space-sm); }
+		:where(.so-header--plate) .so-header__inner { padding-inline-start: 0; column-gap: var(--so-space-sm); }
+		:where(.so-header--plate) .so-header__brand { padding-inline-start: var(--so-container-gutter); }
+		:where(.so-header--plate) :global(.so-header__call) { margin-inline-start: auto; }
+		:where(.so-header--plate .so-header__inner:has(> :global(.so-header__call))) > .so-header__menu { margin-inline-start: 0; }
+		:where(.so-header--centered) .so-header__inner { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); }
+		:where(.so-header--centered) .so-header__menu { grid-area: 1 / 1; justify-self: start; margin: 0; }
+		:where(.so-header--centered) .so-header__brand { grid-area: 1 / 2; text-align: center; }
+		:where(.so-header--centered) .so-header__name { text-wrap: balance; }
+		:where(.so-header--centered) :global(.so-header__call) { grid-area: 1 / 3; justify-self: end; }
+	}
+	@media (min-width: 600px) and (max-width: 1023.98px) {
+		:where(.so-header--centered) .so-header__inner { grid-template-columns: minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr); }
+		:where(.so-header--centered) .so-header__brand { max-width: 14rem; }
+	}
+	/* On a phone the bar, plate and centred builds keep the handset and say the number only to a screen reader. */
+	@media (max-width: 599.98px) {
+		:where(.so-header--bar, .so-header--plate, .so-header--centered) :global(.so-header__call:where([href^='tel:'])) { justify-content: center; min-width: 48px; min-height: 44px; padding: 0; font-size: var(--so-text-h3-size); }
+		:where(.so-header--bar) :global(.so-header__call:where([href^='tel:'])) { min-width: 3.75rem; }
+		:where(.so-header--plate) :global(.so-header__call:where([href^='tel:'])) { border: 1.5px solid currentColor; border-radius: var(--so-radius-md); }
+		:where(.so-header--centered) :global(.so-header__call:where([href^='tel:'])) { border-radius: var(--so-radius-md); background: var(--so-color-call, var(--so-color-accent)); color: var(--so-color-on-call, var(--so-color-text)); }
+		:where(.so-header--bar, .so-header--plate, .so-header--centered) :global(:where(.so-header__call[href^='tel:']) .so-header__call-text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 	}
 	@media (forced-colors: active) {
 		:where(.so-header__item--current) > :global(.so-header__link)::after { background: Highlight; }

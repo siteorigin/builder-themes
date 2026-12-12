@@ -97,7 +97,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             { label: 'Hot water', note: 'Repaired or replaced', link: entryLink('en_hphotwater') },
             { label: 'Bathrooms', note: 'Pipework and fitting', link: entryLink('en_hpbathrooms') }
           ]
-        }, { variant: { layout: 'default' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
+        }, { variant: { layout: 'default' }, overrides: { container: { base: { 'var:copyShare': 6 } }, media: { tablet: { objectPosition: '50% 8%' } } } }),
         b.place('content.routes', {
           eyebrow: 'Get started',
           heading: 'Repair or installation?',
@@ -280,7 +280,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             categories: { label: 'Type of job', terms: { repairs: { label: 'Repairs' }, installations: { label: 'Installations' }, maintenance: { label: 'Maintenance' } } }
           }
         },
-        entryLayout: 'service',
+        entryLayout: 'service-callout',
         entries: [
           {
             entryId: 'en_hpdrains',

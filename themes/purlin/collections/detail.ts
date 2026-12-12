@@ -135,12 +135,12 @@ function serviceScope(b: ContentBuilder): string[] {
 }
 
 /** How a job runs, from the collection's steps: numbered, in a row on a desktop, on a soft band. */
-function serviceSteps(b: ContentBuilder): string {
+function serviceSteps(b: ContentBuilder, variant: Record<string, string> = { tone: 'muted' }): string {
   return placeWhen(
     b,
     'content.steps',
     { eyebrow: '', heading: { $entry: 'field.stepsHeading' }, headingLevel: 'h2', lead: '', steps: { $entry: 'field.steps' }, actionLabel: '' },
-    { name: 'How a job runs', variant: { tone: 'muted' } },
+    { name: 'How a job runs', variant },
     { when: { $entry: 'field.steps' } }
   );
 }
@@ -167,6 +167,66 @@ function otherServices(b: ContentBuilder): string {
   );
 }
 
+/** The account of the service in labelled sections. */
+const serviceAccount = (b: ContentBuilder, cond: { when?: unknown; unless?: unknown }) =>
+  placeWhen(b, 'content.text', { eyebrow: '', heading: '', body: { $entry: 'body' } }, { name: 'About the service', variant: { layout: 'record' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl') } } } }, cond);
+
+/** The same service sheet with the steps straight under the title, on the dark ground: for work booked in by the day. */
+export const SERVICE_BOOKING_LAYOUT = collectionLayout(
+  {
+    id: 'service-booking',
+    name: 'Service, booking first',
+    description: 'A service for work that is booked in: the title beside a call card, how a booking runs on a dark band straight under it, then what is included and left out, the account, a closing call and the other services.',
+    tags: ['service', 'booking', 'garage', 'appointment', 'detail', 'scope'],
+    target: 'entry',
+    kind: 'editorial'
+  },
+  (b) => [
+    b.el('service', 'article', { name: 'Service' }, [
+      ...serviceOpening(b),
+      serviceSteps(b, { tone: 'inverse' }),
+      ...serviceScope(b),
+      serviceAccount(b, { when: { $entry: 'body' } }),
+      serviceCall(b),
+      otherServices(b)
+    ])
+  ]
+);
+
+/** The same service sheet with the steps down the side of the account, as a list: for a call-out and a quote. */
+export const SERVICE_CALLOUT_LAYOUT = collectionLayout(
+  {
+    id: 'service-callout',
+    name: 'Service, steps beside',
+    description: 'A service for call-outs: the title beside a call card, what is included and left out with its picture, then the account with how a job runs as a list beside it, a closing call and the other services.',
+    tags: ['service', 'call-out', 'repair', 'trade', 'detail', 'scope'],
+    target: 'entry',
+    kind: 'editorial'
+  },
+  (b) => [
+    b.el('service', 'article', { name: 'Service' }, [
+      ...serviceOpening(b),
+      ...serviceScope(b),
+      placeWhen(
+        b,
+        'layout.split',
+        {},
+        {
+          name: 'Account and steps',
+          variant: { tone: 'default', side: 'start' },
+          overrides: { root: { base: { paddingBlockStart: tok('space.xl') } }, container: { base: { 'var:primaryShare': 7 } } },
+          slots: { primary: [serviceAccount(b, { when: { $entry: 'body' } })], secondary: [serviceSteps(b, { tone: 'default', layout: 'list' })] }
+        },
+        { when: { $entry: 'field.steps' } }
+      ),
+      // With no steps the account stands alone, across the page.
+      b.el('account', 'div', { name: 'Account alone', unless: { $entry: 'field.steps' }, collapseEmpty: true }, [serviceAccount(b, { when: { $entry: 'body' } })]),
+      serviceCall(b),
+      otherServices(b)
+    ])
+  ]
+);
+
 export const SERVICE_LAYOUT = collectionLayout(
   {
     id: 'service',
@@ -180,7 +240,7 @@ export const SERVICE_LAYOUT = collectionLayout(
     b.el('service', 'article', { name: 'Service' }, [
       ...serviceOpening(b),
       ...serviceScope(b),
-      placeWhen(b, 'content.text', { eyebrow: '', heading: '', body: { $entry: 'body' } }, { name: 'About the service', variant: { layout: 'record' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl') } } } }, { when: { $entry: 'body' } }),
+      serviceAccount(b, { when: { $entry: 'body' } }),
       serviceSteps(b),
       serviceCall(b),
       otherServices(b)
@@ -354,7 +414,7 @@ export const WORK_ARCHIVE_LAYOUT = collectionLayout(
     );
     return [
       b.el('section', 'section', { name: 'Jobs', styles: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.md'), paddingInline: tok('container.gutter') } } }, [list]),
-      b.place('cta.banner', { eyebrow: 'Next step', heading: 'Want work like this done?', lead: 'Tell us what you need and where. We will come back to you with the next step.', primaryLabel: 'Get in touch', primaryLink: pageLink('contact') })
+      b.place('cta.banner', { eyebrow: 'Next step', heading: 'Want work like this done?', lead: 'Tell us what you need and where. We will come back to you with the next step.', primaryLabel: 'Ask about work like this', primaryLink: pageLink('contact') })
     ];
   }
 );
@@ -377,7 +437,7 @@ function noteCall(b: ContentBuilder): string {
     eyebrow: 'Next step',
     heading: 'Want us to take care of it?',
     lead: 'Tell us what needs doing and where. We will come back to you with the next step.',
-    primaryLabel: 'Get in touch',
+    primaryLabel: 'Ask us about it',
     primaryLink: pageLink('contact')
   }, { name: 'Ask about the work', variant: { tone: 'muted' } });
 }
@@ -386,7 +446,7 @@ export const NOTE_LAYOUT = collectionLayout(
   {
     id: 'note',
     name: 'Note',
-    description: 'A short written note: a breadcrumb back to the notes, the category, title and summary on a soft band, a wide picture, then the date and the text in a reading column, a call to ask about the work, and the previous and next notes.',
+    description: 'A short written note: a breadcrumb back to the notes, the category, title and summary on a soft band, the picture beside the date and the text, a call to ask about the work, and the previous and next notes.',
     tags: ['note', 'news', 'blog', 'seasonal', 'article'],
     target: 'entry',
     kind: 'editorial'
@@ -395,10 +455,10 @@ export const NOTE_LAYOUT = collectionLayout(
     b.el('note', 'article', { name: 'Note' }, [
       noteOpening(b),
       b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
-        b.el('column', 'div', { name: 'Reading column', styles: { base: wide({ gap: tok('space.lg') }) } }, [
-          // The picture across the container as a band, as on a job's page, so the reading column under it is not
-          // stranded at the start edge of an empty row; the text keeps its reading measure.
-          b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { width: 'fill', radius: tok('radius.sm'), aspectRatio: '21 / 9', objectFit: 'cover' }, phone: { aspectRatio: '3 / 2' } } }),
+        b.el('column', 'div', { name: 'Picture and text', styles: { base: wide({ layout: 'row', align: 'center', gap: tok('space.2xl') }), tablet: { layout: 'stack', align: 'stretch', gap: tok('space.lg') }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.lg') } } }, [
+          // A note is a few lines, so its picture stands beside them on a desktop rather than over them as a job's does;
+          // below that it comes first, across the column.
+          b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { radius: tok('radius.sm'), aspectRatio: '3 / 2', objectFit: 'cover', customCss: 'flex: none; width: 54%' }, tablet: { customCss: 'flex: none; width: 100%' }, phone: { customCss: 'flex: none; width: 100%' } } }),
           // The date is the text's first line, set close above it, not a stray line between the picture and the text.
           b.el('text', 'div', { name: 'Text', styles: { base: column({ gap: tok('space.xs') }) } }, [
             b.text('date', 'p', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),

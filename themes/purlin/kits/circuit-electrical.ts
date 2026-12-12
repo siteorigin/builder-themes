@@ -27,7 +27,6 @@ const TEL = { type: 'tel', target: '+15550100188' } as const;
 const EMAIL = 'hello@circuitandco.example';
 const AREAS = 'Fernhill, Ashgrove, Riverside and Marlow';
 const HOURS = 'Mon to Fri, 8:00 to 16:30';
-const AREA_SHORT = 'Fernhill and nearby';
 const NO_LINK = { type: 'none', target: '' } as const;
 
 /** The areas the business works in, the base first: the Service areas page and the home page both read them. */
@@ -361,6 +360,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        arrangement: 'bar',
         surface: 'sign',
         links: [
           { label: 'Residential', link: pageLink('residential') },
@@ -371,7 +371,6 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
         ctaLabel: 'Request a quote',
         ctaLink: pageLink('contact'),
         ctaStyle: 'home-secondary',
-        notice: `${AREA_SHORT} · ${HOURS}`,
         noticeLabel: `Call ${PHONE}`,
         noticeLink: TEL
       })

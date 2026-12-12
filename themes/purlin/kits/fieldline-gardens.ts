@@ -28,7 +28,7 @@ const NO_LINK = { type: 'none', target: '' };
 
 const choices = (labels: string[]) => labels.map((label, i) => ({ id: `choice-${i + 1}`, label, value: label }));
 
-/** A service page's own facts under its title (the utility line already carries the area and hours), and the phone. */
+/** A service page's own facts under its title (the footer carries the area and hours), and the phone. */
 const FACTS = (b: any, items: Array<{ label: string; value: string }>) =>
   b.place(
     'block.facts',
@@ -219,7 +219,6 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
         areasPage(b, {
           look: { tone: 'default', layout: 'strip' },
           image: sampleImage('fieldline-wall'),
-          opening: 'stacked',
           intro: { eyebrow: 'Service areas', heading: 'Where we work', lead: 'Four areas, one team, so we can get to a garden quickly and know the ground. Just outside them? Call and we will check.' },
           facts: [
             { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
@@ -408,7 +407,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Most hedges are best cut once the growing season has finished, and checked for nests first.',
             featuredImage: sampleRef('fieldline-maintenance'),
-            body: ['Check a hedge for nests before you cut it. Birds can nest in it from early spring to late summer.', 'Winter is a good time for a hard cut, while the plants are dormant.'].join('\n\n')
+            body: ['Check a hedge for nests before you cut it. Birds can nest in it from early spring to late summer.', 'Winter is a good time for a hard cut, while the plants are dormant.', 'Cut the sides first, and leave the top a little narrower than the base, so light still reaches the lowest leaves.'].join('\n\n')
           },
           {
             title: 'The first mow of spring',
@@ -427,10 +426,10 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        arrangement: 'stacked',
         ctaLabel: 'Request a site visit',
         ctaLink: pageLink('contact'),
         ctaStyle: 'home-secondary',
-        notice: `Meadowvale and nearby · ${HOURS}`,
         noticeLabel: `Call ${PHONE}`,
         noticeLink: PHONE_LINK
       })

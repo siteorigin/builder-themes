@@ -251,7 +251,6 @@
 	// The first field a visitor fills in: while the form cannot send, it is described by the reason too.
 	const firstShown = $derived((fields ?? []).findIndex((field) => !isHidden(field)));
 	// A sheet with an introduction carries the not-connected notice under its heading rather than above its first field.
-	const sheetIntro = $derived(variant_frame === 'sheet' && (has(eyebrow) || has(heading) || has(lead)));
 	// The ids of what describes a field's control: why the form cannot send yet (first field only), its hint, then what
 	// is wrong with it.
 	const describedBy = (field, i) => [!ready && i === firstShown && uid + '-setup', hintOf(field) && uid + '-' + i + '-hint', problems[i] && uid + '-' + i + '-error'].filter(Boolean).join(' ') || undefined;
@@ -454,10 +453,11 @@
 {/snippet}
 
 <!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
-     yet or how sending goes, and an error. Empty, they show nothing. While the form cannot send, they come before it,
-     so the reason is read before the first field; otherwise under the button. -->
+     yet or how sending goes, and an error. Empty, they show nothing. They stand under the button they are about; while
+     the form cannot send, its first field is described by the reason too, so a screen reader hears it before filling
+     anything in. -->
 {#snippet messages()}
-	<div class={['so-form__messages', !ready && 'so-form__messages--before']}>
+	<div class="so-form__messages">
 		<p class={['so-form__status', `so-form__status--${noticeKind}`]} id={!ready ? uid + '-setup' : undefined} role="status">{notice}</p>
 		<!-- While the form cannot send, another way to reach the business, when the page gives one (the call card). -->
 		{#if !ready && has(fallbackLabel) && has(fallbackLink?.href)}<SoLink data-so-text={so_text?.('fallbackLabel')} link={fallbackLink} appearance="plain" class="so-form__fallback">{fallbackLabel}</SoLink>{/if}
@@ -480,13 +480,10 @@
 			{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
 			{/if}
 		{/if}
-		<!-- On a sheet, a form that cannot send says so under its heading, before its instructions. -->
-		{#if !ready && sheetIntro}{@render messages()}{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 		</div>
 		{/if}
 		<div class={['so-form__body', so_o?.body]}>
-		{#if !ready && !sheetIntro}{@render messages()}{/if}
 		<form
 			class={['so-form__form', so_o?.form]}
 			method="POST"
@@ -587,7 +584,7 @@
 				</button>
 			</div>
 		</form>
-		{#if ready}{@render messages()}{/if}
+		{@render messages()}
 		</div>
 	</div>
 </section>
@@ -688,10 +685,6 @@
 	}
 	.so-form__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--so-form-muted); text-wrap: pretty; }
 	.so-form__body { display: flex; flex-direction: column; min-width: 0; max-width: 40rem; }
-	/* A form that cannot send yet says so before its first field, so nobody fills it in first; how sending goes is
-	   still said under the button. */
-	.so-form__messages:where(.so-form__messages--before:has(.so-form__status:not(:empty))) { margin-block-end: var(--so-space-lg); }
-	.so-form__messages:where(.so-form__intro > *) { margin-block: var(--so-space-xs); }
 
 	/* Labels above their controls, the control, then what it takes and what is wrong, each field a group of its own. */
 	.so-form__form { display: grid; gap: var(--so-space-lg); }
@@ -823,10 +816,10 @@
 
 	/* Both live regions stay in the page; only one with something to say takes room. */
 	.so-form__messages { display: grid; gap: 0; }
-	.so-form__messages:where(:not(.so-form__messages--before):has(.so-form__status:not(:empty))) { margin-block-start: var(--so-space-md); }
+	.so-form__messages:where(:has(.so-form__status:not(:empty))) { margin-block-start: var(--so-space-md); }
 	:where(.so-form__status:not(:empty)) + .so-form__status:where(:not(:empty)) { margin-block-start: var(--so-space-sm); }
 	.so-form__status { margin: 0; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
-	.so-form__status:where(:not(:empty)) {
+	.so-form__status:where(:not(:empty, .so-form__status--setup)) {
 		padding: var(--so-space-sm) var(--so-space-md);
 		border: 1px solid var(--so-form-rule);
 		border-inline-start: 4px solid var(--so-form-tick);
@@ -834,24 +827,21 @@
 		background: var(--so-form-raised);
 		color: var(--so-form-ink);
 	}
-	.so-form__status:where(.so-form__status--setup) { border-inline-start-color: var(--so-color-accent); }
-	/* The other way to ask, drawn as the button it is: until the form is connected this is what the visitor can do. */
+	/* Why the button cannot be used is one quiet line under it, and the other way to ask is a link after it. */
+	.so-form__status:where(.so-form__status--setup) { color: var(--so-form-muted); }
 	:where(.so-form__messages) :global(.so-form__fallback) {
 		display: inline-flex;
 		align-items: center;
 		justify-self: start;
-		margin-block-start: var(--so-space-sm);
-		min-height: 3rem;
-		padding: 0.6em 1.2em;
-		border-radius: var(--so-radius-md);
-		background: var(--so-surface-ink, var(--so-color-brand));
-		color: var(--so-surface-ink-text, var(--so-color-on-brand));
+		min-height: 44px;
+		color: var(--so-form-ink);
 		font-weight: var(--so-text-h3-weight);
 		font-variant-numeric: tabular-nums;
-		text-decoration: none;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
 	}
-
-	@media (hover: hover) { :where(.so-form__messages) :global(.so-form__fallback:where(:hover)) { text-decoration: underline; text-underline-offset: 4px; } }
+	@media (hover: hover) { :where(.so-form__messages) :global(.so-form__fallback:where(:hover)) { text-decoration-thickness: 2px; } }
 	.so-form__status:where(.so-form__status--sent) { font-weight: var(--so-text-h3-weight); }
 	.so-form__status:where(.so-form__status--error) { border-inline-start-color: var(--so-form-error); font-weight: var(--so-text-h3-weight); }
 

@@ -248,13 +248,14 @@
 		:where(.hero--layout-selector) .hero__service:where(:nth-child(2)) { border-block-start: 0; }
 	}
 	@media (max-width: 599.98px) {
-		/* Services beside the copy come straight under the actions on a phone, the photograph closing the sign. */
-		:where(.hero--layout-selector) .hero__figure { order: 1; }
 		.hero__content { gap: var(--so-space-sm); padding-block: var(--so-space-lg); }
 		:where(.hero--layout-photo-first, .hero--layout-plate, .hero--layout-media-start, .hero--layout-framed) .hero__figure { aspect-ratio: 5 / 2; }
 		:where(.hero--layout-photo-first, .hero--layout-plate, .hero--layout-media-start, .hero--layout-framed) .hero__content { padding-block-start: var(--so-space-md); }
 		:where(.hero--layout-pictures, .hero--layout-selector) .hero__service-note { display: none; }
-		:where(.hero--layout-plate, .hero--layout-selector) .hero__figure { aspect-ratio: 2 / 1; }
+		:where(.hero--layout-plate) .hero__figure { aspect-ratio: 2 / 1; }
+		/* With the services beside the copy the photograph comes straight under the actions, tall enough to show who is at
+		   work, and the services close the sign under it. */
+		:where(.hero--layout-selector) .hero__figure { aspect-ratio: 3 / 2; }
 		/* Beside each other the names start on one line, each mark at its first line. */
 		.hero__service:where(.hero--layout-selector *), .hero__service-copy:where(.hero--layout-selector *) { align-items: start; }
 		.hero__service-copy:where(.hero--layout-selector *)::before { margin-block-start: 0.4em; }
@@ -267,6 +268,8 @@
 	}
 	@media (min-width: 600px) and (max-width: 1023.98px) {
 		.hero__figure { aspect-ratio: 2 / 1; }
+		/* Over the copy it is shallower, so the headline and its actions share the first screen. */
+		:where(.hero--layout-plate) .hero__figure { aspect-ratio: 5 / 2; }
 		.hero__services { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
 		.hero__service:where(:nth-child(2)) { border-block-start: 0; }
 		/* Three share one row rather than leave a hole in a second. */
@@ -285,7 +288,7 @@
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
 			--hero-line: calc(var(--hero-span) + 1);
 			/* With the header above it, the sign and its job sheet close on a laptop's first screen (800 px). */
-			min-height: 42.4375rem;
+			min-height: var(--so-opening-height, 42.4375rem);
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			grid-template-rows: minmax(0, 1fr) auto;
 			column-gap: var(--so-grid-gutter);

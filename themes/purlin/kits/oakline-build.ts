@@ -24,7 +24,6 @@ const PHONE_LINK = { type: 'tel', target: '+15550100124' };
 const EMAIL = 'hello@oakline.example';
 const AREAS = 'Oakline, Stonebridge, Westmere and Kingsford';
 const HOURS = 'Mon to Fri, 7:30 to 16:30';
-const AREA_SHORT = 'Oakline and nearby';
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} builds extensions and loft conversions and renovates kitchens, bathrooms and whole houses across Oakline Valley.';
 
@@ -71,10 +70,10 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           heading: 'Five kinds of building work',
           lead: 'Tell us which is closest to your project. If it is somewhere between two, say so. Services has a section on each.',
           items: [
-            { icon: 'house', title: 'House extensions', description: 'More room at the back or the side, tied into the house you have.', linkLabel: 'See an example', link: entryLink('en_obextension') },
-            { icon: 'hammer', title: 'Loft conversions', description: 'An unused roof space turned into a bedroom or an office.', linkLabel: 'See an example', link: entryLink('en_obloft') },
-            { icon: 'layout-grid', title: 'Kitchen renovation', description: 'New layout, units and finishes, with the trades arranged for you.', linkLabel: 'See an example', link: entryLink('en_obkitchen') },
-            { icon: 'bath', title: 'Bathroom renovation', description: 'Strip out, rebuild and tile, finished the way you chose it.', linkLabel: 'See an example', link: entryLink('en_obbathroom') },
+            { icon: 'house', title: 'House extensions', description: 'More room at the back or the side, tied into the house you have.', linkLabel: 'See an extension', link: entryLink('en_obextension') },
+            { icon: 'hammer', title: 'Loft conversions', description: 'An unused roof space turned into a bedroom or an office.', linkLabel: 'See a loft', link: entryLink('en_obloft') },
+            { icon: 'layout-grid', title: 'Kitchen renovation', description: 'New layout, units and finishes, with the trades arranged for you.', linkLabel: 'See a kitchen', link: entryLink('en_obkitchen') },
+            { icon: 'bath', title: 'Bathroom renovation', description: 'Strip out, rebuild and tile, finished the way you chose it.', linkLabel: 'See a bathroom', link: entryLink('en_obbathroom') },
             { icon: 'wrench', title: 'General refurbishment', description: 'Walls, floors, windows and everything else that does not fit above.', linkLabel: 'See all services', link: pageLink('services') }
           ]
         }, { variant: { tone: 'muted', layout: 'sticky-split' } }),
@@ -112,7 +111,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'accent' } })
       ]),
 
-      kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Extensions, loft conversions, kitchens, bathrooms and refurbishments built by Oakline Build.' }, (b) => [
+      kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Extensions, loft conversions, kitchens, bathrooms and refurbishments built by {siteName}.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Services',
           heading: 'What we build and renovate',
@@ -192,7 +191,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'accent' } })
       ]),
 
-      kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How an Oakline Build project runs, from the first conversation to handover.' }, (b) => [
+      kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How a {siteName} project runs, from the first conversation to handover.' }, (b) => [
         b.place('content.steps', {
           eyebrow: 'Process',
           heading: 'How a project runs',
@@ -235,7 +234,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'accent' } })
       ]),
 
-      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The people behind Oakline Build and where we work.' }, (b) => [
+      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The people behind {siteName} and where we work.' }, (b) => [
         b.place('team.grid', {
           eyebrow: 'About',
           heading: 'The people who build it',
@@ -251,7 +250,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           eyebrow: 'How we work',
           heading: 'The same people, start to finish',
           body: [
-            'Oakline Build is a building firm working in Oakline, Stonebridge, Westmere and Kingsford.',
+            '{siteName} is a building firm working in Oakline, Stonebridge, Westmere and Kingsford.',
             'We keep the team small so the person who quotes the job is the person who builds it.'
           ],
           points: [
@@ -274,7 +273,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'accent' } })
       ]),
 
-      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Tell Oakline Build about your project.', inMenu: false }, (b) =>
+      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Tell {siteName} about your project.', inMenu: false }, (b) =>
         requestPage(b, {
           intro: {
             eyebrow: 'Request a quote',
@@ -490,11 +489,11 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        arrangement: 'plate',
         surface: 'sign',
         ctaLabel: 'Discuss a project',
         ctaLink: page('contact'),
         ctaStyle: 'home-secondary',
-        notice: `${AREA_SHORT} · ${HOURS}`,
         noticeLabel: `Call ${PHONE}`,
         noticeLink: PHONE_LINK
       })

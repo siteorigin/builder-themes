@@ -177,5 +177,10 @@
 	:where(.team--layout-rows) .team__member:where(:has(:global(.team__portrait, .so-img--placeholder))) { grid-template-columns: 5.5rem minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--so-space-md); }
 	:where(.team--layout-rows .team__member) :global(:is(.team__portrait, .so-img--placeholder)) { grid-row: 1 / span 3; align-self: start; }
 	:where(.team--layout-rows) .team__name { border-block-start: 0; padding-block-start: 0; }
+	/* Three across a tablet leave no room beside a portrait, so it stands over its name there. */
+	@media (min-width: 640px) and (max-width: 1023.98px) {
+		.team__member:where(.team--layout-rows .team__grid:has(> :nth-child(3):last-child) > *) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+		:where(.team--layout-rows .team__grid:has(> :nth-child(3):last-child) .team__member) :global(:is(.team__portrait, .so-img--placeholder)) { grid-row: auto; width: 5.5rem; }
+	}
 	@media (forced-colors: active) { .team__eyebrow::before { background: Highlight; } }
 </style>

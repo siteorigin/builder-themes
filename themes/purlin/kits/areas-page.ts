@@ -17,11 +17,8 @@ export interface AreasPage {
   facts: Props[];
   /** The board's ground and layout. */
   look: { tone: 'default' | 'muted' | 'inverse' | 'brand' | 'accent'; layout: 'board' | 'strip' };
-  /** A photograph to open on, with the places under it, and where the title stands to it. */
+  /** A photograph to open on, with the places under it. */
   image?: unknown;
-  opening?: 'photo-first' | 'stacked' | 'framed';
-  /** Sections between the places and the close, for a kit with no finished work to show. */
-  between?: string[];
   /** The page's one action. */
   action: { label: string; link: unknown };
   /** The areas, the base first. */
@@ -38,7 +35,7 @@ const NO_LINK = { type: 'none', target: '' };
 
 export function areasPage(b: ContentBuilder, page: AreasPage): string[] {
   return [
-    ...(page.image ? [b.place('intro.page', { ...page.intro, image: page.image }, { variant: { layout: page.opening ?? 'photo-first' } })] : []),
+    ...(page.image ? [b.place('intro.page', { ...page.intro, image: page.image }, { variant: { layout: 'stacked' } })] : []),
     b.place(
       'contact.areas',
       {
@@ -65,7 +62,7 @@ export function areasPage(b: ContentBuilder, page: AreasPage): string[] {
             { variant: { layout: 'grid' } }
           )
         ]
-      : (page.between ?? [])),
+      : []),
     closing(b, page)
   ];
 }

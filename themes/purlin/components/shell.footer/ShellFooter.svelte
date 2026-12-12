@@ -231,6 +231,8 @@
 		.footer__brand, .footer__contact-col { grid-column: 1 / -1; }
 		/* A single group of links has no partner: it takes the row. */
 		.footer__column:where(:only-of-type) { grid-column: 1 / -1; }
+		/* Its links run two to a row across it, so the footer stays short. */
+		.footer__list:where(.footer__column:only-of-type > *) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-lg); }
 	}
 	@media (min-width: 640px) {
 		.footer__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
