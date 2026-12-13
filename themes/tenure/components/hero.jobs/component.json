@@ -2,7 +2,7 @@
 	"componentId": "hero.jobs",
 	"contractVersion": 1,
 	"name": "Every job, yours and ours",
-	"description": "An opening drawn as every job in a piece of work, one solid block each, in order across the screen: the visitor’s stand on the line, yours drop below it in the bright colour, so how little is asked of them is seen before it is read. On phones the blocks turn on their side, the visitor’s at one edge and yours at the other.",
+	"description": "Who does what, in order. The visitor’s jobs stand on the line and the practice’s sit a step below. On phones the two sides read down the page.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -20,7 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Three of these are yours.",
+			"default": "Who does what in a claim?",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -60,7 +60,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "An example of a claim, from the first call to the last. The other eight are our work.",
+			"default": "Here is how a claim moves from the first call to a decision, and when we need something from you.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -75,7 +75,7 @@
 			"type": "list",
 			"label": "Jobs",
 			"itemLabel": "Job",
-			"description": "Every job in the work, in the order it happens. Two to four words each; eight to twelve fill the screen.",
+			"description": "List the jobs in order and mark the ones the visitor does. Keep each to a few words for the block layout.",
 			"fields": {
 				"text": {
 					"type": "string",
@@ -145,7 +145,7 @@
 		},
 		"theirLabel": {
 			"type": "string",
-			"label": "Visitor’s jobs",
+			"label": "Visitor’s part",
 			"default": "You",
 			"group": "Jobs",
 			"sampleDefault": true,
@@ -153,7 +153,7 @@
 		},
 		"ourLabel": {
 			"type": "string",
-			"label": "Your jobs",
+			"label": "Practice’s part",
 			"default": "We",
 			"group": "Jobs",
 			"sampleDefault": true,
@@ -182,6 +182,23 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"arrangement": {
+			"type": "enum",
+			"label": "Arrangement",
+			"group": "Jobs",
+			"description": "Up to twelve short jobs can stand side by side. Longer lists and narrow screens use rows, with a step to either side to show who does each job.",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Blocks where space allows"
+				},
+				{
+					"value": "list",
+					"label": "Rows at every size"
+				}
+			],
+			"default": "auto"
 		}
 	},
 	"copyFields": [
@@ -452,5 +469,105 @@
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"jobs",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"jobs__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "h1",
+						"classes": [
+							"jobs__heading"
+						],
+						"part": "heading",
+						"rules": {
+							"base": {
+								"textStyle": "text.display"
+							}
+						},
+						"text": {
+							"prop": "heading",
+							"tagProp": "headingLevel"
+						}
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"jobs__foot"
+						],
+						"part": "foot",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"jobs__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"jobs__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }
