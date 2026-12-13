@@ -36,6 +36,8 @@ const piece = (title: string, writer: string) => [{ text: `${title}, ` }, { text
 
 /** The quiet look's story headlines: a step below a section's heading, two to a row. */
 const QUIET_TITLES = { cardTitle: { base: { textStyle: tok('text.h3') } } };
+/** A section's opening on the page's axis from tablet up, and on the one start edge on a phone. */
+const CENTRED = { base: { textAlign: 'center', marginInline: 'auto' }, phone: { textAlign: 'start', marginInline: '0' } };
 
 export const WEEKLY_KIT: SiteKit = siteKit(
   {
@@ -45,7 +47,7 @@ export const WEEKLY_KIT: SiteKit = siteKit(
     tags: ['local news', 'newspaper', 'weekly paper', 'community news', 'newsroom', 'reader-funded', 'membership', 'minimal', 'quiet', 'text-only'],
     siteTypes: ['publication'],
     sampleSiteName: 'The Ashgrove Bulletin',
-    siteDescription: '{siteName} is a weekly paper for the town of Ashgrove, paid for by its readers: the council, the schools, the buses and the high street, reported by four people who live here.',
+    siteDescription: '{siteName} is a weekly paper for the town of Ashgrove, paid for by its readers: the council, the schools, the buses and the high street, reported by three people who live here.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         // The front page: this week's issue line, the newest front-page story set in type as the page's h1, and across
@@ -97,7 +99,9 @@ export const WEEKLY_KIT: SiteKit = siteKit(
               cover: { assetId: null, alt: '' }
             }
           ]
-        }),
+          // The section opens once, centred on the masthead's axis as every other section's opening does (REVIEW.md
+          // D11); on a phone it shares the page's one start edge.
+        }, { overrides: { heading: CENTRED, lead: CENTRED } }),
         // The free email, on the soft ground: for a reader not ready to pay, the week's meetings and closures.
         signupSection(b, {
           heading: 'The Monday briefing',
@@ -122,10 +126,10 @@ export const WEEKLY_KIT: SiteKit = siteKit(
         // What the paper is and who owns it, said once, as the page's title over the reading column.
         b.place('content.text', {
           eyebrow: '',
-          heading: 'Four reporters, one town, and no owner but its readers',
+          heading: 'Three reporters, one town, and no owner but its readers',
           headingLevel: 'h1',
           body: [
-            'The Bulletin has covered Ashgrove every week since 1974. When its last owner closed it in 2021, four of the people who wrote it started it again, as a nonprofit paid for by the town that reads it.',
+            'The Bulletin has covered Ashgrove every week since 1974. When its last owner closed it in 2021, three of the people who wrote it started it again, as a nonprofit paid for by the town that reads it.',
             'We go to the meetings nobody else sits through: the council, the planning committee, the school board and the bus operator’s public hearings. We print what was decided, who voted for it and when it starts.',
             'Members pay for almost all of it. A few local shops buy the advertisements in the printed paper, and none of them sees a story before it is published.',
             'Every story online is free to read, whether you pay or not. Membership pays for the reporting, so that nobody in Ashgrove has to.'
@@ -140,8 +144,7 @@ export const WEEKLY_KIT: SiteKit = siteKit(
           people: [
             { name: 'Nadia Okoro', role: 'Editor', bio: 'Covers the council and the planning committee, and edits everything else.', link: NO_LINK, contact: 'news@example.com', contactLink: NEWS_DESK },
             { name: 'Tom Reid', role: 'Reporter', bio: 'Covers roads, buses and the high street. Rides the 14 most mornings.', link: NO_LINK, contact: '', contactLink: NO_LINK },
-            { name: 'Ellen Marsh', role: 'Reporter', bio: 'Covers the schools, the pool and the library, and writes the Notebook.', link: NO_LINK, contact: '', contactLink: NO_LINK },
-            { name: 'Sam Whitlock', role: 'Members and the paper', bio: 'Looks after the members’ list, the printer and the forty shops that sell us.', link: NO_LINK, contact: 'members@example.com', contactLink: MEMBERS_DESK }
+            { name: 'Ellen Marsh', role: 'Reporter', bio: 'Covers the schools, the pool and the library, writes the Notebook and looks after the members.', link: NO_LINK, contact: 'members@example.com', contactLink: MEMBERS_DESK }
           ]
         }, { variant: { tone: 'muted' } }),
         // How a mistake is put right, step by step, and where to report one.
@@ -216,7 +219,7 @@ export const WEEKLY_KIT: SiteKit = siteKit(
           lead: 'If yours is not here, write to members@example.com.',
           items: [
             { question: 'Do I have to pay to read the stories?', answer: [{ type: 'p', spans: [{ text: 'No. Every story is free to read online, whether you are a member or not. Members pay so that it stays that way.' }] }] },
-            { question: 'Where does the money go?', answer: [{ type: 'p', spans: [{ text: 'Almost all of it goes on the four people who report and edit the paper. The rest pays for printing and the post. Each spring we send members a note on what the year cost.' }] }] },
+            { question: 'Where does the money go?', answer: [{ type: 'p', spans: [{ text: 'Almost all of it goes on the three people who report and edit the paper. The rest pays for printing and the post. Each spring we send members a note on what the year cost.' }] }] },
             { question: 'Can I pick the paper up instead of having it posted?', answer: [{ type: 'p', spans: [{ text: 'Yes. Members on the monthly rate can collect a copy from the newsroom on Station Road on Thursdays, or buy one for $1.50 at any of the forty shops that sell it.' }] }] },
             { question: 'How do I cancel?', answer: [{ type: 'p', spans: [{ text: 'Write to members@example.com. A monthly membership ends at the end of the month. A yearly one runs to the end of its year, and we stop the post that week.' }] }] }
           ]

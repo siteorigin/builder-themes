@@ -365,6 +365,14 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     props: { eyebrow: 'News', heading: 'Latest from the school' }
   },
   {
+    id: 'blog-featured-quiet',
+    componentId: 'blog.featured',
+    keywords: ['featured', 'front page', 'lead story', 'quiet', 'minimal', 'plain', 'text only', 'newspaper', 'local news', 'editor’s note'],
+    description: "A front page's lead story set in type at a page title's size, with the editor's short note beside it and no picture or drop initial (layout text-brief). It fills itself from a collection's published entries: never send items. Choose which with collection and category",
+    variants: { layout: 'text-brief' },
+    props: { eyebrow: 'No. 412, Thursday 10 December 2026', heading: 'Also this week', headingLevel: 'h2', titleLevel: 'h1', lead: 'The bridge on Mill Lane closes for two nights, and the planning committee meets again on the 17th.', showCategory: false }
+  },
+  {
     id: 'blog-posts-headlines',
     componentId: 'blog.posts',
     keywords: ['blog', 'posts', 'recent', 'headlines', 'news', 'archive', 'list', 'text', 'announcements', 'notices'],
