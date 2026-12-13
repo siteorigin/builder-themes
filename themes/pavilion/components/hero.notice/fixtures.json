@@ -8,7 +8,7 @@
 			},
 			"eyebrow": "Social",
 			"ends": "March 18, 2027 at 8:30 PM",
-			"place": "Cedar Hall, 12 Cedar Lane, main hall",
+			"place": "Millbrook Community Hall, 12 Cedar Lane, main hall",
 			"image": {
 				"assetId": "@media:community-faith-supper",
 				"alt": "Neighbours sharing a supper at a long table"
@@ -24,7 +24,7 @@
 			},
 			"eyebrow": "Social",
 			"ends": "March 18, 2027 at 8:30 PM",
-			"place": "Cedar Hall, 12 Cedar Lane, main hall"
+			"place": "Millbrook Community Hall, 12 Cedar Lane, main hall"
 		}
 	},
 	"past": {
@@ -125,7 +125,7 @@
 			},
 			"eyebrow": "Social",
 			"ends": "March 18, 2027 at 8:30 PM",
-			"place": "Cedar Hall, 12 Cedar Lane, main hall",
+			"place": "Millbrook Community Hall, 12 Cedar Lane, main hall",
 			"image": {
 				"assetId": "@media:community-faith-supper",
 				"alt": "Neighbours sharing a supper at a long table"
@@ -153,7 +153,7 @@
 			},
 			"eyebrow": "Social",
 			"ends": "March 18, 2027 at 8:30 PM",
-			"place": "Cedar Hall, 12 Cedar Lane, main hall",
+			"place": "Millbrook Community Hall, 12 Cedar Lane, main hall",
 			"image": {
 				"assetId": "@media:community-faith-supper",
 				"alt": "Neighbours sharing a supper at a long table"
@@ -187,6 +187,202 @@
 				"base": {
 					"aspectRatio": "16 / 9"
 				}
+			}
+		}
+	},
+	"written": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Spring open days",
+			"dateStyle": "written",
+			"date": "18–20 March 2027",
+			"place": "Millbrook Community Hall",
+			"ends": "Daily from 10 am until 3 pm"
+		}
+	},
+	"time-only": {
+		"props": {
+			"date": "18:30",
+			"ends": "20:30",
+			"heading": "Doors open this evening"
+		}
+	},
+	"single-line-time-range": {
+		"props": {
+			"date": "18 March 2027, 18:30 – 20:30",
+			"ends": ""
+		}
+	},
+	"no-date": {
+		"variants": {
+			"tone": "page"
+		},
+		"props": {
+			"backLabel": "All events",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/events"
+			},
+			"eyebrow": "Social",
+			"ends": "",
+			"place": "Millbrook Community Hall, 12 Cedar Lane, main hall",
+			"image": {
+				"assetId": "@media:community-faith-supper",
+				"alt": "Neighbours sharing a supper at a long table"
+			},
+			"date": "",
+			"heading": "Supper dates to come"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "عشاء مشترك في الحي",
+			"eyebrow": "لقاءات الحي",
+			"date": "١٨ مارس ٢٠٢٧ في ١٨:٣٠",
+			"ends": "١٨ مارس ٢٠٢٧ في ٢٠:٣٠",
+			"backLabel": "كل اللقاءات",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.org/events"
+			},
+			"place": "قاعة ميلبروك",
+			"image": {
+				"assetId": "@media:community-faith-supper",
+				"alt": "جيران يتشاركون وجبة العشاء"
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"heading": "みんなで晩ごはん",
+			"place": "コミュニティホール",
+			"date": "2027年3月18日 午後6:30",
+			"ends": "2027年3月18日 午後8:30"
+		}
+	},
+	"past-spoken": {
+		"lang": "fr",
+		"variants": {
+			"tone": "page"
+		},
+		"props": {
+			"heading": "Dîner partagé",
+			"date": "18 mars 2027 à 18 h 30",
+			"ends": "18 mars 2027 à 20 h 30",
+			"place": "Grande salle",
+			"past": true,
+			"pastLabel": "Ce repas a déjà eu lieu."
+		}
+	},
+	"picture-only": {
+		"props": {
+			"heading": "",
+			"date": "",
+			"place": "",
+			"image": {
+				"assetId": "@media:community-faith-supper",
+				"alt": "Neighbours sharing a supper at a long table"
+			}
+		}
+	},
+	"leaf-only": {
+		"props": {
+			"heading": "",
+			"place": "",
+			"date": "Tuesday 3 August at 6:30 pm"
+		}
+	},
+	"reveal-none": {
+		"props": {
+			"backLabel": "All events",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/events"
+			},
+			"eyebrow": "Social",
+			"ends": "March 18, 2027 at 8:30 PM",
+			"place": "Millbrook Community Hall, 12 Cedar Lane, main hall",
+			"image": {
+				"assetId": "@media:community-faith-supper",
+				"alt": "Neighbours sharing a supper at a long table"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:pictureReveal": 0
+				}
+			}
+		}
+	},
+	"reveal-shallow": {
+		"props": {
+			"backLabel": "All events",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/events"
+			},
+			"eyebrow": "Social",
+			"ends": "March 18, 2027 at 8:30 PM",
+			"place": "Millbrook Community Hall, 12 Cedar Lane, main hall",
+			"image": {
+				"assetId": "@media:community-faith-supper",
+				"alt": "Neighbours sharing a supper at a long table"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:pictureReveal": 50
+				}
+			}
+		}
+	},
+	"reveal-full": {
+		"props": {
+			"backLabel": "All events",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/events"
+			},
+			"eyebrow": "Social",
+			"ends": "March 18, 2027 at 8:30 PM",
+			"place": "Millbrook Community Hall, 12 Cedar Lane, main hall",
+			"image": {
+				"assetId": "@media:community-faith-supper",
+				"alt": "Neighbours sharing a supper at a long table"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:pictureReveal": 150
+				}
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"place": "",
+			"date": "",
+			"ends": "",
+			"backLabel": "Events",
+			"backLink": {
+				"type": "none",
+				"target": ""
+			},
+			"past": false,
+			"image": {
+				"assetId": null,
+				"alt": ""
 			}
 		}
 	}
