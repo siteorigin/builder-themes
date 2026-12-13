@@ -4,12 +4,12 @@
  * a page title's size beside a short note from the desk (blog.featured's quiet text layout), with no drop initial, no
  * cover and no drawing. It is the quiet, minimal option beside the Review's spread.
  *
- * Home is this week's paper: the newest front-page story, the newest two from around town, the last two editions with
- * what was in them, the Monday email, the newsroom's notebook and how readers pay for it. The lists follow the stories'
- * sections and dates, so publishing next week's stories rolls the front page forward by itself; the issue line, the
- * edition rows and the masthead's link to this week's stories are the three things an editor changes each Thursday (the
- * EDITION constants below seed them). About is who reports and how a correction is made; Support the rates; Tips the
- * form and the desks; Search the stories.
+ * Home is this week's paper: its front-page story, two stories from around town, the last two editions with what was in
+ * them, the Monday email, the newsroom's notebook and how readers pay for it. Every list on Home is held to this week's
+ * edition by its tag, so a story filed for next week waits until the editor turns the page: each Thursday the issue line
+ * and the desk's note, the edition tag on Home's three lists, the edition rows, and the masthead's and footer's This
+ * week move on together (THIS_WEEK and LAST_WEEK below seed them). About is who reports and how a correction is made;
+ * Support the rates; Tips the form and the desks; Search the stories.
  */
 import type { LinkValue } from '@shared/types';
 import type { SiteKit } from '@catalogue/content';
@@ -50,7 +50,7 @@ export const WEEKLY_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is a weekly paper for the town of Ashgrove, paid for by its readers: the council, the schools, the buses and the high street, reported by three people who live here.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        // The front page: this week's issue line, the newest front-page story set in type as the page's h1, and across
+        // The front page: this week's issue line, this week's front-page story set in type as the page's h1, and across
         // the column rule the desk's short note on the rest of the paper. No picture, no initial (the quiet layout).
         b.place('blog.featured', {
           eyebrow: THIS_WEEK.line,
@@ -60,17 +60,18 @@ export const WEEKLY_KIT: SiteKit = siteKit(
           lead: 'The 14 bus leaves Market Square for six weeks, Ashgrove Primary gets its crossing guard, and the bridge on Mill Lane closes for two nights. The planning committee meets again on the 17th.',
           showCategory: false,
           collection: STORIES,
-          category: 'front'
+          category: 'front',
+          tag: THIS_WEEK.tag
         }, { variant: { layout: 'text-brief' } }),
-        // The newest two from around town, two to a row, their headlines a step below the section's.
-        b.place('blog.posts', { collection: STORIES, category: 'town', showCategories: false, heading: 'Around town', lead: '', count: 2, columns: '2' }, { variant: { layout: 'grid' }, overrides: QUIET_TITLES }),
+        // This week's two from around town, two to a row, their headlines a step below the section's.
+        b.place('blog.posts', { collection: STORIES, category: 'town', tag: THIS_WEEK.tag, showCategories: false, heading: 'Around town', lead: '', count: 2, columns: '2' }, { variant: { layout: 'grid' }, overrides: QUIET_TITLES }),
         // The printed paper: this week's and last week's, each by its number and date with what was in it, each title
         // leading to that edition's stories online.
         b.place('blog.issues', {
           eyebrow: '',
           heading: 'In print',
           headingLevel: 'h2',
-          lead: 'Sixteen pages every Thursday: $1.50 in the shops, or posted to members.',
+          lead: 'Sixteen pages every Thursday: $1.50 in the shops on the high street, or posted to members.',
           items: [
             {
               number: THIS_WEEK.number,
@@ -113,7 +114,7 @@ export const WEEKLY_KIT: SiteKit = siteKit(
           align: 'center'
         }, { tone: 'muted' }),
         // The short items, by date, in type.
-        b.place('blog.posts', { collection: STORIES, category: 'notes', showCategories: false, heading: 'Notebook', lead: '', count: 2 }, { variant: { layout: 'standard' } }),
+        b.place('blog.posts', { collection: STORIES, category: 'notes', tag: THIS_WEEK.tag, showCategories: false, heading: 'Notebook', lead: '', count: 2 }, { variant: { layout: 'standard' } }),
         b.place('cta.banner', {
           heading: 'Ashgrove has one newsroom, and its readers pay for it',
           lead: 'Members pay $5 a month, or $80 a year with the paper posted. Every story stays free to read.',
@@ -170,7 +171,7 @@ export const WEEKLY_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Keep a newsroom in Ashgrove',
           headingLevel: 'h1',
-          lead: 'Every story stays free to read. Members pay for the reporting. Prices include postage to an Ashgrove address.',
+          lead: 'Every story stays free to read. Members pay for the reporting. The printed paper is posted free to an Ashgrove address.',
           // Each rate is taken by email to the members desk until the author connects a shop, and says so.
           plans: [
             {
@@ -202,7 +203,7 @@ export const WEEKLY_KIT: SiteKit = siteKit(
               pricePrefix: '',
               price: '$80',
               period: 'once',
-              priceNote: '',
+              priceNote: 'Outside Ashgrove, postage is $20 more',
               description: 'A year of the printed paper for someone else, starting the Thursday you choose.',
               badge: '',
               features: [{ type: 'check', items: [[{ text: 'Fifty-two printed papers' }], [{ text: 'A card with your note in the first post' }], [{ text: 'Ends after a year, with no renewal' }]] }],
@@ -220,7 +221,7 @@ export const WEEKLY_KIT: SiteKit = siteKit(
           items: [
             { question: 'Do I have to pay to read the stories?', answer: [{ type: 'p', spans: [{ text: 'No. Every story is free to read online, whether you are a member or not. Members pay so that it stays that way.' }] }] },
             { question: 'Where does the money go?', answer: [{ type: 'p', spans: [{ text: 'Almost all of it goes on the three people who report and edit the paper. The rest pays for printing and the post. Each spring we send members a note on what the year cost.' }] }] },
-            { question: 'Can I pick the paper up instead of having it posted?', answer: [{ type: 'p', spans: [{ text: 'Yes. Members on the monthly rate can collect a copy from the newsroom on Station Road on Thursdays, or buy one for $1.50 at any of the forty shops that sell it.' }] }] },
+            { question: 'Can I pick the paper up instead of having it posted?', answer: [{ type: 'p', spans: [{ text: 'Yes. Members on the monthly rate can collect a copy from the newsroom on Station Road on Thursdays, or buy one for $1.50 in the shops on the high street.' }] }] },
             { question: 'How do I cancel?', answer: [{ type: 'p', spans: [{ text: 'Write to members@example.com. A monthly membership ends at the end of the month. A yearly one runs to the end of its year, and we stop the post that week.' }] }] }
           ]
         })

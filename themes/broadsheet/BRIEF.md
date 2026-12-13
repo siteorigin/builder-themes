@@ -278,8 +278,9 @@ a sentence of its own: the Review's four months, the Newsletter's "Until Friday,
   town, the last two printed editions with their contents, the Monday email on the soft paper, the Notebook, and the
   membership notice), Stories (a collection filed by section and by edition, on the Article and Index layouts), About
   (the paper's story, the newsroom, how a correction is made), Support (rates and questions), Tips (the form and the
-  desks), Search. Each Thursday an editor changes the issue line, the two edition rows and the masthead's This week; the
-  lists follow the stories' sections and dates. Collection: stories.
+  desks), Search. Home's three lists are held to this week's edition by its tag, so each Thursday an editor moves the issue
+  line and the desk's note, that tag, the two edition rows, and the masthead's and footer's This week on together.
+  Collection: stories.
 
 ## How it differs
 

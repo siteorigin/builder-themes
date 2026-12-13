@@ -477,11 +477,15 @@ describe("Broadsheet's content", () => {
     const placed = instances(s, home.id);
     expect(placed[0].definitionId).toBe('broadsheet.blog.featured');
     expect(placed[0].variants).toMatchObject({ layout: 'text-brief' });
-    expect(placed[0].props).toMatchObject({ titleLevel: 'h1', category: 'front' });
+    expect(placed[0].props).toMatchObject({ titleLevel: 'h1', category: 'front', tag: 'no-412' });
+    // Every list on Home is this week's edition, so a story filed for next week waits for the page to turn.
+    for (const list of placed.filter((n) => n.definitionId.endsWith('blog.posts'))) expect(list.props.tag, String(list.props.heading)).toBe('no-412');
     expect(placed.some((n) => n.definitionId.endsWith('hero.centered'))).toBe(false);
     // The masthead's This week and each edition on Home lead to that edition's published stories.
     const stories = Object.values(s.collections.stories.entries);
     const editions = placed.find((n) => n.definitionId.endsWith('blog.issues'))!.props.items as Array<{ link: LinkValue }>;
+    expect(header(s).props.startLink).toEqual(editions[0].link);
+    expect(editions[0].link).toMatchObject({ term: { id: placed[0].props.tag } });
     for (const link of [header(s).props.startLink as LinkValue, ...editions.map((e) => e.link)]) {
       expect(link).toMatchObject({ type: 'collection', target: 'stories', term: { taxonomy: 'tags' } });
       const tag = (link as { term: { id: string } }).term.id;
@@ -978,6 +982,19 @@ describe("Broadsheet's lead story", () => {
     expect(style).toContain('--featured-story-measure: 100;');
     expect(style).toMatch(/\.featured__inner:where\(\.featured--type \*\) \{\s*grid-template-columns: fit-content\(calc\(var\(--so-container-reading\) \* 1\.2 \* var\(--featured-story-measure\) \/ 100\)\) minmax\(16rem, 1fr\);/);
     expect(style).toMatch(/\.featured__inner:where\(\.featured--type \*\) \{\s*grid-template-columns: fit-content\(/);
+  });
+  it('keeps the spread’s emphasis off the quiet layout: no lead headline, promoted note, drop initial or stretched rule (REVIEW.md D63)', () => {
+    const [markup, style] = readFileSync('themes/broadsheet/components/blog.featured/BlogFeatured.svelte', 'utf8').split('<style>') as [string, string];
+    expect(markup).toMatch(/const quiet = \$derived\(variant_layout === 'text-brief'\)/);
+    expect(markup).toMatch(/const drop = \$derived\(!quiet && /);
+    expect(markup).toMatch(/!pictured && !cover && !quiet && 'featured--spread'/);
+    // Each emphasis hangs on the spread, never on the type-only geometry the quiet layout shares.
+    for (const part of ['featured__heading', 'featured__title', 'featured__text', 'featured__meta']) {
+      expect(style, part).toMatch(new RegExp(`\\.${part}:where\\(\\.featured--spread \\*\\) \\{`));
+    }
+    expect(style).not.toMatch(/\.featured__(heading|text|meta):where\(\.featured--type[ .]/);
+    expect(style).not.toMatch(/\.featured__title:where\(\.featured--type \*\) \{[^}]*font-size/);
+    expect(style).not.toMatch(/\.featured__note:where\(\.featured--type \*\) \{\s*align-self: stretch/);
   });
 });
 
