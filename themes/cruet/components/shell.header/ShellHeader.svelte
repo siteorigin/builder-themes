@@ -1207,6 +1207,12 @@
 		:where(.so-header__brand) :global(.so-header__logo) {
 			max-inline-size: min(100%, 8rem);
 		}
+		/* With both actions in the bar, limit the wordmark to the card title size
+		   before breaking it over two lines. The three touch targets keep their full size. */
+		:where(.so-header__inner:has(.so-header__tools > :nth-child(2))) .so-header__name {
+			font-size: min(var(--so-text-wordmark-size, var(--so-text-h3-size)), var(--so-text-h3-size));
+			text-wrap: balance;
+		}
 		.so-header__name:where(.so-header__name--long) {
 			font-size: var(--so-text-body-size);
 			line-height: 1.25;
