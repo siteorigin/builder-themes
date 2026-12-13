@@ -2,7 +2,7 @@
 	"componentId": "block.feature",
 	"contractVersion": 1,
 	"name": "Feature card",
-	"description": "One card with an icon or a picture, a title with an optional badge, a short description and an optional link pinned to its foot, so the links in a row of cards line up. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A service or project with a badge, a picture or a small mark. In a wide slot the picture can sit beside the text. Link the whole block or just the line at its foot.",
 	"category": "content",
 	"tags": [
 		"feature",
@@ -20,7 +20,17 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "pencil"
+			"default": "pencil",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "media",
+						"equals": "none"
+					}
+				}
+			],
+			"description": "When no picture is set, this mark sits above the title."
 		},
 		"image": {
 			"type": "image",
@@ -28,7 +38,24 @@
 			"default": {
 				"assetId": null,
 				"alt": ""
-			}
+			},
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "media",
+						"equals": "none"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "media",
+						"equals": "icon"
+					}
+				}
+			],
+			"description": "A side picture steps above the title in a narrow column."
 		},
 		"title": {
 			"type": "string",
@@ -72,7 +99,8 @@
 			"type": "string",
 			"label": "Badge",
 			"default": "Fixed fee",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 36
 		},
 		"description": {
 			"type": "string",
@@ -93,6 +121,13 @@
 				"type": "none",
 				"target": ""
 			}
+		},
+		"wholeLink": {
+			"type": "boolean",
+			"default": true,
+			"label": "Link the whole block",
+			"group": "Layout",
+			"description": "The link at the foot also covers the picture and text. Turn this off to let readers select the text."
 		}
 	},
 	"copyFields": [
@@ -148,9 +183,6 @@
 					"kind": "element",
 					"id": "md-foot",
 					"tag": "div",
-					"when": {
-						"$prop": "link"
-					},
 					"children": [
 						{
 							"kind": "link",
@@ -207,6 +239,8 @@
 			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
+				"objectFit",
+				"radius",
 				"objectPosition",
 				"scale",
 				"transition",
@@ -244,7 +278,11 @@
 		},
 		"link": {
 			"nodeId": "link",
-			"label": "Link"
+			"label": "Link",
+			"styleControls": [
+				"color",
+				"minHeight"
+			]
 		}
 	},
 	"clippedPictures": [
@@ -266,6 +304,28 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"media": {
+			"label": "Picture",
+			"prop": "variant_media",
+			"default": "above",
+			"options": {
+				"above": {
+					"label": "Above the title"
+				},
+				"start": {
+					"label": "At the start"
+				},
+				"end": {
+					"label": "At the end"
+				},
+				"icon": {
+					"label": "Icon only"
+				},
+				"none": {
+					"label": "Text only"
+				}
+			}
 		}
 	},
 	"examples": [
@@ -283,9 +343,6 @@
 	"insertAs": "element",
 	"shownWhen": {
 		"linkLabel": {
-			"has": [
-				"link"
-			],
 			"parts": [
 				[
 					"root",

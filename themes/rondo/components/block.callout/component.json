@@ -2,7 +2,7 @@
 	"componentId": "block.callout",
 	"contractVersion": 1,
 	"name": "Callout box",
-	"description": "A tinted box with an icon, a short heading, a sentence or two and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A marginal note with a vertical rule, a mark and an optional action. Put it on the page or give it a wash of the brand colour.",
 	"category": "conversion",
 	"tags": [
 		"callout",
@@ -25,7 +25,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 95
 		},
 		"heading": {
 			"type": "string",
@@ -207,7 +208,7 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Button",
+			"label": "Action",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
@@ -229,6 +230,25 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"tint": {
+					"label": "Brand tint"
+				}
+			}
+		},
+		"action": {
+			"prop": "variant_action",
+			"label": "Action",
+			"default": "primary",
+			"options": {
+				"primary": {
+					"label": "Solid button"
+				},
+				"secondary": {
+					"label": "Outline button"
+				},
+				"text": {
+					"label": "Text link"
 				}
 			}
 		}
