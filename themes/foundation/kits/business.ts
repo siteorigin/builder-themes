@@ -7,7 +7,6 @@ import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 
-const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} is an independent interior design studio creating calm, practical homes and small workplaces.';
 
 /** The picture from edge to edge of the window, close under the header, and the words across the band below it. */
@@ -75,21 +74,11 @@ const TABLETOP = {
   media: { base: { aspectRatio: '2/1', objectPosition: '50% 30%' }, phone: { aspectRatio: '3/2' } }
 };
 
-/** Three columns as wide as the table's three groups of things, on the surround's color. */
-const UNDER_THE_THINGS = {
-  root: { base: { paddingBlock: tok('space.xl'), paddingInline: '0px', background: tok('color.mat-soft') } },
-  container: { base: { maxWidth: 'none' } },
-  grid: { base: { gridTemplate: 'repeat(3, minmax(0, 1fr))', gap: '0px' }, phone: { gridTemplate: 'minmax(0, 1fr)' } },
-  card: { base: { border: '0px solid transparent', paddingBlock: tok('space.md'), paddingInline: '4.5vw' }, tablet: { paddingInline: tok('space.md') }, phone: { paddingInline: tok('container.gutter') } },
-  cardText: { base: { color: tok('color.text') } }
-};
+/** A row of words across the page, as wide as everything else. */
+const ACROSS = { width: 'fill', maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', paddingInline: tok('container.gutter') } as const;
 
-/** The four lines by the door, side by side on the same paint. */
-const DOOR_PLATE = {
-  root: { base: { paddingBlock: tok('space.lg') } },
-  list: { base: { gridTemplate: 'repeat(4, minmax(0, auto))', justifyContent: 'space-between' }, tablet: { gridTemplate: 'repeat(2, minmax(0, 1fr))' }, phone: { gridTemplate: 'minmax(0, 1fr)' } },
-  method: { base: { border: '0px solid transparent', paddingBlock: tok('space.md') } }
-};
+/** A line of lettering that is also the way to ring or write. */
+const LETTERED = { base: { textStyle: tok('text.h1'), color: tok('color.on-inverse'), textDecorationLine: 'none', customCss: 'display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere' }, 'base:hover': { textDecorationLine: 'underline' }, phone: { customCss: 'display: inline-flex; align-items: center; min-height: 44px; font-size: min(8.4vw, 2.25rem)' } } as const;
 
 export const BUSINESS_KIT: SiteKit = siteKit(
   {
@@ -199,41 +188,47 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           image: sampleImage('green-door'),
           caption: ''
         }, { variant: { frame: 'plain', layout: 'centered', tone: 'inverse' }, overrides: SHOPFRONT }),
-        // What is painted by a shop's door: where, when, and how to ring the bell.
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          items: [
-            { icon: 'map-pin', label: 'Come in', value: '12 Harbor Lane, Millbrook', link: NO_LINK },
-            { icon: 'clock', label: 'Open', value: 'Monday to Friday, 9am to 5pm', link: NO_LINK },
-            { icon: 'phone', label: 'Call first', value: '+1 555 0134', link: { type: 'tel', target: '+15550134' } },
-            { icon: 'mail', label: 'Or write', value: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }
-          ],
-          actionLabel: ''
-        }, { variant: { tone: 'inverse' }, overrides: DOOR_PLATE }),
+        // What is painted by a shop's door, in letters to read from across the road: how to ring, how to write, then where and when.
+        b.el('door-lettering', 'section', { name: 'Ring, write or call in', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.2xl') }, phone: { paddingBlock: tok('space.xl') } } }, [
+          b.el('door-lines', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: 'minmax(0, 1fr) auto', columnGap: tok('space.2xl'), rowGap: tok('space.md'), align: 'baseline' }, tablet: { layout: 'stack', gap: tok('space.xs') } } }, [
+            b.link('door-phone', { type: 'tel', target: '+15550134' }, '+1 555 0134', 'link', { name: 'Phone', styles: LETTERED }),
+            b.link('door-mail', { type: 'email', target: 'hello@example.com' }, 'hello@example.com', 'link', { name: 'Email', styles: LETTERED }),
+            b.text('door-place', 'p', '12 Harbor Lane, Millbrook', { name: 'Address', styles: { base: { textStyle: tok('text.lead') }, tablet: { paddingBlockStart: tok('space.sm') } } }),
+            b.text('door-hours', 'p', 'Monday to Friday, 9am to 5pm', { name: 'Hours', styles: { base: { textStyle: tok('text.lead') } } })
+          ])
+        ]),
+        // The first thing to tell them: a worktop from above comes in from the edge of the page, its corner already cut back
+        // from where it was drawn.
+        b.el('hip', 'section', { name: 'The corner', styles: { base: { background: tok('color.background'), color: tok('color.text'), overflow: 'hidden', layout: 'grid', gridTemplate: 'minmax(0, 11fr) minmax(0, 9fr)', align: 'stretch', paddingBlockEnd: tok('space.section') }, phone: { layout: 'stack', gap: '0px', paddingBlockEnd: tok('space.2xl') } } }, [
+          b.el('hip-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', justify: 'end', gap: tok('space.lg'), paddingBlockStart: tok('space.section'), paddingInlineStart: 'max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))', paddingInlineEnd: tok('space.2xl') }, phone: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), gap: tok('space.md') } } }, [
+            b.text('hip-title', 'h2', 'Where do you catch your hip?', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), maxWidth: '7em', customCss: 'font-size: clamp(3rem, 7vw, 6.5rem); line-height: 1; text-wrap: balance' } } }),
+            b.text('hip-text', 'p', 'Start with the thing you would change first. We will cut it out of card and try it with you.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } } })
+          ]),
+          b.el('worktop', 'div', { name: 'Worktop from above', styles: { base: { layout: 'stack', gap: tok('space.lg') }, phone: { paddingInlineStart: '22%', customCss: 'order: -1' } } }, [
+            b.el('drawn-corner', 'div', { name: 'The corner as it was drawn', styles: { base: { minHeight: '28rem', layout: 'stack', borderInlineStart: '3px dashed var(--so-color-brand)', borderBlockEnd: '3px dashed var(--so-color-brand)', customCss: 'flex: 1 1 auto' }, phone: { minHeight: '13rem' } } }, [
+              b.el('cut-corner', 'div', { name: 'The corner as it was cut', styles: { base: { layout: 'stack', align: 'end', background: tok('color.brand'), radius: '0px 0px 0px 16rem', paddingBlockStart: '3.5rem', paddingInlineEnd: '4rem', customCss: 'flex: 1 1 auto' }, phone: { radius: '0px 0px 0px 8rem', paddingBlockStart: '1.75rem', paddingInlineEnd: '1.5rem' } } }, [
+                b.el('sink', 'div', { name: 'Sink', styles: { base: { width: '48%', height: '11rem', radius: '1.25rem', border: '3px solid var(--so-color-mat-soft)', background: 'radial-gradient(circle, var(--so-color-mat-soft) 0.5rem, transparent calc(0.5rem + 1px))' }, phone: { height: '5.5rem', radius: '0.75rem' } } }, [])
+              ])
+            ])
+          ])
+        ]),
         // The studio's table from above, with what to bring already on it, and each thing's line right under the thing.
         b.place('hero.screenshot', {
           eyebrow: '',
           heading: 'Put it on the table',
           headingLevel: 'h2',
-          lead: 'None of it needs to be tidy. If you have nothing yet, come anyway.',
+          lead: '',
           primaryLabel: '',
           secondaryLabel: '',
           image: sampleImage('bring'),
           caption: ''
         }, { variant: { frame: 'plain' }, overrides: TABLETOP }),
-        b.place('features.grid', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          items: [
-            { icon: 'ruler', title: 'A plan on a napkin', description: 'Rough measurements will do. Mark the door, and where you sit.', linkLabel: '' },
-            { icon: 'camera', title: 'One photo from each corner', description: 'Taken on an ordinary day, with the dishes still out.', linkLabel: '' },
-            { icon: 'heart', title: 'The old thing that stays', description: 'A lamp, a chair, a door. We draw the room round it.', linkLabel: '' }
-          ]
-        }, { overrides: UNDER_THE_THINGS }),
-        b.place('faq.list', { heading: 'Asked at the first visit' }, {})
+        b.el('bring-words', 'section', { name: 'What to bring', styles: { base: { background: tok('color.mat-soft'), color: tok('color.text'), paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } } }, [
+          b.el('bring-inner', 'div', { name: 'Words', styles: { base: ACROSS } }, [
+            b.text('bring-text', 'p', 'A rough plan on a napkin. A photo from each corner, dishes and all. Something old that has to stay. If you have none of those, come anyway.', { name: 'Text', styles: { base: { textStyle: tok('text.h1'), maxWidth: '24em', customCss: 'font-weight: 400; line-height: 1.22; text-wrap: pretty' }, phone: { customCss: 'font-weight: 400; font-size: 1.75rem; line-height: 1.3; text-wrap: pretty' } } })
+          ])
+        ]),
+        b.place('faq.list', { eyebrow: '', heading: 'Asked at the first visit' }, {})
       ])
     ]
   },

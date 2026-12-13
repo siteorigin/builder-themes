@@ -1,5 +1,5 @@
 /**
- * The Studio kit: a portfolio site for a design practice, in the Night look. Home, Work, Process,
+ * The Studio kit: a portfolio site for a design practice, in the Dusk look. Home, Work, Process,
  * About and Contact, with the shared header and footer listing them.
  */
 import { tok } from '@catalogue/dsl';
@@ -7,12 +7,6 @@ import type { SiteKit } from '@catalogue/content';
 import type { InstanceNode, ResponsiveStyles } from '@shared/types';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-
-/** An invitation with nothing round it, its button under its words: the Home alone has the lit panel. */
-const OPEN_INVITATION = {
-  root: { base: { paddingBlock: tok('space.3xl'), background: tok('color.background') } },
-  panel: { base: { layout: 'stack', align: 'start', customCss: 'flex-wrap: nowrap', gap: tok('space.lg'), background: 'transparent', border: '0px solid transparent', radius: '0px', paddingBlock: '0px', paddingInline: '0px' } }
-};
 
 /** A picture the width of the window with nothing round it, close under its words. */
 const EDGE_TO_EDGE = {
@@ -53,10 +47,18 @@ const UNDER_THE_STRIPS = {
 
 /** Who sits where at the round table, each beside their own things: ten o'clock, two o'clock and six. */
 const PLACES = [
-  { id: 'hannah', name: 'Hannah Wells', brings: 'Brings the plan and a pencil. Walks the house with you, draws every room and answers for the whole.', at: 'grid-column: 1; grid-row: 1; align-self: start; text-align: end; padding-block-start: 18%' },
-  { id: 'sofia', name: 'Sofia Alvarez', brings: 'Brings cloth, timber and one brass fitting. Chooses and orders every material, lamp and piece of furniture.', at: 'grid-column: 3; grid-row: 1; align-self: start; padding-block-start: 18%' },
-  { id: 'marcus', name: 'Marcus Lee', brings: 'Brings the diary and your keys. Runs the dates and the trades, and writes to you every Friday.', at: 'grid-column: 3; grid-row: 2; align-self: end' }
+  { id: 'hannah', name: 'Hannah Wells', brings: 'Brings the plan and a pencil. Walks the house with you, draws every room and answers for the whole.', at: 'grid-column: 1; grid-row: 1; align-self: center; text-align: end' },
+  { id: 'sofia', name: 'Sofia Alvarez', brings: 'Brings cloth, timber and one brass fitting. Chooses and orders every material, lamp and piece of furniture.', at: 'grid-column: 3; grid-row: 1; align-self: center' },
+  { id: 'marcus', name: 'Marcus Lee', brings: 'Brings the diary and your keys. Runs the dates and the trades, and writes to you every Friday.', at: 'grid-column: 2; grid-row: 2; justify-self: center; text-align: center; max-width: 24rem' }
 ];
+
+/** Lamplight from the shade down to the floor: flat, and cut away at both sides so it widens from the lamp to the window. */
+const lamplight = (shade: string) => {
+  const side = `calc((100% - ${shade}) / 2 + 1px) 100%`;
+  return `linear-gradient(to bottom right, var(--so-color-inverse) 50%, transparent 50.2%) 0 0 / ${side} no-repeat, linear-gradient(to bottom left, var(--so-color-inverse) 50%, transparent 50.2%) 100% 0 / ${side} no-repeat, var(--so-color-accent)`;
+};
+/** The headline's lines, each longer than the one above it, as the light is. */
+const UNDER_THE_LAMP = 'We set\nthe lamp when\nyou are sitting down';
 
 /** A phone number or an address in a line of its own, as tall as a thumb. */
 const DIRECT_LINK = { base: { customCss: 'display: inline-flex; align-items: center; min-height: 44px' } };
@@ -266,28 +268,31 @@ export const STUDIO_KIT: SiteKit = siteKit(
       ]),
       // The About layout, telling the studio's own story: who does what on a project.
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The people behind {siteName}.' }, (b) => [
-        // A round table from above with a place laid for each of the three, and each of them written beside their place.
-        b.el('table', 'section', { name: 'The table', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.xl') } } }, [
-          b.el('table-inner', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
-            b.text('title', 'h1', 'There are three of us', { name: 'Title', styles: { base: { textStyle: tok('text.display'), customCss: 'text-align: center; text-wrap: balance' }, phone: { customCss: 'text-align: start; text-wrap: balance' } } }),
-            b.el('places', 'div', { name: 'Around the table', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr)', gap: tok('space.lg') }, tablet: { gridTemplate: 'repeat(3, minmax(0, 1fr))' }, phone: { layout: 'stack', gap: tok('space.xl') } } }, [
-              b.image('round-table', sampleImage('round-table'), { name: 'The table from above', styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', radius: '50%', columnStart: 2, customCss: 'grid-row: 1 / span 2' }, tablet: { columnStart: 1, columnSpan: 3, customCss: 'grid-row: 1; max-width: 34rem; justify-self: center' }, phone: { customCss: 'grid-row: auto' } } }),
-              ...PLACES.map((p) => b.el(p.id, 'div', { name: p.name, styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0px', customCss: p.at }, tablet: { customCss: 'grid-column: auto; grid-row: 2; align-self: start; text-align: start; padding-block-start: 0' }, phone: { customCss: 'grid-column: auto; grid-row: auto; text-align: start; padding-block-start: 0' } } }, [
+        // After dark, one lamp: it hangs from the top of the page, the words widen with its light, and the light lands on the
+        // table where the three of them sit. Whoever comes next is asked in from the dark beyond it.
+        b.el('evening', 'section', { name: 'Under the lamp', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), overflow: 'hidden' } } }, [
+          b.el('lamp', 'div', { name: 'Lamp', styles: { base: { layout: 'stack', gap: '0px', align: 'center' } } }, [
+            b.el('cord', 'div', { name: 'Cord', styles: { base: { width: '3px', height: '2.5rem', background: tok('color.accent') }, phone: { height: '1.5rem' } } }, []),
+            b.el('shade', 'div', { name: 'Shade', styles: { base: { width: '28rem', height: '7.5rem', radius: '14rem 14rem 0px 0px', background: 'color-mix(in srgb, var(--so-color-on-inverse) 24%, var(--so-color-inverse))' }, phone: { width: '15rem', height: '4.5rem', radius: '7.5rem 7.5rem 0px 0px' } } }, [])
+          ]),
+          b.el('light', 'div', { name: 'Light', styles: { base: { background: lamplight('28rem'), color: tok('color.inverse'), width: 'fill', paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl') }, phone: { background: lamplight('15rem'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.lg') } } }, [
+            b.text('title', 'h1', UNDER_THE_LAMP, { name: 'Title', styles: { base: { textStyle: tok('text.display'), whiteSpace: 'pre-line', customCss: 'text-align: center; font-size: clamp(2.5rem, 7vw, 6rem); line-height: 1.04' }, phone: { customCss: 'text-align: center; font-size: min(8.6vw, 2.5rem); line-height: 1.1' } } })
+          ]),
+          b.el('pool', 'div', { name: 'Where it lands', styles: { base: { background: tok('color.accent'), color: tok('color.inverse'), width: 'fill', marginBlockStart: '-1px', paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section'), customCss: 'border-radius: 0 0 50% 50% / 0 0 18rem 18rem' }, tablet: { paddingBlockEnd: '11rem', customCss: 'border-radius: 0 0 50% 50% / 0 0 9rem 9rem' }, phone: { paddingBlockEnd: '6rem', customCss: 'border-radius: 0 0 50% 50% / 0 0 5rem 5rem' } } }, [
+            b.el('places', 'div', { name: 'Around the table', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr)', columnGap: tok('space.xl'), rowGap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, tablet: { gridTemplate: 'repeat(3, minmax(0, 1fr))' }, phone: { layout: 'stack', gap: tok('space.xl') } } }, [
+              b.image('round-table', sampleImage('round-table'), { name: 'The table from above', styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', radius: '50%', columnStart: 2, customCss: 'grid-row: 1' }, tablet: { columnStart: 1, columnSpan: 3, customCss: 'grid-row: 1; max-width: 34rem; justify-self: center' }, phone: { customCss: 'grid-row: auto' } } }),
+              ...PLACES.map((p) => b.el(p.id, 'div', { name: p.name, styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0px', customCss: p.at }, tablet: { customCss: 'grid-column: auto; grid-row: 2; align-self: start; justify-self: auto; text-align: center' }, phone: { customCss: 'align-self: center; text-align: center; max-width: 20rem' } } }, [
                 b.text(`${p.id}-name`, 'h2', p.name, { name: 'Name', styles: { base: { textStyle: tok('text.h3') } } }),
-                b.text(`${p.id}-brings`, 'p', p.brings, { name: 'What they do', styles: { base: { textStyle: tok('text.body'), color: tok('color.muted'), customCss: 'text-wrap: pretty' } } })
+                b.text(`${p.id}-brings`, 'p', p.brings, { name: 'What they do', styles: { base: { textStyle: tok('text.body'), customCss: 'text-wrap: pretty' } } })
               ]))
             ])
+          ]),
+          b.el('fourth', 'div', { name: 'Invitation', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.lg'), align: 'center', paddingBlock: tok('space.section'), customCss: 'text-align: center' } } }, [
+            b.text('fourth-title', 'h2', 'Bring a fourth chair', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), color: tok('color.on-inverse'), customCss: 'text-wrap: balance' } } }),
+            b.text('fourth-text', 'p', 'We take one house at a time, and whoever walks your rooms on the first day hands them back on the last. Tell us when you use yours. We reply within two working days.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), color: tok('color.on-inverse'), maxWidth: '36em', customCss: 'text-wrap: pretty' } } }),
+            b.link('fourth-button', pageLink('contact'), 'Start a project', 'light', { name: 'Button', styles: { base: { background: tok('color.on-inverse'), color: tok('color.inverse') } } })
           ])
-        ]),
-        // The one promise, on the lit ground.
-        b.place('hero.centered', {
-          eyebrow: '',
-          heading: 'One house at a time',
-          headingLevel: 'h2',
-          lead: 'The designer who walks your rooms on the first day is the one who hands them back on the last.',
-          note: ''
-        }, { variant: { tone: 'brand', layout: 'start' }, overrides: { root: { base: { paddingBlock: '96px' }, phone: { paddingBlock: '56px' } } } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Bring a fourth chair', lead: 'Tell us about the room and when you use it. We reply within two working days.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' }, overrides: OPEN_INVITATION })
+        ])
       ]),
       // The Contact layout, opening on the visit every other page's button offers.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Start a project with {siteName}.' }, (b) => [

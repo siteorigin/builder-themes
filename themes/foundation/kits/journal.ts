@@ -39,12 +39,16 @@ function openNotebook(b: ContentBuilder): string[] {
     b.image(`${id}-picture`, { $item: 'featuredImage' }, { ...styles, name: 'Picture', when: { $item: 'featuredImage' }, unless: { $item: 'field.drawing' } })
   ];
   const newest = b.el('newest', 'article', { name: 'Newest note', link: { $item: 'entryLink' }, styles: {
-    base: { layout: 'grid', gridTemplate: 'repeat(2, minmax(0, 1fr))', gap: '0px', background: FOLD, color: tok('color.text'), textDecorationLine: 'none' },
+    base: { layout: 'grid', gridTemplate: 'repeat(2, minmax(0, 1fr))', gap: '0px', background: FOLD, color: tok('color.text'), textDecorationLine: 'none', textAlign: 'start', customCss: 'font-style: normal; line-height: 1.5; outline-offset: -6px' },
     'base:hover': { color: tok('color.brand') },
     phone: { layout: 'stack', background: tok('color.surface') }
   } }, [
     b.el('newest-left', 'div', { name: 'Left page', styles: { base: { layout: 'stack', gap: '0px', paddingInlineStart: tok('space.xl'), paddingInlineEnd: tok('space.2xl'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.lg') }, phone: { paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('space.md'), paddingBlockEnd: '0px' } } }, [
       ...art('newest', { styles: { base: { width: 'fill', aspectRatio: '3/2', objectFit: 'contain' } } }),
+      // A note with neither is a page nobody has drawn on yet: its ruled lines.
+      b.el('newest-undrawn', 'div', { name: 'Not drawn yet', unless: { $item: 'field.drawing' }, styles: { base: { layout: 'stack', customCss: 'flex: 1 1 auto' }, phone: { hidden: true } } }, [
+        b.el('newest-lines', 'div', { name: 'Ruled lines', unless: { $item: 'featuredImage' }, styles: { base: { minHeight: '20rem', background: 'repeating-linear-gradient(transparent 0 calc(2.5rem - 1px), color-mix(in srgb, var(--so-color-brand) 30%, transparent) calc(2.5rem - 1px) 2.5rem)', customCss: 'flex: 1 1 auto' } } }, [])
+      ]),
       b.text('newest-crossed', 'p', { $item: 'field.crossedOut' }, { name: 'First thought', when: { $item: 'field.crossedOut' }, styles: { base: { textStyle: tok('text.h1'), color: tok('color.muted'), paddingBlockStart: tok('space.sm'), customCss: 'font-style: italic; font-weight: 400; text-decoration: line-through 0.07em var(--so-color-brand); text-wrap: balance' }, phone: { customCss: 'font-style: italic; font-weight: 400; font-size: 1.75rem; text-decoration: line-through 0.07em var(--so-color-brand); text-wrap: balance' } } }),
       b.text('newest-changed', 'p', { $item: 'field.changed' }, { name: 'Changed since', when: { $item: 'field.changed' }, styles: { base: { ...BY_HAND, paddingBlockStart: tok('space.xs'), customCss: 'font-style: italic; font-weight: 400; font-size: 1.5rem; line-height: 1.35; text-wrap: balance' }, phone: { customCss: 'font-style: italic; font-weight: 400; font-size: 1.1875rem; line-height: 1.4' } } })
     ]),
@@ -57,23 +61,24 @@ function openNotebook(b: ContentBuilder): string[] {
       ])
     ])
   ]);
-  nodes.lead = { id: 'lead', kind: 'repeat', name: 'The newest note', list: { $query: { collectionId: JOURNAL, limit: 1 }, empty: 'The first page is still blank. Please come back soon.' }, children: [newest] } as GraphNode;
+  nodes.lead = { id: 'lead', kind: 'repeat', name: 'The newest note', list: { $query: { collectionId: JOURNAL, limit: 1 }, empty: 'The first page is still blank.' }, children: [newest] } as GraphNode;
   const older = b.el('older', 'article', { name: 'Earlier note', link: { $item: 'entryLink' }, styles: {
-    base: { layout: 'grid', gridTemplate: 'minmax(0, 2fr) minmax(0, 3fr)', columnGap: tok('space.md'), align: 'center', minWidth: '0px', color: tok('color.text'), textDecorationLine: 'none', customCss: 'flex: 1 1 13rem' },
+    base: { layout: 'row', columnGap: tok('space.md'), align: 'center', minWidth: '0px', paddingInlineStart: tok('space.xl'), paddingInlineEnd: tok('space.sm'), paddingBlock: tok('space.lg'), borderBlockStart: '2px solid color-mix(in srgb, var(--so-color-brand) 38%, transparent)', color: tok('color.text'), textDecorationLine: 'none', customCss: 'flex: 1 1 13rem; outline-offset: -6px' },
     'base:hover': { color: tok('color.brand'), textDecorationLine: 'underline' },
-    tablet: { layout: 'stack', gap: tok('space.sm'), align: 'stretch', customCss: 'flex: 1 1 9rem' },
-    phone: { layout: 'grid', align: 'center', columnGap: tok('space.md'), gridTemplate: 'minmax(0, 1fr) minmax(0, 3fr)', customCss: 'flex: none' }
+    tablet: { layout: 'stack', gap: tok('space.sm'), align: 'stretch', paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('space.md'), customCss: 'flex: 1 1 9rem; outline-offset: -6px' },
+    phone: { layout: 'row', align: 'center', columnGap: tok('space.md'), paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('space.md'), paddingBlock: tok('space.sm'), customCss: 'flex: none; outline-offset: -6px' }
   } }, [
-    b.el('older-art', 'div', { name: 'Drawing', styles: { base: { minWidth: '0px' } } }, art('older', { styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover' } } })),
-    b.text('older-title', 'h3', { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance; overflow-wrap: anywhere' } } })
+    ...art('older', { styles: { base: { aspectRatio: '1/1', objectFit: 'cover', customCss: 'flex: 0 0 38%; min-width: 0' }, tablet: { width: 'fill', customCss: 'flex: none' }, phone: { width: 'auto', customCss: 'flex: 0 0 24%; min-width: 0' } } }),
+    b.text('older-title', 'h3', { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h3'), minWidth: '0px', customCss: 'text-wrap: balance; overflow-wrap: anywhere' } } })
   ]);
   nodes.earlier = { id: 'earlier', kind: 'repeat', name: 'Earlier notes', list: { $query: { collectionId: JOURNAL, offset: 1, limit: 3 } }, children: [older] } as GraphNode;
   return [
     b.el('notebook', 'section', { name: 'Notebook', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.xl') }, phone: { paddingInline: tok('space.sm'), paddingBlockStart: tok('space.md') } } }, [
       b.el('notebook-sheet', 'div', { name: 'Open notebook', styles: { base: { ...SHEET, layout: 'stack', gap: '0px', customCss: 'overflow: hidden' } } }, [
         b.text('notebook-title', 'h1', 'Notes on making a home work', { name: 'Heading', styles: { base: { textStyle: tok('text.h3'), color: tok('color.brand'), paddingInline: tok('space.xl'), paddingBlock: tok('space.md'), borderBlockEnd: '2px solid color-mix(in srgb, var(--so-color-brand) 38%, transparent)', customCss: 'font-style: italic; font-weight: 400; font-size: 1.5rem' }, phone: { paddingInline: tok('space.md'), paddingBlock: tok('space.sm'), customCss: 'font-style: italic; font-weight: 400; font-size: 1.1875rem' } } }),
-        'lead',
-        b.el('before', 'div', { name: 'Earlier notes', styles: { base: { layout: 'row', wrap: true, gap: tok('space.xl'), paddingInline: tok('space.xl'), paddingBlock: tok('space.lg'), borderBlockStart: '2px solid color-mix(in srgb, var(--so-color-brand) 38%, transparent)' }, phone: { layout: 'stack', gap: tok('space.md'), paddingInline: tok('space.md') } } }, ['earlier'])
+        // Set for the message a journal with no notes shows; a note sets its own type over it.
+        b.el('first-page', 'div', { name: 'First page', styles: { base: { ...BY_HAND, maxWidth: 'none', width: 'fill', textAlign: 'center', customCss: 'font-style: italic; font-weight: 400; font-size: 1.5rem; line-height: 7' }, phone: { customCss: 'font-style: italic; font-weight: 400; font-size: 1.1875rem; line-height: 6' } } }, ['lead']),
+        b.el('before', 'div', { name: 'Earlier notes', styles: { base: { layout: 'row', wrap: true, gap: '0px', align: 'stretch' }, phone: { layout: 'stack', gap: '0px' } } }, ['earlier'])
       ]),
       b.link('all-notes', collectionLink('journal'), 'All notes', 'text', { icon: 'arrow-right', iconPosition: 'end', styles: { base: { minHeight: '44px', marginBlockStart: tok('space.md'), marginInlineStart: 'max(0px, calc((100% - var(--so-container-content)) / 2))' } } })
     ])

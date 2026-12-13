@@ -206,7 +206,7 @@ describe('the Business kit', () => {
     const ids = (pageId: string) => sections(pageId).map((n) => n.definitionId.replace(/^foundation\./, ''));
     expect(ids(home.id)).toEqual(['hero.split', 'hero.screenshot', 'pricing.menu', 'cta.banner']);
     expect(ids(about.id)).toEqual(['hero.screenshot', 'team.grid', 'media.gallery', 'content.text', 'cta.banner']);
-    expect(ids(contact.id)).toEqual(['hero.screenshot', 'contact.details', 'hero.screenshot', 'features.grid', 'faq.list']);
+    expect(ids(contact.id)).toEqual(['hero.screenshot', 'hero.screenshot', 'faq.list']);
 
     const [hero, finished, prices, cta] = sections(home.id);
     // The card model leads, then one corner of it before and after the scissors, then the kitchen it became.
@@ -247,15 +247,15 @@ describe('the Business kit', () => {
     expect(story.props).toMatchObject({ heading: 'It began at one kitchen table' });
     expect(invitation.props).toMatchObject({ primaryLabel: 'Arrange a call', primaryLink: { type: 'page', target: contact.id }, secondaryLabel: '' });
     // Contact is the shop itself: its name for the door across the front, and how to reach it on the same paint.
-    const [visit, plate] = sections(contact.id);
+    const [visit] = sections(contact.id);
     expect(visit.props).toMatchObject({ heading: 'Look for the green door' });
     expect((visit.props.image as ImageValue).assetId).toBe(picture('green-door'));
-    expect((plate.props.items as Array<{ value: string; link: unknown }>).map((i) => [i.value, i.link])).toEqual([
-      ['12 Harbor Lane, Millbrook', { type: 'none', target: '' }],
-      ['Monday to Friday, 9am to 5pm', { type: 'none', target: '' }],
+    const lettering = Object.values(contact.nodes);
+    expect(lettering.flatMap((n) => (n.kind === 'link' ? [[n.label, n.link]] : []))).toEqual([
       ['+1 555 0134', { type: 'tel', target: '+15550134' }],
       ['hello@example.com', { type: 'email', target: 'hello@example.com' }]
     ]);
+    expect(lettering.flatMap((n) => (n.kind === 'text' ? [n.text] : []))).toEqual(expect.arrayContaining(['12 Harbor Lane, Millbrook', 'Monday to Friday, 9am to 5pm']));
 
     const header = Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;
     expect(header.props).toMatchObject({ siteName: 'Harbor Studio', ctaLabel: 'Get in touch', ctaLink: { type: 'page', target: contact.id } });
