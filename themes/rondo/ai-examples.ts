@@ -10,9 +10,17 @@ const NO_IMAGE = { assetId: null, alt: '' };
 
 export const RONDO_EXAMPLES: AiExample[] = [
   {
+    id: 'hero-centered-designer',
+    componentId: 'hero.centered',
+    keywords: ['hero', 'home', 'designer', 'freelance', 'portfolio', 'text'],
+    description: 'A freelance designer with no picture yet',
+    variant: 'brand',
+    props: { eyebrow: '', heading: 'Identity and editorial design for small publishers', lead: 'One designer from first call to final files.', primaryLabel: 'Discuss a project', primaryLink: '/contact/', note: '' }
+  },
+  {
     id: 'hero-marks-branding',
     componentId: 'hero.marks',
-    keywords: ['hero', 'home', 'branding', 'identity', 'logo', 'studio'],
+    keywords: ['hero', 'home', 'branding', 'identity', 'logo'],
     description: 'A branding studio: square marks, then the last one in use',
     props: { heading: 'A mark that works on a paper bag', marks: ['Symbol', 'Pattern', 'Label'].map((label) => ({ label, image: NO_IMAGE })), image: NO_IMAGE, note: '' }
   },
@@ -38,14 +46,6 @@ export const RONDO_EXAMPLES: AiExample[] = [
     description: 'A film studio: one still, edge to edge',
     variants: { frame: 'full' },
     props: { eyebrow: '', heading: 'Films made quietly, finished carefully', lead: 'Documentary and brand films.', primaryLabel: 'Send a brief', primaryLink: '/contact/', image: NO_IMAGE, caption: '' }
-  },
-  {
-    id: 'hero-centered-designer',
-    componentId: 'hero.centered',
-    keywords: ['hero', 'home', 'designer', 'freelance', 'portfolio', 'text'],
-    description: 'A freelance designer with no picture yet',
-    variant: 'brand',
-    props: { eyebrow: '', heading: 'Identity and editorial design for small publishers', lead: 'One designer from first call to final files.', primaryLabel: 'Discuss a project', primaryLink: '/contact/', note: '' }
   },
   {
     id: 'features-grid-services-ruled',
