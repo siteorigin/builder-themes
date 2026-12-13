@@ -31,7 +31,6 @@
 			"label": "Toggle label",
 			"default": "Refine the list",
 			"maxLength": 100,
-			"sampleDefault": false,
 			"description": "Clear the label to keep all controls visible.",
 			"rules": [
 				{
