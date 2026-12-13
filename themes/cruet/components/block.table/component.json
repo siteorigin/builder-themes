@@ -155,7 +155,7 @@
 		},
 		"rowHead": {
 			"nodeId": "rowHead",
-			"label": "Row heading",
+			"label": "Row and group headings",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -175,15 +175,6 @@
 				"border",
 				"paddingBlock",
 				"paddingInline"
-			]
-		},
-		"groupHead": {
-			"nodeId": "groupHead",
-			"label": "Group heading",
-			"styleControls": [
-				"paddingBlock",
-				"textStyle",
-				"color"
 			]
 		}
 	},

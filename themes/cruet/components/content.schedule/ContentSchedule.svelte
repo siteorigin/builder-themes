@@ -1244,6 +1244,8 @@
 		--so-surface-ink: var(--so-color-service-action, var(--so-color-on-brand));
 		--so-surface-ink-text: var(--so-color-on-service-action, var(--so-color-brand-strong));
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--paint-ground));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		--paint-shadow: color-mix(in srgb, var(--so-color-on-service, var(--so-color-on-brand)) 22%, var(--paint-ground));
 		background-color: var(--paint-ground);
 		color: var(--so-color-on-service, var(--so-color-on-brand));

@@ -187,6 +187,8 @@
 		--compare-ink: var(--so-color-brand);
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
 	}
 
 	/* The container decides the layout from its own width, so the comparison reads the same in a narrow column. */
