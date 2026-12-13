@@ -18,14 +18,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Plumbers in Harbour Bay",
+			"default": "Harbour Plumbing",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Plumbing repairs and installs in Harbour Bay",
+			"default": "Plumbing repairs in Harbour Bay",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -82,7 +82,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Leaks, blocked drains, hot water and bathroom pipework for homes in Harbour Bay and Millbrook. Tell us what is wrong and we will tell you what happens next.",
+			"default": "Leaks, blocked drains and bathroom pipework. Tell us what needs fixing and which suburb you’re in.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -120,7 +120,7 @@
 		"image": {
 			"type": "image",
 			"label": "Image",
-			"description": "Window wipe takes a wide cut-out with a clear path from the start edge to a squeegee two thirds across. Services in pictures uses this image on phones and tablets and each service’s picture on wide screens.",
+			"description": "For the portrait, dial or car, choose a cut-out on a transparent background. Both window layouts work best with a wide picture and a clear area at the start for the words. Services in pictures uses this photo on small screens.",
 			"default": {
 				"assetId": null,
 				"alt": ""
@@ -131,20 +131,21 @@
 			"type": "list",
 			"label": "Services or details",
 			"itemLabel": "Service",
-			"description": "A short row under the opening: three or four services to choose from, or practical details such as hours and area. Give one a link and the whole of it leads there.",
-			"maxItems": 6,
+			"description": "Add services or details such as hours and area. A link makes the whole row clickable. Use up to six names on an illustrated sign. Longer lists run under the picture.",
 			"group": "Services",
 			"fields": {
 				"label": {
 					"type": "string",
 					"label": "Name",
 					"default": "Service",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "A short name that fits beside the picture. Use the detail for a second line."
 				},
 				"note": {
 					"type": "string",
 					"label": "Detail",
-					"default": ""
+					"default": "",
+					"description": "A short extra detail. Some illustrated layouts show just the name on small screens."
 				},
 				"link": {
 					"type": "link",
@@ -161,7 +162,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "Shown above the name; made for the Services in pictures layout."
+					"description": "A photo above the name. Use Services in pictures for a row of job photos."
 				}
 			},
 			"default": [
@@ -218,7 +219,8 @@
 					}
 				}
 			],
-			"sampleDefault": true
+			"sampleDefault": true,
+			"titleField": "label"
 		}
 	},
 	"copyFields": [
@@ -381,7 +383,21 @@
 					"min": 80,
 					"max": 115,
 					"step": 5,
-					"default": 100
+					"default": 100,
+					"presets": [
+						{
+							"label": "Small",
+							"value": 80
+						},
+						{
+							"label": "Full size",
+							"value": 100
+						},
+						{
+							"label": "Close up",
+							"value": 115
+						}
+					]
 				},
 				"strokeHeight": {
 					"css": "--hero-stroke",
@@ -391,7 +407,21 @@
 					"min": 46,
 					"max": 60,
 					"step": 1,
-					"default": 55
+					"default": 55,
+					"presets": [
+						{
+							"label": "Shallow",
+							"value": 46
+						},
+						{
+							"label": "Standard",
+							"value": 55
+						},
+						{
+							"label": "Tall",
+							"value": 60
+						}
+					]
 				},
 				"dialHeight": {
 					"css": "--hero-rise",
@@ -401,7 +431,21 @@
 					"min": 32,
 					"max": 50,
 					"step": 1,
-					"default": 41
+					"default": 41,
+					"presets": [
+						{
+							"label": "Low",
+							"value": 32
+						},
+						{
+							"label": "Standard",
+							"value": 41
+						},
+						{
+							"label": "High",
+							"value": 50
+						}
+					]
 				}
 			}
 		},
@@ -560,7 +604,21 @@
 					"min": 80,
 					"max": 260,
 					"step": 5,
-					"default": 100
+					"default": 100,
+					"presets": [
+						{
+							"label": "Fine",
+							"value": 80
+						},
+						{
+							"label": "Standard",
+							"value": 100
+						},
+						{
+							"label": "Heavy",
+							"value": 260
+						}
+					]
 				},
 				"headlineScale": {
 					"css": "--hero-headline",
@@ -570,7 +628,21 @@
 					"min": 60,
 					"max": 110,
 					"step": 2,
-					"default": 100
+					"default": 100,
+					"presets": [
+						{
+							"label": "Compact",
+							"value": 60
+						},
+						{
+							"label": "Standard",
+							"value": 100
+						},
+						{
+							"label": "Large",
+							"value": 110
+						}
+					]
 				}
 			}
 		},
