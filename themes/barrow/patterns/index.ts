@@ -14,6 +14,13 @@ export const BARROW_PATTERNS: Pattern[] = [
     b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', image: sampleImage('alder-hero') }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { media: { base: { objectPosition: '50% 11%' } } } }),
     b.place('shop.product-grid', { heading: '', lead: '', linkLabel: '', source: 'manual', pageSize: 6, showBadge: true }, { variant: { layout: 'shelf' } })
   ]),
+  pattern({ id: 'compare-grinds', name: 'Compare two grinds', description: 'A sliding comparison of two pictures at the same scale, with a name for each and a shared caption.', category: 'hero', tags: ['comparison', 'slider', 'grind', 'coffee', 'details'] }, (b) => [
+    b.place('hero.screenshot', {
+      eyebrow: 'Grind guide', heading: 'From coarse to fine', lead: 'The plunger takes the larger pieces. Use the finer grind for an espresso machine.',
+      image: sampleImage('ember-grind-coarse'), secondImage: sampleImage('ember-grind-fine'), firstLabel: 'Plunger', secondLabel: 'Espresso',
+      compareLabel: 'Compare coffee grinds', caption: 'The same coffee at two settings, shown at the same scale.'
+    }, { variant: { view: 'compare', layout: 'centered' } })
+  ]),
   pattern({ id: 'between-pictures', name: 'Collection between two pictures', description: 'Show two ways to wear one piece, with a heading between them and four products underneath.', category: 'hero', tags: ['hero', 'collection', 'shirts', 'pictures', 'shelf'] }, (b) => [
     b.place('hero.centered', {
       eyebrow: 'The field shirt', heading: 'Buttoned up or worn open', lead: '', first: sampleImage('alder-buttoned'), last: sampleImage('alder-open'),

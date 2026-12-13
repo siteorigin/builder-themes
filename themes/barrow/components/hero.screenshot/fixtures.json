@@ -1,41 +1,64 @@
 {
 	"long-copy": {
+		"variants": {
+			"tone": "inverse",
+			"view": "pair",
+			"frame": "window"
+		},
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"frameTitle": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"primaryLabel": "An action",
+			"image": {
+				"assetId": "@media:alder-buttoned",
+				"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+			},
+			"secondImage": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			},
+			"firstLabel": "With a fine knit and buttoned up to the top of the collar",
+			"secondLabel": "Over a crew neck with one hand in the pocket of the trousers",
+			"compareLabel": "Compare ways to wear the field overshirt",
+			"heading": "An overshirt to wear at the workbench, on the train and around the house",
+			"primaryLabel": "See the new arrivals for cooler days outdoors and evenings by the fire",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/primary"
+				"target": "https://example.com/collection"
 			},
-			"secondaryLabel": "A secondary action",
+			"secondaryLabel": "Ask the team for help choosing the right size and fit for a gift",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/secondary"
-			}
+				"target": "https://example.com/fit"
+			},
+			"frameTitle": "A closer look at two different ways to wear a cotton overshirt through autumn and into winter",
+			"lead": "The square cut leaves room for a warm layer. On cooler days, pull the shirt over a fine knit. Keep the hem loose and turn back the cuffs, or close the top button and add a scarf.",
+			"caption": "Both views show the same size. The front and back are cut to the same length so the shirt falls below the waistband either way."
 		}
 	},
 	"empty": {
 		"props": {
 			"eyebrow": "",
+			"heading": "",
 			"lead": "",
-			"caption": ""
+			"caption": "An orphan caption"
 		}
 	},
 	"sizes-and-spacing": {
 		"props": {
-			"primaryLabel": "An action",
+			"primaryLabel": "Shop the collection",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/primary"
+				"target": "https://example.com/shop"
 			},
-			"secondaryLabel": "A secondary action",
+			"secondaryLabel": "Fit and care",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/secondary"
-			}
+				"target": "https://example.com/fit"
+			},
+			"image": {
+				"assetId": "@media:alder-worn",
+				"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+			},
+			"frameTitle": "The field overshirt",
+			"caption": "Olive twill, cut from the same cloth as our field trousers."
 		},
 		"overrides": {
 			"root": {
@@ -131,128 +154,404 @@
 					"minHeight": "72px"
 				}
 			},
-			"media": {
+			"stage": {
+				"base": {
+					"aspectRatio": "21/9"
+				}
+			}
+		},
+		"variants": {
+			"frame": "window",
+			"tone": "muted"
+		}
+	},
+	"centered-sizes-and-spacing": {
+		"props": {
+			"primaryLabel": "Shop the collection",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"secondaryLabel": "Fit and care",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			},
+			"image": {
+				"assetId": "@media:alder-worn",
+				"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+			},
+			"frameTitle": "The field overshirt",
+			"caption": "Olive twill, cut from the same cloth as our field trousers."
+		},
+		"variants": {
+			"layout": "centered",
+			"frame": "window",
+			"tone": "muted"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.2xl"
+					},
+					"minHeight": "70rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px",
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"content": {
+				"base": {
+					"maxWidth": "900px",
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"title": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"copy": {
+				"base": {
+					"gap": {
+						"token": "space.xl"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "10em"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "20em"
+				}
+			},
+			"actions": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"action": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.2xl"
+					},
+					"minHeight": "64px"
+				}
+			},
+			"secondaryAction": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.2xl"
+					},
+					"minHeight": "64px"
+				}
+			},
+			"figure": {
+				"base": {
+					"maxWidth": "900px",
+					"rowGap": {
+						"token": "space.xl"
+					}
+				}
+			},
+			"chrome": {
+				"base": {
+					"paddingInline": {
+						"token": "space.2xl"
+					},
+					"minHeight": "72px"
+				}
+			},
+			"stage": {
 				"base": {
 					"aspectRatio": "21/9"
 				}
 			}
 		}
 	},
-	"centered-sizes-and-spacing": {
+	"lookbook": {
 		"props": {
-			"primaryLabel": "An action",
+			"image": {
+				"assetId": "@media:alder-worn",
+				"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+			},
+			"primaryLabel": "Shop the collection",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/primary"
+				"target": "https://example.com/shop"
 			},
-			"secondaryLabel": "A secondary action",
+			"secondaryLabel": "Fit and care",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/secondary"
+				"target": "https://example.com/fit"
 			}
 		},
 		"variants": {
-			"layout": "centered"
+			"view": "single",
+			"frame": "plain",
+			"layout": "default",
+			"tone": "default"
 		},
 		"overrides": {
-			"root": {
-				"base": {
-					"paddingBlock": {
-						"token": "space.2xl"
-					},
-					"minHeight": "70rem"
-				}
-			},
-			"container": {
-				"base": {
-					"maxWidth": "1000px",
-					"rowGap": {
-						"token": "space.2xl"
-					}
-				}
-			},
 			"content": {
 				"base": {
-					"maxWidth": "900px",
-					"rowGap": {
-						"token": "space.2xl"
-					}
-				}
-			},
-			"title": {
-				"base": {
-					"gap": {
-						"token": "space.lg"
-					}
-				}
-			},
-			"copy": {
-				"base": {
-					"gap": {
-						"token": "space.xl"
-					}
-				}
-			},
-			"heading": {
-				"base": {
-					"maxWidth": "10em"
-				}
-			},
-			"lead": {
-				"base": {
-					"maxWidth": "20em"
-				}
-			},
-			"actions": {
-				"base": {
-					"gap": {
-						"token": "space.lg"
-					}
-				}
-			},
-			"action": {
-				"base": {
-					"paddingBlock": {
-						"token": "space.md"
-					},
-					"paddingInline": {
-						"token": "space.2xl"
-					},
-					"minHeight": "64px"
-				}
-			},
-			"secondaryAction": {
-				"base": {
-					"paddingBlock": {
-						"token": "space.md"
-					},
-					"paddingInline": {
-						"token": "space.2xl"
-					},
-					"minHeight": "64px"
-				}
-			},
-			"figure": {
-				"base": {
-					"maxWidth": "900px",
-					"rowGap": {
-						"token": "space.xl"
-					}
-				}
-			},
-			"chrome": {
-				"base": {
-					"paddingInline": {
-						"token": "space.2xl"
-					},
-					"minHeight": "72px"
-				}
-			},
-			"media": {
-				"base": {
-					"aspectRatio": "21/9"
+					"var:headingShare": 4
 				}
 			}
+		}
+	},
+	"coffee": {
+		"props": {
+			"image": {
+				"assetId": "@media:ember-grind-coarse",
+				"alt": "A heap of coarsely ground coffee on orange paper, seen from above"
+			},
+			"secondImage": {
+				"assetId": "@media:ember-grind-fine",
+				"alt": "A heap of finely ground coffee on orange paper, seen from above"
+			},
+			"eyebrow": "Grind guide",
+			"heading": "From coarse to fine",
+			"lead": "The plunger takes the larger pieces. Use the finer grind for an espresso machine.",
+			"firstLabel": "Plunger",
+			"secondLabel": "Espresso",
+			"compareLabel": "Compare coffee grinds",
+			"caption": "The same coffee at two settings, shown at the same scale."
+		},
+		"variants": {
+			"view": "compare",
+			"layout": "centered",
+			"tone": "default",
+			"frame": "plain"
+		}
+	},
+	"shirts": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-buttoned",
+				"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+			},
+			"secondImage": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			},
+			"firstLabel": "Buttoned up",
+			"secondLabel": "Worn open",
+			"compareLabel": "Compare ways to wear the field overshirt",
+			"primaryLabel": "Shop the collection",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"secondaryLabel": "Fit and care",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			},
+			"shape": "tall"
+		},
+		"variants": {
+			"view": "pair",
+			"tone": "muted"
+		}
+	},
+	"change": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-buttoned",
+				"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+			},
+			"secondImage": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			},
+			"firstLabel": "Buttoned up",
+			"secondLabel": "Worn open",
+			"compareLabel": "Compare ways to wear the field overshirt",
+			"shape": "tall",
+			"headingLevel": "h2",
+			"headingEntrance": "words"
+		},
+		"variants": {
+			"view": "compare",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"materials": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-material",
+				"alt": "Oak grain, a speckled stoneware tile and a linen weave swatch arranged together on a pale surface"
+			},
+			"secondImage": {
+				"assetId": "@media:form-grain",
+				"alt": "Bare oak seen close, half of it darkened by fresh oil, with a small pool of oil on the dry side"
+			},
+			"shape": "wide",
+			"eyebrow": "Materials",
+			"heading": "Oiled oak",
+			"lead": "",
+			"firstLabel": "",
+			"secondLabel": "Oak grain",
+			"compareLabel": "Compare wood samples"
+		},
+		"variants": {
+			"view": "compare"
+		}
+	},
+	"whole": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-buttoned",
+				"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+			},
+			"secondImage": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			},
+			"firstLabel": "Buttoned up",
+			"secondLabel": "Worn open",
+			"compareLabel": "Compare ways to wear the field overshirt",
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"shape": "square",
+			"wholePicture": true,
+			"mat": {
+				"token": "color.surface-alt"
+			}
+		},
+		"variants": {
+			"view": "pair"
+		}
+	},
+	"second-only": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"secondImage": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			},
+			"firstLabel": "Buttoned up",
+			"secondLabel": "Worn open",
+			"compareLabel": "Compare ways to wear the field overshirt",
+			"caption": "Over a jumper, worn open."
+		},
+		"variants": {
+			"view": "compare"
+		}
+	},
+	"first-only": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			},
+			"shape": "tall",
+			"primaryLabel": "Unlinked",
+			"caption": "Worn open, size M."
+		},
+		"variants": {
+			"view": "pair"
+		}
+	},
+	"title-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"heading": "The autumn edit",
+			"secondaryLabel": "Without a link"
+		}
+	},
+	"no-labels": {
+		"props": {
+			"image": {
+				"assetId": "@media:ember-grind-coarse",
+				"alt": "A heap of coarsely ground coffee on orange paper, seen from above"
+			},
+			"secondImage": {
+				"assetId": "@media:ember-grind-fine",
+				"alt": "A heap of finely ground coffee on orange paper, seen from above"
+			},
+			"eyebrow": "Grind guide",
+			"heading": "From coarse to fine",
+			"lead": "Look at the grains. The plunger takes the larger pieces on the left. Use the finer grind for an espresso machine.",
+			"firstLabel": "",
+			"secondLabel": "",
+			"compareLabel": "",
+			"caption": "The same coffee at two settings, shown at the same scale.",
+			"wholePicture": true
+		},
+		"variants": {
+			"view": "compare"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"image": {
+				"assetId": "@media:alder-buttoned",
+				"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+			},
+			"secondImage": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			},
+			"firstLabel": "مغلق",
+			"secondLabel": "مفتوح",
+			"compareLabel": "قارن بين طريقتين لارتداء القميص",
+			"eyebrow": "من المتجر",
+			"heading": "طبقات للمساء",
+			"lead": "قميص من القطن يناسب الأيام الباردة والليالي الطويلة.",
+			"primaryLabel": "تسوّق المجموعة",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"secondaryLabel": "دليل المقاسات",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			},
+			"caption": "القميص نفسه بطريقتين مختلفتين.",
+			"frameTitle": "قميص الخريف"
+		},
+		"variants": {
+			"view": "compare",
+			"tone": "inverse",
+			"layout": "centered",
+			"frame": "window"
 		}
 	}
 }
