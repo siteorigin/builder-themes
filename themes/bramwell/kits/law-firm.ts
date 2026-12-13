@@ -52,9 +52,14 @@ const CONTACT = [
 /** The first message as the firm hopes to get it: what happened and by when, with the names left out. */
 function namesLeftOut(b: ContentBuilder): string[] {
   const words = (id: string, text: string) => b.text(id, 'span', text, { name: 'Words' });
-  /** A solid bar the height of the type. Its words are there to be heard, and are the colour of the bar. */
+  /** The label sets the width of each bar and is read aloud in its place, even after a colour change. */
   const bar = (id: string, text: string) =>
-    b.text(id, 'span', text, { name: 'Left out', styles: { background: tok('color.inverse'), color: tok('color.inverse'), customCss: 'display: inline-block; max-width: 100%; overflow: hidden; vertical-align: -0.12em; height: 0.92em; white-space: nowrap; line-height: 1' } });
+    b.el(id, 'span', {
+      name: 'Left out',
+      styles: { background: tok('color.inverse'), color: tok('color.on-inverse'), customCss: 'display: inline-block; max-width: 100%; overflow: hidden; vertical-align: -0.12em; height: 0.92em; white-space: nowrap; line-height: 1' }
+    }, [
+      b.text(id + '-label', 'span', text, { name: 'Spoken label', styles: { customCss: 'display: inline-block; clip-path: inset(50%)' } })
+    ]);
   return [
     b.el('message', 'section', { name: 'A first message', styles: { base: { background: tok('color.surface'), color: tok('color.text'), paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.xl') } } }, [
       b.el('message-column', 'div', { name: 'A first message', styles: { base: { layout: 'stack', gap: tok('space.sm'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
