@@ -1,0 +1,45 @@
+{
+	"print-room": {
+		"props": {
+			"heading": "Search the print room",
+			"label": "Search by print or artist",
+			"placeholder": "Try “monotype”",
+			"pageSize": 48,
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add this print"
+		},
+		"variants": { "layout": "results", "tone": "default" }
+	},
+	"suggestions": {
+		"props": {
+			"heading": "",
+			"label": "Find a book or edition",
+			"placeholder": "Search by artist, year or title",
+			"emptyMessage": "No matching editions. Try a shorter title."
+		},
+		"variants": { "layout": "suggestions", "tone": "muted" }
+	},
+	"one-result": {
+		"props": {
+			"heading": "Find a single edition",
+			"lead": "Type two or more letters of the print title. The closest match will appear below.",
+			"showBadge": false,
+			"pageSize": 1
+		},
+		"variants": { "layout": "results", "tone": "inverse" }
+	},
+	"long-title": {
+		"props": {
+			"heading": "Which edition would you like to hang in the front window?",
+			"placeholder": "Enter an artist’s full name or the title of a series to begin",
+			"label": "Which print are you looking for?"
+		}
+	},
+	"empty-labels": { "props": { "heading": "", "label": " ", "placeholder": "", "emptyMessage": "", "errorMessage": "", "retryLabel": "" } },
+	"arabic-index": {
+		"lang": "ar",
+		"props": { "heading": "البحث في المتجر", "placeholder": "أدخل عنوان الكتاب للبحث", "label": "ابحث عن كتاب" },
+		"variants": { "tone": "inverse", "layout": "suggestions" }
+	}
+}

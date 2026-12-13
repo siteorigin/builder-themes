@@ -1,0 +1,71 @@
+{
+	"print-room": {
+		"props": { "heading": "Editions by series", "lead": "Letterpress, lithography and type specimens, grouped by the year they came off the press." },
+		"variants": { "tone": "default", "layout": "default" }
+	},
+	"by-number": { "props": { "heading": "Collections", "count": 48 }, "variants": { "tone": "muted", "layout": "index" } },
+	"wide-pairs": { "props": { "heading": "", "lead": "", "stepped": false }, "variants": { "tone": "inverse", "layout": "two-columns" } },
+	"single-collection": { "props": { "count": 1, "collections": [ { "id": "pick1", "collection": null } ], "heading": "The first edition" } },
+	"unassigned": {
+		"props": {
+			"heading": "From the print archive",
+			"collections": [
+				{ "id": "pick1", "collection": null },
+				{ "id": "pick2", "collection": null },
+				{ "id": "pick3", "collection": null },
+				{ "id": "pick4", "collection": null },
+				{ "id": "pick5", "collection": null },
+				{ "id": "pick6", "collection": null },
+				{ "id": "pick7", "collection": null },
+				{ "id": "pick8", "collection": null },
+				{ "id": "pick9", "collection": null },
+				{ "id": "pick10", "collection": null },
+				{ "id": "pick11", "collection": null },
+				{ "id": "pick12", "collection": null },
+				{ "id": "pick13", "collection": null },
+				{ "id": "pick14", "collection": null },
+				{ "id": "pick15", "collection": null },
+				{ "id": "pick16", "collection": null },
+				{ "id": "pick17", "collection": null },
+				{ "id": "pick18", "collection": null },
+				{ "id": "pick19", "collection": null },
+				{ "id": "pick20", "collection": null },
+				{ "id": "pick21", "collection": null },
+				{ "id": "pick22", "collection": null },
+				{ "id": "pick23", "collection": null },
+				{ "id": "pick24", "collection": null },
+				{ "id": "pick25", "collection": null },
+				{ "id": "pick26", "collection": null },
+				{ "id": "pick27", "collection": null },
+				{ "id": "pick28", "collection": null },
+				{ "id": "pick29", "collection": null },
+				{ "id": "pick30", "collection": null },
+				{ "id": "pick31", "collection": null },
+				{ "id": "pick32", "collection": null },
+				{ "id": "pick33", "collection": null },
+				{ "id": "pick34", "collection": null },
+				{ "id": "pick35", "collection": null },
+				{ "id": "pick36", "collection": null },
+				{ "id": "pick37", "collection": null },
+				{ "id": "pick38", "collection": null },
+				{ "id": "pick39", "collection": null },
+				{ "id": "pick40", "collection": null },
+				{ "id": "pick41", "collection": null },
+				{ "id": "pick42", "collection": null },
+				{ "id": "pick43", "collection": null },
+				{ "id": "pick44", "collection": null },
+				{ "id": "pick45", "collection": null },
+				{ "id": "pick46", "collection": null },
+				{ "id": "pick47", "collection": null },
+				{ "id": "pick48", "collection": null }
+			],
+			"emptyMessage": "The next collection goes up in autumn."
+		},
+		"variants": { "layout": "four-columns" }
+	},
+	"in-arabic": {
+		"lang": "ar",
+		"props": { "heading": "مجموعاتنا المطبوعة", "lead": "اختر من مجموعات الكتب والملصقات." },
+		"variants": { "layout": "index", "tone": "inverse" }
+	}
+}
