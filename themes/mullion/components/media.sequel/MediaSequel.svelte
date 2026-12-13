@@ -70,7 +70,7 @@
 
 <style>
 	.sequel {
-		--sequel-muted: color-mix(in srgb, currentColor 76%, transparent);
+		--sequel-muted: color-mix(in srgb, currentColor 78%, transparent);
 		container: sequel / inline-size;
 		position: relative;
 		display: flex;

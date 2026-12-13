@@ -64,7 +64,7 @@
 
 <style>
 	.work {
-		--work-muted: color-mix(in srgb, currentColor 76%, transparent);
+		--work-muted: color-mix(in srgb, currentColor 78%, transparent);
 		--work-wall: 90;
 		--work-wall-wide: 200;
 		position: relative;

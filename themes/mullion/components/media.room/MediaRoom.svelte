@@ -69,7 +69,7 @@
 
 <style>
 	.room {
-		--room-muted: color-mix(in srgb, currentColor 76%, transparent);
+		--room-muted: color-mix(in srgb, currentColor 78%, transparent);
 		container: room / inline-size;
 		position: relative;
 		min-width: 0;
