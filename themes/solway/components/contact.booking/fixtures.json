@@ -1,0 +1,972 @@
+{
+	"choices": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "I’m coming for the first time",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Request a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				},
+				{
+					"id": "return",
+					"title": "I’ve been here before",
+					"heading": "A follow-up",
+					"text": "Tell us who you saw last time and whether you’d like to see the same person again.",
+					"note": "",
+					"icon": "users",
+					"actionLabel": "Ask about a follow-up",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/follow-up"
+					}
+				},
+				{
+					"id": "change",
+					"title": "I need to change a time",
+					"heading": "Moving an appointment",
+					"text": "Call reception with the date and time you’d like to change.",
+					"note": "Have your confirmation to hand if you can.",
+					"icon": "phone",
+					"actionLabel": "Call reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		}
+	},
+	"list": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "I’m coming for the first time",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Request a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				},
+				{
+					"id": "return",
+					"title": "I’ve been here before",
+					"heading": "A follow-up",
+					"text": "Tell us who you saw last time and whether you’d like to see the same person again.",
+					"note": "",
+					"icon": "users",
+					"actionLabel": "Ask about a follow-up",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/follow-up"
+					}
+				},
+				{
+					"id": "change",
+					"title": "I need to change a time",
+					"heading": "Moving an appointment",
+					"text": "Call reception with the date and time you’d like to change.",
+					"note": "Have your confirmation to hand if you can.",
+					"icon": "phone",
+					"actionLabel": "Call reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "list"
+		}
+	},
+	"dark": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "I’m coming for the first time",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Request a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				},
+				{
+					"id": "return",
+					"title": "I’ve been here before",
+					"heading": "A follow-up",
+					"text": "Tell us who you saw last time and whether you’d like to see the same person again.",
+					"note": "",
+					"icon": "users",
+					"actionLabel": "Ask about a follow-up",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/follow-up"
+					}
+				},
+				{
+					"id": "change",
+					"title": "I need to change a time",
+					"heading": "Moving an appointment",
+					"text": "Call reception with the date and time you’d like to change.",
+					"note": "Have your confirmation to hand if you can.",
+					"icon": "phone",
+					"actionLabel": "Call reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"opening": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "I’m coming for the first time",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Request a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				},
+				{
+					"id": "return",
+					"title": "I’ve been here before",
+					"heading": "A follow-up",
+					"text": "Tell us who you saw last time and whether you’d like to see the same person again.",
+					"note": "",
+					"icon": "users",
+					"actionLabel": "Ask about a follow-up",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/follow-up"
+					}
+				},
+				{
+					"id": "change",
+					"title": "I need to change a time",
+					"heading": "Moving an appointment",
+					"text": "Call reception with the date and time you’d like to change.",
+					"note": "Have your confirmation to hand if you can.",
+					"icon": "phone",
+					"actionLabel": "Call reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			],
+			"eyebrow": "Appointments",
+			"lead": "Choose the reason for your call."
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"soft": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "I’m coming for the first time",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Request a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				},
+				{
+					"id": "return",
+					"title": "I’ve been here before",
+					"heading": "A follow-up",
+					"text": "Tell us who you saw last time and whether you’d like to see the same person again.",
+					"note": "",
+					"icon": "users",
+					"actionLabel": "Ask about a follow-up",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/follow-up"
+					}
+				},
+				{
+					"id": "change",
+					"title": "I need to change a time",
+					"heading": "Moving an appointment",
+					"text": "Call reception with the date and time you’d like to change.",
+					"note": "Have your confirmation to hand if you can.",
+					"icon": "phone",
+					"actionLabel": "Call reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			],
+			"actionStyle": "secondary"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"open-dark": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "I’m coming for the first time",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Request a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				},
+				{
+					"id": "return",
+					"title": "I’ve been here before",
+					"heading": "A follow-up",
+					"text": "Tell us who you saw last time and whether you’d like to see the same person again.",
+					"note": "",
+					"icon": "users",
+					"actionLabel": "Ask about a follow-up",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/follow-up"
+					}
+				},
+				{
+					"id": "change",
+					"title": "I need to change a time",
+					"heading": "Moving an appointment",
+					"text": "Call reception with the date and time you’d like to change.",
+					"note": "Have your confirmation to hand if you can.",
+					"icon": "phone",
+					"actionLabel": "Call reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			],
+			"actionStyle": "text"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "list"
+		}
+	},
+	"open-colour": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "I’m coming for the first time",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Request a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				},
+				{
+					"id": "return",
+					"title": "I’ve been here before",
+					"heading": "A follow-up",
+					"text": "Tell us who you saw last time and whether you’d like to see the same person again.",
+					"note": "",
+					"icon": "users",
+					"actionLabel": "Ask about a follow-up",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/follow-up"
+					}
+				},
+				{
+					"id": "change",
+					"title": "I need to change a time",
+					"heading": "Moving an appointment",
+					"text": "Call reception with the date and time you’d like to change.",
+					"note": "Have your confirmation to hand if you can.",
+					"icon": "phone",
+					"actionLabel": "Call reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "list"
+		}
+	},
+	"no-icons": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "I’m coming for the first time",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Request a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				},
+				{
+					"id": "return",
+					"title": "I’ve been here before",
+					"heading": "A follow-up",
+					"text": "Tell us who you saw last time and whether you’d like to see the same person again.",
+					"note": "",
+					"icon": "users",
+					"actionLabel": "Ask about a follow-up",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/follow-up"
+					}
+				},
+				{
+					"id": "change",
+					"title": "I need to change a time",
+					"heading": "Moving an appointment",
+					"text": "Call reception with the date and time you’d like to change.",
+					"note": "Have your confirmation to hand if you can.",
+					"icon": "phone",
+					"actionLabel": "Call reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			],
+			"showIcons": false
+		}
+	},
+	"one": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "I’m coming for the first time",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Request a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"empty": {
+		"props": {
+			"items": []
+		}
+	},
+	"missing": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Request a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				},
+				{
+					"id": "blank",
+					"title": "Missing instructions",
+					"heading": "",
+					"text": "",
+					"note": "",
+					"icon": "calendar",
+					"actionLabel": "Read more",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "change",
+					"title": "I need to change a time",
+					"heading": "Moving an appointment",
+					"text": "Call reception with the date and time you’d like to change.",
+					"note": "Have your confirmation to hand if you can.",
+					"icon": "phone",
+					"actionLabel": "Call reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		}
+	},
+	"bare": {
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "first",
+					"title": "I’m coming for the first time",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Request a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				},
+				{
+					"id": "return",
+					"title": "I’ve been here before",
+					"heading": "A follow-up",
+					"text": "Tell us who you saw last time and whether you’d like to see the same person again.",
+					"note": "",
+					"icon": "users",
+					"actionLabel": "Ask about a follow-up",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/follow-up"
+					}
+				}
+			],
+			"actionStyle": "text"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "I’m coming for the first time",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Request a first visit",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "return",
+					"title": "I’ve been here before",
+					"heading": "A follow-up",
+					"text": "Tell us who you saw last time and whether you’d like to see the same person again.",
+					"note": "",
+					"icon": "users",
+					"actionLabel": "Ask about a follow-up",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "change",
+					"title": "I need to change a time",
+					"heading": "Moving an appointment",
+					"text": "Call reception with the date and time you’d like to change.",
+					"note": "Have your confirmation to hand if you can.",
+					"icon": "phone",
+					"actionLabel": "Call reception",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"action-only": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "I’m coming for the first time",
+					"heading": "",
+					"text": "",
+					"note": "",
+					"icon": "",
+					"actionLabel": "Request a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				},
+				{
+					"id": "return",
+					"title": "I’ve been here before",
+					"heading": "",
+					"text": "",
+					"note": "",
+					"icon": "",
+					"actionLabel": "Ask about a follow-up",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/follow-up"
+					}
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "I’m coming for the first time",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Request a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				},
+				{
+					"id": "return",
+					"title": "I’ve been here before",
+					"heading": "A follow-up",
+					"text": "Tell us who you saw last time and whether you’d like to see the same person again.",
+					"note": "",
+					"icon": "users",
+					"actionLabel": "Ask about a follow-up",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/follow-up"
+					}
+				},
+				{
+					"id": "change",
+					"title": "I need to change a time",
+					"heading": "Moving an appointment",
+					"text": "Call reception with the date and time you’d like to change.",
+					"note": "Have your confirmation to hand if you can.",
+					"icon": "phone",
+					"actionLabel": "Call reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "reason0",
+					"title": "I’d like a video call",
+					"heading": "Joining online",
+					"text": "We’ll check which appointments are available online.",
+					"note": "",
+					"icon": "video",
+					"actionLabel": "Ask reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "reason1",
+					"title": "I have a question about a fee",
+					"heading": "What’s included",
+					"text": "Tell us which appointment you’re considering.",
+					"note": "",
+					"icon": "file-text",
+					"actionLabel": "Ask reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "reason2",
+					"title": "I need step-free access",
+					"heading": "Planning your visit",
+					"text": "We can talk you through the route from the station.",
+					"note": "",
+					"icon": "accessibility",
+					"actionLabel": "Ask reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "reason3",
+					"title": "I’d like to bring someone",
+					"heading": "Coming together",
+					"text": "Tell us how many seats you need.",
+					"note": "",
+					"icon": "users",
+					"actionLabel": "Ask reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "reason4",
+					"title": "I’m not sure where to start",
+					"heading": "Speak to reception",
+					"text": "We can talk through the options before you decide.",
+					"note": "",
+					"icon": "phone",
+					"actionLabel": "Ask reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "I’d like someone to explain how a first appointment works before I decide whether to come",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Get in touch with reception about arranging a first appointment",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				},
+				{
+					"id": "return",
+					"title": "I’ve been here before",
+					"heading": "A follow-up",
+					"text": "Please let us know the name of the person you saw last time. If they’re away from the practice, we’ll give you a choice of a later appointment or another person in the team.",
+					"note": "You can read about the team and when they work on the people page.",
+					"icon": "users",
+					"actionLabel": "Ask about a follow-up",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/follow-up"
+					}
+				},
+				{
+					"id": "change",
+					"title": "I need to change a time",
+					"heading": "Moving an appointment",
+					"text": "Call reception with the date and time you’d like to change.",
+					"note": "Have your confirmation to hand if you can.",
+					"icon": "phone",
+					"actionLabel": "Call reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"narrow": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "I’d like someone to explain how a first appointment works before I decide whether to come",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Get in touch with reception about arranging a first appointment",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				},
+				{
+					"id": "return",
+					"title": "I’ve been here before",
+					"heading": "A follow-up",
+					"text": "Please let us know the name of the person you saw last time. If they’re away from the practice, we’ll give you a choice of a later appointment or another person in the team.",
+					"note": "You can read about the team and when they work on the people page.",
+					"icon": "users",
+					"actionLabel": "Ask about a follow-up",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/follow-up"
+					}
+				},
+				{
+					"id": "change",
+					"title": "I need to change a time",
+					"heading": "Moving an appointment",
+					"text": "Call reception with the date and time you’d like to change.",
+					"note": "Have your confirmation to hand if you can.",
+					"icon": "phone",
+					"actionLabel": "Call reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "المواعيد",
+			"heading": "كيف يمكننا مساعدتك؟",
+			"lead": "اختر ما تحتاج إليه.",
+			"items": [
+				{
+					"id": "first",
+					"title": "هذه زيارتي الأولى",
+					"heading": "قبل الزيارة",
+					"text": "أخبرنا بالأيام التي تناسبك.",
+					"note": "لسنا بحاجة إلى تفاصيل شخصية.",
+					"icon": "calendar",
+					"actionLabel": "اطلب موعداً",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "return",
+					"title": "أود تغيير الموعد",
+					"heading": "تغيير الموعد",
+					"text": "اتصل بنا وأخبرنا بتاريخ الموعد الحالي.",
+					"note": "",
+					"icon": "phone",
+					"actionLabel": "اتصل بنا",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening"
+		},
+		"lang": "ar"
+	},
+	"rtl-list": {
+		"props": {
+			"eyebrow": "المواعيد",
+			"heading": "كيف يمكننا مساعدتك؟",
+			"lead": "اختر ما تحتاج إليه.",
+			"items": [
+				{
+					"id": "first",
+					"title": "هذه زيارتي الأولى",
+					"heading": "قبل الزيارة",
+					"text": "أخبرنا بالأيام التي تناسبك.",
+					"note": "لسنا بحاجة إلى تفاصيل شخصية.",
+					"icon": "calendar",
+					"actionLabel": "اطلب موعداً",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "return",
+					"title": "أود تغيير الموعد",
+					"heading": "تغيير الموعد",
+					"text": "اتصل بنا وأخبرنا بتاريخ الموعد الحالي.",
+					"note": "",
+					"icon": "phone",
+					"actionLabel": "اتصل بنا",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "list"
+		},
+		"lang": "ar"
+	},
+	"wide-choices": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "I’m coming for the first time",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Request a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				},
+				{
+					"id": "return",
+					"title": "I’ve been here before",
+					"heading": "A follow-up",
+					"text": "Tell us who you saw last time and whether you’d like to see the same person again.",
+					"note": "",
+					"icon": "users",
+					"actionLabel": "Ask about a follow-up",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/follow-up"
+					}
+				},
+				{
+					"id": "change",
+					"title": "I need to change a time",
+					"heading": "Moving an appointment",
+					"text": "Call reception with the date and time you’d like to change.",
+					"note": "Have your confirmation to hand if you can.",
+					"icon": "phone",
+					"actionLabel": "Call reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"routes": {
+				"base": {
+					"var:choiceWidth": 7
+				}
+			}
+		}
+	},
+	"wide-panel": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"title": "I’m coming for the first time",
+					"heading": "A first appointment",
+					"text": "Tell reception what days work for you. We’ll talk you through the first visit and agree a time together.",
+					"note": "You don’t need to send a personal history.",
+					"icon": "calendar",
+					"actionLabel": "Request a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquiry"
+					}
+				},
+				{
+					"id": "return",
+					"title": "I’ve been here before",
+					"heading": "A follow-up",
+					"text": "Tell us who you saw last time and whether you’d like to see the same person again.",
+					"note": "",
+					"icon": "users",
+					"actionLabel": "Ask about a follow-up",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/follow-up"
+					}
+				},
+				{
+					"id": "change",
+					"title": "I need to change a time",
+					"heading": "Moving an appointment",
+					"text": "Call reception with the date and time you’d like to change.",
+					"note": "Have your confirmation to hand if you can.",
+					"icon": "phone",
+					"actionLabel": "Call reception",
+					"actionLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening"
+		},
+		"overrides": {
+			"routes": {
+				"base": {
+					"var:choiceWidth": 4
+				}
+			}
+		}
+	}
+}
