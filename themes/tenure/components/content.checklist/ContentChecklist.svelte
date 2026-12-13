@@ -19,6 +19,7 @@
 		resetLabel = 'Clear ticks',
 		printLabel = 'Print this page',
 		printListsOnly = false,
+		printLines = 'none',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_editing,
@@ -33,6 +34,7 @@
 
 	const uid = $props.id();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const lines = $derived(printLines === 'five' ? 5 : printLines === 'three' ? 3 : printLines === 'one' ? 1 : 0);
 	const entry = (item) => has(item.title) || has(item.description);
 	const entries = $derived((items ?? []).filter(entry));
 	const empty = $derived(!entries.length && !so_editing);
@@ -96,6 +98,11 @@
 									<span id={`${uid}-${more ? 'detail' : 'name'}-${item.id}`} data-so-text={so_text?.('items.description', item.id)} class={['checklist__text', so_o?.itemText, so_oi?.[item.id]?.itemText]}>{item.description}</span>
 								{/if}
 							</label>
+							{#if lines}
+								<span class="checklist__writing" aria-hidden="true">
+									{#each Array(lines) as _, i (i)}<span class="checklist__rule"></span>{/each}
+								</span>
+							{/if}
 						</li>
 					{/if}
 				{/each}
@@ -497,7 +504,20 @@
 			border-color: CanvasText;
 		}
 	}
+	.checklist__writing {
+		display: none;
+	}
 	@media print {
+		.checklist__writing {
+			display: block;
+			margin-inline-start: calc(var(--box-size) + var(--so-space-md));
+			padding-block-end: var(--so-space-md);
+		}
+		.checklist__rule {
+			display: block;
+			height: 1.875rem;
+			border-block-end: 1px solid color-mix(in srgb, CanvasText 38%, transparent);
+		}
 		/* A printout is a fresh checklist. Clearing the ink here leaves the on-screen ticks intact. */
 		.checklist {
 			padding-block: var(--so-space-xs);

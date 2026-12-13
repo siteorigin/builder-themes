@@ -558,5 +558,80 @@
 			"tone": "inverse",
 			"layout": "default"
 		}
+	},
+	"take-notes": {
+		"props": {
+			"eyebrow": "Your first meeting",
+			"heading": "Two questions to take away",
+			"lead": "Leave a space for the answers.",
+			"progressLabel": "Asked",
+			"printLabel": "Print the questions",
+			"printListsOnly": true,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Who will write the plan?"
+				},
+				{
+					"id": "item-2",
+					"title": "When can I expect it?"
+				}
+			],
+			"printLines": "three"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "compact"
+		}
+	},
+	"ruled-sheet": {
+		"props": {
+			"eyebrow": "Your first meeting",
+			"heading": "Two questions to take away",
+			"lead": "Leave a space for the answers.",
+			"progressLabel": "Asked",
+			"printLabel": "Print the questions",
+			"printListsOnly": true,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Who will write the plan?"
+				},
+				{
+					"id": "item-2",
+					"title": "When can I expect it?"
+				}
+			],
+			"printLines": "five"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "sheet"
+		}
+	},
+	"one-line": {
+		"props": {
+			"eyebrow": "Your first meeting",
+			"heading": "Two questions to take away",
+			"lead": "Leave a space for the answers.",
+			"progressLabel": "Asked",
+			"printLabel": "Print the questions",
+			"printListsOnly": true,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Who will write the plan?"
+				},
+				{
+					"id": "item-2",
+					"title": "When can I expect it?"
+				}
+			],
+			"printLines": "one"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
 	}
 }

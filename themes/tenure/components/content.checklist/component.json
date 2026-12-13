@@ -2,7 +2,7 @@
 	"componentId": "content.checklist",
 	"contractVersion": 1,
 	"name": "Checklist",
-	"description": "A list to tick on screen or print with blank boxes. Give each item room for an explanation, or file the list under a tab. Progress stays on this page until the visitor leaves or starts again.",
+	"description": "A list to tick on screen or print with blank boxes and space for handwritten notes. File it under a tab or keep a compact register. Progress stays on this page.",
 	"category": "content",
 	"tags": [
 		"checklist",
@@ -173,6 +173,31 @@
 			"type": "boolean",
 			"default": false,
 			"description": "On a Tenure page, this button prints all of its checklists together. The browser’s own Print command still prints the full page."
+		},
+		"printLines": {
+			"label": "Writing space per item",
+			"group": "Print",
+			"type": "enum",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "Boxes only"
+				},
+				{
+					"value": "one",
+					"label": "One line"
+				},
+				{
+					"value": "three",
+					"label": "Three lines"
+				},
+				{
+					"value": "five",
+					"label": "Five lines"
+				}
+			],
+			"description": "Leave ruled space for handwritten notes or answers. Appears on paper and in print preview only."
 		}
 	},
 	"parts": {

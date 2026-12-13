@@ -5,6 +5,7 @@
  * Route plan
  *   /                          Home                         static page (key `home`): plaque, figures, why
  *                                                           independent, the people, services, the cycle, insights
+ *   /first-meeting/            Your first meeting           static page: the invitation and a printable list of questions
  *   /approach/                 How we work                  static page: the first meetings, the cycle, questions
  *   /services/                 Services index               collection `services` (structured), archive layout
  *   /services/<slug>/          Service (3 entries)          collection `services`, entry layout
@@ -73,7 +74,7 @@ const closing = { variant: { tone: 'inverse' } };
 const WORK: Record<string, [string, LinkValue]> = {
   'eleanor-harrow': ['How retirement savings are invested', pageLink('investments')],
   'samuel-lane': ['How a plan is made', pageLink('approach')],
-  'mira-desai': ['What the first meeting covers', pageLink('approach')],
+  'mira-desai': ['What the first meeting covers', pageLink('first-meeting')],
   'owen-price': ['How we work', pageLink('approach')],
   'grace-adeyemi': ['What each stage costs', pageLink('fees')],
   'tomasz-nowak': ['How we prepare your plan', pageLink('approach')],
@@ -122,7 +123,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
     id: 'planner',
     name: 'Financial planner',
     description:
-      'For an independent financial planner or adviser. Opens on “Where do you want to get to?” over four pairs of shoes on a path, each a way in, then the planners by name. With how the work runs, portfolios by level of risk, fees with a worked bill, adviser profiles, articles and an enquiry form.',
+      'For an independent financial planner or adviser. Opens on “Where do you want to get to?” over four pairs of shoes on a path, each a way in, then the planners by name. Includes a first meeting with a printable list of questions, portfolios by level of risk, fees with a worked bill, adviser profiles, articles and an enquiry form.',
     siteTypes: ['business'],
     variation: 'claret',
     tags: ['financial planner', 'financial adviser', 'financial advisor', 'retirement planning', 'pensions', 'investments', 'independent advice', 'fee schedule', 'adviser profiles', 'blog'],
@@ -196,15 +197,15 @@ export const PLANNER_KIT: SiteKit = siteKit(
           SERVICE_FIELDS,
           'asc'
         );
-        // The second deep moment of the page: what the first meeting is, as particulars, with the one action beside them.
+        // The second deep moment of the page: what the first meeting is, as particulars, with routes to prepare and book.
         const firstHour = b.place('cta.banner', {
           eyebrow: 'The first conversation',
           heading: 'What happens in the first hour',
           lead: 'We ask what matters to you, explain how we work and how we are paid, and say whether we can help. Nothing is decided in it.',
           primaryLabel: 'Arrange a first conversation',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'How we work',
-          secondaryLink: pageLink('approach'),
+          secondaryLabel: 'Prepare for a meeting',
+          secondaryLink: pageLink('first-meeting'),
           contacts: [
             { label: 'Your time', value: 'One hour', link: NO_LINK },
             { label: 'Where we meet', value: 'At our office, or by video', link: NO_LINK },
@@ -269,7 +270,55 @@ export const PLANNER_KIT: SiteKit = siteKit(
             { question: 'Can you advise on my business as well?', answer: 'Yes, where your business and your own finances meet: extracting profits, pensions for directors, and planning for the day you step back.' }
           ]
         }),
-        b.place('cta.banner', { heading: 'Ready for a first conversation?', lead: 'It carries no charge, and nothing is decided in it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, closing)
+        b.place('cta.banner', { heading: 'Ready for a first conversation?', lead: 'It carries no charge, and nothing is decided in it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: 'What to expect', secondaryLink: pageLink('first-meeting') }, closing)
+      ]),
+
+      kitPage({
+        key: 'first-meeting', title: 'Your first meeting', route: '/first-meeting/',
+        description: 'Who you will meet at {siteName}, what we cover in the first hour and three questions to print and take with you.'
+      }, (b) => [
+        b.place('contact.meeting', {
+          eyebrow: 'An hour with a planner',
+          heading: 'Your first meeting',
+          headingLevel: 'h1',
+          lead: 'Come with a question, even if you are still working out how to put it. Bring someone with you if you like.',
+          duration: 'One hour, no charge',
+          location: `At ${OFFICE}, or by video`,
+          hostName: 'Mira Desai',
+          role: 'Senior planner for families',
+          portrait: sampleImage('p-mira-desai'),
+          actionLabel: 'Request a meeting',
+          actionLink: pageLink('contact'),
+          linkLabel: 'Meet Mira',
+          link: personLink('mira-desai'),
+          agenda: [
+            { title: 'Start with the decision', text: 'For one family it is how to help a child buy a home. For another it is whether they can afford to give up a day’s work each week.' },
+            { title: 'Find out who could help', text: 'Mira leads our work with families. If you are selling a business or thinking of retiring, we can arrange for you to meet a planner who works on that question.' },
+            { title: 'Take the next step home', text: 'We send you a short note of what we discussed and a fee for any work we propose. There is nothing to sign at the meeting.' }
+          ],
+          note: 'Tell us when you book if you would like a quieter room, more time or a large-print copy of our note.'
+        }),
+        b.place('content.checklist', {
+          eyebrow: 'Take a copy',
+          heading: 'Three questions for your planner',
+          lead: 'No paperwork to collect. Tick the questions as you ask them, or print a copy to bring along.',
+          items: [
+            { title: 'Who will work with me?', description: 'Ask who will write the plan, who you will see at a review and who you can call between meetings.' },
+            { title: 'What will I pay?', description: 'Ask for a figure for the first year and another for the years after it. Ask which costs you would pay to someone else.' },
+            { title: 'What can wait?', description: 'Ask which decisions have a date attached and which you can take more time over.' }
+          ],
+          note: 'Ask for a written copy of the answers if you would like one to share with your family.',
+          progressLabel: 'Asked',
+          printLines: 'three',
+          printLabel: 'Print the questions',
+          printListsOnly: true
+        }, { variant: { layout: 'compact', tone: 'muted' } }),
+        b.place('cta.banner', {
+          eyebrow: 'Appointments', heading: 'Find a time to talk',
+          lead: 'Send your name and a convenient time to call. Please leave account details and documents out of your message.',
+          primaryLabel: 'Write to the office', primaryLink: pageLink('contact'),
+          secondaryLabel: 'How we use your details', secondaryLink: pageLink('privacy')
+        }, closing)
       ]),
 
       kitPage({ key: 'investments', title: 'Investment management', route: '/investments/', description: 'How {siteName} invests for clients: five portfolios, chosen by the risk you can live with, reviewed every year.' }, (b) => {
@@ -365,7 +414,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
             { question: 'Is tax added to these fees?', answer: 'No. Where tax is due on our fee, it is already in the amount we quote you.' }
           ]
         }),
-        b.place('cta.banner', { eyebrow: 'Start with a conversation', heading: 'Ask us for a quote', lead: 'After a first conversation we send you the fee for your plan in writing within a week. Nothing is charged until you agree it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, closing)
+        b.place('cta.banner', { eyebrow: 'Start with a conversation', heading: 'Ask us for a quote', lead: 'After a first conversation we send you the fee for your plan in writing within a week. Nothing is charged until you agree it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: 'What to expect', secondaryLink: pageLink('first-meeting') }, closing)
       ]),
 
       privacyPage({
@@ -653,6 +702,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
           { label: 'Services', link: collectionLink('services') },
           { label: 'Investment management', link: pageLink('investments'), sub: true },
           { label: 'How we work', link: pageLink('approach') },
+          { label: 'Your first meeting', link: pageLink('first-meeting'), sub: true },
           { label: 'People', link: collectionLink('people') },
           { label: 'Fees', link: pageLink('fees') },
           { label: 'Insights', link: collectionLink('insights') }
@@ -667,7 +717,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
         tagline: 'Independent financial planning for families, people approaching retirement and business owners.',
         disclosure: `${EXAMPLE_NOTICE} The value of investments can fall as well as rise, and you may get back less than you invest. The information on this site is general information, not personal advice.`,
         columns: [
-          ['The firm', [{ label: 'How we work', link: pageLink('approach') }, { label: 'People', link: collectionLink('people') }, { label: 'Fees', link: pageLink('fees') }, { label: 'Contact', link: pageLink('contact') }]],
+          ['The firm', [{ label: 'How we work', link: pageLink('approach') }, { label: 'Your first meeting', link: pageLink('first-meeting') }, { label: 'People', link: collectionLink('people') }, { label: 'Fees', link: pageLink('fees') }, { label: 'Contact', link: pageLink('contact') }]],
           ['Advice', [{ label: 'Services', link: collectionLink('services') }, { label: 'Investment management', link: pageLink('investments') }, { label: 'Insights', link: collectionLink('insights') }]]
         ],
         phone: PHONE,
