@@ -71,6 +71,10 @@ interface Row {
   spill: number;
   /** In the folded bar: whether the menu button shows and the links are put away. */
   folded: boolean;
+  /** How many links the navigation holds. */
+  links: number;
+  /** Shown parts of the row (the brand aside) whose top is at or below the brand's foot: on a second line. */
+  below: string[];
   /** The width the row's content takes laid out unfolded on one line, with the number's words and with its icon. */
   words: number;
   icon: number;
@@ -96,10 +100,17 @@ const readHeaders = () =>
       const wrapped = !compact && first && shown(nav) ? items.filter((i) => box(i).top >= first.bottom - 1).map((i) => i.textContent!.trim()) : [];
       let spill = Math.max(0, row.scrollWidth - row.clientWidth);
       if (!compact && nav && shown(nav)) {
-        const edge = box(nav);
-        spill = Math.max(spill, nav.scrollWidth - nav.clientWidth, ...items.map((i) => Math.max(edge.left - box(i).left, box(i).right - edge.right)));
+        // The links' room: the navigation's box, and before it as far as the list's own negative margin reaches (links-below).
+        const start = box(nav).left + Math.min(0, parseFloat(getComputedStyle(list!).marginLeft));
+        const end = box(nav).right;
+        spill = Math.max(spill, nav.scrollWidth - nav.clientWidth, ...items.map((i) => Math.max(start - box(i).left, box(i).right - end)));
       }
-      const folded = shown(row.querySelector('.so-header__toggle')) && !shown(nav);
+      const folded = shown(row.querySelector('.so-header__toggle')) && !!nav && !shown(nav);
+      // Everything shown in the row sits beside the brand, but the links on a ruled row of their own (links-below).
+      const brand = box(row.querySelector('.so-header__brand')!);
+      const ownRow = h.classList.contains('so-header--links-below') && !compact;
+      const below = [...row.children].filter((el) => shown(el) && !el.matches('.so-header__brand') && !(ownRow && el === nav) && box(el).top >= brand.bottom - 1).map((el) => el.className);
+      if (ownRow && nav && box(nav).top < brand.bottom - 1) below.push('the links are not on a row of their own');
       // The row unfolded and on one line, as wide as its contents: what it needs.
       const classes = h.className;
       const natural = (icon: boolean) => {
@@ -116,22 +127,24 @@ const readHeaders = () =>
         return Math.round(width);
       };
       const arrangement = [...h.classList].find((c) => c.startsWith('so-header--links-'))?.slice('so-header--links-'.length) ?? 'start';
-      return { arrangement, compact, phoneIcon: h.classList.contains('so-header--phone-icon'), wrapped, spill: Math.round(spill), folded, words: natural(false), icon: natural(true), room: Math.round(room) };
+      return { arrangement, compact, phoneIcon: h.classList.contains('so-header--phone-icon'), wrapped, spill: Math.round(spill), folded, links: items.length, below, words: natural(false), icon: natural(true), room: Math.round(room) };
     });
   }) as Promise<Row[]>;
 
-/** Draws each case of the project at the width and reads its headers. */
-async function headers(project: CaptureProject, width: number, names?: string[], shell = true) {
+/** Draws each case of the project at each width and reads its headers. */
+async function headers(project: CaptureProject, widths: number[], names?: string[], shell = true) {
   const picked = names ? project.cases.filter((c) => names.includes(c.name)) : project.cases;
   const rendered = await renderCases({ state: project.state, cases: picked }, { shell });
-  const out: Array<{ name: string; rows: Row[] }> = [];
+  const out: Array<{ name: string; width: number; rows: Row[] }> = [];
   try {
-    await page!.setViewportSize({ width, height: 900 });
-    for (const [i, c] of picked.entries()) {
-      current = rendered.html(i);
-      await page!.goto(`${ORIGIN}/page.html`, { waitUntil: 'load' });
-      await page!.evaluate('document.fonts.ready.then(() => undefined)');
-      out.push({ name: c.name, rows: await readHeaders() });
+    for (const width of widths) {
+      await page!.setViewportSize({ width, height: 900 });
+      for (const [i, c] of picked.entries()) {
+        current = rendered.html(i);
+        await page!.goto(`${ORIGIN}/page.html`, { waitUntil: 'load' });
+        await page!.evaluate('document.fonts.ready.then(() => undefined)');
+        out.push({ name: c.name, width, rows: await readHeaders() });
+      }
     }
   } finally {
     rendered.dispose();
@@ -141,7 +154,9 @@ async function headers(project: CaptureProject, width: number, names?: string[],
 
 /** One line: folded into the menu, or every link on the first line with nothing spilling. */
 function expectOneLine(where: string, row: Row) {
+  expect(row.below, `${where}: parts of the row on a second line`).toEqual([]);
   if (row.compact) {
+    expect(row.links, `${where}: the folded header has links to fold`).toBeGreaterThan(0);
     expect(row.folded, `${where}: the folded header shows its menu button and puts its links away`).toBe(true);
     expect(row.spill, `${where}: the folded bar spills`).toBeLessThanOrEqual(1);
     return;
@@ -162,7 +177,7 @@ describe('Solway’s header before its script runs', () => {
     if (!page) return ctx.skip();
     for (const kit of kits) {
       const project = starterProject('solway', kit as StarterId);
-      const [{ rows }] = await headers(project, 1280, ['home']);
+      const [{ rows }] = await headers(project, [1280], ['home']);
       expect(rows.length, `${kit}: one header`).toBe(1);
       expectOneLine(`${kit} at 1280`, rows[0]);
       expectNotFoldedNeedlessly(`${kit} at 1280`, rows[0]);
@@ -172,8 +187,8 @@ describe('Solway’s header before its script runs', () => {
   it('the Physiotherapist kit’s header holds one line at laptop widths', async (ctx) => {
     if (!page) return ctx.skip();
     const project = starterProject('solway', 'solway-physiotherapist' as StarterId);
-    for (const width of [1024, 1100, 1200, 1280, 1440]) {
-      const [{ rows }] = await headers(project, width, ['home']);
+    for (const { width, rows } of await headers(project, [1024, 1100, 1200, 1280, 1440], ['home'])) {
+      expect(rows.length, `at ${width}: one header`).toBe(1);
       expectOneLine(`solway-physiotherapist at ${width}`, rows[0]);
     }
   });
@@ -182,12 +197,11 @@ describe('Solway’s header before its script runs', () => {
     if (!page) return ctx.skip();
     const project = componentProject(root, solway.pack, 'solway', 'shell.header');
     const names = project.cases.map((c) => c.name).filter((name) => !restyled.has(name));
-    expect(names).toContain('many-links');
-    for (const { name, rows } of await headers(project, 1280, names, false)) {
-      for (const row of rows) {
-        expectOneLine(`fixture ${name} at 1280`, row);
-        expectNotFoldedNeedlessly(`fixture ${name} at 1280`, row);
-      }
+    expect(names).toEqual(expect.arrayContaining(['many-links', 'many-links-below']));
+    for (const { name, rows } of await headers(project, [1280], names, false)) {
+      expect(rows.length, `fixture ${name}: one header`).toBe(1);
+      expectOneLine(`fixture ${name} at 1280`, rows[0]);
+      expectNotFoldedNeedlessly(`fixture ${name} at 1280`, rows[0]);
     }
   });
 });
