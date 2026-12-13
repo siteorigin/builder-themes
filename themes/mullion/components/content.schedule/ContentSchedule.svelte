@@ -11,11 +11,13 @@
 		eyebrow = 'Open studio',
 		heading = 'Open studio weekend',
 		headingLevel = 'h2',
-		lead = 'Come and see the work in the room it is made in. No booking needed; talks are first come, first seated.',
+		lead = 'Watch a print come off the press or bring your portfolio to the back room. Take a seat for the talks when you arrive.',
 		items,
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
+		variant_layout = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -49,13 +51,13 @@
 </script>
 
 <section
-	class={['schedule', 'so-section', `schedule--tone-${variant_tone}`, so_o?.root, className]}
+	class={['schedule', 'so-section', `schedule--tone-${variant_tone}`, `schedule--layout-${variant_layout}`, so_editing && 'schedule--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['schedule__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['schedule__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="schedule__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['schedule__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['schedule__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
@@ -76,7 +78,7 @@
 									{#if has(words(item.time))}<p class={['schedule__time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>{/if}
 									{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
 									{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.details]}>{item.details}</p>{/if}
-									{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class="schedule__place">{item.place}</p>{/if}
+									{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class={['schedule__place', so_o?.place]}>{item.place}</p>{/if}
 								</li>
 							{/each}
 						</ol>
@@ -112,6 +114,10 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	.schedule:where(:not(.schedule--editing):not(:has(.schedule__intro, .schedule__day, :global(.schedule__action)))),
+	.schedule__body:where(:not(:has(> :global(*)))) {
+		display: none;
+	}
 	.schedule__inner {
 		display: flex;
 		flex-direction: column;
@@ -137,6 +143,7 @@
 		color: var(--schedule-quiet);
 	}
 	.schedule__heading {
+		text-wrap: balance;
 		max-width: 16em;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
@@ -178,6 +185,7 @@
 	}
 	/* Each day hangs from one firm rule; its rows are hairlines. */
 	.schedule__items {
+		container: programme / inline-size;
 		min-width: 0;
 		border-block-start: 1px solid var(--schedule-rule);
 	}
@@ -222,40 +230,57 @@
 	}
 	:where(.schedule) :global(.schedule__action) {
 		align-self: flex-start;
+		max-width: 100%;
 	}
 
-	@media (min-width: 768px) {
-		/* Time, title (with its details under it) and place on one line; the title column takes what the others leave. */
+	/* Measure what the day leaves the programme. A narrow list sets the place under the
+	   title instead of squeezing the event into the space between two fixed columns. */
+	@container programme (min-width: 22rem) {
 		.schedule__item {
-			grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 10rem);
-			grid-template-areas: 'time title place' '. details place';
-			column-gap: var(--so-space-lg);
+			grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+			column-gap: var(--so-space-md);
 			align-items: baseline;
 		}
 		.schedule__time {
-			grid-area: time;
+			grid-area: 1 / 1;
 		}
-		.schedule__title {
-			grid-area: title;
-		}
-		.schedule__details {
-			grid-area: details;
-		}
+		.schedule__title,
+		.schedule__details,
 		.schedule__place {
-			grid-area: place;
+			grid-column: 2;
+		}
+		:where(.schedule__items:not(:has(.schedule__time))) .schedule__item {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.schedule__items:not(:has(.schedule__time))) .schedule__title,
+		:where(.schedule__items:not(:has(.schedule__time))) .schedule__details,
+		:where(.schedule__items:not(:has(.schedule__time))) .schedule__place {
+			grid-column: 1;
+		}
+	}
+	@container programme (min-width: 36rem) {
+		:where(.schedule__items:has(.schedule__time)) .schedule__item {
+			grid-template-columns: 9rem minmax(0, 1fr);
+			column-gap: var(--so-space-lg);
+		}
+		:where(.schedule__items:has(.schedule__time):has(.schedule__place)) .schedule__item {
+			grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 10rem);
+		}
+		:where(.schedule__items:has(.schedule__time)) .schedule__place {
+			grid-area: 1 / 3 / span 2;
 		}
 	}
 	@media (min-width: 1024px) {
 		/* The day's name in a rail at the start, its rows beside it. */
-		.schedule__day {
+		:where(.schedule--layout-default) .schedule__day {
 			flex-direction: row;
 			column-gap: var(--so-grid-gutter);
 		}
-		.schedule__day-heading {
+		:where(.schedule--layout-default) .schedule__day-heading {
 			flex: var(--schedule-day-split) 1 0;
 			min-width: 0;
 		}
-		.schedule__items {
+		:where(.schedule--layout-default) .schedule__items {
 			flex: calc(12 - var(--schedule-day-split)) 1 0;
 		}
 		:where(.schedule__day:not(:has(.schedule__day-heading))) .schedule__items {

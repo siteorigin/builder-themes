@@ -34,7 +34,7 @@
 	<div class={['text__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading)}
 			<div class={['text__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="text__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['text__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
@@ -98,6 +98,7 @@
 		color: var(--text-quiet);
 	}
 	.text__heading {
+		text-wrap: balance;
 		max-width: 16em;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
@@ -133,21 +134,25 @@
 		}
 		/* Alone, either side takes the whole width. Together, the heading takes exactly its share and the text what is
 		   left, so padding on the text column never moves the line between them. */
-		:where(.text:not(.text--layout-stacked)) .text__intro,
-		:where(.text:not(.text--layout-stacked)) .text__content {
+		:where(.text--layout-default) .text__intro,
+		:where(.text--layout-default) .text__content {
 			flex: 1 1 0;
 		}
-		:where(.text:not(.text--layout-stacked)) .text__intro:where(:has(+ .text__content)) {
+		:where(.text--layout-default) .text__intro:where(:has(+ .text__content)) {
 			flex: 0 0 calc((100% - var(--so-grid-gutter)) * var(--text-split) / 12);
 		}
 		/* Stacked: the heading above, the text under it, both on the start edge. */
-		:where(.text--layout-stacked) .text__inner {
+		:where(.text--layout-stacked, .text--layout-reading) .text__inner {
 			flex-direction: column;
 			row-gap: var(--so-space-xl);
 		}
+		/* Centre the column while keeping the type aligned to the reading edge. */
+		:where(.text--layout-reading) .text__inner {
+			width: min(100%, var(--so-container-reading), calc(32 * var(--so-text-body-size)));
+		}
 		/* A label alone (an eyebrow with no heading, as a project's Notes) sits close over its text, as a caption over
 		   what it names, rather than a heading's distance away. */
-		:where(.text--layout-stacked) .text__inner:where(:has(.text__eyebrow):not(:has(.text__heading))) {
+		:where(.text--layout-stacked, .text--layout-reading) .text__inner:where(:has(.text__eyebrow):not(:has(.text__heading))) {
 			row-gap: var(--so-space-sm);
 		}
 	}
