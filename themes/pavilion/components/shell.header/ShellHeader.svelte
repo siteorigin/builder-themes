@@ -136,8 +136,6 @@
 	const ctaCurrent = $derived(
 		!hereItem && ctaShown && ctaRoute && ctaRoute !== '/' && current ? (ctaRoute === current ? 'page' : current.startsWith(ctaRoute + '/') ? 'true' : undefined) : undefined
 	);
-	// "You are here": the page or section shown, by its link's label (never Home).
-	const hereLabel = $derived(hereItem?.label ?? (ctaCurrent ? ctaLabel : ''));
 
 	// The visible name, when there is one to show. Beside it the logo is decorative, so the brand is announced once; a
 	// logo shown alone names the link by its own alternative text.
@@ -537,7 +535,7 @@
 			</a>
 			<!-- Below desktop, where the links are folded away, the page or section shown, under the name (also when only
 			     the action leads there; on desktop the action marks itself). -->
-			{#if hereLabel}<span class={['so-header__here', ctaCurrent && 'so-header__here--action']}>{hereLabel}</span>{/if}
+			{#if hereItem?.label}<span class="so-header__here">{hereItem.label}</span>{/if}
 		</div>
 		{#if searchRoute}
 			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
@@ -843,13 +841,6 @@
 		position: relative;
 		margin-block-start: var(--so-space-xs);
 		pointer-events: none;
-	}
-	/* The action's own page has no link to mark. Below desktop its line shows under the name; on desktop the action
-	   itself is marked (below), so the bar keeps its height and the name stands alone. */
-	@media (max-width: 1023.98px) {
-		.so-header__here:where(.so-header:not(.so-header--inline) .so-header__here--action) {
-			display: block;
-		}
 	}
 	/* The identity: the logo and/or the name, at the section-title weight, a whole 44 px target. */
 	.so-header__brand {
@@ -1180,21 +1171,11 @@
 		--so-btn-fg: var(--so-header-fill-ink);
 		--so-btn-bg-hover: color-mix(in srgb, var(--so-header-fill) 86%, var(--so-header-ink));
 	}
-	/* On desktop, on the action's own page (or a page under it), its label is underlined: the "you are here" mark for
-	   a page no menu link leads to, in the button's own words, which a shape and not only a colour shows. */
-	@media (min-width: 1024px) {
-		:where(.so-header__inner) > :global(.so-header__cta:where([aria-current])) {
-			text-decoration-line: underline;
-			text-decoration-thickness: 2px;
-			text-underline-offset: 0.25em;
-		}
-	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:where(.so-header--inline .so-header__inner) > :global(.so-header__cta:where([aria-current])) {
-			text-decoration-line: underline;
-			text-decoration-thickness: 2px;
-			text-underline-offset: 0.25em;
-		}
+	/* The action remains visible with the menu closed. Mark it in place at every width. */
+	:where(.so-header__inner) > :global(.so-header__cta:where([aria-current])) {
+		text-decoration-line: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.25em;
 	}
 
 	/* The current page's link and any hover share the one tone shift: hover is a colour, never a fill on a bar link.

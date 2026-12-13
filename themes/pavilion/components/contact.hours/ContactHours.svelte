@@ -66,11 +66,11 @@
 		};
 	});
 
-	// Numerical ranges stay in start-to-finish order in right-to-left prose.
-	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}[:.]\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}[:.]\p{Nd}{2})(?![\p{N}:])/u;
+	// Numerical ranges stay in start-to-finish order in right-to-left prose. Keep a time with its am or pm.
+	const CLOCK = /(?<![\p{N}:])(\p{Nd}{1,2}[:.]\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}[:.]\p{Nd}{2}(?:[ \u00a0\u202f]?[ap]\.?m(?:\.|\b))?|\p{Nd}{1,2}(?:[:.]\p{Nd}{2})?[ \u00a0\u202f]?[ap]\.?m(?:\.|\b))(?![\p{N}:])/iu;
 </script>
 
-{#snippet clock(value)}{#if CLOCK_RANGE.test(value)}{#each String(value).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{value}{/if}{/snippet}
+{#snippet clock(value)}{#if CLOCK.test(value)}{#each String(value).split(CLOCK) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{value}{/if}{/snippet}
 
 {#if intro || listed || has(notice) || so_editing}
 <section
@@ -322,7 +322,12 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		white-space: pre-line;
+		text-wrap: balance;
 		font-variant-numeric: lining-nums tabular-nums;
+	}
+	.hours__value :where(bdo) {
+		display: inline-block;
+		max-width: 100%;
 	}
 	.hours__note {
 		max-width: 54ch;
