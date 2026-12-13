@@ -19,6 +19,8 @@ export const TENURE_MEDIA: PackMediaSource[] = [
   photo('shoes-work', 'Work boots', 'Dark leather work boots worn pale at the toes and dusted with sawdust, seen from above with the toes pointing ahead'),
   photo('shoes-school', 'School shoes', 'A child’s navy buckled school shoes, scuffed at the toes, seen from above with the toes pointing ahead'),
   photo('shoes-slippers', 'Slippers', 'Oatmeal felt slippers with a moss green lining, softened by wear, seen from above with the toes pointing ahead'),
+  // Cut out, so the path lies on whatever colour the page gives it.
+  { ...photo('shoes-path', 'A path of shoes', 'Four empty pairs of shoes along a stone path that runs into the distance: a child’s buckled shoes nearest, then work boots, walking boots and, farthest off, a pair of felt slippers'), src: fileURLToPath(new URL('./shoes-path.webp', import.meta.url)) },
   photo('two-chairs', 'Two chairs', 'A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows'),
   photo('family-photographs', 'Family photographs', 'A mother and her grown-up daughter looking through a box of family photographs at an oak table'),
   photo('morning-street', 'Morning street', 'A tree-lined street of brick terraced houses in early morning autumn light'),

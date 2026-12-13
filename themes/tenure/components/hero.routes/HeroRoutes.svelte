@@ -4,6 +4,10 @@
 	 * rather than a person: pictures edge to edge on one ground, each with its destination set beneath. A picture and
 	 * its words are one link. On a phone the pictures stand two across. A way without a picture keeps its words; with no
 	 * pictures at all the ways are a ruled row of names.
+	 *
+	 * As a path, one picture holds every way: it runs from near at the left to far at the right, the question stands in
+	 * the ground above it, and the names climb beside it, each across from its own place along the way and pressed
+	 * there too. On a phone the names follow the picture in the same order.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -19,6 +23,8 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		items,
+		image = null,
+		variant_layout = 'default',
 		variant_tone = 'inverse',
 		so_text,
 		so_eager = false,
@@ -31,11 +37,12 @@
 	} = $props();
 
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
-	const pictured = $derived((items ?? []).some((item) => has(item?.image)));
+	const asPath = $derived(variant_layout === 'path' && has(image));
+	const pictured = $derived(!asPath && (items ?? []).some((item) => has(item?.image)));
 </script>
 
 <section
-	class={['ways', 'so-section', `ways--tone-${variant_tone}`, pictured && 'ways--pictured', so_o?.root, className]}
+	class={['ways', 'so-section', `ways--tone-${variant_tone}`, pictured && 'ways--pictured', asPath && 'ways--path', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -55,11 +62,12 @@
 			</div>
 		{/if}
 	</div>
+	{#if asPath}<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 72vw, 112vw" class={['ways__path', so_o?.path]} />{/if}
 	{#if has(items)}
 		<ul role="list" class={['ways__list', so_o?.list]}>
 			{#each items as item (item.id)}
 				<li class={['ways__item', so_o?.item]}>
-					{#if has(item.image)}<SoImage image={item.image} eager={so_eager} sizes="(min-width: 768px) 25vw, 50vw" class={['ways__picture', so_o?.picture, so_oi?.[item.id]?.picture]} />{/if}
+					{#if !asPath && has(item.image)}<SoImage image={item.image} eager={so_eager} sizes="(min-width: 768px) 25vw, 50vw" class={['ways__picture', so_o?.picture, so_oi?.[item.id]?.picture]} />{/if}
 					<div class={['ways__words', so_o?.words]}>
 						{#if has(item.label)}<p class={['ways__label', so_o?.label, so_oi?.[item.id]?.label]}><SoLink link={item.link} appearance="plain" class="ways__link"><span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span></SoLink></p>{/if}
 						{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['ways__text', so_o?.text, so_oi?.[item.id]?.text]}>{item.text}</p>{/if}
@@ -267,6 +275,106 @@
 		}
 		.ways__list:where(.ways--pictured .ways__list) {
 			grid-template-columns: none;
+		}
+	}
+
+	/* The path keeps to the screen's left edge, where it comes from, and fades out where it goes. */
+	.ways:where(.ways--path) {
+		position: relative;
+		overflow: clip;
+	}
+	:where(.ways--path) :global(.ways__path) {
+		display: block;
+		width: 112%;
+		max-width: none;
+		height: auto;
+		margin-block-start: calc(-1 * var(--so-space-sm));
+		margin-inline-start: -8%;
+		mask-image: linear-gradient(to bottom, transparent, var(--so-color-text) 12%);
+		pointer-events: none;
+	}
+	.ways__list:where(.ways--path .ways__list) {
+		margin-block-start: var(--so-space-md);
+		padding-inline: var(--so-container-gutter);
+	}
+	.ways__words:where(.ways--path .ways__words) {
+		padding-inline: 0;
+	}
+	.ways__item:where(.ways--path .ways__item + .ways__item) {
+		margin-block-start: var(--so-space-xs);
+	}
+	@media (min-width: 600px) and (max-width: 1023.98px) {
+		.ways__list:where(.ways--path .ways__list) {
+			grid-auto-flow: row;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+	}
+	@media (min-width: 1024px) {
+		.ways:where(.ways--path) {
+			--ways-path: min(72vw, 84rem);
+			padding-block-end: 0;
+		}
+		.ways__inner:where(.ways--path .ways__inner) {
+			position: relative;
+			z-index: 1;
+		}
+		/* The words under the question keep to the ground the path leaves free. */
+		.ways__row:where(.ways--path .ways__row) {
+			flex-flow: column nowrap;
+			align-items: flex-start;
+			justify-content: flex-start;
+			gap: var(--so-space-sm);
+			width: calc(var(--ways-path) * 0.36);
+			height: 0;
+		}
+		.ways__lead:where(.ways--path .ways__lead) {
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+		}
+		.ways__actions:where(.ways--path .ways__actions) {
+			gap: var(--so-space-2xs) var(--so-space-md);
+		}
+		:where(.ways--path) :global(.ways__path) {
+			width: var(--ways-path);
+			margin-block-start: calc(-1 * var(--so-space-lg));
+			margin-inline-start: 0;
+		}
+		/* The names climb on the far side of the path, each across from its own place. */
+		.ways__list:where(.ways--path .ways__list) {
+			position: absolute;
+			inset-block-end: 0;
+			inset-inline: 0;
+			display: block;
+			height: calc(var(--ways-path) * 0.6667);
+			max-width: none;
+			margin: 0;
+			padding: 0;
+			pointer-events: none;
+		}
+		.ways__item:where(.ways--path .ways__item) {
+			position: absolute;
+			inset-block-start: var(--way-y);
+			inset-inline: calc(var(--ways-path) * var(--way-x)) var(--so-container-gutter);
+			margin: 0;
+			max-width: 22rem;
+			pointer-events: auto;
+		}
+		.ways__item:where(.ways--path .ways__item:nth-child(1)) {
+			--way-x: 0.62;
+			--way-y: 80%;
+		}
+		.ways__item:where(.ways--path .ways__item:nth-child(2)) {
+			--way-x: 0.74;
+			--way-y: 57%;
+		}
+		.ways__item:where(.ways--path .ways__item:nth-child(3)) {
+			--way-x: 0.86;
+			--way-y: 36%;
+		}
+		.ways__item:where(.ways--path .ways__item:nth-child(n + 4)) {
+			--way-x: 0.98;
+			--way-y: 15%;
 		}
 	}
 </style>

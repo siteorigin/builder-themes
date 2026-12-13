@@ -87,5 +87,28 @@
 			"eventMonth": 0,
 			"items": []
 		}
+	},
+	"line": {
+		"props": {
+			"months": "January, February, March, April, May, June, July, August, September, October, November, December",
+			"dropLabel": "Income protection pays"
+		},
+		"variants": {
+			"layout": "line"
+		}
+	},
+	"line-long-words": {
+		"props": {
+			"months": "January, February, March, April, May, June, July, August, September, October, November, December",
+			"heading": "Wenn das Krankengeld endet",
+			"firstLabel": "Entgeltfortzahlung",
+			"dropLabel": "Berufsunfähigkeitsversicherung",
+			"lastLabel": "Wiedereingliederung",
+			"event": "Arbeitsunfähigkeit"
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		}
 	}
 }

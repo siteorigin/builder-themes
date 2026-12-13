@@ -129,6 +129,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           firstLabel: 'The employer pays',
           dropLabel: 'Income protection pays',
           lastLabel: 'Back at work',
+          months: 'January, February, March, April, May, June, July, August, September, October, November, December',
           dropFrom: 6,
           dropTo: 10,
           event: 'Sam falls ill',
@@ -140,7 +141,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           ],
           primaryLabel: ACTION,
           primaryLink: REVIEW
-        });
+        }, { variant: { layout: 'line' } });
         const figures = b.place(
           'stats.row',
           {

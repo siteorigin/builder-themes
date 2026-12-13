@@ -538,6 +538,19 @@
 					"label": "Deep"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "A block to each month"
+				},
+				"line": {
+					"label": "One line of pay, and a span across the gap"
+				}
+			}
 		}
 	}
 }

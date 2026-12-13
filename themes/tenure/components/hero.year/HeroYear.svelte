@@ -4,6 +4,9 @@
 	 * another takes over drop out of it, in the bright colour, so who pays and when is a shape before it is a word.
 	 * Each group's name stands in the room the drop leaves, above or beneath its own months. The blocks are for the eye
 	 * alone: the supporting text tells the same year in words. With nothing dropped, the months are one plain row.
+	 *
+	 * As a line, the year is what comes in: it runs level, drops away when the first source stops and climbs back at
+	 * the end, and what takes over is one solid span laid across the gap, with its name on it and its months beneath.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -24,6 +27,7 @@
 		event = 'Sam falls ill',
 		eventMonth = 3,
 		variant_tone = 'inverse',
+		variant_layout = 'default',
 		so_text,
 		so_oi = undefined,
 		so_o = undefined,
@@ -38,6 +42,12 @@
 	const drops = $derived(dropFrom >= 1 && dropTo >= dropFrom && dropFrom <= count);
 	/** The column after the last month that drops. */
 	const after = $derived(drops ? Math.min(dropTo, count) + 1 : count + 1);
+	const asLine = $derived(variant_layout === 'line' && count > 0);
+	/** How many months the line runs before the gap, across it and after. */
+	const before = $derived(drops ? dropFrom - 1 : count);
+	const across = $derived(drops ? after - dropFrom : 0);
+	const later = $derived(count - before - across);
+	const span = $derived(across > 1 ? `${names[dropFrom - 1]}–${names[after - 2]}` : (names[dropFrom - 1] ?? ''));
 	const dropped = (month) => drops && month >= dropFrom && month < after;
 </script>
 
@@ -49,7 +59,31 @@
 >
 	<div class={['year__inner', so_o?.container]}>
 		{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['year__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-		{#if count}
+		{#if asLine}
+			<div class={['year__course', !before && 'year__course--from-gap', !later && 'year__course--to-gap', so_o?.year]} style:--year-before={`${before}fr`} style:--year-across={`${across}fr`} style:--year-wide={`${across * 2.6}fr`} style:--year-later={`${later}fr`}>
+				<div class="year__ends">
+					{#if before && has(firstLabel)}<p data-so-text={so_text?.('firstLabel')} class={['year__end', so_o?.firstLabel]}>{firstLabel}</p>{/if}
+					{#if later && has(lastLabel)}<p data-so-text={so_text?.('lastLabel')} class={['year__end', 'year__end--last', so_o?.lastLabel]}>{lastLabel}</p>{/if}
+				</div>
+				{#if before}
+					<div class={['year__run', drops && 'year__run--falls']}>
+						{#if has(event) && eventMonth >= 1 && eventMonth <= before}
+							<span class="year__mark" style:--year-at={(eventMonth - 0.5) / before} aria-hidden="true"></span>
+							<p class="year__happens" data-so-text={so_text?.('event')}>{event}</p>
+						{/if}
+					</div>
+				{/if}
+				{#if drops}
+					<div class="year__gap">
+						<p data-so-text={so_text?.('dropLabel')} class={['year__span', so_o?.dropLabel]}>{dropLabel}</p>
+						<p class="year__when">{span}</p>
+					</div>
+				{/if}
+				{#if later}
+					<div class="year__run year__run--climbs"></div>
+				{/if}
+			</div>
+		{:else if count}
 			<div class={['year__months', !drops && 'year__months--level', count <= 7 && 'year__months--few', so_o?.year]} style:--year-count={count}>
 				{#each names as name, i (i)}
 					<div class={['year__month', dropped(i + 1) && 'year__month--dropped']} style:grid-column={i + 1} aria-hidden="true">
@@ -278,7 +312,142 @@
 			justify-self: start;
 		}
 	}
+
+	/* The line: level, down, along the floor of the gap, up and level again, drawn with borders so it meets at the
+	   corners at any width; the span lies across the top of the gap, flush with the line on both sides. */
+	.year__course {
+		--year-height: 1;
+		--year-drop: 1;
+		--year-stroke: 0.75rem;
+		display: grid;
+		/* On a phone the gap takes more than its share, so what fills it can be read. */
+		grid-template-columns: minmax(3.5rem, var(--year-before)) minmax(0, var(--year-wide)) minmax(4.5rem, var(--year-later));
+		grid-template-rows: auto auto;
+	}
+	.year__course:where(.year__course--from-gap) {
+		grid-template-columns: 0 minmax(0, var(--year-wide)) minmax(4.5rem, var(--year-later));
+	}
+	.year__course:where(.year__course--to-gap) {
+		grid-template-columns: minmax(3.5rem, var(--year-before)) minmax(0, var(--year-across)) 0;
+	}
+	/* The names of the two ends share the line's whole length, as the room over the gap is free. */
+	.year__ends {
+		grid-row: 1;
+		grid-column: 1 / -1;
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: var(--so-space-sm);
+		padding-block-end: var(--so-space-xs);
+	}
+	.year__end {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1.1;
+		text-wrap: balance;
+	}
+	.year__end:where(.year__end--last) {
+		margin-inline-start: auto;
+		text-align: end;
+	}
+	.year__run {
+		position: relative;
+		grid-row: 2;
+		grid-column: 1;
+		border-block-start: var(--year-stroke) solid var(--year-first);
+	}
+	.year__run:where(.year__run--falls) {
+		border-inline-end: var(--year-stroke) solid var(--year-first);
+	}
+	.year__run:where(.year__run--climbs) {
+		grid-column: 3;
+		border-inline-start: var(--year-stroke) solid var(--year-first);
+	}
+	.year__gap {
+		grid-row: 2;
+		grid-column: 2;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto minmax(calc(3.5rem * var(--year-drop)), auto);
+		border-block-end: var(--year-stroke) solid var(--year-first);
+	}
+	/* The span reaches over the line on both sides, so nothing shows between them. */
+	.year__span {
+		display: grid;
+		align-content: center;
+		min-height: calc(6.5rem * var(--year-height));
+		margin-inline: calc(-1 * var(--year-stroke));
+		padding: var(--so-space-sm) var(--so-space-xs);
+		position: relative;
+		hyphens: auto;
+		background-color: var(--year-second);
+		color: var(--year-on-second);
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-h3-size) * 1.1);
+		font-weight: var(--so-text-display-weight);
+		line-height: 1.06;
+		text-wrap: balance;
+	}
+	.year__when {
+		align-self: center;
+		padding: var(--so-space-2xs) var(--so-space-xs);
+		color: var(--year-bright);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: 1.15;
+	}
+	.year__mark {
+		position: absolute;
+		inset-block-start: calc(-1.5 * var(--year-stroke));
+		inset-inline-start: calc(var(--year-at) * 100%);
+		width: calc(2 * var(--year-stroke));
+		height: calc(2 * var(--year-stroke));
+		margin-inline-start: calc(-1 * var(--year-stroke));
+		border: 3px solid var(--year-first);
+		border-radius: 50%;
+		background-color: var(--year-on-first);
+	}
+	.year__happens {
+		padding-block-start: var(--so-space-md);
+		padding-inline-end: var(--so-space-xs);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		font-style: italic;
+		line-height: 1.15;
+	}
+	@media (min-width: 768px) {
+		.year__course {
+			--year-stroke: 1.5rem;
+			grid-template-columns: minmax(0, var(--year-before)) minmax(0, var(--year-across)) minmax(0, var(--year-later));
+		}
+		.year__end {
+			font-size: calc(var(--so-text-h2-size) * 0.92);
+		}
+		.year__gap {
+			grid-template-rows: auto minmax(calc(5.5rem * var(--year-drop)), auto);
+		}
+		.year__span {
+			min-height: calc(8.5rem * var(--year-height));
+			padding: var(--so-space-md) var(--so-space-lg);
+			font-size: calc(var(--so-text-display-size) * 0.94);
+			line-height: 1;
+		}
+		.year__when {
+			padding-inline: var(--so-space-md);
+			font-size: var(--so-text-h3-size);
+		}
+		.year__happens {
+			padding-block-start: var(--so-space-lg);
+			font-size: var(--so-text-h3-size);
+		}
+	}
+
 	@media (min-width: 1024px) {
+		.year__span {
+			min-height: calc(10rem * var(--year-height));
+			font-size: calc(var(--so-text-display-size) * 1.04);
+		}
 		.year__event {
 			display: block;
 			font-family: var(--so-text-h3-family);

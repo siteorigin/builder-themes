@@ -2,7 +2,7 @@
 	"componentId": "hero.routes",
 	"contractVersion": 1,
 	"name": "Ways in, pictured",
-	"description": "An opening led by the question a visitor is already asking, set across the page, with two to four ways on beneath it: each a picture of a thing on one shared ground, with its destination in words. A picture and its words are one link.",
+	"description": "An opening led by the question a visitor is already asking, set across the page, with two to four ways on beneath it: each a picture of a thing on one shared ground, with its destination in words. A picture and its words are one link. As a path, one picture holds them all.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -178,6 +178,11 @@
 			"titleField": "label",
 			"group": "Ways in",
 			"sampleDefault": true
+		},
+		"image": {
+			"type": "image",
+			"label": "One picture of every way, near at the left and far at the right",
+			"default": null
 		}
 	},
 	"copyFields": [
@@ -188,7 +193,8 @@
 		"secondaryLabel",
 		"items.image",
 		"items.label",
-		"items.text"
+		"items.text",
+		"image"
 	],
 	"outline": {
 		"root": {
@@ -492,6 +498,13 @@
 				"maxWidth"
 			],
 			"list": "items"
+		},
+		"path": {
+			"nodeId": "picture",
+			"label": "Path picture",
+			"styleControls": [
+				"radius"
+			]
 		}
 	},
 	"variantAxes": {
@@ -508,6 +521,19 @@
 				},
 				"inverse": {
 					"label": "Deep"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "A picture to each way"
+				},
+				"path": {
+					"label": "One path, with each way along it"
 				}
 			}
 		}

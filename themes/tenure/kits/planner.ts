@@ -129,20 +129,22 @@ export const PLANNER_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: independent financial planning, from a named planner who stays with you.' }, (b) => {
         // Where people are trying to get to, as four pairs of shoes about to set off: no adviser, no table.
         const hero = b.place('hero.routes', {
-          eyebrow: 'Independent financial planning',
+          eyebrow: '',
           heading: 'Where do you want to get to?',
-          lead: 'We help families and business owners plan for what comes next.',
+          lead: 'Independent financial planning for families and business owners.',
           primaryLabel: 'Arrange a first conversation',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'How we work',
           secondaryLink: pageLink('approach'),
+          // One life along the path, nearest first.
+          image: sampleImage('shoes-path'),
           items: [
-            { image: sampleImage('shoes-walking'), label: 'Stopping work', text: 'What you can spend, and for how long', link: serviceLink('retirement-planning') },
-            { image: sampleImage('shoes-work'), label: 'Selling the business', text: 'Before, during and after the sale', link: serviceLink('business-owners') },
-            { image: sampleImage('shoes-school'), label: 'Helping the children', text: 'What to give, and when', link: serviceLink('families-and-protection') },
-            { image: sampleImage('shoes-slippers'), label: 'Growing old at home', text: 'Later life, planned with Eleanor', link: personLink('eleanor-harrow') }
+            { label: 'Helping the children', text: 'What to give, and when', link: serviceLink('families-and-protection') },
+            { label: 'Selling the business', text: 'Before, during and after the sale', link: serviceLink('business-owners') },
+            { label: 'Stopping work', text: 'What you can spend, and for how long', link: serviceLink('retirement-planning') },
+            { label: 'Growing old at home', text: 'Later life, planned with Eleanor', link: personLink('eleanor-harrow') }
           ]
-        });
+        }, { variant: { layout: 'path' }, overrides: { secondaryAction: { phone: { hidden: true } } } });
         const figures = b.place(
           'stats.row',
           {
