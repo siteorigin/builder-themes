@@ -1,9 +1,5 @@
 <script>
-	/**
-	 * Process steps: numbered steps, each a ringed icon over its title and description. From desktop they run in a row,
-	 * a hairline joining each marker to the next, with titles and descriptions lined up across the row; the split
-	 * layout keeps them in a column beside the heading, each a ruled row with its number set large and its icon at the end.
-	 */
+	/** A process in order. Only steps with content advance the count. */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -16,6 +12,9 @@
 		steps,
 		actionLabel = '',
 		actionLink = null,
+		markerStyle = 'icon',
+		actionStyle = 'primary',
+		so_editing = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -38,6 +37,9 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
+	hidden={!so_editing && !hasIntro && !has(steps) && !(has(actionLabel) && has(actionLink))}
+	data-marker={markerStyle}
+	data-editing={so_editing || undefined}
 	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
@@ -55,23 +57,37 @@
 		{/if}
 		{#if has(steps)}
 			<ol class={['steps__list', so_o?.list]}>
-				{#each steps as step (step.id)}
-					<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
-						<div class="steps__track">
-							<div class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></div>
-						</div>
-						<div class="steps__body">
-							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-							{#if has(step.description)}
-								<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+				{#each steps as item (item.id)}
+					{#if so_editing || has(item.title) || has(item.description) || has(item.timing) || (has(item.linkLabel) && has(item.link))}
+						<li class={['steps__step', so_o?.step, so_oi?.[item.id]?.step]}>
+							{#if markerStyle !== 'none'}
+								<div class="steps__track" aria-hidden="true">
+									<div class={['steps__marker', so_o?.marker, so_oi?.[item.id]?.marker]}>
+										{#if markerStyle === 'icon'}<SoIcon name={item.icon} />{/if}
+									</div>
+								</div>
 							{/if}
-						</div>
-					</li>
+							<div class="steps__body">
+								{#if has(item.title)}
+									<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', item.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[item.id]?.stepTitle]}>{item.title}</svelte:element>
+								{/if}
+								{#if has(item.timing)}
+									<p data-so-text={so_text?.('steps.timing', item.id)} class={['steps__timing', so_o?.timing, so_oi?.[item.id]?.timing]}>{@render prose(item.timing)}</p>
+								{/if}
+								{#if has(item.description)}
+									<p data-so-text={so_text?.('steps.description', item.id)} class={['steps__text', so_o?.stepText, so_oi?.[item.id]?.stepText]}>{@render prose(item.description)}</p>
+								{/if}
+								{#if has(item.linkLabel) && (has(item.link) || so_editing)}
+									<SoLink data-so-text={so_text?.('steps.linkLabel', item.id)} link={item.link} appearance="text" class={['steps__link', so_o?.stepLink, so_oi?.[item.id]?.stepLink]}>{item.linkLabel}</SoLink>
+								{/if}
+							</div>
+						</li>
+					{/if}
 				{/each}
 			</ol>
 		{/if}
-		{#if has(actionLabel)}
-			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+		{#if has(actionLabel) && (has(actionLink) || so_editing)}
+			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle} class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
 		{/if}
 	</div>
 </section>
@@ -93,9 +109,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The Container part. Its split is how many of ten columns the heading takes beside the steps in the split layout. */
+	/* The Container part. Its split is how many of twelve columns the heading takes beside the steps in the split layout. */
 	.steps__inner {
-		--steps-split: 4;
+		--steps-split: 5;
+		container: process / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -108,7 +125,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: 760px;
+		max-width: var(--so-container-reading);
 	}
 	.steps__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -133,7 +150,7 @@
 	.steps__lead {
 		text-wrap: pretty;
 		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
+		max-width: 34em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -144,17 +161,23 @@
 	}
 	:where(.steps--tone-inverse) .steps__lead {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 
 	/* A column of steps, each marker beside its copy: on a phone and tablet, and beside the heading when split. */
+	.steps:where(:not([data-editing], :has(.steps__intro, .steps__step, :global(.steps__action)))),
+	.steps__list:where(:empty) {
+		display: none;
+	}
 	.steps__list {
+		--marker-size: max(2.5rem, 40px);
+		counter-reset: step;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
 		min-width: 0;
 	}
 	.steps__step {
+		counter-increment: step;
 		display: flex;
 		align-items: start;
 		gap: var(--so-space-md);
@@ -170,8 +193,9 @@
 		align-items: center;
 		justify-content: center;
 		flex-shrink: 0;
-		width: 40px;
-		min-height: 40px;
+		width: var(--marker-size);
+		min-height: var(--marker-size);
+		font-variant-numeric: tabular-nums;
 		border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 		border-radius: var(--so-radius-pill);
 		font-size: var(--so-text-body-size);
@@ -179,6 +203,9 @@
 	}
 	:where(.steps--tone-inverse) .steps__marker {
 		color: var(--so-color-accent);
+	}
+	:where([data-marker="number"]) .steps__marker::before {
+		content: counter(step, decimal-leading-zero);
 	}
 	.steps__body {
 		display: flex;
@@ -188,13 +215,35 @@
 	}
 	/* Level with the middle of the marker. */
 	.steps__title {
-		margin-block-start: calc((40px - 1lh) / 2);
+		margin-block-start: max(0px, (var(--marker-size) - 1lh) / 2);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
+	}
+	.steps__timing {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		color: var(--so-color-brand);
+		font-variant-numeric: tabular-nums;
+		margin-block-start: var(--so-space-xs);
+	}
+	:where(.steps--tone-inverse) .steps__timing {
+		color: var(--so-color-accent);
+	}
+	:where(.steps__body) :global(.steps__link) {
+		width: fit-content;
+		max-width: 100%;
+		min-height: 44px;
+		justify-content: start;
+		text-align: start;
+		margin-block-start: var(--so-space-xs);
 	}
 	.steps__text {
 		margin-block-start: var(--so-space-xs);
@@ -203,96 +252,149 @@
 	}
 	:where(.steps--tone-inverse) .steps__text {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 
 	/* Down a phone or a tablet the hairline runs from each marker to the next. */
-	@media (max-width: 1023.98px) {
-		:where(.steps--layout-default) .steps__track {
-			position: relative;
-			align-self: stretch;
-			align-items: start;
-		}
-		:where(.steps--layout-default .steps__step:not(:last-child)) .steps__track::before {
-			content: '';
-			position: absolute;
-			inset-block: calc(40px + var(--so-space-xs)) calc(var(--so-space-xs) - var(--so-space-xl));
-			inset-inline-start: 20px;
-			width: 1px;
-			background: color-mix(in srgb, currentColor 16%, transparent);
-		}
+	/* A vertical thread connects the centres of successive markers. It stops
+	   short of each ring, even if the reader has enlarged the text. */
+	.steps__track {
+		position: relative;
+		align-self: stretch;
+		align-items: start;
+	}
+	:where(.steps__step:not(:last-child)) .steps__track::before {
+		content: '';
+		position: absolute;
+		inset-block: calc(var(--marker-size) + var(--so-space-xs)) calc(var(--so-space-xs) - var(--so-space-xl));
+		inset-inline-start: calc(var(--marker-size) / 2);
+		width: 1px;
+		background: color-mix(in srgb, currentColor 22%, transparent);
 	}
 
-	/* The split layout's ledger: a rule over each step, its number large in the display face, its icon at the line's end. */
+	:where(.steps--layout-timeline) .steps__list {
+		max-width: var(--so-container-reading);
+	}
+	:where(.steps--layout-timeline) .steps__text {
+		max-width: 38em;
+	}
+
+	/* In the index beside the heading, a rule separates each stage. */
 	:where(.steps--layout-split) .steps__list {
 		gap: 0;
-		counter-reset: step;
 	}
 	:where(.steps--layout-split) .steps__step {
-		display: grid;
-		grid-template-columns: minmax(1.75rem, auto) minmax(0, 1fr) auto;
 		padding-block: var(--so-space-md) var(--so-space-lg);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-		counter-increment: step;
 	}
-	:where(.steps--layout-split) .steps__step::before {
-		content: counter(step);
-		content: counter(step) / '';
-		font-family: var(--so-text-h2-family);
-		font-size: calc(var(--so-text-h2-size) * 0.72);
-		line-height: 40px;
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		color: var(--so-color-brand);
+	:where(.steps--layout-split) .steps__track::before,
+	:where(.steps--layout-cards) .steps__track::before {
+		content: none;
 	}
-	:where(.steps--layout-split.steps--tone-inverse) .steps__step::before {
-		color: var(--so-color-accent);
-	}
-	:where(.steps--layout-split) .steps__track {
-		grid-column: 3;
-		grid-row: 1;
-	}
-	/* The number marks the step here, so its icon stands bare. */
 	:where(.steps--layout-split) .steps__marker {
-		width: 24px;
 		border-color: transparent;
 		border-radius: 0;
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-family: var(--so-text-h3-family);
+		font-weight: var(--so-text-h3-weight);
 	}
-	/* On a phone the description runs the row's whole width under the title and the icon. */
-	@media (max-width: 767.98px) {
-		:where(.steps--layout-split) .steps__body {
-			display: contents;
+	/* On a wide split keep the large index at the start and the
+	   illustration at the far edge. The icon returns to the start on a phone. */
+	@container process (width >= 52rem) {
+		:where(.steps--layout-split[data-marker="icon"]) .steps__step::before {
+			content: counter(step) / '';
+			min-width: 1em;
+			font-family: var(--so-text-h2-family);
+			font-size: calc(var(--so-text-h2-size) * 0.72);
+			line-height: var(--marker-size);
+			font-weight: var(--so-text-h2-weight);
+			color: var(--so-color-brand);
 		}
-		:where(.steps--layout-split) .steps__text {
-			grid-column: 2 / -1;
-			margin-block-start: calc(var(--so-space-sm) * -1);
+		:where(.steps--layout-split.steps--tone-inverse[data-marker="icon"]) .steps__step::before {
+			color: var(--so-color-accent);
 		}
+		:where(.steps--layout-split[data-marker="icon"]) .steps__track {
+			order: 1;
+		}
+	}
+	:where(.steps--layout-cards) .steps__list {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-md);
+	}
+	/* Keep four in pairs. With five, the last two share the full measure. */
+	@container process (width >= 37rem) {
+		:where(.steps--layout-cards) .steps__list:where(:has(> :nth-child(2))) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.steps--layout-cards) .steps__step:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+	}
+	@container process (width >= 57rem) {
+		:where(.steps--layout-cards) .steps__list:where(:has(> :nth-child(3):last-child, > :nth-child(5))) {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+		:where(.steps--layout-cards .steps__list:has(> :nth-child(3):last-child, > :nth-child(5))) .steps__step {
+			grid-column: span 2;
+		}
+		:where(.steps--layout-cards .steps__list:has(> :nth-child(5):last-child)) .steps__step:where(:nth-last-child(-n+2)) {
+			grid-column: span 3;
+		}
+	}
+	:where(.steps--layout-cards) .steps__step {
+		padding: var(--so-space-lg);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-surface);
+		flex-direction: column;
+	}
+	:where(.steps--layout-cards.steps--tone-inverse) .steps__step {
+		border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		background: var(--so-color-inverse);
+	}
+	:where(.steps--layout-cards) .steps__body {
+		width: 100%;
+	}
+	:where(.steps--layout-cards, [data-marker="none"]) .steps__title {
+		margin-block-start: 0;
 	}
 
-	/* The button sits a smaller step below the steps than the steps below the heading. */
 	:where(.steps__inner) :global(.steps__action) {
 		width: fit-content;
-		margin-block-start: calc(var(--so-space-xl) - var(--so-space-2xl));
+		max-width: 100%;
 	}
-	@media (max-width: 767.98px) {
+	@container process (width < 32rem) {
 		:where(.steps__inner) :global(.steps__action) {
 			width: 100%;
 		}
 	}
-
-	@media (min-width: 1024px) {
-		.steps__lead {
-			margin-block-start: var(--so-space-md);
+	@container process (width < 22rem) {
+		.steps__step {
+			flex-direction: column;
+			gap: var(--so-space-xs);
 		}
+		.steps__track::before {
+			content: none;
+		}
+		.steps__title {
+			margin-block-start: 0;
+		}
+		.steps__body {
+			width: 100%;
+		}
+	}
 
-		/* In a row: each step's marker, title and description are rows shared across the list. */
+	/* Four steps can share a line at laptop widths. Five or six need
+	   more room. Keep text and actions on common rows, with no empty
+	   spaces where a whole row has no dates or links. */
+	@container process (width >= 52rem) {
 		:where(.steps--layout-default) .steps__list {
 			display: grid;
 			grid-auto-flow: column;
 			grid-auto-columns: minmax(0, 1fr);
-			grid-template-rows: repeat(3, auto);
+			grid-template-rows: repeat(5, auto);
 			gap: 0 var(--so-space-xl);
-			overflow: hidden;
 		}
 		:where(.steps--layout-default) .steps__step,
 		:where(.steps--layout-default) .steps__body {
@@ -300,36 +402,82 @@
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-rows: subgrid;
 			row-gap: 0;
+			align-items: start;
 		}
 		:where(.steps--layout-default) .steps__step {
-			grid-row: span 3;
+			grid-row: span 5;
 		}
 		:where(.steps--layout-default) .steps__body {
-			grid-row: span 2;
+			grid-row: 2 / -1;
 		}
 		:where(.steps--layout-default) .steps__title {
-			margin-block-start: var(--so-space-lg);
+			grid-row: 1;
+			margin-block-start: 0;
 		}
-		/* The hairline from the previous marker to this one; the first step's runs out of the list and is clipped. */
-		:where(.steps--layout-default) .steps__track::before {
-			content: '';
-			flex-shrink: 0;
-			width: calc(100% + var(--so-space-xl) - 40px - 2 * var(--so-space-xs));
+		:where(.steps--layout-default) .steps__timing {
+			grid-row: 2;
+		}
+		:where(.steps--layout-default) .steps__text {
+			grid-row: 3;
+		}
+		:where(.steps--layout-default .steps__body) :global(.steps__link) {
+			grid-row: 4;
+		}
+		:where(.steps--layout-default) .steps__track {
+			margin-block-end: var(--so-space-lg);
+		}
+		:where(.steps--layout-default .steps__step:not(:last-child)) .steps__track::before {
+			inset-block: calc(var(--marker-size) / 2) auto;
+			inset-inline: calc(var(--marker-size) + var(--so-space-xs)) calc(var(--so-space-xs) - var(--so-space-xl));
 			height: 1px;
-			margin-inline: calc(-100% - var(--so-space-xl) + 40px + var(--so-space-xs)) var(--so-space-xs);
-			background: color-mix(in srgb, currentColor 16%, transparent);
+			width: auto;
 		}
+	}
+	@container process (52rem <= width < 69rem) {
+		:where(.steps--layout-default) .steps__list:where(:has(> :nth-child(5))) {
+			grid-auto-flow: row;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.steps--layout-default) .steps__step:where(:nth-child(n+4)) {
+			margin-block-start: var(--so-space-xl);
+		}
+		:where(.steps--layout-default .steps__list:has(> :nth-child(5)) .steps__step:nth-child(3)) .steps__track::before {
+			content: none;
+		}
+	}
 
-		/* Split: the heading takes two fifths, the steps run down the rest, the button under the heading. */
+	/* Both sides land on the site grid. Avoid reserving tracks for a
+	   cleared list or introduction, and stack in a narrow slot. */
+	@media (min-width: 1024px) {
 		:where(.steps--layout-split) .steps__inner {
+			--step-columns: max(2, var(--so-grid-columns));
+			--step-line: calc(1 + round(max(1, min(var(--step-columns) - 1, var(--step-columns) * var(--steps-split) / 12)), 1));
 			display: grid;
-			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--steps-split) / 10) minmax(0, 1fr);
-			grid-template-rows: auto 1fr;
+			grid-template-columns: repeat(var(--step-columns), minmax(0, 1fr));
+			grid-auto-rows: auto;
 			align-items: start;
-			column-gap: var(--so-space-3xl);
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.steps--layout-split) .steps__side,
+		:where(.steps--layout-split .steps__inner) :global(.steps__action) {
+			grid-column: 1 / var(--step-line);
 		}
 		:where(.steps--layout-split) .steps__list {
-			grid-row: span 2 / span 2;
+			grid-column: var(--step-line) / -1;
+			grid-row: 1 / span 2;
+		}
+		:where(.steps--layout-split) .steps__list:where(:first-child),
+		:where(.steps--layout-split) .steps__side:where(:not(:has(~ .steps__list .steps__step))) {
+			grid-column: 1 / -1;
+			grid-row: auto;
+		}
+	}
+	@container process (width < 52rem) {
+		:where(.steps--layout-split) .steps__list,
+		:where(.steps--layout-split) .steps__side,
+		:where(.steps--layout-split .steps__inner) :global(.steps__action) {
+			grid-column: 1 / -1;
+			grid-row: auto;
 		}
 	}
 </style>

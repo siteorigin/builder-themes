@@ -1,10 +1,5 @@
 <script>
-	/**
-	 * Process steps, plain: an eyebrow, a heading and supporting copy, then a numbered list of steps, each a marker with
-	 * its icon, a title and a description, and an optional button after them. Its layout (the steps in a row, or the
-	 * heading beside them) is a modifier class for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
-	 */
+	/** A process in order. Only steps with content advance the count. */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -17,6 +12,9 @@
 		steps,
 		actionLabel = '',
 		actionLink = null,
+		markerStyle = 'icon',
+		actionStyle = 'primary',
+		so_editing = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -39,6 +37,9 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
+	hidden={!so_editing && !hasIntro && !has(steps) && !(has(actionLabel) && has(actionLink))}
+	data-marker={markerStyle}
+	data-editing={so_editing || undefined}
 	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
@@ -56,19 +57,37 @@
 		{/if}
 		{#if has(steps)}
 			<ol class={['steps__list', so_o?.list]}>
-				{#each steps as step (step.id)}
-					<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
-						<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></span>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-						{#if has(step.description)}
-							<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
-						{/if}
-					</li>
+				{#each steps as item, i (item.id)}
+					{#if so_editing || has(item.title) || has(item.description) || has(item.timing) || (has(item.linkLabel) && has(item.link))}
+						<li class={['steps__step', so_o?.step, so_oi?.[item.id]?.step]}>
+							{#if markerStyle !== 'none'}
+								<div class="steps__track" aria-hidden="true">
+									<div class={['steps__marker', so_o?.marker, so_oi?.[item.id]?.marker]}>
+										{#if markerStyle === 'icon'}<SoIcon name={item.icon} />{:else}{i + 1}{/if}
+									</div>
+								</div>
+							{/if}
+							<div class="steps__body">
+								{#if has(item.title)}
+									<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', item.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[item.id]?.stepTitle]}>{item.title}</svelte:element>
+								{/if}
+								{#if has(item.timing)}
+									<p data-so-text={so_text?.('steps.timing', item.id)} class={['steps__timing', so_o?.timing, so_oi?.[item.id]?.timing]}>{@render prose(item.timing)}</p>
+								{/if}
+								{#if has(item.description)}
+									<p data-so-text={so_text?.('steps.description', item.id)} class={['steps__text', so_o?.stepText, so_oi?.[item.id]?.stepText]}>{@render prose(item.description)}</p>
+								{/if}
+								{#if has(item.linkLabel) && (has(item.link) || so_editing)}
+									<SoLink data-so-text={so_text?.('steps.linkLabel', item.id)} link={item.link} appearance="text" class={['steps__link', so_o?.stepLink, so_oi?.[item.id]?.stepLink]}>{item.linkLabel}</SoLink>
+								{/if}
+							</div>
+						</li>
+					{/if}
 				{/each}
 			</ol>
 		{/if}
-		{#if has(actionLabel)}
-			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+		{#if has(actionLabel) && (has(actionLink) || so_editing)}
+			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle} class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
 		{/if}
 	</div>
 </section>
@@ -92,20 +111,21 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/* The Container's split, in the split layout: how many of ten columns the heading takes beside the steps. */
+	/* The Container's split, in the split layout: how many of twelve columns the heading takes beside the steps. */
 	:where(.steps__inner) {
-		--steps-split: 4;
+		--steps-split: 5;
 	}
 	@media (min-width: 768px) {
 		:where(.steps--layout-split .steps__inner) {
-			display: flex;
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
 		:where(.steps--layout-split .steps__inner > .steps__side) {
-			flex: 0 0 calc(100% * var(--steps-split) / 10);
+			grid-column: span var(--steps-split);
 			min-width: 0;
 		}
 		:where(.steps--layout-split .steps__inner > .steps__list) {
-			flex: 1 1 0;
+			grid-column: span calc(12 - var(--steps-split));
 			min-width: 0;
 		}
 	}

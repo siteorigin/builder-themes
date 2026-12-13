@@ -20,14 +20,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "A heading for this section",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,7 +70,8 @@
 			"default": "A sentence or two that introduces this section and says who it is for.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"steps": {
 			"type": "list",
@@ -84,14 +87,37 @@
 					"type": "string",
 					"label": "Title",
 					"default": "Step",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 165
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "Say what happens at this step and what the client gets from it.",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 650
+				},
+				"timing": {
+					"type": "string",
+					"label": "Time or stage",
+					"default": "",
+					"maxLength": 80,
+					"description": "A date, an estimate or the name of a stage. Leave empty to omit."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 80
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
@@ -99,37 +125,62 @@
 					"id": "item-1",
 					"icon": "circle-check",
 					"title": "First step",
-					"description": "A sentence or two about the first step."
+					"description": "A sentence or two about the first step.",
+					"timing": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
 					"icon": "circle-check",
 					"title": "Second step",
-					"description": "A sentence or two about the second step."
+					"description": "A sentence or two about the second step.",
+					"timing": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
 					"icon": "circle-check",
 					"title": "Third step",
-					"description": "A sentence or two about the third step."
+					"description": "A sentence or two about the third step.",
+					"timing": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
 					"icon": "circle-check",
 					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step."
+					"description": "A sentence or two about the fourth step.",
+					"timing": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 6,
 			"titleField": "title",
-			"min": 2,
+			"min": 1,
 			"sampleDefault": true
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",
@@ -139,6 +190,62 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"markerStyle": {
+			"type": "enum",
+			"label": "Step markers",
+			"default": "icon",
+			"options": [
+				{
+					"value": "icon",
+					"label": "Icons"
+				},
+				{
+					"value": "number",
+					"label": "Numbers"
+				},
+				{
+					"value": "none",
+					"label": "No markers"
+				}
+			],
+			"group": "Display",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "timeline"
+					},
+					"value": "number"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "cards"
+					},
+					"value": "number"
+				}
+			]
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Button style",
+			"default": "primary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Solid"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline"
+				},
+				{
+					"value": "text",
+					"label": "Text with arrow"
+				}
+			],
+			"group": "Actions"
 		}
 	},
 	"copyFields": [
@@ -147,7 +254,9 @@
 		"lead",
 		"steps.title",
 		"steps.description",
-		"actionLabel"
+		"actionLabel",
+		"steps.timing",
+		"steps.linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -156,85 +265,128 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "list",
-					"tag": "ol",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-step",
-							"list": "steps",
+							"kind": "element",
+							"id": "introSide",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "step",
-									"tag": "li",
+									"id": "intro",
+									"tag": "div",
 									"children": [
 										{
 											"kind": "text",
-											"id": "stepTitle",
-											"tag": "h3",
+											"id": "eyebrow",
+											"tag": "p",
 											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
+												"$prop": "eyebrow"
+											}
 										},
 										{
 											"kind": "text",
-											"id": "stepText",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
 											"tag": "p",
 											"text": {
-												"$item": "description"
+												"$prop": "lead"
 											}
 										}
 									]
 								}
 							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ol",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-step",
+									"list": "steps",
+									"children": [
+										{
+											"kind": "element",
+											"id": "step",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "stepTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "timing",
+													"tag": "p",
+													"text": {
+														"$item": "timing"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "stepText",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "stepLink",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "primary",
-					"when": {
-						"$prop": "actionLabel"
-					}
 				}
 			]
 		}
@@ -260,19 +412,27 @@
 					"css": "--steps-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of ten columns the heading takes beside the steps in the Split layout, from desktop up; the steps take the rest.",
+					"description": "Heading columns out of twelve in the split layout.",
 					"min": 3,
-					"max": 5,
+					"max": 7,
 					"step": 1,
-					"default": 4,
+					"default": 5,
 					"presets": [
 						{
-							"value": 3,
+							"value": 4,
 							"label": "Wide steps"
 						},
 						{
 							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
 							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
 						}
 					]
 				}
@@ -369,6 +529,24 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"timing": {
+			"nodeId": "timing",
+			"label": "Time or stage",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"stepLink": {
+			"nodeId": "stepLink",
+			"label": "Step action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
 		}
 	},
 	"handles": [
@@ -381,8 +559,8 @@
 				"introSide",
 				"list"
 			],
-			"of": 10,
-			"sizing": "space"
+			"of": 12,
+			"sizing": "tracks"
 		}
 	],
 	"variantAxes": {
@@ -412,6 +590,12 @@
 				},
 				"split": {
 					"label": "Heading beside steps"
+				},
+				"timeline": {
+					"label": "Vertical timeline"
+				},
+				"cards": {
+					"label": "Cards"
 				}
 			}
 		}
