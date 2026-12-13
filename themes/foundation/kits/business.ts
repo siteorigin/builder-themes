@@ -6,40 +6,44 @@ import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import { ACROSS } from '../content-styles';
 
 const DESCRIPTION = '{siteName} is an independent interior design studio creating calm, practical homes and small workplaces.';
 
 /** The picture from edge to edge of the window, close under the header, and the words across the band below it. */
 const MODEL_FIRST = {
   root: { base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.2xl') }, phone: { paddingBlockEnd: tok('space.xl') } },
-  container: { base: { layout: 'stack', gap: '0px', customCss: 'flex-direction: column-reverse' } },
+  container: { base: { layout: 'stack', gap: '0px' } },
   figure: {
-    base: { aspectRatio: '22/9', maxHeight: 'max(22rem, calc(100vh - 17.25rem))', width: 'calc(100% + 2 * var(--hero-bleed))', minHeight: '0px', marginInlineStart: 'calc(-1 * var(--hero-bleed))', marginInlineEnd: 'calc(-1 * var(--hero-bleed))' },
+    base: { order: -1, aspectRatio: '22/9', maxHeight: 'max(22rem, calc(100vh - 17.25rem))', width: 'calc(100% + 2 * var(--hero-bleed))', minHeight: '0px', marginInlineStart: 'calc(-1 * var(--hero-bleed))', marginInlineEnd: 'calc(-1 * var(--hero-bleed))' },
     tablet: { aspectRatio: '16/9' },
     phone: { aspectRatio: '1/1', overflow: 'hidden' }
   },
   // The card edge shows above and below the room, so it can't be taken for a real one. A phone holds the whole model, wall to wall, and the fingers in it.
   media: { base: { objectPosition: '50% 64%' }, tablet: { objectPosition: '50% 80%' }, phone: { objectPosition: '24% 50%' } },
   content: {
-    base: { width: 'fill', paddingBlockStart: tok('space.sm'), paddingBlockEnd: '0px', paddingInline: '0px', columnGap: tok('space.2xl'), rowGap: tok('space.sm'), customCss: 'display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center' },
-    tablet: { customCss: 'display: flex' },
-    phone: { paddingBlockStart: tok('space.lg'), customCss: 'display: flex' }
+    base: {
+      layout: 'grid', gridTemplate: 'minmax(42%, 1fr) auto', align: 'center', columnGap: tok('space.2xl'), rowGap: tok('space.sm'),
+      width: 'fill', paddingBlockStart: tok('space.sm'), paddingBlockEnd: '0px', paddingInline: '0px'
+    },
+    tablet: { layout: 'stack' },
+    phone: { paddingBlockStart: tok('space.lg'), layout: 'stack' }
   },
   // One line as wide as the model above it; a longer one wraps at the same size.
-  heading: { base: { textStyle: tok('text.display'), maxWidth: 'none', customCss: 'grid-column: 1 / -1; font-size: clamp(2.5rem, 6.6vw, 5.5rem); line-height: 1.02' }, phone: { customCss: 'font-size: clamp(2.125rem, 10vw, 2.75rem); line-height: 1.06' } },
+  heading: { base: { textStyle: tok('text.display'), maxWidth: '100%', columnSpan: 'full', fontSize: 'clamp(2.5rem, 6.6vw, 5.5rem)', lineHeight: '1.02' }, phone: { fontSize: 'clamp(2.125rem, 10vw, 2.75rem)', lineHeight: '1.06' } },
   lead: { base: { maxWidth: '40em' } }
 };
 
 /** A picture with nothing round it, square at its corners as cut card is. */
-const PLAIN_PICTURE = { width: 'fill', aspectRatio: '5/4', objectFit: 'cover', radius: '0px' } as const;
+const PLAIN_PICTURE = { width: 'fill', minHeight: '0px', aspectRatio: '5/4', objectFit: 'cover', radius: '0px' } as const;
 
 /** A strip of the card turned over along the top, its other side the brand's, cut off at a slant at its far end. */
 const FOLD = 'background-image: linear-gradient(to bottom right, var(--so-color-inverse) 50%, transparent 50%), linear-gradient(var(--so-color-inverse), var(--so-color-inverse)); background-repeat: no-repeat; background-size: 1.75rem 1.75rem, calc(100% - 1.75rem) 1.75rem; background-position: 100% 0, 0 0';
 
 /** The price list set large, as a shop window would letter it: the name and the price in the display face. */
 const PRICE_LEDGER = {
-  name: { base: { textStyle: tok('text.h2'), customCss: 'font-size: calc(var(--so-text-h2-size) * 0.72)' }, phone: { textStyle: tok('text.h3'), customCss: 'font-size: var(--so-text-h3-size)' } },
-  price: { base: { textStyle: tok('text.h2'), color: tok('color.brand'), customCss: 'font-size: calc(var(--so-text-h2-size) * 0.8)' }, phone: { textStyle: tok('text.h3'), customCss: 'font-size: var(--so-text-h3-size)' } }
+  name: { base: { textStyle: tok('text.h2'), fontSize: 'calc(var(--so-text-h2-size) * 0.72)' }, phone: { textStyle: tok('text.h3') } },
+  price: { base: { textStyle: tok('text.h2'), color: tok('color.brand'), fontSize: 'calc(var(--so-text-h2-size) * 0.8)' }, phone: { textStyle: tok('text.h3') } }
 };
 
 /** The way out of a page: the surround's color from edge to edge, with nothing boxed in. */
@@ -57,9 +61,9 @@ const closing = (b: ContentBuilder, heading: string, lead: string, label: string
 /** A painted shopfront: the words across its sign board as large as the board is wide, and the front itself edge to edge under them. */
 const SHOPFRONT = {
   root: { base: { paddingInline: '0px', paddingBlockStart: tok('space.xl'), paddingBlockEnd: '0px' }, phone: { paddingBlockStart: tok('space.lg') } },
-  container: { base: { maxWidth: 'none', rowGap: '0px' } },
+  container: { base: { maxWidth: '100%', rowGap: '0px' } },
   content: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.lg') } },
-  heading: { base: { maxWidth: 'none', customCss: 'font-size: min(10vw, 14rem); line-height: 1' }, phone: { customCss: 'font-size: 17vw; line-height: 0.95' } },
+  heading: { base: { maxWidth: '100%', fontSize: 'min(10vw, 14rem)', lineHeight: '1' }, phone: { fontSize: '17vw', lineHeight: '0.95' } },
   frame: { base: { border: '0px solid transparent', radius: '0px', shadow: 'none', background: 'transparent' } },
   media: { base: { aspectRatio: '5/2' }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '1/1' } }
 };
@@ -67,15 +71,12 @@ const SHOPFRONT = {
 /** The table as wide as the window, close under its words. */
 const TABLETOP = {
   root: { base: { paddingInline: '0px', paddingBlockStart: tok('space.3xl'), paddingBlockEnd: '0px' }, phone: { paddingBlockStart: tok('space.2xl') } },
-  container: { base: { maxWidth: 'none', rowGap: '0px' } },
-  content: { base: { paddingBlockEnd: tok('space.xl'), maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', paddingInline: tok('container.gutter') } },
-  heading: { base: { maxWidth: 'none' } },
+  container: { base: { maxWidth: '100%', rowGap: '0px' } },
+  content: { base: { paddingBlockEnd: tok('space.xl'), ...ACROSS } },
+  heading: { base: { maxWidth: '100%' } },
   frame: SHOPFRONT.frame,
   media: { base: { aspectRatio: '2/1', objectPosition: '50% 30%' }, phone: { aspectRatio: '3/2' } }
 };
-
-/** A row of words across the page, as wide as everything else. */
-const ACROSS = { width: 'fill', maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', paddingInline: tok('container.gutter') } as const;
 
 /** The three in the picture, and what each is doing in it. */
 const WHO = [
@@ -88,7 +89,11 @@ const WHO = [
 const LINE = '3px solid var(--so-color-mat-soft)';
 
 /** A line of lettering that is also the way to ring or write. */
-const LETTERED = { base: { textStyle: tok('text.h1'), color: tok('color.on-inverse'), textDecorationLine: 'none', customCss: 'display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere' }, 'base:hover': { textDecorationLine: 'underline' }, phone: { customCss: 'display: inline-flex; align-items: center; min-height: 44px; font-size: min(8.4vw, 2.25rem)' } } as const;
+const LETTERED = {
+  base: { textStyle: tok('text.h1'), color: tok('color.on-inverse'), outlineColor: tok('color.on-inverse'), textDecorationLine: 'none', align: 'center', minHeight: '44px', customCss: 'display: inline-flex' },
+  'base:hover': { textDecorationLine: 'underline' },
+  phone: { fontSize: 'clamp(1.5rem, 8.4vw, 2.25rem)' }
+} as const;
 
 export const BUSINESS_KIT: SiteKit = siteKit(
   {
@@ -117,8 +122,8 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           b.el('cut-pair', 'div', { name: 'Before and after', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', columnGap: tok('space.2xl'), rowGap: tok('space.lg'), align: 'end', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, tablet: { columnGap: tok('space.lg') }, phone: { gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', columnGap: tok('space.sm'), rowGap: tok('space.md') } } }, [
             b.image('corner-before', sampleImage('corner-square'), { name: 'Before', styles: { base: PLAIN_PICTURE, phone: { aspectRatio: '1/1', objectPosition: '85% 50%' } } }),
             b.image('corner-after', sampleImage('corner-round'), { name: 'After', styles: { base: PLAIN_PICTURE, phone: { aspectRatio: '1/1', objectPosition: '80% 50%' } } }),
-            b.text('before-words', 'p', 'This corner would have caught your hip every time you went to the sink.', { name: 'What was wrong', styles: { base: { textStyle: tok('text.lead'), maxWidth: '20em', customCss: 'align-self: start; text-wrap: pretty' }, phone: { customCss: 'align-self: start; font-size: 1rem; line-height: 1.5' } } }),
-            b.text('after-words', 'h2', 'So we cut it off', { name: 'What we did', styles: { base: { textStyle: tok('text.display'), customCss: 'align-self: start; text-wrap: balance' }, phone: { textStyle: tok('text.h2') } } })
+            b.text('before-words', 'p', 'This corner would have caught your hip every time you went to the sink.', { name: 'What was wrong', styles: { base: { textStyle: tok('text.lead'), maxWidth: '20em', alignSelf: 'start' }, phone: { fontSize: '1rem', lineHeight: '1.5' } } }),
+            b.text('after-words', 'h2', 'So we cut it off', { name: 'What we did', styles: { base: { textStyle: tok('text.display'), alignSelf: 'start' }, phone: { textStyle: tok('text.h2') } } })
           ])
         ]),
         // And the curve, built: the finished kitchen across the window.
@@ -129,7 +134,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           lead: 'The stonemason got the piece of card. The curve you walk past is the one you tried.',
           image: sampleImage('green-kitchen'),
           caption: ''
-        }, { variant: { frame: 'plain' }, anchor: 'work', overrides: { ...SHOPFRONT, root: { base: { paddingInline: '0px', paddingBlockStart: '0px', paddingBlockEnd: '0px' } }, heading: { base: { textStyle: tok('text.h1'), maxWidth: 'none' } }, content: { base: { maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.xl') } }, media: { base: { aspectRatio: '2/1', objectPosition: '50% 60%' }, phone: { aspectRatio: '1/1', objectPosition: '70% 50%' } } } }),
+        }, { variant: { frame: 'plain' }, anchor: 'work', overrides: { ...SHOPFRONT, root: { base: { paddingInline: '0px', paddingBlockStart: '0px', paddingBlockEnd: '0px' } }, heading: { base: { textStyle: tok('text.h1'), maxWidth: '100%' } }, content: { base: { ...ACROSS, paddingBlockEnd: tok('space.xl') } }, media: { base: { aspectRatio: '2/1', objectPosition: '50% 60%' }, phone: { aspectRatio: '1/1', objectPosition: '70% 50%' } } } }),
         // What can be bought, in the order a project takes it, each with its price.
         b.place('pricing.menu', {
           eyebrow: '',
@@ -153,21 +158,21 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           lead: '',
           image: sampleImage('team'),
           caption: ''
-        }, { variant: { frame: 'plain' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.lg') } }, heading: { base: { maxWidth: 'none' } }, container: { base: { rowGap: tok('space.lg') } }, media: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '3/2' } } } }),
+        }, { variant: { frame: 'plain' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.lg') } }, heading: { base: { maxWidth: '100%' } }, container: { base: { rowGap: tok('space.lg') } }, media: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '3/2' } } } }),
         // Who is who, said as the picture shows them, and what came of it: a strip of wall cut short and pieced out with tape.
         b.el('too-short', 'section', { name: 'The wall cut too short', styles: { base: { paddingBlockEnd: tok('space.section') }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [
           b.el('too-short-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.xl') }, phone: { gap: tok('space.lg') } } }, [
-            b.el('who', 'p', { name: 'Who is who', styles: { base: { textStyle: tok('text.h2'), maxWidth: '33em', customCss: 'display: block; font-weight: 400; line-height: 1.4; text-wrap: pretty' }, phone: { customCss: 'display: block; font-weight: 400; font-size: 1.4375rem; line-height: 1.4; text-wrap: pretty' } } }, WHO.flatMap((w, n) => [
-              b.text(`who-${n + 1}`, 'span', w.name, { name: 'Name', styles: { base: { color: tok('color.brand'), customCss: 'font-weight: 600; white-space: nowrap' } } }),
+            b.el('who', 'p', { name: 'Who is who', styles: { base: { textStyle: tok('text.h2'), maxWidth: '33em', layout: 'block', fontWeight: '400', lineHeight: '1.4' }, phone: { fontSize: 'var(--so-text-h3-size)' } } }, WHO.flatMap((w, n) => [
+              b.text(`who-${n + 1}`, 'span', w.name, { name: 'Name', styles: { base: { color: tok('color.brand'), fontWeight: '600', maxWidth: '100%', customCss: 'display: inline-block' } } }),
               b.text(`who-role-${n + 1}`, 'span', ` (${w.role})`, { name: 'Role', styles: { base: { textStyle: tok('text.body'), color: tok('color.muted') } } }),
               b.text(`who-does-${n + 1}`, 'span', ` ${w.does} `, { name: 'What they are doing' })
             ])),
             b.el('strip', 'div', { name: 'Strip of card, pieced out', styles: { base: { layout: 'row', gap: '0px', align: 'stretch', minHeight: '8rem' }, phone: { minHeight: '7.25rem' } } }, [
-              b.el('strip-long', 'div', { name: 'The piece cut short', styles: { base: { layout: 'stack', justify: 'center', background: tok('color.mat-soft'), color: tok('color.text'), paddingInline: tok('space.lg'), paddingBlock: tok('space.md'), minWidth: '0px', customCss: 'flex: 1 1 auto' }, phone: { paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('space.xl') } } }, [
-                b.text('strip-words', 'p', 'So we cut another one.', { name: 'Words', styles: { base: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' }, tablet: { textStyle: tok('text.h2') }, phone: { customCss: 'font-size: 1.75rem; line-height: 1.15; text-wrap: balance' } } })
+              b.el('strip-long', 'div', { name: 'The piece cut short', styles: { base: { layout: 'stack', justify: 'center', background: tok('color.mat-soft'), color: tok('color.text'), paddingInline: tok('space.lg'), paddingBlock: tok('space.md'), minWidth: '0px', flexGrow: 1 }, phone: { paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('space.xl') } } }, [
+                b.text('strip-words', 'p', 'So we cut another one.', { name: 'Words', styles: { base: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' }, tablet: { textStyle: tok('text.h2') }, phone: { fontSize: '1.75rem', lineHeight: '1.15', customCss: 'text-wrap: balance' } } })
               ]),
-              b.el('tape', 'div', { name: 'Masking tape', styles: { base: { width: '5.5rem', height: '3rem', background: 'color-mix(in srgb, var(--so-color-accent) 32%, var(--so-color-surface))', customCss: 'flex: none; align-self: center; margin-inline: -2.75rem; rotate: -5deg' }, phone: { width: '3.25rem', height: '2.25rem', customCss: 'flex: none; align-self: center; margin-inline: -1.625rem; rotate: -5deg' } } }, []),
-              b.el('strip-patch', 'div', { name: 'The piece added', styles: { base: { width: '23%', background: 'color-mix(in srgb, var(--so-color-mat-soft) 90%, var(--so-color-text))', marginInlineStart: '5px', marginBlockStart: '7px', customCss: 'flex: none' } } }, [])
+              b.el('tape', 'div', { name: 'Masking tape', styles: { base: { width: '5.5rem', height: '3rem', background: 'color-mix(in srgb, var(--so-color-accent) 32%, var(--so-color-surface))', flexShrink: 0, alignSelf: 'center', marginInlineStart: '-2.75rem', marginInlineEnd: '-2.75rem', rotate: -5 }, phone: { width: '3.25rem', height: '2.25rem', marginInlineStart: '-1.625rem', marginInlineEnd: '-1.625rem' } } }, []),
+              b.el('strip-patch', 'div', { name: 'The piece added', styles: { base: { width: '23%', background: 'color-mix(in srgb, var(--so-color-mat-soft) 90%, var(--so-color-text))', marginInlineStart: tok('space.2xs'), marginBlockStart: tok('space.xs'), flexShrink: 0 } } }, [])
             ])
           ])
         ]),
@@ -183,18 +188,18 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'inverse' }, overrides: { heading: { base: { maxWidth: '14em' } }, grid: { base: { 'var:featuredShare': 6 } }, frame: { base: { background: 'transparent', border: '0px solid transparent', shadow: 'none', paddingBlock: '0px', paddingInline: '0px' } }, image: { base: { aspectRatio: '4/3' } }, caption: { base: { textStyle: tok('text.lead') } } } }),
         b.el('first-table', 'section', { name: 'How it began', styles: { base: { paddingBlock: tok('space.section') }, phone: { paddingBlock: tok('space.2xl') } } }, [
           b.el('first-table-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.lg') } } }, [
-            b.text('first-table-title', 'h2', 'Our first table was four feet wide', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), maxWidth: '12em', customCss: 'text-wrap: balance' } } }),
+            b.text('first-table-title', 'h2', 'Our first table was four feet wide', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), maxWidth: '12em' } } }),
             b.rich('first-table-text', [
               'Everyone had to fit round it. There are three of us now, in a workroom on Harbor Lane, and we still sit down together.',
               'The builder joins us early. A wall is easy to move while it is made of card.',
               'One old thing always stays. It might be a chair, a lamp or a door. It goes in first, and we draw the room round it.'
-            ], { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '36em', customCss: 'font-size: 1.5rem; line-height: 1.55; text-wrap: pretty' }, phone: { customCss: 'font-size: 1.125rem; line-height: 1.6; text-wrap: pretty' } } })
+            ], { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '36em', fontSize: '1.5rem', lineHeight: '1.55' }, phone: { fontSize: '1.125rem', lineHeight: '1.6' } } })
           ])
         ]),
         // The same strip of card, whole this time, from one side of the page to the other.
         b.el('whole-strip', 'section', { name: 'Invitation', styles: { base: { background: tok('color.mat-soft'), color: tok('color.text'), paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } } }, [
           b.el('whole-strip-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.md'), align: 'start' } } }, [
-            b.text('try-title', 'h2', 'What would you try in card?', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } } }),
+            b.text('try-title', 'h2', 'What would you try in card?', { name: 'Heading', styles: { base: { textStyle: tok('text.display') } } }),
             b.text('try-text', 'p', 'The first call takes fifteen minutes and is free. A two-hour visit costs a fixed $350.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', paddingBlockEnd: tok('space.sm') } } }),
             b.link('try-button', pageLink('contact'), 'Arrange a call', 'primary', { name: 'Button' })
           ])
@@ -213,7 +218,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         }, { variant: { frame: 'plain', layout: 'centered', tone: 'inverse' }, overrides: SHOPFRONT }),
         // What is painted by a shop's door, in letters to read from across the road: how to ring, how to write, then where and when.
         b.el('door-lettering', 'section', { name: 'Ring, write or call in', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.2xl') }, phone: { paddingBlock: tok('space.xl') } } }, [
-          b.el('door-lines', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: 'minmax(0, 1fr) auto', columnGap: tok('space.2xl'), rowGap: tok('space.md'), align: 'baseline' }, tablet: { layout: 'stack', gap: tok('space.xs') } } }, [
+          b.el('door-lines', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: 'minmax(37%, 1fr) auto', columnGap: tok('space.2xl'), rowGap: tok('space.md'), align: 'baseline' }, tablet: { layout: 'stack', gap: tok('space.xs') } } }, [
             b.link('door-phone', { type: 'tel', target: '+15550134' }, '+1 555 0134', 'link', { name: 'Phone', styles: LETTERED }),
             b.link('door-mail', { type: 'email', target: 'hello@example.com' }, 'hello@example.com', 'link', { name: 'Email', styles: LETTERED }),
             b.text('door-place', 'p', '12 Harbor Lane, Millbrook', { name: 'Address', styles: { base: { textStyle: tok('text.lead') }, tablet: { paddingBlockStart: tok('space.sm') } } }),
@@ -254,15 +259,15 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           b.el('worktop', 'div', { name: 'Worktop from above', styles: { base: { layout: 'stack', gap: '0px' }, phone: { paddingInlineStart: '22%', order: -1 } } }, [
             b.el('drawn-corner', 'div', { name: 'The corner as it was drawn', styles: { base: { minHeight: '28rem', layout: 'stack', borderInlineStart: '3px dashed var(--so-color-mat-strong)', borderBlockEnd: '3px dashed var(--so-color-mat-strong)', flexGrow: 1 }, phone: { minHeight: '13rem' } } }, [
               b.el('cut-corner', 'div', { name: 'The corner as it was cut', styles: { base: { layout: 'row', justify: 'end', align: 'start', gap: 'min(var(--so-space-2xl), 4vw)', background: tok('color.mat-strong'), radiusEndStart: 'min(16rem, 50%)', paddingBlockStart: '4rem', paddingInlineEnd: tok('space.2xl'), flexGrow: 1 }, phone: { radiusEndStart: '8rem', paddingBlockStart: '2.25rem', paddingInlineEnd: 'min(1.25rem, 6vw)' } } }, [
-                b.el('hob', 'div', { name: 'Hob', styles: { base: { width: 'min(9.5rem, 14vw)', aspectRatio: '1/1', radius: '0.75rem', border: LINE, background: 'radial-gradient(circle closest-side, transparent calc(60% - 1px), var(--so-color-mat-soft) 60% calc(60% + 3px), transparent calc(60% + 4px)) 0 0 / 50% 50%', flexShrink: 0 }, tablet: { hidden: true }, phone: { hidden: true } } }, []),
+                b.el('hob', 'div', { name: 'Hob', styles: { base: { width: 'min(9.5rem, 14vw)', aspectRatio: '1/1', radius: '0.75rem', border: LINE, customCss: 'background-image: radial-gradient(circle closest-side, transparent calc(60% - 1px), var(--so-color-mat-soft) 60% calc(60% + 3px), transparent calc(60% + 4px)); background-size: 50% 50%', flexShrink: 0 }, tablet: { hidden: true }, phone: { hidden: true } } }, []),
                 b.el('sink', 'div', { name: 'Sink', styles: { base: { layout: 'stack', align: 'center', width: 'min(13rem, 18vw)', height: 'min(9.5rem, 14vw)', radius: '1.25rem', border: LINE, background: 'radial-gradient(circle at 50% 62%, var(--so-color-mat-soft) 0.4rem, transparent calc(0.4rem + 1px))', flexShrink: 0 }, tablet: { width: 'min(11rem, 28vw)' }, phone: { width: 'min(8.5rem, 50vw)', height: 'min(5.5rem, 27vw)', radius: '0.75rem' } } }, [
-                  b.el('tap', 'div', { name: 'Tap', styles: { base: { width: '0.75rem', height: '3.75rem', radius: '0px 0px 0.375rem 0.375rem', background: tok('color.mat-soft'), marginBlockStart: '-1.5rem' }, phone: { width: '0.5rem', height: '2.25rem', marginBlockStart: '-1rem' } } }, [])
+                  b.el('tap', 'div', { name: 'Tap', styles: { base: { width: '0.75rem', height: '3.75rem', radiusEndStart: '0.375rem', radiusEndEnd: '0.375rem', background: tok('color.mat-soft'), marginBlockStart: '-1.5rem' }, phone: { width: '0.5rem', height: '2.25rem', marginBlockStart: '-1rem' } } }, [])
                 ])
               ])
             ]),
             // Three stools drawn up to it, half under the worktop.
             b.el('stools', 'div', { name: 'Stools', styles: { base: { layout: 'row', justify: 'end', gap: tok('space.xl'), paddingInlineEnd: tok('space.2xl') }, tablet: { gap: tok('space.md'), paddingInlineEnd: tok('space.md') }, phone: { gap: tok('space.sm'), paddingInlineEnd: 'min(1.25rem, 6vw)' } } }, [1, 2, 3].map((n) =>
-              b.el(`stool-${n}`, 'div', { name: 'Stool', styles: { base: { width: '5.5rem', height: '3.25rem', radius: '0px 0px 2.75rem 2.75rem', background: tok('color.mat-soft') }, tablet: { width: '4.5rem', height: '2.75rem' }, phone: { width: '3.25rem', height: '2rem' } } }, [])))
+              b.el(`stool-${n}`, 'div', { name: 'Stool', styles: { base: { width: '5.5rem', height: '3.25rem', radiusEndStart: '2.75rem', radiusEndEnd: '2.75rem', background: tok('color.mat-soft') }, tablet: { width: '4.5rem', height: '2.75rem' }, phone: { width: '3.25rem', height: '2rem' } } }, [])))
           ])
         ]),
         // The studio's table from above, with what to bring already on it, and each thing's line right under the thing.
@@ -278,7 +283,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         }, { variant: { frame: 'plain' }, overrides: TABLETOP }),
         b.el('bring-words', 'section', { name: 'What to bring', styles: { base: { background: tok('color.mat-soft'), color: tok('color.text'), paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } } }, [
           b.el('bring-inner', 'div', { name: 'Words', styles: { base: ACROSS } }, [
-            b.text('bring-text', 'p', 'A rough plan on a napkin. A photo from each corner, dishes and all. Something old that has to stay. If you have none of those, come anyway.', { name: 'Text', styles: { base: { textStyle: tok('text.h1'), maxWidth: '24em', customCss: 'font-weight: 400; line-height: 1.22; text-wrap: pretty' }, phone: { customCss: 'font-weight: 400; font-size: 1.75rem; line-height: 1.3; text-wrap: pretty' } } })
+            b.text('bring-text', 'p', 'A rough plan on a napkin. A photo from each corner, dishes and all. Something old that has to stay. If you have none of those, come anyway.', { name: 'Text', styles: { base: { textStyle: tok('text.h1'), maxWidth: '24em', fontWeight: '400', lineHeight: '1.22' }, phone: { fontWeight: '400', fontSize: '1.75rem', lineHeight: '1.3' } } })
           ])
         ]),
         b.place('faq.list', { eyebrow: '', heading: 'Asked at the first visit' }, {})
