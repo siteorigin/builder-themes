@@ -159,7 +159,7 @@ export const wallListing = (b: ContentBuilder, what: Listing): string[] => [
 ];
 /** The wall for things that are used: the tool in someone's hands fills the first screen's near side, its title in the page's own ground beside it. */
 export const toolListing = (b: ContentBuilder, what: Listing): string[] => [
-  b.place('intro.page', { eyebrow: '', heading: what.title, lead: what.lead, showBreadcrumbs: true, ...(what.image ? { image: what.image } : {}) }, { variant: { layout: 'media-start', tone: 'default' }, overrides: { container: { base: { 'var:copyShare': 5 } }, heading: { base: { textStyle: { token: 'text.display' } } }, figure: { tablet: { aspectRatio: '16/9' }, phone: { aspectRatio: '4/3' } }, media: { base: { objectPosition: what.position ?? '50% 50%' } } }, slots: { under: [categories(b, 'list')] } }),
+  b.place('intro.page', { eyebrow: '', heading: what.title, lead: what.lead, showBreadcrumbs: true, ...(what.image ? { image: what.image } : {}) }, { variant: { layout: 'media-start', tone: 'default' }, overrides: { container: { base: { 'var:copyShare': 5 } }, heading: { base: { textStyle: { token: 'text.display' } } }, figure: { tablet: { aspectRatio: '16/9' }, phone: { aspectRatio: '8/5' } }, media: { base: { objectPosition: what.position ?? '50% 50%' } } }, slots: { under: [categories(b, 'list')] } }),
   catalogue(b, what, { layout: 'wall' }),
   ...ending(b, what)
 ];

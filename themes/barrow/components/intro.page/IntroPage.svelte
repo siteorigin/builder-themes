@@ -458,7 +458,8 @@
 			mask-image: linear-gradient(to left, black 62%, transparent);
 		}
 	}
-	/* On a phone the words would cover most of the picture, so it stands whole above them, on the band's dark ground. */
+	/* On a phone the words would cover most of the picture, so it stands above them and its foot sinks into the band's
+	   dark ground, where the title begins. */
 	@media (max-width: 767.98px) {
 		.intro:where(.intro--layout-cover.intro--pictured) {
 			min-height: 0;
@@ -467,7 +468,7 @@
 		.intro__inner:where(.intro--layout-cover.intro--pictured *) {
 			display: flex;
 			flex-direction: column;
-			gap: var(--so-space-lg);
+			gap: 0;
 		}
 		.intro__figure:where(.intro--layout-cover *) {
 			position: relative;
@@ -475,9 +476,17 @@
 			z-index: auto;
 			order: -1;
 			margin-inline: calc(-1 * var(--so-container-gutter));
+			margin-block-end: -5rem;
 			aspect-ratio: 4 / 3;
 		}
-		.intro__figure:where(.intro--layout-cover *)::after,
+		.intro__figure:where(.intro--layout-cover *)::after {
+			inset: auto 0 -1px;
+			height: 11rem;
+			background: linear-gradient(to top, var(--so-color-inverse) 2.5rem, color-mix(in srgb, var(--so-color-inverse) 84%, transparent) 5rem, transparent);
+		}
+		.intro__content:where(.intro--layout-cover.intro--pictured *) {
+			z-index: 1;
+		}
 		.intro__content:where(.intro--layout-cover.intro--pictured *)::before {
 			content: none;
 		}

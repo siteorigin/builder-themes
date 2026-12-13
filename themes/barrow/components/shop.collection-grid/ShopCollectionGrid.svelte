@@ -6,7 +6,7 @@
 	 * it beside it and its picture at the line's end.
 	 * As Category links, it is the row of categories under a collection's title: each name a link, the collection the
 	 * page shows marked as the current page, so a shopper moves to the next category without the menu. As a Category list,
-	 * the same links stand one to a ruled line, for a narrow column.
+	 * the same links stand one to a ruled line, for a narrow column; on a phone they run on in a line, above the products.
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
@@ -572,6 +572,19 @@
 	.collection-grid__link:where(.collection-grid--layout-list *) {
 		flex: 1;
 		min-height: 48px;
+	}
+	/* On a phone the list would stand between the title and the products, so its names run on in a line instead. */
+	@media (max-width: 767.98px) {
+		.collection-grid__links:where(.collection-grid--layout-list *) {
+			flex-direction: row;
+			border-block-start: 0;
+		}
+		.collection-grid__link-item:where(.collection-grid--layout-list *) {
+			border-block-end: 0;
+		}
+		.collection-grid__link:where(.collection-grid--layout-list *) {
+			min-height: 44px;
+		}
 	}
 	.collection-grid:where(.collection-grid--tone-plain) {
 		padding: 0;
