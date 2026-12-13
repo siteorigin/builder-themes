@@ -256,41 +256,18 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'philosophy', title: 'Philosophy', route: '/philosophy/', description: 'What {siteName} believes about looking after a family’s money: patience, letters you can follow and a fee you can see.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Looking after money is mostly looking after people', lead: 'The decisions that matter most are rarely about markets. They are about what the money is for, who it is for, and how much worry it is worth.', image: sampleImage('principal-at-window') }, { variant: { tone: 'inverse', layout: 'band' }, overrides: { media: { base: { objectPosition: '72% 8%' } } } }),
-        b.place(
-          'content.text',
-          {
-            eyebrow: 'What we believe',
-            heading: 'Wealth brings questions as well as choices',
-            body: [
-              'A sale, an inheritance or a long career leaves a family with more to decide, not less: how much to spend, how much to give, what to tell the children, and who to trust with the detail.',
-              'We think those questions deserve one person who knows the whole picture, time to think them through, and answers written down so the family can come back to them.'
-            ]
-          },
-          sheet
-        ),
-        b.place('features.grid', {
-          eyebrow: 'Four convictions',
-          heading: 'How that shapes the way we work',
-          lead: '',
-          advisedByLabel: '',
-          items: [
-            { title: 'Patience', description: 'We change portfolios rarely and deliberately. Most of the value we add is in the mistakes we help families avoid.', advisers: '', linkLabel: '', link: null },
-            { title: 'Letters, not jargon', description: 'Every report and every recommendation is written to be read by you, not by another professional.', advisers: '', linkLabel: '', link: null },
-            { title: 'Proportion', description: 'We look after a limited number of families, so each one has the time it needs from the person responsible.', advisers: '', linkLabel: '', link: null },
-            { title: 'A fee you can see', description: 'We are paid by you alone, on a schedule you have agreed. Nothing we recommend changes what we earn.', advisers: '', linkLabel: 'How we are paid', link: pageLink('fees') }
+        // What the office believes, shown being done: a professional's phrase struck out and put as the family would say it.
+        b.place('hero.amended', { struck: 'Intergenerational wealth transfer', heading: 'Giving money to the children.', lead: 'A recommendation ought to make sense to everyone concerned. Including the children.' }, { variant: { tone: 'sheet' } }),
+        b.place('intro.page', { eyebrow: '', heading: 'The shares a parent chose', headingLevel: 'h2', lead: 'Sometimes a family would like to keep them for precisely that reason. It can go in the investment mandate.', image: sampleImage('parents-shares'), showBreadcrumbs: false }, { variant: { tone: 'inverse', layout: 'band' }, name: 'Shares worth keeping', overrides: { media: { base: { objectPosition: '100% 50%' } } } }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Patience, and a fee you can see',
+          body: [
+            'We change portfolios rarely and deliberately. Most of the value we add is in the mistakes we help families avoid.',
+            { type: 'p', spans: [{ text: 'We are paid by you alone, on a schedule you have agreed, so nothing we recommend changes what we earn. ' }, { text: 'How we are paid', link: pageLink('fees') }] },
+            'And we look after a limited number of families, so each one has the time it needs from the person responsible.'
           ]
-        }, { variant: { layout: 'two-columns' } }),
-        b.place('content.media', {
-          eyebrow: 'Why four of us',
-          heading: 'One room, four people, and your papers on the table',
-          body: ['We could look after more families with a larger office and more layers between you and the person responsible. We would rather know each one well.', 'You will be let in by someone who knows you, and sit down with the person who makes the decisions.'],
-          points: [],
-          image: sampleImage('private-office'),
-          actionLabel: '',
-          linkLabel: 'Meet the office',
-          link: collectionLink('people')
-        }, { variant: { layout: 'plaque' } }),
+        }, { name: 'Patience and fees' }),
         b.place('cta.banner', introduction('If this sounds like the office you want', 'The introductory meetings carry no charge, and we will say honestly whether we are the right fit.'), closing)
       ]),
 
@@ -597,7 +574,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         key: 'people',
         settings: peopleSettings('The principals and colleagues of {siteName}.'),
         entryLayout: 'tenure-person-office',
-        archiveLayout: 'tenure-people-principals',
+        archiveLayout: 'tenure-people-table',
         inMenu: true,
         entries: [
           person({ name: 'Fiona Calder', slug: 'fiona-calder', date: '2026-08-04', principal: true, role: 'Founding principal', focus: 'Families after the sale of a business, and the whole picture', motto: 'The money should serve the family, not the other way round.', areas: 'Wealth planning, Business sale', email: 'fiona@calderprivate.example', photo: 'p-fiona-calder', bio: ['Fiona founded the office to give a small number of families the attention she felt they rarely got elsewhere.', 'She leads the work with families who have sold a business, and chairs every spring review she is responsible for.'] }),
@@ -610,7 +587,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         key: 'services',
         settings: servicesSettings('What {siteName} does: wealth planning, investment management, and family and succession.', { keeps: { type: 'string', label: 'What it looks after, for the list', multiline: true, description: 'A few things, one to a line. The list of services sets them large over its name.' } }),
         entryLayout: 'tenure-service-sheet',
-        archiveLayout: 'tenure-service-keeping',
+        archiveLayout: 'tenure-service-braced',
         inMenu: true,
         entries: [
           {

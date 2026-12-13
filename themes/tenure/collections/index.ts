@@ -189,7 +189,7 @@ export const TENURE_PERSON_STORY = personIntroduction(
   { peopleLabel: 'Also at the practice' }
 );
 
-const peopleDirectory = (about: { id: string; name: string; description: string }, layout: string, close: [heading: string, lead: string, ask: Ask]) => collectionLayout(
+const peopleDirectory = (about: { id: string; name: string; description: string }, layout: string, close: [heading: string, lead: string, ask: Ask], words: { heading: string; lead: string } = { heading: '', lead: '' }) => collectionLayout(
   {
     ...about,
     tags: ['people', 'team', 'directory', 'advisers', 'index'],
@@ -197,7 +197,7 @@ const peopleDirectory = (about: { id: string; name: string; description: string 
     kind: 'structured'
   },
   (b) => [
-    put(b, 'team.directory', { eyebrow: '', heading: '', lead: '' }, { variant: { layout }, name: 'Directory' }, { listSources: fromCollection('people', PEOPLE_FIELDS) }),
+    put(b, 'team.directory', { eyebrow: '', ...words }, { variant: { layout }, name: 'Directory' }, { listSources: fromCollection('people', PEOPLE_FIELDS) }),
     conversation(b, ...close)
   ]
 );
@@ -446,6 +446,14 @@ export const TENURE_SERVICE_KEEPING = collectionLayout(
   }
 );
 
+export const TENURE_SERVICE_BRACED = collectionLayout(
+  { id: 'tenure-service-braced', name: 'Services gathered by a brace', description: 'What each service looks after, large, one thing to a line, and a great brace gathering the list into the service’s name and who does the work; then a way to ask for an introduction.', tags: ['services', 'private office', 'index'], target: 'archive', kind: 'structured' },
+  (b) => [
+    put(b, 'features.braced', { heading: '' }, { name: 'Services' }, { listSources: fromCollection('items', { title: 'title', things: 'field.keeps', detail: 'field.advisedBy', link: 'entryLink' }, { direction: 'asc' }) }),
+    conversation(b, ...SERVICES_CLOSE.office, 'office')
+  ]
+);
+
 /**
  * Cover, drawn as the year it would pay in. The list shows the same year for every cover, so what differs between them
  * is the drawing; each cover's page opens on an example year of its own.
@@ -519,6 +527,12 @@ export const TENURE_PEOPLE_PRINCIPALS = peoplePrincipals(
   { id: 'tenure-people-principals', name: 'Principals', description: 'A small practice’s people: each principal beside the line they work by, set very large, and any colleagues under them; then a way to arrange a first conversation.' },
   { layout: 'voices' },
   ['A principal will call you', 'Tell us what has changed for your family, and the principal who knows that change best will ring to introduce themselves.', 'office']
+);
+export const TENURE_PEOPLE_TABLE = peopleDirectory(
+  { id: 'tenure-people-table', name: 'Round a table', description: 'Everyone in a small office round one drawn table, with an invitation laid on it; then a way to ask for an introduction.' },
+  'table',
+  ['A principal will call you', 'Tell us what has changed for your family, and the principal who knows that change best will ring to introduce themselves.', 'office'],
+  { heading: 'Come and sit down with us', lead: 'Here at the office, or at your own table.' }
 );
 export const TENURE_PEOPLE_BROKERS = peoplePrincipals(
   { id: 'tenure-people-brokers', name: 'Principals, with a review', description: 'Everyone in one photograph, their names large beneath it with what each of them does; then a way to have existing cover reviewed.' },
@@ -716,6 +730,7 @@ export const TENURE_COLLECTION_LAYOUTS: CollectionLayout[] = [
   TENURE_PEOPLE_DIRECTORY,
   TENURE_PEOPLE_PRACTICE,
   TENURE_PEOPLE_PRINCIPALS,
+  TENURE_PEOPLE_TABLE,
   TENURE_PEOPLE_BROKERS,
   TENURE_SERVICE_ENTRY,
   TENURE_SERVICE_PHOTO,
@@ -729,6 +744,7 @@ export const TENURE_COLLECTION_LAYOUTS: CollectionLayout[] = [
   TENURE_SERVICE_QUESTIONS,
   TENURE_SERVICE_MEETING,
   TENURE_SERVICE_KEEPING,
+  TENURE_SERVICE_BRACED,
   TENURE_COVER_ENTRY,
   TENURE_COVER_INDEX,
   TENURE_INSIGHT_ENTRY,

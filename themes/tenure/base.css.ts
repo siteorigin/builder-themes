@@ -486,6 +486,9 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
 .so-archive:has(+ section[class*='--tone-inverse']) { padding-block: var(--so-space-xl) 0; background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
 .so-archive:has(+ section[class*='--tone-inverse']) .so-archive__heading { color: inherit; font-size: calc(var(--so-text-display-size) * 1.28); line-height: 1; }
 .so-archive + section[class*='--tone-inverse']:not(${EXPLICIT_SPACING}) { padding-block-start: var(--so-space-md); }
+/* Where the first section says the thing itself, very large, the title above it is only the name of the page. */
+.so-archive.so-archive:has(+ section[class*='--quiet-title']) { padding-block: var(--so-space-lg) var(--so-space-xl); }
+.so-archive:has(+ section[class*='--quiet-title']) .so-archive__heading { font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); }
 /* An archive's title (the Builder's own header, which keeps its own padding below) and the list under it are one block:
    the list adds no room of its own above. */
 .so-archive + section.so-section:not(${EXPLICIT_SPACING}):not(${['muted', 'inverse', 'brand', 'sheet'].map((tone) => ends(`--tone-${tone}`)).join(', ')}) { padding-block-start: 0; }

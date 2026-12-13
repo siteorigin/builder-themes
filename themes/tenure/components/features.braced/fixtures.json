@@ -1,0 +1,87 @@
+{
+	"links": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"things": "The company.\nThe house.\nThe flat by the sea.",
+					"title": "Wealth planning",
+					"detail": "Everything on one page.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-2",
+					"things": "Two pensions.\nShares nobody has looked at since 1998.",
+					"title": "Investment management",
+					"detail": "Held in your name.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-3",
+					"things": "A trust your father set up.\nSchool fees for three.",
+					"title": "Family and succession",
+					"detail": "Who is given what, and when.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"one-line": {
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "item-1",
+					"things": "A shop.",
+					"title": "Business insurance",
+					"detail": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-2",
+					"things": "A van.\nA shed.\nA dog who thinks it is in charge of both.\nAnd the lease.",
+					"title": "Everything else",
+					"detail": "Ask us.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-words": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"things": "Grundstücksverkehrsgenehmigung.\nVermögensübertragungen.",
+					"title": "Testamentsvollstreckung und Nachfolge",
+					"detail": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		}
+	}
+}

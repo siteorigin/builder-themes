@@ -15,6 +15,9 @@
 	 * by side with no gaps, the names beneath; choosing an area keeps the whole firm in view and quietens the others. By
 	 * area: the list turned round, each area large and, beside it, the faces and names of whoever does that work.
 	 *
+	 * At a table: up to eight people round a long drawn table, half along each side, with the heading laid on it. Nothing
+	 * is filtered, since everyone can be seen at once; a larger firm gets the standard layout.
+	 *
 	 * Areas are written per person as text, separated by commas ("Retirement, Pensions"); the filter offers each area
 	 * once, in the order people first name it. Connected to a People collection, each person is an entry.
 	 */
@@ -81,6 +84,8 @@
 
 	/** Together needs every portrait: one gap would break the picture. */
 	const together = $derived(variant_layout === 'together' && list.length > 1 && !plates);
+	const atTable = $derived(variant_layout === 'table' && list.length > 1 && list.length <= 8);
+	const nearSide = $derived(Math.ceil(list.length / 2));
 	const byArea = $derived(variant_layout === 'areas' && areas.length > 1);
 	const peopleIn = (key) => list.filter((person) => areasOf(person).some((area) => keyOf(area) === key));
 	/** Whoever names no area is still listed, after the areas. */
@@ -142,15 +147,35 @@
 	</ul>
 {/snippet}
 
+{#snippet seats(group, side)}
+	<ul class={['dir__seats', `dir__seats--${side}`, so_o?.faces]} role="list">
+		{#each group as person (person.id)}
+			<li class={['dir__seat', so_o?.person]}>
+				<div class={['dir__portrait', so_o?.portrait]}>
+					{#if has(person.portrait)}
+						<SoImage image={{ ...person.portrait, alt: '' }} sizes="(min-width: 768px) 208px, 41vw" class="dir__image" />
+					{:else}
+						<span class="dir__initials" aria-hidden="true">{initials(person.name)}</span>
+					{/if}
+				</div>
+				<div class="dir__card">
+					<svelte:element this={itemHeading} class={['dir__name', so_o?.name]}>{#if person.link?.href}<SoLink link={person.link} appearance="plain" card="span" class="dir__link" data-so-text={so_text?.('people.name', person.id)}>{person.name}</SoLink>{:else}<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>{/if}</svelte:element>
+					{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class={['dir__role', so_o?.role]}>{person.role}</p>{/if}
+				</div>
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
 <section
-	class={['dir', !unseen && 'so-section', !unseen && `dir--tone-${variant_tone}`, together && 'dir--together', so_o?.root, className]}
+	class={['dir', !unseen && 'so-section', !unseen && `dir--tone-${variant_tone}`, together && 'dir--together', atTable && 'dir--table', atTable && 'dir--quiet-title', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
 	hidden={unseen}
 >
 	<div class={['dir__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
+		{#if !atTable && (has(eyebrow) || has(heading) || has(lead))}
 			<div class={['dir__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['dir__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
@@ -160,7 +185,7 @@
 			</div>
 		{/if}
 
-		{#if areas.length > 1 && !byArea}
+		{#if areas.length > 1 && !byArea && !atTable}
 			<div class={['dir__filter', so_o?.filter]}>
 				<p id={`${uid}-label`} class="dir__filter-label" data-so-text={so_text?.('filterLabel')}>{filterLabel}</p>
 				<div class="dir__segments" role="group" aria-labelledby={`${uid}-label`}>
@@ -183,7 +208,19 @@
 			</div>
 		{/if}
 
-		{#if byArea}
+		{#if atTable}
+			<div class="dir__table">
+				{@render seats(list.slice(0, nearSide), 'far')}
+				<div class={['dir__top', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['dir__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['dir__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['dir__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+				{@render seats(list.slice(nearSide), 'near')}
+			</div>
+		{:else if byArea}
 			<ul class={['dir__areas-list', so_o?.people]} role="list">
 				{#each areas as area (area.key)}
 					<li class="dir__area">
@@ -691,6 +728,111 @@
 		.dir__words:where(.dir--together .dir__words) {
 			padding-block: var(--so-space-md) var(--so-space-2xl);
 			padding-inline: var(--so-container-gutter) var(--so-space-lg);
+		}
+	}
+
+	/* At a table: its edge is drawn, and each portrait sits across that edge as a person does, names on the outside. */
+	.dir--table {
+		padding-block: var(--so-space-lg) var(--so-space-section);
+	}
+	.dir__table {
+		--dir-seat: min(41vw, 10.5rem);
+		/* How far the table's edge stops short of a portrait: on a phone, far enough that none shows between two. */
+		--dir-clear: var(--so-space-md);
+		--dir-lap: calc(var(--dir-seat) * 0.42);
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto minmax(15rem, auto) auto;
+	}
+	.dir__seats {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-around;
+		gap: var(--so-space-lg) var(--so-space-sm);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.dir__seats:where(.dir__seats--far) {
+		align-items: flex-end;
+		margin-block-end: calc(-1 * var(--dir-lap));
+	}
+	.dir__seats:where(.dir__seats--near) {
+		align-items: flex-start;
+		margin-block-start: calc(-1 * var(--dir-lap));
+	}
+	.dir__seat {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-sm);
+		width: var(--dir-seat);
+		text-align: center;
+	}
+	.dir__portrait:where(.dir__seat .dir__portrait) {
+		aspect-ratio: 1;
+		box-shadow: 0 0 0 var(--dir-clear) var(--dir-ground);
+	}
+	/* Two to a side on a phone leave a name one line, without its arrow: the whole seat is the link. */
+	@media (max-width: 767.98px) {
+		:where(.dir__seat .dir__name) :global(.dir__link::after) {
+			content: none;
+		}
+	}
+	.dir__card:where(.dir__seats--far .dir__card) {
+		order: -1;
+	}
+	.dir__role:where(.dir__seat .dir__role) {
+		margin-block-start: var(--so-space-2xs);
+	}
+	.dir__seat:where(:has(:global(:focus-visible))) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: var(--so-space-xs);
+	}
+	@media (hover: hover) {
+		:where(.dir__seat:hover) :global(.dir__link) {
+			color: var(--dir-mark);
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 4px;
+		}
+	}
+	.dir__top {
+		display: grid;
+		align-content: center;
+		justify-items: center;
+		padding-block: calc(var(--dir-lap) + var(--so-space-xl));
+		padding-inline: var(--so-space-lg);
+		border: 1px solid var(--dir-mark);
+		border-radius: 10rem;
+		text-align: center;
+	}
+	.dir__heading:where(.dir__top .dir__heading) {
+		max-width: 14em;
+		text-wrap: balance;
+	}
+	.dir__lead:where(.dir__top .dir__lead) {
+		max-width: 26em;
+		margin-block-start: var(--so-space-sm);
+		text-wrap: balance;
+	}
+	@media (min-width: 768px) {
+		.dir__table {
+			--dir-seat: 13rem;
+			--dir-clear: var(--so-space-xs);
+		}
+		.dir__seats {
+			padding-inline: 4%;
+		}
+		.dir__top {
+			border-radius: 18rem;
+		}
+		.dir__heading:where(.dir__top .dir__heading) {
+			font-size: var(--so-text-h1-size);
+			line-height: var(--so-text-h1-line-height);
 		}
 	}
 

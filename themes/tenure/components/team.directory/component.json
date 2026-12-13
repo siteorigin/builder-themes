@@ -279,7 +279,7 @@
 		},
 		"faces": {
 			"nodeId": "faces",
-			"label": "People in an area",
+			"label": "People in an area, or along a side of the table",
 			"styleControls": [
 				"rowGap"
 			]
@@ -364,6 +364,9 @@
 				},
 				"areas": {
 					"label": "By area: what, then who"
+				},
+				"table": {
+					"label": "Round a table, up to eight"
 				}
 			}
 		}
