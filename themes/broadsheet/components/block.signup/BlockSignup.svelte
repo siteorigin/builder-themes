@@ -141,7 +141,9 @@
 	const ready = $derived(connected && !ambiguous && !unchoosable);
 	const noChoices = (field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length;
 	const pictured = $derived(has(image));
-	const intro = $derived(has(heading) || has(lead) || pictured);
+	// A short credit fits the corner of a two-ink print. A longer one gets the full column under the image.
+	const signedPrint = $derived(pictured && printed && String(imageCaption ?? '').length <= 52 && String(signature ?? '').length <= 32);
+	const intro = $derived(has(heading) || has(lead) || has(signature) || pictured);
 
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
 	// number of them the first takes the whole row, so no field is left alone in half of one.
@@ -189,9 +191,9 @@
 	// One short field: it and the button are one control, side by side once the block is wide enough.
 	// A hidden field is no control of its own: one short field beside it still makes one row.
 	const shown = $derived((fields ?? []).filter((field) => !isHidden(field)));
-	// A privacy notice speaks of the button, and Turnstile's check comes before it, so either stacks them.
+	// Put the notice before a joined field and button. A separate Turnstile control needs a row of its own.
 	const oneShort = $derived(shown.length === 1 && isShort(shown[0]));
-	const oneRow = $derived(oneShort && !has(privacyNotice) && !siteKey);
+	const oneRow = $derived(oneShort && !siteKey);
 
 	// Why the form cannot send yet sits right above its fields, and describes the form; a question with nothing to
 	// choose says so under its own name. The line under the form says how sending went.
@@ -516,6 +518,10 @@
 	{/if}
 {/snippet}
 
+{#snippet privacy()}
+	{#if has(privacyNotice)}<SoRichText id={uid + '-privacy'} data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
+{/snippet}
+
 <!-- While a message sends the button keeps its place and its focus; both labels share one cell, so it keeps its width. -->
 {#snippet send()}
 	<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
@@ -524,11 +530,24 @@
 	</button>
 {/snippet}
 
-<div class={['so-form', `so-form--tone-${variant_tone}`, align === 'center' && 'so-form--align-center', align === 'spread' && 'so-form--align-spread', pictured && 'so-form--pictured', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div
+	class={[
+		'so-form',
+		`so-form--tone-${variant_tone}`,
+		align === 'center' && 'so-form--align-center',
+		align === 'spread' && (has(heading) || has(signature) || pictured) && 'so-form--align-spread',
+		pictured && 'so-form--pictured',
+		signedPrint && 'so-form--signed-print',
+		so_o?.root,
+		className
+	]}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
+>
 	<div class={['so-form__inner', so_o?.inner]}>
 		{#if intro}
 			<div class={['so-form__intro', so_o?.intro]}>
-				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
 					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
 					{:else if headingLevel === 'h2'}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
@@ -540,7 +559,9 @@
 				{/if}
 				{#if pictured}
 					<figure class="so-form__figure">
-						<div class={['so-form__print', printed && 'so-form__print--inked', so_o?.print]}><SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['so-form__image', so_o?.image]} /></div>
+						<div class="so-form__plate">
+							<div class={['so-form__print', printed && 'so-form__print--inked', so_o?.print]}><SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['so-form__image', so_o?.image]} /></div>
+						</div>
 						{#if has(imageCaption)}<figcaption data-so-text={so_text?.('imageCaption')} class={['so-form__caption', so_o?.imageCaption]}>{imageCaption}</figcaption>{/if}
 					</figure>
 				{/if}
@@ -561,7 +582,7 @@
 				data-netlify={provider === 'netlify' ? 'true' : undefined}
 				netlify-honeypot={provider === 'netlify' ? honeypot : undefined}
 				aria-labelledby={has(heading) ? uid + '-heading' : undefined}
-				aria-describedby={setup ? uid + '-setup' : undefined}
+				aria-describedby={[setup && uid + '-setup', has(privacyNotice) && uid + '-privacy'].filter(Boolean).join(' ') || undefined}
 				aria-busy={status === 'sending'}
 				novalidate={live || undefined}
 				data-keep-draft
@@ -572,6 +593,7 @@
 				{#if provider === 'web3forms'}<input type="hidden" name="access_key" value={key} />{/if}
 				{#if nativeRedirect}<input type="hidden" name="redirect" value={nativeRedirect} />{/if}
 				{#if setup && !oneRow}{@render setupNote(uid + '-setup', setup)}{/if}
+				{#if oneRow}{@render privacy()}{/if}
 				{#each fields as field, i (field.id)}
 					{#if field.type === 'choice' || field.type === 'checkboxes'}
 						<!-- Disabled while a message sends, as the text fields are read-only: its answers were already taken. -->
@@ -670,7 +692,7 @@
 						<label>{text().formHoneypot} <input class="so-form__bait" type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
 					{/if}
 				</div>
-				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
+				{#if !oneRow}{@render privacy()}{/if}
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 				{#if !oneRow}
 					<div class="so-form__actions">{@render send()}</div>
@@ -679,7 +701,7 @@
 				{#if setup && oneRow}<div class="so-form__after">{@render setupNote(uid + '-setup', setup)}</div>{/if}
 			</form>
 			<!-- Until a service takes the form, the way to reach the writer that does work. -->
-			{#if !connected && has(alternativeLabel)}
+			{#if !connected && has(alternativeLabel) && has(alternativeLink)}
 				<p class="so-form__alternative"><SoLink data-so-text={so_text?.('alternativeLabel')} link={alternativeLink} class={['so-link', so_o?.alternative]}>{alternativeLabel}</SoLink></p>
 			{/if}
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced. Empty, they take no room. -->
@@ -722,6 +744,7 @@
 		--so-surface-ink: inherit;
 		--so-surface-ink-text: inherit;
 		--so-surface-ink-hover: inherit;
+		--so-surface-link-hover: inherit;
 		--so-table-pin-fill: inherit;
 		--so-form-ink: var(--so-surface-ink, var(--so-color-text));
 		--so-form-muted: var(--so-surface-ink, var(--so-color-muted));
@@ -827,8 +850,8 @@
 	}
 	@container so-form (min-width: 52rem) {
 		.so-form__heading:where(h1):where(.so-form--align-center *) {
-			inline-size: calc(var(--so-container-reading) * 1.2);
-			margin-inline: calc(var(--so-container-reading) * -0.1);
+			inline-size: min(100cqi, var(--so-container-reading) * 1.2);
+			margin-inline: min(0px, max((100% - 100cqi) / 2, var(--so-container-reading) * -0.1));
 		}
 	}
 	/* Centred, from tablet width: a section's opening on the page's axis (REVIEW.md D11). The reading column stands in
@@ -891,6 +914,9 @@
 		}
 		.so-form__heading:where(.so-form--align-spread *) {
 			grid-area: 1 / 1 / span 2;
+		}
+		.so-form__inner:where(.so-form--align-spread *):where(:not(:has(.so-form__lead))) {
+			row-gap: 0;
 		}
 		.so-form__lead:where(.so-form--align-spread *) {
 			grid-area: 1 / 2;
@@ -982,20 +1008,18 @@
 		line-height: var(--so-text-small-line-height);
 		text-wrap: balance;
 	}
-	/* In a narrow column a pictured sign-up fits one screen of a phone: the greeting, the picture whole and from edge to
-	 * edge of the screen, then what comes and the field. The invitation and the name follow, as a letter's own words do. */
+	/* A printed caption always has a bed of ink, even if the picture itself has no dark corner. */
 	.so-form__figure:where(.so-form--align-spread *) {
-		position: relative;
 		max-inline-size: none;
 		margin-block: 0;
 	}
 	.so-form__caption:where(.so-form--align-spread *) {
-		position: absolute;
-		inset-block-end: 0;
-		inset-inline-end: var(--so-container-gutter);
-		max-inline-size: 9rem;
-		margin: 0;
 		text-align: end;
+	}
+	.so-form__caption:where(.so-form--align-spread.so-form--signed-print *) {
+		padding-inline: var(--so-space-2xs);
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
 	}
 	@container so-form (max-width: 57.99rem) {
 		.so-form__inner:where(.so-form--align-spread.so-form--pictured *) {
@@ -1012,7 +1036,25 @@
 		.so-form__figure:where(.so-form--align-spread *) {
 			order: 0;
 			margin-block: var(--so-space-lg) 0;
-			margin-inline: calc(-1 * var(--so-container-gutter));
+			--edge: min(var(--signup-gutter, 0px), max(0px, (100vi - 100cqi) / 2));
+			margin-inline: calc(-1 * var(--edge));
+		}
+		.so-form__figure:where(.so-form--align-spread.so-form--signed-print *) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.so-form__plate:where(.so-form--align-spread.so-form--signed-print *) {
+			grid-area: 1 / 1;
+		}
+		.so-form__caption:where(.so-form--align-spread *) {
+			margin-inline: var(--edge);
+		}
+		.so-form__caption:where(.so-form--align-spread.so-form--signed-print *) {
+			grid-area: 1 / 1;
+			place-self: end;
+			z-index: 1;
+			max-inline-size: min(11rem, 100cqi);
+			margin-block-start: 0;
 		}
 		.so-form__body:where(.so-form--align-spread.so-form--pictured *) {
 			order: -1;
@@ -1021,10 +1063,6 @@
 		.so-form__lead:where(.so-form--align-spread.so-form--pictured *) {
 			margin-block-start: var(--so-space-xl);
 		}
-		/* The letter's last line, in a section that keeps less space under it for the picture's sake (below). */
-		.so-form__signature:where(.so-form--align-spread.so-form--pictured *) {
-			margin-block-end: var(--so-space-xl);
-		}
 	}
 	/* Beside the heading, with a picture: the letter runs down the start column, from its greeting to the field, and the
 	 * picture stands at the end as large as the letter is tall, its foot `space.xl` below the letter: on the
@@ -1032,7 +1070,7 @@
 	@container so-form (min-width: 58rem) {
 		.so-form__inner:where(.so-form--align-spread.so-form--pictured *) {
 			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * (6 + var(--signup-copy-balance)) / 11)) minmax(0, 1fr);
-			grid-template-rows: auto auto 1fr auto;
+			grid-template-rows: auto auto 1fr auto auto;
 			align-items: start;
 			row-gap: 0;
 		}
@@ -1048,35 +1086,58 @@
 			text-wrap: pretty;
 		}
 		.so-form__body:where(.so-form--align-spread.so-form--pictured *) {
-			grid-area: 3 / 1 / span 2;
+			grid-area: 3 / 1 / span 3;
 			margin-block-start: var(--so-space-lg);
 		}
+		/* Keep separate rows for the signature and caption. They can both wrap, and an unprinted
+		   photograph stops short of them. A two-ink print continues behind the signed corner. */
 		.so-form__figure:where(.so-form--align-spread *) {
-			grid-area: 1 / 2 / span 4;
+			grid-area: 1 / 2 / span 5;
 			align-self: stretch;
-			margin-block-end: calc(-1 * var(--so-space-xl));
-			container-type: size;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: subgrid;
 		}
-		/* Square, and as large as its column and the letter's height allow, a step past each into the gutter and the
-		 * section's own space. */
+		.so-form__plate:where(.so-form--align-spread *) {
+			grid-area: 1 / 1 / span 3;
+			position: relative;
+			container-type: size;
+			min-block-size: 12rem;
+		}
+		.so-form__plate:where(.so-form--align-spread.so-form--signed-print *) {
+			grid-row: 1 / span 5;
+			margin-block-end: calc(-1 * var(--signup-foot, 0px));
+		}
 		.so-form__print:where(.so-form--align-spread *) {
+			--margin: var(--signup-gutter, 0px);
+			--edge: min(var(--margin), min(var(--margin), var(--so-space-lg)) + var(--signup-print-bleed) * 1rem);
 			position: absolute;
 			inset-block-end: 0;
-			inset-inline-end: calc(-1 * var(--so-space-lg) - var(--signup-print-bleed) * 1rem);
+			inset-inline-end: calc(-1 * var(--edge));
 			max-inline-size: none;
-			inline-size: min(100cqi + var(--so-space-2xl) + var(--so-space-lg), 100cqb + var(--so-space-md));
+			inline-size: min(100cqi + var(--so-grid-gutter) + var(--edge), 100cqb + var(--so-space-md));
+		}
+		:where(.so-form--align-spread .so-form__print) :global(.so-form__image) {
+			max-block-size: calc(100cqb + var(--so-space-md));
 		}
 		.so-form__caption:where(.so-form--align-spread *) {
-			inset-block-end: var(--so-space-xl);
-			inset-inline-end: 0;
-			max-inline-size: none;
+			grid-area: 5 / 1;
+			place-self: end;
+			z-index: 1;
+			margin-block-start: var(--so-space-2xs);
 		}
 		.so-form__signature:where(.so-form--align-spread.so-form--pictured *) {
 			grid-area: 4 / 2;
-			justify-self: end;
+			place-self: end;
 			z-index: 1;
-			margin-block: 0 var(--so-space-lg);
-			font-size: min(var(--so-text-h2-size), calc(21cqi / (var(--so-form-letters, 12) * 0.4)));
+			margin-block: var(--so-space-sm) 0;
+			text-align: end;
+			font-size: clamp(var(--so-text-lead-size), 21cqi / (var(--so-form-letters, 12) * 0.4), var(--so-text-h2-size));
+		}
+		.so-form__signature:where(.so-form--align-spread.so-form--signed-print *) {
+			background-color: var(--so-color-inverse);
+			color: var(--so-color-on-inverse);
+			padding-inline: var(--so-space-2xs);
 		}
 	}
 	@container so-form (min-width: 68rem) {
@@ -1574,6 +1635,8 @@
 	}
 	.so-form__send-label {
 		grid-area: 1 / 1;
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
 	}
 	.so-form__send-label:where(.so-form__send-label--off) {
 		visibility: hidden;
@@ -1634,8 +1697,10 @@
 		display: inline-flex;
 		align-items: center;
 		min-block-size: 44px;
+		max-inline-size: 100%;
 	}
 	.so-form__alternative {
+		overflow-wrap: anywhere;
 		margin-block-start: var(--so-space-2xs);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -1739,7 +1804,7 @@
 	}
 	@container signup-row (min-width: 18rem) {
 		.so-form__row:where(.so-form__row--send-s, .so-form__row--send-m) {
-			--signup-columns: minmax(0, 1fr) auto;
+			--signup-columns: minmax(0, 1fr) fit-content(55%);
 			--signup-areas: 'hint hint' 'field send' 'error error';
 			--signup-field-end: 0px;
 			--signup-send-start: 0px;
@@ -1751,7 +1816,7 @@
 	}
 	@container signup-row (min-width: 34.4rem) {
 		.so-form__row:where(.so-form__row--send-l:not(.so-form__row--example)) {
-			--signup-columns: minmax(0, 1fr) auto;
+			--signup-columns: minmax(0, 1fr) fit-content(55%);
 			--signup-areas: 'hint hint' 'field send' 'error error';
 			--signup-field-end: 0px;
 			--signup-send-start: 0px;
@@ -1763,7 +1828,7 @@
 	}
 	@container signup-row (min-width: 41.4rem) {
 		.so-form__row:where(.so-form__row--send-l.so-form__row--example) {
-			--signup-columns: minmax(0, 1fr) auto;
+			--signup-columns: minmax(0, 1fr) fit-content(55%);
 			--signup-areas: 'hint hint' 'field send' 'error error';
 			--signup-field-end: 0px;
 			--signup-send-start: 0px;
@@ -1775,7 +1840,7 @@
 	}
 	@container signup-row (min-width: 41.4rem) {
 		.so-form__row:where(.so-form__row--send-xl:not(.so-form__row--example)) {
-			--signup-columns: minmax(0, 1fr) auto;
+			--signup-columns: minmax(0, 1fr) fit-content(55%);
 			--signup-areas: 'hint hint' 'field send' 'error error';
 			--signup-field-end: 0px;
 			--signup-send-start: 0px;
@@ -1787,7 +1852,7 @@
 	}
 	@container signup-row (min-width: 48.4rem) {
 		.so-form__row:where(.so-form__row--send-xl.so-form__row--example) {
-			--signup-columns: minmax(0, 1fr) auto;
+			--signup-columns: minmax(0, 1fr) fit-content(55%);
 			--signup-areas: 'hint hint' 'field send' 'error error';
 			--signup-field-end: 0px;
 			--signup-send-start: 0px;

@@ -2,7 +2,7 @@
 	"componentId": "block.signup",
 	"contractVersion": 1,
 	"name": "Signup form",
-	"description": "A compact signup card with a heading, a sentence and an email field, for a newsletter or a waiting list. It sends to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms) and cannot send until it is connected to one. A block: it goes inside a column, a grid cell or a component’s slot. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "An email field and button on one line, or a signed invitation with a picture. Add it to a column or a section. Connect an HTTPS endpoint, Web3Forms or Netlify Forms to accept sign-ups.",
 	"category": "conversion",
 	"tags": [
 		"signup",
@@ -70,7 +70,7 @@
 			"type": "string",
 			"label": "Signature",
 			"default": "",
-			"description": "A name signed under the words, large and in italic: the writer of a personal newsletter. Beside the heading, it stands across the foot of the heading’s column.",
+			"description": "The writer’s name in italic. In a spread with a print, the signature sits on the picture.",
 			"group": "Text"
 		},
 		"image": {
@@ -91,13 +91,13 @@
 			"type": "boolean",
 			"label": "Print the picture in the site’s colors",
 			"default": true,
-			"description": "Shows the picture in two of the site’s colors: the dark section color and the text color used on it. Off shows the picture in its own colors."
+			"description": "Use the site’s dark ground and its lettering as two inks. Switch off for a full-colour photograph."
 		},
 		"promise": {
 			"type": "string",
 			"label": "Promise over the field",
 			"default": "",
-			"description": "What signing up brings and when, in a few words set large over the field.",
+			"description": "What readers will receive and how often. Appears just above the form.",
 			"group": "Text"
 		},
 		"promiseNote": {
@@ -121,10 +121,10 @@
 				},
 				{
 					"value": "spread",
-					"label": "Beside the heading"
+					"label": "Spread"
 				}
 			],
-			"description": "Centred when the sign-up opens a section of its own (a newsletter’s lead, a closing sign-up): from tablet width its heading and standfirst are centred on the page’s axis, the form under them. Start edge beside other content, as in a column. Beside the heading makes a wide opening of two columns, the heading at the start and the text and form across from it; give it a section at the Content width. With a picture, the words and form share the first column and the picture takes the second. On a phone it keeps the start edge every way.",
+			"description": "Use a spread in a full column at Content width. A picture takes the second column, or the form does if there’s no picture. On phones all three align to the start.",
 			"group": "Text"
 		},
 		"fields": {
@@ -313,14 +313,14 @@
 		},
 		"alternativeLabel": {
 			"type": "string",
-			"label": "Until it is connected: link words",
+			"label": "Fallback link text",
 			"default": "",
-			"description": "Shown under the form only while it is not connected to a service: another way to sign up that works now, such as an email address.",
+			"description": "While the form is disconnected, give readers another way to subscribe. Add both a label and a link.",
 			"group": "Messages"
 		},
 		"alternativeLink": {
 			"type": "link",
-			"label": "Until it is connected: link",
+			"label": "Fallback link",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -348,7 +348,7 @@
 			"label": "Privacy notice",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"description": "Tell readers how you use their details. You can link to your privacy policy here.",
 			"group": "Messages"
 		},
 		"redirect": {
@@ -455,7 +455,7 @@
 					"css": "--signup-print-bleed",
 					"kind": "number",
 					"label": "Print overhang",
-					"description": "In Spread, how far past its column the picture runs on a wide page, in rems beyond where it stands.",
+					"description": "Move the picture into the margin of a spread, in rems. It stops at the edge of the section.",
 					"min": -1,
 					"max": 2,
 					"step": 0.25,
@@ -583,7 +583,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "On the page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -593,5 +593,8 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"image"
+	]
 }

@@ -345,5 +345,507 @@
 				}
 			}
 		}
+	},
+	"letter-on-dark": {
+		"props": {
+			"heading": "Dear gardener, here is your job for the weekend",
+			"headingLevel": "h1",
+			"promise": "Every Friday at seven",
+			"promiseNote": "In the morning, Eastern time",
+			"signature": "Ada Whitlock",
+			"align": "spread",
+			"alternativeLabel": "Or write to letters@example.com",
+			"alternativeLink": {
+				"type": "email",
+				"target": "letters@example.com"
+			},
+			"image": {
+				"assetId": "@media:print-fennel",
+				"alt": "A sun print of a fennel plant, white on blue"
+			},
+			"lead": "A five-minute letter from a garden by the sea.",
+			"imageCaption": "Sun print, fennel in late summer.",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I use your email to send this letter. Unsubscribe any Friday."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-credit": {
+		"props": {
+			"heading": "Dear gardener, here is your job for the weekend",
+			"headingLevel": "h1",
+			"promise": "Every Friday at seven",
+			"promiseNote": "In the morning, Eastern time",
+			"signature": "M. Elizabeth Capelle-Vanderpoorten and the editorial staff",
+			"align": "spread",
+			"alternativeLabel": "Or write to letters@example.com",
+			"alternativeLink": {
+				"type": "email",
+				"target": "letters@example.com"
+			},
+			"image": {
+				"assetId": "@media:print-fennel",
+				"alt": "A sun print of a fennel plant, white on blue"
+			},
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your address only to send the Review’s emails. Read our "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"successMessage": "Thank you. Look for a first email from us within the hour, and the next on 4 March.",
+			"imageCaption": "From the field notebook of the late Augustus Plantagenet, a printing block made from a single stalk of fennel, hand-coloured and annotated in August."
+		}
+	},
+	"photograph": {
+		"props": {
+			"heading": "Dear gardener, here is your job for the weekend",
+			"headingLevel": "h1",
+			"promise": "Every Friday at seven",
+			"promiseNote": "In the morning, Eastern time",
+			"signature": "Ada Whitlock",
+			"align": "spread",
+			"alternativeLabel": "Or write to letters@example.com",
+			"alternativeLink": {
+				"type": "email",
+				"target": "letters@example.com"
+			},
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "White bridge drawn across a red field on the cover of Crossings"
+			},
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your address only to send the Review’s emails. Read our "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"successMessage": "Thank you. Look for a first email from us within the hour, and the next on 4 March.",
+			"printed": false,
+			"imageCaption": "The fourteenth issue, in our new format.",
+			"submitLabel": "Send the sample"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-title": {
+		"props": {
+			"heading": "",
+			"lead": "Enter your email to receive the next letter.",
+			"align": "spread",
+			"alternativeLabel": "Write to the editor",
+			"alternativeLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"signature-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"align": "spread",
+			"signature": "Yours, the editors",
+			"endpoint": "https://forms.example.com/f/sample"
+		}
+	},
+	"one-line": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"align": "spread",
+			"fields": [
+				{
+					"id": "email",
+					"label": "Email address",
+					"type": "email",
+					"name": "email",
+					"required": true
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your address only to send the Review’s emails. Read our "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"successMessage": "Thank you. Look for a first email from us within the hour, and the next on 4 March."
+		}
+	},
+	"rtl-print": {
+		"props": {
+			"heading": "رسالة من الحديقة كل أسبوع",
+			"headingLevel": "h1",
+			"promise": "كل يوم جمعة",
+			"promiseNote": "",
+			"signature": "ليلى غانم",
+			"align": "spread",
+			"alternativeLabel": "Or write to letters@example.com",
+			"alternativeLink": {
+				"type": "email",
+				"target": "letters@example.com"
+			},
+			"image": {
+				"assetId": "@media:print-fennel",
+				"alt": "A sun print of a fennel plant, white on blue"
+			},
+			"endpoint": "https://forms.example.com/f/sample",
+			"lead": "ما يزهر وما نزرع في هذا الفصل.",
+			"submitLabel": "أرسلوا لي الرسالة",
+			"imageCaption": "نبات الشمر في أواخر الصيف",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نستخدم بريدك لإرسال الرسالة فقط."
+						}
+					]
+				}
+			],
+			"fields": [
+				{
+					"id": "email",
+					"label": "البريد الإلكتروني",
+					"type": "email",
+					"name": "email",
+					"required": true
+				}
+			]
+		},
+		"lang": "ar"
+	},
+	"wide-button": {
+		"props": {
+			"heading": "كتاب الشهر",
+			"lead": "مجلة شهرية عن الكتب",
+			"submitLabel": "اشترك في مجلتنا",
+			"fields": [
+				{
+					"id": "email",
+					"label": "عنوان البريد الإلكتروني",
+					"type": "email",
+					"name": "email",
+					"required": true
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"lang": "ar"
+	},
+	"unbroken-words": {
+		"props": {
+			"heading": "GrassrootsCommunityGardeningAssociation",
+			"lead": "",
+			"alternativeLabel": "writetoourcorrespondentsinthegarden@example.com",
+			"alternativeLink": {
+				"type": "email",
+				"target": "editor@example.com"
+			},
+			"submitLabel": "WWWMWMWWWMWWWW",
+			"fields": [
+				{
+					"id": "email",
+					"label": "Email",
+					"type": "email",
+					"name": "email",
+					"required": true,
+					"placeholder": "writetoourcorrespondentsinthegarden@example.com"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"max-fields": {
+		"props": {
+			"heading": "A consultation with the editors",
+			"align": "spread",
+			"fields": [
+				{
+					"id": "name",
+					"label": "Your name",
+					"type": "text",
+					"name": "name",
+					"required": true
+				},
+				{
+					"id": "email",
+					"label": "Your email",
+					"type": "email",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "url",
+					"label": "Where can we read your work?",
+					"type": "url",
+					"name": "url",
+					"required": true
+				},
+				{
+					"id": "tel",
+					"label": "A number to reach you on",
+					"type": "tel",
+					"name": "tel",
+					"required": true
+				},
+				{
+					"id": "date",
+					"label": "Preferred date",
+					"type": "date",
+					"name": "date",
+					"required": true
+				},
+				{
+					"id": "time",
+					"label": "Preferred time",
+					"type": "time",
+					"name": "time",
+					"required": true
+				},
+				{
+					"id": "number",
+					"label": "Number of pages",
+					"type": "number",
+					"name": "number",
+					"required": true
+				},
+				{
+					"id": "brief",
+					"label": "What are you working on?",
+					"type": "textarea",
+					"name": "brief",
+					"required": true
+				},
+				{
+					"id": "option",
+					"label": "Meeting place",
+					"type": "select",
+					"name": "option",
+					"required": true,
+					"options": [
+						{
+							"id": "a",
+							"label": "Reading room",
+							"value": "library"
+						},
+						{
+							"id": "b",
+							"label": "Editorial office",
+							"value": "office"
+						}
+					]
+				},
+				{
+					"id": "file",
+					"label": "Attach a sample",
+					"type": "file",
+					"name": "file",
+					"required": true,
+					"accept": ".pdf",
+					"hint": "A PDF of up to 5 MB."
+				},
+				{
+					"id": "permission",
+					"label": "I’m happy for the editors to get in touch about this draft.",
+					"type": "checkbox",
+					"name": "permission",
+					"required": true
+				},
+				{
+					"id": "source",
+					"label": "Source",
+					"name": "source",
+					"type": "hidden",
+					"required": false,
+					"value": "workshop"
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your address only to send the Review’s emails. Read our "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"successMessage": "Thank you. Look for a first email from us within the hour, and the next on 4 March."
+		}
+	},
+	"one-of-each": {
+		"props": {
+			"heading": "The weekend supplement",
+			"lead": "",
+			"fields": [
+				{
+					"id": "name",
+					"name": "page",
+					"type": "hidden",
+					"value": "",
+					"label": "Page"
+				},
+				{
+					"id": "email",
+					"label": "Email address",
+					"type": "email",
+					"name": "email",
+					"required": true
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your address only to send the Review’s emails. Read our "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"successMessage": "Thank you. Look for a first email from us within the hour, and the next on 4 March."
+		}
+	},
+	"newspaper-column": {
+		"props": {
+			"heading": "本誌の購読",
+			"lead": "新しい記事をメールでお届けします。",
+			"align": "center",
+			"headingLevel": "h1",
+			"submitLabel": "購読を申し込む",
+			"fields": [
+				{
+					"id": "email",
+					"label": "メールアドレス",
+					"type": "email",
+					"name": "email",
+					"required": true
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"lang": "ja",
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-label": {
+		"props": {
+			"heading": "Subscribe to the science letter",
+			"lead": "",
+			"fields": [
+				{
+					"id": "email",
+					"label": "Email address",
+					"type": "email",
+					"name": "email",
+					"required": true
+				}
+			],
+			"submitLabel": "Send the weekly science supplement to my address",
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your address only to send the Review’s emails. Read our "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"successMessage": "Thank you. Look for a first email from us within the hour, and the next on 4 March."
+		}
 	}
 }

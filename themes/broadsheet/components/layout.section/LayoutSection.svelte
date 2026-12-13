@@ -121,6 +121,13 @@
 	.section__container:where(.section--width-reading > *):where(:has(> :global(.so-form:only-child))) {
 		margin-inline: auto;
 	}
+	/* A letter with a print can use this band's own margins. In a full-width slot or a nested column it has none. */
+	:where(.section--width-default > .section__container) > :global(.so-form:where(:only-child)) {
+		--signup-gutter: var(--so-container-gutter);
+	}
+	:where(.section--width-default:not(.section--spacing-none) > .section__container) > :global(.so-form:where(:only-child)) {
+		--signup-foot: var(--so-space-xl);
+	}
 	.section__container:where(.section--width-full > *) {
 		max-width: 100%;
 	}
