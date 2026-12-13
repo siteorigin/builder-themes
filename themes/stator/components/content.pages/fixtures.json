@@ -489,7 +489,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"group": "Teams"
+					"group": "المنتجات"
 				},
 				{
 					"id": "item-2",
@@ -503,14 +503,60 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"group": "Teams"
+					"group": "العملاء"
 				}
-			]
+			],
+			"eyebrow": "حالات الاستخدام",
+			"lead": ""
 		}
 	},
 	"rows": {
 		"props": {
-			"headingLevel": "h1"
+			"headingLevel": "h1",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/1"
+					},
+					"title": "Product teams",
+					"description": "Plan a release as a board, assign each task and review work before it ships.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Teams"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/2"
+					},
+					"title": "Agencies",
+					"description": "Keep several client projects on one timeline, with a review step before anything goes out.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Teams"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/3"
+					},
+					"title": "Operations",
+					"description": "Turn a recurring checklist into tasks with owners and due dates that repeat on their own.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Teams"
+				}
+			]
 		},
 		"variants": {
 			"layout": "rows"
@@ -580,6 +626,793 @@
 					"maxWidth": "14rem"
 				}
 			}
+		}
+	},
+	"rows-rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "ابدأ من نوع عملك",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/1"
+					},
+					"title": "فرق المنتجات",
+					"description": "خطط لإصدار على شكل لوحة وراجع العمل قبل شحنه.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "المنتجات"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/2"
+					},
+					"title": "الوكالات",
+					"description": "أبقِ عدة مشاريع عملاء على جدول زمني واحد.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks as bars across four weeks"
+					},
+					"group": "العملاء"
+				}
+			],
+			"eyebrow": "حالات الاستخدام",
+			"lead": "",
+			"showGroups": true
+		}
+	},
+	"single-category": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/1"
+					},
+					"title": "Product teams",
+					"description": "Plan a release as a board, assign each task and review work before it ships.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A board of tasks in four columns"
+					},
+					"group": "Teams"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/2"
+					},
+					"title": "Agencies",
+					"description": "Keep several client projects on one timeline, with a review step before anything goes out.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks as bars across four weeks"
+					},
+					"group": "Teams"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/3"
+					},
+					"title": "Operations",
+					"description": "Turn a recurring checklist into tasks with owners and due dates that repeat on their own.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary"
+					},
+					"group": "Teams"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/4"
+					},
+					"title": "Weekly planning",
+					"description": "Run a Monday pass: move what slipped, drop what no longer matters, hand off the rest.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Product"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/5"
+					},
+					"title": "Reviews and sign-off",
+					"description": "Send finished work to a reviewer and see what is waiting on whom.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A review queue"
+					},
+					"group": "Reporting"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/6"
+					},
+					"title": "Importing a spreadsheet",
+					"description": "Bring tasks in from a CSV file and map its columns to fields.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Reporting"
+				}
+			],
+			"showGroups": true,
+			"pictureFit": "contain"
+		}
+	},
+	"rows-mixed": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/1"
+					},
+					"title": "Product teams",
+					"description": "Plan a release as a board, assign each task and review work before it ships.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A board of tasks in four columns"
+					},
+					"group": "Teams"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/2"
+					},
+					"title": "Agencies",
+					"description": "Keep several client projects on one timeline, with a review step before anything goes out.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks as bars across four weeks"
+					},
+					"group": "Teams"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/3"
+					},
+					"title": "Operations",
+					"description": "Turn a recurring checklist into tasks with owners and due dates that repeat on their own.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary"
+					},
+					"group": "Teams"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/4"
+					},
+					"title": "Weekly planning",
+					"description": "Run a Monday pass: move what slipped, drop what no longer matters, hand off the rest.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Guides"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/5"
+					},
+					"title": "Reviews and sign-off",
+					"description": "Send finished work to a reviewer and see what is waiting on whom.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A review queue"
+					},
+					"group": "Guides"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/6"
+					},
+					"title": "Importing a spreadsheet",
+					"description": "Bring tasks in from a CSV file and map its columns to fields.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Guides"
+				}
+			],
+			"showFilter": false,
+			"showGroups": true
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		}
+	},
+	"hidden-previews": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/1"
+					},
+					"title": "Product teams",
+					"description": "Plan a release as a board, assign each task and review work before it ships.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A board of tasks in four columns"
+					},
+					"group": "Teams"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/2"
+					},
+					"title": "Agencies",
+					"description": "Keep several client projects on one timeline, with a review step before anything goes out.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks as bars across four weeks"
+					},
+					"group": "Teams"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/3"
+					},
+					"title": "Operations",
+					"description": "Turn a recurring checklist into tasks with owners and due dates that repeat on their own.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary"
+					},
+					"group": "Teams"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/4"
+					},
+					"title": "Weekly planning",
+					"description": "Run a Monday pass: move what slipped, drop what no longer matters, hand off the rest.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Guides"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/5"
+					},
+					"title": "Reviews and sign-off",
+					"description": "Send finished work to a reviewer and see what is waiting on whom.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A review queue"
+					},
+					"group": "Guides"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/6"
+					},
+					"title": "Importing a spreadsheet",
+					"description": "Bring tasks in from a CSV file and map its columns to fields.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Guides"
+				}
+			],
+			"showPictures": false,
+			"showGroups": true
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
+	},
+	"incomplete-routes": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "Product teams",
+					"description": "Plan a release as a board, assign each task and review work before it ships.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A board of tasks in four columns"
+					},
+					"group": "Teams"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/2"
+					},
+					"title": " ",
+					"description": "Keep several client projects on one timeline, with a review step before anything goes out.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks as bars across four weeks"
+					},
+					"group": "Teams"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/3"
+					},
+					"title": "Operations",
+					"description": "",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary"
+					},
+					"group": "Teams"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "Weekly planning",
+					"description": "Run a Monday pass: move what slipped, drop what no longer matters, hand off the rest.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Guides"
+				}
+			]
+		}
+	},
+	"edge-to-edge": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "rows"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/2"
+					},
+					"title": "ComponentLibraryMaintenanceComponentLibraryMaintenanceComponentLibraryMaintenance",
+					"description": "SpecificationsAndInstrumentsSpecificationsAndInstrumentsSpecificationsAndInstrumentsSpecificationsAndInstruments",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks as bars across four weeks"
+					},
+					"group": "DesignSystemsAndEngineeringOperationsDesignSystemsAndEngineeringOperationsDesignSystemsAndEngineeringOperations"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/4"
+					},
+					"title": " ",
+					"description": "Run a Monday pass: move what slipped, drop what no longer matters, hand off the rest.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/5"
+					},
+					"title": "Reviews and sign-off",
+					"description": "Send finished work to a reviewer and see what is waiting on whom.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A review queue"
+					},
+					"group": "Guides"
+				}
+			],
+			"showGroups": true
+		}
+	},
+	"full-directory": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"showGroups": true,
+			"items": [
+				{
+					"id": "route-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/1"
+					},
+					"title": "Product teams 1",
+					"description": "Plan a release as a board, assign each task and review work before it ships.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A board of tasks in four columns"
+					},
+					"group": "ProductAndClientSupportEngineeringReviewProductAndClientSupportEngineeringReviewProductAndClientSupportEngineeringReview"
+				},
+				{
+					"id": "route-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/2"
+					},
+					"title": "Agencies 2",
+					"description": "Keep several client projects on one timeline, with a review step before anything goes out.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks as bars across four weeks"
+					},
+					"group": "Workspace 2"
+				},
+				{
+					"id": "route-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/3"
+					},
+					"title": "Operations 3",
+					"description": "Turn a recurring checklist into tasks with owners and due dates that repeat on their own.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary"
+					},
+					"group": "Workspace 3"
+				},
+				{
+					"id": "route-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/4"
+					},
+					"title": "Weekly planning 4",
+					"description": "Run a Monday pass: move what slipped, drop what no longer matters, hand off the rest.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Workspace 4"
+				},
+				{
+					"id": "route-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/5"
+					},
+					"title": "Reviews and sign-off 5",
+					"description": "Send finished work to a reviewer and see what is waiting on whom.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A review queue"
+					},
+					"group": "Workspace 5"
+				},
+				{
+					"id": "route-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/6"
+					},
+					"title": "Importing a spreadsheet 6",
+					"description": "Bring tasks in from a CSV file and map its columns to fields.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Workspace 6"
+				},
+				{
+					"id": "route-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/7"
+					},
+					"title": "Product teams 7",
+					"description": "Plan a release as a board, assign each task and review work before it ships.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A board of tasks in four columns"
+					},
+					"group": "Workspace 7"
+				},
+				{
+					"id": "route-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/8"
+					},
+					"title": "Agencies 8",
+					"description": "Keep several client projects on one timeline, with a review step before anything goes out.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks as bars across four weeks"
+					},
+					"group": "Workspace 8"
+				},
+				{
+					"id": "route-9",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/9"
+					},
+					"title": "Operations 9",
+					"description": "Turn a recurring checklist into tasks with owners and due dates that repeat on their own.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary"
+					},
+					"group": "Workspace 1"
+				},
+				{
+					"id": "route-10",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/10"
+					},
+					"title": "Weekly planning 10",
+					"description": "Run a Monday pass: move what slipped, drop what no longer matters, hand off the rest.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Workspace 2"
+				},
+				{
+					"id": "route-11",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/11"
+					},
+					"title": "Reviews and sign-off 11",
+					"description": "Send finished work to a reviewer and see what is waiting on whom.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A review queue"
+					},
+					"group": "Workspace 3"
+				},
+				{
+					"id": "route-12",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/12"
+					},
+					"title": "Importing a spreadsheet 12",
+					"description": "Bring tasks in from a CSV file and map its columns to fields.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Workspace 4"
+				},
+				{
+					"id": "route-13",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/13"
+					},
+					"title": "Product teams 13",
+					"description": "Plan a release as a board, assign each task and review work before it ships.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A board of tasks in four columns"
+					},
+					"group": "Workspace 5"
+				},
+				{
+					"id": "route-14",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/14"
+					},
+					"title": "Agencies 14",
+					"description": "Keep several client projects on one timeline, with a review step before anything goes out.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks as bars across four weeks"
+					},
+					"group": "Workspace 6"
+				},
+				{
+					"id": "route-15",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/15"
+					},
+					"title": "Operations 15",
+					"description": "Turn a recurring checklist into tasks with owners and due dates that repeat on their own.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary"
+					},
+					"group": "Workspace 7"
+				},
+				{
+					"id": "route-16",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/16"
+					},
+					"title": "Weekly planning 16",
+					"description": "Run a Monday pass: move what slipped, drop what no longer matters, hand off the rest.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Workspace 8"
+				},
+				{
+					"id": "route-17",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/17"
+					},
+					"title": "Reviews and sign-off 17",
+					"description": "Send finished work to a reviewer and see what is waiting on whom.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A review queue"
+					},
+					"group": "Workspace 1"
+				},
+				{
+					"id": "route-18",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/18"
+					},
+					"title": "Importing a spreadsheet 18",
+					"description": "Bring tasks in from a CSV file and map its columns to fields.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Workspace 2"
+				},
+				{
+					"id": "route-19",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/19"
+					},
+					"title": "Product teams 19",
+					"description": "Plan a release as a board, assign each task and review work before it ships.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A board of tasks in four columns"
+					},
+					"group": "Workspace 3"
+				},
+				{
+					"id": "route-20",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/20"
+					},
+					"title": "Agencies 20",
+					"description": "Keep several client projects on one timeline, with a review step before anything goes out.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks as bars across four weeks"
+					},
+					"group": "Workspace 4"
+				},
+				{
+					"id": "route-21",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/21"
+					},
+					"title": "Operations 21",
+					"description": "Turn a recurring checklist into tasks with owners and due dates that repeat on their own.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary"
+					},
+					"group": "Workspace 5"
+				},
+				{
+					"id": "route-22",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/22"
+					},
+					"title": "Weekly planning 22",
+					"description": "Run a Monday pass: move what slipped, drop what no longer matters, hand off the rest.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Workspace 6"
+				},
+				{
+					"id": "route-23",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/23"
+					},
+					"title": "Reviews and sign-off 23",
+					"description": "Send finished work to a reviewer and see what is waiting on whom.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A review queue"
+					},
+					"group": "Workspace 7"
+				},
+				{
+					"id": "route-24",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/teams/24"
+					},
+					"title": "Importing a spreadsheet 24",
+					"description": "Bring tasks in from a CSV file and map its columns to fields.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Workspace 8"
+				}
+			]
 		}
 	}
 }
