@@ -110,7 +110,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
     id: 'tutor-coach',
     name: 'Clear Path Learning',
     description:
-      'An independent tutor or coach that leads with lesson programmes by subject and learner level, with a four-step approach, an about page, FAQs and a lesson enquiry form. Setup incomplete: connect the form, add fees and replace the sample name and address.',
+      'An independent tutor or coach that opens on a line of corrected schoolwork, with lesson programmes by subject and learner level, a four-step approach, an about page, FAQs and a lesson enquiry form.',
     siteTypes: ['business', 'personal'],
     tags: ['tutor', 'tutoring', 'private lessons', 'maths tutor', 'reading', 'study skills', 'coach', 'online lessons'],
     variation: 'quiet',

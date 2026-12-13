@@ -401,7 +401,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
     id: 'charity',
     name: 'Open Hands Initiative',
     description:
-      'A small community charity that leads with its weekly programmes (garden days, a shared table, a repair workshop), with stories, volunteer roles with a sign-up form, a Donate page and a contact form. Setup incomplete: add the donation provider link, connect the forms and replace the sample address and times.',
+      'A small community charity that opens on its weekly programmes as three wide bands (garden days, a shared table, a repair workshop), with stories, volunteer roles with their hours on a clock and a sign-up form, a Donate page and a contact form.',
     siteTypes: ['community'],
     tags: ['charity', 'nonprofit', 'volunteering', 'donations', 'community garden', 'food sharing', 'repair cafe', 'stories'],
     siteDescription: '{siteName} runs community garden days, a shared table and a repair workshop, and welcomes volunteers and donations.',

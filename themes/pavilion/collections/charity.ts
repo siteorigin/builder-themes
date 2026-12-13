@@ -172,7 +172,7 @@ export const CHARITY_ROLE_LAYOUT = collectionLayout(
   {
     id: 'charity-role',
     name: 'Volunteer role',
-    description: 'A volunteer role page: its title over a clock with its hours shaded and an Offer to volunteer action, what the role involves beside its picture, and practical information.',
+    description: 'A volunteer role page: its title beside a clock with its hours shaded and an Offer to volunteer action, then practical information, and what the role involves beside its picture.',
     tags: ['charity', 'volunteer', 'role', 'nonprofit'],
     target: 'entry',
     kind: 'structured'

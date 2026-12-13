@@ -86,7 +86,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'gather',
     name: 'Gather',
-    description: 'Light and warm: cream grounds, a soft brick-red for panels and pill buttons, an apricot date cue, 22px corners and lighter, larger Nunito Sans headings.',
+    description: 'Light and warm: cream grounds, a soft brick-red for panels and pill buttons, an apricot date cue, 18px corners and lighter, larger Nunito Sans headings.',
     tags: ['warm', 'cream', 'red', 'welcoming', 'community', 'faith', 'gathering'],
     tokens: {
       'color.background': '#fbf1e4',

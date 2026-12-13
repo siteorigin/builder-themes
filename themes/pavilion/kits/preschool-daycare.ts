@@ -74,7 +74,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
     id: 'preschool-daycare',
     name: 'Little Oaks Early Learning',
     description:
-      'A preschool, nursery or daycare for parents choosing childcare, leading with its age groups and a typical day, with learning and care, the team, admissions steps and a visit enquiry form, in illustrated rooms. Setup incomplete: add fees, hours and places and connect the form.',
+      'A preschool, nursery or daycare for parents choosing childcare, leading with its age groups and a typical day, with learning and care, the team, admissions steps and a visit enquiry form, in illustrated rooms.',
     siteTypes: ['business', 'community'],
     tags: ['preschool', 'daycare', 'nursery', 'childcare', 'kindergarten', 'early years', 'parents', 'school visits'],
     variation: 'learning',

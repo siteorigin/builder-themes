@@ -530,7 +530,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
     id: 'community-faith',
     name: 'Cedar Community',
     description:
-      'A church, faith or neighbourhood community that leads with its Sunday gathering and a week of groups and meals by day and time, with an events calendar, a first-visit guide, ways to help and a contact form. Neutral wording suits a secular or a faith group; the contact form needs connecting.',
+      'A church, faith or neighbourhood community that leads with its Sunday gathering and a week of groups and meals by day and time, with an events list, a first-visit guide, ways to help and a contact form. Neutral wording suits a secular or a faith group.',
     siteTypes: ['community'],
     tags: ['church', 'faith', 'congregation', 'community centre', 'neighbourhood', 'events calendar', 'small groups', 'volunteers'],
     variation: 'gather',

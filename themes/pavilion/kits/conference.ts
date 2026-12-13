@@ -195,7 +195,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
     id: 'conference',
     name: 'Common Ground Forum',
     description:
-      'A two-day conference or forum that leads with both days at a glance, with a programme of sessions in two tracks, speaker pages, venue and access details, a registration page and a contact form. Setup incomplete: add the ticketing link, connect the form and replace the sample venue.',
+      'A two-day conference or forum that opens on its two dates as giant numbers, then both days at a glance, with a programme of sessions in two tracks, speaker pages, venue and access details, a registration page and a contact form.',
     siteTypes: ['community', 'business'],
     tags: ['conference', 'forum', 'summit', 'event schedule', 'agenda', 'speakers', 'venue', 'registration'],
     variation: 'civic',

@@ -12,7 +12,7 @@ export const PAVILION = createPack({
   name: "Pavilion",
   version: '0.1.0',
   license: "MIT-0",
-  description: "A warm, bold theme for places people take part in. Pages open on one joined board: headline, photograph, date and practical details. Nunito Sans headings over Source Sans 3, in five looks: misty blue-green, civic blue, brick and cream, golden yellow and quiet lavender. For charities, community and faith groups, preschools, tutors and small conferences.",
+  description: "A warm, bold theme for places people take part in. Pages open on a thing from the place itself (a stage, a cupboard, an exercise book), dates and details beside it. Nunito Sans headings over Source Sans 3, in five looks: misty blue-green, civic blue, brick and cream, golden yellow and quiet lavender. For charities, community and faith groups, preschools, tutors and small conferences.",
   tokens: PAVILION_TOKENS,
   contrastPairs: PAVILION_CONTRAST_PAIRS,
   baseCss: PAVILION_BASE_CSS,
