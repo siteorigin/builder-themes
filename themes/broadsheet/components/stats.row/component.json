@@ -371,12 +371,6 @@
 		"grid": {
 			"nodeId": "grid",
 			"label": "Grid",
-			"styleControls": [
-				"columns",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"rowGap"
-			],
 			"variables": {
 				"valueShare": {
 					"css": "--stats-index-share",
@@ -399,6 +393,30 @@
 						{
 							"value": 6,
 							"label": "Equal"
+						}
+					]
+				},
+				"rowSpace": {
+					"css": "--stats-row-space",
+					"kind": "number",
+					"label": "Row spacing",
+					"description": "Space between rows of figures, as a percentage of the usual gap. The ruled index uses its own spacing.",
+					"min": 50,
+					"max": 150,
+					"step": 25,
+					"default": 100,
+					"presets": [
+						{
+							"value": 50,
+							"label": "Tight"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 150,
+							"label": "Generous"
 						}
 					]
 				}
@@ -502,6 +520,9 @@
 				},
 				"three-columns": {
 					"label": "Three across"
+				},
+				"two-columns": {
+					"label": "Two across"
 				},
 				"split": {
 					"label": "Heading beside figures"

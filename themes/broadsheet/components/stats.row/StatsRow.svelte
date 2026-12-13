@@ -6,8 +6,9 @@
 	 * figure has a unit. A unit that is only a sign (%) is part of the figure. On a phone the entries stand one under another, the unit
 	 * beside its figure. The note on where the figures come from closes the section as small print.
 	 *
-	 * Layouts: "Four across" (the default) and "Three across" set that many columns from desktop and two from tablet, or
-	 * as many as there are figures when there are fewer; "Heading beside figures" holds the introduction in a start rail
+	 * Layouts: "Four across" (the default) and "Three across" set that many columns from desktop and two from tablet.
+	 * "Two across" keeps the wider measure for long figures. Each uses
+	 * as many as there are figures when there are fewer. "Heading beside figures" holds the introduction in a start rail
 	 * beside a ledger, one row a figure: the figure and its unit in a start track, its sentence in the wide column; "Index
 	 * of figures" runs the heading along the start edge over one ruled row a figure, each printed large with its sentence
 	 * beside it and the first in the brand color, so a page is read by its numbers.
@@ -42,7 +43,7 @@
 	const figures = $derived(items?.filter(filled));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** How many figures stand side by side from desktop: none in the ledger and the index. */
-	const columns = $derived(Math.min(items?.length ?? 0, variant_layout === 'three-columns' ? 3 : 4));
+	const columns = $derived(variant_layout === 'two-columns' ? 2 : Math.min(items?.length ?? 0, variant_layout === 'three-columns' ? 3 : 4));
 	const across = $derived(variant_layout === 'split' || variant_layout === 'index' ? 0 : Math.min(columns, figures?.length ?? 0));
 	/** A figure too long for a narrow column at the large size: the whole section takes the smaller one. */
 	const long = $derived(Boolean(figures?.some((item) => String(item.value ?? '').length > 6)));
@@ -50,37 +51,12 @@
 	const isSign = (unit) => has(unit) && !/\p{L}/u.test(unit);
 	// A figure made up of digits, punctuation and currency symbols is read in the order it was entered.
 	const numeric = (value) => /^[\p{Nd}\p{Sc}.,:+−–—\-\u066b\u066c\s]+$/u.test(value);
-	/** A figure with a unit under it: every figure keeps that line, so the sentences start level. */
-	const units = $derived(Boolean(figures?.some((item) => has(item.value) && has(item.unit) && !isSign(item.unit))));
-
-	// The stylesheet reserves a line for the units. If a unit wraps or a figure is enlarged, let the other
-	// figures on that same line keep pace. Only the track changes height, never the elements we measure.
-	function alignLabels(grid) {
-		if (!figures?.length || across < 2) return;
-		const amounts = Array.from(grid.querySelectorAll('.stats__amount'));
-		const observer = new ResizeObserver(() => {
-			const lines = new Map();
-			const rows = amounts.map((amount) => amount.parentElement?.offsetTop);
-			for (const [i, amount] of amounts.entries()) {
-				const top = rows[i];
-				lines.set(top, Math.max(lines.get(top) ?? 0, amount.offsetHeight));
-			}
-			for (const [i, amount] of amounts.entries()) {
-				amount.parentElement?.style.setProperty('--stats-line', lines.get(rows[i]) + 'px');
-			}
-		});
-		for (const amount of amounts) observer.observe(amount);
-		return () => {
-			observer.disconnect();
-			for (const amount of amounts) amount.parentElement?.style.removeProperty('--stats-line');
-		};
-	}
 </script>
 
 <!-- With no figure and no note the visitor sees no section, not a heading over nothing, unless its heading is the page's title. -->
 {#if has(figures) || has(note) || so_editing || headingLevel === 'h1'}
 <section
-	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, across > 0 && `stats--across stats--across-${across}`, units && 'stats--units', long && 'stats--long', so_o?.root, className]}
+	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, across > 0 && `stats--across stats--across-${across}`, long && 'stats--long', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['stats__inner', so_o?.container]}>
@@ -96,7 +72,7 @@
 		{#if has(figures) || has(note)}
 			<div class={['stats__body', so_o?.body]}>
 				{#if has(figures)}
-					<dl class={['stats__grid', so_o?.grid]} {@attach alignLabels}>
+					<dl class={['stats__grid', so_o?.grid]}>
 						{#each items as item (item.id)}
 							{#if filled(item)}
 								<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
@@ -200,10 +176,12 @@
 
 	/* One entry under another on a phone, parted by space. */
 	.stats__grid {
+		--stats-row-space: 100;
+		--stats-gap: calc(var(--so-space-2xl) * var(--stats-row-space) / 100);
 		--stats-index-share: 5; /* How many of twelve parts of the row a figure takes beside its sentence in the index. */
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		row-gap: var(--so-space-2xl);
+		row-gap: var(--stats-gap);
 		margin: 0;
 	}
 	/* Each entry there is one full-width track: the figure and unit, then the sentence, then its context. */
@@ -416,10 +394,14 @@
 		}
 		.stats__grid:where(.stats--across *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+			row-gap: 0;
 			column-gap: var(--so-grid-gutter);
 		}
 		.stats__figure:where(.stats--across *) {
-			grid-template-rows: minmax(var(--stats-line, 0px), auto) auto auto;
+			/* One shared track for the amount, one for its sentence and one for the optional context. */
+			grid-row: span 3;
+			grid-template-rows: subgrid;
+			align-items: start;
 			position: relative;
 			row-gap: 0;
 			align-content: start;
@@ -427,13 +409,9 @@
 		.stats__amount:where(.stats--across *) {
 			align-self: start;
 		}
-		/* Where any figure has a unit under it, every figure keeps the room for one. */
-		.stats__amount:where(.stats--across.stats--units *) {
-			align-content: start;
-			min-block-size: calc(var(--so-text-h1-size) * var(--so-text-h1-line-height) + var(--so-space-xs) + var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height));
-		}
-		.stats__amount:where(.stats--across.stats--units.stats--long *) {
-			min-block-size: calc(var(--so-text-h2-size) * var(--so-text-h2-line-height) + var(--so-space-xs) + var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height));
+		/* Put the space between sets of three tracks, keeping the captions flush within a set. */
+		.stats__figure:where(.stats--across *:nth-child(n + 3)) {
+			margin-block-start: var(--stats-gap);
 		}
 		.stats__unit:where(.stats--across *) {
 			flex-basis: 100%;
@@ -504,6 +482,9 @@
 		}
 		.stats__grid:where(.stats--across-4 *) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.stats__figure:where(.stats--across-3 *:nth-child(-n + 3), .stats--across-4 *:nth-child(-n + 4)) {
+			margin-block-start: 0;
 		}
 		.stats__figure:where(.stats--across-3 *, .stats--across-4 *)::after {
 			content: '';

@@ -1208,5 +1208,235 @@
 				}
 			}
 		}
+	},
+	"two-across": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "840",
+					"unit": "copies",
+					"label": "Sold directly through independent bookstores",
+					"context": "Up from 713 last year.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/copies"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "6,204",
+					"unit": "postal subscribers",
+					"label": "Received an issue at home",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/subscriptions"
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "73",
+					"unit": "%",
+					"label": "Renewed for another year",
+					"context": "Measured in June.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"value": "43",
+					"unit": "libraries",
+					"label": "Keep a copy at the reading desk",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"value": "14",
+					"unit": "months",
+					"label": "From first draft to publication",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"value": "36",
+					"unit": "",
+					"label": "Contributors sent their first piece",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"value": "52",
+					"unit": "%",
+					"label": "Of the budget went to writers and illustrators",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"value": "4,200",
+					"unit": "miles",
+					"label": "The farthest an issue travelled",
+					"context": "From the printer to a reader in Patagonia.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shipping"
+					}
+				}
+			],
+			"heading": "The year in print",
+			"note": "The figures cover the four issues published in 2026."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "two-columns"
+		}
+	},
+	"two-long": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "105,234",
+					"unit": "visits to the free reading room",
+					"label": "A quarter were first visits",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "0",
+					"unit": "days",
+					"label": "Closed in the summer",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "98",
+					"unit": "%",
+					"label": "Readers who took a book home",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"value": "365",
+					"unit": "days",
+					"label": "Open for at least an hour",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "The library in numbers",
+			"note": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "two-columns"
+		}
+	},
+	"two-rtl": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "٤٢",
+					"unit": "٪",
+					"label": "من النسخ وصلت إلى المكتبات العامة",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/copies"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "١٬٢٥٠–٢٬٠٠٠",
+					"unit": "نسخة",
+					"label": "عدد النسخ في كل طبعة",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "٢٠٢٤–٢٠٢٦",
+					"unit": "",
+					"label": "السنوات المشمولة",
+					"context": "من تقرير المكتبات في المدينة",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "تقرير المكتبات",
+			"note": "الأعداد من سجلات المكتبات العامة."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "two-columns"
+		},
+		"lang": "ar"
+	},
+	"spacing-tight": {
+		"props": {},
+		"variants": {
+			"tone": "default",
+			"layout": "two-columns"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:rowSpace": 50
+				}
+			}
+		}
+	},
+	"spacing-generous": {
+		"props": {},
+		"variants": {
+			"tone": "default",
+			"layout": "two-columns"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:rowSpace": 150
+				}
+			}
+		}
 	}
 }
