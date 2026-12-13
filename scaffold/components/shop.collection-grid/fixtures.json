@@ -23,5 +23,9 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"directory": {
+		"props": { "showDescriptions": true },
+		"variants": { "layout": "list" }
 	}
 }

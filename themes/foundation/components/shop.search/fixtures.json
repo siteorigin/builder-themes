@@ -1,0 +1,174 @@
+{
+  "empty": {
+    "props": { "heading": "", "lead": "" }
+  },
+  "page-title": {
+    "props": {
+      "heading": "For the reading corner",
+      "lead": "A little light, a low table and a place to put your book.",
+      "headingLevel": "h1"
+    }
+  },
+  "lead-only": {
+    "props": { "heading": "", "lead": "A little light, a low table and a place to put your book." },
+    "variants": { "tone": "inverse" }
+  },
+  "long-copy": {
+    "props": {
+      "heading": "Lamps, low tables and cushions for the corner you keep falling asleep in before the end of the first chapter",
+      "lead": "Measure the height of your chair first. The lamp should throw its light across the page while the switch and the book both stay in reach.",
+      "emptyMessage": "There’s nothing to show in this selection.",
+      "errorMessage": "We couldn’t reach the shop. Please try again.",
+      "loadingMessage": "Checking what’s available…",
+      "retryLabel": "Check the shop again"
+    }
+  },
+  "no-heading": {
+    "props": { "heading": "" },
+    "variants": { "tone": "muted" }
+  },
+  "narrow": {
+    "props": { "heading": "For the reading corner", "lead": "A little light, a low table and a place to put your book." },
+    "overrides": { "container": { "base": { "maxWidth": "19rem" } } }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "heading": "كل ما تحتاجه لركن القراءة",
+      "lead": "مصباح منخفض وطاولة جانبية ووسادة صغيرة للقراءة.",
+      "emptyMessage": "لا توجد نتائج هنا حتى الآن",
+      "loadingMessage": "نبحث في المتجر…",
+      "errorMessage": "تعذر الاتصال بالمتجر",
+      "retryLabel": "أعد المحاولة"
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "translations": {
+    "props": {
+      "emptyMessage": "There’s nothing to show in this selection.",
+      "errorMessage": "We couldn’t reach the shop. Please try again.",
+      "loadingMessage": "Checking what’s available…",
+      "retryLabel": "Check the shop again"
+    },
+    "variants": { "tone": "muted" }
+  },
+  "adjacent": {
+    "props": {
+      "heading": "For the reading corner",
+      "lead": "A little light, a low table and a place to put your book.",
+      "headingLevel": "h3"
+    },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "no-results": {
+    "props": {
+      "emptyMessage": "There’s nothing to show in this selection.",
+      "errorMessage": "We couldn’t reach the shop. Please try again.",
+      "loadingMessage": "Checking what’s available…",
+      "retryLabel": "Check the shop again",
+      "placeholder": "Name or material",
+      "label": "Search by name or material"
+    }
+  },
+  "no-results-suggestions": {
+    "props": {
+      "emptyMessage": "There’s nothing to show in this selection.",
+      "errorMessage": "We couldn’t reach the shop. Please try again.",
+      "loadingMessage": "Checking what’s available…",
+      "retryLabel": "Check the shop again"
+    },
+    "variants": { "layout": "suggestions" }
+  },
+  "one-item": {
+    "props": { "pageSize": 1 }
+  },
+  "max-items": {
+    "props": { "pageSize": 48, "quickAdd": true, "quickAddLabel": "Add to my basket", "showVendor": true }
+  },
+  "long-labels": {
+    "props": {
+      "label": "Find products, furniture, fabrics and lighting",
+      "placeholder": "Start typing a name, a colour or a material",
+      "quickAddLabel": "Add this piece to my shopping basket",
+      "quickAdd": true
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "suggestions": {
+    "props": { "label": "Find a lamp", "placeholder": "Start with the name of a lamp", "heading": "Find a light" },
+    "variants": { "tone": "muted", "layout": "suggestions" }
+  },
+  "no-badges": {
+    "props": { "showBadge": false }
+  },
+  "quick-add": {
+    "props": {
+      "quickAdd": true,
+      "quickAddLabel": "Add to my basket",
+      "showVendor": true,
+      "heading": "For the reading corner",
+      "lead": "A little light, a low table and a place to put your book."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "rtl-suggestions": {
+    "lang": "ar",
+    "props": {
+      "heading": "كل ما تحتاجه لركن القراءة",
+      "lead": "مصباح منخفض وطاولة جانبية ووسادة صغيرة للقراءة.",
+      "label": "ابحث عن منتج",
+      "placeholder": "اسم المنتج"
+    },
+    "variants": { "layout": "suggestions", "tone": "inverse" }
+  },
+  "shape-square": {
+    "props": { "quickAdd": true, "showVendor": true, "imageShape": "square" }
+  },
+  "shape-wide": {
+    "props": { "imageShape": "wide" }
+  },
+  "shape-landscape": {
+    "props": { "imageShape": "landscape", "imageFit": "contain" }
+  },
+  "uncropped": {
+    "props": { "imageShape": "original" }
+  },
+  "contain": {
+    "props": { "imageFit": "contain" },
+    "variants": { "tone": "muted" }
+  },
+  "aspect-override": {
+    "props": { "imageShape": "landscape" },
+    "overrides": { "cardImage": { "base": { "aspectRatio": "1/1" } } }
+  },
+  "label": {
+    "props": { "label": "What are you looking for?", "showLabel": true, "buttonLabel": "Find pieces", "heading": "" }
+  },
+  "empty-labels": {
+    "props": { "label": "  ", "buttonLabel": "  ", "showLabel": true }
+  },
+  "no-button": {
+    "props": { "showLabel": true, "label": "Search by name or material", "showButton": false },
+    "variants": { "layout": "suggestions" }
+  },
+  "long-button": {
+    "props": {
+      "showLabel": true,
+      "buttonLabel": "See everything we have in this finish",
+      "label": "Enter the first few letters of a product name",
+      "headingLevel": "h3"
+    },
+    "variants": { "tone": "muted" }
+  },
+  "custom-rtl": {
+    "lang": "ar",
+    "props": { "showLabel": true, "buttonLabel": "ابحث", "label": "ابحث عن منتج", "heading": "مقاعد وأرائك" },
+    "variants": { "tone": "inverse" }
+  }
+}

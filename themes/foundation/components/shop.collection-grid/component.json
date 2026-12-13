@@ -2,7 +2,7 @@
 	"componentId": "shop.collection-grid",
 	"contractVersion": 1,
 	"name": "Collection grid",
-	"description": "Collections from your Shopify store as cards linked to their pages: ones you choose, or the store’s own list.",
+	"description": "Link to the collections on a Shopify store. Choose a directory or picture grid, and include the store’s descriptions when useful.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -18,7 +18,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Shop by collection"
+			"default": "Shop by collection",
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -56,7 +57,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 520
 		},
 		"collections": {
 			"type": "list",
@@ -83,33 +85,127 @@
 			"max": 48,
 			"description": "When none is chosen."
 		},
+		"showDescriptions": {
+			"type": "boolean",
+			"label": "Collection descriptions",
+			"default": false,
+			"group": "Cards",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "list"
+					},
+					"value": true
+				}
+			]
+		},
+		"showImages": {
+			"type": "boolean",
+			"label": "Show pictures",
+			"default": true,
+			"group": "Pictures"
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape (4:3)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "original",
+					"label": "Uncropped"
+				}
+			],
+			"group": "Pictures",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showImages",
+						"equals": true
+					}
+				}
+			]
+		},
+		"imageFit": {
+			"type": "enum",
+			"label": "Image fit",
+			"default": "cover",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Fit inside"
+				}
+			],
+			"group": "Pictures",
+			"rules": [
+				{
+					"when": {
+						"prop": "imageShape",
+						"equals": "original"
+					},
+					"effect": "hide"
+				},
+				{
+					"when": {
+						"prop": "showImages",
+						"equals": false
+					},
+					"effect": "hide"
+				}
+			]
+		},
 		"emptyMessage": {
 			"type": "string",
 			"label": "Nothing found message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 320
 		},
 		"loadingMessage": {
 			"type": "string",
 			"label": "Loading message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 200
 		},
 		"errorMessage": {
 			"type": "string",
 			"label": "Could not load message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 320
 		},
 		"retryLabel": {
 			"type": "string",
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 72
 		}
 	},
 	"copyFields": [
@@ -245,6 +341,15 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Collection description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -265,7 +370,7 @@
 			}
 		},
 		"layout": {
-			"label": "Columns",
+			"label": "Layout",
 			"prop": "variant_layout",
 			"default": "default",
 			"options": {
@@ -277,6 +382,9 @@
 				},
 				"four-columns": {
 					"label": "Four columns"
+				},
+				"list": {
+					"label": "Directory"
 				}
 			}
 		}
