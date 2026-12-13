@@ -443,5 +443,669 @@
 				}
 			}
 		}
+	},
+	"on-default": {
+		"props": {
+			"heading": "Sleeps five, and two dogs",
+			"lead": "A whitewashed cottage above a pebble bay, with a wood stove for the evenings.",
+			"primaryLabel": "See the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Look around",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Dates are by enquiry.",
+			"image": {
+				"assetId": "@media:sw-house",
+				"alt": "A cottage drawn with its front wall away"
+			},
+			"rooms": [
+				{
+					"id": "r1",
+					"name": "Living room",
+					"text": "A wood stove and a window seat",
+					"width": 31.5
+				},
+				{
+					"id": "r2",
+					"name": "Kitchen",
+					"text": "Small, and well equipped",
+					"width": 20.5
+				},
+				{
+					"id": "r3",
+					"name": "Main bedroom",
+					"text": "One double bed",
+					"width": 20
+				},
+				{
+					"id": "r4",
+					"name": "Twin and attic",
+					"text": "Two singles, and a single up the stair",
+					"width": 28
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"on-muted": {
+		"props": {
+			"heading": "Sleeps five, and two dogs",
+			"lead": "A whitewashed cottage above a pebble bay, with a wood stove for the evenings.",
+			"primaryLabel": "See the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Look around",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Dates are by enquiry.",
+			"image": {
+				"assetId": "@media:sw-house",
+				"alt": "A cottage drawn with its front wall away"
+			},
+			"rooms": [
+				{
+					"id": "r1",
+					"name": "Living room",
+					"text": "A wood stove and a window seat",
+					"width": 31.5
+				},
+				{
+					"id": "r2",
+					"name": "Kitchen",
+					"text": "Small, and well equipped",
+					"width": 20.5
+				},
+				{
+					"id": "r3",
+					"name": "Main bedroom",
+					"text": "One double bed",
+					"width": 20
+				},
+				{
+					"id": "r4",
+					"name": "Twin and attic",
+					"text": "Two singles, and a single up the stair",
+					"width": 28
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"heading": "Sleeps five, and two dogs",
+			"lead": "A whitewashed cottage above a pebble bay, with a wood stove for the evenings.",
+			"primaryLabel": "See the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Look around",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Dates are by enquiry.",
+			"image": {
+				"assetId": "@media:sw-house",
+				"alt": "A cottage drawn with its front wall away"
+			},
+			"rooms": [
+				{
+					"id": "r1",
+					"name": "Living room",
+					"text": "A wood stove and a window seat",
+					"width": 31.5
+				},
+				{
+					"id": "r2",
+					"name": "Kitchen",
+					"text": "Small, and well equipped",
+					"width": 20.5
+				},
+				{
+					"id": "r3",
+					"name": "Main bedroom",
+					"text": "One double bed",
+					"width": 20
+				},
+				{
+					"id": "r4",
+					"name": "Twin and attic",
+					"text": "Two singles, and a single up the stair",
+					"width": 28
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"whole": {
+		"variants": {
+			"layout": "list"
+		},
+		"props": {
+			"heading": "Sleeps five, and two dogs",
+			"lead": "A whitewashed cottage above a pebble bay, with a wood stove for the evenings.",
+			"primaryLabel": "See the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Look around",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Dates are by enquiry.",
+			"image": {
+				"assetId": "@media:sw-house",
+				"alt": "A cottage drawn with its front wall away"
+			},
+			"rooms": [
+				{
+					"id": "r1",
+					"name": "Living room",
+					"text": "A wood stove and a window seat",
+					"width": 31.5
+				},
+				{
+					"id": "r2",
+					"name": "Kitchen",
+					"text": "Small, and well equipped",
+					"width": 20.5
+				},
+				{
+					"id": "r3",
+					"name": "Main bedroom",
+					"text": "One double bed",
+					"width": 20
+				},
+				{
+					"id": "r4",
+					"name": "Twin and attic",
+					"text": "Two singles, and a single up the stair",
+					"width": 28
+				}
+			]
+		}
+	},
+	"one-room": {
+		"props": {
+			"heading": "Sleeps five, and two dogs",
+			"lead": "A whitewashed cottage above a pebble bay, with a wood stove for the evenings.",
+			"primaryLabel": "See the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Look around",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Dates are by enquiry.",
+			"image": {
+				"assetId": "@media:sw-house",
+				"alt": "A cottage drawn with its front wall away"
+			},
+			"rooms": [
+				{
+					"id": "r1",
+					"name": "Living room",
+					"text": "A wood stove and a window seat",
+					"width": 31.5
+				}
+			]
+		}
+	},
+	"eight-rooms": {
+		"props": {
+			"heading": "Sleeps five, and two dogs",
+			"lead": "A whitewashed cottage above a pebble bay, with a wood stove for the evenings.",
+			"primaryLabel": "See the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Look around",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Dates are by enquiry.",
+			"image": {
+				"assetId": "@media:sw-house",
+				"alt": "A cottage drawn with its front wall away"
+			},
+			"rooms": [
+				{
+					"id": "r1",
+					"name": "Porch",
+					"text": "A bench to pull off your boots",
+					"width": 12.5
+				},
+				{
+					"id": "r2",
+					"name": "Kitchen",
+					"text": "An oven and a fridge",
+					"width": 12.5
+				},
+				{
+					"id": "r3",
+					"name": "Dining room",
+					"text": "Six places at the table",
+					"width": 12.5
+				},
+				{
+					"id": "r4",
+					"name": "Sitting room",
+					"text": "A wood stove",
+					"width": 12.5
+				},
+				{
+					"id": "r5",
+					"name": "Main bedroom",
+					"text": "One double bed",
+					"width": 12.5
+				},
+				{
+					"id": "r6",
+					"name": "Twin",
+					"text": "Two single beds",
+					"width": 12.5
+				},
+				{
+					"id": "r7",
+					"name": "Box room",
+					"text": "A travel cot",
+					"width": 12.5
+				},
+				{
+					"id": "r8",
+					"name": "Attic",
+					"text": "One single bed under the eaves",
+					"width": 12.5
+				}
+			],
+			"walkLabel": "Take a tour"
+		}
+	},
+	"narrow-room": {
+		"props": {
+			"heading": "Sleeps five, and two dogs",
+			"lead": "A whitewashed cottage above a pebble bay, with a wood stove for the evenings.",
+			"primaryLabel": "See the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Look around",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Dates are by enquiry.",
+			"image": {
+				"assetId": "@media:sw-house",
+				"alt": "A cottage drawn with its front wall away"
+			},
+			"rooms": [
+				{
+					"id": "r1",
+					"name": "Living room",
+					"text": "A wood stove and a window seat",
+					"width": 5
+				},
+				{
+					"id": "r2",
+					"name": "Kitchen",
+					"text": "Small, and well equipped",
+					"width": 90
+				},
+				{
+					"id": "r3",
+					"name": "Main bedroom",
+					"text": "One double bed",
+					"width": 5
+				}
+			]
+		}
+	},
+	"odd-picture": {
+		"props": {
+			"heading": "Sleeps five, and two dogs",
+			"lead": "A whitewashed cottage above a pebble bay, with a wood stove for the evenings.",
+			"primaryLabel": "See the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Look around",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Dates are by enquiry.",
+			"image": {
+				"assetId": "@media:sw-dogs",
+				"alt": "Two dogs looking up the stairs"
+			},
+			"rooms": [
+				{
+					"id": "r1",
+					"name": "Living room",
+					"text": "A wood stove and a window seat",
+					"width": 31.5
+				},
+				{
+					"id": "r2",
+					"name": "Kitchen",
+					"text": "Small, and well equipped",
+					"width": 20.5
+				},
+				{
+					"id": "r3",
+					"name": "Main bedroom",
+					"text": "One double bed",
+					"width": 20
+				},
+				{
+					"id": "r4",
+					"name": "Twin and attic",
+					"text": "Two singles, and a single up the stair",
+					"width": 28
+				}
+			]
+		}
+	},
+	"picture-only": {
+		"props": {
+			"heading": "",
+			"rooms": [],
+			"image": {
+				"assetId": "@media:sw-house",
+				"alt": "A cottage drawn with its front wall away"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"primaryLabel": "Choose",
+			"rooms": [
+				{
+					"id": "r1",
+					"name": "",
+					"text": "A wood stove and a window seat",
+					"width": 31.5
+				}
+			]
+		}
+	},
+	"secondary-only": {
+		"props": {
+			"heading": "Sleeps five, and two dogs",
+			"lead": "A whitewashed cottage above a pebble bay, with a wood stove for the evenings.",
+			"primaryLabel": "See the rooms",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Look around",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Dates are by enquiry.",
+			"image": {
+				"assetId": "@media:sw-house",
+				"alt": "A cottage drawn with its front wall away"
+			},
+			"rooms": [
+				{
+					"id": "r1",
+					"name": "Living room",
+					"text": "A wood stove and a window seat",
+					"width": 31.5
+				},
+				{
+					"id": "r2",
+					"name": "Kitchen",
+					"text": "Small, and well equipped",
+					"width": 20.5
+				},
+				{
+					"id": "r3",
+					"name": "Main bedroom",
+					"text": "One double bed",
+					"width": 20
+				},
+				{
+					"id": "r4",
+					"name": "Twin and attic",
+					"text": "Two singles, and a single up the stair",
+					"width": 28
+				}
+			]
+		}
+	},
+	"unbroken": {
+		"props": {
+			"heading": "Sleeps five, and two dogs",
+			"lead": "arrivals@thelittlewhitehouseabovethebay.example",
+			"primaryLabel": "See the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Look around",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Dates are by enquiry.",
+			"image": {
+				"assetId": "@media:sw-house",
+				"alt": "A cottage drawn with its front wall away"
+			},
+			"rooms": [
+				{
+					"id": "r1",
+					"name": "Living room",
+					"text": "A wood stove and a window seat",
+					"width": 31.5
+				},
+				{
+					"id": "r2",
+					"name": "RiversideKitchenAndUtilityRoomWithPantry",
+					"text": "CoffeeGrinderAndAeropress",
+					"width": 20.5
+				},
+				{
+					"id": "r3",
+					"name": "Main bedroom",
+					"text": "One double bed",
+					"width": 20
+				},
+				{
+					"id": "r4",
+					"name": "Twin and attic",
+					"text": "Two singles, and a single up the stair",
+					"width": 28
+				}
+			]
+		}
+	},
+	"custom-tour-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "",
+			"lead": "كوخ أبيض فوق خليج من الحصى.",
+			"primaryLabel": "شاهد الغرف",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "تجول",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "",
+			"image": {
+				"assetId": "@media:sw-house",
+				"alt": "A cottage drawn with its front wall away"
+			},
+			"rooms": [
+				{
+					"id": "r1",
+					"name": "غرفة المعيشة",
+					"text": "موقد حطب ومقعد بجانب النافذة",
+					"width": 31.5
+				},
+				{
+					"id": "r2",
+					"name": "المطبخ",
+					"text": "صغير ومجهز جيدًا",
+					"width": 20.5
+				},
+				{
+					"id": "r3",
+					"name": "غرفة النوم الرئيسية",
+					"text": "سرير مزدوج",
+					"width": 20
+				},
+				{
+					"id": "r4",
+					"name": "غرفة التوأم والعلية",
+					"text": "سريران مفردان وثالث في الأعلى",
+					"width": 28
+				}
+			],
+			"walkLabel": "جولة في المنزل"
+		}
+	},
+	"walk-width-min": {
+		"props": {
+			"heading": "Sleeps five, and two dogs",
+			"lead": "A whitewashed cottage above a pebble bay, with a wood stove for the evenings.",
+			"primaryLabel": "See the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Look around",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Dates are by enquiry.",
+			"image": {
+				"assetId": "@media:sw-house",
+				"alt": "A cottage drawn with its front wall away"
+			},
+			"rooms": [
+				{
+					"id": "r1",
+					"name": "Living room",
+					"text": "A wood stove and a window seat",
+					"width": 31.5
+				},
+				{
+					"id": "r2",
+					"name": "Kitchen",
+					"text": "Small, and well equipped",
+					"width": 20.5
+				},
+				{
+					"id": "r3",
+					"name": "Main bedroom",
+					"text": "One double bed",
+					"width": 20
+				},
+				{
+					"id": "r4",
+					"name": "Twin and attic",
+					"text": "Two singles, and a single up the stair",
+					"width": 28
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:walkWidth": 160
+				}
+			}
+		}
+	},
+	"walk-width-max": {
+		"props": {
+			"heading": "Sleeps five, and two dogs",
+			"lead": "A whitewashed cottage above a pebble bay, with a wood stove for the evenings.",
+			"primaryLabel": "See the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Look around",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Dates are by enquiry.",
+			"image": {
+				"assetId": "@media:sw-house",
+				"alt": "A cottage drawn with its front wall away"
+			},
+			"rooms": [
+				{
+					"id": "r1",
+					"name": "Living room",
+					"text": "A wood stove and a window seat",
+					"width": 31.5
+				},
+				{
+					"id": "r2",
+					"name": "Kitchen",
+					"text": "Small, and well equipped",
+					"width": 20.5
+				},
+				{
+					"id": "r3",
+					"name": "Main bedroom",
+					"text": "One double bed",
+					"width": 20
+				},
+				{
+					"id": "r4",
+					"name": "Twin and attic",
+					"text": "Two singles, and a single up the stair",
+					"width": 28
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:walkWidth": 300
+				}
+			}
+		}
 	}
 }

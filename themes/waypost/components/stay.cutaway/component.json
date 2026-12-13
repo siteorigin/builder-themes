@@ -2,7 +2,7 @@
 	"componentId": "stay.cutaway",
 	"contractVersion": 1,
 	"name": "House cut open",
-	"description": "A whole place to stay with its front wall taken off: one wide cut-out drawing of the house, with each room named under it. On a phone the visitor goes through the house sideways. For a holiday cottage, a cabin, a houseboat or a villa.",
+	"description": "The house with its front wall away. See each room named beneath it and walk through it sideways on a phone, or show the whole picture above a room list. For a cottage, cabin, houseboat or villa.",
 	"category": "content",
 	"tags": [
 		"stay",
@@ -93,7 +93,7 @@
 			"type": "string",
 			"label": "Note under the actions",
 			"default": "",
-			"description": "One honest line about what the button does, such as: A request is not a confirmed booking.",
+			"description": "One line about what happens next, such as when guests can expect a reply.",
 			"group": "Actions"
 		},
 		"image": {
@@ -128,14 +128,30 @@
 					"default": 25,
 					"min": 5,
 					"max": 100,
-					"description": "How much of the drawing’s width this room takes, so its name stands under it. The shares are compared with each other, so percentages are easiest."
+					"description": "Relative width of this room in the drawing. For example, use 40 and 60 when the first room occupies two fifths. Only used for labels under the rooms."
 				}
 			},
 			"default": [],
 			"min": 0,
 			"max": 8,
 			"titleField": "name",
-			"description": "From the left of the drawing to its right."
+			"description": "From the left of the drawing to its right, in every language. Very narrow rooms use a list so there is space to read their names."
+		},
+		"walkLabel": {
+			"type": "string",
+			"label": "Room tour label",
+			"default": "Rooms",
+			"description": "Name of the scrolling drawing for screen readers when there is no heading.",
+			"maxLength": 90,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "walk"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -264,12 +280,40 @@
 					"default": 7,
 					"presets": [
 						{
+							"label": "Wide introduction",
+							"value": 5
+						},
+						{
 							"value": 6,
 							"label": "Equal"
 						},
 						{
 							"value": 7,
 							"label": "Wide heading"
+						}
+					]
+				},
+				"walkWidth": {
+					"css": "--cutaway-walk",
+					"kind": "number",
+					"label": "Drawing on phones",
+					"description": "Width as a percentage of the phone screen for labels under rooms. The drawing keeps enough space for each label.",
+					"min": 160,
+					"max": 300,
+					"step": 4,
+					"default": 224,
+					"presets": [
+						{
+							"label": "More rooms",
+							"value": 180
+						},
+						{
+							"label": "Original",
+							"value": 224
+						},
+						{
+							"label": "More detail",
+							"value": 280
 						}
 					]
 				}
@@ -412,5 +456,55 @@
 			"sizing": "space"
 		}
 	],
-	"variantAxes": {}
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "walk",
+			"options": {
+				"walk": {
+					"label": "Labels under rooms"
+				},
+				"list": {
+					"label": "Whole picture and list"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "panel",
+			"options": {
+				"panel": {
+					"label": "Title panel"
+				},
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"rooms.text": {
+			"has": [
+				"rooms.name"
+			]
+		},
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		}
+	}
 }
