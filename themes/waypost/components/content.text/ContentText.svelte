@@ -1,11 +1,5 @@
 <script>
-	/**
-	 * Text: a heading in a rail at the start, hung from a rule, beside rich text at a reading width (paragraphs,
-	 * subheadings, lists, quotes, links). Stacked, the heading sits above the text and both start at the same edge.
-	 * Nothing is centred and nothing is boxed: for longer copy, policies, a story or house rules.
-	 *
-	 * With no eyebrow, heading or text it draws nothing on the page; in Edit it keeps a dashed place to click.
-	 */
+	/* A ruled title rail for longer copy, or a single reading column. Keep the empty state in Edit. */
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
 
@@ -13,11 +7,13 @@
 		eyebrow = 'The house',
 		heading = 'A quiet base beside the river',
 		headingLevel = 'h2',
+		note = '',
+		stickyIntro = false,
 		body = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
-		so_editing,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -25,7 +21,7 @@
 		class: className = ''
 	} = $props();
 
-	const hasIntro = $derived(has(eyebrow) || has(heading));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(note));
 	const hasBody = $derived(has(body));
 </script>
 
@@ -34,13 +30,14 @@
 		class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
-		<div class={['text__inner', so_o?.container]}>
+		<div class={['text__inner', variant_layout === 'default' && hasIntro && hasBody && 'text__inner--pair', so_o?.container]}>
 			{#if hasIntro}
-				<div class={['text__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="text__eyebrow">{eyebrow}</p>{/if}
+				<div class={['text__intro', stickyIntro && 'text__intro--sticky', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['text__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
+					{#if has(note)}<p data-so-text={so_text?.('note')} class={['text__note', so_o?.note]}>{note}</p>{/if}
 				</div>
 			{/if}
 			{#if hasBody}
@@ -53,6 +50,8 @@
 			{/if}
 		</div>
 	</section>
+{:else if so_id}
+	<span id={so_id}></span>
 {/if}
 
 <style>
@@ -107,8 +106,6 @@
 	.text__intro {
 		padding-block-start: var(--so-space-lg);
 		border-block-start: 1px solid var(--text-rule);
-	}
-	.text__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
@@ -124,6 +121,17 @@
 	}
 	:where(.text--tone-inverse) .text__eyebrow {
 		color: var(--so-color-accent);
+	}
+	.text__note {
+		margin-block-start: var(--so-space-xs);
+		max-width: 33em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.text--tone-inverse) .text__note {
+		color: var(--so-color-on-inverse);
 	}
 	.text__heading {
 		max-width: 18em;
@@ -150,21 +158,36 @@
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 
-	@media (min-width: 1024px) {
-		:where(.text--layout-default) .text__inner {
-			flex-direction: row;
-			align-items: flex-start;
-			gap: var(--so-space-3xl);
+	:where(.text--layout-reading) .text__inner {
+		max-width: min(var(--so-container-reading), 33em);
+	}
+	.text__inner:where(.text__inner--pair) {
+		container: reading / inline-size;
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		column-gap: var(--so-space-3xl);
+	}
+	:where(.text__inner--pair) > :is(.text__intro, .text__content) {
+		flex: 1 1 100%;
+		min-width: 0;
+	}
+	@container reading (min-width: 54rem) {
+		:where(.text__inner--pair) > .text__intro {
+			flex: 0 0 calc((100% - var(--so-space-3xl)) * var(--text-split) / 12);
 		}
-		:where(.text--layout-default) .text__intro {
-			flex: var(--text-split) 1 0;
-			min-width: 0;
-		}
-		:where(.text--layout-default) .text__content {
-			flex: calc(12 - var(--text-split)) 1 0;
-			min-width: 0;
+		:where(.text__inner--pair) > .text__content {
+			flex: 1 1 0;
 			padding-block-start: var(--so-space-lg);
 			border-block-start: 1px solid var(--text-rule);
+		}
+	}
+	@media screen {
+		@container reading (min-width: 54rem) {
+			:where(.text__inner--pair) > .text__intro--sticky {
+				position: sticky;
+				inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+			}
 		}
 	}
 </style>

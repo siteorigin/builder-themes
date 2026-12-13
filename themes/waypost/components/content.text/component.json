@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A heading in a rail at the start beside rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For the story of a place, house rules, policies and any longer copy.",
+	"description": "A story, house rules or longer article. Pair a title and byline with a column of rich text or bring them together at reading width.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -20,7 +20,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "The house",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
@@ -60,6 +61,27 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
+		"note": {
+			"type": "string",
+			"label": "Byline or note",
+			"default": "",
+			"maxLength": 200,
+			"description": "An author, a date or a short note beneath the heading."
+		},
+		"stickyIntro": {
+			"type": "boolean",
+			"label": "Keep heading in view on wide screens",
+			"default": false,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
+		},
 		"body": {
 			"type": "richtext",
 			"label": "Text",
@@ -68,7 +90,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Alder House has been a family home, a school and a farm office before it was a hotel. The rooms still follow the shape of the house: low doors, deep windows and floors that creak where they should."
+							"text": "The house was once a school. The low doorways and deep windows are still here, and the old classroom is now the breakfast room."
 						}
 					]
 				},
@@ -76,7 +98,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "We keep it small on purpose. Fourteen rooms means we know who is staying, how they take their tea, and which table by the window they asked for."
+							"text": "With just fourteen rooms, we soon know how you take your tea and which table by the window you prefer."
 						}
 					]
 				},
@@ -84,7 +106,7 @@
 					"type": "h3",
 					"spans": [
 						{
-							"text": "Getting the most from a stay"
+							"text": "During your stay"
 						}
 					]
 				},
@@ -116,6 +138,7 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
+		"note",
 		"body"
 	],
 	"outline": {
@@ -146,6 +169,17 @@
 					}
 				},
 				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				},
+				{
 					"kind": "rich",
 					"id": "body",
 					"text": {
@@ -162,7 +196,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color"
 			]
 		},
 		"container": {
@@ -231,6 +266,23 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Byline or note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -254,7 +306,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -274,6 +326,9 @@
 				},
 				"stacked": {
 					"label": "Heading above text"
+				},
+				"reading": {
+					"label": "Reading column in the centre"
 				}
 			}
 		}
@@ -295,5 +350,143 @@
 				"body": "The site was a working corn mill until the 1960s. The new buildings keep its footprint and its brick."
 			}
 		}
-	]
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"text",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"text__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"text__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"text__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.brand"
+										},
+										"textStyle": "text.eyebrow"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"text__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"text__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.muted"
+										},
+										"textStyle": "text.small"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"text__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"text__body"
+								],
+								"part": "body",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "body",
+									"rich": true
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

@@ -492,13 +492,10 @@
 	},
 	"empty": {
 		"props": {
-			"heading": "",
 			"body": [],
 			"points": [],
-			"image": {
-				"assetId": null,
-				"alt": ""
-			}
+			"eyebrow": "",
+			"heading": ""
 		}
 	},
 	"rtl": {
@@ -1059,6 +1056,377 @@
 	"unfinished-action": {
 		"props": {
 			"actionLabel": "Ask about dates"
+		}
+	},
+	"drawing": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Fourteen rooms in the house, the garden wing and the gatehouse"
+				},
+				{
+					"id": "item-2",
+					"text": "Breakfast at the long oak table, with local bread and eggs"
+				},
+				{
+					"id": "item-3",
+					"text": "River and hill walks from the front door"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-map",
+				"alt": "Map of the lane past the church to the house"
+			},
+			"caption": "The lane to the house, with the river on your right.",
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"linkLabel": "Find us",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/find-us"
+			},
+			"showWhole": true,
+			"enlarge": true,
+			"showChecks": false
+		},
+		"variants": {
+			"layout": "media-end",
+			"tone": "inverse"
+		}
+	},
+	"image-only": {
+		"props": {
+			"body": [],
+			"points": [],
+			"eyebrow": "",
+			"heading": "",
+			"image": {
+				"assetId": "@media:alder-map",
+				"alt": "Map of the lane past the church to the house"
+			},
+			"showWhole": true,
+			"enlarge": true,
+			"caption": "The lane to the house, with the river on your right."
+		}
+	},
+	"list-only": {
+		"props": {
+			"body": [],
+			"points": [
+				{
+					"id": "i",
+					"text": "",
+					"detail": "Only a detail"
+				},
+				{
+					"id": "c",
+					"text": "Step-free door",
+					"detail": "Entrance from the lane."
+				},
+				{
+					"id": "x",
+					"text": "",
+					"detail": ""
+				}
+			],
+			"eyebrow": "",
+			"heading": ""
+		}
+	},
+	"programme-no-list": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "x",
+					"text": "",
+					"detail": ""
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden at Alder House"
+			},
+			"caption": "The walled garden, early in the morning",
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"linkLabel": "Find us",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/find-us"
+			}
+		},
+		"variants": {
+			"layout": "programme"
+		}
+	},
+	"partial": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "i",
+					"text": "",
+					"detail": "Only a detail"
+				},
+				{
+					"id": "c",
+					"text": "Step-free door",
+					"detail": "Entrance from the lane."
+				},
+				{
+					"id": "x",
+					"text": "",
+					"detail": ""
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden at Alder House"
+			},
+			"caption": "The walled garden, early in the morning",
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"linkLabel": "Find us",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/find-us"
+			},
+			"enlarge": true
+		}
+	},
+	"portrait-no-text": {
+		"props": {
+			"body": [],
+			"points": [],
+			"eyebrow": "",
+			"heading": "",
+			"image": {
+				"assetId": "@media:alder-map",
+				"alt": "Map of the lane past the church to the house"
+			},
+			"showWhole": true,
+			"enlarge": true,
+			"caption": "The lane to the house, with the river on your right."
+		},
+		"variants": {
+			"layout": "portrait"
+		}
+	},
+	"zoom": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Fourteen rooms in the house, the garden wing and the gatehouse"
+				},
+				{
+					"id": "item-2",
+					"text": "Breakfast at the long oak table, with local bread and eggs"
+				},
+				{
+					"id": "item-3",
+					"text": "River and hill walks from the front door"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden at Alder House"
+			},
+			"caption": "The walled garden, early in the morning",
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"linkLabel": "Find us",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/find-us"
+			},
+			"enlarge": true
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"scale": 1.5
+				}
+			}
+		}
+	},
+	"short-link": {
+		"props": {
+			"body": [],
+			"points": [],
+			"eyebrow": "",
+			"heading": "",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"linkLabel": "Go"
+		}
+	},
+	"full-list": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "i0",
+					"text": "Walk 1",
+					"detail": "Meet at the village hall at 10am."
+				},
+				{
+					"id": "i1",
+					"text": "Walk 2",
+					"detail": "Meet at the village hall at 10am."
+				},
+				{
+					"id": "i2",
+					"text": "Walk 3",
+					"detail": "Meet at the village hall at 10am."
+				},
+				{
+					"id": "i3",
+					"text": "Walk 4",
+					"detail": "Meet at the village hall at 10am."
+				},
+				{
+					"id": "i4",
+					"text": "Walk 5",
+					"detail": "Meet at the village hall at 10am."
+				},
+				{
+					"id": "i5",
+					"text": "Walk 6",
+					"detail": "Meet at the village hall at 10am."
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden at Alder House"
+			},
+			"caption": "The walled garden, early in the morning",
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"linkLabel": "Find us",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/find-us"
+			}
+		},
+		"variants": {
+			"layout": "programme"
 		}
 	}
 }
