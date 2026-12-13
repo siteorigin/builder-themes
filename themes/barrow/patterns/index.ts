@@ -25,6 +25,18 @@ export const BARROW_PATTERNS: Pattern[] = [
       ]
     })
   ]),
+  pattern({ id: 'compare-sizes', name: 'Pieces to scale', description: 'Four pieces on one floor with their measurements below. Set the true width of each and the pictures keep their relative sizes.', category: 'commerce', tags: ['home', 'size', 'measurements', 'comparison'] }, (b) => [
+    b.place('shop.lineup', {
+      heading: 'How tall is the table?',
+      lead: 'Low enough to sit below the seat of the stool. Here are all four pieces at the same scale.',
+      items: [
+        { name: 'Oak coffee table', image: sampleImage('form-piece-table'), width: 120, size: '32 cm high' },
+        { name: 'Tall shelving', image: sampleImage('form-piece-shelf'), width: 40, size: '190 cm high' },
+        { name: 'Oak stool', image: sampleImage('form-piece-stool'), width: 35, size: '46 cm high' },
+        { name: 'Floor lamp', image: sampleImage('form-piece-lamp'), width: 38, size: '155 cm high' }
+      ]
+    }, { variant: { key: 'shown' } })
+  ]),
   pattern({ id: 'compare-grinds', name: 'Compare two grinds', description: 'A sliding comparison of two pictures at the same scale, with a name for each and a shared caption.', category: 'hero', tags: ['comparison', 'slider', 'grind', 'coffee', 'details'] }, (b) => [
     b.place('hero.screenshot', {
       eyebrow: 'Grind guide', heading: 'From coarse to fine', lead: 'The plunger takes the larger pieces. Use the finer grind for an espresso machine.',
