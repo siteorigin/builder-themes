@@ -1022,5 +1022,253 @@
 				}
 			}
 		}
+	},
+	"whole-works": {
+		"variants": {
+			"layout": "default",
+			"fit": "contain",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Works on paper",
+			"lead": "A print, a drawing and a study in oils.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ac-garden-1",
+						"alt": "Night garden, gouache, 2024"
+					},
+					"caption": "Night garden, gouache, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ar-plan",
+						"alt": "Plan of a small house, ground floor"
+					},
+					"caption": "Plan of a small house, ground floor",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ac-tide-3",
+						"alt": "Tide line, linocut, 2023"
+					},
+					"caption": "Tide line, linocut, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "Acacia, gouache, 2024"
+					},
+					"caption": "Acacia, gouache, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:ac-detail",
+						"alt": "Study of leaves, oil, 2023"
+					},
+					"caption": "Study of leaves, oil, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Cliff and gulls, linocut, 2022"
+					},
+					"caption": "Cliff and gulls, linocut, 2022",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"whole-works-large": {
+		"variants": {
+			"layout": "one-column",
+			"fit": "contain",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "From the studio store",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ac-garden-1",
+						"alt": "Night garden, gouache, 2024"
+					},
+					"caption": "Night garden, gouache, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ar-plan",
+						"alt": "Plan of a small house, ground floor"
+					},
+					"caption": "Plan of a small house, ground floor",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ac-tide-3",
+						"alt": "Tide line, linocut, 2023"
+					},
+					"caption": "Tide line, linocut, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"link-without-caption": {
+		"props": {
+			"slides": [
+				{
+					"id": "first",
+					"image": {
+						"assetId": "@media:ac-garden-1",
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/night-garden"
+					}
+				}
+			]
+		}
+	},
+	"unlinked": {
+		"variants": {
+			"layout": "one-column",
+			"fit": "contain",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "The estuary",
+			"slides": [
+				{
+					"id": "water",
+					"image": {
+						"assetId": "@media:ph-estuary-pano",
+						"alt": "Low water in the estuary"
+					},
+					"caption": "A mile of mudflats at low tide.",
+					"link": {
+						"type": "none"
+					}
+				}
+			]
+		}
+	},
+	"no-files": {
+		"props": {
+			"heading": "The estuary",
+			"slides": [
+				{
+					"id": "water",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Low tide",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/low-tide"
+					}
+				}
+			]
+		}
+	},
+	"linked-title": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Coastal work",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six, Margate, 2024"
+					},
+					"caption": "Salt, a bakery at six, Margate, 2024",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					}
+				},
+				{
+					"id": "water",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Low tide",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/low-tide"
+					}
+				}
+			]
+		}
+	},
+	"no-captions-no-files": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Low water",
+			"slides": [
+				{
+					"id": "one",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none"
+					}
+				}
+			]
+		}
 	}
 }

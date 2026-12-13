@@ -19,6 +19,8 @@
 		slides = [],
 		variant_tone = 'default',
 		variant_layout = 'two-columns',
+		variant_fit = 'cover',
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -37,10 +39,14 @@
 		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
 	};
 
+	// Keep the owner's links intact without pictures. A strip with no files reads as an index of captions.
+	const pictures = $derived(Array.isArray(slides) && slides.some((item) => has(item?.image)));
+	const show = (item) => so_editing === true || has(item?.image) || (has(item?.caption) && (!pictures || has(item.link)));
+	const shown = $derived((Array.isArray(slides) ? slides : []).filter(show));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
 	const sizes = $derived(
-		variant_layout === 'one-column'
+		variant_layout === 'one-column' || shown.length === 1
 			? '(min-width: 1024px) 1100px, 90vw'
 			: variant_layout === 'two-columns'
 				? '(min-width: 1024px) 620px, (min-width: 768px) 46vw, 84vw'
@@ -48,36 +54,48 @@
 	);
 </script>
 
+{#if has(shown) || so_editing === true}
 <section
-	class={['carousel', 'so-section', `carousel--tone-${variant_tone}`, `carousel--layout-${variant_layout}`, so_o?.root, className]}
+	class={['carousel', 'so-section', `carousel--tone-${variant_tone}`, `carousel--layout-${variant_layout}`, `carousel--fit-${variant_fit}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['carousel__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['carousel__intro', split && 'carousel__intro--split', has(eyebrow) && 'carousel__intro--eyebrow', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="carousel__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['carousel__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['carousel__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['carousel__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(slides)}
+		{#if has(shown)}
 			<SoCarousel class="carousel__track" aria-label={has(heading) ? heading : undefined}>
-				{#each slides as item (item.id)}
-					<li class="carousel__slide">
-						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
-							<figure class={['carousel__figure', so_o?.slideFigure, so_oi?.[item.id]?.slideFigure]}>
-								<SoImage image={item.image} fallbackAlt="Slide" sizes={cropped(item.image, 3 / 2, sizes)} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
-								{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
-							</figure>
-						</SoLink>
-					</li>
+				{#each slides ?? [] as item (item.id)}
+					{#if show(item)}
+						<li class="carousel__slide">
+							<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
+								<figure class={['carousel__figure', so_o?.slideFigure, so_oi?.[item.id]?.slideFigure]}>
+									{#if has(item.image) || so_editing === true}
+										<div class={['carousel__frame', so_o?.frame, so_oi?.[item.id]?.frame]}>
+											<SoImage image={item.image} sizes={variant_fit === 'contain' ? sizes : cropped(item.image, 3 / 2, sizes)} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
+										</div>
+									{/if}
+									{#if has(item.caption)}
+										<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption, so_oi?.[item.id]?.caption]}>{item.caption}</figcaption>
+									{:else if has(item.link) && (item.image?.decorative || !has(item.image?.alt))}
+										<figcaption class="so-visually-hidden">{item.link.href}</figcaption>
+									{/if}
+								</figure>
+							</SoLink>
+						</li>
+					{/if}
 				{/each}
 			</SoCarousel>
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone paints its own ground from the core tokens, at no specificity. */
@@ -128,9 +146,11 @@
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--carousel-quiet, var(--so-color-muted));
 	}
 	.carousel__heading {
+		text-wrap: balance;
 		max-width: 22ch;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
@@ -170,12 +190,23 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
+	.carousel__frame {
+		overflow: clip;
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
+	}
+	:where(.carousel--fit-contain) .carousel__frame {
+		background: var(--so-color-mat, var(--so-color-surface-alt));
+	}
 	/* One ratio for the whole strip, whatever the picture, so nothing shifts as files load. */
 	:where(.carousel__figure) :global(.carousel__image) {
 		aspect-ratio: var(--carousel-ratio);
 		object-fit: cover;
 		object-position: 50% 30%;
-		border-radius: var(--so-radius-picture, var(--so-radius-sm));
+		border-radius: inherit;
+	}
+	:where(.carousel--fit-contain .carousel__figure) :global(.carousel__image) {
+		object-fit: contain;
+		object-position: center;
 	}
 	.carousel__caption {
 		max-width: 60ch;
@@ -185,6 +216,34 @@
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--carousel-quiet, var(--so-color-muted));
+	}
+
+	.carousel__caption:where(:only-child) {
+		padding-block-start: var(--so-space-xs);
+		border-block-start: 1px solid currentColor;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		color: inherit;
+	}
+	:where(:global(a.carousel__card)) .carousel__caption:where(:not(.so-visually-hidden))::after {
+		content: ' →';
+		content: ' →' / '';
+	}
+	:where(:global(a.carousel__card)) .carousel__caption:where(:not(.so-visually-hidden):dir(rtl))::after {
+		content: ' ←';
+		content: ' ←' / '';
+	}
+	:where(.carousel__slide) :global(a.carousel__card) {
+		min-height: 44px;
+	}
+	@media (hover: hover) {
+		:where(:global(a.carousel__card:hover)) .carousel__caption {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
 	}
 
 	/* The count and the two buttons sit under the strip, count at the start, in the strip's own text colour. */
@@ -246,5 +305,10 @@
 		:where(.carousel--layout-one-column) .carousel__slide {
 			width: 100%;
 		}
+	}
+	/* The last picture left in a strip needs neither a peek at the next nor an empty column. */
+	.carousel__slide:where(:only-child:has(.carousel__frame)) {
+		width: min(100%, 108svh);
+		margin-inline: auto;
 	}
 </style>
