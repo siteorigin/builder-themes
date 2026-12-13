@@ -233,7 +233,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             secondaryLabel: 'Send your details',
             secondaryLink: CANDIDATES_ROUTE
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
       ]),
 
@@ -311,7 +311,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             secondaryLabel: 'Our specialisms',
             secondaryLink: collectionLink('specialisms')
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
       ]),
 
@@ -347,7 +347,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             secondaryLabel: 'All opportunities',
             secondaryLink: collectionLink('opportunities')
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
       ]),
 
@@ -390,7 +390,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             secondaryLabel: 'Send your details',
             secondaryLink: CANDIDATES_ROUTE
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
       ]),
 

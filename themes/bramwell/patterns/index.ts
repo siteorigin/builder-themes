@@ -9,7 +9,7 @@ import { defaultItems, enquiryRail, teamWithPortraits } from '../defaults';
 
 const muted = { variant: { tone: 'muted' } };
 /** The page's closing ask: the closing band, set apart from the dark footer under it. */
-const closingBand = { variant: { tone: 'brand' as const } };
+const closingBand = { variant: { tone: 'close' as const } };
 
 const ctaLinks = { note: '', primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'), secondaryLabel: 'See our services', secondaryLink: pageLink('services') };
 

@@ -307,7 +307,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             secondaryLabel: 'See how support works',
             secondaryLink: pageLink('support')
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
       ]),
 
@@ -324,7 +324,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             primaryLink: CONTACT,
             secondaryLabel: ''
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
       ]),
 
@@ -360,7 +360,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             primaryLink: CONTACT,
             secondaryLabel: ''
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
       ]),
 
@@ -391,7 +391,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             primaryLink: CONTACT,
             secondaryLabel: ''
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
       ]),
 

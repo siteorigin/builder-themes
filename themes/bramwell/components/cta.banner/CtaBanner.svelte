@@ -1,10 +1,8 @@
 <script>
 	/**
-	 * The closing ask: start-aligned copy, one primary action, a direct line (a phone or email link) beside it and a
-	 * line of microcopy saying what happens next. Beside layout, the actions hang from a hairline in their own
-	 * columns; stacked, they sit under the copy. The soft and default tones are a flat white panel in a hairline; the
-	 * dark tone is the dark band itself, its content ruled from the top, and the green tone is the same band on the
-	 * brand colour: the page's closing ask, set apart from a dark footer below it.
+	 * A closing invitation. A button, a second route (often a direct line) and a note on what follows.
+	 * In a wide panel a rule divides the words from the actions. A short page can use the compact line.
+	 * The closing band meets the footer without a second rule between them.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -13,15 +11,17 @@
 		eyebrow = 'Northline Advisory',
 		heading = 'Tell us what is happening in the business',
 		headingLevel = 'h2',
-		lead = 'A first conversation takes about forty-five minutes. We listen, ask what we need to, and tell you plainly whether we can help.',
+		lead = 'Start with the decision you need to make and when you need to make it. We’ll tell you whether we can help and who would do the work.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		note = 'We reply by the end of the next working day.',
+		secondaryStyle = 'text',
+		note = 'If you have a deadline, include it in your message.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -31,24 +31,27 @@
 	} = $props();
 
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
-	const hasButtons = $derived(has(primaryLabel) || has(secondaryLabel));
+	const hasPrimary = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const hasSecondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const hasButtons = $derived(hasPrimary || hasSecondary);
 	const hasActions = $derived(hasButtons || has(note));
 	// A direct line that stands alone is the section's one action, so it is drawn as the button.
-	const lineAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'text' : 'primary');
+	const lineAppearance = $derived(has(primaryLabel) && has(primaryLink) ? secondaryStyle : 'primary');
 </script>
 
 {#snippet actions()}
 	<div class={['cta__actions', so_o?.actions]}>
-		{#if has(primaryLabel)}
+		{#if hasPrimary}
 			<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
 		{/if}
-		{#if has(secondaryLabel)}
-			<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={lineAppearance} class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
+		{#if hasSecondary}
+			<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={lineAppearance} class={['cta__link', lineAppearance === 'text' && 'cta__link--text', so_o?.link]}>{secondaryLabel}</SoLink>
 		{/if}
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['cta__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 {/snippet}
 
+{#if hasCopy || hasActions || so_editing}
 <section
 	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -75,6 +78,7 @@
 		</div>
 	</div>
 </section>
+{/if}
 
 <style>
 	/* The band is the page's ground, or the soft ground, or the dark one: whatever the tone, the base stylesheet sets
@@ -94,10 +98,16 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/* The closing band has a ground of its own where the theme gives it one, else the brand colour. */
-	.cta:where(.cta--tone-brand) {
+	/* The closing band has a ground of its own. A brand-coloured band keeps the site's brand pair. */
+	.cta:where(.cta--tone-close) {
 		--cta-close: var(--so-color-close, var(--so-color-brand));
 		--cta-on-close: var(--so-color-on-close, var(--so-color-on-brand));
+	}
+	.cta:where(.cta--tone-brand) {
+		--cta-close: var(--so-color-brand);
+		--cta-on-close: var(--so-color-on-brand);
+	}
+	.cta:where(.cta--tone-brand, .cta--tone-close) {
 		--so-surface-ink: var(--cta-on-close);
 		--so-surface-ink-text: var(--cta-close);
 		--so-surface-ink-hover: color-mix(in srgb, var(--cta-on-close) 88%, var(--cta-close));
@@ -130,8 +140,8 @@
 		color: var(--so-color-text);
 		text-align: start;
 	}
-	/* The dark and green tones are the band itself: no box, one hairline ruling the content from the top. */
-	:where(.cta--tone-inverse, .cta--tone-brand) .cta__panel {
+	/* The dark, brand and closing tones are the band itself: no box, one hairline ruling the content from the top. */
+	:where(.cta--tone-inverse, .cta--tone-brand, .cta--tone-close) .cta__panel {
 		padding-inline: 0;
 		padding-block: var(--so-space-md) 0;
 		border-width: 1px 0 0;
@@ -140,9 +150,9 @@
 		background: none;
 		color: inherit;
 	}
-	/* The green band is the page's closing ask, directly above the footer's firm rule: the change of ground is its
+	/* The closing band is the page's closing ask, directly above the footer's firm rule: the change of ground is its
 	   edge, so it draws no rule of its own and the footer's rule stays the only one there. */
-	:where(.cta--tone-brand) .cta__panel {
+	:where(.cta--tone-close) .cta__panel {
 		padding-block-start: 0;
 		border-width: 0;
 	}
@@ -156,7 +166,7 @@
 	.cta__eyebrow {
 		display: flex;
 		align-items: flex-start;
-		gap: var(--so-space-xs);
+		gap: var(--so-space-sm);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -170,13 +180,14 @@
 		color: inherit;
 	}
 	/* The label takes the band's own ink. */
-	:where(.cta--tone-brand) .cta__eyebrow {
+	:where(.cta--tone-brand, .cta--tone-close) .cta__eyebrow {
 		color: var(--cta-on-close);
 	}
 
 	.cta__heading {
 		margin-block-start: var(--so-space-sm);
 		max-width: 13em;
+		text-wrap: balance;
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
 		line-height: var(--so-text-h1-line-height);
@@ -190,6 +201,7 @@
 	.cta__lead {
 		margin-block-start: var(--so-space-lg);
 		max-width: 32em;
+		text-wrap: pretty;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -200,7 +212,7 @@
 	:where(.cta--tone-inverse) .cta__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
-	:where(.cta--tone-brand) .cta__lead {
+	:where(.cta--tone-brand, .cta--tone-close) .cta__lead {
 		color: color-mix(in srgb, var(--cta-on-close) 86%, var(--cta-close));
 	}
 
@@ -212,10 +224,11 @@
 		gap: var(--so-space-sm);
 		min-width: 0;
 	}
-	:where(.cta__actions) :global(.cta__action) {
+	:where(.cta__actions) :global(.cta__action),
+	:where(.cta__actions) :global(.cta__link:where(:not(.cta__link--text))) {
 		width: 100%;
 	}
-	:where(.cta__actions) :global(.cta__link) {
+	:where(.cta__actions) :global(.cta__link--text) {
 		align-self: start;
 		min-height: 44px;
 		display: inline-flex;
@@ -233,7 +246,7 @@
 	:where(.cta--tone-inverse) .cta__note {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
-	:where(.cta--tone-brand) .cta__note {
+	:where(.cta--tone-brand, .cta--tone-close) .cta__note {
 		color: color-mix(in srgb, var(--cta-on-close) 82%, var(--cta-close));
 	}
 
@@ -242,11 +255,11 @@
 			padding-block: var(--so-space-2xl);
 			padding-inline: var(--so-space-2xl);
 		}
-		:where(.cta--tone-inverse, .cta--tone-brand) .cta__panel {
+		:where(.cta--tone-inverse, .cta--tone-brand, .cta--tone-close) .cta__panel {
 			padding-inline: 0;
 			padding-block: var(--so-space-xl) 0;
 		}
-		:where(.cta--tone-brand) .cta__panel {
+		:where(.cta--tone-close) .cta__panel {
 			padding-block-start: 0;
 		}
 		.cta__actions {
@@ -255,7 +268,8 @@
 			align-items: center;
 			column-gap: var(--so-space-lg);
 		}
-		:where(.cta__actions) :global(.cta__action) {
+		:where(.cta__actions) :global(.cta__action),
+		:where(.cta__actions) :global(.cta__link:where(:not(.cta__link--text))) {
 			width: fit-content;
 		}
 		/* The microcopy always takes a line of its own under the actions, however much room the row has. */
@@ -277,10 +291,14 @@
 			align-items: center;
 		}
 		:where(.cta--layout-default) .cta__copy {
+			container-type: inline-size;
 			grid-column: 1 / span var(--cta-span);
-			/* Leave the last track clear inside the wider rail, keeping the divider on the gutter. */
-			--cta-inset: clamp(0, var(--cta-span) - 3, 1);
+			/* Leave the last track clear only when there are five others left for the heading. */
+			--cta-inset: clamp(0, var(--cta-span) - 5, 1);
 			padding-inline-end: calc((100% + var(--so-grid-gutter)) * var(--cta-inset) / var(--cta-span));
+		}
+		:where(.cta--layout-default) .cta__heading {
+			font-size: clamp(var(--so-text-h2-size), 13cqi, var(--so-text-h1-size));
 		}
 		:where(.cta--layout-default) .cta__actions-column {
 			grid-column: calc(var(--cta-span) + 1) / -1;
@@ -290,7 +308,7 @@
 			padding-inline-start: var(--so-space-lg);
 			border-inline-start: 1px solid var(--so-color-border);
 		}
-		:where(.cta--layout-default:is(.cta--tone-inverse, .cta--tone-brand)) .cta__actions {
+		:where(.cta--layout-default:is(.cta--tone-inverse, .cta--tone-brand, .cta--tone-close)) .cta__actions {
 			border-inline-start-color: color-mix(in srgb, currentColor 28%, transparent);
 		}
 		/* With no copy beside it, the actions keep the first columns. */
@@ -325,7 +343,7 @@
 		text-transform: var(--so-text-h2-transform, none);
 	}
 	:where(.cta--layout-line) .cta__lead {
-		margin-block-start: var(--so-space-xs);
+		margin-block-start: var(--so-space-sm);
 		max-width: 30em;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -333,20 +351,28 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 	}
+	.cta__lead:where(:first-child) {
+		margin-block-start: 0;
+	}
 	@media (min-width: 1024px) {
-		.cta__panel:where(.cta--layout-line .cta__panel) {
+		:where(.cta--layout-line) .cta__panel {
 			flex-direction: row;
 			align-items: center;
 			justify-content: space-between;
+			padding-block: var(--so-space-lg);
+		}
+		:where(.cta--layout-line:is(.cta--tone-close, .cta--tone-inverse, .cta--tone-brand)) .cta__panel {
 			padding-block: 0;
 			border-block-start-width: 0;
 		}
-		.cta__actions:where(.cta--layout-line .cta__actions) {
-			flex: 0 0 auto;
-			flex-direction: row;
+		:where(.cta--layout-line) .cta__copy {
+			flex: 1 1 auto;
 		}
-		.cta__note:where(.cta--layout-line .cta__note) {
-			display: none;
+		/* A long second destination can wrap without crowding the question off the line.
+		   Keep the note visible here too, particularly when it explains what a visitor can send. */
+		:where(.cta--layout-line) .cta__actions:where(:not(:only-child)) {
+			flex: 0 1 auto;
+			max-width: 48%;
 		}
 	}
 </style>

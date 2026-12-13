@@ -528,19 +528,19 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               secondaryLabel: 'About the shop',
               secondaryLink: pageLink('about')
             },
-            { variant: { tone: 'brand' } }
+            { variant: { tone: 'close' } }
           )
         ];
       }),
 
       kitPage({ key: 'sectors', title: 'Sectors', route: '/sectors/', description: 'The kinds of equipment builder we make parts for, and what each usually sends us.' }, (b) => [
         ...whatThePartMustDo(b),
-        b.place('cta.banner', { note: '', eyebrow: '', heading: 'Not sure which sector you fit?', lead: 'Describe the part and what it goes into. We will tell you whether we are the right shop for it.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'brand' } })
+        b.place('cta.banner', { note: '', eyebrow: '', heading: 'Not sure which sector you fit?', lead: 'Describe the part and what it goes into. We will tell you whether we are the right shop for it.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'close' } })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The shop, the way we work with drawings and revisions, and the people who answer your quotation request.' }, (b) => [
         ...madeToHoldYours(b),
-        b.place('cta.banner', { note: '', eyebrow: '', heading: 'What shape is yours?', lead: 'Send the drawing, the material and the quantity.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'brand' } })
+        b.place('cta.banner', { note: '', eyebrow: '', heading: 'What shape is yours?', lead: 'Send the drawing, the material and the quantity.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'close' } })
       ]),
 
       kitPage({ key: 'quote', title: 'Request a quotation', route: '/request-a-quote/', description: 'Tell us the part, the material, the quantity and when you need it. We reply by email.', inMenu: false }, (b) => [

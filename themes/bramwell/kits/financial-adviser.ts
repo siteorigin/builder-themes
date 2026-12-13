@@ -167,7 +167,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           primaryLabel: 'Arrange an introduction',
           primaryLink: pageLink('contact'),
           secondaryLabel: '', note: 'We reply by email.'
-        }, { variant: { tone: 'brand' } });
+        }, { variant: { tone: 'close' } });
         return [hero, situations, process, scope, team, resources, cta];
       }),
       // What somebody might say on the first call, as large as the page, and then the answer to each part of it; last, what
@@ -215,7 +215,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             b.text('limits-text', 'p', 'When one of those is what you need, we say so and, if you like, work alongside them. And we won’t mention a product until the plan says what it is for.', { name: 'Text', styles: { textStyle: tok('text.lead'), maxWidth: '36em', customCss: 'text-wrap: pretty' } })
           ])
         ]);
-        return [speech, replies, limits, b.place('cta.banner', { eyebrow: '', heading: 'Say it however it comes out', lead: 'Two lines will do. The introduction is a conversation, not a form to fill.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand', layout: 'line' } })];
+        return [speech, replies, limits, b.place('cta.banner', { eyebrow: '', heading: 'Say it however it comes out', lead: 'Two lines will do. The introduction is a conversation, not a form to fill.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'close', layout: 'line' } })];
       }),
       kitPage({ key: 'our-process', title: 'Our process', route: '/our-process/', description: 'How an engagement with {siteName} works, from the first conversation to regular reviews.' }, (b) => [
         ...theSameTable(b),
@@ -230,7 +230,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             { question: 'What do you need from me, and what do you not?', answer: ['We need the facts of your situation and your goals. We do not need account numbers, passwords or identity documents to arrange an introduction, and please do not send them through the contact form.'] }
           ]
         }),
-        b.place('cta.banner', { eyebrow: '', heading: 'The kettle is on', lead: 'The first meeting is a conversation about your situation. You decide afterwards whether to go further.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'The kettle is on', lead: 'The first meeting is a conversation about your situation. You decide afterwards whether to go further.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'close' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: how we work and the people you will meet.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'A practice that explains itself', lead: 'We work with a limited number of people at a time, so that each plan gets the attention it needs.', image: sampleImage('consultation-room') }, { variant: { tone: 'intro', layout: 'panorama' } }),
@@ -265,7 +265,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted', layout: 'wide' } }
         ),
-        b.place('cta.banner', { eyebrow: '', heading: 'Meet us before you decide', lead: 'An introduction is a conversation about your situation and how we work. Nothing more.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Meet us before you decide', lead: 'An introduction is a conversation about your situation and how we work. Nothing more.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'close' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange an introduction with {siteName}: tell us what you would like to talk about.' }, (b) => [
         // The first meeting, as the visitor will find it: a planner, and an empty chair. The picture stays beside the form

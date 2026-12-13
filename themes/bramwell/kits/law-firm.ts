@@ -200,7 +200,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             secondaryLabel: '',
             note: ''
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         );
         return [hero, people, areas, article, steps, contact];
       }),
@@ -292,7 +292,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted' } }
         ),
-        b.place('cta.banner', { eyebrow: '', heading: 'Tell us what you are dealing with', lead: 'A short message is enough to start. We reply by email.', primaryLabel: 'Contact the firm', primaryLink: pageLink('contact'), secondaryLabel: '', note: '' }, { variant: { tone: 'brand' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Tell us what you are dealing with', lead: 'A short message is enough to start. We reply by email.', primaryLabel: 'Contact the firm', primaryLink: pageLink('contact'), secondaryLabel: '', note: '' }, { variant: { tone: 'close' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}: choose a practice area and tell us briefly what the matter is about.' }, (b) => [
         ...namesLeftOut(b),

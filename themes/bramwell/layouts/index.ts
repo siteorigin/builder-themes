@@ -18,7 +18,7 @@ const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.plac
 
 const muted = { variant: { tone: 'muted' } };
 /** The page's closing ask: the closing band, set apart from the dark footer under it. */
-const closingBand = { variant: { tone: 'brand' as const } };
+const closingBand = { variant: { tone: 'close' as const } };
 
 /**
  * The sections' buttons. A component starts with none (a button needs a destination, which only the site knows), so

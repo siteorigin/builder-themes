@@ -63,9 +63,9 @@ const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .join(',\n');
 /**
  * The same join under a page's opening (intro.page), which closes on a rule of its own and so needs room under it. The
- * muted opening is left out: its ground is its own, so the section under it keeps its full room.
+ * page introduction can use its own ground, so a section beneath that colour keeps its full room.
  */
-const AFTER_INTRO = ['default', 'inverse', 'brand']
+const AFTER_INTRO = ['default', 'muted', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}.intro${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
 
