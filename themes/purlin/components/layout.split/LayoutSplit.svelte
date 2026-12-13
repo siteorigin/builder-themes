@@ -1,16 +1,11 @@
 <script>
-	/**
-	 * Split layout, plain: two content areas, Primary then Secondary, for an author's own headings, text, pictures and
-	 * components, Primary taking the share of twelve columns its split sets beside Secondary. Its options (tone, a
-	 * divider between them, a column that stays in view, and which side Primary takes on wider screens while phones keep
-	 * it on top) are modifier classes on the section. Purlin's request pages put the ways to call in Primary, pinned
-	 * beside the form in Secondary, so the phone number is first on a phone and stays in view on a desktop.
-	 */
+	/** Two open columns. On a phone the primary content comes first. The editor supplies both drop targets even when only one column has content. */
 	let {
 		variant_tone = 'default',
 		variant_divider = 'none',
 		variant_sticky = 'flow',
 		variant_side = 'start',
+		variant_spacing = 'default',
 		slot_primary = undefined,
 		slot_secondary = undefined,
 		so_o = undefined,
@@ -29,25 +24,30 @@
 		`split--divider-${variant_divider}`,
 		`split--sticky-${variant_sticky}`,
 		`split--side-${variant_side}`,
+		`split--spacing-${variant_spacing}`,
 		so_o?.root,
 		className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['split__container', so_o?.container]}>
-		<div class={['split__primary', so_o?.primary]}>
-			{@render slot_primary?.()}
-		</div>
-		<div class={['split__secondary', so_o?.secondary]}>
-			{@render slot_secondary?.()}
-		</div>
+		{#if slot_primary}
+			<div class={['split__primary', so_o?.primary]}>
+				{@render slot_primary()}
+			</div>
+		{/if}
+		{#if slot_secondary}
+			<div class={['split__secondary', so_o?.secondary]}>
+				{@render slot_secondary()}
+			</div>
+		{/if}
 	</div>
 </section>
 
 <style>
 	/*
-	 * Two areas side by side from 1024 px on the site's grid, stacked below it, optionally parted by a hairline, with the
-	 * secondary area pinned beside long primary content when asked.
+	 * Two areas side by side from 1024 px on the site's grid, stacked below it, optionally parted by a hairline, with either
+	 * column pinned beside the longer content when asked.
 	 */
 	:where(.split--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
 	:where(.split--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
@@ -56,19 +56,21 @@
 	:where(.split--tone-brand) {
 		background-color: var(--so-color-sign, var(--so-color-brand));
 		color: var(--so-color-on-sign, var(--so-color-on-brand));
-		--split-rule: color-mix(in srgb, currentColor 30%, transparent);
-		--split-quiet: color-mix(in srgb, currentColor 88%, transparent);
 		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
 		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-surface-ink-text));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
 		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 	}
 
-	.split { align-content: center; padding-block: var(--so-space-section); }
+	.split { align-content: center; container: split / inline-size; padding-block: var(--so-space-section); }
+	.split:where(.split--spacing-compact) { padding-block: var(--so-space-2xl); }
+	.split:where(.split--spacing-none), .split:where(:not(:has(.split__primary, .split__secondary))) { padding-block: 0; }
 	.split__container {
 		--split-share: 6;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -78,7 +80,7 @@
 	   and no section padding of its own, so two columns' first lines start together. */
 	.split__primary, .split__secondary { --so-container-gutter: 0px; --so-space-section: 0px; display: flex; flex-direction: column; gap: var(--so-space-lg); min-width: 0; }
 	:where(.split--divider-line) .split__secondary { padding-block-start: var(--so-space-xl); border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
-	@media (min-width: 1024px) {
+	@container split (min-width: 64rem) {
 		.split__container {
 			--split-columns: max(2, var(--so-grid-columns));
 			--split-span: round(max(1, min(var(--split-columns) - 1, var(--split-columns) * var(--split-share) / 12)), 1);
@@ -96,10 +98,12 @@
 		:where(.split--divider-line) .split__secondary { padding-inline-start: var(--so-space-lg); border-inline-start: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
 		:where(.split--divider-line.split--side-end) .split__secondary { padding-inline-start: 0; padding-inline-end: var(--so-space-lg); border-inline-start: 0; border-inline-end: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
 	}
-	/* A pinned column stays beside the other while the page scrolls, below the sticky header; on a screen too short to
-	   show it whole it scrolls with the page, so nothing in it is ever out of reach. */
-	@media (min-width: 1024px) and (min-height: 48rem) {
-		:where(.split--sticky-pin-secondary) .split__secondary,
-		:where(.split--sticky-pin-primary) .split__primary { position: sticky; inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg)); }
+	/* A pinned column clears the site header. Short windows and small containers keep the ordinary reading order. */
+	@container split (min-width: 64rem) {
+		@media (min-height: 48rem) {
+			:where(.split--sticky-pin-secondary) .split__secondary,
+			:where(.split--sticky-pin-primary) .split__primary { position: sticky; inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg)); }
+		}
 	}
+	.split__primary:where(:only-child), .split__secondary:where(:only-child) { position: static; grid-column: 1 / -1; padding: 0; border: 0; }
 </style>

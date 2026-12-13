@@ -1,14 +1,8 @@
 <script>
-	/**
-	 * Product card, plain: one product from the store (the one chosen, else the one the page's address names) as the
-	 * runtime's card: its picture, a sold-out or sale badge, its vendor, its title linked to its page, its price and an
-	 * optional Quick add. While the store is read, or when it has no such product or cannot be reached, it says so, with
-	 * a button to try again. Its options (tone, and a card or one featured large) are modifier classes for the theme to
-	 * design. It keeps the contract and carries no design: redesign it in the theme's own language.
-	 */
+	/** One item from the shop. The whole card opens it and Quick add keeps its own target. */
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
-	import { productCard } from '../runtime/shop.svelte.js';
+	import { productCard, shopOn } from '../runtime/shop.svelte.js';
 
 	let {
 		product = null,
@@ -16,6 +10,8 @@
 		showVendor = false,
 		showBadge = true,
 		quickAdd = false,
+		shape = 'portrait',
+		wholePicture = false,
 		quickAddLabel = '',
 		emptyMessage = '',
 		loadingMessage = '',
@@ -23,6 +19,7 @@
 		retryLabel = '',
 		variant_tone = 'default',
 		variant_layout = 'card',
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -33,12 +30,13 @@
 	const card = productCard(() => ({ product }));
 </script>
 
+{#if (shopOn && card.status !== 'idle') || so_editing}
 <section
-	class={['product-feature', 'so-section', `product-feature--tone-${variant_tone}`, `product-feature--layout-${variant_layout}`, so_o?.root, className]}
+	class={['product-feature', 'so-section', `product-feature--tone-${variant_tone}`, `product-feature--layout-${variant_layout}`, `product-feature--shape-${shape}`, wholePicture && 'product-feature--whole', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['product-feature__inner', so_o?.container]}>
-		<ShopNote status={card.status} sampled={card.unreached} retry={card.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+		<ShopNote status={card.status} sampled={card.unreached} retry={card.retry} loadingMessage={loadingMessage?.trim() || ''} emptyMessage={emptyMessage?.trim() || ''} errorMessage={errorMessage?.trim() || ''} retryLabel={retryLabel?.trim() || ''} />
 		{#if card.value}
 			<ShopCard
 				product={card.value}
@@ -48,7 +46,7 @@
 				{showVendor}
 				{showBadge}
 				quickAddOn={quickAdd}
-				{quickAddLabel}
+				quickAddLabel={quickAddLabel?.trim() || ''}
 				cardClass={so_o?.card}
 				imageClass={so_o?.cardImage}
 				titleClass={so_o?.cardTitle}
@@ -60,6 +58,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/*
@@ -81,6 +80,7 @@
 	}
 
 	.product-feature {
+		container-type: inline-size;
 		align-content: center;
 		--so-radius-pill: var(--so-radius-sm);
 		--so-text-card-title-family: var(--so-text-h3-family);
@@ -108,4 +108,24 @@
 		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 	}
+
+	/* Let a visitor tap any part of the item. Buying it is a separate, higher target. */
+	:where(.product-feature) :global(.shop-card) { position: relative; min-width: 0; }
+	:where(.product-feature) :global(.shop-card__body) { min-width: 0; flex-grow: 1; }
+	:where(.product-feature) :global(.shop-card__frame) { overflow: hidden; border-radius: var(--so-radius-md); }
+	.product-feature:where(.product-feature--shape-square) :global(img:where(.shop-card__image)) { aspect-ratio: 1; }
+	.product-feature:where(.product-feature--shape-wide) :global(img:where(.shop-card__image)) { aspect-ratio: 3 / 2; }
+	.product-feature:where(.product-feature--whole) :global(img:where(.shop-card__image)) { object-fit: contain; }
+	.product-feature :global(div:where(.shop-card__image)) { display: none; }
+	.product-feature :global(:where(.shop-card__frame:not(:has(img))) span:where(.shop-card__badge)) { position: static; display: inline-block; }
+	:where(.product-feature) :global(.shop-card__badge) { max-width: calc(100% - 2 * var(--so-space-xs)); }
+	:where(.product-feature) :global(.shop-card__link) { display: inline-flex; align-items: center; min-height: 44px; min-width: 0; }
+	:where(.product-feature) :global(.shop-card__link)::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+	.product-feature :global(button:where(.shop-card__add)) { position: relative; z-index: 2; margin-block-start: auto; }
+	:where(.product-feature) :global(.shop-card__link:where(:focus-visible)) { outline: none; }
+	:where(.product-feature) :global(.shop-card__link:where(:focus-visible))::after { outline: 3px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; }
+	@container (max-width: 47.99rem) {
+		.product-feature :global(article:where(.shop-card--featured)) { display: flex; flex-direction: column; }
+	}
+	.product-feature :global(article:where(.shop-card--featured:not(:has(img)))) { grid-template-columns: minmax(0, 1fr); }
 </style>

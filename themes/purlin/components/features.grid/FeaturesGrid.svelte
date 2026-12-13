@@ -1,10 +1,5 @@
 <script>
-	/**
-	 * Services grid, plain: an eyebrow, a heading and supporting copy, then a list of cards, each with its own picture
-	 * or an icon, a title, a description and an optional link. Its layout options (two, three or four columns, or the
-	 * heading beside the cards) are modifier classes for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
-	 */
+	/** A ruled service list with an optional icon key, a photograph or the face of a wall unit. */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
@@ -14,11 +9,13 @@
 		eyebrow = 'What we do',
 		heading = 'Plumbing for homes and small businesses',
 		headingLevel = 'h2',
-		lead = 'Tell us what is wrong and we will book a time to look at it.',
+		lead = 'Tell us what went wrong and when we can come and look.',
 		items,
+		icons = true,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -29,6 +26,10 @@
 
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none; with
 	 *  the heading cleared the titles take the heading's own level, so nothing is skipped either. */
+	const linked = (item) => has(item?.linkLabel) && (so_editing || has(item.link?.href));
+	const written = (item) => has(item?.title) || has(item?.description) || linked(item);
+	const populated = (item) => written(item) || (variant_layout !== 'unit' && has(item?.image?.src));
+	const hasItems = $derived(items?.some(populated) || so_editing);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
@@ -39,7 +40,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <!-- With no item to show, a published page leaves the section out rather than a heading over nothing; the editor keeps it. -->
-{#if has(items) || so_text}
+{#if hasItems}
 <section
 	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -57,18 +58,20 @@
 		{#if has(items)}
 			<ul class={['features__grid', so_o?.grid]}>
 				{#each items as item (item.id)}
-					<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
-						{#if has(item.image)}
-							<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-						{:else}
-							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
-						{/if}
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
-						{#if has(item.linkLabel)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
-						{/if}
-					</li>
+					{#if populated(item) || so_editing}
+						<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
+							{#if variant_layout !== 'unit' && has(item.image?.src)}
+								<span class="features__frame"><SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} /></span>
+							{:else if variant_layout !== 'unit' && icons && has(item.icon)}
+								<span class={['features__icon', so_o?.cardIcon, so_oi?.[item.id]?.cardIcon]}><SoIcon name={item.icon} /></span>
+							{/if}
+							{#if has(item.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>{/if}
+							{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+							{#if linked(item)}
+								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
@@ -97,7 +100,7 @@
 		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 	}
 
-	.features { align-content: center; padding-block: var(--so-space-section); }
+	.features { align-content: center; padding-block: var(--so-space-section); container: services / inline-size; overflow-wrap: anywhere; }
 	.features__inner {
 		display: grid;
 		row-gap: var(--so-space-xl);
@@ -132,6 +135,14 @@
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
+	.features__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	.features__lead {
 		max-width: 36em;
 		font-size: var(--so-text-lead-size);
@@ -158,8 +169,10 @@
 	.features__grid:where(:not(.features--layout-sticky-split *)) { row-gap: var(--so-space-lg); }
 	.features__card:where(:not(.features--layout-sticky-split *)) { padding-block-end: 0; }
 	/* The start marker: a squared key of the highlight holding the service's icon. */
-	:where(.features__card) :global(.features__icon) { box-sizing: border-box; width: 2.5rem; height: 2.5rem; padding: 0.55rem; margin-block-end: var(--so-space-sm); border-radius: var(--so-radius-sm); background: var(--so-color-accent); color: var(--so-color-on-accent, var(--so-color-text)); }
-	:where(.features__card) :global(.features__image) { width: 100%; aspect-ratio: 3 / 2; margin-block-end: var(--so-space-xs); object-fit: cover; border-radius: var(--so-radius-md); }
+	:where(.features__card) .features__icon { display: grid; place-items: center; box-sizing: border-box; width: 2.5rem; height: 2.5rem; padding: 0.55rem; margin-block-end: var(--so-space-sm); border-radius: var(--so-radius-sm); background: var(--so-color-accent); color: var(--so-color-on-accent, var(--so-color-text)); }
+	.features__icon :global(svg) { width: 100%; height: 100%; }
+	.features__frame { display: block; min-width: 0; width: 100%; overflow: hidden; margin-block-end: var(--so-space-xs); border-radius: var(--so-radius-md); }
+	:where(.features__frame) :global(.features__image) { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 	.features__title {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -180,33 +193,33 @@
 	:where(.features__card) :global(.features__link) { padding-block: var(--so-space-sm); padding-inline: 0; margin-block-start: auto; }
 
 	/* On a phone an icon card is a ruled row: the icon at the start, the title and text beside it, a third shorter. */
-	@media (max-width: 767.98px) {
-		/* A card with a picture keeps it on top; grid placement below means nothing to its flex column. */
-		.features__card:where(:not(:has(:global(.features__image)))) { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); justify-items: start; column-gap: var(--so-space-md); }
+	@container services (max-width: 767.98px) {
+		/* Rows with pictures or plain type stay in a single column. */
+		.features__card:where(:has(.features__icon)) { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); justify-items: start; column-gap: var(--so-space-md); }
 		.features__title, .features__text { grid-column: 2; }
-		:where(.features__card) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 3; margin-block-start: var(--so-space-2xs); }
+		:where(.features__card) > .features__icon { grid-column: 1; grid-row: 1 / span 3; margin-block-start: var(--so-space-2xs); }
 		:where(.features__card) > :global(.features__link) { grid-column: 2; }
 	}
-	@media (min-width: 768px) {
+	@container services (min-width: 768px) {
 		.features__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		/* Two columns of an odd number: the last takes the row whole, its action at the end, so no place stands empty. */
-		:where(.features--layout-two-columns) .features__card:where(:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) { grid-column: 1 / -1; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; justify-items: start; column-gap: var(--so-space-md); }
-		:where(.features--layout-two-columns .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
-		:where(.features--layout-two-columns .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :is(.features__title, .features__text) { grid-column: 2; }
-		:where(.features--layout-two-columns .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :global(.features__link) { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
+		:where(.features--layout-two-columns) .features__card:where(:last-child:nth-child(odd):not(:only-child):has(.features__icon)) { grid-column: 1 / -1; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) fit-content(36%); align-items: center; justify-items: start; column-gap: var(--so-space-md); }
+		:where(.features--layout-two-columns .features__card:last-child:nth-child(odd):not(:only-child):has(.features__icon)) > .features__icon { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+		:where(.features--layout-two-columns .features__card:last-child:nth-child(odd):not(:only-child):has(.features__icon)) > :is(.features__title, .features__text) { grid-column: 2; }
+		:where(.features--layout-two-columns .features__card:last-child:nth-child(odd):not(:only-child):has(.features__icon)) > :global(.features__link) { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
 		/* One card is one ruled row on a reading measure, not a narrow column beside empty ones. */
 		.features__grid:where(:has(> .features__card:only-child)) { grid-template-columns: minmax(0, 40rem); }
 	}
 	/* On a tablet the other layouts are two columns, so an odd last card takes its row whole there too: the icon beside the words. */
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:where(.features--layout-default, .features--layout-four-columns, .features--layout-sticky-split) .features__card:where(:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) { grid-column: 1 / -1; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; justify-items: start; column-gap: var(--so-space-md); }
-		:where(:is(.features--layout-default, .features--layout-four-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
-		:where(:is(.features--layout-default, .features--layout-four-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :is(.features__title, .features__text) { grid-column: 2; }
-		:where(:is(.features--layout-default, .features--layout-four-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :global(.features__link) { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
+	@container services (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.features--layout-default, .features--layout-four-columns, .features--layout-sticky-split) .features__card:where(:last-child:nth-child(odd):not(:only-child):has(.features__icon)) { grid-column: 1 / -1; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) fit-content(36%); align-items: center; justify-items: start; column-gap: var(--so-space-md); }
+		:where(:is(.features--layout-default, .features--layout-four-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd):not(:only-child):has(.features__icon)) > .features__icon { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+		:where(:is(.features--layout-default, .features--layout-four-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd):not(:only-child):has(.features__icon)) > :is(.features__title, .features__text) { grid-column: 2; }
+		:where(:is(.features--layout-default, .features--layout-four-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd):not(:only-child):has(.features__icon)) > :global(.features__link) { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
 	}
 	/* The sticky split from a laptop's width, as the theme's other heading-beside-list sections: on a tablet the intro
 	   would be squeezed beside the rows, so the rows stack under it there. */
-	@media (min-width: 1024px) {
+	@container services (min-width: 1024px) {
 		:where(.features--layout-sticky-split) .features__inner {
 			--features-columns: 12;
 			--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);
@@ -222,7 +235,7 @@
 		:where(.features--layout-sticky-split) .features__card {
 			padding-block: var(--so-space-md);
 			display: grid;
-			grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+			grid-template-columns: 2.5rem minmax(0, 1fr) fit-content(36%);
 			align-items: center;
 			justify-items: start;
 			column-gap: var(--so-space-md);
@@ -230,13 +243,15 @@
 		}
 		:where(.features--layout-sticky-split) .features__title,
 		:where(.features--layout-sticky-split) .features__text { grid-column: 2; }
-		:where(.features--layout-sticky-split .features__card) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 2; margin-block-end: 0; }
-		:where(.features--layout-sticky-split .features__card) > :global(:is(.features__image, picture)) { grid-column: 1 / -1; max-width: 28rem; }
+		:where(.features--layout-sticky-split .features__card) > .features__icon { grid-column: 1; grid-row: 1 / span 2; margin-block-end: 0; }
+		:where(.features--layout-sticky-split) .features__frame { grid-column: 1 / -1; max-width: 28rem; }
 		:where(.features--layout-sticky-split .features__card) > :global(.features__link) { grid-column: 3; grid-row: 1 / span 2; margin-block-start: 0; }
-		/* A picture takes the row's start, so its action falls under its words. */
-		:where(.features--layout-sticky-split .features__card:has(.features__image)) > :global(.features__link) { grid-column: 2; grid-row: auto; }
+		/* Photographs and text-only rows have no icon column. */
+		:where(.features--layout-sticky-split) .features__card:where(:not(:has(.features__icon))) { grid-template-columns: minmax(0, 1fr); }
+		:where(.features--layout-sticky-split .features__card:not(:has(.features__icon))) > :is(.features__title, .features__text),
+		:where(.features--layout-sticky-split .features__card:not(:has(.features__icon))) > :global(.features__link) { grid-column: 1; grid-row: auto; }
 	}
-	@media (min-width: 1024px) {
+	@container services (min-width: 1024px) {
 		:where(.features--layout-default) .features__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 		:where(.features--layout-four-columns) .features__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 		/* Two cards share the row as halves rather than leaving an empty third (or two empty quarters). */
@@ -267,7 +282,7 @@
 	/* The outlet along the foot, and the lamp over its end. */
 	:where(.features--layout-unit) .features__grid::before { content: ''; position: absolute; inset-block-end: var(--unit-slot); inset-inline: var(--unit-side); height: var(--unit-slot); border-radius: calc(var(--unit-slot) / 2); background: var(--unit-ink); }
 	:where(.features--layout-unit) .features__grid::after { content: ''; position: absolute; inset-block-end: calc(1.5 * var(--unit-slot) - 0.1875rem); inset-inline-end: calc(var(--unit-side) + var(--unit-slot) / 2); width: 2.25rem; height: 0.375rem; background: var(--so-color-accent); }
-	.features__card:where(.features--layout-unit *, .features--layout-unit :not(:has(:global(.features__image))), .features--layout-unit :last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) {
+	.features__card:where(.features--layout-unit *) {
 		z-index: 1;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -282,18 +297,18 @@
 		background: none;
 	}
 	.features__card:where(.features--layout-unit :last-child) { border-block-end: 0; }
-	:where(.features--layout-unit .features__card) > :global(:is(.features__icon, .features__image, picture)) { display: none; }
 	:where(.features--layout-unit .features__card) > :is(.features__title, .features__text) { grid-column: auto; color: inherit; }
 	:where(.features--layout-unit .features__card) > :global(.features__link) { grid-column: auto; margin: 0; padding-block: var(--so-space-2xs); color: inherit; }
 	/* The air: fine lines falling from the outlet and thinning out. */
 	:where(.features--layout-unit) .features__inner { container-type: inline-size; row-gap: var(--so-space-lg); }
 	:where(.features--layout-unit) .features__inner:where(:has(> .features__grid))::after { content: ''; height: clamp(2.5rem, 6cqi, 5rem); margin-block-start: calc(-1 * var(--so-space-sm)); margin-inline: 2.5rem; background: repeating-linear-gradient(to right, currentColor 0 2px, transparent 2px 1.25rem); mask-image: linear-gradient(color-mix(in srgb, currentColor 55%, transparent), transparent); }
 	.features:where(.features--layout-unit) { padding-block-end: 0; }
-	@media (min-width: 768px) {
-		.features__card:where(.features--layout-unit *, .features--layout-unit :not(:has(:global(.features__image))), .features--layout-unit :last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) { grid-column: auto; grid-template-columns: minmax(0, calc(100% * var(--features-name-share) / 12)) minmax(0, 1fr) auto; }
+	@media (min-width: 1024px) { .features:where(.features--layout-unit) { padding-block-start: var(--so-space-2xl); } }
+	@container services (min-width: 768px) {
+		.features__card:where(.features--layout-unit *) { grid-column: auto; grid-template-columns: minmax(0, calc(100% * var(--features-name-share) / 12)) minmax(0, 1fr) fit-content(25%); }
 	}
-	@media (min-width: 1024px) {
-		.features:where(.features--layout-unit) { padding-block-start: var(--so-space-2xl); }
+	@container services (min-width: 1024px) {
+
 		/* The heading takes the start and the line beside it the end, so the unit hangs high on the page. */
 		.features__intro:where(.features--layout-unit *) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; column-gap: var(--so-space-xl); max-width: none; }
 		:where(.features--layout-unit .features__intro) > .features__eyebrow { grid-column: 1 / -1; }

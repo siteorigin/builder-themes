@@ -51,7 +51,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Choose Heading 1 for the page title. It uses the larger title style. Other levels keep the section style and set the order for screen readers."
 		},
 		"lead": {
 			"type": "string",
@@ -81,7 +81,16 @@
 			"bindingKind": "collection",
 			"default": null,
 			"group": "Products",
-			"description": "Empty: the collection the page’s address names."
+			"description": "Empty: the collection the page’s address names.",
+			"rules": [
+				{
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"products": {
 			"type": "list",
@@ -98,7 +107,16 @@
 			"default": [],
 			"max": 48,
 			"min": 0,
-			"group": "Products"
+			"group": "Products",
+			"rules": [
+				{
+					"when": {
+						"prop": "source",
+						"equals": "manual"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"pageSize": {
 			"type": "number",
@@ -106,7 +124,16 @@
 			"default": 12,
 			"min": 1,
 			"max": 48,
-			"group": "Products"
+			"group": "Products",
+			"rules": [
+				{
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"sort": {
 			"type": "enum",
@@ -143,14 +170,33 @@
 				}
 			],
 			"group": "Products",
-			"description": "The order visitors see first, for a collection."
+			"description": "The order visitors see first, for a collection.",
+			"rules": [
+				{
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"moreLabel": {
 			"type": "string",
 			"label": "Show more label",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 60,
+			"rules": [
+				{
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"showVendor": {
 			"type": "boolean",
@@ -176,7 +222,17 @@
 			"label": "Quick add label",
 			"default": "",
 			"group": "Product cards",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 60,
+			"rules": [
+				{
+					"when": {
+						"prop": "quickAdd",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -204,7 +260,35 @@
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 60
+		},
+		"shape": {
+			"type": "enum",
+			"label": "Card picture",
+			"default": "portrait",
+			"options": [
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "wide",
+					"label": "Landscape"
+				}
+			],
+			"group": "Pictures"
+		},
+		"wholePicture": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"default": false,
+			"group": "Pictures",
+			"description": "Leave space around the image instead of cropping the edges."
 		}
 	},
 	"copyFields": [

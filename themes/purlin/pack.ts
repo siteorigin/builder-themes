@@ -1,4 +1,4 @@
-/** Purlin's identity, tokens, base CSS, fonts, content and assistant profile. Its component modules are written with these helpers. */
+/** Purlin’s identity, foundations and guidance for choosing sections. */
 import { createPack } from '@catalogue/dsl';
 import { PURLIN_TOKENS } from './tokens';
 import { PURLIN_BASE_CSS } from './base.css';
@@ -8,11 +8,11 @@ import { PURLIN_EXAMPLES } from './ai-examples';
 import { PURLIN_CONTENT } from './content';
 
 export const PURLIN = createPack({
-  id: "purlin",
-  name: "Purlin",
+  id: 'purlin',
+  name: 'Purlin',
   version: '0.2.0',
-  license: "MIT-0",
-  description: "For local trades and home services: plumbers, electricians, builders, gardeners, cleaners, garages and groomers. Each home page opens on one large object from the trade, such as a pipe, a thermostat or a car from underneath, with heavy Archivo lettering and the services on it or beside it. The phone number is in every header. Square marks, ruled rows and eight looks from evergreen to signal red.",
+  license: 'MIT-0',
+  description: 'A sign for the local plumber, electrician, heating engineer, builder, gardener, cleaner, mechanic or dog groomer. A pipe, a thermostat or the underside of a car fills the opening. Heavy Archivo lettering, ruled service lists and a phone number in every header. Show finished jobs, help visitors check their area and take quote or booking requests. Eight looks from evergreen to signal red.',
   tokens: PURLIN_TOKENS,
   contrastPairs: PURLIN_CONTRAST_PAIRS,
   baseCss: PURLIN_BASE_CSS,
@@ -20,18 +20,20 @@ export const PURLIN = createPack({
   ...PURLIN_CONTENT,
   aiProfile: {
     examples: PURLIN_EXAMPLES,
-    // How the site assistant should use the theme: its rhythm of tones, how pages begin and end, how long copy runs.
     guidance: [
-      'Purlin is for local service businesses. A page answers, in order: what you do, where you work, how to reach you, what happens next. Lead with the service and the area, not with a slogan.',
-      'Rhythm: the default (chalk) ground for most sections, one muted ground to separate a band, one inverse (dark) section or the brand-coloured call to action near the end. Never two dark sections together.',
-      'Open a home page on hero.split, its layout and picture made for the trade: pipes (plumber), wall (electrician), rise (heating), stacked (builder), columns (gardener), swept (cleaner), under (garage), portrait (groomer); with an ordinary photo, default or plate. Link three or four services. Urgent trades get a Call action, project trades show the work next, appointment trades block.facts. Then services, content.steps, faq.list and cta.banner.',
-      'Inner pages carry the trade on, one idea to a page: intro.page in van (plumber), panels (electrician), signs (cleaner), ground (gardener) or painted (garage); or the section that is the page (contact.areas, content.scope, content.steps, team.grid, pricing.plans, blog.posts) as the h1. Other pages take a plain title. Set the contact.form frame by trade: valves, board, control, drawing, plan, rota, ticket or dogs, else sheet.',
-      'Where customers arrive with two kinds of job (broken or planned, a home or a business, install or repair), put content.routes straight after the hero: a route each, with signs a visitor can match and what happens first. Lead first when one route is urgent or the main job, Equal weight when neither is. One action per route, each saying where it goes.',
-      'Copy is short, plain and concrete: headings of three to eight words, one-sentence descriptions, labels that say what happens ("Request a quote", "Call the workshop"). Eyebrows are one to three words (a service name, an area, a step).',
-      'Pictures are real work, never decoration: the job or what it is done to, in a 3:2 or 4:3 photo or cut-out. Leave it out rather than use a vague one. Every page works without any.',
-      'Never invent proof or facts the owner has not given: no reviews, ratings, review counts, awards, licences, insurance, guarantees, years in business, customer counts, response times, prices or urgent-service claims. Leave the field out or ask the owner. Use testimonials, stats and badges only with the owner\'s own words and numbers.',
-      'A quote or booking form is a request, not a confirmation: say "we will reply" and never promise a slot. Put the phone number, hours and service area beside the form.',
-      'Every kit has a look of its own, and the opening sign carries its colour. Leave the sign to the opening and the page title, and the highlight to markers, the phone tab and one action. Headings start at the start edge; only the Services in pictures and Centred openings are centred.'
+      'Start with the service and the town. Make it easy to see where the business works, who to call and what happens next. Carry the same number, hours and area from the header through the contact page to the footer.',
+      'Use the site’s real business details, page links and photos. The examples and starter kits are fictional. Replace their sample fields, including service lists, phone links, addresses, opening hours and captions. Ask for missing facts or leave them out.',
+      'Keep headings to three to eight words, eyebrows to one to three. Describe one task per sentence. Write a destination or next step on every action, such as “Request a quote” or “Call the workshop”. Give each label a working link. Leave both fields empty to omit the action.',
+      'Use the chalk ground for most sections and a muted band to separate ideas. Save the sign for the opening, the highlight for marks, the phone tab and one action. Keep headings at the start edge. Close with a single inverse section or a cta.banner above the footer. Avoid adjacent dark bands.',
+      'Start a home page with hero.split. Use pipes for plumbing, wall for electrics, rise for heating, stacked for building, columns for gardens, swept for cleaning, under for garages or portrait for grooming. For an ordinary photo choose default or plate. Link three or four services. Follow with routes for repairs, projects for building or block.facts for appointments.',
+      'Give every page just one h1. For inner pages use intro.page in van (plumbing), panels (electrics), signs (cleaning), ground (gardens) or painted (garage). When a single section such as contact.areas, media.jobs, content.scope or contact.form does the job, set its headingLevel to h1 and skip the extra title.',
+      'Use content.routes to separate enquiries such as faults and routine work. Give each route a sign the visitor can recognise, a first step and one action. Set emphasis to equal for peer services. For urgent work use contact.callout with the actual phone link, hours and area. Never assume a 24-hour line or a response time.',
+      'For coverage, list towns in contact.areas and mark one base. Use showLookup for a long list, with local names or postcodes supplied by the business in aliases. This searches the list only. Say how to ask about an unlisted address. Show opening days, hours and closures in content.schedule.',
+      'Use content.scope for what is included and what costs extra, content.steps for a process and content.checklist for tasks the customer can tick before a visit. Its ticks last only on that page. In layout.job-sheet put the main work in the work slot and short facts or contact details in details, which follows on a phone.',
+      'Use media.jobs to group real projects by service, with the job, place and work done. Use media.before-after in pair for different viewpoints and reveal only for aligned views. Write both notes so the comparison works without pictures. Use media.annotated for a diagram or walk-through and place pins against the full image. Describe what the photo shows in its alt text.',
+      'Ask for a quote or booking request and say how the business will reply. Only the business can confirm a time. Keep contact.form short. Include a privacyNotice explaining how the details are used and a fallbackLabel and fallbackLink to call while the form is disconnected. Put hours and service area nearby. Leave provider details for the owner.',
+      'Choose a contact.form frame to suit the work. Use valves for plumbing, board for electrics, control for heating, drawing for building, plan for gardens, rota for cleaning, ticket for garages, dogs for grooming or sheet for other trades. Match custom choices to the illustration order or switch off answer highlights.',
+      'Use only owner-supplied reviews, badges, qualifications, insurance details, guarantees, counts, dates and prices. Leave room for a quote where the cost depends on a survey. Use pricing.estimate only with supplied rates in one currency, and make clear the total is an estimate. It sends no request.'
     ]
   }
 });

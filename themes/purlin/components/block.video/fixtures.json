@@ -43,5 +43,85 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"no-title": {
+		"props": {
+			"title": "",
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			},
+			"poster": {
+				"assetId": "@media:oakline-site",
+				"alt": "The building site"
+			},
+			"caption": "The workshop in Harbour Bay"
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "الورشة",
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			},
+			"poster": {
+				"assetId": "@media:oakline-site",
+				"alt": "The building site"
+			},
+			"caption": "المدخل الرئيسي للورشة"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"loop": {
+		"props": {
+			"title": "Tour of the workshop",
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			},
+			"poster": {
+				"assetId": "@media:oakline-site",
+				"alt": "The building site"
+			},
+			"playback": "loop"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"poster": {
+		"props": {
+			"title": "Tour of the workshop",
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			},
+			"poster": {
+				"assetId": "@media:oakline-site",
+				"alt": "The building site"
+			},
+			"playback": "controls"
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"no-url": {
+		"props": {
+			"title": "Tour of the workshop",
+			"url": {
+				"url": ""
+			},
+			"poster": {
+				"assetId": "@media:oakline-site",
+				"alt": "The building site"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

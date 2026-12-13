@@ -14,9 +14,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A title for this page',
+		heading = 'Plumbing repairs',
 		headingLevel = 'h1',
-		lead = 'A sentence on what this page covers and who it is for.',
+		lead = 'From a dripping tap to a blocked drain, here’s what we can put right on a visit.',
 		image,
 		actionLabel = '',
 		actionLink,
@@ -25,6 +25,7 @@
 		variant_layout = 'default',
 		variant_tone = 'brand',
 		so_text,
+		so_editing,
 		so_eager = false,
 		so_o = undefined,
 		so_oi = undefined,
@@ -38,17 +39,24 @@
 	// search engines. Nothing on Home, or where no page hands one down.
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
+	// Keep the original list for the editor’s per-item styles. An unfinished name can use its detail.
+	const named = (item) => so_editing || has(item.label) || has(item.note);
+	const count = $derived((choices ?? []).filter(named).length);
+	const illustrated = ['signs', 'panels', 'painted', 'van', 'ground'];
+	const layout = $derived(count > 6 && illustrated.includes(variant_layout) ? 'stacked' : variant_layout);
+	const pictured = $derived(variant_layout !== 'panels' && has(image));
+	const action = $derived(has(actionLabel) && (has(actionLink?.href) || so_editing));
 	// These layouts run the photograph across the page; the others stand it beside the title from desktop up.
-	const sizes = $derived(['stacked', 'across', 'photo-first', 'plate', 'centered', 'signs', 'painted', 'ground'].includes(variant_layout) ? '100vw' : variant_layout === 'whole' ? '(min-width: 1024px) 64vw, 100vw' : '(min-width: 1024px) 45vw, 100vw');
-	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
+	const sizes = $derived(['stacked', 'across', 'photo-first', 'plate', 'centered', 'signs', 'painted', 'ground'].includes(layout) ? '100vw' : layout === 'whole' ? '(min-width: 1024px) 64vw, 100vw' : '(min-width: 1024px) 45vw, 100vw');
+	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || action);
 	// The layouts that stand the words beside a picture, or beside the choices, share the width between two sides.
 	const split = $derived(
-		variant_layout === 'board'
-			? (has(image) || has(choices)) && 'board'
-			: has(image) && { default: 'end', framed: 'end', 'media-start': 'start', whole: 'whole' }[variant_layout]
+		layout === 'board'
+			? (pictured || count > 0) && 'board'
+			: pictured && { default: 'end', framed: 'end', 'media-start': 'start', whole: 'whole' }[layout]
 	);
 	// These two show the picture at its own shape.
-	const sizable = $derived(!['whole', 'across', 'signs', 'panels', 'painted', 'van', 'ground'].includes(variant_layout));
+	const sizable = $derived(!['whole', 'across', 'signs', 'panels', 'painted', 'van', 'ground'].includes(layout));
 	// The canvas also supplies a class for picking an unstyled part.
 	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 	// The breadcrumb's name and Home's, in the language of the page.
@@ -82,14 +90,14 @@
 			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
-		{#if has(actionLabel)}
+		{#if action}
 			<p class="intro__actions"><SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['intro__action', so_o?.action]}>{actionLabel}</SoLink></p>
 		{/if}
 	</div>
 {/snippet}
 
-<section class={['intro', 'so-section', `intro--layout-${variant_layout}`, variant_layout === 'across' && 'intro--layout-stacked', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['intro__inner', has(image) && 'intro__inner--pictured', has(choices) && 'intro__inner--choices', so_o?.container]}>
+<section class={['intro', 'so-section', !so_editing && !hasContent && !pictured && !count && 'intro--empty', `intro--layout-${layout}`, layout === 'across' && 'intro--layout-stacked', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['intro__inner', pictured && 'intro__inner--pictured', count > 0 && 'intro__inner--choices', so_o?.container]}>
 		{#if hasContent}
 			{#if split}
 				<div
@@ -107,7 +115,7 @@
 				{@render words()}
 			{/if}
 		{/if}
-		{#if has(image)}
+		{#if pictured}
 			<figure
 				class={[
 					'intro__figure',
@@ -120,16 +128,22 @@
 				]}
 			><SoImage {image} eager={so_eager} {sizes} class={['intro__image', so_o?.image]} /></figure>
 		{/if}
-		{#if has(choices)}
-			<ul class={['intro__choices', so_o?.choices, split === 'board' && !has(image) && so_o?.boardColumn]} style:--intro-count={choices.length}>
+		{#if count > 0}
+			<ul class={['intro__choices', so_o?.choices, split === 'board' && !pictured && so_o?.boardColumn]} style:--intro-count={count}>
 				{#each choices as item (item.id)}
-					<li class={['intro__choice', so_o?.choice, so_oi?.[item.id]?.choice]}>
-						<span class="intro__choice-copy">
-							<SoLink data-so-text={so_text?.('choices.label', item.id)} link={item.link} appearance="plain" class={['intro__choice-name', so_o?.choiceName]}>{item.label}</SoLink>
-							{#if has(item.note)}<span data-so-text={so_text?.('choices.note', item.id)} class={['intro__choice-note', so_o?.choiceNote]}>{item.note}</span>{/if}
-						</span>
-						{#if has(item.link)}<SoIcon name="arrow-right" class="intro__choice-arrow" />{/if}
-					</li>
+					{#if named(item)}
+						<li class={['intro__choice', so_o?.choice, so_oi?.[item.id]?.choice]}>
+							<span class="intro__choice-copy">
+								{#if has(item.label) || so_editing}
+									<SoLink data-so-text={so_text?.('choices.label', item.id)} link={item.link} appearance="plain" class={['intro__choice-name', so_o?.choiceName]}>{item.label}</SoLink>
+									{#if has(item.note)}<span data-so-text={so_text?.('choices.note', item.id)} class={['intro__choice-note', so_o?.choiceNote]}>{item.note}</span>{/if}
+								{:else}
+									<SoLink data-so-text={so_text?.('choices.note', item.id)} link={item.link} appearance="plain" class={['intro__choice-name', so_o?.choiceName]}>{item.note}</SoLink>
+								{/if}
+							</span>
+							{#if has(item.link)}<SoIcon name="arrow-right" class="intro__choice-arrow" />{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
@@ -151,11 +165,13 @@
 		color: var(--so-color-on-sign, var(--so-color-on-brand));
 		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
 		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-surface-ink-text));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
 		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 	}
 
+	.intro:where(.intro--empty) { display: none; }
 	.intro { container-type: inline-size; align-content: center; }
 	.intro__inner {
 		--intro-split: 7;
@@ -200,7 +216,7 @@
 	.intro__choice-copy { display: grid; grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; column-gap: var(--so-space-sm); row-gap: 0.15em; min-width: 0; }
 	.intro__choice-copy::before { content: ''; width: 0.7rem; height: 0.7rem; background: var(--so-color-sheet-mark, var(--so-color-accent)); }
 	/* A detail that leads nowhere is not a choice: a thin rule stands where a choice has its square. */
-	:where(.intro__choice:not(:has(a))) .intro__choice-copy::before { width: 2px; height: 1.1em; justify-self: start; margin-inline-end: calc(0.7rem - 2px); opacity: 0.6; background: currentColor; }
+	:where(.intro__choice:not(:has(:global(a)))) .intro__choice-copy::before { width: 2px; height: 1.1em; justify-self: start; margin-inline-end: calc(0.7rem - 2px); opacity: 0.6; background: currentColor; }
 	:where(.intro__choice) :global(.intro__choice-name) {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -212,7 +228,8 @@
 		font-variant-numeric: tabular-nums;
 		color: inherit;
 		text-decoration: none;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
+		hyphens: auto;
 	}
 	:where(.intro__choice) :global(a.intro__choice-name)::after { content: ''; position: absolute; inset: 0; }
 	.intro__choice-note { grid-column: 2; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: color-mix(in srgb, currentColor 84%, transparent); }
@@ -221,7 +238,7 @@
 	:where(.intro__choice) :global(a.intro__choice-name:where(:focus-visible)) { outline: none; }
 	:where(.intro__choice) :global(a.intro__choice-name:where(:focus-visible))::after { outline: 2px solid currentColor; outline-offset: -3px; }
 	@media (hover: hover) {
-		:where(.intro__choice:has(a:hover)) :global(.intro__choice-name) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+		:where(.intro__choice:has(:global(a:hover))) :global(.intro__choice-name) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 	}
 	.intro__breadcrumb { font-size: var(--so-text-small-size); color: var(--so-color-muted); }
 	:where(.intro--tone-inverse, .intro--tone-brand) .intro__breadcrumb { color: color-mix(in srgb, currentColor 88%, transparent); }
@@ -429,7 +446,7 @@
 	.intro__choices:where(.intro--layout-signs *) { filter: drop-shadow(0 0.5rem 0.4rem color-mix(in srgb, var(--so-color-inverse) 45%, transparent)); }
 	.intro__choice-copy:where(.intro--layout-signs *, .intro--layout-signs :has(> :nth-child(3):last-child) *) { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
 	/* The hole it is carried by. */
-	.intro__choice-copy:where(.intro--layout-signs *, .intro--layout-signs .intro__choice:not(:has(a)) *)::before { position: absolute; inset-block-start: 0.8rem; inset-inline: calc(50% - 1.75rem) auto; width: 3.5rem; height: 0.9rem; margin: 0; border-radius: 0.45rem; opacity: 1; background: color-mix(in srgb, var(--so-color-accent) 40%, var(--so-color-inverse)); }
+	.intro__choice-copy:where(.intro--layout-signs *, .intro--layout-signs .intro__choice:not(:has(:global(a))) *)::before { position: absolute; inset-block-start: 0.8rem; inset-inline: calc(50% - 1.75rem) auto; width: 3.5rem; height: 0.9rem; margin: 0; border-radius: var(--so-radius-pill); opacity: 1; background: color-mix(in srgb, var(--so-color-accent) 40%, var(--so-color-inverse)); }
 	.intro__choice-note:where(.intro--layout-signs *) { grid-column: 1; color: inherit; }
 	:where(.intro--layout-signs .intro__choice) :global(.intro__choice-name) { font-size: calc(1.1 * var(--so-text-h3-size)); }
 	@media (min-width: 768px) {
@@ -438,6 +455,7 @@
 		:where(.intro--layout-signs .intro__choice) :global(.intro__choice-name) { font-size: clamp(1.1 * var(--so-text-h3-size), 2.5cqi, 1.6 * var(--so-text-h3-size)); }
 		.intro__choice-note:where(.intro--layout-signs *) { font-size: var(--so-text-body-size); line-height: 1.35; }
 		.intro__choice:where(.intro--layout-signs *, .intro--layout-signs :nth-child(n)) { width: 100%; min-height: calc(15cqi * var(--intro-sign) / 100); padding-block: 3rem var(--so-space-lg); }
+		.intro__choice:where(.intro--layout-signs :only-child) { min-width: 0; max-width: 24rem; padding-inline: min(13%, 3rem); }
 	}
 	@media (min-width: 1024px) {
 		.intro__inner:where(.intro--layout-signs *, .intro--layout-signs .intro__inner--pictured) { grid-template-rows: auto auto; }
@@ -458,14 +476,28 @@
 	.intro__choices:where(.intro--layout-panels *, .intro--layout-panels :has(> :nth-child(n))) { --intro-tile: calc((100cqi - 2 * var(--so-container-gutter)) / 4); position: relative; isolation: isolate; grid-template-columns: minmax(0, 1fr); gap: calc(var(--intro-tile) / 3); margin-inline: 0; padding: calc(var(--intro-tile) / 3) 0 calc(var(--intro-tile) / 2); background: none; color: inherit; }
 	:where(.intro--layout-panels) .intro__choices::before { content: ''; position: absolute; z-index: -1; inset-block: 0; inset-inline: calc(-12 * var(--intro-tile)); background: linear-gradient(to right, color-mix(in srgb, currentColor 20%, transparent) 2px, transparent 0) 0 0 / var(--intro-tile) 100%, linear-gradient(color-mix(in srgb, currentColor 20%, transparent) 2px, transparent 0) 0 0 / 100% var(--intro-tile), color-mix(in srgb, currentColor 5%, transparent); mask-image: linear-gradient(currentColor 60%, transparent); }
 	.intro__choice:where(.intro--layout-panels *, .intro--layout-panels :nth-child(n)) { --intro-light: color-mix(in srgb, var(--so-color-accent) 9%, white); align-content: center; min-height: var(--intro-tile); margin: 0; padding: var(--so-space-sm) var(--so-space-md); border: 0; isolation: isolate; color: var(--so-color-inverse); }
-	:where(.intro--layout-panels) .intro__choice::before { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(closest-side, white 40%, var(--intro-light)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--so-color-inverse) 60%, white), 0 0 3.5rem color-mix(in srgb, var(--so-color-accent) 45%, transparent); }
+	:where(.intro--layout-panels) .intro__choice {
+		--intro-frame: color-mix(in srgb, var(--so-color-inverse) 60%, white);
+		filter: drop-shadow(0 0 1.75rem color-mix(in srgb, var(--so-color-accent) 45%, transparent));
+	}
+	:where(.intro--layout-panels) .intro__choice::before, :where(.intro--layout-panels) .intro__choice::after {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		pointer-events: none;
+		background: radial-gradient(closest-side, white 40%, var(--intro-light));
+	}
+	:where(.intro--layout-panels) .intro__choice::after { z-index: -2; inset: -3px; background: var(--intro-frame); }
 	.intro__choice-copy:where(.intro--layout-panels *, .intro--layout-panels :has(> :nth-child(3):last-child) *) { grid-template-columns: minmax(0, 1fr); }
-	.intro__choice-copy:where(.intro--layout-panels *, .intro--layout-panels .intro__choice:not(:has(a)) *)::before { display: none; }
+	.intro__choice-copy:where(.intro--layout-panels *, .intro--layout-panels .intro__choice:not(:has(:global(a))) *)::before { display: none; }
 	.intro__choice-note:where(.intro--layout-panels *) { grid-column: 1; }
 	:where(.intro--layout-panels .intro__choice) :global(.intro__choice-name) { font-size: calc(1.1 * var(--so-text-h3-size)); }
 	@media (min-width: 768px) {
 		.intro__choices:where(.intro--layout-panels *, .intro--layout-panels :has(> :nth-child(n))) { --intro-per: min(var(--intro-count), 4); --intro-tile: calc((min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter)) - 2 * var(--so-container-gutter)) / (4 * var(--intro-per) - 1)); grid-template-columns: repeat(var(--intro-per), minmax(0, 1fr)); gap: var(--intro-tile); padding: var(--intro-tile) 0; }
 		.intro__choices:where(.intro--layout-panels :has(> :nth-child(5))) { --intro-per: 3; }
+		.intro__choices:where(.intro--layout-panels :has(> :only-child)) { --intro-per: 3; grid-template-columns: minmax(0, calc(3 * var(--intro-tile))); justify-content: center; }
+		.intro__choice:where(.intro--layout-panels :only-child) { --intro-place: 1; }
 		.intro__choices:where(.intro--layout-signs .intro__inner:not(.intro__inner--pictured) *) { padding-block-start: var(--so-space-md); }
 	}
 	/* Four across a tablet would be too narrow for their names. */
@@ -478,13 +510,28 @@
 		.intro__choice-copy:where(.intro--layout-panels *) { row-gap: var(--so-space-xs); }
 		:where(.intro--layout-panels .intro__choice) :global(.intro__choice-name) { font-size: clamp(var(--so-text-h3-size), 2.6cqi, 1.6 * var(--so-text-h3-size)); }
 		.intro__choice-note:where(.intro--layout-panels *) { font-size: var(--so-text-body-size); }
+		:where(.intro--layout-panels .intro__choices:has(> :nth-child(4):last-child)) :global(.intro__choice-name) { font-size: var(--so-text-h3-size); }
+		:where(.intro--layout-panels .intro__choices:has(> :nth-child(4):last-child)) .intro__choice-note { font-size: var(--so-text-small-size); }
 	}
 	@media (min-width: 1024px) {
 		.intro__inner:where(.intro--layout-panels *) { grid-template-rows: auto auto; }
 		.intro__choices:where(.intro--layout-panels *) { --intro-ceiling: perspective(70rem) rotateX(calc(-1deg * var(--intro-tilt))); grid-row: 1; padding-block-start: calc(var(--intro-tile) / 2); }
 		:where(.intro--layout-panels) .intro__choices::before { transform: var(--intro-ceiling); transform-origin: 50% 0; }
-		/* Every panel recedes to the one point over the middle of the ceiling, whichever place in its row it has. */
-		:where(.intro--layout-panels) .intro__choice::before { transform: var(--intro-ceiling); transform-origin: calc(50% + (2 * var(--intro-per) - 2 - 4 * var(--intro-place, 0)) * var(--intro-tile) * var(--intro-way, 1)) 0; inset-block-end: calc(-0.56% * var(--intro-tilt)); }
+		/* Keep four lamps legible by putting the arrow below the label. */
+		.intro__choice:where(.intro--layout-panels .intro__choices:has(> :nth-child(4):last-child) > *) { grid-template-columns: minmax(0, 1fr); row-gap: var(--so-space-xs); }
+		/* A taller light still recedes to the centre. Limit the inset to its padding so all the text stays on it. */
+		:where(.intro--layout-panels) .intro__choice {
+			--intro-angle: calc(0.064% * var(--intro-tilt));
+			--intro-near: calc((2 * var(--intro-per) - 0.5 - 4 * var(--intro-place, 0)) * var(--intro-angle));
+			--intro-far: calc(var(--intro-near) - 3 * var(--intro-angle));
+		}
+		:where(.intro--layout-panels) .intro__choice::before, :where(.intro--layout-panels) .intro__choice::after {
+			/* A tenth of the wider box on each side lets an edge lean into the gap. */
+			inset-inline: -12.5%;
+			clip-path: polygon(10% 0, 90% 0, calc(90% + var(--intro-far)) 100%, calc(10% + var(--intro-near)) 100%);
+			scale: var(--intro-way, 1) 1;
+		}
+		:where(.intro--layout-panels) .intro__choice::after { inset-inline: calc(-12.5% - 4px); }
 		.intro__choice:where(.intro--layout-panels :nth-child(2)) { --intro-place: 1; }
 		.intro__choice:where(.intro--layout-panels :nth-child(3)) { --intro-place: 2; }
 		.intro__choice:where(.intro--layout-panels :nth-child(4)) { --intro-place: 3; }
@@ -502,15 +549,19 @@
 	 * picture's plain side fades into the sign's own ground under the words. On a phone the wall goes on below them.
 	 */
 	.intro:where(.intro--layout-painted) { overflow: clip; }
+	:where(.intro--layout-painted) .intro__inner { --intro-ink: var(--so-color-sign, var(--so-color-brand)); }
+	:where(.intro--tone-default) .intro__inner { --intro-ink: var(--so-color-background); }
+	:where(.intro--tone-muted) .intro__inner { --intro-ink: var(--so-color-surface-alt); }
+	:where(.intro--tone-inverse) .intro__inner { --intro-ink: var(--so-color-inverse); }
 	.intro__content:where(.intro--layout-painted *) { position: relative; z-index: 1; padding-block-end: var(--so-space-sm); }
 	.intro__figure:where(.intro--layout-painted *) { position: relative; order: 3; margin-inline: calc(-1 * var(--intro-edge)); height: auto; aspect-ratio: 5 / 4; }
-	.intro__figure:where(.intro--layout-painted *)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--so-color-sign, var(--so-color-brand)), transparent 30%); }
+	.intro__figure:where(.intro--layout-painted *)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--intro-ink), transparent 30%); }
 	:where(.intro--layout-painted .intro__figure) :global(:is(picture, img)) { display: block; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; border-radius: 0; object-fit: cover; object-position: 88% 50%; }
 	.intro__choices:where(.intro--layout-painted *, .intro--layout-painted :has(> :nth-child(n))) { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-sm); margin: 0; padding-block: var(--so-space-sm) var(--so-space-lg); padding-inline: 0; border: 0; background: none; color: inherit; }
 	.intro__choices:where(.intro--layout-painted *)::before { display: none; }
 	.intro__choice:where(.intro--layout-painted *, .intro--layout-painted :nth-child(n)) { min-height: 0; margin: 0; padding: 0; border: 0; background: none; color: inherit; }
 	.intro__choice-copy:where(.intro--layout-painted *, .intro--layout-painted :has(> :nth-child(3):last-child) *) { display: grid; grid-template-columns: minmax(7.5rem, 2fr) minmax(0, 3fr); align-items: baseline; gap: 0 var(--so-space-sm); margin: 0; padding: 0; }
-	.intro__choice-copy:where(.intro--layout-painted *, .intro--layout-painted .intro__choice:not(:has(a)) *)::before { display: none; }
+	.intro__choice-copy:where(.intro--layout-painted *, .intro--layout-painted .intro__choice:not(:has(:global(a))) *)::before { display: none; }
 	:where(.intro--layout-painted .intro__choice) :global(.intro__choice-name) { grid-column: 1; font-size: var(--so-text-lead-size); }
 	.intro__choice-note:where(.intro--layout-painted *) { grid-column: 2; font-family: var(--so-text-h2-family); font-size: clamp(var(--so-text-h3-size), 8.6cqi, 1.1 * var(--so-text-h2-size)); font-weight: var(--so-text-h2-weight); line-height: 1.05; letter-spacing: var(--so-text-h2-tracking); text-transform: var(--so-text-h2-transform, none); font-stretch: var(--so-container-display-lettering, normal); font-variant-numeric: tabular-nums; color: inherit; }
 	/* On the narrowest phones the time goes under its day. */
@@ -523,7 +574,7 @@
 		.intro__content:where(.intro--layout-painted *, .intro--layout-painted .intro__inner--pictured *) { grid-area: auto; width: calc(1% * var(--intro-paint)); max-width: none; padding-block: 0 var(--so-space-md); }
 		.intro__choices:where(.intro--layout-painted *, .intro--layout-painted :has(> :nth-child(n))) { grid-area: auto; width: calc(1% * var(--intro-paint)); padding-block: var(--so-space-sm) 0; }
 		.intro__figure:where(.intro--layout-painted *) { position: absolute; grid-area: auto; width: auto; height: auto; min-height: 0; inset-block: 0; inset-inline: calc(var(--so-container-gutter) - var(--intro-edge)); margin: 0; aspect-ratio: auto; }
-		.intro__figure:where(.intro--layout-painted *)::after { background: linear-gradient(to right, color-mix(in srgb, var(--so-color-sign, var(--so-color-brand)) 88%, transparent) calc(0.8% * var(--intro-paint)), transparent calc(1.15% * var(--intro-paint))); }
+		.intro__figure:where(.intro--layout-painted *)::after { background: linear-gradient(to right, color-mix(in srgb, var(--intro-ink) 94%, transparent) calc(var(--intro-edge) + (100% - 2 * var(--intro-edge)) * var(--intro-paint) / 100), transparent 82%); }
 		.intro__figure:where(.intro--layout-painted *):where(:dir(rtl))::after { transform: scaleX(-1); }
 		.intro__choice-note:where(.intro--layout-painted *) { font-size: clamp(var(--so-text-h3-size), 3.6cqi, 1.25 * var(--so-text-h2-size)); }
 	}
@@ -618,8 +669,9 @@
 		.intro__choices:where(.intro--layout-ground .intro__inner--pictured *):where(:has(> :nth-child(4):last-child)) { grid-template-columns: 27fr 21.5fr 29.5fr 22fr; column-gap: 0; padding-inline: calc(var(--ground-start) + 0.03 * var(--ground-wide)) calc(var(--ground-start) + 0.01 * var(--ground-wide)); }
 		.intro__choice:where(.intro--layout-ground .intro__inner--pictured *):where(:has(~ :last-child), :last-child) { align-items: start; padding-inline-end: var(--so-space-lg); }
 		.intro__choice:where(.intro--layout-ground .intro__inner--pictured .intro__choices:has(> :nth-child(4):last-child) > *)::before, .intro__choice:where(.intro--layout-ground .intro__inner--pictured .intro__choices:has(> :nth-child(4):last-child) > *)::after { content: ''; position: absolute; inset-inline-start: 0.4rem; inset-block-end: calc(100% + var(--so-space-sm)); width: 2px; height: calc(var(--ground-rise, 0.14) * var(--ground-wide)); background: var(--so-color-on-inverse); }
-		.intro__choice:where(.intro--layout-ground .intro__inner--pictured .intro__choices:has(> :nth-child(4):last-child) > *)::after { box-sizing: border-box; inset-inline-start: calc(0.4rem + 1px - 0.5rem); margin-block-end: calc(var(--ground-rise, 0.14) * var(--ground-wide) - 0.5rem); width: 1rem; height: 1rem; border: 3px solid var(--so-color-on-inverse); border-radius: 50%; background: var(--so-color-accent); }
+		.intro__choice:where(.intro--layout-ground .intro__inner--pictured .intro__choices:has(> :nth-child(4):last-child) > *)::after { box-sizing: border-box; inset-inline-start: calc(0.4rem + 1px - 0.5rem); margin-block-end: calc(var(--ground-rise, 0.14) * var(--ground-wide) - 0.5rem); width: 1rem; height: 1rem; border: 3px solid var(--so-color-on-inverse); border-radius: var(--so-radius-pill); background: var(--so-color-accent); }
 	}
+	.intro__choice:where(:is(.intro--layout-van, .intro--layout-painted, .intro--layout-ground) :has(:global(a))) { min-height: 44px; }
 	@media (forced-colors: active) { .intro__choice:where(:is(.intro--layout-signs, .intro--layout-panels) *) { border: 1px solid CanvasText; } }
 	@media (forced-colors: active) { .intro__eyebrow::before, .intro__choice-copy::before { background: Highlight; } }
 </style>

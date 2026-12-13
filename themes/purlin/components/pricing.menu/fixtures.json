@@ -70,7 +70,8 @@
 					"description": "A sentence or two about the eighth item.",
 					"tags": "Online, 45 min"
 				}
-			]
+			],
+			"headingLevel": "h1"
 		}
 	},
 	"without-categories": {
@@ -123,6 +124,1371 @@
 			"lead": "",
 			"items": [],
 			"note": ""
+		}
+	},
+	"groups": {
+		"props": {
+			"items": [
+				{
+					"id": "job-0",
+					"category": "Taps and sinks",
+					"name": "Replace a washer",
+					"price": "From $45",
+					"description": "Stop a drip on a single tap.",
+					"tags": "One tap",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "job-1",
+					"category": "Taps and sinks",
+					"name": "Fit a mixer",
+					"price": "From $95",
+					"description": "Remove the old tap and connect the new one.",
+					"tags": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "job-2",
+					"category": "Taps and sinks",
+					"name": "Change a trap",
+					"price": "From $70",
+					"description": "Remove a damaged trap and check the waste pipe.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "job-3",
+					"category": "Drains",
+					"name": "Clear a basin",
+					"price": "From $75",
+					"description": "Clear a blockage at the basin and test the flow.",
+					"tags": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "job-4",
+					"category": "Drains",
+					"name": "Outside drain",
+					"price": "By quote",
+					"description": "We need to see where we can reach the drain first.",
+					"tags": "Site visit",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "job-5",
+					"category": "Hot water",
+					"name": "Fault visit",
+					"price": "From $90",
+					"description": "Check where the hot water supply stops.",
+					"tags": "Inspection",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					}
+				}
+			],
+			"note": "A site visit may cost more outside Harbour Bay."
+		},
+		"variants": {
+			"layout": "groups",
+			"tone": "muted"
+		}
+	},
+	"closed": {
+		"props": {
+			"items": [
+				{
+					"id": "job-0",
+					"category": "Taps and sinks",
+					"name": "Replace a washer",
+					"price": "From $45",
+					"description": "Stop a drip on a single tap.",
+					"tags": "One tap",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "job-1",
+					"category": "Taps and sinks",
+					"name": "Fit a mixer",
+					"price": "From $95",
+					"description": "Remove the old tap and connect the new one.",
+					"tags": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "job-2",
+					"category": "Taps and sinks",
+					"name": "Change a trap",
+					"price": "From $70",
+					"description": "Remove a damaged trap and check the waste pipe.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "job-3",
+					"category": "Drains",
+					"name": "Clear a basin",
+					"price": "From $75",
+					"description": "Clear a blockage at the basin and test the flow.",
+					"tags": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "job-4",
+					"category": "Drains",
+					"name": "Outside drain",
+					"price": "By quote",
+					"description": "We need to see where we can reach the drain first.",
+					"tags": "Site visit",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "job-5",
+					"category": "Hot water",
+					"name": "Fault visit",
+					"price": "From $90",
+					"description": "Check where the hot water supply stops.",
+					"tags": "Inspection",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					}
+				}
+			],
+			"openFirst": false
+		},
+		"variants": {
+			"layout": "groups",
+			"tone": "inverse"
+		}
+	},
+	"links": {
+		"props": {
+			"items": [
+				{
+					"id": "job-0",
+					"category": "",
+					"name": "Replace a washer",
+					"price": "From $45",
+					"description": "Stop a drip on a single tap.",
+					"tags": "One tap",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "job-1",
+					"category": "",
+					"name": "Fit a mixer",
+					"price": "From $95",
+					"description": "Remove the old tap and connect the new one.",
+					"tags": "",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "job-2",
+					"category": "",
+					"name": "Change a trap",
+					"price": "From $70",
+					"description": "Remove a damaged trap and check the waste pipe.",
+					"tags": "",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "job-3",
+					"category": "",
+					"name": "Clear a basin",
+					"price": "From $75",
+					"description": "Clear a blockage at the basin and test the flow.",
+					"tags": "",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "job-4",
+					"category": "",
+					"name": "Outside drain",
+					"price": "By quote",
+					"description": "We need to see where we can reach the drain first.",
+					"tags": "Site visit",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "job-5",
+					"category": "",
+					"name": "Fault visit",
+					"price": "From $90",
+					"description": "Check where the hot water supply stops.",
+					"tags": "Inspection",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"leaders": false
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "job-0",
+					"category": "Service area 1",
+					"name": "Inspection",
+					"description": "",
+					"tags": "",
+					"price": "$20"
+				},
+				{
+					"id": "job-1",
+					"category": "Service area 1",
+					"name": "Site survey",
+					"description": "",
+					"tags": "",
+					"price": "$21"
+				},
+				{
+					"id": "job-2",
+					"category": "Service area 1",
+					"name": "Drain clearance",
+					"description": "",
+					"tags": "",
+					"price": "$22"
+				},
+				{
+					"id": "job-3",
+					"category": "Service area 1",
+					"name": "Tap repair",
+					"description": "",
+					"tags": "",
+					"price": "$23"
+				},
+				{
+					"id": "job-4",
+					"category": "Service area 1",
+					"name": "Trap replacement",
+					"description": "",
+					"tags": "",
+					"price": "$24"
+				},
+				{
+					"id": "job-5",
+					"category": "Service area 1",
+					"name": "Hot water check",
+					"description": "",
+					"tags": "",
+					"price": "$25"
+				},
+				{
+					"id": "job-6",
+					"category": "Service area 1",
+					"name": "Shower installation",
+					"description": "",
+					"tags": "",
+					"price": "$26"
+				},
+				{
+					"id": "job-7",
+					"category": "Service area 1",
+					"name": "Garden tap",
+					"description": "",
+					"tags": "",
+					"price": "$27"
+				},
+				{
+					"id": "job-8",
+					"category": "Service area 1",
+					"name": "Sink fitting",
+					"description": "",
+					"tags": "",
+					"price": "$28"
+				},
+				{
+					"id": "job-9",
+					"category": "Service area 1",
+					"name": "Return visit",
+					"description": "",
+					"tags": "",
+					"price": "$29"
+				},
+				{
+					"id": "job-10",
+					"category": "Service area 2",
+					"name": "Inspection",
+					"description": "",
+					"tags": "",
+					"price": "$30"
+				},
+				{
+					"id": "job-11",
+					"category": "Service area 2",
+					"name": "Site survey",
+					"description": "",
+					"tags": "",
+					"price": "$31"
+				},
+				{
+					"id": "job-12",
+					"category": "Service area 2",
+					"name": "Drain clearance",
+					"description": "",
+					"tags": "",
+					"price": "$32"
+				},
+				{
+					"id": "job-13",
+					"category": "Service area 2",
+					"name": "Tap repair",
+					"description": "",
+					"tags": "",
+					"price": "$33"
+				},
+				{
+					"id": "job-14",
+					"category": "Service area 2",
+					"name": "Trap replacement",
+					"description": "",
+					"tags": "",
+					"price": "$34"
+				},
+				{
+					"id": "job-15",
+					"category": "Service area 2",
+					"name": "Hot water check",
+					"description": "",
+					"tags": "",
+					"price": "$35"
+				},
+				{
+					"id": "job-16",
+					"category": "Service area 2",
+					"name": "Shower installation",
+					"description": "",
+					"tags": "",
+					"price": "$36"
+				},
+				{
+					"id": "job-17",
+					"category": "Service area 2",
+					"name": "Garden tap",
+					"description": "",
+					"tags": "",
+					"price": "$37"
+				},
+				{
+					"id": "job-18",
+					"category": "Service area 2",
+					"name": "Sink fitting",
+					"description": "",
+					"tags": "",
+					"price": "$38"
+				},
+				{
+					"id": "job-19",
+					"category": "Service area 2",
+					"name": "Return visit",
+					"description": "",
+					"tags": "",
+					"price": "$39"
+				},
+				{
+					"id": "job-20",
+					"category": "Service area 3",
+					"name": "Inspection",
+					"description": "",
+					"tags": "",
+					"price": "$40"
+				},
+				{
+					"id": "job-21",
+					"category": "Service area 3",
+					"name": "Site survey",
+					"description": "",
+					"tags": "",
+					"price": "$41"
+				},
+				{
+					"id": "job-22",
+					"category": "Service area 3",
+					"name": "Drain clearance",
+					"description": "",
+					"tags": "",
+					"price": "$42"
+				},
+				{
+					"id": "job-23",
+					"category": "Service area 3",
+					"name": "Tap repair",
+					"description": "",
+					"tags": "",
+					"price": "$43"
+				},
+				{
+					"id": "job-24",
+					"category": "Service area 3",
+					"name": "Trap replacement",
+					"description": "",
+					"tags": "",
+					"price": "$44"
+				},
+				{
+					"id": "job-25",
+					"category": "Service area 3",
+					"name": "Hot water check",
+					"description": "",
+					"tags": "",
+					"price": "$45"
+				},
+				{
+					"id": "job-26",
+					"category": "Service area 3",
+					"name": "Shower installation",
+					"description": "",
+					"tags": "",
+					"price": "$46"
+				},
+				{
+					"id": "job-27",
+					"category": "Service area 3",
+					"name": "Garden tap",
+					"description": "",
+					"tags": "",
+					"price": "$47"
+				},
+				{
+					"id": "job-28",
+					"category": "Service area 3",
+					"name": "Sink fitting",
+					"description": "",
+					"tags": "",
+					"price": "$48"
+				},
+				{
+					"id": "job-29",
+					"category": "Service area 3",
+					"name": "Return visit",
+					"description": "",
+					"tags": "",
+					"price": "$49"
+				},
+				{
+					"id": "job-30",
+					"category": "Service area 4",
+					"name": "Inspection",
+					"description": "",
+					"tags": "",
+					"price": "$50"
+				},
+				{
+					"id": "job-31",
+					"category": "Service area 4",
+					"name": "Site survey",
+					"description": "",
+					"tags": "",
+					"price": "$51"
+				},
+				{
+					"id": "job-32",
+					"category": "Service area 4",
+					"name": "Drain clearance",
+					"description": "",
+					"tags": "",
+					"price": "$52"
+				},
+				{
+					"id": "job-33",
+					"category": "Service area 4",
+					"name": "Tap repair",
+					"description": "",
+					"tags": "",
+					"price": "$53"
+				},
+				{
+					"id": "job-34",
+					"category": "Service area 4",
+					"name": "Trap replacement",
+					"description": "",
+					"tags": "",
+					"price": "$54"
+				},
+				{
+					"id": "job-35",
+					"category": "Service area 4",
+					"name": "Hot water check",
+					"description": "",
+					"tags": "",
+					"price": "$55"
+				},
+				{
+					"id": "job-36",
+					"category": "Service area 4",
+					"name": "Shower installation",
+					"description": "",
+					"tags": "",
+					"price": "$56"
+				},
+				{
+					"id": "job-37",
+					"category": "Service area 4",
+					"name": "Garden tap",
+					"description": "",
+					"tags": "",
+					"price": "$57"
+				},
+				{
+					"id": "job-38",
+					"category": "Service area 4",
+					"name": "Sink fitting",
+					"description": "",
+					"tags": "",
+					"price": "$58"
+				},
+				{
+					"id": "job-39",
+					"category": "Service area 4",
+					"name": "Return visit",
+					"description": "",
+					"tags": "",
+					"price": "$59"
+				},
+				{
+					"id": "job-40",
+					"category": "Service area 5",
+					"name": "Inspection",
+					"description": "",
+					"tags": "",
+					"price": "$60"
+				},
+				{
+					"id": "job-41",
+					"category": "Service area 5",
+					"name": "Site survey",
+					"description": "",
+					"tags": "",
+					"price": "$61"
+				},
+				{
+					"id": "job-42",
+					"category": "Service area 5",
+					"name": "Drain clearance",
+					"description": "",
+					"tags": "",
+					"price": "$62"
+				},
+				{
+					"id": "job-43",
+					"category": "Service area 5",
+					"name": "Tap repair",
+					"description": "",
+					"tags": "",
+					"price": "$63"
+				},
+				{
+					"id": "job-44",
+					"category": "Service area 5",
+					"name": "Trap replacement",
+					"description": "",
+					"tags": "",
+					"price": "$64"
+				},
+				{
+					"id": "job-45",
+					"category": "Service area 5",
+					"name": "Hot water check",
+					"description": "",
+					"tags": "",
+					"price": "$65"
+				},
+				{
+					"id": "job-46",
+					"category": "Service area 5",
+					"name": "Shower installation",
+					"description": "",
+					"tags": "",
+					"price": "$66"
+				},
+				{
+					"id": "job-47",
+					"category": "Service area 5",
+					"name": "Garden tap",
+					"description": "",
+					"tags": "",
+					"price": "$67"
+				},
+				{
+					"id": "job-48",
+					"category": "Service area 5",
+					"name": "Sink fitting",
+					"description": "",
+					"tags": "",
+					"price": "$68"
+				},
+				{
+					"id": "job-49",
+					"category": "Service area 5",
+					"name": "Return visit",
+					"description": "",
+					"tags": "",
+					"price": "$69"
+				},
+				{
+					"id": "job-50",
+					"category": "Service area 6",
+					"name": "Inspection",
+					"description": "",
+					"tags": "",
+					"price": "$70"
+				},
+				{
+					"id": "job-51",
+					"category": "Service area 6",
+					"name": "Site survey",
+					"description": "",
+					"tags": "",
+					"price": "$71"
+				},
+				{
+					"id": "job-52",
+					"category": "Service area 6",
+					"name": "Drain clearance",
+					"description": "",
+					"tags": "",
+					"price": "$72"
+				},
+				{
+					"id": "job-53",
+					"category": "Service area 6",
+					"name": "Tap repair",
+					"description": "",
+					"tags": "",
+					"price": "$73"
+				},
+				{
+					"id": "job-54",
+					"category": "Service area 6",
+					"name": "Trap replacement",
+					"description": "",
+					"tags": "",
+					"price": "$74"
+				},
+				{
+					"id": "job-55",
+					"category": "Service area 6",
+					"name": "Hot water check",
+					"description": "",
+					"tags": "",
+					"price": "$75"
+				},
+				{
+					"id": "job-56",
+					"category": "Service area 6",
+					"name": "Shower installation",
+					"description": "",
+					"tags": "",
+					"price": "$76"
+				},
+				{
+					"id": "job-57",
+					"category": "Service area 6",
+					"name": "Garden tap",
+					"description": "",
+					"tags": "",
+					"price": "$77"
+				},
+				{
+					"id": "job-58",
+					"category": "Service area 6",
+					"name": "Sink fitting",
+					"description": "",
+					"tags": "",
+					"price": "$78"
+				},
+				{
+					"id": "job-59",
+					"category": "Service area 6",
+					"name": "Return visit",
+					"description": "",
+					"tags": "",
+					"price": "$79"
+				},
+				{
+					"id": "job-60",
+					"category": "Service area 7",
+					"name": "Inspection",
+					"description": "",
+					"tags": "",
+					"price": "$80"
+				},
+				{
+					"id": "job-61",
+					"category": "Service area 7",
+					"name": "Site survey",
+					"description": "",
+					"tags": "",
+					"price": "$81"
+				},
+				{
+					"id": "job-62",
+					"category": "Service area 7",
+					"name": "Drain clearance",
+					"description": "",
+					"tags": "",
+					"price": "$82"
+				},
+				{
+					"id": "job-63",
+					"category": "Service area 7",
+					"name": "Tap repair",
+					"description": "",
+					"tags": "",
+					"price": "$83"
+				},
+				{
+					"id": "job-64",
+					"category": "Service area 7",
+					"name": "Trap replacement",
+					"description": "",
+					"tags": "",
+					"price": "$84"
+				},
+				{
+					"id": "job-65",
+					"category": "Service area 7",
+					"name": "Hot water check",
+					"description": "",
+					"tags": "",
+					"price": "$85"
+				},
+				{
+					"id": "job-66",
+					"category": "Service area 7",
+					"name": "Shower installation",
+					"description": "",
+					"tags": "",
+					"price": "$86"
+				},
+				{
+					"id": "job-67",
+					"category": "Service area 7",
+					"name": "Garden tap",
+					"description": "",
+					"tags": "",
+					"price": "$87"
+				},
+				{
+					"id": "job-68",
+					"category": "Service area 7",
+					"name": "Sink fitting",
+					"description": "",
+					"tags": "",
+					"price": "$88"
+				},
+				{
+					"id": "job-69",
+					"category": "Service area 7",
+					"name": "Return visit",
+					"description": "",
+					"tags": "",
+					"price": "$89"
+				},
+				{
+					"id": "job-70",
+					"category": "Service area 8",
+					"name": "Inspection",
+					"description": "",
+					"tags": "",
+					"price": "$90"
+				},
+				{
+					"id": "job-71",
+					"category": "Service area 8",
+					"name": "Site survey",
+					"description": "",
+					"tags": "",
+					"price": "$91"
+				},
+				{
+					"id": "job-72",
+					"category": "Service area 8",
+					"name": "Drain clearance",
+					"description": "",
+					"tags": "",
+					"price": "$92"
+				},
+				{
+					"id": "job-73",
+					"category": "Service area 8",
+					"name": "Tap repair",
+					"description": "",
+					"tags": "",
+					"price": "$93"
+				},
+				{
+					"id": "job-74",
+					"category": "Service area 8",
+					"name": "Trap replacement",
+					"description": "",
+					"tags": "",
+					"price": "$94"
+				},
+				{
+					"id": "job-75",
+					"category": "Service area 8",
+					"name": "Hot water check",
+					"description": "",
+					"tags": "",
+					"price": "$95"
+				},
+				{
+					"id": "job-76",
+					"category": "Service area 8",
+					"name": "Shower installation",
+					"description": "",
+					"tags": "",
+					"price": "$96"
+				},
+				{
+					"id": "job-77",
+					"category": "Service area 8",
+					"name": "Garden tap",
+					"description": "",
+					"tags": "",
+					"price": "$97"
+				},
+				{
+					"id": "job-78",
+					"category": "Service area 8",
+					"name": "Sink fitting",
+					"description": "",
+					"tags": "",
+					"price": "$98"
+				},
+				{
+					"id": "job-79",
+					"category": "Service area 8",
+					"name": "Return visit",
+					"description": "",
+					"tags": "",
+					"price": "$99"
+				},
+				{
+					"id": "job-80",
+					"category": "Service area 9",
+					"name": "Inspection",
+					"description": "",
+					"tags": "",
+					"price": "$100"
+				},
+				{
+					"id": "job-81",
+					"category": "Service area 9",
+					"name": "Site survey",
+					"description": "",
+					"tags": "",
+					"price": "$101"
+				},
+				{
+					"id": "job-82",
+					"category": "Service area 9",
+					"name": "Drain clearance",
+					"description": "",
+					"tags": "",
+					"price": "$102"
+				},
+				{
+					"id": "job-83",
+					"category": "Service area 9",
+					"name": "Tap repair",
+					"description": "",
+					"tags": "",
+					"price": "$103"
+				},
+				{
+					"id": "job-84",
+					"category": "Service area 9",
+					"name": "Trap replacement",
+					"description": "",
+					"tags": "",
+					"price": "$104"
+				},
+				{
+					"id": "job-85",
+					"category": "Service area 9",
+					"name": "Hot water check",
+					"description": "",
+					"tags": "",
+					"price": "$105"
+				},
+				{
+					"id": "job-86",
+					"category": "Service area 9",
+					"name": "Shower installation",
+					"description": "",
+					"tags": "",
+					"price": "$106"
+				},
+				{
+					"id": "job-87",
+					"category": "Service area 9",
+					"name": "Garden tap",
+					"description": "",
+					"tags": "",
+					"price": "$107"
+				},
+				{
+					"id": "job-88",
+					"category": "Service area 9",
+					"name": "Sink fitting",
+					"description": "",
+					"tags": "",
+					"price": "$108"
+				},
+				{
+					"id": "job-89",
+					"category": "Service area 9",
+					"name": "Return visit",
+					"description": "",
+					"tags": "",
+					"price": "$109"
+				},
+				{
+					"id": "job-90",
+					"category": "Service area 10",
+					"name": "Inspection",
+					"description": "",
+					"tags": "",
+					"price": "$110"
+				},
+				{
+					"id": "job-91",
+					"category": "Service area 10",
+					"name": "Site survey",
+					"description": "",
+					"tags": "",
+					"price": "$111"
+				},
+				{
+					"id": "job-92",
+					"category": "Service area 10",
+					"name": "Drain clearance",
+					"description": "",
+					"tags": "",
+					"price": "$112"
+				},
+				{
+					"id": "job-93",
+					"category": "Service area 10",
+					"name": "Tap repair",
+					"description": "",
+					"tags": "",
+					"price": "$113"
+				},
+				{
+					"id": "job-94",
+					"category": "Service area 10",
+					"name": "Trap replacement",
+					"description": "",
+					"tags": "",
+					"price": "$114"
+				},
+				{
+					"id": "job-95",
+					"category": "Service area 10",
+					"name": "Hot water check",
+					"description": "",
+					"tags": "",
+					"price": "$115"
+				},
+				{
+					"id": "job-96",
+					"category": "Service area 10",
+					"name": "Shower installation",
+					"description": "",
+					"tags": "",
+					"price": "$116"
+				},
+				{
+					"id": "job-97",
+					"category": "Service area 10",
+					"name": "Garden tap",
+					"description": "",
+					"tags": "",
+					"price": "$117"
+				},
+				{
+					"id": "job-98",
+					"category": "Service area 10",
+					"name": "Sink fitting",
+					"description": "",
+					"tags": "",
+					"price": "$118"
+				},
+				{
+					"id": "job-99",
+					"category": "Service area 10",
+					"name": "Return visit",
+					"description": "",
+					"tags": "",
+					"price": "$119"
+				}
+			]
+		},
+		"variants": {
+			"layout": "groups"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الزيارة",
+			"heading": "أسعار الخدمات",
+			"lead": "",
+			"items": [
+				{
+					"id": "line-0",
+					"name": "الزيارة الأولى",
+					"category": "الزيارة",
+					"tags": "صباحاً، ٤٥ دقيقة",
+					"description": "",
+					"price": "$١٢–$٣٠",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "line-1",
+					"name": "القياسات",
+					"category": "الزيارة",
+					"tags": "صباحاً، ٤٥ دقيقة",
+					"description": "",
+					"price": "$١٢–$٣٠",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "line-2",
+					"name": "إصلاح الصنبور",
+					"category": "الإصلاح",
+					"tags": "صباحاً، ٤٥ دقيقة",
+					"description": "",
+					"price": "$١٢–$٣٠",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "line-3",
+					"name": "تركيب حوض المطبخ",
+					"category": "الإصلاح",
+					"tags": "صباحاً، ٤٥ دقيقة",
+					"description": "",
+					"price": "$١٢–$٣٠",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "groups",
+			"tone": "inverse"
+		}
+	},
+	"scraps": {
+		"props": {
+			"items": [
+				{
+					"id": "empty",
+					"name": "",
+					"price": "",
+					"description": "",
+					"category": "Other",
+					"tags": " , "
+				},
+				{
+					"id": "job-0",
+					"category": "",
+					"name": "Replace a washer",
+					"price": "",
+					"description": "Stop a drip on a single tap.",
+					"tags": "One tap",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "job-1",
+					"category": "TAPS",
+					"name": "Fit a mixer",
+					"price": "Request an individual quote for this work",
+					"description": "Remove the old tap and connect the new one.",
+					"tags": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "job-2",
+					"category": " taps ",
+					"name": "Change a trap",
+					"price": "Included in the initial inspection",
+					"description": "Remove a damaged trap and check the waste pipe.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "job-5",
+					"category": "Hot water",
+					"name": "Fault visit",
+					"price": "",
+					"description": "Check where the hot water supply stops.",
+					"tags": "Labour only, One visit, StandardOpeningHoursForThisArea",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					}
+				}
+			]
+		}
+	},
+	"tight": {
+		"props": {
+			"items": [
+				{
+					"id": "job-0",
+					"category": "Taps and sinks",
+					"name": "Replace a washer",
+					"price": "From $45",
+					"description": "Stop a drip on a single tap.",
+					"tags": "One tap",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "job-1",
+					"category": "Taps and sinks",
+					"name": "Fit a mixer",
+					"price": "From $95",
+					"description": "Remove the old tap and connect the new one.",
+					"tags": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "job-2",
+					"category": "Taps and sinks",
+					"name": "Change a trap",
+					"price": "From $70",
+					"description": "Remove a damaged trap and check the waste pipe.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "job-3",
+					"category": "Drains",
+					"name": "Clear a basin",
+					"price": "From $75",
+					"description": "Clear a blockage at the basin and test the flow.",
+					"tags": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "job-4",
+					"category": "Drains",
+					"name": "Outside drain",
+					"price": "By quote",
+					"description": "We need to see where we can reach the drain first.",
+					"tags": "Site visit",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "job-5",
+					"category": "Hot water",
+					"name": "Fault visit",
+					"price": "From $90",
+					"description": "Check where the hot water supply stops.",
+					"tags": "Inspection",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"item": {
+				"base": {
+					"var:rowSpace": 50
+				}
+			},
+			"container": {
+				"base": {
+					"var:categoryShare": 4
+				}
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"roomy": {
+		"props": {
+			"items": [
+				{
+					"id": "job-0",
+					"category": "Taps and sinks",
+					"name": "Replace a washer",
+					"price": "From $45",
+					"description": "Stop a drip on a single tap.",
+					"tags": "One tap",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "job-1",
+					"category": "Taps and sinks",
+					"name": "Fit a mixer",
+					"price": "From $95",
+					"description": "Remove the old tap and connect the new one.",
+					"tags": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "job-2",
+					"category": "Taps and sinks",
+					"name": "Change a trap",
+					"price": "From $70",
+					"description": "Remove a damaged trap and check the waste pipe.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "job-3",
+					"category": "Drains",
+					"name": "Clear a basin",
+					"price": "From $75",
+					"description": "Clear a blockage at the basin and test the flow.",
+					"tags": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "job-4",
+					"category": "Drains",
+					"name": "Outside drain",
+					"price": "By quote",
+					"description": "We need to see where we can reach the drain first.",
+					"tags": "Site visit",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "job-5",
+					"category": "Hot water",
+					"name": "Fault visit",
+					"price": "From $90",
+					"description": "Check where the hot water supply stops.",
+					"tags": "Inspection",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					}
+				}
+			],
+			"leaders": false
+		},
+		"overrides": {
+			"item": {
+				"base": {
+					"var:rowSpace": 150
+				}
+			},
+			"container": {
+				"base": {
+					"var:categoryShare": 3
+				}
+			}
 		}
 	}
 }

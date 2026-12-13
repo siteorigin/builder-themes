@@ -100,7 +100,8 @@
 						"target": "https://example.com/link"
 					}
 				}
-			]
+			],
+			"headingLevel": "h1"
 		}
 	},
 	"one-item": {
@@ -183,6 +184,412 @@
 					}
 				}
 			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "service-1",
+					"eyebrow": "Repairs",
+					"title": "Leaks and blocked drains",
+					"text": "We find the cause rather than just clearing the symptom, and tell you what we found.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-2",
+					"eyebrow": "Hot water",
+					"title": "Hot water that works",
+					"text": "Repairs where they make sense, a straight answer when a replacement is the better option.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"side": "start",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/1"
+					}
+				},
+				{
+					"id": "service-3",
+					"eyebrow": "Bathrooms",
+					"title": "Bathrooms done properly",
+					"text": "One tradesperson responsible for the plumbing from the first visit to the last.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-4",
+					"eyebrow": "Repairs",
+					"title": "Leaks and blocked drains",
+					"text": "We find the cause rather than just clearing the symptom, and tell you what we found.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"side": "end",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/3"
+					}
+				},
+				{
+					"id": "service-5",
+					"eyebrow": "Hot water",
+					"title": "Hot water that works",
+					"text": "Repairs where they make sense, a straight answer when a replacement is the better option.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-6",
+					"eyebrow": "Bathrooms",
+					"title": "Bathrooms done properly",
+					"text": "One tradesperson responsible for the plumbing from the first visit to the last.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"side": "end",
+					"linkLabel": "Ask us about hot-water cylinder replacement and new pipework for an upstairs bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/5"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"shape": "wide"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "السباكة",
+			"heading": "خدماتنا",
+			"lead": "",
+			"items": [
+				{
+					"id": "service-0",
+					"eyebrow": "",
+					"title": "تركيب",
+					"text": "مواعيد المعاينة من ٠٨:٣٠–١٠:٣٠ على مدار الأسبوع",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "اتصل بنا",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "service-1",
+					"eyebrow": "",
+					"title": "تسريبات",
+					"text": "مواعيد المعاينة من ٠٨:٣٠–١٠:٣٠ على مدار الأسبوع",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"side": "start",
+					"linkLabel": "اتصل بنا",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "service-2",
+					"eyebrow": "",
+					"title": "تدفئة",
+					"text": "مواعيد المعاينة من ٠٨:٣٠–١٠:٣٠ على مدار الأسبوع",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"side": "end",
+					"linkLabel": "اتصل بنا",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"shape": "square"
+		}
+	},
+	"incomplete": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "",
+					"title": "",
+					"text": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Detached",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "notes",
+					"eyebrow": "",
+					"title": "",
+					"text": "We can fit a new stop valve at the same visit.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo",
+					"eyebrow": "",
+					"title": "",
+					"text": "",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "open",
+					"eyebrow": "Repairs",
+					"title": "Leaks and blocked drains",
+					"text": "We find the cause rather than just clearing the symptom, and tell you what we found.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Call for an appointment",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "square"
+		}
+	},
+	"links-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "",
+					"title": "",
+					"text": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Call for an appointment",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"mixed-pictures": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "service-1",
+					"eyebrow": "Repairs",
+					"title": "Leaks and blocked drains",
+					"text": "We find the cause rather than just clearing the symptom, and tell you what we found.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Call for an appointment",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "service-2",
+					"eyebrow": "Hot water",
+					"title": "Hot water that works",
+					"text": "Repairs where they make sense, a straight answer when a replacement is the better option.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"side": "start",
+					"linkLabel": "Call for an appointment",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "service-3",
+					"eyebrow": "Bathrooms",
+					"title": "Bathrooms done properly",
+					"text": "One tradesperson responsible for the plumbing from the first visit to the last.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "Call for an appointment",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "service-4",
+					"eyebrow": "Repairs",
+					"title": "Leaks and blocked drains",
+					"text": "We find the cause rather than just clearing the symptom, and tell you what we found.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"side": "end",
+					"linkLabel": "Call for an appointment",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
+		}
+	},
+	"narrow-words": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Repairs",
+					"title": "Leaks and blocked drains",
+					"text": "We find the cause rather than just clearing the symptom.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"side": "end",
+					"linkLabel": "See the work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Hot water",
+					"title": "Hot water that works",
+					"text": "Repairs where they make sense, a straight answer when a replacement is better.",
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					},
+					"side": "start",
+					"linkLabel": "See the work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Bathrooms",
+					"title": "Bathrooms done properly",
+					"text": "One tradesperson responsible for the plumbing from first visit to last.",
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					},
+					"side": "end",
+					"linkLabel": "See the work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
 		}
 	}
 }

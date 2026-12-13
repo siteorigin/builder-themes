@@ -2,7 +2,7 @@
 	"componentId": "content.pages",
 	"contractVersion": 1,
 	"name": "Page list",
-	"description": "Cards linking to pages of this site in the order you choose. Each card shows its page's title, description and sharing image unless you give it its own. Use for a portfolio, case studies, a project index or a directory of services.",
+	"description": "Link to the pages you choose as a directory or a grid. Each starts with the page’s title, description and picture. Give a page a shorter listing here, or let future edits carry through. Add categories for a filter.",
 	"category": "content",
 	"tags": [
 		"portfolio",
@@ -59,7 +59,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Choose Heading 1 for the page title. It uses the larger title style. Other levels keep the section style and set the order for screen readers."
 		},
 		"lead": {
 			"type": "string",
@@ -102,7 +102,8 @@
 				"group": {
 					"type": "string",
 					"label": "Category",
-					"default": ""
+					"default": "",
+					"maxLength": 60
 				}
 			},
 			"default": [],
@@ -115,6 +116,19 @@
 				"description": "description",
 				"image": "image"
 			}
+		},
+		"showFilters": {
+			"type": "boolean",
+			"label": "Filter by category",
+			"default": true,
+			"group": "Options",
+			"description": "Available once the list includes at least two categories."
+		},
+		"showCategories": {
+			"type": "boolean",
+			"label": "Show category on each page",
+			"default": false,
+			"group": "Options"
 		}
 	},
 	"copyFields": [
@@ -129,78 +143,92 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-item",
-									"tag": "li",
-									"when": {
-										"$item": "pageLink"
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
 									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
 											"kind": "element",
-											"id": "card",
-											"tag": "div",
+											"id": "md-item",
+											"tag": "li",
 											"when": {
-												"$item": "title"
+												"$item": "pageLink"
 											},
 											"children": [
 												{
-													"kind": "link",
-													"id": "cardTitle",
-													"link": {
-														"$item": "pageLink"
-													},
-													"label": {
+													"kind": "element",
+													"id": "card",
+													"tag": "div",
+													"when": {
 														"$item": "title"
 													},
-													"appearance": "plain"
-												},
-												{
-													"kind": "text",
-													"id": "cardText",
-													"tag": "p",
-													"text": {
-														"$item": "description"
-													}
+													"children": [
+														{
+															"kind": "link",
+															"id": "cardTitle",
+															"link": {
+																"$item": "pageLink"
+															},
+															"label": {
+																"$item": "title"
+															},
+															"appearance": "plain"
+														},
+														{
+															"kind": "text",
+															"id": "cardText",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -293,7 +321,8 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "items"
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
@@ -314,7 +343,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"cardText": {
 			"nodeId": "cardText",
@@ -323,7 +353,8 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -353,8 +384,14 @@
 				},
 				"two-columns": {
 					"label": "Two columns"
+				},
+				"directory": {
+					"label": "Directory rows"
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }

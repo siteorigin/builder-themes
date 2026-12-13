@@ -61,5 +61,300 @@
 			"heading": "",
 			"files": []
 		}
+	},
+	"all-files": {
+		"props": {
+			"files": [
+				{
+					"id": "file-0",
+					"title": "Visit checklist",
+					"format": "PDF",
+					"size": "216 KB",
+					"description": "What to check before the visit.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/docs/0.pdf"
+					}
+				},
+				{
+					"id": "file-1",
+					"title": "Measurement sheet",
+					"format": "DOCX",
+					"size": "270 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/docs/1.docx"
+					}
+				},
+				{
+					"id": "file-2",
+					"title": "Working in a shared building",
+					"format": "ZIP",
+					"size": "324 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/docs/2.zip"
+					}
+				},
+				{
+					"id": "file-3",
+					"title": "Access to the site",
+					"format": "PDF",
+					"size": "378 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/docs/3.pdf"
+					}
+				},
+				{
+					"id": "file-4",
+					"title": "Planning a kitchen refit",
+					"format": "PDF",
+					"size": "432 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/docs/4.pdf"
+					}
+				},
+				{
+					"id": "file-5",
+					"title": "Fitting dimensions",
+					"format": "SVG",
+					"size": "486 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/docs/5.svg"
+					}
+				},
+				{
+					"id": "file-6",
+					"title": "Materials list",
+					"format": "XLSX",
+					"size": "540 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/docs/6.xlsx"
+					}
+				},
+				{
+					"id": "file-7",
+					"title": "Supplier contacts",
+					"format": "CSV",
+					"size": "594 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/docs/7.csv"
+					}
+				},
+				{
+					"id": "file-8",
+					"title": "Care for a new fitting",
+					"format": "PDF",
+					"size": "648 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/docs/8.pdf"
+					}
+				},
+				{
+					"id": "file-9",
+					"title": "Job record",
+					"format": "DOCX",
+					"size": "702 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/docs/9.docx"
+					}
+				},
+				{
+					"id": "file-10",
+					"title": "Follow-up visit",
+					"format": "ODT",
+					"size": "756 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/docs/10.odt"
+					}
+				},
+				{
+					"id": "file-11",
+					"title": "Maintenance notes",
+					"format": "PDF",
+					"size": "810 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/docs/11.pdf"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"mixed": {
+		"props": {
+			"files": [
+				{
+					"id": "file-0",
+					"title": "Visit checklist",
+					"format": "PDF",
+					"size": "216 KB",
+					"description": "What to check before the visit.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/docs/0.pdf"
+					}
+				},
+				{
+					"id": "file-2",
+					"title": "Measurement sheet",
+					"format": "PDF",
+					"size": "",
+					"description": "A place to note the space for a new fitting.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "file-3",
+					"title": "Kitchen and bathroom measurements",
+					"format": "",
+					"size": "1.6 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/measurements"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-format": {
+		"props": {
+			"files": [
+				{
+					"id": "file-1",
+					"title": "KitchenInstallationPreparationChecklist",
+					"format": "OPENDOC",
+					"size": "Compressed archive, approximately 5 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/checklist"
+					}
+				}
+			]
+		}
+	},
+	"links-only": {
+		"props": {
+			"files": [
+				{
+					"id": "file-0",
+					"title": "Visit checklist",
+					"format": "PDF",
+					"size": "216 KB",
+					"description": "What to check before the visit.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/docs/0.pdf"
+					}
+				},
+				{
+					"id": "file-2",
+					"title": "Measurement sheet",
+					"format": "PDF",
+					"size": "",
+					"description": "A place to note the space for a new fitting.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"requestLabel": ""
+		}
+	},
+	"request-only": {
+		"props": {
+			"files": [
+				{
+					"id": "file-1",
+					"title": "Visit checklist",
+					"format": "PDF",
+					"size": "",
+					"description": "What to check before a plumber arrives.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "file-2",
+					"title": "Measurement sheet",
+					"format": "PDF",
+					"size": "",
+					"description": "A place to note the space for a new fitting.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"requestLabel": "Call the office for a printed copy"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "المستندات",
+			"requestLabel": "عند الطلب",
+			"files": [
+				{
+					"id": "file-1",
+					"title": "قائمة التحقق",
+					"format": "PDF",
+					"size": "١٢٠ كيلوبايت",
+					"description": "قبل الزيارة",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/checklist.pdf"
+					}
+				},
+				{
+					"id": "file-2",
+					"title": "جدول المقاسات",
+					"format": "DOCX",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
 	}
 }

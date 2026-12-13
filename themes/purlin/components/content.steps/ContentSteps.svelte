@@ -1,10 +1,5 @@
 <script>
-	/**
-	 * Process steps, plain: an eyebrow, a heading and supporting copy, then a numbered list of steps, each a marker with
-	 * its icon, a title and a description, and an optional button after them. Its layout (the steps in a row, or the
-	 * heading beside them) is a modifier class for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
-	 */
+	/** Numbered service rows or a fruit tree trained along wires, with one branch for each stage of the year. */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -13,13 +8,15 @@
 		eyebrow = 'How it works',
 		heading = 'From first call to finished job',
 		headingLevel = 'h2',
-		lead = 'Four steps, and you know what is happening at each one.',
+		lead = 'We agree the work and the price with you before we start.',
 		steps,
+		icons = true,
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -29,6 +26,8 @@
 	} = $props();
 
 	/** Each step's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	const populated = (step) => has(step.title) || has(step.description);
+	const shown = $derived((steps ?? []).filter((step) => so_editing || populated(step)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 	const espalier = $derived(variant_layout === 'espalier');
@@ -79,7 +78,7 @@
 {/snippet}
 
 <!-- With no step to show, a published page leaves the section out rather than a heading over nothing; the editor keeps it. -->
-{#if has(steps) || so_text}
+{#if has(shown) || so_editing}
 <section
 	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -99,18 +98,20 @@
 		<div class={['steps__side', so_o?.listColumn]}>
 			{#if has(steps)}
 				<ol class="steps__list">
-					{#each steps as step, index (step.id)}
-						<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
-							{#if espalier}{@render branch(index % 4)}{:else}<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></span>{/if}
-							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-							{#if has(step.description)}
-								<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
-							{/if}
-						</li>
+					{#each steps as step (step.id)}
+						{#if populated(step) || so_editing}
+							<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
+								{#if espalier}{@render branch(shown.indexOf(step) % 4)}{:else if icons && has(step.icon) && has(step.title)}<span aria-hidden="true" class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></span>{/if}
+								{#if has(step.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>{/if}
+								{#if has(step.description)}
+									<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', !has(step.title) && 'steps__text--alone', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+								{/if}
+							</li>
+						{/if}
 					{/each}
 				</ol>
 			{/if}
-			{#if has(actionLabel)}
+			{#if has(actionLabel) && (so_editing || has(actionLink?.href))}
 				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
 			{/if}
 		</div>
@@ -129,7 +130,7 @@
 	:where(.steps--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.steps--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --steps-rule: color-mix(in srgb, currentColor 24%, transparent); --steps-quiet: color-mix(in srgb, currentColor 80%, transparent); }
 
-	.steps { align-content: center; container: steps / inline-size; padding-block: var(--so-space-section); }
+	.steps { align-content: center; overflow-wrap: anywhere; container: steps / inline-size; padding-block: var(--so-space-section); }
 	.steps__inner {
 		--steps-split: 4;
 		--steps-growth: 100;
@@ -246,10 +247,10 @@
 	}
 	:where(.steps__inner) :global(.steps__action) { justify-self: start; }
 	/* On a phone the action is full width, as every other section's is. */
-	@media (max-width: 599.98px) { :where(.steps__inner) :global(.steps__action) { justify-self: stretch; justify-content: center; } }
+	@container steps (max-width: 599.98px) { :where(.steps__inner) :global(.steps__action) { justify-self: stretch; justify-content: center; } }
 	/* On a phone the numeral sits beside the title, as a ruled row, instead of a line of its own over it; the icon sits
 	   just before the title, level with its first line, as it does in the split and compact layouts. */
-	@media (max-width: 599.98px) {
+	@container steps (max-width: 599.98px) {
 		.steps__step { grid-template-columns: auto auto minmax(0, 1fr); column-gap: 0; padding-inline-end: 0; }
 		.steps__step::before { grid-column: 1; grid-row: 1 / span 2; margin-block-end: 0; margin-inline-end: var(--so-space-md); font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); }
 		.steps__title { grid-column: 3; grid-row: 1; align-self: start; }
@@ -258,7 +259,7 @@
 		.steps__text { grid-column: 2 / -1; grid-row: 2; }
 	}
 
-	@media (min-width: 1024px) {
+	@container steps (min-width: 1024px) {
 		:where(.steps--layout-split) .steps__inner {
 			--steps-columns: max(2, var(--so-grid-columns));
 			--steps-span: round(max(1, min(var(--steps-columns) - 1, var(--steps-columns) * var(--steps-split) / 12)), 1);
@@ -349,8 +350,8 @@
 	.steps__eye, .steps__cut { fill: var(--so-color-accent); }
 	.steps__cut { fill: color-mix(in srgb, var(--so-color-accent) 34%, white); stroke: var(--tree-wood); stroke-width: 1.5; }
 	.steps__bud { fill: var(--tree-wood); }
-	@media (min-width: 768px) {
-		:where(.steps--layout-espalier) { --tree-trunk: 2rem; }
+	@container steps (min-width: 768px) {
+		:where(.steps--layout-espalier) .steps__list { --tree-trunk: 2rem; }
 		.steps__list:where(.steps--layout-espalier *) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		.steps__list:where(.steps--layout-espalier *)::before { inset-inline-start: calc(50% - var(--tree-trunk) / 2); }
 		.steps__branch { width: 100%; margin: 0; }
@@ -360,5 +361,13 @@
 		:where(.steps--layout-espalier .steps__step:nth-child(odd)) > :is(.steps__title, .steps__text) { padding-inline: 0 4rem; }
 	}
 
+	:where(.steps--layout-list) .steps__text--alone { grid-row: 1; }
+	@container steps (max-width: 599.98px) {
+		:where(.steps:not(.steps--layout-espalier)) .steps__text--alone { grid-row: 1; }
+	}
+	@container steps (min-width: 1024px) {
+		:where(.steps--layout-split) .steps__text--alone { grid-row: 1; }
+	}
+	.steps__side:where(.steps--layout-espalier :has(> :global(.steps__action))) { padding-block-end: var(--so-space-xl); }
 	@media (forced-colors: active) { .steps__eyebrow::before, .steps__step::after { background: Highlight; } }
 </style>

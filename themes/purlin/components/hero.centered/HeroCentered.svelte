@@ -7,19 +7,20 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what you offer',
+		eyebrow = 'Harbour Bay',
+		heading = 'A plumber for the small jobs',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what happens next.',
+		lead = 'Tell us where the leak is and which suburb you’re in. We’ll call to arrange a visit.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		note = 'A short note under the buttons, such as when you open or what the first step costs.',
+		note = 'Monday to Friday, 7:30 to 17:00',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -28,12 +29,14 @@
 		class: className = ''
 	} = $props();
 
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const primary = $derived(has(primaryLabel) && (has(primaryLink?.href) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink?.href) || so_editing));
+	const hasActions = $derived(primary || secondary);
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
 </script>
 
 <section
-	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_px?.root && 'so-px', so_o?.root, className]}
+	class={['hero', 'so-section', !so_editing && !hasContent && !so_px?.root && !so_o?.root && 'hero--empty', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_px?.root && 'so-px', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
@@ -52,10 +55,10 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
+						{#if primary}
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
-						{#if has(secondaryLabel)}
+						{#if secondary}
 							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 						{/if}
 					</div>
@@ -81,11 +84,13 @@
 		color: var(--so-color-on-sign, var(--so-color-on-brand));
 		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
 		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-surface-ink-text));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
 		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 	}
 
+	.hero:where(.hero--empty) { display: none; }
 	.hero { position: relative; padding-block: var(--so-space-2xl) var(--so-space-section); align-content: center; }
 	.hero__container {
 		position: relative;
@@ -109,8 +114,9 @@
 	}
 	.hero__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
 	.hero__heading {
+		--hero-size: 100;
 		font-family: var(--so-text-display-family);
-		font-size: var(--so-text-display-size);
+		font-size: calc(var(--so-text-display-size) * var(--hero-size) / 100);
 		font-weight: var(--so-text-display-weight);
 		line-height: var(--so-text-display-line-height);
 		letter-spacing: var(--so-text-display-tracking);

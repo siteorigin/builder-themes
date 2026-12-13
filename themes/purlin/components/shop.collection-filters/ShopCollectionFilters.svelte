@@ -1,10 +1,5 @@
 <script>
-	/**
-	 * Collection filters, plain: the sorting and Shopify's own filters, with their counts, of the collection the Product
-	 * grid around it shows, each turned on or off on its own, and a button to clear what is chosen. Outside a grid of a
-	 * collection it tells the editor where it belongs and shows visitors nothing. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
-	 */
+	/** Sorting and availability controls for the surrounding collection. */
 	import ShopFilters from '../runtime/ShopFilters.svelte';
 	import ShopHint from '../runtime/ShopHint.svelte';
 	import { gridAround } from '../runtime/shop.svelte.js';
@@ -12,6 +7,7 @@
 	let {
 		showSort = true,
 		showFilters = true,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -20,6 +16,7 @@
 	const grid = gridAround();
 </script>
 
+{#if (grid?.canSort && (showSort || showFilters)) || so_editing}
 <div class={['collection-filters', so_o?.root, className]} id={so_id}>
 	{#if grid?.canSort}
 		<ShopFilters {showSort} {showFilters} rootClass={so_o?.filters} groupClass={so_o?.group} legendClass={so_o?.legend} optionClass={so_o?.option} sortClass={so_o?.sort} clearClass={so_o?.clear} />
@@ -27,11 +24,12 @@
 		<ShopHint needs="Product grid (showing a collection)" />
 	{/if}
 </div>
+{/if}
 
 <style>
 	/*
-	 * Purlin's filters: sort and filter groups as plain stacked fields, each group's name in small uppercase Space
-	 * Grotesk like an eyebrow, the counts muted, squared controls at 44px (the runtime's, on the theme's tokens).
+	 * Purlin's filters: sort and filter groups as plain stacked fields, each group's name in small uppercase
+	 * Archivo, with a full row to tap beside each checkbox.
 	 */
 	.collection-filters { min-width: 0; }
 	:where(.collection-filters) :global(.shop-filters__legend) {
@@ -42,4 +40,8 @@
 		text-transform: var(--so-text-eyebrow-transform);
 	}
 	:where(.collection-filters) :global(.shop-filters__sort label) { font-family: var(--so-text-h3-family); font-size: var(--so-text-small-size); }
+	.collection-filters :global(label:where(.shop-filters__option)) { min-height: 44px; cursor: pointer; }
+	:where(.collection-filters) :global(.shop-filters__option input) { flex: none; width: 1.25rem; height: 1.25rem; accent-color: currentColor; }
+	:where(.collection-filters) :global(.shop-filters__sort select) { min-width: 0; max-width: 100%; }
+	:where(.collection-filters) :global(.shop-filters__sort option) { background: var(--so-color-surface); color: var(--so-color-text); }
 </style>

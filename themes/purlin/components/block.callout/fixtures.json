@@ -21,5 +21,76 @@
 		"props": {
 			"text": ""
 		}
+	},
+	"weekdays": {
+		"props": {
+			"icon": "clock",
+			"heading": "When to call",
+			"eyebrow": "Weekdays",
+			"text": "The phone is answered 7:30–17:00.",
+			"actionLabel": "Call (555) 010-0142",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"no-destination": {
+		"props": {
+			"eyebrow": "Bookings",
+			"actionLabel": "Reschedule",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"button-only": {
+		"props": {
+			"icon": "",
+			"heading": "",
+			"text": "",
+			"actionLabel": "Ask to move your visit to another weekday",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/change"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"text-only": {
+		"props": {
+			"icon": "",
+			"heading": "",
+			"text": "Tell us about any parking restrictions before we come."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"icon": "clock",
+			"heading": "ساعات العمل",
+			"eyebrow": "المواعيد",
+			"text": "أيام الأسبوع ٧:٣٠–١٧:٠٠.",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

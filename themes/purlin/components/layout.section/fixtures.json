@@ -96,5 +96,327 @@
 				}
 			]
 		}
+	},
+	"close-set": {
+		"variants": {
+			"tone": "muted",
+			"width": "reading",
+			"spacing": "compact"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Access on the day",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Let the office know about shared entrances, parking restrictions or codes you need to arrange with a caretaker.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "link",
+					"label": "Ask about access",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/access"
+					},
+					"appearance": "secondary"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"gap": {
+						"token": "space.xs"
+					}
+				}
+			}
+		}
+	},
+	"middle": {
+		"variants": {
+			"tone": "brand",
+			"position": "center",
+			"height": "medium"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Access on the day",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Let the office know about shared entrances, parking restrictions or codes you need to arrange with a caretaker.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "link",
+					"label": "Ask about access",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/access"
+					},
+					"appearance": "secondary"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"gap": {
+						"token": "space.xl"
+					}
+				}
+			}
+		}
+	},
+	"at-the-foot": {
+		"variants": {
+			"tone": "inverse",
+			"height": "tall",
+			"position": "end",
+			"spacing": "spacious",
+			"width": "reading"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Access on the day",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Let the office know about shared entrances, parking restrictions or codes you need to arrange with a caretaker.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "link",
+					"label": "Ask about access",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/access"
+					},
+					"appearance": "secondary"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"gap": {
+						"token": "space.2xl"
+					}
+				}
+			}
+		}
+	},
+	"full-width": {
+		"variants": {
+			"width": "full",
+			"spacing": "none"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "cta.banner",
+					"variants": {
+						"spacing": "compact"
+					},
+					"props": {
+						"primaryLabel": "Request a quote",
+						"primaryLink": {
+							"type": "url",
+							"target": "https://example.com/request-a-quote"
+						},
+						"secondaryLabel": "Call (555) 010-0142",
+						"secondaryLink": {
+							"type": "tel",
+							"target": "+15550100142"
+						}
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"variants": {
+			"height": "screen",
+			"position": "center"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Access on the day",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"override-gap": {
+		"variants": {
+			"tone": "muted"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Access on the day",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Let the office know about shared entrances, parking restrictions or codes you need to arrange with a caretaker.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "link",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quote"
+					},
+					"appearance": "primary"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"gap": {
+						"token": "space.xs"
+					}
+				},
+				"tablet": {
+					"gap": {
+						"token": "space.xl"
+					}
+				}
+			}
+		}
+	},
+	"right-to-left": {
+		"variants": {
+			"width": "reading",
+			"tone": "inverse",
+			"height": "medium",
+			"position": "center"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "قبل الزيارة",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "أخبرنا برقم الشقة وطريقة دخول المبنى وأقرب مكان لوقوف السيارة.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "link",
+					"label": "اطلب زيارة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quote"
+					},
+					"appearance": "primary"
+				}
+			]
+		},
+		"lang": "ar",
+		"overrides": {
+			"container": {
+				"base": {
+					"gap": {
+						"token": "space.md"
+					}
+				}
+			}
+		}
 	}
 }

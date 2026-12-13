@@ -9,5 +9,23 @@
 		"props": {
 			"showQuantity": false
 		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"buttonLabel": "أضف إلى السلة",
+			"quantityLabel": "الكمية"
+		}
+	},
+	"long-button": {
+		"props": {
+			"buttonLabel": "Add the selected item to my order for collection from the workshop"
+		}
+	},
+	"blank": {
+		"props": {
+			"buttonLabel": "  ",
+			"quantityLabel": "  "
+		}
 	}
 }

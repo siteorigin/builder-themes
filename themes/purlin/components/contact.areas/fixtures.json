@@ -28,7 +28,8 @@
 						"type": "none",
 						"target": ""
 					},
-					"base": true
+					"base": true,
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -38,7 +39,8 @@
 						"type": "none",
 						"target": ""
 					},
-					"base": false
+					"base": false,
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -48,7 +50,8 @@
 						"type": "none",
 						"target": ""
 					},
-					"base": false
+					"base": false,
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -58,7 +61,8 @@
 						"type": "none",
 						"target": ""
 					},
-					"base": false
+					"base": false,
+					"aliases": ""
 				},
 				{
 					"id": "area-5",
@@ -68,7 +72,8 @@
 						"type": "none",
 						"target": ""
 					},
-					"base": false
+					"base": false,
+					"aliases": ""
 				},
 				{
 					"id": "area-6",
@@ -78,7 +83,8 @@
 						"type": "none",
 						"target": ""
 					},
-					"base": false
+					"base": false,
+					"aliases": ""
 				}
 			],
 			"facts": [
@@ -129,7 +135,8 @@
 						"type": "none",
 						"target": ""
 					},
-					"base": false
+					"base": false,
+					"aliases": ""
 				}
 			],
 			"baseLabel": "",
@@ -182,7 +189,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -192,7 +200,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -202,7 +211,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -212,7 +222,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-5",
@@ -222,7 +233,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-6",
@@ -232,7 +244,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-7",
@@ -242,7 +255,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-8",
@@ -252,7 +266,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-9",
@@ -262,7 +277,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-10",
@@ -272,7 +288,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-11",
@@ -282,7 +299,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-12",
@@ -292,7 +310,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			],
 			"facts": []
@@ -368,7 +387,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/harbour-bay"
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -378,7 +398,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/x"
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -388,7 +409,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		}
@@ -410,7 +432,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -421,7 +444,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -432,7 +456,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -443,7 +468,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -467,7 +493,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -478,7 +505,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -489,7 +517,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -500,7 +529,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-5",
@@ -511,7 +541,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-6",
@@ -522,7 +553,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-7",
@@ -533,7 +565,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-8",
@@ -544,7 +577,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-9",
@@ -555,7 +589,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -625,7 +660,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -636,7 +672,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -647,7 +684,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -658,7 +696,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-5",
@@ -669,7 +708,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-6",
@@ -680,7 +720,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-7",
@@ -691,7 +732,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-8",
@@ -702,7 +744,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-9",
@@ -713,7 +756,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -744,7 +788,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -755,7 +800,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -766,7 +812,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -777,7 +824,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-5",
@@ -788,7 +836,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-6",
@@ -799,7 +848,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-7",
@@ -810,7 +860,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-8",
@@ -821,7 +872,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-9",
@@ -832,7 +884,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -865,7 +918,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -876,7 +930,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -887,7 +942,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -898,7 +954,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -922,7 +979,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -933,7 +991,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -944,7 +1003,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -955,7 +1015,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-5",
@@ -966,7 +1027,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-6",
@@ -977,7 +1039,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-7",
@@ -988,7 +1051,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-8",
@@ -999,7 +1063,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-9",
@@ -1010,7 +1075,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -1036,7 +1102,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -1047,7 +1114,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -1058,7 +1126,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -1069,7 +1138,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -1093,7 +1163,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -1104,7 +1175,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -1115,7 +1187,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -1126,7 +1199,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-5",
@@ -1137,7 +1211,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-6",
@@ -1148,7 +1223,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-7",
@@ -1159,7 +1235,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-8",
@@ -1170,7 +1247,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-9",
@@ -1181,7 +1259,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -1207,7 +1286,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -1218,7 +1298,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -1229,7 +1310,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -1240,7 +1322,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -1273,7 +1356,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -1284,7 +1368,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -1295,7 +1380,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -1306,7 +1392,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -1339,7 +1426,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -1350,7 +1438,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -1361,7 +1450,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -1372,7 +1462,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -1396,7 +1487,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -1407,7 +1499,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -1418,7 +1511,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -1429,7 +1523,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-5",
@@ -1440,7 +1535,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-6",
@@ -1451,7 +1547,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-7",
@@ -1462,7 +1559,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-8",
@@ -1473,7 +1571,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-9",
@@ -1484,7 +1583,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -1510,7 +1610,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -1521,7 +1622,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -1532,7 +1634,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -1543,7 +1646,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -1576,7 +1680,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -1587,7 +1692,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -1598,7 +1704,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -1609,7 +1716,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -1639,7 +1747,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -1650,7 +1759,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -1661,7 +1771,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -1672,7 +1783,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-5",
@@ -1683,7 +1795,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-6",
@@ -1694,7 +1807,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-7",
@@ -1705,7 +1819,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-8",
@@ -1716,7 +1831,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-9",
@@ -1727,7 +1843,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -1757,7 +1874,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -1768,7 +1886,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -1779,7 +1898,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -1790,7 +1910,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-5",
@@ -1801,7 +1922,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-6",
@@ -1812,7 +1934,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-7",
@@ -1823,7 +1946,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-8",
@@ -1834,7 +1958,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-9",
@@ -1845,7 +1970,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -1877,7 +2003,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -1888,7 +2015,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -1899,7 +2027,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -1910,7 +2039,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"aliases": ""
 				}
 			]
 		},
@@ -1924,6 +2054,1851 @@
 					"minHeight": "44rem"
 				}
 			}
+		}
+	},
+	"linked-places": {
+		"props": {
+			"heading": "Where we work",
+			"headingLevel": "h1",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Harbour Bay",
+					"base": true,
+					"note": "The town centre, the harbour front and the streets behind it.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/area0"
+					},
+					"direction": "auto",
+					"aliases": ""
+				},
+				{
+					"id": "area-2",
+					"name": "Millbrook",
+					"base": false,
+					"note": "The older houses along the brook and the terraces up the hill.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/area1"
+					},
+					"direction": "west",
+					"aliases": ""
+				},
+				{
+					"id": "area-3",
+					"name": "Eastside",
+					"base": false,
+					"note": "The newer estates and the shops along the east road.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/area2"
+					},
+					"direction": "east",
+					"aliases": ""
+				},
+				{
+					"id": "area-4",
+					"name": "North Quay",
+					"base": false,
+					"note": "The quayside flats and the lanes above the water.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/area3"
+					},
+					"direction": "north",
+					"aliases": ""
+				}
+			],
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact3",
+					"icon": "mail",
+					"label": "Email",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					},
+					"value": "hello@harbourplumbing.example"
+				},
+				{
+					"id": "fact4",
+					"icon": "map-pin",
+					"label": "Base",
+					"value": "Harbour Bay, near the quay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/locations"
+					}
+				}
+			],
+			"actionLabel": "Ask for a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"edgeLinkLabel": "Check your postcode",
+			"edgeLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "board",
+			"tone": "inverse"
+		}
+	},
+	"chart-long": {
+		"props": {
+			"heading": "Working along the coast and inland",
+			"headingLevel": "h1",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Harbour Bay",
+					"note": "Our depot is a short walk from the seafront.",
+					"direction": "auto",
+					"base": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town0"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-2",
+					"name": "Station Road and the Old Town",
+					"note": "The cottages above the harbour wall and the shops on either side of Station Road.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town1"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-3",
+					"name": "Eastern waterfront estates",
+					"note": "Houses, flats and gardens, out to the ring road.",
+					"direction": "east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town2"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-4",
+					"name": "The terrace at North Quay",
+					"note": "Please tell us which entrance to use.",
+					"direction": "south",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town3"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-5",
+					"name": "Millbrook-on-the-Estuary",
+					"note": "Include the building name and house number.",
+					"direction": "west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town4"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-6",
+					"name": "Marina and yacht club",
+					"note": "Give us a call if a permit is needed.",
+					"direction": "north-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town5"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-7",
+					"name": "South East Harbour Cottages",
+					"note": "Please say if the house is on the canal side.",
+					"direction": "south-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town6"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-8",
+					"name": "SouthwestHarbourRetailPark",
+					"note": "The whole estate.",
+					"direction": "south-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town7"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-9",
+					"name": "Northwest market garden allotments",
+					"note": "",
+					"direction": "north-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town8"
+					},
+					"aliases": ""
+				}
+			],
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact3",
+					"icon": "mail",
+					"label": "Email",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					},
+					"value": "hello@harbourplumbing.example"
+				},
+				{
+					"id": "fact4",
+					"icon": "map-pin",
+					"label": "Base",
+					"value": "Harbour Bay, near the quay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/locations"
+					}
+				}
+			],
+			"actionLabel": "Ask for a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"edgeLinkLabel": "Check your postcode",
+			"edgeLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "chart",
+			"tone": "brand"
+		}
+	},
+	"chart-overflow": {
+		"props": {
+			"eyebrow": "Where we work",
+			"heading": "Twelve places, one team",
+			"lead": "Find your town or village below. If you are close to one of them, ask.",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Northfield",
+					"base": true,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-2",
+					"name": "Elm Park",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-3",
+					"name": "Lakeside",
+					"base": false,
+					"note": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-4",
+					"name": "Hartley",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-5",
+					"name": "Kingsford",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-6",
+					"name": "Westmere",
+					"base": false,
+					"note": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-7",
+					"name": "Old Quarry",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-8",
+					"name": "Stonebridge",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-9",
+					"name": "Ashby Cross",
+					"base": false,
+					"note": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-10",
+					"name": "Fenwick",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-11",
+					"name": "Long Lane",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-12",
+					"name": "Marsh End",
+					"base": false,
+					"note": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				}
+			],
+			"facts": []
+		},
+		"variants": {
+			"layout": "chart",
+			"tone": "accent"
+		}
+	},
+	"map-long": {
+		"props": {
+			"heading": "Working along the coast and inland",
+			"headingLevel": "h1",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Harbour Bay",
+					"note": "Our depot is a short walk from the seafront.",
+					"direction": "auto",
+					"base": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town0"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-2",
+					"name": "Station Road and the Old Town",
+					"note": "The cottages above the harbour wall and the shops on either side of Station Road.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town1"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-3",
+					"name": "Eastern waterfront estates",
+					"note": "Houses, flats and gardens, out to the ring road.",
+					"direction": "east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town2"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-4",
+					"name": "The terrace at North Quay",
+					"note": "Please tell us which entrance to use.",
+					"direction": "south",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town3"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-5",
+					"name": "Millbrook-on-the-Estuary",
+					"note": "Include the building name and house number.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town4"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-6",
+					"name": "Marina and yacht club",
+					"note": "Give us a call if a permit is needed.",
+					"direction": "north-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town5"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-7",
+					"name": "South East Harbour Cottages",
+					"note": "Please say if the house is on the canal side.",
+					"direction": "south-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town6"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-8",
+					"name": "SouthwestHarbourRetailPark",
+					"note": "The whole estate.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town7"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-9",
+					"name": "Northwest market garden allotments",
+					"note": "",
+					"direction": "north-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town8"
+					},
+					"aliases": ""
+				}
+			],
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact3",
+					"icon": "mail",
+					"label": "Email",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					},
+					"value": "hello@harbourplumbing.example"
+				},
+				{
+					"id": "fact4",
+					"icon": "map-pin",
+					"label": "Base",
+					"value": "Harbour Bay, near the quay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/locations"
+					}
+				}
+			],
+			"actionLabel": "Ask for a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"edgeLinkLabel": "Check your postcode",
+			"edgeLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "map",
+			"tone": "default"
+		}
+	},
+	"map-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "نطاق خدماتنا",
+			"headingLevel": "h1",
+			"lead": "اختر المنطقة للاطلاع على تفاصيل الخدمات.",
+			"baseLabel": "مقرنا",
+			"edgeHeading": "منطقة أخرى؟",
+			"edgeText": "اتصل بنا لنسأل عن موقعك.",
+			"edgeLinkLabel": "اتصل بنا",
+			"edgeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "٠١٠ ١٤٢",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "الميناء",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "auto",
+					"base": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town0"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-2",
+					"name": "المرتفعات الشمالية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town1"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-3",
+					"name": "الساحل الشرقي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town2"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-4",
+					"name": "المدينة القديمة",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town3"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-5",
+					"name": "السوق الغربي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town4"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-6",
+					"name": "الحدائق",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town5"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-7",
+					"name": "الميدان",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town6"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-8",
+					"name": "التلال الغربية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town7"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-9",
+					"name": "القرية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town8"
+					},
+					"aliases": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "map",
+			"tone": "muted"
+		}
+	},
+	"chart-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "نطاق خدماتنا",
+			"headingLevel": "h1",
+			"lead": "اختر المنطقة للاطلاع على تفاصيل الخدمات.",
+			"baseLabel": "مقرنا",
+			"edgeHeading": "منطقة أخرى؟",
+			"edgeText": "اتصل بنا لنسأل عن موقعك.",
+			"edgeLinkLabel": "اتصل بنا",
+			"edgeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "٠١٠ ١٤٢",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "الميناء",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "auto",
+					"base": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town0"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-2",
+					"name": "المرتفعات الشمالية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town1"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-3",
+					"name": "الساحل الشرقي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town2"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-4",
+					"name": "المدينة القديمة",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town3"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-5",
+					"name": "السوق الغربي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town4"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-6",
+					"name": "الحدائق",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town5"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-7",
+					"name": "الميدان",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town6"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-8",
+					"name": "التلال الغربية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town7"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-9",
+					"name": "القرية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town8"
+					},
+					"aliases": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "chart",
+			"tone": "accent"
+		}
+	},
+	"fields-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "نطاق خدماتنا",
+			"headingLevel": "h1",
+			"lead": "اختر المنطقة للاطلاع على تفاصيل الخدمات.",
+			"baseLabel": "مقرنا",
+			"edgeHeading": "منطقة أخرى؟",
+			"edgeText": "اتصل بنا لنسأل عن موقعك.",
+			"edgeLinkLabel": "اتصل بنا",
+			"edgeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "٠١٠ ١٤٢",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "الميناء",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "auto",
+					"base": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town0"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-2",
+					"name": "المرتفعات الشمالية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town1"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-3",
+					"name": "الساحل الشرقي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town2"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-4",
+					"name": "المدينة القديمة",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town3"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-5",
+					"name": "السوق الغربي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town4"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-6",
+					"name": "الحدائق",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town5"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-7",
+					"name": "الميدان",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town6"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-8",
+					"name": "التلال الغربية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town7"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-9",
+					"name": "القرية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town8"
+					},
+					"aliases": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "fields",
+			"tone": "brand"
+		}
+	},
+	"wiped-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "نطاق خدماتنا",
+			"headingLevel": "h1",
+			"lead": "اختر المنطقة للاطلاع على تفاصيل الخدمات.",
+			"baseLabel": "مقرنا",
+			"edgeHeading": "منطقة أخرى؟",
+			"edgeText": "اتصل بنا لنسأل عن موقعك.",
+			"edgeLinkLabel": "اتصل بنا",
+			"edgeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "٠١٠ ١٤٢",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "الميناء",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "auto",
+					"base": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town0"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-2",
+					"name": "المرتفعات الشمالية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town1"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-3",
+					"name": "الساحل الشرقي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town2"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-4",
+					"name": "المدينة القديمة",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town3"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-5",
+					"name": "السوق الغربي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town4"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-6",
+					"name": "الحدائق",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town5"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-7",
+					"name": "الميدان",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town6"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-8",
+					"name": "التلال الغربية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town7"
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-9",
+					"name": "القرية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town8"
+					},
+					"aliases": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "wiped",
+			"tone": "inverse"
+		}
+	},
+	"no-destinations": {
+		"props": {
+			"heading": "Where we work",
+			"lead": "",
+			"facts": [],
+			"areas": [],
+			"edgeHeading": "",
+			"edgeText": "",
+			"edgeLinkLabel": "See the service areas",
+			"edgeLink": {
+				"type": "none",
+				"target": ""
+			},
+			"actionLabel": "Ask for a quote",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "strip",
+			"tone": "brand"
+		}
+	},
+	"map-one": {
+		"props": {
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Harbour Bay",
+					"base": true,
+					"note": "The town centre, the harbour front and the streets behind it.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "auto",
+					"aliases": ""
+				}
+			],
+			"facts": [],
+			"edgeHeading": "",
+			"edgeText": ""
+		},
+		"variants": {
+			"layout": "map",
+			"tone": "muted"
+		}
+	},
+	"narrow-email": {
+		"lang": "ar",
+		"props": {
+			"facts": [
+				{
+					"id": "office",
+					"label": "البريد الإلكتروني",
+					"value": "workshop@westside-workshop.example",
+					"link": {
+						"type": "email",
+						"target": "workshop@westside-workshop.example"
+					},
+					"icon": "mail"
+				}
+			],
+			"heading": "نطاق عملنا",
+			"lead": "",
+			"areas": [
+				{
+					"id": "home",
+					"name": "الميناء",
+					"note": "وسط المدينة",
+					"base": true,
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "auto",
+					"aliases": ""
+				}
+			],
+			"baseLabel": "موقعنا",
+			"edgeHeading": "هل منطقتك خارج النطاق؟",
+			"edgeText": "تواصل معنا للتأكد."
+		}
+	},
+	"finder": {
+		"props": {
+			"showLookup": true,
+			"lookupLabel": "Town or postcode",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Harbour Bay",
+					"base": true,
+					"note": "The town centre, the harbour front and the streets behind it.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/base"
+					},
+					"direction": "auto",
+					"aliases": "HB1 4QE, HB1 5QE, Harbour front"
+				},
+				{
+					"id": "area-2",
+					"name": "Millbrook",
+					"base": false,
+					"note": "The older houses along the brook and the terraces up the hill.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "west",
+					"aliases": "MB1 2NE, Upper Mill"
+				},
+				{
+					"id": "area-3",
+					"name": "Eastside",
+					"base": false,
+					"note": "The newer estates and the shops along the east road.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "east",
+					"aliases": "ES1 0AB\nEast Road"
+				},
+				{
+					"id": "area-4",
+					"name": "North Quay",
+					"base": false,
+					"note": "The quayside flats and the lanes above the water.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "north",
+					"aliases": "NQ1 4JA, Quayside flats"
+				}
+			]
+		},
+		"variants": {
+			"layout": "chart",
+			"tone": "brand"
+		}
+	},
+	"finder-on-board": {
+		"props": {
+			"showLookup": true,
+			"lookupLabel": "Town or postcode",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Harbour Bay",
+					"base": true,
+					"note": "The town centre, the harbour front and the streets behind it.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/base"
+					},
+					"direction": "auto",
+					"aliases": "HB1 4QE, HB1 5QE, Harbour front"
+				},
+				{
+					"id": "area-2",
+					"name": "Millbrook",
+					"base": false,
+					"note": "The older houses along the brook and the terraces up the hill.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "west",
+					"aliases": "MB1 2NE, Upper Mill"
+				},
+				{
+					"id": "area-3",
+					"name": "Eastside",
+					"base": false,
+					"note": "The newer estates and the shops along the east road.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "east",
+					"aliases": "ES1 0AB\nEast Road"
+				},
+				{
+					"id": "area-4",
+					"name": "North Quay",
+					"base": false,
+					"note": "The quayside flats and the lanes above the water.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "north",
+					"aliases": "NQ1 4JA, Quayside flats"
+				},
+				{
+					"id": "area-5",
+					"name": "Moorend",
+					"base": false,
+					"note": "The older houses along the brook and the terraces up the hill.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "west",
+					"aliases": "ME4 3TT, Upper Mill"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"finder-strip": {
+		"props": {
+			"showLookup": true,
+			"lookupLabel": "Town or postcode",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Harbour Bay",
+					"base": true,
+					"note": "The town centre, the harbour front and the streets behind it.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/base"
+					},
+					"direction": "auto",
+					"aliases": "HB1 4QE, HB1 5QE, Harbour front"
+				},
+				{
+					"id": "area-2",
+					"name": "Millbrook",
+					"base": false,
+					"note": "The older houses along the brook and the terraces up the hill.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "west",
+					"aliases": "MB1 2NE, Upper Mill"
+				},
+				{
+					"id": "area-3",
+					"name": "Eastside",
+					"base": false,
+					"note": "The newer estates and the shops along the east road.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "east",
+					"aliases": "ES1 0AB\nEast Road"
+				},
+				{
+					"id": "area-4",
+					"name": "North Quay",
+					"base": false,
+					"note": "The quayside flats and the lanes above the water.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "north",
+					"aliases": "NQ1 4JA, Quayside flats"
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"matchLabel": "",
+			"clearLabel": "Reset"
+		},
+		"variants": {
+			"layout": "strip"
+		}
+	},
+	"finder-fields": {
+		"props": {
+			"showLookup": true,
+			"lookupLabel": "Town or postcode",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Harbour Bay",
+					"base": true,
+					"note": "The town centre, the harbour front and the streets behind it.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/base"
+					},
+					"direction": "auto",
+					"aliases": "HB1 4QE, HB1 5QE, Harbour front"
+				},
+				{
+					"id": "area-2",
+					"name": "Millbrook",
+					"base": false,
+					"note": "The older houses along the brook and the terraces up the hill.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "west",
+					"aliases": "MB1 2NE, Upper Mill"
+				},
+				{
+					"id": "area-3",
+					"name": "Eastside",
+					"base": false,
+					"note": "The newer estates and the shops along the east road.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "east",
+					"aliases": "ES1 0AB\nEast Road"
+				},
+				{
+					"id": "area-4",
+					"name": "São Miguel",
+					"base": false,
+					"note": "The quayside flats and the lanes above the water.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "north",
+					"aliases": "SM3-74, São Miguel da Praia"
+				}
+			],
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "accent",
+			"layout": "fields"
+		}
+	},
+	"finder-wiped": {
+		"props": {
+			"showLookup": true,
+			"lookupLabel": "Enter the name of the town or a full postcode to check the area list for this team",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Northfield",
+					"note": "Our home town.",
+					"direction": "auto",
+					"base": true,
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-2",
+					"name": "Elm Park",
+					"note": "Houses and flats.",
+					"direction": "auto",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-3",
+					"name": "Lakeside",
+					"note": "Older homes round the lake.",
+					"direction": "auto",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-4",
+					"name": "Hartley",
+					"note": "The village and its farms.",
+					"direction": "auto",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-5",
+					"name": "Upper Stonebridge",
+					"note": "A longer name on the map.",
+					"direction": "auto",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-6",
+					"name": "Kingsford",
+					"note": "Past the bypass.",
+					"direction": "north-east",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-7",
+					"name": "Westmere",
+					"note": "Terraces and shops.",
+					"direction": "auto",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-8",
+					"name": "Corbin Heath",
+					"note": "Detached homes.",
+					"direction": "auto",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				},
+				{
+					"id": "area-9",
+					"name": "Southfield",
+					"note": "The new estate.",
+					"direction": "auto",
+					"base": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"aliases": ""
+				}
+			],
+			"matchLabel": "The following service areas may match the place you asked about",
+			"clearLabel": "Remove the town or postcode from the search box"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "wiped"
+		}
+	},
+	"finder-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "نطاق خدماتنا",
+			"headingLevel": "h1",
+			"lead": "اختر المنطقة للاطلاع على تفاصيل الخدمات.",
+			"baseLabel": "مقرنا",
+			"edgeHeading": "منطقة أخرى؟",
+			"edgeText": "اتصل بنا لنسأل عن موقعك.",
+			"edgeLinkLabel": "اتصل بنا",
+			"edgeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "٠١٠ ١٤٢",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "الميناء",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "auto",
+					"base": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town0"
+					},
+					"aliases": "AB00"
+				},
+				{
+					"id": "area-2",
+					"name": "المرتفعات الشمالية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town1"
+					},
+					"aliases": "AB01"
+				},
+				{
+					"id": "area-3",
+					"name": "الساحل الشرقي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town2"
+					},
+					"aliases": "AB02"
+				},
+				{
+					"id": "area-4",
+					"name": "المدينة القديمة",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town3"
+					},
+					"aliases": "AB03"
+				},
+				{
+					"id": "area-5",
+					"name": "السوق الغربي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town4"
+					},
+					"aliases": "AB04"
+				},
+				{
+					"id": "area-6",
+					"name": "الحدائق",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town5"
+					},
+					"aliases": "AB05"
+				},
+				{
+					"id": "area-7",
+					"name": "الميدان",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town6"
+					},
+					"aliases": "AB06"
+				},
+				{
+					"id": "area-8",
+					"name": "التلال الغربية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town7"
+					},
+					"aliases": "AB07"
+				},
+				{
+					"id": "area-9",
+					"name": "القرية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town8"
+					},
+					"aliases": "AB08"
+				}
+			],
+			"showLookup": true,
+			"lookupLabel": "ابحث عن منطقتك",
+			"matchLabel": "المناطق المطابقة",
+			"noMatchLabel": "لم نجد هذه المنطقة. اتصل بنا للتحقق.",
+			"clearLabel": "مسح"
+		},
+		"variants": {
+			"layout": "map",
+			"tone": "inverse"
+		}
+	},
+	"finder-no-labels": {
+		"props": {
+			"showLookup": true,
+			"lookupLabel": "",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Harbour Bay",
+					"base": true,
+					"note": "The town centre, the harbour front and the streets behind it.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/base"
+					},
+					"direction": "auto",
+					"aliases": "HB1 4QE, HB1 5QE, Harbour front"
+				},
+				{
+					"id": "area-2",
+					"name": "Millbrook",
+					"base": false,
+					"note": "The older houses along the brook and the terraces up the hill.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "west",
+					"aliases": "MB1 2NE, Upper Mill"
+				},
+				{
+					"id": "area-3",
+					"name": "Eastside",
+					"base": false,
+					"note": "The newer estates and the shops along the east road.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "east",
+					"aliases": "ES1 0AB\nEast Road"
+				},
+				{
+					"id": "area-4",
+					"name": "North Quay",
+					"base": false,
+					"note": "The quayside flats and the lanes above the water.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "north",
+					"aliases": "NQ1 4JA, Quayside flats"
+				}
+			],
+			"matchLabel": "",
+			"noMatchLabel": "",
+			"clearLabel": ""
+		}
+	},
+	"finder-empty": {
+		"props": {
+			"showLookup": true,
+			"areas": []
 		}
 	}
 }

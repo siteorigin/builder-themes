@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications.",
+	"description": "Questions with answers that open in place. Set the heading beside the questions or above them and add a button for anything else customers want to ask.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -11,23 +11,24 @@
 		"accordion",
 		"help",
 		"support",
-		"syllabus",
-		"curriculum",
-		"itinerary",
-		"specifications"
+		"specifications",
+		"repairs",
+		"visit"
 	],
 	"icon": "circle-question-mark",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Questions we get asked",
-			"sampleDefault": true
+			"default": "Before we visit",
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -59,36 +60,38 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Choose Heading 1 for the page title. It uses the larger title style. Other levels keep the section style and set the order for screen readers.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Short answers to what people ask before they book. Not here? Give us a call.",
+			"default": "Check where we work, what to send and how we agree a price.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"items": {
 			"type": "list",
-			"label": "Items",
-			"itemLabel": "Item",
+			"label": "Questions and answers",
+			"itemLabel": "Question",
 			"fields": {
 				"question": {
 					"type": "string",
-					"label": "Heading",
-					"default": "Question?",
+					"label": "Question",
+					"default": "Can I send a photo first?",
 					"required": true,
 					"sampleDefault": true
 				},
 				"answer": {
 					"type": "richtext",
-					"label": "Content",
+					"label": "Answer",
 					"default": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Answer."
+									"text": "Yes. A close view of the fitting and a wider view of the room help us see what needs attention."
 								}
 							]
 						}
@@ -101,13 +104,13 @@
 			"default": [
 				{
 					"id": "item-1",
-					"question": "How do I book a visit?",
+					"question": "How do I request a visit?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Call or send a message with what is going on. We confirm a time with you before we come out."
+									"text": "Tell us what’s wrong and where the job is. We’ll get in touch to agree a time."
 								}
 							]
 						}
@@ -115,13 +118,13 @@
 				},
 				{
 					"id": "item-2",
-					"question": "What areas do you cover?",
+					"question": "Which areas do you cover?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Harbour Bay and the nearby suburbs. If you are not sure, ask and we will tell you."
+									"text": "We work in Harbour Bay, Millbrook, Eastside and North Quay. If you’re just outside, tell us your street and we’ll check."
 								}
 							]
 						}
@@ -129,13 +132,13 @@
 				},
 				{
 					"id": "item-3",
-					"question": "What should I have ready when you arrive?",
+					"question": "What should I have ready?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Clear access to the problem, and anything you have noticed about it. Photos sent ahead help."
+									"text": "Clear a path to the fitting and tell us where to find the stopcock. A photo of the problem helps too."
 								}
 							]
 						}
@@ -143,13 +146,13 @@
 				},
 				{
 					"id": "item-4",
-					"question": "How will I know what the job costs?",
+					"question": "When will I know the cost?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "We explain the work and the price before we start, and ask before anything is added."
+									"text": "We’ll explain the work and agree a price with you before we begin. If the job changes, we’ll ask before going ahead."
 								}
 							]
 						}
@@ -157,13 +160,13 @@
 				},
 				{
 					"id": "item-5",
-					"question": "Who do I talk to if something is not right?",
+					"question": "What if I have a question after the visit?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Call us. We will come back and put it right."
+									"text": "Call the office with your street and the date of the visit so we can look up the job."
 								}
 							]
 						}
@@ -172,19 +175,55 @@
 			],
 			"max": 30,
 			"titleField": "question",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Questions"
 		},
 		"structuredData": {
 			"type": "boolean",
 			"label": "Include in FAQ structured data",
 			"default": true,
-			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
+			"description": "Turn this off if the rows contain other information, such as a list of specifications.",
+			"group": "Questions"
+		},
+		"openFirst": {
+			"type": "boolean",
+			"label": "Open the first answer",
+			"default": false,
+			"group": "Questions",
+			"description": "Visitors can open and close each answer independently.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					},
+					"value": true
+				}
+			]
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Action",
+			"maxLength": 100,
+			"description": "Add a link to show the button below the introduction."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"actionLabel",
 		"items.question",
 		"items.answer"
 	],
@@ -195,70 +234,98 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-list",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "item",
-									"tag": "details",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-summary",
-											"tag": "summary",
+											"id": "item",
+											"tag": "details",
 											"children": [
 												{
-													"kind": "text",
-													"id": "question",
-													"tag": "span",
+													"kind": "element",
+													"id": "summary",
+													"tag": "summary",
+													"children": [
+														{
+															"kind": "text",
+															"id": "question",
+															"tag": "span",
+															"text": {
+																"$item": "question"
+															}
+														}
+													]
+												},
+												{
+													"kind": "rich",
+													"id": "answer",
 													"text": {
-														"$item": "question"
+														"$item": "answer"
 													}
 												}
 											]
-										},
-										{
-											"kind": "rich",
-											"id": "answer",
-											"text": {
-												"$item": "answer"
-											}
 										}
 									]
 								}
@@ -308,6 +375,10 @@
 						{
 							"value": 5,
 							"label": "Questions a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal columns"
 						}
 					]
 				}
@@ -368,7 +439,7 @@
 		},
 		"question": {
 			"nodeId": "question",
-			"label": "Item heading",
+			"label": "Question",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -377,7 +448,7 @@
 		},
 		"answer": {
 			"nodeId": "answer",
-			"label": "Item content",
+			"label": "Answer",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -386,6 +457,25 @@
 				"paddingInlineEnd"
 			],
 			"list": "items"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
 		}
 	},
 	"handles": [
@@ -418,6 +508,31 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading beside questions"
+				},
+				"stacked": {
+					"label": "Heading above questions"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"items.question": {
+			"has": [
+				"items.answer"
+			]
+		},
+		"items.answer": {
+			"has": [
+				"items.question"
+			]
 		}
 	}
 }

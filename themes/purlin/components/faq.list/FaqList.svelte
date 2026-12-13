@@ -1,24 +1,22 @@
 <script>
-	/**
-	 * FAQ, plain: an eyebrow, a heading and supporting copy, then rows that each open to their formatted text (questions
-	 * and answers, a syllabus, an itinerary). It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
-	 *
-	 * Each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
-	 * without any script. Whether the rows are offered to search engines as questions and answers (`structuredData`) is
-	 * the placement's choice, which the Builder reads from it: the markup is the same either way.
-	 */
+	/** Native disclosures keep each question keyboard operable, including on a page without scripts. */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
 		eyebrow = '',
-		heading = 'Questions we get asked',
+		heading = 'Before we visit',
 		headingLevel = 'h2',
-		lead = 'Short answers to what people ask before they book. Not here? Give us a call.',
-		items,
+		lead = 'Check where we work, what to send and how we agree a price.',
+		items = [],
+		actionLabel = '',
+		actionLink = null,
+		openFirst = false,
 		structuredData = true,
 		variant_tone = 'default',
+		variant_layout = 'default',
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -28,15 +26,23 @@
 		class: className = ''
 	} = $props();
 
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** A published list shows only questions that have words; the editor keeps every row, so a cleared one can be filled. */
-	const shown = $derived(so_text ? (items ?? []) : (items ?? []).filter((item) => has(item.question)));
+	const action = $derived(has(actionLabel) && (has(actionLink?.href) || so_editing));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || action);
+
+	// An empty paragraph is still a block. Look for words in its spans, lists or table cells, or a picture.
+	function hasAnswer(value) {
+		if (Array.isArray(value)) return value.some(hasAnswer);
+		if (typeof value === 'string') return has(value);
+		return Boolean(value && (value.image?.src || has(value.text) || has(value.caption) ||
+			hasAnswer(value.spans) || hasAnswer(value.items) || hasAnswer(value.rows)));
+	}
+	const shown = $derived((items ?? []).filter((item) => so_editing || (has(item.question) && hasAnswer(item.answer))));
 </script>
 
 <!-- With no question to show, a published page leaves the section out rather than a heading over nothing. -->
-{#if has(shown) || so_text}
+{#if has(shown) || so_editing}
 <section
-	class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
+	class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['faq__inner', so_o?.container]}>
@@ -47,13 +53,16 @@
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if action}
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['faq__action', so_o?.action]}>{actionLabel}</SoLink>
+				{/if}
 			</div>
 		{/if}
 		{#if has(shown)}
 			<div class={['faq__list', so_o?.list]}>
 				{#each items ?? [] as item (item.id)}
 					{#if shown.includes(item)}
-						<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+						<details open={openFirst && item === shown[0]} class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
 							<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
 								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
 							</summary>
@@ -72,7 +81,7 @@
 <style>
 	/*
 	 * Purlin's FAQ: the questions as hairline-ruled rows (native details), a square plus and minus marker at the end edge, the
-	 * answer in a reading measure. The heading sits at the start edge beside them from 1024 px, its share set by the Container's
+	 * answer in a reading measure. The heading sits beside them in a wide enough container, its share set by the Container's
 	 * --faq-split. Never cards, never an accordion with a shadow.
 	 */
 	:where(.faq--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
@@ -81,21 +90,20 @@
 	:where(.faq) {
 		--faq-rule: var(--so-color-border);
 		--faq-quiet: var(--so-color-muted);
-		--faq-field: var(--so-color-surface);
 	}
 	.faq {
 		align-content: center;
-		container-type: inline-size;
+		container: faq / inline-size;
 		padding-block: var(--so-space-section);
 	}
 	:where(.faq--tone-inverse) {
 		--faq-rule: color-mix(in srgb, currentColor 26%, transparent);
 		--faq-quiet: color-mix(in srgb, currentColor 80%, transparent);
-		--faq-field: color-mix(in srgb, currentColor 8%, transparent);
 	}
 
 	.faq__inner {
 		--faq-split: 4;
+		grid-template-columns: minmax(0, 1fr);
 		display: grid;
 		gap: var(--so-space-xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -126,7 +134,8 @@
 		text-transform: var(--so-text-h2-transform, none);
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
-	}	/* As a page's title the heading takes the page title's size. */
+	}
+	/* As a page's title the heading takes the page title's size. */
 	.faq__heading:where(h1) {
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
@@ -138,6 +147,10 @@
 
 	.faq__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--faq-quiet); text-wrap: pretty; }
 
+	:where(.faq__intro) :global(.faq__action) { justify-self: start; margin-block-start: var(--so-space-xs); max-inline-size: 100%; }
+	:where(.faq--layout-stacked) .faq__inner { max-width: calc(var(--so-container-reading) + 2 * var(--so-container-gutter)); }
+	:where(.faq--layout-stacked) .faq__intro { max-width: none; }
+
 	/* Hairline-ruled rows: a rule above each, one under the last. The disclosure is the native details element. */
 	.faq__list { display: grid; border-block-end: 1px solid var(--faq-rule); min-width: 0; }
 	.faq__item { border-block-start: 1px solid var(--faq-rule); }
@@ -146,7 +159,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--so-space-md);
-		min-height: 3.5rem;
+		min-height: max(44px, 3.5rem);
 		padding-block: var(--so-space-md);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -176,27 +189,32 @@
 		background-color: currentColor;
 		background-size: 0.875rem 2px, 0 0;
 	}
-	.faq__summary:where(:focus-visible) { outline-offset: -3px; }
 	.faq__answer { max-width: 44rem; padding-block: 0 var(--so-space-lg); padding-inline-end: calc(2rem + var(--so-space-md)); color: var(--faq-quiet); }
 	:where(.faq--tone-default) { --faq-ground: var(--so-color-background); }
 	:where(.faq--tone-muted) { --faq-ground: var(--so-color-surface-alt); }
 	:where(.faq--tone-inverse) { --faq-ground: var(--so-color-inverse); }
-	@media (max-width: 599.98px) { .faq__answer { padding-inline-end: 0; } }
+	@container faq (max-width: 37.49rem) { .faq__answer { padding-inline-end: 0; } }
 	@media (hover: hover) {
 		:where(.faq__summary:hover) .faq__question { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 	}
-	@container (min-width: 60rem) {
+	@container faq (min-width: 60rem) {
 		/* The heading takes its share of the site grid and the questions start across the gutter. */
-		.faq__inner {
+		:where(.faq--layout-default) .faq__inner {
 			--faq-columns: max(2, var(--so-grid-columns));
 			--faq-span: round(max(1, min(var(--faq-columns) - 1, var(--faq-columns) * var(--faq-split) / 12)), 1);
 			grid-template-columns: repeat(var(--faq-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		.faq__intro { grid-column: 1 / span var(--faq-span); max-width: none; grid-row: 1; }
-		.faq__list { grid-column: calc(var(--faq-span) + 1) / -1; grid-row: 1; }
-		.faq__list:where(:only-child) { grid-column: 1 / span min(8, var(--faq-columns)); }
+		:where(.faq--layout-default) .faq__intro { grid-column: 1 / span var(--faq-span); max-width: none; grid-row: 1; }
+		:where(.faq--layout-default) .faq__list { grid-column: calc(var(--faq-span) + 1) / -1; grid-row: 1; }
+		:where(.faq--layout-default) .faq__list:where(:only-child) { grid-column: 1 / span min(8, var(--faq-columns)); }
 	}
-	@media (forced-colors: active) { .faq__eyebrow::before { background: Highlight; } }
+	@media (forced-colors: active) {
+		.faq__eyebrow::before { background: Highlight; }
+		/* A background image need not survive forced colours. Keep the sign as a glyph instead. */
+		.faq__summary::after { content: '+' / ''; display: grid; place-content: center; background: none; color: ButtonText; }
+		:where(.faq__item[open]) > .faq__summary::after { content: '−' / ''; background: none; }
+	}
+	@media print { .faq__summary::after { display: none; } }
 </style>

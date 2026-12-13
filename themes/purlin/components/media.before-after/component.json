@@ -1,0 +1,489 @@
+{
+	"componentId": "media.before-after",
+	"contractVersion": 1,
+	"name": "Before and after",
+	"description": "Show what changed on one job. Use two labelled pictures, or move a divider across shots from the same viewpoint. Each picture has its own caption, crop and alternative text. A lone photo fills the frame. Without pictures, two completed notes appear together.",
+	"category": "media",
+	"tags": [
+		"before and after",
+		"comparison",
+		"reveal",
+		"slider",
+		"renovation",
+		"remodelling",
+		"transformation",
+		"project",
+		"job photos"
+	],
+	"icon": "columns-2",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text",
+			"maxLength": 82
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Before and after",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Choose Heading 1 for the page title. It uses the larger title style. Other levels keep the section style and set the order for screen readers.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"group": "Text",
+			"multiline": true
+		},
+		"before": {
+			"type": "image",
+			"label": "Before",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Pictures"
+		},
+		"after": {
+			"type": "image",
+			"label": "After",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Pictures"
+		},
+		"beforeLabel": {
+			"type": "string",
+			"label": "First label",
+			"default": "Before",
+			"maxLength": 64,
+			"group": "Captions"
+		},
+		"beforeNote": {
+			"type": "string",
+			"label": "First caption",
+			"default": "",
+			"group": "Captions",
+			"multiline": true
+		},
+		"afterLabel": {
+			"type": "string",
+			"label": "Second label",
+			"default": "After",
+			"maxLength": 64,
+			"group": "Captions"
+		},
+		"afterNote": {
+			"type": "string",
+			"label": "Second caption",
+			"default": "",
+			"group": "Captions",
+			"multiline": true
+		},
+		"start": {
+			"type": "number",
+			"label": "Before picture visible (%)",
+			"default": 50,
+			"min": 0,
+			"max": 100,
+			"group": "Comparison",
+			"description": "How much of the first picture to show at the start. Visitors can drag the divider or use the arrow keys.",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "reveal"
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"openPhotos": {
+			"type": "boolean",
+			"label": "Open the photos full size",
+			"default": true,
+			"group": "Comparison",
+			"description": "The two pictures open in one viewer.",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "pair"
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Action",
+			"maxLength": 86,
+			"description": "Add the link as well to show the button."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"before",
+		"beforeNote",
+		"after",
+		"afterNote",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "board",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "first",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "beforeLabel",
+											"tag": "p",
+											"text": {
+												"$prop": "beforeLabel"
+											},
+											"when": {
+												"$prop": "beforeLabel"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "beforeNote",
+											"tag": "p",
+											"text": {
+												"$prop": "beforeNote"
+											},
+											"when": {
+												"$prop": "beforeNote"
+											}
+										}
+									],
+									"when": {
+										"$prop": "before"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "second",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "afterLabel",
+											"tag": "p",
+											"text": {
+												"$prop": "afterLabel"
+											},
+											"when": {
+												"$prop": "afterLabel"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "afterNote",
+											"tag": "p",
+											"text": {
+												"$prop": "afterNote"
+											},
+											"when": {
+												"$prop": "afterNote"
+											}
+										}
+									],
+									"when": {
+										"$prop": "after"
+									}
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"board": {
+			"nodeId": "board",
+			"label": "Comparison",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"beforeImage": {
+			"nodeId": "beforeImage",
+			"label": "First photo",
+			"styleControls": [
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"afterImage": {
+			"nodeId": "afterImage",
+			"label": "Second photo",
+			"styleControls": [
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Photo labels",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Photo captions",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Link after the pictures",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Comparison",
+			"prop": "variant_layout",
+			"default": "pair",
+			"options": {
+				"pair": {
+					"label": "Side by side"
+				},
+				"reveal": {
+					"label": "Sliding divider"
+				}
+			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "landscape",
+			"options": {
+				"landscape": {
+					"label": "Landscape"
+				},
+				"wide": {
+					"label": "Wide"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait"
+				}
+			}
+		}
+	},
+	"clippedPictures": [
+		"beforeImage",
+		"afterImage"
+	]
+}

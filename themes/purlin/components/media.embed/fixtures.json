@@ -5,7 +5,8 @@
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"url": "https://example.com/embed",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"headingLevel": "h1"
 		}
 	},
 	"fixed-height": {
@@ -20,11 +21,12 @@
 	},
 	"square": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"url": "https://example.com/embed",
-			"title": "A title for the content",
+			"title": "Workshop calendar",
+			"url": "https://example.com/workshop",
 			"size": "1:1"
+		},
+		"variants": {
+			"tone": "default"
 		}
 	},
 	"no-address": {
@@ -32,6 +34,113 @@
 			"heading": "A heading for this section",
 			"lead": "A sentence or two that introduces this section.",
 			"url": ""
+		}
+	},
+	"with-intro": {
+		"props": {
+			"title": "Workshop calendar",
+			"url": "https://example.com/workshop",
+			"size": "4:3",
+			"eyebrow": "Before the visit",
+			"heading": "Plan your visit",
+			"lead": "We’re just behind the timber yard. Look for the green door next to the loading bay."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "split"
+		}
+	},
+	"stacked": {
+		"props": {
+			"title": "",
+			"url": "https://example.com/workshop",
+			"size": "4:3",
+			"heading": "Workshop calendar",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"title": "Workshop calendar",
+			"url": "https://example.com/workshop",
+			"size": "4:3",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "split"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "الورشة",
+			"url": "https://example.com/workshop",
+			"size": "4:3",
+			"heading": "زيارة الورشة",
+			"lead": "عند وصولك اتصل بنا لمقابلتك عند الباب الرئيسي.",
+			"eyebrow": "المدخل"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"wide": {
+		"props": {
+			"title": "Workshop calendar",
+			"url": "https://example.com/workshop",
+			"size": "16:9",
+			"clickToLoad": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"on-load": {
+		"props": {
+			"title": "Workshop calendar",
+			"url": "https://example.com/workshop",
+			"size": "4:3",
+			"clickToLoad": false
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"no-url": {
+		"props": {
+			"url": "",
+			"title": "Workshop calendar"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"wide-view": {
+		"props": {
+			"title": "Workshop calendar",
+			"url": "https://example.com/workshop",
+			"size": "4:3",
+			"eyebrow": "Before the visit",
+			"heading": "Plan your visit",
+			"lead": "We’re just behind the timber yard. Look for the green door next to the loading bay."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
 		}
 	}
 }

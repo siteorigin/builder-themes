@@ -1,0 +1,263 @@
+{
+	"kitchen": {
+		"props": {
+			"eyebrow": "Example project · Westmere",
+			"heading": "A kitchen renovation",
+			"before": {
+				"assetId": "@media:oakline-kitchen-before",
+				"alt": "Dark cupboards and patterned vinyl around a corner sink"
+			},
+			"after": {
+				"assetId": "@media:oakline-kitchen-after",
+				"alt": "Oak cupboards, a pale worktop and a tiled kitchen floor"
+			},
+			"beforeNote": "A worn floor and dark cupboards.",
+			"afterNote": "Oak doors and a new tiled floor. The sink stays by the window."
+		}
+	},
+	"loft": {
+		"variants": {
+			"layout": "reveal",
+			"tone": "muted",
+			"shape": "wide"
+		},
+		"props": {
+			"heading": "A bedroom in the roof",
+			"before": {
+				"assetId": "@media:oakline-loft-before",
+				"alt": "Unlined attic with the roof timbers showing"
+			},
+			"after": {
+				"assetId": "@media:oakline-loft-after",
+				"alt": "A double bedroom with a new rooflight on the left"
+			},
+			"lead": "The old landing now opens onto a bedroom and a bathroom.",
+			"actionLabel": "Read the job sheet",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/loft"
+			}
+		}
+	},
+	"garden": {
+		"variants": {
+			"layout": "reveal",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Room for the family table",
+			"before": {
+				"assetId": "@media:oakline-build-1",
+				"alt": "An old brick house from the garden"
+			},
+			"after": {
+				"assetId": "@media:oakline-build-4",
+				"alt": "A new brick kitchen with double doors onto the same lawn"
+			},
+			"beforeLabel": "March",
+			"afterLabel": "September",
+			"start": 37
+		}
+	},
+	"one-picture": {
+		"variants": {
+			"layout": "reveal"
+		},
+		"props": {
+			"before": {
+				"assetId": "@media:oakline-kitchen-before",
+				"alt": "Dark cupboards and patterned vinyl around a corner sink"
+			},
+			"afterNote": "This should disappear"
+		}
+	},
+	"second-only": {
+		"props": {
+			"after": {
+				"assetId": "@media:oakline-loft-after",
+				"alt": "A double bedroom with a new rooflight on the left"
+			},
+			"afterNote": "A rooflight over the new bedroom.",
+			"actionLabel": "Read more"
+		}
+	},
+	"no-viewer": {
+		"props": {
+			"heading": "A bedroom in the roof",
+			"before": {
+				"assetId": "@media:oakline-loft-before",
+				"alt": "Unlined attic with the roof timbers showing"
+			},
+			"after": {
+				"assetId": "@media:oakline-loft-after",
+				"alt": "A double bedroom with a new rooflight on the left"
+			},
+			"openPhotos": false
+		},
+		"variants": {
+			"shape": "square",
+			"tone": "muted"
+		}
+	},
+	"before-only": {
+		"variants": {
+			"layout": "reveal"
+		},
+		"props": {
+			"heading": "A bedroom in the roof",
+			"before": {
+				"assetId": "@media:oakline-loft-before",
+				"alt": "Unlined attic with the roof timbers showing"
+			},
+			"after": {
+				"assetId": "@media:oakline-loft-after",
+				"alt": "A double bedroom with a new rooflight on the left"
+			},
+			"start": 100
+		}
+	},
+	"after-only": {
+		"variants": {
+			"layout": "reveal"
+		},
+		"props": {
+			"heading": "A bedroom in the roof",
+			"before": {
+				"assetId": "@media:oakline-loft-before",
+				"alt": "Unlined attic with the roof timbers showing"
+			},
+			"after": {
+				"assetId": "@media:oakline-loft-after",
+				"alt": "A double bedroom with a new rooflight on the left"
+			},
+			"start": 0
+		}
+	},
+	"long-copy": {
+		"variants": {
+			"layout": "reveal",
+			"shape": "portrait"
+		},
+		"props": {
+			"eyebrow": "Example project · Westmere",
+			"heading": "A kitchen renovation",
+			"before": {
+				"assetId": "@media:oakline-kitchen-before",
+				"alt": "Dark cupboards and patterned vinyl around a corner sink"
+			},
+			"after": {
+				"assetId": "@media:oakline-kitchen-after",
+				"alt": "Oak cupboards, a pale worktop and a tiled kitchen floor"
+			},
+			"beforeNote": "The original sink was in good order. The vinyl below it had lifted where the old waste pipe had been leaking for some time.",
+			"afterNote": "Oak doors and a new tiled floor. The sink stays by the window.",
+			"beforeLabel": "Old cupboards and drawers before the refit",
+			"afterLabel": "ReadyForTheNewOwnersToMoveInAfterTheFloorWasTiled",
+			"actionLabel": "Find out how we schedule a job when you live in the house",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/schedule"
+			},
+			"headingLevel": "h1"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "reveal",
+			"tone": "inverse",
+			"shape": "square"
+		},
+		"props": {
+			"heading": "غرفة نوم في العلية",
+			"before": {
+				"assetId": "@media:oakline-loft-before",
+				"alt": "Unlined attic with the roof timbers showing"
+			},
+			"after": {
+				"assetId": "@media:oakline-loft-after",
+				"alt": "A double bedroom with a new rooflight on the left"
+			},
+			"beforeLabel": "قبل العمل",
+			"afterLabel": "بعد التجديد",
+			"beforeNote": "العوارض الخشبية",
+			"afterNote": "غرفة نوم مع نافذة في السقف."
+		}
+	},
+	"different-sizes": {
+		"props": {
+			"before": {
+				"assetId": "@media:oakline-kitchen-before",
+				"alt": "Dark cupboards and patterned vinyl around a corner sink"
+			},
+			"after": {
+				"assetId": "@media:oakline-stages",
+				"alt": "Drawing, frame and finished house"
+			},
+			"heading": "Two crops",
+			"beforeLabel": "",
+			"afterLabel": ""
+		},
+		"variants": {
+			"shape": "portrait"
+		}
+	},
+	"blank-labels": {
+		"variants": {
+			"layout": "reveal"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"before": {
+				"assetId": "@media:oakline-kitchen-before",
+				"alt": "Dark cupboards and patterned vinyl around a corner sink"
+			},
+			"after": {
+				"assetId": "@media:oakline-kitchen-after",
+				"alt": "Oak cupboards, a pale worktop and a tiled kitchen floor"
+			},
+			"beforeNote": "",
+			"afterNote": "",
+			"beforeLabel": "",
+			"afterLabel": " "
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": ""
+		}
+	},
+	"notes-only": {
+		"props": {
+			"heading": "A kitchen renovation",
+			"beforeNote": "The cupboards were worn and the floor was lifting.",
+			"afterNote": "Oak units, a new worktop and a level floor.",
+			"actionLabel": "Read about the work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/projects/kitchen"
+			}
+		}
+	},
+	"notes-rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "reveal",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "المطبخ",
+			"beforeLabel": "قبل",
+			"beforeNote": "خزائن قديمة وأرضية متآكلة",
+			"afterLabel": "بعد",
+			"afterNote": "خزائن من خشب البلوط وبلاط جديد"
+		}
+	},
+	"lone-note": {
+		"props": {
+			"heading": "A new bedroom",
+			"afterNote": "New floor and rooflight"
+		}
+	}
+}

@@ -1,12 +1,6 @@
 <script>
-	/**
-	 * Video, plain: an eyebrow, a heading and supporting copy, then one video in the site's runtime player. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
-	 *
-	 * The player shows a YouTube or Vimeo video's Play button, naming the video and its host over the poster, and loads
-	 * the host's player only when a visitor presses it; a video file plays in the browser's own player, with controls or
-	 * as a muted loop (`playback`). An empty or unsupported address shows no player.
-	 */
+	/** A video and an optional poster. Let the site player decide which addresses it can play. */
+	import { parseVideoUrl } from '../runtime/video.js';
 	import { has } from '../runtime/util.js';
 	import VideoPlayer from '../runtime/VideoPlayer.svelte';
 
@@ -20,6 +14,8 @@
 		poster = { src: null, alt: '' },
 		playback = 'controls',
 		variant_tone = 'default',
+		variant_layout = 'stacked',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -31,9 +27,9 @@
 </script>
 
 <!-- Published with no video, the section leaves nothing behind; the editor keeps it to fill. -->
-{#if has(url) || so_text}
+{#if parseVideoUrl(url) || so_editing}
 <section
-	class={['video', 'so-section', `video--tone-${variant_tone}`, so_o?.root, className]}
+	class={['video', 'so-section', `video--tone-${variant_tone}`, `video--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['video__inner', so_o?.container]}>
@@ -46,7 +42,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['video__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<VideoPlayer {url} {title} {poster} {playback} class={['video__player', so_o?.player]} />
+		<VideoPlayer {url} title={has(title) ? title : heading} {poster} {playback} class={['video__player', so_o?.player]} />
 	</div>
 </section>
 {/if}
@@ -65,6 +61,7 @@
 	}
 	.video {
 		align-content: center;
+		container-type: inline-size;
 		padding-block: var(--so-space-section);
 	}
 	:where(.video--tone-inverse) {
@@ -73,6 +70,7 @@
 		--video-field: color-mix(in srgb, currentColor 8%, transparent);
 	}
 	.video__inner {
+		--video-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
@@ -105,9 +103,29 @@
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
+	.video__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	.video__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--video-quiet); text-wrap: pretty; }
 
 	/* The runtime draws the player in its own 16:9 frame; here it only sits in the section, in a reading-friendly width. */
 	:where(.video__inner) > :global(.video__player) { max-width: 64rem; }
 	@media (forced-colors: active) { .video__eyebrow::before { background: Highlight; } }
+	@container (min-width: 56rem) {
+		:where(.video--layout-split) .video__inner:where(:has(.video__intro)) {
+			--tracks: max(2, var(--so-grid-columns));
+			--rail: round(max(1, min(var(--tracks) - 1, var(--tracks) * var(--video-split) / 12)), 1);
+			grid-template-columns: repeat(var(--tracks), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		:where(.video--layout-split) .video__intro { grid-column: 1 / span var(--rail); }
+		:where(.video--layout-split .video__intro) + :global(*) { grid-column: calc(var(--rail) + 1) / -1; }
+	}
+	:where(.video) :global(.so-video__icon) { border-radius: var(--so-radius-sm); }
 </style>

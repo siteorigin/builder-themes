@@ -1,18 +1,7 @@
 <script>
-	/**
-	 * Service areas: where the business works, as text a visitor can check without a map. An eyebrow, a heading and
-	 * a lead; the areas as a ruled index, each place's name set large with a line on what is covered there, the base
-	 * marked; a dashed last row saying what happens if your place is not on the list; then the practical facts (the
-	 * phone number first, then hours) and one action.
-	 *
-	 * Layout `board` (the Service areas page): the introduction with the facts and action under it at the start edge,
-	 * the index beside them, one area to a row. Layout `strip` (a home page): the same parts closed up, the areas side
-	 * by side. Layout `map`: a wiring map, the base in the middle and a line out to each place in its compass direction.
-	 * Layout `chart`: a harbour chart, the base on the shore and the other places round the water in their directions.
-	 * Layout `fields`: the places as fields seen from the air, side by side with hedges between them.
-	 * On a phone everything stacks in reading order: the places first, then the ways to get in touch.
-	 */
+	/** Service areas in reading order, then the phone and hours. On a wide board the introduction and facts share a column. The two maps keep north at the top. Fields and squeegee strokes run edge to edge. */
 	import { has } from '../runtime/util.js';
+	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -20,18 +9,24 @@
 		eyebrow = '',
 		heading = 'Where we work',
 		headingLevel = 'h2',
-		lead = 'Find your town or suburb below. If you are close to one of them, ask.',
+		lead = 'Choose your area or send us your postcode to check coverage.',
 		facts,
 		actionLabel = '',
 		actionLink = null,
 		baseLabel = 'Our base',
 		areas,
+		showLookup = false,
+		lookupLabel = 'Find your area',
+		matchLabel = 'Matching places',
+		noMatchLabel = 'No match on the list. Ask us to check your area.',
+		clearLabel = '',
 		edgeHeading = 'Not on the list?',
-		edgeText = 'Tell us where you are. If it is a short way from the areas above we will usually say yes, and if not we will say so.',
+		edgeText = 'Let us know the nearest town and what you need done.',
 		edgeLinkLabel = '',
 		edgeLink = null,
 		variant_tone = 'default',
 		variant_layout = 'board',
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -42,12 +37,32 @@
 	} = $props();
 
 	const uid = $props.id();
+	const text = visitorText();
+	const textLang = visitorTextLang();
 	/** Each area's name sits one level under the section's heading. */
 	const nameLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 	/** The wiring map's eight directions, in the order a place without one takes the next free direction. */
 	const BEARINGS = { north: 0, east: 90, south: 180, west: 270, 'north-east': 45, 'south-east': 135, 'south-west': 225, 'north-west': 315 };
 	/** Only areas with a name and facts with a value show: a row cleared in the editor leaves no empty row or nameless link. */
 	const places = $derived((areas ?? []).filter((area) => has(area.name)));
+	// A partial place name helps visitors find the right row. A postcode or alias must match in full.
+	// Keep every place on the board. A miss means only that the list has no match.
+	let input = $state();
+	let query = $state('');
+	const finder = $derived(showLookup && places.length > 0);
+	const key = (value) => String(value ?? '').normalize('NFKC').toLowerCase().replace(/[\s-]+/gu, '');
+	const nameKey = (value) => key(value).normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu, '$1');
+	const needle = $derived(finder ? key(query) : '');
+	const partial = $derived(nameKey(needle));
+	const matches = $derived(!needle ? [] : places.filter((area) =>
+		(partial && nameKey(area.name).includes(partial)) ||
+		(area.aliases ?? '').split(/[,،\n]/u).some((part) => key(part) === needle)
+	));
+	function clear() {
+		query = '';
+		input?.focus();
+	}
+
 	/** Where each place stands on the wiring map, by its ID: the base in the middle, the rest in their own direction. Null when the places do not fit one. */
 	const mapped = $derived.by(() => {
 		if (!['map', 'chart'].includes(variant_layout) || places.length < 2 || places.length > 9) return null;
@@ -64,12 +79,25 @@
 		}
 		return spots;
 	});
+	/** A full board keeps all names and links available when the compass runs out of places. */
+	const layout = $derived(!mapped && ['map', 'chart'].includes(variant_layout) ? 'board' : variant_layout);
+	const action = $derived(has(actionLabel) && (so_editing || actionLink?.href));
+	const edgeAction = $derived(has(edgeLinkLabel) && (so_editing || edgeLink?.href));
 	const details = $derived((facts ?? []).filter((fact) => has(fact.value)));
 	/** The first phone number among the facts is set large. */
 	const phone = $derived(details.find((fact) => /^tel:/i.test(fact.link?.href ?? ''))?.id);
 	/** With nothing but the edge link left in the index, the link stands under the introduction. */
 	const bare = $derived(!has(places) && !has(edgeHeading) && !has(edgeText));
 </script>
+
+<!-- Let a long address break at the domain. Copying it still gives the exact address. -->
+{#snippet address(copy)}
+	{#if /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(copy)}
+		<bdi dir="ltr">{#each String(copy).split(/(?<=@)/u) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}</bdi>
+	{:else}
+		{copy}
+	{/if}
+{/snippet}
 
 {#snippet water(d, id)}
 	<clipPath {id}><path {d} /></clipPath>
@@ -83,11 +111,11 @@
 {/snippet}
 
 <section
-	class={['areas', 'so-section', `areas--tone-${variant_tone}`, `areas--layout-${variant_layout}`, mapped && 'areas--mapped', headingLevel === 'h1' && 'areas--page', so_o?.root, className]}
+	class={['areas', 'so-section', `areas--tone-${variant_tone}`, `areas--layout-${layout}`, mapped && 'areas--mapped', headingLevel === 'h1' && 'areas--page', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['areas__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
+		{#if has(eyebrow) || has(heading) || has(lead) || finder}
 			<div class={['areas__rail', so_o?.rail]}>
 				<div class={['areas__intro', so_o?.intro]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="areas__eyebrow">{eyebrow}</p>{/if}
@@ -95,14 +123,44 @@
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['areas__heading', headingLevel === 'h1' && 'areas__heading--title', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['areas__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if finder}
+						<div class={['areas__lookup', so_o?.lookup]} data-search-ignore>
+							<label class="areas__label" for={uid + '-find'} lang={has(lookupLabel) ? undefined : textLang('searchLabel')}>{has(lookupLabel) ? lookupLabel : text().searchLabel}</label>
+							<div class="areas__controls">
+								<div class="areas__field">
+									<SoIcon name="search" class="areas__glass" />
+									<input
+										id={uid + '-find'} type="search" class="areas__input" maxlength="120" autocomplete="off" spellcheck="false"
+										aria-controls={uid + '-list'} bind:this={input} bind:value={query}
+										onkeydown={(event) => { if (event.key === 'Escape' && !event.isComposing) clear(); }}
+									/>
+								</div>
+								{#if query}
+									<button class="areas__clear" type="button" onclick={clear} lang={has(clearLabel) ? undefined : textLang('searchClear')}>{has(clearLabel) ? clearLabel : text().searchClear}</button>
+								{/if}
+							</div>
+							<p class={['areas__result', !needle && 'so-visually-hidden', so_o?.result]} role="status">
+								{#if needle}
+									{#if has(matches)}
+										{#if has(matchLabel)}<strong>{matchLabel}</strong>{/if}
+										<span>{#each matches as area, i (area.id)}{#if i}{' · '}{/if}<bdi>{area.name}</bdi>{/each}</span>
+									{:else if has(noMatchLabel)}
+										{noMatchLabel}
+									{:else}
+										<bdi dir="ltr">0 / {places.length}</bdi>
+									{/if}
+								{/if}
+							</p>
+						</div>
+					{/if}
 				</div>
 			</div>
 		{/if}
-		{#if has(places) || has(edgeHeading) || has(edgeText) || has(edgeLinkLabel)}
+		{#if has(places) || has(edgeHeading) || has(edgeText) || edgeAction}
 			<!-- The places come straight after the introduction, so a phone reaches its town before the ways to get in touch. -->
 			<div class={['areas__side', bare && 'areas__side--bare', so_o?.indexColumn]}>
 				<div class={['areas__index', bare && 'areas__index--bare', so_o?.index]}>
-					{#if variant_layout === 'chart' && has(places)}
+					{#if layout === 'chart' && has(places)}
 						<!-- The chart: the shore, its depth lines (each a wide stroke under a slightly narrower one) and the brook. -->
 						<svg class="areas__chart areas__chart--tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
 							{@render water('M-60 -5 C0 -6 36 -3 50 5 C64 13 42 22 54 34 C72 44 78 48 60 60 C44 70 64 78 66 88 C68 98 52 108 58 130 C66 160 40 180 52 220 L52 600 L-400 600 L-400 -5 Z', `${uid}-tall`)}
@@ -111,7 +169,7 @@
 					{#if has(places)}
 						<!-- The wide chart and its places share one box, so they grow together. -->
 						<div class="areas__sheet">
-							{#if variant_layout === 'chart'}
+							{#if layout === 'chart'}
 								<svg class="areas__chart areas__chart--wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
 									{@render water('M-300 196 C-120 176 -60 136 -22 112 C4 96 20 78 29 58 C32 51 33.5 44 33.5 33 C33.5 22 30 12 33 2 C38 -14 62 -16 66 2 C69 16 65.5 34 67.5 50 C70 70 92 66 122 72 C170 80 220 64 340 92 L340 420 L-300 420 Z', `${uid}-wide`)}
 									<path class="areas__brook" d="M2 -60 C10 -34 4 -18 13 -4 C20 8 22 20 33 24" />
@@ -119,10 +177,10 @@
 								</svg>
 							{/if}
 							<!-- The wires are as long as a place's own cell, so the map is sized whole and never by the gaps between places. -->
-							<ul role="list" class={['areas__list', mapped ? so_o?.map : so_o?.list]}>
-								{#each areas ?? [] as area (area.id)}
+							<ul role="list" id={uid + '-list'} class={['areas__list', mapped ? so_o?.map : so_o?.list]}>
+								{#each areas as area (area.id)}
 									{#if places.includes(area)}
-										<li class={['areas__area', area.base && has(baseLabel) && 'areas__area--base', mapped && `areas__area--at-${mapped.get(area.id)}`, so_o?.area, so_oi?.[area.id]?.area]} style:--areas-bearing={mapped ? `${BEARINGS[mapped.get(area.id)] ?? 0}deg` : undefined}>
+										<li class={['areas__area', matches.includes(area) && 'areas__area--match', area.base && has(baseLabel) && 'areas__area--base', mapped && `areas__area--at-${mapped.get(area.id)}`, so_o?.area, so_oi?.[area.id]?.area]} style:--areas-bearing={mapped ? `${BEARINGS[mapped.get(area.id)] ?? 0}deg` : undefined}>
 											{#if mapped}<span class="areas__terminal" aria-hidden="true"></span>{/if}
 											{#if area.link?.href}
 												<svelte:element this={nameLevel} class="areas__name">
@@ -139,13 +197,13 @@
 							</ul>
 						</div>
 					{/if}
-					{#if has(edgeHeading) || has(edgeText) || has(edgeLinkLabel)}
+					{#if has(edgeHeading) || has(edgeText) || edgeAction}
 						<div class={['areas__edge', bare && 'areas__edge--bare', so_o?.edge]}>
 							{#if has(edgeHeading)}
 								<svelte:element this={nameLevel} data-so-text={so_text?.('edgeHeading')} class="areas__edge-heading">{edgeHeading}</svelte:element>
 							{/if}
 							{#if has(edgeText)}<p data-so-text={so_text?.('edgeText')} class="areas__edge-text">{edgeText}</p>{/if}
-							{#if has(edgeLinkLabel)}
+							{#if edgeAction}
 								<SoLink data-so-text={so_text?.('edgeLinkLabel')} link={edgeLink} appearance="text" class={['areas__edge-link', so_o?.edgeLink]}>{edgeLinkLabel}</SoLink>
 							{/if}
 						</div>
@@ -153,23 +211,23 @@
 				</div>
 			</div>
 		{/if}
-		{#if has(details) || has(actionLabel)}
-			<div class={['areas__beside', (variant_layout === 'fields' || variant_layout === 'wiped') && so_o?.contactColumn]}>
+		{#if has(details) || action}
+			<div class={['areas__beside', (layout === 'fields' || layout === 'wiped') && so_o?.contactColumn]}>
 				<div class={['areas__contact', so_o?.contact]}>
 					{#if has(details)}
 						<ul role="list" class={['areas__facts', so_o?.facts]}>
-							{#each facts ?? [] as fact (fact.id)}
+							{#each facts as fact (fact.id)}
 								{#if details.includes(fact)}
 									<li class={['areas__fact', fact.id === phone && 'areas__fact--phone', so_o?.fact, so_oi?.[fact.id]?.fact]}>
-										<span class="areas__fact-icon"><SoIcon name={fact.icon} /></span>
-										<span data-so-text={so_text?.('facts.label', fact.id)} class="areas__fact-label">{fact.label}</span>
-										<SoLink data-so-text={so_text?.('facts.value', fact.id)} link={fact.link} appearance="plain" class="areas__fact-value">{fact.value}</SoLink>
+										{#if fact.icon}<span class="areas__fact-icon"><SoIcon name={fact.icon} /></span>{/if}
+										{#if has(fact.label)}<span data-so-text={so_text?.('facts.label', fact.id)} class="areas__fact-label">{fact.label}</span>{/if}
+										<SoLink data-so-text={so_text?.('facts.value', fact.id)} link={fact.link} appearance="plain" class="areas__fact-value">{@render address(fact.value)}</SoLink>
 									</li>
 								{/if}
 							{/each}
 						</ul>
 					{/if}
-					{#if has(actionLabel)}
+					{#if action}
 						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['areas__action', so_o?.action]}>{actionLabel}</SoLink>
 					{/if}
 				</div>
@@ -200,7 +258,8 @@
 		--areas-ink: currentColor;
 		/* The focus token is drawn for light grounds; on the dark ground the ring takes the text's own colour. */
 		--areas-focus: currentColor;
-	}	/* The opening sign's ground, for a section that opens its page. */
+	}
+	/* The opening sign for a section that opens its page. */
 	:where(.areas--tone-brand) {
 		background-color: var(--so-color-sign, var(--so-color-brand));
 		color: var(--so-color-on-sign, var(--so-color-on-brand));
@@ -208,6 +267,7 @@
 		--areas-quiet: color-mix(in srgb, currentColor 88%, transparent);
 		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
 		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-surface-ink-text));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
 		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
@@ -220,6 +280,7 @@
 		--areas-quiet: color-mix(in srgb, currentColor 88%, transparent);
 		--so-surface-ink: var(--so-color-on-accent, var(--so-color-text));
 		--so-surface-ink-text: var(--so-color-accent);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-surface-ink-text));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
 		--so-eyebrow-mark: currentColor;
@@ -293,6 +354,7 @@
 		border-block-start: 1px solid var(--areas-rule);
 	}
 	.areas__fact:where(:last-child) { border-block-end: 1px solid var(--areas-rule); }
+	.areas__fact:where(:not(:has(.areas__fact-icon))) { grid-template-columns: minmax(0, 1fr); }
 	.areas__fact-icon { grid-row: 1 / span 2; align-self: start; display: grid; place-items: center; color: var(--areas-ink); }
 	:where(.areas__fact-icon) :global(.so-icon) { width: 1.1rem; height: 1.1rem; }
 	.areas__fact-label {
@@ -338,8 +400,9 @@
 
 	/* The index: one area to a row, the name large at the start edge, its note beside it. */
 	.areas__index { container: areas-index / inline-size; display: grid; align-content: start; min-width: 0; }
-	.areas__list { display: grid; margin: 0; padding: 0; list-style: none; }
+	.areas__list { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
 	.areas__area {
+		min-width: 0;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-xs);
@@ -358,8 +421,8 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 		font-stretch: var(--so-container-display-lettering, normal);
-		/* A long place name breaks between syllables in a narrow track, never at an arbitrary letter. */
-		overflow-wrap: break-word;
+		/* Prefer a natural break, even on a narrow map. Allow unbroken street names to fit too. */
+		overflow-wrap: anywhere;
 		hyphens: auto;
 		text-wrap: balance;
 	}
@@ -378,7 +441,7 @@
 		:where(.areas__name) :global(.areas__name-link:where(:hover)) { text-decoration: underline; }
 	}
 	.areas__note { max-width: 34em; font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); color: var(--areas-quiet); text-wrap: pretty; }
-	/* The base: the theme's amber square and a small label above the name. */
+	/* The base mark sits just below the name. */
 	.areas__base {
 		display: flex;
 		align-items: center;
@@ -453,10 +516,10 @@
 	.areas__list:where(.areas--mapped *) { --areas-wire: 0.375rem; --areas-terminal: 2rem; }
 	.areas__area:where(.areas--mapped *) { border: 0; padding-block: 0 var(--so-space-lg); padding-inline-start: calc(var(--areas-terminal) + var(--so-space-md)); grid-template-columns: minmax(0, 1fr); row-gap: var(--so-space-2xs); }
 	.areas__note:where(.areas--mapped *) { grid-row: auto; grid-column: 1; }
-	.areas__area:where(.areas--mapped *)::before { content: ''; position: absolute; inset-block: 1rem auto; inset-inline-start: calc((var(--areas-terminal) - var(--areas-wire)) / 2); width: var(--areas-wire); height: 100%; background: var(--areas-ink); }
+	.areas__area:where(.areas--mapped *)::before { pointer-events: none; content: ''; position: absolute; inset-block: 1rem auto; inset-inline-start: calc((var(--areas-terminal) - var(--areas-wire)) / 2); width: var(--areas-wire); height: 100%; background: var(--areas-ink); }
 	.areas__go:where(.areas--mapped *)::after { font-size: 0.62em; margin-inline-start: 0.35em; }
 	.areas__area:where(.areas--mapped .areas__list > :last-child)::before { display: none; }
-	.areas__terminal { position: absolute; z-index: 1; inset-block-start: 0; inset-inline-start: 0; display: grid; place-items: center; width: var(--areas-terminal); height: var(--areas-terminal); border: var(--areas-wire) solid var(--areas-ink); border-radius: var(--so-radius-full, 999px); background: var(--areas-ground); }
+	.areas__terminal { pointer-events: none; position: absolute; z-index: 1; inset-block-start: 0; inset-inline-start: 0; display: grid; place-items: center; width: var(--areas-terminal); height: var(--areas-terminal); border: var(--areas-wire) solid var(--areas-ink); border-radius: var(--so-radius-pill); background: var(--areas-ground); }
 	.areas__terminal::after { content: ''; width: 0.75rem; height: 0.75rem; background: var(--areas-ink); clip-path: polygon(50% 0, 100% 100%, 50% 76%, 0 100%); rotate: var(--areas-bearing); }
 	:where(.areas__area--at-base) .areas__terminal { background: var(--areas-ink); box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--areas-ink) 26%, transparent); }
 	:where(.areas__area--at-base) .areas__terminal::after { display: none; }
@@ -467,13 +530,17 @@
 	:where(.areas--tone-accent) { --areas-ground: var(--so-color-accent); }
 	@container areas (min-width: 60rem) {
 		.areas__inner:where(.areas--mapped *) { position: relative; }
+		/* Strong ink stays readable where the dot matrix or shore runs under a label. */
+		.areas__list:where(.areas--mapped *), .areas__edge:where(.areas--mapped *) { --areas-quiet: currentColor; }
+		.areas__base:where(.areas--mapped *) { color: inherit; }
+		:where(.areas--mapped .areas__edge) :global(.areas__edge-link) { --so-btn-fg: currentColor; }
 		/* The board of points the map is drawn on, fading out before the words. */
 		.areas__inner:where(.areas--mapped *)::before {
 			content: '';
 			position: absolute;
 			inset-block: calc(-1 * var(--so-space-section));
 			inset-inline: calc(8.25% * var(--areas-split)) calc((100cqi - 100%) / -2);
-			background: radial-gradient(circle, color-mix(in srgb, currentColor 24%, transparent) 1px, transparent 1.6px) 0 0 / 1.75rem 1.75rem;
+			background: radial-gradient(circle, color-mix(in srgb, currentColor 15%, transparent) 1px, transparent 1.6px) 0 0 / 1.75rem 1.75rem;
 			mask: linear-gradient(to right, transparent, currentColor 22%);
 			pointer-events: none;
 		}
@@ -504,11 +571,12 @@
 		.areas__area:where(.areas--mapped .areas__area--at-south)::before { translate: 0 calc(-100% + var(--areas-wire)); border-inline-start-width: var(--areas-wire); }
 		.areas__area:where(.areas--mapped .areas__area--at-east)::before { translate: calc(-100% + var(--areas-wire)) 0; border-block-start-width: var(--areas-wire); }
 		.areas__area:where(.areas--mapped .areas__area--at-west)::before { border-block-start-width: var(--areas-wire); }
-		.areas__area:where(.areas--mapped .areas__area--at-north-east)::before { translate: calc(-100% + var(--areas-wire)) 0; border-inline-end-width: var(--areas-wire); border-block-end-width: var(--areas-wire); border-end-end-radius: 2.5rem; }
-		.areas__area:where(.areas--mapped .areas__area--at-north-west)::before { border-block-start-width: var(--areas-wire); border-inline-end-width: var(--areas-wire); border-start-end-radius: 2.5rem; }
-		.areas__area:where(.areas--mapped .areas__area--at-south-east)::before { translate: calc(-100% + var(--areas-wire)) calc(-100% + var(--areas-wire)); border-inline-start-width: var(--areas-wire); border-block-end-width: var(--areas-wire); border-end-start-radius: 2.5rem; }
-		.areas__area:where(.areas--mapped .areas__area--at-south-west)::before { translate: 0 calc(-100% + var(--areas-wire)); border-inline-start-width: var(--areas-wire); border-block-start-width: var(--areas-wire); border-start-start-radius: 2.5rem; }
-		/* A name and its arrow keep to one line in a place's own width. */
+		.areas__area:where(.areas--mapped .areas__area--at-north-east)::before { translate: calc(-100% + var(--areas-wire)) 0; border-inline-end-width: var(--areas-wire); border-block-end-width: var(--areas-wire); border-end-end-radius: var(--areas-terminal); }
+		.areas__area:where(.areas--mapped .areas__area--at-north-west)::before { border-block-start-width: var(--areas-wire); border-inline-end-width: var(--areas-wire); border-start-end-radius: var(--areas-terminal); }
+		.areas__area:where(.areas--mapped .areas__area--at-south-east)::before { translate: calc(-100% + var(--areas-wire)) calc(-100% + var(--areas-wire)); border-inline-start-width: var(--areas-wire); border-block-end-width: var(--areas-wire); border-end-start-radius: var(--areas-terminal); }
+		.areas__area:where(.areas--mapped .areas__area--at-south-west)::before { translate: 0 calc(-100% + var(--areas-wire)); border-inline-start-width: var(--areas-wire); border-block-start-width: var(--areas-wire); border-start-start-radius: var(--areas-terminal); }
+		/* Keep the compass fixed but read names and notes in the page direction. */
+		.areas__name:where(.areas--mapped *):where(:dir(rtl)), .areas__base:where(.areas--mapped *):where(:dir(rtl)), .areas__note:where(.areas--mapped *):where(:dir(rtl)) { direction: rtl; justify-self: stretch; text-align: start; }
 		.areas__name:where(.areas--mapped *) { font-size: clamp(var(--so-text-h3-size), 4.6cqi, var(--so-text-h2-size)); }
 		.areas__terminal::after { width: 0.9rem; height: 0.9rem; }
 	}
@@ -546,25 +614,25 @@
 	 * section's own ground; the water is darker, with a line for each depth. On a phone the shore runs down the start
 	 * edge and the places stand along it.
 	 */
-	.areas:where(.areas--layout-chart) { --areas-mark: 1.5rem; overflow: clip; }
+	.areas:where(.areas--layout-chart) { --areas-mark: 1.5rem; --areas-quiet: currentColor; overflow: clip; }
 	.areas__index:where(.areas--layout-chart *) { position: relative; isolation: isolate; padding-inline-start: 3.25rem; }
 	.areas__contact:where(.areas--layout-chart *) { position: relative; padding-inline-start: 3.25rem; }
 	.areas__chart { position: absolute; z-index: -1; overflow: visible; pointer-events: none; }
 	.areas__chart--wide { display: none; }
 	.areas__chart--tall { inset-block: 0; inset-inline-start: calc(-1 * var(--so-container-gutter)); width: 4.75rem; height: 100%; }
 	.areas__chart--tall:where(:dir(rtl)) { transform: scaleX(-1); }
-	.areas__sea, .areas__depth--fill { --areas-water: color-mix(in srgb, var(--areas-ground) 72%, black); }
-	.areas__sea:where(:is(.areas--tone-default, .areas--tone-muted) *), .areas__depth--fill:where(:is(.areas--tone-default, .areas--tone-muted) *) { --areas-water: color-mix(in srgb, var(--areas-ground) 80%, var(--so-color-brand)); }
+	.areas__sea, .areas__depth--fill { --areas-water: color-mix(in srgb, var(--areas-ground) 92%, black); }
+	.areas__sea:where(:is(.areas--tone-default, .areas--tone-muted) *), .areas__depth--fill:where(:is(.areas--tone-default, .areas--tone-muted) *) { --areas-water: color-mix(in srgb, var(--areas-ground) 86%, var(--so-color-brand)); }
 	.areas__sea { fill: var(--areas-water); }
-	.areas__depth { fill: none; stroke: color-mix(in srgb, currentColor 24%, var(--areas-ground)); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+	.areas__depth { fill: none; stroke: color-mix(in srgb, currentColor 11%, var(--areas-ground)); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 	.areas__depth--fill { stroke: var(--areas-water); }
-	.areas__shore, .areas__brook, .areas__quay { fill: none; stroke: currentColor; stroke-width: 3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-	.areas__brook { stroke: color-mix(in srgb, currentColor 55%, var(--areas-ground)); }
+	.areas__shore, .areas__brook, .areas__quay { fill: none; stroke: color-mix(in srgb, currentColor 17%, var(--areas-ground)); stroke-width: 3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+	.areas__brook { stroke: color-mix(in srgb, currentColor 14%, var(--areas-ground)); }
 	.areas__quay { stroke-width: 5px; }
 	.areas__area:where(.areas--layout-chart.areas--mapped *, .areas--layout-chart *) { border: 0; padding-block: 0 var(--so-space-lg); padding-inline: 0; grid-template-columns: minmax(0, 1fr); }
 	.areas__area:where(.areas--layout-chart *, .areas--layout-chart .areas__list > *)::before { display: none; }
 	.areas__terminal:where(.areas--layout-chart *) { inset-block-start: 0.3rem; inset-inline-start: calc(-1 * var(--areas-mark) - 0.9rem); width: var(--areas-mark); height: var(--areas-mark); border: 3px solid currentColor; background: var(--areas-ground); }
-	.areas__terminal:where(.areas--layout-chart *)::after { width: 0.45rem; height: 0.45rem; clip-path: none; border-radius: var(--so-radius-full, 999px); background: currentColor; rotate: none; }
+	.areas__terminal:where(.areas--layout-chart *)::after { width: 0.45rem; height: 0.45rem; clip-path: none; border-radius: var(--so-radius-pill); background: currentColor; rotate: none; }
 	.areas__terminal:where(.areas--layout-chart .areas__area--at-base *) { background: var(--so-color-accent); box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--so-color-accent) 34%, transparent); }
 	.areas__terminal:where(.areas--layout-chart .areas__area--at-base *)::after { display: none; }
 	@container areas (min-width: 60rem) {
@@ -575,12 +643,11 @@
 		.areas__chart--wide { display: block; direction: ltr; inset: 0; width: 100%; height: 100%; }
 		.areas__sheet:where(.areas--layout-chart *) { display: block; position: relative; }
 		.areas__rail:where(.areas--layout-chart *), .areas__contact:where(.areas--layout-chart *) { z-index: 1; padding: 0; }
-		.areas__list:where(.areas--layout-chart *) { direction: ltr; height: 31rem; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
-		.areas__area:where(.areas--layout-chart.areas--mapped *, .areas--layout-chart *) { padding-block: 0.1rem; padding-inline: calc(var(--areas-mark) / 2 + var(--so-space-sm)) var(--so-space-sm); }
+		.areas__list:where(.areas--layout-chart *) { direction: ltr; min-height: 31rem; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(10rem, 1fr)); }
+		.areas__area:where(.areas--layout-chart.areas--mapped *, .areas--layout-chart *) { padding-block: 0.1rem var(--so-space-md); padding-inline: calc(var(--areas-mark) / 2 + var(--so-space-sm)) calc(var(--areas-mark) / 2 + var(--so-space-xs)); }
 		.areas__terminal:where(.areas--layout-chart *) { inset-inline-start: calc(var(--areas-mark) / -2); }
-		.areas__area:where(.areas--layout-chart :is(.areas__area--at-base, .areas__area--at-north)) { padding-inline-end: var(--so-space-md); }
-		.areas__edge:where(.areas--layout-chart *) { justify-self: end; width: calc(66.6% - var(--so-space-md)); border: 0; padding-block: 0; margin-block-start: -6.5rem; }
-		.areas__edge:where(.areas--layout-chart .areas__sheet:has(:is(.areas__area--at-south, .areas__area--at-south-east)) + *) { margin-block-start: var(--so-space-lg); }
+		.areas__edge:where(.areas--layout-chart *) { justify-self: end; width: calc(66.6% - var(--so-space-md)); border: 0; padding-block: 0; margin-block-start: -6rem; }
+		.areas__edge:where(.areas--layout-chart .areas__sheet:has(:is(.areas__area--at-south, .areas__area--at-south-east, .areas__area--at-south-west)) + *) { margin-block-start: var(--so-space-lg); }
 	}
 
 	/*
@@ -594,10 +661,15 @@
 	.areas__list:where(.areas--layout-fields *) { display: flex; flex-wrap: wrap; gap: var(--areas-hedge); padding-block: var(--areas-hedge); background: var(--so-color-inverse); overflow: clip; }
 	.areas__area:where(.areas--layout-fields *) { --field: color-mix(in oklab, var(--so-color-accent) 34%, var(--so-color-background)); --field-line: color-mix(in oklab, var(--so-color-brand) 30%, var(--field)); flex: 1 1 100%; box-sizing: border-box; isolation: isolate; min-height: calc(0.62rem * var(--areas-field)); align-content: center; padding-block: var(--so-space-lg); padding-inline: var(--so-container-gutter); border: 0; color: var(--so-color-text); --areas-quiet: currentColor; --areas-ink: currentColor; --so-eyebrow-mark: currentColor; }
 	.areas__area:where(.areas--layout-fields *, .areas--layout-fields .areas__area--base)::before { --field-calm: linear-gradient(90deg, color-mix(in srgb, var(--field) 95%, transparent) 78%, transparent); content: ''; position: absolute; z-index: -1; inset-block: 0; inset-inline: -1.5rem; width: auto; height: auto; transform: skewY(-1.4deg); background-color: var(--field); background-image: var(--field-calm), repeating-linear-gradient(90deg, var(--field-line) 0 2.5rem, transparent 0 5rem); }
-	.areas__area:where(.areas--layout-fields .areas__list > :nth-child(4n + 2))::before { --field: color-mix(in oklab, var(--so-color-accent) 72%, var(--so-color-background)); background-image: var(--field-calm), repeating-linear-gradient(0deg, color-mix(in oklab, var(--so-color-text) 20%, var(--field)) 0 2px, transparent 0 0.75rem); }
-	.areas__area:where(.areas--layout-fields .areas__list > :nth-child(4n + 3))::before { --field: color-mix(in oklab, var(--so-color-brand) 36%, var(--so-color-background)); background-image: var(--field-calm), radial-gradient(circle, color-mix(in oklab, var(--so-color-brand) 30%, var(--field)) 0.62rem, transparent 0.68rem); background-size: auto, 2.5rem 2.5rem; }
+	.areas__area:where(.areas--layout-fields .areas__list > :nth-child(4n + 2)) { color: var(--so-color-on-accent, var(--so-color-text)); }
+	.areas__area:where(.areas--layout-fields .areas__list > :nth-child(4n + 2))::before { --field: color-mix(in oklab, var(--so-color-accent) 86%, var(--so-color-background)); background-image: var(--field-calm), repeating-linear-gradient(0deg, color-mix(in oklab, var(--so-color-text) 20%, var(--field)) 0 2px, transparent 0 0.75rem); }
+	.areas__area:where(.areas--layout-fields .areas__list > :nth-child(4n + 3))::before { --field: color-mix(in oklab, var(--so-color-brand) 31%, var(--so-color-background)); background-image: var(--field-calm), radial-gradient(circle, color-mix(in oklab, var(--so-color-brand) 30%, var(--field)) 0.62rem, transparent 0.68rem); background-size: auto, 2.5rem 2.5rem; }
 	.areas__area:where(.areas--layout-fields .areas__list > :nth-child(4n + 4))::before { --field: color-mix(in oklab, var(--so-color-accent) 16%, var(--so-color-surface)); background-image: var(--field-calm), repeating-linear-gradient(62deg, color-mix(in oklab, var(--so-color-brand) 34%, var(--field)) 0 0.5rem, transparent 0 1.4rem); }
 	.areas__area:where(.areas--layout-fields .areas__list > :nth-child(even))::before { transform: skewY(1.1deg); }
+	/* Slanted crops reach across the seams, but each link and keyboard outline stays inside its own field. */
+	.areas__area:where(.areas--layout-fields *)::before, .areas__area:where(.areas--layout-wiped *)::after { pointer-events: none; }
+	.areas__area:where(:is(.areas--layout-fields, .areas--layout-wiped) *:has(:global(.areas__name-link:focus-visible))) { outline-color: currentColor; outline-offset: calc(-1 * var(--so-space-xs)); }
+	.areas__area:where(.areas--layout-fields *):where(:dir(rtl))::before { background-position: top right; scale: -1 1; }
 	/* The words stand on a clear patch of their own field. */
 	.areas__name:where(.areas--layout-fields *) { justify-self: start; }
 	.areas__note:where(.areas--layout-fields *) { max-width: 18em; text-wrap: balance; }
@@ -665,5 +737,70 @@
 
 	@media (forced-colors: active) {
 		.areas__eyebrow::before, .areas__base::before, .areas__area--base::before { background: Highlight; }
+	}
+
+	/* The finder stays in the introduction, clear of the mapped links. */
+	.areas__lookup {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xs);
+		min-width: 0;
+		max-width: 32rem;
+		margin-block-start: var(--so-space-xs);
+	}
+	.areas__label {
+		font-family: var(--so-text-h3-family);
+		font-weight: var(--so-text-h3-weight);
+		font-stretch: var(--so-container-label-lettering, normal);
+	}
+	.areas__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--so-space-2xs) var(--so-space-sm); }
+	.areas__field {
+		flex: 1 1 12rem;
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		padding-inline: var(--so-space-sm);
+		background: var(--so-color-surface);
+		border: 1px solid var(--so-color-text);
+		border-radius: var(--so-radius-sm);
+	}
+	:where(.areas__field) :global(.areas__glass) { color: var(--so-color-text); flex: none; width: 1.125rem; height: 1.125rem; }
+	.areas__input {
+		appearance: none;
+		font: inherit;
+		font-size: var(--so-text-body-size);
+		min-width: 0;
+		width: 100%;
+		min-height: 46px;
+		padding: var(--so-space-xs) 0;
+		border: 0;
+		background: transparent;
+		color: var(--so-color-text);
+	}
+	.areas__input::-webkit-search-cancel-button { appearance: none; }
+	.areas__input:where(:focus-visible) { outline: none; }
+	.areas__field:where(:focus-within) { outline: 2px solid var(--areas-focus, var(--so-color-focus)); outline-offset: 3px; }
+	.areas__clear {
+		background: none;
+		border: 0;
+		color: inherit;
+		font: inherit;
+		min-height: 44px;
+		min-width: 44px;
+		max-width: 100%;
+		padding: 0;
+		text-align: start;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+	}
+	.areas__result:where(:not(.so-visually-hidden)) { display: grid; gap: var(--so-space-2xs); }
+	:where(:global(html:not(.so-js))) .areas__lookup { display: none; }
+	@media not print {
+		:where(.areas__area--match) .areas__name { outline: 2px solid currentColor; outline-offset: 0.15em; }
+	}
+	@media print {
+		.areas__lookup { display: none; }
 	}
 </style>

@@ -1,19 +1,11 @@
 <script>
-	/**
-	 * Product search, plain: a heading and supporting copy, then a search box that searches the store as a visitor
-	 * types, and what it finds: products as the runtime's cards, or with Suggestions as you type, plain links to products
-	 * and collections after the box, so Tab reaches them. Escape clears the search, a search that is no longer the one
-	 * typed is cancelled, and coming back from a product brings the search back. While the store is read, or when
-	 * nothing is found or it cannot be reached, it says so, with a button to try again, and how many were found is
-	 * announced. Its options (tone, and results or suggestions) are modifier classes for the theme to design. It keeps
-	 * the contract and carries no design: redesign it in the theme's own language.
-	 */
+	/** Search the store for products or suggest product and collection links as a visitor types. Escape clears the field. */
 	import { onMount } from 'svelte';
 	import { has } from '../runtime/util.js';
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { rememberSearch } from '../runtime/search-history.js';
-	import { collectionHref, productHref, productSearch } from '../runtime/shop.svelte.js';
+	import { collectionHref, productHref, productSearch, shopOn } from '../runtime/shop.svelte.js';
 	import { fill, visitorText } from '../runtime/visitor-text.js';
 
 	let {
@@ -26,6 +18,8 @@
 		showVendor = false,
 		showBadge = true,
 		quickAdd = false,
+		shape = 'portrait',
+		wholePicture = false,
 		quickAddLabel = '',
 		emptyMessage = '',
 		loadingMessage = '',
@@ -33,7 +27,9 @@
 		retryLabel = '',
 		variant_tone = 'default',
 		variant_layout = 'results',
+		columns = 'three-columns',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -53,7 +49,7 @@
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), or at its level without one. */
 	const cardLevel = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 
-	onMount(() => rememberSearch(input, search.history));
+	onMount(() => input ? rememberSearch(input, search.history) : undefined);
 
 	function submit(event) {
 		event.preventDefault();
@@ -67,8 +63,9 @@
 	}
 </script>
 
+{#if shopOn || so_editing}
 <section
-	class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, so_o?.root, className]}
+	class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, `shop-search--shape-${shape}`, wholePicture && 'shop-search--whole', `shop-search--count-${columns}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['shop-search__inner', so_o?.container]}>
@@ -76,12 +73,14 @@
 			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
-		<form class={['shop-search__form', so_o?.form]} role="search" onsubmit={submit}>
-			<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
+		<form class={['shop-search__form', so_o?.form]} role="search" aria-label={has(heading) ? heading : text().searchLandmark} onsubmit={submit}>
+			<label class="shop-search__label" for="{uid}-q">{has(label) ? label : text().searchLabel}</label>
 			<input
 				class={['shop-search__field', so_o?.field]}
 				id="{uid}-q"
 				type="search"
+				dir="auto"
+				enterkeyhint="search"
 				autocomplete="off"
 				{placeholder}
 				bind:this={input}
@@ -92,7 +91,7 @@
 		</form>
 		<div class="shop-search__found" id="{uid}-found">
 			{#if search.query.length >= 2}
-				<ShopNote status={found.status} empty={!total} sampled={found.unreached} retry={found.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+				<ShopNote status={found.status} empty={!total} sampled={found.unreached} retry={found.retry} loadingMessage={loadingMessage?.trim() || ''} emptyMessage={emptyMessage?.trim() || ''} errorMessage={errorMessage?.trim() || ''} retryLabel={retryLabel?.trim() || ''} />
 				{#if suggest && total}
 					<ul class={['shop-search__suggestions', so_o?.suggestions]}>
 						{#each products as item (item.id)}<li><a href={productHref(item.handle)}>{item.title}</a></li>{/each}
@@ -109,7 +108,7 @@
 									{showVendor}
 									{showBadge}
 									quickAddOn={quickAdd}
-									{quickAddLabel}
+									quickAddLabel={quickAddLabel?.trim() || ''}
 									cardClass={so_o?.card}
 									imageClass={so_o?.cardImage}
 									titleClass={so_o?.cardTitle}
@@ -127,6 +126,7 @@
 		</div>
 	</div>
 </section>
+{/if}
 
 <style>
 	/*
@@ -148,6 +148,7 @@
 	}
 
 	.shop-search {
+		container-type: inline-size;
 		align-content: center;
 		--so-radius-pill: var(--so-radius-sm);
 		--so-text-card-title-family: var(--so-text-h3-family);
@@ -174,6 +175,14 @@
 		text-transform: var(--so-text-h2-transform, none);
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
+	}
+	.shop-search__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
 	.shop-search__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: var(--so-color-muted); }
 	:where(.shop-search--tone-inverse) .shop-search__lead { color: color-mix(in srgb, currentColor 82%, transparent); }
@@ -216,14 +225,37 @@
 	.shop-search__suggestions > li:where(:last-child) { border-block-end: 1px solid var(--so-color-border); }
 	:where(.shop-search--tone-inverse) .shop-search__suggestions > li { border-color: color-mix(in srgb, currentColor 22%, transparent); }
 	:where(.shop-search__suggestions) :global(a) { display: flex; align-items: center; min-height: 48px; font-family: var(--so-text-h3-family); color: inherit; text-decoration: none; }
-	@media (min-width: 768px) {
+	@container (max-width: 23rem) {
+		.shop-search__grid { grid-template-columns: minmax(0, 1fr); }
+	}
+	@container (min-width: 768px) {
 		.shop-search__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--so-space-lg); }
-		:where(.shop-search--layout-two-columns) .shop-search__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		:where(.shop-search--count-two-columns) .shop-search__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
-	@media (min-width: 1024px) {
-		:where(.shop-search--layout-four-columns) .shop-search__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	@container (min-width: 1024px) {
+		:where(.shop-search--count-four-columns) .shop-search__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 	}
-	@media (max-width: 479.98px) {
-		.shop-search__more { justify-self: stretch; }
+	:where(.shop-search--tone-inverse) .shop-search__field { background: color-mix(in srgb, currentColor 8%, transparent); color: inherit; }
+	.shop-search__field::placeholder { color: color-mix(in srgb, currentColor 80%, transparent); opacity: 1; }
+	@media (hover: hover) { :where(.shop-search__suggestions) a:where(:hover) { text-decoration: underline; text-underline-offset: 0.17em; } }
+	.shop-search__grid:where(:has(> :only-child)) { grid-template-columns: minmax(0, 24rem); }
+	@container (min-width: 40rem) {
+		.shop-search__grid:where(:has(> :nth-child(2):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
+
+	/* Let a visitor tap any part of the item. Buying it is a separate, higher target. */
+	:where(.shop-search) :global(.shop-card) { position: relative; min-width: 0; height: 100%; }
+	:where(.shop-search) :global(.shop-card__body) { min-width: 0; flex-grow: 1; }
+	:where(.shop-search) :global(.shop-card__frame) { overflow: hidden; border-radius: var(--so-radius-md); }
+	.shop-search:where(.shop-search--shape-square) :global(img:where(.shop-card__image)) { aspect-ratio: 1; }
+	.shop-search:where(.shop-search--shape-wide) :global(img:where(.shop-card__image)) { aspect-ratio: 3 / 2; }
+	.shop-search:where(.shop-search--whole) :global(img:where(.shop-card__image)) { object-fit: contain; }
+	.shop-search :global(div:where(.shop-card__image)) { display: none; }
+	.shop-search :global(:where(.shop-card__frame:not(:has(img))) span:where(.shop-card__badge)) { position: static; display: inline-block; }
+	:where(.shop-search) :global(.shop-card__badge) { max-width: calc(100% - 2 * var(--so-space-xs)); }
+	:where(.shop-search) :global(.shop-card__link) { display: inline-flex; align-items: center; min-height: 44px; min-width: 0; }
+	:where(.shop-search) :global(.shop-card__link)::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+	.shop-search :global(button:where(.shop-card__add)) { position: relative; z-index: 2; margin-block-start: auto; }
+	:where(.shop-search) :global(.shop-card__link:where(:focus-visible)) { outline: none; }
+	:where(.shop-search) :global(.shop-card__link:where(:focus-visible))::after { outline: 3px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; }
 </style>

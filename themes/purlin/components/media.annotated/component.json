@@ -1,0 +1,510 @@
+{
+	"componentId": "media.annotated",
+	"contractVersion": 1,
+	"name": "Annotated photo",
+	"description": "Point out details of a job, sketch or site with numbered lines. The keys sit off the picture and jump to the notes below or beside it. Remove the image for a simple numbered list.",
+	"category": "media",
+	"tags": [
+		"diagram",
+		"photo",
+		"hotspots",
+		"floor plan",
+		"details",
+		"work",
+		"site visit",
+		"scope",
+		"key",
+		"numbered",
+		"tour"
+	],
+	"icon": "map-pin",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "The first visit",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 82
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Walking the garden",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Choose Heading 1 for the page title. It uses the larger title style. Other levels keep the section style and set the order for screen readers.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Where do you sit, which plants do you love and what gets in the way? Walk the space with us.",
+			"group": "Text",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Photo or drawing",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Picture",
+			"description": "The full picture stays in view. Check your points again if you replace it."
+		},
+		"items": {
+			"type": "list",
+			"label": "Numbered notes",
+			"itemLabel": "Note",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "New point",
+					"maxLength": 120,
+					"sampleDefault": true
+				},
+				"x": {
+					"type": "number",
+					"label": "From left (%)",
+					"default": 50,
+					"min": 0,
+					"max": 100,
+					"step": 1,
+					"description": "Percent of the whole picture, measured from the left edge, even in right-to-left text."
+				},
+				"y": {
+					"type": "number",
+					"label": "From top (%)",
+					"default": 50,
+					"min": 0,
+					"max": 100,
+					"step": 1,
+					"description": "Percent of the whole picture, measured from the top edge."
+				},
+				"description": {
+					"type": "string",
+					"label": "Detail",
+					"default": "",
+					"maxLength": 620,
+					"multiline": true
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 82
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "one",
+					"title": "Back door",
+					"x": 6,
+					"y": 34,
+					"description": "Where do you usually come into the garden? We measure the step and the width of the door.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "two",
+					"title": "The planting",
+					"x": 53,
+					"y": 34,
+					"description": "Tell us which plants to keep and when the sun reaches this bed.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "three",
+					"title": "A place to sit",
+					"x": 22,
+					"y": 67,
+					"description": "Allow space for a chair to pull out with someone walking past.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "four",
+					"title": "The way through",
+					"x": 61,
+					"y": 76,
+					"description": "Walk the route from the house to the gate. Think about what you carry through here.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"sampleDefault": true,
+			"max": 8,
+			"titleField": "title",
+			"min": 0,
+			"description": "Position the end of each line on the full picture. Notes keep their order when you move the points."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"image"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "body",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "list",
+									"tag": "ol",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "notes",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "note",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "description",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "link",
+															"label": {
+																"$item": "linkLabel"
+															},
+															"link": {
+																"$item": "link"
+															},
+															"when": {
+																"$item": "linkLabel"
+															},
+															"appearance": "text"
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Drawing and notes",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--plan-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "Share of the row for the drawing on a wide screen, in twelfths.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "More writing"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						},
+						{
+							"value": 7,
+							"label": "Standard"
+						},
+						{
+							"value": 8,
+							"label": "Larger drawing"
+						}
+					]
+				}
+			}
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Drawing",
+			"styleControls": [
+				"background",
+				"radius"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Numbered notes",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Note title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Detail",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Note link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and notes",
+			"part": "body",
+			"variable": "pictureShare",
+			"between": [
+				"figure",
+				"list"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "split",
+			"options": {
+				"split": {
+					"label": "Picture beside notes"
+				},
+				"below": {
+					"label": "Notes below the picture"
+				}
+			}
+		}
+	}
+}

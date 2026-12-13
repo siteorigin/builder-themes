@@ -26,5 +26,86 @@
 			"badge": "",
 			"description": ""
 		}
+	},
+	"wide-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-kitchen",
+				"alt": "Kitchen sink and mixer tap below a window"
+			},
+			"linkLabel": "Ask about a repair",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/repairs"
+			}
+		},
+		"variants": {
+			"shape": "wide",
+			"tone": "inverse"
+		}
+	},
+	"square-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-kitchen",
+				"alt": "Kitchen sink and mixer tap below a window"
+			},
+			"icon": "",
+			"badge": "",
+			"description": ""
+		},
+		"variants": {
+			"shape": "square",
+			"tone": "muted"
+		}
+	},
+	"service-icon": {
+		"props": {
+			"title": "Hot water",
+			"icon": "thermometer",
+			"badge": "Repairs",
+			"description": "Include a photo of the cylinder label so we can check the model.",
+			"linkLabel": "Request a visit",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"cleared-media": {
+		"props": {
+			"icon": "",
+			"image": {
+				"assetId": null,
+				"alt": "Missing picture"
+			},
+			"linkLabel": "Another service",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"shape": "wide"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "إصلاح الصنابير",
+			"description": "أخبرنا بمكان التسرب.",
+			"linkLabel": "اتصل بنا",
+			"link": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"badge": "المطبخ والحمام"
+		},
+		"variants": {
+			"tone": "muted"
+		}
 	}
 }

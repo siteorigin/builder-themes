@@ -1,8 +1,8 @@
 {
 	"componentId": "content.scope",
 	"contractVersion": 1,
-	"name": "Scope",
-	"description": "What a service or a job includes and what it leaves out, as two short lists under their own headings: a ticked list, a list marked with a dash, a note under them (how the work is priced, say) and an optional picture of the work beside them.",
+	"name": "Job scope",
+	"description": "Show what a quote includes and what would cost extra. Use one list or two, add a picture and finish with a note or a way to ask about the job.",
 	"category": "content",
 	"tags": [
 		"scope",
@@ -13,7 +13,11 @@
 		"exclusions",
 		"checklist",
 		"service",
-		"what you get"
+		"what you get",
+		"estimate",
+		"checklist",
+		"quote",
+		"exclusions"
 	],
 	"icon": "list-checks",
 	"properties": {
@@ -59,7 +63,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Choose Heading 1 only for the page title. The layout sets the size to fit its illustration. Other levels set the order for screen readers.",
 			"group": "Text"
 		},
 		"lead": {
@@ -73,7 +77,8 @@
 			"type": "string",
 			"label": "Included heading",
 			"default": "Included",
-			"group": "Included"
+			"group": "Included",
+			"description": "Name this list, especially when the two lists sit side by side."
 		},
 		"included": {
 			"type": "list",
@@ -85,7 +90,7 @@
 				"text": {
 					"type": "string",
 					"label": "Line",
-					"default": "Say one thing, in a few words",
+					"default": "Testing the repair before we leave",
 					"multiline": true,
 					"sampleDefault": true
 				}
@@ -93,15 +98,15 @@
 			"default": [
 				{
 					"id": "in-1",
-					"text": "We look at the problem and tell you what we find"
+					"text": "Finding the problem and explaining what needs to change"
 				},
 				{
 					"id": "in-2",
-					"text": "The repair or the fitting, and the parts it needs"
+					"text": "The parts and work listed in the quote"
 				},
 				{
 					"id": "in-3",
-					"text": "A test before we leave, and the mess cleared away"
+					"text": "Testing the repair and tidying up"
 				}
 			],
 			"sampleDefault": true
@@ -110,7 +115,8 @@
 			"type": "string",
 			"label": "Not included heading",
 			"default": "Not included",
-			"group": "Not included"
+			"group": "Not included",
+			"description": "Say whether these jobs are extra, excluded or done by another trade."
 		},
 		"excluded": {
 			"type": "list",
@@ -122,7 +128,7 @@
 				"text": {
 					"type": "string",
 					"label": "Line",
-					"default": "Say one thing, in a few words",
+					"default": "Making good the plaster or tiles",
 					"multiline": true,
 					"sampleDefault": true
 				}
@@ -130,7 +136,7 @@
 			"default": [
 				{
 					"id": "out-1",
-					"text": "Work we find on the way, until you have agreed it"
+					"text": "Extra work, unless you agree to it first"
 				}
 			],
 			"sampleDefault": true
@@ -150,7 +156,25 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"group": "Media"
+			"group": "Media",
+			"description": "Show the job or the fitting. Heat map centres the picture in bands of colour. The roller door uses a taller crop beside the lists."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Action",
+			"maxLength": 100,
+			"description": "Add a destination to show a button after the note."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
 		}
 	},
 	"copyFields": [
@@ -161,7 +185,8 @@
 		"included.text",
 		"excludedHeading",
 		"excluded.text",
-		"note"
+		"note",
+		"actionLabel"
 	],
 	"outline": {
 		"root": {
@@ -171,171 +196,199 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "intro",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							},
-							"when": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "lists",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "md-in",
+							"id": "intro",
 							"tag": "div",
-							"when": {
-								"$prop": "included"
-							},
 							"children": [
 								{
 									"kind": "text",
-									"id": "md-in-heading",
-									"tag": "h3",
+									"id": "eyebrow",
+									"tag": "p",
 									"text": {
-										"$prop": "includedHeading"
+										"$prop": "eyebrow"
 									},
-									"itemHeading": true,
 									"when": {
-										"$prop": "includedHeading"
+										"$prop": "eyebrow"
 									}
 								},
 								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "scopeColumn",
+							"tag": "div",
+							"children": [
+								{
 									"kind": "element",
-									"id": "md-in-list",
-									"tag": "ul",
+									"id": "lists",
+									"tag": "div",
 									"children": [
 										{
-											"kind": "repeat",
-											"id": "md-in-rows",
-											"list": "included",
+											"kind": "element",
+											"id": "includedGroup",
+											"tag": "div",
+											"when": {
+												"$prop": "included"
+											},
 											"children": [
 												{
-													"kind": "element",
-													"id": "row",
-													"tag": "li",
-													"when": {
-														"$item": "text"
+													"kind": "text",
+													"id": "md-in-heading",
+													"tag": "h3",
+													"text": {
+														"$prop": "includedHeading"
 													},
+													"itemHeading": true,
+													"when": {
+														"$prop": "includedHeading"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-in-list",
+													"tag": "ul",
 													"children": [
 														{
-															"kind": "text",
-															"id": "md-in-text",
-															"tag": "span",
-															"text": {
-																"$item": "text"
-															}
+															"kind": "repeat",
+															"id": "md-in-rows",
+															"list": "included",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "row",
+																	"tag": "li",
+																	"when": {
+																		"$item": "text"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-in-text",
+																			"tag": "span",
+																			"text": {
+																				"$item": "text"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "excludedGroup",
+											"tag": "div",
+											"when": {
+												"$prop": "excluded"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-out-heading",
+													"tag": "h3",
+													"text": {
+														"$prop": "excludedHeading"
+													},
+													"itemHeading": true,
+													"when": {
+														"$prop": "excludedHeading"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-out-list",
+													"tag": "ul",
+													"children": [
+														{
+															"kind": "repeat",
+															"id": "md-out-rows",
+															"list": "excluded",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "outRow",
+																	"tag": "li",
+																	"when": {
+																		"$item": "text"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-out-text",
+																			"tag": "span",
+																			"text": {
+																				"$item": "text"
+																			}
+																		}
+																	]
+																}
+															]
 														}
 													]
 												}
 											]
 										}
 									]
-								}
-							]
-						},
-						{
-							"kind": "element",
-							"id": "md-out",
-							"tag": "div",
-							"when": {
-								"$prop": "excluded"
-							},
-							"children": [
+								},
 								{
 									"kind": "text",
-									"id": "md-out-heading",
-									"tag": "h3",
+									"id": "note",
+									"tag": "p",
 									"text": {
-										"$prop": "excludedHeading"
+										"$prop": "note"
 									},
-									"itemHeading": true,
 									"when": {
-										"$prop": "excludedHeading"
+										"$prop": "note"
 									}
 								},
 								{
-									"kind": "element",
-									"id": "md-out-list",
-									"tag": "ul",
-									"children": [
-										{
-											"kind": "repeat",
-											"id": "md-out-rows",
-											"list": "excluded",
-											"children": [
-												{
-													"kind": "element",
-													"id": "outRow",
-													"tag": "li",
-													"when": {
-														"$item": "text"
-													},
-													"children": [
-														{
-															"kind": "text",
-															"id": "md-out-text",
-															"tag": "span",
-															"text": {
-																"$item": "text"
-															}
-														}
-													]
-												}
-											]
-										}
-									]
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
 								}
 							]
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "note",
-					"tag": "p",
-					"text": {
-						"$prop": "note"
-					},
-					"when": {
-						"$prop": "note"
-					}
 				}
 			]
 		}
@@ -392,7 +445,33 @@
 		"pictureColumn": {
 			"nodeId": "pictureColumn",
 			"label": "Picture side",
-			"styleControls": []
+			"styleControls": [],
+			"variables": {
+				"heatSpread": {
+					"css": "--scope-spread",
+					"kind": "number",
+					"label": "Heat band width",
+					"description": "How far the colour spreads from the picture in the heat map.",
+					"min": 75,
+					"max": 115,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Narrow"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 115,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -400,6 +479,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"color",
+				"textStyle"
 			]
 		},
 		"heading": {
@@ -515,6 +602,25 @@
 				"radius",
 				"aspectRatio"
 			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
 		}
 	},
 	"handles": [
@@ -550,13 +656,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"sign": {
+					"label": "Sign colour"
 				}
 			}
 		},
@@ -572,13 +681,13 @@
 					"label": "Under a roller door"
 				},
 				"union": {
-					"label": "Either side of a pipe joint"
+					"label": "Lists at a pipe joint"
 				},
 				"warmth": {
-					"label": "Heat spreading from the picture"
+					"label": "Heat map around the work"
 				},
 				"cupboard": {
-					"label": "On cupboard doors"
+					"label": "Fitted kitchen doors"
 				}
 			}
 		}

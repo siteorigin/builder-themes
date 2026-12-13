@@ -1,9 +1,5 @@
 <script>
-	/**
-	 * Section, plain: an empty band with one content area for an author's own headings, text, pictures and components.
-	 * Its options (tone, spacing, width, height and where the content sits) are modifier classes on the section for
-	 * the theme to design. It keeps the contract and carries no design: redesign it in the theme's own language.
-	 */
+	/** A band for the site owner’s own content, aligned to the same edges as the job sheets. */
 	let {
 		variant_tone = 'default',
 		variant_spacing = 'default',
@@ -46,16 +42,19 @@
 	 * A plain band for an author's own content: tone, spacing, width, height and where the content sits. The content
 	 * area is the page's container, so everything inside starts on the same edge as the sections around it.
 	 */
-	:where(.section--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
-	:where(.section--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
-	:where(.section--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
-	:where(.section--tone-brand) { background-color: var(--so-color-brand); color: var(--so-color-on-brand); }
-
-	.section { padding-block: var(--so-space-section); }
+	.section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		padding-block: var(--so-space-section);
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.section:where(.section--tone-muted) { background-color: var(--so-color-surface-alt); }
+	.section:where(.section--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	.section:where(.section--tone-brand) { background-color: var(--so-color-brand); color: var(--so-color-on-brand); }
 	.section:where(.section--spacing-compact) { padding-block: var(--so-space-2xl); }
 	.section:where(.section--spacing-spacious) { padding-block: calc(var(--so-space-section) * 1.4); }
 	.section:where(.section--spacing-none) { padding-block: 0; }
-	.section { display: grid; grid-template-columns: minmax(0, 1fr); }
 	:where(.section--height-medium) { min-height: 28rem; }
 	:where(.section--height-tall) { min-height: 40rem; }
 	:where(.section--height-screen) { min-height: 100svh; }
@@ -64,6 +63,7 @@
 	.section__container {
 		display: flex;
 		flex-direction: column;
+		min-width: 0;
 		gap: var(--so-space-lg);
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));

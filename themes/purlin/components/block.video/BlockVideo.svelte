@@ -1,13 +1,5 @@
 <script>
-	/**
-	 * Video, plain: one video and an optional caption, in a figure with nothing around it for the column, slot or design
-	 * it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
-	 *
-	 * The site's runtime VideoPlayer does the playing: a YouTube or Vimeo video waits behind a Play button on its poster
-	 * and loads the host's player only once a visitor presses it, and an MP4 or WebM file plays in the browser's own
-	 * player, with controls or as a muted loop. With no video, or one it cannot play, nothing shows.
-	 */
+	/** A video and an optional poster. Let the site player decide which addresses it can play. */
 	import { has } from '../runtime/util.js';
 	import VideoPlayer from '../runtime/VideoPlayer.svelte';
 	import { parseVideoUrl } from '../runtime/video.js';
@@ -32,7 +24,7 @@
 </script>
 
 <figure class={['video-block', `video-block--tone-${variant_tone}`, empty && `video-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<VideoPlayer {url} {title} {poster} {playback} class={so_o?.player} />
+	<VideoPlayer {url} title={has(title) ? title : caption} {poster} {playback} class={so_o?.player} />
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['video-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 
@@ -71,10 +63,11 @@
 		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
-	:where(.video-block--tone-inverse) .video-block__caption { border-block-start-color: color-mix(in srgb, currentColor 22%, transparent); color: color-mix(in srgb, currentColor 78%, transparent); }
+	:where(.video-block--tone-inverse) .video-block__caption { border-block-start-color: color-mix(in srgb, currentColor 22%, transparent); color: color-mix(in srgb, currentColor 80%, transparent); }
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */
 	:global(:where(html:not([data-so-editing]))) .video-block--empty {
 		display: none !important;
 	}
+	:where(.video-block) :global(.so-video__icon) { border-radius: var(--so-radius-sm); }
 </style>

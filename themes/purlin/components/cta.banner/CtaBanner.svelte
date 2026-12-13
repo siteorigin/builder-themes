@@ -1,10 +1,5 @@
 <script>
-	/**
-	 * Call to action, plain: a closing panel with an eyebrow, a heading, a line of copy, one button and an optional text
-	 * link. Its tone colours the panel rather than the band; tone and layout (centred or start-aligned) are modifier
-	 * classes for the theme to design. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
-	 */
+	/** A closing board for a quote request and a second way to get in touch. */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -12,14 +7,16 @@
 		eyebrow = 'Get a quote',
 		heading = 'Tell us what needs fixing',
 		headingLevel = 'h2',
-		lead = 'Send the job and where it is. We will look at it and quote it.',
+		lead = 'Tell us what’s wrong and which street you’re on. A photo can help us plan the visit.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_spacing = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -29,37 +26,41 @@
 	} = $props();
 
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	// In the editor, keep the unfinished buttons so their labels can be edited.
+	const primary = $derived(has(primaryLabel) && (has(primaryLink?.href) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink?.href) || so_editing));
 </script>
 
 <section
-	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
+	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, `cta--spacing-${variant_spacing}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['cta__inner', so_o?.container]}>
-		<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
-			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
-			{#if hasCopy}
-				<div class={['cta__copy', so_o?.content]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="cta__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
-				</div>
-			{/if}
-			{#if hasActions}
-				<div class={['cta__actions', so_o?.actions]}>
-					{#if has(primaryLabel)}
-						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
-					{/if}
-					{#if has(secondaryLabel)}
-						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
-					{/if}
-				</div>
-			{/if}
+	{#if hasCopy || primary || secondary || so_editing}
+		<div class={['cta__inner', so_o?.container]}>
+			<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
+				{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
+				{#if hasCopy}
+					<div class={['cta__copy', so_o?.content]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="cta__eyebrow">{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
+				{/if}
+				{#if primary || secondary}
+					<div class={['cta__actions', so_o?.actions]}>
+						{#if primary}
+							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
+						{/if}
+						{#if secondary}
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
+						{/if}
+					</div>
+				{/if}
+			</div>
 		</div>
-	</div>
+	{/if}
 </section>
 
 <style>
@@ -72,11 +73,12 @@
 	:where(.cta--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.cta--tone-inverse) { background-color: var(--so-color-background); color: var(--so-color-text); }
 
-	.cta { display: grid; align-content: stretch; }
-	.cta__inner { display: grid; width: 100%; margin-inline: auto; }
+	.cta { display: grid; grid-template-columns: minmax(0, 1fr); }
+	.cta__inner { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; margin-inline: auto; container: cta / inline-size; }
 	.cta__panel {
 		position: relative;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
 		align-items: center;
 		padding-block: var(--so-space-section);
@@ -123,6 +125,7 @@
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-accent, var(--so-color-text)) 88%, var(--so-color-accent));
 	}
+	:where(.cta--spacing-compact) .cta__panel { padding-block: var(--so-space-xl); }
 	.cta__copy { display: grid; gap: var(--so-space-sm); min-width: 0; max-width: 46rem; }
 	.cta__eyebrow {
 		display: flex;
@@ -153,7 +156,7 @@
 	}
 	.cta__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: color-mix(in srgb, currentColor 84%, transparent); }
 	:where(.cta--tone-muted) .cta__lead { color: var(--so-color-muted); }
-	.cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--so-space-sm) var(--so-space-lg); }
+	.cta__actions { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: var(--so-space-sm) var(--so-space-lg); }
 	/* The call link starts on the button's edge, not inset by a text button's padding. */
 	:where(.cta__actions) :global(.cta__link) {
 		padding-inline: 0;
@@ -161,15 +164,30 @@
 		font-weight: var(--so-text-display-weight);
 		font-variant-numeric: tabular-nums;
 	}
-	@media (max-width: 599.98px) {
-		.cta__actions { flex-direction: column; align-items: stretch; }
+	:where(.cta--layout-centered) .cta__panel { justify-items: center; text-align: center; }
+	:where(.cta--layout-centered) .cta__copy { justify-items: center; }
+	:where(.cta--layout-centered) .cta__actions { justify-content: center; }
+	:where(.cta--layout-centered) :global(.cta__link) { text-align: center; }
+	@container cta (max-width: 599.98px) {
+		.cta__actions { flex-direction: column; align-items: stretch; width: 100%; }
+		:where(.cta--layout-centered) .cta__actions { align-items: center; }
 		:where(.cta__actions) :global(.so-btn--primary) { width: 100%; }
 	}
-	@media (min-width: 900px) {
-		.cta__panel { grid-template-columns: minmax(0, 1fr) auto; gap: var(--so-space-2xl); }
-		.cta__actions { flex-direction: column; align-items: stretch; gap: var(--so-space-sm); min-width: 14rem; text-align: center; }
-		:where(.cta:not(.cta--layout-start) .cta__actions) :global(:is(.cta__action, .cta__link)) { box-sizing: border-box; width: 100%; justify-content: center; }
-		:where(.cta--layout-start) .cta__panel { grid-template-columns: minmax(0, 1fr); row-gap: var(--so-space-lg); }
-		:where(.cta--layout-start) .cta__actions { flex-direction: row; align-items: center; gap: var(--so-space-lg); min-width: 0; text-align: start; }
+	@container cta (min-width: 900px) {
+		/* Reserve a column only if both sides are present. Long labels can wrap inside it. */
+		:where(.cta--layout-default) .cta__panel:where(:has(> .cta__copy + .cta__actions)) {
+			grid-template-columns: minmax(0, 1fr) fit-content(42%);
+			column-gap: var(--so-space-2xl);
+		}
+		:where(.cta--layout-default .cta__copy) + .cta__actions {
+			flex-direction: column;
+			align-items: stretch;
+			gap: var(--so-space-sm);
+			min-width: min(14rem, 36cqi);
+		}
+		:where(.cta--layout-default .cta__copy + .cta__actions) :global(:is(.cta__action, .cta__link)) {
+			width: 100%;
+			justify-content: center;
+		}
 	}
 </style>

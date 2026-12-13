@@ -61,7 +61,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Choose Heading 1 only for the page title. The layout sets the size to fit its illustration. Other levels set the order for screen readers.",
 			"group": "Text"
 		},
 		"lead": {
@@ -131,6 +131,31 @@
 			"max": 8,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"openAt": {
+			"type": "number",
+			"label": "Open at step",
+			"default": 1,
+			"min": 1,
+			"max": 8,
+			"group": "Steps",
+			"description": "The first expandable step is 1. A larger number than the number of steps opens the last.",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "props"
+					},
+					"effect": "hide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "built"
+					},
+					"effect": "hide"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -148,66 +173,86 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-steps",
-					"tag": "ol",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-step",
-							"list": "steps",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "layout",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "step",
-									"tag": "li",
+									"id": "list",
+									"tag": "ol",
 									"children": [
 										{
-											"kind": "text",
-											"id": "stepTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true,
-											"headingInMarkdownOnly": true
-										},
-										{
-											"kind": "text",
-											"id": "stepText",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
+											"kind": "repeat",
+											"id": "md-step",
+											"list": "steps",
+											"children": [
+												{
+													"kind": "element",
+													"id": "step",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "stepTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "stepText",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -301,7 +346,21 @@
 					"min": 40,
 					"max": 66,
 					"step": 2,
-					"default": 52
+					"default": 52,
+					"presets": [
+						{
+							"value": 40,
+							"label": "Letterbox"
+						},
+						{
+							"value": 52,
+							"label": "Wide"
+						},
+						{
+							"value": 66,
+							"label": "Tall"
+						}
+					]
 				}
 			}
 		},
@@ -331,7 +390,8 @@
 				"paddingBlockStart",
 				"paddingBlockEnd",
 				"minHeight"
-			]
+			],
+			"list": "steps"
 		},
 		"stepText": {
 			"nodeId": "stepText",
@@ -355,8 +415,10 @@
 			"styleControls": [
 				"aspectRatio",
 				"radius",
-				"shadow"
-			]
+				"shadow",
+				"objectPosition"
+			],
+			"list": "steps"
 		},
 		"stepFrame": {
 			"nodeId": "stepFrame",

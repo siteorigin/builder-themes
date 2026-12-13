@@ -1,13 +1,6 @@
 <script>
-	/**
-	 * Map, plain: an eyebrow, a heading and supporting copy, then one place on an OpenStreetMap or Google Maps map in the
-	 * site's runtime map frame, with its address and a link to directions. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
-	 *
-	 * The frame shows a placeholder with a Show map button that names the place and the provider, and loads the
-	 * provider's map only when a visitor presses it; the directions link works without it. Settings that name no place
-	 * show no map.
-	 */
+	/** The site’s map and directions for a single place. Leave the provider unloaded until a visitor asks to see the map. */
+	import { readMap } from '../runtime/map.js';
 	import { has } from '../runtime/util.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
 
@@ -22,6 +15,8 @@
 		longitude = '',
 		title = '',
 		variant_tone = 'default',
+		variant_layout = 'split',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -33,9 +28,9 @@
 </script>
 
 <!-- Published with no place to show, the section leaves nothing behind; the editor keeps it to fill. -->
-{#if has(address) || (has(latitude) && has(longitude)) || so_text}
+{#if readMap({ provider, address, latitude, longitude }) || so_editing}
 <section
-	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]}
+	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, `map-section--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['map-section__inner', so_o?.container]}>
@@ -70,6 +65,7 @@
 	}
 	.map-section {
 		align-content: center;
+		container-type: inline-size;
 		padding-block: var(--so-space-section);
 	}
 	:where(.map-section--tone-inverse) {
@@ -117,21 +113,34 @@
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
+	.map-section__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	.map-section__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--map-section-quiet); text-wrap: pretty; }
 
 	/* Where we are: the words at the start edge and the map beside them from 1024 px, on the site grid. */
-	@media (min-width: 1024px) {
-		.map-section__inner {
+	@container (min-width: 1024px) {
+		:where(.map-section--layout-split) .map-section__inner {
 			--map-section-columns: max(2, var(--so-grid-columns));
 			--map-section-rail: round(max(1, min(var(--map-section-columns) - 1, var(--map-section-columns) * var(--map-section-split) / 12)), 1);
 			grid-template-columns: repeat(var(--map-section-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		.map-section__intro { grid-column: 1 / span var(--map-section-rail); max-width: none; }
-		.map-section__main { grid-column: calc(var(--map-section-rail) + 1) / -1; }
-		.map-section__intro:where(:has(+ .map-section__main:empty)) { grid-column: 1 / -1; }
-		.map-section__main:where(:only-child) { grid-column: 1 / -1; }
+		:where(.map-section--layout-split) .map-section__intro { grid-column: 1 / span var(--map-section-rail); max-width: none; }
+		:where(.map-section--layout-split) .map-section__main { grid-column: calc(var(--map-section-rail) + 1) / -1; }
+		:where(.map-section--layout-split) .map-section__intro:where(:has(+ .map-section__main:empty)) { grid-column: 1 / -1; }
+		:where(.map-section--layout-split) .map-section__main:where(:only-child) { grid-column: 1 / -1; }
 	}
 	@media (forced-colors: active) { .map-section__eyebrow::before { background: Highlight; } }
+	:where(.map-section) :global(.so-map__icon) { border-radius: var(--so-radius-sm); }
+	:where(.map-section--tone-inverse) :global(.so-map__icon) {
+		background: var(--so-color-accent);
+		color: var(--so-color-on-accent, var(--so-color-inverse));
+	}
 </style>

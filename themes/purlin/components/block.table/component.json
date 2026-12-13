@@ -32,75 +32,75 @@
 				"columns": [
 					{
 						"id": "col_item",
-						"label": "Item"
+						"label": "Job"
 					},
 					{
 						"id": "col_when",
-						"label": "When"
+						"label": "Visit"
 					},
 					{
 						"id": "col_price",
-						"label": "Price",
+						"label": "Labour",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "row_1",
+						"id": "job_0",
 						"cells": {
 							"col_item": [
 								{
-									"text": "First item"
+									"text": "Tap washer"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Mondays"
+									"text": "One visit"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$10"
+									"text": "From $45"
 								}
 							]
 						}
 					},
 					{
-						"id": "row_2",
+						"id": "job_1",
 						"cells": {
 							"col_item": [
 								{
-									"text": "Second item"
+									"text": "Sink trap"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Wednesdays"
+									"text": "One visit"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$20"
+									"text": "From $70"
 								}
 							]
 						}
 					},
 					{
-						"id": "row_3",
+						"id": "job_2",
 						"cells": {
 							"col_item": [
 								{
-									"text": "Third item"
+									"text": "New pipework"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Saturdays"
+									"text": "Site visit"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$40"
+									"text": "By quote"
 								}
 							]
 						}
@@ -113,6 +113,20 @@
 			"type": "boolean",
 			"label": "Use the first column as row headings",
 			"default": false
+		},
+		"fitSmall": {
+			"type": "boolean",
+			"label": "Fit short tables on phones",
+			"default": true,
+			"group": "Table",
+			"description": "Let up to three columns share the available width. Switch off for long entries that read better in wide cells."
+		},
+		"printGroups": {
+			"type": "boolean",
+			"label": "Split wide tables on paper",
+			"default": true,
+			"group": "Table",
+			"description": "Print up to six columns at a time, repeating the first when it names the rows. Turn off for a single wide sheet."
 		}
 	},
 	"parts": {

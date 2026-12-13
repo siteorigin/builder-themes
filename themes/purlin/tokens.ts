@@ -31,7 +31,7 @@ export const PURLIN_TOKENS: TokenDef[] = [
   { id: 'color.sign-mark', label: 'Sign mark', group: 'color', value: '#f7b52c', description: 'The small square that starts the label on the opening sign.' },
   { id: 'color.sheet', label: 'Job sheet', group: 'color', value: '#fcfdf9', description: 'The strip of services that closes the opening sign.' },
   { id: 'color.on-sheet', label: 'Text on the job sheet', group: 'color', value: '#13211d' },
-  { id: 'color.sheet-mark', label: 'Job sheet marks', group: 'color', value: '#f7b52c', description: 'The squared marks that start each service on the strip.' },
+  { id: 'color.sheet-mark', label: 'Job sheet marks', group: 'color', value: '#174e40', description: 'The squared marks that start each service on the strip.' },
   { id: 'color.on-accent', label: 'Text on the accent', group: 'color', value: '#13211d', description: 'The ink on the highlight: the phone number at the top of every page, and the squared keys.' },
   { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: '#1d5fd0' },
   { id: 'color.error', label: 'Errors', group: 'color', value: '#b3261e' },

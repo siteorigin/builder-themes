@@ -1,9 +1,5 @@
 <script>
-	/**
-	 * Content with image, plain: a large picture, then an eyebrow, a heading, rich text, a list of check-marked points
-	 * and up to two actions (the picture after them with Image last). It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
-	 */
+	/** A work photograph, an optional caption and a list of what the visit includes. */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
@@ -12,10 +8,12 @@
 
 	let {
 		eyebrow = 'About the work',
-		heading = 'A local plumber who does the job properly',
+		heading = 'Who comes to your door',
 		headingLevel = 'h2',
 		body = [],
 		points,
+		marker = 'check',
+		caption = '',
 		image = { src: null, alt: '' },
 		actionLabel = '',
 		actionLink = null,
@@ -24,6 +22,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -34,53 +33,70 @@
 	} = $props();
 
 	/** A visitor sees the picture only when one is chosen; the editor keeps its placeholder so one can be. */
-	const pictured = $derived(Boolean(image?.src || so_text));
+	const pictured = $derived(Boolean(image?.src || so_editing));
+	const actionReady = $derived(has(actionLabel) && (so_editing || has(actionLink?.href)));
+	const linkReady = $derived(has(linkLabel) && (so_editing || has(link?.href)));
+	const hasPoints = $derived(points?.some((point) => has(point.text)));
+	const hasCopy = $derived(has(eyebrow) || has(heading) || has(body) || hasPoints || actionReady || linkReady || so_editing);
 </script>
 
 {#snippet picture()}
 	{#if pictured}
-	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes="100vw" class={['media__image', so_o?.media]} />
-	</figure>
+		<figure class={['media__frame', so_o?.frame]}>
+			<div class="media__crop"><SoImage {image} eager={so_eager} sizes="100vw" class={['media__image', so_o?.media]} /></div>
+			{#if has(caption)}
+				<figcaption data-so-text={so_text?.('caption')} class={['media__caption', so_o?.caption]}>{caption}</figcaption>
+			{/if}
+		</figure>
 	{/if}
 {/snippet}
 
+{#if hasCopy || pictured}
 <section
 	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, !pictured && 'media--bare', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
 		{#if variant_layout !== 'media-end'}{@render picture()}{/if}
-		<div class={['media__content', so_o?.content]}>
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-			{#if has(points)}
-				<ul class={['media__points', so_o?.points]}>
-					{#each points as point (point.id)}
-						<li class="media__point">
-							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
-							<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
-						</li>
-					{/each}
-				</ul>
-			{/if}
-			{#if has(actionLabel) || has(linkLabel)}
-				<div class={['media__actions', so_o?.actions]}>
-					{#if has(actionLabel)}
-						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
-					{/if}
-					{#if has(linkLabel)}
-						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
-					{/if}
-				</div>
-			{/if}
-		</div>
+		{#if hasCopy}
+			<div class={['media__content', so_o?.content]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+				{#if hasPoints}
+					<svelte:element this={marker === 'numbers' ? 'ol' : 'ul'} class={['media__points', so_o?.points]}>
+						{#each points as point (point.id)}
+							{#if has(point.text)}
+								<li class="media__point">
+									{#if marker !== 'none'}
+										<span aria-hidden="true" class={['media__mark', marker === 'square' && 'media__square', marker === 'numbers' && 'media__number', so_o?.mark, so_oi?.[point.id]?.mark]}>
+											{#if marker === 'check'}<SoIcon name="check" />{/if}
+										</span>
+									{/if}
+									<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+								</li>
+							{/if}
+						{/each}
+					</svelte:element>
+				{/if}
+				{#if actionReady || linkReady}
+					<div class={['media__actions', so_o?.actions]}>
+						{#if actionReady}
+							<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+						{/if}
+						{#if linkReady}
+							<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+						{/if}
+					</div>
+				{/if}
+			</div>
+		{/if}
 		{#if variant_layout === 'media-end'}{@render picture()}{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/*
@@ -91,7 +107,7 @@
 	:where(.media--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.media--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --media-rule: color-mix(in srgb, currentColor 24%, transparent); --media-quiet: color-mix(in srgb, currentColor 80%, transparent); }
 
-	.media { align-content: center; padding-block: var(--so-space-section); }
+	.media { align-content: center; padding-block: var(--so-space-section); overflow-wrap: anywhere; container: story / inline-size; }
 	.media__inner {
 		display: grid;
 		gap: var(--so-space-xl);
@@ -101,7 +117,9 @@
 		min-width: 0;
 	}
 	.media__inner { --media-split: 7; align-items: center; }
-	.media__frame { margin: 0; min-width: 0; overflow: hidden; border-radius: var(--so-radius-lg); background: var(--so-color-surface-alt); }
+	.media__frame { margin: 0; min-width: 0; border-radius: var(--so-radius-lg); }
+	.media__crop { overflow: hidden; border-radius: inherit; background: var(--so-color-surface-alt); }
+	.media__caption { padding-block-start: var(--so-space-sm); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	:where(.media__frame) :global(.media__image) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 	:where(.media__frame) :global(img.media__image) { display: block; }
 	.media__content { --media-heading-split: 5; display: grid; align-content: center; justify-items: start; gap: var(--so-space-md); min-width: 0; }
@@ -128,7 +146,8 @@
 		text-transform: var(--so-text-h2-transform, none);
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
-	}	/* As a page's title the heading takes the page title's size. */
+	}
+	/* As a page's title the heading takes the page title's size. */
 	.media__heading:where(h1) {
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
@@ -139,8 +158,8 @@
 	}
 
 	:where(.media__content) :global(.media__body) { max-width: 36em; }
-	.media__points { display: grid; gap: var(--so-space-sm); margin: 0; padding: 0; list-style: none; }
-	.media__point { display: flex; align-items: flex-start; gap: var(--so-space-sm); }
+	.media__points { display: grid; counter-reset: point; gap: var(--so-space-sm); margin: 0; padding: 0; list-style: none; }
+	.media__point { display: flex; counter-increment: point; align-items: flex-start; gap: var(--so-space-sm); }
 	.media__mark {
 		flex: none;
 		display: grid;
@@ -154,20 +173,22 @@
 		background: var(--so-surface-ink, var(--so-color-brand));
 		color: var(--so-surface-ink-text, var(--so-color-on-brand));
 	}
+	.media__square { width: 0.55em; height: 0.55em; margin-block-start: calc((1lh - 0.55em) / 2); }
+	.media__number::before { content: counter(point); font-family: var(--so-text-eyebrow-family); font-weight: var(--so-text-eyebrow-weight); font-variant-numeric: tabular-nums; }
 	@media (forced-colors: active) { .media__mark { border: 1px solid CanvasText; } }
 	:where(.media__mark) :global(.so-icon) { width: 0.95rem; height: 0.95rem; }
 	.media__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--so-space-sm) var(--so-space-md); margin-block-start: var(--so-space-xs); }
 	:where(.media__actions) :global(.media__link) { padding-block: var(--so-space-sm); padding-inline: 0; }
 
-	@media (max-width: 599.98px) {
-		.media__actions { flex-direction: column; align-items: stretch; }
+	@container story (max-width: 599.98px) {
+		.media__actions { flex-direction: column; align-items: flex-start; justify-self: stretch; }
 		:where(.media__actions) :global(.so-btn--primary) { width: 100%; }
 	}
 	/* Stacked on a tablet the picture is a band, not a screenful: 4:3 across the whole width would fill the screen. */
-	@media (min-width: 600px) and (max-width: 1023.98px) {
+	@container story (min-width: 600px) and (max-width: 1023.98px) {
 		:where(.media__frame) :global(.media__image) { aspect-ratio: 16 / 9; }
 	}
-	@media (min-width: 1024px) {
+	@container story (min-width: 1024px) {
 		.media__inner {
 			--media-columns: max(2, var(--so-grid-columns));
 			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
@@ -180,6 +201,7 @@
 		:where(.media--layout-media-end) .media__inner { --media-line: calc(var(--media-columns) - var(--media-span) + 1); }
 		:where(.media--layout-media-end) .media__frame { grid-column: var(--media-line) / -1; }
 		:where(.media--layout-media-end) .media__content { grid-column: 1 / var(--media-line); }
+		.media__frame:where(:only-child) { grid-column: 1 / -1; }
 		/* With no picture the copy keeps a reading column at the start edge rather than half a row. */
 		:where(.media--bare) .media__content { grid-column: 1 / -1; max-width: 48rem; }
 		/* With no picture the heading keeps the start side and the words take the end, so neither half stands empty. */

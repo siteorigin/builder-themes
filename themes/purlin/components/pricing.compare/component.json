@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
-	"name": "Pricing comparison",
-	"description": "Two to four plans compared feature by feature: each row a check, a dash or a short note per plan, with the recommended plan highlighted. There is no checkout.",
+	"name": "Package comparison",
+	"description": "Compare up to four packages, with ticks, dashes or a written answer for each feature. On a phone each answer repeats the plan name beside it.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -21,13 +21,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Care visits",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Which garden visit fits?",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -61,13 +62,13 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Choose Heading 1 for the page title. It uses the larger title style. Other levels keep the section style and set the order for screen readers.",
 			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what every plan has in common.",
+			"default": "Choose the work you need done. We price the visit after a walk through the garden.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -79,20 +80,18 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan one",
+					"default": "Quick tidy",
 					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$20",
-					"sampleDefault": true
+					"default": ""
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month",
-					"sampleDefault": true
+					"default": ""
 				},
 				"actionLabel": {
 					"type": "string",
@@ -109,16 +108,16 @@
 				}
 			},
 			"default": {
-				"name": "Plan one",
-				"price": "$20",
-				"period": "per month",
+				"name": "Quick tidy",
+				"price": "",
+				"period": "",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
 					"target": ""
 				}
 			},
-			"description": "Always shown.",
+			"description": "Clear the name to leave out this column.",
 			"group": "Plans"
 		},
 		"planTwo": {
@@ -128,19 +127,18 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan two",
+					"default": "Regular care",
 					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$40",
-					"sampleDefault": true
+					"default": ""
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month"
+					"default": ""
 				},
 				"actionLabel": {
 					"type": "string",
@@ -157,16 +155,16 @@
 				}
 			},
 			"default": {
-				"name": "Plan two",
-				"price": "$40",
-				"period": "per month",
+				"name": "Regular care",
+				"price": "",
+				"period": "",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
 					"target": ""
 				}
 			},
-			"description": "Always shown.",
+			"description": "Clear the name to leave out this column.",
 			"group": "Plans"
 		},
 		"planThree": {
@@ -176,19 +174,18 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan three",
+					"default": "Seasonal work",
 					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "Custom"
+					"default": ""
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month",
-					"sampleDefault": true
+					"default": ""
 				},
 				"actionLabel": {
 					"type": "string",
@@ -205,16 +202,16 @@
 				}
 			},
 			"default": {
-				"name": "Plan three",
-				"price": "Custom",
-				"period": "per month",
+				"name": "Seasonal work",
+				"price": "",
+				"period": "",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
 					"target": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Clear the name to leave out this column.",
 			"group": "Plans"
 		},
 		"planFour": {
@@ -260,7 +257,7 @@
 					"target": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Clear the name to leave out this column.",
 			"group": "Plans"
 		},
 		"highlightLabel": {
@@ -268,7 +265,8 @@
 			"label": "Recommended label",
 			"default": "Recommended",
 			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
-			"group": "Plans"
+			"group": "Plans",
+			"maxLength": 56
 		},
 		"features": {
 			"type": "list",
@@ -386,21 +384,8 @@
 			},
 			"default": [
 				{
-					"id": "item-1",
-					"feature": "First feature",
-					"detail": "A short line on what this feature covers",
-					"one": "included",
-					"oneNote": "",
-					"two": "included",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-2",
-					"feature": "Second feature",
+					"id": "job-0",
+					"feature": "Edges and paths",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -412,8 +397,21 @@
 					"fourNote": ""
 				},
 				{
-					"id": "item-3",
-					"feature": "Third feature",
+					"id": "job-1",
+					"feature": "Mowing",
+					"detail": "When the ground is dry enough.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "job-2",
+					"feature": "Weeding the beds",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -425,67 +423,41 @@
 					"fourNote": ""
 				},
 				{
-					"id": "item-4",
-					"feature": "Fourth feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "included",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-5",
-					"feature": "Fifth feature",
+					"id": "job-3",
+					"feature": "Trimming hedges",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
 					"two": "text",
-					"twoNote": "A note",
+					"twoNote": "In season",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "job-4",
+					"feature": "Preparing new beds",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "job-5",
+					"feature": "Green waste",
+					"detail": "We can use your compost bin or take clippings away.",
+					"one": "text",
+					"oneNote": "One bag",
+					"two": "text",
+					"twoNote": "Two bags",
 					"three": "text",
-					"threeNote": "A note",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-6",
-					"feature": "Sixth feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "included",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-7",
-					"feature": "Seventh feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "excluded",
-					"twoNote": "A note",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-8",
-					"feature": "Eighth feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "excluded",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
+					"threeNote": "By volume",
 					"four": "text",
 					"fourNote": ""
 				}
@@ -511,11 +483,26 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "A short note on what the prices leave out.",
+			"default": "A first visit includes time to measure beds and check access for equipment.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",
 			"sampleDefault": true
+		},
+		"wordLabels": {
+			"type": "boolean",
+			"label": "Show words with ticks and dashes",
+			"default": false,
+			"group": "Table",
+			"description": "Display the Included and Not included labels beside the marks. The labels are always available to screen readers."
+		},
+		"unknownLabel": {
+			"type": "string",
+			"label": "When no answer is supplied",
+			"default": "Ask us",
+			"group": "Table",
+			"maxLength": 56,
+			"description": "Used for Note only when its text is blank. Clear the label to leave those cells empty."
 		}
 	},
 	"copyFields": [

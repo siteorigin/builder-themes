@@ -2,7 +2,7 @@
 	"componentId": "shell.footer",
 	"contractVersion": 1,
 	"name": "Footer",
-	"description": "The site’s footer on every page: its name, tagline and social links, up to four titled columns of page links and one of contact details, and the small print with the copyright and policy links. Each link’s Column says which column shows it. Its Newsletter sign-up slot takes one Signup form, shown above the small print on every page that shows the footer.",
+	"description": "Contact details, up to four link columns and the small print. Add a line drawing of the neighbourhood or workshop beside the copyright, or keep a single row of page links.",
 	"category": "shell",
 	"tags": [
 		"footer",
@@ -13,7 +13,12 @@
 		"privacy",
 		"legal",
 		"social",
-		"bottom"
+		"bottom",
+		"hours",
+		"phone",
+		"directory",
+		"workshop",
+		"street"
 	],
 	"icon": "panel-bottom",
 	"properties": {
@@ -36,40 +41,86 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "Leave empty to show the shared header’s logo, which then changes with it. Choose a picture to give the footer one of its own, such as a light version for a dark footer."
+			"description": "Leave empty to show the shared header’s logo, which then changes with it. Choose a picture to give the footer one of its own, such as a light version for a dark footer.",
+			"rules": [
+				{
+					"when": {
+						"prop": "showLogo",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"showSiteName": {
 			"type": "boolean",
 			"label": "Show site name",
 			"default": true,
-			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name."
+			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name.",
+			"rules": [
+				{
+					"when": {
+						"prop": "showLogo",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
-			"default": "A line about what this site is for.",
+			"default": "Plumbing repairs and new fittings in Harbour Bay.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"linksHeading": {
 			"type": "string",
 			"label": "Column 1 heading",
-			"default": "Explore"
+			"default": "Explore",
+			"description": "Names the first group of page links. In One row this is the navigation label for screen readers."
 		},
 		"links2Heading": {
 			"type": "string",
 			"label": "Column 2 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"links3Heading": {
 			"type": "string",
 			"label": "Column 3 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"links4Heading": {
 			"type": "string",
 			"label": "Column 4 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"links": {
 			"type": "list",
@@ -123,7 +174,16 @@
 		"contactHeading": {
 			"type": "string",
 			"label": "Contact heading",
-			"default": "Contact"
+			"default": "Contact",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"contact": {
 			"type": "list",
@@ -147,23 +207,23 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "hello@example.com",
+					"label": "(555) 010-0142",
 					"link": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "tel",
+						"target": "+15550100142"
 					}
 				},
 				{
 					"id": "item-2",
-					"label": "+1 555 0134",
+					"label": "hello@harbourplumbing.example",
 					"link": {
-						"type": "tel",
-						"target": "+15550134"
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
 					}
 				},
 				{
 					"id": "item-3",
-					"label": "Street address, Town",
+					"label": "Mon to Fri, 7:30 to 17:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -172,7 +232,16 @@
 			],
 			"max": 8,
 			"titleField": "label",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"copyright": {
 			"type": "string",
@@ -236,6 +305,25 @@
 			"max": 12,
 			"titleField": "label",
 			"description": "Your profiles, as one-colour marks under the tagline."
+		},
+		"drawingAccent": {
+			"label": "Drawing accent",
+			"type": "token",
+			"tokenGroup": "color",
+			"default": {
+				"token": "color.accent"
+			},
+			"group": "Drawing",
+			"description": "The highlights in the windows or workshop doors. This does not change the text or links.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "drawing",
+						"equals": "none"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -364,13 +452,57 @@
 				"fontWeight",
 				"color"
 			]
+		},
+		"tagline": {
+			"nodeId": "tagline",
+			"label": "Tagline",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Column headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"contact": {
+			"nodeId": "contact",
+			"label": "Contact lines",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"phone": {
+			"nodeId": "phone",
+			"label": "Phone number",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"fontSize",
+				"fontWeight"
+			]
+		},
+		"drawing": {
+			"nodeId": "drawing",
+			"label": "Line drawing",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"slots": {
 		"newsletter": {
 			"label": "Newsletter sign-up",
 			"description": "One Signup form, above the footer's small print.",
-			"componentIds": ["block.signup"],
+			"componentIds": [
+				"block.signup"
+			],
 			"max": 1
 		}
 	},
@@ -399,6 +531,66 @@
 				"minimal": {
 					"label": "One row"
 				}
+			}
+		},
+		"drawing": {
+			"label": "Drawing",
+			"prop": "variant_drawing",
+			"default": "none",
+			"options": {
+				"none": {
+					"label": "None"
+				},
+				"street": {
+					"label": "High street"
+				},
+				"workshop": {
+					"label": "Workshop"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"contact.label": {
+			"variant": {
+				"layout": [
+					"default"
+				]
+			}
+		},
+		"contactHeading": {
+			"variant": {
+				"layout": [
+					"default"
+				]
+			}
+		},
+		"linksHeading": {
+			"variant": {
+				"layout": [
+					"default"
+				]
+			}
+		},
+		"links2Heading": {
+			"variant": {
+				"layout": [
+					"default"
+				]
+			}
+		},
+		"links3Heading": {
+			"variant": {
+				"layout": [
+					"default"
+				]
+			}
+		},
+		"links4Heading": {
+			"variant": {
+				"layout": [
+					"default"
+				]
 			}
 		}
 	}

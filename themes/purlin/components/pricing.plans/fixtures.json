@@ -250,7 +250,8 @@
 						"target": "hello@example.com"
 					}
 				}
-			]
+			],
+			"headingLevel": "h1"
 		}
 	},
 	"one-item": {
@@ -301,6 +302,1231 @@
 			"eyebrow": "",
 			"lead": "",
 			"plans": []
+		}
+	},
+	"rows": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Leak inspection",
+					"description": "A first look at a leak or a recurring blockage.",
+					"pricePrefix": "",
+					"price": "Quoted",
+					"priceNote": "after a call",
+					"period": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Trace the fault"
+									}
+								],
+								[
+									{
+										"text": "Explain the options"
+									}
+								],
+								[
+									{
+										"text": "Write up the findings"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about leak inspection",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Plumbing repair",
+					"description": "One visit to put the fault right.",
+					"pricePrefix": "",
+					"price": "Quoted",
+					"priceNote": "before we start",
+					"period": "",
+					"badge": "Includes the parts and labour we agree",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Inspect the fault"
+									}
+								],
+								[
+									{
+										"text": "Agree parts and labour"
+									}
+								],
+								[
+									{
+										"text": "Test the repair"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about plumbing repair",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Kitchen refit",
+					"description": "A change to a kitchen or bathroom.",
+					"pricePrefix": "",
+					"price": "By stage",
+					"priceNote": "after a site visit",
+					"period": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Measure the room"
+									}
+								],
+								[
+									{
+										"text": "Plan the pipe runs"
+									}
+								],
+								[
+									{
+										"text": "Connect and test the fittings"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about kitchen refit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				}
+			],
+			"note": "Travel outside the town is quoted separately. Tell us where the property is when you call."
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		}
+	},
+	"maximum": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Leak inspection",
+					"description": "A first look at a leak or a recurring blockage.",
+					"pricePrefix": "",
+					"price": "Quoted",
+					"priceNote": "after a call",
+					"period": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Trace the fault"
+									}
+								],
+								[
+									{
+										"text": "Explain the options"
+									}
+								],
+								[
+									{
+										"text": "Write up the findings"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about leak inspection",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Plumbing repair",
+					"description": "One visit to put the fault right.",
+					"pricePrefix": "",
+					"price": "Quoted",
+					"priceNote": "before we start",
+					"period": "",
+					"badge": "Includes the parts and labour we agree",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Inspect the fault"
+									}
+								],
+								[
+									{
+										"text": "Agree parts and labour"
+									}
+								],
+								[
+									{
+										"text": "Test the repair"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about plumbing repair",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Kitchen refit",
+					"description": "A change to a kitchen or bathroom.",
+					"pricePrefix": "",
+					"price": "By stage",
+					"priceNote": "after a site visit",
+					"period": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Measure the room"
+									}
+								],
+								[
+									{
+										"text": "Plan the pipe runs"
+									}
+								],
+								[
+									{
+										"text": "Connect and test the fittings"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about kitchen refit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Blocked drain visit",
+					"description": "A first look at a leak or a recurring blockage.",
+					"pricePrefix": "",
+					"price": "Quoted",
+					"priceNote": "after a call",
+					"period": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Trace the fault"
+									}
+								],
+								[
+									{
+										"text": "Explain the options"
+									}
+								],
+								[
+									{
+										"text": "Write up the findings"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about blocked drain visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Tap replacement",
+					"description": "One visit to put the fault right.",
+					"pricePrefix": "",
+					"price": "Quoted",
+					"priceNote": "before we start",
+					"period": "",
+					"badge": "One visit",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Inspect the fault"
+									}
+								],
+								[
+									{
+										"text": "Agree parts and labour"
+									}
+								],
+								[
+									{
+										"text": "Test the repair"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about tap replacement",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Bathroom refit",
+					"description": "A change to a kitchen or bathroom.",
+					"pricePrefix": "",
+					"price": "By stage",
+					"priceNote": "after a site visit",
+					"period": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Measure the room"
+									}
+								],
+								[
+									{
+										"text": "Plan the pipe runs"
+									}
+								],
+								[
+									{
+										"text": "Connect and test the fittings"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about bathroom refit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					}
+				}
+			],
+			"note": "Travel outside the town is quoted separately. Tell us where the property is when you call."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"two-badges": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Leak inspection",
+					"description": "A first look at a leak or a recurring blockage.",
+					"pricePrefix": "",
+					"price": "Quoted",
+					"priceNote": "after a call",
+					"period": "",
+					"badge": "For a first visit to trace the fault",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Trace the fault"
+									}
+								],
+								[
+									{
+										"text": "Explain the options"
+									}
+								],
+								[
+									{
+										"text": "Write up the findings"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about leak inspection",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Plumbing repair",
+					"description": "One visit to put the fault right.",
+					"pricePrefix": "",
+					"price": "Quoted",
+					"priceNote": "before we start",
+					"period": "",
+					"badge": "Includes the parts and labour we agree",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Inspect the fault"
+									}
+								],
+								[
+									{
+										"text": "Agree parts and labour"
+									}
+								],
+								[
+									{
+										"text": "Test the repair"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about plumbing repair",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-price": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Leak inspection",
+					"description": "A first look at a leak or a recurring blockage.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Trace the fault"
+									}
+								],
+								[
+									{
+										"text": "Explain the options"
+									}
+								],
+								[
+									{
+										"text": "Write up the findings"
+									}
+								]
+							]
+						}
+					],
+					"badge": "",
+					"actionLabel": "Ask about leak inspection",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"pricePrefix": "From",
+					"price": "",
+					"period": "per day",
+					"priceNote": ""
+				},
+				{
+					"id": "item-2",
+					"name": "Plumbing repair",
+					"description": "One visit to put the fault right.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Inspect the fault"
+									}
+								],
+								[
+									{
+										"text": "Agree parts and labour"
+									}
+								],
+								[
+									{
+										"text": "Test the repair"
+									}
+								]
+							]
+						}
+					],
+					"badge": "Includes the parts and labour we agree",
+					"actionLabel": "Ask about plumbing repair",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"pricePrefix": "From",
+					"price": "",
+					"period": "per day",
+					"priceNote": ""
+				},
+				{
+					"id": "item-3",
+					"name": "Kitchen refit",
+					"description": "A change to a kitchen or bathroom.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Measure the room"
+									}
+								],
+								[
+									{
+										"text": "Plan the pipe runs"
+									}
+								],
+								[
+									{
+										"text": "Connect and test the fittings"
+									}
+								]
+							]
+						}
+					],
+					"badge": "",
+					"actionLabel": "Ask about kitchen refit",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"pricePrefix": "From",
+					"price": "",
+					"period": "per day",
+					"priceNote": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "brand"
+		}
+	},
+	"no-features": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Leak inspection",
+					"description": "A first look at a leak or a recurring blockage.",
+					"pricePrefix": "",
+					"price": "Quoted",
+					"priceNote": "after a call",
+					"period": "",
+					"badge": "",
+					"features": [],
+					"actionLabel": "Ask about leak inspection",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Plumbing repair",
+					"description": "One visit to put the fault right.",
+					"pricePrefix": "",
+					"price": "Quoted",
+					"priceNote": "before we start",
+					"period": "",
+					"badge": "Includes the parts and labour we agree",
+					"features": [],
+					"actionLabel": "Ask about plumbing repair",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"incomplete": {
+		"props": {
+			"plans": [
+				{
+					"id": "no-plan",
+					"name": "",
+					"description": "",
+					"features": [],
+					"badge": "Label without a plan",
+					"actionLabel": "Detached",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"pricePrefix": "From",
+					"price": "",
+					"period": "per day",
+					"priceNote": ""
+				},
+				{
+					"id": "blank",
+					"name": "On request",
+					"description": "",
+					"features": [],
+					"badge": "",
+					"actionLabel": "Call us",
+					"actionLink": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"pricePrefix": "From",
+					"price": "",
+					"period": "per day",
+					"priceNote": ""
+				},
+				{
+					"id": "item-2",
+					"name": "Plumbing repair",
+					"description": "One visit to put the fault right.",
+					"pricePrefix": "",
+					"price": "Quoted",
+					"priceNote": "before we start",
+					"period": "",
+					"badge": "Includes the parts and labour we agree",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Inspect the fault"
+									}
+								],
+								[
+									{
+										"text": "Agree parts and labour"
+									}
+								],
+								[
+									{
+										"text": "Test the repair"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about plumbing repair",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Tap replacement",
+					"description": "One visit to put the fault right.",
+					"pricePrefix": "",
+					"price": "Quoted",
+					"priceNote": "before we start",
+					"period": "",
+					"badge": "One visit",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Inspect the fault"
+									}
+								],
+								[
+									{
+										"text": "Agree parts and labour"
+									}
+								],
+								[
+									{
+										"text": "Test the repair"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about tap replacement",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"plans": [
+				{
+					"id": "no-plan",
+					"name": "",
+					"description": "",
+					"features": [],
+					"badge": "Label without a plan",
+					"actionLabel": "Detached",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"pricePrefix": "From",
+					"price": "",
+					"period": "per day",
+					"priceNote": ""
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "خيارات الزيارة",
+			"eyebrow": "",
+			"lead": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "حديقة صغيرة",
+					"description": "زيارة كل شهر من ٠٩:٠٠–١٠:٠٠",
+					"pricePrefix": "",
+					"price": "$١٠–$٢٠",
+					"priceNote": "حسب الزيارة",
+					"period": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "القياسات"
+									}
+								],
+								[
+									{
+										"text": "التنظيف"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "اتصل بنا",
+					"actionLink": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "حديقة كبيرة",
+					"description": "زيارة كل شهر من ٠٩:٠٠–١٠:٠٠",
+					"pricePrefix": "",
+					"price": "١٠٠",
+					"priceNote": "حسب الزيارة",
+					"period": "",
+					"badge": "زيارتان شهرياً",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "القياسات"
+									}
+								],
+								[
+									{
+										"text": "التنظيف"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "اتصل بنا",
+					"actionLink": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "زيارة خاصة",
+					"description": "زيارة كل شهر من ٠٩:٠٠–١٠:٠٠",
+					"pricePrefix": "",
+					"price": "١٠٠",
+					"priceNote": "حسب الزيارة",
+					"period": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "القياسات"
+									}
+								],
+								[
+									{
+										"text": "التنظيف"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "اتصل بنا",
+					"actionLink": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"small-prices": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Leak inspection",
+					"description": "A first look at a leak or a recurring blockage.",
+					"pricePrefix": "",
+					"price": "$1,299.99",
+					"priceNote": "after a call",
+					"period": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Trace the fault"
+									}
+								],
+								[
+									{
+										"text": "Explain the options"
+									}
+								],
+								[
+									{
+										"text": "Write up the findings"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about leak inspection",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Plumbing repair",
+					"description": "One visit to put the fault right.",
+					"pricePrefix": "",
+					"price": "From $650",
+					"priceNote": "before we start",
+					"period": "",
+					"badge": "Includes the parts and labour we agree",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Inspect the fault"
+									}
+								],
+								[
+									{
+										"text": "Agree parts and labour"
+									}
+								],
+								[
+									{
+										"text": "Test the repair"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about plumbing repair",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Kitchen refit",
+					"description": "A change to a kitchen or bathroom.",
+					"pricePrefix": "",
+					"price": "$89",
+					"priceNote": "after a site visit",
+					"period": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Measure the room"
+									}
+								],
+								[
+									{
+										"text": "Plan the pipe runs"
+									}
+								],
+								[
+									{
+										"text": "Connect and test the fittings"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about kitchen refit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:priceScale": 60
+				}
+			}
+		}
+	},
+	"large-prices": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Leak inspection",
+					"description": "A first look at a leak or a recurring blockage.",
+					"pricePrefix": "",
+					"price": "$1,299.99",
+					"priceNote": "after a call",
+					"period": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Trace the fault"
+									}
+								],
+								[
+									{
+										"text": "Explain the options"
+									}
+								],
+								[
+									{
+										"text": "Write up the findings"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about leak inspection",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Plumbing repair",
+					"description": "One visit to put the fault right.",
+					"pricePrefix": "",
+					"price": "From $650",
+					"priceNote": "before we start",
+					"period": "",
+					"badge": "Includes the parts and labour we agree",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Inspect the fault"
+									}
+								],
+								[
+									{
+										"text": "Agree parts and labour"
+									}
+								],
+								[
+									{
+										"text": "Test the repair"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about plumbing repair",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Kitchen refit",
+					"description": "A change to a kitchen or bathroom.",
+					"pricePrefix": "",
+					"price": "$89",
+					"priceNote": "after a site visit",
+					"period": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Measure the room"
+									}
+								],
+								[
+									{
+										"text": "Plan the pipe runs"
+									}
+								],
+								[
+									{
+										"text": "Connect and test the fittings"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about kitchen refit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:priceScale": 120
+				}
+			}
+		}
+	},
+	"written-price": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Leak inspection",
+					"description": "A first look at a leak or a recurring blockage.",
+					"pricePrefix": "",
+					"price": "",
+					"priceNote": "Tell us where the site is for a quote.",
+					"period": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Trace the fault"
+									}
+								],
+								[
+									{
+										"text": "Explain the options"
+									}
+								],
+								[
+									{
+										"text": "Write up the findings"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about leak inspection",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Plumbing repair",
+					"description": "One visit to put the fault right.",
+					"pricePrefix": "",
+					"price": "",
+					"priceNote": "Tell us where the site is for a quote.",
+					"period": "",
+					"badge": "Includes the parts and labour we agree",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Inspect the fault"
+									}
+								],
+								[
+									{
+										"text": "Agree parts and labour"
+									}
+								],
+								[
+									{
+										"text": "Test the repair"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about plumbing repair",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Kitchen refit",
+					"description": "A change to a kitchen or bathroom.",
+					"pricePrefix": "",
+					"price": "",
+					"priceNote": "Tell us where the site is for a quote.",
+					"period": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Measure the room"
+									}
+								],
+								[
+									{
+										"text": "Plan the pipe runs"
+									}
+								],
+								[
+									{
+										"text": "Connect and test the fittings"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about kitchen refit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "brand"
 		}
 	}
 }

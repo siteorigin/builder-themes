@@ -1,0 +1,232 @@
+{
+	"sign": {
+		"props": {
+			"phone": "(555) 010-0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"hours": "Mon to Fri, 7:30 to 17:00",
+			"area": "Harbour Bay, Millbrook, Eastside and North Quay",
+			"eyebrow": "Harbour Plumbing",
+			"actionLabel": "Request a quote instead",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quotes"
+			},
+			"note": "Outside these hours, leave a message for the next working day."
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"strip": {
+		"props": {
+			"phone": "(555) 010-0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"hours": "Mon to Fri, 7:30 to 17:00",
+			"area": "",
+			"heading": "Book a call-out",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "muted"
+		}
+	},
+	"strip-with-handset": {
+		"props": {
+			"phone": "(555) 010-0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"hours": "Mon to Fri, 7:30 to 17:00",
+			"area": "",
+			"heading": "Book a call-out",
+			"lead": "",
+			"showHandset": true
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "inverse"
+		}
+	},
+	"number-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"phone": "(555) 010-0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"hours": "Mon to Fri, 7:30 to 17:00"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"phone": "(555) 010-0142",
+			"phoneLink": {
+				"type": "none",
+				"target": ""
+			},
+			"hours": "Mon to Fri, 7:30 to 17:00",
+			"area": "Harbour Bay, Millbrook, Eastside and North Quay",
+			"actionLabel": "Contact"
+		}
+	},
+	"no-phone": {
+		"props": {
+			"phone": "",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"hours": "Mon to Fri, 7:30 to 17:00",
+			"area": "Harbour Bay, Millbrook, Eastside and North Quay",
+			"eyebrow": "Harbour Plumbing",
+			"actionLabel": "Request a quote instead",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quotes"
+			},
+			"note": "Outside these hours, leave a message for the next working day.",
+			"heading": "Outside phone hours",
+			"lead": "Use the form for planned work."
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		}
+	},
+	"text-only": {
+		"props": {
+			"phone": "(555) 010-0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"hours": "Mon to Fri, 7:30 to 17:00",
+			"area": "Harbour Bay, Millbrook, Eastside and North Quay",
+			"eyebrow": "Harbour Plumbing",
+			"actionLabel": "Request a quote instead",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quotes"
+			},
+			"note": "Outside these hours, leave a message for the next working day.",
+			"showHandset": false
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"phone": "+1 (555) 010-0142 extension 162 or (555) 010-0155",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"hours": "Monday, Tuesday and Thursday 7:30–17:00. Wednesday and Friday by arrangement with the desk.",
+			"area": "Harbour Bay, Millbrook, Eastside, North Quay and the neighbouring industrial estate, including the workshops past the new railway line.",
+			"eyebrow": "Harbour Plumbing",
+			"actionLabel": "Request a quote instead",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quotes"
+			},
+			"note": "Outside these hours, leave a message for the next working day.",
+			"heading": "Need a plumber to visit your block of flats or commercial property?",
+			"handsetAccent": {
+				"token": "color.brand"
+			},
+			"headingLevel": "h1"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			},
+			"line": {
+				"base": {
+					"var:numberScale": 70
+				}
+			}
+		}
+	},
+	"large-number": {
+		"variants": {
+			"tone": "brand"
+		},
+		"props": {
+			"phone": "(555) 010-0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"hours": "Mon to Fri, 7:30 to 17:00",
+			"area": "Harbour Bay, Millbrook, Eastside and North Quay",
+			"eyebrow": "Harbour Plumbing",
+			"actionLabel": "Request a quote instead",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quotes"
+			},
+			"note": "Outside these hours, leave a message for the next working day.",
+			"handsetAccent": {
+				"token": "color.inverse"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 4
+				}
+			},
+			"line": {
+				"base": {
+					"var:numberScale": 120
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "brand"
+		},
+		"props": {
+			"eyebrow": "طلبات الإصلاح",
+			"heading": "تحتاج إلى زيارة؟",
+			"lead": "أخبرنا بالمشكلة وعنوانك وسنحدد موعد الزيارة معك.",
+			"phone": "+1 (555) 010-0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"hours": "من الاثنين إلى الجمعة ٧:٣٠–١٧:٠٠",
+			"area": "الميناء والأحياء المجاورة",
+			"note": "اترك رسالة بعد ساعات العمل.",
+			"actionLabel": "طلب عرض سعر",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			}
+		}
+	}
+}

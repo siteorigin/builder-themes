@@ -1,13 +1,5 @@
 <script>
-	/**
-	 * Map, plain: one place on a map and an optional caption, in a figure with nothing around it for the column, slot or
-	 * design it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
-	 *
-	 * The site's runtime MapFrame does the mapping: it loads the OpenStreetMap or Google Maps frame only once a visitor
-	 * presses Show map, and gives the address and a directions link before then too. With no place named, nothing
-	 * shows.
-	 */
+	/** The site’s map and directions for a single place. Leave the provider unloaded until a visitor asks to see the map. */
 	import { has } from '../runtime/util.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
 	import { readMap } from '../runtime/map.js';
@@ -72,11 +64,16 @@
 		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
-	:where(.map-block--tone-inverse) .map-block__caption { border-block-start-color: color-mix(in srgb, currentColor 22%, transparent); color: color-mix(in srgb, currentColor 78%, transparent); }
+	:where(.map-block--tone-inverse) .map-block__caption { border-block-start-color: color-mix(in srgb, currentColor 22%, transparent); color: color-mix(in srgb, currentColor 80%, transparent); }
 	:where(.map-block) :global(.so-map__directions) { font-family: var(--so-text-h3-family); }
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */
 	:global(:where(html:not([data-so-editing]))) .map-block--empty {
 		display: none !important;
+	}
+	:where(.map-block) :global(.so-map__icon) { border-radius: var(--so-radius-sm); }
+	:where(.map-block--tone-inverse) :global(.so-map__icon) {
+		background: var(--so-color-accent);
+		color: var(--so-color-on-accent, var(--so-color-inverse));
 	}
 </style>

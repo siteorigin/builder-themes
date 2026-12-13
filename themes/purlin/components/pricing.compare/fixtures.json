@@ -124,7 +124,8 @@
 					"three": "text",
 					"threeNote": "On request"
 				}
-			]
+			],
+			"headingLevel": "h1"
 		}
 	},
 	"two-plans": {
@@ -265,6 +266,1249 @@
 		},
 		"variants": {
 			"highlight": "four"
+		}
+	},
+	"maximum": {
+		"props": {
+			"planOne": {
+				"name": "Quick tidy",
+				"price": "$49",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/0"
+				}
+			},
+			"planTwo": {
+				"name": "Regular care",
+				"price": "$79",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/1"
+				}
+			},
+			"planThree": {
+				"name": "Seasonal work",
+				"price": "$119",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/2"
+				}
+			},
+			"planFour": {
+				"name": "Full clearance",
+				"price": "$220",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/3"
+				}
+			},
+			"features": [
+				{
+					"id": "thing-0",
+					"feature": "Edges and paths · 1",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "thing-1",
+					"feature": "Mowing · 2",
+					"detail": "When the ground is dry enough.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-2",
+					"feature": "Weeding the beds · 3",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-3",
+					"feature": "Trimming hedges · 4",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "In season",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "thing-4",
+					"feature": "Preparing new beds · 5",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-5",
+					"feature": "Green waste · 6",
+					"detail": "We can use your compost bin or take clippings away.",
+					"one": "text",
+					"oneNote": "One bag",
+					"two": "text",
+					"twoNote": "Two bags",
+					"three": "text",
+					"threeNote": "By volume",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-6",
+					"feature": "Edges and paths · 7",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "thing-7",
+					"feature": "Mowing · 8",
+					"detail": "When the ground is dry enough.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-8",
+					"feature": "Weeding the beds · 9",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-9",
+					"feature": "Trimming hedges · 10",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "In season",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "thing-10",
+					"feature": "Preparing new beds · 11",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-11",
+					"feature": "Green waste · 12",
+					"detail": "We can use your compost bin or take clippings away.",
+					"one": "text",
+					"oneNote": "One bag",
+					"two": "text",
+					"twoNote": "Two bags",
+					"three": "text",
+					"threeNote": "By volume",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-12",
+					"feature": "Edges and paths · 13",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "thing-13",
+					"feature": "Mowing · 14",
+					"detail": "When the ground is dry enough.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-14",
+					"feature": "Weeding the beds · 15",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-15",
+					"feature": "Trimming hedges · 16",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "In season",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "thing-16",
+					"feature": "Preparing new beds · 17",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-17",
+					"feature": "Green waste · 18",
+					"detail": "We can use your compost bin or take clippings away.",
+					"one": "text",
+					"oneNote": "One bag",
+					"two": "text",
+					"twoNote": "Two bags",
+					"three": "text",
+					"threeNote": "By volume",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-18",
+					"feature": "Edges and paths · 19",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "thing-19",
+					"feature": "Mowing · 20",
+					"detail": "When the ground is dry enough.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-20",
+					"feature": "Weeding the beds · 21",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-21",
+					"feature": "Trimming hedges · 22",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "In season",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "thing-22",
+					"feature": "Preparing new beds · 23",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-23",
+					"feature": "Green waste · 24",
+					"detail": "We can use your compost bin or take clippings away.",
+					"one": "text",
+					"oneNote": "One bag",
+					"two": "text",
+					"twoNote": "Two bags",
+					"three": "text",
+					"threeNote": "By volume",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-24",
+					"feature": "Edges and paths · 25",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "thing-25",
+					"feature": "Mowing · 26",
+					"detail": "When the ground is dry enough.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-26",
+					"feature": "Weeding the beds · 27",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-27",
+					"feature": "Trimming hedges · 28",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "In season",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "thing-28",
+					"feature": "Preparing new beds · 29",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-29",
+					"feature": "Green waste · 30",
+					"detail": "We can use your compost bin or take clippings away.",
+					"one": "text",
+					"oneNote": "One bag",
+					"two": "text",
+					"twoNote": "Two bags",
+					"three": "text",
+					"threeNote": "By volume",
+					"four": "included",
+					"fourNote": ""
+				}
+			],
+			"highlightLabel": "Most useful for a new garden with trees"
+		},
+		"variants": {
+			"tone": "muted",
+			"highlight": "four"
+		}
+	},
+	"words": {
+		"props": {
+			"planOne": {
+				"name": "Quick tidy",
+				"price": "$49",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/0"
+				}
+			},
+			"planTwo": {
+				"name": "Regular care",
+				"price": "$79",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/1"
+				}
+			},
+			"planThree": {
+				"name": "Seasonal work",
+				"price": "$119",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/2"
+				}
+			},
+			"planFour": {
+				"name": "Full clearance",
+				"price": "$220",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/3"
+				}
+			},
+			"wordLabels": true,
+			"features": [
+				{
+					"id": "thing-0",
+					"feature": "Edges and paths · 1",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "thing-1",
+					"feature": "Mowing · 2",
+					"detail": "When the ground is dry enough.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-2",
+					"feature": "Weeding the beds · 3",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-3",
+					"feature": "Trimming hedges · 4",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "In season",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "thing-4",
+					"feature": "Preparing new beds · 5",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"highlight": "three"
+		}
+	},
+	"single-plan": {
+		"props": {
+			"planTwo": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planOne": {
+				"name": "Quick tidy",
+				"price": "$49",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/0"
+				}
+			}
+		},
+		"variants": {
+			"highlight": "one"
+		}
+	},
+	"incomplete": {
+		"props": {
+			"planOne": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "Regular care",
+				"price": "$79",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planFour": {
+				"name": "Full clearance",
+				"price": "$220",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/3"
+				}
+			},
+			"features": [
+				{
+					"id": "job-0",
+					"feature": "",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "job-2",
+					"feature": "Weeding the beds",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "job-3",
+					"feature": "Trimming hedges",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "In season",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "job-4",
+					"feature": "Preparing new beds",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				}
+			],
+			"unknownLabel": "Check with us"
+		},
+		"variants": {
+			"highlight": "none"
+		}
+	},
+	"cleared": {
+		"props": {
+			"planOne": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "",
+			"heading": "زيارات الحديقة",
+			"lead": "",
+			"note": "",
+			"includedLabel": "مشمول",
+			"excludedLabel": "غير مشمول",
+			"wordLabels": true,
+			"highlightLabel": "مقترح",
+			"planOne": {
+				"name": "قص العشب",
+				"price": "$١٠–$٢٠",
+				"period": "للزيارة",
+				"actionLabel": "اتصل بنا",
+				"actionLink": {
+					"type": "tel",
+					"target": "+15550100142"
+				}
+			},
+			"planTwo": {
+				"name": "الحديقة بالكامل",
+				"price": "٣٠٠",
+				"period": "للزيارة",
+				"actionLabel": "اتصل بنا",
+				"actionLink": {
+					"type": "tel",
+					"target": "+15550100142"
+				}
+			},
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"features": [
+				{
+					"id": "job-0",
+					"feature": "قص العشب",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "job-2",
+					"feature": "تنظيف الممرات",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"narrow-labels": {
+		"props": {
+			"planOne": {
+				"name": "Quick tidy",
+				"price": "$49",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/0"
+				}
+			},
+			"planTwo": {
+				"name": "Regular care",
+				"price": "$79",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/1"
+				}
+			},
+			"planThree": {
+				"name": "Seasonal work",
+				"price": "$119",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/2"
+				}
+			},
+			"planFour": {
+				"name": "Full clearance",
+				"price": "$220",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/3"
+				}
+			},
+			"features": [
+				{
+					"id": "thing-0",
+					"feature": "Edges and paths · 1",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "thing-1",
+					"feature": "Mowing · 2",
+					"detail": "When the ground is dry enough.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-2",
+					"feature": "Weeding the beds · 3",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-3",
+					"feature": "Trimming hedges · 4",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "In season",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "thing-4",
+					"feature": "Preparing new beds · 5",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				}
+			]
+		},
+		"overrides": {
+			"plans": {
+				"base": {
+					"var:labelWidthAdjustment": -5
+				}
+			}
+		}
+	},
+	"wide-labels": {
+		"props": {
+			"planOne": {
+				"name": "Quick tidy",
+				"price": "$49",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/0"
+				}
+			},
+			"planTwo": {
+				"name": "Regular care",
+				"price": "$79",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/1"
+				}
+			},
+			"planThree": {
+				"name": "Seasonal work",
+				"price": "$119",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/2"
+				}
+			},
+			"planFour": {
+				"name": "Full clearance",
+				"price": "$220",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/3"
+				}
+			},
+			"features": [
+				{
+					"id": "thing-0",
+					"feature": "Edges and paths · 1",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "thing-1",
+					"feature": "Mowing · 2",
+					"detail": "When the ground is dry enough.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-2",
+					"feature": "Weeding the beds · 3",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "thing-3",
+					"feature": "Trimming hedges · 4",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "In season",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "thing-4",
+					"feature": "Preparing new beds · 5",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				}
+			]
+		},
+		"overrides": {
+			"plans": {
+				"base": {
+					"var:labelWidthAdjustment": 8
+				}
+			}
+		}
+	},
+	"no-answer": {
+		"props": {
+			"planOne": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "Regular care",
+				"price": "$79",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planFour": {
+				"name": "Full clearance",
+				"price": "$220",
+				"period": "per visit",
+				"actionLabel": "Enquire",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/garden/3"
+				}
+			},
+			"features": [
+				{
+					"id": "job-0",
+					"feature": "",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "job-2",
+					"feature": "Weeding the beds",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "job-3",
+					"feature": "Trimming hedges",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "In season",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "job-4",
+					"feature": "Preparing new beds",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				}
+			],
+			"unknownLabel": ""
+		},
+		"variants": {
+			"highlight": "none"
+		}
+	},
+	"last-excluded": {
+		"props": {
+			"planOne": {
+				"name": "Plan one",
+				"price": "$10",
+				"period": "per month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "Plan two",
+				"price": "$20",
+				"period": "per month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "Plan three",
+				"price": "$40",
+				"period": "per month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planFour": {
+				"name": "Plan four",
+				"price": "$80",
+				"period": "per month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"features": [
+				{
+					"id": "f1",
+					"feature": "Saturday visits",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "excluded",
+					"fourNote": "Weekdays only"
+				},
+				{
+					"id": "f2",
+					"feature": "Second feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "f3",
+					"feature": "Third feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "A short note",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "f4",
+					"feature": "Fourth feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "excluded",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "A short note"
+				}
+			]
+		},
+		"variants": {
+			"highlight": "none"
 		}
 	}
 }
