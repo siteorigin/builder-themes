@@ -106,7 +106,27 @@ export const BARROW_PATTERNS: Pattern[] = [
     b.place('content.steps', {}, muted),
     b.place('data.table', brewSheet())
   ]),
-  pattern({ id: 'guides-strip', name: 'Guides', description: 'The latest guides from an editorial collection in a grid.', category: 'content', tags: ['guides', 'articles', 'journal', 'blog'] }, (b) => [b.place('blog.posts', { heading: 'Guides', count: 3 }, { variant: { layout: 'grid' } })]),
+  pattern({ id: 'product-detail-views', name: 'One product, three views', description: 'A large photograph with two details. Open each picture at full size.', category: 'media', tags: ['gallery', 'clothing', 'product', 'detail'] }, (b) => [
+    b.place('media.gallery', {
+      heading: 'The field overshirt',
+      images: [
+        { image: sampleImage('alder-worn'), caption: 'Open over a knit', action: 'image' },
+        { image: sampleImage('alder-twill'), caption: 'Cotton twill and a felled seam', action: 'image' },
+        { image: sampleImage('alder-behind'), caption: 'Room across the shoulders', action: 'image' }
+      ]
+    }, { variant: { layout: 'window' } })
+  ]),
+  pattern({ id: 'care-slides', name: 'Care by material', description: 'A strip of close-ups, with the care instructions linked from each material.', category: 'media', tags: ['carousel', 'care', 'fabric', 'materials'] }, (b) => [
+    b.place('media.carousel', {
+      heading: 'Care by material',
+      slides: [
+        ['twill', 'Cotton twill', 'Wash cotton'],
+        ['knit', 'Merino knit', 'Dry wool'],
+        ['leather', 'Belt leather', 'Clean leather']
+      ].map(([id, caption, linkLabel]) => ({ image: sampleImage(`alder-${id}`), caption, linkLabel, action: 'link', link: pageLink('size-and-care') }))
+    }, { variant: { layout: 'two-columns', shape: 'square', tone: 'muted' } })
+  ]),
+  pattern({ id: 'guides-strip', name: 'Guides', description: 'The latest guides from an editorial collection side by side on a picture shelf.', category: 'content', tags: ['guides', 'articles', 'journal', 'blog'] }, (b) => [b.place('blog.posts', { heading: 'Guides', count: 3, showReadMore: true, readMoreLabel: 'Read the guide' }, { variant: { layout: 'shelf' } })]),
   pattern({ id: 'workshop-membership', name: 'Workshop memberships', description: 'Two billing periods for a service, with a way to enquire. Replace the sample fees and included work before publishing.', category: 'pricing', tags: ['pricing', 'membership', 'workshop', 'service'] }, (b) => [
     b.place('pricing.toggle', {
       plans: defaultItems('pricing.toggle', 'plans', (_, i) => ({

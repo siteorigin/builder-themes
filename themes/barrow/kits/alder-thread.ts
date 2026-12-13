@@ -80,10 +80,10 @@ const WORN: Record<string, { picture: readonly [string, string]; heading: string
   'merino-crew': { picture: PULLED, heading: 'Fine enough to wear under', lead: 'Here it is under the lambswool scarf, with the ribbed beanie.', others: [['See the scarf', 'lambswool-scarf'], ['See the beanie', 'ribbed-beanie']] }
 };
 
-/** The overshirt tried on: buttoned, from behind and open, side by side on a screen and one after another under a thumb. */
+/** The overshirt tried on: buttoned, from behind and open, in one shelf with a full-size view of each. */
 const triedOn = (b: ContentBuilder): string[] => [
   b.el('tried-on', 'section', { name: 'Tried on', styles: { base: { background: tok('color.background'), customCss: 'padding-block-start: var(--so-space-section)' } } }, [
-    b.el('tried-on-top', 'div', { name: 'Words', styles: { base: { maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', layout: 'row', wrap: true, width: 'fill', align: 'end', justify: 'space-between', columnGap: tok('space.xl'), rowGap: tok('space.md'), paddingInline: tok('container.gutter'), customCss: 'padding-block-end: 2rem' } } }, [
+    b.el('tried-on-top', 'div', { name: 'Words', styles: { base: { maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', layout: 'row', wrap: true, width: 'fill', align: 'end', justify: 'space-between', columnGap: tok('space.xl'), rowGap: tok('space.md'), paddingInline: tok('container.gutter'), customCss: 'padding-block-end: var(--so-space-xl)' } } }, [
       b.text('tried-on-heading', 'h2', 'Buttoned up, reaching, open', { name: 'Heading', styles: { textStyle: tok('text.h1'), maxWidth: '9em' } }),
       b.el('tried-on-more', 'div', { name: 'What is with it', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start', maxWidth: '24rem' } } }, [
         b.text('tried-on-fit', 'p', 'Room across the shoulders to move, and through the body for a knit.', { name: 'The fit', styles: { textStyle: tok('text.lead') } }),
@@ -93,11 +93,16 @@ const triedOn = (b: ContentBuilder): string[] => [
         ])
       ])
     ]),
-    b.el('tried-on-row', 'div', { name: 'Three pictures', styles: { base: { layout: 'row', gap: '0px', customCss: 'flex-wrap: nowrap' }, phone: { customCss: 'overflow-x: auto' } } }, ([
-      ['buttoned', 'The olive field overshirt buttoned to the collar over sand chinos, from the front'],
-      ['behind', 'The olive field overshirt from behind, both arms reaching forward'],
-      ['open', 'The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket']
-    ] as const).map(([id, alt]) => b.image(`tried-${id}`, sampleImage(`alder-${id}`, alt), { name: alt, styles: { base: { aspectRatio: '1/2', objectFit: 'cover', objectPosition: '50% 0%', customCss: 'flex: 1 1 0%; min-width: 0; max-height: 60rem' }, phone: { customCss: 'flex: 0 0 68%' } } })))
+    b.place('media.gallery', {
+      images: ['buttoned', 'behind', 'open'].map((id) => ({ image: sampleImage(`alder-${id}`), action: 'image' }))
+    }, {
+      name: 'Three views of the overshirt',
+      variant: { layout: 'shelf', shape: 'portrait', width: 'edge' },
+      overrides: {
+        root: { base: { paddingBlock: '0px' } },
+        image: { base: { aspectRatio: '1/2', objectPosition: '50% 0%' } }
+      }
+    })
   ])
 ];
 

@@ -6,100 +6,116 @@
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"slides": [
 				{
-					"id": "item-1",
+					"id": "look-1",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
 					},
 					"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": ""
 				},
 				{
-					"id": "item-2",
+					"id": "look-2",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
 					},
 					"caption": "A caption for the second slide",
+					"action": "image",
 					"link": {
-						"type": "url",
-						"target": "https://example.com/second"
-					}
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
 				},
 				{
-					"id": "item-3",
+					"id": "look-3",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
 					},
 					"caption": "",
+					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": ""
 				},
 				{
-					"id": "item-4",
+					"id": "look-4",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-open",
+						"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
 					},
 					"caption": "A caption for the fourth slide",
+					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": ""
 				},
 				{
-					"id": "item-5",
+					"id": "look-5",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
 					},
 					"caption": "A caption for the fifth slide",
+					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": ""
 				},
 				{
-					"id": "item-6",
+					"id": "look-6",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
 					},
 					"caption": "A caption for the sixth slide",
+					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": ""
 				},
 				{
-					"id": "item-7",
+					"id": "look-7",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
 					},
 					"caption": "A caption for the seventh slide",
+					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": ""
 				},
 				{
-					"id": "item-8",
+					"id": "look-8",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
 					},
 					"caption": "A caption for the eighth slide",
+					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": ""
 				}
 			]
 		}
@@ -110,16 +126,18 @@
 			"lead": "A sentence or two that introduces this section.",
 			"slides": [
 				{
-					"id": "item-1",
+					"id": "look-1",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
 					},
-					"caption": "A caption for the first slide",
+					"caption": "The overshirt, worn open",
+					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": ""
 				}
 			]
 		}
@@ -135,7 +153,79 @@
 		"props": {
 			"eyebrow": "Short label",
 			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section and says who it is for."
+			"lead": "A sentence or two that introduces this section and says who it is for.",
+			"slides": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "The overshirt, worn open",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "Buttoned to the collar",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					},
+					"caption": "The pleat at the back",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-4",
+					"image": {
+						"assetId": "@media:alder-open",
+						"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+					},
+					"caption": "Room for a knit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-5",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"caption": "A seam on the cotton twill",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			]
 		},
 		"overrides": {
 			"root": {
@@ -174,9 +264,7 @@
 			},
 			"track": {
 				"base": {
-					"columnGap": {
-						"token": "space.2xl"
-					}
+					"var:gapScale": 200
 				}
 			},
 			"slide": {
@@ -203,11 +291,83 @@
 		"overrides": {
 			"track": {
 				"base": {
-					"columnGap": {
-						"token": "space.2xl"
-					}
+					"var:gapScale": 200
 				}
 			}
+		},
+		"props": {
+			"slides": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "The overshirt, worn open",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "Buttoned to the collar",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					},
+					"caption": "The pleat at the back",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-4",
+					"image": {
+						"assetId": "@media:alder-open",
+						"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+					},
+					"caption": "Room for a knit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-5",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"caption": "A seam on the cotton twill",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			]
 		}
 	},
 	"one-column-wide-gap": {
@@ -217,9 +377,1438 @@
 		"overrides": {
 			"track": {
 				"base": {
-					"columnGap": {
-						"token": "space.2xl"
-					}
+					"var:gapScale": 200
+				}
+			}
+		},
+		"props": {
+			"slides": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "The overshirt, worn open",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "Buttoned to the collar",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					},
+					"caption": "The pleat at the back",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-4",
+					"image": {
+						"assetId": "@media:alder-open",
+						"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+					},
+					"caption": "Room for a knit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-5",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"caption": "A seam on the cotton twill",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			]
+		}
+	},
+	"details": {
+		"props": {
+			"slides": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "The overshirt, worn open",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "Buttoned to the collar",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					},
+					"caption": "The pleat at the back",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			],
+			"eyebrow": "At the workroom",
+			"heading": "One overshirt, two ways",
+			"lead": "Open over a thick knit in the morning. Buttoned up on its own by midday."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"shape": "auto",
+			"width": "inset"
+		}
+	},
+	"paired": {
+		"props": {
+			"slides": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "The overshirt, worn open",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "Buttoned to the collar",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			],
+			"eyebrow": "At the workroom",
+			"heading": "One overshirt, two ways",
+			"lead": "Open over a thick knit in the morning. Buttoned up on its own by midday."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "two-columns",
+			"shape": "portrait",
+			"width": "inset"
+		}
+	},
+	"shop": {
+		"props": {
+			"slides": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "The overshirt, worn open",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/look-0"
+					},
+					"linkLabel": "View the overshirt"
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "Buttoned to the collar",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/look-1"
+					},
+					"linkLabel": "See the fit"
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					},
+					"caption": "The pleat at the back",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/look-2"
+					},
+					"linkLabel": "Find your size"
+				},
+				{
+					"id": "look-4",
+					"image": {
+						"assetId": "@media:alder-open",
+						"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+					},
+					"caption": "Room for a knit",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/look-3"
+					},
+					"linkLabel": "Shop the knit"
+				},
+				{
+					"id": "look-5",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"caption": "A seam on the cotton twill",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/look-4"
+					},
+					"linkLabel": "See the fabric"
+				},
+				{
+					"id": "look-6",
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					},
+					"caption": "The merino layer",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/look-5"
+					},
+					"linkLabel": "Washing wool"
+				}
+			],
+			"eyebrow": "At the workroom",
+			"heading": "One overshirt, two ways",
+			"lead": "Open over a thick knit in the morning. Buttoned up on its own by midday."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "shelf",
+			"shape": "auto",
+			"width": "edge"
+		}
+	},
+	"square": {
+		"props": {
+			"slides": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "The overshirt, worn open",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "Buttoned to the collar",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					},
+					"caption": "The pleat at the back",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-4",
+					"image": {
+						"assetId": "@media:alder-open",
+						"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+					},
+					"caption": "Room for a knit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-5",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"caption": "A seam on the cotton twill",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			],
+			"heading": "At the workroom"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "one-column",
+			"shape": "square",
+			"width": "edge"
+		}
+	},
+	"whole": {
+		"props": {
+			"slides": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "The overshirt, worn open",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "Buttoned to the collar",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					},
+					"caption": "The pleat at the back",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-4",
+					"image": {
+						"assetId": "@media:alder-open",
+						"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+					},
+					"caption": "Room for a knit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			],
+			"wholePicture": true,
+			"mat": {
+				"token": "color.background"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default",
+			"shape": "square",
+			"width": "inset"
+		}
+	},
+	"wide": {
+		"props": {
+			"slides": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "The overshirt, worn open",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "Buttoned to the collar",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"shape": "wide",
+			"width": "edge"
+		}
+	},
+	"uncropped": {
+		"props": {
+			"slides": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					},
+					"caption": "",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-4",
+					"image": {
+						"assetId": "@media:alder-open",
+						"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+					},
+					"caption": "",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-5",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"caption": "",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			],
+			"heading": "On the rail"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"shape": "original",
+			"width": "inset"
+		}
+	},
+	"all": {
+		"props": {
+			"slides": [
+				{
+					"id": "row-1",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "The overshirt, worn open",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-2",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "Buttoned to the collar",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-3",
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					},
+					"caption": "The pleat at the back",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-4",
+					"image": {
+						"assetId": "@media:alder-open",
+						"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+					},
+					"caption": "Room for a knit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-5",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"caption": "A seam on the cotton twill",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-6",
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					},
+					"caption": "The merino layer",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-7",
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					},
+					"caption": "Fastening a button",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-8",
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					},
+					"caption": "Drying on the line",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-9",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "The overshirt, worn open",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-10",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "Buttoned to the collar",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-11",
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					},
+					"caption": "The pleat at the back",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-12",
+					"image": {
+						"assetId": "@media:alder-open",
+						"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+					},
+					"caption": "Room for a knit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-13",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"caption": "A seam on the cotton twill",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-14",
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					},
+					"caption": "The merino layer",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-15",
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					},
+					"caption": "Fastening a button",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-16",
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					},
+					"caption": "Drying on the line",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-17",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "The overshirt, worn open",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-18",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "Buttoned to the collar",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-19",
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					},
+					"caption": "The pleat at the back",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-20",
+					"image": {
+						"assetId": "@media:alder-open",
+						"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+					},
+					"caption": "Room for a knit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-21",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"caption": "A seam on the cotton twill",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-22",
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					},
+					"caption": "The merino layer",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-23",
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					},
+					"caption": "Fastening a button",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-24",
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					},
+					"caption": "Drying on the line",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			],
+			"heading": "A closer look"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "two-columns",
+			"shape": "auto",
+			"width": "inset"
+		}
+	},
+	"mixed": {
+		"props": {
+			"slides": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "The overshirt, worn open",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "lost",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Hidden with its picture",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					},
+					"linkLabel": "Shop"
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "Buttoned to the collar",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/look-1"
+					},
+					"linkLabel": "See the fit"
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					},
+					"caption": "The pleat at the back",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-4",
+					"image": {
+						"assetId": "@media:alder-open",
+						"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+					},
+					"caption": "",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-5",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"caption": "A seam on the cotton twill",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			],
+			"eyebrow": "At the workroom",
+			"heading": "One overshirt, two ways",
+			"lead": "Open over a thick knit in the morning. Buttoned up on its own by midday."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "two-columns",
+			"shape": "auto",
+			"width": "inset"
+		}
+	},
+	"empty-link": {
+		"props": {
+			"slides": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "",
+					"action": "link",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": "View the overshirt"
+				}
+			],
+			"eyebrow": "At the workroom",
+			"heading": "One overshirt, two ways",
+			"lead": "Open over a thick knit in the morning. Buttoned up on its own by midday."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"shape": "portrait",
+			"width": "inset"
+		}
+	},
+	"empty-image": {
+		"props": {
+			"slides": [
+				{
+					"id": "lost",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Hidden with its picture",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					},
+					"linkLabel": "Shop"
+				}
+			],
+			"heading": "A picture is missing"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default",
+			"shape": "auto",
+			"width": "inset"
+		}
+	},
+	"short-link": {
+		"props": {
+			"slides": [
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					},
+					"caption": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/look-2"
+					},
+					"linkLabel": "Size"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "one-column",
+			"shape": "wide",
+			"width": "inset"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"slides": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "قميص مفتوح",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "حتى الياقة",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					},
+					"caption": "ثنية الظهر",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-4",
+					"image": {
+						"assetId": "@media:alder-open",
+						"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+					},
+					"caption": "فوق سترة",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-5",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"caption": "نسيج القماش",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			],
+			"heading": "من المتجر",
+			"lead": "تفاصيل القميص في ورشة العمل."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "two-columns",
+			"shape": "portrait",
+			"width": "inset"
+		},
+		"lang": "ar"
+	},
+	"close": {
+		"props": {
+			"slides": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "The overshirt, worn open",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "Buttoned to the collar",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					},
+					"caption": "The pleat at the back",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-4",
+					"image": {
+						"assetId": "@media:alder-open",
+						"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+					},
+					"caption": "Room for a knit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-5",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"caption": "A seam on the cotton twill",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-6",
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					},
+					"caption": "The merino layer",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-7",
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					},
+					"caption": "Fastening a button",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "look-8",
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					},
+					"caption": "Drying on the line",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			],
+			"carouselLabel": "The overshirt from every angle"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "shelf",
+			"shape": "portrait",
+			"width": "inset"
+		},
+		"overrides": {
+			"track": {
+				"base": {
+					"var:peek": 26,
+					"var:gapScale": 50
+				}
+			}
+		}
+	},
+	"no-peek": {
+		"props": {
+			"slides": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:alder-worn",
+						"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+					},
+					"caption": "The overshirt, worn open",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/look-0"
+					},
+					"linkLabel": "View the overshirt"
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+					},
+					"caption": "Buttoned to the collar",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/look-1"
+					},
+					"linkLabel": "See the fit"
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					},
+					"caption": "The pleat at the back",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/look-2"
+					},
+					"linkLabel": "Find your size"
+				},
+				{
+					"id": "look-4",
+					"image": {
+						"assetId": "@media:alder-open",
+						"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+					},
+					"caption": "Room for a knit",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/look-3"
+					},
+					"linkLabel": "Shop the knit"
+				},
+				{
+					"id": "look-5",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"caption": "A seam on the cotton twill",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/look-4"
+					},
+					"linkLabel": "See the fabric"
+				},
+				{
+					"id": "look-6",
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					},
+					"caption": "The merino layer",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/look-5"
+					},
+					"linkLabel": "Washing wool"
+				},
+				{
+					"id": "look-7",
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					},
+					"caption": "Fastening a button",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/look-6"
+					},
+					"linkLabel": "Repairs"
+				},
+				{
+					"id": "look-8",
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					},
+					"caption": "Drying on the line",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/look-7"
+					},
+					"linkLabel": "Care notes"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default",
+			"shape": "auto",
+			"width": "inset"
+		},
+		"overrides": {
+			"track": {
+				"base": {
+					"var:peek": 0,
+					"var:gapScale": 0
 				}
 			}
 		}
