@@ -15,6 +15,9 @@ import type { ContrastPair } from '@shared/contrast';
 /** The Callout box's tinted ground: a few percent of the brand colour in the card surface (components/block.callout). */
 const calloutTint = { mix: ['color.brand', 6, 'color.surface'] as [string, number, string] };
 
+/** Text fields on espresso paper use an eight percent wash of the light ink. */
+const darkField = { mix: ['color.on-inverse', 8, 'color.inverse'] as [string, number, string] };
+
 const grounds: Array<[token: string, label: string]> = [
   ['color.background', 'the page'],
   ['color.surface', 'cards and panels'],
@@ -39,6 +42,14 @@ export const CRUET_CONTRAST_PAIRS: ContrastPair[] = [
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `focus-${bg.slice(6)}`, use: `Keyboard focus outline on ${label}`, fg: 'color.focus', bg, state: 'rest', group: 'focus', fixable: false, min: 3 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-${bg.slice(6)}`, use: `Error messages on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error', fixable: false })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-edge-${bg.slice(6)}`, use: `Edges of fields to put right on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error-edge', fixable: false, min: 3 })),
+  // Outlined fields and filters use the surrounding ink at 62%, even with a custom secondary button edge.
+  ...grounds.map(([bg, label]): ContrastPair => ({ id: `control-edge-${bg.slice(6)}`, use: `Control edges on ${label}`, fg: 'color.text', opacity: 0.62, bg, state: 'rest', group: 'control-edge', fixable: false, min: 3 })),
+  { id: 'brand-control-edge', use: 'Control edges on brand panels', fg: 'color.on-brand', opacity: 0.62, bg: 'color.brand', state: 'rest', group: 'control-edge', fixable: false, min: 3 },
+  { id: 'dark-control-edge', use: 'Search and shop field edges in dark sections', fg: 'color.on-inverse', opacity: 0.6, bg: 'color.inverse', state: 'rest', group: 'control-edge', fixable: false, min: 3 },
+  { id: 'dark-quiet', use: 'Small print and form hints in dark sections', fg: 'color.on-inverse', opacity: 0.78, bg: 'color.inverse', state: 'rest', group: 'dark-text', fixable: false },
+  { id: 'dark-visit', use: 'Visit details in dark sections', fg: 'color.on-inverse', opacity: 0.72, bg: 'color.inverse', state: 'rest', group: 'dark-text', fixable: false },
+  { id: 'dark-field', use: 'Text in form fields on dark paper', fg: 'color.on-inverse', bg: darkField, state: 'rest', group: 'dark-text', fixable: false },
+  { id: 'dark-field-edge', use: 'Form field edges on dark paper', fg: 'color.on-inverse', opacity: 0.62, bg: darkField, state: 'rest', group: 'control-edge', fixable: false, min: 3 },
   { id: 'dark-error', use: 'Error messages in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error', fixable: false },
   { id: 'dark-error-edge', use: 'Edges of fields to put right in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error-edge', fixable: false, min: 3 },
   { id: 'dark-text', use: 'Text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-text' },
@@ -48,14 +59,17 @@ export const CRUET_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'service-text', use: 'Text on the service strip', fg: 'color.on-service', bg: 'color.service', state: 'rest', group: 'service' },
   { id: 'service-action', use: 'Button text on the service strip', fg: 'color.on-service-action', bg: 'color.service-action', state: 'rest', group: 'service-action', varyingGround: true },
   { id: 'service-action-hover', use: 'Button text on the service strip on hover', fg: 'color.on-service-action', bg: { mix: ['color.service-action', 88, 'color.service'] }, state: 'hover', group: 'service-action', fixable: false, varyingGround: true },
+  { id: 'service-control-edge', use: 'Control edges on the service strip', fg: 'color.on-service', opacity: 0.62, bg: 'color.service', state: 'rest', group: 'control-edge', fixable: false, min: 3 },
   { id: 'service-focus', use: 'Keyboard focus outline on the service strip', fg: 'color.service-action', bg: 'color.service', state: 'rest', group: 'focus', fixable: false, min: 3 },
   { id: 'opening-text', use: 'Text on the opening ground', fg: 'color.on-opening', bg: 'color.opening', state: 'rest', group: 'opening' },
+  { id: 'opening-control-edge', use: 'Control edges on the opening ground', fg: 'color.on-opening', opacity: 0.62, bg: 'color.opening', state: 'rest', group: 'control-edge', fixable: false, min: 3 },
   { id: 'opening-muted', use: 'Muted text on the opening ground', fg: 'color.opening-muted', bg: 'color.opening', state: 'rest', group: 'opening-muted' },
   { id: 'opening-accent', use: 'Labels and links on the opening ground', fg: 'color.opening-accent', bg: 'color.opening', state: 'rest', group: 'opening-accent', fixable: false },
   { id: 'opening-button', use: 'Button text on the opening ground', fg: 'color.on-opening-accent', bg: 'color.opening-accent', state: 'rest', group: 'opening-button', varyingGround: true },
   { id: 'opening-button-hover', use: 'Button text on the opening ground on hover', fg: 'color.on-opening-accent', bg: { mix: ['color.opening-accent', 88, 'color.opening'] }, state: 'hover', group: 'opening-button', fixable: false, varyingGround: true },
   { id: 'olive-text', use: 'Olive ornaments and labels on the page', fg: 'color.olive', bg: 'color.background', state: 'rest', group: 'olive', fixable: false },
-  { id: 'olive-text-alt', use: 'Olive ornaments and labels on alternate sections', fg: 'color.olive', bg: 'color.surface-alt', state: 'rest', group: 'olive', fixable: false, min: 3 },
+  { id: 'olive-text-surface', use: 'Olive ornaments and labels on cards', fg: 'color.olive', bg: 'color.surface', state: 'rest', group: 'olive', fixable: false },
+  { id: 'olive-text-alt', use: 'Olive ornaments and labels on alternate sections', fg: 'color.olive', bg: 'color.surface-alt', state: 'rest', group: 'olive', fixable: false },
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
   { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },
   { id: 'callout-muted', use: 'Muted text in callout boxes', fg: 'color.muted', bg: calloutTint, state: 'rest', group: 'muted' },
