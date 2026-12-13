@@ -169,5 +169,114 @@
 				}
 			}
 		}
+	},
+	"rtl": {
+		"props": {
+			"before": "حتى الراحة",
+			"after": "جزء من الحصة.",
+			"title": "استوديو اليوغا والبيلاتس",
+			"image": {
+				"assetId": "@media:studio-rest",
+				"alt": "رجل مستلق على ظهره في الاستوديو"
+			},
+			"primaryLabel": "جدول الحصص",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/classes"
+			}
+		},
+		"variants": {
+			"layout": "lying"
+		},
+		"lang": "ar"
+	},
+	"empty": {
+		"props": {
+			"before": "",
+			"after": "",
+			"title": "",
+			"lead": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"one-line": {
+		"props": {
+			"before": "",
+			"after": "Rest a little.",
+			"title": "",
+			"image": {
+				"assetId": "@media:studio-rest",
+				"alt": "An older man in pale lilac resting on his back, seen from above"
+			}
+		},
+		"variants": {
+			"layout": "lying",
+			"tone": "default"
+		}
+	},
+	"right-to-left-object": {
+		"props": {
+			"before": "تمارين",
+			"after": "للحياة اليومية",
+			"image": {
+				"assetId": "@media:trainer-shopping",
+				"alt": "أثقال تحمل الخضروات والخبز"
+			}
+		},
+		"variants": {
+			"layout": "object"
+		},
+		"lang": "ar"
+	},
+	"no-action": {
+		"props": {
+			"before": "Plenty of time",
+			"after": "to ask questions.",
+			"title": "First visit",
+			"primaryLabel": "Ask for a session",
+			"image": {
+				"assetId": "@media:therapist-room",
+				"alt": "Two chairs in a softly lit room"
+			}
+		}
+	},
+	"long-actions": {
+		"props": {
+			"before": "Resting counts",
+			"after": "as joining in.",
+			"title": "Yoga at Linton Yard",
+			"lead": "Try a small class at lunchtime on a Friday.",
+			"primaryLabel": "Ask which class is best for a first visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the full timetable for the next six weeks",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/timetable"
+			},
+			"image": {
+				"assetId": "@media:studio-rest",
+				"alt": "An older man in pale lilac resting on his back, seen from above"
+			}
+		},
+		"variants": {
+			"layout": "lying",
+			"tone": "inverse"
+		}
 	}
 }

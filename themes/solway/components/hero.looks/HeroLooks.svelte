@@ -11,9 +11,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Show the work, then say who does it',
+		heading = 'How much off?',
 		headingLevel = 'h1',
-		lead = 'Say what you do and where, in a sentence.',
+		lead = 'Cuts, colour and styling on Quay Street. Bring a picture or talk it through in the chair.',
 		looks,
 		primaryLabel = '',
 		primaryLink = null,
@@ -21,6 +21,7 @@
 		secondaryLink = null,
 		variant_tone = 'opening',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -45,28 +46,31 @@
 
 {#snippet words(look)}
 	{#if has(look.title)}<span data-so-text={so_text?.('looks.title', look.id)} class={['looks__title', so_o?.lookTitle]}>{look.title}</span>{/if}
-	{#if has(look.detail)}<span data-so-text={so_text?.('looks.detail', look.id)} class="looks__detail">{look.detail}</span>{/if}
+	{#if has(look.detail)}<bdi data-so-text={so_text?.('looks.detail', look.id)} class="looks__detail">{look.detail}</bdi>{/if}
 {/snippet}
 
+{#if has(eyebrow) || has(heading) || has(lead) || shown.length || primary || secondary || so_editing}
 <section
-	class={['looks', 'so-section', `looks--tone-${variant_tone}`, !shown.length && 'looks--plain', so_o?.root, className]}
+	class={['looks', 'so-section', `looks--tone-${variant_tone}`, !shown.length && 'looks--plain', shown.length === 1 && 'looks--single', shown.length > 4 && 'looks--many', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	style:--looks-count={shown.length || 1} style:--looks-short={short || 1}
 >
 	<div class="looks__inner">
-		<div class={['looks__content', so_o?.content]}>
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="looks__eyebrow">{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['looks__heading', brief && 'looks__heading--brief', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['looks__lead', so_o?.lead]}>{lead}</p>{/if}
-			{#if primary || secondary}
-				<div class={['looks__actions', so_o?.actions]}>
-					{#if primary}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={so_o?.action}>{primaryLabel}</SoLink>{/if}
-					{#if secondary}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={so_o?.secondaryAction}>{secondaryLabel}</SoLink>{/if}
-				</div>
-			{/if}
-		</div>
+		{#if has(eyebrow) || has(heading) || has(lead) || primary || secondary}
+			<div class={['looks__content', so_o?.content]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="looks__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['looks__heading', brief && 'looks__heading--brief', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['looks__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if primary || secondary}
+					<div class={['looks__actions', so_o?.actions]}>
+						{#if primary}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={so_o?.action}>{primaryLabel}</SoLink>{/if}
+						{#if secondary}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={so_o?.secondaryAction}>{secondaryLabel}</SoLink>{/if}
+					</div>
+				{/if}
+			</div>
+		{/if}
 		{#if shown.length}
 			<!-- list-style: none drops the list in Safari; the role keeps it. -->
 			<ul class="looks__list" role="list">
@@ -76,7 +80,11 @@
 						<li class={['looks__look', i >= short && 'looks__look--long', so_o?.look, so_oi?.[look.id]?.look]} style:--looks-at={i + 1} style:--looks-drop={drop(i)}>
 							<SoImage image={look.image} eager={so_eager} sizes={wide(i)} class={['looks__picture', so_o?.picture, so_oi?.[look.id]?.picture]} />
 							<!-- The link is the words; its area is the picture's too. -->
-							{#if has(look.link)}<SoLink link={look.link} appearance="plain" class="looks__link">{@render words(look)}</SoLink>{:else}{@render words(look)}{/if}
+							{#if has(look.link) && (has(look.title) || has(look.detail))}
+								<SoLink link={look.link} appearance="plain" class="looks__link">{@render words(look)}</SoLink>
+							{:else}
+								{@render words(look)}
+							{/if}
 						</li>
 					{/if}
 				{/each}
@@ -84,6 +92,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.looks {
@@ -124,6 +133,13 @@
 	.looks__look {
 		position: relative;
 	}
+	:where(.looks__look) :global(.looks__link) {
+		min-block-size: 44px;
+		align-content: start;
+	}
+	:where(.looks__look) :global(.looks__link):where(:focus-visible) {
+		outline-offset: -2px;
+	}
 	:where(.looks__look) :global(.looks__link)::after {
 		content: '';
 		position: absolute;
@@ -147,6 +163,10 @@
 	.looks__title {
 		font-weight: var(--so-text-button-weight);
 	}
+	.looks__detail {
+		text-align: match-parent;
+		font-variant-numeric: tabular-nums;
+	}
 	@media (hover: hover) {
 		.looks__title:where(:global(.looks__link:hover) .looks__title) {
 			text-decoration: underline;
@@ -161,7 +181,7 @@
 		align-content: start;
 		justify-items: start;
 		gap: var(--so-space-md);
-		padding: var(--so-space-lg) var(--so-container-gutter) var(--so-space-2xl);
+		padding: var(--so-space-lg) var(--so-container-gutter) var(--so-space-xl);
 	}
 	.looks__eyebrow {
 		color: var(--so-color-opening-label, currentColor);
@@ -188,10 +208,9 @@
 	.looks__heading:where(.looks__heading--brief) {
 		font-size: clamp(var(--so-text-display-size), 14.5cqi, calc(var(--so-text-display-size) * 1.7));
 		line-height: 1.02;
-		text-wrap: nowrap;
 	}
 	.looks__lead {
-		max-width: 34em;
+		max-width: 27em;
 		text-wrap: pretty;
 	}
 	.looks__actions {
@@ -208,14 +227,28 @@
 		padding-block: var(--so-space-section);
 	}
 
+	/* Keep a word and a price legible when the owner fills all six places. */
+	@media (max-width: 559.98px) {
+		.looks__list:where(.looks--many *) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			row-gap: var(--so-space-md);
+		}
+		:where(.looks--many .looks__look) :global(.looks__picture) {
+			height: calc(7rem + var(--looks-drop) * 6rem * var(--looks-length-step));
+		}
+	}
+
 	/* From a tablet up the long ones pass beside the words, which stand under the short ones. */
 	@media (min-width: 768px) {
 		.looks__inner:where(.looks:not(.looks--plain) > .looks__inner) {
 			grid-template-columns: repeat(var(--looks-count), minmax(0, 1fr));
 			grid-template-rows: auto 1fr;
 		}
+		/* The list shares the tracks so the short pictures still make room for the copy. */
 		.looks__list {
-			display: contents;
+			grid-area: 1 / 1 / 3 / -1;
+			grid-template-columns: subgrid;
+			grid-template-rows: subgrid;
 		}
 		.looks__look {
 			grid-column: var(--looks-at);
@@ -244,11 +277,27 @@
 			font-weight: var(--so-text-h3-weight);
 		}
 		.looks__content:where(.looks:not(.looks--plain) .looks__content) {
+			z-index: 1;
 			grid-row: 2;
 			grid-column: 1 / span var(--looks-short);
 			padding-block: var(--so-space-lg) var(--so-space-xl);
 			/* In line with the header's words on a wide page, and no further in: the pictures run to the edge. */
 			padding-inline: max(var(--so-container-gutter), min((100vw - var(--so-container-content)) / 2, 3.75rem)) var(--so-space-lg);
+		}
+		/* One portrait gets a column of its own. There are no short pictures to sit above the copy. */
+		.looks__inner:where(.looks--single > *):where(:has(.looks__content)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.looks__list:where(.looks--single .looks__content + *) {
+			grid-column: 2;
+		}
+		.looks__look:where(.looks--single .looks__list:only-child > *) {
+			justify-self: center;
+			width: min(100%, 40rem);
+		}
+		.looks__content:where(.looks--single *) {
+			grid-row: 1 / span 2;
+			align-content: center;
 		}
 	}
 </style>

@@ -10,8 +10,8 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		before = 'Say it in one sentence,',
-		after = 'with a picture in it.',
+		before = 'Train for the things',
+		after = 'you carry home.',
 		headingLevel = 'h1',
 		title = '',
 		lead = '',
@@ -23,6 +23,7 @@
 		variant_layout = 'object',
 		variant_tone = 'opening',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -37,12 +38,13 @@
 	const sizes = $derived(variant_layout === 'lying' ? '100vw' : '(min-width: 768px) 42vw, 75vw');
 </script>
 
+{#if has(before) || has(after) || has(title) || has(lead) || pictured || primary || secondary || so_editing}
 <section class={['sentence', 'so-section', `sentence--layout-${variant_layout}`, `sentence--tone-${variant_tone}`, pictured && 'sentence--pictured', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['sentence__inner', 'so-container', so_o?.container]}>
 		{#if has(before) || has(after)}
 			<svelte:element this={headingLevel} class={['sentence__heading', so_o?.heading]}>
-				<span data-so-text={so_text?.('before')} class="sentence__before">{before}</span>
-				<span data-so-text={so_text?.('after')} class="sentence__after">{after}</span>
+				{#if has(before)}<span data-so-text={so_text?.('before')} class="sentence__before">{before}</span>{/if}
+				{#if has(after)}<span data-so-text={so_text?.('after')} class="sentence__after">{after}</span>{/if}
 			</svelte:element>
 		{/if}
 		{#if pictured}
@@ -51,26 +53,30 @@
 				<SoImage {image} eager={so_eager} {sizes} class={['sentence__picture', so_o?.picture]} />
 			</div>
 		{/if}
-		<div class={['sentence__foot', so_o?.foot]}>
-			{#if has(title) || has(lead)}
-				<div class="sentence__who">
-					{#if has(title)}<p data-so-text={so_text?.('title')} class={['sentence__title', so_o?.title]}>{title}</p>{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['sentence__lead', so_o?.lead]}>{lead}</p>{/if}
-				</div>
-			{/if}
-			{#if primary || secondary}
-				<div class={['sentence__actions', so_o?.actions]}>
-					{#if primary}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={so_o?.action}>{primaryLabel}</SoLink>{/if}
-					{#if secondary}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={so_o?.secondaryAction}>{secondaryLabel}</SoLink>{/if}
-				</div>
-			{/if}
-		</div>
+		{#if has(title) || has(lead) || primary || secondary}
+			<div class={['sentence__foot', so_o?.foot]}>
+				{#if has(title) || has(lead)}
+					<div class="sentence__who">
+						{#if has(title)}<p data-so-text={so_text?.('title')} class={['sentence__title', so_o?.title]}>{title}</p>{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['sentence__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
+				{/if}
+				{#if primary || secondary}
+					<div class={['sentence__actions', so_o?.actions]}>
+						{#if primary}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={so_o?.action}>{primaryLabel}</SoLink>{/if}
+						{#if secondary}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={so_o?.secondaryAction}>{secondaryLabel}</SoLink>{/if}
+					</div>
+				{/if}
+			</div>
+		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.sentence {
 		container: opening / inline-size;
+		align-content: center;
 		padding-block: var(--so-space-lg);
 		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
 		color: var(--so-color-on-opening, var(--so-color-text));
@@ -115,7 +121,7 @@
 		font-weight: var(--so-text-h3-weight);
 	}
 	.sentence__lead {
-		max-width: 30em;
+		max-width: 27em;
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 	}
@@ -143,27 +149,28 @@
 
 	/* Lying: they are flat across the page at every width. */
 	.sentence__heading:where(.sentence--layout-lying *) {
-		display: contents;
+		font-size: clamp(var(--so-text-h2-size), 12.8cqi, calc(var(--so-text-display-size) * 1.76));
+		line-height: 1;
+		text-align: center;
+	}
+	/* Keep one heading box, even with the picture running between the two lines. A cleared line
+	   lets the picture follow the remaining words, without an empty track above or below it. */
+	.sentence__heading:where(.sentence--layout-lying.sentence--pictured *):where(:has(.sentence__before + .sentence__after)) {
+		grid-area: 1 / 1 / 4 / 2;
+		grid-template-rows: subgrid;
+	}
+	.sentence__after:where(.sentence--layout-lying.sentence--pictured .sentence__before + *) {
+		grid-row: 3;
 	}
 	:is(.sentence__before, .sentence__after):where(.sentence--layout-lying *) {
 		z-index: 1;
-		font-family: var(--so-text-display-family);
-		font-size: clamp(var(--so-text-h2-size), 12.8cqi, calc(var(--so-text-display-size) * 1.76));
-		line-height: 1;
-		font-weight: var(--so-text-display-weight);
-		letter-spacing: var(--so-text-display-tracking);
-		text-align: center;
 	}
-	.sentence__after:where(.sentence--layout-lying *) {
-		order: 2;
-	}
-	.sentence__foot:where(.sentence--layout-lying *) {
-		order: 3;
+	.sentence__figure:where(.sentence--layout-lying .sentence__heading:has(.sentence__before + .sentence__after) + *) {
+		grid-area: 2 / 1;
 	}
 	.sentence__figure:where(.sentence--layout-lying .sentence__figure) {
 		container-type: size;
 		position: relative;
-		order: 1;
 		height: calc(54cqi * var(--sentence-scale));
 		margin-block: 2cqi;
 		margin-inline: calc(-1 * var(--so-container-gutter));
@@ -171,10 +178,10 @@
 	:where(.sentence--layout-lying) :global(.sentence__picture) {
 		position: absolute;
 		inset-block-start: 50%;
-		inset-inline-start: 50%;
+		inset-inline: 0;
 		max-width: none;
 		object-fit: contain;
-		translate: -50% -50%;
+		translate: 0 -50%;
 	}
 	@container opening (max-width: 767.98px) {
 		:where(.sentence--layout-lying) :global(.sentence__picture) {
@@ -223,14 +230,13 @@
 			height: 112cqh;
 		}
 		.sentence__foot:where(.sentence--layout-lying *) {
-			grid-template-columns: minmax(0, 1fr) auto;
 			align-items: end;
 			padding-block-start: var(--so-space-sm);
 		}
-		.sentence__lead:where(.sentence--layout-lying *) {
-			max-width: none;
+		.sentence__foot:where(.sentence--layout-lying *):where(:has(.sentence__who + .sentence__actions)) {
+			grid-template-columns: minmax(0, 1fr) fit-content(54%);
 		}
-		:is(.sentence__before, .sentence__after):where(.sentence--layout-lying *) {
+		.sentence__heading:where(.sentence--layout-lying *) {
 			font-size: clamp(var(--so-text-h1-size), 7.2cqi, calc(var(--so-text-display-size) * 1.76));
 		}
 	}

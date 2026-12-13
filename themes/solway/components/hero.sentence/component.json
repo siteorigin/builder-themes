@@ -18,13 +18,13 @@
 		"before": {
 			"type": "string",
 			"label": "First half of the sentence",
-			"default": "Say it in one sentence,",
+			"default": "Train for the things",
 			"sampleDefault": true
 		},
 		"after": {
 			"type": "string",
 			"label": "Second half of the sentence",
-			"default": "with a picture in it.",
+			"default": "you carry home.",
 			"sampleDefault": true
 		},
 		"headingLevel": {

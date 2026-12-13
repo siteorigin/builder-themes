@@ -108,5 +108,156 @@
 				}
 			}
 		}
+	},
+	"rtl": {
+		"props": {
+			"before": "ارفع يدك",
+			"after": "وسنتوقف.",
+			"title": "عيادة أسنان للعائلة",
+			"lead": "أخبرنا بما يساعدك قبل الموعد.",
+			"primaryLabel": "طلب موعد",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"label": "بجوار الحديقة",
+					"icon": "map-pin"
+				},
+				{
+					"id": "fact-2",
+					"label": "حوالي ٤٠ دقيقة",
+					"icon": "clock"
+				}
+			]
+		},
+		"lang": "ar"
+	},
+	"empty": {
+		"props": {
+			"before": "",
+			"after": "",
+			"title": "",
+			"lead": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"facts": []
+		}
+	},
+	"one": {
+		"props": {
+			"before": "Take a moment.",
+			"after": "",
+			"title": "",
+			"lead": "Ask us to pause at any time.",
+			"facts": [
+				{
+					"id": "fact-1",
+					"label": "Appointments on Wednesdays",
+					"icon": "clock"
+				}
+			],
+			"primaryLabel": "Ask a question"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"maximum": {
+		"props": {
+			"title": "Dentists in Linden Green",
+			"lead": "For adults and children.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondaryLabel": "What a first visit involves",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "map-pin",
+					"label": "2 Parkside Terrace"
+				},
+				{
+					"id": "f2",
+					"icon": "clock",
+					"label": "About 40 minutes for a first visit"
+				},
+				{
+					"id": "f3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				},
+				{
+					"id": "fact-4",
+					"label": "Ask about a quiet appointment first thing in the morning",
+					"icon": "sun"
+				}
+			]
+		}
+	},
+	"second-half": {
+		"props": {
+			"before": "",
+			"after": "We can pause.",
+			"title": "",
+			"lead": "",
+			"secondaryLabel": "Our approach",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/practice"
+			}
+		}
+	},
+	"small-hand": {
+		"props": {
+			"before": "Raise a hand,",
+			"after": "and we stop.",
+			"primaryLabel": "Get in touch",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"overrides": {
+			"drawing": {
+				"base": {
+					"var:scale": 0.6
+				}
+			}
+		}
+	},
+	"large-hand": {
+		"props": {
+			"before": "Raise a hand,",
+			"after": "and we stop.",
+			"primaryLabel": "Get in touch",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"overrides": {
+			"drawing": {
+				"base": {
+					"var:scale": 1.3
+				}
+			}
+		}
 	}
 }

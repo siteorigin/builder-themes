@@ -63,7 +63,7 @@
 		"title": {
 			"type": "string",
 			"label": "Who you are",
-			"default": "Say who you are and where",
+			"default": "Dentists in Linden Green",
 			"description": "What the business is and where, in a line.",
 			"sampleDefault": true
 		},

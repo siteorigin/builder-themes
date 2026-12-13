@@ -14,7 +14,7 @@
 		before = 'Raise a hand,',
 		after = 'and we stop.',
 		headingLevel = 'h1',
-		title = 'Say who you are and where',
+		title = 'Dentists in Linden Green',
 		lead = '',
 		primaryLabel = '',
 		primaryLink = null,
@@ -23,6 +23,7 @@
 		facts,
 		variant_tone = 'opening',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -34,16 +35,18 @@
 	const primary = $derived(has(primaryLabel) && has(primaryLink));
 	const secondary = $derived(has(secondaryLabel) && has(secondaryLink));
 	const shown = $derived((Array.isArray(facts) ? facts : []).filter((fact) => has(fact?.label)));
-	// A longer sentence is set smaller, and on a phone the hand comes up under it.
-	const long = $derived(`${before ?? ''} ${after ?? ''}`.length > 36);
+	// Longer words need the full measure. On a phone the hand comes up under the sentence.
+	const sentence = $derived(`${before ?? ''} ${after ?? ''}`.trim());
+	const long = $derived(sentence.length > 36 || sentence.split(/\s+/).some((word) => word.length > 8));
 </script>
 
+{#if has(before) || has(after) || has(title) || has(lead) || shown.length || primary || secondary || so_editing}
 <section class={['hand', 'so-section', `hand--tone-${variant_tone}`, long && 'hand--long', shown.length > 0 && 'hand--facts', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['hand__inner', 'so-container', so_o?.container]}>
 		{#if has(before) || has(after)}
 			<svelte:element this={headingLevel} class={['hand__heading', so_o?.heading]}>
-				<span data-so-text={so_text?.('before')} class="hand__before">{before}</span>
-				<span data-so-text={so_text?.('after')} class="hand__after">{after}</span>
+				{#if has(before)}<span data-so-text={so_text?.('before')} class="hand__before">{before}</span>{/if}
+				{#if has(after)}<span data-so-text={so_text?.('after')} class="hand__after">{after}</span>{/if}
 			</svelte:element>
 		{/if}
 		<svg class={['hand__drawing', so_o?.drawing]} viewBox="0 0 220 296" fill="none" aria-hidden="true">
@@ -60,10 +63,12 @@
 			<path class="hand__crease" d="M76 196Q112 172 160 186M78 218Q108 204 116 250" stroke-width="4" stroke-linecap="round" />
 			<path class="hand__cuff" d="M72 290H164V3000H72Z" />
 		</svg>
-		<div class={['hand__who', so_o?.who]}>
-			{#if has(title)}<p data-so-text={so_text?.('title')} class={['hand__title', so_o?.title]}>{title}</p>{/if}
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hand__lead', so_o?.lead]}>{lead}</p>{/if}
-		</div>
+		{#if has(title) || has(lead)}
+			<div class={['hand__who', so_o?.who]}>
+				{#if has(title)}<p data-so-text={so_text?.('title')} class={['hand__title', so_o?.title]}>{title}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hand__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
 		{#if shown.length}
 			<ul role="list" class={['hand__facts', so_o?.facts]}>
 				{#each facts ?? [] as fact (fact.id)}
@@ -84,10 +89,12 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.hand {
 		container-type: inline-size;
+		align-content: center;
 		padding-block: var(--so-space-xl);
 		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
 		color: var(--so-color-on-opening, var(--so-color-text));
@@ -100,7 +107,8 @@
 	.hand__inner {
 		position: relative;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		/* On a phone the drawing can bleed at the outer edge, never into the words. */
+		grid-template-columns: minmax(52%, 1fr) minmax(0, 43cqi);
 		grid-template-areas: 'words hand' 'who who' 'actions actions';
 		row-gap: var(--so-space-md);
 	}
@@ -113,23 +121,23 @@
 		display: grid;
 		align-content: start;
 		font-family: var(--so-text-display-family);
-		font-size: clamp(var(--so-text-h1-size), 14.5cqi, calc(var(--so-text-display-size) * 2));
+		font-size: clamp(var(--so-text-h2-size), 13cqi, calc(var(--so-text-display-size) * 2));
 		line-height: 1.04;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 	}
 	:is(.hand__before, .hand__after) {
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.hand__drawing {
 		--hand-scale: 1;
 		grid-area: hand;
 		align-self: end;
 		display: block;
-		width: calc(68cqi * var(--hand-scale));
-		max-width: none;
+		width: calc(57cqi * var(--hand-scale));
+		max-width: calc(100% + 18cqi);
 		height: auto;
-		margin-inline: -24cqi -12cqi;
+		margin-inline-end: -14cqi;
 		overflow: visible;
 		color: var(--so-color-brand);
 	}
@@ -190,7 +198,7 @@
 		gap: var(--so-space-xs) var(--so-space-lg);
 	}
 	@container (max-width: 767.98px) {
-		.hand__inner::after {
+		.hand__inner:where(:has(.hand__who, .hand__facts, .hand__actions))::after {
 			content: '';
 			position: absolute;
 			/* It runs on far past the words, so it reaches the section's foot whatever space the owner leaves. */
@@ -229,8 +237,8 @@
 		.hand__inner:where(.hand--long.hand--facts *)::after {
 			grid-row-end: 6;
 		}
-		.hand__heading:where(.hand--long *) {
-			font-size: clamp(var(--so-text-h1-size), 10.5cqi, calc(var(--so-text-display-size) * 1.6));
+		.hand__heading:where(.hand--long *, :has(> :only-child)) {
+			font-size: clamp(var(--so-text-h2-size), 10.5cqi, calc(var(--so-text-display-size) * 1.6));
 		}
 		.hand__drawing:where(.hand--long *) {
 			justify-self: end;
@@ -250,23 +258,21 @@
 			grid-template-areas: 'before hand after' 'who hand actions' 'facts facts facts';
 			grid-template-rows: 1fr auto auto;
 		}
-		/* The sentence's two halves are laid on the grid themselves, one at each side of the hand. */
+		/* A single heading spans the drawing. Its two phrases share the outer grid’s columns. */
 		.hand__heading {
-			display: contents;
-		}
-		.hand__before,
-		.hand__after {
-			align-self: center;
+			grid-area: 1 / 1 / 2 / -1;
+			grid-template-columns: subgrid;
+			align-content: center;
 			font-size: clamp(var(--so-text-h2-size), 7.6cqi, calc(var(--so-text-display-size) * 1.67));
 		}
-		:is(.hand__before, .hand__after):where(.hand--long *) {
+		.hand__heading:where(.hand--long *) {
 			font-size: clamp(var(--so-text-h2-size), 5cqi, calc(var(--so-text-display-size) * 1.13));
 		}
 		.hand__before {
-			grid-area: before;
+			grid-column: 1;
 		}
-		.hand__after {
-			grid-area: after;
+		.hand__after:where(:not(:only-child)) {
+			grid-column: 3;
 		}
 		.hand__drawing {
 			align-self: center;
