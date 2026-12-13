@@ -256,6 +256,8 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
     props: {
       eyebrow: '',
       heading: 'Class timetable',
+      filterBy: 'day',
+      allLabel: 'Whole week',
       lead: 'Classes repeat every week. Find a day and a time that suits you.',
       items: [
         { day: 'Monday', time: '7:30–8:30 am', title: 'Morning flow', details: 'A steady, full-body yoga class to start the week.', place: 'Studio 1', level: 'All levels', format: 'Mat', linkLabel: '', link: '' },

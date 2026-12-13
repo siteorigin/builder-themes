@@ -114,7 +114,7 @@ export const SOLWAY_LAYOUTS: PageLayout[] = [
       image: sampleImage('studio-mat')
     }, { variant: { layout: 'media-end', tone: 'muted' } }),
     b.place('features.grid', { eyebrow: '', heading: 'Our classes', lead: 'Each class says what it is, who it suits and how long it lasts.', items: studioClasses() }),
-    b.place('content.schedule', { actionLabel: 'Ask about booking', actionLink: pageLink('contact'), actionStyle: 'primary' }, muted),
+    b.place('content.schedule', { filterBy: 'level', allLabel: 'All classes', actionLabel: 'Ask about booking', actionLink: pageLink('contact'), actionStyle: 'primary' }, muted),
     b.place('team.grid', { eyebrow: '', heading: 'Your teachers', people: studioTeam() }),
     b.place('pricing.plans', { eyebrow: '', plans: passes }, muted),
     b.place('cta.banner', { ...enquiryLinks, primaryLabel: 'Ask about classes', eyebrow: 'Come and try one', heading: 'Ask us anything before your first class', lead: 'Tell us what you have done before, if anything, and we will suggest a class to start with.', secondaryLabel: '' })
@@ -172,9 +172,9 @@ export const SOLWAY_LAYOUTS: PageLayout[] = [
       b.place('cta.banner', { ...enquiryLinks, secondaryLabel: '' })
     ];
   }),
-  pageLayout({ id: 'timetable', name: 'Timetable', description: 'The week of classes as an informational timetable (a day-by-day list on a phone), how booking works, and the passes. It shows no places left: booking happens where the studio takes it.', category: 'services', tags: ['timetable', 'schedule', 'classes', 'week', 'sessions'] }, (b) => [
+  pageLayout({ id: 'timetable', name: 'Timetable', description: 'A weekly timetable with a day filter, passes and common questions about booking. The studio confirms availability.', category: 'services', tags: ['timetable', 'schedule', 'classes', 'week', 'sessions'] }, (b) => [
     intro(b),
-    b.place('content.schedule', { eyebrow: '', actionLabel: 'Ask about booking', actionLink: pageLink('contact'), actionStyle: 'primary' }),
+    b.place('content.schedule', { eyebrow: '', filterBy: 'day', allLabel: 'Whole week', actionLabel: 'Ask about booking', actionLink: pageLink('contact'), actionStyle: 'primary' }),
     b.place('pricing.plans', { eyebrow: '', plans: passes }, muted),
     b.place('faq.list', { eyebrow: '', heading: 'Questions about classes' }),
     b.place('cta.banner', { ...enquiryLinks, primaryLabel: 'Ask about classes', secondaryLabel: '' }, muted)

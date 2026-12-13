@@ -27,8 +27,8 @@ export const SOLWAY_PATTERNS: Pattern[] = [
     b.place('content.steps', { actionLabel: 'Request an appointment', actionLink: pageLink('contact'), actionStyle: 'primary' }),
     b.place('layout.section', {}, { slots: { content: [b.place('block.facts', {}, { variant: { layout: 'grid', tone: 'muted' } })] }, variant: { spacing: 'compact' } })
   ]),
-  pattern({ id: 'class-timetable', name: 'Class timetable and passes', description: 'The week of classes as an informational timetable (a day-by-day list on a phone), then the passes.', category: 'content', tags: ['timetable', 'schedule', 'classes', 'passes', 'week'] }, (b) => [
-    b.place('content.schedule', { actionLabel: 'Ask about booking', actionLink: pageLink('contact'), actionStyle: 'primary' }),
+  pattern({ id: 'class-timetable', name: 'Class timetable and passes', description: 'A weekly timetable with a filter by level, followed by passes and prices.', category: 'content', tags: ['timetable', 'schedule', 'classes', 'passes', 'week'] }, (b) => [
+    b.place('content.schedule', { filterBy: 'level', allLabel: 'All classes', actionLabel: 'Ask about booking', actionLink: pageLink('contact'), actionStyle: 'primary' }),
     b.place('pricing.plans', { plans: defaultItems('pricing.plans', 'plans', () => ({ actionLabel: 'Ask about this pass', actionLink: pageLink('contact') })) }, muted)
   ]),
   pattern({ id: 'fees-menu', name: 'Fees menu', description: 'Each appointment with its length and fee kept together, then a plain note on what the fee covers and on cancelling.', category: 'content', tags: ['fees', 'prices', 'menu', 'cancellation', 'payment'] }, (b) => [
