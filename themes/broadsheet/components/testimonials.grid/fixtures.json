@@ -17,7 +17,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": true
+					"featured": true,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-2",
@@ -29,7 +36,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-3",
@@ -41,7 +55,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-4",
@@ -53,7 +74,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-5",
@@ -65,7 +93,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-6",
@@ -77,7 +112,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				}
 			]
 		}
@@ -95,7 +137,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				}
 			]
 		}
@@ -113,7 +162,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-2",
@@ -125,7 +181,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-3",
@@ -137,7 +200,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-4",
@@ -149,7 +219,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				}
 			]
 		}
@@ -173,7 +250,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": true
+					"featured": true,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-2",
@@ -185,7 +269,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				}
 			]
 		}
@@ -215,7 +306,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": true
+					"featured": true,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-2",
@@ -227,7 +325,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-3",
@@ -239,7 +344,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				}
 			]
 		}
@@ -257,7 +369,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-2",
@@ -269,7 +388,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-3",
@@ -281,7 +407,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-4",
@@ -293,7 +426,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-5",
@@ -305,7 +445,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-6",
@@ -317,7 +464,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				}
 			]
 		},
@@ -338,7 +492,14 @@
 						"assetId": "@media:issue-14-cover",
 						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
 					},
-					"featured": true
+					"featured": true,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-2",
@@ -350,7 +511,14 @@
 						"assetId": "@media:issue-14-cover",
 						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-3",
@@ -362,7 +530,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				}
 			]
 		}
@@ -380,7 +555,14 @@
 						"assetId": "@media:issue-14-cover",
 						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
 					},
-					"featured": true
+					"featured": true,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-2",
@@ -392,7 +574,14 @@
 						"assetId": "@media:issue-14-cover",
 						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-3",
@@ -404,7 +593,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				}
 			]
 		},
@@ -428,7 +624,7 @@
 					"maxWidth": "14rem"
 				}
 			},
-			"portrait": {
+			"frame": {
 				"base": {
 					"width": "5rem",
 					"aspectRatio": "1 / 1"
@@ -449,7 +645,14 @@
 						"assetId": "@media:issue-14-cover",
 						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
 					},
-					"featured": true
+					"featured": true,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-2",
@@ -461,7 +664,14 @@
 						"assetId": "@media:issue-14-cover",
 						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-3",
@@ -473,7 +683,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				}
 			]
 		},
@@ -500,12 +717,1832 @@
 					"maxWidth": "14rem"
 				}
 			},
-			"portrait": {
+			"frame": {
 				"base": {
 					"width": "5rem",
 					"aspectRatio": "1 / 1"
 				}
 			}
 		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers and anyone who had missed the last bus, and nobody on the council ever rode one after dark.",
+					"name": "Ruth Okafor",
+					"role": "Harbor City",
+					"source": "On “The Last Ferry,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-2",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-3",
+					"quote": "Please print more maps. I read the bridges essay twice with a road atlas open beside it, and my wife now refuses to drive over any of them with me.",
+					"name": "David Achterberg",
+					"role": "Lowther",
+					"source": "On “Nine Bridges,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "I kept my father’s receipt for the ferry. He would have been pleased to see his crossing in your account book.",
+					"name": "Ada Walker",
+					"role": "East Bank",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-4",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "The footbridge opens at a quarter to six. Those fifteen minutes make the difference between catching the early train and waving it goodbye.",
+					"name": "Rae Harper",
+					"role": "West Hill",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-5",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "You left the boathouse out of the map. It survived the flood of 1978, and it’s still there.",
+					"name": "Kim Okafor",
+					"role": "Mill Road",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-6",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "My copy has already crossed three bridges and the kitchen table. My daughter has it now.",
+					"name": "Nora Whitcombe",
+					"role": "Harbor City",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-7",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "I worked the early shift for nearly forty years. For most of that time the library was the only warm room open when we finished.",
+					"name": "María Batista",
+					"role": "North End",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-8",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "The second photograph looks upstream. You can see the tide mark below the lower step.",
+					"name": "Omar Aziz",
+					"role": "East Bank",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-9",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "My mother kept a list of the people who read at her table every morning. I would like to send you a copy.",
+					"name": "Max Avery",
+					"role": "Old Town",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-10",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "Your essay left out the men who painted the underside of the bridge. I was one of them.",
+					"name": "Jo Chen",
+					"role": "South Island",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-11",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "I saw the last boat. It carried a bicycle, four boxes of apples and the piano from our village hall.",
+					"name": "Alex Leigh",
+					"role": "North End",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-12",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		}
+	},
+	"maximum-single": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers and anyone who had missed the last bus, and nobody on the council ever rode one after dark.",
+					"name": "Ruth Okafor",
+					"role": "Harbor City",
+					"source": "On “The Last Ferry,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-2",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-3",
+					"quote": "Please print more maps. I read the bridges essay twice with a road atlas open beside it, and my wife now refuses to drive over any of them with me.",
+					"name": "David Achterberg",
+					"role": "Lowther",
+					"source": "On “Nine Bridges,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "I kept my father’s receipt for the ferry. He would have been pleased to see his crossing in your account book.",
+					"name": "Ada Walker",
+					"role": "East Bank",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-4",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "The footbridge opens at a quarter to six. Those fifteen minutes make the difference between catching the early train and waving it goodbye.",
+					"name": "Rae Harper",
+					"role": "West Hill",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-5",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "You left the boathouse out of the map. It survived the flood of 1978, and it’s still there.",
+					"name": "Kim Okafor",
+					"role": "Mill Road",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-6",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "My copy has already crossed three bridges and the kitchen table. My daughter has it now.",
+					"name": "Nora Whitcombe",
+					"role": "Harbor City",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-7",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "I worked the early shift for nearly forty years. For most of that time the library was the only warm room open when we finished.",
+					"name": "María Batista",
+					"role": "North End",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-8",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "The second photograph looks upstream. You can see the tide mark below the lower step.",
+					"name": "Omar Aziz",
+					"role": "East Bank",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-9",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "My mother kept a list of the people who read at her table every morning. I would like to send you a copy.",
+					"name": "Max Avery",
+					"role": "Old Town",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-10",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "Your essay left out the men who painted the underside of the bridge. I was one of them.",
+					"name": "Jo Chen",
+					"role": "South Island",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-11",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "I saw the last boat. It carried a bicycle, four boxes of apples and the piano from our village hall.",
+					"name": "Alex Leigh",
+					"role": "North End",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-12",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "single"
+		}
+	},
+	"four": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers and anyone who had missed the last bus, and nobody on the council ever rode one after dark.",
+					"name": "Ruth Okafor",
+					"role": "Harbor City",
+					"source": "On “The Last Ferry,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-2",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-3",
+					"quote": "Please print more maps. I read the bridges essay twice with a road atlas open beside it, and my wife now refuses to drive over any of them with me.",
+					"name": "David Achterberg",
+					"role": "Lowther",
+					"source": "On “Nine Bridges,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "I kept my father’s receipt for the ferry. He would have been pleased to see his crossing in your account book.",
+					"name": "Ada Walker",
+					"role": "East Bank",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-4",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"odd-number": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers and anyone who had missed the last bus, and nobody on the council ever rode one after dark.",
+					"name": "Ruth Okafor",
+					"role": "Harbor City",
+					"source": "On “The Last Ferry,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-2",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-3",
+					"quote": "Please print more maps. I read the bridges essay twice with a road atlas open beside it, and my wife now refuses to drive over any of them with me.",
+					"name": "David Achterberg",
+					"role": "Lowther",
+					"source": "On “Nine Bridges,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "I kept my father’s receipt for the ferry. He would have been pleased to see his crossing in your account book.",
+					"name": "Ada Walker",
+					"role": "East Bank",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-4",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "The footbridge opens at a quarter to six. Those fifteen minutes make the difference between catching the early train and waving it goodbye.",
+					"name": "Rae Harper",
+					"role": "West Hill",
+					"source": "On “Nine Bridges”",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-5",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"long-signatures": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"quote": "Aletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletter",
+					"name": "ContributorQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+					"role": "Boroughrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+					"source": "OnHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "Three keys hanging on a ring"
+					},
+					"featured": false,
+					"id": "item-1",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-2",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-3",
+					"quote": "Please print more maps. I read the bridges essay twice with a road atlas open beside it, and my wife now refuses to drive over any of them with me.",
+					"name": "David Achterberg",
+					"role": "Lowther",
+					"source": "On “Nine Bridges,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"only-text": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers and anyone who had missed the last bus, and nobody on the council ever rode one after dark.",
+					"name": "",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-1",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-2",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "Please print more maps. I read the bridges essay twice with a road atlas open beside it, and my wife now refuses to drive over any of them with me.",
+					"name": "",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-3",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"two-featured": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers and anyone who had missed the last bus, and nobody on the council ever rode one after dark.",
+					"name": "Ruth Okafor",
+					"role": "Harbor City",
+					"source": "On “The Last Ferry,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-2",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"second-featured": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers and anyone who had missed the last bus, and nobody on the council ever rode one after dark.",
+					"name": "Ruth Okafor",
+					"role": "Harbor City",
+					"source": "On “The Last Ferry,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-2",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-3",
+					"quote": "Please print more maps. I read the bridges essay twice with a road atlas open beside it, and my wife now refuses to drive over any of them with me.",
+					"name": "David Achterberg",
+					"role": "Lowther",
+					"source": "On “Nine Bridges,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"signature-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"quote": "",
+					"name": "Helen Walsh",
+					"role": "Old Town",
+					"source": "On the canal",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-1",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"empty-entries": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"quote": "",
+					"name": "",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-1",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "   ",
+					"name": "",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-2",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-3",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"unattributed": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"quote": "Thank you for keeping the reading room open late again.",
+					"name": "",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-1",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "My parents took that bus too.",
+					"name": "",
+					"role": "East Bank",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-2",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"mixed-portraits": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers and anyone who had missed the last bus, and nobody on the council ever rode one after dark.",
+					"name": "Ruth Okafor",
+					"role": "Harbor City",
+					"source": "On “The Last Ferry,” Issue 13",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil above a wavy line"
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-2",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-3",
+					"quote": "Please print more maps. I read the bridges essay twice with a road atlas open beside it, and my wife now refuses to drive over any of them with me.",
+					"name": "David Achterberg",
+					"role": "Lowther",
+					"source": "On “Nine Bridges,” Issue 14",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "The flask marked N9"
+					},
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"quote": "أخذت المجلة معي في رحلة بالقطار وقرأت المقال مرتين في الطريق.",
+					"name": "مريم حسن",
+					"role": "المدينة القديمة",
+					"source": "عن الجسور القديمة",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil above a wavy line"
+					},
+					"featured": false,
+					"id": "item-1",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "ما زالت المكتبة تفتح أبوابها في السادسة كل صباح.",
+					"name": "ليلى علي",
+					"role": "الضفة الشرقية",
+					"source": "عن قاعات القراءة",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-2",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "قرأنا رسالتكم في نادي الكتاب هذا الشهر.",
+					"name": "عمر ناصر",
+					"role": "الميناء",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-3",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		},
+		"lang": "ar"
+	},
+	"rtl-single": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"quote": "أخذت المجلة معي في رحلة بالقطار وقرأت المقال مرتين في الطريق.",
+					"name": "مريم حسن",
+					"role": "المدينة القديمة",
+					"source": "عن الجسور القديمة",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil above a wavy line"
+					},
+					"featured": false,
+					"id": "item-1",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "ما زالت المكتبة تفتح أبوابها في السادسة كل صباح.",
+					"name": "ليلى علي",
+					"role": "الضفة الشرقية",
+					"source": "عن قاعات القراءة",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-2",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "قرأنا رسالتكم في نادي الكتاب هذا الشهر.",
+					"name": "عمر ناصر",
+					"role": "الميناء",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-3",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "single"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"quote": "記事に登場した小さな図書館を覚えています。学校の帰りによく立ち寄りました。",
+					"name": "森山葵",
+					"role": "北区",
+					"source": "「読書室」を読んで",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-1",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"quote": "古い橋の夜の写真が特に印象に残りました。",
+					"name": "田中亘",
+					"role": "東町",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-2",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		},
+		"lang": "ja"
+	},
+	"replies": {
+		"props": {
+			"heading": "Readers write back",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers and anyone who had missed the last bus, and nobody on the council ever rode one after dark.",
+					"name": "Ruth Okafor",
+					"role": "Harbor City",
+					"source": "On “The Last Ferry,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/last-ferry"
+					},
+					"initials": "RO",
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-2",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"replyBy": "The editors",
+					"reply": "We checked the ledger. Wren Street lent its first book on 8 May 1911. We have corrected the essay and the record in our archive.",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"quote": "Please print more maps. I read the bridges essay twice with a road atlas open beside it, and my wife now refuses to drive over any of them with me.",
+					"name": "David Achterberg",
+					"role": "Lowther",
+					"source": "On “Nine Bridges,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"replyBy": "Tomas Lindqvist",
+					"reply": "I drew the route on the back of an envelope. You’ll find a clean copy in the next issue.",
+					"initials": "DA",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"editors": {
+		"props": {
+			"heading": "Readers write back",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers and anyone who had missed the last bus, and nobody on the council ever rode one after dark.",
+					"name": "Ruth Okafor",
+					"role": "Harbor City",
+					"source": "On “The Last Ferry,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/last-ferry"
+					},
+					"initials": "RO",
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-2",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"replyBy": "The editors",
+					"reply": "We checked the ledger. Wren Street lent its first book on 8 May 1911. We have corrected the essay and the record in our archive.",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"quote": "Please print more maps. I read the bridges essay twice with a road atlas open beside it, and my wife now refuses to drive over any of them with me.",
+					"name": "David Achterberg",
+					"role": "Lowther",
+					"source": "On “Nine Bridges,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"replyBy": "Tomas Lindqvist",
+					"reply": "I drew the route on the back of an envelope. You’ll find a clean copy in the next issue.",
+					"initials": "DA",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "single"
+		}
+	},
+	"source-link": {
+		"props": {
+			"heading": "Readers write back",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers and anyone who had missed the last bus, and nobody on the council ever rode one after dark.",
+					"name": "Ruth Okafor",
+					"role": "Harbor City",
+					"source": "On “The Last Ferry,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/last-ferry"
+					},
+					"initials": "RO",
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "single"
+		}
+	},
+	"empty-reply": {
+		"props": {
+			"heading": "Readers write back",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"replyBy": "The editors",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"initials": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"initials": {
+		"props": {
+			"heading": "Readers write back",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers and anyone who had missed the last bus, and nobody on the council ever rode one after dark.",
+					"name": "Ruth Okafor",
+					"role": "Harbor City",
+					"source": "On “The Last Ferry,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "RWO",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-2",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "EAJM",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-3",
+					"quote": "Please print more maps. I read the bridges essay twice with a road atlas open beside it, and my wife now refuses to drive over any of them with me.",
+					"name": "David Achterberg",
+					"role": "Lowther",
+					"source": "On “Nine Bridges,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"initials": "DA",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"reply-alone": {
+		"props": {
+			"heading": "Readers write back",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "",
+					"quote": "",
+					"role": "",
+					"source": "",
+					"reply": "We have printed a corrected map on page four.",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"long-reply": {
+		"props": {
+			"heading": "Readers write back",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "Haaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"replyBy": "Nyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+					"reply": "Errrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"initials": ""
+				},
+				{
+					"id": "item-2",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers and anyone who had missed the last bus, and nobody on the council ever rode one after dark.",
+					"name": "Ruth Okafor",
+					"role": "Harbor City",
+					"source": "On “The Last Ferry,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/last-ferry"
+					},
+					"initials": "RO",
+					"replyBy": "",
+					"reply": ""
+				},
+				{
+					"id": "item-3",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"replyBy": "The editors",
+					"reply": "We checked the ledger. Wren Street lent its first book on 8 May 1911. We have corrected the essay and the record in our archive.",
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"reader-portrait": {
+		"props": {
+			"heading": "Readers write back",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 14",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil above a wavy line"
+					},
+					"featured": false,
+					"replyBy": "The editors",
+					"reply": "We checked the ledger. Wren Street lent its first book on 8 May 1911. We have corrected the essay and the record in our archive.",
+					"initials": "EM",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers and anyone who had missed the last bus, and nobody on the council ever rode one after dark.",
+					"name": "Ruth Okafor",
+					"role": "Harbor City",
+					"source": "On “The Last Ferry,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/last-ferry"
+					},
+					"initials": "RO",
+					"replyBy": "",
+					"reply": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"width": "10rem",
+					"aspectRatio": "1 / 1"
+				}
+			},
+			"portrait": {
+				"base": {
+					"scale": 1.2
+				}
+			}
+		}
+	},
+	"rtl-replies": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"quote": "أخذت المجلة معي في رحلة بالقطار وقرأت المقال مرتين في الطريق.",
+					"name": "مريم حسن",
+					"role": "المدينة القديمة",
+					"source": "عن الجسور القديمة",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil above a wavy line"
+					},
+					"featured": false,
+					"id": "item-1",
+					"replyBy": "هيئة التحرير",
+					"reply": "شكرًا على رسالتك. سننشر الخريطة الجديدة في العدد القادم.",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/library"
+					},
+					"initials": ""
+				},
+				{
+					"quote": "ما زالت المكتبة تفتح أبوابها في السادسة كل صباح.",
+					"name": "ليلى علي",
+					"role": "الضفة الشرقية",
+					"source": "عن قاعات القراءة",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"id": "item-2",
+					"replyBy": "هيئة التحرير",
+					"reply": "شكرًا على رسالتك. سننشر الخريطة الجديدة في العدد القادم.",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/library"
+					},
+					"initials": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "single"
+		},
+		"lang": "ar"
 	}
 }
