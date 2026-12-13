@@ -65,6 +65,11 @@
 		errorMessage = '',
 		privacyNotice = [],
 		redirect = null,
+		fieldStyle = 'boxed',
+		pairFields = true,
+		messageRows = 5,
+		buttonAlign = 'auto',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -130,6 +135,7 @@
 	const isHidden = (field) => field?.type === 'hidden';
 	const isShort = (field) => !['textarea', 'choice', 'checkboxes', 'checkbox', 'file', 'hidden'].includes(field?.type);
 	const paired = $derived.by(() => {
+		if (!pairFields) return [];
 		const out = [];
 		let run = [];
 		const close = () => {
@@ -144,8 +150,11 @@
 	// A hidden field is no control of its own: one short field beside it still makes one row.
 	const shown = $derived((fields ?? []).filter((field) => !isHidden(field)));
 	const hintOf = (field) => (isHidden(field) ? '' : String(field?.hint ?? '').trim());
-	// A hint, a privacy notice or a check sits between the field and its button, stacking them.
-	const oneRow = $derived(shown.length === 1 && isShort(shown[0]) && !hintOf(shown[0]) && !has(privacyNotice) && !siteKey);
+	// Stack long buttons and leave room between the field and the button for a hint, a notice or a check.
+	const oneRow = $derived(
+		fieldStyle === 'boxed' && buttonAlign === 'auto' && buttonLabel.trim().length <= 24 &&
+		shown.length === 1 && isShort(shown[0]) && !hintOf(shown[0]) && !has(privacyNotice) && !siteKey
+	);
 
 	// The line under the form: why it cannot send yet, or how sending went.
 	const notice = $derived.by(() => {
@@ -422,7 +431,8 @@
 			readonly={status === 'sending'}
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={describedBy(field, i)}
-			rows="5"
+			rows={messageRows}
+			style:--answer-rows={messageRows}
 			placeholder={field.placeholder || undefined}
 			oninput={(event) => edited(i, event)}
 		></textarea>
@@ -500,8 +510,21 @@
 	</button>
 {/snippet}
 
-<div class={['so-form', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', intro && 'so-form__inner--split', so_o?.inner]}>
+<div
+	class={[
+		'so-form',
+		`so-form--tone-${variant_tone}`,
+		`so-form--layout-${variant_layout}`,
+		`so-form--fields-${fieldStyle}`,
+		`so-form--button-${buttonAlign}`,
+		so_o?.root,
+		className
+	]}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
+>
+	<div class={['so-form__inner', intro && variant_layout === 'default' && 'so-form__inner--split', so_o?.inner]}>
 		{#if intro}
 			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -627,7 +650,7 @@
 						<label>{text().formHoneypot} <input class="so-form__bait" type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
 					{/if}
 				</div>
-				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
+				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class={['so-form__privacy', so_o?.privacy]} />{/if}
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 				{#if !oneRow}
 					<div class="so-form__actions">{@render send()}</div>
@@ -715,6 +738,10 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
+	:where(.so-form--layout-centered) .so-form__intro {
+		align-items: center;
+		text-align: center;
+	}
 	.so-form__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -754,6 +781,10 @@
 		max-width: min(34rem, 100%);
 		min-width: 0;
 	}
+	:where(.so-form--layout-centered) .so-form__body {
+		width: 100%;
+		margin-inline: auto;
+	}
 	.so-form__form {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -763,7 +794,7 @@
 	/*
 	 * Label to control 8px, the error 4px under the control, and fields 24px apart (the 8px gap before the error's
 	 * line and 16px under it), so each control groups with its own label. Every field takes three rows of the form
-	 * (label, control, error), and one column whatever the screen.
+	 * (label, control, error), kept level across short pairs.
 	 */
 	.so-form__field {
 		display: grid;
@@ -781,6 +812,11 @@
 	/* The one-row field ends the form, so the line under it sits close: 16px from the row, not a field's 24px and more. */
 	.so-form__field:where(:has(> .so-form__row)) {
 		margin-block-end: 0;
+	}
+	@container answers (min-width: 24rem) {
+		.so-form__field:where(.so-form__field--paired) {
+			grid-column: span 1;
+		}
 	}
 	.so-form__label {
 		font-size: var(--so-text-small-size);
@@ -823,14 +859,19 @@
 			box-shadow 150ms cubic-bezier(0.2, 0, 0, 1),
 			background-color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
+	:where(.so-form--fields-underline) .so-form__control {
+		border: 0;
+		border-block-end: 1px solid var(--so-form-edge);
+		border-radius: 0;
+		min-height: max(46px, calc(1lh + var(--so-space-lg)));
+	}
 	.so-form__control::placeholder {
 		color: var(--so-form-muted);
 		opacity: 1;
 	}
-	/* Opens five lines tall and is never dragged shorter than that (the lines, the padding and the edge); longer text
-	   scrolls under a scrollbar in the muted tone rather than the browser's grey. */
+	/* Keep room for the chosen number of lines, including when someone resizes the answer by hand. */
 	.so-form__control:where(textarea) {
-		min-height: calc(5lh + 2 * var(--so-space-xs) + 2px);
+		min-height: calc(var(--answer-rows) * 1lh + 2 * var(--so-space-xs) + 2px);
 		resize: vertical;
 		scrollbar-color: color-mix(in srgb, var(--so-form-muted) 70%, transparent) transparent;
 	}
@@ -1192,6 +1233,13 @@
 	}
 
 	/* The action a step further from the last field than the fields are from each other. */
+	:where(.so-form--layout-centered.so-form--button-auto) .so-form__actions,
+	:where(.so-form--button-center) .so-form__actions {
+		justify-content: center;
+	}
+	:where(.so-form--button-end) .so-form__actions {
+		justify-content: end;
+	}
 	.so-form__actions {
 		grid-column: 1 / -1;
 		display: flex;
@@ -1244,6 +1292,15 @@
 		max-width: 38em;
 		margin: 0;
 	}
+	:where(.so-form--layout-centered.so-form--button-auto) .so-form__status,
+	:where(.so-form--button-center) .so-form__status {
+		justify-content: center;
+		margin-inline: auto;
+	}
+	:where(.so-form--button-end) .so-form__status {
+		margin-inline-start: auto;
+		justify-content: end;
+	}
 	.so-form__status:where(:not(:empty)) {
 		margin-block-start: var(--so-space-xs);
 	}
@@ -1276,7 +1333,7 @@
 	/* The body has a width control of its own. Its usable width determines
 	   whether the field and button can share a line. */
 	@container answers (min-width: 22rem) {
-		:where(.so-form__actions) .so-form__send {
+		:where(.so-form:not(.so-form--button-fill) .so-form__actions) .so-form__send {
 			width: fit-content;
 		}
 		/*
@@ -1400,6 +1457,11 @@
 		}
 		/* With nothing beside it, the form keeps a width it needs, in the middle of the band, rather than an email
 		   field a page wide. */
+		:where(.so-form--layout-stacked) .so-form__inner {
+			width: 100%;
+			max-width: calc(34rem + 2 * var(--so-space-2xl));
+			margin-inline: auto;
+		}
 		:where(.so-form__inner:not(.so-form__inner--split)) .so-form__body {
 			width: 100%;
 			margin-inline: auto;

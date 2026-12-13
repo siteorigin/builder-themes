@@ -66,6 +66,11 @@
 		errorMessage = '',
 		privacyNotice = [],
 		redirect = null,
+		fieldStyle = 'boxed',
+		pairFields = true,
+		messageRows = 5,
+		buttonAlign = 'auto',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_eager = false,
@@ -137,6 +142,7 @@
 	const isHidden = (field) => field?.type === 'hidden';
 	const isShort = (field) => !['textarea', 'choice', 'checkboxes', 'checkbox', 'file', 'hidden'].includes(field?.type);
 	const paired = $derived.by(() => {
+		if (!pairFields) return [];
 		const out = [];
 		let run = [];
 		const close = () => {
@@ -456,7 +462,8 @@
 			readonly={status === 'sending'}
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={describedBy(field, i)}
-			rows="5"
+			rows={messageRows}
+			style:--answer-rows={messageRows}
 			placeholder={field.placeholder || undefined}
 			oninput={(event) => edited(i, event)}
 		></textarea>
@@ -537,8 +544,21 @@
 	</button>
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', intro && 'so-form__inner--split', so_o?.container]}>
+<section
+	class={[
+		'so-form', 'so-section',
+		`so-form--tone-${variant_tone}`,
+		`so-form--layout-${variant_layout}`,
+		`so-form--fields-${fieldStyle}`,
+		`so-form--button-${buttonAlign}`,
+		so_o?.root,
+		className
+	]}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
+>
+	<div class={['so-form__inner', intro && (variant_layout === 'default' || variant_layout === 'form-first') && 'so-form__inner--split', so_o?.container]}>
 		{#if intro}
 			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -660,7 +680,7 @@
 						<label>{text().formHoneypot} <input class="so-form__bait" type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
 					{/if}
 				</div>
-				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
+				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class={['so-form__privacy', so_o?.privacy]} />{/if}
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 				<div class="so-form__actions">{@render send()}</div>
 			</form>
@@ -727,6 +747,7 @@
 		margin-inline: auto;
 	}
 	/* The heading in a rail at the start and the form in the wide column beside it, as a contact page reads. */
+	:where(.so-form--layout-wide) .so-form__inner,
 	.so-form__inner:where(.so-form__inner--split) {
 		max-width: var(--so-container-content);
 	}
@@ -736,6 +757,12 @@
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
+		:where(.so-form--layout-form-first) .so-form__inner:where(.so-form__inner--split) {
+			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-space-2xl)) * var(--form-split) / 12);
+		}
+		:where(.so-form--layout-form-first .so-form__inner--split) .so-form__body {
+			order: -1;
+		}
 	}
 
 	/* The eyebrow sits on the heading; the lead takes a step of its own, larger from desktop. */
@@ -744,6 +771,10 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
+	}
+	:where(.so-form--layout-centered) .so-form__intro {
+		align-items: center;
+		text-align: center;
 	}
 	.so-form__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -786,6 +817,7 @@
 		.so-form__intro,
 		.so-form__body {
 			grid-column: 1 / -1;
+			order: 0;
 		}
 	}
 	.so-form__body {
@@ -859,16 +891,20 @@
 		color: var(--so-form-ink);
 		font: inherit;
 	}
+	:where(.so-form--fields-underline) .so-form__control {
+		border: 0;
+		border-block-end: 1px solid var(--so-form-edge);
+		border-radius: 0;
+		min-height: max(46px, calc(1lh + var(--so-space-lg)));
+	}
 	.so-form__control::placeholder {
 		color: var(--so-form-muted);
 		opacity: 1;
 	}
-	/* Opens five lines tall and is never dragged shorter than that (the lines, the padding and the edge); longer text
-	   scrolls under a scrollbar in the muted tone rather than the browser's grey. */
-	/* Its height is set as well as its floor, so it still opens at five lines where the fields are given a height of their own. */
+	/* Keep room for the chosen number of lines, including when someone resizes the answer by hand. */
 	.so-form__control:where(textarea) {
-		height: calc(5lh + 2 * var(--so-space-xs) + 2px);
-		min-height: calc(5lh + 2 * var(--so-space-xs) + 2px);
+		height: calc(var(--answer-rows) * 1lh + 2 * var(--so-space-xs) + 2px);
+		min-height: calc(var(--answer-rows) * 1lh + 2 * var(--so-space-xs) + 2px);
 		resize: vertical;
 		scrollbar-color: color-mix(in srgb, var(--so-form-muted) 70%, transparent) transparent;
 	}
@@ -1356,6 +1392,13 @@
 	}
 
 	/* The action a step further from the last field than the fields are from each other. */
+	:where(.so-form--layout-centered.so-form--button-auto) .so-form__actions,
+	:where(.so-form--button-center) .so-form__actions {
+		justify-content: center;
+	}
+	:where(.so-form--button-end) .so-form__actions {
+		justify-content: end;
+	}
 	.so-form__actions {
 		grid-column: 1 / -1;
 		display: flex;
@@ -1368,6 +1411,9 @@
 		display: inline-grid;
 		align-items: center;
 		justify-items: center;
+	}
+	:where(.so-form--button-fill) .so-form__send {
+		width: 100%;
 	}
 	/* A phone's send button spans the form, under the thumb. */
 	@media (max-width: 767.98px) {
@@ -1412,6 +1458,15 @@
 		gap: var(--so-space-xs);
 		max-width: 38em;
 		margin: 0;
+	}
+	:where(.so-form--layout-centered.so-form--button-auto) .so-form__status,
+	:where(.so-form--button-center) .so-form__status {
+		justify-content: center;
+		margin-inline: auto;
+	}
+	:where(.so-form--button-end) .so-form__status {
+		margin-inline-start: auto;
+		justify-content: end;
 	}
 	.so-form__status:where(:not(:empty)) {
 		margin-block-start: var(--so-space-md);

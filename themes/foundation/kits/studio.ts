@@ -316,26 +316,21 @@ export const STUDIO_KIT: SiteKit = siteKit(
             { label: 'Your email', name: 'email', type: 'email', required: true, placeholder: '' }
           ],
           formName: 'studio-visit',
+          fieldStyle: 'underline',
           submitLabel: 'Request a visit',
           privacyNotice: ['We use your details to discuss the room and arrange a visit with you.'],
           successMessage: 'Thank you. We’ll email within two working days to agree on a time.'
         }, {
+          variant: { layout: 'centered' },
           overrides: {
             root: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl') }, phone: { paddingBlockStart: tok('space.lg') } },
-            container: { base: { gridTemplate: 'minmax(0, 1fr)', rowGap: tok('space.md'), maxWidth: tok('container.reading') } },
-            heading: { base: { textStyle: tok('text.display'), color: tok('color.brand'), textAlign: 'center' } },
+            container: { base: { rowGap: tok('space.md') } },
+            heading: { base: { textStyle: tok('text.display'), color: tok('color.brand') } },
             // Let the room extend beyond the writing measure, right to the edges on a phone.
             pictureGroup: {
               base: widen('max(calc((100% - 100vw) / 2 + var(--so-container-gutter)), calc(0px - var(--so-space-3xl) * 2))'),
               tablet: widen('0px'),
               phone: widen('calc(0px - var(--so-container-gutter))')
-            },
-            field: {
-              base: {
-                background: tok('color.surface'), border: '0px solid transparent', radius: '0px',
-                borderBlockEnd: '1px solid color-mix(in srgb, var(--so-color-text) 60%, transparent)',
-                minHeight: 'calc(1lh + var(--so-space-lg))'
-              }
             }
           }
         }),

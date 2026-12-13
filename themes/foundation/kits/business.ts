@@ -228,13 +228,14 @@ export const BUSINESS_KIT: SiteKit = siteKit(
             successMessage: 'Thank you. We’ll email you to find a good time for the call.'
           }, {
             anchor: 'first-call',
+            variant: { layout: 'wide' },
             overrides: {
               root: {
                 base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: '0px', paddingInlineStart: 'max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))', paddingInlineEnd: tok('space.2xl') },
                 tablet: { paddingInlineEnd: tok('space.lg') },
                 phone: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl') }
               },
-              container: { base: { gridTemplate: 'minmax(0, 1fr)', rowGap: tok('space.xl') } },
+              container: { base: { rowGap: tok('space.xl') } },
               heading: { base: { textStyle: tok('text.display'), maxWidth: '7em' } },
               lead: { base: { color: tok('color.text'), maxWidth: '28em' } }
             }

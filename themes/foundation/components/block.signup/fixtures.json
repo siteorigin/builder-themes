@@ -768,5 +768,209 @@
       "submitLabel": "Please send me the next set of workshop dates, including classes that run over two Saturdays"
     },
     "overrides": { "body": { "base": { "width": "16rem" } } }
+  },
+  "stacked": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "privacyNotice": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "Your address is for the newsletter. You can unsubscribe at any time. See our " },
+            { "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+            { "text": "." }
+          ]
+        }
+      ],
+      "messageRows": 2,
+      "pairFields": false
+    },
+    "variants": { "layout": "stacked", "tone": "muted" }
+  },
+  "centered": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "privacyNotice": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "Your address is for the newsletter. You can unsubscribe at any time. See our " },
+            { "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+            { "text": "." }
+          ]
+        }
+      ],
+      "fieldStyle": "underline"
+    },
+    "variants": { "layout": "centered" }
+  },
+  "centered-inverse": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-email",
+          "label": "Email address",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": "you@example.com",
+          "hint": "We’ll send a confirmation link here."
+        },
+        {
+          "id": "f-help",
+          "label": "Where should we start?",
+          "name": "help",
+          "type": "choice",
+          "required": true,
+          "options": [
+            { "id": "option-1", "label": "A change to one room", "value": "A change to one room" },
+            { "id": "option-2", "label": "A larger renovation", "value": "A larger renovation" },
+            { "id": "option-3", "label": "An accessibility review", "value": "An accessibility review" }
+          ],
+          "hint": "Choose one for the first visit."
+        },
+        {
+          "id": "f-hours",
+          "label": "Best time for a call",
+          "name": "hours",
+          "type": "select",
+          "required": false,
+          "options": [
+            { "id": "option-1", "label": "Before work", "value": "Before work" },
+            { "id": "option-2", "label": "Lunchtime", "value": "Lunchtime" },
+            { "id": "option-3", "label": "After 6 pm", "value": "After 6 pm" }
+          ],
+          "hint": "Your local time."
+        },
+        {
+          "id": "f-letters",
+          "label": "What do you want to read about?",
+          "name": "letters",
+          "type": "checkboxes",
+          "required": true,
+          "options": [
+            { "id": "option-1", "label": "Notes on materials", "value": "Notes on materials" },
+            { "id": "option-2", "label": "Course dates and open days", "value": "Course dates and open days" },
+            { "id": "option-3", "label": "Behind the scenes at the workshop", "value": "Behind the scenes at the workshop" }
+          ],
+          "hint": "You can choose more than one."
+        },
+        {
+          "id": "f-plan",
+          "label": "Upload a drawing or a photo of the room",
+          "name": "plan",
+          "type": "file",
+          "required": false,
+          "accept": ".pdf,image/*",
+          "hint": "Choose one PDF or image. A sketch is fine."
+        },
+        {
+          "id": "f-ok",
+          "label": "I would like a copy by email.",
+          "name": "ok",
+          "type": "checkbox",
+          "required": false,
+          "hint": "Sent to the address you gave above."
+        }
+      ],
+      "privacyNotice": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "Your address is for the newsletter. You can unsubscribe at any time. See our " },
+            { "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+            { "text": "." }
+          ]
+        }
+      ],
+      "fieldStyle": "underline",
+      "buttonAlign": "fill"
+    },
+    "variants": { "layout": "centered", "tone": "inverse" }
+  },
+  "paired": {
+    "props": {
+      "eyebrow": "Studio notes",
+      "heading": "A letter from the studio, four times a year",
+      "lead": "Finished projects, the materials we keep coming back to, and the odd sample sale. We use your address for this and nothing else.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        { "id": "item-1", "label": "Name", "name": "name", "type": "text", "required": true, "placeholder": "" },
+        { "id": "item-2", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" }
+      ]
+    },
+    "variants": { "layout": "stacked" }
+  },
+  "single-column": {
+    "props": {
+      "eyebrow": "Studio notes",
+      "heading": "A letter from the studio, four times a year",
+      "lead": "Finished projects, the materials we keep coming back to, and the odd sample sale. We use your address for this and nothing else.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        { "id": "item-1", "label": "Name", "name": "name", "type": "text", "required": true, "placeholder": "" },
+        { "id": "item-2", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
+        { "id": "item-3", "label": "Phone", "name": "phone", "type": "tel", "required": false, "placeholder": "" },
+        { "id": "item-4", "label": "Message", "name": "message", "type": "textarea", "required": true, "placeholder": "" }
+      ],
+      "buttonAlign": "end",
+      "messageRows": 12,
+      "pairFields": false
+    }
+  },
+  "underline": {
+    "props": {
+      "eyebrow": "Studio notes",
+      "heading": "A letter from the studio, four times a year",
+      "lead": "Finished projects, the materials we keep coming back to, and the odd sample sale. We use your address for this and nothing else.",
+      "endpoint": "https://formspree.io/f/example",
+      "fieldStyle": "underline"
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "rtl-stack": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "",
+      "heading": "اشترك في نشرتنا",
+      "lead": "رسالة قصيرة عندما يكون لدينا جديد. لا رسائل مزعجة، ويمكنك إلغاء الاشتراك في أي وقت.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [ { "label": "البريد الإلكتروني", "name": "email", "type": "email", "required": true, "placeholder": "name@example.com" } ],
+      "submitLabel": "اشترك",
+      "buttonAlign": "end",
+      "fieldStyle": "underline"
+    },
+    "variants": { "layout": "stacked" }
+  },
+  "wide-button": {
+    "props": {
+      "eyebrow": "Studio notes",
+      "heading": "A letter from the studio, four times a year",
+      "lead": "Finished projects, the materials we keep coming back to, and the odd sample sale. We use your address for this and nothing else.",
+      "endpoint": "https://formspree.io/f/example",
+      "buttonAlign": "fill"
+    },
+    "variants": { "tone": "muted" }
+  },
+  "privacy-style": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "privacyNotice": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "Your address is for the newsletter. You can unsubscribe at any time. See our " },
+            { "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+            { "text": "." }
+          ]
+        }
+      ]
+    },
+    "overrides": { "privacy": { "base": { "maxWidth": "24em" } } }
+  },
+  "start-button": {
+    "props": { "buttonAlign": "start" },
+    "variants": { "layout": "centered" }
   }
 }

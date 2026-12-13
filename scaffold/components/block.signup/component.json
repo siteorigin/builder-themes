@@ -22,13 +22,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Get our newsletter",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -69,7 +71,8 @@
 			"default": "A sentence on what people receive when they sign up, and how often.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"fields": {
 			"type": "list",
@@ -199,6 +202,65 @@
 			"max": 12,
 			"titleField": "label"
 		},
+		"fieldStyle": {
+			"type": "enum",
+			"label": "Field edges",
+			"default": "boxed",
+			"options": [
+				{
+					"value": "boxed",
+					"label": "Box"
+				},
+				{
+					"value": "underline",
+					"label": "Underline"
+				}
+			],
+			"group": "Display"
+		},
+		"pairFields": {
+			"type": "boolean",
+			"label": "Pair short fields when they fit",
+			"default": true,
+			"group": "Display"
+		},
+		"messageRows": {
+			"type": "number",
+			"label": "Lines in long answers",
+			"group": "Display",
+			"default": 5,
+			"min": 2,
+			"max": 12,
+			"step": 1
+		},
+		"buttonAlign": {
+			"type": "enum",
+			"label": "Button position",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Automatic"
+				},
+				{
+					"value": "start",
+					"label": "Start"
+				},
+				{
+					"value": "center",
+					"label": "Centre"
+				},
+				{
+					"value": "end",
+					"label": "End"
+				},
+				{
+					"value": "fill",
+					"label": "Full width"
+				}
+			],
+			"group": "Display"
+		},
 		"provider": {
 			"type": "enum",
 			"label": "Form service",
@@ -224,14 +286,32 @@
 			"label": "Form endpoint URL",
 			"default": "",
 			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					}
+				}
+			]
 		},
 		"accessKey": {
 			"type": "string",
 			"label": "Web3Forms access key",
 			"default": "",
 			"description": "Only used with Web3Forms.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					}
+				}
+			]
 		},
 		"formName": {
 			"type": "string",
@@ -246,14 +326,24 @@
 			"maxLength": 32,
 			"default": "",
 			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "provider",
+						"equals": "netlify"
+					}
+				}
+			]
 		},
 		"submitLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "Sign up",
 			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"group": "Messages",
+			"maxLength": 96
 		},
 		"successMessage": {
 			"type": "string",
@@ -405,6 +495,15 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"privacy": {
+			"nodeId": "privacy",
+			"label": "Privacy notice",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -426,6 +525,26 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Automatic"
+				},
+				"stacked": {
+					"label": "Stacked"
+				},
+				"centered": {
+					"label": "Centred introduction"
+				}
+			}
 		}
-	}
+	},
+	"copyFields": [
+		"eyebrow",
+		"lead"
+	]
 }

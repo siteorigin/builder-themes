@@ -90,5 +90,13 @@
 				{ "id": "field-2", "label": "A question with nothing to choose", "name": "question", "type": "choice", "required": false, "options": [] }
 			]
 		}
+	},
+	"centered": {
+		"props": { "fieldStyle": "underline" },
+		"variants": { "layout": "centered" }
+	},
+	"stacked": {
+		"props": { "pairFields": false, "buttonAlign": "fill", "messageRows": 3 },
+		"variants": { "layout": "stacked" }
 	}
 }

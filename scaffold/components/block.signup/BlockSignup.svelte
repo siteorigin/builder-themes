@@ -41,6 +41,11 @@
 		errorMessage = '',
 		privacyNotice = [],
 		redirect = null,
+		fieldStyle = 'boxed',
+		pairFields = true,
+		messageRows = 5,
+		buttonAlign = 'auto',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -341,7 +346,7 @@
 			readonly={status === 'sending'}
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={problems[i] ? uid + '-' + i + '-error' : undefined}
-			rows="5"
+			rows={messageRows}
 			placeholder={field.placeholder || undefined}
 			oninput={(event) => edited(i, event)}
 		></textarea>
@@ -403,7 +408,21 @@
 	{/if}
 {/snippet}
 
-<div class={['so-form', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div
+	class={[
+		'so-form',
+		`so-form--tone-${variant_tone}`,
+		`so-form--layout-${variant_layout}`,
+		`so-form--fields-${fieldStyle}`,
+		`so-form--button-${buttonAlign}`,
+		pairFields && 'so-form--pair',
+		so_o?.root,
+		className
+	]}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
+>
 	<div class={['so-form__inner', so_o?.inner]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['so-form__intro', so_o?.intro]}>
@@ -508,7 +527,7 @@
 						<label>{text().formHoneypot} <input type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
 					{/if}
 				</div>
-				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
+				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class={['so-form__privacy', so_o?.privacy]} />{/if}
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 				<!-- While a message sends the button keeps its focus and says so; it cannot send again until the reply. -->
 				<div class={['so-form__actions', so_o?.oneRow]}>
