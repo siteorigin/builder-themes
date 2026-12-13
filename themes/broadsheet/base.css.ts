@@ -509,6 +509,9 @@ ${SAME_TONE} { padding-block-start: var(--so-space-join, 0); scroll-margin-top: 
 /* Over pictures that run the width of the page (the Index with pictures, Findings), the heading starts on the page's own edge and
    stands close over them, so the first is high in the first screen, and a picture opens its entry as the headline does. */
 .so-archive:has(+ section > div > article > .so-img, + section > div > article > div:first-child > :is(.so-img, .so-section)) { padding-block: var(--so-space-lg) var(--so-space-md); }
+/* Under a masthead on the dark ground, the heading over a sheet of prints is on the sheet too. */
+body:has(.so-header--surface-inverse) .so-archive:has(+ section > div > article > .so-img) { --so-surface-ink: var(--so-color-on-inverse); --so-surface-ink-text: var(--so-color-inverse); --so-surface-link-hover: var(--so-color-accent); background: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+body:has(.so-header--surface-inverse) .so-archive.so-archive:has(+ section > div > article > .so-img) :is(.so-archive__eyebrow, .so-archive__eyebrow a, .so-archive__description) { color: inherit; }
 /* A contents page has its pictures beside the words, so its title keeps a step more above the first page number. */
 .so-archive.so-archive.so-archive:has(+ section > div > article > div:first-child + div + div) { padding-block: var(--so-space-xl) var(--so-space-lg); }
 .so-archive:has(+ section > div > article > .so-img, + section > div > article > div:first-child > :is(.so-img, .so-section)) .so-archive__inner > .so-archive__header:only-child { max-inline-size: none; }

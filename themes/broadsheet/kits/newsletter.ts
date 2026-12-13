@@ -226,7 +226,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who writes {siteName}, and from where.' }, (b) => [
         // Home's navy again, as the head of a letter: the title on it, then the letter itself.
         b.place('hero.split', {
-          eyebrow: 'About',
+          eyebrow: '',
           heading: 'One garden, one writer, every Friday',
           lead: 'A letter about what grows, what does not and what the weather had to do with it.',
           image: { assetId: sampleRef('print-sea-holly'), alt: 'A sun print of a forked stem of sea holly, two spiny heads and jagged leaves, ivory on navy' },
@@ -442,7 +442,9 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
         startLabel: 'Sponsor a letter',
         startLink: pageLink('sponsor'),
         ctaLabel: 'Subscribe',
-        ctaLink: SIGNUP
+        ctaLink: SIGNUP,
+        // The sheet the sun prints are made on: on Home the nameplate, the greeting and the fennel are one piece of it.
+        surface: 'inverse'
       })
     ],
     footer: (b) => [

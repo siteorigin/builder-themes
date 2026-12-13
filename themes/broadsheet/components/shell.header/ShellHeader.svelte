@@ -709,6 +709,11 @@
 		border-block-end: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 22%, transparent));
 	}
 
+	/* On the dark ground there is no line: over a page that opens on the same ground the two are one sheet. */
+	.so-header__inner:where(.so-header--surface-inverse *)::after {
+		content: none;
+	}
+
 	/* The nameplate: the site's name in the headline face, as large as a page title on a wide screen. */
 	.so-header__brand {
 		grid-area: brand;
