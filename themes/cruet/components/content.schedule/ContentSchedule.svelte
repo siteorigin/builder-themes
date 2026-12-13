@@ -121,9 +121,18 @@
 
 {#snippet emptyWeek()}
 	<div class={['schedule__empty', so_o?.empty]}>
-		{#if has(emptyText)}<p data-so-text={so_text?.('emptyText')} class="schedule__empty-text">{emptyText}</p>{/if}
-		{#if has(emptyActionLabel)}
-			<SoLink data-so-text={so_text?.('emptyActionLabel')} link={emptyActionLink} appearance="text" class={['schedule__empty-action', so_o?.emptyAction]}>{emptyActionLabel}</SoLink>
+		{#if !has(items)}
+			{#if has(emptyText)}<p data-so-text={so_text?.('emptyText')} class="schedule__empty-text">{emptyText}</p>{/if}
+			{#if has(emptyActionLabel)}
+				<SoLink data-so-text={so_text?.('emptyActionLabel')} link={emptyActionLink} appearance="text" class={['schedule__empty-action', so_o?.emptyAction]}>{emptyActionLabel}</SoLink>
+			{/if}
+		{:else}
+			<!-- The remaining rows are blank. Keep the message on the page, but leave the
+			     placeholder out of the marks the editor indexes while the list still has rows. -->
+			{#if has(emptyText)}<p class="schedule__empty-text">{emptyText}</p>{/if}
+			{#if has(emptyActionLabel)}
+				<SoLink link={emptyActionLink} appearance="text" class={['schedule__empty-action', so_o?.emptyAction]}>{emptyActionLabel}</SoLink>
+			{/if}
 		{/if}
 	</div>
 {/snippet}
@@ -166,7 +175,9 @@
 			{#each days as day (day.id)}
 				<div class={['schedule__day', !has(day.label) && 'schedule__day--bare', so_o?.dayGroup]}>
 					{#if has(day.label)}
-						<svelte:element this={dayHeading} class={['schedule__day-heading', so_o?.day]}>{day.label}</svelte:element>
+						<svelte:element this={dayHeading} class={['schedule__day-heading', so_o?.day]}>
+							{#if day.items.length === 1}<span data-so-text={so_text?.('items.day', day.id)}>{day.label}</span>{:else}{day.label}{/if}
+						</svelte:element>
 					{/if}
 					<ol class="schedule__items" role="list">
 						{#each day.items as item (item.id)}
