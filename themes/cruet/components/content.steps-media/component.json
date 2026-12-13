@@ -2,7 +2,7 @@
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
 	"name": "Steps with pictures",
-	"description": "A numbered list of steps beside one picture on a paper mat: choosing a step opens its description and shows its own picture. Use it for how something is made or how an order works, one picture per step.",
+	"description": "Tell a story in numbered steps. Each opens a description and a matted picture. Choose Full guide to show them all together, as on paper.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Three stages, none of them rushed. Choose a step to see it.",
+			"default": "From the first mix to the first warm loaf, the dough has a night and a morning to itself.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -95,7 +95,7 @@
 					"label": "Picture",
 					"default": {
 						"assetId": null,
-						"alt": "A picture of this step"
+						"alt": ""
 					}
 				}
 			},
@@ -131,6 +131,32 @@
 			"max": 8,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"firstStep": {
+			"type": "number",
+			"label": "Open step",
+			"description": "Count steps with details or a picture, starting at 1. The last opens if there are fewer.",
+			"group": "Steps",
+			"min": 1,
+			"max": 8,
+			"step": 1,
+			"default": 1,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-first"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -148,66 +174,87 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-steps",
-					"tag": "ol",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-step",
-							"list": "steps",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "layout",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "step",
-									"tag": "li",
+									"id": "list",
+									"tag": "ol",
 									"children": [
 										{
-											"kind": "text",
-											"id": "stepTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true,
-											"headingInMarkdownOnly": true
-										},
-										{
-											"kind": "text",
-											"id": "stepText",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
+											"kind": "repeat",
+											"id": "md-step",
+											"list": "steps",
+											"children": [
+												{
+													"kind": "element",
+													"id": "step",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "stepTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true,
+															"headingInMarkdownOnly": true
+														},
+														{
+															"kind": "text",
+															"id": "stepText",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -241,6 +288,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -318,7 +373,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"list": "steps"
 		},
 		"stepText": {
 			"nodeId": "stepText",
@@ -345,7 +401,8 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "steps"
 		},
 		"picture": {
 			"nodeId": "picture",
@@ -353,8 +410,13 @@
 			"styleControls": [
 				"aspectRatio",
 				"radius",
-				"shadow"
-			]
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "steps"
 		}
 	},
 	"handles": [
@@ -398,9 +460,15 @@
 				},
 				"media-first": {
 					"label": "Picture first"
+				},
+				"guide": {
+					"label": "Full guide"
 				}
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"clippedPictures": [
+		"picture"
+	]
 }
