@@ -19,7 +19,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -37,7 +38,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -55,7 +57,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -79,7 +82,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -97,7 +101,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -115,7 +120,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -140,7 +146,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -150,15 +157,16 @@
 						"alt": ""
 					},
 					"title": "Service 2",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -168,15 +176,16 @@
 						"alt": ""
 					},
 					"title": "Service 3",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-4",
@@ -186,15 +195,16 @@
 						"alt": ""
 					},
 					"title": "Service 4",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-5",
@@ -204,15 +214,16 @@
 						"alt": ""
 					},
 					"title": "Service 5",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-6",
@@ -222,15 +233,16 @@
 						"alt": ""
 					},
 					"title": "Service 6",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-7",
@@ -240,15 +252,16 @@
 						"alt": ""
 					},
 					"title": "Service 7",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-8",
@@ -258,15 +271,16 @@
 						"alt": ""
 					},
 					"title": "Service 8",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -282,15 +296,16 @@
 						"alt": ""
 					},
 					"title": "A single service",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -318,7 +333,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -336,7 +352,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -354,7 +371,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-4",
@@ -372,7 +390,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-5",
@@ -390,7 +409,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -409,15 +429,16 @@
 						"alt": ""
 					},
 					"title": "Service 1",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -427,15 +448,16 @@
 						"alt": ""
 					},
 					"title": "Service 2",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -445,15 +467,16 @@
 						"alt": ""
 					},
 					"title": "Service 3",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-4",
@@ -463,15 +486,16 @@
 						"alt": ""
 					},
 					"title": "Service 4",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -507,7 +531,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -530,7 +555,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -553,7 +579,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-4",
@@ -576,7 +603,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-5",
@@ -599,7 +627,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -618,15 +647,16 @@
 						"alt": ""
 					},
 					"title": "Service 1",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -636,15 +666,16 @@
 						"alt": ""
 					},
 					"title": "Service 2",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -654,15 +685,16 @@
 						"alt": ""
 					},
 					"title": "Service 3",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-4",
@@ -672,15 +704,16 @@
 						"alt": ""
 					},
 					"title": "Service 4",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -699,15 +732,16 @@
 						"alt": ""
 					},
 					"title": "Service 1",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -717,15 +751,16 @@
 						"alt": ""
 					},
 					"title": "Service 2",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -735,15 +770,16 @@
 						"alt": ""
 					},
 					"title": "Service 3",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -762,15 +798,16 @@
 						"alt": ""
 					},
 					"title": "Service 1",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -780,15 +817,16 @@
 						"alt": ""
 					},
 					"title": "Service 2",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -798,15 +836,16 @@
 						"alt": ""
 					},
 					"title": "Service 3",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -826,15 +865,16 @@
 						"alt": ""
 					},
 					"title": "Service 1",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -844,15 +884,16 @@
 						"alt": ""
 					},
 					"title": "Service 2",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -862,15 +903,16 @@
 						"alt": ""
 					},
 					"title": "Service 3",
-					"description": "Say plainly what this involves, in a sentence or two.",
-					"suits": "Who this is for, in a sentence.",
+					"description": "We look at how your week went and agree on the next step together.",
+					"suits": "Anyone coming back to review their plan.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -898,7 +940,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -916,7 +959,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -940,7 +984,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -958,7 +1003,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -976,7 +1022,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-4",
@@ -994,7 +1041,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -1018,7 +1066,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -1036,7 +1085,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -1067,7 +1117,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -1085,7 +1136,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -1103,7 +1155,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -1128,7 +1181,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -1146,7 +1200,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -1164,7 +1219,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -1191,7 +1247,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -1209,7 +1266,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -1227,7 +1285,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		},
@@ -1255,7 +1314,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -1273,7 +1333,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -1291,7 +1352,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-4",
@@ -1309,7 +1371,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-5",
@@ -1327,7 +1390,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -1351,7 +1415,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		},
@@ -1382,7 +1447,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		},
@@ -1425,7 +1491,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -1448,7 +1515,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -1471,7 +1539,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-4",
@@ -1494,7 +1563,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-5",
@@ -1517,7 +1587,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		},
@@ -1533,6 +1604,983 @@
 				"base": {
 					"paddingBlock": "32px",
 					"paddingInline": "40px"
+				}
+			}
+		}
+	},
+	"fees": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "leaf",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£58 including a written plan"
+				},
+				{
+					"id": "item-2",
+					"icon": "check",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise with a resistance band"
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				},
+				{
+					"id": "item-3",
+					"icon": "phone",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "15 minutes",
+					"format": "By phone",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "No charge"
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"fees-list": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "leaf",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£58 including a written plan"
+				},
+				{
+					"id": "item-2",
+					"icon": "check",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise with a resistance band"
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				},
+				{
+					"id": "item-3",
+					"icon": "phone",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "15 minutes",
+					"format": "By phone",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "No charge"
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "list"
+		}
+	},
+	"no-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "leaf",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£58 including a written plan"
+				},
+				{
+					"id": "item-2",
+					"icon": "check",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise with a resistance band"
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				},
+				{
+					"id": "item-3",
+					"icon": "phone",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "15 minutes",
+					"format": "By phone",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "No charge"
+				}
+			],
+			"showPictures": false,
+			"showIcons": true,
+			"suitsLabel": ""
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"four": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "About assessments",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": ""
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise with a resistance band"
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "About exercise guidance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": ""
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "15 minutes",
+					"format": "By phone",
+					"linkLabel": "Arrange a call",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": ""
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Follow-up session",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "About assessments",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": ""
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "visit-1",
+					"icon": "leaf",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£58 including a written plan"
+				},
+				{
+					"id": "visit-2",
+					"icon": "check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				},
+				{
+					"id": "visit-3",
+					"icon": "phone",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "15 minutes",
+					"format": "By phone",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "No charge"
+				},
+				{
+					"id": "visit-4",
+					"icon": "leaf",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£58 including a written plan"
+				},
+				{
+					"id": "visit-5",
+					"icon": "check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				},
+				{
+					"id": "visit-6",
+					"icon": "phone",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "15 minutes",
+					"format": "By phone",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "No charge"
+				},
+				{
+					"id": "visit-7",
+					"icon": "leaf",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£58 including a written plan"
+				},
+				{
+					"id": "visit-8",
+					"icon": "check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				},
+				{
+					"id": "visit-9",
+					"icon": "phone",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "15 minutes",
+					"format": "By phone",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "No charge"
+				},
+				{
+					"id": "visit-10",
+					"icon": "leaf",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£58 including a written plan"
+				},
+				{
+					"id": "visit-11",
+					"icon": "check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				},
+				{
+					"id": "visit-12",
+					"icon": "phone",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "15 minutes",
+					"format": "By phone",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "No charge"
+				}
+			],
+			"showIcons": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"seven": {
+		"props": {
+			"items": [
+				{
+					"id": "visit-1",
+					"icon": "leaf",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£58 including a written plan"
+				},
+				{
+					"id": "visit-2",
+					"icon": "check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				},
+				{
+					"id": "visit-3",
+					"icon": "phone",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "15 minutes",
+					"format": "By phone",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "No charge"
+				},
+				{
+					"id": "visit-4",
+					"icon": "leaf",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£58 including a written plan"
+				},
+				{
+					"id": "visit-5",
+					"icon": "check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				},
+				{
+					"id": "visit-6",
+					"icon": "phone",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "15 minutes",
+					"format": "By phone",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "No charge"
+				},
+				{
+					"id": "visit-7",
+					"icon": "leaf",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£58 including a written plan"
+				}
+			],
+			"showIcons": true
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"solo-link": {
+		"props": {
+			"items": [
+				{
+					"id": "sparse",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"title": "",
+					"description": "",
+					"person": "",
+					"duration": "",
+					"format": "",
+					"fee": "",
+					"linkLabel": "Ask about access",
+					"suits": "",
+					"icon": ""
+				}
+			]
+		}
+	},
+	"link-without-target": {
+		"props": {
+			"items": [
+				{
+					"id": "sparse",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "A short call",
+					"description": "",
+					"person": "",
+					"duration": "",
+					"format": "",
+					"fee": "",
+					"linkLabel": "Book now",
+					"suits": "",
+					"icon": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "list"
+		}
+	},
+	"fee-only": {
+		"props": {
+			"items": [
+				{
+					"id": "sparse",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "",
+					"description": "",
+					"person": "",
+					"duration": "",
+					"format": "",
+					"fee": "£45 per class",
+					"linkLabel": "",
+					"suits": "",
+					"icon": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "list",
+			"tone": "inverse"
+		}
+	},
+	"photo-only": {
+		"props": {
+			"items": [
+				{
+					"id": "sparse",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "",
+					"description": "",
+					"person": "",
+					"duration": "",
+					"format": "",
+					"fee": "",
+					"linkLabel": "",
+					"suits": "",
+					"icon": ""
+				}
+			]
+		}
+	},
+	"narrow": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "leaf",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£58 including a written plan"
+				},
+				{
+					"id": "item-2",
+					"icon": "check",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise with a resistance band"
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				},
+				{
+					"id": "item-3",
+					"icon": "phone",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "15 minutes",
+					"format": "By phone",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "No charge"
+				}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split",
+			"tone": "opening"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "31rem",
+					"var:headingShare": 7
+				}
+			}
+		}
+	},
+	"widest-heading": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "leaf",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£58 including a written plan"
+				},
+				{
+					"id": "item-2",
+					"icon": "check",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise with a resistance band"
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				},
+				{
+					"id": "item-3",
+					"icon": "phone",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "15 minutes",
+					"format": "By phone",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "No charge"
+				}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 7
+				}
+			}
+		}
+	},
+	"new-ratio": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "About assessments",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": ""
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise with a resistance band"
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "About exercise guidance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": ""
+				}
+			]
+		},
+		"overrides": {
+			"cardImage": {
+				"base": {
+					"aspectRatio": "16 / 9",
+					"objectPosition": "50% 25%"
 				}
 			}
 		}

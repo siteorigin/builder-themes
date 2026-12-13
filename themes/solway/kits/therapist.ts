@@ -95,6 +95,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
               suits: '',
               duration: '',
               format: '',
+              fee: '',
               linkLabel: a.linkLabel,
               link: { type: 'entry', target: areaEntryId(a) }
             }))

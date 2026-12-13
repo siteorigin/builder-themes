@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Service guide",
-	"description": "A heading, then a panel for each service, built like a small visit card: an optional picture, what it is and who it suits, then a tinted foot with the person you would usually see, how long it takes and in what format, and a link that covers the whole panel. Every detail is optional and leaves cleanly. The List layout drops the panels for hairline rows. Panels in a row keep their feet on one line, so the List suits services whose descriptions differ widely in length. Use for services, treatments, classes, sessions or programmes.",
+	"description": "A heading, then a panel for each service, built like a small visit card: an optional picture, what it is and who it suits, then a tinted foot with the person you would usually see, how long it takes, the format and an optional fee, and a link that covers the whole panel. Every detail is optional and leaves cleanly. The List layout drops the panels for hairline rows. Panels in a row keep their feet on one line, so the List suits services whose descriptions differ widely in length. Use for services, treatments, classes, sessions or programmes.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -20,7 +20,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
@@ -71,19 +72,45 @@
 			"type": "string",
 			"label": "Label for who it suits",
 			"default": "Who it suits",
-			"description": "The small label before each service’s “who it suits” line. Reword it for the site’s own voice, or in another language."
+			"description": "The small label before each service’s “who it suits” line. Reword it for the site’s own voice, or in another language.",
+			"maxLength": 80
 		},
 		"personLabel": {
 			"type": "string",
 			"label": "Label before the person",
 			"default": "Usually with",
-			"description": "The small words before the name of the person a visitor would usually see, such as “Usually with” or “Taught by”."
+			"description": "The small words before the name of the person a visitor would usually see, such as “Usually with” or “Taught by”.",
+			"maxLength": 80
 		},
 		"showIcons": {
 			"type": "boolean",
 			"label": "Show icons",
 			"default": false,
-			"description": "Turn on to show each card’s icon. Each card keeps the icon it was given."
+			"description": "Show the icon above a service without a picture.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "list"
+					}
+				}
+			]
+		},
+		"showPictures": {
+			"type": "boolean",
+			"label": "Show service pictures",
+			"default": true,
+			"description": "Keeps any assigned pictures when you want a shorter guide. The small practitioner portrait is independent.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "list"
+					}
+				}
+			]
 		},
 		"items": {
 			"type": "list",
@@ -108,20 +135,20 @@
 				"title": {
 					"type": "string",
 					"label": "Name",
-					"default": "Service",
+					"default": "Follow-up visit",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "What it is",
-					"default": "Say plainly what this involves, in a sentence or two.",
+					"default": "We look at how your week went and agree on the next step together.",
 					"multiline": true,
 					"sampleDefault": true
 				},
 				"suits": {
 					"type": "string",
 					"label": "Who it suits",
-					"default": "Who this is for, in a sentence.",
+					"default": "Anyone coming back to review their plan.",
 					"multiline": true,
 					"sampleDefault": true,
 					"description": "Who the service is for, in plain words. Not a promise of an outcome."
@@ -158,7 +185,8 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"description": "Name the destination. With a link but no label, the service name itself links through."
 				},
 				"link": {
 					"type": "link",
@@ -167,6 +195,13 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"fee": {
+					"type": "string",
+					"label": "Fee",
+					"default": "",
+					"maxLength": 80,
+					"description": "Optional. Include your own currency and unit, for example “£45 per visit”."
 				}
 			},
 			"default": [
@@ -186,7 +221,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -204,7 +240,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -222,7 +259,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				}
 			],
 			"max": 12,
@@ -240,6 +278,7 @@
 		"items.suits",
 		"items.duration",
 		"items.format",
+		"items.fee",
 		"items.person",
 		"items.personImage",
 		"items.linkLabel"
@@ -375,6 +414,17 @@
 											}
 										},
 										{
+											"kind": "text",
+											"id": "md-fee",
+											"tag": "span",
+											"text": {
+												"$item": "fee"
+											},
+											"when": {
+												"$item": "fee"
+											}
+										},
+										{
 											"kind": "element",
 											"id": "md-person",
 											"tag": "p",
@@ -496,11 +546,6 @@
 			"nodeId": "grid",
 			"label": "Service grid",
 			"styleControls": [
-				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
 				"columnGap"
 			],
 			"variables": {
@@ -537,9 +582,7 @@
 				"background",
 				"border",
 				"radius",
-				"shadow",
-				"paddingBlock",
-				"paddingInline"
+				"shadow"
 			],
 			"list": "items"
 		},
@@ -566,7 +609,10 @@
 			"label": "Service picture",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition"
 			],
 			"list": "items"
 		},
@@ -596,6 +642,24 @@
 				"paddingBlock",
 				"paddingInline"
 			]
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Service link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"fee": {
+			"nodeId": "fee",
+			"label": "Fee",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
@@ -619,13 +683,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -635,7 +702,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Panels, three across"
+					"label": "Panels, up to three across"
 				},
 				"two-columns": {
 					"label": "Panels, two across"
@@ -707,5 +774,8 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"cardImage"
 	]
 }

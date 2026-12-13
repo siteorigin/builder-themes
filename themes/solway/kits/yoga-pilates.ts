@@ -116,6 +116,7 @@ const classRows = () =>
     suits: c.suits,
     duration: c.duration,
     format: `${c.format} class, ${c.level.toLowerCase()}`,
+    fee: c.fee,
     linkLabel: 'About this class',
     link: { type: 'entry', target: c.id }
   }));
@@ -222,7 +223,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             b.place('features.grid', {
               eyebrow: 'Classes',
               heading: 'Find a class that suits your experience',
-              lead: 'Five classes, on the mat and on the reformer. Each says who it suits, how long it is and what level it expects, in words.',
+              lead: 'Five classes, on the mat and on the reformer. Prices are for one drop-in class. If you’re new, look for Beginner.',
               suitsLabel: 'Who it suits',
               items: classRows()
             }, { variant: { layout: 'list', tone: 'muted' } }),
@@ -236,6 +237,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
                 suits: 'field.suits',
                 duration: 'field.duration',
                 format: 'field.formatLevel',
+                fee: 'field.fee',
                 linkLabel: 'field.linkText',
                 link: 'entryLink'
               }
@@ -351,6 +353,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
                 suits: 'People who have never done it, or would like to go back to the start.',
                 duration: '',
                 format: '',
+                fee: '',
                 linkLabel: '',
                 link: NO_LINK
               },
@@ -361,6 +364,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
                 suits: 'Anyone, new or experienced.',
                 duration: '',
                 format: '',
+                fee: '',
                 linkLabel: '',
                 link: NO_LINK
               },
@@ -371,6 +375,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
                 suits: 'People who have done a few classes and would like more.',
                 duration: '',
                 format: '',
+                fee: '',
                 linkLabel: '',
                 link: NO_LINK
               }

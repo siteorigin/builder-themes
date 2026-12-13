@@ -15,6 +15,7 @@ import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } fr
 /** An entry as a kit writes it: with the fixed ID (`entryId`) other content links to, which the entry type omits. */
 type KitEntry = KitCollection['entries'][number];
 
+const RATE = { studio: '£55', short: '£42', video: '£36', outdoorPair: '£30', plan: '£95' };
 const NO_LINK = { type: 'none', target: '' };
 const PHONE = '01632 960 471';
 const PHONE_LINK = { type: 'tel', target: '01632960471' };
@@ -118,6 +119,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   suits: 'Anyone who likes equipment, company and a little structure',
                   duration: '45 or 60 minutes',
                   format: 'In person, one to one',
+                  fee: `${RATE.short} or ${RATE.studio}`,
                   linkLabel: 'About studio sessions',
                   link: { ...pageLink('coaching'), anchor: 'formats' }
                 },
@@ -130,6 +132,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   suits: 'People who would rather not be indoors, or who like to keep things simple',
                   duration: '60 minutes',
                   format: 'In person, one to one or in a pair',
+                  fee: `${RATE.outdoorPair} each in a pair`,
                   linkLabel: 'About outdoor sessions',
                   link: { ...pageLink('coaching'), anchor: 'formats' }
                 },
@@ -142,6 +145,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   suits: 'Busy weeks, travel, or living too far to come to the studio',
                   duration: '45 minutes, or a weekly check-in',
                   format: 'Video call and a shared plan',
+                  fee: `${RATE.video} live or ${RATE.plan} a month`,
                   linkLabel: 'About online coaching',
                   link: { ...pageLink('coaching'), anchor: 'formats' }
                 }
@@ -165,6 +169,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   suits: 'New to strength training, or coming back after a long break',
                   duration: '8 weeks, two sessions a week',
                   format: 'Studio or online',
+                  fee: `${RATE.short} in the studio or ${RATE.video} online`,
                   linkLabel: 'Read about Foundations',
                   link: { type: 'entry', target: 'en_progfoundations' }
                 },
@@ -177,6 +182,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   suits: 'People who already train and want a structure to follow',
                   duration: '12 weeks, two or three sessions a week',
                   format: 'Studio',
+                  fee: `${RATE.studio} for an hour`,
                   linkLabel: 'Read about Strength Block',
                   link: { type: 'entry', target: 'en_progstrengthblock' }
                 },
@@ -189,6 +195,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   suits: 'People who prefer fresh air and simple equipment',
                   duration: '6 weeks, one session a week',
                   format: 'Outdoors, one to one or in a pair',
+                  fee: `${RATE.outdoorPair} each in a pair`,
                   linkLabel: 'Read about Steady Outdoors',
                   link: { type: 'entry', target: 'en_progsteadyoutdoors' }
                 },
@@ -201,6 +208,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   suits: 'Busy schedules, regular travel, or living out of the area',
                   duration: 'Rolling, month to month',
                   format: 'Online',
+                  fee: `${RATE.plan} a month`,
                   linkLabel: 'Read about Online Check-in',
                   link: { type: 'entry', target: 'en_progonlinecheckin' }
                 }
@@ -436,7 +444,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   duration: '60 min',
                   qualifier: '',
                   unit: 'per session',
-                  price: '£55',
+                  price: RATE.studio,
                   tags: '',
                   linkLabel: '',
                   link: NO_LINK
@@ -448,7 +456,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   duration: '45 min',
                   qualifier: '',
                   unit: 'per session',
-                  price: '£42',
+                  price: RATE.short,
                   tags: '',
                   linkLabel: '',
                   link: NO_LINK
@@ -460,7 +468,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   duration: '60 min',
                   qualifier: '',
                   unit: 'per person',
-                  price: '£30',
+                  price: RATE.outdoorPair,
                   tags: '',
                   linkLabel: '',
                   link: NO_LINK
@@ -472,7 +480,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   duration: '45 min',
                   qualifier: '',
                   unit: 'per session',
-                  price: '£36',
+                  price: RATE.video,
                   tags: '',
                   linkLabel: '',
                   link: NO_LINK
@@ -484,7 +492,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   duration: '',
                   qualifier: '',
                   unit: 'per month',
-                  price: '£95',
+                  price: RATE.plan,
                   tags: '',
                   linkLabel: '',
                   link: NO_LINK
@@ -937,8 +945,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               location: 'Unit 4, Foundry Yard, Calder Bridge, or by video',
               level: 'Beginner, or returning after a break',
               suits: 'People new to strength training, or coming back after a long break',
-              fee: '£42 a session',
-              feeNote: 'For a 45-minute session in the studio; £36 for one online. Sessions are paid for in advance.',
+              fee: `${RATE.short} a session`,
+              feeNote: `For a 45-minute session in the studio; ${RATE.video} for one online. Sessions are paid for in advance.`,
               feeLink: { ...pageLink('coaching'), anchor: 'fees' },
               feeLinkLabel: 'See all fees',
               bookingLink: pageLink('contact'),
@@ -975,8 +983,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               location: 'Unit 4, Foundry Yard, Calder Bridge',
               level: 'Some experience of lifting',
               suits: 'People who already train and want a structure to follow',
-              fee: '£55 a session',
-              feeNote: 'For a 60-minute session in the studio; £42 for a 45-minute one. Sessions are paid for in advance.',
+              fee: `${RATE.studio} a session`,
+              feeNote: `For a 60-minute session in the studio; ${RATE.short} for a 45-minute one. Sessions are paid for in advance.`,
               feeLink: { ...pageLink('coaching'), anchor: 'fees' },
               feeLinkLabel: 'See all fees',
               bookingLink: pageLink('contact'),
@@ -1013,7 +1021,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               location: 'A park in Calder Bridge, agreed when we book',
               level: 'All levels',
               suits: 'People who prefer fresh air and simple equipment',
-              fee: '£30 a person',
+              fee: `${RATE.outdoorPair} a person`,
               feeNote: 'For a 60-minute session outdoors in a pair. Sessions are paid for in advance.',
               feeLink: { ...pageLink('coaching'), anchor: 'fees' },
               feeLinkLabel: 'See all fees',
@@ -1051,7 +1059,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               location: 'Wherever you train, at home or in a gym',
               level: 'All levels',
               suits: 'Busy schedules, regular travel, or living out of the area',
-              fee: '£95 a month',
+              fee: `${RATE.plan} a month`,
               feeNote: 'Paid monthly in advance.',
               feeLink: { ...pageLink('coaching'), anchor: 'fees' },
               feeLinkLabel: 'See all fees',

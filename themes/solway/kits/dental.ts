@@ -457,7 +457,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Treatments',
             heading: 'Find the care you are looking for',
-            lead: 'Each treatment has a page that explains what is involved, how long it takes and who will see you.',
+            lead: 'Compare appointment lengths and fees. Each treatment page explains what happens and who will see you.',
             items: TREATMENT_LIST.map((t) => ({
               id: `care-${t.slug}`,
               icon: t.icon,
@@ -467,6 +467,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
               suits: t.id === ID.checkup ? 'Start here if you are new: the first appointment for adults and children.' : '',
               duration: t.short,
               format: t.format,
+              fee: t.fees.fee,
               linkLabel: 'Read about this treatment',
               link: entryLink(t.id)
             }))
