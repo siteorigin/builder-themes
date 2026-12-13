@@ -2,7 +2,7 @@
 	"componentId": "blog.featured",
 	"contractVersion": 1,
 	"name": "Featured post",
-	"description": "The newest entry of a collection (the blog unless you choose another), shown large: its featured image, category, title, date, author and excerpt, filled in automatically. Choose a category or tag to feature the newest of those, or pin one entry to lead with it whatever its date. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"description": "Show one published entry with the picture before, after or above its words. Pin a particular post or show the latest matching one. Choose the picture shape, date, byline, category, excerpt and reading cue.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -28,7 +28,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -84,22 +85,117 @@
 			"type": "string",
 			"label": "Category",
 			"default": "",
-			"description": "Only entries in this category, by its name or ID. Empty: every category.",
+			"description": "Show entries with this category. Use a name or ID. Leave empty to include all entries.",
 			"group": "Entries shown"
 		},
 		"tag": {
 			"type": "string",
 			"label": "Tag",
 			"default": "",
-			"description": "Only entries with this tag, by its name or ID. Empty: every tag.",
+			"description": "Show entries with this tag. Use a name or ID. Leave empty to include all entries.",
 			"group": "Entries shown"
 		},
 		"entry": {
 			"type": "string",
 			"label": "Pinned entry",
 			"default": "",
-			"description": "One published entry of the collection, by its ID, shown in place of the newest whatever the category and tag. Empty: automatic.",
+			"description": "Pin one published entry by ID. A pin takes priority over category and tag. Leave empty to follow the newest matching entry.",
 			"group": "Entries shown"
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Layout default"
+				},
+				{
+					"value": "16/9",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "3/2",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "4/3",
+					"label": "Classic (4:3)"
+				},
+				{
+					"value": "1/1",
+					"label": "Square (1:1)"
+				},
+				{
+					"value": "3/4",
+					"label": "Portrait (3:4)"
+				}
+			],
+			"description": "A consistent crop across the section. The default is wide for Standard and landscape for side-by-side pictures.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showImages",
+						"equals": true
+					}
+				}
+			]
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"label": "Excerpt",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showDate": {
+			"type": "boolean",
+			"label": "Date",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"label": "Author",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showCategories": {
+			"type": "boolean",
+			"label": "Categories",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showReadMore": {
+			"type": "boolean",
+			"label": "Show a reading cue",
+			"default": true,
+			"description": "Add a short invitation under the text. Each article remains one link.",
+			"group": "Each entry shows"
+		},
+		"readMoreLabel": {
+			"type": "string",
+			"label": "Reading cue",
+			"default": "Read more",
+			"group": "Each entry shows",
+			"maxLength": 88,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					}
+				}
+			]
+		},
+		"showImages": {
+			"type": "boolean",
+			"label": "Show pictures",
+			"default": true,
+			"group": "Layout options"
 		},
 		"items": {
 			"type": "list",
@@ -164,7 +260,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"readMoreLabel"
 	],
 	"outline": {
 		"root": {
@@ -177,6 +274,9 @@
 					"id": "eyebrow",
 					"tag": "p",
 					"text": {
+						"$prop": "eyebrow"
+					},
+					"when": {
 						"$prop": "eyebrow"
 					}
 				},
@@ -199,6 +299,9 @@
 					"tag": "p",
 					"text": {
 						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
 					}
 				},
 				{
@@ -220,6 +323,9 @@
 									"tag": "p",
 									"text": {
 										"$item": "category"
+									},
+									"when": {
+										"$prop": "showCategories"
 									}
 								},
 								{
@@ -231,7 +337,8 @@
 									"label": {
 										"$item": "title"
 									},
-									"appearance": "plain"
+									"appearance": "plain",
+									"itemHeading": true
 								},
 								{
 									"kind": "element",
@@ -244,6 +351,9 @@
 											"tag": "span",
 											"text": {
 												"$item": "dateLabel"
+											},
+											"when": {
+												"$prop": "showDate"
 											}
 										},
 										{
@@ -252,6 +362,9 @@
 											"tag": "span",
 											"text": {
 												"$item": "byline"
+											},
+											"when": {
+												"$prop": "showAuthor"
 											}
 										}
 									]
@@ -262,6 +375,9 @@
 									"tag": "p",
 									"text": {
 										"$item": "excerpt"
+									},
+									"when": {
+										"$prop": "showExcerpt"
 									}
 								}
 							]
@@ -285,7 +401,8 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"rowGap"
 			]
 		},
 		"intro": {
@@ -337,23 +454,23 @@
 					"css": "--featured-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the picture takes beside the text in the image-left layout, from tablet up; the text takes the rest.",
+					"description": "How many of twelve columns the picture takes beside its text. Narrow placements keep enough room for the words.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
 					"default": 6,
 					"presets": [
 						{
-							"value": 5,
-							"label": "Wide text"
+							"label": "Wide text",
+							"value": 4
 						},
 						{
-							"value": 6,
-							"label": "Equal"
+							"label": "Equal",
+							"value": 6
 						},
 						{
-							"value": 7,
-							"label": "Wide picture"
+							"label": "Wide picture",
+							"value": 8
 						}
 					]
 				}
@@ -368,7 +485,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"objectPosition"
 			]
 		},
 		"cardBody": {
@@ -385,7 +503,8 @@
 			"label": "Category",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardTitle": {
@@ -393,7 +512,8 @@
 			"label": "Title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardMeta": {
@@ -409,7 +529,33 @@
 			"label": "Excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"cardReadMore": {
+			"nodeId": "cardReadMore",
+			"label": "Reading cue",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"radius"
 			]
 		}
 	},
@@ -420,7 +566,7 @@
 			"part": "card",
 			"variable": "pictureShare",
 			"between": [
-				"cardImage",
+				"frame",
 				"cardBody"
 			],
 			"of": 12,
@@ -441,6 +587,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -454,8 +603,25 @@
 				},
 				"standard": {
 					"label": "Standard"
+				},
+				"image-right": {
+					"label": "Image right"
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage"
+	],
+	"examples": [
+		{
+			"description": "One note from the studio",
+			"props": {
+				"eyebrow": "Studio notes",
+				"showDate": false,
+				"showAuthor": false,
+				"readMoreLabel": "Read the note"
+			}
+		}
+	]
 }
