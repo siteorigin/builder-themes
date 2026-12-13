@@ -400,6 +400,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
             { label: 'Two recommendations put in place', amount: '£800', detail: 'Two fees of £400.' },
             { label: 'A year of advice', amount: '£1,200', detail: 'Includes a review with their planner.' }
           ],
+          printLabel: 'Print the example',
           totalLabel: 'The first year',
           total: '£3,800',
           note: 'Each year after, they pay £1,200 for advice alone. Platform and fund charges are separate. We show you the amounts before you agree to anything.'

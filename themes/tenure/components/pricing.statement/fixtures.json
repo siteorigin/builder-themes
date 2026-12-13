@@ -740,7 +740,8 @@
 			],
 			"totalLabel": "المجموع",
 			"total": "١٬٦٠٠ د.إ.",
-			"note": "الأرقام الواردة هنا للتوضيح فقط."
+			"note": "الأرقام الواردة هنا للتوضيح فقط.",
+			"printLabel": "اطبع المثال"
 		},
 		"variants": {
 			"tone": "inverse"
@@ -786,6 +787,54 @@
 			"totalLabel": "المجموع",
 			"total": "AED 1,600.00",
 			"note": "الأرقام الواردة هنا للتوضيح فقط."
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "wide"
+		}
+	},
+	"printable": {
+		"props": {
+			"eyebrow": "An illustration",
+			"heading": "The bill for two meetings",
+			"lead": "An initial conversation followed by a longer meeting and a written note.",
+			"reference": "Two meetings",
+			"linkLabel": "See all fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"group": "To the practice",
+					"label": "First conversation",
+					"amount": "No charge"
+				},
+				{
+					"id": "item-2",
+					"label": "Meeting and note",
+					"amount": "£450",
+					"detail": "For one question."
+				},
+				{
+					"id": "item-3",
+					"label": "Practice fees",
+					"amount": "£450",
+					"subtotal": true
+				},
+				{
+					"id": "item-4",
+					"group": "To others",
+					"label": "Copies",
+					"amount": "£20",
+					"detail": "Four copies at £5 each."
+				}
+			],
+			"totalLabel": "In all",
+			"total": "£470",
+			"note": "These amounts illustrate the layout.",
+			"printLabel": "Print this example"
 		},
 		"variants": {
 			"tone": "sheet",

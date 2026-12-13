@@ -511,6 +511,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             { label: 'Six copies of the grant', amount: '£60', detail: 'Six copies at £10 each.' },
             { group: 'To the surveyor', label: 'Valuation of the home', amount: '£350', detail: 'At cost, including any tax the surveyor charges.' }
           ],
+          printLabel: 'Print the example',
           totalLabel: 'The estate pays',
           total: '£3,350',
           note: 'In this example the estate pays every charge. The executors pay nothing themselves. We list the court fees in the engagement letter.'

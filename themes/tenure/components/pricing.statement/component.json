@@ -233,6 +233,14 @@
 					}
 				}
 			]
+		},
+		"printLabel": {
+			"label": "Print button label",
+			"group": "Print",
+			"type": "string",
+			"default": "",
+			"description": "Leave blank to omit the button. On a Tenure page it prints just this statement and the site masthead. On other themes it opens the page print dialog.",
+			"maxLength": 96
 		}
 	},
 	"copyFields": [
@@ -247,7 +255,8 @@
 		"items.detail",
 		"totalLabel",
 		"total",
-		"note"
+		"note",
+		"printLabel"
 	],
 	"outline": {
 		"root": {
@@ -725,6 +734,17 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"print": {
+			"nodeId": "print",
+			"label": "Print button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},

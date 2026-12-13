@@ -1168,8 +1168,35 @@
 		.hdr__reach-link {
 			min-height: auto;
 		}
-		.hdr__bar-inner {
-			padding-block: var(--so-space-xs);
+		/* A wordmark and the office details share the same line of the handout. Keep a logo
+		   on its chosen ground, in case the artwork was drawn to read on a dark background. */
+		.so-header:where(:not(:has(:global(.so-header__logo)))) {
+			--hdr-ground: Canvas;
+			--hdr-ink: CanvasText;
+			--hdr-quiet: CanvasText;
+			border-block-end-color: currentColor;
+		}
+		.hdr__bar-inner, .so-header__inner {
+			padding: var(--so-space-xs) var(--so-space-sm);
+			min-height: auto;
+		}
+		.hdr__regulatory {
+			padding-block: 0;
+		}
+	}
+	@media print and (min-width: 34rem) {
+		.so-header:where(:has(.hdr__bar):not(:has(.so-header__notice))) {
+			display: grid;
+			align-items: center;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		}
+		:where(.so-header:not(:has(.so-header__notice))) .hdr__bar {
+			order: 1;
+			border-block-end: none;
+		}
+		:where(.so-header:not(:has(.so-header__notice))) .hdr__bar-inner {
+			justify-content: end;
+			text-align: end;
 		}
 	}
 </style>

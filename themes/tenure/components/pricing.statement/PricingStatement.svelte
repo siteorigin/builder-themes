@@ -4,6 +4,7 @@
 	 * The account keeps that order. The explanation of a charge stays on the same line of the ledger
 	 * and a second rule marks the final sum.
 	 */
+	import { onMount, tick } from 'svelte';
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -21,6 +22,7 @@
 		note = 'An example only. Platform and fund charges are separate.',
 		ruled = true,
 		ink = 'var(--so-color-accent)',
+		printLabel = '',
 		variant_tone = 'default',
 		variant_layout = 'beside',
 		so_text,
@@ -40,10 +42,25 @@
 	const ledger = $derived(closing || items?.some(complete));
 	const account = $derived(ledger || has(reference) || has(note));
 	const empty = $derived(!intro && !account);
+
+	// Only this button asks for an individual copy. A normal print command keeps the whole page.
+	let ready = $state(false);
+	let printing = $state(false);
+	onMount(() => {
+		ready = true;
+	});
+	async function printCopy() {
+		printing = true;
+		await tick();
+		window.print();
+	}
 </script>
+
+<svelte:window onafterprint={() => (printing = false)} />
 
 <section
 	class={['statement', !empty && 'so-section', `statement--tone-${variant_tone}`, `statement--layout-${variant_layout}`, so_o?.root, className]}
+	data-tenure-print={printing ? 'statement' : undefined}
 	hidden={empty} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['statement__inner', so_o?.container]}>
@@ -93,6 +110,11 @@
 					</dl>
 				{/if}
 				{#if has(note)}<p data-so-text={so_text?.('note')} class={['statement__note', so_o?.note]}>{note}</p>{/if}
+				{#if ready && has(printLabel)}
+						<button class={['statement__print', so_o?.print]} type="button" onclick={printCopy}>
+							<span data-so-text={so_text?.('printLabel')}>{printLabel}</span>
+						</button>
+					{/if}
 			</div>
 		{/if}
 	</div>
@@ -375,6 +397,66 @@
 		}
 		:where(.statement--layout-beside .statement__intro + *).statement__account {
 			grid-column: calc(var(--statement-span) + 1) / -1;
+		}
+	}
+
+	.statement__print {
+		grid-column: 1 / -1;
+		justify-self: start;
+		max-width: 100%;
+		min-height: max(44px, 2.75rem);
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-weight: var(--so-text-button-weight);
+		text-align: start;
+		text-decoration: underline;
+		text-underline-offset: 0.22em;
+		overflow-wrap: anywhere;
+		cursor: pointer;
+	}
+	@media (hover: hover) {
+		.statement__print:where(:hover) {
+			text-decoration-thickness: 2px;
+		}
+	}
+	@media print {
+		.statement__print {
+			display: none;
+		}
+		.statement:where([data-tenure-print]) {
+			--statement-mark: CanvasText;
+			--statement-quiet: CanvasText;
+			--statement-rule: color-mix(in srgb, CanvasText 32%, transparent);
+			background-color: Canvas;
+			color: CanvasText;
+			padding: var(--so-space-md) 0;
+			container-type: normal;
+		}
+		:where(.statement[data-tenure-print]) .statement__inner {
+			max-width: none;
+			row-gap: var(--so-space-md);
+		}
+		:where(.statement[data-tenure-print]) :is(.statement__entry, .statement__closing) {
+			padding-block: var(--so-space-xs);
+		}
+		:where(.statement[data-tenure-print] .statement__intro) :global(.statement__link) {
+			color: CanvasText;
+			min-height: auto;
+		}
+		/* The site sets a display mode on text buttons. Omit local navigation on an individual copy. */
+		:where(.statement[data-tenure-print] .statement__intro:has(.statement__heading)) :global(.statement__link:where([href^='/'], [href^='.'], [href^='#'])) {
+			display: none !important;
+		}
+		:where(.statement[data-tenure-print]) .statement__heading {
+			max-width: none;
+			font-size: var(--so-text-h3-size);
+		}
+		:where(.statement[data-tenure-print]) :is(.statement__lead, .statement__note) {
+			max-width: none;
+			font-size: var(--so-text-body-size);
 		}
 	}
 </style>
