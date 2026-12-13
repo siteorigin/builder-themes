@@ -20,8 +20,10 @@
 		length = '60 minutes',
 		room = 'Main hall',
 		speakers,
+		showAudience = true,
 		actionLabel = '',
 		actionLink = null,
+		variant_tone = 'inverse',
 		so_text,
 		so_editing,
 		so_oi = undefined,
@@ -32,49 +34,56 @@
 		class: className = ''
 	} = $props();
 
-	const long = $derived(String(heading ?? '').length > 52);
-	const people = $derived((speakers ?? []).filter((person) => has(person?.name)).length);
+	const uid = $props.id();
+	const hasBack = $derived(has(backLabel) && has(backLink));
+	const hasTitle = $derived(hasBack || has(eyebrow) || has(heading) || has(lead));
+	const long = $derived(String(heading ?? '').length > 52 || /\S{16,}/.test(heading ?? ''));
+	const people = $derived((speakers ?? []).filter((person) => has(person?.name) || so_editing).length);
 	const hasAction = $derived(has(actionLabel) && has(actionLink));
 	const hasFoot = $derived(has(when) || has(length) || has(room));
-	const shown = $derived(has(heading) || hasFoot || people > 0 || !!so_editing);
+	const shown = $derived(hasTitle || hasFoot || people > 0 || hasAction || !!so_editing);
 </script>
 
 {#if shown}
 <section
-	class={['slide', 'so-section', so_o?.root, className]}
+	class={['hero', 'slide', 'so-section', !showAudience && 'slide--no-audience', `slide--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['slide__hall', so_o?.container]}>
-		<div class={['slide__screen', so_o?.screen]}>
-			<div class={['slide__title', so_o?.titlePanel]}>
-				{#if (has(backLabel) && has(backLink)) || has(eyebrow)}
-					<div class="slide__line">
-						{#if has(backLabel) && has(backLink)}<SoLink data-so-text={so_text?.('backLabel')} link={backLink} appearance="plain" class={['slide__back', so_o?.back]}>{backLabel}</SoLink>{/if}
-						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['slide__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+		{#if hasTitle || hasFoot || so_editing}
+			<div class={['slide__screen', so_o?.screen]}>
+				{#if hasTitle || so_editing}
+					<div class={['slide__title', so_o?.titlePanel]}>
+						{#if hasBack || has(eyebrow)}
+							<div class="slide__line">
+								{#if hasBack}<SoLink data-so-text={so_text?.('backLabel')} link={backLink} appearance="plain" class={['slide__back', so_o?.back]}>{backLabel}</SoLink>{/if}
+								{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['slide__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+							</div>
+						{/if}
+						{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['slide__heading', long && 'slide__heading--long', so_o?.heading]}>{heading}</svelte:element>{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['slide__lead', so_o?.lead]}>{lead}</p>{/if}
 					</div>
 				{/if}
-				{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['slide__heading', long && 'slide__heading--long', so_o?.heading]}>{heading}</svelte:element>{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['slide__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if hasFoot}
+					<div class={['slide__foot', so_o?.foot]}>
+						{#if has(when)}<p class={['slide__when', so_o?.when]}><span data-so-text={so_text?.('when')}>{when}</span>{#if has(zone)}{' '}<span data-so-text={so_text?.('zone')}>{zone}</span>{/if}</p>{/if}
+						{#if has(length)}<p data-so-text={so_text?.('length')} class={['slide__length', so_o?.length]}>{length}</p>{/if}
+						{#if has(room)}<p data-so-text={so_text?.('room')} class={['slide__room', so_o?.room]}>{room}</p>{/if}
+					</div>
+				{/if}
 			</div>
-			{#if hasFoot}
-				<div class={['slide__foot', so_o?.foot]}>
-					{#if has(when)}<p class={['slide__when', so_o?.when]}><span data-so-text={so_text?.('when')}>{when}</span>{#if has(zone)}{' '}<span data-so-text={so_text?.('zone')}>{zone}</span>{/if}</p>{/if}
-					{#if has(length)}<p data-so-text={so_text?.('length')} class={['slide__length', so_o?.length]}>{length}</p>{/if}
-					{#if has(room)}<p data-so-text={so_text?.('room')} class={['slide__room', so_o?.room]}>{room}</p>{/if}
-				</div>
-			{/if}
-		</div>
+		{/if}
 		{#if people || hasAction}
 			<div class={['slide__stage', so_o?.stage]}>
 				{#if people}
 					<ul role="list" class={['slide__speakers', so_o?.speakers]}>
 						{#each speakers as person (person.id)}
-							{#if has(person.name)}
+							{#if has(person.name) || so_editing}
 								<li class={['slide__speaker', so_o?.speaker, so_oi?.[person.id]?.speaker]}>
 									{#if person.portrait?.src}<SoImage image={person.portrait} fallbackAlt="" sizes="160px" class={['slide__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />{/if}
 									<div class="slide__who">
 										<p class={['slide__name', so_o?.name, so_oi?.[person.id]?.name]}>
-											{#if has(person.link)}<SoLink link={person.link} appearance="plain" class="slide__page"><span data-so-text={so_text?.('speakers.name', person.id)}>{person.name}</span></SoLink>{:else}<span data-so-text={so_text?.('speakers.name', person.id)}>{person.name}</span>{/if}
+											{#if has(person.name) && has(person.link)}<SoLink link={person.link} appearance="plain" class="slide__page"><span data-so-text={so_text?.('speakers.name', person.id)}>{person.name}</span></SoLink>{:else}<span data-so-text={so_text?.('speakers.name', person.id)}>{person.name}</span>{/if}
 										</p>
 										{#if has(person.role)}<p data-so-text={so_text?.('speakers.role', person.id)} class={['slide__role', so_o?.role, so_oi?.[person.id]?.role]}>{person.role}</p>{/if}
 										{#if has(person.organisation)}<p data-so-text={so_text?.('speakers.organisation', person.id)} class={['slide__role', so_o?.role, so_oi?.[person.id]?.role]}>{person.organisation}</p>{/if}
@@ -89,14 +98,16 @@
 		{/if}
 	</div>
 	<!-- The first rows, from behind: the same eight heads over and over, so any width is filled. -->
-	<svg class="slide__rows" aria-hidden="true" width="100%" height="84">
-		<defs>
-			<pattern id={`rows-${so_id ?? 'slide'}`} width="640" height="84" patternUnits="userSpaceOnUse">
-				<path transform="translate(9)" d="M-6 84c0-22 14-30 32-32-8-5-12-13-12-22 0-14 10-24 23-24s23 10 23 24c0 9-4 17-12 22 18 2 32 10 32 32ZM96 84c0-18 13-26 29-28-9-5-13-13-13-22 0-15 10-25 22-25 14 0 24 12 23 27 0 8-4 15-10 19 17 3 29 11 29 29ZM182 84c0-23 13-33 31-35-8-5-11-12-11-21 0-14 9-25 23-25s25 10 25 24c2 10 3 17 6 24-6 1-9 1-13-1 12 5 20 14 20 34ZM278 84c0-17 13-25 28-27-8-5-11-12-11-20 0-14 9-23 22-23s22 10 22 23c0 8-4 15-11 20 15 2 28 10 28 27ZM356 84c0-22 14-32 32-34-8-5-12-13-12-22 0-15 10-24 24-24 13 0 23 10 23 25 0 8-4 16-11 21 18 2 31 12 31 34ZM452 84c0-18 12-26 28-28-8-4-12-12-12-20 0-14 10-24 22-24 13 0 23 9 23 23 0 9-4 16-11 21 16 2 28 11 28 28ZM540 84c0-21 13-31 31-33-9-5-13-12-13-21 0-15 11-25 24-25s23 11 23 25c0 9-4 16-11 21 19 2 33 12 33 33Z" />
-			</pattern>
-		</defs>
-		<rect width="100%" height="84" fill={`url(#rows-${so_id ?? 'slide'})`} />
-	</svg>
+	{#if showAudience}
+		<svg class="slide__rows" aria-hidden="true" width="100%" height="84">
+			<defs>
+				<pattern id={`rows-${uid}`} width="640" height="84" patternUnits="userSpaceOnUse">
+					<path transform="translate(9)" d="M-6 84c0-22 14-30 32-32-8-5-12-13-12-22 0-14 10-24 23-24s23 10 23 24c0 9-4 17-12 22 18 2 32 10 32 32ZM96 84c0-18 13-26 29-28-9-5-13-13-13-22 0-15 10-25 22-25 14 0 24 12 23 27 0 8-4 15-10 19 17 3 29 11 29 29ZM182 84c0-23 13-33 31-35-8-5-11-12-11-21 0-14 9-25 23-25s25 10 25 24c2 10 3 17 6 24-6 1-9 1-13-1 12 5 20 14 20 34ZM278 84c0-17 13-25 28-27-8-5-11-12-11-20 0-14 9-23 22-23s22 10 22 23c0 8-4 15-11 20 15 2 28 10 28 27ZM356 84c0-22 14-32 32-34-8-5-12-13-12-22 0-15 10-24 24-24 13 0 23 10 23 25 0 8-4 16-11 21 18 2 31 12 31 34ZM452 84c0-18 12-26 28-28-8-4-12-12-12-20 0-14 10-24 22-24 13 0 23 9 23 23 0 9-4 16-11 21 16 2 28 11 28 28ZM540 84c0-21 13-31 31-33-9-5-13-12-13-21 0-15 11-25 24-25s23 11 23 25c0 9-4 16-11 21 19 2 33 12 33 33Z" />
+				</pattern>
+			</defs>
+			<rect width="100%" height="84" fill={`url(#rows-${uid})`} />
+		</svg>
+	{/if}
 </section>
 {/if}
 
@@ -106,13 +117,30 @@
 		--slide-dark: color-mix(in srgb, var(--so-color-inverse) 62%, black);
 		position: relative;
 		align-content: center;
+		overflow-wrap: anywhere;
 		overflow: clip;
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	.slide:where(.slide--tone-brand) {
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+	.slide:where(.slide--tone-page, .slide--tone-muted) {
+		--slide-dark: var(--so-color-inverse);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.slide:where(.slide--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.slide--no-audience {
+		padding-block-end: var(--so-space-xl);
+	}
 	.slide__hall {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -120,6 +148,7 @@
 	/* The screen: it comes down from a housing at the top of the page. */
 	.slide__screen {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		border-block-start: var(--so-space-xs) solid var(--so-color-brand);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
@@ -144,7 +173,9 @@
 	:where(.slide__line) :global(.slide__back) {
 		display: inline-flex;
 		align-items: center;
+		min-width: min(100%, 44px);
 		min-height: 44px;
+		max-width: 100%;
 	}
 	:where(.slide__line) :global(.slide__back)::before {
 		margin-inline-end: 0.5em;
@@ -163,11 +194,11 @@
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 		color: var(--so-color-brand);
 	}
 	.slide__lead {
-		max-width: 32em;
+		max-width: min(100%, 32em);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -191,6 +222,9 @@
 		text-wrap: balance;
 	}
 
+	.slide__stage:where(:first-child) {
+		padding-block-start: var(--so-space-lg);
+	}
 	.slide__stage {
 		display: flex;
 		flex-wrap: wrap;
@@ -199,6 +233,8 @@
 	}
 	.slide__speakers {
 		display: flex;
+		min-width: 0;
+		max-width: 100%;
 		flex-wrap: wrap;
 		gap: var(--so-space-lg) var(--so-space-2xl);
 		margin: 0;
@@ -214,12 +250,14 @@
 	:where(.slide__speaker) :global(.slide__portrait) {
 		flex: none;
 		width: clamp(5.5rem, 11vw, 9rem);
+		max-width: 40%;
 		aspect-ratio: 1;
 		border-radius: var(--so-radius-pill);
 		object-fit: cover;
 	}
 	.slide__who {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xs);
 		min-width: 0;
 	}
@@ -231,12 +269,20 @@
 		letter-spacing: var(--so-text-h2-tracking);
 	}
 	:where(.slide__name) :global(a.slide__page) {
+		display: inline-flex;
+		align-items: center;
+		min-width: min(100%, 44px);
+		min-height: 44px;
+		max-width: 100%;
 		text-decoration: underline;
 		text-decoration-thickness: max(1px, 0.05em);
 		text-underline-offset: 0.18em;
 	}
 	.slide__role {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, transparent);
+		color: color-mix(in srgb, currentColor 88%, transparent);
+	}
+	:where(.slide--tone-page, .slide--tone-muted) .slide__role {
+		color: var(--so-color-muted);
 	}
 	:where(.slide__stage) :global(.slide__action) {
 		--so-surface-ink: currentColor;
