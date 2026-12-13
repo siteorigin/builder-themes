@@ -77,5 +77,92 @@
 			"retryLabel": "Try once more",
 			"headingLevel": "h2"
 		}
+	},
+	"inset": {
+		"props": {
+			"showThumbnails": true,
+			"beside": true,
+			"shape": "square",
+			"buttonLabel": "Add to my order for collection from the workshop",
+			"quantityLabel": "How many packs?",
+			"optionStyle": "swatches"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 4
+				}
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"wide": {
+		"props": {
+			"showCompareAt": false,
+			"wholePicture": false,
+			"shape": "wide",
+			"optionStyle": "dropdowns"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 8
+				}
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"buttonLabel": "أضف إلى السلة",
+			"quantityLabel": "الكمية",
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
+		}
+	},
+	"custom-order": {
+		"variants": {
+			"content": "blocks",
+			"tone": "inverse"
+		},
+		"slots": {
+			"details": [
+				{
+					"component": "shop.variant-selector",
+					"variants": {
+						"presentation": "swatches"
+					}
+				},
+				{
+					"component": "shop.price",
+					"props": {
+						"showCompareAt": false
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"showQuantity": false,
+						"buttonLabel": "Add one pack"
+					}
+				}
+			]
+		}
+	},
+	"portrait": {
+		"props": {
+			"shape": "portrait",
+			"showQuantity": false,
+			"showDescription": false,
+			"showThumbnails": false
+		}
 	}
 }
