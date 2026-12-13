@@ -1,0 +1,458 @@
+{
+	"componentId": "hero.handover",
+	"contractVersion": 1,
+	"name": "Handover",
+	"description": "An opening on two grounds that meet down the middle, with one wide picture lying across the join and a heading that starts on one side and ends on the other. For a mission or about page where one person gives and another receives: a charity, mutual aid group, food bank, mentoring scheme or co-operative.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"mission",
+		"about",
+		"charity",
+		"community",
+		"values",
+		"two colours",
+		"picture"
+	],
+	"icon": "handshake",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Neighbours",
+			"group": "Text",
+			"sampleDefault": true,
+			"description": "The start of the heading, on the first ground."
+		},
+		"headingEnd": {
+			"type": "string",
+			"label": "Heading, second part",
+			"default": "helping neighbours",
+			"group": "Text",
+			"sampleDefault": true,
+			"description": "Carries the heading on over the second ground. Read together as one heading."
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"group": "Media",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Shown very wide. Best with something passing from one side to the other."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "",
+			"group": "Text",
+			"multiline": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
+		"facts": {
+			"type": "list",
+			"label": "Facts",
+			"itemLabel": "Fact",
+			"min": 0,
+			"max": 4,
+			"titleField": "label",
+			"sampleDefault": true,
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": ""
+				},
+				"value": {
+					"type": "string",
+					"label": "Answer",
+					"default": "Answer",
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Open to",
+					"value": "Anyone who lives nearby"
+				},
+				{
+					"id": "item-2",
+					"label": "Run by",
+					"value": "Volunteers"
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"headingEnd",
+		"image",
+		"lead",
+		"actionLabel",
+		"facts.label",
+		"facts.value"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							},
+							"when": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "headingEnd",
+							"tag": "span",
+							"text": {
+								"$prop": "headingEnd"
+							},
+							"when": {
+								"$prop": "headingEnd"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "figure",
+							"tag": "div",
+							"children": [],
+							"when": {
+								"$prop": "image"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "startColumn",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "light",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "endColumn",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "facts",
+									"tag": "ul",
+									"when": {
+										"$prop": "facts"
+									},
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-row",
+											"list": "facts",
+											"children": [
+												{
+													"kind": "element",
+													"id": "fact",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "factLabel",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															},
+															"when": {
+																"$item": "label"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "factValue",
+															"tag": "p",
+															"text": {
+																"$item": "value"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			],
+			"variables": {
+				"joinShare": {
+					"css": "--handover-join-share",
+					"kind": "number",
+					"label": "Where the grounds meet",
+					"description": "How many of twelve columns lie on the first ground, from tablet up.",
+					"min": 5,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide end"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide start"
+						}
+					]
+				}
+			}
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"headingEnd": {
+			"nodeId": "headingEnd",
+			"label": "Heading, second part",
+			"styleControls": [
+				"color"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture frame",
+			"styleControls": [
+				"minHeight",
+				"radius"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Picture",
+			"styleControls": [
+				"objectFit",
+				"objectPosition"
+			]
+		},
+		"startColumn": {
+			"nodeId": "startColumn",
+			"label": "First side",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"endColumn": {
+			"nodeId": "endColumn",
+			"label": "Second side",
+			"styleControls": []
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Facts",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact",
+			"styleControls": [],
+			"list": "facts"
+		},
+		"factLabel": {
+			"nodeId": "factLabel",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"factValue": {
+			"nodeId": "factValue",
+			"label": "Answer",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "facts"
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "The two grounds",
+			"part": "container",
+			"variable": "joinShare",
+			"between": [
+				"startColumn",
+				"endColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {},
+	"examples": []
+}

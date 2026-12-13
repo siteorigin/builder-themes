@@ -858,5 +858,182 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"split-one-narrow": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "First card",
+					"description": "A sentence or two about the first card.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"split-one-wide": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "First card",
+					"description": "A sentence or two about the first card.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 7
+				}
+			}
+		}
+	},
+	"split-one-default": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "First card",
+					"description": "A sentence or two about the first card.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split"
+		},
+		"overrides": {}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Five ways to take part",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Weekly groups",
+					"description": "Regular meetings for different ages and interests.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One-off events",
+					"description": "Open days, talks and seasonal gatherings.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "hand-heart",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Volunteering",
+					"description": "Roles of a few hours a month or more.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "book-open",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Learning and skills",
+					"description": "Classes and drop-in help for everyday paperwork.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "map-pin",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Find us",
+					"description": "Where the hall is and how to get there.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"rowGap": "48px"
+				}
+			}
+		}
 	}
 }

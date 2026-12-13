@@ -35,11 +35,11 @@
 		<ul class={['download__list', so_o?.list]}>
 			{#each files as item (item.id)}
 				<li class="download__item">
-					<SoLink link={item.file} card="div" class="download__row">
+					<SoLink link={item.file} card="div" class={['download__row', so_o?.row]}>
 						{#if has(item.title)}<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title]}>{item.title}</p>{/if}
-						{#if has(item.format)}<p data-so-text={so_text?.('files.format', item.id)} class={['download__tile', so_o?.tile]}>{item.format}</p>{/if}
+						{#if has(item.format)}<div class="download__mark"><p data-so-text={so_text?.('files.format', item.id)} class={['download__tile', so_o?.tile]}>{item.format}</p></div>{/if}
 						{#if has(item.size)}<p data-so-text={so_text?.('files.size', item.id)} class="download__size">{item.size}</p>{/if}
-						{#if has(item.description)}<p data-so-text={so_text?.('files.description', item.id)} class="download__description">{@render prose(item.description)}</p>{/if}
+						{#if has(item.description)}<div class="download__about"><p data-so-text={so_text?.('files.description', item.id)} class={['download__description', so_o?.description]}>{@render prose(item.description)}</p></div>{/if}
 					</SoLink>
 				</li>
 			{/each}
@@ -109,9 +109,17 @@
 		font-size: var(--so-text-lead-size);
 		line-height: 1;
 	}
-	.download__tile {
+	/* The tile and the line about a file each stand in a cell of their own, so a width set on them is their own. */
+	.download__mark {
 		grid-column: 1;
 		grid-row: 1 / span 3;
+	}
+	.download__about {
+		grid-column: 2;
+		grid-row: 3;
+		min-width: 0;
+	}
+	.download__tile {
 		display: grid;
 		place-items: center;
 		width: 3.5rem;
@@ -142,8 +150,6 @@
 		font-variant-numeric: tabular-nums;
 	}
 	.download__description {
-		grid-column: 2;
-		grid-row: 3;
 		max-width: 32em;
 		margin-block-start: var(--so-space-2xs);
 		color: var(--so-color-muted);

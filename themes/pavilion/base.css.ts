@@ -47,6 +47,8 @@ const SURFACES = `:where(
  * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
  * never taken for a neighbour on the same ground.
  */
+// An opening (.hero, .intro) stands on the opening ground, which a look may colour apart from the page, so the section
+// after it always keeps its own top padding.
 const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
@@ -57,8 +59,11 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
  */
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
-  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+  .map((tone) => `${SECTION_ROOT}:not(.hero, .intro)${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
+const AFTER_INTRO = `${SECTION_ROOT}:where(.intro)${ends('--tone-muted')} + ${SECTION_ROOT}${ends('--tone-default')}:not(${EXPLICIT_SPACING})`;
+
+const OPENED = `${SECTION_ROOT}${ends('--tone-opening')}:not([class*='--layout-things']) + ${SECTION_ROOT}${ends('--tone-default')}:not(${EXPLICIT_SPACING})`;
 
 /**
  * Every tab's panel shown at once, each under its tab's label, without the row of tabs: in print, and on screen inside
@@ -83,8 +88,10 @@ export const SHARED_BASE_CSS = `*, *::before, *::after { box-sizing: border-box;
 /* No smooth scrolling: an in-page jump lands at once, as the theme's motion is colour and underline feedback only. */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* A placement's styles for a code component are important; ":not(#so-motion)" (an id no element has) gives the
-   reduced-motion rule an id's weight, so it still wins over them. */
-@media (prefers-reduced-motion: reduce) { :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+   reduced-motion rule an id's weight, so it still wins over them. A duration alone would set every property of every
+   element moving, its type size among them, and a page could be drawn for a moment at a size it was leaving: so only
+   an element that names what it moves has anything to move. */
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-property: none; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 body {
   margin: 0;
   background: var(--so-color-background);
@@ -161,6 +168,8 @@ address, cite { font-style: normal; }
 /* Dark and brand sections set the colours drawn on them (--so-surface-ink and its pair); elsewhere the theme's own apply. */
 ${SURFACES}
 :focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; border-radius: 4px; }
+/* A text link a collection page sets straight on its ground (the opening's included) is ringed in its own ink, which reads on it. */
+:is(.so-link, .so-plain-link):where([class*='so-n-']):focus-visible { outline-color: currentColor; }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 22%, transparent); }
 
 /* Moved up by its own height, so it stays out of sight at any text size until it is focused. */
@@ -364,7 +373,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   border: solid var(--so-surface-ink, var(--so-color-brand)); border-width: 0 2px 2px 0; transform: rotate(45deg);
 }
 .so-rich--bullet li { position: relative; padding-inline-start: 1.25em; }
-.so-rich--bullet li::before { content: ''; position: absolute; inset-inline-start: 0.2em; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+.so-rich--bullet li::before { content: ''; position: absolute; inset-inline-start: 0.2em; top: calc(0.5lh - 3px); width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.6; }
 
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
@@ -469,9 +478,42 @@ ${ALL_PANELS()}
    than two. A jump to the second stops a little further below the sticky header, since its heading now sits at its
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
-${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+/* A page introduction on the opening ground (its standard tone) and a section on the page's own after it: where a look
+   gives the two one colour the section stands closer, so the page reaches its content sooner. */
+${AFTER_INTRO},
+${OPENED} { padding-block-start: var(--so-space-after-intro, var(--so-space-section)); }
+/* An index page's own heading, which the Builder draws above the index's layout, stands on the opening ground as every
+   other page's title does. A listing the Builder draws itself keeps the page's ground. */
+section.so-archive:has(> .so-archive__inner > .so-archive__header:only-child) { background: var(--so-color-opening, var(--so-color-background)); color: var(--so-color-on-opening, var(--so-color-text)); padding-block-end: var(--so-space-md); }
+section.so-archive:has(> .so-archive__inner > .so-archive__header:only-child) .so-archive__eyebrow:is(p) { color: var(--so-color-on-opening-muted, inherit); }
+section.so-archive:has(> .so-archive__inner > .so-archive__header:only-child) .so-archive__eyebrow a { color: var(--so-color-board-link, inherit); }
+${SAME_TONE} { padding-block-start: var(--so-space-join, 0rem); scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+`;
+
+/** A drawing as a mask: its shape alone, coloured by the stylesheet, so it follows every look. */
+const shape = (width: number, height: number, path: string): string =>
+  `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' viewBox='0 0 ${width} ${height}'>${path}</svg>`)}")`;
+const RAILING = shape(64, 208, "<path d='M25 208V38L32 18 39 38V208ZM0 56H64V66H0ZM0 176H64V186H0Z'/>");
+const MITTEN = shape(128, 168, "<path d='M34 168V122C20 112 4 100 6 84 8 72 22 70 32 80L36 84V50C36 18 54 4 76 4S114 20 114 50V120L106 130V168Z'/>");
+
+/**
+ * The page a wrong address shows: its words large on the opening ground, and under them the railings with one mitten
+ * left on a post, where whoever finds it puts it for its owner. The mitten always stands on a post, at any width.
+ */
+const NOT_FOUND = `.so-not-found.so-not-found { position: relative; overflow: clip; box-sizing: border-box; min-height: min(78svh, 46rem); padding-block: var(--so-space-2xl) 18rem; background: var(--so-color-opening, var(--so-color-background)); color: var(--so-color-on-opening, var(--so-color-text)); }
+.so-not-found .so-not-found__inner.so-not-found__inner { max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); }
+.so-not-found .so-not-found__heading.so-not-found__heading { font-size: clamp(3rem, 9vw, 8rem); line-height: 1; text-wrap: balance; color: inherit; }
+.so-not-found .so-btn--primary { --so-btn-bg: var(--so-color-board-action, var(--so-color-brand)); --so-btn-fg: var(--so-color-on-board-action, var(--so-color-on-brand)); --so-btn-bg-hover: var(--so-color-board-action-hover, var(--so-color-brand-strong)); }
+.so-not-found :is(a, input, button):focus-visible { outline-color: currentColor; }
+.so-not-found .so-btn--primary:focus-visible { outline-color: var(--so-color-on-opening, var(--so-color-text)); }
+.so-not-found .so-not-found__message.so-not-found__message { max-width: 32em; color: inherit; }
+.so-not-found::before { content: ''; position: absolute; inset-inline: 0; inset-block-end: 0; height: 13rem; background: var(--so-color-on-opening, var(--so-color-text)); mask: ${RAILING} 0 100% / 4rem 13rem repeat-x; }
+.so-not-found::after { content: ''; position: absolute; inset-block-end: 5.5rem; inset-inline-start: calc(round(down, 68%, 4rem) - 2.25rem); width: 8rem; height: 10.5rem; background: linear-gradient(color-mix(in srgb, color-mix(in srgb, var(--so-color-error) 78%, var(--so-color-accent)) 82%, var(--so-color-on-opening, var(--so-color-text))) 0 74%, var(--so-color-accent) 74% 100%); mask: ${MITTEN} 50% 50% / contain no-repeat; transform: rotate(7deg); transform-origin: 50% 90%; }
+[dir='rtl'] .so-not-found::before { mask-position: 100% 100%; }
+[dir='rtl'] .so-not-found::after { transform: scaleX(-1) rotate(7deg); }
 `;
 
 /** Foundation base stylesheet: reset, document defaults and shared primitive styles. */
 export const PAVILION_BASE_CSS = `/* Foundation theme base styles */
-${SHARED_BASE_CSS}`;
+${SHARED_BASE_CSS}
+${NOT_FOUND}`;

@@ -47,7 +47,9 @@
 				"columnGap",
 				"align",
 				"justify",
-				"textAlign"
+				"textAlign",
+				"paddingBlock",
+				"paddingInline"
 			]
 		}
 	},

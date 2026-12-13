@@ -130,5 +130,54 @@
 			"showDownload": true
 		}
 	},
-	"empty-in-edit": {}
+	"empty-in-edit": {},
+	"every-control": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"title": "Welcome to the autumn programme",
+			"artist": "Recorded in the hall, October",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome, everyone. This is the sound of our first morning together, with the coordinators describing the week ahead."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The full text is here so that nobody has to listen to follow it."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "Read the transcript",
+			"showDownload": true,
+			"downloadLabel": "Download the recording"
+		},
+		"overrides": {
+			"main": {
+				"base": {
+					"rowGap": "40px",
+					"paddingBlock": "48px",
+					"paddingInline": "64px"
+				}
+			},
+			"transcriptLabel": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "64px",
+					"minHeight": "96px"
+				}
+			}
+		}
+	}
 }

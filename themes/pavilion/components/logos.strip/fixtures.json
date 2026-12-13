@@ -235,5 +235,164 @@
 				}
 			]
 		}
+	},
+	"every-control": {
+		"props": {
+			"heading": "Partners and venues",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Partner one",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Funder two",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Venue three",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Supplier four",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Network five",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Library six",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Council seven",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"paddingBlock": "2.5rem",
+					"paddingInline": "2.5rem"
+				}
+			},
+			"tile": {
+				"base": {
+					"paddingBlock": "2rem",
+					"paddingInline": "2rem",
+					"minHeight": "9rem"
+				}
+			}
+		}
+	},
+	"every-control-ticker": {
+		"props": {
+			"heading": "Partners and venues",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Partner one",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Funder two",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Venue three",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Supplier four",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Network five",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Library six",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Council seven",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ticker"
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"paddingBlock": "2.5rem",
+					"paddingInline": "2.5rem"
+				}
+			},
+			"tile": {
+				"base": {
+					"paddingBlock": "2rem",
+					"paddingInline": "2rem",
+					"minHeight": "9rem"
+				}
+			}
+		}
 	}
 }

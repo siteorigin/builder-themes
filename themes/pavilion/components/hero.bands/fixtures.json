@@ -1,0 +1,647 @@
+{
+	"pictured": {
+		"props": {
+			"eyebrow": "Community charity",
+			"heading": "Join your neighbours at Millbrook Community Hall",
+			"primaryLabel": "See the programmes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/a"
+			},
+			"secondaryLabel": "This week’s times",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/a"
+			},
+			"bands": [
+				{
+					"id": "item-1",
+					"title": "Grow food",
+					"day": "Saturday",
+					"time": "10:00 to 13:00",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A raised bed of young lettuces"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Share meals",
+					"day": "Wednesday",
+					"time": "12:00 to 14:00",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Fix things",
+					"day": "Thursday",
+					"time": "18:00 to 20:30",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A toaster being repaired"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Community charity",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"primaryLabel": "See the programmes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/a"
+			},
+			"secondaryLabel": "This week’s times",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/a"
+			},
+			"bands": [
+				{
+					"id": "item-1",
+					"title": "Neighbourhood gardening",
+					"day": "First and third Saturday of the month",
+					"time": "from 10:00 to 13:00",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A raised bed of young lettuces"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Community lunches",
+					"day": "Wednesday",
+					"time": "12:00 to 14:00",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Featherstonehaugh repair workshop",
+					"day": "Thursday",
+					"time": "18:00 to 20:30",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Reading",
+					"day": "Saturday",
+					"time": "10:00 to 13:00",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A raised bed of young lettuces"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Advice and company",
+					"day": "Wednesday",
+					"time": "12:00 to 14:00",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				}
+			],
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give."
+		}
+	},
+	"bands-only": {
+		"props": {
+			"heading": "",
+			"bands": [
+				{
+					"id": "item-1",
+					"title": "Grow food",
+					"day": "Saturday",
+					"time": "10:00 to 13:00",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A raised bed of young lettuces"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Share meals",
+					"day": "Wednesday",
+					"time": "12:00 to 14:00",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				}
+			]
+		}
+	},
+	"split-heading-narrow": {
+		"props": {
+			"eyebrow": "Community charity",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"primaryLabel": "See the programmes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/a"
+			},
+			"secondaryLabel": "This week’s times",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/a"
+			},
+			"bands": [
+				{
+					"id": "item-1",
+					"title": "Neighbourhood gardening",
+					"day": "First and third Saturday of the month",
+					"time": "from 10:00 to 13:00",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A raised bed of young lettuces"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Community lunches",
+					"day": "Wednesday",
+					"time": "12:00 to 14:00",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Featherstonehaugh repair workshop",
+					"day": "Thursday",
+					"time": "18:00 to 20:30",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Reading",
+					"day": "Saturday",
+					"time": "10:00 to 13:00",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A raised bed of young lettuces"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Advice and company",
+					"day": "Wednesday",
+					"time": "12:00 to 14:00",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				}
+			],
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give."
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"eyebrow": "Community charity",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"primaryLabel": "See the programmes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/a"
+			},
+			"secondaryLabel": "This week’s times",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/a"
+			},
+			"bands": [
+				{
+					"id": "item-1",
+					"title": "Neighbourhood gardening",
+					"day": "First and third Saturday of the month",
+					"time": "from 10:00 to 13:00",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A raised bed of young lettuces"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Community lunches",
+					"day": "Wednesday",
+					"time": "12:00 to 14:00",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Featherstonehaugh repair workshop",
+					"day": "Thursday",
+					"time": "18:00 to 20:30",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Reading",
+					"day": "Saturday",
+					"time": "10:00 to 13:00",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A raised bed of young lettuces"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Advice and company",
+					"day": "Wednesday",
+					"time": "12:00 to 14:00",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				}
+			],
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give."
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"copy-narrow-in-line": {
+		"props": {
+			"eyebrow": "Community charity",
+			"heading": "Join your neighbours at Millbrook Community Hall",
+			"primaryLabel": "See the programmes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/a"
+			},
+			"secondaryLabel": "This week’s times",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/a"
+			},
+			"bands": [
+				{
+					"id": "item-1",
+					"title": "Grow food",
+					"day": "Saturday",
+					"time": "10:00 to 13:00",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A raised bed of young lettuces"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Share meals",
+					"day": "Wednesday",
+					"time": "12:00 to 14:00",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Fix things",
+					"day": "Thursday",
+					"time": "18:00 to 20:30",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A toaster being repaired"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:copyShare": 5,
+					"var:jointStep": 0
+				}
+			}
+		}
+	},
+	"copy-wide-stepped": {
+		"props": {
+			"eyebrow": "Community charity",
+			"heading": "Join your neighbours at Millbrook Community Hall",
+			"primaryLabel": "See the programmes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/a"
+			},
+			"secondaryLabel": "This week’s times",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/a"
+			},
+			"bands": [
+				{
+					"id": "item-1",
+					"title": "Grow food",
+					"day": "Saturday",
+					"time": "10:00 to 13:00",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A raised bed of young lettuces"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Share meals",
+					"day": "Wednesday",
+					"time": "12:00 to 14:00",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Fix things",
+					"day": "Thursday",
+					"time": "18:00 to 20:30",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A toaster being repaired"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:copyShare": 8,
+					"var:jointStep": 200
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "Community charity",
+			"heading": "Join your neighbours at Millbrook Community Hall",
+			"primaryLabel": "See the programmes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/a"
+			},
+			"secondaryLabel": "This week’s times",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/a"
+			},
+			"bands": [
+				{
+					"id": "item-1",
+					"title": "Grow food",
+					"day": "Saturday",
+					"time": "10:00 to 13:00",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A raised bed of young lettuces"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Share meals",
+					"day": "Wednesday",
+					"time": "12:00 to 14:00",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Fix things",
+					"day": "Thursday",
+					"time": "18:00 to 20:30",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A toaster being repaired"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			],
+			"lead": "A sentence beside the heading, to show its width."
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"minHeight": "1200px",
+					"paddingBlock": "48px"
+				}
+			},
+			"head": {
+				"base": {
+					"paddingBlock": "96px"
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "900px",
+					"rowGap": "48px"
+				}
+			},
+			"headingColumn": {
+				"base": {
+					"rowGap": "32px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "320px"
+				}
+			},
+			"asideColumn": {
+				"base": {
+					"rowGap": "48px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "240px"
+				}
+			},
+			"actions": {
+				"base": {
+					"gap": "40px"
+				}
+			},
+			"primaryAction": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "48px"
+				}
+			},
+			"words": {
+				"base": {
+					"paddingBlock": "48px",
+					"minHeight": "320px",
+					"rowGap": "32px"
+				}
+			},
+			"name": {
+				"base": {
+					"maxWidth": "300px"
+				}
+			},
+			"when": {
+				"base": {
+					"columnGap": "48px"
+				}
+			},
+			"frame": {
+				"base": {
+					"minHeight": "240px"
+				}
+			}
+		}
+	}
+}

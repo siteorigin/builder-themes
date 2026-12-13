@@ -41,5 +41,15 @@
 	},
 	"inverse": {
 		"variants": { "tone": "inverse" }
+	},
+	"every-control": {
+		"overrides": {
+			"form": {
+				"base": {
+					"maxWidth": "34rem",
+					"rowGap": "2rem"
+				}
+			}
+		}
 	}
 }

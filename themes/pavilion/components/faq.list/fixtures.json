@@ -312,5 +312,745 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"every-control": {
+		"overrides": {
+			"summary": {
+				"base": {
+					"minHeight": "7rem"
+				}
+			}
+		}
+	},
+	"pencil": {
+		"variants": {
+			"tone": "opening",
+			"drawing": "pencil"
+		},
+		"props": {
+			"eyebrow": "FAQs",
+			"heading": "Questions and answers",
+			"lead": "About lessons, formats, fees and what to send.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Who are lessons for?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Learners at school and college, and adults coming back to a subject."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Do you guarantee better grades?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. Progress depends on the learner, the time and the practice between lessons, so we make no promise about marks or exam results."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "What is the difference between one-to-one, small group and online?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "One-to-one lessons are planned around a single learner. Small groups are a few learners at a similar level."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "What do lessons cost, and how often do we meet?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fees are explained in the first conversation."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "What should I send with my enquiry?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Contact details, the level and the format you prefer."
+								}
+							]
+						}
+					]
+				}
+			],
+			"openFirst": true,
+			"actionLabel": "Ask about lessons",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"headingLevel": "h1"
+		}
+	},
+	"pencil-two-questions": {
+		"variants": {
+			"tone": "opening",
+			"drawing": "pencil"
+		},
+		"props": {
+			"eyebrow": "FAQs",
+			"heading": "Questions and answers",
+			"lead": "About lessons, formats, fees and what to send.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Who are lessons for?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Learners at school and college, and adults coming back to a subject."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Do you guarantee better grades?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. Progress depends on the learner, the time and the practice between lessons, so we make no promise about marks or exam results."
+								}
+							]
+						}
+					]
+				}
+			],
+			"openFirst": true,
+			"actionLabel": "Ask about lessons",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"headingLevel": "h1"
+		}
+	},
+	"pencil-long-copy": {
+		"variants": {
+			"tone": "opening",
+			"drawing": "pencil"
+		},
+		"props": {
+			"eyebrow": "FAQs",
+			"heading": "Questions about neighbourhood tutoring and examinations",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Who are lessons for?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Learners at school and college, and adults coming back to a subject."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Do you guarantee better grades?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. Progress depends on the learner, the time and the practice between lessons, so we make no promise about marks or exam results."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "What is the difference between one-to-one, small group and online?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "One-to-one lessons are planned around a single learner. Small groups are a few learners at a similar level."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "What do lessons cost, and how often do we meet?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fees are explained in the first conversation."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "What should I send with my enquiry?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Contact details, the level and the format you prefer."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-1b",
+					"question": "Who are lessons for?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Learners at school and college, and adults coming back to a subject."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2b",
+					"question": "Do you guarantee better grades?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. Progress depends on the learner, the time and the practice between lessons, so we make no promise about marks or exam results."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3b",
+					"question": "What is the difference between one-to-one, small group and online?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "One-to-one lessons are planned around a single learner. Small groups are a few learners at a similar level."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4b",
+					"question": "What do lessons cost, and how often do we meet?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fees are explained in the first conversation."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5b",
+					"question": "What should I send with my enquiry?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Contact details, the level and the format you prefer."
+								}
+							]
+						}
+					]
+				}
+			],
+			"openFirst": true,
+			"actionLabel": "Ask about lessons",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"headingLevel": "h1"
+		}
+	},
+	"pencil-heading-narrow": {
+		"variants": {
+			"tone": "opening",
+			"drawing": "pencil"
+		},
+		"props": {
+			"eyebrow": "FAQs",
+			"heading": "Questions about neighbourhood tutoring and examinations",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Who are lessons for?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Learners at school and college, and adults coming back to a subject."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Do you guarantee better grades?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. Progress depends on the learner, the time and the practice between lessons, so we make no promise about marks or exam results."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "What is the difference between one-to-one, small group and online?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "One-to-one lessons are planned around a single learner. Small groups are a few learners at a similar level."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "What do lessons cost, and how often do we meet?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fees are explained in the first conversation."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "What should I send with my enquiry?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Contact details, the level and the format you prefer."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-1b",
+					"question": "Who are lessons for?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Learners at school and college, and adults coming back to a subject."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2b",
+					"question": "Do you guarantee better grades?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. Progress depends on the learner, the time and the practice between lessons, so we make no promise about marks or exam results."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3b",
+					"question": "What is the difference between one-to-one, small group and online?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "One-to-one lessons are planned around a single learner. Small groups are a few learners at a similar level."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4b",
+					"question": "What do lessons cost, and how often do we meet?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fees are explained in the first conversation."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5b",
+					"question": "What should I send with my enquiry?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Contact details, the level and the format you prefer."
+								}
+							]
+						}
+					]
+				}
+			],
+			"openFirst": true,
+			"actionLabel": "Ask about lessons",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"headingLevel": "h1"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"pencil-heading-wide": {
+		"variants": {
+			"tone": "opening",
+			"drawing": "pencil"
+		},
+		"props": {
+			"eyebrow": "FAQs",
+			"heading": "Questions about neighbourhood tutoring and examinations",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Who are lessons for?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Learners at school and college, and adults coming back to a subject."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Do you guarantee better grades?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. Progress depends on the learner, the time and the practice between lessons, so we make no promise about marks or exam results."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "What is the difference between one-to-one, small group and online?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "One-to-one lessons are planned around a single learner. Small groups are a few learners at a similar level."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "What do lessons cost, and how often do we meet?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fees are explained in the first conversation."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "What should I send with my enquiry?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Contact details, the level and the format you prefer."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-1b",
+					"question": "Who are lessons for?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Learners at school and college, and adults coming back to a subject."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2b",
+					"question": "Do you guarantee better grades?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. Progress depends on the learner, the time and the practice between lessons, so we make no promise about marks or exam results."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3b",
+					"question": "What is the difference between one-to-one, small group and online?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "One-to-one lessons are planned around a single learner. Small groups are a few learners at a similar level."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4b",
+					"question": "What do lessons cost, and how often do we meet?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fees are explained in the first conversation."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5b",
+					"question": "What should I send with my enquiry?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Contact details, the level and the format you prefer."
+								}
+							]
+						}
+					]
+				}
+			],
+			"openFirst": true,
+			"actionLabel": "Ask about lessons",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"headingLevel": "h1"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"pencil-button-controls": {
+		"variants": {
+			"tone": "opening",
+			"drawing": "pencil"
+		},
+		"props": {
+			"eyebrow": "FAQs",
+			"heading": "Questions and answers",
+			"lead": "About lessons, formats, fees and what to send.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Who are lessons for?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Learners at school and college, and adults coming back to a subject."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Do you guarantee better grades?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. Progress depends on the learner, the time and the practice between lessons, so we make no promise about marks or exam results."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "What is the difference between one-to-one, small group and online?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "One-to-one lessons are planned around a single learner. Small groups are a few learners at a similar level."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "What do lessons cost, and how often do we meet?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fees are explained in the first conversation."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "What should I send with my enquiry?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Contact details, the level and the format you prefer."
+								}
+							]
+						}
+					]
+				}
+			],
+			"openFirst": true,
+			"actionLabel": "Ask about lessons",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"headingLevel": "h1"
+		},
+		"overrides": {
+			"action": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "48px",
+					"minHeight": "96px"
+				}
+			}
+		}
 	}
 }

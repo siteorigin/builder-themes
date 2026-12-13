@@ -1,0 +1,339 @@
+{
+	"componentId": "hero.clock",
+	"contractVersion": 1,
+	"name": "Hours on a clock",
+	"description": "An opening for something people give or come for a few hours at a time: its name, its day and hours, and a large clock with those hours shaded, read from the words. For a volunteer role, shift, class or session.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"clock",
+		"time",
+		"hours",
+		"shift",
+		"volunteer",
+		"role",
+		"class",
+		"session"
+	],
+	"icon": "clock",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Saturday morning host",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"hours": {
+			"type": "string",
+			"label": "Day and hours",
+			"default": "One Saturday morning a month, 09:30 to 13:30",
+			"group": "Text",
+			"sampleDefault": true,
+			"description": "Written out, with a start and an end such as 09:30 to 13:30 or 9:30 am to 1:30 pm. The clock shades the hours between them; without both, or past twelve hours, there is no clock."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "",
+			"group": "Text",
+			"multiline": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"hours",
+		"lead",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "words",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "hours",
+									"tag": "p",
+									"text": {
+										"$prop": "hours"
+									},
+									"when": {
+										"$prop": "hours"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "clock",
+							"tag": "div",
+							"when": {
+								"$prop": "hours"
+							},
+							"children": []
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--clock-heading-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the words take beside the clock, from tablet up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Larger clock"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						}
+					]
+				}
+			}
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Words",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"hours": {
+			"nodeId": "hours",
+			"label": "Day and hours",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"clockColumn": {
+			"nodeId": "clockColumn",
+			"label": "Clock side",
+			"styleControls": []
+		},
+		"clock": {
+			"nodeId": "clock",
+			"label": "Clock",
+			"styleControls": [
+				"background",
+				"maxWidth"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Words and clock",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"words",
+				"clockColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Ground",
+			"prop": "variant_tone",
+			"default": "opening",
+			"options": {
+				"opening": {
+					"label": "Page opening"
+				},
+				"page": {
+					"label": "Page background"
+				}
+			}
+		}
+	},
+	"examples": []
+}

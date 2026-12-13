@@ -3,14 +3,14 @@
  *
  * The programme page puts what a parent or learner needs first: the title and one-line summary, a ruled panel of the
  * facts (subject, learner level, format), then what the programme works on, how a session runs, and a plain next step
- * to the enquiry page. The index is a grid of programme cards (picture, subject, title, summary, format) that still
- * reads as a typographic card when an entry has no picture. Both read the entry through `{ $entry: field }` and
+ * to the enquiry page. The index is one ruled directory (picture, subject, title and summary, format) whose
+ * rows still read when an entry has no picture. Both read the entry through `{ $entry: field }` and
  * `{ $item: field }` bindings and use only core tokens.
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import { agendaIntro, entryNeighbours } from './dated';
+import { ENTRY_COLUMNS, ENTRY_COLUMNS_PHONE, ENTRY_PICTURE, OPENING, OPENING_LINK, agendaIntro, entryNeighbours, linkedTitle } from './dated';
 
 const TAP_TARGET = 'display: inline-flex; align-items: center; min-height: 44px';
 
@@ -21,79 +21,64 @@ export const PROGRAMME_LAYOUT = collectionLayout(
   {
     id: 'tutor-coach-programme',
     name: 'Programme',
-    description: 'One programme: its summary, a ruled panel of subject, level and format, what it works on, how a session runs, and a link to ask about lessons.',
+    description: 'One programme, opened on squared paper with a marked line of its own: its summary and a link to ask about lessons, what it works on beside its picture, who it is for, a session worked through step by step, and the other programmes.',
     tags: ['programme', 'lesson', 'tutor', 'course', 'education'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => {
-    const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...extra });
+    // The programme's own marked line opens its page, on the same paper as Home and Approach.
+    const opening = b.place('hero.marked', {
+      backLabel: 'All programmes',
+      backLink: { type: 'collection', target: '@collection:programmes' },
+      eyebrow: { $entry: 'categories' },
+      heading: { $entry: 'title' },
+      addition: '',
+      lead: { $entry: 'excerpt' },
+      question: { $entry: 'field.question' },
+      attempt: { $entry: 'field.attempt' },
+      answer: { $entry: 'field.answer' },
+      remark: { $entry: 'field.remark' },
+      primaryLabel: 'Ask about this programme',
+      primaryLink: { $entry: 'field.enquiry' }
+    });
 
-    const fact = (id: string, label: string, value: { $entry: string }) =>
-      b.el(
-        `${id}-row`,
-        'div',
-        // A fixed label column, so a long value wraps inside its own column instead of dropping under its label.
-        { name: label, when: value, styles: { base: { layout: 'grid', gridTemplate: '8rem minmax(0, 1fr)', columnGap: tok('space.lg'), paddingBlock: tok('space.sm'), paddingInline: tok('space.md'), borderBlockStart: tok('border.default') } } },
-        [
-          b.text(`${id}-label`, 'dt', label, { styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
-          b.text(`${id}-value`, 'dd', value, { styles: { textStyle: tok('text.body'), color: tok('color.text'), fontWeight: 600 } })
-        ]
-      );
-
-    // The facts a parent decides on, in the header band beside the summary: on a phone they come before the text,
-    // not after it. A heading, then the list itself, so the description list holds only its rows.
-    const factsPanel = b.el('facts', 'div', { name: 'Programme facts', styles: { base: PANEL, phone: { customCss: 'order: 4' } } }, [
-      b.text('facts-heading', 'h2', 'At a glance', { styles: { textStyle: tok('text.h4'), paddingBlock: tok('space.sm'), paddingInline: tok('space.md') } }),
-      b.el('facts-list', 'dl', { name: 'Facts', styles: { base: { layout: 'stack', gap: 0 } } }, [
-        fact('level', 'Learner level', { $entry: 'terms.levels' }),
-        fact('format', 'Format', { $entry: 'field.format' }),
-        fact('subject', 'Subject', { $entry: 'categories' })
+    const WIDTH = { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } as const;
+    const ROOM = { paddingBlock: tok('space.section'), paddingInline: tok('container.gutter') } as const;
+    // What the programme works on, large, beside its picture; under them who it is for and how it runs, in words.
+    const aims = b.el('aims', 'div', { name: 'What the programme works on', collapseEmpty: true, styles: { base: { ...ROOM, background: tok('color.surface-alt') } } }, [
+      b.el('aims-width', 'div', { name: 'Width', collapseEmpty: true, styles: { base: { ...WIDTH, ...ENTRY_COLUMNS }, phone: ENTRY_COLUMNS_PHONE } }, [
+        b.image('image', { $entry: 'featuredImage' }, { name: 'Programme picture', when: { $entry: 'featuredImage' }, styles: ENTRY_PICTURE }),
+        b.el('aims-words', 'div', { name: 'Words', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg'), customCss: 'grid-column: 1; grid-row: 1; min-width: 0' }, phone: { customCss: 'grid-row: auto' } } }, [
+          b.el('objectives', 'section', { name: 'What we work on', when: { $entry: 'field.objectives' } as never, styles: { base: { layout: 'stack', gap: tok('space.lg') } } }, [
+            b.text('objectives-heading', 'h2', 'What we work on', { styles: { textStyle: tok('text.h2') } }),
+            b.rich('objectives-body', { $entry: 'field.objectives' }, { name: 'Objectives', styles: { textStyle: tok('text.h3') } })
+          ]),
+          b.rich('body', { $entry: 'body' }, { name: 'Overview', when: { $entry: 'body' } }),
+          b.el('who', 'p', { name: 'Who it is for', styles: { base: { layout: 'row', wrap: true, gap: tok('space.sm'), fontWeight: 650, color: tok('color.brand') } } }, [
+            b.text('level', 'span', { $entry: 'terms.levels' }, { name: 'Learner level', when: { $entry: 'terms.levels' } }),
+            b.text('between', 'span', '·', { name: 'Dot between', when: { $entry: 'terms.levels' } }),
+            b.text('format', 'span', { $entry: 'field.format' }, { name: 'Format', when: { $entry: 'field.format' } })
+          ])
+        ])
       ])
     ]);
 
-    const band = b.el(
-      'header',
-      'header',
-      { name: 'Header band', styles: { base: { paddingBlock: tok('space.section'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt'), color: tok('color.text') } } },
-      [
-        // On a phone the column gives its parts to the grid, so the facts can sit between the summary and the action:
-        // a parent reads who it is for and how it runs before being asked to enquire.
-        b.el('header-grid', 'div', { name: 'Header grid', styles: { base: column({ layout: 'grid', gridTemplate: '3fr 2fr', gap: tok('space.2xl'), align: 'end' }), phone: { customCss: 'display: flex; flex-direction: column; align-items: stretch; gap: var(--so-space-md)' } } }, [
-        b.el('header-column', 'div', { name: 'Header column', styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: 0 }, phone: { customCss: 'display: contents' } } }, [
-          b.link('back', { type: 'collection', target: '@collection:programmes' }, 'All programmes', 'plain', {
-            name: 'Back to the programmes',
-            icon: 'arrow-left',
-            iconPosition: 'start',
-            styles: { textStyle: tok('text.small'), color: tok('color.brand'), fontWeight: 650, alignSelf: 'start', customCss: TAP_TARGET }
-          }),
-          b.text('category', 'p', { $entry: 'categories' }, { name: 'Subject', when: { $entry: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-          b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
-          b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
-          // The page's step: across the column on a phone, as every entry opening's and every hero's primary is.
-          b.link('ask-top', { $entry: 'field.enquiry' }, 'Ask about this programme', 'primary', { name: 'Ask about lessons', when: { $entry: 'field.enquiry' }, styles: { base: { customCss: 'justify-content: center' }, phone: { customCss: 'order: 5; width: 100%' } } })
-        ]),
-        factsPanel
-        ])
-      ]
-    );
-
-    const section = (id: string, heading: string, field: string) =>
-      b.el(`${id}`, 'section', { name: heading, when: { $entry: field }, styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
-        b.text(`${id}-heading`, 'h2', heading, { styles: { textStyle: tok('text.h3') } }),
-        b.rich(`${id}-body`, { $entry: field }, {})
-      ]);
-
-    const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.section'), paddingInline: tok('container.gutter') } } }, [
-      // The reading column starts on the page's start edge, under the header's title, as every other detail page's does.
-      b.el('main-width', 'div', { name: 'Content width', styles: { base: column() } }, [
-      b.el('main', 'div', { name: 'Programme text', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.reading') } } }, [
-        b.image('image', { $entry: 'featuredImage' }, { name: 'Programme picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.md') } }),
-        b.rich('body', { $entry: 'body' }, { name: 'Overview', when: { $entry: 'body' } }),
-        section('objectives', 'What we work on', 'field.objectives'),
-        section('sessions', 'How a session runs', 'field.sessionStructure'),
+    // The session on squared paper while the entry has its steps; else as the entry describes it.
+    const worked = b.el('worked', 'div', { name: 'A session, worked through', when: { $entry: 'field.lesson' } as never }, [
+      b.place('content.worked', {
+        eyebrow: '',
+        heading: 'How a session goes',
+        lead: 'Fees and times are agreed in the introductory conversation. Nothing is booked from this page.',
+        steps: { $entry: 'field.lesson' },
+        numbered: true
+      })
+    ]);
+    const described = b.el('described', 'section', { name: 'How a session runs', when: { $entry: 'field.sessionStructure' } as never, unless: { $entry: 'field.lesson' } as never, styles: { base: ROOM } }, [
+      b.el('described-width', 'div', { name: 'Width', styles: { base: { ...WIDTH, layout: 'stack', gap: tok('space.md') } } }, [
+        b.text('sessions-heading', 'h2', 'How a session runs', { styles: { textStyle: tok('text.h2') } }),
+        b.rich('sessions-body', { $entry: 'field.sessionStructure' }, { name: 'How a session runs', styles: { textStyle: tok('text.lead') } }),
         b.text('aside-note', 'p', 'Fees and times are agreed in the introductory conversation. Nothing is booked from this page.', { styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
-      ])
       ])
     ]);
 
@@ -111,11 +96,11 @@ export const PROGRAMME_LAYOUT = collectionLayout(
       { variant: { layout: 'band' } }
     );
 
-    // The other programmes as two ruled cards, as on every detail page of the theme, at the reading column's width.
-    const nav = entryNeighbours(b, { newer: 'Another programme', older: 'Another programme' }, false, 'reading');
+    // The other programmes as two ruled cards, as on every detail page of the theme, at the content width.
+    const nav = entryNeighbours(b, { newer: 'Another programme', older: 'Another programme' }, false, 'content', true);
 
     // The neighbours come before the closing band, so the band is the last thing above the footer.
-    return [b.el('article', 'article', { name: 'Programme' }, [band, content]), nav, next];
+    return [b.el('article', 'article', { name: 'Programme' }, [opening, aims, worked, described]), nav, next];
   }
 );
 
@@ -123,7 +108,7 @@ export const PROGRAMMES_LAYOUT = collectionLayout(
   {
     id: 'tutor-coach-programmes',
     name: 'Programmes',
-    description: 'The programmes index: a short introduction, then a grid of programme cards with picture, subject, title, summary and format, and a closing step to ask about lessons.',
+    description: 'The programmes index: a short introduction, then one ruled directory of programmes, each row a picture, the subject, title and summary, who it is for and the format, and a closing step to ask about lessons.',
     tags: ['programmes', 'index', 'lessons', 'tutor', 'education'],
     target: 'archive',
     kind: 'structured'
@@ -133,37 +118,57 @@ export const PROGRAMMES_LAYOUT = collectionLayout(
     // the lead beneath it rather than a second heading.
     const lead = agendaIntro(b, 'Each programme says who it is for, how it is taught and what a session looks like. If you are not sure which one fits, ask.');
 
-    const card = b.el(
-      'card',
+    // One ruled directory, the kit's Home carried on: each row a picture, the programme, then how it is taught and the
+    // way in. On a tablet the picture is a thumbnail beside the title, with what the lessons cover, the facts and the
+    // way in across the row under both. On a phone each programme is a card of its own: its picture, its title and
+    // summary, then who it is for and how it is taught in two joined cells, which is what tells one from another; what
+    // the lessons cover waits on the programme's own page. The title and the way in are the links.
+    const narrow = { paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), customCss: 'flex-wrap: wrap; align-items: flex-start; column-gap: var(--so-space-md); row-gap: var(--so-space-sm)' };
+    const thumbnail = { aspectRatio: '1/1', radius: tok('radius.sm'), customCss: 'flex: none; width: 5.5rem; min-height: 0; height: auto' };
+    const across = { paddingInline: '0', borderInlineStart: 'none', customCss: 'flex: 1 1 100%; flex-flow: row wrap; justify-content: space-between; align-items: center' };
+    const fact = (id: string, label: string, field: string, share: number) =>
+      b.el(`row-${id}`, 'div', { name: label, when: { $item: field } as never, styles: { base: { layout: 'stack', gap: 0 }, phone: { paddingBlock: tok('space.sm'), paddingInline: tok('space.md'), background: tok('color.surface-alt'), customCss: `flex: ${share} 1 0; min-width: 0` } } }, [
+        b.text(`row-${id}-label`, 'dt', label, { styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
+        b.text(`row-${id}-value`, 'dd', { $item: field } as never, { styles: { textStyle: tok('text.body'), color: tok('color.text'), fontWeight: 650, marginInlineStart: '0' } })
+      ]);
+    const wayIn = b.link('row-more', { $item: 'entryLink' } as never, 'View the programme', 'plain', { name: 'Way in', styles: { base: { textStyle: tok('text.small'), color: tok('color.brand'), fontWeight: 650, customCss: TAP_TARGET }, phone: { paddingInline: tok('space.md'), customCss: 'min-height: 3.25rem' } } });
+    const row = b.el(
+      'row',
       'article',
       {
-        name: 'Programme card',
-        link: { $item: 'entryLink' },
-        styles: { base: { layout: 'stack', background: tok('color.surface'), border: tok('border.default'), radius: tok('radius.md'), overflow: 'hidden', height: '100%' } }
+        name: 'Programme',
+        styles: { base: { background: tok('color.surface'), customCss: 'display: flex; align-items: stretch' }, tablet: narrow, phone: { paddingBlock: '0', paddingInline: '0', border: tok('border.default'), radius: tok('radius.md'), overflow: 'hidden', customCss: 'flex-flow: column nowrap; align-items: stretch; gap: 0' } }
       },
       [
-        b.image('card-image', { $item: 'cardImage' }, { name: 'Programme picture', when: { $item: 'cardImage' }, styles: { width: 'fill', aspectRatio: '4/3', objectFit: 'cover' } }),
-        b.el('card-body', 'div', { name: 'Card text', styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), flexGrow: 1 } } }, [
-          b.text('card-category', 'p', { $item: 'categories' }, { name: 'Subject', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-          b.text('card-title', 'h2', { $item: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h3') } }),
-          b.text('card-excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body'), color: tok('color.muted') } }),
-          b.text('card-format', 'p', { $item: 'field.format' }, { name: 'Format', when: { $item: 'field.format' }, styles: { textStyle: tok('text.small'), color: tok('color.text'), fontWeight: 650, marginBlockStart: 'auto', paddingBlockStart: tok('space.sm') } }),
-          b.text('card-more', 'p', 'View the programme', { styles: { textStyle: tok('text.small'), color: tok('color.brand'), fontWeight: 650 } })
+        b.image('row-image', { $item: 'cardImage' }, { name: 'Programme picture', when: { $item: 'cardImage' }, styles: { base: { objectFit: 'cover', customCss: 'flex: 0 0 32%; width: 32%; min-height: 19rem; height: auto' }, tablet: thumbnail, phone: { aspectRatio: '2/1', radius: '0', customCss: 'flex: none; width: 100%; min-height: 0; height: auto' } } }),
+        b.el('row-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.sm'), justify: 'center', paddingBlock: tok('space.lg'), paddingInline: tok('space.xl'), customCss: 'flex: 1 1 0; min-width: 0' }, tablet: { customCss: 'display: contents' }, phone: { customCss: 'display: contents' } } }, [
+          b.el('row-head', 'div', { name: 'Programme', styles: { base: { layout: 'stack', gap: tok('space.xs') }, tablet: { customCss: 'flex: 1 1 10rem; min-width: 0' }, phone: { paddingBlock: tok('space.lg'), paddingInline: tok('space.md'), customCss: 'flex: none; min-width: 0' } } }, [
+            b.text('row-category', 'p', { $item: 'categories' }, { name: 'Subject', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+            linkedTitle(b, 'row-title', 0),
+            b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body'), color: tok('color.muted'), maxWidth: tok('container.reading') } })
+          ]),
+          // What the lessons cover, from the programme itself, so programmes compare without opening each one.
+          b.rich('row-objectives', { $item: 'field.objectives' } as never, { name: 'What we work on', when: { $item: 'field.objectives' }, styles: { base: { textStyle: tok('text.small'), maxWidth: tok('container.reading') }, tablet: { customCss: 'flex: 1 1 100%' }, phone: { customCss: 'display: none' } } } as never)
+        ]),
+        b.el('row-way', 'div', { name: 'Format and way in', styles: { base: { layout: 'stack', gap: tok('space.xs'), justify: 'center', paddingInline: tok('space.lg'), borderInlineStart: tok('border.default'), customCss: 'flex: 0 0 20%; min-width: 0' }, tablet: across, phone: { paddingInline: '0', borderInlineStart: 'none', gap: '0', customCss: 'flex: none' } } }, [
+          b.el('row-facts', 'dl', { name: 'Who for and format', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), marginBlock: '0' }, tablet: { layout: 'row', gap: tok('space.xl') }, phone: { layout: 'row', gap: '1px', background: tok('color.border'), customCss: 'align-items: stretch; border-block: var(--so-border-default)' } } }, [
+            fact('level', 'Who for', 'terms.levels', 3),
+            fact('format', 'Format', 'field.format', 2)
+          ]),
+          wayIn
         ])
       ]
     );
-    const loop = b.repeat('cards', 'unused', [card]);
+    const loop = b.repeat('rows', 'unused', [row]);
     // A collection loop over the entries this page lists (docs: `{ $archive: true }`), not over a component's list.
     b.nodes[loop] = { ...b.nodes[loop], list: { $archive: true } } as never;
-    // Two across, one on a phone: a tutor's handful of programmes reads as pairs, and a level or subject with one or two
-    // keeps its cards at a card's width instead of one picture across the page.
     const grid = b.el(
-      'grid',
+      'directory',
       'div',
-      { name: 'Programme cards', styles: { base: { layout: 'grid', columns: 2, gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { columns: 1 } } },
+      { name: 'Programme directory', collapseEmpty: true, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', layout: 'stack', gap: '1px', background: tok('color.border'), radius: tok('radius.md'), customCss: 'outline: var(--so-border-default); outline-offset: -1px; overflow: hidden' }, phone: { gap: tok('space.lg'), radius: '0', background: 'transparent', customCss: 'outline: none; overflow: visible' } } },
       [loop]
     );
-    const list = b.el('list', 'section', { name: 'Programmes', styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [grid]);
+    const list = b.el('list', 'section', { name: 'Programmes', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [grid]);
 
     const close = b.place(
       'cta.banner',

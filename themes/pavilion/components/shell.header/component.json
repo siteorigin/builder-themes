@@ -216,6 +216,14 @@
 				"minHeight"
 			]
 		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			]
+		},
 		"brand": {
 			"nodeId": "brand",
 			"label": "Site name",

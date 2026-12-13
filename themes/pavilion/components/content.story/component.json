@@ -1,0 +1,529 @@
+{
+	"componentId": "content.story",
+	"contractVersion": 1,
+	"name": "Told story",
+	"description": "A story told by the people who did the work: a narrow leaf with who is telling it, the date and a way to what it is about, beside the title as large as it goes, the picture across both, then the text with every heading standing large in the margin. For stories, news and field notes; a collection's entry fills all of it.",
+	"category": "content",
+	"tags": [
+		"story",
+		"article",
+		"news",
+		"charity",
+		"volunteers",
+		"entry",
+		"editorial",
+		"notes",
+		"post"
+	],
+	"icon": "book-open",
+	"properties": {
+		"backLabel": {
+			"type": "string",
+			"label": "Back link label",
+			"default": "",
+			"group": "Back link"
+		},
+		"backLink": {
+			"type": "link",
+			"label": "Back link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Back link"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "How the repair workshop decides what to fix",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true,
+			"group": "Text"
+		},
+		"byLabel": {
+			"type": "string",
+			"label": "Words over the author",
+			"default": "Told by",
+			"group": "Who and when"
+		},
+		"author": {
+			"type": "string",
+			"label": "Author",
+			"default": "",
+			"group": "Who and when",
+			"description": "A person or a group, such as The garden volunteers."
+		},
+		"date": {
+			"type": "string",
+			"label": "Date",
+			"default": "",
+			"group": "Who and when"
+		},
+		"aboutLabel": {
+			"type": "string",
+			"label": "Related link label",
+			"default": "",
+			"group": "Who and when",
+			"description": "What the story is about, such as Repair workshop."
+		},
+		"aboutLink": {
+			"type": "link",
+			"label": "Related link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Who and when"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "Shown across the page under the title."
+		},
+		"body": {
+			"type": "richtext",
+			"label": "Text",
+			"codeForm": "blocks",
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "People bring things in because they want to keep them. The first question at the bench is always what has gone wrong, and the second is how long you have had it."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What comes through the door"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Lamps, chairs, coats and radios. Anything one person can carry can be looked at, and the owner stays to see how it is done."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "When something cannot be mended"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We say so, and explain why. Useful parts are kept in a labelled drawer for the next repair."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bench is open to anyone who would like to watch or learn."
+						}
+					]
+				}
+			],
+			"group": "Text",
+			"sampleDefault": true,
+			"description": "Each heading stands in the margin beside the paragraphs under it."
+		}
+	},
+	"copyFields": [
+		"backLabel",
+		"heading",
+		"lead",
+		"byLabel",
+		"author",
+		"date",
+		"aboutLabel",
+		"body",
+		"image"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "titleLeaf",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "back",
+									"link": {
+										"$prop": "backLink"
+									},
+									"label": {
+										"$prop": "backLabel"
+									},
+									"appearance": "plain",
+									"when": {
+										"$prop": "backLabel"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "teller",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-by",
+									"tag": "span",
+									"text": {
+										"$prop": "byLabel"
+									},
+									"when": {
+										"$prop": "author"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "author",
+									"tag": "span",
+									"text": {
+										"$prop": "author"
+									},
+									"when": {
+										"$prop": "author"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "date",
+									"tag": "p",
+									"text": {
+										"$prop": "date"
+									},
+									"when": {
+										"$prop": "date"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "about",
+									"link": {
+										"$prop": "aboutLink"
+									},
+									"label": {
+										"$prop": "aboutLabel"
+									},
+									"appearance": "plain",
+									"when": {
+										"$prop": "aboutLabel"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "rich",
+					"id": "body",
+					"text": {
+						"$prop": "body"
+					},
+					"when": {
+						"$prop": "body"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			],
+			"variables": {
+				"photoOverlap": {
+					"css": "--story-photo-overlap",
+					"kind": "number",
+					"label": "Photo overlap (%)",
+					"description": "How far the picture rises over the opening, as a percentage of the design’s own overlap.",
+					"min": 0,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 50,
+							"label": "Half overlap"
+						},
+						{
+							"value": 100,
+							"label": "Original overlap"
+						}
+					]
+				},
+				"marginShare": {
+					"css": "--story-margin-share",
+					"kind": "number",
+					"label": "Headings width",
+					"description": "How many of twelve columns the text’s headings take in the margin, from tablet up; the paragraphs take the rest. Match it to the writer card to keep the title and the text in line.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow margin"
+						},
+						{
+							"value": 4,
+							"label": "In line with the title"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Opening",
+			"styleControls": [
+				"maxWidth"
+			],
+			"variables": {
+				"tellerShare": {
+					"css": "--story-teller-share",
+					"kind": "number",
+					"label": "Writer card width",
+					"description": "How many of twelve columns the writer card takes beside the title, from tablet up; the title takes the rest.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow writer card"
+						},
+						{
+							"value": 4,
+							"label": "Wide title"
+						},
+						{
+							"value": 5,
+							"label": "Wide writer card"
+						}
+					]
+				}
+			}
+		},
+		"titleLeaf": {
+			"nodeId": "titleLeaf",
+			"label": "Title",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"minHeight"
+			]
+		},
+		"back": {
+			"nodeId": "back",
+			"label": "Back link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"teller": {
+			"nodeId": "teller",
+			"label": "Who is telling it",
+			"styleControls": [
+				"background",
+				"color",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"author": {
+			"nodeId": "author",
+			"label": "Author",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"date": {
+			"nodeId": "date",
+			"label": "Date",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"about": {
+			"nodeId": "about",
+			"label": "Related link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture frame",
+			"styleControls": [
+				"radius",
+				"aspectRatio",
+				"maxWidth"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Picture",
+			"styleControls": [
+				"objectFit",
+				"objectPosition"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Writer card and title",
+			"part": "container",
+			"variable": "tellerShare",
+			"between": [
+				"teller",
+				"titleLeaf"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {},
+	"examples": []
+}

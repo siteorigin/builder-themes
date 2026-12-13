@@ -422,7 +422,33 @@
 				"columns",
 				"gridAutoFlow",
 				"gap"
-			]
+			],
+			"variables": {
+				"featuredShare": {
+					"css": "--bento-featured-share",
+					"kind": "number",
+					"label": "Featured width",
+					"description": "How many of twelve columns the featured cell takes beside the text cells on a desktop; the text cells share the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide text cells"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide feature"
+						}
+					]
+				}
+			}
 		},
 		"featured": {
 			"nodeId": "featured",
@@ -445,7 +471,8 @@
 			"label": "Featured card text",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
 			]
 		},
 		"featuredImage": {
@@ -456,7 +483,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"minHeight"
 			]
 		},
 		"card": {
@@ -482,7 +510,8 @@
 			"label": "Card text",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
 			],
 			"list": "items"
 		},

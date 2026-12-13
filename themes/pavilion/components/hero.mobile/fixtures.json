@@ -1,0 +1,435 @@
+{
+	"four-things": {
+		"props": {
+			"eyebrow": "Learning and care",
+			"heading": "Play is how we learn. Care is in all of it",
+			"lead": "Arriving, eating, resting and going home are as much a part of the day as paint and stories.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Making",
+					"text": "Paper, paint and brushes, always set out.",
+					"drawing": "brush"
+				},
+				{
+					"id": "item-2",
+					"title": "Stories",
+					"text": "Books at child height and time to talk.",
+					"drawing": "book"
+				},
+				{
+					"id": "item-3",
+					"title": "Outdoors",
+					"text": "Digging, pouring and watching things grow.",
+					"drawing": "can"
+				},
+				{
+					"id": "item-4",
+					"title": "Rest",
+					"text": "A quiet room and a book for anyone who wants one.",
+					"drawing": "pillow"
+				}
+			]
+		}
+	},
+	"two-things": {
+		"props": {
+			"eyebrow": "Learning and care",
+			"heading": "Play is how we learn. Care is in all of it",
+			"lead": "Arriving, eating, resting and going home are as much a part of the day as paint and stories.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Leaves",
+					"text": "Found on the way.",
+					"drawing": "leaf"
+				},
+				{
+					"id": "item-2",
+					"title": "Ball games",
+					"text": "Every afternoon.",
+					"drawing": "ball"
+				}
+			]
+		}
+	},
+	"three-things": {
+		"props": {
+			"eyebrow": "Learning and care",
+			"heading": "Play is how we learn. Care is in all of it",
+			"lead": "Arriving, eating, resting and going home are as much a part of the day as paint and stories.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Making",
+					"text": "Paper, paint and brushes, always set out.",
+					"drawing": "brush"
+				},
+				{
+					"id": "item-2",
+					"title": "Stories",
+					"text": "Books at child height and time to talk.",
+					"drawing": "book"
+				},
+				{
+					"id": "item-3",
+					"title": "Outdoors",
+					"text": "Digging, pouring and watching things grow.",
+					"drawing": "can"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Learning and care",
+			"heading": "Play is how we learn. Care is in all of it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Making",
+					"text": "A much longer description that runs to several lines, to show how a thing keeps its words under it when it has a great deal more to say than its neighbours.",
+					"drawing": "brush"
+				},
+				{
+					"id": "item-2",
+					"title": "Neighbourhood conversations",
+					"text": "Books at child height and time to talk.",
+					"drawing": "book"
+				},
+				{
+					"id": "item-3",
+					"title": "Outdoors",
+					"text": "Digging, pouring and watching things grow.",
+					"drawing": "can"
+				},
+				{
+					"id": "item-4",
+					"title": "Rest",
+					"text": "A quiet room and a book for anyone who wants one.",
+					"drawing": "pillow"
+				},
+				{
+					"id": "item-5",
+					"title": "Eating",
+					"text": "At one table.",
+					"drawing": "spoon"
+				},
+				{
+					"id": "item-6",
+					"title": "Building",
+					"text": "Up, and down again.",
+					"drawing": "blocks"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"mobile-only": {
+		"props": {
+			"heading": ""
+		}
+	},
+	"split-heading-narrow": {
+		"props": {
+			"eyebrow": "Learning and care",
+			"heading": "Play is how we learn. Care is in all of it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Making",
+					"text": "A much longer description that runs to several lines, to show how a thing keeps its words under it when it has a great deal more to say than its neighbours.",
+					"drawing": "brush"
+				},
+				{
+					"id": "item-2",
+					"title": "Neighbourhood conversations",
+					"text": "Books at child height and time to talk.",
+					"drawing": "book"
+				},
+				{
+					"id": "item-3",
+					"title": "Outdoors",
+					"text": "Digging, pouring and watching things grow.",
+					"drawing": "can"
+				},
+				{
+					"id": "item-4",
+					"title": "Rest",
+					"text": "A quiet room and a book for anyone who wants one.",
+					"drawing": "pillow"
+				},
+				{
+					"id": "item-5",
+					"title": "Eating",
+					"text": "At one table.",
+					"drawing": "spoon"
+				},
+				{
+					"id": "item-6",
+					"title": "Building",
+					"text": "Up, and down again.",
+					"drawing": "blocks"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"eyebrow": "Learning and care",
+			"heading": "Play is how we learn. Care is in all of it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Making",
+					"text": "A much longer description that runs to several lines, to show how a thing keeps its words under it when it has a great deal more to say than its neighbours.",
+					"drawing": "brush"
+				},
+				{
+					"id": "item-2",
+					"title": "Neighbourhood conversations",
+					"text": "Books at child height and time to talk.",
+					"drawing": "book"
+				},
+				{
+					"id": "item-3",
+					"title": "Outdoors",
+					"text": "Digging, pouring and watching things grow.",
+					"drawing": "can"
+				},
+				{
+					"id": "item-4",
+					"title": "Rest",
+					"text": "A quiet room and a book for anyone who wants one.",
+					"drawing": "pillow"
+				},
+				{
+					"id": "item-5",
+					"title": "Eating",
+					"text": "At one table.",
+					"drawing": "spoon"
+				},
+				{
+					"id": "item-6",
+					"title": "Building",
+					"text": "Up, and down again.",
+					"drawing": "blocks"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"level": {
+		"props": {
+			"eyebrow": "Learning and care",
+			"heading": "Play is how we learn. Care is in all of it",
+			"lead": "Arriving, eating, resting and going home are as much a part of the day as paint and stories.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Making",
+					"text": "Paper, paint and brushes, always set out.",
+					"drawing": "brush"
+				},
+				{
+					"id": "item-2",
+					"title": "Stories",
+					"text": "Books at child height and time to talk.",
+					"drawing": "book"
+				},
+				{
+					"id": "item-3",
+					"title": "Outdoors",
+					"text": "Digging, pouring and watching things grow.",
+					"drawing": "can"
+				},
+				{
+					"id": "item-4",
+					"title": "Rest",
+					"text": "A quiet room and a book for anyone who wants one.",
+					"drawing": "pillow"
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:cordDrop": 0
+				}
+			}
+		}
+	},
+	"long-cords": {
+		"props": {
+			"eyebrow": "Learning and care",
+			"heading": "Play is how we learn. Care is in all of it",
+			"lead": "Arriving, eating, resting and going home are as much a part of the day as paint and stories.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Making",
+					"text": "Paper, paint and brushes, always set out.",
+					"drawing": "brush"
+				},
+				{
+					"id": "item-2",
+					"title": "Stories",
+					"text": "Books at child height and time to talk.",
+					"drawing": "book"
+				},
+				{
+					"id": "item-3",
+					"title": "Outdoors",
+					"text": "Digging, pouring and watching things grow.",
+					"drawing": "can"
+				},
+				{
+					"id": "item-4",
+					"title": "Rest",
+					"text": "A quiet room and a book for anyone who wants one.",
+					"drawing": "pillow"
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:cordDrop": 200
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "Learning and care",
+			"heading": "Play is how we learn. Care is in all of it",
+			"lead": "Arriving, eating, resting and going home are as much a part of the day as paint and stories.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Making",
+					"text": "Paper, paint and brushes, always set out.",
+					"drawing": "brush"
+				},
+				{
+					"id": "item-2",
+					"title": "Stories",
+					"text": "Books at child height and time to talk.",
+					"drawing": "book"
+				},
+				{
+					"id": "item-3",
+					"title": "Outdoors",
+					"text": "Digging, pouring and watching things grow.",
+					"drawing": "can"
+				},
+				{
+					"id": "item-4",
+					"title": "Rest",
+					"text": "A quiet room and a book for anyone who wants one.",
+					"drawing": "pillow"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "120px",
+					"minHeight": "1200px"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px"
+				}
+			},
+			"intro": {
+				"base": {
+					"rowGap": "48px"
+				}
+			},
+			"headingColumn": {
+				"base": {
+					"rowGap": "32px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "360px"
+				}
+			},
+			"asideColumn": {
+				"base": {
+					"rowGap": "40px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			},
+			"action": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "48px"
+				}
+			},
+			"list": {
+				"base": {
+					"columnGap": "72px"
+				}
+			},
+			"text": {
+				"base": {
+					"maxWidth": "160px",
+					"rowGap": "24px"
+				}
+			},
+			"title": {
+				"base": {
+					"maxWidth": "100px"
+				}
+			},
+			"description": {
+				"base": {
+					"maxWidth": "140px"
+				}
+			}
+		}
+	}
+}

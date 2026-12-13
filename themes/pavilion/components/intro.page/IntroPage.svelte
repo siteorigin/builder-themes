@@ -72,6 +72,8 @@
 	/* A deliberately compact band (docs/DESIGN.md §3.3: a page introduction may set its own padding): half a
 	   section's air above and below, and no more height than its words need. */
 	.intro {
+		--intro-label: var(--so-color-brand);
+		--intro-muted: var(--so-color-muted);
 		padding-block: var(--so-space-xl);
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
@@ -79,8 +81,15 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* The ground a page opens on, the same as the home page's opening and, in some looks, the header's. */
 	.intro:where(.intro--tone-muted) {
-		background: var(--so-color-surface-alt);
+		--intro-label: var(--so-color-board-link, var(--so-color-brand));
+		--intro-muted: var(--so-color-on-opening-muted, var(--so-color-muted));
+		--so-surface-ink: var(--so-color-on-opening, var(--so-color-text));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+		background: var(--so-color-opening, var(--so-color-surface-alt));
+		color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	.intro:where(.intro--tone-inverse) {
 		background: var(--so-color-inverse);
@@ -101,7 +110,7 @@
 		flex-direction: column;
 		align-items: start;
 		gap: var(--so-space-xs);
-		max-width: 46rem;
+		max-width: 54rem;
 	}
 
 	/* The trail: small, muted, with a chevron between steps drawn by CSS (so it mirrors and is never read aloud). Each
@@ -123,7 +132,7 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
-		color: var(--so-color-muted);
+		color: var(--intro-muted);
 	}
 	:where(.intro--tone-inverse) .intro__crumb {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
@@ -148,7 +157,7 @@
 		text-decoration: none;
 	}
 	.intro__crumb-here {
-		color: var(--so-color-text);
+		color: inherit;
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 	:where(.intro--tone-inverse) .intro__crumb-here {
@@ -156,7 +165,7 @@
 	}
 	@media (hover: hover) {
 		.intro__crumb-link:where(:hover) {
-			color: var(--so-color-brand);
+			color: var(--intro-label);
 			text-decoration: underline;
 			text-underline-offset: 0.2em;
 		}
@@ -172,7 +181,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-brand);
+		color: var(--intro-label);
 	}
 	:where(.intro--tone-inverse) .intro__eyebrow {
 		color: var(--so-color-accent);
@@ -182,13 +191,14 @@
 	   section title 30 to 44), so it always outranks the sections below it, and still well under the home page's
 	   statement, which keeps the introduction compact and leaves the first screen to what the visitor came for. */
 	.intro__heading {
-		max-width: 24em;
-		font-family: var(--so-text-h2-family);
-		font-size: calc(var(--so-text-h2-size) * 1.2);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform, none);
+		max-width: 20em;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+		text-wrap: balance;
 	}
 
 	.intro__lead {
@@ -200,7 +210,7 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
-		color: var(--so-color-muted);
+		color: var(--intro-muted);
 	}
 	:where(.intro--tone-inverse) .intro__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));

@@ -101,35 +101,36 @@ export const PAVILION_EXAMPLES: AiExample[] = [
     id: 'hero-split-preschool',
     componentId: 'hero.split',
     keywords: ['hero', 'preschool', 'nursery', 'daycare', 'childcare', 'school', 'parents', 'visit', 'home', 'welcome', 'picture', 'image'],
-    description: 'Opening section for a preschool or nursery: a plain statement, one sentence on who it is for and what happens next, one main action and a picture of a room or an activity',
-    variant: 'muted',
+    description: 'Home opening for a preschool or nursery, under a wide illustration: one main action, two or three facts, and a date only when there is a real next one',
+    variants: { layout: 'wide' },
     props: {
       eyebrow: 'Little Oaks Early Learning',
       heading: 'A calm, warm place to begin',
-      lead: 'Play-based care for children from two to five, in small groups, close to the park.',
+      lead: 'Play-based care for young children.',
       primaryLabel: 'Arrange a visit',
       primaryLink: '/contact/',
       secondaryLabel: 'A typical day',
       secondaryLink: '/a-typical-day/',
-      note: 'A visit takes about half an hour, and children are welcome to come too.',
+      dateDay: '',
+      facts: [{ label: 'Ages', value: 'Two to five years' }, { label: 'Visits', value: 'By arrangement' }],
       image: NO_IMAGE
     }
   },
   {
-    id: 'hero-centered-charity',
-    componentId: 'hero.centered',
-    keywords: ['hero', 'charity', 'nonprofit', 'mission', 'statement', 'home', 'homepage', 'start', 'aligned', 'type', 'headline', 'landing', 'banner'],
-    description: 'A type-led opening for a charity or community group: what the organisation does in a sentence, with the main routes as two buttons and no picture',
-    variants: { layout: 'start' },
+    id: 'hero-bands-charity',
+    componentId: 'hero.bands',
+    keywords: ['hero', 'charity', 'nonprofit', 'activities', 'weekly', 'home', 'homepage', 'landing'],
+    description: 'Home opening for a charity or community group: two to five activities as wide bands, each a link with a picture, and its day and time when known',
     props: {
       eyebrow: 'Open Hands Initiative',
       heading: 'Practical help for neighbours, close to home',
-      lead: 'We run a food pantry, a homework club and a repair café, led by volunteers from the neighbourhood.',
       primaryLabel: 'Get involved',
       primaryLink: '/get-involved/',
-      secondaryLabel: 'See our programmes',
-      secondaryLink: '/programmes/',
-      note: 'Open Tuesdays to Saturdays, 10:00 to 16:00.'
+      bands: [
+        { title: 'Food pantry', day: 'Tuesday to Saturday', time: '10:00 to 16:00', image: NO_IMAGE, link: '/pantry/' },
+        { title: 'Homework club', day: 'Tuesday and Thursday', time: 'Afternoons', image: NO_IMAGE, link: '/homework/' },
+        { title: 'Repair café', day: 'Saturday', time: '10:00 to 12:00', image: NO_IMAGE, link: '/repair-cafe/' }
+      ]
     }
   },
   {

@@ -304,5 +304,266 @@
 		"variants": {
 			"layout": "media-end"
 		}
+	},
+	"split-heading-narrow": {
+		"props": {
+			"eyebrow": "Our hall",
+			"heading": "Neighbourhood volunteering responsibilities",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall is open to everyone in the neighbourhood. Come for a cup of tea first, look around and ask anything you like before you decide to join in."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Step-free entrance and accessible toilets"
+				},
+				{
+					"id": "item-2",
+					"text": "Free tea and coffee at every session"
+				},
+				{
+					"id": "item-3",
+					"text": "A named person to welcome you"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"linkLabel": "Read the access guide",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"eyebrow": "Our hall",
+			"heading": "Neighbourhood volunteering responsibilities",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall is open to everyone in the neighbourhood. Come for a cup of tea first, look around and ask anything you like before you decide to join in."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Step-free entrance and accessible toilets"
+				},
+				{
+					"id": "item-2",
+					"text": "Free tea and coffee at every session"
+				},
+				{
+					"id": "item-3",
+					"text": "A named person to welcome you"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"linkLabel": "Read the access guide",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 7
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "Our hall",
+			"heading": "Come and see the hall",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall is open to everyone in the neighbourhood. Come for a cup of tea first, look around and ask anything you like before you decide to join in."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Step-free entrance and accessible toilets"
+				},
+				{
+					"id": "item-2",
+					"text": "Free tea and coffee at every session"
+				},
+				{
+					"id": "item-3",
+					"text": "A named person to welcome you"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"linkLabel": "Read the access guide",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"rowGap": "56px",
+					"paddingInline": "72px"
+				}
+			}
+		}
+	},
+	"every-control-image-last": {
+		"props": {
+			"eyebrow": "Our hall",
+			"heading": "Come and see the hall",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall is open to everyone in the neighbourhood. Come for a cup of tea first, look around and ask anything you like before you decide to join in."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Step-free entrance and accessible toilets"
+				},
+				{
+					"id": "item-2",
+					"text": "Free tea and coffee at every session"
+				},
+				{
+					"id": "item-3",
+					"text": "A named person to welcome you"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"linkLabel": "Read the access guide",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "media-end"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"rowGap": "56px",
+					"paddingInline": "72px"
+				}
+			}
+		}
+	},
+	"every-control-no-picture": {
+		"props": {
+			"eyebrow": "Our hall",
+			"heading": "Neighbourhood volunteering responsibilities",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall is open to everyone in the neighbourhood. Come for a cup of tea first, look around and ask anything you like before you decide to join in."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Step-free entrance and accessible toilets"
+				},
+				{
+					"id": "item-2",
+					"text": "Free tea and coffee at every session"
+				},
+				{
+					"id": "item-3",
+					"text": "A named person to welcome you"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"linkLabel": "Read the access guide",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"rowGap": "56px",
+					"paddingInline": "72px"
+				}
+			}
+		}
 	}
 }

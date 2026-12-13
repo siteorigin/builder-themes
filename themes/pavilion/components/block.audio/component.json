@@ -94,6 +94,15 @@
 				"maxWidth"
 			]
 		},
+		"main": {
+			"nodeId": "main",
+			"label": "Recording",
+			"styleControls": [
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
 		"title": {
 			"nodeId": "title",
 			"label": "Title",
@@ -123,7 +132,10 @@
 			"label": "Transcript label",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"transcript": {

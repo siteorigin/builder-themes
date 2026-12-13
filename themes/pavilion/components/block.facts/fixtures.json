@@ -53,5 +53,14 @@
 			"heading": "",
 			"items": []
 		}
+	},
+	"every-control": {
+		"overrides": {
+			"row": {
+				"base": {
+					"minHeight": "96px"
+				}
+			}
+		}
 	}
 }

@@ -1,0 +1,465 @@
+{
+	"componentId": "hero.credential",
+	"contractVersion": 1,
+	"name": "Speaker badge",
+	"description": "A speaker as the badge they wear: it hangs from the top of the page on its lanyard with the portrait, the name and role, and the speaker's own sessions printed under them. For conference speakers, guests and tutors; a collection's entry fills all of it.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"speaker",
+		"person",
+		"profile",
+		"conference",
+		"badge",
+		"lanyard",
+		"guest",
+		"entry"
+	],
+	"icon": "id-card",
+	"properties": {
+		"backLabel": {
+			"type": "string",
+			"label": "Back link label",
+			"default": "",
+			"group": "Back link"
+		},
+		"backLink": {
+			"type": "link",
+			"label": "Back link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Back link"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Name",
+			"default": "Elena Voss",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"role": {
+			"type": "string",
+			"label": "Role",
+			"default": "Facilities and partnerships manager",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"organisation": {
+			"type": "string",
+			"label": "Organisation",
+			"default": "",
+			"group": "Text"
+		},
+		"portrait": {
+			"type": "image",
+			"label": "Portrait",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "A head and shoulders, square. Without one the name has the card to itself."
+		},
+		"label": {
+			"type": "string",
+			"label": "Words on the badge's foot",
+			"default": "Speaker",
+			"group": "Text",
+			"sampleDefault": true,
+			"description": "What the person is here as, such as Speaker or Host."
+		},
+		"talksLabel": {
+			"type": "string",
+			"label": "Words over the sessions",
+			"default": "Hear them at",
+			"group": "Sessions"
+		},
+		"talks": {
+			"type": "list",
+			"label": "Sessions",
+			"itemLabel": "Session",
+			"max": 6,
+			"titleField": "title",
+			"group": "Sessions",
+			"fields": {
+				"when": {
+					"type": "string",
+					"label": "When",
+					"default": ""
+				},
+				"title": {
+					"type": "string",
+					"label": "Session",
+					"default": "Session title",
+					"sampleDefault": true
+				},
+				"room": {
+					"type": "string",
+					"label": "Room",
+					"default": ""
+				}
+			},
+			"default": []
+		}
+	},
+	"copyFields": [
+		"backLabel",
+		"heading",
+		"role",
+		"organisation",
+		"portrait",
+		"label",
+		"talksLabel",
+		"talks.when",
+		"talks.title",
+		"talks.room"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "link",
+							"id": "back",
+							"link": {
+								"$prop": "backLink"
+							},
+							"label": {
+								"$prop": "backLabel"
+							},
+							"appearance": "plain",
+							"when": {
+								"$prop": "backLabel"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "card",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "role",
+									"tag": "p",
+									"text": {
+										"$prop": "role"
+									},
+									"when": {
+										"$prop": "role"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "organisation",
+									"tag": "p",
+									"text": {
+										"$prop": "organisation"
+									},
+									"when": {
+										"$prop": "organisation"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "sessions",
+									"tag": "div",
+									"when": {
+										"$prop": "talks"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "talksLabel",
+											"tag": "h2",
+											"text": {
+												"$prop": "talksLabel"
+											},
+											"when": {
+												"$prop": "talksLabel"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-list",
+											"tag": "ul",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-talks",
+													"list": "talks",
+													"children": [
+														{
+															"kind": "element",
+															"id": "talk",
+															"tag": "li",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "talkTitle",
+																	"tag": "p",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$item": "title"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "talkWhen",
+																	"tag": "p",
+																	"text": {
+																		"$item": "when"
+																	},
+																	"when": {
+																		"$item": "when"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-room",
+																	"tag": "p",
+																	"text": {
+																		"$item": "room"
+																	},
+																	"when": {
+																		"$item": "room"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "label",
+									"tag": "p",
+									"text": {
+										"$prop": "label"
+									},
+									"when": {
+										"$prop": "label"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"lanyard": {
+			"nodeId": "lanyard",
+			"label": "Lanyard",
+			"styleControls": [
+				"width",
+				"marginBlockEnd"
+			]
+		},
+		"back": {
+			"nodeId": "back",
+			"label": "Back link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Badge",
+			"styleControls": [
+				"background",
+				"color",
+				"radius",
+				"maxWidth",
+				"minHeight"
+			]
+		},
+		"person": {
+			"nodeId": "person",
+			"label": "Portrait and name",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			]
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait",
+			"styleControls": [
+				"radius",
+				"objectPosition",
+				"width",
+				"aspectRatio"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"organisation": {
+			"nodeId": "organisation",
+			"label": "Organisation",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"sessions": {
+			"nodeId": "sessions",
+			"label": "Sessions",
+			"styleControls": [
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
+			]
+		},
+		"talkList": {
+			"nodeId": "talkList",
+			"label": "Sessions list",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"talksLabel": {
+			"nodeId": "talksLabel",
+			"label": "Words over the sessions",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"talk": {
+			"nodeId": "talk",
+			"label": "Session",
+			"styleControls": [
+				"gap"
+			],
+			"list": "talks"
+		},
+		"talkTitle": {
+			"nodeId": "talkTitle",
+			"label": "Session title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "talks"
+		},
+		"talkWhen": {
+			"nodeId": "talkWhen",
+			"label": "Session time and room",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "talks"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Foot of the badge",
+			"styleControls": [
+				"textStyle",
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {},
+	"examples": []
+}

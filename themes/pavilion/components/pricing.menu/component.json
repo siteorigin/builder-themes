@@ -195,7 +195,33 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"categoryShare": {
+					"css": "--menu-category-split",
+					"kind": "number",
+					"label": "Category width",
+					"description": "How many of twelve columns a category’s name takes beside its items in the Beside layout, from tablet up; the items take the rest.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Wide items"
+						},
+						{
+							"value": 3,
+							"label": "Narrow category"
+						},
+						{
+							"value": 4,
+							"label": "Wide category"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -223,6 +249,14 @@
 				"maxWidth"
 			]
 		},
+		"group": {
+			"nodeId": "group",
+			"label": "Category groups",
+			"styleControls": [
+				"paddingBlock",
+				"gap"
+			]
+		},
 		"category": {
 			"nodeId": "category",
 			"label": "Category headings",
@@ -235,7 +269,9 @@
 			"nodeId": "item",
 			"label": "Items",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
 			]
 		},
 		"name": {

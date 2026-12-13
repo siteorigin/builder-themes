@@ -155,7 +155,7 @@
 	/* The rows: one hairline above each, so they read as a ruled list rather than a stack of cards. */
 	/* The Rows' split: how many of twelve columns each row's copy takes beside its picture. */
 	.alternating__rows {
-		--alternating-split: 5;
+		--alternating-split: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -296,6 +296,14 @@
 		}
 		:where(.alternating__rows--text) .alternating__row {
 			padding-block-start: var(--so-space-xl);
+		}
+	}
+
+	/* Beside a large picture a title steps up, and its text reads at the body size. */
+	@media (min-width: 1024px) {
+		:where(.alternating__row:not(.alternating__row--text)) .alternating__title {
+			font-size: calc(1.3 * var(--so-text-h3-size));
+			line-height: 1.15;
 		}
 	}
 </style>

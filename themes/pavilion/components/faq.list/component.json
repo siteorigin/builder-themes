@@ -179,6 +179,25 @@
 			"label": "Include in FAQ structured data",
 			"default": true,
 			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
+		},
+		"openFirst": {
+			"type": "boolean",
+			"label": "First answer open",
+			"default": false,
+			"description": "Shows the first answer when the page opens, so people see how the list works."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": ""
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"copyFields": [
@@ -186,7 +205,8 @@
 		"heading",
 		"lead",
 		"items.question",
-		"items.answer"
+		"items.answer",
+		"actionLabel"
 	],
 	"outline": {
 		"root": {
@@ -221,6 +241,20 @@
 					"tag": "p",
 					"text": {
 						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "primary",
+					"when": {
+						"$prop": "actionLabel"
 					}
 				},
 				{
@@ -338,6 +372,18 @@
 				"maxWidth"
 			]
 		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
 		"list": {
 			"nodeId": "list",
 			"label": "List",
@@ -361,7 +407,8 @@
 			"nodeId": "summary",
 			"label": "Question row",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"minHeight"
 			],
 			"list": "items"
 		},
@@ -413,6 +460,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Page opening"
+				}
+			}
+		},
+		"drawing": {
+			"label": "Drawing",
+			"prop": "variant_drawing",
+			"default": "none",
+			"options": {
+				"none": {
+					"label": "None"
+				},
+				"pencil": {
+					"label": "Question pencil"
 				}
 			}
 		}

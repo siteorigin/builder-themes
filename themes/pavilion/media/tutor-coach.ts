@@ -18,5 +18,8 @@ export const TUTOR_COACH_MEDIA: PackMediaSource[] = [
   photo('tutor-coach-tablet', 'tablet.jpg', 'Tablet sketch', 'A tablet on a wooden table showing a hand-drawn diagram of shapes joined by arrows, beside a notebook and stylus'),
   photo('tutor-coach-table', 'table.jpg', 'Small study table', 'A small round study table with two chairs by a bright window, a few books and a notepad on it'),
   photo('tutor-coach-shelf', 'shelf.jpg', 'Bookshelf corner', 'A corner of a bookshelf with cloth-bound books in blues and greens, a plant and a reading lamp by a window'),
-  photo('tutor-coach-tutor', 'tutor.jpg', 'Tutor portrait', 'Portrait of Nadia Brennan, a fictional tutor, smiling in a blue cardigan in front of a bookshelf')
+  photo('tutor-coach-tutor', 'tutor.jpg', 'Tutor portrait', 'Portrait of Nadia Brennan, a fictional tutor, smiling in a blue cardigan in front of a bookshelf'),
+  photo('tutor-coach-lesson', 'lesson.jpg', 'A lesson at the desk', 'Nadia Brennan, a fictional tutor, going through a pencil sketch with an adult learner at a wooden table'),
+  photo('tutor-coach-lead', 'lead.jpg', 'When it makes sense', 'Nadia Brennan, a fictional tutor, and an adult learner laughing together over a page of drawn shapes'),
+  photo('tutor-coach-maths', 'maths.jpg', 'Paper fractions', 'A student fitting coloured paper sectors into a circle on squared paper while the tutor watches')
 ];

@@ -52,25 +52,31 @@
 			<div class={['hero__content', so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element
-						this={headingLevel}
-						data-so-text={so_text?.('heading')}
-						data-appear={headingEntrance === 'words' ? 'words' : undefined}
-						class={['hero__heading', so_o?.heading]}
-					>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if hasActions}
-					<div class={['hero__actions', so_o?.actions]}>
-						{#if hasPrimary}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-						{/if}
-						{#if hasSecondary}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="plain" class={['hero__action', 'hero__route', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-						{/if}
+					<div class={['hero__title', so_o?.titleColumn]}>
+						<svelte:element
+							this={headingLevel}
+							data-so-text={so_text?.('heading')}
+							data-appear={headingEntrance === 'words' ? 'words' : undefined}
+							class={['hero__heading', so_o?.heading]}
+						>{heading}</svelte:element>
 					</div>
 				{/if}
-				{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
+				{#if has(lead) || hasActions || has(note)}
+					<div class={['hero__copy', so_o?.copyColumn]}>
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+						{#if hasActions}
+							<div class={['hero__actions', so_o?.actions]}>
+								{#if hasPrimary}
+									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+								{/if}
+								{#if hasSecondary}
+									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="plain" class={['hero__action', 'hero__route', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+								{/if}
+							</div>
+						{/if}
+						{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
+					</div>
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -83,11 +89,20 @@
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
-		background: var(--so-color-background);
-		color: var(--so-color-text);
+		/* The opening ground of the look, as under the board. */
+		background: var(--so-color-opening, var(--so-color-background));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.hero:where(.hero--tone-default) {
+		--so-surface-ink: var(--so-color-board-action, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-on-board-action, var(--so-color-on-brand));
+		--so-surface-ink-hover: var(--so-color-board-action-hover, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
 	}
 	.hero:where(.hero--tone-muted) {
 		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	.hero:where(.hero--tone-inverse) {
 		background: var(--so-color-inverse);
@@ -108,11 +123,18 @@
 	/* The Content part: a column. Its gap is the label to heading step; every larger step is the element's own top
 	   margin, so each gap has one owner. */
 	.hero__content {
+		--centered-heading-share: 7;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
 		gap: var(--so-space-xs);
 		max-width: 52rem;
+	}
+
+	/* One over the other, the heading and the copy are lines of the one column; beside each other, columns of their own. */
+	.hero__title,
+	.hero__copy {
+		display: contents;
 	}
 
 	.hero__eyebrow {
@@ -243,14 +265,13 @@
 		}
 	}
 
-	/* Statement beside routes: the heading in the first columns of the page, the lead, the actions and the note in the
-	   last, each on its own row. The heading spans the rows (and a last row that takes the spare height), so a tall
-	   heading never stretches the gaps between the lead, the actions and the note. */
+	/* Statement beside routes: the heading in the first columns of the page, and the lead, the actions and the note in the
+	   last, from the heading's first line. Each column is as tall as its own words, so a tall heading never stretches the
+	   gaps between the lead, the actions and the note. */
 	@media (min-width: 1024px) {
 		:where(.hero--layout-start) .hero__content {
 			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-			grid-template-rows: auto auto auto auto 1fr;
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--centered-heading-share) / 12) minmax(0, 1fr);
 			align-items: start;
 			column-gap: var(--so-grid-gutter);
 			row-gap: 0;
@@ -261,23 +282,34 @@
 			grid-row: 1;
 			margin-block-end: var(--so-space-xs);
 		}
-		:where(.hero--layout-start) .hero__heading {
+		:where(.hero--layout-start) .hero__title {
+			display: block;
 			grid-column: 1;
-			grid-row: 2 / -1;
+			grid-row: 2;
+			min-width: 0;
+		}
+		:where(.hero--layout-start) .hero__copy {
+			display: flex;
+			flex-direction: column;
+			row-gap: inherit;
+			grid-column: 2;
+			grid-row: 2;
+			min-width: 0;
+		}
+		:where(.hero--layout-start) .hero__heading {
 			max-width: 12em;
 		}
 		:where(.hero--layout-start) .hero__lead {
-			grid-column: 2;
-			grid-row: 2;
 			margin-block-start: var(--so-space-xs);
 		}
-		:where(.hero--layout-start) .hero__actions {
-			grid-column: 2;
-			grid-row: 3;
-		}
-		:where(.hero--layout-start) .hero__note {
-			grid-column: 2;
-			grid-row: 4;
-		}
+	}
+
+	/* The words that stand on the opening ground take its inks. */
+	:where(.hero--tone-default) .hero__eyebrow {
+		color: var(--so-color-board-link, var(--so-color-brand));
+	}
+	:where(.hero--tone-default) .hero__note,
+	:where(.hero--tone-default) .hero__lead {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
 	}
 </style>

@@ -1,0 +1,210 @@
+{
+	"morning": {
+		"props": {
+			"eyebrow": "Outdoors",
+			"heading": "Garden day host",
+			"hours": "One Saturday morning a month, 09:30 to 13:30",
+			"lead": "Welcome people to Saturday garden days, hand out tools and keep the break table going.",
+			"actionLabel": "Offer to volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"evening": {
+		"props": {
+			"eyebrow": "Outdoors",
+			"heading": "Repair workshop fixer",
+			"hours": "One Thursday evening a month, 17:30 to 21:00",
+			"lead": "Welcome people to Saturday garden days, hand out tools and keep the break table going.",
+			"actionLabel": "Offer to volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Outdoors",
+			"heading": "Neighbourhood refreshments and registration volunteer",
+			"hours": "The first and third Wednesday evening of every month during term time, 5:30 to 9:15 pm",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"actionLabel": "Offer to volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"over-noon-in-words": {
+		"props": {
+			"eyebrow": "Outdoors",
+			"heading": "Garden day host",
+			"hours": "Sundays, 11 am – 2 pm",
+			"lead": "Welcome people to Saturday garden days, hand out tools and keep the break table going.",
+			"actionLabel": "Offer to volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"no-hours": {
+		"props": {
+			"eyebrow": "Outdoors",
+			"heading": "Garden day host",
+			"hours": "Whenever you can",
+			"lead": "Welcome people to Saturday garden days, hand out tools and keep the break table going.",
+			"actionLabel": "Offer to volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"overnight": {
+		"props": {
+			"eyebrow": "Outdoors",
+			"heading": "Garden day host",
+			"hours": "Fridays, 22:00 to 06:00",
+			"lead": "Welcome people to Saturday garden days, hand out tools and keep the break table going.",
+			"actionLabel": "Offer to volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"hours-only": {
+		"props": {
+			"heading": ""
+		}
+	},
+	"split-heading-narrow": {
+		"props": {
+			"eyebrow": "Outdoors",
+			"heading": "Neighbourhood refreshments and registration volunteer",
+			"hours": "The first and third Wednesday evening of every month during term time, 5:30 to 9:15 pm",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"actionLabel": "Offer to volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"eyebrow": "Outdoors",
+			"heading": "Neighbourhood refreshments and registration volunteer",
+			"hours": "The first and third Wednesday evening of every month during term time, 5:30 to 9:15 pm",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"actionLabel": "Offer to volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "Outdoors",
+			"heading": "Garden day host",
+			"hours": "One Saturday morning a month, 09:30 to 13:30",
+			"lead": "Welcome people to Saturday garden days, hand out tools and keep the break table going.",
+			"actionLabel": "Offer to volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "120px",
+					"minHeight": "1100px"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px",
+					"rowGap": "72px"
+				}
+			},
+			"words": {
+				"base": {
+					"rowGap": "48px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			},
+			"hours": {
+				"base": {
+					"maxWidth": "240px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "220px"
+				}
+			},
+			"action": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "48px"
+				}
+			},
+			"clock": {
+				"base": {
+					"background": {
+						"token": "color.surface-alt"
+					}
+				}
+			}
+		}
+	},
+	"clock-small": {
+		"props": {
+			"eyebrow": "Outdoors",
+			"heading": "Neighbourhood refreshments and registration volunteer",
+			"hours": "The first and third Wednesday evening of every month during term time, 5:30 to 9:15 pm",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"actionLabel": "Offer to volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 5
+				}
+			},
+			"clock": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			}
+		}
+	}
+}

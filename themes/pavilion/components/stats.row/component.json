@@ -352,7 +352,10 @@
 			"nodeId": "figure",
 			"label": "Figure",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"rowGap"
 			],
 			"list": "items"
 		},

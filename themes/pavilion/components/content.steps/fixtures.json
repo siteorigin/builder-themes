@@ -310,5 +310,545 @@
 				"target": "https://example.com/volunteer"
 			}
 		}
+	},
+	"large-words": {
+		"props": {
+			"eyebrow": "",
+			"heading": "When you arrive",
+			"lead": "Four moments, and none of them is compulsory.",
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "smile",
+					"title": "Say hello",
+					"description": "A welcomer at the door will greet you and answer any questions."
+				},
+				{
+					"id": "item-2",
+					"icon": "armchair",
+					"title": "Find a seat",
+					"description": "Sit wherever you like."
+				},
+				{
+					"id": "item-3",
+					"icon": "users",
+					"title": "Take part as much or as little as you wish",
+					"description": "Listening is fine."
+				},
+				{
+					"id": "item-4",
+					"icon": "coffee",
+					"title": "Stay for tea",
+					"description": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "words"
+		}
+	},
+	"split-heading-narrow": {
+		"props": {
+			"heading": "Neighbourhood volunteering responsibilities",
+			"eyebrow": "How to take part"
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"heading": "Neighbourhood volunteering responsibilities",
+			"eyebrow": "How to take part"
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"actionLabel": "Come along",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/join"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "96px",
+					"var:stepRise": 40
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "56px"
+				}
+			},
+			"stepCopy": {
+				"base": {
+					"rowGap": "36px"
+				}
+			}
+		}
+	},
+	"every-control-split": {
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "96px",
+					"var:stepRise": 40
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "56px"
+				}
+			},
+			"stepCopy": {
+				"base": {
+					"rowGap": "36px"
+				}
+			}
+		}
+	},
+	"every-control-words": {
+		"variants": {
+			"layout": "words"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "96px",
+					"var:stepRise": 40
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "56px"
+				}
+			},
+			"stepCopy": {
+				"base": {
+					"rowGap": "36px"
+				}
+			}
+		}
+	},
+	"steepest-rise": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:stepRise": 150
+				}
+			}
+		}
+	},
+	"drawn-six": {
+		"props": {
+			"eyebrow": "Volunteering",
+			"heading": "From first message to first shift",
+			"lead": "Six short steps, each with a named person to ask.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "circle-check",
+					"title": "Send us a message",
+					"description": "Tell us when you are free and what you enjoy doing.",
+					"drawing": "letter"
+				},
+				{
+					"id": "s1",
+					"icon": "circle-check",
+					"title": "Have a short chat",
+					"description": "Twenty minutes by phone or in person, to see what suits you.",
+					"drawing": "talk"
+				},
+				{
+					"id": "s2",
+					"icon": "circle-check",
+					"title": "Complete the checks",
+					"description": "Where a role needs them, we explain what they involve.",
+					"drawing": "plan"
+				},
+				{
+					"id": "s3",
+					"icon": "circle-check",
+					"title": "Meet your buddy",
+					"description": "A volunteer who has done the role for a while shows you round.",
+					"drawing": "lesson"
+				},
+				{
+					"id": "s4",
+					"icon": "circle-check",
+					"title": "Try one shift",
+					"description": "Come along once to see how it feels, with no commitment.",
+					"drawing": "days"
+				},
+				{
+					"id": "s5",
+					"icon": "circle-check",
+					"title": "Settle in",
+					"description": "We check in after a month and again after three.",
+					"drawing": "ticket"
+				}
+			],
+			"actionLabel": "Volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			}
+		},
+		"variants": {
+			"layout": "drawn"
+		}
+	},
+	"drawn-six-more": {
+		"props": {
+			"eyebrow": "Volunteering",
+			"heading": "From first message to first shift",
+			"lead": "Six short steps, each with a named person to ask.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "circle-check",
+					"title": "Send us a message",
+					"description": "Tell us when you are free and what you enjoy doing.",
+					"drawing": "ticket"
+				},
+				{
+					"id": "s1",
+					"icon": "circle-check",
+					"title": "Have a short chat",
+					"description": "Twenty minutes by phone or in person, to see what suits you.",
+					"drawing": "desk"
+				},
+				{
+					"id": "s2",
+					"icon": "circle-check",
+					"title": "Complete the checks",
+					"description": "Where a role needs them, we explain what they involve.",
+					"drawing": "cans"
+				},
+				{
+					"id": "s3",
+					"icon": "circle-check",
+					"title": "Meet your buddy",
+					"description": "A volunteer who has done the role for a while shows you round.",
+					"drawing": "door"
+				},
+				{
+					"id": "s4",
+					"icon": "circle-check",
+					"title": "Try one shift",
+					"description": "Come along once to see how it feels, with no commitment.",
+					"drawing": "tea"
+				},
+				{
+					"id": "s5",
+					"icon": "circle-check",
+					"title": "Settle in",
+					"description": "We check in after a month and again after three.",
+					"drawing": "days"
+				}
+			],
+			"actionLabel": "Volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			}
+		},
+		"variants": {
+			"layout": "drawn",
+			"tone": "muted"
+		}
+	},
+	"drawn-long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "circle-check",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"drawing": "letter"
+				},
+				{
+					"id": "item-2",
+					"icon": "circle-check",
+					"title": "Second step",
+					"description": "A sentence or two about the second step.",
+					"drawing": "talk"
+				},
+				{
+					"id": "item-3",
+					"icon": "circle-check",
+					"title": "Third step",
+					"description": "A sentence or two about the third step.",
+					"drawing": "plan"
+				},
+				{
+					"id": "item-4",
+					"icon": "circle-check",
+					"title": "Fourth step",
+					"description": "A sentence or two about the fourth step.",
+					"drawing": "lesson"
+				},
+				{
+					"id": "item-5",
+					"icon": "circle-check",
+					"title": "Fifth step",
+					"description": "A sentence or two about the fifth step.",
+					"drawing": "days"
+				},
+				{
+					"id": "item-6",
+					"icon": "circle-check",
+					"title": "Sixth step",
+					"description": "A sentence or two about the sixth step.",
+					"drawing": "ticket"
+				}
+			]
+		},
+		"variants": {
+			"layout": "drawn"
+		}
+	},
+	"drawn-inverse": {
+		"props": {
+			"eyebrow": "Volunteering",
+			"heading": "From first message to first shift",
+			"lead": "Six short steps, each with a named person to ask.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "circle-check",
+					"title": "Send us a message",
+					"description": "Tell us when you are free and what you enjoy doing.",
+					"drawing": "ticket"
+				},
+				{
+					"id": "s1",
+					"icon": "circle-check",
+					"title": "Have a short chat",
+					"description": "Twenty minutes by phone or in person, to see what suits you.",
+					"drawing": "desk"
+				},
+				{
+					"id": "s2",
+					"icon": "circle-check",
+					"title": "Complete the checks",
+					"description": "Where a role needs them, we explain what they involve.",
+					"drawing": "cans"
+				},
+				{
+					"id": "s3",
+					"icon": "circle-check",
+					"title": "Meet your buddy",
+					"description": "A volunteer who has done the role for a while shows you round.",
+					"drawing": "door"
+				},
+				{
+					"id": "s4",
+					"icon": "circle-check",
+					"title": "Try one shift",
+					"description": "Come along once to see how it feels, with no commitment.",
+					"drawing": "tea"
+				},
+				{
+					"id": "s5",
+					"icon": "circle-check",
+					"title": "Settle in",
+					"description": "We check in after a month and again after three.",
+					"drawing": "days"
+				}
+			],
+			"actionLabel": "Volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			}
+		},
+		"variants": {
+			"layout": "drawn",
+			"tone": "inverse"
+		}
+	},
+	"drawn-opening": {
+		"props": {
+			"eyebrow": "Volunteering",
+			"heading": "From first message to first shift",
+			"lead": "Six short steps, each with a named person to ask.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "circle-check",
+					"title": "Send us a message",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"drawing": "letter"
+				},
+				{
+					"id": "s1",
+					"icon": "circle-check",
+					"title": "Have a short chat",
+					"description": "Twenty minutes by phone or in person, to see what suits you.",
+					"drawing": "talk"
+				},
+				{
+					"id": "s2",
+					"icon": "circle-check",
+					"title": "Complete the checks",
+					"description": "Where a role needs them, we explain what they involve.",
+					"drawing": "plan"
+				},
+				{
+					"id": "s3",
+					"icon": "circle-check",
+					"title": "Meet your buddy",
+					"description": "A volunteer who has done the role for a while shows you round.",
+					"drawing": "lesson"
+				},
+				{
+					"id": "s4",
+					"icon": "circle-check",
+					"title": "Try one shift",
+					"description": "Come along once to see how it feels, with no commitment.",
+					"drawing": "days"
+				},
+				{
+					"id": "s5",
+					"icon": "circle-check",
+					"title": "Settle in",
+					"description": "We check in after a month and again after three.",
+					"drawing": "ticket"
+				},
+				{
+					"id": "s6",
+					"icon": "circle-check",
+					"title": "A seventh step",
+					"description": "We check in after a month and again after three.",
+					"drawing": "desk"
+				}
+			],
+			"actionLabel": "Volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			}
+		},
+		"variants": {
+			"layout": "drawn",
+			"tone": "opening"
+		}
+	},
+	"drawn-one": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "circle-check",
+					"title": "First step",
+					"description": "A sentence or two about the first step.",
+					"drawing": "letter"
+				}
+			]
+		},
+		"variants": {
+			"layout": "drawn"
+		}
+	},
+	"every-control-drawn": {
+		"props": {
+			"actionLabel": "Come along",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/join"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "96px",
+					"var:stepRise": 40
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "56px"
+				}
+			},
+			"stepCopy": {
+				"base": {
+					"rowGap": "36px"
+				}
+			}
+		},
+		"variants": {
+			"layout": "drawn"
+		}
+	},
+	"drawn-narrow": {
+		"props": {
+			"actionLabel": "Come along",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/join"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "96px",
+					"var:stepRise": 40
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "56px"
+				}
+			},
+			"stepCopy": {
+				"base": {
+					"rowGap": "36px"
+				}
+			},
+			"drawing": {
+				"base": {
+					"width": "40%"
+				}
+			}
+		},
+		"variants": {
+			"layout": "drawn"
+		}
 	}
 }

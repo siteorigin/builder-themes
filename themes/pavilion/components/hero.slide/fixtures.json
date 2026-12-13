@@ -1,0 +1,276 @@
+{
+	"one-speaker": {
+		"props": {
+			"backLabel": "Programme",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			},
+			"eyebrow": "Shared spaces",
+			"lead": "Light, seating, sound and layout choices that make one room work for many different groups.",
+			"zone": "CET",
+			"speakers": [
+				{
+					"id": "item-1",
+					"name": "Elena Voss",
+					"role": "Facilities and partnerships manager",
+					"organisation": "Eastside Commons Cooperative",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": "Elena Voss"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/elena"
+					}
+				}
+			],
+			"actionLabel": "Registration details",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/register"
+			}
+		}
+	},
+	"three-speakers": {
+		"props": {
+			"backLabel": "Programme",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			},
+			"eyebrow": "Community practice",
+			"heading": "Running a neighbourhood forum people come back to",
+			"zone": "CET",
+			"speakers": [
+				{
+					"id": "item-2",
+					"name": "Tomas Brandt",
+					"role": "Neighbourhood coordinator",
+					"organisation": "Alder Bridge Neighbours’ Forum",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": "Tomas Brandt"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tomas"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Priya Raman",
+					"role": "Access and inclusion lead",
+					"organisation": "Willow Row Community Centre",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": "Priya Raman"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/priya"
+					}
+				},
+				{
+					"id": "item-1",
+					"name": "Elena Voss",
+					"role": "Facilities and partnerships manager",
+					"organisation": "Eastside Commons Cooperative",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": "Elena Voss"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/elena"
+					}
+				}
+			]
+		}
+	},
+	"no-portraits": {
+		"props": {
+			"backLabel": "Programme",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			},
+			"speakers": [
+				{
+					"id": "item-2",
+					"name": "Tomas Brandt",
+					"role": "Neighbourhood coordinator",
+					"organisation": "Alder Bridge Neighbours’ Forum",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tomas"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Priya Raman",
+					"role": "",
+					"organisation": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"title-only": {
+		"props": {
+			"heading": "Closing words",
+			"when": "",
+			"length": "",
+			"room": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"backLabel": "The whole programme",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			},
+			"eyebrow": "Neighbourhood governance and community practice",
+			"heading": "Volunteers, staff, trustees and the work in between: who does what, who decides, and what gets written down",
+			"lead": "Sharing the work fairly between volunteers and paid staff, and what to write down so that it lasts longer than the people who first agreed it.",
+			"when": "September 28, 2027 at 12:30 PM",
+			"zone": "Central European Summer Time",
+			"length": "1 hour and 45 minutes",
+			"room": "Featherstonehaugh lecture room, second floor",
+			"speakers": [
+				{
+					"id": "item-1",
+					"name": "Anastasia Featherstonehaugh-Cholmondeley",
+					"role": "Facilities, partnerships and neighbourhood development manager",
+					"organisation": "Eastside Commons Cooperative",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": "Elena Voss"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/elena"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Tomas Brandt",
+					"role": "Neighbourhood coordinator",
+					"organisation": "Alder Bridge Neighbours’ Forum",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": "Tomas Brandt"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tomas"
+					}
+				}
+			],
+			"actionLabel": "Registration details and prices",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/register"
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"backLabel": "Programme",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			},
+			"eyebrow": "Community practice",
+			"heading": "Running a neighbourhood forum people come back to",
+			"zone": "CET",
+			"speakers": [
+				{
+					"id": "item-2",
+					"name": "Tomas Brandt",
+					"role": "Neighbourhood coordinator",
+					"organisation": "Alder Bridge Neighbours’ Forum",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": "Tomas Brandt"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tomas"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Priya Raman",
+					"role": "Access and inclusion lead",
+					"organisation": "Willow Row Community Centre",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": "Priya Raman"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/priya"
+					}
+				},
+				{
+					"id": "item-1",
+					"name": "Elena Voss",
+					"role": "Facilities and partnerships manager",
+					"organisation": "Eastside Commons Cooperative",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": "Elena Voss"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/elena"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"titlePanel": {
+				"base": {
+					"paddingBlock": "96px",
+					"paddingInline": "96px",
+					"minHeight": "640px",
+					"rowGap": "40px"
+				}
+			},
+			"stage": {
+				"base": {
+					"columnGap": "96px"
+				}
+			},
+			"foot": {
+				"base": {
+					"paddingBlock": "32px",
+					"paddingInline": "96px",
+					"columnGap": "64px"
+				}
+			},
+			"portrait": {
+				"base": {
+					"width": "96px",
+					"aspectRatio": "3 / 4"
+				}
+			},
+			"action": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "48px",
+					"minHeight": "80px"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,148 @@
+{
+	"circle": {
+		"props": {
+			"backLabel": "All groups",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/groups"
+			},
+			"actionLabel": "Ask about this group",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:community-faith-circle",
+				"alt": "Chairs gathered around a low table in the quiet room"
+			}
+		}
+	},
+	"mat": {
+		"props": {
+			"heading": "Saturday story time",
+			"schedule": "Saturdays at 10 am",
+			"place": "Children’s library",
+			"arrangement": "mat",
+			"invitation": "Bring a book to share with the group.",
+			"actionLabel": "Ask about this group",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"lunch": {
+		"props": {
+			"heading": "Friendship lunch",
+			"schedule": "Thursdays, 12:00 pm to 1:30 pm",
+			"place": "Hall and kitchen, Cedar Hall",
+			"arrangement": "lunch",
+			"actionLabel": "Ask about this group",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"invitation": "Please ask first so we can plan the meal."
+		}
+	},
+	"facing": {
+		"props": {
+			"heading": "Weekly gathering",
+			"schedule": "Every Sunday, 10:30 am to 11:45 am",
+			"place": "Cedar Hall, 12 Cedar Lane, main hall",
+			"arrangement": "facing",
+			"invitation": "Everyone is welcome."
+		}
+	},
+	"supper": {
+		"props": {
+			"heading": "Midweek shared meal",
+			"schedule": "Every Wednesday, 6:30 pm to 8:00 pm",
+			"place": "Cedar Hall, 12 Cedar Lane, hall and kitchen",
+			"arrangement": "supper",
+			"invitation": "There’s no need to bring anything."
+		}
+	},
+	"open": {
+		"props": {
+			"arrangement": "open",
+			"heading": "Reading together",
+			"place": "",
+			"invitation": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"actionLabel": "Ask about making arrangements for your first visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"heading": "Saturday morning conversation and storytelling for neighbours of all ages",
+			"schedule": "First and third Saturday of each month from 10:30 am until 12:30 pm, except during school holidays",
+			"place": "The upstairs reading room at the community library on Northumberland Avenue"
+		}
+	},
+	"arabic": {
+		"props": {
+			"actionLabel": "اسأل عن المجموعة",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"heading": "حلقة الحوار",
+			"schedule": "الاثنين الأول والثالث من كل شهر، من السابعة والنصف إلى التاسعة مساءً",
+			"place": "الغرفة الهادئة في قاعة الأرز",
+			"invitation": "يمكنك الاستماع أولاً."
+		}
+	},
+	"every-control": {
+		"props": {
+			"backLabel": "All groups",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/groups"
+			},
+			"actionLabel": "Ask about this group",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:community-faith-circle",
+				"alt": "Chairs gathered around a low table in the quiet room"
+			}
+		},
+		"overrides": {
+			"scene": {
+				"base": {
+					"maxWidth": "760px"
+				}
+			},
+			"words": {
+				"base": {
+					"paddingBlock": "48px",
+					"gap": "32px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "300px"
+				}
+			},
+			"invitation": {
+				"base": {
+					"marginBlockStart": "80px",
+					"maxWidth": "240px"
+				}
+			},
+			"figure": {
+				"base": {
+					"marginBlockStart": "96px",
+					"maxWidth": "480px",
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
+	}
+}

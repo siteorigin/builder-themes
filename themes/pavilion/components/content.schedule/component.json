@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "An event's running order: each item with its time and length, a label such as its track, a title that can link to the item's page, who leads it, its place and details, grouped under day headings in the order the author sets. Days can sit side by side, and the list can be connected to a collection of dated entries.",
+	"description": "An event's running order: each item with its time and length, a label such as its track, a title that can link to the item's page, who leads it, its place and details, grouped under day headings in the order the author sets. Days can sit side by side, or each item can have a picture and its time set large, as a picture book of the day, and the list can be connected to a collection of dated entries.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -95,9 +95,8 @@
 					"type": "string",
 					"label": "Time or time range",
 					"default": "9:30",
-					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening. When the day and the time are both one date and time written out (a list connected to dated entries, \"March 18, 2027 at 9:30 AM\" in each), the date is the day's heading and the row shows the time of day.",
-					"sampleDefault": true,
-					"required": true
+					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening. When the day and the time are both one date and time written out (a list connected to dated entries, \"March 18, 2027 at 9:30 AM\" in each), the date is the day's heading and the row shows the time of day. Leave it empty to show none.",
+					"sampleDefault": true
 				},
 				"length": {
 					"type": "string",
@@ -144,6 +143,15 @@
 					"label": "Place",
 					"default": "",
 					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Shown in the Picture book layout only, beside the item. Without one its words take the whole width."
 				}
 			},
 			"default": [
@@ -283,7 +291,33 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--schedule-picture-share",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "In the Picture book layout, how many of twelve columns each picture takes beside its time and text, from tablet up; the text takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -292,6 +326,47 @@
 				"maxWidth",
 				"gap"
 			]
+		},
+		"introColumns": {
+			"nodeId": "introColumns",
+			"label": "Heading and supporting text",
+			"styleControls": [],
+			"variables": {
+				"headingShare": {
+					"css": "--schedule-heading-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "In the Picture book layout, how many of twelve columns the heading takes beside the supporting text on a desktop; the supporting text takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide supporting text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"headingColumn": {
+			"nodeId": "headingColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Supporting text column",
+			"styleControls": []
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -311,12 +386,21 @@
 				"maxWidth"
 			]
 		},
+		"body": {
+			"nodeId": "md-body",
+			"label": "Days and action",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"day": {
 			"nodeId": "day",
 			"label": "Day headings",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"item": {
@@ -324,7 +408,16 @@
 			"label": "Items",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"session": {
+			"nodeId": "session",
+			"label": "Sessions",
+			"styleControls": [
+				"rowGap",
+				"paddingBlock"
 			]
 		},
 		"time": {
@@ -356,7 +449,8 @@
 			"label": "Item titles",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"people": {
@@ -408,10 +502,39 @@
 			"label": "Details",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"photoFrame": {
+			"nodeId": "photoFrame",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"objectPosition"
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and supporting text",
+			"part": "introColumns",
+			"variable": "headingShare",
+			"between": [
+				"headingColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -426,6 +549,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Page opening"
 				}
 			}
 		},
@@ -439,6 +565,9 @@
 				},
 				"days": {
 					"label": "Days side by side"
+				},
+				"book": {
+					"label": "Picture book, large times"
 				}
 			}
 		}

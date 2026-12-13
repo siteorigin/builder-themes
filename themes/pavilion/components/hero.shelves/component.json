@@ -1,0 +1,452 @@
+{
+	"componentId": "hero.shelves",
+	"contractVersion": 1,
+	"name": "Supply cupboard",
+	"description": "An opening beside a cupboard of one to six shelves, each with drawings of what it holds and a dashed outline where something has run out, its name written on the shelf's edge. For a charity, club, school or shared space: what donations buy, what is needed, what is lent.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"donate",
+		"giving",
+		"supplies",
+		"charity",
+		"community",
+		"needs",
+		"food bank",
+		"library",
+		"lending"
+	],
+	"icon": "library-big",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What we need on the shelves",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "",
+			"group": "Text",
+			"multiline": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
+		"shelves": {
+			"type": "list",
+			"label": "Shelves",
+			"itemLabel": "Shelf",
+			"min": 1,
+			"max": 6,
+			"titleField": "title",
+			"sampleDefault": true,
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Name",
+					"default": "Another shelf",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "What it holds",
+					"default": ""
+				},
+				"drawing": {
+					"type": "enum",
+					"label": "Drawing",
+					"default": "garden",
+					"options": [
+						{
+							"value": "garden",
+							"label": "Garden"
+						},
+						{
+							"value": "kitchen",
+							"label": "Kitchen"
+						},
+						{
+							"value": "workshop",
+							"label": "Workshop"
+						},
+						{
+							"value": "books",
+							"label": "Books"
+						},
+						{
+							"value": "clothes",
+							"label": "Clothes"
+						},
+						{
+							"value": "paint",
+							"label": "Paint"
+						}
+					]
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "In the garden",
+					"description": "Seeds, compost and tools",
+					"drawing": "garden"
+				},
+				{
+					"id": "item-2",
+					"title": "At the table",
+					"description": "Ingredients and kitchen supplies",
+					"drawing": "kitchen"
+				},
+				{
+					"id": "item-3",
+					"title": "In the workshop",
+					"description": "Tools and spare parts",
+					"drawing": "workshop"
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"actionLabel",
+		"shelves.title",
+		"shelves.description"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "cupboard",
+							"tag": "ul",
+							"when": {
+								"$prop": "shelves"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-row",
+									"list": "shelves",
+									"children": [
+										{
+											"kind": "element",
+											"id": "shelf",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "edge",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "h2",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$item": "title"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "description",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															},
+															"when": {
+																"$item": "description"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--shelves-heading-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the words take beside the cupboard, from tablet up.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide cupboard"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Words",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"cupboard": {
+			"nodeId": "cupboard",
+			"label": "Cupboard",
+			"styleControls": [
+				"background",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"shelf": {
+			"nodeId": "shelf",
+			"label": "Shelf",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "shelves"
+		},
+		"edge": {
+			"nodeId": "edge",
+			"label": "Shelf edge",
+			"styleControls": [
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "shelves"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "shelves"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "What it holds",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "shelves"
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Words and cupboard",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"cupboard"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {},
+	"examples": []
+}

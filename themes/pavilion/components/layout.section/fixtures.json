@@ -74,5 +74,33 @@
 				}
 			]
 		}
+	},
+	"every-control": {
+		"variants": {
+			"tone": "muted",
+			"frame": "panel"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Visiting the community hall"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The hall is on the first floor, with a lift at the side entrance. Tea and coffee are always on."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"paddingBlock": "6rem",
+					"paddingInline": "6rem"
+				}
+			}
+		}
 	}
 }

@@ -1,0 +1,300 @@
+{
+	"four-steps": {
+		"props": {
+			"eyebrow": "Admissions",
+			"heading": "How to start at Little Oaks",
+			"lead": "Four steps, with a visit first. Nobody is asked to decide before they have seen the rooms.",
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"two-steps": {
+		"props": {
+			"eyebrow": "Admissions",
+			"heading": "How to start at Little Oaks",
+			"lead": "Four steps, with a visit first. Nobody is asked to decide before they have seen the rooms.",
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrange a visit",
+					"description": "Phone or email, and say when you would like to come."
+				},
+				{
+					"id": "item-2",
+					"title": "Visit and ask",
+					"description": "Look around, meet the people and ask about anything."
+				}
+			]
+		}
+	},
+	"three-steps": {
+		"props": {
+			"eyebrow": "Admissions",
+			"heading": "How to start at Little Oaks",
+			"lead": "Four steps, with a visit first. Nobody is asked to decide before they have seen the rooms.",
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrange a visit",
+					"description": "Phone or email, and say when you would like to come."
+				},
+				{
+					"id": "item-2",
+					"title": "Visit and ask",
+					"description": "Look around, meet the people and ask about anything."
+				},
+				{
+					"id": "item-3",
+					"title": "Agree a start",
+					"description": "Talk through hours, fees and a first day."
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Admissions",
+			"heading": "How to register with the neighbourhood nursery",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrange a visit",
+					"description": "Phone or email, and say when you would like to come."
+				},
+				{
+					"id": "item-2",
+					"title": "Visit and ask",
+					"description": "Look around, meet the people and ask about anything."
+				},
+				{
+					"id": "item-3",
+					"title": "Agree a start",
+					"description": "Talk through hours, fees and a first day."
+				},
+				{
+					"id": "item-4",
+					"title": "Settle in",
+					"description": "A few short sessions first, so the place is familiar."
+				},
+				{
+					"id": "item-5",
+					"title": "Neighbourhood introductions",
+					"description": "A much longer description that runs to several lines, to show how the trail keeps beside a step that has a great deal more to say than the ones before it, on a phone above all."
+				},
+				{
+					"id": "item-6",
+					"title": "Stay",
+					"description": "Come every week."
+				}
+			]
+		}
+	},
+	"steps-only": {
+		"props": {
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"split-heading-narrow": {
+		"props": {
+			"eyebrow": "Admissions",
+			"heading": "How to register with the neighbourhood nursery",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrange a visit",
+					"description": "Phone or email, and say when you would like to come."
+				},
+				{
+					"id": "item-2",
+					"title": "Visit and ask",
+					"description": "Look around, meet the people and ask about anything."
+				},
+				{
+					"id": "item-3",
+					"title": "Agree a start",
+					"description": "Talk through hours, fees and a first day."
+				},
+				{
+					"id": "item-4",
+					"title": "Settle in",
+					"description": "A few short sessions first, so the place is familiar."
+				},
+				{
+					"id": "item-5",
+					"title": "Neighbourhood introductions",
+					"description": "A much longer description that runs to several lines, to show how the trail keeps beside a step that has a great deal more to say than the ones before it, on a phone above all."
+				},
+				{
+					"id": "item-6",
+					"title": "Stay",
+					"description": "Come every week."
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"eyebrow": "Admissions",
+			"heading": "How to register with the neighbourhood nursery",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrange a visit",
+					"description": "Phone or email, and say when you would like to come."
+				},
+				{
+					"id": "item-2",
+					"title": "Visit and ask",
+					"description": "Look around, meet the people and ask about anything."
+				},
+				{
+					"id": "item-3",
+					"title": "Agree a start",
+					"description": "Talk through hours, fees and a first day."
+				},
+				{
+					"id": "item-4",
+					"title": "Settle in",
+					"description": "A few short sessions first, so the place is familiar."
+				},
+				{
+					"id": "item-5",
+					"title": "Neighbourhood introductions",
+					"description": "A much longer description that runs to several lines, to show how the trail keeps beside a step that has a great deal more to say than the ones before it, on a phone above all."
+				},
+				{
+					"id": "item-6",
+					"title": "Stay",
+					"description": "Come every week."
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "Admissions",
+			"heading": "How to start at Little Oaks",
+			"lead": "Four steps, with a visit first. Nobody is asked to decide before they have seen the rooms.",
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "120px",
+					"minHeight": "1100px"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px"
+				}
+			},
+			"intro": {
+				"base": {
+					"rowGap": "48px"
+				}
+			},
+			"headingColumn": {
+				"base": {
+					"rowGap": "32px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "360px"
+				}
+			},
+			"asideColumn": {
+				"base": {
+					"rowGap": "40px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			},
+			"action": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "48px"
+				}
+			},
+			"list": {
+				"base": {
+					"marginBlockStart": "96px"
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "24px"
+				}
+			},
+			"text": {
+				"base": {
+					"rowGap": "24px"
+				}
+			},
+			"title": {
+				"base": {
+					"maxWidth": "120px"
+				}
+			},
+			"description": {
+				"base": {
+					"maxWidth": "150px"
+				}
+			}
+		}
+	}
+}

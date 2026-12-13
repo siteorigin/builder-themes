@@ -88,5 +88,101 @@
 				"target": ""
 			}
 		}
+	},
+	"split-heading-narrow": {
+		"props": {
+			"eyebrow": "Open Hands Initiative, a registered charity run by volunteers",
+			"heading": "Practical help for the people who live, work and study around our community centre",
+			"lead": "Food, advice and company for neighbours of every age, run by local volunteers from the community centre on the high street. Come in, ask a question, or stay for a cup of tea and a chat; nothing here needs a referral.",
+			"primaryLabel": "Find out what is on and how to get here",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "Read about volunteering and how we are funded",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			},
+			"note": "Open Tuesday to Saturday, 9:00 to 16:00, with a quieter hour from 9:00 to 10:00 on Wednesdays. Step-free access at the side door; ask at the desk for the portable ramp."
+		},
+		"variants": {
+			"layout": "start"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"eyebrow": "Open Hands Initiative, a registered charity run by volunteers",
+			"heading": "Practical help for the people who live, work and study around our community centre",
+			"lead": "Food, advice and company for neighbours of every age, run by local volunteers from the community centre on the high street. Come in, ask a question, or stay for a cup of tea and a chat; nothing here needs a referral.",
+			"primaryLabel": "Find out what is on and how to get here",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "Read about volunteering and how we are funded",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			},
+			"note": "Open Tuesday to Saturday, 9:00 to 16:00, with a quieter hour from 9:00 to 10:00 on Wednesdays. Step-free access at the side door; ask at the desk for the portable ramp."
+		},
+		"variants": {
+			"layout": "start"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"primaryLabel": "Get help",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			}
+		},
+		"variants": {
+			"layout": "start"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 6,
+					"rowGap": "32px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "300px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "280px"
+				}
+			},
+			"note": {
+				"base": {
+					"maxWidth": "240px"
+				}
+			}
+		}
 	}
 }

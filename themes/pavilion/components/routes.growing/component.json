@@ -1,0 +1,519 @@
+{
+	"componentId": "routes.growing",
+	"contractVersion": 1,
+	"name": "From acorn to oak",
+	"description": "Two to six groups in order of age or level, under an acorn, a sapling and a spreading oak that stand on one line of ground: the drawings follow the order, so the first is always the acorn and the last the oak. For a nursery, school, club or course whose groups grow into the next.",
+	"category": "features",
+	"tags": [
+		"groups",
+		"ages",
+		"levels",
+		"classes",
+		"nursery",
+		"preschool",
+		"school",
+		"club",
+		"growing",
+		"routes"
+	],
+	"icon": "sprout",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "From the first group to the last",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "",
+			"group": "Text",
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Groups",
+			"itemLabel": "Group",
+			"min": 1,
+			"max": 6,
+			"titleField": "title",
+			"sampleDefault": true,
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "",
+					"description": "Optional, such as an age range."
+				},
+				"title": {
+					"type": "string",
+					"label": "Name",
+					"default": "Next group",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link text",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "First",
+					"title": "Acorns",
+					"description": "Where the youngest start.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Next",
+					"title": "Saplings",
+					"description": "Up on their feet and into everything.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Last",
+					"title": "Oaks",
+					"description": "Ready for what comes after.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.label",
+		"items.title",
+		"items.description",
+		"items.image",
+		"items.linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "headingColumn",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											},
+											"when": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "asideColumn",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"when": {
+												"$prop": "lead"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ol",
+							"when": {
+								"$prop": "items"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-row",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "group",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "picture",
+													"tag": "div",
+													"children": []
+												},
+												{
+													"kind": "element",
+													"id": "text",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "label",
+															"tag": "p",
+															"text": {
+																"$item": "label"
+															},
+															"when": {
+																"$item": "label"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "title",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "title"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "title"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "description",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															},
+															"when": {
+																"$item": "description"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "linkLabel",
+															"tag": "p",
+															"text": {
+																"$item": "linkLabel"
+															},
+															"when": {
+																"$item": "linkLabel"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--growing-heading-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the introduction, from tablet up.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"headingColumn": {
+			"nodeId": "headingColumn",
+			"label": "Heading side",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"asideColumn": {
+			"nodeId": "asideColumn",
+			"label": "Introduction side",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Groups",
+			"styleControls": [
+				"marginBlockStart",
+				"columnGap"
+			]
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Group",
+			"styleControls": [
+				"rowGap"
+			],
+			"list": "items"
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"minHeight",
+				"radius"
+			],
+			"list": "items"
+		},
+		"text": {
+			"nodeId": "text",
+			"label": "Words",
+			"styleControls": [
+				"rowGap"
+			],
+			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"cue": {
+			"nodeId": "linkLabel",
+			"label": "Link text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and introduction",
+			"part": "intro",
+			"variable": "headingShare",
+			"between": [
+				"headingColumn",
+				"asideColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {},
+	"examples": []
+}

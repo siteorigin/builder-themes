@@ -382,7 +382,8 @@
 				"radius",
 				"paddingBlock",
 				"paddingInline",
-				"gap"
+				"gap",
+				"minHeight"
 			],
 			"list": "items"
 		},
@@ -457,6 +458,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Page opening"
 				}
 			}
 		}

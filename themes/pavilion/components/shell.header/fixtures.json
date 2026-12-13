@@ -527,5 +527,162 @@
 		"props": {
 			"links": []
 		}
+	},
+	"with-logo": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "First service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/first"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Second service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/second"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Third service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/third"
+					},
+					"sub": true
+				},
+				{
+					"id": "n6",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"logo": {
+				"assetId": "@media:charity-hands",
+				"alt": "A sample mark"
+			}
+		},
+		"overrides": {}
+	},
+	"every-control": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "First service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/first"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Second service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/second"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Third service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/third"
+					},
+					"sub": true
+				},
+				{
+					"id": "n6",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"logo": {
+				"assetId": "@media:charity-hands",
+				"alt": "A sample mark"
+			}
+		},
+		"overrides": {
+			"logo": {
+				"base": {
+					"height": "4.5rem",
+					"maxWidth": "5rem"
+				}
+			}
+		}
 	}
 }

@@ -49,5 +49,24 @@
 			"title": "No video chosen yet",
 			"caption": "A caption that says what the video shows."
 		}
+	},
+	"every-control": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+			},
+			"title": "How a drop-in morning works",
+			"caption": "What to expect when you arrive, who will meet you and where to leave a pushchair."
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
 	}
 }

@@ -12,6 +12,10 @@
 	 * With Show logo, the logo (the footer's own, or else the shared header's, which the editor hands it) stands before
 	 * the name, decorative beside it; with Show site name off the name is still there for screen readers.
 	 *
+	 * Its Drawing is the place after everyone has gone home (boots under the bench, chairs stacked by the piano, passes
+	 * handed back), standing on the line over the small print; the contact facts are then open on the ground, in larger
+	 * words, with no panel round them.
+	 *
 	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore).
 	 *
 	 * Its Dark tone (the default) is the inverse ground: the base stylesheet gives the default tone the light ground's
@@ -42,6 +46,7 @@
 		slot_newsletter = undefined,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_drawing = 'none',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -71,6 +76,8 @@
 		const columnOf = (item) => (all.some((c) => c.key === item.column) ? item.column : '1');
 		return all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
 	});
+	/** The contact details beside the name, with columns of links after them: the composition the footer's splits divide. */
+	const besideContact = $derived(!oneRow && has(contact) && columns.length > 1);
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	// The contact rows in runs, in their order: labelled rows are a description list (each label, then what it labels),
 	// and rows with no label a plain list, so a detail is never read as belonging to the label above it.
@@ -90,23 +97,25 @@
 	const hasBase = $derived(has(copyright) || has(legal) || socialLinks.length > 0);
 </script>
 
-<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
+<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, `footer--drawing-${variant_drawing}`, variant_drawing !== 'none' && 'footer--drawn', so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__columns', columns.length < 2 && 'footer__columns--few', so_o?.columns]}>
-			<div class="footer__lead">
-				<div class="footer__identity">
-					{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
-					<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+			<div class={['footer__lead', besideContact && so_o?.contactLead]}>
+				<div class={['footer__who', so_o?.identity]}>
+					<div class="footer__identity">
+						{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
+						<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+					</div>
+					{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 				</div>
-				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
 				{#if has(contact) && !oneRow}
-					<div class="footer__contact-panel">
+					<div class={['footer__contact-panel', so_o?.contactPanel]}>
 						{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
 						{#each runs as run (run.id)}
 							{#if run.labelled}
 								<dl class="footer__contact footer__contact--facts">
 									{#each run.items as item (item.id)}
-										<div class="footer__contact-row">
+										<div class={['footer__contact-row', so_o?.contactRow]}>
 											<dt data-so-text={so_text?.('contact.term', item.id)} class="footer__term">{item.term}</dt>
 											<dd class="footer__detail">{@render contactLink(item)}</dd>
 										</div>
@@ -115,7 +124,7 @@
 							{:else}
 								<ul class="footer__contact">
 									{#each run.items as item (item.id)}
-										<li class="footer__contact-row">{@render contactLink(item)}</li>
+										<li class={['footer__contact-row', so_o?.contactRow]}>{@render contactLink(item)}</li>
 									{/each}
 								</ul>
 							{/if}
@@ -124,7 +133,7 @@
 				{/if}
 			</div>
 			{#if columns.length}
-				<div class={['footer__nav', `footer__nav--${columns.length}`]}>
+				<div class={['footer__nav', `footer__nav--${columns.length}`, columns.length > 1 && so_o?.nav]}>
 					{#each columns as column (column.key)}
 						<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
 							{#if has(column.heading) && !oneRow}
@@ -144,29 +153,12 @@
 			{/if}
 		</div>
 		{@render slot_newsletter?.()}
-		{#if hasBase}
-			<div class="footer__base">
-				{#if has(copyright)}<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>{/if}
-				{#if has(legal)}
-					<ul class="footer__legal">
-						{#each legal as item (item.id)}
-							<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-						{/each}
-					</ul>
-				{/if}
-				{#if socialLinks.length}
-					<ul class="footer__social">
-						{#each socialLinks as item (item.id)}
-							<li>
-								<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
-									<SoIcon name={item.icon} />
-								</SoLink>
-							</li>
-						{/each}
-					</ul>
-				{/if}
+		{#if variant_drawing !== 'none'}
+			<div class="footer__end">
+				<div class="footer__scene">{@render scene()}</div>
+				{@render small()}
 			</div>
-		{/if}
+		{:else}{@render small()}{/if}
 	</div>
 </footer>
 
@@ -174,6 +166,132 @@
      one beside a detail that is only words (an address, the hours). -->
 {#snippet contactLink(item)}
 	<SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance={item.link?.href ? 'link' : 'plain'} aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink>
+{/snippet}
+
+<!-- The small print: the copyright, the policy links and the social links. -->
+{#snippet small()}
+	{#if hasBase}
+		<div class="footer__base">
+			{#if has(copyright)}<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>{/if}
+			{#if has(legal)}
+				<ul class="footer__legal">
+					{#each legal as item (item.id)}
+						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+					{/each}
+				</ul>
+			{/if}
+			{#if socialLinks.length}
+				<ul class="footer__social">
+					{#each socialLinks as item (item.id)}
+						<li>
+							<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
+								<SoIcon name={item.icon} />
+							</SoLink>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+		</div>
+	{/if}
+{/snippet}
+
+<!-- The drawings, each standing on the foot of a 600 by 120 frame. -->
+{#snippet scene()}
+	<svg class={['footer__drawing', so_o?.drawing]} viewBox="0 0 600 120" fill="none" aria-hidden="true">
+		{#if variant_drawing === 'boots'}
+			<path class="footer__tint" d="M20 26h560v14H20z" />
+			<path class="footer__pen" d="M46 40v80M554 40v80" />
+			<g transform="translate(100 60)"><path class="footer__flat" d="M0 0h24v36h14q16 0 16 14v10H0z" />
+			<path class="footer__pen" d="M0 10h24M0 52h54" /></g>
+			<g transform="translate(74 60)"><path class="footer__flat" d="M0 0h24v36h14q16 0 16 14v10H0z" />
+			<path class="footer__pen" d="M0 10h24M0 52h54" /></g>
+			<g transform="translate(212 60)"><path class="footer__card" d="M0 0h24v36h14q16 0 16 14v10H0z" />
+			<path class="footer__pen" d="M0 10h24M0 52h54" /></g>
+			<g transform="translate(186 60)"><path class="footer__card" d="M0 0h24v36h14q16 0 16 14v10H0z" />
+			<path class="footer__pen" d="M0 10h24M0 52h54" /></g>
+			<g transform="translate(324 60)"><path class="footer__tint" d="M0 0h24v36h14q16 0 16 14v10H0z" />
+			<path class="footer__pen" d="M0 10h24M0 52h54" /></g>
+			<g transform="translate(298 60)"><path class="footer__tint" d="M0 0h24v36h14q16 0 16 14v10H0z" />
+			<path class="footer__pen" d="M0 10h24M0 52h54" /></g>
+			<g transform="translate(408 120) rotate(-90)"><path class="footer__flat" d="M0 0h24v36h14q16 0 16 14v10H0z" />
+			<path class="footer__pen" d="M0 10h24M0 52h54" /></g>
+			<g transform="translate(486 60)"><path class="footer__flat" d="M0 0h24v36h14q16 0 16 14v10H0z" />
+			<path class="footer__pen" d="M0 10h24M0 52h54" /></g><path class="footer__flat" d="M96 26q0-24 34-24t34 24z" />
+			<path class="footer__pen" d="M84 26h92" />
+		{:else if variant_drawing === 'chairs'}
+			<path class="footer__pen" d="M46 18V120M102 18V120" />
+			<path class="footer__flat" d="M40 4h68v28H40z" />
+			<path class="footer__flat" d="M37 56h74v10H37z" />
+			<path class="footer__card" d="M37 68h74v10H37z" />
+			<path class="footer__tint" d="M37 80h74v10H37z" />
+			<path class="footer__flat" d="M37 92h74v10H37z" />
+			<path class="footer__pen" d="M158 42V120M214 42V120" />
+			<path class="footer__card" d="M152 28h68v28H152z" />
+			<path class="footer__card" d="M149 80h74v10H149z" />
+			<path class="footer__tint" d="M149 92h74v10H149z" />
+			<path class="footer__tint" d="M282 10h168v110H282z" />
+			<path class="footer__card" d="M272 10h188v12H272z" />
+			<path class="footer__flat" d="M270 60h192v18H270z" />
+			<path class="footer__pen" d="M286 78v42M446 78v42M312 34h108" />
+			<path class="footer__pen footer__pen--print" d="M286 60v9M293 60v9M307 60v9M314 60v9M321 60v9M335 60v9M342 60v9M356 60v9M363 60v9M370 60v9M384 60v9M391 60v9M405 60v9M412 60v9M419 60v9M433 60v9M440 60v9" />
+			<path class="footer__pen" d="M354 120v-8h-8M378 120v-8h8" />
+			<path class="footer__card" d="M492 92h70v10h-70z" />
+			<path class="footer__pen" d="M500 102v18M554 102v18" />
+		{:else if variant_drawing === 'passes'}
+			<path class="footer__strap" d="M54 14L70 44L86 14" />
+			<path class="footer__flat" d="M45 44h50v54h-50z" />
+			<path class="footer__pen footer__pen--print" d="M63 54h14M56 70h28M56 83h18" />
+			<path class="footer__strap" d="M118 14L134 38L150 14" />
+			<path class="footer__card" d="M109 38h50v54h-50z" />
+			<path class="footer__pen" d="M127 48h14M120 64h28M120 77h18" />
+			<path class="footer__strap" d="M182 14L198 46L214 14" />
+			<path class="footer__tint" d="M173 46h50v54h-50z" />
+			<path class="footer__pen" d="M191 56h14M184 72h28M184 85h18" />
+			<path class="footer__strap" d="M246 14L262 40L278 14" />
+			<path class="footer__flat" d="M237 40h50v54h-50z" />
+			<path class="footer__pen footer__pen--print" d="M255 50h14M248 66h28M248 79h18" />
+			<path class="footer__strap" d="M374 14L390 44L406 14" />
+			<path class="footer__card" d="M365 44h50v54h-50z" />
+			<path class="footer__pen" d="M383 54h14M376 70h28M376 83h18" />
+			<path class="footer__strap" d="M438 14L454 38L470 14" />
+			<path class="footer__flat" d="M429 38h50v54h-50z" />
+			<path class="footer__pen footer__pen--print" d="M447 48h14M440 64h28M440 77h18" />
+			<path class="footer__strap" d="M502 14L518 46L534 14" />
+			<path class="footer__card" d="M493 46h50v54h-50z" />
+			<path class="footer__pen" d="M511 56h14M504 72h28M504 85h18" />
+			<path class="footer__pen footer__pen--thick" d="M26 12h548M34 12v108M566 12v108" />
+		{:else if variant_drawing === 'tools'}
+			<path class="footer__flat" d="M30 62h150v58H30z" />
+			<path class="footer__pen" d="M30 81h150M30 100h150M48 62v58M162 62v58" />
+			<path class="footer__tint" d="M232 0h34v10h-34z" />
+			<path class="footer__pen footer__pen--thick" d="M249 10v64" />
+			<path class="footer__card" d="M228 70h42v26q0 14-21 24-21-10-21-24z" />
+			<path class="footer__pen footer__pen--thick" d="M352 52q28-44 52 0" />
+			<path class="footer__tint" d="M344 50h68l6 70h-80z" />
+			<path class="footer__tint" d="M340 92l-34-42 8-7 28 26z" />
+			<path class="footer__pen" d="M296 52l24-18" />
+			<path class="footer__pen footer__pen--thick" d="M486 62V44h52v18" />
+			<path class="footer__flat" d="M452 62h120v58H452z" />
+			<path class="footer__pen" d="M452 84h120" />
+			<path class="footer__card" d="M500 76h24v18h-24z" />
+		{:else if variant_drawing === 'books'}
+			<path class="footer__tint" d="M30 96h170v24H30z" />
+			<path class="footer__flat" d="M44 72h150v24H44z" />
+			<path class="footer__card" d="M36 52h140v20H36z" />
+			<path class="footer__pen" d="M52 96v24M66 72v24M58 52v20" />
+			<path class="footer__flat" d="M66 38h92v14H66z" />
+			<path class="footer__card" d="M158 38l20 7-20 7z" />
+			<path class="footer__flat" d="M270 14h26v106h-26z" />
+			<path class="footer__card" d="M296 28h20v92h-20z" />
+			<path class="footer__tint" d="M316 8h30v112h-30z" />
+			<path class="footer__card" d="M346 22h22v98h-22z" />
+			<path class="footer__flat" d="M384 24l26-7 26 96-26 7z" />
+			<path class="footer__pen" d="M270 32h26M316 28h30M316 100h30M346 40h22" />
+			<path class="footer__flat" d="M506 18h12v46h-12z" />
+			<path class="footer__card" d="M524 6h12v58h-12z" />
+			<path class="footer__tint" d="M494 58h54l-5 62h-44z" />
+		{/if}
+	</svg>
 {/snippet}
 
 <style>
@@ -189,6 +307,8 @@
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -217,16 +337,27 @@
 
 	/* The Columns part: the lead (identity and contact) first, then the navigation. A column on a phone. */
 	.footer__columns {
+		--footer-brand-split: 9;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-xl);
 	}
 	.footer__lead {
+		--footer-identity-split: 4;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
 		gap: var(--so-space-sm);
 		min-width: 0;
+	}
+	/* The name and the line under it. */
+	.footer__who {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-sm);
+		min-width: 0;
+		max-width: 100%;
 	}
 	.footer__identity {
 		display: flex;
@@ -324,10 +455,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-accent);
-	}
-	:where(.footer--tone-light) .footer__heading {
-		color: var(--so-color-brand);
+		color: inherit;
 	}
 	:where(.footer__column) > .footer__heading {
 		margin-block-end: var(--so-space-xs);
@@ -337,6 +465,14 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
+	}
+	/* On a phone the page lists stand two side by side. */
+	@media (min-width: 360px) and (max-width: 767.98px) {
+		.footer__nav {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--so-space-lg) var(--so-space-md);
+		}
 	}
 	.footer__list {
 		display: flex;
@@ -495,6 +631,186 @@
 		:where(.footer--layout-minimal) .footer__lead,
 		:where(.footer--layout-minimal) .footer__nav {
 			grid-column: auto;
+		}
+	}
+
+	/*
+	 * The footer leads with who and where: the name set large at the start and the contact facts joined beside it in one
+	 * panel, a cell each; the page links follow in their own row.
+	 */
+	.footer:where(.footer--layout-default) {
+		padding-block-end: var(--so-space-xl);
+	}
+	:where(.footer--layout-default) .footer__name {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		overflow-wrap: anywhere;
+	}
+	:where(.footer--layout-default) .footer__tagline {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	@media (min-width: 768px) {
+		:where(.footer--layout-default) .footer__contact--facts {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1px;
+			overflow: hidden;
+			border: 0;
+			border-radius: var(--so-radius-board, var(--so-radius-lg));
+		}
+		.footer__contact--facts:where(.footer--layout-default *):where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.footer--layout-default .footer__contact--facts) > .footer__contact-row {
+			display: block;
+			padding: var(--so-space-lg);
+			border: 0;
+			background: color-mix(in srgb, currentColor 11%, transparent);
+		}
+		:where(.footer--layout-default .footer__contact--facts:not(:has(> :nth-child(3):last-child))) > .footer__contact-row:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+		:where(.footer--layout-default .footer__contact--facts) .footer__term {
+			padding: 0;
+		}
+		:where(.footer--layout-default .footer__contact--facts) :global(.footer__link) {
+			font-size: var(--so-text-lead-size);
+			overflow-wrap: anywhere;
+		}
+	}
+	@media (min-width: 1024px) {
+		.footer:where(.footer--layout-default) {
+			padding-block: var(--so-space-3xl) var(--so-space-lg);
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few)) .footer__lead:where(:has(> .footer__contact-panel)) {
+			flex-direction: row;
+			column-gap: var(--so-grid-gutter);
+			grid-column: 1 / span var(--footer-brand-split);
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__lead:has(> .footer__contact-panel)) > .footer__who {
+			/* The hair keeps a share that is whole pixels from rounding down to just under them. */
+			flex: 0 0 calc((100% - var(--so-grid-gutter)) * var(--footer-identity-split) / 12 + 0.005px);
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__lead) > .footer__contact-panel {
+			flex: 1 1 0;
+			min-width: 0;
+			margin-block-start: 0;
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__contact--facts) > .footer__contact-row {
+			padding: var(--so-space-md);
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__contact--facts) :global(.footer__link) {
+			font-size: var(--so-text-body-size);
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__lead:has(> .footer__contact-panel)) + .footer__nav {
+			grid-column: calc(var(--footer-brand-split) + 1) / -1;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-md);
+		}
+	}
+	/* A small desktop: the name and the contact panel take the whole row and the page links the next one, so the cells stay
+	   wide enough for an email address and a list for its longest page name. */
+	@media (min-width: 1024px) and (max-width: 1279.98px) {
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few)) .footer__lead:where(:has(> .footer__contact-panel)) {
+			grid-column: 1 / -1;
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__lead:has(> .footer__contact-panel)) + .footer__nav {
+			grid-column: 1 / -1;
+			grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+		}
+	}
+
+	/* Drawn: the place after everyone has gone home, on one line of ground that runs to both edges of the page. */
+	.footer:where(.footer--drawn) {
+		--footer-flat: color-mix(in srgb, var(--so-color-accent) 82%, var(--so-color-inverse));
+		--footer-paper: var(--so-color-inverse);
+		--footer-tint: color-mix(in srgb, currentColor 32%, var(--so-color-inverse));
+		overflow: clip;
+	}
+	.footer:where(.footer--drawn.footer--tone-light) {
+		--footer-flat: var(--so-color-accent);
+		--footer-paper: var(--so-color-surface);
+		--footer-tint: color-mix(in srgb, var(--so-color-brand) 42%, var(--so-color-surface));
+	}
+	.footer__scene {
+		position: relative;
+		border-block-end: 4px solid currentColor;
+	}
+	.footer__scene::after {
+		content: '';
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline: -100vw;
+		border-block-start: 4px solid currentColor;
+	}
+	.footer__drawing {
+		display: block;
+		width: 100%;
+		max-width: 44rem;
+		height: auto;
+		margin-inline-start: auto;
+		overflow: visible;
+		stroke: currentColor;
+		stroke-width: 4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.footer__flat {
+		fill: var(--footer-flat);
+	}
+	.footer__card {
+		fill: var(--footer-paper);
+	}
+	.footer__tint {
+		fill: var(--footer-tint);
+	}
+	/* What is printed on a lit pass is in dark ink. */
+	.footer__pen--print {
+		stroke: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
+	}
+	.footer__pen--thick {
+		stroke-width: 8;
+	}
+	.footer__strap {
+		stroke: color-mix(in srgb, currentColor 52%, var(--footer-paper));
+		stroke-width: 6;
+	}
+	.footer__end {
+		display: grid;
+		gap: var(--so-space-sm);
+	}
+	.footer__base:where(.footer--drawn *) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	@media (min-width: 768px) {
+		.footer__heading:where(.footer--drawn.footer--layout-default .footer__contact-panel > *) {
+			margin-block-end: var(--so-space-sm);
+		}
+		.footer__contact--facts:where(.footer--drawn.footer--layout-default *) {
+			gap: var(--so-space-md) var(--so-grid-gutter);
+			overflow: visible;
+			border-radius: 0;
+		}
+		.footer__contact-row:where(.footer--drawn.footer--layout-default .footer__contact--facts > *) {
+			padding: 0;
+			background: none;
+		}
+	}
+	@media (forced-colors: active) {
+		.footer__flat,
+		.footer__card,
+		.footer__tint {
+			fill: Canvas;
+		}
+		.footer__drawing,
+		.footer__strap,
+		.footer__pen--print {
+			stroke: CanvasText;
 		}
 	}
 </style>

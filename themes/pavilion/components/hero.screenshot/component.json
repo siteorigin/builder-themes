@@ -410,7 +410,8 @@
 			"label": "Screenshot",
 			"styleControls": [
 				"width",
-				"maxWidth"
+				"maxWidth",
+				"rowGap"
 			]
 		},
 		"frame": {
@@ -436,7 +437,8 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

@@ -52,12 +52,14 @@
 >
 	<div class={['info__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class={['info__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="info__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['info__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['info__lead', so_o?.lead]}>{lead}</p>{/if}
+			<div class={['info__intro-column', so_o?.introColumn]}>
+				<div class={['info__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="info__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['info__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['info__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
 			</div>
 		{/if}
 		{#if rows.length}
@@ -66,12 +68,14 @@
 					{#if rows.includes(item)}
 						<div class={['info__row', so_o?.row, so_oi?.[item.id]?.row]}>
 							<dt data-so-text={so_text?.('items.label', item.id)} class={['info__label', so_o?.rowLabel, so_oi?.[item.id]?.rowLabel]}>{item.label}</dt>
-							<dd class={['info__value', so_o?.rowValue, so_oi?.[item.id]?.rowValue]}>
-								{#if has(item.link)}
-									<SoLink link={item.link} appearance="link" class="info__link"><span data-so-text={so_text?.('items.value', item.id)}>{@render value(item.value)}</span></SoLink>
-								{:else}
-									<span data-so-text={so_text?.('items.value', item.id)}>{@render value(item.value)}</span>
-								{/if}
+							<dd class="info__answer">
+								<div class={['info__value', so_o?.rowValue, so_oi?.[item.id]?.rowValue]}>
+									{#if has(item.link)}
+										<SoLink link={item.link} appearance="link" class="info__link"><span data-so-text={so_text?.('items.value', item.id)}>{@render value(item.value)}</span></SoLink>
+									{:else}
+										<span data-so-text={so_text?.('items.value', item.id)}>{@render value(item.value)}</span>
+									{/if}
+								</div>
 							</dd>
 						</div>
 					{/if}
@@ -109,8 +113,10 @@
 		--info-label: var(--so-color-accent);
 	}
 
-	/* Stacked: intro, panel, action, one under the other. Beside (below) lays the same three on a grid. */
+	/* Stacked: intro, panel, action, one under the other. Beside (below) lays the same three on a grid, the intro taking
+	   the Container's share of its twelve columns. */
 	.info__inner {
+		--info-intro-share: 5;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -140,6 +146,7 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform);
+		overflow-wrap: break-word;
 	}
 	.info__lead:where(:not(:first-child)) {
 		margin-block-start: var(--so-space-xs);
@@ -188,6 +195,9 @@
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		font-variant-numeric: tabular-nums;
+	}
+	.info__intro-column,
+	.info__answer {
 		min-width: 0;
 	}
 	/* The row's padding gives the link its room: it is a fingertip tall without moving the text. */
@@ -197,13 +207,13 @@
 		text-decoration-color: currentColor;
 		/* Tabular figures widen the hyphens and dots of an email address or a web address; a link keeps the face's own. */
 		font-variant-numeric: normal;
-		padding-block: 0.4em;
-		margin-block: -0.4em;
+		padding-block: 0.45em;
+		margin-block: -0.45em;
 	}
 
 	@media (min-width: 640px) {
 		.info__row {
-			grid-template-columns: 11em minmax(0, 1fr);
+			grid-template-columns: min(11em, 42%) minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 		}
 		.info__label {
@@ -216,22 +226,22 @@
 		:where(.info--layout-beside) .info__inner {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
-			grid-template-areas:
-				'intro intro intro intro intro panel panel panel panel panel panel panel'
-				'action action action action action panel panel panel panel panel panel panel';
 			grid-template-rows: auto 1fr;
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-lg);
 			align-items: start;
 		}
-		:where(.info--layout-beside) .info__intro {
-			grid-area: intro;
+		:where(.info--layout-beside) .info__intro-column {
+			grid-row: 1;
+			grid-column: 1 / calc(var(--info-intro-share) + 1);
 		}
 		:where(.info--layout-beside) .info__list {
-			grid-area: panel;
+			grid-row: 1 / span 2;
+			grid-column: calc(var(--info-intro-share) + 1) / -1;
 		}
 		:where(.info--layout-beside) .info__actions {
-			grid-area: action;
+			grid-row: 2;
+			grid-column: 1 / calc(var(--info-intro-share) + 1);
 		}
 		/* With no heading or lead beside it, the panel starts on the container's edge at a reading width, rather than
 		   sitting in the end columns beside nothing. */
@@ -252,5 +262,46 @@
 	}
 	:where(.info--intro-only) .info__lead {
 		max-width: none;
+	}
+
+	/*
+	 * Beside is one joined board: the title cell, with the action at its foot, and the ruled facts in the cell next to
+	 * it, all inside one outline. On a phone the title cell sits on top.
+	 */
+	:where(.info--layout-beside:not(.info--bare, .info--intro-only)) .info__inner {
+		gap: 0;
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
+		background: var(--info-cell);
+		overflow: hidden;
+	}
+	:where(.info--layout-beside:not(.info--bare, .info--intro-only)) .info__intro {
+		max-width: none;
+		padding: var(--so-space-board, var(--so-space-xl));
+	}
+	:where(.info--layout-beside:not(.info--bare, .info--intro-only)) .info__actions {
+		order: 1;
+		padding: var(--so-space-lg) var(--so-space-board, var(--so-space-xl)) var(--so-space-board, var(--so-space-xl));
+	}
+	:where(.info--layout-beside:not(.info--bare, .info--intro-only)) .info__list {
+		align-content: stretch;
+		border-width: 0;
+		border-block-start-width: 1px;
+		border-radius: 0;
+	}
+	:where(.info--layout-beside:not(.info--bare, .info--intro-only)) .info__row {
+		align-content: center;
+		padding-inline: var(--so-space-board, var(--so-space-xl));
+	}
+	@media (min-width: 1024px) {
+		:where(.info--layout-beside:not(.info--bare, .info--intro-only)) .info__inner {
+			align-items: stretch;
+		}
+		:where(.info--layout-beside:not(.info--bare, .info--intro-only)) .info__actions {
+			align-self: end;
+		}
+		:where(.info--layout-beside:not(.info--bare, .info--intro-only)) .info__list {
+			border-block-start-width: 0;
+			border-inline-start-width: 1px;
+		}
 	}
 </style>

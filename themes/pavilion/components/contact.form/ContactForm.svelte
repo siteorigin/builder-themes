@@ -24,6 +24,7 @@
 	import { has, isDate } from '../runtime/util.js';
 	import { visitorText } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
@@ -43,8 +44,10 @@
 		successMessage = '',
 		errorMessage = '',
 		privacyNotice = [],
+		contacts = [],
 		redirect = null,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_editing,
 		so_o = undefined,
@@ -55,6 +58,8 @@
 	} = $props();
 
 	const uid = $props.id();
+	// The other ways to reach you, beside the form: only those that say something.
+	const reachable = $derived((contacts ?? []).filter((way) => has(way?.value)));
 	// Each arrival on a page, the form's first included: a form in the header or footer stays as the visitor moves on.
 	let visits = 0;
 	// Set while the page after sending waits for the analytics' reports (count).
@@ -103,7 +108,7 @@
 	const unchoosable = $derived((fields ?? []).some((field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length));
 	const ready = $derived(connected && !ambiguous && !unchoosable);
 	// The heading rail is there only with something in it; without it the form stands alone at the start.
-	const intro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const intro = $derived(has(eyebrow) || has(heading) || has(lead) || reachable.length > 0);
 	// A hidden field is sent with the answers and never shown.
 	const isHidden = (field) => field?.type === 'hidden';
 
@@ -451,7 +456,7 @@
 	{/if}
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', intro && 'so-form__inner--split', so_o?.container]}>
 		{#if intro}
 			<div class={['so-form__intro', so_o?.intro]}>
@@ -467,11 +472,33 @@
 					{/if}
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if reachable.length}
+					<dl class="so-form__contacts">
+						{#each reachable as way (way.id)}
+							<div class={['so-form__contact', so_o?.contactRow]}>
+								<dt data-so-text={so_text?.('contacts.label', way.id)} class="so-form__contact-label">{way.label}</dt>
+								<dd class="so-form__contact-value">
+									{#if has(way.link)}<SoLink data-so-text={so_text?.('contacts.value', way.id)} link={way.link} appearance="plain" class="so-form__contact-link">{way.value}</SoLink>{:else}<span data-so-text={so_text?.('contacts.value', way.id)}>{way.value}</span>{/if}
+								</dd>
+							</div>
+						{/each}
+					</dl>
+				{/if}
 			</div>
 		{/if}
 		<div class={['so-form__panel', 'so-surface', so_o?.panel]}>
-			<!-- Why the form cannot send yet, said first, so nobody fills it in before reading it. -->
-			{#if !ready}<div class="so-form__messages"><p class="so-form__status so-form__status--setup so-form__setup" role="status">{notice}</p></div>{/if}
+			{#if variant_layout === 'pass'}
+				<svg class="so-form__lanyard" viewBox="0 0 320 150" aria-hidden="true">
+					<path class="so-form__strap so-form__strap--under" d="M503-420h44L178 118h-34Z" />
+					<path class="so-form__strap" d="M-227-420h44L176 118h-34Z" />
+					<path class="so-form__clip" d="M142 112h36v14h-9v24h-18v-24h-9Z" />
+				</svg>
+				<span class="so-form__slot" aria-hidden="true"></span>
+			{:else if variant_layout === 'letterbox'}
+				<!-- The inside of the front door, the note coming through its letterbox. -->
+				<span class="so-form__door" aria-hidden="true"><span class="so-form__glass"></span><span class="so-form__moulding"></span><span class="so-form__hinge"></span><span class="so-form__hinge so-form__hinge--low"></span><span class="so-form__handle"></span></span>
+				<span class="so-form__letterbox" aria-hidden="true"></span>
+			{/if}
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -567,6 +594,8 @@
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 				<!-- While a message sends the button keeps its focus and says so; it cannot send again until the reply. -->
 				<div class="so-form__actions">
+					<!-- Why the form cannot send yet: a quiet line beside the button it has switched off. -->
+					{#if !ready}<p class="so-form__status so-form__status--setup so-form__setup" role="status">{notice}</p>{/if}
 					<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
 						{status === 'sending' ? text().formSending : submitLabel || text().formSubmit}
 					</button>
@@ -716,6 +745,8 @@
 	}
 
 	.so-form__control {
+		/* A field jumped to, as the first wrong one is, stops below the header with its label in view. */
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 		display: block;
 		width: 100%;
 		min-width: 0;
@@ -748,8 +779,8 @@
 		background-repeat: no-repeat;
 		opacity: 1;
 	}
-	:where(.so-form__control:is(select):dir(rtl)) {
-		background-position: 20px 50%, 15px 50%;
+	.so-form__control:where(select:dir(rtl)) {
+		background-position: 15px 50%, 20px 50%;
 	}
 	@media (forced-colors: active) {
 		.so-form__control:where(select) {
@@ -932,7 +963,7 @@
 		box-shadow: inset 0 0 0 1px var(--so-form-error);
 	}
 	@media (hover: hover) {
-		:where(.so-form__option:hover .so-form__toggle:not(:checked, :disabled)) + .so-form__box {
+		:where(.so-form__option:hover .so-form__toggle:not(:checked, :disabled, [aria-invalid='true'], .so-form__choices[aria-invalid='true'] *)) + .so-form__box {
 			border-color: var(--so-form-edge-hover);
 			background: var(--so-form-raised);
 		}
@@ -945,6 +976,15 @@
 		}
 		:where(.so-form__toggle:checked) + .so-form__box {
 			background: CanvasText;
+		}
+		:where(.so-form__toggle:checked) + .so-form__box::after {
+			border-color: Canvas;
+		}
+		:where(.so-form__toggle:checked) + .so-form__box:where(.so-form__box--radio)::after {
+			background: Canvas;
+		}
+		:where(.so-form__toggle:focus-visible) + .so-form__box {
+			outline-color: Highlight;
 		}
 	}
 
@@ -1036,23 +1076,479 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-form-muted);
 	}
-	/* Cannot send yet: a ruled note above the first field, at reading size, so it is read before the form is filled in. */
+	/* Cannot send yet: small and quiet after the button, where a visitor looks to send. */
 	.so-form__status:where(.so-form__setup) {
-		margin: 0 0 var(--so-space-lg);
-		padding: var(--so-space-sm) var(--so-space-md);
-		border: 1px solid var(--so-color-border);
-		border-inline-start: 3px solid var(--so-color-brand);
-		border-radius: var(--so-radius-sm);
-		background: var(--so-color-surface-alt);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		color: var(--so-color-text);
+		order: 1;
+		flex: 1 1 14rem;
+		margin: 0;
+		padding: 0;
+		border: 0;
 	}
 	.so-form__status:where(.so-form__status--sent, .so-form__status--error) {
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 	.so-form__status:where(.so-form__status--error) {
 		color: var(--so-form-error);
+	}
+
+	/* Opening: the section opens its page, on the ground of the look's openings and with the title at a page's size. */
+	.so-form:where(.so-form--tone-opening) {
+		padding-block-start: var(--so-space-xl);
+		background: var(--so-color-opening, var(--so-color-background));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.so-form__intro:where(.so-form--tone-opening *) {
+		--so-surface-ink: var(--so-color-board-link, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-opening, var(--so-color-background));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+	}
+	.so-form__eyebrow:where(.so-form--tone-opening *) {
+		color: var(--so-color-board-link, var(--so-color-brand));
+	}
+	.so-form__heading:where(.so-form--tone-opening *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	.so-form__lead:where(.so-form--tone-opening *) {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	@media (min-width: 768px) {
+		.so-form:where(.so-form--tone-opening) {
+			padding-block-start: var(--so-space-2xl);
+		}
+	}
+
+	/* The other ways to reach you, ruled under the words on the section's own ground. */
+	.so-form__contacts {
+		margin-block: var(--so-space-lg) 0;
+		border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+	}
+	.so-form__contact {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: var(--so-space-md);
+		align-items: center;
+		min-height: 3.5rem;
+		padding-block: var(--so-space-xs);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+	}
+	.so-form__contact-label {
+		flex: 0 0 5rem;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	.so-form__contact-value {
+		flex: 1 1 0;
+		margin: 0;
+		/* Beside its label while its longest word fits there, under it when not. */
+		min-width: min-content;
+		max-width: 100%;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: 1.35;
+		font-weight: var(--so-text-h3-weight);
+		white-space: pre-line;
+		overflow-wrap: break-word;
+	}
+	:where(.so-form__contact-value) :global(a.so-form__contact-link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.22em;
+	}
+
+	/* Joined board: the words and the ways to reach you in the board's detail colour, the form the white cell beside. */
+	.so-form__inner:where(.so-form--layout-board *) {
+		gap: 0;
+		overflow: hidden;
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
+	}
+	.so-form__intro:where(.so-form--layout-board *) {
+		--so-surface-ink: var(--so-color-on-strip, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-strip, var(--so-color-brand));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+		padding: var(--so-space-board, var(--so-space-xl));
+		background: var(--so-color-strip, var(--so-color-brand));
+		color: var(--so-color-on-strip, var(--so-color-on-brand));
+	}
+	.so-form__eyebrow:where(.so-form--layout-board *),
+	.so-form__lead:where(.so-form--layout-board *) {
+		color: var(--so-color-on-strip-muted, var(--so-color-on-brand));
+	}
+	.so-form__panel:where(.so-form--layout-board *) {
+		border: 0;
+		border-radius: 0;
+	}
+	@media (min-width: 1024px) {
+		.so-form__inner:where(.so-form--layout-board .so-form__inner--split) {
+			grid-template-columns: calc(100% * var(--form-split) / 12) minmax(0, 1fr);
+			column-gap: 0;
+			align-items: stretch;
+		}
+	}
+
+	/* Short answers stand side by side where the panel has room for two. */
+	.so-form__choices {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+		column-gap: var(--so-space-md);
+	}
+	.so-form__choices > :where(:not(.so-form__option)) {
+		grid-column: 1 / -1;
+	}
+	/* Beside a long form the introduction and the contacts stay in view. */
+	@media (min-width: 1024px) {
+		.so-form__intro:where(:not(.so-form--layout-board *)) {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+			align-self: start;
+		}
+	}
+
+	/*
+	 * Exercise book: the section is a squared page with its margin ruled, the questions numbered down it and each
+	 * answered in a box drawn round it, as a sum leaves one empty for its answer.
+	 */
+	.so-form:where(.so-form--layout-exercise:not(.so-form--tone-inverse)),
+	.so-form__panel:where(.so-form--layout-exercise.so-form--tone-inverse *) {
+		--form-paper: var(--so-color-surface);
+		--form-line: color-mix(in srgb, var(--so-color-border) 62%, var(--form-paper));
+		position: relative;
+		background-color: var(--form-paper);
+		background-image: linear-gradient(var(--form-line) 1px, transparent 1px), linear-gradient(90deg, var(--form-line) 1px, transparent 1px);
+		background-size: 2rem 2rem;
+		background-position: 50% 0;
+		color: var(--so-color-text);
+	}
+	.so-form:where(.so-form--layout-exercise.so-form--tone-muted) {
+		--form-paper: var(--so-color-surface-alt);
+		--form-line: var(--so-color-border);
+	}
+	.so-form:where(.so-form--layout-exercise:not(.so-form--tone-inverse))::before {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: calc(max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2) - 0.625rem);
+		width: 2px;
+		background: var(--so-color-accent);
+	}
+	.so-form__intro:where(.so-form--layout-exercise:not(.so-form--tone-inverse) *) {
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+	}
+	.so-form__eyebrow:where(.so-form--layout-exercise:not(.so-form--tone-inverse) *) {
+		color: var(--so-color-brand);
+	}
+	.so-form__lead:where(.so-form--layout-exercise:not(.so-form--tone-inverse) *) {
+		color: var(--so-color-text);
+	}
+	.so-form__panel:where(.so-form--layout-exercise *) {
+		--so-form-edge: var(--so-color-text);
+		--so-form-edge-hover: var(--so-color-brand);
+		border: 0;
+		border-radius: 0;
+	}
+	.so-form__panel:where(.so-form--layout-exercise:not(.so-form--tone-inverse) *) {
+		padding: 0;
+		background: none;
+	}
+	.so-form__form:where(.so-form--layout-exercise *) {
+		counter-reset: question;
+		gap: 0;
+	}
+	.so-form__field:where(.so-form--layout-exercise *) {
+		counter-increment: question;
+		position: relative;
+		padding-block: var(--so-space-md) var(--so-space-lg);
+		padding-inline-start: 2.75rem;
+		border-block-start: 2px solid var(--so-color-text);
+	}
+	.so-form__field:where(.so-form--layout-exercise *)::before {
+		content: counter(question);
+		content: counter(question) / '';
+		position: absolute;
+		inset-block-start: var(--so-space-md);
+		inset-inline-start: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		color: var(--so-color-brand);
+	}
+	.so-form__label:where(.so-form--layout-exercise *) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+	}
+	.so-form__control:where(.so-form--layout-exercise *) {
+		min-height: 3.5rem;
+		border-width: 3px;
+		border-radius: 0;
+		font-size: var(--so-text-lead-size);
+	}
+	.so-form__box:where(.so-form--layout-exercise *) {
+		width: 1.5rem;
+		height: 1.5rem;
+		margin-block-start: calc((1lh - 1.5rem) / 2);
+		border-width: 3px;
+	}
+	/* A chosen answer is marked with the highlighter, in room kept for it, so nothing moves when it is chosen. */
+	.so-form__option-text:where(.so-form--layout-exercise *) {
+		padding-inline: 0.3em;
+		margin-inline: -0.3em;
+		border-radius: 0.2em 0.12em 0.24em 0.14em / 0.14em 0.26em 0.12em 0.22em;
+	}
+	.so-form__option-text:where(.so-form--layout-exercise .so-form__toggle:checked ~ *) {
+		background: var(--so-color-accent);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
+	}
+	.so-form__required:where(.so-form--layout-exercise .so-form__toggle:checked ~ * *) {
+		color: inherit;
+	}
+	/* A phone's list of answers shows as much of the one chosen as it can. */
+	@media (max-width: 767.98px) {
+		.so-form__control:where(.so-form--layout-exercise select) {
+			padding-inline-start: var(--so-space-sm);
+			font-size: var(--so-text-body-size);
+		}
+	}
+	.so-form__actions:where(.so-form--layout-exercise *) {
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 2px solid var(--so-color-text);
+	}
+
+	.so-form__next:where(.so-form--layout-exercise *) {
+		margin-block-start: var(--so-space-sm);
+	}
+
+	/* Pass: the form is a large pass on its lanyard, with the first answer, the name, written largest across it. */
+	.so-form:where(.so-form--layout-pass) {
+		--form-rail: var(--so-color-text);
+		overflow: clip;
+	}
+	.so-form:where(.so-form--layout-pass.so-form--tone-inverse) {
+		--form-rail: var(--so-color-on-inverse);
+	}
+	.so-form:where(.so-form--layout-pass.so-form--tone-opening) {
+		--form-rail: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.so-form__panel:where(.so-form--layout-pass *) {
+		position: relative;
+		margin-block-start: 5rem;
+		padding-block-start: 6.5rem;
+		border: 0;
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
+		background: linear-gradient(var(--so-color-accent) 4.5rem, var(--so-color-surface) 4.5rem);
+	}
+	.so-form__lanyard {
+		position: absolute;
+		z-index: 1;
+		inset-block-end: calc(100% - 2.875rem);
+		inset-inline-start: calc(50% - 6rem);
+		display: block;
+		width: 12rem;
+		height: auto;
+		overflow: visible;
+		pointer-events: none;
+	}
+	.so-form__strap {
+		fill: color-mix(in srgb, var(--so-color-brand) 62%, var(--so-color-on-brand));
+	}
+	.so-form__strap:where(.so-form__strap--under) {
+		fill: color-mix(in srgb, var(--so-color-brand) 84%, var(--so-color-on-brand));
+	}
+	.so-form__clip {
+		fill: color-mix(in srgb, var(--so-color-on-inverse) 60%, var(--so-color-inverse));
+	}
+	.so-form__slot {
+		position: absolute;
+		inset-block-start: 1.75rem;
+		inset-inline-start: calc(50% - 3rem);
+		width: 6rem;
+		height: 1rem;
+		border-radius: 1em;
+		background: var(--so-color-inverse);
+	}
+	.so-form__control:where(.so-form--layout-pass *, .so-form--layout-letterbox *) {
+		padding-inline: 0.15em;
+		border-width: 0 0 2px;
+		border-radius: 0;
+	}
+	.so-form__control:where(.so-form--layout-pass select, .so-form--layout-letterbox select) {
+		padding-inline-end: calc(var(--so-space-md) + 22px);
+	}
+	.so-form__control:where(.so-form--layout-pass .so-form__field:not(.so-form__field ~ *) > [type='text']) {
+		min-height: 4.5rem;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	/* Under the words, the lanyard hangs from a rail of its own rather than from the top of the page across them. */
+	@media (max-width: 1023.98px) {
+		.so-form__panel:where(.so-form--layout-pass .so-form__inner--split *)::before {
+			content: '';
+			position: absolute;
+			inset-block-start: calc(-5rem - var(--so-space-sm));
+			inset-inline-start: calc(50% - 7rem);
+			width: 14rem;
+			height: 0.5rem;
+			border-radius: 1em;
+			background: var(--form-rail);
+		}
+		.so-form__lanyard:where(.so-form__inner--split *) {
+			clip-path: inset(calc(100% - 7.625rem - var(--so-space-sm)) -100vw 0);
+		}
+	}
+	@media (min-width: 1024px) {
+		.so-form__panel:where(.so-form--layout-pass *) {
+			margin-block-start: 3rem;
+			padding-block-start: 7rem;
+		}
+	}
+
+	/*
+	 * Letterbox: the front door from inside, as tall as the section, and the form a note hanging out of its letterbox.
+	 * Under the words (a phone, a tablet) the door is as wide as the page; beside them it stands round the note.
+	 */
+	.so-form:where(.so-form--layout-letterbox) {
+		--form-door-aside: var(--so-container-gutter);
+		/* From the door's top to the note: its glass, then the letterbox. */
+		--form-door-top: 12rem;
+		/* How far the door runs past the section, which cuts it off, so it fills one of any height. */
+		--form-door-past: 200vh;
+		--form-door-ink: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
+		isolation: isolate;
+		overflow: clip;
+	}
+	.so-form__panel:where(.so-form--layout-letterbox *) {
+		position: relative;
+		margin-inline: var(--so-space-sm);
+		padding-block-start: var(--so-space-xl);
+		/* The room above the note is the panel's own, so it stands as tall as the words beside it. */
+		border: solid transparent;
+		border-width: var(--form-door-top) 0 0;
+		border-radius: 0;
+		background: padding-box linear-gradient(color-mix(in srgb, var(--so-color-text) 24%, var(--so-color-surface)), var(--so-color-surface) 1.25rem);
+	}
+	.so-form__door {
+		position: absolute;
+		z-index: -1;
+		inset-block: calc(-1 * var(--form-door-top)) calc(-1 * var(--form-door-past));
+		inset-inline: calc(-1 * var(--form-door-aside) - var(--so-space-sm));
+		border-block-start: var(--so-space-sm) solid var(--so-color-brand);
+		background: var(--so-color-accent);
+	}
+	/* The door's two raised panels, one above the letterbox's rail and one below. */
+	.so-form__moulding {
+		position: absolute;
+		inset: calc(var(--form-door-top) + 2rem) var(--so-space-sm) calc(var(--form-door-past) - var(--so-space-section) + var(--so-space-md));
+		border: 3px solid color-mix(in srgb, var(--form-door-ink) 34%, var(--so-color-accent));
+	}
+	.so-form__hinge,
+	.so-form__handle {
+		display: none;
+	}
+	/* Three panes of frosted glass, the light behind them. */
+	.so-form__glass {
+		position: absolute;
+		inset-block-start: var(--so-space-md);
+		inset-inline: calc(var(--form-door-aside) - var(--so-space-sm));
+		height: 4.75rem;
+		border: 3px solid var(--form-door-ink);
+		background:
+			linear-gradient(90deg, transparent calc(33.33% - 1.5px), var(--form-door-ink) 0 calc(33.33% + 1.5px), transparent 0 calc(66.67% - 1.5px), var(--form-door-ink) 0 calc(66.67% + 1.5px), transparent 0),
+			linear-gradient(115deg, transparent 42%, var(--so-color-surface) 0 50%, transparent 0 54%, var(--so-color-surface) 0 57%, transparent 0),
+			color-mix(in srgb, var(--so-color-brand) 22%, var(--so-color-surface));
+	}
+	/* The letterbox: its plate on the door, and the dark of the slot the note comes out of. */
+	.so-form__letterbox {
+		position: absolute;
+		inset-block-end: calc(100% - 0.5rem);
+		inset-inline: calc(-1 * var(--so-space-sm));
+		height: 4rem;
+		border: 3px solid var(--form-door-ink);
+		border-radius: var(--so-radius-sm);
+		background: linear-gradient(color-mix(in srgb, var(--so-color-surface) 88%, var(--form-door-ink)) 2.25rem, var(--form-door-ink) 2.25rem);
+	}
+	.so-form__panel:where(.so-form--layout-letterbox *)::after {
+		content: '';
+		position: absolute;
+		inset-block-start: -0.5rem;
+		inset-inline: 0;
+		height: 0.75rem;
+		background: color-mix(in srgb, var(--so-color-text) 24%, var(--so-color-surface));
+	}
+	@media (min-width: 1024px) {
+		.so-form:where(.so-form--layout-letterbox) {
+			--form-door-aside: calc(var(--so-space-2xl) + var(--so-space-sm));
+			--form-door-top: 9.5rem;
+		}
+		.so-form__panel:where(.so-form--layout-letterbox *) {
+			margin-inline: var(--form-door-aside);
+		}
+		.so-form__contact-label:where(.so-form--layout-letterbox *) {
+			flex-basis: 8.5rem;
+		}
+		.so-form__door {
+			inset-block-start: calc(-1 * var(--form-door-top) - var(--so-space-section) - var(--form-door-past));
+			inset-inline: calc(-1 * var(--form-door-aside));
+			border: var(--so-space-sm) solid var(--so-color-brand);
+			border-block-end: 0;
+		}
+		.so-form__glass {
+			inset-block-start: calc(var(--form-door-past) + var(--so-space-lg));
+			height: calc(var(--so-space-section) + var(--form-door-top) - 4rem - 2 * var(--so-space-lg) - var(--so-space-sm));
+		}
+		.so-form__moulding {
+			inset: calc(var(--form-door-past) + var(--so-space-section) + var(--form-door-top) + 1rem) var(--so-space-md) calc(var(--form-door-past) - var(--so-space-section) + var(--so-space-lg));
+		}
+		.so-form__handle {
+			position: absolute;
+			display: block;
+			inset-block-start: 50%;
+			inset-inline-start: var(--so-space-2xs);
+			width: 1.75rem;
+			height: 6rem;
+			border-radius: 1em;
+			background: radial-gradient(circle at 50% 1.6rem, color-mix(in srgb, var(--so-color-surface) 88%, var(--form-door-ink)) 0.62rem, transparent 0.66rem), var(--form-door-ink);
+		}
+		.so-form__hinge {
+			position: absolute;
+			display: block;
+			inset-block-start: calc(var(--form-door-past) + var(--so-space-section) + 3rem);
+			inset-inline-end: calc(-1 * var(--so-space-2xs));
+			width: 0.75rem;
+			height: 4rem;
+			background: var(--form-door-ink);
+		}
+		.so-form__hinge:where(.so-form__hinge--low) {
+			inset-block: auto calc(var(--form-door-past) - var(--so-space-section) + 5rem);
+		}
+	}
+	@media (forced-colors: active) {
+		.so-form__door,
+		.so-form__letterbox {
+			display: none;
+		}
+		.so-form__panel:where(.so-form--layout-letterbox *) {
+			border: 1px solid CanvasText;
+		}
+		.so-form__panel:where(.so-form--layout-letterbox *)::after {
+			content: none;
+		}
 	}
 </style>

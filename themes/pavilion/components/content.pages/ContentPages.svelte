@@ -76,7 +76,7 @@
 			</div>
 		{/if}
 		{#if filtering}
-			<div class="page-list__filter so-filter" role="group" aria-label={text().filterLabel} {@attach remember}>
+			<div class={['page-list__filter', 'so-filter', so_o?.filters]} role="group" aria-label={text().filterLabel} {@attach remember}>
 				<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
 				{#each categories as category (category.key)}
 					<button type="button" class="so-filter__pill" aria-pressed={active === category.key} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>
@@ -93,7 +93,7 @@
 								<SoImage image={item.image} sizes="auto, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 							{/if}
 							<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}</SoLink>
-							{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
+							{#if has(item.description)}<div class="page-list__summary"><p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p></div>{/if}
 						</li>
 					{/if}
 				{/each}
@@ -130,7 +130,8 @@
 		padding-inline: var(--so-container-gutter);
 	}
 	.page-list__inner {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xl);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -170,6 +171,9 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
 	}
 	.page-list__filter {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
 		margin-block-end: calc(var(--so-space-xl) * -1 + var(--so-space-lg));
 	}
 
@@ -235,14 +239,16 @@
 	:where(.page-list__card--picture) :global(.page-list__title) {
 		grid-column: 2;
 	}
-	.page-list__text {
+	.page-list__summary {
 		grid-column: 1;
 		grid-row: 2;
+	}
+	.page-list__text {
 		max-width: 38em;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
-	:where(.page-list__card--picture) .page-list__text {
+	:where(.page-list__card--picture) .page-list__summary {
 		grid-column: 2;
 	}
 	:where(.page-list--tone-default, .page-list--tone-muted) .page-list__text {
