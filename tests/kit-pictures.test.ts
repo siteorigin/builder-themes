@@ -3,11 +3,12 @@
  * shards, and how a picture that cannot be drawn is reported. Nothing here starts a browser: the Builder's renderer is
  * stood in for where drawing is checked.
  */
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative, sep } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AuthoredPack, SiteKit, ThemePack } from '@catalogue/pack';
+import type { SiteKit } from '@catalogue/content';
+import type { AuthoredPack, ThemePack } from '@catalogue/pack';
 import { PUBLISHED_THEMES } from '@themes/index';
 import { DRAWING_ENTRIES, GLOBAL_INPUTS, importClosure, publishedFolders, reachedThemes, REGISTRY } from '../shared/theme-reach';
 
@@ -30,6 +31,7 @@ describe('the published themes a change reaches', () => {
   it('refuses a PUBLISHED_THEMES it cannot read rather than guess', () => {
     expect(() => publishedFolders('export const THEMES = [];')).toThrow(/no PUBLISHED_THEMES list/);
     expect(() => publishedFolders("import { A } from './a';\nexport const PUBLISHED_THEMES = [A, ...more];")).toThrow(/lists \.\.\.more/);
+    expect(() => publishedFolders("import { A } from './a';\nexport const PUBLISHED_THEMES = [A, STRAY];")).toThrow(/lists STRAY/);
     expect(publishedFolders("import { A_PACK } from './a';\nimport { B_PACK } from './b';\nexport const PUBLISHED_THEMES: X[] = [\n  B_PACK,\n  A_PACK,\n];")).toEqual(['b', 'a']);
   });
 
@@ -41,6 +43,13 @@ describe('the published themes a change reaches', () => {
     const [, second] = published;
     expect(reach([`themes/${second}/components/hero.split/component.json`])).toEqual([second]);
     expect(reach([`themes/${second}/media/gone.jpg`])).toEqual([second]);
+    expect(reach([`themes/${published[0]}/pack.ts`, `themes/${second}/kits/x.ts`])).toEqual([published[0], second]);
+  });
+
+  it('can leave sample pictures to the own-folder rule: every published theme reads its own', () => {
+    const top = realpathSync(root);
+    for (const theme of PUBLISHED_THEMES)
+      for (const m of theme.media ?? []) expect(relative(top, realpathSync(m.src)).split(sep).join('/'), `${theme.id} ${m.id}`).toMatch(new RegExp(`^themes/${theme.id}/`));
   });
 
   it('reaches every theme that imports a changed shared helper', () => {
@@ -49,13 +58,15 @@ describe('the published themes a change reaches', () => {
   });
 
   it('reaches every theme through the Builder pin, the installed packages, the aliases and the drawing code', () => {
-    for (const path of [...GLOBAL_INPUTS, ...DRAWING_ENTRIES, 'shared/release.ts', 'shared/media.ts']) expect(reach([path]), path).toEqual(published);
+    for (const path of ['builder', 'package-lock.json', 'tsconfig.json', 'shared/build.ts', 'shared/previews.ts', 'scripts/kit-pictures.ts', 'shared/kit-pictures.ts', 'shared/release.ts', 'shared/media.ts', 'shared/commit-time.ts'])
+      expect(reach([path]), path).toEqual(published);
   });
 
   it('reaches a theme the change publishes, and none when a theme in progress is added or the list is only reformatted', () => {
     const last = published.at(-1)!;
     expect(reach([REGISTRY], published.slice(0, -1))).toEqual([last]);
-    expect(reach([REGISTRY])).toEqual([]);
+    expect(reach([REGISTRY], [...published].reverse())).toEqual([]);
+    expect(reach([REGISTRY, 'themes/newcomer/index.ts'])).toEqual([]);
   });
 
   describe('in a repository of its own', () => {
@@ -94,9 +105,10 @@ describe('the published themes a change reaches', () => {
 
   it("keeps CI's quick test of the diff wide enough for every path that can reach a theme", () => {
     const ci = readFileSync(join(root, '.github/workflows/ci.yml'), 'utf8');
-    const pattern = /grep -qE '([^']+)'/.exec(ci)?.[1];
-    expect(pattern, 'the kit-picture-themes job tests the diff with grep -qE').toBeTruthy();
-    const quick = new RegExp(pattern!);
+    const specs = /git diff --quiet --no-renames HEAD\^1 HEAD -- (.+?)(?: \|\||$)/m.exec(ci)?.[1].split(' ');
+    expect(specs, 'the kit-picture-themes job tests the diff with git diff --quiet and pathspecs').toBeTruthy();
+    const quick = { test: (p: string) => specs!.some((spec) => p === spec || p.startsWith(`${spec}/`)) };
+    expect(specs).toContain('scripts/kit-picture-themes.ts');
     const paths = new Set([...GLOBAL_INPUTS, ...importClosure(root, DRAWING_ENTRIES, (f) => f.startsWith('themes/')), REGISTRY]);
     for (const id of published) for (const f of importClosure(root, [`themes/${id}/index.ts`], (f) => f === REGISTRY)) paths.add(f);
     paths.add(`themes/${published[0]}/media/any.jpg`);
@@ -154,8 +166,8 @@ describe('drawing kit pictures', () => {
 
   it("draws the chosen kits' covers and captures as a release requires them, and counts every one", async () => {
     // Kit two: three pages in its own style and one other, on two screens.
-    render.fn.mockResolvedValue({ covers: rendered(12), captures: rendered(12) });
-    await expect(drawKitPictures(authored, root, '/cache', ['two'])).resolves.toEqual({ kits: ['two'], covers: 12, captures: 12, drawn: 24 });
+    render.fn.mockResolvedValue({ covers: { ...rendered(12), drawn: 5 }, captures: { ...rendered(12), drawn: 2 } });
+    await expect(drawKitPictures(authored, root, '/cache', ['two'])).resolves.toEqual({ kits: ['two'], covers: 12, captures: 12, drawn: 7 });
     const [drawnPack, drawnFiles, cache, opts] = render.fn.mock.calls[0];
     expect(drawnPack.siteKits.map((k: SiteKit) => k.id)).toEqual(['two']);
     expect(drawnPack.media).toBe(pack.media);
@@ -168,13 +180,21 @@ describe('drawing kit pictures', () => {
     await expect(drawKitPictures(authored, root, '/cache')).rejects.toThrow('19 of its 20 full-length captures were made.');
     render.fn.mockResolvedValue({ covers: null, captures: rendered(20) });
     await expect(drawKitPictures(authored, root, '/cache')).rejects.toThrow('0 of its 20 kit covers were drawn.');
+    render.fn.mockResolvedValue({ covers: rendered(21), captures: rendered(20) });
+    await expect(drawKitPictures(authored, root, '/cache')).rejects.toThrow('21 of its 20 kit covers were drawn.');
   });
 
   it('refuses a kit the theme does not have, or a release missing a sample picture, before drawing', async () => {
     await expect(drawKitPictures(authored, root, '/cache', ['three'])).rejects.toThrow('it has no site kit three.');
-    release.value = { pack, files, bytes: new Map() };
+    release.value = { pack, files, bytes: new Map([['media/other.webp', Buffer.from('webp')]]) };
     await expect(drawKitPictures(authored, root, '/cache')).rejects.toThrow('the release lists sample pictures it does not carry: hero.');
     expect(render.fn).not.toHaveBeenCalled();
+  });
+
+  it('passes on a failure the renderer names, as it named it', async () => {
+    const error = new Error("mytheme: the Two site kit's Home page on a phone screen: the release does not have /assets/x.webp.");
+    render.fn.mockRejectedValue(error);
+    await expect(drawKitPictures(authored, root, '/cache')).rejects.toBe(error);
   });
 
   it("names the theme, kit, page, style and screen of each picture the renderer could not draw, the kit's own style included", () => {

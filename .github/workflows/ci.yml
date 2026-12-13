@@ -12,6 +12,11 @@ on:
 permissions:
   contents: read
 
+# Bash with pipefail, so a command that fails before a pipe fails its step.
+defaults:
+  run:
+    shell: bash
+
 # A new push to a pull request cancels the run on its previous head.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
@@ -66,15 +71,18 @@ jobs:
           persist-credentials: false
           submodules: false
           fetch-depth: 2
-      # Every path that can reach a published theme's pictures is in one of these (tests/kit-pictures.test.ts).
+      # Every path that can reach a published theme's pictures is under one of these pathspecs (tests/kit-pictures.test.ts).
+      # `git diff --quiet` exits 1 when one changed, 0 when none did, and anything else when it could not tell.
       - id: paths
         name: Paths that can reach a theme
         run: |
-          if git diff --no-renames --name-only HEAD^1 HEAD | grep -qE '^(themes/|shared/|scripts/kit-pictures\.ts$|builder$|package-lock\.json$|tsconfig\.json$)'; then
-            echo "any=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "any=false" >> "$GITHUB_OUTPUT"
-          fi
+          status=0
+          git diff --quiet --no-renames HEAD^1 HEAD -- themes shared scripts/kit-pictures.ts scripts/kit-picture-themes.ts builder package-lock.json tsconfig.json || status=$?
+          case "$status" in
+            0) echo "any=false" >> "$GITHUB_OUTPUT" ;;
+            1) echo "any=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error title=Kit picture themes::git diff could not compare the change with its base ($status)."; exit 1 ;;
+          esac
       - name: Check out the builder submodule
         if: ${{ steps.paths.outputs.any == 'true' }}
         run: |
@@ -95,6 +103,11 @@ jobs:
           else
             echo "No path the change touches can reach a published theme's kit pictures."
             jobs='[]'
+          fi
+          # A JSON array of at most 256 jobs (a matrix's limit), or the step fails here rather than in the matrix.
+          if ! jq -e 'type == "array" and length <= 256 and all(.[]; (.theme | type) == "string" and (.shard | type) == "string")' <<<"$jobs" > /dev/null; then
+            echo "::error title=Kit picture themes::The selector printed no list of jobs: $jobs"
+            exit 1
           fi
           echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
 
@@ -128,8 +141,9 @@ jobs:
       # As the release run installs it: Playwright's pinned headless shell alone.
       - name: Install Chromium
         run: npx playwright install --only-shell chromium
+      # The script itself, not its npm alias, so what CI runs is what shared/theme-reach.ts follows.
       - name: Draw the kit pictures
-        run: npm run kit-pictures -- --only "${{ matrix.theme }}" --shard "${{ matrix.shard }}"
+        run: npx tsx --tsconfig tsconfig.json scripts/kit-pictures.ts --only "${{ matrix.theme }}" --shard "${{ matrix.shard }}"
 
   # The one check for kit pictures, whatever the change reaches: green when every shard drew whole, or when there was
   # nothing to draw; red when listing the themes failed or any shard did.
@@ -143,13 +157,17 @@ jobs:
       - name: Every reached theme's pictures drawn
         env:
           LISTED: ${{ needs.kit-picture-themes.result }}
+          JOBS: ${{ needs.kit-picture-themes.outputs.jobs }}
           DRAWN: ${{ needs.kit-pictures.result }}
         run: |
           if [ "$LISTED" != success ]; then
             echo "::error title=Kit pictures::The themes the change reaches could not be listed ($LISTED)."
             exit 1
           fi
-          if [ "$DRAWN" != success ] && [ "$DRAWN" != skipped ]; then
+          # Skipped only when there was nothing to draw.
+          if [ "$DRAWN" = skipped ] && [ "$JOBS" = '[]' ]; then
+            echo "The change reaches no published theme's kit pictures."
+          elif [ "$DRAWN" != success ]; then
             echo "::error title=Kit pictures::A theme's kit pictures could not all be drawn ($DRAWN): see the Kit pictures jobs."
             exit 1
           fi

@@ -8,9 +8,12 @@
  * build makes it (releaseOf), every kit page in each of its cover styles on both screens, exactly as `npm run sopack`
  * draws them beside a release. A large theme is drawn in shards of whole kits, so no one CI job takes half an hour.
  */
-import { coverStyles, renderKitPictures } from '@builder-scripts/packs/previews';
-import { COVER_VIEWPORTS } from '@catalogue/content';
-import type { AuthoredPack, SiteKit, ThemePack } from '@catalogue/pack';
+import { coverSiteName, coverStyles, renderKitPictures, renderSitePages } from '@builder-scripts/packs/previews';
+import { COVER_VIEWPORTS, type SiteKit } from '@catalogue/content';
+import { registerPacks } from '@catalogue/index';
+import type { AuthoredPack, ThemePack } from '@catalogue/pack';
+import { createStarterState } from '@catalogue/starters';
+import { generateProject } from '@generator/index';
 import { absentMedia, releaseOf } from './release';
 
 /**
@@ -44,7 +47,7 @@ export function kitShards(pack: Pick<ThemePack, 'styleVariations' | 'siteKits'>,
 
 /** `i/n` (1-based) as numbers, or a reason it is not a shard. */
 export function parseShard(value: string): { index: number; count: number } {
-  const m = /^(\d+)\/(\d+)$/.exec(value);
+  const m = /^(\d{1,4})\/(\d{1,4})$/.exec(value);
   const index = m ? Number(m[1]) : NaN;
   const count = m ? Number(m[2]) : NaN;
   if (!(index >= 1 && count >= 1 && index <= count)) throw new Error(`--shard takes <i>/<n>, such as 2/3, not "${value}".`);
@@ -91,9 +94,49 @@ export async function drawKitPictures(authored: AuthoredPack, root: string, cach
   // The pack as the release has it, its kits narrowed to this shard's: each kit's pages are made, and their pictures
   // keyed, from the kit and the theme alone, so they are the same pictures the whole release draws.
   const pack: ThemePack = { ...release.pack, siteKits: chosen };
-  const { covers, captures } = await renderKitPictures(pack, release.files, cacheDir, { require: true, media: release.bytes, covers: true, captures: true });
+  const { covers, captures } = await renderKitPictures(pack, release.files, cacheDir, { require: true, media: release.bytes, covers: true, captures: true }).catch(async (e: unknown) => {
+    // The renderer names the kit, page, style and screen of a picture it could not draw; a page that could not be made
+    // or rendered at all fails before any picture is, with only the error itself, so find where.
+    const where = e instanceof Error && !e.message.includes(' site kit') ? await pageThatFails(pack) : undefined;
+    throw where ? new Error(`${where}: ${(e as Error).message}`) : e;
+  });
   const want = chosen.reduce((n, kit) => n + kitWeight(pack, kit), 0) * Object.keys(COVER_VIEWPORTS).length;
   if (!covers || covers.count !== want) throw new Error(`${covers?.count ?? 0} of its ${want} kit covers were drawn.`);
   if (!captures || captures.count !== want) throw new Error(`${captures?.count ?? 0} of its ${want} full-length captures were made.`);
   return { kits: chosen.map((k) => k.id), covers: covers.count, captures: captures.count, drawn: covers.drawn + captures.drawn };
+}
+
+/** How a style reads in a failure: the kit's own, or a style variation by its name. */
+const styleName = (pack: Pick<ThemePack, 'styleVariations'>, variation: string | undefined) =>
+  variation === undefined ? 'its own style' : `its ${pack.styleVariations?.find((v) => v.id === variation)?.name ?? variation} style`;
+
+/**
+ * The first kit page of `pack` that cannot be made or rendered, as the renderer makes each (kitPagesHtml): each kit in
+ * each of its cover styles, made as New project makes it and generated, then each page rendered on its own. Named as
+ * the kit, page and style, on both screens, since it fails before either is drawn; undefined when every page renders.
+ * Only a failure is looked into this way, page by page.
+ */
+async function pageThatFails(pack: ThemePack): Promise<string | undefined> {
+  registerPacks([pack]);
+  for (const kit of pack.siteKits ?? [])
+    for (const variation of coverStyles(pack, kit)) {
+      const style = styleName(pack, variation);
+      let made: { state: ReturnType<typeof createStarterState>; generated: ReturnType<typeof generateProject> };
+      try {
+        const state = createStarterState(kit.id, coverSiteName(kit), true, pack.id, variation);
+        made = { state, generated: generateProject(state, { shopSamples: true }) };
+      } catch {
+        return `the ${kit.name} site kit in ${style} cannot be made, so none of its pages is drawn on either screen`;
+      }
+      for (const page of kit.pages) {
+        const id = made.state.site.pageOrder.find((pageId) => made.state.pages[pageId].route === page.route);
+        if (!id) return `the ${kit.name} site kit in ${style} makes no ${page.title} page at ${page.route}, so it is drawn on neither screen`;
+        try {
+          await renderSitePages(made.generated, made.state, [id]);
+        } catch {
+          return `the ${kit.name} site kit's ${page.title} page in ${style} cannot be rendered, so it is drawn on neither screen`;
+        }
+      }
+    }
+  return undefined;
 }

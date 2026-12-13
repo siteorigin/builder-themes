@@ -10,7 +10,11 @@
  *   aliases (`@themes/*`): the shared helpers it is built with, another theme's files it borrows;
  * - its line in PUBLISHED_THEMES, when the change publishes it;
  * - anything every release's pictures are drawn with (DRAWING_ENTRIES and what they import, GLOBAL_INPUTS): the
- *   Builder pin, the installed packages (fonts, Chromium, the image encoder), the aliases, the drawing code.
+ *   Builder pin, the installed packages (fonts, Chromium, the image encoder), the aliases, the drawing code, the
+ *   release's call to it.
+ *
+ * A theme's sample pictures are read from its own folder (tests/kit-pictures.test.ts holds every published theme to
+ * that), so they need no rule of their own.
  *
  * Anything else (docs, tests, the catalogue, other scripts, a theme in progress) reaches none.
  */
@@ -20,8 +24,12 @@ import { join, relative, sep } from 'node:path';
 import ts from 'typescript';
 import { moduleSpecifiers, resolveRelative } from './imports';
 
-/** Changed paths that reach every published theme's pictures. */
-export const GLOBAL_INPUTS = ['builder', 'package-lock.json', 'tsconfig.json'];
+/**
+ * Changed paths that reach every published theme's pictures: the Builder pin, the installed packages, the aliases, and
+ * the release's own way of drawing them (shared/build.ts, shared/previews.ts), which the pull request check does not
+ * run but a release does.
+ */
+export const GLOBAL_INPUTS = ['builder', 'package-lock.json', 'tsconfig.json', 'shared/build.ts', 'shared/previews.ts'];
 
 /**
  * The modules that draw the pictures: they, and every file of this repository they import outside `themes/`, reach

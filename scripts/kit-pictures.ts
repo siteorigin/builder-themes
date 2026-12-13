@@ -14,10 +14,12 @@ import { join } from 'node:path';
 import type { AuthoredPack } from '@catalogue/pack';
 import { PUBLISHED_THEMES } from '../themes/index';
 import { annotation } from '../shared/annotation';
+import { atCommitTime } from '../shared/commit-time';
 import { drawKitPictures, kitShards, namedFailure, parseShard } from '../shared/kit-pictures';
 import { packOf } from '../shared/release';
 
-// The date a page draws (a `{year}`) is read in UTC, as the release reads it.
+// The date a page draws (a `{year}`, the upcoming events a kit lists) is read in UTC, on the day of the commit, as the
+// release reads it (atCommitTime).
 process.env.TZ = 'UTC';
 
 const root = process.cwd();
@@ -29,6 +31,7 @@ for (let i = 0; i < args.length; i++) {
   const value = args[i + 1];
   if (!args[i].startsWith('--') || !OPTIONS.includes(name)) throw new Error(`Unknown argument ${args[i]}: see scripts/kit-pictures.ts.`);
   if (value === undefined || value === '' || value.startsWith('--')) throw new Error(`--${name} needs a value.`);
+  if (name in opts) throw new Error(`--${name} is given twice: name every theme in one --only, separated by commas.`);
   opts[name] = value;
   i++;
 }
@@ -54,7 +57,7 @@ for (const theme of themes) {
       part = ` (shard ${shard.index} of ${shard.count}: ${kits.join(', ')})`;
     }
     const t = Date.now();
-    const drawn = await drawKitPictures(theme, root, join(root, '.tmp', 'kit-pictures', theme.id), kits);
+    const drawn = await atCommitTime(root, () => drawKitPictures(theme, root, join(root, '.tmp', 'kit-pictures', theme.id), kits));
     console.log(`${theme.id}${part}: ${drawn.covers} covers and ${drawn.captures} full-length captures of ${drawn.kits.length} site kit${drawn.kits.length === 1 ? '' : 's'} (${drawn.drawn} drawn) in ${((Date.now() - t) / 1000).toFixed(1)}s.`);
   } catch (e) {
     const failure = namedFailure(theme.id, e);
