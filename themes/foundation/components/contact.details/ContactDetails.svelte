@@ -1,8 +1,5 @@
 <script>
-	/**
-	 * Contact details: the ways to reach the business (email, phone, address, hours), one ruled list with an icon
-	 * to each, beside a heading and one action from desktop up. A method with a link is one generous target, its value the link.
-	 */
+	/** Contact details in a ruled list, with one action under the introduction. */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -11,12 +8,13 @@
 		eyebrow = 'Contact',
 		heading = 'Let’s talk about your project',
 		headingLevel = 'h2',
-		lead = 'The quickest way to reach us is by email or phone. We reply to every inquiry within two working days.',
+		lead = 'Email us a sketch or call to talk through the room. If you’d like to see materials in person, ask us to arrange a visit.',
 		items = [],
 		actionLabel = 'Email us',
 		actionLink = { href: 'mailto:hello@example.com' },
 		variant_tone = 'default',
 		so_text,
+		so_editing = false,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -26,6 +24,8 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const action = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+
 	// A value that is one email address, in the parts a narrow card may break it between: its name with the "@", then
 	// each part of its domain from its dot on. Null for any other value.
 	function emailParts(value) {
@@ -39,10 +39,9 @@
 <!-- An email address too long for its card breaks after its "@" or before a dot, never inside a part, so a line never
      ends in the middle of ".example". The breaks add nothing to the text a visitor copies. -->
 {#snippet value(copy)}{@const parts = emailParts(copy)}{#if parts}{#each parts as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{copy}{/if}{/snippet}
-
-<section class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['contact', 'so-section', so_editing && 'contact--editing', `contact--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['contact__inner', so_o?.container]}>
-		{#if hasIntro || has(actionLabel)}
+		{#if hasIntro || action}
 			<div class={['contact__content', so_o?.content]}>
 				{#if hasIntro}
 					<div class={['contact__intro', so_o?.intro]}>
@@ -53,20 +52,22 @@
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['contact__lead', so_o?.lead]}>{lead}</p>{/if}
 					</div>
 				{/if}
-				{#if has(actionLabel)}
+				{#if action}
 					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={so_o?.action}>{actionLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}
 		<ul class={['contact__list', so_o?.list]}>
 			{#each items as item (item.id)}
-				<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-					<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
-					<div class="contact__text">
-						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
-						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{@render value(item.value)}</SoLink>
-					</div>
-				</li>
+				{#if has(item.value) || (so_editing && has(item.label))}
+					<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
+						{#if has(item.icon)}<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>{/if}
+						<div class="contact__text">
+							{#if has(item.label)}<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>{/if}
+							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{@render value(item.value)}</SoLink>
+						</div>
+					</li>
+				{/if}
 			{/each}
 		</ul>
 	</div>
@@ -89,7 +90,13 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	.contact:where(:not(.contact--editing):not(:has(.contact__content, .contact__method))),
+	.contact__list:where(:not(:has(.contact__method))) {
+		display: none;
+	}
+
 	.contact__inner {
+		container: details / inline-size;
 		--contact-split: 6;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -110,7 +117,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: 760px;
+		max-width: min(100%, var(--so-container-reading));
 	}
 	.contact__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -134,7 +141,7 @@
 	}
 	.contact__lead {
 		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
+		max-width: 32em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -156,6 +163,9 @@
 	}
 	/* One list on the section's own ground, a hairline over each method. */
 	.contact__method {
+		position: relative;
+		isolation: isolate;
+		min-height: 44px;
 		display: flex;
 		align-items: start;
 		gap: var(--so-space-md);
@@ -165,7 +175,9 @@
 	.contact__icon {
 		display: flex;
 		align-items: center;
-		width: 32px;
+		flex: none;
+		width: 2rem;
+		max-width: 25%;
 		min-height: 40px;
 		font-size: calc(var(--so-text-body-size) * 1.375);
 		color: var(--so-color-brand);
@@ -176,7 +188,8 @@
 	.contact__text {
 		display: flex;
 		flex-direction: column;
-		gap: 2px;
+		min-width: 0;
+		align-self: center;
 	}
 	.contact__label {
 		font-family: var(--so-text-small-family);
@@ -191,41 +204,69 @@
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
-	/* The value's link reaches up over its label and a little below, so the whole row's text is one target. */
+	/* The link covers the whole row, including its icon and label. Its words sit
+	   above the extra hit area so an address can still be selected and copied. */
 	:where(.contact__text) :global(.contact__value) {
 		--so-btn-fg: currentColor;
-		width: 100%;
-		margin-block: calc(var(--so-space-lg) * -1) calc(var(--so-space-2xs) * -1);
-		padding-block: var(--so-space-lg) var(--so-space-2xs);
-		font-weight: var(--so-text-button-weight);
 		color: inherit;
+		font-weight: var(--so-text-button-weight);
+	}
+	:where(.contact__text) :global(a.contact__value) {
+		min-width: 44px;
+		min-height: 44px;
+		display: block;
+		pointer-events: auto;
+		margin-block: min(0px, (1lh - 44px) / 2);
+		padding-block: max(0px, (44px - 1lh) / 2);
+	}
+	:where(.contact__text) :global(a.contact__value)::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+	}
+	:where(.contact:not(.contact--editing)) .contact__method:where(:has(:global(a))) :where(.contact__icon, .contact__text) {
+		pointer-events: none;
+	}
+	:where(.contact__text) :global(a.contact__value:where(:focus-visible)) {
+		outline: none;
+	}
+	.contact__method:where(:has(:global(a:focus-visible))) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 3px;
 	}
 
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		.contact__list {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		/* An odd one out takes the whole last row, so its rule runs the full width. */
-		.contact__method:where(:last-child:nth-child(odd)) {
-			grid-column: 1 / -1;
-		}
-	}
-	/* From desktop the introduction and the methods share the row, equally to start. */
+	/* Share the line when both parts have room. A width set on the container in the
+	   inspector, or larger text, can bring the methods below the introduction. */
 	@media (min-width: 1024px) {
-		.contact__inner:where(:has(> .contact__content + .contact__list)) {
-			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--contact-split) / 12) minmax(0, 1fr);
-			gap: var(--so-space-3xl);
+		.contact__inner:where(:has(> .contact__content + .contact__list .contact__method)) {
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--contact-split) / 12) minmax(0, 1fr);
+			align-items: start;
 		}
 		.contact__lead {
 			margin-block-start: var(--so-space-md);
 		}
 	}
-
-	/* At phone width a short value is still a fingertip wide and tall. */
-	@media (max-width: 767.98px) {
-		:where(.contact__text) :global(a.contact__value) {
-			min-width: 44px;
-			min-height: 44px;
+	@container details (width < 56rem) {
+		.contact__content,
+		.contact__list {
+			grid-column: 1 / -1;
+		}
+	}
+	@container details (42rem <= width < 56rem) {
+		.contact__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.contact__method:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+	}
+	@container details (width >= 56rem) {
+		.contact__list:where(:only-child) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.contact__list:only-child) .contact__method:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

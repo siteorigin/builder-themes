@@ -63,7 +63,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "The quickest way to reach us is by email or phone. We reply to every inquiry within two working days.",
+			"default": "Email us a sketch or call to talk through the room. If you’d like to see materials in person, ask us to arrange a visit.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -86,7 +86,8 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": ""
+					"default": "",
+					"description": "Enter the number, address or hours to display. Rows with no value stay off the published page."
 				},
 				"link": {
 					"type": "link",
@@ -141,13 +142,15 @@
 			],
 			"max": 8,
 			"titleField": "label",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "List each way to reach you. A phone number or email link makes the whole row tappable. Leave opening hours and other notes unlinked."
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "Email us",
-			"group": "Action"
+			"group": "Action",
+			"description": "Choose a destination for this button. Clear the label to show just the contact details."
 		},
 		"actionLink": {
 			"type": "link",

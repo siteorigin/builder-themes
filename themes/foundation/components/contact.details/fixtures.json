@@ -16,5 +16,300 @@
         }
       }
     }
+  },
+  "empty": {
+    "props": { "eyebrow": "", "heading": "", "lead": "", "actionLabel": "", "actionLink": { "type": "none", "target": "" }, "items": [] }
+  },
+  "no-items": {
+    "props": { "items": [] }
+  },
+  "no-intro": {
+    "props": { "eyebrow": "", "heading": "", "lead": "", "actionLabel": "", "actionLink": { "type": "none", "target": "" } }
+  },
+  "one-item": {
+    "props": {
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "mail",
+          "label": "Email",
+          "value": "hello@example.com",
+          "link": { "type": "email", "target": "hello@example.com" }
+        }
+      ]
+    }
+  },
+  "max-items": {
+    "props": {
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "mail",
+          "label": "Email",
+          "value": "hello@example.com",
+          "link": { "type": "email", "target": "hello@example.com" }
+        },
+        { "id": "item-2", "icon": "phone", "label": "Phone", "value": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        {
+          "id": "item-3",
+          "icon": "map-pin",
+          "label": "Studio",
+          "value": "12 Harbor Lane, Millbrook",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "item-4",
+          "icon": "clock",
+          "label": "Hours",
+          "value": "Monday to Friday, 9am – 5pm",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "m5",
+          "icon": "mail",
+          "label": "Arrange a visit",
+          "value": "visits@example.com",
+          "link": { "type": "email", "target": "visits@example.com" }
+        },
+        {
+          "id": "m6",
+          "icon": "clock",
+          "label": "Weekends",
+          "value": "Saturdays by appointment",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "m7",
+          "icon": "mail",
+          "label": "News desk",
+          "value": "Press enquiries",
+          "link": { "type": "email", "target": "press@example.com" }
+        },
+        {
+          "id": "m8",
+          "icon": "map-pin",
+          "label": "Directions",
+          "value": "Find the entrance on Birch Lane",
+          "link": { "type": "url", "target": "https://example.com/directions" }
+        }
+      ]
+    },
+    "variants": { "tone": "muted" }
+  },
+  "blank-rows": {
+    "props": {
+      "items": [
+        { "id": "m1", "icon": "mail", "label": "", "value": "", "link": { "type": "none", "target": "" } },
+        { "id": "m2", "icon": "mail", "label": " ", "value": " ", "link": { "type": "url", "target": "https://example.com/" } },
+        { "id": "m3", "icon": "mail", "label": "Visit", "value": "", "link": { "type": "url", "target": "https://example.com/visit" } },
+        { "id": "m4", "icon": "mail", "label": "", "value": "hi@example.com", "link": { "type": "email", "target": "hi@example.com" } }
+      ]
+    }
+  },
+  "links-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "actionLabel": "",
+      "actionLink": { "type": "none", "target": "" },
+      "items": [
+        { "id": "m1", "icon": "mail", "label": "", "value": "", "link": { "type": "email", "target": "studio@example.com" } },
+        { "id": "m2", "icon": "mail", "label": "", "value": "", "link": { "type": "tel", "target": "+15550134" } }
+      ]
+    }
+  },
+  "values-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "actionLabel": "",
+      "actionLink": { "type": "none", "target": "" },
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "mail",
+          "label": "",
+          "value": "hello@example.com",
+          "link": { "type": "email", "target": "hello@example.com" }
+        },
+        { "id": "item-2", "icon": "phone", "label": "", "value": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        {
+          "id": "item-3",
+          "icon": "map-pin",
+          "label": "",
+          "value": "12 Harbor Lane, Millbrook",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "item-4",
+          "icon": "clock",
+          "label": "",
+          "value": "Monday to Friday, 9am – 5pm",
+          "link": { "type": "none", "target": "" }
+        }
+      ]
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "unlinked": {
+    "props": {
+      "actionLink": { "type": "none", "target": "" },
+      "items": [
+        { "id": "item-1", "icon": "mail", "label": "Email", "value": "hello@example.com", "link": { "type": "none", "target": "" } },
+        { "id": "item-2", "icon": "phone", "label": "Phone", "value": "+1 555 0134", "link": { "type": "none", "target": "" } },
+        {
+          "id": "item-3",
+          "icon": "map-pin",
+          "label": "Studio",
+          "value": "12 Harbor Lane, Millbrook",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "item-4",
+          "icon": "clock",
+          "label": "Hours",
+          "value": "Monday to Friday, 9am – 5pm",
+          "link": { "type": "none", "target": "" }
+        }
+      ]
+    }
+  },
+  "action-only": {
+    "props": { "eyebrow": "", "heading": "", "lead": "", "items": [] }
+  },
+  "long-copy": {
+    "props": {
+      "heading": "Tell us which part of the house you are working on and where you would like to begin.",
+      "items": [
+        {
+          "id": "m1",
+          "icon": "map-pin",
+          "label": "Where to find our design and technical team",
+          "value": "Millbrook Community Workshop, 44 East Harbour Road, behind the market, Millbrook",
+          "link": { "type": "url", "target": "https://example.com/visit" }
+        },
+        {
+          "id": "m2",
+          "icon": "mail",
+          "label": "Email",
+          "value": "first-visit-and-design-appointments@millbrookarchitectureanddesign.example.com",
+          "link": { "type": "email", "target": "first-visit-and-design-appointments@millbrookarchitectureanddesign.example.com" }
+        }
+      ],
+      "actionLabel": "Write to the team about visiting the workroom on a Saturday morning"
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "long-address": {
+    "props": {
+      "items": [
+        {
+          "id": "m1",
+          "icon": "mail",
+          "label": "Email",
+          "value": "first-visit-and-design-appointments@millbrookarchitectureanddesign.example.com",
+          "link": { "type": "email", "target": "first-visit-and-design-appointments@millbrookarchitectureanddesign.example.com" }
+        },
+        {
+          "id": "m2",
+          "icon": "mail",
+          "label": "Bookings",
+          "value": "studio.bookings@architecture-and-environment.example.com",
+          "link": { "type": "email", "target": "studio.bookings@architecture-and-environment.example.com" }
+        }
+      ]
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استوديو",
+      "heading": "أين تجدنا؟",
+      "lead": "تواصل معنا عبر الهاتف أو البريد الإلكتروني.",
+      "actionLabel": "أرسل رسالة",
+      "items": [
+        {
+          "id": "m1",
+          "icon": "mail",
+          "label": "البريد الإلكتروني",
+          "value": "hello@example.com",
+          "link": { "type": "email", "target": "studio@example.com" }
+        },
+        { "id": "m2", "icon": "phone", "label": "هاتف", "value": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        {
+          "id": "m3",
+          "icon": "clock",
+          "label": "مواعيد العمل",
+          "value": "من الإثنين إلى الجمعة",
+          "link": { "type": "none", "target": "" }
+        }
+      ]
+    },
+    "variants": { "tone": "muted" }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "heading": "お問い合わせ",
+      "eyebrow": "",
+      "lead": "訪問の日程について、お気軽にお問い合わせください。",
+      "actionLabel": "メールを送信",
+      "items": [
+        {
+          "id": "m1",
+          "icon": "mail",
+          "label": "メール",
+          "value": "hello@example.com",
+          "link": { "type": "email", "target": "studio@example.com" }
+        },
+        { "id": "m2", "icon": "clock", "label": "営業時間", "value": "月曜日から金曜日の午前九時から午後五時まで", "link": { "type": "none", "target": "" } }
+      ]
+    }
+  },
+  "narrow": {
+    "props": {
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "mail",
+          "label": "Email",
+          "value": "hello@example.com",
+          "link": { "type": "email", "target": "hello@example.com" }
+        },
+        { "id": "item-2", "icon": "phone", "label": "Phone", "value": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        {
+          "id": "item-3",
+          "icon": "map-pin",
+          "label": "Studio",
+          "value": "12 Harbor Lane, Millbrook",
+          "link": { "type": "none", "target": "" }
+        }
+      ]
+    },
+    "overrides": { "container": { "base": { "maxWidth": "22rem" } } }
+  },
+  "inverse": {
+    "props": {
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "mail",
+          "label": "Email",
+          "value": "hello@example.com",
+          "link": { "type": "email", "target": "hello@example.com" }
+        },
+        { "id": "item-2", "icon": "phone", "label": "Phone", "value": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        {
+          "id": "item-3",
+          "icon": "map-pin",
+          "label": "Studio",
+          "value": "12 Harbor Lane, Millbrook",
+          "link": { "type": "none", "target": "" }
+        }
+      ]
+    },
+    "variants": { "tone": "inverse" }
   }
 }
