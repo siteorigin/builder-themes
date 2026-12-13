@@ -1,0 +1,413 @@
+{
+	"componentId": "team.focus",
+	"contractVersion": 1,
+	"name": "Team in focus",
+	"description": "One picture of people at work that stays in view while their words pass under it, the focus moving to each in turn. Use for two to five people in one room. Works best with one picture for each person, all taken from the same spot at the same moment, with that person sharp and the others soft.",
+	"category": "social-proof",
+	"tags": [
+		"team",
+		"people",
+		"crew",
+		"staff",
+		"about",
+		"focus",
+		"scroll",
+		"film"
+	],
+	"icon": "users",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "The crew",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"people": {
+			"type": "list",
+			"label": "People",
+			"itemLabel": "Person",
+			"fields": {
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "The same picture for everyone, with this person in focus."
+				},
+				"phoneImage": {
+					"type": "image",
+					"label": "Picture for phones (optional)",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "An upright version of the same picture. Without one, phones show the wide picture."
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Name",
+					"required": true,
+					"sampleDefault": true
+				},
+				"role": {
+					"type": "string",
+					"label": "Role",
+					"default": ""
+				},
+				"bio": {
+					"type": "string",
+					"label": "Bio",
+					"default": "",
+					"multiline": true
+				}
+			},
+			"default": [
+				{
+					"id": "ines",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"phoneImage": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ines Duarte",
+					"role": "Director and editor",
+					"bio": "Directs the interviews and cuts most of the films. Leaves the camera running after the answer."
+				},
+				{
+					"id": "kofi",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"phoneImage": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Kofi Mensah",
+					"role": "Producer",
+					"bio": "Works out what we can shoot, where, and what it will cost. Replies to your brief."
+				},
+				{
+					"id": "lena",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"phoneImage": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Lena Voss",
+					"role": "Director of photography",
+					"bio": "Looks at the light in the room before opening the kit."
+				}
+			],
+			"max": 6,
+			"titleField": "name",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"people.name",
+		"people.role",
+		"people.bio",
+		"people.image",
+		"people.phoneImage"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "people",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-people",
+									"list": "people",
+									"children": [
+										{
+											"kind": "element",
+											"id": "person",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "name",
+													"tag": "h3",
+													"text": {
+														"$item": "name"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "role",
+													"tag": "p",
+													"text": {
+														"$item": "role"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "bio",
+													"tag": "p",
+													"text": {
+														"$item": "bio"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight",
+				"background",
+				"color"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"paddingBlock",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Picture and people",
+			"styleControls": [],
+			"variables": {
+				"pictureHeight": {
+					"css": "--focus-height",
+					"kind": "number",
+					"label": "Picture height",
+					"description": "How much of the screen the picture may take while the people pass under it, in hundredths.",
+					"min": 45,
+					"max": 70,
+					"step": 1,
+					"default": 56,
+					"presets": [
+						{
+							"value": 48,
+							"label": "Half"
+						},
+						{
+							"value": 56,
+							"label": "Original"
+						},
+						{
+							"value": 70,
+							"label": "Tall"
+						}
+					]
+				},
+				"nameShare": {
+					"css": "--focus-name-split",
+					"kind": "number",
+					"label": "Name width",
+					"description": "How many of twelve columns a name takes beside its text, from tablet up.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide name"
+						}
+					]
+				}
+			}
+		},
+		"people": {
+			"nodeId": "people",
+			"label": "People",
+			"styleControls": []
+		},
+		"person": {
+			"nodeId": "person",
+			"label": "Person",
+			"list": "people",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"list": "people",
+			"styleControls": [
+				"objectPosition"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"list": "people",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"list": "people",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"bio": {
+			"nodeId": "bio",
+			"label": "Biography",
+			"list": "people",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

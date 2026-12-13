@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "The title and description at the top of an inner page, with an optional picture and breadcrumb, in six compositions: stepped, on a solid block, or with the picture down the side, across the top, above the title or under it.",
+	"description": "The title and description at the top of an inner page, with an optional picture and breadcrumb, in seven compositions: stepped, on a solid block, set large in the middle over a wide picture, or with the picture down the side, across the top, above the title or under it.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -71,6 +71,13 @@
 			"default": null,
 			"group": "Media"
 		},
+		"phoneImage": {
+			"type": "image",
+			"label": "Picture for phones (optional)",
+			"default": null,
+			"group": "Media",
+			"description": "An upright picture for the Name over a wide picture layout. Without one, phones crop the wide picture."
+		},
 		"showBreadcrumbs": {
 			"type": "boolean",
 			"label": "Show breadcrumb",
@@ -82,7 +89,8 @@
 		"eyebrow",
 		"heading",
 		"lead",
-		"image"
+		"image",
+		"phoneImage"
 	],
 	"outline": {
 		"root": {
@@ -405,6 +413,9 @@
 				},
 				"split": {
 					"label": "Title beside description"
+				},
+				"named": {
+					"label": "Name over a wide picture"
 				}
 			}
 		}

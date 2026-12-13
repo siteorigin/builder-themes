@@ -11,7 +11,7 @@
 import { tok } from '@catalogue/dsl';
 import type { CollectionLayout } from '@catalogue/content';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
-import { OPENING_RULE, ROW_LINK, WIDTH, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowTitle } from './parts';
+import { OPENING_RULE, ROW_LINK, WIDTH, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowTitle } from './parts';
 
 const FACTS = [
   ['setting', 'Setting'],
@@ -167,31 +167,30 @@ const celebration = collectionLayout(
 
 /**
  * The celebrations index: a stepped lead (the Builder sets the collection's name as the page's h1 above it), then tall
- * pictures three to a line from edge to edge, each over its kind, its own example note while it has one, its title, excerpt and a cue, the
- * whole card one link to its page.
+ * pictures three to a line from edge to edge, each over its title, kind, excerpt and its own example note while it has
+ * one, the whole card one link to its page. A phone mounts each picture in two album corners, its words centred under it.
  */
 const celebrations = collectionLayout(
   {
     id: 'wedding-planner-celebrations',
     name: 'Celebrations index',
-    description: 'The index of celebrations: a stepped lead, then tall pictures three to a line, each over its kind, example note, title and excerpt; the whole card is one link to the celebration.',
+    description: 'The index of celebrations: a stepped lead, then tall pictures three to a line, each over its title, kind, excerpt and example note; the whole card is one link to the celebration.',
     tags: ['celebrations', 'index', 'wedding', 'planner'],
     target: 'archive',
     kind: 'structured'
   },
   (b) => {
-    const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs'), flexGrow: 1, minWidth: '0', paddingInlineStart: tok('container.gutter'), paddingInlineEnd: tok('space.md') }, tablet: { paddingInline: tok('space.sm') } } }, [
+    const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs'), flexGrow: 1, minWidth: '0', paddingInlineStart: tok('container.gutter'), paddingInlineEnd: tok('space.md') }, tablet: { paddingInline: tok('space.sm') }, phone: { align: 'center', textAlign: 'center', paddingInline: tok('container.gutter') } } }, [
+      rowTitle(b, 'row-title', 'h2', 'text.h2'),
       b.text('row-kind', 'p', { $item: 'categories' }, { name: 'Kind', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+      b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { flexGrow: 1, maxWidth: tok('container.reading') } }),
       // The celebration's own note while it is an example, as on its page: a real one, its note cleared, shows none.
-      b.text('row-example-note', 'p', { $item: 'field.exampleNote' }, { name: 'Example note', when: { $item: 'field.exampleNote' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
-      rowTitle(b, 'row-title', 'h2', 'text.subhead'),
-      b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), flexGrow: 1, maxWidth: tok('container.reading') } }),
-      rowCue(b, 'row-link', 'Read the celebration')
+      b.text('row-example-note', 'p', { $item: 'field.exampleNote' }, { name: 'Example note', when: { $item: 'field.exampleNote' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
     ]);
-    // The cover, cropped tall (square on a phone, where it runs edge to edge and a taller crop would be soft): the place is
+    // The cover, cropped tall (square on a phone, where it is held into the page by two green album corners, cut out of the picture): the place is
     // what tells one celebration from another. Its portrait when it has no cover.
-    const tall = { base: { width: 'fill', aspectRatio: '3 / 4', objectFit: 'cover' }, phone: { aspectRatio: '1 / 1' } } as const;
-    const picture = b.el('row-picture', 'div', { name: 'Picture', collapseEmpty: true }, [
+    const tall = { base: { width: 'fill', aspectRatio: '3 / 4', objectFit: 'cover' }, phone: { aspectRatio: '1 / 1', clipPath: 'polygon(16% 0, 100% 0, 100% 84%, 84% 100%, 0 100%, 0 16%)' } } as const;
+    const picture = b.el('row-picture', 'div', { name: 'Picture', collapseEmpty: true, styles: { phone: { background: tok('color.brand'), customCss: 'margin-inline: var(--so-container-gutter)' } } }, [
       b.image('row-portrait', { $item: 'field.portrait' }, { name: 'Portrait', when: { $item: 'field.portrait' }, unless: { $item: 'cardImage' }, styles: tall }),
       b.image('row-image', { $item: 'cardImage' }, { name: 'Cover', when: { $item: 'cardImage' }, styles: tall })
     ]);
@@ -209,7 +208,7 @@ const celebrations = collectionLayout(
     );
     return [
       archiveLead(b, 'Weddings, elopements and gatherings: where each was held, when, and how much of it was planned.'),
-      archiveList(b, 'Celebrations on this page', row, { base: { layout: 'grid', columns: 3, columnGap: tok('space.2xs'), rowGap: tok('space.2xl') }, phone: { columns: 1, rowGap: tok('space.xl') } }, true),
+      archiveList(b, 'Celebrations on this page', row, { base: { layout: 'grid', columns: 3, columnGap: tok('space.2xs'), rowGap: tok('space.2xl') }, phone: { columns: 1, rowGap: tok('space.2xl') } }, true),
       archiveClose(b, 'Save us a dance.', 'Enquire about your date', pageLink('enquire'), 'line')
     ];
   }

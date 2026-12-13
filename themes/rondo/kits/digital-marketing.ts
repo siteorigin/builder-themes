@@ -130,32 +130,22 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'How {siteName} works, and the three people who do it.' }, (b) => [
+        // The rule the agency is named for, over what is left of one campaign after a week outside.
         b.place('intro.page', {
-          eyebrow: 'About',
+          eyebrow: '',
           heading: 'If we cannot explain it, we do not run it',
-          lead: '{siteName} started because too many owner-run businesses were paying for marketing nobody could explain to them. So the three of us do the work, and then account for it.'
-        }, { variant: { tone: 'brand', layout: 'block' } }),
-        b.place(
-          'content.media',
-          {
-            eyebrow: 'How we work',
-            heading: 'It starts on a table, with cards',
-            body: [
-              'Every channel you pay for goes on the table as a card, with what it costs and what it brings in. Twenty minutes later everyone can see which card nobody can defend.',
-              'The cards that stay become the plan: what we will do, **why that first**, and how we will know. When a plan changes, the reason goes in the same document.'
-            ],
-            points: [
-              { text: 'You own every account: analytics, ads and email' },
-              { text: 'We say so when something is not worth doing' },
-              { text: 'Reports are written to be read aloud' }
-            ],
-            image: sampleImage('gm-workshop'),
-            actionLabel: 'See the services',
-            actionLink: collectionLink('services'),
-            linkLabel: ''
-          },
-          { variant: { layout: 'media-end' } }
-        ),
+          lead: '',
+          image: sampleImage('gm-pieces'),
+          phoneImage: sampleImage('gm-pieces-tall')
+        }, { variant: { tone: 'brand', layout: 'named' } }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'One pear, and a reason for every place it went',
+          body: [
+            'The newspaper, because the shop’s regulars read it. The bag, because it walks past the other shops. The sticker, because it sits on the fruit. Nobody could give a reason for the banner on the motorway, so there was no banner on the motorway.',
+            'That is the whole method. Every place you pay to be gets one sentence saying **why it is there**, and what would make us take it down. You own every account, and the monthly report is written to be read aloud.'
+          ]
+        }),
         b.place('team.grid', {
           eyebrow: 'The team',
           heading: 'Strategy, channels, numbers',

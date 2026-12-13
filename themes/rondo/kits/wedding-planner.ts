@@ -75,16 +75,12 @@ const FAQ = [
 ];
 
 /** The three packages, as sample prices: each says who it is for and what moves its price. */
-const PLANS = [
+const TIERS = [
   {
-    image: sampleImage('gd-townhall-detail'),
     name: 'Day Coordination',
     pricePrefix: 'From',
     price: '£1,400',
-    period: 'sample price',
-    priceNote: 'Moves with guest count, the number of events and the distance to the venue.',
-    description: 'Best for couples who have planned the wedding themselves and want to hand over the day.',
-    badge: '',
+    description: 'You have planned it. We join you a month before and run the day.',
     features: toRichText(
       [
         'A planning call and a walk-through of the venue',
@@ -100,14 +96,10 @@ const PLANS = [
     actionLink: pageLink('enquire')
   },
   {
-    image: sampleImage('gd-townhall'),
     name: 'Partial Planning',
     pricePrefix: 'From',
     price: '£3,800',
-    period: 'sample price',
-    priceNote: 'Moves with guest count, the number of events and how much of the design you want us to hold.',
-    description: 'Best for couples who have a date and a venue and want a planner for everything else.',
-    badge: '',
+    description: 'You have a date and a venue. We take it from there.',
     features: toRichText(
       [
         'Everything in Day Coordination',
@@ -124,14 +116,10 @@ const PLANS = [
     actionLink: pageLink('enquire')
   },
   {
-    image: sampleImage('gd-townhall-portrait'),
     name: 'Full Planning',
     pricePrefix: 'From',
     price: '£7,500',
-    period: 'sample price',
-    priceNote: 'Moves with guest count, days and events, location, and how much has to be sourced and made.',
-    description: 'Best for couples who want one person to hold the whole project, from the first viewing to the morning after.',
-    badge: '',
+    description: 'We start with the first viewing and stay for the morning after.',
     features: toRichText(
       [
         'Everything in Partial Planning',
@@ -198,8 +186,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           lead: 'Big suppers, civic ceremonies and elopements for two, around Aldermere and along the Saltings coast.',
           primaryLabel: 'Enquire about your date',
           primaryLink: pageLink('enquire'),
-          secondaryLabel: 'See recent celebrations',
-          secondaryLink: collectionLink('celebrations'),
+          secondaryLabel: '',
           image: sampleImage('gd-dance')
         }),
         b.place('blog.posts', {
@@ -283,19 +270,16 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'services', title: 'Packages', route: '/services/', description: 'The packages {siteName} offers, what each includes, what moves the price and how pricing works.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Packages',
+        // The packages as the tiers of a cake, each opening on what is in it.
+        b.place('pricing.tiers', {
           heading: 'How much shall we take on?',
-          lead: 'Three packages, shown on one wedding and priced after we talk. The amounts are samples; yours is worked out for your guests, your venue and your date.'
-        }, { variant: { tone: 'brand', layout: 'split' } }),
-        b.place('pricing.plans', {
-          eyebrow: '',
-          heading: '',
+          headingLevel: 'h1',
           lead: '',
-          plans: PLANS
+          tiers: TIERS,
+          note: 'Sample prices for one wedding. Open a tier to see what is in it.'
         }, { anchor: 'packages' }),
         b.place('content.text', {
-          eyebrow: 'How pricing works',
+          eyebrow: '',
           heading: 'You pay us for planning, and suppliers for the rest',
           body: [
             'After the first call you have the scope, the fee and the payment dates on one page, before you decide anything. The venue, the food, the flowers and the band are paid directly, on their own quotes, and we compare those with you.',
@@ -303,20 +287,18 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           ]
         }, { variant: { tone: 'inverse' } }),
         b.place('data.table', {
-          eyebrow: 'What moves the price',
+          eyebrow: '',
           heading: 'Five things that change the fee',
           lead: '',
           caption: 'What changes a fee, and how',
           table: PRICE_TABLE
         }, { variant: { narrow: 'stack' } }),
         b.place('cta.banner', {
-          eyebrow: 'Not sure which fits?',
+          eyebrow: '',
           heading: 'Send the date and the place. We will say which one fits.',
-          lead: 'No date yet is fine. The first call is thirty minutes and carries no obligation.',
+          lead: '',
           primaryLabel: 'Enquire about your date',
           primaryLink: pageLink('enquire'),
-          secondaryLabel: 'How the process works',
-          secondaryLink: pageLink('process'),
           image: sampleImage('gd-orchard')
         }, { variant: { layout: 'picture' } })
       ]),
@@ -379,24 +361,29 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Elodie Marsh, the planner behind {siteName}, and how she works.' }, (b) => [
+        // Her name, then the hall she booked in case of rain.
         b.place('intro.page', {
-          eyebrow: 'About',
-          heading: 'Elodie Marsh plans the day, and is there for it',
-          lead: 'A planner, a designer of tables and paper, and the person who answers when you write.',
-          image: sampleImage('gd-planner')
-        }, { variant: { tone: 'brand', layout: 'side' }, overrides: { media: { base: { objectPosition: '50% 15%' } } } }),
-        b.place('content.text', {
-          eyebrow: 'The planner',
-          heading: 'A practice of one, with good company',
-          body: [
-            'Elodie trained in event production and moved to weddings because she liked the problem: a day that feels unhurried to the people in it, and takes several hundred decisions to make so.',
-            'She takes a limited number of celebrations a year, for up to a hundred and twenty guests, and brings in assistants she has worked with for years. She is based in Aldermere and works along the Saltings coast, further by agreement.'
+          eyebrow: '',
+          heading: 'Elodie Marsh',
+          lead: 'I plan your wedding and run it on the day.',
+          image: sampleImage('gd-doors'),
+          phoneImage: sampleImage('gd-doors-tall')
+        }, { variant: { tone: 'default', layout: 'named' } }),
+        b.place('features.grid', {
+          eyebrow: '',
+          heading: 'We’d agreed on the garden. We’d booked the hall too.',
+          lead: '',
+          items: [
+            { icon: 'handshake', title: 'One planner', description: 'I take your first call and stay until the last chair is stacked.', linkLabel: '', link: { type: 'none', target: '' } },
+            { icon: 'file-text', title: 'The fee first', description: 'You know what I charge, and when you pay it, before you decide.', linkLabel: '', link: { type: 'none', target: '' } },
+            { icon: 'list-checks', title: 'Somewhere dry', description: 'We agree on an indoor plan before the invitations go out.', linkLabel: '', link: { type: 'none', target: '' } },
+            { icon: 'scale', title: 'No commissions', description: 'Nobody pays me to recommend them. If I have worked with a supplier before, I say so.', linkLabel: '', link: { type: 'none', target: '' } }
           ]
-        }),
+        }, { variant: { layout: 'large' } }),
         b.place('media.gallery', {
           eyebrow: '',
-          heading: 'Things she has laid, tied and carried',
-          lead: 'Details from the celebrations on this site. They are examples, and so is Elodie.',
+          heading: 'Laid, tied and carried',
+          lead: 'Details from the example celebrations on this site.',
           images: [
             { image: sampleImage('gd-orchard-detail'), caption: 'Apricots and roses for the orchard supper' },
             { image: sampleImage('gd-coast-portrait'), caption: 'A bouquet tied that morning' },
@@ -404,33 +391,28 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
             { image: sampleImage('gd-coast-detail'), caption: 'Two glasses, one flat stone' }
           ]
         }, { variant: { tone: 'muted' } }),
-        b.place('features.grid', {
-          eyebrow: 'How she works',
-          heading: 'Four promises',
-          lead: '',
-          items: [
-            { icon: 'handshake', title: 'One planner throughout', description: 'The person who takes your first call plans your day and is there for it.', linkLabel: '', link: { type: 'none', target: '' } },
-            { icon: 'file-text', title: 'The fee first', description: 'You have the scope, the fee and the payment dates before you decide.', linkLabel: '', link: { type: 'none', target: '' } },
-            { icon: 'list-checks', title: 'Plans with a second plan', description: 'Every outdoor plan has an indoor one, agreed with you before the invitations go out.', linkLabel: '', link: { type: 'none', target: '' } },
-            { icon: 'scale', title: 'No supplier favours', description: 'No commissions, no arrangements, no paid recommendations. If she has worked with a supplier before, she says so.', linkLabel: '', link: { type: 'none', target: '' } }
-          ]
-        }, { variant: { layout: 'large' } }),
         b.place('content.text', {
-          eyebrow: 'Good to know',
-          heading: 'Who she is not for',
+          eyebrow: '',
+          heading: 'A practice of one',
           body: [
-            'If you want a planner to choose everything and tell you nothing, this is the wrong practice. Elodie plans with you, not for you, and the decisions stay yours.',
-            'If you want a hundred-and-fifty-guest wedding at a venue three hours away in ten weeks, ask her anyway. She will tell you straight away what can be done.'
+            'I trained in event production and moved to weddings because I liked the problem: several hundred decisions, and a day on which nobody should notice any of them.',
+            'I take a limited number of celebrations a year, for up to a hundred and twenty guests, with assistants I have worked with for years. I live in Aldermere and work along the Saltings coast, further by agreement.'
+          ]
+        }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Who I’m not for',
+          body: [
+            'If you’d like someone to make every decision for you, I’m probably the wrong planner. We plan it together and the decisions stay yours.',
+            'If you want a hundred and fifty guests, three hours away, in ten weeks, ask me anyway. I’ll tell you straight away what can be done.'
           ]
         }, { variant: { tone: 'inverse' } }),
         b.place('cta.banner', {
-          eyebrow: 'Write to Elodie',
-          heading: 'Tell her the date, or tell her you do not have one.',
+          eyebrow: '',
+          heading: 'Have you got a date in mind?',
           lead: '',
           primaryLabel: 'Enquire about your date',
-          primaryLink: pageLink('enquire'),
-          secondaryLabel: 'See the process',
-          secondaryLink: pageLink('process')
+          primaryLink: pageLink('enquire')
         }, { variant: { layout: 'line' } })
       ]),
 

@@ -232,46 +232,37 @@ export const SERVICE_LAYOUT = collectionLayout(
 );
 
 /**
- * The work index: large spreads under a stepped lead. Each project's cover runs off the page's start edge at about three
- * fifths of its width, the disciplines, the title at its largest and the excerpt level with its foot; the whole spread is
- * one link to the project, and on a phone the cover sits above the words.
+ * The work index: each project a band across the whole page, its mark as flat artwork beside the same mark on something
+ * real, so the page is a stack of the clients' own colours. The band keeps its proportions on a phone. The name stands
+ * under it, with the disciplines and the summary; band and words are one link to the project.
  */
 export const WORK_INDEX_LAYOUT = collectionLayout(
   {
     id: 'branding-agency-work',
     name: 'Work index (Form & Signal)',
-    description: 'The index of projects: a stepped lead, then large spreads, each a cover running off the page’s start edge beside the disciplines, the title at its largest and the excerpt; the whole row is one link to the case study.',
+    description: 'The index of projects: each a band across the page, the client’s mark as flat artwork beside its cover at one height, with the title at its largest, the disciplines and the summary beneath; the whole row is one link to the case study.',
     tags: ['work', 'index', 'portfolio', 'case studies', 'branding'],
     target: 'archive',
     kind: 'editorial'
   },
   (b) => {
-    const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.sm'), flexGrow: 1, minWidth: '0', paddingBlockEnd: tok('space.sm') } } }, [
-      // The disciplines in the label face, as every Rondo index and entry sets an entry's categories.
-      b.text('row-disciplines', 'p', { $item: 'categories' }, { name: 'Disciplines', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+    const half = (id: string, name: string, ref: string, share: number) =>
+      b.el(id, 'div', { name, when: { $item: ref }, styles: { base: { minWidth: '0', customCss: `flex: ${share} 1 0` } } }, [b.image(`${id}-image`, { $item: ref }, { name, styles: { width: 'fill', height: '100%', objectFit: 'cover' } })]);
+    const strip = b.el('row-band', 'div', { name: 'Mark and cover', styles: { base: { layout: 'row', align: 'stretch', width: 'fill', aspectRatio: '5 / 2' } } }, [
+      half('row-mark', 'Mark', 'field.mark', 2),
+      half('row-picture', 'Cover', 'featuredImage', 3)
+    ]);
+    const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'grid', gridTemplate: '1fr 1fr', columnGap: tok('space.xl'), rowGap: tok('space.xs'), width: 'fill', paddingBlock: 'var(--so-space-lg) var(--so-space-2xl)', paddingInline: 'max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2)' }, phone: { gridTemplate: '1fr', paddingBlock: 'var(--so-space-md) var(--so-space-xl)' } } }, [
       rowTitle(b, 'row-title', 'h2', 'text.h1'),
-      b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: tok('container.reading') } }),
-      rowCue(b, 'row-link', 'View the project')
+      b.el('row-about', 'div', { name: 'About the project', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+        b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.lead') } }),
+        b.text('row-disciplines', 'p', { $item: 'categories' }, { name: 'Disciplines', when: { $item: 'categories' }, styles: { color: tok('color.muted') } })
+      ])
     ]);
-    const picture = b.el('row-picture', 'div', { name: 'Cover', when: { $item: 'featuredImage' }, styles: { base: { width: '58%', flexShrink: 0, customCss: 'margin-inline-start: calc(-1 * var(--so-container-gutter))' }, phone: { width: 'fill', customCss: 'margin-inline-start: 0' } } }, [
-      b.image('row-image', { $item: 'featuredImage' }, { name: 'Cover', styles: { width: 'fill', aspectRatio: '3 / 2', objectFit: 'cover' } })
-    ]);
-    const row = b.el(
-      'row',
-      'article',
-      {
-        name: 'Project',
-        ...ROW_LINK,
-        styles: {
-          base: { layout: 'row', align: 'end', gap: tok('space.xl'), paddingBlock: tok('space.2xl'), borderBlockEnd: tok('border.default') },
-          phone: { layout: 'stack', gap: tok('space.md') }
-        }
-      },
-      [picture, words]
-    );
+    const row = b.el('row', 'article', { name: 'Project', ...ROW_LINK, styles: { base: { layout: 'stack', gap: '0' } } }, [strip, words]);
     return [
-      archiveLead(b, 'Selected projects, each a demonstration for a fictional client.', { filters: true }),
-      archiveList(b, 'Projects on this page', row),
+      archiveLead(b, 'Each mark, beside something it was put on. The clients are fictional.', { filters: true, flush: true }),
+      archiveList(b, 'Projects on this page', row, { base: { layout: 'stack' } }, true),
       archiveClose(b, 'Bring us the problem.', 'Start a project', pageLink('start'), 'field')
     ];
   }

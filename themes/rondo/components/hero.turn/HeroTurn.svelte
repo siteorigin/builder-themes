@@ -244,7 +244,7 @@
 			z-index: 1;
 			justify-content: space-between;
 			gap: var(--so-space-xl);
-			padding-block: var(--so-space-xl);
+			padding-block: var(--so-space-xl) var(--so-space-2xl);
 		}
 		.turn__content:where(.turn--bare *) {
 			grid-column: 1 / -1;
@@ -266,8 +266,9 @@
 		}
 		:where(.turn__figure) :global(.turn__media) {
 			--turn-size: max(112cqw, min(118cqh, 160cqw));
-			inset-block-start: calc((100cqh - var(--turn-size)) / 2);
-			inset-inline-start: 0;
+			/* Into the middle of the screen, past its own column, so what turns is seen whole and stands near the words. */
+			inset-block-start: calc((100cqh - var(--turn-size)) / 2 - 3cqh);
+			inset-inline-start: -10cqw;
 		}
 	}
 	@media (prefers-reduced-motion: no-preference) {

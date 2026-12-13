@@ -55,8 +55,8 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See selected work',
           secondaryLink: collectionLink('projects'),
-          image: sampleImage('ar-sheet')
-        }),
+          image: sampleImage('ar-book')
+        }, { overrides: { media: { base: { objectPosition: '50% 94%' } } } }),
         b.place('blog.posts', {
           eyebrow: 'Selected work',
           heading: 'Three projects, with the thinking left in',

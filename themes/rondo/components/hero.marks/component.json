@@ -2,7 +2,7 @@
 	"componentId": "hero.marks",
 	"contractVersion": 1,
 	"name": "Marks and picture",
-	"description": "Open a page with flat artwork climbing like a stair, each square larger than the last, up to one very large picture. Use for client marks, labels or patterns beside the largest of them in use. Works best with three to five square pictures in one strong colour each, and a closing picture that shows the last one at work.",
+	"description": "Open a page with flat artwork climbing like a stair, each square larger than the last, up to one very large picture. Use for client marks, labels or patterns beside the largest of them in use. With a cut-out, the picture can stand on the same line as the last step. Works best with three to five square pictures in one strong colour each, and a closing picture that shows the last one at work.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -379,6 +379,19 @@
 		}
 	],
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Picture beside the stair"
+				},
+				"standing": {
+					"label": "Picture as the last step"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",

@@ -13,7 +13,7 @@
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import { OPENING_RULE, ROW_LINK, TAP_TARGET, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowTitle } from './parts';
+import { OPENING_RULE, ROW_LINK, TAP_TARGET, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowTitle } from './parts';
 
 /** Where a child of the page's 12-column grid starts and how far it reaches; on a phone every child takes the full width. */
 const step = (start: number, span: number, extra: Record<string, unknown> = {}) => ({
@@ -164,56 +164,40 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
 );
 
 /**
- * The projects index: a stepped lead, then one film to a screen, each a still at a cinema's proportion across the page with
- * its format and title under the start of it and the excerpt, runtime and year under the end, the whole of it one link.
+ * The projects index, billed as a cinema bills its week: each film's title with its running time at the other end of the
+ * line, then the still from edge to edge of the page, then a sentence, the format and the year. A long dark interval before
+ * the next. The whole of it is one link.
  */
 export const VIDEO_PRODUCTION_PROJECTS_LAYOUT: CollectionLayout = collectionLayout(
   {
     id: 'video-production-projects',
     name: 'Projects index: films',
-    description: 'The index of films: a stepped lead, then one film to a screen, each a wide still over its format, title, excerpt, runtime and year; the whole of it is one link to the film.',
+    description: 'The index of films as a cinema’s programme: each title with its running time at the end of the line, over a still across the whole page, with a sentence, the format and the year beneath; the whole of it is one link to the film.',
     tags: ['projects', 'index', 'film', 'video', 'production'],
     target: 'archive',
     kind: 'structured'
   },
   (b) => {
-    const fact = (field: string, label: string) =>
-      b.el(`film-fact-${field}`, 'div', { name: label, when: { $item: `field.${field}` }, styles: { base: { layout: 'row', gap: tok('space.xs'), align: 'center' } } }, [
-        b.text(`film-fact-${field}-label`, 'dt', label, { name: `${label} label`, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
-        b.text(`film-fact-${field}-value`, 'dd', { $item: `field.${field}` }, { name: label, styles: { textStyle: tok('text.small'), marginInline: '0' } })
-      ]);
-    const film = b.el(
-      'film',
-      'article',
-      {
-        name: 'Film',
-        ...ROW_LINK,
-        styles: {
-          base: { layout: 'grid', columns: 12, columnGap: tok('space.lg'), rowGap: tok('space.sm'), minWidth: '0' },
-          phone: { columns: 1 }
-        }
-      },
-      [
-        b.el('film-still', 'div', { name: 'Still', when: { $item: 'cardImage' }, styles: { base: { columnSpan: '12' }, phone: { columnSpan: '1' } } }, [
-          b.image('film-image', { $item: 'cardImage' }, { name: 'Still', styles: { base: { width: 'fill', aspectRatio: '21 / 9', objectFit: 'cover' }, phone: { aspectRatio: '16 / 9' } } })
-        ]),
-        b.el('film-name', 'div', { name: 'Title', styles: { base: { columnStart: '1', columnSpan: '7', layout: 'stack', gap: tok('space.xs'), minWidth: '0', paddingBlockStart: tok('space.md') }, phone: { columnSpan: '1' } } }, [
-          b.text('film-format', 'p', { $item: 'categories' }, { name: 'Format', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-          rowTitle(b, 'film-title', 'h2', 'text.h1')
-        ]),
-        b.el('film-words', 'div', { name: 'Text', styles: { base: { columnStart: '8', columnSpan: '5', layout: 'stack', gap: tok('space.sm'), minWidth: '0', paddingBlockStart: tok('space.md') }, phone: { columnStart: '1', columnSpan: '1', paddingBlockStart: '0' } } }, [
-          b.text('film-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: tok('container.reading') } }),
-          b.el('film-facts', 'dl', { name: 'Runtime and year', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), rowGap: tok('space.2xs') } } }, [fact('runtime', 'Runtime'), fact('year', 'Year')]),
-          rowCue(b, 'film-link', 'About the film')
+    const EDGE = { paddingInline: 'max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2)' };
+    const film = b.el('film', 'article', { name: 'Film', ...ROW_LINK, styles: { base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0' } } }, [
+      b.el('film-billing', 'div', { name: 'Title and running time', styles: { base: { ...EDGE, layout: 'row', wrap: true, align: 'baseline', justify: 'space-between', columnGap: tok('space.lg'), rowGap: '0' } } }, [
+        rowTitle(b, 'film-title', 'h2', 'text.h1'),
+        b.text('film-runtime', 'p', { $item: 'field.runtime' }, { name: 'Running time', when: { $item: 'field.runtime' }, styles: { textStyle: tok('text.lead') } })
+      ]),
+      b.el('film-still', 'div', { name: 'Still', when: { $item: 'cardImage' }, styles: { base: { width: 'fill' } } }, [
+        b.image('film-image', { $item: 'cardImage' }, { name: 'Still', styles: { base: { width: 'fill', aspectRatio: '21 / 9', objectFit: 'cover' }, phone: { aspectRatio: '16 / 9' } } })
+      ]),
+      b.el('film-words', 'div', { name: 'Text', styles: { base: { ...EDGE, layout: 'row', wrap: true, align: 'baseline', justify: 'space-between', columnGap: tok('space.lg'), rowGap: tok('space.2xs') } } }, [
+        b.text('film-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.lead'), maxWidth: tok('container.reading') } }),
+        b.el('film-facts', 'p', { name: 'Format and year', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.sm'), color: tok('color.muted') } } }, [
+          b.text('film-format', 'span', { $item: 'categories' }, { name: 'Format', when: { $item: 'categories' } }),
+          b.text('film-year', 'span', { $item: 'field.year' }, { name: 'Year', when: { $item: 'field.year' } })
         ])
-      ]
-    );
+      ])
+    ]);
     return [
       archiveLead(b, 'Demonstration films: the brief, our role, the credits and the stills.', { filters: true, flush: true }),
-      archiveList(b, 'Films on this page', film, {
-        base: { layout: 'stack', gap: tok('space.3xl'), customCss: 'border: 0' },
-        phone: { gap: tok('space.2xl') }
-      }),
+      archiveList(b, 'Films on this page', film, { base: { layout: 'stack', gap: 'calc(var(--so-space-3xl) * 1.25)' }, phone: { gap: tok('space.3xl') } }, true),
       archiveClose(b, 'Where would we be filming?', 'Send a production brief', pageLink('contact'), 'field')
     ];
   }

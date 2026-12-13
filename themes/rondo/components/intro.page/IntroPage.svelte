@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Page introduction: an inner page's title, its standfirst and, if the page has one, a picture, always on the stair the
-	 * home page opens with. Shorter than a hero, and in five compositions so the pages of one site need not open alike:
+	 * home page opens with. Shorter than a hero, and in seven compositions so the pages of one site need not open alike:
 	 * - Stepped: the title on a band whose far half runs a step lower under the standfirst. With a picture, the picture
 	 *   stands on the low half, off the page's edge and out of the band's foot.
 	 * - Block: a poster-size title on the band, the standfirst on a solid block that drops out of its foot.
@@ -9,6 +9,8 @@
 	 * - Cover: the picture runs edge to edge under the header, and the page steps up into it with the title.
 	 * - Above: the picture hangs from the header beside a short solid step, the title and standfirst beneath.
 	 * - Split: the title and the standfirst share one line over a rule, with no band's drop: the shortest of them.
+	 * - Named: the title as large as one line allows, in the middle, and a picture the width of the page under it. Phones
+	 *   can have an upright picture of their own.
 	 * On the page's own ground a rule closes a stepped title with no picture. Breadcrumbs lead back up to Home.
 	 */
 	import { getContext } from 'svelte';
@@ -23,6 +25,7 @@
 		headingLevel = 'h1',
 		lead = 'Who we are, how a project runs and what we need from you, in plain words.',
 		image = null,
+		phoneImage = null,
 		variant_tone = 'muted',
 		variant_layout = 'default',
 		showBreadcrumbs = false,
@@ -47,12 +50,15 @@
 	const nameId = `so-crumbs:${uid}`;
 	// Side, cover and above are built round their picture; without one they fall back to the stepped title.
 	const pictured = $derived(has(image));
+	/** Named with a sentence instead of a name, the title is set to lie on two lines across the page. */
+	const sentence = $derived(variant_layout === 'named' && [...String(heading ?? '')].length > 24);
 	// A long title, or a word that cannot break, keeps to the first heading's size in the poster-size layout.
 	const long = $derived([...String(heading ?? '')].length > 60 || String(heading ?? '').split(/\s+/).some((part) => [...part].length > 14));
+	const upright = $derived(variant_layout === 'named' && pictured && has(phoneImage));
 	const layout = $derived(!pictured && ['side', 'cover', 'above'].includes(variant_layout) ? 'default' : variant_layout);
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${layout}`, pictured && 'intro--pictured', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${layout}`, pictured && 'intro--pictured', layout === 'named' && pictured && 'intro--spacing-none', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', so_o?.container]}>
 		<div class={['intro__content', so_o?.content, layout === 'default' && pictured && so_o?.copy, layout === 'side' && so_o?.sideCopy]}>
 			{#if steps.length}
@@ -74,13 +80,14 @@
 			{/if}
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 			{#if has(heading)}
-				<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['intro__heading', long && 'intro__heading--long', so_o?.heading]}>{heading}</svelte:element>
+				<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['intro__heading', long && 'intro__heading--long', sentence && 'intro__heading--sentence', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 		</div>
 		{#if pictured}
 			<figure class={['intro__figure', so_o?.figure, layout === 'default' && so_o?.picture, layout === 'side' && so_o?.sidePicture]}>
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['intro__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['intro__media', upright && 'intro__media--wide', so_o?.media]} />
+				{#if upright}<SoImage image={phoneImage} eager={so_eager} sizes="100vw" class="intro__media intro__media--tall" />{/if}
 			</figure>
 		{/if}
 	</div>
@@ -136,7 +143,7 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
-	.intro__inner:where(.intro--tone-default:not(.intro--pictured, .intro--layout-block) *) {
+	.intro__inner:where(.intro--tone-default:not(.intro--pictured, .intro--layout-block, .intro--layout-named) *) {
 		padding-block-end: var(--so-space-xl);
 		border-block-end: var(--so-space-rule, 2px) solid currentColor;
 	}
@@ -328,6 +335,46 @@
 		color: var(--so-color-on-field, var(--so-color-on-brand));
 	}
 
+	/* Named: the title in the middle, sized to its own line, over a picture from edge to edge. */
+	.intro:where(.intro--layout-named) {
+		padding-block-start: var(--so-space-lg);
+	}
+	.intro:where(.intro--layout-named.intro--pictured) {
+		padding-block-end: 0;
+	}
+	.intro__inner:where(.intro--layout-named *) {
+		container-type: inline-size;
+	}
+	.intro__content:where(.intro--layout-named *) {
+		align-items: center;
+		text-align: center;
+	}
+	.intro__heading:where(.intro--layout-named *) {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.7), 12.6cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		overflow-wrap: break-word;
+	}
+	.intro__heading:where(.intro--layout-named .intro__heading--long) {
+		font-size: min(calc(var(--so-text-display-size) * 1.1), 9cqi);
+	}
+	.intro__lead:where(.intro--layout-named *) {
+		margin-block-start: 0;
+		color: inherit;
+		text-wrap: balance;
+	}
+	.intro__figure:where(.intro--layout-named *) {
+		width: 100vw;
+		margin-block-start: var(--so-space-lg);
+		margin-inline: calc(50% - 50vw);
+		aspect-ratio: 9 / 10;
+	}
+	:where(.intro--layout-named .intro__figure) :global(.intro__media--wide) {
+		display: none;
+	}
+
 	/* At phone width, and on any touch screen, a step's link is a fingertip wide and tall however short its name (WCAG
 	   2.5.5's 44 px). */
 	@media (max-width: 767.98px), (any-pointer: coarse) {
@@ -335,6 +382,18 @@
 			min-width: 44px;
 			min-height: 44px;
 			align-content: center;
+		}
+	}
+
+	@media (min-width: 768px) {
+		:where(.intro--layout-named .intro__figure) :global(.intro__media--wide) {
+			display: block;
+		}
+		:where(.intro--layout-named .intro__figure) :global(.intro__media--tall) {
+			display: none;
+		}
+		.intro__figure:where(.intro--layout-named *) {
+			aspect-ratio: 32 / 15;
 		}
 	}
 
@@ -352,6 +411,12 @@
 			grid-template-columns: repeat(var(--intro-tracks), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-xs);
+		}
+		.intro__content:where(.intro--layout-named *) {
+			display: flex;
+		}
+		.intro__heading:where(.intro--layout-named .intro__heading--sentence:not(.intro__heading--long)) {
+			font-size: min(calc(var(--so-text-display-size) * 1.7), 8cqi);
 		}
 		.intro__breadcrumb,
 		.intro__eyebrow,
@@ -380,12 +445,12 @@
 			--intro-half: calc(round(max(1, min(var(--intro-tracks) - 1, var(--intro-tracks) * var(--intro-copy-split) / 12)), 1) + 1);
 			--intro-side: calc(round(max(1, min(var(--intro-tracks) - 1, var(--intro-tracks) * var(--intro-side-split) / 12)), 1) + 1);
 		}
-		:where(.intro--pictured:not(.intro--layout-split)) .intro__inner {
+		:where(.intro--pictured:not(.intro--layout-split, .intro--layout-named)) .intro__inner {
 			display: grid;
 			grid-template-columns: repeat(var(--intro-tracks), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
-		:where(.intro--pictured:not(.intro--layout-split)) .intro__content {
+		:where(.intro--pictured:not(.intro--layout-split, .intro--layout-named)) .intro__content {
 			grid-template-columns: subgrid;
 			column-gap: normal;
 		}

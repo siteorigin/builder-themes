@@ -77,14 +77,14 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is a brand strategy and identity studio. See the work, the thinking behind it, and how to start a project.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: brand strategy and identity for organisations with something to say.' }, (b) => [
-        // 1. The clients' own marks, climbing to the largest of them in use.
+        // 1. The clients' own marks, climbing to the bag the last of them is printed on.
         stair(b.place('hero.marks', {
-          heading: 'Brands that look like who they are.',
-          image: sampleImage('fs-kettle-detail'),
-          note: 'Brand strategy and identity',
+          heading: 'We design brand identities.',
+          image: sampleImage('fs-kettle-bag'),
+          note: '',
           actionLabel: 'See the work',
           actionLink: collectionLink('projects')
-        }), b),
+        }, { variant: { layout: 'standing' }, overrides: { container: { base: { 'var:pictureShare': 5 } } } }), b),
         // 2. Three selected projects, from the collection.
         b.place(
           'blog.posts',

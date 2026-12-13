@@ -718,6 +718,9 @@
 		.footer__top {
 			grid-template-columns: minmax(0, 1fr);
 		}
+		.footer__group:where(.footer--layout-credits *) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+		}
 	}
 
 	@media (min-width: 768px) and (max-width: 1023.98px) {

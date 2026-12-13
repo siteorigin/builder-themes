@@ -1,0 +1,139 @@
+{
+	"crew": {
+		"props": {
+			"heading": "The crew",
+			"people": [
+				{
+					"id": "ines",
+					"image": {
+						"assetId": "@media:fc-focus-ines",
+						"alt": "Three people filming in a dark boat workshop, Ines Duarte in focus"
+					},
+					"phoneImage": {
+						"assetId": "@media:fc-focus-ines-tall",
+						"alt": "Three people filming in a dark boat workshop, Ines Duarte in focus"
+					},
+					"name": "Ines Duarte",
+					"role": "Director and editor",
+					"bio": "Directs the interviews and cuts most of the films. Leaves the camera running after the answer."
+				},
+				{
+					"id": "kofi",
+					"image": {
+						"assetId": "@media:fc-focus-kofi",
+						"alt": "Three people filming in a dark boat workshop, Kofi Mensah in focus"
+					},
+					"phoneImage": {
+						"assetId": "@media:fc-focus-kofi-tall",
+						"alt": "Three people filming in a dark boat workshop, Kofi Mensah in focus"
+					},
+					"name": "Kofi Mensah",
+					"role": "Producer",
+					"bio": "Works out what we can shoot, where, and what it will cost. Replies to your brief."
+				},
+				{
+					"id": "lena",
+					"image": {
+						"assetId": "@media:fc-focus-lena",
+						"alt": "Three people filming in a dark boat workshop, Lena Voss in focus"
+					},
+					"phoneImage": {
+						"assetId": "@media:fc-focus-lena-tall",
+						"alt": "Three people filming in a dark boat workshop, Lena Voss in focus"
+					},
+					"name": "Lena Voss",
+					"role": "Director of photography",
+					"bio": "Looks at the light in the room before opening the kit."
+				}
+			]
+		}
+	},
+	"names-only": {
+		"props": {
+			"heading": "The people who answer the phone and drive the vans",
+			"lead": "Nobody here is called an account manager.",
+			"people": [
+				{
+					"id": "ines",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"phoneImage": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ines Duarte",
+					"role": "Director and editor",
+					"bio": "Directs the interviews and cuts most of the films. Leaves the camera running after the answer."
+				},
+				{
+					"id": "kofi",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"phoneImage": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Kofi Mensah",
+					"role": "Producer",
+					"bio": "Works out what we can shoot, where, and what it will cost. Replies to your brief."
+				},
+				{
+					"id": "lena",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"phoneImage": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Lena Voss",
+					"role": "Director of photography",
+					"bio": "Looks at the light in the room before opening the kit."
+				}
+			]
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "The crew",
+			"people": [
+				{
+					"id": "ines",
+					"image": {
+						"assetId": "@media:fc-focus-ines",
+						"alt": "Three people filming in a dark boat workshop, Ines Duarte in focus"
+					},
+					"phoneImage": {
+						"assetId": "@media:fc-focus-ines-tall",
+						"alt": "Three people filming in a dark boat workshop, Ines Duarte in focus"
+					},
+					"name": "Wilhelmina Featherstonehaugh-Abernathy",
+					"role": "Director and editor",
+					"bio": "Directs the interviews and cuts most of the films. Leaves the camera running after the answer, because the answer after the answer is usually the one that is used. Works in four languages, two of them badly, and has never missed a tide."
+				},
+				{
+					"id": "kofi",
+					"image": {
+						"assetId": "@media:fc-focus-kofi",
+						"alt": "Three people filming in a dark boat workshop, Kofi Mensah in focus"
+					},
+					"phoneImage": {
+						"assetId": "@media:fc-focus-kofi-tall",
+						"alt": "Three people filming in a dark boat workshop, Kofi Mensah in focus"
+					},
+					"name": "Kofi Mensah",
+					"role": "Producer",
+					"bio": "Works out what we can shoot, where, and what it will cost. Replies to your brief."
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

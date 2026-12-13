@@ -38,37 +38,31 @@ const programme = (id: string, b: ContentBuilder) => {
   return id;
 };
 
-/** A table in the form the project stores it: columns by ID, each row's cells under them. */
-const table = (columns: string[], rows: string[][]) => {
-  const ids = columns.map((_, i) => `col_${i + 1}`);
-  return {
-    columns: columns.map((label, i) => ({ id: ids[i], label })),
-    rows: rows.map((cells, r) => ({ id: `row_${r + 1}`, cells: Object.fromEntries(cells.map((text, i) => [ids[i], [{ text }]])) }))
-  };
-};
-
 /** A form choice: what the visitor reads is what is sent. */
 const options = (...labels: string[]) => labels.map((label, i) => ({ id: `opt-${i + 1}`, label, value: label }));
 
-/** The three people, with the portraits the kit shows. */
+/** One picture, three times, the focus on each of them in turn. */
 const PEOPLE = [
   {
-    portrait: sampleImage('fc-person-1', 'Portrait of Ines Duarte, director'),
+    image: sampleImage('fc-focus-ines', 'Ines listens to an interview in a dark boat workshop, in focus between the camera and the door'),
+    phoneImage: sampleImage('fc-focus-ines-tall', 'Ines listens to an interview in a dark boat workshop, in focus between the camera and the door'),
     name: 'Ines Duarte',
-    role: 'Director',
-    bio: 'Directs the documentary and brand work and cuts most of what she shoots. Starts every project by asking what the film is not for.'
+    role: 'Director and editor',
+    bio: 'I direct the interviews and cut most of our films. I like to leave the camera running after the answer.'
   },
   {
-    portrait: sampleImage('fc-person-2', 'Portrait of Kofi Mensah, producer'),
+    image: sampleImage('fc-focus-kofi', 'The same moment with the focus on Kofi, talking at the open workshop door'),
+    phoneImage: sampleImage('fc-focus-kofi-tall', 'The same moment with the focus on Kofi, talking at the open workshop door'),
     name: 'Kofi Mensah',
     role: 'Producer',
-    bio: 'Holds the schedule, the permissions and the budget, and is the person you hear from before, during and after the shoot.'
+    bio: 'I work out what we can shoot, where we can shoot it and what it will cost. I’m the person who replies to your brief.'
   },
   {
-    portrait: sampleImage('fc-person-3', 'Portrait of Lena Voss, director of photography'),
+    image: sampleImage('fc-focus-lena', 'The same moment with the focus on Lena, beside her camera'),
+    phoneImage: sampleImage('fc-focus-lena-tall', 'The same moment with the focus on Lena, beside her camera'),
     name: 'Lena Voss',
     role: 'Director of photography',
-    bio: 'Shoots on a small kit that moves quickly and lights with what is already in the room, adding only what is missing.'
+    bio: 'I look at the light in the room before I open the kit. Sometimes all we need to do is move a chair.'
   }
 ];
 
@@ -202,130 +196,71 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
       kitPage(
         { key: 'services', title: 'Services', route: '/services/', description: 'What {siteName} makes, the formats every film is delivered in, what moves the cost, and the questions producers ask first.' },
         (b) => [
-          b.place('intro.page', {
-            eyebrow: 'Services',
-            heading: 'Wide, tall or square',
-            lead: 'Three kinds of film, framed for where they will be watched. Each is quoted from your brief, because the shoot days decide most of it.',
-            showBreadcrumbs: false
-          }, { variant: { tone: 'default', layout: 'split' } }),
-          b.place('features.alternating', {
+          // One still with the shapes it is delivered in ruled on it, cropped round the deckhand.
+          b.place('media.frames', {
+            heading: 'One shot, three frames',
+            headingLevel: 'h1',
+            lead: 'We make documentaries, brand films and shorter cuts, framed for the screens you use.',
+            image: sampleImage('fc-ferry'),
+            wideLabel: 'Wide 16:9',
+            frames: [
+              { ratio: '1:1', label: 'Square 1:1' },
+              { ratio: '9:16', label: 'Upright 9:16' }
+            ]
+          }, { overrides: { shot: { base: { 'var:subject': 41 } } } }),
+          b.place('features.grid', {
             eyebrow: '',
             heading: '',
             lead: '',
             items: [
-              {
-                eyebrow: 'Documentary and interviews',
-                title: 'We arrive before the camera does',
-                text: 'Time on location first, then an agreement about what we will and will not show. The people in the film see the cut before you do.',
-                image: sampleImage('fc-ferry-still'),
-                side: 'end',
-                linkLabel: 'Brief a documentary',
-                link: pageLink('contact')
-              },
-              {
-                eyebrow: 'Commercial and brand films',
-                title: 'One idea, held for thirty seconds',
-                text: 'A treatment before anything is booked, a fixed quote for the shoot days, and a cut built for a venue screen, a landing page or the seconds before a feature.',
-                image: sampleImage('fc-braze'),
-                side: 'start',
-                linkLabel: 'Brief a brand film',
-                link: pageLink('contact')
-              },
-              {
-                eyebrow: 'Cut-downs and social edits',
-                title: 'A second life for the film you have',
-                text: 'Re-framed shot by shot for phones, feeds and foyers, with open captions and a poster frame. Send links to the footage, not the files.',
-                image: sampleImage('fc-nightshift-still'),
-                side: 'end',
-                linkLabel: 'Brief a re-cut',
-                link: pageLink('contact')
-              }
+              { icon: 'camera', title: 'Documentaries', description: 'We spend time on location before we film, and agree what we will not show. The people in it see the cut before you do.', linkLabel: '', link: NO_LINK },
+              { icon: 'clapperboard', title: 'Brand films', description: 'A treatment before anything is booked, a fixed price for the shoot days, and one idea held for thirty seconds.', linkLabel: '', link: NO_LINK },
+              { icon: 'scissors', title: 'Shorter cuts', description: 'Your existing film reframed shot by shot for phones, feeds and foyers. Send a link to the footage.', linkLabel: '', link: NO_LINK }
             ]
-          }, { variant: { shape: 'mixed' } }),
-          // The five gates, each saying what the client provides there. Revision rules sit in Post.
-          b.place(
-            'content.steps',
-            {
-              eyebrow: 'Production process',
-              heading: 'Five decisions before the final cut',
-              lead: 'Each gate ends with something you can approve. Work on the next one starts when you have.',
-              steps: [
-                {
-                  icon: 'clipboard-list',
-                  title: 'Brief',
-                  description: 'What the film is for, who watches it and where it plays. You name the date and who signs off.'
-                },
-                {
-                  icon: 'map-pin',
-                  title: 'Planning',
-                  description: 'Treatment, shot list, locations and permissions. You approve the treatment and open the doors.'
-                },
-                {
-                  icon: 'camera',
-                  title: 'Shoot',
-                  description: 'A small crew for one to three days, producer on set. You send someone who can decide.'
-                },
-                {
-                  icon: 'scissors',
-                  title: 'Post',
-                  description: 'Rough cut, fine cut, grade, mix and captions. You send two rounds of notes, then one.'
-                },
-                {
-                  icon: 'download',
-                  title: 'Delivery',
-                  description: 'Every shape you asked for, with captions and a poster frame. You say where the files go.'
-                }
-              ],
-              actionLabel: '',
-              actionLink: NO_LINK
-            },
-            { variant: { tone: 'inverse' } }
-          ),
-          b.place(
-            'data.table',
-            {
-              eyebrow: 'Deliverables',
-              heading: 'What you are handed at the end',
-              lead: 'Aspect ratios are agreed in the brief, not discovered in the edit. Ask for the ones you need and no others.',
-              caption: 'Delivery formats and what comes with each',
-              table: table(
-                ['Format', 'Aspect ratio', 'Where it plays', 'Comes with'],
-                [
-                  ['Master film', '16:9', 'Your site, venue screens, presentations', 'A captions file and a poster frame'],
-                  ['Vertical cut', '9:16', 'Stories, short video, phones held upright', 'Open captions and a first shot made for the small screen'],
-                  ['Square cut', '1:1', 'Feeds and newsletters', 'Open captions'],
-                  ['Trailer', '16:9 or 9:16', 'Invitations and launch posts', 'A short cut from the master, as long as the placement allows']
-                ]
-              ),
-              rowHeaders: true
-            },
-            { variant: { tone: 'muted', narrow: 'stack' } }
-          ),
-          b.place('content.text', {
-            eyebrow: 'What moves the cost',
-            heading: 'Five things decide the quote',
-            body: [
-              '**Shoot days.** One day on one location is a different job from three days across a region.',
-              '**Locations and permissions.** Public places, private premises and anywhere a permit is needed are quoted in the brief.',
-              '**Crew.** The three of us is one price; a sound recordist, a gaffer and a second camera is another.',
-              '**Music and licences.** Library music, a commissioned composer and archive footage are each quoted as their own line.',
-              '**Versions.** Every extra aspect ratio, language or length is more edit time, so it is listed, not assumed.'
-            ]
-          }),
+          }, { variant: { layout: 'large' } }),
           b.place(
             'faq.list',
             {
-              eyebrow: 'Questions',
-              heading: 'What producers ask before they brief us',
-              lead: 'If yours is not here, put it in the brief and we will answer it in the reply.',
+              eyebrow: '',
+              heading: 'Questions',
+              lead: '',
               items: [
+                {
+                  question: 'How do you make a film?',
+                  answer: [
+                    '**Brief.** What it is for, who watches it and where it plays. You name the date and who signs off.',
+                    '**Planning.** Treatment, shot list, locations and permissions. You approve the treatment.',
+                    '**Shoot.** A small crew for one to three days. You send someone who can decide.',
+                    '**Post.** Rough cut, fine cut, grade, mix and captions. You send notes on both cuts.',
+                    '**Delivery.** Every shape you asked for, with captions and a poster frame.'
+                  ]
+                },
+                {
+                  question: 'What do we receive?',
+                  answer: [
+                    '**Wide, 16:9.** The master film, for your site, venues and presentations, with a captions file and a poster frame.',
+                    '**Upright, 9:16.** For stories and phones held upright, with open captions and a first shot made for the small screen.',
+                    '**Square, 1:1.** For feeds and newsletters, with open captions.',
+                    '**A trailer, if you want one.** Cut from the master, as long as the placement allows.'
+                  ]
+                },
+                {
+                  question: 'What changes the quote?',
+                  answer: [
+                    '**Shoot days.** One day in one place, or three across a region.',
+                    '**Locations.** Private premises, and anywhere that needs a permit.',
+                    '**Crew.** The three of us, or a sound recordist, a gaffer and a second camera as well.',
+                    '**Music and licences.** Library music, a composer or archive footage, each on its own line.',
+                    '**Versions.** Every extra shape, language or length is more time in the edit.'
+                  ]
+                },
                 {
                   question: 'How many rounds of revisions are included?',
                   answer: ['Two rounds of notes on the rough cut and one on the fine cut, each sent as a single consolidated document. A further round is quoted before it starts, not after.']
                 },
                 {
                   question: 'What do you need from us at each stage?',
-                  answer: ['The five gates above list it. In short: a clear audience and sign-off at the brief, access at planning, a decision-maker on the shoot day, consolidated notes in post and a delivery destination at the end.']
+                  answer: ['A clear audience and sign-off at the brief, access at planning, a decision-maker on the shoot day, consolidated notes in post and a delivery destination at the end.']
                 },
                 {
                   question: 'Who owns the finished film?',
@@ -349,69 +284,41 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
                 }
               ]
             },
-            { variant: { tone: 'muted', opening: 'stepped' } }
+            { variant: { tone: 'muted' } }
           ),
           b.place('cta.banner', {
-            eyebrow: 'Production brief',
-            heading: 'Brief us in ten minutes.',
-            lead: 'Format, audience, location, timing and scope. No uploads, and a reply within three working days.',
+            eyebrow: '',
+            heading: 'Send us your brief.',
+            lead: '',
             primaryLabel: 'Send a production brief',
-            primaryLink: pageLink('contact'),
-            image: sampleImage('fc-tidewater')
-          }, { variant: { layout: 'still' } })
+            primaryLink: pageLink('contact')
+          }, { variant: { layout: 'line' } })
         ]
       ),
       kitPage(
         { key: 'team', title: 'Team', route: '/team/', description: 'The director, producer and director of photography at {siteName}, and how a project is crewed.' },
         (b) => [
-          b.place('intro.page', {
-            eyebrow: 'Team',
-            heading: 'Director, producer, camera',
-            lead: 'The person who answers your brief is on the shoot and in the edit.',
-            showBreadcrumbs: false
-          }, { variant: { tone: 'default' } }),
-          // The faces straight under the title, as opening credits run.
-          b.place('team.grid', {
-            eyebrow: '',
-            heading: '',
-            lead: '',
+          // One picture of the three at work, held while their words pass under it and the focus moves to each.
+          b.place('team.focus', {
+            heading: 'The crew',
+            headingLevel: 'h1',
             people: PEOPLE
           }),
-          // Then the credits, as a film ends on them: the three who are always there, and who is booked for the film.
-          b.place('layout.section', {}, {
-            variant: { tone: 'muted' },
-            slots: {
-              content: [
-                b.place('block.facts', {
-                  heading: 'On every shoot',
-                  headingLevel: 'h2',
-                  items: [
-                    { label: 'Direction, edit', value: 'Ines Duarte', link: NO_LINK },
-                    { label: 'Production', value: 'Kofi Mensah', link: NO_LINK },
-                    { label: 'Photography', value: 'Lena Voss', link: NO_LINK }
-                  ]
-                }, { variant: { layout: 'credits' } }),
-                b.place('block.facts', {
-                  heading: 'Booked for the film',
-                  headingLevel: 'h2',
-                  items: [
-                    { label: 'Sound', value: 'A recordist, when anyone speaks', link: NO_LINK },
-                    { label: 'Light', value: 'A gaffer, when it is dark', link: NO_LINK },
-                    { label: 'Second camera', value: 'For anything that happens once', link: NO_LINK },
-                    { label: 'Grade, mix, music', value: 'Booked per project, named in the quote', link: NO_LINK }
-                  ]
-                }, { variant: { layout: 'credits' } })
-              ]
-            }
-          }),
+          b.place('content.text', {
+            eyebrow: '',
+            heading: 'Who else comes?',
+            body: [
+              'A sound recordist for interviews. A gaffer when we need more light. A second camera for anything that happens only once.',
+              'We name everyone in your quote.'
+            ]
+          }, { variant: { tone: 'muted' }, overrides: { body: { base: { textStyle: tok('text.lead') } } } }),
           b.place('cta.banner', {
-            eyebrow: 'Production brief',
-            heading: 'Start with the brief.',
-            lead: 'It goes to all three of us. Kofi replies within three working days.',
+            eyebrow: '',
+            heading: 'Tell us what you want to film.',
+            lead: '',
             primaryLabel: 'Send a production brief',
-            primaryLink: pageLink('contact'),
-            image: sampleImage('fc-crew')
-          }, { variant: { layout: 'still' } })
+            primaryLink: pageLink('contact')
+          }, { variant: { layout: 'line' } })
         ]
       ),
       kitPage(
