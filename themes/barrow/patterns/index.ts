@@ -89,6 +89,12 @@ export const BARROW_PATTERNS: Pattern[] = [
     b.place('data.table', sizeChart(), { variant: { layout: 'run' } }),
     b.place('features.grid', careNotes(), { variant: { cards: 'pictures', tone: 'muted' } })
   ]),
+  pattern({ id: 'tasting-weekend', name: 'Tasting weekend', description: 'A two-day programme with a link to each day and a place to ask about a session.', category: 'content', tags: ['events', 'shop', 'tasting', 'schedule', 'classes'] }, (b) => [
+    b.place('content.schedule', {
+      eyebrow: 'At the roastery', dayLinks: true,
+      actionLabel: 'Ask about a tasting', actionLink: pageLink('contact')
+    }, { variant: { layout: 'counter', tone: 'muted' } })
+  ]),
   pattern({ id: 'illustrated-method', name: 'Illustrated method', description: 'Demonstrate a product in four steps. Follow one picture at a time or print the whole guide.', category: 'content', tags: ['how to', 'steps', 'recipe', 'guide', 'instructions'] }, (b) => [
     b.place('content.steps-media', {
       steps: defaultItems('content.steps-media', 'steps', (_, i) => ({

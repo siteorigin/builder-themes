@@ -1,8 +1,8 @@
 {
 	"componentId": "content.schedule",
 	"contractVersion": 1,
-	"name": "Schedule",
-	"description": "An event's running order: each item with its time beside its title, optional details and place, grouped under day headings such as Saturday and Sunday, in the order the author sets. For a conference agenda, a wedding day, a retreat's itinerary or a day of classes; for \"how it works\" steps without times use Process steps.",
+	"name": "Shop schedule",
+	"description": "Set out workshops, opening times or events. Let visitors jump to a day, enquire about one session or follow a closing link.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -18,7 +18,12 @@
 		"wedding",
 		"festival",
 		"workshop",
-		"times"
+		"times",
+		"workshop",
+		"opening",
+		"shop",
+		"appointment",
+		"class"
 	],
 	"icon": "calendar-clock",
 	"properties": {
@@ -26,13 +31,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Schedule",
-			"group": "Text"
+			"default": "At the tasting table",
+			"group": "Text",
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -70,10 +77,11 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what the schedule covers and where it happens.",
+			"default": "Two mornings at the roastery, from the first grind to the last cup.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"items": {
 			"type": "list",
@@ -84,7 +92,8 @@
 					"type": "string",
 					"label": "Day",
 					"default": "",
-					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading."
+					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading.",
+					"maxLength": 74
 				},
 				"time": {
 					"type": "string",
@@ -92,79 +101,123 @@
 					"default": "09:00",
 					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening.",
 					"sampleDefault": true,
-					"required": true
+					"maxLength": 65
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Session title",
+					"default": "Taste a single origin",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 136
 				},
 				"details": {
 					"type": "string",
 					"label": "Details",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 520
 				},
 				"place": {
 					"type": "string",
 					"label": "Place",
 					"default": "",
-					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
+					"description": "Where it happens, such as a room or a stage. Leave it empty to show none.",
+					"maxLength": 150
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Session link label",
+					"default": "",
+					"maxLength": 66
+				},
+				"link": {
+					"type": "link",
+					"label": "Session link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"day": "First day",
-					"time": "9:00",
-					"title": "First item",
-					"details": "A sentence or two about the first item.",
-					"place": "First place"
+					"day": "Saturday",
+					"time": "09:00",
+					"title": "Smell the roast",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
-					"day": "First day",
+					"day": "Saturday",
 					"time": "10:00–11:00",
-					"title": "Second item",
-					"details": "A sentence or two about the second item.",
-					"place": ""
+					"title": "Two grinds, one coffee",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
-					"day": "First day",
+					"day": "Saturday",
 					"time": "11:30",
-					"title": "Third item",
-					"details": "",
-					"place": ""
+					"title": "Choose a grind",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
-					"day": "Second day",
-					"time": "9:00",
-					"title": "Fourth item",
-					"details": "A sentence or two about the fourth item.",
-					"place": "Second place"
+					"day": "Sunday",
+					"time": "09:30",
+					"title": "Pour together",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-5",
-					"day": "Second day",
-					"time": "10:00–11:00",
-					"title": "Fifth item",
-					"details": "",
-					"place": ""
+					"day": "Sunday",
+					"time": "10:30",
+					"title": "Taste it cool",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 80,
 			"titleField": "title",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"min": 0
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",
@@ -174,6 +227,36 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"dayLinks": {
+			"type": "boolean",
+			"label": "Links to each day",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "counter"
+					},
+					"value": true
+				}
+			],
+			"description": "Shown when at least two days have names."
+		},
+		"dayLinksLabel": {
+			"type": "string",
+			"label": "Day navigation label",
+			"default": "Jump to a day",
+			"maxLength": 80,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "dayLinks",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -184,7 +267,8 @@
 		"items.title",
 		"items.details",
 		"items.place",
-		"actionLabel"
+		"actionLabel",
+		"items.linkLabel"
 	],
 	"outline": {
 		"buttonsOnly": true,
@@ -204,6 +288,27 @@
 							"tag": "div",
 							"children": [
 								{
+									"kind": "repeat",
+									"id": "md-links",
+									"list": "items",
+									"children": [
+										{
+											"kind": "link",
+											"id": "booking",
+											"label": {
+												"$item": "linkLabel"
+											},
+											"link": {
+												"$item": "link"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "link"
+											}
+										}
+									]
+								},
+								{
 									"kind": "link",
 									"id": "action",
 									"link": {
@@ -214,7 +319,7 @@
 									},
 									"appearance": "primary",
 									"when": {
-										"$prop": "actionLabel"
+										"$prop": "actionLink"
 									}
 								}
 							]
@@ -231,7 +336,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -274,7 +381,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"dayShare": {
+					"css": "--day-share",
+					"kind": "number",
+					"label": "Day heading width",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 4,
+							"label": "Standard"
+						},
+						{
+							"value": 5,
+							"label": "Wide"
+						}
+					],
+					"description": "Columns out of twelve reserved for each day in Days beside times."
+				}
+			}
 		},
 		"dayGroup": {
 			"nodeId": "dayGroup",
@@ -339,6 +472,47 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"jump": {
+			"nodeId": "jump",
+			"label": "Day links",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"booking": {
+			"nodeId": "booking",
+			"label": "Session link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Place",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Session details",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -357,89 +531,79 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "timeline",
+			"options": {
+				"timeline": {
+					"label": "Timeline"
+				},
+				"counter": {
+					"label": "Days beside times"
+				}
+			}
 		}
 	},
 	"examples": [
 		{
-			"description": "A small one-day conference's agenda",
+			"description": "A weekend of classes and tastings.",
 			"props": {
-				"eyebrow": "Programme",
-				"heading": "Agenda",
-				"lead": "All talks are in the main hall and are recorded.",
+				"heading": "At the tasting table",
 				"items": [
 					{
-						"time": "8:30",
-						"title": "Registration and coffee",
-						"place": "Foyer"
+						"day": "Saturday",
+						"time": "09:00",
+						"title": "Smell the roast",
+						"details": "Break the crust on a line of cups and compare the aromas.",
+						"place": "Tasting table"
 					},
 					{
-						"time": "9:15–9:30",
-						"title": "Welcome",
-						"details": "Housekeeping and the day ahead."
+						"day": "Saturday",
+						"time": "10:00–11:00",
+						"title": "Two grinds, one coffee",
+						"details": "Try the same beans in a French press and a paper filter.",
+						"place": "Brew bar"
 					},
 					{
-						"time": "9:30–10:15",
-						"title": "Opening talk: what a small museum learned from its visitors"
+						"day": "Saturday",
+						"time": "11:30",
+						"title": "Choose a grind",
+						"details": "Bring your own brewer to the counter.",
+						"place": "Front counter"
 					},
 					{
-						"time": "10:30–12:00",
-						"title": "Workshops",
-						"details": "Choose one when you register.",
-						"place": "Rooms 1 to 3"
+						"day": "Sunday",
+						"time": "09:30",
+						"title": "Pour together",
+						"details": "Practise a slow, even circle with a kettle.",
+						"place": "Brew bar"
 					},
 					{
-						"time": "12:00–13:00",
-						"title": "Lunch",
-						"place": "Courtyard"
-					},
-					{
-						"time": "13:00–14:30",
-						"title": "Panel: running events on a small budget"
-					},
-					{
-						"time": "15:00",
-						"title": "Close"
-					}
-				],
-				"actionLabel": "Register"
-			}
-		},
-		{
-			"description": "A wedding day's order of the day",
-			"props": {
-				"eyebrow": "Saturday 6 September",
-				"heading": "Order of the day",
-				"lead": "",
-				"items": [
-					{
-						"time": "13:30",
-						"title": "Guests arrive",
-						"place": "St Mary's Church"
-					},
-					{
-						"time": "14:00",
-						"title": "Ceremony"
-					},
-					{
-						"time": "15:00",
-						"title": "Drinks and photographs",
-						"place": "The Old Barn, garden"
-					},
-					{
-						"time": "17:00",
-						"title": "Wedding breakfast",
-						"place": "The Old Barn"
-					},
-					{
-						"time": "20:00",
-						"title": "Evening guests and dancing"
-					},
-					{
-						"time": "Midnight",
-						"title": "Carriages"
+						"day": "Sunday",
+						"time": "10:30",
+						"title": "Taste it cool",
+						"details": "Try the same pour at three temperatures.",
+						"place": "Tasting table"
 					}
 				]
+			},
+			"variants": {
+				"layout": "counter"
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	}
 }
