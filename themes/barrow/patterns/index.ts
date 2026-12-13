@@ -5,6 +5,7 @@
  */
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
+import { careNotes } from '../defaults';
 
 const muted = { variant: { tone: 'muted' } };
 
@@ -79,7 +80,7 @@ export const BARROW_PATTERNS: Pattern[] = [
   pattern({ id: 'featured-product', name: 'Featured product', description: 'One product large, with its picture, price and a link to its page.', category: 'content', tags: ['product', 'feature', 'spotlight'] }, (b) => [b.place('shop.product-card', {}, { variant: { layout: 'featured' } })]),
   pattern({ id: 'size-and-care-guide', name: 'Size and care guide', description: 'A size table, then care by material.', category: 'content', tags: ['size', 'fit', 'care', 'materials'] }, (b) => [
     b.place('data.table', { eyebrow: '', heading: 'Sizes' }),
-    b.place('features.grid', { eyebrow: 'Care', heading: 'Looking after it' }, muted)
+    b.place('features.grid', careNotes(), { variant: { cards: 'pictures', tone: 'muted' } })
   ]),
   pattern({ id: 'steps-and-comparison', name: 'Steps and comparison', description: 'The steps of a routine or a recipe, then a table comparing the products or methods.', category: 'content', tags: ['guide', 'routine', 'steps', 'compare', 'preparation'] }, (b) => [
     b.place('content.steps', {}, muted),

@@ -158,6 +158,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'How do you brew?',
           lead: '',
+          wholeCard: true,
           items: [
             { icon: 'coffee', image: sampleImage('ember-dripper', 'A white ceramic pour-over dripper on a glass server'), title: 'Pour-over and filter', description: 'Single origins such as Ridge and Lantern, roasted to show where they grew.', linkLabel: 'Single origins', link: collectionRoute('single-origin') },
             { icon: 'flame', image: sampleImage('ember-pull', 'Two streams of espresso falling into a speckled stoneware cup'), title: 'Espresso and moka pot', description: 'House espresso, roasted for the machine and for milk.', linkLabel: 'Blends and decaf', link: collectionRoute('blends-and-decaf') },
@@ -403,7 +404,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           slots: {
             under: [
               b.el('contact-ways', 'div', { name: 'Ways to ask', styles: { base: { layout: 'stack', gap: tok('space.lg'), align: 'start', paddingBlock: tok('space.sm') } } }, [
-                b.link('contact-email', email('hello@emberparcel.example') as never, 'hello@emberparcel.example', 'plain', { name: 'Email', styles: { textStyle: tok('text.h3'), color: 'inherit', customCss: 'text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em' } }),
+                b.link('contact-email', email('hello@emberparcel.example') as never, 'hello@emberparcel.example', 'plain', { name: 'Email', styles: { textStyle: tok('text.h3'), color: 'inherit', minHeight: '44px', customCss: 'display: inline-block; align-content: center; max-width: 100%; overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em' } }),
                 b.link('contact-ratio', pageLink('brewing') as never, 'Not sure of the ratio? Start here', 'text', { name: 'Ratio link', icon: 'arrow-right', iconPosition: 'end', styles: { color: 'inherit' } })
               ])
             ]

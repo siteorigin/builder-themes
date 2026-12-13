@@ -203,7 +203,8 @@
 						"target": "https://example.com/brewing"
 					}
 				}
-			]
+			],
+			"lead": ""
 		},
 		"variants": {
 			"layout": "routes",
@@ -259,7 +260,8 @@
 						"target": "https://example.com/brewing"
 					}
 				}
-			]
+			],
+			"lead": ""
 		},
 		"variants": {
 			"layout": "routes"
@@ -580,7 +582,8 @@
 						"target": "https://example.com/brewing"
 					}
 				}
-			]
+			],
+			"lead": ""
 		},
 		"variants": {
 			"layout": "routes"
@@ -840,6 +843,652 @@
 					"var:frameEnds": 36
 				}
 			}
+		}
+	},
+	"on-the-bench": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "ruler",
+					"title": "Fit",
+					"description": "Bring a piece you wear often. We’ll measure it with you and compare the cut.",
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-0"
+					},
+					"linkLabel": "Size chart"
+				},
+				{
+					"id": "item-2",
+					"icon": "scissors",
+					"title": "Alterations",
+					"description": "Try it on with the shoes or layers you’ll wear. We can pin the new length here.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "A dark-haired person turned away, fastening the cuff of an olive cotton-twill field overshirt worn over an oat merino crew neck, against a charcoal wall"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-1"
+					},
+					"linkLabel": "What to bring"
+				},
+				{
+					"id": "item-3",
+					"icon": "refresh-cw",
+					"title": "Repairs",
+					"description": "Bring in the loose button or the split seam. We’ll look at the fabric before suggesting a mend.",
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-2"
+					},
+					"linkLabel": "Ask us"
+				}
+			],
+			"wholeCard": true
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "muted",
+			"cards": "pictures"
+		}
+	},
+	"without-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "ruler",
+					"title": "Fit",
+					"description": "Bring a piece you wear often. We’ll measure it with you and compare the cut.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "item-2",
+					"icon": "scissors",
+					"title": "Alterations",
+					"description": "Try it on with the shoes or layers you’ll wear. We can pin the new length here.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "item-3",
+					"icon": "refresh-cw",
+					"title": "Repairs",
+					"description": "Bring in the loose button or the split seam. We’ll look at the fabric before suggesting a mend.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			],
+			"symbols": "numbers"
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"cards": "frames"
+		}
+	},
+	"pinned": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "ruler",
+					"title": "Fit",
+					"description": "Bring a piece you wear often. We’ll measure it with you and compare the cut.",
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-0"
+					},
+					"linkLabel": "Size chart"
+				},
+				{
+					"id": "item-2",
+					"icon": "scissors",
+					"title": "Alterations",
+					"description": "Try it on with the shoes or layers you’ll wear. We can pin the new length here.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "A dark-haired person turned away, fastening the cuff of an olive cotton-twill field overshirt worn over an oat merino crew neck, against a charcoal wall"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-1"
+					},
+					"linkLabel": "What to bring"
+				},
+				{
+					"id": "item-3",
+					"icon": "refresh-cw",
+					"title": "Repairs",
+					"description": "Bring in the loose button or the split seam. We’ll look at the fabric before suggesting a mend.",
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-2"
+					},
+					"linkLabel": "Ask us"
+				}
+			],
+			"pictureMode": "wide"
+		},
+		"variants": {
+			"layout": "sticky-split",
+			"tone": "inverse",
+			"cards": "default"
+		}
+	},
+	"no-panel": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "ruler",
+					"title": "Fit",
+					"description": "Bring a piece you wear often. We’ll measure it with you and compare the cut.",
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-0"
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "item-2",
+					"icon": "scissors",
+					"title": "Alterations",
+					"description": "Try it on with the shoes or layers you’ll wear. We can pin the new length here.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "A dark-haired person turned away, fastening the cuff of an olive cotton-twill field overshirt worn over an oat merino crew neck, against a charcoal wall"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-1"
+					},
+					"linkLabel": "What to bring"
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns",
+			"tone": "inverse",
+			"cards": "pictures"
+		}
+	},
+	"one-frame": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "ruler",
+					"title": "Fit",
+					"description": "Bring a piece you wear often. We’ll measure it with you and compare the cut.",
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-0"
+					},
+					"linkLabel": "Size chart"
+				}
+			],
+			"wholeCard": true
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse",
+			"cards": "frames"
+		}
+	},
+	"fallbacks": {
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"icon": "scissors",
+					"title": "Alterations",
+					"description": "Try it on with the shoes or layers you’ll wear. We can pin the new length here.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "A dark-haired person turned away, fastening the cuff of an olive cotton-twill field overshirt worn over an oat merino crew neck, against a charcoal wall"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": "What to bring"
+				},
+				{
+					"title": "What fits",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fit"
+					}
+				},
+				{
+					"description": "A line of words on its own."
+				},
+				{
+					"title": " ",
+					"description": "",
+					"linkLabel": "Dead end"
+				}
+			],
+			"symbols": "none",
+			"pictureMode": "mark"
+		},
+		"variants": {
+			"layout": "four-columns",
+			"tone": "muted",
+			"cards": "default"
+		}
+	},
+	"twelve": {
+		"props": {
+			"items": [
+				{
+					"id": "row-1",
+					"icon": "ruler",
+					"title": "Fit",
+					"description": "Bring a piece you wear often. We’ll measure it with you and compare the cut.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-0"
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-2",
+					"icon": "scissors",
+					"title": "Alterations",
+					"description": "Try it on with the shoes or layers you’ll wear. We can pin the new length here.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "A dark-haired person turned away, fastening the cuff of an olive cotton-twill field overshirt worn over an oat merino crew neck, against a charcoal wall"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-1"
+					},
+					"linkLabel": "Learn more"
+				},
+				{
+					"id": "row-3",
+					"icon": "refresh-cw",
+					"title": "Repairs",
+					"description": "Bring in the loose button or the split seam. We’ll look at the fabric before suggesting a mend.",
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-2"
+					},
+					"linkLabel": "Learn more"
+				},
+				{
+					"id": "row-4",
+					"icon": "ruler",
+					"title": "Fit",
+					"description": "Bring a piece you wear often. We’ll measure it with you and compare the cut.",
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-0"
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-5",
+					"icon": "scissors",
+					"title": "Alterations",
+					"description": "Try it on with the shoes or layers you’ll wear. We can pin the new length here.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-1"
+					},
+					"linkLabel": "Learn more"
+				},
+				{
+					"id": "row-6",
+					"icon": "refresh-cw",
+					"title": "Repairs",
+					"description": "Bring in the loose button or the split seam. We’ll look at the fabric before suggesting a mend.",
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-2"
+					},
+					"linkLabel": "Learn more"
+				},
+				{
+					"id": "row-7",
+					"icon": "ruler",
+					"title": "Fit",
+					"description": "Bring a piece you wear often. We’ll measure it with you and compare the cut.",
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-0"
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-8",
+					"icon": "scissors",
+					"title": "Alterations",
+					"description": "Try it on with the shoes or layers you’ll wear. We can pin the new length here.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "A dark-haired person turned away, fastening the cuff of an olive cotton-twill field overshirt worn over an oat merino crew neck, against a charcoal wall"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-1"
+					},
+					"linkLabel": "Learn more"
+				},
+				{
+					"id": "row-9",
+					"icon": "refresh-cw",
+					"title": "Repairs",
+					"description": "Bring in the loose button or the split seam. We’ll look at the fabric before suggesting a mend.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-2"
+					},
+					"linkLabel": "Learn more"
+				},
+				{
+					"id": "row-10",
+					"icon": "ruler",
+					"title": "Fit",
+					"description": "Bring a piece you wear often. We’ll measure it with you and compare the cut.",
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-0"
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "row-11",
+					"icon": "scissors",
+					"title": "Alterations",
+					"description": "Try it on with the shoes or layers you’ll wear. We can pin the new length here.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "A dark-haired person turned away, fastening the cuff of an olive cotton-twill field overshirt worn over an oat merino crew neck, against a charcoal wall"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-1"
+					},
+					"linkLabel": "Learn more"
+				},
+				{
+					"id": "row-12",
+					"icon": "refresh-cw",
+					"title": "Repairs",
+					"description": "Bring in the loose button or the split seam. We’ll look at the fabric before suggesting a mend.",
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-2"
+					},
+					"linkLabel": "Learn more"
+				}
+			],
+			"symbols": "numbers",
+			"wholeCard": true
+		},
+		"variants": {
+			"layout": "four-columns",
+			"tone": "muted",
+			"cards": "frames"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"items": [
+				{
+					"title": "المقاسات",
+					"description": "للمساعدة اتصل بنا من ١٠:٣٠ إلى ١٦:٠٠.",
+					"linkLabel": "دليل المقاسات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fit"
+					}
+				},
+				{
+					"title": "مواعيد الاستلام",
+					"description": "من الأحد إلى الخميس، ١٠:٣٠–١٦:٠٠",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"title": "الإرجاع",
+					"description": "يسعدنا أن نساعدك في الطلبات والمرتجعات."
+				}
+			],
+			"heading": "دليل المتجر",
+			"lead": "",
+			"symbols": "numbers",
+			"wholeCard": true
+		},
+		"variants": {
+			"layout": "routes",
+			"tone": "inverse",
+			"cards": "default"
+		},
+		"lang": "ar"
+	},
+	"text-only": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "ruler",
+					"title": "Fit",
+					"description": "Bring a piece you wear often. We’ll measure it with you and compare the cut.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-0"
+					},
+					"linkLabel": "Size chart"
+				},
+				{
+					"id": "item-2",
+					"icon": "scissors",
+					"title": "Alterations",
+					"description": "Try it on with the shoes or layers you’ll wear. We can pin the new length here.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-1"
+					},
+					"linkLabel": "What to bring"
+				},
+				{
+					"id": "item-3",
+					"icon": "refresh-cw",
+					"title": "Repairs",
+					"description": "Bring in the loose button or the split seam. We’ll look at the fabric before suggesting a mend.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-2"
+					},
+					"linkLabel": "Ask us"
+				}
+			],
+			"symbols": "none",
+			"wholeCard": true
+		},
+		"variants": {
+			"layout": "routes",
+			"tone": "default",
+			"cards": "default"
+		}
+	},
+	"pinned-alone": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "ruler",
+					"title": "Fit",
+					"description": "Bring a piece you wear often. We’ll measure it with you and compare the cut.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "item-2",
+					"icon": "scissors",
+					"title": "Alterations",
+					"description": "Try it on with the shoes or layers you’ll wear. We can pin the new length here.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "item-3",
+					"icon": "refresh-cw",
+					"title": "Repairs",
+					"description": "Bring in the loose button or the split seam. We’ll look at the fabric before suggesting a mend.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			],
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "sticky-split",
+			"tone": "muted",
+			"cards": "pictures"
+		}
+	},
+	"cleared": {
+		"props": {
+			"items": [
+				{
+					"title": "",
+					"description": "",
+					"linkLabel": "Unused"
+				}
+			],
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"cards": "default"
 		}
 	}
 }

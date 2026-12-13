@@ -10,7 +10,7 @@
 import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { defaultItems } from '../defaults';
+import { careNotes, defaultItems } from '../defaults';
 
 /** A page's own title over its introduction, with nothing else said yet. */
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props }, campaign);
@@ -48,7 +48,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
       points: [], image: sampleImage('alder-story'), caption: 'Threads and cloth for the next run.',
       linkLabel: 'See the collection', link: pageLink('shop')
     }, { variant: { layout: 'media-end', width: 'edge' } }),
-    b.place('features.grid', {}, muted)
+    b.place('team.grid', { heading: 'On the shop floor', lead: 'The people who fit, finish and pack your order.' }, muted)
   ]),
   pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, the ways to get in touch, and a contact form.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry'] }, (b) => [
     intro(b),
@@ -143,7 +143,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'size-and-care', name: 'Size and care', description: 'A size or specification table, care by material, and the fit questions people ask.', category: 'other', tags: ['size', 'fit', 'care', 'materials', 'dimensions'] }, (b) => [
     b.place('intro.page', { eyebrow: '', heading: 'Size and care', lead: '' }, { variant: { layout: 'rail', tone: 'default' }, slots: { beside: [b.place('data.table', { eyebrow: '', heading: 'Sizes' })] } }),
-    b.place('features.grid', { eyebrow: 'Care', heading: 'Looking after it' }, muted),
+    b.place('features.grid', careNotes(), { variant: { cards: 'pictures', tone: 'muted' } }),
     b.place('faq.list', {
       heading: 'Fit questions',
       items: [
