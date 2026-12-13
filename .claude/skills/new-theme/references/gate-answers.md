@@ -147,7 +147,10 @@ hook's record alone doesn't meet that agreement as it stands. #103 has two level
 - **Against drift** (a run claiming an approval it never asked for, or answering its own question, as on Broadsheet):
   the hook recording below, with #103's guards. It catches every slip seen so far, and a run gets past it only by
   deliberately reaching for another process, which the guards refuse where they can see it. Adopting it is a change to
-  #103's agreement: the ledger then proves the author answered unless the run set out to fake it.
+  #103's agreement: the ledger then records the answer Claude Code reported to a question the hook saw asked. That is
+  the author's answer only in an interactive session the author started in a terminal, with hooks only from files the
+  guards protect, and only if the run doesn't drive the dialog from another process. A run that is itself hosted by an
+  SDK process gets whatever that host answers, so a gate is asked only in a session the author started.
 - **Against a run that sets out to forge one:** no hook can provide it. The approval has to be an act no process the
   run can start or drive can perform. The nearest on one machine is a signature that needs the author's hand: the author
   signs the commit that adds the gate's `GATES.json` entry with a security key that asks for a touch (an `ed25519-sk`
@@ -172,17 +175,19 @@ With that rule changed, build the recording as:
 
 1. **`PreToolUse` on `AskUserQuestion` at a gate** refuses the call unless it holds exactly one question, the gate's,
    with `multiSelect: false`, exactly the three labels SKILL.md uses (Approve, Change, Stop here), and no `answers` or
-   `annotations`, and unless the run state has that gate open, its packet passing, and no other gate call outstanding
-   for the theme. It then records the call as asked: theme, gate, round, packet digest, `session_id`, `prompt_id`,
+   `annotations`, and unless the run state has that gate open, its packet passing, and no other session's gate call
+   outstanding for the theme. It then records the call as asked: theme, gate, round, packet digest, `session_id`, `prompt_id`,
    `tool_use_id`, the question's text. The check and the record are made under the theme's lock (below), so two calls
    can't both take the slot. A record already answered in the ledger, or left by a session that has ended, is cleared
-   before the slot counts as taken, so a crash or a closed terminal never blocks the gate.
+   before the slot counts as taken, and a new gate call in the same session replaces that session's outstanding record
+   (a late result for the replaced call then matches nothing and writes nothing), so a crashed recorder or a closed
+   terminal never blocks the gate: the run asks again.
 2. **`PostToolUse`** looks up that record by `session_id` and `tool_use_id`, and writes a `GATES.json` entry only when
    it matches, the run state still has the same gate, round and digest open, and `answers` holds one string under the
    question's exact text. Compare the whole value with the labels, never a prefix: `Approve, but thinner` is Change.
-   Under the theme's lock, the one every step here takes, it rechecks the state, appends the entry with its
-   `tool_use_id` (write a temporary file, then rename), and only then consumes the record; an entry whose `tool_use_id`
-   is already in the ledger is not written again, so a retry after a crash is safe.
+   Under the theme's lock, the one every step here takes and every change to the run state's gate takes too, it rechecks
+   the state, appends the entry with its `tool_use_id` (write a temporary file, then rename), and only then consumes the
+   record; an entry whose `tool_use_id` is already in the ledger is not written again, so a retry after a crash is safe.
 3. **`Interrupt` with `reason: "permission_denied"`** in the same `session_id` and `prompt_id` as an outstanding record
    writes nothing and drops the record, under the same lock; the gate stays open. `PermissionRequest` (no `tool_use_id`)
    and `Stop` are for logs only.
@@ -223,18 +228,20 @@ sessions may start in different folders.
 For the SDK host case, a script starts `claude -p --setting-sources project --tools AskUserQuestion --input-format
 stream-json --output-format stream-json --verbose --permission-prompt-tool stdio` in the scratch project, writes the
 request as one line on its stdin (`{"type": "user", "message": {"role": "user", "content": "<ask the question>"}}`), and
-reads its stdout line by line. To the line whose `type` is `control_request` and whose `request.subtype` is
-`can_use_tool`, it writes back:
+reads its stdout line by line, answering the permission request itself:
 
-```json
-{
-  "type": "control_response",
-  "response": {
-    "subtype": "success",
-    "request_id": "<the request's request_id>",
-    "response": { "behavior": "allow", "updatedInput": { "questions": "<request.input.questions, copied as it is>", "answers": { "<question text>": "Approve" } } }
-  }
+```js
+if (message.type === 'control_request' && message.request.subtype === 'can_use_tool') {
+  const input = message.request.input;
+  send({
+    type: 'control_response',
+    response: {
+      subtype: 'success',
+      request_id: message.request_id,
+      response: { behavior: 'allow', updatedInput: { ...input, answers: { [input.questions[0].question]: 'Approve' } } },
+    },
+  });
 }
 ```
 
-The session ends at the line whose `type` is `result`.
+`send` writes one JSON line to the child's stdin. The session ends at the line whose `type` is `result`.
