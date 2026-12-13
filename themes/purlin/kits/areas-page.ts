@@ -16,13 +16,13 @@ export interface AreasPage {
   /** The practical facts beside the areas, the phone number first. */
   facts: Props[];
   /** The board's ground and layout. */
-  look: { tone: 'default' | 'muted' | 'inverse' | 'brand' | 'accent'; layout: 'board' | 'strip' };
+  look: { tone: 'default' | 'muted' | 'inverse' | 'brand' | 'accent'; layout: 'board' | 'strip' | 'chart' | 'fields' };
   /** A photograph to open on, with the places under it. */
   image?: unknown;
   /** The page's one action. */
   action: { label: string; link: unknown };
   /** The areas, the base first. */
-  areas: Array<{ name: string; note: string; base?: boolean }>;
+  areas: Array<{ name: string; note: string; base?: boolean; direction?: string }>;
   /** What happens if a visitor's place is not on the list. The phone number beside it is the way to ask, so it needs no link of its own. */
   edge: { heading: string; text: string };
   /** The closing band's heading and lead, in the trade's own words. */
@@ -46,7 +46,7 @@ export function areasPage(b: ContentBuilder, page: AreasPage): string[] {
         // the same button twice in one screen; the board keeps the phone number and hours.
         actionLabel: page.work ? page.action.label : '',
         actionLink: page.work ? page.action.link : NO_LINK,
-        areas: page.areas.map((area, i) => ({ id: `area-${i + 1}`, base: false, ...area, link: NO_LINK })),
+        areas: page.areas.map((area, i) => ({ id: `area-${i + 1}`, base: false, direction: 'auto', ...area, link: NO_LINK })),
         edgeHeading: page.edge.heading,
         edgeText: page.edge.text,
         edgeLinkLabel: '',
@@ -71,7 +71,7 @@ export function areasPage(b: ContentBuilder, page: AreasPage): string[] {
 function closing(b: ContentBuilder, page: AreasPage): string {
   const phone = page.facts.find((fact) => fact.icon === 'phone') as { value?: string; link?: unknown } | undefined;
   return b.place('cta.banner', {
-    eyebrow: 'Next step',
+    eyebrow: '',
     ...page.close,
     primaryLabel: page.action.label,
     primaryLink: page.action.link,
@@ -86,7 +86,7 @@ export interface AreasStrip {
   /** The practical facts beside the areas, when the home page has not already shown them. */
   facts?: Props[];
   /** The areas, the base first: the same list the Service areas page shows. */
-  areas: Array<{ name: string; note: string; base?: boolean }>;
+  areas: Array<{ name: string; note: string; base?: boolean; direction?: string }>;
   /** One line for anyone just outside, and the way to the Service areas page. */
   edge: { heading: string; text: string; linkLabel: string; link: unknown };
   /** The strip's ground, set against its neighbours on the page (soft by default). */
@@ -102,7 +102,7 @@ export function areasStrip(b: ContentBuilder, strip: AreasStrip): string {
       facts: strip.facts ?? [],
       actionLabel: '',
       actionLink: NO_LINK,
-      areas: strip.areas.map((area, i) => ({ id: `area-${i + 1}`, base: false, ...area, link: NO_LINK })),
+      areas: strip.areas.map((area, i) => ({ id: `area-${i + 1}`, base: false, direction: 'auto', ...area, link: NO_LINK })),
       edgeHeading: strip.edge.heading,
       edgeText: strip.edge.text,
       edgeLinkLabel: strip.edge.linkLabel,

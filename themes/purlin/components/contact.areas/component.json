@@ -177,15 +177,42 @@
 					"label": "Direction from the base",
 					"default": "auto",
 					"options": [
-						{ "value": "auto", "label": "Next free place" },
-						{ "value": "north", "label": "North" },
-						{ "value": "north-east", "label": "North-east" },
-						{ "value": "east", "label": "East" },
-						{ "value": "south-east", "label": "South-east" },
-						{ "value": "south", "label": "South" },
-						{ "value": "south-west", "label": "South-west" },
-						{ "value": "west", "label": "West" },
-						{ "value": "north-west", "label": "North-west" }
+						{
+							"value": "auto",
+							"label": "Next free place"
+						},
+						{
+							"value": "north",
+							"label": "North"
+						},
+						{
+							"value": "north-east",
+							"label": "North-east"
+						},
+						{
+							"value": "east",
+							"label": "East"
+						},
+						{
+							"value": "south-east",
+							"label": "South-east"
+						},
+						{
+							"value": "south",
+							"label": "South"
+						},
+						{
+							"value": "south-west",
+							"label": "South-west"
+						},
+						{
+							"value": "west",
+							"label": "West"
+						},
+						{
+							"value": "north-west",
+							"label": "North-west"
+						}
 					],
 					"description": "Which way the place lies from your base. The Wiring map layout draws it there; the other layouts do not show it."
 				},
@@ -555,7 +582,19 @@
 				"paddingBlock",
 				"background",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"fieldHeight": {
+					"css": "--areas-field",
+					"kind": "number",
+					"label": "Field height",
+					"description": "How tall each field is at least, in rem, from a tablet up; a phone's are a little lower. Only the layout with fields has it.",
+					"min": 10,
+					"max": 24,
+					"step": 1,
+					"default": 15
+				}
+			}
 		},
 		"container": {
 			"nodeId": "container",
@@ -764,6 +803,12 @@
 				},
 				"map": {
 					"label": "Wiring map"
+				},
+				"chart": {
+					"label": "Harbour chart"
+				},
+				"fields": {
+					"label": "Fields from the air"
 				}
 			}
 		}

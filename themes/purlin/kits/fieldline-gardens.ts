@@ -210,9 +210,8 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'service-areas', title: 'Service areas', route: '/service-areas/', description: 'The four areas {siteName} works in: Meadowvale, Corbin Heath, Alder Bank and Southfield.' }, (b) =>
         areasPage(b, {
-          look: { tone: 'default', layout: 'strip' },
-          image: sampleImage('fieldline-wall'),
-          intro: { eyebrow: 'Service areas', heading: 'Where we work', lead: 'Four areas, one team, so we can get to a garden quickly and know the ground. Just outside them? Call and we will check.' },
+          look: { tone: 'default', layout: 'fields' },
+          intro: { eyebrow: '', heading: 'Where we work', lead: 'Four areas, one team, so we can get to a garden quickly and know the ground. Just outside them? Call and we will check.' },
           facts: [
             { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
             { id: 'fact-2', icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK }
@@ -224,7 +223,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
             heading: 'Not on the list?',
             text: 'If your garden is close to one of these areas, ask. We will tell you if we can come, and what it would change.'
           },
-          work: { eyebrow: 'Example work', heading: 'Gardens in these areas', collection: PROJECTS, readMoreLabel: 'See the garden' }
+          work: { eyebrow: '', heading: 'Gardens in these areas', collection: PROJECTS, readMoreLabel: 'See the garden' }
         })
       ),
 

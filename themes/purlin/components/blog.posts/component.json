@@ -448,7 +448,7 @@
 					"css": "--posts-thumbnail-scale",
 					"kind": "number",
 					"label": "Thumbnail size",
-					"description": "How large the small pictures beside the titles are, as a percentage of their usual width. It has no effect where the picture takes a share of the row or a card’s whole width.",
+					"description": "How large the small pictures beside the titles are, as a percentage of their usual width, and the parts in the layout with parts. It has no effect where the picture takes a share of the row or a card’s whole width.",
 					"min": 75,
 					"max": 125,
 					"step": 5,
@@ -609,6 +609,9 @@
 				},
 				"switches": {
 					"label": "Names on wall switches"
+				},
+				"parts": {
+					"label": "Parts on the sign"
 				}
 			}
 		}

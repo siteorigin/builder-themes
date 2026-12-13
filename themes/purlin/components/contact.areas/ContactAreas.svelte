@@ -8,6 +8,8 @@
 	 * Layout `board` (the Service areas page): the introduction with the facts and action under it at the start edge,
 	 * the index beside them, one area to a row. Layout `strip` (a home page): the same parts closed up, the areas side
 	 * by side. Layout `map`: a wiring map, the base in the middle and a line out to each place in its compass direction.
+	 * Layout `chart`: a harbour chart, the base on the shore and the other places round the water in their directions.
+	 * Layout `fields`: the places as fields seen from the air, side by side with hedges between them.
 	 * On a phone everything stacks in reading order: the places first, then the ways to get in touch.
 	 */
 	import { has } from '../runtime/util.js';
@@ -39,6 +41,7 @@
 		class: className = ''
 	} = $props();
 
+	const uid = $props.id();
 	/** Each area's name sits one level under the section's heading. */
 	const nameLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 	/** The wiring map's eight directions, in the order a place without one takes the next free direction. */
@@ -47,7 +50,7 @@
 	const places = $derived((areas ?? []).filter((area) => has(area.name)));
 	/** Where each place stands on the wiring map, by its ID: the base in the middle, the rest in their own direction. Null when the places do not fit one. */
 	const mapped = $derived.by(() => {
-		if (variant_layout !== 'map' || places.length < 2 || places.length > 9) return null;
+		if (!['map', 'chart'].includes(variant_layout) || places.length < 2 || places.length > 9) return null;
 		const base = places.find((area) => area.base) ?? places[0];
 		const rest = places.filter((area) => area !== base);
 		const spots = new Map([[base.id, 'base']]);
@@ -67,6 +70,17 @@
 	/** With nothing but the edge link left in the index, the link stands under the introduction. */
 	const bare = $derived(!has(places) && !has(edgeHeading) && !has(edgeText));
 </script>
+
+{#snippet water(d, id)}
+	<clipPath {id}><path {d} /></clipPath>
+	<path class="areas__sea" {d} />
+	<g clip-path={`url(#${id})`}>
+		{#each [150, 92, 42] as width (width)}
+			<path class="areas__depth" {d} style:stroke-width={`${width + 2}px`} /><path class="areas__depth areas__depth--fill" {d} style:stroke-width={`${width - 1}px`} />
+		{/each}
+	</g>
+	<path class="areas__shore" {d} />
+{/snippet}
 
 <section
 	class={['areas', 'so-section', `areas--tone-${variant_tone}`, `areas--layout-${variant_layout}`, mapped && 'areas--mapped', headingLevel === 'h1' && 'areas--page', so_o?.root, className]}
@@ -88,6 +102,17 @@
 			<!-- The places come straight after the introduction, so a phone reaches its town before the ways to get in touch. -->
 			<div class={['areas__side', bare && 'areas__side--bare', so_o?.indexColumn]}>
 				<div class={['areas__index', bare && 'areas__index--bare', so_o?.index]}>
+					{#if variant_layout === 'chart' && has(places)}
+						<!-- The chart: the shore, its depth lines (each a wide stroke under a slightly narrower one) and the brook. -->
+						<svg class="areas__chart areas__chart--wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+							{@render water('M-300 196 C-120 176 -60 136 -22 112 C4 96 20 78 29 58 C32 51 33.5 44 33.5 33 C33.5 22 30 12 33 2 C38 -14 62 -16 66 2 C69 16 65.5 34 67.5 50 C70 70 92 66 122 72 C170 80 220 64 340 92 L340 420 L-300 420 Z', `${uid}-wide`)}
+							<path class="areas__brook" d="M2 -60 C10 -34 4 -18 13 -4 C20 8 22 20 33 24" />
+							<path class="areas__quay" d="M33.4 25.5 H46 M38.5 25.5 V29.5 M43.5 25.5 V29.5" />
+						</svg>
+						<svg class="areas__chart areas__chart--tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+							{@render water('M-60 -5 C0 -6 36 -3 50 5 C64 13 42 22 54 34 C72 44 78 48 60 60 C44 70 64 78 66 88 C68 98 52 108 58 130 C66 160 40 180 52 220 L52 600 L-400 600 L-400 -5 Z', `${uid}-tall`)}
+						</svg>
+					{/if}
 					{#if has(places)}
 						<!-- The wires are as long as a place's own cell, so the map is sized whole and never by the gaps between places. -->
 						<ul role="list" class={['areas__list', mapped ? so_o?.map : so_o?.list]}>
@@ -194,6 +219,7 @@
 	}
 
 	.areas {
+		--areas-field: 15;
 		align-content: center;
 		container: areas / inline-size;
 		padding-block: var(--so-space-section);
@@ -329,7 +355,7 @@
 		text-wrap: balance;
 	}
 	/* Where the board opens its page, the places take the second heading's size: the page is about them. */
-	:where(.areas--page:is(.areas--layout-board, .areas--layout-map)) .areas__name {
+	:where(.areas--page:is(.areas--layout-board, .areas--layout-map, .areas--layout-chart, .areas--layout-fields)) .areas__name {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -504,6 +530,81 @@
 	}
 	@container areas (min-width: 60rem) {
 		:where(.areas--layout-strip) .areas__edge { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--so-space-md); align-items: baseline; }
+	}
+
+	/*
+	 * The harbour chart: the same places in their directions, round the water instead of on wires. The land is the
+	 * section's own ground; the water is darker, with a line for each depth. On a phone the shore runs down the start
+	 * edge and the places stand along it.
+	 */
+	.areas:where(.areas--layout-chart) { --areas-mark: 1.5rem; overflow: clip; }
+	.areas__index:where(.areas--layout-chart *) { position: relative; isolation: isolate; padding-inline-start: 3.25rem; }
+	.areas__contact:where(.areas--layout-chart *) { position: relative; padding-inline-start: 3.25rem; }
+	.areas__chart { position: absolute; z-index: -1; overflow: visible; pointer-events: none; }
+	.areas__chart--wide { display: none; }
+	.areas__chart--tall { inset-block: 0; inset-inline-start: calc(-1 * var(--so-container-gutter)); width: 4.75rem; height: 100%; }
+	.areas__chart--tall:where(:dir(rtl)) { transform: scaleX(-1); }
+	.areas__sea, .areas__depth--fill { --areas-water: color-mix(in srgb, var(--areas-ground) 72%, black); }
+	.areas__sea:where(:is(.areas--tone-default, .areas--tone-muted) *), .areas__depth--fill:where(:is(.areas--tone-default, .areas--tone-muted) *) { --areas-water: color-mix(in srgb, var(--areas-ground) 80%, var(--so-color-brand)); }
+	.areas__sea { fill: var(--areas-water); }
+	.areas__depth { fill: none; stroke: color-mix(in srgb, currentColor 24%, var(--areas-ground)); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+	.areas__depth--fill { stroke: var(--areas-water); }
+	.areas__shore, .areas__brook, .areas__quay { fill: none; stroke: currentColor; stroke-width: 3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+	.areas__brook { stroke: color-mix(in srgb, currentColor 55%, var(--areas-ground)); }
+	.areas__quay { stroke-width: 5px; }
+	.areas__area:where(.areas--layout-chart.areas--mapped *, .areas--layout-chart *) { border: 0; padding-block: 0 var(--so-space-lg); padding-inline: 0; grid-template-columns: minmax(0, 1fr); }
+	.areas__area:where(.areas--layout-chart *, .areas--layout-chart .areas__list > *)::before { display: none; }
+	.areas__terminal:where(.areas--layout-chart *) { inset-block-start: 0.3rem; inset-inline-start: calc(-1 * var(--areas-mark) - 0.9rem); width: var(--areas-mark); height: var(--areas-mark); border: 3px solid currentColor; background: var(--areas-ground); }
+	.areas__terminal:where(.areas--layout-chart *)::after { width: 0.45rem; height: 0.45rem; clip-path: none; border-radius: var(--so-radius-full, 999px); background: currentColor; rotate: none; }
+	.areas__terminal:where(.areas--layout-chart .areas__area--at-base *) { background: var(--so-color-accent); box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--so-color-accent) 34%, transparent); }
+	.areas__terminal:where(.areas--layout-chart .areas__area--at-base *)::after { display: none; }
+	@container areas (min-width: 60rem) {
+		.areas__inner:where(.areas--layout-chart *) { grid-template-rows: auto 1fr; }
+		.areas__inner:where(.areas--layout-chart *)::before { display: none; }
+		.areas__index:where(.areas--layout-chart *) { padding: 0; }
+		.areas__chart--tall { display: none; }
+		.areas__chart--wide { display: block; direction: ltr; inset: 0; width: 100%; height: 31rem; }
+		.areas__rail:where(.areas--layout-chart *), .areas__contact:where(.areas--layout-chart *) { z-index: 1; padding: 0; }
+		.areas__list:where(.areas--layout-chart *) { direction: ltr; height: 31rem; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+		.areas__area:where(.areas--layout-chart.areas--mapped *, .areas--layout-chart *) { padding-block: 0.1rem; padding-inline: calc(var(--areas-mark) / 2 + var(--so-space-sm)) var(--so-space-sm); }
+		.areas__terminal:where(.areas--layout-chart *) { inset-inline-start: calc(var(--areas-mark) / -2); }
+		.areas__area:where(.areas--layout-chart :is(.areas__area--at-base, .areas__area--at-north)) { padding-inline-end: var(--so-space-md); }
+		.areas__edge:where(.areas--layout-chart *) { justify-self: end; width: calc(66.6% - var(--so-space-md)); border: 0; padding-block: 0; margin-block-start: -6.5rem; }
+		.areas__edge:where(.areas--layout-chart .areas__list:has(> :is(.areas__area--at-south, .areas__area--at-south-east)) + *) { margin-block-start: var(--so-space-lg); }
+	}
+
+	/*
+	 * Fields from the air: every place is a field with its own crop, mown, ploughed, planted or left long, and the hedge
+	 * between two is the gap. The slant belongs to the fields alone; the names stay upright.
+	 */
+	.areas:where(.areas--layout-fields) { --areas-hedge: 0.7rem; overflow: clip; padding-block: var(--so-space-2xl) 0; }
+	.areas__inner:where(.areas--layout-fields *) { grid-template-rows: auto auto auto; }
+	.areas__side:where(.areas--layout-fields *) { order: 3; display: block; grid-column: 1 / -1; grid-row: auto; }
+	.areas__index:where(.areas--layout-fields *) { margin-inline: calc(-1 * max(var(--so-container-gutter), (100cqi - var(--so-container-content)) / 2)); }
+	.areas__list:where(.areas--layout-fields *) { display: flex; flex-wrap: wrap; gap: var(--areas-hedge); padding-block: var(--areas-hedge); background: var(--so-color-inverse); overflow: clip; }
+	.areas__area:where(.areas--layout-fields *) { --field: color-mix(in oklab, var(--so-color-accent) 34%, var(--so-color-background)); --field-line: color-mix(in oklab, var(--so-color-brand) 30%, var(--field)); flex: 1 1 100%; box-sizing: border-box; isolation: isolate; min-height: calc(0.62rem * var(--areas-field)); align-content: center; padding-block: var(--so-space-lg); padding-inline: var(--so-container-gutter); border: 0; color: var(--so-color-text); --areas-quiet: currentColor; --areas-ink: currentColor; --so-eyebrow-mark: currentColor; }
+	.areas__area:where(.areas--layout-fields *, .areas--layout-fields .areas__area--base)::before { --field-calm: linear-gradient(90deg, color-mix(in srgb, var(--field) 74%, transparent) 70%, transparent); content: ''; position: absolute; z-index: -1; inset-block: 0; inset-inline: -1.5rem; width: auto; height: auto; transform: skewY(-1.4deg); background-color: var(--field); background-image: var(--field-calm), repeating-linear-gradient(90deg, var(--field-line) 0 2.5rem, transparent 0 5rem); }
+	.areas__area:where(.areas--layout-fields .areas__list > :nth-child(4n + 2))::before { --field: color-mix(in oklab, var(--so-color-accent) 72%, var(--so-color-background)); background-image: var(--field-calm), repeating-linear-gradient(0deg, color-mix(in oklab, var(--so-color-text) 20%, var(--field)) 0 2px, transparent 0 0.75rem); }
+	.areas__area:where(.areas--layout-fields .areas__list > :nth-child(4n + 3))::before { --field: color-mix(in oklab, var(--so-color-brand) 36%, var(--so-color-background)); background-image: var(--field-calm), radial-gradient(circle, color-mix(in oklab, var(--so-color-brand) 30%, var(--field)) 0.62rem, transparent 0.68rem); background-size: auto, 2.5rem 2.5rem; }
+	.areas__area:where(.areas--layout-fields .areas__list > :nth-child(4n + 4))::before { --field: color-mix(in oklab, var(--so-color-accent) 16%, var(--so-color-surface)); background-image: var(--field-calm), repeating-linear-gradient(62deg, color-mix(in oklab, var(--so-color-brand) 34%, var(--field)) 0 0.5rem, transparent 0 1.4rem); }
+	.areas__area:where(.areas--layout-fields .areas__list > :nth-child(even))::before { transform: skewY(1.1deg); }
+	/* The words stand on a clear patch of their own field. */
+	.areas__name:where(.areas--layout-fields *) { justify-self: start; }
+	.areas__note:where(.areas--layout-fields *) { max-width: 26em; }
+	.areas__edge:where(.areas--layout-fields *) { padding-block: var(--so-space-lg); padding-inline: max(var(--so-container-gutter), (100cqi - var(--so-container-content)) / 2); border: 0; }
+	@container areas (min-width: 44rem) {
+		.areas__area:where(.areas--layout-fields *) { flex: 1 1 38%; min-height: calc(1rem * var(--areas-field)); }
+		.areas__area:where(.areas--layout-fields .areas__list > :nth-child(4n + 1), .areas--layout-fields .areas__list > :nth-child(4n + 4)) { flex-basis: 55%; }
+		.areas__area:where(.areas--layout-fields .areas__list > *)::before { --field-calm: linear-gradient(90deg, color-mix(in srgb, var(--field) 70%, transparent) 45%, transparent 85%); inset-inline: -3rem; transform: skewX(-9deg); }
+		.areas__area:where(.areas--layout-fields .areas__list > :nth-child(4n + 3), .areas--layout-fields .areas__list > :nth-child(4n + 4))::before { transform: skewX(7deg); }
+		.areas__area:where(.areas--layout-fields .areas__list > :nth-child(odd))::before { inset-inline-end: 0; }
+		.areas__area:where(.areas--layout-fields .areas__list > :nth-child(even))::before { inset-inline-start: 0; }
+		.areas__area:where(.areas--layout-fields .areas__list > :nth-child(odd)) { padding-inline-start: max(var(--so-container-gutter), (100cqi - var(--so-container-content)) / 2); padding-inline-end: var(--so-space-2xl); }
+		.areas__area:where(.areas--layout-fields .areas__list > :nth-child(even)) { padding-inline-start: var(--so-space-3xl, 4rem); }
+	}
+	@container areas (min-width: 60rem) {
+		.areas__rail:where(.areas--layout-fields *) { grid-area: 1 / 1 / auto / span 7; }
+		.areas__contact:where(.areas--layout-fields *) { grid-area: 1 / 9 / auto / -1; }
 	}
 
 	@media (forced-colors: active) {

@@ -146,5 +146,20 @@
 			"layout": "switches",
 			"tone": "brand"
 		}
+	},
+	"parts": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Servicing and repairs",
+			"lead": "What each job involves.",
+			"count": 6,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "parts",
+			"tone": "brand"
+		}
 	}
 }

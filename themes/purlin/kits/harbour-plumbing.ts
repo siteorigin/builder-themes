@@ -33,9 +33,9 @@ const AREA_SHORT = 'Harbour Bay and nearby';
 /** The areas the business works in, the base first: the Service areas page and the home page both read them. */
 const PLACES = [
   { base: true, name: 'Harbour Bay', note: 'The town centre, the harbour front and the streets behind it.' },
-  { name: 'Millbrook', note: 'The older houses along the brook and the terraces up the hill.' },
-  { name: 'Eastside', note: 'The newer estates and the shops along the east road.' },
-  { name: 'North Quay', note: 'The quayside flats and the lanes above the water.' }
+  { name: 'Millbrook', direction: 'west', note: 'The older houses along the brook and the terraces up the hill.' },
+  { name: 'Eastside', direction: 'east', note: 'The newer estates and the shops along the east road.' },
+  { name: 'North Quay', direction: 'north', note: 'The quayside flats and the lanes above the water.' }
 ];
 
 
@@ -181,8 +181,8 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'areas', title: 'Service areas', route: '/service-areas/', description: 'The areas {siteName} works in: Harbour Bay, Millbrook, Eastside and North Quay.' }, (b) =>
         areasPage(b, {
-          look: { tone: 'brand', layout: 'board' },
-          intro: { eyebrow: 'Service areas', heading: 'Where we work', lead: 'Four areas around the harbour. Just outside them? Call and we will check.' },
+          look: { tone: 'brand', layout: 'chart' },
+          intro: { eyebrow: '', heading: 'Where we work', lead: 'Four areas around the harbour. Just outside them? Call and we will check.' },
           facts: [
             { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: TEL },
             { id: 'fact-2', icon: 'clock', label: 'Hours', value: HOURS, link: { type: 'none', target: '' } }
@@ -194,7 +194,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             heading: 'Between areas?',
             text: 'Call or put your suburb in the form and we will confirm whether we can come. A short way past the four above is usually fine.'
           },
-          work: { eyebrow: 'Example work', heading: 'Jobs around the harbour', collection: JOBS, readMoreLabel: 'Read about the job' }
+          work: { eyebrow: '', heading: 'Jobs around the harbour', collection: JOBS, readMoreLabel: 'Read about the job' }
         })
       ),
 

@@ -78,7 +78,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
           inMenu: false
         },
         (b) => [
-          // The car is on the lift and every job is named at the part it is about.
+          // The car as we see it from under the lift, every job named at the part it is about.
           b.place('hero.split', {
             eyebrow: '',
             heading: 'Car servicing and repairs in Westside',
@@ -87,7 +87,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
             secondaryLink: NO_LINK,
-            image: sampleImage('westside-raised'),
+            image: sampleImage('westside-under'),
             services: [
               { label: 'Servicing', note: 'Oil, filters and checks', link: entryLink('en_wwservice') },
               { label: 'Brakes', note: 'Pads, discs and fluid', link: entryLink('en_wwbrakes') },
@@ -96,7 +96,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
               { label: 'Suspension', note: 'Knocks and uneven wear', link: entryLink('en_wwsuspension') },
               { label: 'Electrics', note: 'Batteries, bulbs, odd faults', link: entryLink('en_wwbattery') }
             ]
-          }, { variant: { layout: 'lift' } }),
+          }, { variant: { layout: 'under' } }),
           b.place(
             'block.facts',
             {
@@ -114,7 +114,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
           b.place(
             'content.media',
             {
-              eyebrow: 'The workshop',
+              eyebrow: '',
               heading: 'One lift, everything in reach',
               body: ['Customers are welcome to see where the car will be.'],
               points: [{ text: 'We show you the parts we replace.' }, { text: 'We call you with the price, then pick up the spanners.' }, { text: 'Cars are collected during opening hours.' }],
@@ -146,7 +146,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
           description: 'The servicing, brake, suspension, tyre, electrical and fault-finding work {siteName} does.'
         },
         (b) => [
-          // The services themselves, on the board behind the desk: each tag opens that service's own page, and a new service gets a hook.
+          // One part for each service, on the garage's own red; a new service lies down beside them.
           b.place(
             'blog.posts',
             {
@@ -163,12 +163,12 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
               showExcerpt: true,
               showReadMore: false
             },
-            { variant: { tone: 'inverse', layout: 'keys' } }
+            { variant: { tone: 'brand', layout: 'parts' } }
           ),
           b.place(
             'content.text',
             {
-              eyebrow: 'Quotes',
+              eyebrow: '',
               heading: 'How we price a job',
               body: [
                 'We quote each job after we have seen the car, because the same symptom can have different causes.',
@@ -428,7 +428,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             draft: false,
             values: { ...SHEET, ...scope(['Oil and filter change', 'Fluid levels checked and topped up', 'Brakes, tyres, lights and wipers checked', 'A written list of what we found'], ['Repairs the checks turn up: you hear the price first and decide', 'Bodywork and glass']) },
             excerpt: 'Oil, filters and the routine checks, written up so you know what was done.',
-            featuredImage: sampleRef('westside-engine'),
+            featuredImage: sampleRef('westside-part-filter'),
             body: serviceBody(
               'A service is a set of routine jobs and checks done on a schedule, so small wear is dealt with before it becomes a repair.',
               '## What to tell us',
@@ -443,7 +443,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             draft: false,
             values: { ...SHEET, urgentHeading: 'If the pedal feels soft', urgent: 'Do not drive on it. Call us and we will tell you what to do next.', ...scope(['Wheels off, pads and discs measured', 'Brake fluid and calipers checked', 'What is worn replaced, and you are shown it', 'A road test when the work is done'], ['Replacing parts that still have wear left in them']) },
             excerpt: 'Pads, discs and brake fluid, looked at first and replaced only if they need it.',
-            featuredImage: sampleRef('westside-brakes'),
+            featuredImage: sampleRef('westside-part-brake'),
             body: serviceBody(
               'Brakes wear gradually, so the first sign is often a noise or a longer stop than you remember.',
               '## What to tell us',
@@ -458,7 +458,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             draft: false,
             values: { ...SHEET, ...scope(['Joints, bushes, springs and shock absorbers checked on the lift', 'The loose or worn part named and shown to you', 'Replacing it once you have agreed the price'], ['Bodywork damage from a knock']) },
             excerpt: 'Knocks, pulling and uneven tyre wear, traced to the part that is causing them.',
-            featuredImage: sampleRef('westside-lift'),
+            featuredImage: sampleRef('westside-part-damper'),
             body: serviceBody(
               'Suspension and steering parts wear slowly, and the car drifts away from how it used to feel.',
               '## What to tell us',
@@ -473,7 +473,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             draft: false,
             values: { ...SHEET, ...scope(['Reading the stored fault codes', 'Checking the part or circuit they point to', 'What we found, and what we recommend, before we change anything'], ['Changing parts on a fault code alone, without checking them']) },
             excerpt: 'We read what the car reports, then check it by hand before we suggest a repair.',
-            featuredImage: sampleRef('westside-tech'),
+            featuredImage: sampleRef('westside-part-scanner'),
             body: serviceBody(
               'A warning light tells you something is wrong, not what. The fault is in the car, not on the screen.',
               '## What to tell us',
@@ -488,7 +488,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             draft: false,
             values: { ...SHEET, ...scope(['Fitting and balancing', 'Puncture repairs, where the tyre can safely be repaired', 'A look at the tread and sidewalls while the wheel is off'], ['Repairing a tyre damaged in its sidewall: it needs replacing']) },
             excerpt: 'Fitting, balancing and puncture repairs, and a look at wear while the wheel is off.',
-            featuredImage: sampleRef('westside-bay'),
+            featuredImage: sampleRef('westside-part-tyre'),
             body: serviceBody(
               'Tyres are the only part of the car that touches the road, so their condition matters.',
               '## What to tell us',
@@ -503,7 +503,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             draft: false,
             values: { ...SHEET, ...scope(['Testing the battery and the charging system', 'Replacing the battery when it has failed', 'Bulbs and fuses checked and replaced'], ['Fitting accessories such as dash cameras or towbar wiring']) },
             excerpt: 'Battery tests and replacements, bulbs, and faults that come and go.',
-            featuredImage: sampleRef('westside-tools'),
+            featuredImage: sampleRef('westside-part-battery'),
             body: serviceBody(
               'A car that is slow to start or has lights that flicker usually has a tired battery or a poor connection.',
               '## What to tell us',

@@ -134,7 +134,7 @@
 	/*
 	 * Purlin's latest notes: entries as ruled rows, a hairline above each, a 3:2 thumbnail at the start edge (or the end, or
 	 * alternating) beside the category, the title (a heading) as the link, the date and byline, and the excerpt. Grid, Masonry and Featured
-	 * first set the same entries in columns, each under its own rule; Text only drops the pictures; Keys hangs them on a board; Heat lets warmth or cold spread from each picture; Switches names each lit room on a wall switch. The whole row is the
+	 * first set the same entries in columns, each under its own rule; Text only drops the pictures; Keys hangs them on a board; Heat lets warmth or cold spread from each picture; Switches names each lit room on a wall switch; Parts lays one object for each on the section's own colour. The whole row is the
 	 * title link's target. No cards, no shadows.
 	 */
 	:where(.posts--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
@@ -445,6 +445,32 @@
 	:where(.posts--layout-heat .posts__body) :global(.posts__title) { font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: 1.04; letter-spacing: var(--so-text-h2-tracking); }
 	@container posts (min-width: 48rem) {
 		.posts__list:where(.posts--layout-heat *) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(8 * var(--heat-band)); row-gap: calc(7 * var(--heat-band)); padding-inline: calc(2 * var(--heat-band)); }
+	}
+
+	/*
+	 * Parts: one object for each entry, photographed on the section's own colour, so the pictures run together into one
+	 * wall and the parts lie on it. On a phone each part stands beside its name.
+	 */
+	.posts:where(.posts--layout-parts) { container: posts / inline-size; overflow: clip; padding-block: var(--so-space-xl) var(--so-space-2xl); }
+	:where(.posts--layout-parts) .posts__heading:where(h1) { font-size: var(--so-text-display-size); line-height: var(--so-text-display-line-height); }
+	.posts__list:where(.posts--layout-parts *) { grid-template-columns: minmax(0, 1fr); gap: 0; border: 0; }
+	.posts__item:where(.posts--layout-parts *) { padding: 0; border: 0; }
+	.posts__card:where(.posts--layout-parts *, .posts--layout-parts .posts__card--pictured) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 0; padding: 0; border: 0; }
+	.posts__card:where(.posts--layout-parts .posts__card--pictured) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-inline-start: calc(-0.75 * var(--so-container-gutter)); }
+	:where(.posts--layout-parts .posts__card) :global(.posts__image) { grid-area: auto; width: 100%; aspect-ratio: 1; border-radius: 0; object-fit: cover; scale: calc(1.12 * var(--posts-thumbnail-scale) / 100); }
+	.posts__body:where(.posts--layout-parts *) { position: relative; z-index: 1; grid-area: auto; align-content: start; padding-block: var(--so-space-sm); padding-inline-start: var(--so-space-xs); }
+	.posts__name:where(.posts--layout-parts *) { display: block; }
+	.posts__name:where(.posts--layout-parts *)::before { content: none; }
+	:where(.posts--layout-parts .posts__body) :global(.posts__title) { font-family: var(--so-text-h2-family); font-size: calc(1.15 * var(--so-text-h3-size)); font-weight: var(--so-text-h2-weight); line-height: 1.05; text-transform: var(--so-text-h2-transform, none); font-stretch: var(--so-container-display-lettering, normal); }
+	@container posts (min-width: 40rem) {
+		.posts__list:where(.posts--layout-parts *) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; row-gap: var(--so-space-xl); }
+		.posts__card:where(.posts--layout-parts *, .posts--layout-parts .posts__card--pictured) { grid-template-columns: minmax(0, 1fr); margin: 0; }
+		:where(.posts--layout-parts .posts__card) :global(.posts__image) { aspect-ratio: 5 / 4; scale: calc(1.02 * var(--posts-thumbnail-scale) / 100); }
+		.posts__body:where(.posts--layout-parts *) { padding-block: var(--so-space-xs) 0; padding-inline: var(--so-space-lg) var(--so-space-md); }
+		:where(.posts--layout-parts .posts__body) :global(.posts__title) { font-size: calc(0.92 * var(--so-text-h2-size)); }
+	}
+	@container posts (min-width: 60rem) {
+		.posts__list:where(.posts--layout-parts *) { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-inline: calc(-1 * var(--so-space-lg)); }
 	}
 
 	/*

@@ -2968,5 +2968,420 @@
 		"variants": {
 			"layout": "reach"
 		}
+	},
+	"under": {
+		"description": "A car from below with a line to each service",
+		"props": {
+			"eyebrow": "",
+			"heading": "Car servicing in Westside",
+			"lead": "Tell us what you have noticed.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:westside-under",
+				"alt": "A car from underneath"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Warning lights",
+					"note": "Read, then checked",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Suspension",
+					"note": "Knocks and pulling",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Electrics",
+					"note": "Batteries and bulbs",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "under"
+		}
+	},
+	"under-long": {
+		"description": "A car from below with a line to each service",
+		"props": {
+			"eyebrow": "",
+			"heading": "Servicing, repairs and tyres for cars and small vans in Westside",
+			"lead": "Tell us what you have noticed.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:westside-under",
+				"alt": "A car from underneath"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Yearly servicing and checks",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Warning lights",
+					"note": "Read, then checked",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Suspension",
+					"note": "Knocks and pulling",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Electrics",
+					"note": "Batteries and bulbs",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "under"
+		}
+	},
+	"under-plain": {
+		"description": "A car from below with a line to each service",
+		"props": {
+			"eyebrow": "",
+			"heading": "Car servicing in Westside",
+			"lead": "Tell us what you have noticed.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Warning lights",
+					"note": "Read, then checked",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Suspension",
+					"note": "Knocks and pulling",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Electrics",
+					"note": "Batteries and bulbs",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "under"
+		}
+	},
+	"under-small": {
+		"description": "A car from below with a line to each service",
+		"props": {
+			"eyebrow": "",
+			"heading": "Car servicing in Westside",
+			"lead": "Tell us what you have noticed.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:westside-under",
+				"alt": "A car from underneath"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Warning lights",
+					"note": "Read, then checked",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Suspension",
+					"note": "Knocks and pulling",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Electrics",
+					"note": "Batteries and bulbs",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "under"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:carScale": 90
+				}
+			}
+		}
+	},
+	"under-large": {
+		"description": "A car from below with a line to each service",
+		"props": {
+			"eyebrow": "",
+			"heading": "Car servicing in Westside",
+			"lead": "Tell us what you have noticed.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:westside-under",
+				"alt": "A car from underneath"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Warning lights",
+					"note": "Read, then checked",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Suspension",
+					"note": "Knocks and pulling",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Electrics",
+					"note": "Batteries and bulbs",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "under"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:carScale": 110
+				}
+			}
+		}
 	}
 }
