@@ -352,8 +352,8 @@
 		:where(.story--layout-margin .story__pages) :global(.story__body > :is(h2, h3, h4) + *) {
 			margin-block-start: var(--so-space-2xl);
 		}
-		:where(.story--layout-margin .story__pages) :global(.story__body > :is(h2, h3, h4):first-child),
-		:where(.story--layout-margin .story__pages) :global(.story__body > :is(h2, h3, h4):first-child + *) {
+		:where(.story--layout-margin .story__pages) :global(.story__body > :is(h2, h3, h4):where(:first-child)),
+		:where(.story--layout-margin .story__pages) :global(.story__body > :is(h2, h3, h4):where(:first-child) + *) {
 			margin-block-start: 0;
 		}
 		:where(.story--layout-reading .story__pages) :global(.story__body) {
