@@ -1344,16 +1344,17 @@
 		margin-block-end: var(--so-space-xl);
 	}
 	:where(.schedule--layout-story) .schedule__body {
-		max-inline-size: 56rem;
-		gap: var(--so-space-xl);
+		max-inline-size: 53rem;
+		margin-inline: auto;
+		gap: var(--so-space-lg);
 	}
 	:where(.schedule--layout-story) .schedule__day {
 		display: block;
 		padding: 0;
 		border: 0;
 		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: calc(var(--so-text-h2-line-height) * 1.08);
+		font-size: calc(var(--so-text-h2-size) * 0.8);
+		line-height: calc(var(--so-text-h2-line-height) * 1.1);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-wrap: pretty;

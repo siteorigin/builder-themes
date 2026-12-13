@@ -504,6 +504,9 @@
 				"step": {
 					"label": "Wide picture, title stepped into it"
 				},
+				"table": {
+					"label": "Table from above (title on the cloth)"
+				},
 				"poster": {
 					"label": "Poster"
 				},

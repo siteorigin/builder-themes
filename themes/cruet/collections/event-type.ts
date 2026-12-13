@@ -4,7 +4,7 @@
  * One type: the title across the page, then its picture in the shape of what comes to the guest's hands
  * (`servingPiece`), with how many it feeds at one side and how it is served at the other; the line that sums it up;
  * the description in one column with the notice it needs and the way to ask for a quote; and the neighbouring types.
- * The index: the same pieces on one cloth, each with its name and its usual size.
+ * The index: a dresser, a shelf to each type with what is served standing on it, its name and its usual size.
  *
  * Everything reads the entry's own fields, and a part whose field is empty is left out.
  */
@@ -70,36 +70,46 @@ export const EVENT_TYPE_LAYOUT = collectionLayout(
   }
 );
 
+/** The collection field for what stands on the index's shelf: a picture taken straight on, on the shelf's own green. */
+export const SHELF_FIELD = { type: 'image', label: 'Picture on the shelf', default: { assetId: null, alt: '' }, description: 'What goes out for this kind of event, photographed straight on, cut out and standing at the foot of the picture. Left empty, the shelf has the name alone.' };
+
 export const EVENT_TYPES_LAYOUT = collectionLayout(
   {
     id: 'event-types',
     name: 'Event types index',
-    description: 'Every type of event as its picture in the shape of what is served, with its name and usual size: two to a row, large on a wide screen.',
+    description: 'A dresser ready to go out: every type of event has a shelf of its own, with what is served standing on it beside the name and the usual size.',
     tags: ['event', 'catering', 'index', 'archive'],
     target: 'archive',
     kind: 'structured'
   },
   (b) => {
+    // Each entry carries its own shelf, so one entry is a shelf and eleven are a dresser. The picture keeps one scale on
+    // every shelf, and the shelf is as tall as what stands on it.
+    const board = 'box-shadow: inset 0 -10px 0 color-mix(in srgb, var(--so-color-opening) 66%, black), inset 0 -12px 0 color-mix(in srgb, var(--so-color-on-opening) 30%, var(--so-color-opening))';
     const entry = b.el('entry', 'article', {
       name: 'Event type',
       link: { $item: 'entryLink' },
       ariaLabel: { $item: 'title' },
       interactionGroup: true,
-      styles: { base: { layout: 'stack', textAlign: 'center', customCss: 'display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: var(--so-space-md)' } }
+      styles: {
+        base: { customCss: `display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 44%); align-items: center; min-height: 9rem; padding-block-end: 12px; padding-inline-start: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2)); ${board}` },
+        phone: { customCss: `display: grid; grid-template-columns: minmax(0, 1fr); padding-block: var(--so-space-lg) 12px; padding-inline: 0; min-height: 0; ${board}` }
+      }
     }, [
-      b.el('stand', 'div', { name: 'Piece', collapseEmpty: true, styles: { base: { customCss: 'grid-row: 1; align-self: center' } } }, [servingPiece(b, '$item')]),
-      b.el('words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.2xs'), customCss: 'grid-row: 2' } } }, [
-        b.text('name', 'h2', { $item: 'title' }, { name: 'Name', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }, phone: { textStyle: tok('text.h3') }, 'base:groupHover': { textDecorationLine: 'underline' } } }),
-        b.text('size', 'p', { $item: 'field.guests' }, { name: 'Usual size', when: { $item: 'field.guests' }, styles: { base: { textStyle: tok('text.lead'), color: tok('color.muted') }, phone: { textStyle: tok('text.body') } } })
+      b.el('words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlock: tok('space.lg') }, phone: { paddingBlock: '0px', paddingInline: tok('container.gutter') } } }, [
+        b.text('name', 'h2', { $item: 'title' }, { name: 'Name', styles: { base: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' }, phone: { textStyle: tok('text.h2') }, 'base:groupHover': { textDecorationLine: 'underline' } } }),
+        b.text('size', 'p', { $item: 'field.guests' }, { name: 'Usual size', when: { $item: 'field.guests' }, styles: { base: { textStyle: tok('text.lead'), customCss: 'color: color-mix(in srgb, var(--so-color-on-opening) 84%, var(--so-color-opening))' } } })
+      ]),
+      b.el('stand', 'div', { name: 'On the shelf', collapseEmpty: true, when: { $item: 'field.shelf' }, styles: {
+        base: { customCss: 'align-self: end; margin-block-start: var(--so-space-md)' },
+        phone: { customCss: 'justify-self: end; width: 90%; margin-block-start: var(--so-space-xs)' }
+      } }, [
+        b.image('shelf-picture', { $item: 'field.shelf' } as never, { name: 'Picture', styles: { width: 'fill', customCss: 'display: block; height: auto' } })
       ])
     ]);
     return [
-      b.el('section', 'section', { name: 'Event types', styles: { base: { paddingBlock: 'var(--so-space-2xl) var(--so-space-section)', paddingInline: tok('container.gutter') } } }, [
-        b.el('entries', 'div', { name: 'Pieces', styles: {
-          base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', columnGap: tok('space.3xl'), rowGap: tok('space.3xl'), customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))' },
-          tablet: { columnGap: tok('space.xl'), rowGap: tok('space.2xl'), customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))' },
-          phone: { columnGap: tok('space.md'), rowGap: tok('space.xl'), customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))' }
-        } }, [archiveLoop(b, 'entries-loop', 'Event types on this page', [entry])])
+      b.el('section', 'section', { name: 'Event types', styles: { base: { customCss: 'background-color: var(--so-color-opening); color: var(--so-color-on-opening); overflow: hidden; margin-block-start: -1px', paddingBlockEnd: tok('space.2xl') } } }, [
+        b.el('entries', 'div', { name: 'Shelves', styles: { base: { width: 'fill' } } }, [archiveLoop(b, 'entries-loop', 'Event types on this page', [entry])])
       ])
     ];
   }

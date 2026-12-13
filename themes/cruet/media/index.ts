@@ -9,6 +9,8 @@ import type { PackMediaSource } from '@catalogue/pack';
 /** Public domain (NOTICE.md): the only licence the Builder accepts for a first-party theme's sample picture. */
 const LICENSE = 'CC0-1.0';
 
+/** Cut out, with its own shadow: it stands on whatever colour is behind it. */
+const cutout = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.webp`, import.meta.url)), name, alt, license: LICENSE });
 const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.jpg`, import.meta.url)), name, alt, license: LICENSE });
 
 export const CRUET_MEDIA: PackMediaSource[] = [
@@ -41,6 +43,7 @@ export const CRUET_MEDIA: PackMediaSource[] = [
   photo('wing-mirror', 'A party in the wing mirror', 'Guests at long tables outside a village hall, seen behind the red side of the truck as in its wing mirror'),
   // Caterer
   photo('one-plate', 'One plate, two places', 'One plate seen in two places: its left half being finished with herbs in the kitchen, its right half laid with a napkin on a garden table'),
+  photo('pass-and-linen', 'One plate, kitchen and garden', 'A plate of sliced roast lamb, green beans and purée seen from above, its top half on a steel kitchen counter and its lower half on white table linen'),
   photo('buffet', 'Buffet table', 'A long buffet of roasted vegetables, grain salads and flatbreads on wooden platters'),
   photo('canapes', 'Passed canapés', 'A slate tray of small tartlets and skewers being passed at an event'),
   photo('garden-table', 'Garden table', 'A long banquet table laid under trees with bread, vegetables and wildflowers'),
@@ -57,6 +60,10 @@ export const CRUET_MEDIA: PackMediaSource[] = [
   photo('upright-table', 'A shared lunch, upright', 'A dark green table seen from above with a plum tart, peas, sliced lamb and tomatoes round its edges, two guests helping themselves'),
   photo('linen-table', 'Lunch on linen', 'Hands passing a platter of roasted vegetables across a linen-covered table, seen from above, with salad, bread and white flowers'),
   photo('wedding-service', 'Serving a wedding table', 'A server setting down a platter of sliced roast meat among white flowers and green leaves on a garden table'),
+  cutout('shelf-platter', 'Platter on a shelf', 'A long white platter of sliced roast lamb and green beans with a serving spoon, standing on a dark green shelf'),
+  cutout('shelf-boxes', 'Lunch boxes on a shelf', 'An open cardboard lunch box of chicken, grains, leaves and melon beside a closed one with a napkin on top'),
+  cutout('shelf-tray', 'Tray on a shelf', 'A steel tray of mushroom tartlets and smoked fish on rye with one gap where a piece has been taken'),
+  cutout('shelf-plates', 'Two plates on a shelf', 'A plate of sliced beef, pale purée and dark greens beside an empty plate with a folded plum napkin'),
   photo('private-dinner', 'Plated at home', 'A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above'),
   photo('table-setting', 'Laying the table', 'Hands setting a plate and a folded napkin at the head of a long linen-covered table in a garden'),
   // Food truck

@@ -10,6 +10,7 @@
 	 *   and facts at the end.
 	 * - Stepped picture: the same picture, the title's ground stepping up into its lower corner like a card tucked in.
 	 * - Poster: the title as large as its words allow, the facts in the theme's service band under it.
+	 * - From above: a table seen from straight above, whole; its cloth fades into the page and the title is set on it.
 	 * - Open hatch: the title as large as its words allow, and under it the picture as what is seen through a truck's
 	 *   hatch: the lifted door over it, a frame round it, the counter along its foot. The words follow below.
 	 * - Wing mirror: the picture is what a truck's wing mirror shows, held in from the window's edge on its arms, the title
@@ -60,7 +61,7 @@
 	const pictured = $derived(has(image));
 	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || jumps.length > 0);
 	// Where the picture goes: across the window before the title, to the window's edge beside it, or within the page under it.
-	const place = $derived(!pictured ? 'none' : ['picture', 'step'].includes(variant_layout) ? 'first' : ['split', 'split-start', 'poster'].includes(variant_layout) ? 'beside' : 'under');
+	const place = $derived(!pictured ? 'none' : ['picture', 'step', 'table'].includes(variant_layout) ? 'first' : ['split', 'split-start', 'poster'].includes(variant_layout) ? 'beside' : 'under');
 	// The letters of the title's longest word, and of half the title: what the large layouts size it by.
 	const word = $derived(Math.max(1, ...String(heading ?? '').split(/\s+/).map((part) => part.length)));
 	const half = $derived(Math.max(word, Math.ceil(String(heading ?? '').trim().length / 2)));
@@ -748,6 +749,42 @@
 		}
 		:where(.intro--picture-first.intro--layout-picture) .intro__contents {
 			grid-column: 1 / -1;
+		}
+	}
+
+	/* From above: the picture keeps its whole middle, its foot fades into the page's ground, and the title is set on it. */
+	:where(.intro--picture-first.intro--layout-table) .intro__figure {
+		position: relative;
+		block-size: auto;
+		aspect-ratio: 39 / 33;
+	}
+	:where(.intro--picture-first.intro--layout-table) .intro__figure::after {
+		content: '';
+		position: absolute;
+		inset: auto 0 0;
+		block-size: 4%;
+		background-image: linear-gradient(to top, var(--intro-ground, var(--so-color-background)), transparent);
+	}
+	:where(.intro--layout-table) .intro__content {
+		max-inline-size: none;
+		padding-block-start: var(--so-space-sm);
+		text-align: center;
+	}
+	:where(.intro--layout-table) .intro__heading,
+	:where(.intro--layout-table) .intro__lead {
+		max-inline-size: 36rem;
+		margin-inline: auto;
+		text-wrap: balance;
+	}
+	:where(.intro--layout-table) .intro__heading {
+		max-inline-size: none;
+	}
+	:where(.intro--layout-table) :is(.intro__jumps, .intro__crumbs) {
+		justify-content: center;
+	}
+	@media (min-width: 768px) {
+		:where(.intro--picture-first.intro--layout-table) .intro__figure {
+			aspect-ratio: 16 / 7.1;
 		}
 	}
 

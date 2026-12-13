@@ -12,6 +12,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { PIECE_FIELD } from '../collections/serving-piece';
+import { SHELF_FIELD } from '../collections/event-type';
 import { choices, dark, faqs, field, inSection, intro, muted } from './shared';
 
 /** The sample menus are set as printed set menus: one centred column, no prices. */
@@ -22,7 +23,8 @@ const FIELDS = {
   guests: { type: 'string', label: 'Usual size', default: '' },
   service: { type: 'string', label: 'How it is served', default: '' },
   notice: { type: 'string', label: 'Notice we need', default: '' },
-  piece: PIECE_FIELD
+  piece: PIECE_FIELD,
+  shelf: SHELF_FIELD
 };
 
 /**
@@ -42,6 +44,7 @@ export const EVENT_TYPES = [
     publishedAt: '2026-10-04',
     featuredImage: 'wedding-service',
     piece: 'platter',
+    shelf: 'shelf-platter',
     body: ['We cook in our own kitchen and serve at your venue. A wedding menu is built around the season and your guests, usually a few dishes to share at each table, with something sweet to finish.', 'Tell us about the venue, the numbers and anyone who cannot eat certain foods, and we will write a menu and a quote.'].join('\n\n')
   },
   {
@@ -54,6 +57,7 @@ export const EVENT_TYPES = [
     publishedAt: '2026-10-03',
     featuredImage: 'lunch-boxes',
     piece: 'box',
+    shelf: 'shelf-boxes',
     body: ['For team days and board lunches we deliver boxes or platters at the time you give us, labelled for dietary needs, with napkins and serving ware.', 'Recurring orders get a standing menu you can adjust week by week.'].join('\n\n')
   },
   {
@@ -66,6 +70,7 @@ export const EVENT_TYPES = [
     publishedAt: '2026-10-02',
     featuredImage: 'tray-service',
     piece: 'tray',
+    shelf: 'shelf-tray',
     body: 'Cocktail parties are planned around how long people will stand and how much they will eat. We cook the canapés fresh and pass them with staff, with a grazing table for anyone who wants to linger.'
   },
   {
@@ -78,6 +83,7 @@ export const EVENT_TYPES = [
     publishedAt: '2026-10-01',
     featuredImage: 'private-dinner',
     piece: 'plate',
+    shelf: 'shelf-plates',
     body: 'For a birthday or an anniversary, a chef and a server come to your kitchen, cook the courses and clear up. We ask about your kitchen first, since we cook in it.'
   }
 ];
@@ -244,13 +250,13 @@ export const CATERER_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'What was on the platter?', lead: '', primaryLabel: 'See the summer garden menu', primaryLink: pageLink('menus'), secondaryLabel: '' }, { variant: { layout: 'ruled' } })
       ]),
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How {siteName} takes an event from the first message to the clear-down.' }, (b) => [
-        // One plate across the join of two photographs, finished in the kitchen and laid in the garden; then the job told in four sentences.
+        // One plate seen from above, where the kitchen's steel meets the garden's cloth; the cloth runs on down the page, with the job told in four sentences.
         intro(b, {
           eyebrow: '',
           heading: 'One plate, two places',
           lead: 'We prepare in our Harbour Quarter kitchen and finish the food where you are. Whoever answers your first message writes the menu, and is there to see it served.',
-          image: sampleImage('one-plate', 'One plate seen in two places: its left half being finished with herbs in the kitchen, its right half laid with a napkin on a garden table')
-        }, { tone: 'page', layout: 'picture' }),
+          image: sampleImage('pass-and-linen', 'A plate of sliced roast lamb, green beans and purée seen from above, its top half on a steel kitchen counter and its lower half on white table linen')
+        }, { tone: 'page', layout: 'table' }),
         b.place('content.schedule', {
           eyebrow: '',
           heading: '',
@@ -322,7 +328,7 @@ export const CATERER_KIT: SiteKit = siteKit(
           draft: false,
           excerpt: e.summary,
           featuredImage: sampleRef(e.featuredImage),
-          values: { guests: e.guests, service: e.service, notice: e.notice, piece: e.piece },
+          values: { guests: e.guests, service: e.service, notice: e.notice, piece: e.piece, shelf: sampleRef(e.shelf) },
           body: e.body
         }))
       }
