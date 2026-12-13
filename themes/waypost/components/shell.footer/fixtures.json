@@ -347,7 +347,7 @@
 			]
 		},
 		"variants": {
-			"tone": "light"
+			"tone": "muted"
 		}
 	},
 	"one-row": {
@@ -824,7 +824,20 @@
 					"component": "block.signup",
 					"props": {
 						"heading": "Notes from the valley",
-						"text": "Two emails a year: the seasons at the house and the first look at new dates."
+						"lead": "Two letters a year, with dates for the garden walks and the first rooms for spring.",
+						"privacyNotice": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "We use your address to send these letters."
+									}
+								]
+							}
+						]
+					},
+					"variants": {
+						"layout": "beside"
 					}
 				}
 			]
@@ -1594,6 +1607,734 @@
 					"var:brandWidth": 50
 				}
 			}
+		}
+	},
+	"many": {
+		"props": {
+			"siteName": "Alder House",
+			"tagline": "A country house hotel in the river valley. Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+			"linksHeading": "Stay",
+			"links2Heading": "The valley",
+			"links3Heading": "More",
+			"links": [
+				{
+					"id": "links-0",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "1"
+				},
+				{
+					"id": "links-1",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					},
+					"column": "2"
+				},
+				{
+					"id": "links-2",
+					"label": "The garden",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					},
+					"column": "3"
+				},
+				{
+					"id": "links-3",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					},
+					"column": "4"
+				},
+				{
+					"id": "links-4",
+					"label": "Things to do",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/do"
+					},
+					"column": "1"
+				},
+				{
+					"id": "links-5",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					},
+					"column": "2"
+				},
+				{
+					"id": "links-6",
+					"label": "Gift vouchers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					},
+					"column": "3"
+				},
+				{
+					"id": "links-7",
+					"label": "Journal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal"
+					},
+					"column": "4"
+				},
+				{
+					"id": "links-8",
+					"label": "Weddings and events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "1"
+				},
+				{
+					"id": "links-9",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "2"
+				},
+				{
+					"id": "links-10",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					},
+					"column": "3"
+				},
+				{
+					"id": "links-11",
+					"label": "The garden",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					},
+					"column": "4"
+				},
+				{
+					"id": "links-12",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					},
+					"column": "1"
+				},
+				{
+					"id": "links-13",
+					"label": "Things to do",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/do"
+					},
+					"column": "2"
+				},
+				{
+					"id": "links-14",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					},
+					"column": "3"
+				},
+				{
+					"id": "links-15",
+					"label": "Gift vouchers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					},
+					"column": "4"
+				},
+				{
+					"id": "links-16",
+					"label": "Journal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal"
+					},
+					"column": "1"
+				},
+				{
+					"id": "links-17",
+					"label": "Weddings and events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "2"
+				},
+				{
+					"id": "links-18",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "3"
+				},
+				{
+					"id": "links-19",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					},
+					"column": "4"
+				},
+				{
+					"id": "links-20",
+					"label": "The garden",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					},
+					"column": "1"
+				},
+				{
+					"id": "links-21",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					},
+					"column": "2"
+				},
+				{
+					"id": "links-22",
+					"label": "Things to do",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/do"
+					},
+					"column": "3"
+				},
+				{
+					"id": "links-23",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					},
+					"column": "4"
+				},
+				{
+					"id": "links-24",
+					"label": "Gift vouchers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					},
+					"column": "1"
+				},
+				{
+					"id": "links-25",
+					"label": "Journal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal"
+					},
+					"column": "2"
+				},
+				{
+					"id": "links-26",
+					"label": "Weddings and events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "3"
+				},
+				{
+					"id": "links-27",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "4"
+				},
+				{
+					"id": "links-28",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "links-29",
+					"label": "The garden",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					},
+					"column": "2"
+				},
+				{
+					"id": "links-30",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					},
+					"column": "3"
+				},
+				{
+					"id": "links-31",
+					"label": "Things to do",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/do"
+					},
+					"column": "4"
+				}
+			],
+			"contactHeading": "Contact",
+			"contact": [
+				{
+					"id": "contact-0",
+					"label": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				},
+				{
+					"id": "contact-1",
+					"label": "+44 1632 960 014",
+					"link": {
+						"type": "tel",
+						"target": "+441632960014"
+					}
+				},
+				{
+					"id": "contact-2",
+					"label": "Alder House, River Lane, The Valley",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "contact-3",
+					"label": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				},
+				{
+					"id": "contact-4",
+					"label": "+44 1632 960 014",
+					"link": {
+						"type": "tel",
+						"target": "+441632960014"
+					}
+				},
+				{
+					"id": "contact-5",
+					"label": "Alder House, River Lane, The Valley",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "contact-6",
+					"label": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				},
+				{
+					"id": "contact-7",
+					"label": "+44 1632 960 014",
+					"link": {
+						"type": "tel",
+						"target": "+441632960014"
+					}
+				}
+			],
+			"copyright": "© 2026 Alder House. All rights reserved.",
+			"legal": [
+				{
+					"id": "legal-0",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "legal-1",
+					"label": "Terms of stay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "legal-2",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				},
+				{
+					"id": "legal-3",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					}
+				},
+				{
+					"id": "legal-4",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "legal-5",
+					"label": "Terms of stay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "social-0",
+					"icon": "instagram",
+					"label": "Alder House on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "social-1",
+					"icon": "facebook",
+					"label": "Alder House on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				},
+				{
+					"id": "social-2",
+					"icon": "instagram",
+					"label": "Alder House on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "social-3",
+					"icon": "facebook",
+					"label": "Alder House on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				},
+				{
+					"id": "social-4",
+					"icon": "instagram",
+					"label": "Alder House on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "social-5",
+					"icon": "facebook",
+					"label": "Alder House on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				},
+				{
+					"id": "social-6",
+					"icon": "instagram",
+					"label": "Alder House on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "social-7",
+					"icon": "facebook",
+					"label": "Alder House on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				},
+				{
+					"id": "social-8",
+					"icon": "instagram",
+					"label": "Alder House on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "social-9",
+					"icon": "facebook",
+					"label": "Alder House on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				},
+				{
+					"id": "social-10",
+					"icon": "instagram",
+					"label": "Alder House on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "social-11",
+					"icon": "facebook",
+					"label": "Alder House on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				}
+			],
+			"links4Heading": "Other visits",
+			"socialNames": true
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"one-each": {
+		"props": {
+			"siteName": "Valley Rooms",
+			"showLogo": true,
+			"logo": {
+				"assetId": "@media:sw-bed-double",
+				"alt": "Valley Rooms"
+			},
+			"showSiteName": false,
+			"tagline": "",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "1"
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "rooms@example.com",
+					"link": {
+						"type": "email",
+						"target": "rooms@example.com"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				}
+			],
+			"copyright": "© {year} Valley Rooms."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"labels": {
+		"props": {
+			"siteName": "Valley Rooms",
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				}
+			],
+			"socialNames": true,
+			"contact": [],
+			"links": [
+				{
+					"id": "l1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "The garden",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					},
+					"column": "1"
+				}
+			],
+			"linkHome": false,
+			"tagline": "",
+			"copyright": "© {year} Valley Rooms."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "minimal"
+		}
+	},
+	"missing": {
+		"props": {
+			"siteName": "",
+			"tagline": "",
+			"showLogo": true,
+			"showSiteName": false,
+			"links": [
+				{
+					"id": "l1",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "1"
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				}
+			],
+			"contact": [],
+			"copyright": "",
+			"legal": []
+		}
+	},
+	"links-only": {
+		"props": {
+			"siteName": "",
+			"tagline": "",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "The garden",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					},
+					"column": "1"
+				}
+			],
+			"contact": [],
+			"social": [],
+			"copyright": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "minimal"
 		}
 	}
 }
