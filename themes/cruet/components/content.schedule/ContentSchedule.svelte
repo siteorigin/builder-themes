@@ -1396,13 +1396,14 @@
 		color: inherit;
 	}
 	:where(.schedule--layout-stops) .schedule__body {
-		--stops-day: calc(var(--so-container-gutter) + var(--so-text-lead-size) * 5.6);
 		--stops-red: var(--so-color-opening, var(--so-color-brand));
 		--stops-ground: var(--so-color-inverse);
 		--schedule-quiet: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 		grid-area: 2 / 1 / auto / -1;
 		isolation: isolate;
 		display: grid;
+		/* The days' column is as wide as its longest word, in any language and face, so no day is ever broken. */
+		grid-template-columns: min-content minmax(0, 1fr);
 		gap: 0;
 		margin-inline: calc(-1 * var(--so-container-gutter));
 		color: var(--so-color-on-inverse);
@@ -1412,14 +1413,18 @@
 	}
 	:where(.schedule--layout-stops) .schedule__day {
 		display: grid;
-		grid-template-columns: var(--stops-day) minmax(0, 1fr);
+		grid-column: 1 / -1;
+		grid-template-columns: subgrid;
 		gap: 0;
 		padding: 0;
 		border: 0;
 	}
 	:where(.schedule--layout-stops) .schedule__day-heading {
 		padding-block: var(--so-space-xs);
-		padding-inline: var(--so-container-gutter) 0;
+		padding-inline: var(--so-container-gutter) var(--so-space-2xs);
+		overflow-wrap: normal;
+		word-break: normal;
+		hyphens: manual;
 		background-color: var(--stops-red);
 		color: var(--so-color-opening-accent, var(--so-color-accent));
 		font-family: var(--so-text-h3-family);
@@ -1526,6 +1531,7 @@
 			margin-inline: 0;
 		}
 		:where(.schedule--layout-stops) .schedule__day {
+			grid-column: auto;
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
 		}
