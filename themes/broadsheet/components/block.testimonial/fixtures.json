@@ -50,5 +50,48 @@
 			"initials": "TA",
 			"disclosure": "A sample review: replace it with a customer’s own words, used with their permission."
 		}
+	},
+	"sized": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			}
+		},
+		"overrides": {
+			"quote": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			},
+			"portrait": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
+	},
+	"featured-sized": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			}
+		},
+		"variants": {
+			"size": "featured"
+		},
+		"overrides": {
+			"quote": {
+				"base": {
+					"maxWidth": "24rem"
+				}
+			},
+			"portrait": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
 	}
 }

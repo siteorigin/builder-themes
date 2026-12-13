@@ -45,7 +45,7 @@
 >
 	<ShopNote status={card.status} sampled={card.unreached} retry={card.retry} {loadingMessage} {emptyMessage} {errorMessage} retryLabel={has(retryLabel) ? retryLabel : ''} />
 	{#if card.value}
-		<div class="product-feature__card">
+		<div class={['product-feature__card', so_o?.container]}>
 			<ShopCard
 				product={card.value}
 				heading={headingLevel}

@@ -63,7 +63,7 @@
 						{/if}
 						<div class="features__mark">
 							{#if has(item.image) && !wide(item.image)}
-								<SoImage image={item.image} sizes="auto, 4rem" class="features__logo" />
+								<SoImage image={item.image} sizes="auto, 4rem" class={['features__logo', so_o?.cardLogo, so_oi?.[item.id]?.cardLogo]} />
 							{/if}
 						</div>
 						<div class="features__copy">
@@ -134,6 +134,15 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* As the page's title (Heading 1) it opens the page, at the size of one. */
+	.features__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.features__lead {
 		max-width: var(--so-container-reading);
@@ -149,7 +158,7 @@
 	/* The columns: one on a phone, two from tablet, then the layout's count. Each item after the first in its row
 	 * carries the column rule at its start. */
 	.features__grid {
-		--features-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		--features-rule: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		/* How far the rule stands from the gutter's middle towards the text before it (REVIEW.md D44): the item's box
 		   starts that much earlier and its text stays where it is. */
 		--features-lean: calc(var(--so-grid-gutter) / 7);
@@ -243,8 +252,9 @@
 		/* The opening stands on the masthead's axis over the columns, as every section front does from tablet width (the
 		 * pinned layout keeps its start rail). */
 		.features__intro:where(:not(.features--layout-sticky-split *)) {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		.features__grid {

@@ -237,5 +237,120 @@
 				}
 			}
 		}
+	},
+	"index": {
+		"props": {
+			"heading": "Or start from a figure",
+			"note": "",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "$1,860",
+					"unit": "a month",
+					"label": "The asking rent for a one-bedroom apartment within half a mile of the terminal",
+					"context": "Rents near the port, 2016 to 2026",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rents"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "69",
+					"unit": "%",
+					"label": "Of riders on the last night bus are going to or from work",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buses"
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "1,204,500",
+					"unit": "crossings",
+					"label": "By ferry in the year to June, counted at the gate on the east side and again as the boats come in",
+					"context": "Both directions",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index"
+		}
+	},
+	"index-least": {
+		"props": {},
+		"variants": {
+			"layout": "index"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:valueShare": 4
+				}
+			},
+			"figure": {
+				"base": {
+					"paddingBlockStart": {
+						"token": "space.xl"
+					},
+					"paddingBlockEnd": {
+						"token": "space.xl"
+					}
+				}
+			}
+		}
+	},
+	"index-most": {
+		"props": {},
+		"variants": {
+			"layout": "index"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:valueShare": 7
+				}
+			},
+			"figure": {
+				"base": {
+					"paddingBlockStart": {
+						"token": "space.xl"
+					},
+					"paddingBlockEnd": {
+						"token": "space.xl"
+					}
+				}
+			}
+		}
+	},
+	"resized-parts": {
+		"props": {},
+		"overrides": {
+			"figure": {
+				"base": {
+					"paddingBlockStart": {
+						"token": "space.lg"
+					},
+					"paddingBlockEnd": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"note": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
 	}
 }

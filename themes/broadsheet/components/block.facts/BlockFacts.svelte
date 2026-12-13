@@ -36,7 +36,7 @@
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(items)}
-		<dl class="facts__list">
+		<dl class={['facts__list', so_o?.list]}>
 			{#each items as item (item.id)}
 				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
 					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>

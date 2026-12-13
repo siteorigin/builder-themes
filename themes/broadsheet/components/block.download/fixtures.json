@@ -90,5 +90,28 @@
 				}
 			]
 		}
+	},
+	"sized": {
+		"props": {
+			"heading": "Downloads for teachers and reading groups"
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			},
+			"fileRow": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.sm"
+					},
+					"paddingInline": {
+						"token": "space.lg"
+					},
+					"minHeight": "9rem"
+				}
+			}
+		}
 	}
 }

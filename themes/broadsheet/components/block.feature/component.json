@@ -166,7 +166,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"minHeight"
 			]
 		},
 		"icon": {
@@ -185,7 +186,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"maxWidth"
 			]
 		},
 		"title": {
@@ -193,7 +195,8 @@
 			"label": "Title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"description": {
@@ -201,7 +204,8 @@
 			"label": "Description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"link": {

@@ -30,6 +30,13 @@
 				"paddingInline"
 			]
 		},
+		"options": {
+			"nodeId": "options",
+			"label": "Option list",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"group": {
 			"nodeId": "group",
 			"label": "Option",

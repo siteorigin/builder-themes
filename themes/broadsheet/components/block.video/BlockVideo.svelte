@@ -41,8 +41,8 @@
 
 <style>
 	.video-block {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
 		width: 100%;
 		min-width: 0;
 		margin: 0;
@@ -100,6 +100,16 @@
 		--video-mark-on: var(--so-color-inverse);
 		--video-mark-hover: var(--so-color-accent);
 		--video-mark-hover-on: var(--so-color-inverse);
+	}
+	/* The frame's shape, 16:9 until the author sets another, taken up by the box that holds it open. `auto` keeps the
+	   ratio to the picture inside any hairline round the frame, and a wide shape in a narrow column stays as tall as the
+	   players' controls need. */
+	:where(.video-block) :global(.so-video) {
+		aspect-ratio: auto 16 / 9;
+		min-height: 200px !important;
+	}
+	:where(.video-block) :global(.so-video)::before {
+		aspect-ratio: inherit !important;
 	}
 	:where(.video-block) :global(.so-video:where(:not(.so-video--poster))) {
 		background-color: color-mix(in srgb, currentColor 6%, transparent) !important;

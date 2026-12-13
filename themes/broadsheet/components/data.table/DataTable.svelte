@@ -26,6 +26,8 @@
 		table,
 		rowHeaders = true,
 		variant_tone = 'default',
+		variant_layout = 'default',
+		variant_stress = 'none',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -67,9 +69,9 @@
 </script>
 
 <section
-	class={['data-table', 'so-section', `data-table--tone-${variant_tone}`, so_o?.root, className]}
+	class={['data-table', 'so-section', `data-table--tone-${variant_tone}`, `data-table--layout-${variant_layout}`, `data-table--stress-${variant_stress}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
-	style:--data-table-columns={columns || undefined}
+	style:--data-table-columns={columns === 4 ? 5 : columns || undefined}
 >
 	<div class={['data-table__inner', so_o?.container]}>
 		{#if has(eyebrow) || headingText}
@@ -161,12 +163,22 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* As the page's title (Heading 1) it opens the page, at the size of one. */
+	.data-table__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 
 	/* The table keeps a measure for its columns (room for the row names, then a figure's width and its gutters for each
-	 * column after), never wider than the page. */
+	 * column after), never wider than the page. Four columns take the measure of five, so two tables that follow one
+	 * another keep the same edges. */
 	.data-table__body {
 		min-width: 0;
-		max-width: min(100%, calc(18rem + (var(--data-table-columns, 4) - 1) * 9rem));
+		max-width: min(100%, calc(18rem + (var(--data-table-columns, 5) - 1) * 9rem));
 	}
 	/* From tablet width the opening centres on the masthead's axis and the table stands under it as one bounded block;
 	 * the figures and the source line keep the block's start edge. A phone keeps one start edge. */
@@ -227,7 +239,7 @@
 	}
 	/* The table closes on a hairline, unless it closes on its total. */
 	:where(.data-table__body) :global(:where(tbody > tr:last-child) > .so-table__cell) {
-		--data-table-end-line: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		--data-table-end-line: 1px solid color-mix(in srgb, var(--so-table-pin-text) 20%, transparent);
 	}
 	/* The total: a last row whose first and last cells are in bold, under a full-ink line. */
 	:where(.data-table__body) :global(:where(tbody > tr:last-child:has(> :first-child strong):has(> :last-child strong)) > .so-table__cell) {
@@ -251,6 +263,80 @@
 	}
 	:where(.data-table__body) :global(:where(tbody > tr:has(> :nth-child(2)):not(:has(> :not(:first-child):not(:empty))) + tr) > .so-table__cell) {
 		--data-table-line: 0;
+	}
+	/* Last column stressed: the newest figures in the headline face, a size that is read before the rest of the row. */
+	:where(.data-table--stress-last .data-table__body) :global(:where(tbody > tr) > .so-table__cell:where(:last-child:not(:first-child))) {
+		--data-table-cell-family: var(--so-text-h3-family);
+		--data-table-cell-size: var(--so-text-story-size, var(--so-text-h3-size));
+		--data-table-cell-line-height: 1.1;
+		--data-table-cell-weight: var(--so-text-h3-weight);
+		--data-table-cell-tracking: var(--so-text-h3-tracking);
+		--data-table-line: 1px solid color-mix(in srgb, var(--so-table-pin-text) 20%, transparent);
+		color: var(--so-color-brand);
+		white-space: nowrap;
+	}
+	/* Every cell of a row stands on the large figure's baseline, and the column is as wide as its figures. */
+	:where(.data-table--stress-last .data-table__body) :global(:where(tbody > tr) > .so-table__cell) {
+		vertical-align: baseline;
+	}
+	@media (min-width: 768px) {
+		:where(.data-table--stress-last .data-table__body) :global(:where(tr) > .so-table__cell:where(:last-child:not(:first-child))) {
+			width: 11rem;
+		}
+	}
+	:where(.data-table--stress-last.data-table--tone-inverse .data-table__body) :global(:where(tbody > tr) > .so-table__cell:where(:last-child:not(:first-child))) {
+		color: var(--so-color-accent);
+	}
+	/* A figure and its unit are one word: a column of them, set to the end, never breaks one, at any width or size. A table
+	 * they make too wide scrolls in its own region. */
+	/* design-lint-allow selector-weight: the runtime Table lets any cell break anywhere at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
+	:where(.data-table__body) :global(:where(tbody > tr) > .so-table__cell.so-table__cell.so-table__cell--end) {
+		white-space: nowrap;
+		overflow-wrap: normal;
+	}
+	/* First row stressed: the row the table is about, its name and its figures in the headline face; the rest stay small.
+	 * A group's label is not such a row and keeps its small capitals. */
+	:where(.data-table--stress-first .data-table__body) :global(:where(tbody > tr:first-child:has(> :not(:first-child):not(:empty))) > .so-table__cell) {
+		--so-table-cell-padding-block: var(--so-space-md);
+		--data-table-cell-family: var(--so-text-h3-family);
+		--data-table-cell-size: var(--so-text-story-size, var(--so-text-h3-size));
+		--data-table-cell-line-height: 1.1;
+		--data-table-cell-weight: var(--so-text-h3-weight);
+		--data-table-cell-tracking: var(--so-text-h3-tracking);
+		vertical-align: baseline;
+		color: var(--so-color-brand);
+	}
+	/* The runtime's least width is in the cell's own em: in the large face it would force every column wide. */
+	/* design-lint-allow selector-weight: the runtime Table gives every column a least width at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
+	:where(.data-table--stress-first .data-table__body) :global(:where(tbody > tr:first-child:has(> :not(:first-child):not(:empty))) > .so-table__cell.so-table__cell.so-table__cell:not(:first-child)) {
+		min-width: 0;
+		overflow-wrap: normal;
+	}
+	/* The large row sets the columns, so the small rows under it ask for no least width of their own. */
+	/* design-lint-allow selector-weight: as above, for the rows under the large one */
+	:where(.data-table--stress-first .data-table__body) :global(:where(tr) > .so-table__cell.so-table__cell.so-table__cell:not(:first-child)) {
+		min-width: 0;
+	}
+	/* Beside its notes on a small desktop the table has the least room for its columns, so they stand closer. */
+	@media (min-width: 1024px) and (max-width: 1279.98px) {
+		.data-table:where(.data-table--layout-margin.data-table--stress-first) {
+			--so-table-cell-padding-inline: var(--so-space-sm);
+		}
+	}
+	/* On the narrowest phones a large column steps down too. */
+	@media (max-width: 379.98px) {
+		:where(.data-table--stress-last .data-table__body) :global(:where(tbody > tr) > .so-table__cell:where(:last-child:not(:first-child))) {
+			--data-table-cell-size: var(--so-text-body-size);
+		}
+	}
+	/* On the narrowest phones the large row steps down, so four short figures stay on the screen. */
+	@media (max-width: 379.98px) {
+		:where(.data-table--stress-first .data-table__body) :global(:where(tbody > tr:first-child:has(> :not(:first-child):not(:empty))) > .so-table__cell) {
+			--data-table-cell-size: var(--so-text-body-size);
+		}
+	}
+	:where(.data-table--stress-first.data-table--tone-inverse .data-table__body) :global(:where(tbody > tr:first-child:has(> :not(:first-child):not(:empty))) > .so-table__cell) {
+		color: var(--so-color-accent);
 	}
 	/* The first row stands under the column names' own line. */
 	:where(.data-table__body) :global(:where(tbody > tr:first-child) > .so-table__cell) {
@@ -390,5 +476,34 @@
 	}
 	:where(.data-table--tone-inverse) .data-table__source {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	/* Notes in the margin, from desktop: the heading and the source stand in a narrow start column, the table takes the
+	 * rest of the page beside them, so a run of tables keeps one pair of edges and its sources are read beside the
+	 * figures they vouch for. */
+	@media (min-width: 1024px) {
+		.data-table__inner:where(.data-table--layout-margin *) {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-md);
+			align-items: start;
+		}
+		.data-table__intro:where(.data-table--layout-margin *) {
+			grid-area: 1 / 1;
+			justify-items: start;
+			text-align: start;
+		}
+		.data-table__body:where(.data-table--layout-margin *) {
+			display: contents;
+		}
+		.data-table__frame:where(.data-table--layout-margin *) {
+			grid-area: 1 / 2 / span 2;
+			min-width: 0;
+		}
+		.data-table__source:where(.data-table--layout-margin *) {
+			grid-area: 2 / 1;
+			margin-block-start: 0;
+		}
 	}
 </style>

@@ -91,7 +91,9 @@ export const SHARED_BASE_CSS = `*, *::before, *::after { box-sizing: border-box;
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 /* A placement's styles for a code component are important; ":not(#so-motion)" (an id no element has) gives the
    reduced-motion rule an id's weight, so it still wins over them. */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+/* An element that names no property to move moves them all, its type size included, so with the 0.01ms below a page could be
+   drawn while its type was still at the size it was leaving. Here it moves none; what names its own still does. */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition-property: none; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 body {
   margin: 0;
   background: var(--so-color-background);
@@ -108,6 +110,9 @@ body {
   text-rendering: optimizeLegibility;
 }
 h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+/* The rule between two sections, where a style variation draws one (it then gives the second section its top padding
+   back through space.join, so the words never touch the rule). */
+.so-section + .so-section { border-block-start: var(--so-border-section, 0); }
 /* A word too long for its line (a German compound in a display heading) hyphenates where the page's language allows,
    in browsers with a dictionary for it. Only words of 12 letters or more, at least 5 from either end, so a shorter
    word still moves to the next line whole; the body's overflow-wrap stays the last resort. */
@@ -198,7 +203,7 @@ ${SURFACES}
 .so-plain-link:hover { text-decoration-line: var(--so-plain-link-line, none); text-decoration-thickness: var(--so-plain-link-rule, auto); text-underline-offset: var(--so-plain-link-offset, 3px); }
 /* Under a pointer, a link set in the ink turns the masthead red (the accent red on a dark ground, the ground's ink on
    the brand ground). */
-@media (hover: hover) { a.so-plain-link:hover { color: var(--so-surface-link-hover, var(--so-surface-ink, var(--so-color-brand))); } }
+@media (hover: hover) { a.so-plain-link:hover { color: var(--so-surface-link-hover, var(--so-surface-ink, var(--so-color-link-hover))); } }
 /* Pressed: the deeper red (the accent red on a dark ground; on the brand ground, the underline and its own ink); the
    box does not move. */
 a.so-plain-link:active { text-decoration-line: var(--so-plain-link-line, none); text-decoration-thickness: var(--so-plain-link-rule, auto); text-underline-offset: var(--so-plain-link-offset, 3px); color: var(--so-surface-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
@@ -448,6 +453,14 @@ ${ALL_PANELS()}
    shared rules above, which it only adjusts. */
 .so-rich > * + :is(h2, h3, h4) { margin-top: 2em; }
 .so-rich > :is(h2, h3, h4) + * { margin-top: 0.75em; }
+/* A table in an article's text is the theme's plain newspaper table (data.table, REVIEW.md D38) in the column: names in
+   small capitals over a full-ink line, hairlines between the rows, figures in the label face. A figure or a word never
+   breaks: a table wider than the column scrolls in its own box. */
+.so-rich > :has(> table) { margin-block: 1.5em; }
+.so-rich table { width: 100%; border-collapse: collapse; }
+.so-rich :is(th, td) { padding-block: var(--so-space-sm); padding-inline: 0 var(--so-space-md); border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent); font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-variant-numeric: lining-nums tabular-nums; text-align: start; vertical-align: baseline; overflow-wrap: normal; hyphens: manual; }
+.so-rich :is(th, td):last-child { padding-inline-end: 0; }
+.so-rich th { border-block-end-color: currentColor; font-family: var(--so-text-eyebrow-family); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform, none); vertical-align: bottom; }
 /* Japanese prose, like its headings, breaks between phrases where the browser can find them. */
 :lang(ja) .so-rich :is(p, li, blockquote) { word-break: auto-phrase; }
 
@@ -490,7 +503,33 @@ ${ALL_PANELS()}
    top edge. Across a change of ground each side keeps space.2xl toward the edge instead (REVIEW.md D1, D3), so the
    words either side are about one section gap apart there too. A section whose ground or padding the page has
    restyled, and one whose author chose its spacing, keep their own. */
-${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+${SAME_TONE} { padding-block-start: var(--so-space-join, 0); scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+/* An archive's heading on its own, over the Index layout's rows, stands on their start edge. */
+.so-archive .so-archive__inner > .so-archive__header:only-child { inline-size: 100%; max-inline-size: calc(52rem + var(--so-space-xl)); margin-inline: auto; }
+/* Over pictures that run the width of the page (the Index with pictures, Findings), the heading starts on the page's own edge and
+   stands close over them, so the first is high in the first screen, and a picture opens its entry as the headline does.
+   A published page may write a picture as a <picture> around its image, so both are named. */
+.so-archive:has(+ section > div > article > :is(.so-img, picture), + section > div > article > div:first-child > :is(.so-img, picture, .so-section)) { padding-block: var(--so-space-lg) var(--so-space-md); }
+/* Under a masthead on the dark ground, the heading over a sheet of prints is on the sheet too. */
+body:has(.so-header--surface-inverse) .so-archive:has(+ section > div > article > :is(.so-img, picture)) { --so-surface-ink: var(--so-color-on-inverse); --so-surface-ink-text: var(--so-color-inverse); --so-surface-link-hover: var(--so-color-accent); background: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+body:has(.so-header--surface-inverse) .so-archive.so-archive:has(+ section > div > article > :is(.so-img, picture)) :is(.so-archive__eyebrow, .so-archive__eyebrow a, .so-archive__description) { color: inherit; }
+/* A contents page has its pictures beside the words, so its title keeps a step more above the first page number. */
+.so-archive.so-archive.so-archive:has(+ section > div > article > div:first-child + div + div) { padding-block: var(--so-space-xl) var(--so-space-lg); }
+.so-archive:has(+ section > div > article > :is(.so-img, picture), + section > div > article > div:first-child > :is(.so-img, picture, .so-section)) .so-archive__inner > .so-archive__header:only-child { max-inline-size: none; }
+/* The last sheet of the Index with pictures is as tall as a picture, which is a share of this width. */
+.so-archive + section:has(> div > article > :is(.so-img, picture), > div > article > div:first-child > .so-section) { container-type: inline-size; }
+.so-archive + section article:has(> :is(.so-img, picture), > div > :is(.so-img, picture)) { position: relative; }
+.so-archive + section article:has(> :is(.so-img, picture), > div > :is(.so-img, picture)) .so-plain-link::after { content: ''; position: absolute; inset: 0; }
+/* One entry alone under a term is that page's lead: its headline at a section heading's size, its standfirst a step up. */
+.so-archive + section article:only-child .so-plain-link { font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
+.so-archive + section article:only-child div > div + p { font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); }
+/* Wherever a finger can tap, an index row follows its headline, as blog.posts' entries do: its picture and text too. */
+@media (any-pointer: coarse) {
+  .so-archive + section article { position: relative; }
+  .so-archive + section article .so-plain-link::after { content: ''; position: absolute; inset: 0; }
+}
+/* An article is one story, so no rule parts its headline from its own text. */
+article > .so-section + .so-section { border-block-start: 0; padding-block-start: 0; }
 `;
 
 /** Foundation base stylesheet: reset, document defaults and shared primitive styles. */

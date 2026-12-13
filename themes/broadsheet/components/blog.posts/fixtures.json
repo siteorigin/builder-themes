@@ -98,5 +98,620 @@
 			"layout": "standard",
 			"tone": "muted"
 		}
+	},
+	"dates-least": {
+		"props": {
+			"eyebrow": "",
+			"heading": "The archive",
+			"lead": "",
+			"count": 8,
+			"showExcerpt": false,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/2"
+					},
+					"title": "Eleven nights on the Orchard Street bridge",
+					"date": "2026-09-30",
+					"dateLabel": "September 30, 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/3"
+					},
+					"title": "The late reading room",
+					"date": "2026-09-12",
+					"dateLabel": "September 12, 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Dispatches"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/4"
+					},
+					"title": "A ferry with nobody waiting",
+					"date": "2026-06-03",
+					"dateLabel": "June 3, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Essays"
+				}
+			]
+		},
+		"variants": {
+			"layout": "standard"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:dateRailWidth": 8
+				}
+			},
+			"row": {
+				"base": {
+					"paddingBlockStart": {
+						"token": "space.xl"
+					},
+					"paddingBlockEnd": {
+						"token": "space.xl"
+					}
+				}
+			}
+		}
+	},
+	"dates-most": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/2"
+					},
+					"title": "Eleven nights on the Orchard Street bridge",
+					"date": "2026-09-30",
+					"dateLabel": "September 30, 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "The crew that keeps a ninety-year-old crossing open, one night at a time.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/3"
+					},
+					"title": "The late reading room",
+					"date": "2026-09-12",
+					"dateLabel": "September 12, 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "The librarians who keep a city branch open until midnight.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Dispatches"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/4"
+					},
+					"title": "A ferry with nobody waiting",
+					"date": "2026-06-03",
+					"dateLabel": "June 3, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "The last crew on the estuary, and the timetable they still keep.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				}
+			]
+		},
+		"variants": {
+			"layout": "standard"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:dateRailWidth": 14
+				}
+			}
+		}
+	},
+	"picture-least": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/2"
+					},
+					"title": "Eleven nights on the Orchard Street bridge",
+					"date": "2026-09-30",
+					"dateLabel": "September 30, 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "The crew that keeps a ninety-year-old crossing open, one night at a time.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/3"
+					},
+					"title": "The late reading room",
+					"date": "2026-09-12",
+					"dateLabel": "September 12, 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "The librarians who keep a city branch open until midnight.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Dispatches"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/4"
+					},
+					"title": "A ferry with nobody waiting",
+					"date": "2026-06-03",
+					"dateLabel": "June 3, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "The last crew on the estuary, and the timetable they still keep.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				}
+			]
+		},
+		"variants": {
+			"layout": "alternating"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:sidePictureWidth": 30
+				}
+			}
+		}
+	},
+	"picture-most": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/2"
+					},
+					"title": "Eleven nights on the Orchard Street bridge",
+					"date": "2026-09-30",
+					"dateLabel": "September 30, 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "The crew that keeps a ninety-year-old crossing open, one night at a time.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/3"
+					},
+					"title": "The late reading room",
+					"date": "2026-09-12",
+					"dateLabel": "September 12, 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "The librarians who keep a city branch open until midnight.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Dispatches"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/4"
+					},
+					"title": "A ferry with nobody waiting",
+					"date": "2026-06-03",
+					"dateLabel": "June 3, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "The last crew on the estuary, and the timetable they still keep.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				}
+			]
+		},
+		"variants": {
+			"layout": "alternating"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:sidePictureWidth": 50
+				}
+			}
+		}
+	},
+	"lead-picture-least": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/2"
+					},
+					"title": "Eleven nights on the Orchard Street bridge",
+					"date": "2026-09-30",
+					"dateLabel": "September 30, 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "The crew that keeps a ninety-year-old crossing open, one night at a time.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/3"
+					},
+					"title": "The late reading room",
+					"date": "2026-09-12",
+					"dateLabel": "September 12, 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "The librarians who keep a city branch open until midnight.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Dispatches"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/4"
+					},
+					"title": "A ferry with nobody waiting",
+					"date": "2026-06-03",
+					"dateLabel": "June 3, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "The last crew on the estuary, and the timetable they still keep.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:leadPictureShare": 3
+				}
+			}
+		}
+	},
+	"lead-picture-most": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/2"
+					},
+					"title": "Eleven nights on the Orchard Street bridge",
+					"date": "2026-09-30",
+					"dateLabel": "September 30, 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "The crew that keeps a ninety-year-old crossing open, one night at a time.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/3"
+					},
+					"title": "The late reading room",
+					"date": "2026-09-12",
+					"dateLabel": "September 12, 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "The librarians who keep a city branch open until midnight.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Dispatches"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/4"
+					},
+					"title": "A ferry with nobody waiting",
+					"date": "2026-06-03",
+					"dateLabel": "June 3, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "The last crew on the estuary, and the timetable they still keep.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:leadPictureShare": 6
+				}
+			}
+		}
+	},
+	"resized-masonry": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/2"
+					},
+					"title": "Eleven nights on the Orchard Street bridge",
+					"date": "2026-09-30",
+					"dateLabel": "September 30, 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "The crew that keeps a ninety-year-old crossing open, one night at a time.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/3"
+					},
+					"title": "The late reading room",
+					"date": "2026-09-12",
+					"dateLabel": "September 12, 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "The librarians who keep a city branch open until midnight.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Dispatches"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/4"
+					},
+					"title": "A ferry with nobody waiting",
+					"date": "2026-06-03",
+					"dateLabel": "June 3, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "The last crew on the estuary, and the timetable they still keep.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"category": "Essays"
+				}
+			]
+		},
+		"variants": {
+			"layout": "masonry"
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"paddingBlockEnd": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
 	}
 }

@@ -131,7 +131,7 @@
 			</div>
 			<div class={['product-details__text', so_o?.details]}>
 				<div
-					class={['product-details__order', variant_content !== 'blocks' && 'product-details__order--built', `product-details__order--${optionStyle}`, stepped && 'product-details__order--groups']}
+					class={['product-details__order', variant_content !== 'blocks' && 'product-details__order--built', `product-details__order--${optionStyle}`, stepped && 'product-details__order--groups', so_o?.order]}
 					style:--product-details-groups={stepped ? groups : undefined}
 					style:--product-details-last-group={stepped ? groups + 1 : undefined}
 				>

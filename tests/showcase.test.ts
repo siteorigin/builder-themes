@@ -126,7 +126,7 @@ describe('the showcase', () => {
     // The footer is the theme's whole footer: the kit's tagline and contact, the pages in two headed columns.
     const footer = Object.values(own.site.shell.footer!.nodes).find((n) => n.kind === 'instance') as InstanceNode;
     expect(footer.props).toMatchObject({ linksHeading: 'Pages', links2Heading: 'Sections' });
-    expect(footer.props.tagline).toMatch(/quarterly/);
+    expect(footer.props.tagline).toBe('March, June, September, December');
     expect((footer.props.contact as unknown[]).length).toBeGreaterThan(0);
     const routeOf = (l: { link: { target: string } }) => own.pages[l.link.target].route;
     const columns = (footer.props.links as Array<{ column: string; link: { target: string } }>).map((l) => `${l.column} ${routeOf(l)}`);

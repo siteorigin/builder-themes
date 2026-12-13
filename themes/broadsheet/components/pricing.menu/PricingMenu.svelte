@@ -70,13 +70,13 @@
 			</div>
 		{/if}
 		{#if has(groups)}
-			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single', groups.some((group) => has(group.label)) && 'menu__groups--named']}>
+			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single', groups.some((group) => has(group.label)) && 'menu__groups--named', so_o?.groups]}>
 				{#each groups as group (group.key)}
 					<div class={['menu__group', !has(group.label) && 'menu__group--plain']}>
 						{#if has(group.label)}
 							<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
 						{/if}
-						<ul class="menu__items">
+						<ul class={['menu__items', so_o?.items]}>
 							{#each group.items as item (item.id)}
 								<li class={['menu__item', so_o?.item]}>
 									<div class="menu__line">
@@ -97,7 +97,7 @@
 				{/each}
 			</div>
 		{/if}
-		{#if has(note)}<p data-so-text={so_text?.('note')} class="menu__note">{note}</p>{/if}
+		{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.terms]}>{note}</p>{/if}
 	</div>
 </section>
 
@@ -120,8 +120,10 @@
 	}
 
 	/* The opening over what it introduces at `space.xl`, under the item tier (`space.2xl`) its entries keep, so the
-	   heading reads as theirs (REVIEW.md D1). */
+	   heading reads as theirs (REVIEW.md D1). The split is how many of twelve parts of the width the rates of a menu
+	   without categories take beside its closing note from desktop up. */
 	.menu__inner {
+		--menu-rates-split: 9;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-xl);
@@ -155,6 +157,15 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* As the page's title (Heading 1) it opens the page, at the size of one. */
+	.menu__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.menu__lead {
 		max-width: var(--so-container-reading);
@@ -166,7 +177,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		text-wrap: pretty;
+		text-wrap: balance;
 	}
 
 	/* The kinds, parted by space. */
@@ -245,7 +256,7 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
-		text-wrap: pretty;
+		text-wrap: balance;
 	}
 	.menu__description {
 		margin-block-start: var(--so-space-xs);
@@ -281,8 +292,9 @@
 	@media (min-width: 768px) {
 		/* The opening stands on the masthead's axis, as every section front does from tablet width. */
 		.menu__intro {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		/* The kinds and their rates as one centred block: a rail as wide as a kind's name, the rates on the reading
@@ -319,7 +331,7 @@
 		.menu__group:where(.menu--layout-columns *:nth-child(2n)) {
 			margin-inline-start: calc(var(--so-grid-gutter) / -7);
 			padding-inline-start: calc(var(--so-grid-gutter) / 2 + var(--so-grid-gutter) / 7);
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
 		.menu__group:where(.menu--layout-columns *:nth-child(2n + 1)) {
 			padding-inline-end: calc(var(--so-grid-gutter) / 2);
@@ -349,6 +361,62 @@
 			margin-inline-start: 0;
 		}
 	}
+	/* Rate sheet: ruled rows across the page, each price as large as a figure. The opening starts on the same edge, and a
+	 * line in the full ink opens each kind. */
+	.menu__intro:where(.menu--layout-sheet *) {
+		align-items: start;
+		text-align: start;
+	}
+	.menu__group:where(.menu--layout-sheet *) {
+		border-block-start: 1px solid currentColor;
+		padding-block-start: var(--so-space-md);
+	}
+	.menu__category:where(.menu--layout-sheet *) {
+		margin-block-end: var(--so-space-sm);
+	}
+	.menu__items:where(.menu--layout-sheet *) {
+		row-gap: 0;
+	}
+	.menu__item:where(.menu--layout-sheet *) {
+		max-width: none;
+		padding-block: var(--so-space-md);
+	}
+	.menu__item:where(.menu--layout-sheet *):where(:not(:first-child)) {
+		border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+	}
+	.menu__price:where(.menu--layout-sheet *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-stat-size, var(--so-text-h2-size));
+		line-height: 1;
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		font-variant-numeric: lining-nums proportional-nums;
+		justify-self: end;
+		text-align: end;
+	}
+	@media (min-width: 1024px) {
+		.menu__group:where(.menu--layout-sheet *) {
+			grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+			column-gap: var(--so-grid-gutter);
+		}
+		.menu__category:where(.menu--layout-sheet *) {
+			padding-block-start: var(--so-space-md);
+		}
+		.menu__items:where(.menu--layout-sheet *) {
+			--menu-price: 21rem;
+			grid-column: 2;
+		}
+		.menu__price:where(.menu--layout-sheet *) {
+			font-size: var(--so-text-display-size);
+			grid-row: 1 / span 3;
+			align-self: start;
+			justify-self: end;
+			text-align: end;
+		}
+		.menu__note:where(.menu--layout-sheet *) {
+			margin-inline-start: calc((100% - var(--so-grid-gutter)) * 0.25 + var(--so-grid-gutter));
+		}
+	}
 	/* Printed, a rate stays whole with its terms. */
 	@media print {
 		.menu__item {
@@ -358,7 +426,7 @@
 	/* From desktop, a menu without categories sets its closing note in a narrow terms rail beside the rates. */
 	@media (min-width: 1024px) {
 		.menu__inner:where(.menu--terms-rail *) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-xl)) * var(--menu-rates-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 		}
 		.menu__intro:where(.menu--terms-rail *) {
@@ -367,6 +435,16 @@
 		.menu__note:where(.menu--terms-rail *) {
 			grid-column: 2;
 			align-self: start;
+			max-width: none;
+		}
+		/* A rate sheet's note keeps its inset inside its share. */
+		.menu__note:where(.menu--terms-rail.menu--layout-sheet *) {
+			margin-inline-start: 0;
+			padding-inline-start: calc((100% - var(--so-grid-gutter)) * 0.25 + var(--so-grid-gutter));
+		}
+		/* Its prices come down with a narrower share, so they leave the names the same room. */
+		.menu__price:where(.menu--terms-rail.menu--layout-sheet *) {
+			font-size: calc(var(--so-text-display-size) * min(1, var(--menu-rates-split) / 9));
 		}
 	}
 </style>

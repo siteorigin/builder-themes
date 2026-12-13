@@ -145,6 +145,36 @@
 				"minHeight"
 			]
 		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"variables": {
+				"headingShare": {
+					"css": "--text-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How much of the width the heading takes beside the text, from desktop up, in twelfths; the text takes the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wider text"
+						},
+						{
+							"value": 4,
+							"label": "Article measure"
+						},
+						{
+							"value": 6,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -199,6 +229,22 @@
 				},
 				"default": {
 					"label": "Heading beside text"
+				}
+			}
+		},
+		"initial": {
+			"label": "First letter of the text",
+			"prop": "variant_initial",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Large under a heading"
+				},
+				"large": {
+					"label": "Large, in the brand color"
+				},
+				"plain": {
+					"label": "Same as the text"
 				}
 			}
 		}

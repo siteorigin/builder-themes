@@ -594,5 +594,284 @@
 				}
 			}
 		}
+	},
+	"lines-label-least": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Where to send what",
+			"lead": "Letters for print go to the first address. Tips, advertising and subscriptions each have a desk of their own.",
+			"actionLabel": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Letters",
+					"value": "letters@example.com",
+					"link": {
+						"type": "email",
+						"target": "letters@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "lightbulb",
+					"label": "Tips",
+					"value": "tips@example.com",
+					"link": {
+						"type": "email",
+						"target": "tips@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "megaphone",
+					"label": "Advertising",
+					"value": "ads@example.com",
+					"link": {
+						"type": "email",
+						"target": "ads@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "phone",
+					"label": "Subscriptions",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "map-pin",
+					"label": "Post",
+					"value": "14 Wren Street, Harbor City",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "lines"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:labelShare": 3,
+					"rowGap": "1.5rem"
+				}
+			}
+		}
+	},
+	"lines-label-most": {
+		"props": {
+			"heading": "Write to the editors about anything you read in the Review, or anything you think we should",
+			"lead": "We read every letter and print a few in each issue, edited for length and clarity. Tips get a reply within a week. If you have found a mistake, tell us which issue and page, and we will print the correction in the next issue with your name, unless you would rather we did not.",
+			"actionLabel": "Send a letter through our form",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/letters"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Letters for publication and general correspondence",
+					"value": "letters.to.the.editors@a-much-longer-domain-name.example.com",
+					"link": {
+						"type": "email",
+						"target": "letters.to.the.editors@a-much-longer-domain-name.example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Subscriptions",
+					"value": "+1 555 0134 extension 2025",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Post",
+					"value": "The Lantern Review, Second floor, The Old Corn Exchange, Market Street, and a long town name",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Office hours",
+					"value": "Tuesday to Thursday, 10 a.m. to 4 p.m., and by appointment in the week an issue goes to press",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "lines"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:labelShare": 7
+				}
+			}
+		}
+	},
+	"opening-apart": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Where to send what",
+			"lead": "Letters for print go to the first address. Tips, advertising and subscriptions each have a desk of their own.",
+			"actionLabel": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Letters",
+					"value": "letters@example.com",
+					"link": {
+						"type": "email",
+						"target": "letters@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "lightbulb",
+					"label": "Tips",
+					"value": "tips@example.com",
+					"link": {
+						"type": "email",
+						"target": "tips@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "megaphone",
+					"label": "Advertising",
+					"value": "ads@example.com",
+					"link": {
+						"type": "email",
+						"target": "ads@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "phone",
+					"label": "Subscriptions",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "map-pin",
+					"label": "Post",
+					"value": "14 Wren Street, Harbor City",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "desks"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "8rem"
+				}
+			}
+		}
+	},
+	"lines-sized": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Where to send what",
+			"lead": "Letters for print go to the first address. Tips, advertising and subscriptions each have a desk of their own.",
+			"actionLabel": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Letters",
+					"value": "letters@example.com",
+					"link": {
+						"type": "email",
+						"target": "letters@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "lightbulb",
+					"label": "Tips",
+					"value": "tips@example.com",
+					"link": {
+						"type": "email",
+						"target": "tips@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "megaphone",
+					"label": "Advertising",
+					"value": "ads@example.com",
+					"link": {
+						"type": "email",
+						"target": "ads@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "phone",
+					"label": "Subscriptions",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "map-pin",
+					"label": "Post",
+					"value": "14 Wren Street, Harbor City",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "lines"
+		},
+		"overrides": {
+			"label": {
+				"base": {
+					"fontSize": "1.5rem"
+				}
+			},
+			"value": {
+				"base": {
+					"fontSize": "3rem"
+				}
+			}
+		}
 	}
 }

@@ -27,5 +27,42 @@
 				}
 			}
 		}
+	},
+	"narrow-and-spaced": {
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			},
+			"order": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			}
+		}
+	},
+	"wide": {
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "36rem"
+				}
+			},
+			"order": {
+				"base": {
+					"gap": {
+						"token": "space.xl"
+					}
+				},
+				"phone": {
+					"gap": {
+						"token": "space.sm"
+					}
+				}
+			}
+		}
 	}
 }

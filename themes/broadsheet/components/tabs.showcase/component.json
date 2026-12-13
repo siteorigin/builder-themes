@@ -326,7 +326,7 @@
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-panel",
+									"id": "panel",
 									"tag": "div",
 									"shownWhenChosen": true,
 									"children": [
@@ -509,12 +509,21 @@
 			"list": "tabs",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"marginBlockStart"
 			]
 		},
 		"showcase": {
 			"nodeId": "showcase",
 			"label": "Tabs and panels",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Panel",
+			"list": "tabs",
 			"styleControls": [
 				"rowGap"
 			]

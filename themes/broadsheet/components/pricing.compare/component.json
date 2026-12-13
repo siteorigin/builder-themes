@@ -754,6 +754,13 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"planHeader": {
+			"nodeId": "planHeader",
+			"label": "Plan headings",
+			"styleControls": [
+				"paddingBlock"
+			]
 		}
 	},
 	"variantAxes": {

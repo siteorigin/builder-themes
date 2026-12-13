@@ -933,5 +933,52 @@
 				}
 			}
 		}
+	},
+	"full-width": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "How an issue is made",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Each issue starts a year ahead with a single subject and a list of people who know it from the inside: a bridge keeper, a ferry captain, the night staff of a reading room. Writers spend a season with them before a word is drafted."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The pieces are edited in pairs, so every essay is read by a second writer before it reaches the editors, and every fact is checked against a source we can name."
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.callout",
+					"props": {
+						"icon": "pencil",
+						"eyebrow": "Editor’s note",
+						"heading": "How we check a fact",
+						"text": "Every date, name and number in the Review is checked against a source we can name, by someone other than the writer. When we still get one wrong, the correction runs in the next issue."
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 5,
+					"width": "fill"
+				}
+			}
+		}
 	}
 }

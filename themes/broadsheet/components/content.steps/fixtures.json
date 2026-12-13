@@ -154,5 +154,38 @@
 				}
 			}
 		}
+	},
+	"resized-parts": {
+		"props": {},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			},
+			"stepText": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			}
+		}
+	},
+	"resized-parts-split": {
+		"props": {},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"stepText": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			}
+		}
 	}
 }

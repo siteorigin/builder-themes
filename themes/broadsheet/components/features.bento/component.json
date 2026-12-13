@@ -283,57 +283,64 @@
 							"tag": "li",
 							"children": [
 								{
-									"kind": "text",
-									"id": "md-featured-heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "featured",
-										"field": "title"
-									},
-									"unless": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "md-featured-title",
-									"tag": "h3",
-									"text": {
-										"$prop": "featured",
-										"field": "title"
-									},
-									"itemHeading": true,
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "md-featured-description",
-									"tag": "p",
-									"text": {
-										"$prop": "featured",
-										"field": "description"
-									}
-								},
-								{
-									"kind": "link",
-									"id": "md-featured-link",
-									"link": {
-										"$prop": "featured",
-										"field": "link"
-									},
-									"label": {
-										"$prop": "featured",
-										"field": "linkLabel"
-									},
-									"appearance": "text",
-									"when": {
-										"$prop": "featured",
-										"field": "linkLabel"
-									}
+									"kind": "element",
+									"id": "featuredBody",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-featured-heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "featured",
+												"field": "title"
+											},
+											"unless": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-featured-title",
+											"tag": "h3",
+											"text": {
+												"$prop": "featured",
+												"field": "title"
+											},
+											"itemHeading": true,
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "featuredLead",
+											"tag": "p",
+											"text": {
+												"$prop": "featured",
+												"field": "description"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "md-featured-link",
+											"link": {
+												"$prop": "featured",
+												"field": "link"
+											},
+											"label": {
+												"$prop": "featured",
+												"field": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "featured",
+												"field": "linkLabel"
+											}
+										}
+									]
 								}
 							]
 						},
@@ -429,7 +436,37 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--bento-featured-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve parts of the width the featured card's words take beside its picture, from desktop up; the picture takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Widest picture"
+						},
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
 		},
 		"featuredImage": {
 			"nodeId": "featuredImage",
@@ -439,7 +476,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"aspectRatio",
+				"marginBlockStart"
 			]
 		},
 		"card": {
@@ -498,6 +537,17 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"featuredBody": {
+			"nodeId": "featuredBody",
+			"label": "Featured card text"
+		},
+		"featuredLead": {
+			"nodeId": "featuredLead",
+			"label": "Featured card introduction",
+			"styleControls": [
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -530,5 +580,19 @@
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Featured card text and picture",
+			"part": "featured",
+			"variable": "copyShare",
+			"between": [
+				"featuredBody",
+				"featuredImage"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
 }

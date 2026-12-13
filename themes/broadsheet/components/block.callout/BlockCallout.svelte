@@ -46,11 +46,12 @@
 <style>
 	/*
 	 * The note on the page's ground: no edge, no padding, the column's start edge. Each tone paints its own ground, and the soft and dark ones hold the note a
-	 * step inside it.
+	 * step inside it. A taller minimum height centres the note.
 	 */
 	.callout {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
 		container-type: inline-size;
 		width: 100%;
 		background-color: var(--so-color-background);
@@ -112,7 +113,7 @@
 
 	/* The button keeps its label's width up to the note's measure; a longer label wraps inside it. */
 	:where(.callout) > :global(.callout__action) {
-		justify-self: start;
+		align-self: start;
 		max-inline-size: var(--callout-measure);
 		margin-block-start: var(--so-space-lg);
 		/* A label that wraps breaks into even lines. */
@@ -124,7 +125,7 @@
 	/* In a narrow column the button takes the whole line, and a long label wraps inside it. */
 	@container (width < 22rem) {
 		:where(.callout) > :global(.callout__action) {
-			justify-self: stretch;
+			align-self: stretch;
 			inline-size: 100%;
 			min-inline-size: 0;
 			max-inline-size: none;

@@ -455,6 +455,14 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"cardLogo": {
+			"nodeId": "cardLogo",
+			"label": "Card logo",
+			"list": "items",
+			"styleControls": [
+				"height"
+			]
 		}
 	},
 	"variantAxes": {

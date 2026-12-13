@@ -50,12 +50,12 @@
 </div>
 
 <style>
-	/* Each part on a row of its own at the column's start: the picture or mark, the title, the description, the link. */
+	/* Each part under the last at the column's start: the picture or mark, the title, the description, the link. They
+	   keep to the top of a taller box, so briefs side by side start level. */
 	.feature {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		justify-items: start;
-		align-content: start;
+		display: flex;
+		flex-direction: column;
+		align-items: start;
 		width: 100%;
 		min-width: 0;
 		background-color: var(--so-color-background);
@@ -72,9 +72,11 @@
 	}
 
 	/* The picture leads at 3:2, square-cornered; the mark in its place is small and red, labelling the brief. */
-	:where(.feature) > :global(.feature__image) {
+	:where(.feature) :global(.feature__image) {
 		display: block;
 		width: 100%;
+		/* In a column wider than the words take, the picture stays with them. */
+		max-inline-size: calc(var(--so-container-reading) * 1.2);
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		margin-block-end: var(--so-space-lg);

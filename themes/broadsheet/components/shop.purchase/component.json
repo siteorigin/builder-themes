@@ -43,7 +43,15 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"maxWidth"
+			]
+		},
+		"order": {
+			"nodeId": "order",
+			"label": "Order row",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"quantity": {

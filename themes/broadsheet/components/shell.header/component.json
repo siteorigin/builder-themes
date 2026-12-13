@@ -233,6 +233,27 @@
 				"hidden"
 			]
 		},
+		"container": {
+			"nodeId": "container",
+			"label": "Header row",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"nameplate": {
+			"nodeId": "nameplate",
+			"label": "Name and logo",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height"
+			]
+		},
 		"brand": {
 			"nodeId": "brand",
 			"label": "Site name",
@@ -244,6 +265,14 @@
 				"textTransform",
 				"letterSpacing",
 				"color"
+			]
+		},
+		"navigation": {
+			"nodeId": "navigation",
+			"label": "Menu list",
+			"styleControls": [
+				"rowGap",
+				"columnGap"
 			]
 		},
 		"link": {
@@ -287,6 +316,13 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Notice",
+			"styleControls": [
+				"paddingBlock"
 			]
 		}
 	}

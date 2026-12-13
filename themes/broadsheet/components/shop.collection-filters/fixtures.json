@@ -8,5 +8,44 @@
 		"props": {
 			"showSort": false
 		}
+	},
+	"roomy-controls": {
+		"overrides": {
+			"option": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.sm"
+					},
+					"paddingInline": {
+						"token": "space.lg"
+					},
+					"minHeight": "56px"
+				}
+			},
+			"sortControl": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"minHeight": "64px"
+				}
+			},
+			"priceField": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.lg"
+					},
+					"minHeight": "64px"
+				}
+			},
+			"clear": {
+				"base": {
+					"minHeight": "72px"
+				}
+			}
+		}
 	}
 }

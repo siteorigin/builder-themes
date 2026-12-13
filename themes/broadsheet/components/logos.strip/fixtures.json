@@ -201,5 +201,178 @@
 				}
 			]
 		}
+	},
+	"pictures": {
+		"props": {
+			"logos": [
+				{
+					"id": "a",
+					"name": "Crossings",
+					"logo": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "Crossings"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Departures",
+					"logo": {
+						"assetId": "@media:issue-13",
+						"alt": "Departures"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Common ground",
+					"logo": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "Common ground"
+					}
+				},
+				{
+					"id": "d",
+					"name": "The tote",
+					"logo": {
+						"assetId": "@media:tote",
+						"alt": "The tote"
+					}
+				},
+				{
+					"id": "e",
+					"name": "Marginalia Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"sized": {
+		"props": {
+			"logos": [
+				{
+					"id": "a",
+					"name": "Crossings",
+					"logo": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "Crossings"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Departures",
+					"logo": {
+						"assetId": "@media:issue-13",
+						"alt": "Departures"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Common ground",
+					"logo": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "Common ground"
+					}
+				},
+				{
+					"id": "d",
+					"name": "The tote",
+					"logo": {
+						"assetId": "@media:tote",
+						"alt": "The tote"
+					}
+				},
+				{
+					"id": "e",
+					"name": "Marginalia Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "30rem",
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"logo": {
+				"base": {
+					"height": "5rem",
+					"maxWidth": "6rem"
+				}
+			}
+		}
+	},
+	"ticker-sized": {
+		"props": {
+			"logos": [
+				{
+					"id": "a",
+					"name": "Crossings",
+					"logo": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "Crossings"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Departures",
+					"logo": {
+						"assetId": "@media:issue-13",
+						"alt": "Departures"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Common ground",
+					"logo": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "Common ground"
+					}
+				},
+				{
+					"id": "d",
+					"name": "The tote",
+					"logo": {
+						"assetId": "@media:tote",
+						"alt": "The tote"
+					}
+				},
+				{
+					"id": "e",
+					"name": "Marginalia Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ticker"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "30rem",
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"logo": {
+				"base": {
+					"height": "5rem",
+					"maxWidth": "6rem"
+				}
+			}
+		}
 	}
 }

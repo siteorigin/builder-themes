@@ -83,5 +83,26 @@
 				}
 			}
 		}
+	},
+	"own-width": {
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "24rem"
+				}
+			}
+		}
+	},
+	"featured-own-width": {
+		"variants": {
+			"layout": "featured"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "44rem"
+				}
+			}
+		}
 	}
 }

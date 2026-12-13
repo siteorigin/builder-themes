@@ -346,5 +346,446 @@
 			"eyebrow": "Masthead",
 			"heading": ""
 		}
+	},
+	"names-narrow": {
+		"props": {},
+		"variants": {
+			"layout": "directory"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:nameShare": 3
+				}
+			},
+			"card": {
+				"base": {
+					"paddingBlock": "0.5rem"
+				}
+			}
+		}
+	},
+	"names-wide": {
+		"props": {},
+		"variants": {
+			"layout": "directory"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:nameShare": 7
+				}
+			},
+			"card": {
+				"base": {
+					"paddingBlock": "3rem"
+				}
+			}
+		}
+	},
+	"portraits-small": {
+		"props": {},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:portraitScale": 75
+				}
+			}
+		}
+	},
+	"portraits-large": {
+		"props": {
+			"heading": "The editors, researchers, designers and one very patient publisher who between them make four issues of the Review a year",
+			"lead": "Most of us came from newspapers that no longer exist, or exist only as a website with a famous name. We kept the habits worth keeping: an editor for every piece, a second reader for every fact, and a deadline that means it. Everyone here also writes, though rarely for us.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Dr. Marguerite Okonkwo-Vandenberghe",
+					"role": "Contributing editor, cities and public services",
+					"bio": "Spent eleven years reporting on transit authorities across three continents before joining the Review, and still keeps a timetable from every city she has lived in. Her essay on night buses, which rode the last routes of four cities in one winter, ran in Issue 9.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the Review after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Samuel Petrakis",
+					"role": "Deputy editor",
+					"bio": "Edits the lead essay in each issue and answers most of the letters, at length when one is owed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ines Calder",
+					"role": "Managing editor",
+					"bio": "Keeps the schedule, the fees and the printer’s deadlines, and looks after the subscriptions inbox.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Owen Brandt",
+					"role": "Art director",
+					"bio": "Designs every issue and commissions its maps, plates and the occasional drawing.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Priya Natarajan",
+					"role": "Research editor",
+					"bio": "Checks each essay against the record before it goes to print, one footnote at a time.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Leo Hartmann",
+					"role": "Publisher",
+					"bio": "Looks after the money, the bookshop orders and the family press upstate that prints us.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Aurelio Fontanesi-Brooks",
+					"role": "Copy editor and proofreader",
+					"bio": "Reads every issue twice in proof, once forwards and once backwards.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:portraitScale": 125
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			},
+			"card": {
+				"base": {
+					"paddingBlock": "1rem"
+				}
+			}
+		}
+	},
+	"sentences": {
+		"props": {},
+		"variants": {
+			"layout": "sentences"
+		}
+	},
+	"sentences-long-copy": {
+		"props": {
+			"heading": "The editors, researchers, designers and one very patient publisher who between them make four issues of the Review a year",
+			"lead": "Most of us came from newspapers that no longer exist, or exist only as a website with a famous name. We kept the habits worth keeping: an editor for every piece, a second reader for every fact, and a deadline that means it. Everyone here also writes, though rarely for us.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Dr. Marguerite Okonkwo-Vandenberghe",
+					"role": "Contributing editor, cities and public services",
+					"bio": "Spent eleven years reporting on transit authorities across three continents before joining the Review, and still keeps a timetable from every city she has lived in. Her essay on night buses, which rode the last routes of four cities in one winter, ran in Issue 9.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the Review after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Samuel Petrakis",
+					"role": "Deputy editor",
+					"bio": "Edits the lead essay in each issue and answers most of the letters, at length when one is owed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ines Calder",
+					"role": "Managing editor",
+					"bio": "Keeps the schedule, the fees and the printer’s deadlines, and looks after the subscriptions inbox.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Owen Brandt",
+					"role": "Art director",
+					"bio": "Designs every issue and commissions its maps, plates and the occasional drawing.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Priya Natarajan",
+					"role": "Research editor",
+					"bio": "Checks each essay against the record before it goes to print, one footnote at a time.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Leo Hartmann",
+					"role": "Publisher",
+					"bio": "Looks after the money, the bookshop orders and the family press upstate that prints us.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Aurelio Fontanesi-Brooks",
+					"role": "Copy editor and proofreader",
+					"bio": "Reads every issue twice in proof, once forwards and once backwards.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sentences",
+			"tone": "inverse"
+		}
+	},
+	"sentences-links": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the Review after twenty years on a city paper’s weekend pages.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/joan-halloran"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Samuel Petrakis",
+					"role": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/samuel-petrakis"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ines Calder",
+					"role": "Managing editor",
+					"bio": "Keeps the schedule, the fees and the printer’s deadlines.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sentences"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:sentenceScale": 70
+				}
+			}
+		}
+	},
+	"sentences-portraits": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "Three door keys on a ring, hanging from a hook"
+					},
+					"name": "Dr. Marguerite Okonkwo-Vandenberghe",
+					"role": "Contributing editor, cities and public services",
+					"bio": "spent eleven years reporting on transit authorities across three continents, and still keeps a timetable from every city she has lived in.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:hook-calculator",
+						"alt": "A calculator hanging from a hook"
+					},
+					"name": "Li Wei",
+					"role": "Data",
+					"bio": "counts.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "reads everything twice, and the second time with a pencil.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A thick pencil hanging from a hook"
+					},
+					"name": "Tom Bell",
+					"role": "Work and wages",
+					"bio": "researches shift work at the port and in the warehouses around it.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sentences"
+		}
 	}
 }

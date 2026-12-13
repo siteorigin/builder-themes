@@ -130,7 +130,7 @@
 	.testimonial__attribution:where(:not(:first-child)) {
 		margin-block-start: var(--so-space-md);
 	}
-	:where(.testimonial__attribution) > :global(.testimonial__portrait) {
+	:where(.testimonial__attribution) :global(.testimonial__portrait) {
 		display: block;
 		grid-column: 2;
 		grid-row: 1 / span 2;
@@ -175,7 +175,7 @@
 		max-width: 34em;
 	}
 	/* The name and town a small step after the mark. */
-	:where(.testimonial__attribution:has(> .testimonial__initials, > :global(.testimonial__portrait))) > :is(.testimonial__name, .testimonial__role) {
+	:where(.testimonial__attribution:has(> .testimonial__initials, :global(.testimonial__portrait))) > :is(.testimonial__name, .testimonial__role) {
 		margin-inline-start: var(--so-space-xs);
 	}
 	.testimonial__role:where(.testimonial__name + *) {
@@ -252,7 +252,7 @@
 		}
 		/* The portrait or initials lead the signature, beside both its lines, a gutter past the letter; the name and
 		   town follow a small step after the mark (a gutter past the letter when there is none). */
-		:where(.testimonial__attribution) > :global(:is(.testimonial__portrait, .testimonial__initials)) {
+		:where(.testimonial__attribution) :global(:is(.testimonial__portrait, .testimonial__initials)) {
 			grid-column: 2;
 			grid-row: 2 / 4;
 			align-self: start;
@@ -270,7 +270,7 @@
 			max-inline-size: 12rem;
 			margin-inline-start: var(--so-space-xl);
 		}
-		:where(.testimonial__attribution:has(> .testimonial__initials, > :global(.testimonial__portrait))) > :is(.testimonial__name, .testimonial__role) {
+		:where(.testimonial__attribution:has(> .testimonial__initials, :global(.testimonial__portrait))) > :is(.testimonial__name, .testimonial__role) {
 			margin-inline-start: var(--so-space-xs);
 		}
 		.testimonial__name {

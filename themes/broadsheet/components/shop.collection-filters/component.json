@@ -61,7 +61,10 @@
 			"label": "Filter value",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"sort": {
@@ -70,6 +73,23 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"sortControl": {
+			"nodeId": "sortControl",
+			"label": "Sort choices",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight"
+			]
+		},
+		"priceField": {
+			"nodeId": "priceField",
+			"label": "Price field",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"clear": {
@@ -82,7 +102,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	}

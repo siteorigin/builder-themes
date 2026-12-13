@@ -41,8 +41,8 @@
 
 <style>
 	.embed-block {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
 		width: 100%;
 		min-width: 0;
 		margin: 0;

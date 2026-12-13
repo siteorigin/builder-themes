@@ -286,6 +286,7 @@
 
 	/* The plans: one under another on a phone, parted by space; from tablet, columns parted by column rules. */
 	.billing__plans {
+		--billing-box-gap-scale: 100; /* The space between the plans in Boxes, as a percentage of its own. */
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
@@ -422,8 +423,9 @@
 			justify-self: center;
 		}
 		.billing__intro {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		.billing__lead {
@@ -463,7 +465,7 @@
 			position: absolute;
 			inset-block: 0;
 			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--billing-lean));
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
 		.billing__plan:where(.billing__plans--2 > :nth-child(2n), .billing__plans--4 > :nth-child(2n), .billing__plans--many > :nth-child(2n))::after,
 		.billing__plan:where(.billing__plans--3 > :not(:nth-child(3n + 1)))::after {
@@ -516,7 +518,8 @@
 	}
 	.billing__plans:where(.billing--layout-boxes *) {
 		--billing-pad: var(--so-space-lg);
-		gap: var(--so-space-lg);
+		--billing-box-gap: calc(var(--so-space-lg) * var(--billing-box-gap-scale) / 100);
+		gap: var(--billing-box-gap);
 	}
 	.billing__plan:where(.billing--layout-boxes *) {
 		position: relative;
@@ -534,7 +537,7 @@
 	.billing__badge:where(.billing--layout-boxes *) {
 		position: absolute;
 		inset-block-start: 0;
-		inset-inline-start: calc(var(--billing-pad) - var(--so-space-xs));
+		margin-inline-start: calc(-1 * var(--so-space-xs));
 		max-width: calc(100% - 2 * var(--billing-pad) + 2 * var(--so-space-xs));
 		padding-inline: var(--so-space-xs);
 		background-color: inherit;
@@ -549,7 +552,7 @@
 			--billing-pad: var(--so-space-md);
 		}
 		.billing__plan:where(.billing--layout-boxes .billing__plans--4 > :nth-child(n + 3), .billing--layout-boxes .billing__plans--many > :nth-child(n + 3)) {
-			margin-block-start: var(--so-space-lg);
+			margin-block-start: var(--billing-box-gap);
 		}
 	}
 	/* Four boxes stay two by two until there is room for four. */

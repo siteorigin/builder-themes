@@ -240,7 +240,33 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gap"
-			]
+			],
+			"variables": {
+				"thumbnailScale": {
+					"css": "--page-list-thumb-scale",
+					"kind": "number",
+					"label": "Thumbnail size",
+					"description": "How large the small pictures at the end of each row are, as a percentage of their usual size. In Three columns; in Two columns a picture takes its column.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 120,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -305,6 +331,20 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"filter": {
+			"nodeId": "filter",
+			"label": "Filter buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"cardCopy": {
+			"nodeId": "cardCopy",
+			"label": "Card words",
+			"styleControls": [
+				"rowGap"
 			]
 		}
 	},

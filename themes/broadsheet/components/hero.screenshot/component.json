@@ -385,7 +385,9 @@
 		"figure": {
 			"nodeId": "figure",
 			"label": "Picture and caption",
-			"styleControls": []
+			"styleControls": [
+				"marginBlockStart"
+			]
 		},
 		"frame": {
 			"nodeId": "frame",

@@ -57,7 +57,7 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "md-figure",
+					"id": "figure",
 					"tag": "dl",
 					"when": {
 						"$prop": "label"
@@ -189,7 +189,15 @@
 			"label": "Footnote",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Figure and label",
+			"styleControls": [
+				"gap"
 			]
 		}
 	},

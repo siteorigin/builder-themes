@@ -209,6 +209,23 @@
 				"fontFamily"
 			],
 			"list": "logos"
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"list": "logos",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {

@@ -206,5 +206,144 @@
 				}
 			}
 		}
+	},
+	"signed": {
+		"props": {
+			"heading": "Dear gardener, here is your job for the weekend",
+			"headingLevel": "h1",
+			"promise": "Every Friday at seven",
+			"promiseNote": "In the morning, Eastern time",
+			"signature": "Ada Whitlock",
+			"align": "spread",
+			"alternativeLabel": "Or write to letters@example.com",
+			"alternativeLink": {
+				"type": "email",
+				"target": "letters@example.com"
+			}
+		}
+	},
+	"pictured": {
+		"props": {
+			"heading": "Dear gardener, here is your job for the weekend",
+			"headingLevel": "h1",
+			"promise": "Every Friday at seven",
+			"promiseNote": "In the morning, Eastern time",
+			"signature": "Ada Whitlock",
+			"align": "spread",
+			"alternativeLabel": "Or write to letters@example.com",
+			"alternativeLink": {
+				"type": "email",
+				"target": "letters@example.com"
+			},
+			"image": {
+				"assetId": "@media:print-fennel",
+				"alt": "A sun print of a fennel plant, white on blue"
+			}
+		},
+		"overrides": {}
+	},
+	"copy-least": {
+		"props": {
+			"heading": "Dear gardener, here is your job for the weekend",
+			"headingLevel": "h1",
+			"promise": "Every Friday at seven",
+			"promiseNote": "In the morning, Eastern time",
+			"signature": "Ada Whitlock",
+			"align": "spread",
+			"alternativeLabel": "Or write to letters@example.com",
+			"alternativeLink": {
+				"type": "email",
+				"target": "letters@example.com"
+			},
+			"image": {
+				"assetId": "@media:print-fennel",
+				"alt": "A sun print of a fennel plant, white on blue"
+			}
+		},
+		"overrides": {
+			"inner": {
+				"base": {
+					"var:copyBalance": -2
+				}
+			}
+		}
+	},
+	"copy-most": {
+		"props": {
+			"heading": "Dear gardener, here is your job for the weekend",
+			"headingLevel": "h1",
+			"promise": "Every Friday at seven",
+			"promiseNote": "In the morning, Eastern time",
+			"signature": "Ada Whitlock",
+			"align": "spread",
+			"alternativeLabel": "Or write to letters@example.com",
+			"alternativeLink": {
+				"type": "email",
+				"target": "letters@example.com"
+			},
+			"image": {
+				"assetId": "@media:print-fennel",
+				"alt": "A sun print of a fennel plant, white on blue"
+			}
+		},
+		"overrides": {
+			"inner": {
+				"base": {
+					"var:copyBalance": 2
+				}
+			}
+		}
+	},
+	"opening-copy-most": {
+		"props": {
+			"heading": "Weather, soil, and one job worth doing before Monday",
+			"headingLevel": "h1",
+			"lead": "Every Friday morning, a letter from a small garden on a windy hill: what the week’s weather did, what I planted and what I lost, and what to do this weekend.",
+			"align": "spread"
+		},
+		"overrides": {
+			"inner": {
+				"base": {
+					"var:copyBalance": 2
+				}
+			}
+		}
+	},
+	"print-sized": {
+		"props": {
+			"heading": "Dear gardener, here is your job for the weekend",
+			"headingLevel": "h1",
+			"promise": "Every Friday at seven",
+			"promiseNote": "In the morning, Eastern time",
+			"signature": "Ada Whitlock",
+			"align": "spread",
+			"alternativeLabel": "Or write to letters@example.com",
+			"alternativeLink": {
+				"type": "email",
+				"target": "letters@example.com"
+			},
+			"image": {
+				"assetId": "@media:print-fennel",
+				"alt": "A sun print of a fennel plant, white on blue"
+			}
+		},
+		"overrides": {
+			"print": {
+				"base": {
+					"width": "22rem",
+					"var:printBleed": 2
+				}
+			},
+			"inner": {
+				"base": {
+					"minHeight": "44rem"
+				}
+			},
+			"fieldRow": {
+				"base": {
+					"rowGap": "2rem"
+				}
+			}
+		}
 	}
 }

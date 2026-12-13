@@ -51,7 +51,7 @@
 	{#if has(items)}
 		<ul class={['alternating__rows', items.some(pictured) && 'alternating__rows--pictured', so_o?.rows]}>
 			{#each items as item (item.id)}
-				<li class={['alternating__row', pictured(item) ? `alternating__row--${item.side === 'start' ? 'start' : 'end'}` : 'alternating__row--plain']}>
+				<li class={['alternating__row', pictured(item) ? `alternating__row--${item.side === 'start' ? 'start' : 'end'}` : 'alternating__row--plain', so_o?.row, so_oi?.[item.id]?.row]}>
 					<div class={['alternating__copy', so_o?.copy, so_oi?.[item.id]?.copy]}>
 						{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>

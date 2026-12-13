@@ -35,5 +35,38 @@
 				"target": "https://example.com/book"
 			}
 		}
+	},
+	"sized": {
+		"props": {
+			"image": {
+				"assetId": "@media:issue-14",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"minHeight": "44rem"
+				}
+			},
+			"image": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"title": {
+				"base": {
+					"maxWidth": "10rem"
+				}
+			},
+			"description": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			}
+		}
 	}
 }

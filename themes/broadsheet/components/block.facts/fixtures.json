@@ -64,5 +64,68 @@
 				{ "id": "item-4", "label": "Phone", "value": "555 0142", "link": { "type": "tel", "target": "5550142" } }
 			]
 		}
+	},
+	"sized": {
+		"props": {},
+		"overrides": {
+			"list": {
+				"base": {
+					"rowGap": {
+						"token": "space.xl"
+					}
+				}
+			},
+			"row": {
+				"base": {
+					"rowGap": {
+						"token": "space.md"
+					}
+				}
+			}
+		}
+	},
+	"stacked-sized": {
+		"props": {},
+		"variants": {
+			"layout": "stacked"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"rowGap": {
+						"token": "space.xl"
+					}
+				}
+			},
+			"row": {
+				"base": {
+					"rowGap": {
+						"token": "space.md"
+					}
+				}
+			}
+		}
+	},
+	"grid-sized": {
+		"props": {},
+		"variants": {
+			"layout": "grid"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"row": {
+				"base": {
+					"rowGap": {
+						"token": "space.md"
+					}
+				}
+			}
+		}
 	}
 }

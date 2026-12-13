@@ -246,6 +246,13 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"results": {
+			"nodeId": "results",
+			"label": "Results",
+			"styleControls": [
+				"rowGap"
+			]
 		}
 	},
 	"variantAxes": {

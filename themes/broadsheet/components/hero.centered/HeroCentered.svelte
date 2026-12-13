@@ -2,10 +2,12 @@
 	/**
 	 * Broadsheet's statement: the headline at the largest display size, an italic standfirst one step below it, the
 	 * actions, and the note set as a byline in the label face. Centred, it is a front page's lead under the masthead,
-	 * centred on a phone too (REVIEW.md D26); start-aligned, it stands on the page's start edge. Either way the
+	 * centred on a phone too (REVIEW.md D26); start-aligned, it stands on the page's start edge. In both the
 	 * standfirst and byline take the reading measure and the headline is a balanced block no wider than 1.2 times it
 	 * (D4, D5). On a front page it carries no kicker, since the masthead already names the publication (D12); an
-	 * optional red kicker stays for other pages. No picture and no rules: space does the work.
+	 * optional red kicker stays for other pages. Banner runs
+	 * the headline across the page, the standfirst and actions side by side under it, in equal halves unless the owner
+	 * drags the split between them (the container's leadShare, in twelfths). No picture: the type does the work.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -31,10 +33,31 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	/** Banner with words for both of its columns: the standfirst, and something after the rule. */
+	const columned = $derived(variant_layout === 'banner' && has(lead) && (has(primaryLabel) || has(secondaryLabel) || has(note)));
 </script>
 
+{#snippet standfirst()}
+	{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+{/snippet}
+
+{#snippet closing()}
+	{#if has(primaryLabel) || has(secondaryLabel)}
+		<div class={['hero__actions', so_o?.actions]}>
+			{#if has(primaryLabel)}
+				<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+			{/if}
+			{#if has(secondaryLabel)}
+				<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+			{/if}
+		</div>
+	{/if}
+	{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
+{/snippet}
+
 <section
-	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_px?.root && 'so-px', so_o?.root, className]}
+	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, variant_layout === 'default' && 'hero--centred', columned && 'hero--columned', so_px?.root && 'so-px', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
@@ -46,20 +69,16 @@
 				data-so-text={so_text?.('heading')}
 				data-appear={headingEntrance === 'words' ? 'words' : undefined}
 				class={['hero__heading', so_o?.heading]}
+				style:--hero-chars={variant_layout === 'banner' ? String(heading).length : undefined}
 			>{heading}</svelte:element>
 		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-		{#if has(primaryLabel) || has(secondaryLabel)}
-			<div class={['hero__actions', so_o?.actions]}>
-				{#if has(primaryLabel)}
-					<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-				{/if}
-				{#if has(secondaryLabel)}
-					<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-				{/if}
-			</div>
+		{#if columned}
+			<div class={['hero__opening', so_o?.bannerLead]}>{@render standfirst()}</div>
+			<div class={['hero__aside', so_o?.bannerAside]}>{@render closing()}</div>
+		{:else}
+			{@render standfirst()}
+			{@render closing()}
 		{/if}
-		{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
 
@@ -85,8 +104,10 @@
 		color: var(--so-color-on-brand);
 	}
 
-	/* Centred stands on the page's axis at every width, phones too (REVIEW.md D26); Start on its start edge. */
+	/* Centred stands on the page's axis at every width, phones too (REVIEW.md D26); Start on its start edge. The split is
+	 * how many of twelve parts of the width Banner's standfirst takes beside the actions from desktop up. */
 	.hero__container {
+		--hero-banner-split: 6;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -95,7 +116,7 @@
 		margin-inline: auto;
 		text-align: center;
 	}
-	.hero__container:where(.hero--layout-start *) {
+	.hero__container:where(.hero--layout-start *, .hero--layout-banner *) {
 		align-items: start;
 		text-align: start;
 	}
@@ -140,7 +161,7 @@
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
-		text-wrap: pretty;
+		text-wrap: balance;
 	}
 
 	/* The standfirst: the reading face in italic, one step below the headline, on the reading measure taken whole
@@ -155,7 +176,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		text-wrap: pretty;
+		text-wrap: balance;
 	}
 
 	/* Stacked full width on a phone; a row from tablet up. Centred shares a row on a phone too, where it fits (below). */
@@ -186,7 +207,7 @@
 		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
-	.hero__note:where(.hero__lead + *) {
+	.hero__note:where(.hero__lead + *, .hero__aside > :first-child) {
 		margin-block-start: var(--so-space-sm);
 	}
 	/* After the actions the note is practical small print, not a dateline: sentence case on the reading measure. */
@@ -218,38 +239,95 @@
 		:where(.hero__actions) :global(.hero__action) {
 			width: auto;
 		}
-		:where(.hero--layout-start) .hero__actions {
+		:where(.hero--layout-start, .hero--layout-banner) .hero__actions {
 			justify-content: start;
 		}
 	}
-	/* On a tablet the start-aligned headline nearly fills the page, so its last line could hold one word: balanced there. */
-	@media (min-width: 600px) and (max-width: 1023.98px) {
-		:where(.hero--layout-start) .hero__heading {
-			text-wrap: balance;
-		}
-	}
-
 	/* Centred on a phone, two actions share the row where both fit and stack at full width where they don't; one alone
 	 * keeps its own width (REVIEW.md D26). */
 	@media (max-width: 599.98px) {
-		.hero__actions:where(.hero--layout-default *) {
+		.hero__actions:where(.hero--centred *, .hero--layout-banner *) {
 			flex-direction: row;
 			flex-wrap: wrap;
 			justify-content: center;
 		}
-		:where(.hero--layout-default .hero__actions) :global(.hero__action) {
+		:where(:is(.hero--centred, .hero--layout-banner) .hero__actions) :global(.hero__action) {
 			flex: 1 1 auto;
 			width: auto;
 		}
-		:where(.hero--layout-default .hero__actions) :global(.hero__action:where(:only-child)) {
+		:where(.hero--centred .hero__actions) :global(.hero__action:where(:only-child)) {
 			flex: 0 1 auto;
 		}
 	}
 
 	/* Centred, the deck is one group on the axis under the headline, so its lines are balanced: the standfirst on its
 	 * reading measure, the actions and the note under it. */
-	.hero__lead:where(.hero--layout-default *),
-	.hero__note:where(.hero--layout-default *) {
+	.hero__lead:where(.hero--centred *),
+	.hero__note:where(.hero--centred *) {
 		text-wrap: balance;
+	}
+
+	/* Banner: the headline across the page on one line where its length allows, as a paper runs its largest, then the
+	 * standfirst and the actions side by side under it, so a figure or an index follows inside the same screen. It runs the
+	 * page's width, so the stacked opening's cap does not apply (REVIEW.md D5); one too long for a line at four fifths of
+	 * the display size wraps into even lines. Below desktop the parts stack on the start edge, the two sides' words
+	 * straight in the one column. */
+	.hero__opening,
+	.hero__aside {
+		display: contents;
+	}
+	@media (min-width: 1024px) {
+		.hero__container:where(.hero--layout-banner *) {
+			container-type: inline-size;
+		}
+		.hero__heading:where(.hero--layout-banner *) {
+			max-width: none;
+			font-size: clamp(calc(var(--so-text-display-size) * 0.8), calc(100cqi / (var(--hero-chars, 36) * 0.46)), var(--so-text-display-size));
+		}
+		.hero__container:where(.hero--columned *) {
+			display: grid;
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--hero-banner-split) / 12)) minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.hero__eyebrow:where(.hero--columned *) {
+			grid-area: 1 / 1 / auto / -1;
+		}
+		.hero__heading:where(.hero--columned *) {
+			grid-area: 2 / 1 / auto / -1;
+		}
+		.hero__opening {
+			display: block;
+			grid-area: 3 / 1;
+			min-width: 0;
+		}
+		/* The actions and the note share the standfirst's height, spaced and aligned as the container's parts are. */
+		.hero__aside {
+			display: grid;
+			grid-area: 3 / 2;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: repeat(2, auto);
+			row-gap: inherit;
+			align-items: inherit;
+			align-self: stretch;
+			min-width: 0;
+		}
+		/* Alone, the note closes level with the standfirst's end, and the actions open level with its start. */
+		.hero__aside:where(:not(:has(> .hero__actions))) {
+			grid-template-rows: 1fr auto;
+		}
+		.hero__aside:where(:not(:has(> .hero__note))) {
+			grid-template-rows: auto 1fr;
+		}
+		.hero__lead:where(.hero--columned *) {
+			margin-block-start: var(--so-space-lg);
+		}
+		.hero__actions:where(.hero--columned *) {
+			grid-row: 1;
+			margin-block-start: var(--so-space-lg);
+		}
+		.hero__note:where(.hero--columned *) {
+			grid-row: 2;
+		}
 	}
 </style>

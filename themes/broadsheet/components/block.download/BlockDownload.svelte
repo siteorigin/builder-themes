@@ -15,6 +15,7 @@
 		files,
 		variant_tone = 'default',
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -46,7 +47,7 @@
 					<SoLink
 						link={item.file}
 						card="div"
-						class="download__row"
+						class={['download__row', so_o?.fileRow, so_oi?.[item.id]?.fileRow]}
 						aria-labelledby={linked(item) && has(item.title) ? idOf(item, 'title') : undefined}
 						aria-describedby={linked(item) && has(item.title) ? described(item) : undefined}
 					>
@@ -111,6 +112,8 @@
 		grid-template-columns: auto minmax(0, 1fr);
 		justify-items: start;
 		align-items: baseline;
+		/* A row made taller keeps its lines together at its top. */
+		align-content: start;
 		column-gap: var(--so-space-xs);
 		inline-size: fit-content;
 		max-inline-size: var(--so-container-reading);

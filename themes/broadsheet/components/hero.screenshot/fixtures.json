@@ -128,5 +128,52 @@
 				}
 			}
 		}
+	},
+	"resized-figure": {
+		"props": {
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			}
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"marginBlockStart": {
+						"token": "space.section"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "24rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			}
+		}
+	},
+	"resized-figure-split": {
+		"props": {
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			}
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"marginBlockStart": {
+						"token": "space.2xl"
+					}
+				}
+			}
+		}
 	}
 }

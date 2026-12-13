@@ -30,5 +30,38 @@
 			"heading": "Essays and dispatches",
 			"lead": "Everything the Review publishes, the newest first."
 		}
+	},
+	"resized-parts": {
+		"props": {},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			}
+		}
+	},
+	"resized-parts-across": {
+		"props": {},
+		"variants": {
+			"layout": "across"
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "36rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			}
+		}
 	}
 }

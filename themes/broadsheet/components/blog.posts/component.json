@@ -434,7 +434,81 @@
 			"styleControls": [
 				"gap",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"dateRailWidth": {
+					"css": "--posts-date-width",
+					"kind": "number",
+					"label": "Date column width",
+					"description": "How wide the column of dates is in Standard and Text only, in rem, once there is room for it beside the entries.",
+					"min": 8,
+					"max": 14,
+					"step": 1,
+					"default": 12,
+					"presets": [
+						{
+							"value": 9,
+							"label": "Narrow"
+						},
+						{
+							"value": 12,
+							"label": "Original"
+						},
+						{
+							"value": 14,
+							"label": "Wide"
+						}
+					]
+				},
+				"sidePictureWidth": {
+					"css": "--posts-side-picture",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How much of each entry’s width its picture takes beside the text in Image left, Image right and Alternating, as a percentage; the text takes the rest.",
+					"min": 30,
+					"max": 50,
+					"step": 5,
+					"default": 40,
+					"presets": [
+						{
+							"value": 30,
+							"label": "Wide text"
+						},
+						{
+							"value": 40,
+							"label": "Original"
+						},
+						{
+							"value": 50,
+							"label": "Equal"
+						}
+					]
+				},
+				"leadPictureShare": {
+					"css": "--posts-lead-picture",
+					"kind": "number",
+					"label": "Lead picture width",
+					"description": "How many of twelve parts of the width the first entry’s picture takes beside its text in Featured first; the text takes the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow picture"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -530,6 +604,13 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Entry row",
+			"styleControls": [
+				"paddingBlock"
 			]
 		}
 	},

@@ -53,5 +53,40 @@
 				}
 			}
 		}
+	},
+	"square": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "Big Buck Bunny",
+			"caption": "The Blender Institute’s short animated film from 2008, free to share under a Creative Commons license."
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
+	},
+	"cinema-shape": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "Big Buck Bunny",
+			"caption": "The Blender Institute’s short animated film from 2008, free to share under a Creative Commons license."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"aspectRatio": "21 / 9"
+				}
+			}
+		}
 	}
 }

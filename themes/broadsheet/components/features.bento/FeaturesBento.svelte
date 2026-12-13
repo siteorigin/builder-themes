@@ -59,10 +59,14 @@
 	<ul class={['bento__grid', so_o?.grid]}>
 		{#if so_editing || has(featured?.title) || has(featured?.description) || has(featured?.linkLabel) || has(featured?.image)}
 		<li class={['bento__featured', so_o?.featured]}>
-			{#if has(featured?.title)}<svelte:element this={leadHeading} class="bento__title">{featured.title}</svelte:element>{/if}
-			{#if has(featured?.description)}<p class="bento__text">{@render prose(featured.description)}</p>{/if}
-			{#if has(featured?.linkLabel)}
-				<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
+			{#if has(featured?.title) || has(featured?.description) || has(featured?.linkLabel)}
+				<div class={['bento__body', so_o?.featuredBody]}>
+					{#if has(featured?.title)}<svelte:element this={leadHeading} class="bento__title">{featured.title}</svelte:element>{/if}
+					{#if has(featured?.description)}<p class={['bento__text', so_o?.featuredLead]}>{@render prose(featured.description)}</p>{/if}
+					{#if has(featured?.linkLabel)}
+						<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
+					{/if}
+				</div>
 			{/if}
 			<SoImage image={featured?.image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
 		</li>
@@ -136,7 +140,7 @@
 
 	/* A front page: the lead story across the top, then the briefs in two columns parted by a rule. */
 	.bento__grid {
-		--bento-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		--bento-rule: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		/* How far the rule stands from the gutter's middle towards the text before it (REVIEW.md D44). */
 		--bento-lean: calc(var(--so-grid-gutter) / 7);
 		display: grid;
@@ -151,10 +155,18 @@
 	.bento__grid:where(.bento__heading ~ *, .bento__lead ~ *) {
 		margin-block-start: var(--so-space-xl);
 	}
+	/* The lead's split is how many of twelve parts its words take beside the picture, from desktop, of what the gutter
+	   leaves; the picture takes the rest. */
 	.bento__featured {
+		--bento-featured-split: 6;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
+		min-width: 0;
+	}
+	.bento__body {
+		display: flex;
+		flex-direction: column;
 		min-width: 0;
 	}
 	.bento__card {
@@ -182,7 +194,7 @@
 		text-wrap: pretty;
 	}
 	/* The lead's headline at a page title's size, its standfirst in italic under it. */
-	.bento__title:where(.bento__featured > *) {
+	.bento__title:where(.bento__featured *) {
 		text-wrap: balance;
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
@@ -191,7 +203,7 @@
 		letter-spacing: var(--so-text-h1-tracking);
 	}
 	/* Under a section heading, no larger than it (REVIEW.md D11). */
-	.bento__title:where(.bento__heading ~ .bento__grid > .bento__featured > *) {
+	.bento__title:where(.bento__heading ~ .bento__grid > .bento__featured *) {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -201,7 +213,7 @@
 	/* The lead's standfirst `space.md` under its headline (REVIEW.md D19), in the ground's primary ink, which it
 	   inherits: `color.text` on paper and the soft ground, `color.on-inverse` on the dark one, so the reader reads it
 	   as the story's first sentence, not small print (REVIEW.md D8). */
-	.bento__text:where(.bento__featured > *) {
+	.bento__text:where(.bento__featured *) {
 		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
@@ -260,24 +272,28 @@
 		}
 	}
 
-	/* From desktop the lead's words and its picture share the row in the briefs' two columns, the picture's top level
+	/* From desktop the lead's words and its picture share the row, in the briefs' two columns unless the lead's split
+	 * says otherwise, each keeping its share whichever side the picture takes, the picture's top level
 	 * with the headline's (REVIEW.md D31). "Featured card on the end side" puts the picture at the start. Published with
 	 * no picture the story takes the row. */
 	@media (min-width: 1024px) {
 		.bento__featured {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			grid-template-rows: auto auto auto 1fr;
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--bento-featured-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
-		.bento__featured > :where(:not(:global(.bento__featured-image))) {
+		.bento__body {
 			grid-column: 1;
+			grid-row: 1;
 		}
 		:where(.bento__featured) :global(.bento__featured-image) {
 			grid-column: 2;
-			grid-row: 1 / -1;
+			grid-row: 1;
 			margin-block-start: var(--so-space-xs);
 		}
-		.bento__featured:where(.bento--layout-featured-end *) > :where(:not(:global(.bento__featured-image))) {
+		.bento__featured:where(.bento--layout-featured-end *) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--so-grid-gutter)) * var(--bento-featured-split) / 12));
+		}
+		.bento__body:where(.bento--layout-featured-end *) {
 			grid-column: 2;
 		}
 		:where(.bento--layout-featured-end .bento__featured) :global(.bento__featured-image) {
@@ -286,7 +302,7 @@
 		.bento__featured:where(:not(.bento--editing, .bento--editing *)):where(:has(> :global(.so-img--placeholder))) {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		.bento__featured:where(:not(.bento--editing, .bento--editing *)):where(:has(> :global(.so-img--placeholder))) > :where(*) {
+		.bento__body:where(.bento:not(.bento--editing) .bento__featured:has(> :global(.so-img--placeholder)) > *) {
 			grid-column: 1;
 		}
 	}

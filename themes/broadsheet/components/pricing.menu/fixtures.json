@@ -197,5 +197,172 @@
 			"eyebrow": "Rates",
 			"heading": ""
 		}
+	},
+	"sheet": {
+		"variant": {
+			"layout": "sheet"
+		}
+	},
+	"split-least": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "Online",
+					"price": "$6 a month",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": ""
+				},
+				{
+					"id": "item-2",
+					"category": "",
+					"name": "Print and online",
+					"price": "$80 a year",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US"
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "Student",
+					"price": "$30 a year",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": ""
+				},
+				{
+					"id": "item-4",
+					"category": "",
+					"name": "The winter issue",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:ratesShare": 8
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "Online",
+					"price": "$6 a month",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": ""
+				},
+				{
+					"id": "item-2",
+					"category": "",
+					"name": "Print and online",
+					"price": "$80 a year",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US"
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "Student",
+					"price": "$30 a year",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": ""
+				},
+				{
+					"id": "item-4",
+					"category": "",
+					"name": "The winter issue",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:ratesShare": 10
+				}
+			}
+		}
+	},
+	"split-least-sheet": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "Online",
+					"price": "$6 a month",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": ""
+				},
+				{
+					"id": "item-2",
+					"category": "",
+					"name": "Print and online",
+					"price": "$80 a year",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US"
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "Student",
+					"price": "$30 a year",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": ""
+				},
+				{
+					"id": "item-4",
+					"category": "",
+					"name": "The winter issue",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now"
+				}
+			]
+		},
+		"variants": {
+			"layout": "sheet"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:ratesShare": 8
+				}
+			}
+		}
+	},
+	"resized-parts": {
+		"props": {},
+		"overrides": {
+			"groups": {
+				"base": {
+					"rowGap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"items": {
+				"base": {
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			}
+		}
 	}
 }

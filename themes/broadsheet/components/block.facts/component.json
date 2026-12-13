@@ -164,7 +164,7 @@
 				},
 				{
 					"kind": "element",
-					"id": "md-facts",
+					"id": "list",
 					"tag": "dl",
 					"children": [
 						{
@@ -280,7 +280,8 @@
 			"styleControls": [
 				"gridTemplate",
 				"paddingBlock",
-				"border"
+				"border",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -301,6 +302,13 @@
 				"color"
 			],
 			"list": "items"
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Facts",
+			"styleControls": [
+				"rowGap"
+			]
 		}
 	},
 	"variantAxes": {

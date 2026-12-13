@@ -93,7 +93,7 @@
 					{#each tabs as tab, i (tab.id)}
 						<!-- data-tab-label names the panel where every panel shows at once (in print). -->
 						<div
-							class={['tabs__panel', railed(tab) && 'tabs__panel--rail', open !== tab.id && 'so-state-off']}
+							class={['tabs__panel', railed(tab) && 'tabs__panel--rail', open !== tab.id && 'so-state-off', so_o?.panel, so_oi?.[tab.id]?.panel]}
 							id={panelId(tab)}
 							role="tabpanel"
 							aria-labelledby={tabId(tab)}
@@ -325,8 +325,9 @@
 	@media (min-width: 768px) {
 		/* The opening and its tabs stand on the masthead's axis, as every section's opening does (REVIEW.md D11). */
 		.tabs__intro {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		.tabs__lead {
@@ -359,7 +360,7 @@
 			align-self: stretch;
 			/* A little nearer the text before it (REVIEW.md D44). */
 			margin-inline-start: calc(var(--so-grid-gutter) / -7);
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 			pointer-events: none;
 		}
 		.tabs__title:where(:not(.tabs--editing *)):where(.tabs__panel--rail:has(.tabs__figure :global(.so-img--placeholder)) *) {

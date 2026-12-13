@@ -126,19 +126,17 @@
 		text-align: center;
 	}
 
-	/* The Copy part: kicker, headline, standfirst and actions, a grid of one column across the container, so their
-	 * margins stay their own and the centred introduction still centres each of them. */
+	/* The Copy part: kicker, headline, standfirst and actions, one column across the container whose items keep margins
+	 * of their own, each centred in the centred introduction. */
 	.hero__content {
 		grid-area: content;
 		justify-self: stretch;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-areas: 'eyebrow' 'heading' 'lead' 'actions';
-		align-content: start;
+		display: flex;
+		flex-direction: column;
 		min-width: 0;
 	}
 	:where(.hero--layout-centered) .hero__content {
-		justify-items: center;
+		align-items: center;
 	}
 
 	/* The opening's parts open up going down (REVIEW.md D19): the kicker `space.lg` over the headline, the headline
@@ -206,7 +204,6 @@
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
-		align-self: start;
 		gap: var(--so-space-sm);
 		width: 100%;
 		margin-block-start: var(--so-space-xl);
@@ -306,6 +303,8 @@
 		.hero__content:where(:not(.hero--layout-centered *)) {
 			grid-column: 1;
 			grid-row: 1 / -1;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
 			grid-template-rows: subgrid;
 			grid-template-areas: 'eyebrow' 'heading' 'lead' 'actions' '.';
 		}

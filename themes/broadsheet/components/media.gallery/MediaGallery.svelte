@@ -47,7 +47,7 @@
 	// How wide each picture is drawn: inside its mat, the first across the row, the rest a third of it from desktop and
 	// half on a tablet.
 	function sizesFor(index) {
-		// A grid whose columns the author set: its pictures' widths are the author's, so the browser is told the most.
+		// A grid the author styled may have columns of any width, so the browser is told the most.
 		if (styled(so_o?.grid)) return '100vw';
 		if (index === 0) return '(min-width: 1280px) 1120px, (min-width: 600px) 90vw, 85vw';
 		return '(min-width: 1280px) 340px, (min-width: 1024px) 28vw, (min-width: 600px) 42vw, 85vw';
@@ -89,7 +89,7 @@
 			</div>
 		{/if}
 		{#if has(images)}
-			<ul class={['gallery__grid', !styled(so_o?.grid) && 'gallery__grid--auto', so_o?.grid]}>
+			<ul class={['gallery__grid', so_o?.grid]}>
 				{#each images as item, index (item.id)}
 					<li class="gallery__item">
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
@@ -196,6 +196,7 @@
 	.gallery__figure {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-sm);
 		min-width: 0;
 		margin: 0;
 	}
@@ -222,7 +223,6 @@
 	}
 	.gallery__caption {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -259,9 +259,15 @@
 		}
 	}
 
-	/* In Broadsheet's own columns the first picture takes the row. */
-	.gallery__item:where(.gallery__grid--auto > :first-child) {
-		grid-column: 1 / -1;
+	/*
+	 * In Broadsheet's own columns the first picture takes the row. Where the author sets the columns, the Builder clears
+	 * `--_so-grid-cap` on the grid's items, at that size alone: everything worked out from it here then has no value, and
+	 * the first picture keeps to one cell on the same mat as the rest. Any other style of the grid, such as its gap,
+	 * leaves it set.
+	 */
+	.gallery__item:where(:first-child) {
+		--_so-grid-cap: 1;
+		grid-column: 1 / calc(-1 * var(--_so-grid-cap));
 	}
 
 	@media (min-width: 600px) {
@@ -270,9 +276,13 @@
 		}
 		/* Across the row, the first picture's mat is wider, so a picture of any shape stands large without filling the
 		   screen. */
-		.gallery__mat:where(.gallery__grid--auto > :first-child *) {
-			aspect-ratio: 16 / 9;
-			padding: var(--so-space-xl);
+		.gallery__item:where(:first-child) {
+			--gallery-lead-shape: calc(var(--_so-grid-cap) * 16 / 9);
+			--gallery-lead-room: calc(var(--_so-grid-cap) * var(--so-space-xl));
+		}
+		.gallery__mat:where(.gallery__item:first-child *) {
+			aspect-ratio: var(--gallery-lead-shape, 4 / 3);
+			padding: var(--gallery-lead-room, var(--so-space-lg));
 		}
 	}
 	@media (min-width: 1024px) {
