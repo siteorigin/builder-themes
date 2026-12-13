@@ -96,6 +96,8 @@ export const BARROW_TOKENS: TokenDef[] = [
   { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1rem', lineHeight: '1.55', weight: 450, tracking: '-0.005em' } },
   { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.875rem', lineHeight: '1.45', weight: 450, tracking: '0em' } },
   { id: 'text.eyebrow', label: 'Label', group: 'text', value: { family: body, size: '0.875rem', lineHeight: '1.35', weight: 650, tracking: '0em', transform: 'none' } },
+  { id: 'text.shop-name', label: 'Shop name', group: 'text', value: { family: display, size: 'clamp(1.5rem, 6.5vw, 1.625rem)', lineHeight: '1.2', weight: 650, tracking: '-0.032em' } },
+  { id: 'text.navigation', label: 'Navigation', group: 'text', value: { family: body, size: '0.9375rem', lineHeight: '1.35', weight: 650, tracking: '-0.005em' } },
   { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2.5rem, 1.9rem + 2vw, 3.5rem)', lineHeight: '1', weight: 650, tracking: '-0.045em' } },
   {
     id: 'text.button',
